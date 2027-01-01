@@ -1,0 +1,10 @@
+{"ref": "2-043",
+ "reviewed": {"file": "mz/zones/koryak-2-043.xml", "bands_sha256": "0463ac45e84de70d3b28ddfce8da84387a093b3fc8707b81a8f128bedd1bf070",
+              "lines_sha256": "6dd4d49cc091ceb1710f1d92ec8cbc1971e0b44f31c41d61dedf5ca9f55ace13"},
+ "bands": 10,
+ "edits": [
+   {"op": "box-line", "line": 14, "x0": 1148, "y0": 2786, "x1": 4790, "y1": 2916, "why": "the line ends '...near-sighted people. I'; the final 'I' is part of the same printed row and stands at x 4595-4660, outside line 14's box, so line 14's box must run round the whole row"},
+   {"op": "drop-line", "line": 15, "why": "line 15 (text ']', x 4595-4660, same row as line 14) is a second number on the printed line now boxed whole as line 14"}
+ ],
+ "notes": [],
+ "questions": []}

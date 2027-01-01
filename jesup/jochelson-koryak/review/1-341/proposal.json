@@ -1,0 +1,202 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "297"
+  },
+  "2": {
+   "text": "After some time they went to Big-Raven. “There is your daughter"
+  },
+  "3": {
+   "text": "coming home!” — “No, my daughter became a kamak!” — “But I am here,",
+   "native": "kamak"
+  },
+  "4": {
+   "text": "I have really come back!”"
+  },
+  "5": {
+   "text": "Kĭluˊ began to envy her cousin on account of her Fish-husband. “Yiˊñi,",
+   "native": "Kĭluˊ Yiˊñi",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "{Ki)lu'} began to envy her cousin on account of her Fish-husband. “{?Yi'n~i},"
+  },
+  "6": {
+   "text": "let the same thing happen to me that happened to you! You have a good"
+  },
+  "7": {
+   "text": "husband.”"
+  },
+  "8": {
+   "text": "Then she said to Čan˙aˊi-ñaˊut, “Čan˙aˊi, let us go into the wilderness!” —",
+   "native": "Čan˙aˊi-ñaˊut Čan˙aˊi",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "Then she said to {C^an*a'i-n~a'ut}, “{?C^an*a'i}, let us go into the wilderness!” —"
+  },
+  "9": {
+   "text": "“There is too much work to be done at home,” answered Čan˙aˊi. But the",
+   "native": "Čan˙aˊi",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA",
+   "as_typed": "“There is too much work to be done at home,” answered {?C^an*a'i}. But the"
+  },
+  "10": {
+   "text": "other insisted, saying, “Let us go into the wilderness.” They went away,"
+  },
+  "11": {
+   "text": "taking a fish-head for travelling-provisions. After some time they sat down"
+  },
+  "12": {
+   "text": "to eat. “Čan˙aˊi, strike me with the cheek-bone of this fish!” — “No, I will",
+   "native": "Čan˙aˊi",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA",
+   "as_typed": "to eat. “{?C^an*a'i}, strike me with the cheek-bone of this fish!” — “No, I will"
+  },
+  "13": {
+   "text": "not!” — “At least, act as if you were striking me. We shall gain much by"
+  },
+  "14": {
+   "text": "it.” Then Čan˙aˊi struck her with the bone; but it did not stick to her face.",
+   "native": "Čan˙aˊi",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA",
+   "as_typed": "it.” Then {?C^an*a'i} struck her with the bone; but it did not stick to her face."
+  },
+  "15": {
+   "text": "She tried to fasten it with her saliva, and at last it staid on. “Now, Čan˙aˊi,",
+   "native": "Čan˙aˊi",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA",
+   "as_typed": "She tried to fasten it with her saliva, and at last it staid on. “Now, {?C^an*a'i},"
+  },
+  "16": {
+   "text": "you must leave me alone.” Čan˙aˊi went away. After a while her cousin",
+   "native": "Čan˙aˊi",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA",
+   "as_typed": "you must leave me alone.” {?C^an*a'i} went away. After a while her cousin"
+  },
+  "17": {
+   "text": "said, “Come back, Čan˙aˊi, I cannot turn into a kamak . . . . Now leave me",
+   "native": "Čan˙aˊi kamak",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA",
+   "as_typed": "said, “Come back, {?C^an*a'i}, I cannot turn into a kamak . . . . Now leave me",
+   "second": {
+    "30": {
+     "read": "Čan˙aˊi, I",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "71": {
+     "read": "a kamak . . . .",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "76": {
+     "read": ". . . .",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "again, and go home. Say there that I have become a kamak.” Čan˙aˊi left",
+   "native": "kamak Čan˙aˊi",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA",
+   "as_typed": "again, and go home. Say there that I have become a kamak.” {?C^an*a'i} left"
+  },
+  "19": {
+   "text": "her again, and Kĭluˊ began at last to feel herself being transformed. Čan˙aˊi",
+   "native": "Kĭluˊ Čan˙aˊi",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA | Č = C+U+030C | ˙ = U+02D9",
+   "as_typed": "her again, and {Ki)lu'} began at last to feel herself being transformed. {?C^an*a'i}"
+  },
+  "20": {
+   "text": "went home, and, when asked about her cousin, said, “She told me to go home"
+  },
+  "21": {
+   "text": "and to announce that she had become a kamak.” Big-Raven said, “She knows",
+   "native": "kamak"
+  },
+  "22": {
+   "text": "her own mind. Let her be whatever she desires.”"
+  },
+  "23": {
+   "text": "In the mean time Kĭluˊ pretended to be crying, and gradually fell asleep.",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "In the mean time {Ki)lu'} pretended to be crying, and gradually fell asleep."
+  },
+  "24": {
+   "text": "When awakened, she also saw Fish-Man, who said to her, “You have slept"
+  },
+  "25": {
+   "text": "long enough! Now you have your desire.” Fish-Man married her, and they"
+  },
+  "26": {
+   "text": "lived in that place, catching plenty of fish."
+  },
+  "27": {
+   "text": "After some time they went to visit Big-Raven. The people said, “Kĭluˊ",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "After some time they went to visit Big-Raven. The people said, “{Ki)lu'}"
+  },
+  "28": {
+   "text": "is coming back to us!” — “No, my niece was transformed into a kamak!” —",
+   "native": "kamak"
+  },
+  "29": {
+   "text": "“But I am here, I have come back! Fish-Man married me.” After that they"
+  },
+  "30": {
+   "text": "all lived together, and their catch of fish was always very large. Yiñeˊa-ñeˊut",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "all lived together, and their catch of fish was always very large. {Yin~e'a-n~e'ut}"
+  },
+  "31": {
+   "text": "and her cousin bore children, and most of their children were males. That’s all."
+  },
+  "32": {
+   "text": "Told in the maritime village Kamenskoye."
+  },
+  "33": {
+   "text": "110. How Yiñeˊa-ñeˊut was taken to Lower Village.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "110. How {Yin~e'a-n~e'ut} was taken to Lower Village."
+  },
+  "34": {
+   "text": "Illaˊ married Yiñeˊa-ñeˊut. Soon afterward Big-Raven (Quikɪnn˙aˊqu) killed",
+   "native": "Illaˊ Yiñeˊa-ñeˊut Quikɪnn˙aˊqu",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ˙ = U+02D9",
+   "as_typed": "{Illa'} married {Yin~e'a-n~e'ut}. Soon afterward Big-Raven ({Quiki_nn*a'qu}) killed"
+  },
+  "35": {
+   "text": "a whale. They arranged the whale festival. Yiñeˊa-ñeˊut performed shamanistic",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "a whale. They arranged the whale festival. {Yin~e'a-n~e'ut} performed shamanistic"
+  },
+  "36": {
+   "text": "incantations all night long. The people did not sleep, but watched her. Just"
+  },
+  "37": {
+   "text": "before daybreak they could not hold out any longer, and fell asleep. Then"
+  },
+  "38": {
+   "text": "the spirits Yaˊllau carried her away into Lower Village.",
+   "native": "Yaˊllau",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "the spirits {?Ya'llau} carried her away into Lower Village."
+  },
+  "39": {
+   "text": "Yiñeˊa-ñeˊut found herself outdoors, without clothes, in Lower Village.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "{Yin~e'a-n~e'ut} found herself outdoors, without clothes, in Lower Village."
+  },
+  "40": {
+   "text": "38—JESUP NORTH PACIFIC EXPED., VOL. VI."
+  }
+ }
+}

@@ -1,0 +1,212 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "381"
+  },
+  "2": {
+   "text": "Yiñeˊa-ñeˊut gives birth because she eats a piece of marrow into which Earth-Maker (Tanuˊta)",
+   "native": "Yiñeˊa-ñeˊut Tanuˊta",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "meaning": {
+    "Tanuˊta": "Earth-Maker"
+   },
+   "as_typed": "{Yin~e'a-n~e'ut} gives birth because she eats a piece of marrow into which Earth-Maker ({Tanu'ta})"
+  },
+  "3": {
+   "text": "has transformed himself, then she searches for the child’s father among the Reindeer people"
+  },
+  "4": {
+   "text": "until Earth-Maker appears (p. 299)."
+  },
+  "5": {
+   "text": "Coast of Southern British Columbia. — A girl who refuses her suitors becomes pregnant"
+  },
+  "6": {
+   "text": "because the urine of Wolverene (who could not succeed in getting her) got into her mouth."
+  },
+  "7": {
+   "text": "Her parents discover the child’s father (BOAS, Indianische Sagen, p. 9)."
+  },
+  "8": {
+   "text": "A girl becomes pregnant because she swallows a piece of gum-resin which the hero has"
+  },
+  "9": {
+   "text": "been chewing (Ibid., p. 93)."
+  },
+  "10": {
+   "text": "Kwotiath turns into a leaf, which drops into a bucket of water. The chief’s wife drinks"
+  },
+  "11": {
+   "text": "of it, and becomes pregnant (Ibid., p. 105)."
+  },
+  "12": {
+   "text": "Haˊdaqa becomes pregnant because she swallows the leaf of a cedar (Ibid., p. 184).",
+   "native": "Haˊdaqa",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "{?Ha'daqa} becomes pregnant because she swallows the leaf of a cedar (Ibid., p. 184)."
+  },
+  "13": {
+   "text": "Raven turns into a fir-needle and drops into a well. The chief’s daughter, Meˊnis, swallows",
+   "native": "Meˊnis",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "Raven turns into a fir-needle and drops into a well. The chief’s daughter, {?Me'nis}, swallows"
+  },
+  "14": {
+   "text": "it and becomes pregnant (Ibid., p. 208)."
+  },
+  "15": {
+   "text": "Mink gives a piece of gum-resin to a girl, and she becomes pregnant. The child recognizes"
+  },
+  "16": {
+   "text": "its father (Ibid., p. 108)."
+  },
+  "17": {
+   "text": "Gyīˊī gives a girl a piece of gum-resin, and she becomes pregnant (Ibid., p. 136).",
+   "native": "Gyīˊī",
+   "resolved": "ī = i+U+0304 | ˊ = U+02CA",
+   "second": {
+    "3": {
+     "read": "Gyīˊī",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "Coast of Northern British Columbia. — Chief’s daughter becomes pregnant because she"
+  },
+  "19": {
+   "text": "swallows a cedar-leaf (BOAS, Tsimshian Texts, pp. 12, 36)."
+  },
+  "20": {
+   "text": "Chief’s daughter swallows a piece of gum-resin and becomes pregnant (BOAS, Indianische"
+  },
+  "21": {
+   "text": "Sagen, p. 274)."
+  },
+  "22": {
+   "text": "Coast of Alaska. — Raven turns into a pine-needle and falls into a lake (Ibid., p. 312)."
+  },
+  "23": {
+   "text": "Coast of Washington. — Girl becomes pregnant by licking moisture, caused by a fog, from"
+  },
+  "24": {
+   "text": "nose-ring (FARRAND, Quinault Indians, p. 94)."
+  },
+  "25": {
+   "text": "A strong man spits into a girl’s abdomen, and she becomes pregnant (Ibid., p. 124)."
+  },
+  "26": {
+   "text": "A girl swallows the water which drips from her hair, and becomes pregnant (BOAS, Chinook"
+  },
+  "27": {
+   "text": "Texts, p. 51)."
+  },
+  "28": {
+   "text": "68. Kĭluˊ kills kalau by breaking wind (p. 152).",
+   "native": "Kĭluˊ kalau",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "68. {Ki)lu'} kills {kalau} by breaking wind (p. 152)."
+  },
+  "29": {
+   "text": "Coast of Washington. — Badger kills various animals by means of his wind (BOAS, Kath-"
+  },
+  "30": {
+   "text": "lamet Texts, p. 19)."
+  },
+  "31": {
+   "text": "69. The kalau hunt men. The trail to their settlement is strewn with human bones and bodies",
+   "native": "kalau",
+   "as_typed": "69. The {kalau} hunt men. The trail to their settlement is strewn with human bones and bodies"
+  },
+  "32": {
+   "text": "(p. 129)."
+  },
+  "33": {
+   "text": "Coast of Washington. — Evening Star hunts and kills men. The trail to his settlement is"
+  },
+  "34": {
+   "text": "strewn with human bones. His five sons come home throwing dead people down in front of"
+  },
+  "35": {
+   "text": "the door (BOAS, Kathlamet Texts, p. 13)."
+  },
+  "36": {
+   "text": "70. Big-Raven moves with his family to the sky. They begin to ascend to the sky with a train of"
+  },
+  "37": {
+   "text": "reindeer-sledges. Emeˊmqut is sitting behind on the last sledge. When they are halfway up,",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "reindeer-sledges. {Eme'mqut} is sitting behind on the last sledge. When they are halfway up,"
+  },
+  "38": {
+   "text": "he looks back, in spite of his father’s order, and immediately he falls down (p. 280)."
+  },
+  "39": {
+   "text": "Coast of Northern British Columbia. — The chief of heaven carries a girl with her mother"
+  },
+  "40": {
+   "text": "up to heaven, but is compelled to leave the mother behind, because, against his orders, she"
+  },
+  "41": {
+   "text": "opens her eyes on the way (BOAS, Tsimshian Texts, p. 223)."
+  },
+  "42": {
+   "text": "71. Emeˊmqut touches the privates of the Moon in token of a marriage-promise (p. 176).",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "71. {Eme'mqut} touches the privates of the Moon in token of a marriage-promise (p. 176)."
+  },
+  "43": {
+   "text": "Coast of Northern British Columbia. — A man falls into the den of Grisly-Bear and strikes"
+  },
+  "44": {
+   "text": "her vulva. She feels ashamed, and says, “I will marry you” (BOAS, Tsimshian Texts, p. 203)."
+  },
+  "45": {
+   "text": "72. The skin of Big-Light, who is eaten by the kalau, is placed between two reindeer-skins, and,",
+   "native": "kalau",
+   "as_typed": "72. The skin of Big-Light, who is eaten by the {kalau}, is placed between two reindeer-skins, and,"
+  },
+  "46": {
+   "text": "during an incantation, Big-Light comes to life again (p. 130)."
+  },
+  "47": {
+   "text": "Coast of Northern British Columbia. — The bones of one dead are placed between two"
+  },
+  "48": {
+   "text": "mats. During the ceremony the bones are covered with flesh, and the dead comes to life"
+  },
+  "49": {
+   "text": "again (BOAS, Tsimshian Texts, p. 214)."
+  },
+  "50": {
+   "text": "73. Emeˊmqut cuts off the head of a man of a hostile Chukchee camp, sets it on a pole, and puts",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "73. {Eme'mqut} cuts off the head of a man of a hostile Chukchee camp, sets it on a pole, and puts"
+  },
+  "51": {
+   "text": "it in front of the house. Then a battle ensues between the Chukchee and Creator’s people"
+  },
+  "52": {
+   "text": "(p. 137)."
+  },
+  "53": {
+   "text": "Coast of Northern British Columbia. — Brothers cut off the head of their sister-in-law’s"
+  },
+  "54": {
+   "text": "lover, and hang it over the doorway. A battle ensues between the former and the relatives"
+  },
+  "55": {
+   "text": "of the latter (BOAS, Tsimshian Texts, p. 221)."
+  }
+ }
+}

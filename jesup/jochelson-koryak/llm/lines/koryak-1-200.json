@@ -1,0 +1,3 @@
+{"page": [6000, 7500], "fixes": [
+  {"op": "box", "line": [1512, 1054, 1550, 1166], "to": [1496, 1044, 1680, 1176], "note": "line 0's box holds only the digit 1 of the folio 156 (hpos 1512, width 38); the 56 is the unlined ink at 1562-1658 x 1074-1162, so the page number's box cuts it. Convention: only a page number that is in no line or that its box cuts is put right.", "by": "model:deepseek-v4p1-flash-1214"}
+]}

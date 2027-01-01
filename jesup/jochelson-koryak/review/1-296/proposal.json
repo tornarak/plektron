@@ -1,0 +1,189 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "252"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "Bird-Man is coming!” and they came out to meet them. They were conducted"
+  },
+  "3": {
+   "text": "down into the dwelling. There they staid for some time, played, and had a"
+  },
+  "4": {
+   "text": "very jolly time."
+  },
+  "5": {
+   "text": "Suddenly it grew dark. Raven-Man had swallowed the sun. It grew so"
+  },
+  "6": {
+   "text": "dark that the women could not go out for water. Nevertheless, the two sisters,"
+  },
+  "7": {
+   "text": "Yiñeˊa-ñeˊut and Čan˙aˊi-ñaˊut, managed to bring some water. They groped",
+   "native": "Yiñeˊa-ñeˊut Čan˙aˊi-ñaˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | Č = C+U+030C | ˙ = U+02D9"
+  },
+  "8": {
+   "text": "their way to the river as though they were blind, and drew some water. A"
+  },
+  "9": {
+   "text": "young man came up to them unexpectedly, and said to Čan˙aˊi-ñaˊut, “Give",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "10": {
+   "text": "me your pail: I will carry the water for you.” The girl did not wish to give"
+  },
+  "11": {
+   "text": "it to him, and said, “I will carry it myself.” But he insisted, and carried her"
+  },
+  "12": {
+   "text": "pail into the house. They asked the girl, “Where has this man come from?”"
+  },
+  "13": {
+   "text": "The women said, “We did not want to let him carry our water, but he took"
+  },
+  "14": {
+   "text": "our buckets by main force. He wooed Can˙aˊi-ñaˊut, and married her.” His",
+   "native": "Can˙aˊi-ñaˊut",
+   "resolved": "˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_printed": {
+    "Can˙aˊi-ñaˊut": "C is printed with no caron (unlike Čan˙aˊi-ñaˊut on lines 7, 9, 42); keyed as printed"
+   },
+   "second": {
+    "59": {
+     "read": "Can˙aˊi-ñaˊut,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "name was River-Man (Veyeˊmɪlaᵋn).",
+   "native": "Veyeˊmɪlaᵋn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B",
+   "meaning": {
+    "Veyeˊmɪlaᵋn": "River-Man"
+   }
+  },
+  "16": {
+   "text": "“I am a shaman,” he said, “and I want to discover who causes the dark-"
+  },
+  "17": {
+   "text": "ness.” They gave him a drum, and, after he had tried his skill, he declared,"
+  },
+  "18": {
+   "text": "“I see! it is Raven-Man, who has swallowed the sun.” Yiñeˊa-ñeˊut said, “I",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "19": {
+   "text": "will go to him, and set the sun free.” She put on her reindeer-leather coat"
+  },
+  "20": {
+   "text": "and went to Raven. She found Raven-Man lying in his house. He did not"
+  },
+  "21": {
+   "text": "get up, and remained silent so as not to open his mouth. Yiñeˊa-ñeˊut ap-",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "22": {
+   "text": "proached him, and said slyly, “I have left Little-Bird-Man. I have a longing"
+  },
+  "23": {
+   "text": "for you.” She embraced him firmly, and tickled him under his arm. He"
+  },
+  "24": {
+   "text": "laughed, and opened his mouth. Then the sun escaped, and it became light"
+  },
+  "25": {
+   "text": "again. Yiñeˊa-ñeˊut said to Raven-Man, “Have you no fork?” He gave her",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "26": {
+   "text": "a raven’s beak. “Well,” she said, “I am your wife now. Let us go to my"
+  },
+  "27": {
+   "text": "father’s house.”"
+  },
+  "28": {
+   "text": "They started off. She said to him, “Go ahead, and I will follow you.”"
+  },
+  "29": {
+   "text": "He went ahead. Then she stabbed him with the raven-beak from behind,"
+  },
+  "30": {
+   "text": "and killed him. Raven-Man’s sister, Raven-Woman (Veˊlvem-ñeˊut or Veˊsvem-",
+   "native": "Veˊlvem-ñeˊut Veˊsvem-",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Veˊlvem-ñeˊut": "Raven-Woman",
+    "Veˊsvem-ñeˊut": "Raven-Woman"
+   }
+  },
+  "31": {
+   "text": "ñeˊut), was yearning for her brother. She went to see him, and found him",
+   "native": "ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "32": {
+   "text": "lying dead outside. She cut off his beak, and went back crying. Her mother"
+  },
+  "33": {
+   "text": "asked, “Why are you crying!” — “Yiñeˊa-ñeˊut has killed my brother,” said",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "34": {
+   "text": "she, and threw to her the beak that she had cut off. It struck her mother’s"
+  },
+  "35": {
+   "text": "eye, so that the old Raven-Woman died."
+  },
+  "36": {
+   "text": "Yiñeˊa-ñeˊut came home in the mean time, and told how she had set the",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "37": {
+   "text": "sun free, and killed Raven. “Now, we shall always have light,” said she."
+  },
+  "38": {
+   "text": "Meanwhile the young Raven-Woman came, and Yiñeˊa-ñeˊut gave her dried",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "39": {
+   "text": "fish to eat."
+  },
+  "40": {
+   "text": "Big-Raven said to Little-Bird-Man, “Now you may go to your folks.”"
+  },
+  "41": {
+   "text": "Big-Raven gave reindeer and well-loaded sledges to Yiñeˊa-ñeˊut. Later on",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "42": {
+   "text": "River-Man and Čan˙aˊi-ñaˊut also drove off. Emeˊmqut went with them and",
+   "native": "Čan˙aˊi-ñaˊut Emeˊmqut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "43": {
+   "text": "married River-Man’s sister, River-Woman (Vayaˊm-ñaˊut). Emeˊmqut returned",
+   "native": "Vayaˊm-ñaˊut Emeˊmqut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Vayaˊm-ñaˊut": "River-Woman"
+   }
+  }
+ }
+}

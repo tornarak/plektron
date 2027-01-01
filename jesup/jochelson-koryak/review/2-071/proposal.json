@@ -1,0 +1,203 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "443"
+  },
+  "2": {
+   "text": "38. Kultusnoye (ɪḷir), by the census of 1859, had 222 persons (119 men,",
+   "native": "ɪḷir",
+   "resolved": "ɪ = U+026A | ḷ = l+U+0323",
+   "as_printed": {
+    "ɪḷir": "small-cap ɪ with bars, l with dot below, dotted i; no stress"
+   },
+   "second": {
+    "25": {
+     "read": "(ɪḷir),",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "26": {
+     "read": "(ɪḷir),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "103 women). According to the report of the governor of the Maritime"
+  },
+  "4": {
+   "text": "Province (1898), there were twelve underground houses with 144 inhabitants"
+  },
+  "5": {
+   "text": "(66 men, 78 women). In the data of Mr. Bogoras (1901), only eleven"
+  },
+  "6": {
+   "text": "underground houses are indicated, and three camps, or 25 nomads, belonging"
+  },
+  "7": {
+   "text": "to the ɪḷir village.",
+   "native": "ɪḷir",
+   "resolved": "ɪ = U+026A | ḷ = l+U+0323",
+   "as_printed": {
+    "ɪḷir": "small-cap ɪ with bars, l with dot below, dotted i; no stress"
+   },
+   "second": {
+    "45": {
+     "read": "ɪḷir",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "39. Tɪḷḷɪran or Tilechiki had 57 inhabitants (30 men, 27 women) accord-",
+   "native": "Tɪḷḷɪran",
+   "resolved": "ɪ = U+026A | ḷ = l+U+0323",
+   "as_printed": {
+    "Tɪḷḷɪran": "no acute after ɪ; dots below both l"
+   },
+   "second": {
+    "11": {
+     "read": "Tɪḷḷɪran or",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "ing to the data of 1859, 98 (51 men, 47 women) according to the report of"
+  },
+  "10": {
+   "text": "the governor of 1898, and only 42 persons according to Mr. Bogoras (1901)."
+  },
+  "11": {
+   "text": "40. Vetvey had 20 inhabitants (11 men, 9 women) according to the data"
+  },
+  "12": {
+   "text": "of 1859, 10 (6 men, 4 women) according to those of 1898. In the data of"
+  },
+  "13": {
+   "text": "Mr. Bogoras (1901) only three underground houses are indicated."
+  },
+  "14": {
+   "text": "41. Vivnɪk had 88 inhabitants (53 men, 35 women) according to the",
+   "native": "Vivnɪk",
+   "resolved": "ɪ = U+026A"
+  },
+  "15": {
+   "text": "data of 1859, 102 (59 men, 43 women) according to the report of the governor"
+  },
+  "16": {
+   "text": "(1898), with eight underground houses, while according to Mr. Bogoras (1901)."
+  },
+  "17": {
+   "text": "there were only four underground houses with one camp of nomadic people"
+  },
+  "18": {
+   "text": "belonging to this village."
+  },
+  "19": {
+   "text": "42. Kičhɪn consisted, according to the data of 1859, of 145 persons",
+   "native": "Kičhɪn",
+   "resolved": "č = c+U+030C | ɪ = U+026A",
+   "as_printed": {
+    "Kičhɪn": "no acute after i; caron on c; ɪ before n"
+   },
+   "second": {
+    "10": {
+     "read": "Kičhɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "20": {
+   "text": "(81 men, 64 women); according to the report of the governor of the Maritime"
+  },
+  "21": {
+   "text": "Province (1898), of 170 persons (95 men, 75 women) with fifteen underground"
+  },
+  "22": {
+   "text": "houses; and, according to Mr. Bogoras (1901), of 113 sedentary persons with"
+  },
+  "23": {
+   "text": "12 camps or 120 persons of nomadic people belonging to the village."
+  },
+  "24": {
+   "text": "43. Tɪmḷatɪ is not mentioned in the census of 1859. According to the",
+   "native": "Tɪmḷatɪ",
+   "resolved": "ɪ = U+026A | ḷ = l+U+0323"
+  },
+  "25": {
+   "text": "governor’s report (1898), this village had 48 persons, while Mr. Bogoras found"
+  },
+  "26": {
+   "text": "seven underground houses there, but he does not indicate the number of people."
+  },
+  "27": {
+   "text": "In comparing the different data concerning the Alutor Koryak, we may"
+  },
+  "28": {
+   "text": "draw the conclusion that the data of Mr. Bogoras are incomplete, and there-"
+  },
+  "29": {
+   "text": "fore we cannot say in how far the number of the Alutor Koryak has"
+  },
+  "30": {
+   "text": "diminished since the census of 1897 and older data."
+  },
+  "31": {
+   "text": "Petropavlovsk District. — The Maritime Koryak of this district are"
+  },
+  "32": {
+   "text": "Russianized, like the Kamchadal. The official reports do not divide them"
+  },
+  "33": {
+   "text": "now into clans, as they do arbitrarily with the Koryak of other districts."
+  },
+  "34": {
+   "text": "Even the groups of Reindeer Koryak of the Petropavlovsk district are at"
+  },
+  "35": {
+   "text": "present often designated in official reports as “nomadic communities” (кочевое"
+  },
+  "36": {
+   "text": "общество), and not as clans (родъ). The census of 1897 indicates every",
+   "second": {
+    "7": {
+     "read": "общество), an",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "settlement of the Maritime Koryak of the Petropavlovsk district as a “village"
+  },
+  "38": {
+   "text": "community” (сельское общество) by itself, in the Russian sense of this word."
+  },
+  "39": {
+   "text": "Thus, concerning the sedentary Koryak of the Petropavlovsk district, we have"
+  },
+  "40": {
+   "text": "to do only with an enumeration of villages, and not of clans. The villages"
+  },
+  "41": {
+   "text": "Nos. 44-49 are on Bering Sea, and Nos. 50-54 on the Sea of Okhotsk."
+  },
+  "42": {
+   "text": "44. Karagha (Koryak Qareˊñɪn). According to the statistical report of",
+   "native": "Qareˊñɪn",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A",
+   "language": {
+    "Qareˊñɪn": "kpy"
+   }
+  },
+  "43": {
+   "text": "the governor of the Maritime province (1898), this village had 168 inhabitants"
+  }
+ }
+}

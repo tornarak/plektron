@@ -1,0 +1,10 @@
+{"ref": "1-358",
+ "reviewed": {"file": "mz/zones/koryak-1-358.xml", "bands_sha256": "10411cc3e5bf8df2992cf2e3f18a0d121befaa6401a24fe054eb2b2a5d6cf966",
+              "lines_sha256": "64f2aaf969040cbe2f80caa2e413d1bf4132fedb9bd54835b4efdbb9a6c6c72a"},
+ "bands": 5,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "lines 24-26 continue the same paragraph as band 2 (line 24 hpos 1241, flush at the margin, no indent; the sentence runs on from line 23). Only the vertical run is cut; MainZone-Continued joins the band above."},
+   {"op": "relabel", "band": 5, "label": "MainZone-Other", "why": "line 43 'Told in the village of Ki'chn.' is the tale's attribution at the foot of the page: the convention gives a 'Told by …' attribution a MainZone-Other band of its own, not QuireMarksZone (which is the publisher's mark / page number)."}
+ ],
+ "notes": [],
+ "questions": []}

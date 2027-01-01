@@ -1,0 +1,23 @@
+{
+ "ref": "2-218",
+ "reviewed": {
+  "file": "mz/zones/koryak-2-218.xml",
+  "bands_sha256": "77099ffd5782ecc328372559aeafdcf2b9cbb1764855f4235c34aac608e17cb8",
+  "lines_sha256": "7cd6fec3701883cc750a35b826590d90a72e543a979e4a2497e0d313291f9b48"
+ },
+ "bands": 6,
+ "edits": [
+  {
+   "op": "merge",
+   "band": 3,
+   "why": "the coordinator, off the scan: line 10 is flush with the column beside the figure: no paragraph opens"
+  },
+  {
+   "op": "merge",
+   "band": 4,
+   "why": "lines 22-28 continue the same paragraph as lines 10-21: line 22 'made of two or three planks,' runs on from line 21 'Others have a table-board' with no indent (hpos 3420 against 3429), and the cut at 22 falls only where the narrow column beside the figure ends; text beside a figure is one band, not split there."
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

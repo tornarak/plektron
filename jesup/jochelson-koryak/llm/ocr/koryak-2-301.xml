@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-301.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-301.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-301" HPOS="1144" VPOS="1178" WIDTH="3546" HEIGHT="5239"><TextLine ID="mz_2-301_l2" HPOS="2297" VPOS="1191" WIDTH="1210" HEIGHT="104" BASELINE="2297 1261 3507 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3472 1191 2306 1191 2297 1196 2297 1261 2297 1295 3507 1295 3507 1261 3502 1252 3472 1191"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l1" HPOS="4473" VPOS="1178" WIDTH="178" HEIGHT="117" BASELINE="4478 1252 4651 1265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4612 1191 4599 1187 4504 1178 4478 1200 4478 1252 4473 1282 4643 1295 4651 1265 4651 1200 4612 1191"/>
+                        </Shape>
+                        <String CONTENT="635"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l3" HPOS="1148" VPOS="1399" WIDTH="3516" HEIGHT="104" BASELINE="1148 1464 4664 1464" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 1464 1148 1490 4660 1503 4664 1464 4664 1399 1148 1399 1148 1464"/>
+                        </Shape>
+                        <String CONTENT="determining the ornamental style of the bag. The weaving is done by twining"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l4" HPOS="1153" VPOS="1521" WIDTH="3511" HEIGHT="95" BASELINE="1153 1581 4664 1581" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 1581 1153 1616 4664 1616 4664 1581 4664 1521 1153 1521 1153 1581"/>
+                        </Shape>
+                        <String CONTENT="two woof-threads over the warp. The end of the woof is gathered in a skein"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l5" HPOS="1144" VPOS="1620" WIDTH="3520" HEIGHT="121" BASELINE="1148 1711 4664 1694" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 1711 1148 1741 4660 1733 4664 1694 4656 1633 2028 1620 2024 1620 1144 1646 1148 1711"/>
+                        </Shape>
+                        <String CONTENT="and undone according to need. The weaving continues round the sack from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l6" HPOS="1144" VPOS="1733" WIDTH="598" HEIGHT="143" BASELINE="1148 1828 1742 1819" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 1828 1148 1850 1326 1876 1330 1876 1521 1850 1716 1867 1721 1867 1725 1867 1729 1867 1729 1863 1734 1863 1742 1850 1742 1819 1738 1759 1682 1733 1677 1733 1673 1733 1421 1759 1205 1737 1200 1737 1196 1737 1144 1759 1148 1828"/>
+                        </Shape>
+                        <String CONTENT="right to left."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l7" HPOS="1356" VPOS="1854" WIDTH="3317" HEIGHT="134" BASELINE="1361 1945 4673 1936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1361 1945 1361 1971 4452 1988 4456 1988 4460 1988 4465 1988 4491 1967 4634 1988 4638 1988 4643 1988 4647 1988 4673 1962 4673 1936 4664 1876 3069 1854 3065 1854 3060 1854 3004 1880 1356 1880 1361 1945"/>
+                        </Shape>
+                        <String CONTENT="Fig. 160 represents flat bags like those on the preceding figure, but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l8" HPOS="1148" VPOS="1975" WIDTH="3508" HEIGHT="118" BASELINE="1153 2062 4656 2058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 2062 1153 2088 4647 2093 4656 2058 4647 1997 1187 1975 1183 1975 1179 1975 1174 1975 1148 1988 1153 2062"/>
+                        </Shape>
+                        <String CONTENT="finished. In b a strip of seal-skin is stitched around the opening of the bag."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l9" HPOS="1153" VPOS="2097" WIDTH="3516" HEIGHT="117" BASELINE="1153 2184 4669 2184" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 2184 1153 2214 4669 2214 4669 2184 4669 2123 4556 2097 4552 2097 4547 2097 4473 2123 4235 2123 4205 2097 4200 2097 4196 2097 4192 2097 3971 2123 3741 2123 3702 2097 3697 2097 3693 2097 3377 2097 3372 2097 3368 2097 3316 2119 3013 2097 3008 2097 3004 2097 2939 2119 2839 2097 2835 2097 2830 2097 2765 2119 2557 2097 2553 2097 1153 2114 1153 2184"/>
+                        </Shape>
+                        <String CONTENT="It is sewed with sinew-thread to the last woof-threads, to which are also"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l10" HPOS="1144" VPOS="2218" WIDTH="3525" HEIGHT="113" BASELINE="1148 2301 4669 2292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 2301 1148 2331 4664 2327 4669 2292 4660 2231 1179 2218 1174 2218 1170 2218 1166 2218 1144 2231 1148 2301"/>
+                        </Shape>
+                        <String CONTENT="fastened the loose ends of the warp. This bag has never been in use, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l11" HPOS="1144" VPOS="2331" WIDTH="3525" HEIGHT="130" BASELINE="1148 2422 4669 2413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 2422 1148 2452 4660 2461 4669 2413 4660 2357 4452 2331 4447 2331 4443 2331 4395 2353 4274 2331 4270 2331 4265 2331 4218 2353 3654 2331 3650 2331 3645 2331 3554 2353 3528 2331 3524 2331 3520 2331 3242 2331 3238 2331 3234 2331 3173 2353 2947 2331 2943 2331 2939 2331 2856 2357 2458 2335 2453 2335 2210 2357 2102 2335 2098 2335 1911 2357 1825 2335 1820 2335 1816 2335 1669 2357 1521 2335 1517 2335 1513 2335 1439 2357 1335 2335 1330 2335 1326 2335 1248 2357 1183 2335 1179 2335 1174 2335 1170 2335 1166 2335 1144 2353 1148 2422"/>
+                        </Shape>
+                        <String CONTENT="in the skin strip at the opening are no holes through which to pass the thong"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l12" HPOS="1148" VPOS="2448" WIDTH="3525" HEIGHT="126" BASELINE="1153 2548 4673 2535" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 2548 1153 2574 4669 2561 4673 2535 4664 2474 4140 2448 4135 2448 4131 2448 4127 2448 4096 2474 3910 2474 3862 2448 3858 2448 3854 2448 3849 2448 3845 2448 3815 2474 3611 2474 3498 2448 3494 2448 3489 2448 3485 2448 3450 2474 3329 2452 3325 2452 3320 2452 3316 2452 3277 2474 2627 2452 2622 2452 2618 2452 2562 2474 2406 2452 2401 2452 2397 2452 2315 2478 2171 2457 2167 2457 2163 2457 2102 2478 1764 2457 1760 2457 1547 2478 1478 2457 1473 2457 1469 2457 1465 2457 1421 2478 1239 2457 1235 2457 1231 2457 1148 2483 1153 2548"/>
+                        </Shape>
+                        <String CONTENT="which is to close the bag when full (Fig. 160, a). The workmanship of these"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l13" HPOS="1148" VPOS="2569" WIDTH="3525" HEIGHT="148" BASELINE="1153 2669 4673 2652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 2669 1153 2695 1322 2717 1326 2717 1330 2717 1378 2695 1790 2695 1885 2717 1890 2717 1894 2717 2072 2691 3602 2708 3606 2708 3880 2682 3945 2704 3949 2704 3953 2704 4062 2682 4166 2704 4170 2704 4669 2682 4673 2652 4664 2591 3845 2569 3841 2569 3836 2569 3780 2595 1148 2595 1153 2669"/>
+                        </Shape>
+                        <String CONTENT="bags exhibits great taste and skill. The ornamentation of the bag is made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l14" HPOS="1148" VPOS="2695" WIDTH="3525" HEIGHT="121" BASELINE="1153 2786 4673 2773" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 2786 1153 2816 4669 2808 4673 2773 4664 2717 3515 2695 3511 2695 3507 2695 3502 2695 3476 2717 2345 2699 2341 2699 2210 2721 1335 2704 1330 2704 1148 2725 1153 2786"/>
+                        </Shape>
+                        <String CONTENT="as follows: at certain intervals among the nettle-threads of the warp there"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l15" HPOS="1148" VPOS="2812" WIDTH="3521" HEIGHT="121" BASELINE="1153 2907 4669 2894" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 2907 1153 2933 4664 2920 4669 2894 4660 2834 3550 2812 3546 2812 3541 2812 3485 2834 2471 2816 2466 2816 1148 2842 1153 2907"/>
+                        </Shape>
+                        <String CONTENT="run three threads of sinew, dyed black, which thus form narrow black longi-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l16" HPOS="1148" VPOS="2929" WIDTH="3525" HEIGHT="143" BASELINE="1153 3024 4673 3011" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3024 1153 3050 1708 3072 1712 3072 1829 3050 2163 3068 2167 3068 2596 3046 2783 3068 2787 3068 3086 3046 3173 3068 3177 3068 3182 3068 3186 3068 3264 3046 3494 3068 3498 3068 3723 3042 3780 3063 3784 3063 3789 3068 4001 3068 4001 3063 4005 3063 4010 3063 4040 3042 4604 3063 4608 3063 4612 3063 4673 3037 4673 3011 4664 2955 4495 2929 4491 2929 4486 2929 4443 2951 4131 2929 4127 2929 3988 2951 3919 2929 3914 2929 3910 2929 3494 2955 3420 2933 3416 2933 3411 2933 2553 2955 2371 2933 2367 2933 2362 2933 2293 2959 1283 2938 1278 2938 1148 2964 1153 3024"/>
+                        </Shape>
+                        <String CONTENT="tudinal stripes between wider stripes of the light-gray nettle. These alter-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l17" HPOS="1153" VPOS="3059" WIDTH="3524" HEIGHT="139" BASELINE="1157 3146 4677 3128" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3146 1157 3176 1682 3198 1686 3198 1794 3176 2705 3193 2709 3193 2934 3167 3060 3189 3065 3189 4673 3163 4677 3128 4669 3059 2141 3059 2137 3059 1998 3081 1291 3063 1287 3063 1153 3085 1157 3146"/>
+                        </Shape>
+                        <String CONTENT="nating stripes of various colors make a pleasing impression. The width of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l18" HPOS="1148" VPOS="3172" WIDTH="3525" HEIGHT="121" BASELINE="1153 3263 4673 3254" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3263 1153 3293 4669 3284 4673 3254 4669 3198 4569 3172 4565 3172 4560 3172 4556 3172 4508 3193 4430 3172 4426 3172 4421 3172 3793 3193 3728 3172 3723 3172 3719 3172 3715 3172 3624 3193 3563 3172 3559 3172 3554 3172 3550 3172 3476 3193 3390 3172 3385 3172 3381 3172 3377 3172 3320 3193 3177 3172 3173 3172 3169 3172 3104 3193 2965 3172 2960 3172 2956 3172 2843 3198 2501 3176 2497 3176 2492 3176 2488 3176 2458 3198 2401 3176 2397 3176 2393 3176 2184 3198 2072 3176 2067 3176 1885 3198 1708 3176 1703 3176 1560 3198 1356 3176 1352 3176 1348 3176 1265 3198 1205 3176 1200 3176 1196 3176 1192 3176 1187 3176 1148 3193 1153 3263"/>
+                        </Shape>
+                        <String CONTENT="the light stripes varies; and this somewhat disturbs the impression which the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l19" HPOS="1157" VPOS="3323" WIDTH="3520" HEIGHT="87" BASELINE="1157 3379 4677 3379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3379 1157 3410 4677 3410 4677 3379 4677 3323 1157 3323 1157 3379"/>
+                        </Shape>
+                        <String CONTENT="ornamentation would produce on the eye if it were executed with greater"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l20" HPOS="1148" VPOS="3418" WIDTH="3525" HEIGHT="122" BASELINE="1153 3505 4673 3496" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3505 1153 3531 4664 3540 4673 3496 4664 3436 1356 3418 1352 3418 1148 3440 1153 3505"/>
+                        </Shape>
+                        <String CONTENT="regularity. The bag is further ornamented with bunches of colored crewel,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l21" HPOS="1157" VPOS="3561" WIDTH="3520" HEIGHT="91" BASELINE="1157 3622 4677 3622" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3622 1157 3652 4677 3652 4677 3622 4677 3561 1157 3561 1157 3622"/>
+                        </Shape>
+                        <String CONTENT="which are caught in the twining, forming tassels similar to those shown in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l22" HPOS="1153" VPOS="3648" WIDTH="3524" HEIGHT="130" BASELINE="1157 3752 4677 3735" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3752 1157 3778 4673 3761 4677 3735 4669 3674 4430 3648 4426 3648 4313 3670 4278 3648 4274 3648 4270 3648 4265 3648 4261 3648 4257 3648 4222 3674 4027 3674 3975 3648 3971 3648 3966 3648 3962 3648 3958 3648 3927 3670 3802 3648 3797 3648 3793 3648 3789 3648 3758 3674 3502 3652 3498 3652 3377 3674 2934 3652 2930 3652 2926 3652 2861 3678 2627 3657 2622 3657 2618 3657 2549 3678 1153 3674 1157 3752"/>
+                        </Shape>
+                        <String CONTENT="Fig. 199, a. This ornament forms three cross-stripes. Of these, the lower"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l23" HPOS="1148" VPOS="3782" WIDTH="2567" HEIGHT="113" BASELINE="1153 3865 3715 3852" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3865 1153 3895 3710 3882 3715 3852 3706 3795 1183 3782 1179 3782 1174 3782 1170 3782 1148 3795 1153 3865"/>
+                        </Shape>
+                        <String CONTENT="two consist of three rows; the upper one, of four rows."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l24" HPOS="1356" VPOS="3886" WIDTH="3321" HEIGHT="148" BASELINE="1361 3986 4677 3969" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1361 3986 1361 4012 1946 4034 1950 4034 1955 4034 1959 4034 1985 4008 2393 4008 2471 4029 2475 4029 2479 4029 2484 4029 2488 4029 2518 4008 2956 4025 2960 4025 3264 4003 3602 4025 3606 4025 3611 4025 3680 4003 3828 4025 3832 4025 3953 3999 3979 4021 3984 4021 3988 4021 3992 4021 4200 3999 4235 4021 4239 4021 4244 4021 4248 4021 4391 3999 4621 4021 4625 4021 4630 4021 4677 3995 4677 3969 4669 3912 4317 3912 4283 3886 4278 3886 4274 3886 4270 3886 4057 3908 4005 3886 4001 3886 3997 3886 3992 3886 3932 3908 3884 3886 3880 3886 3875 3886 3710 3912 3277 3891 3273 3891 3160 3912 3104 3891 3099 3891 3095 3891 3091 3891 3086 3891 3052 3912 2826 3895 2822 3895 2635 3917 2557 3895 2553 3895 2549 3895 2371 3917 2189 3895 2184 3895 2011 3921 1400 3899 1395 3899 1391 3899 1387 3899 1356 3917 1361 3986"/>
+                        </Shape>
+                        <String CONTENT="On the bag marked a, instead of the bunches which form the cross-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l25" HPOS="1148" VPOS="4008" WIDTH="3525" HEIGHT="130" BASELINE="1153 4108 4673 4090" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 4108 1153 4138 4669 4121 4673 4090 4664 4034 4209 4034 4153 4008 4148 4008 4144 4008 4140 4008 4135 4008 4096 4034 3867 4034 3819 4008 3815 4008 3810 4008 3806 4008 3802 4008 3771 4034 3715 4012 3710 4012 3706 4012 3702 4012 3641 4034 3463 4012 3251 4012 3247 4012 3242 4012 3238 4012 3203 4034 2648 4016 2644 4016 2640 4016 2583 4038 2180 4016 2176 4016 2020 4042 1274 4021 1270 4021 1148 4047 1153 4108"/>
+                        </Shape>
+                        <String CONTENT="stripes, there is an embroidery of crosses in colored wool, the regular arrange-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l26" HPOS="1148" VPOS="4134" WIDTH="3529" HEIGHT="134" BASELINE="1153 4225 4677 4216" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 4225 1153 4246 2904 4268 2908 4268 3190 4246 4638 4264 4643 4264 4647 4264 4651 4264 4677 4242 4677 4216 4669 4160 4513 4134 4508 4134 4374 4155 3615 4134 3611 4134 3450 4155 3277 4134 3273 4134 3164 4155 3013 4134 3008 4134 2791 4160 1703 4138 1699 4138 1695 4138 1617 4160 1534 4138 1530 4138 1526 4138 1148 4164 1153 4225"/>
+                        </Shape>
+                        <String CONTENT="ment of which produces a very pleasing effect. The black cross-stripes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l27" HPOS="1157" VPOS="4268" WIDTH="3516" HEIGHT="104" BASELINE="1157 4337 4673 4337" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4337 1157 4372 4673 4372 4673 4337 4669 4268 1157 4272 1157 4337"/>
+                        </Shape>
+                        <String CONTENT="consist of threads made of the outer bark of Epilobium angustifolium dyed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l28" HPOS="1157" VPOS="4394" WIDTH="3516" HEIGHT="99" BASELINE="1157 4459 4673 4459" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4459 1157 4493 4673 4493 4673 4459 4673 4398 1157 4394 1157 4459"/>
+                        </Shape>
+                        <String CONTENT="in sea-mud.¹ To this bag is attached a woman’s carrying-strap or head-band."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l29" HPOS="1382" VPOS="4506" WIDTH="3287" HEIGHT="113" BASELINE="1382 4576 4669 4576" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 4576 1382 4619 4669 4619 4669 4576 4669 4519 1382 4506 1382 4576"/>
+                        </Shape>
+                        <String CONTENT="The twined bags here described serve for carrying goods on foot-journeys."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l30" HPOS="1161" VPOS="4623" WIDTH="2380" HEIGHT="122" BASELINE="1166 4693 3541 4701" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 4693 1161 4723 1200 4745 1205 4745 1209 4745 3537 4740 3541 4701 3537 4641 1166 4623 1166 4693"/>
+                        </Shape>
+                        <String CONTENT="Women carry them by means of a head-band; men,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l31" HPOS="1157" VPOS="4753" WIDTH="2397" HEIGHT="113" BASELINE="1161 4818 3554 4810" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 4818 1161 4844 2236 4866 2241 4866 2445 4840 3303 4862 3307 4862 3312 4862 3316 4862 3338 4844 3355 4857 3355 4862 3359 4862 3364 4862 3368 4866 3520 4866 3520 4862 3524 4862 3528 4862 3554 4836 3554 4810 3541 4753 1157 4753 1161 4818"/>
+                        </Shape>
+                        <String CONTENT="by means of a chest-yoke.² In them women also"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l32" HPOS="1157" VPOS="4853" WIDTH="2397" HEIGHT="139" BASELINE="1157 4940 3554 4940" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4940 1157 4966 1196 4987 1200 4987 1205 4992 1387 4992 1387 4987 1391 4987 1395 4987 1395 4983 1417 4966 1868 4966 1890 4983 1890 4987 1894 4987 1898 4987 1903 4987 2072 4966 2635 4987 2640 4987 3000 4966 3125 4987 3130 4987 3134 4987 3199 4966 3446 4987 3450 4987 3554 4961 3554 4940 3554 4879 3502 4853 3498 4853 3494 4853 3338 4875 3216 4853 3212 4853 3208 4853 3143 4879 3047 4853 3043 4853 3039 4853 3034 4853 2934 4879 2852 4853 2848 4853 2843 4853 2839 4853 2835 4853 2835 4857 2809 4883 2705 4883 2661 4853 2657 4853 2653 4853 2648 4853 2354 4879 2141 4853 2137 4853 2132 4853 2059 4879 1911 4853 1907 4853 1903 4853 1812 4879 1521 4853 1517 4853 1513 4853 1508 4853 1469 4883 1157 4883 1157 4940"/>
+                        </Shape>
+                        <String CONTENT="carry children (see Plate XXXVI). In the Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l33" HPOS="1157" VPOS="4970" WIDTH="2397" HEIGHT="121" BASELINE="1161 5061 3554 5048" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 5061 1161 5091 3550 5078 3554 5048 3546 4992 2752 4970 2748 4970 2744 4970 2670 4992 2180 4974 2176 4974 1942 4996 1187 4979 1183 4979 1179 4979 1174 4979 1157 4992 1161 5061"/>
+                        </Shape>
+                        <String CONTENT="tongue every bag or basket is called apkeˊlɪn; bas-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l34" HPOS="1153" VPOS="5091" WIDTH="2406" HEIGHT="122" BASELINE="1157 5182 3559 5169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5182 1157 5213 3554 5200 3559 5169 3550 5096 2518 5091 2514 5091 2510 5091 2505 5091 2471 5113 2427 5091 2423 5091 2419 5091 2310 5113 2180 5091 2176 5091 1621 5117 1500 5096 1495 5096 1352 5117 1170 5096 1166 5096 1161 5096 1157 5096 1157 5100 1153 5100 1157 5182"/>
+                        </Shape>
+                        <String CONTENT="kets with ornamentation, keleˊ-aˊpkel (“ornamented"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l35" HPOS="1157" VPOS="5213" WIDTH="2402" HEIGHT="117" BASELINE="1161 5299 3559 5291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 5299 1161 5330 3554 5321 3559 5291 3550 5230 1174 5213 1170 5213 1166 5213 1161 5213 1161 5217 1157 5217 1161 5299"/>
+                        </Shape>
+                        <String CONTENT="baskets”); while the coiled baskets described before"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l36" HPOS="1153" VPOS="5330" WIDTH="1860" HEIGHT="121" BASELINE="1157 5421 3013 5412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5421 1157 5451 3008 5442 3013 5412 3004 5351 2085 5330 2080 5330 2076 5330 2072 5330 2037 5351 1443 5334 1439 5334 1153 5356 1157 5421"/>
+                        </Shape>
+                        <String CONTENT="are called teneˊ-apkeˊlɪn (“sewed basket”)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l37" HPOS="1369" VPOS="5442" WIDTH="2190" HEIGHT="143" BASELINE="1374 5546 3559 5525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1374 5546 1374 5572 2210 5585 2215 5585 2349 5564 2501 5585 2505 5585 2869 5559 2891 5577 2891 5581 2895 5581 2900 5581 2904 5585 3117 5585 3117 5581 3264 5555 3498 5577 3502 5577 3507 5577 3559 5551 3559 5525 3550 5468 3147 5468 3125 5447 3125 5442 3121 5442 3117 5442 3112 5442 3108 5442 3104 5442 3065 5468 2800 5447 2796 5447 2622 5473 2518 5451 2514 5451 2510 5451 2436 5473 1885 5455 1881 5455 1877 5455 1803 5481 1742 5460 1738 5460 1734 5460 1369 5477 1374 5546"/>
+                        </Shape>
+                        <String CONTENT="Fig. 161 shows the method of weaving close-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l38" HPOS="1157" VPOS="5568" WIDTH="2402" HEIGHT="121" BASELINE="1161 5659 3559 5650" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 5659 1161 5689 3554 5681 3559 5650 3554 5594 3455 5568 3450 5568 3446 5568 3442 5568 3394 5590 3073 5568 3069 5568 3065 5568 3060 5568 3030 5594 2726 5594 2666 5568 2661 5568 2657 5568 2653 5568 2609 5590 2484 5568 2479 5568 2345 5594 1283 5572 1278 5572 1157 5598 1161 5659"/>
+                        </Shape>
+                        <String CONTENT="twined baskets. Elymus mollis is pre-eminently the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l39" HPOS="1166" VPOS="5720" WIDTH="3516" HEIGHT="91" BASELINE="1166 5780 4682 5780" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 5780 1166 5811 4682 5811 4682 5780 4682 5720 1166 5720 1166 5780"/>
+                        </Shape>
+                        <String CONTENT="material used for this purpose; but the work on them is more perfect than"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l40" HPOS="1161" VPOS="5815" WIDTH="3521" HEIGHT="113" BASELINE="1166 5897 4682 5889" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 5897 1166 5923 4673 5928 4682 5889 4673 5832 1200 5815 1196 5815 1192 5815 1187 5815 1161 5828 1166 5897"/>
+                        </Shape>
+                        <String CONTENT="the work on coiled baskets of the same straw. The warp is formed by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l41" HPOS="1174" VPOS="5954" WIDTH="3508" HEIGHT="108" BASELINE="1174 6014 4682 6014" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 6014 1174 6045 4677 6062 4682 6014 4682 5954 1174 5954 1174 6014"/>
+                        </Shape>
+                        <String CONTENT="threads of twisted straw of Elymus mollis. The weaving is done by twining"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l42" HPOS="1365" VPOS="6149" WIDTH="3325" HEIGHT="112" BASELINE="1369 6205 4690 6222" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 6205 1365 6240 4682 6261 4690 6222 4686 6157 1369 6149 1369 6205"/>
+                        </Shape>
+                        <String CONTENT="¹ See p. 628. This method of dyeing textile material black is found also among the Haida (see Mason,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l43" HPOS="1157" VPOS="6235" WIDTH="1023" HEIGHT="104" BASELINE="1161 6296 2180 6309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 6296 1157 6326 2171 6339 2180 6309 2176 6248 1161 6235 1161 6296"/>
+                        </Shape>
+                        <String CONTENT="Aboriginal Basket-Work, p. 297)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-301_l44" HPOS="1374" VPOS="6326" WIDTH="412" HEIGHT="91" BASELINE="1374 6378 1786 6378" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1374 6378 1374 6413 1781 6417 1786 6378 1786 6326 1374 6326 1374 6378"/>
+                        </Shape>
+                        <String CONTENT="² See p. 606."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

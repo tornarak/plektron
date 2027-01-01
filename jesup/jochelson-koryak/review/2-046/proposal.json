@@ -1,0 +1,176 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "418"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "ance. Even when they are in a normal condition, a twitching of the face is"
+  },
+  "3": {
+   "text": "observable, and they have a haggard look and an uneven gait."
+  },
+  "4": {
+   "text": "Contagious and epidemic diseases find fertile ground among the Koryak as"
+  },
+  "5": {
+   "text": "among other Siberian tribes. Even measles, which in civilized countries is"
+  },
+  "6": {
+   "text": "generally confined to children, and is comparatively harmless, carries off large"
+  },
+  "7": {
+   "text": "numbers of grown people among the Koryak."
+  },
+  "8": {
+   "text": "Small-pox and measles appeared among the Koryak after they came in"
+  },
+  "9": {
+   "text": "contact with the Russians. Small-pox is said to have appeared for the first"
+  },
+  "10": {
+   "text": "time in the Okhotsk-Kamchatka territory about 1767. Since then it has been"
+  },
+  "11": {
+   "text": "epidemic in that region several times. The contagion spread from Yakutsk"
+  },
+  "12": {
+   "text": "or the Kolyma River; but, since intercourse between the bulk of the Koryak"
+  },
+  "13": {
+   "text": "tribe and the Russians was not frequent until recently, small-pox did not rage"
+  },
+  "14": {
+   "text": "in the interior of the Koryak territory to the extent that it did among other"
+  },
+  "15": {
+   "text": "tribes. The last epidemic of small-pox occurred in 1895. It came from the"
+  },
+  "16": {
+   "text": "Kolyma side, and claimed numerous victims among the Chukchee of the"
+  },
+  "17": {
+   "text": "northern tundra; but the Koryak were affected very little by it."
+  },
+  "18": {
+   "text": "Epidemics of measles are hardly less fatal. The last one was brought"
+  },
+  "19": {
+   "text": "to the Koryak from Kamchatka in 1899. In some cases the havoc wrought"
+  },
+  "20": {
+   "text": "by it was so great as to carry off a third of the population. Among the"
+  },
+  "21": {
+   "text": "Reindeer Koryak of the Taigonos Peninsula, for instance, 97 persons, according"
+  },
+  "22": {
+   "text": "to my record of families, died of it.¹ While the census figures of 1897 show"
+  },
+  "23": {
+   "text": "that there were in all only 297 persons on the Taigonos Peninsula before"
+  },
+  "24": {
+   "text": "the epidemic, the enumeration made by me after the epidemic gives 318"
+  },
+  "25": {
+   "text": "persons there.²"
+  },
+  "26": {
+   "text": "Like the Chukchee, the Koryak call syphilis the Chuvantzy or Yukaghir"
+  },
+  "27": {
+   "text": "disease (atal or etel vaˊɪrgin³), evidently because it was through these tribes",
+   "native": "atal etel vaˊɪrgin",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "meaning": {
+    "vaˊɪrgin": "the Chuvantzy or Yukaghir disease"
+   },
+   "second": {
+    "34": {
+     "read": "vaˊɪrgin³),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "that the infection was brought from the Russians. The Paren people call it"
+  },
+  "29": {
+   "text": "also tag̣ɪˊta. In our travels among the Reindeer Koryak, as well as through",
+   "native": "tag̣ɪˊta",
+   "resolved": "g̣ = g+U+0323 | ɪ = U+026A | ˊ = U+02CA",
+   "meaning": {
+    "tag̣ɪˊta": "syphilis"
+   }
+  },
+  "30": {
+   "text": "¹ To give an idea of the ravages of measles among the Koryak in 1900, I will cite here what I heard from"
+  },
+  "31": {
+   "text": "a young Koryak employed as a herdsman by a wealthy widow, the sister of the Taigonos elder."
+  },
+  "32": {
+   "text": "“Our tent stood alone on the shore of the Avekova River. There were ten of us. We all took sick, and"
+  },
+  "33": {
+   "text": "could hardly drag ourselves about. Soon one after another died. Another herdsman and myself, both ill, drove"
+  },
+  "34": {
+   "text": "the dead to be burned. Finally this herdsman, too, died. There were now three of us, — our mistress, another"
+  },
+  "35": {
+   "text": "woman, and myself. Soon the other woman died. Alone I drove her a little way from our tent; but I had no"
+  },
+  "36": {
+   "text": "strength to burn her, for I could not pick up the wood. I put the dead woman on the snow, killed the reindeer"
+  },
+  "37": {
+   "text": "on which I had brought her, and placed him alongside of her. Then I plucked some alder-tree branches, covered"
+  },
+  "38": {
+   "text": "the dead woman and the reindeer with them, and pressed them down from the top with the sledge."
+  },
+  "39": {
+   "text": "“An awful storm was raging at the time. When I returned home, I found the tent had fallen down, and"
+  },
+  "40": {
+   "text": "that my mistress was lying under the uprooted stakes of the framework. All alone, she had been unable to withstand"
+  },
+  "41": {
+   "text": "the strong wind, and fasten down the falling tent. I drew her from under the tent, and with difficulty we pitched"
+  },
+  "42": {
+   "text": "it again the best we could. Thus only two of us recovered. After that, I wandered about for several days to"
+  },
+  "43": {
+   "text": "collect the herd, which had scattered in all directions.”"
+  },
+  "44": {
+   "text": "In the summer of 1901 I sent this herdsman with my cossack to find the skull of the woman that had not"
+  },
+  "45": {
+   "text": "been burned, but they could not discover it. Very likely the bears had carried off the corpse."
+  },
+  "46": {
+   "text": "² For the difference between the figures 297 and 318 see Chapter III."
+  },
+  "47": {
+   "text": "³ By the name atal, or etel, as the Paren people pronounce it, the Koryak call the Chuvantzy as well as the",
+   "native": "atal etel",
+   "meaning": {
+    "atal": "the Chuvantzy as well as the Yukaghir",
+    "etel": "the Chuvantzy as well as the Yukaghir"
+   }
+  },
+  "48": {
+   "text": "Yukaghir."
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "ref": "2-278",
+  "reviewed": {
+    "file": "mz/zones/koryak-2-278.xml",
+    "bands_sha256": "ba1e26cfc21567e6f5504abee790ed5caa88371291ae68506b936e82db765387",
+    "lines_sha256": "2ffb2624e874d0422384fc8341f521336f3e7590a18f6361fda16446504a1ab1"
+  },
+  "bands": 6,
+  "edits": [
+    {
+      "op": "split",
+      "line": 26,
+      "label": "MainZone-P",
+      "why": "line 26 opens a new paragraph: its head is set in at hpos 1439 against the flush body hpos 1218 of lines 19-25, and line 25 ends a sentence ('not been familiar with it.'); band 4's MainZone-P runs over two paragraphs and splits here"
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

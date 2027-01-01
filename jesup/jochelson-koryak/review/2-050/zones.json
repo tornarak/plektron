@@ -1,0 +1,11 @@
+{"ref": "2-050",
+ "reviewed": {"file": "mz/zones/koryak-2-050.xml",
+              "bands_sha256": "d6378611d6bcbb4037aae6d13eb4133287240a52737a157664673385f152dc9c",
+              "lines_sha256": "d8cc76d7cf101b783f795330aca4f6b0753e25a78fc5b4777133aa681fdeff2b"},
+ "bands": 6,
+ "edits": [
+   {"op": "split", "line": 31, "label": "MainZone-P",
+    "why": "line 31 ('In the sixties of the last century...') is indented (hpos 1417 against 1200-1209 for the lines above; zoom confirms the indent), so it opens a new paragraph inside band 5 rather than continuing the one begun at line 25 (hpos 1421)"}
+ ],
+ "notes": [],
+ "questions": []}

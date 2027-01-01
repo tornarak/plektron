@@ -1,0 +1,371 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-075.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-075.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-075" HPOS="1170" VPOS="1828" WIDTH="3590" HEIGHT="4776"><TextLine ID="mz_2-075_l1" HPOS="2371" VPOS="1828" WIDTH="1175" HEIGHT="126" BASELINE="2371 1923 3546 1923" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2371 1863 2371 1923 2371 1954 3546 1954 3546 1923 3546 1850 3481 1828 3476 1828 2770 1828 2765 1828 2761 1828 2757 1828 2757 1832 2735 1854 2540 1854 2505 1828 2501 1828 2497 1828 2492 1828 2380 1850 2371 1863"/>
+                        </Shape>
+                        <String CONTENT="IV. — HABITATIONS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l2" HPOS="1408" VPOS="2075" WIDTH="3326" HEIGHT="126" BASELINE="1408 2166 4734 2166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4660 2093 4617 2093 4582 2088 4556 2101 4261 2101 4218 2080 4183 2080 4179 2080 4088 2097 4014 2075 4010 2075 4005 2075 4001 2075 3953 2097 3884 2075 3880 2075 3875 2075 3871 2075 3810 2097 3789 2075 3784 2075 3780 2075 3776 2075 3771 2075 3710 2097 3689 2075 3684 2075 3680 2075 3676 2075 3567 2097 3450 2075 3446 2075 3442 2075 3381 2097 3242 2075 3238 2075 3234 2075 3138 2097 2991 2075 2986 2075 2874 2097 2813 2075 2809 2075 2804 2075 2800 2075 2709 2097 2618 2075 2614 2075 2609 2075 2605 2075 2549 2097 2380 2075 2375 2075 2371 2075 2284 2101 1946 2101 1907 2075 1903 2075 1898 2075 1894 2075 1890 2075 1842 2097 1794 2075 1790 2075 1786 2075 1408 2088 1408 2166 1408 2201 4734 2201 4734 2166 4734 2101 4695 2093 4660 2093"/>
+                        </Shape>
+                        <String CONTENT="The Reindeer as well as the Maritime Koryak call their dwellings yayaˊñɪ"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l3" HPOS="1187" VPOS="2197" WIDTH="3542" HEIGHT="121" BASELINE="1192 2288 4729 2279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 2288 1192 2318 4725 2314 4729 2279 4721 2218 2991 2197 2986 2197 2982 2197 2978 2197 2943 2218 1361 2201 1356 2201 1187 2223 1192 2288"/>
+                        </Shape>
+                        <String CONTENT="or ḷɪˊg̣e-yan¹ (“genuine house”). The Maritime Koryak call the tents of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l4" HPOS="1192" VPOS="2335" WIDTH="3537" HEIGHT="104" BASELINE="1192 2405 4729 2405" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 2405 1192 2439 4725 2439 4729 2405 4725 2340 1192 2335 1192 2405"/>
+                        </Shape>
+                        <String CONTENT="Reindeer Koryak čaˊučewyan (“Reindeer people’s house”), while the latter call"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l5" HPOS="1187" VPOS="2439" WIDTH="3542" HEIGHT="117" BASELINE="1192 2530 4729 2522" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 2530 1192 2556 4725 2552 4729 2522 4721 2457 1231 2439 1226 2439 1222 2439 1218 2439 1187 2452 1192 2530"/>
+                        </Shape>
+                        <String CONTENT="the dwellings of the Maritime Koryak waˊlxai (“jaw-bone [of a whale] house”)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l6" HPOS="1200" VPOS="2569" WIDTH="3534" HEIGHT="109" BASELINE="1200 2647 4734 2647" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2647 1200 2678 4734 2678 4734 2647 4734 2587 1200 2569 1200 2647"/>
+                        </Shape>
+                        <String CONTENT="This name is of great interest. From it the conclusion may be drawn that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l7" HPOS="1187" VPOS="2699" WIDTH="3542" HEIGHT="100" BASELINE="1192 2769 4729 2760" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 2769 1192 2799 4725 2790 4729 2760 4721 2699 1187 2699 1192 2769"/>
+                        </Shape>
+                        <String CONTENT="in olden times the Maritime Koryak used for the construction of their under-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l8" HPOS="1187" VPOS="2790" WIDTH="3009" HEIGHT="143" BASELINE="1192 2894 4196 2877" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 2894 1192 2933 4192 2920 4196 2877 4187 2816 3858 2790 3854 2790 3745 2812 3697 2790 3693 2790 3689 2790 3554 2812 3511 2790 3507 2790 3502 2790 3498 2790 3494 2790 3472 2808 3450 2790 3446 2790 3442 2790 3437 2790 3433 2790 3429 2790 3390 2816 2709 2795 2705 2795 2700 2795 2631 2821 2588 2799 2583 2799 2579 2799 2410 2821 2384 2799 2380 2799 2375 2799 2371 2799 2145 2821 1890 2803 1885 2803 1881 2803 1877 2803 1851 2825 1473 2803 1469 2803 1187 2829 1192 2894"/>
+                        </Shape>
+                        <String CONTENT="ground houses bone of whale,² which is still used by the Eskimo."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l9" HPOS="1404" VPOS="2920" WIDTH="3356" HEIGHT="117" BASELINE="1408 3003 4760 3016" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 3003 1404 3029 4751 3037 4760 3016 4755 2946 1408 2920 1408 3003"/>
+                        </Shape>
+                        <String CONTENT="Remains of underground dwellings the framework of which was of bone"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l10" HPOS="1187" VPOS="3063" WIDTH="3542" HEIGHT="96" BASELINE="1187 3124 4729 3124" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3124 1187 3159 4729 3159 4729 3124 4729 3063 1187 3063 1187 3124"/>
+                        </Shape>
+                        <String CONTENT="of whale were seen by Wrangell and Nordenskiöld along the shores of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l11" HPOS="1187" VPOS="3154" WIDTH="3538" HEIGHT="126" BASELINE="1192 3250 4725 3241" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3250 1192 3280 4721 3280 4725 3241 4716 3180 4565 3154 4560 3154 4556 3154 4469 3176 4400 3154 4395 3154 4391 3154 4387 3154 4291 3176 3706 3154 3702 3154 3563 3176 3511 3154 3507 3154 3502 3154 3498 3154 3429 3176 3355 3154 3351 3154 3346 3154 3342 3154 3338 3154 3307 3180 3082 3180 3026 3154 3021 3154 3017 3154 2887 3180 2765 3159 2761 3159 2757 3159 2670 3180 1799 3159 1794 3159 1790 3159 1734 3180 1599 3159 1595 3159 1465 3180 1239 3159 1235 3159 1231 3159 1226 3159 1187 3180 1192 3250"/>
+                        </Shape>
+                        <String CONTENT="Arctic. Mr. Bogoras saw ruins of such houses in the villages of the Maritime"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l12" HPOS="1183" VPOS="3280" WIDTH="3538" HEIGHT="121" BASELINE="1183 3366 4721 3366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3366 1183 3392 4712 3401 4721 3366 4716 3306 4612 3280 4608 3280 4604 3280 4599 3280 4569 3302 4543 3280 4539 3280 4534 3280 4530 3280 4526 3280 4486 3302 4452 3280 4447 3280 4443 3280 4439 3280 4335 3302 3476 3280 3472 3280 3333 3302 3190 3280 3186 3280 3065 3302 2843 3280 2839 3280 2835 3280 2830 3280 2800 3306 2505 3306 2475 3280 2471 3280 2466 3280 2284 3280 2280 3280 2276 3280 2206 3302 2176 3280 2171 3280 2167 3280 1946 3280 1942 3280 1937 3280 1877 3302 1820 3280 1816 3280 1812 3280 1569 3302 1473 3280 1469 3280 1465 3280 1460 3280 1456 3280 1426 3302 1222 3280 1218 3280 1213 3280 1209 3280 1183 3297 1183 3366"/>
+                        </Shape>
+                        <String CONTENT="Chukchee and Asiatic Eskimo on Bering Sea. These houses are called by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l13" HPOS="1179" VPOS="3392" WIDTH="2544" HEIGHT="126" BASELINE="1183 3483 3723 3470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3483 1183 3518 3719 3505 3723 3470 3715 3392 2956 3392 2952 3392 2947 3392 2861 3414 2189 3397 2184 3397 2002 3418 1226 3401 1222 3401 1218 3401 1179 3418 1183 3483"/>
+                        </Shape>
+                        <String CONTENT="the natives waˊlkar, which also means “jaw-bone house.”³"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l14" HPOS="1395" VPOS="3535" WIDTH="3343" HEIGHT="100" BASELINE="1395 3605 4738 3605" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 3605 1395 3635 4738 3635 4738 3605 4734 3535 1395 3535 1395 3605"/>
+                        </Shape>
+                        <String CONTENT="REINDEER KORYAK. — The dwelling of the Reindeer Koryak consists of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l15" HPOS="1179" VPOS="3639" WIDTH="3546" HEIGHT="117" BASELINE="1183 3726 4725 3717" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3726 1183 3756 4721 3752 4725 3717 4716 3661 3307 3639 3303 3639 1179 3665 1183 3726"/>
+                        </Shape>
+                        <String CONTENT="an outside tent and an inner sleeping-tent. The frame of the outer tent is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l16" HPOS="1183" VPOS="3765" WIDTH="3542" HEIGHT="130" BASELINE="1187 3839 4725 3847" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3839 1183 3869 1842 3891 1846 3891 1851 3891 1911 3869 2063 3891 2067 3891 2072 3891 2132 3869 2952 3869 3260 3895 3264 3895 3381 3873 4330 3895 4335 3895 4721 3869 4725 3847 4721 3778 1187 3765 1187 3839"/>
+                        </Shape>
+                        <String CONTENT="built after the type of the movable dwellings of the nomad Mongol and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l17" HPOS="1192" VPOS="3878" WIDTH="3533" HEIGHT="121" BASELINE="1192 3969 4725 3969" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3969 1192 3999 4725 3999 4725 3969 4725 3904 4612 3878 4608 3878 4604 3878 4599 3878 4565 3899 4478 3878 4473 3878 4469 3878 4465 3878 4460 3878 4430 3899 4400 3878 4395 3878 4391 3878 4387 3878 4382 3878 4378 3878 4348 3899 4239 3878 4235 3878 3940 3899 3806 3878 3533 3878 3528 3878 3524 3878 3520 3878 3494 3899 3381 3878 3377 3878 3255 3899 3138 3878 3134 3878 2874 3899 2731 3878 2726 3878 2722 3878 2670 3904 2497 3904 2466 3878 2462 3878 2458 3878 2453 3878 2449 3878 2393 3899 2154 3878 2150 3878 2007 3899 1976 3878 1972 3878 1968 3878 1963 3878 1959 3878 1881 3899 1708 3878 1703 3878 1586 3899 1513 3878 1508 3878 1504 3878 1192 3886 1192 3969"/>
+                        </Shape>
+                        <String CONTENT="Turkish tribes of Asia; such as the cattle-breeding Kirghiz and Kalmuk,⁴ who"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l18" HPOS="1183" VPOS="4016" WIDTH="3538" HEIGHT="118" BASELINE="1187 4081 4721 4090" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4081 1183 4112 1205 4129 1209 4129 1213 4129 1218 4134 4716 4134 4721 4090 4716 4025 1187 4016 1187 4081"/>
+                        </Shape>
+                        <String CONTENT="cover the frame of their tent with a felt covering, and the reindeer-breeding"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l19" HPOS="1196" VPOS="4125" WIDTH="3100" HEIGHT="113" BASELINE="1196 4207 4296 4207" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4207 1196 4238 4296 4238 4296 4207 4296 4147 1196 4125 1196 4207"/>
+                        </Shape>
+                        <String CONTENT="Tungus,⁵ who use birch-bark or reindeer-hide for the same purpose."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l20" HPOS="1404" VPOS="4246" WIDTH="3321" HEIGHT="126" BASELINE="1408 4316 4725 4324" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 4316 1404 4350 1426 4368 1430 4368 1434 4368 1439 4368 2991 4350 3065 4372 3069 4372 3073 4372 4721 4350 4725 4324 4721 4264 1408 4246 1408 4316"/>
+                        </Shape>
+                        <String CONTENT="The characteristic feature of this type of dwelling is its construction in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l21" HPOS="1179" VPOS="4376" WIDTH="3546" HEIGHT="104" BASELINE="1183 4441 4725 4450" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4441 1179 4467 4716 4480 4725 4450 4721 4385 1183 4376 1183 4441"/>
+                        </Shape>
+                        <String CONTENT="two parts; the lower part being cylindrical, and the upper part or roof conical,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l22" HPOS="1187" VPOS="4480" WIDTH="3538" HEIGHT="117" BASELINE="1187 4567 4725 4567" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4567 1187 4597 4721 4597 4725 4567 4721 4506 4612 4480 4608 4480 4604 4480 4530 4502 4417 4480 4413 4480 4226 4502 4044 4480 3815 4480 3810 4480 3806 4480 3802 4480 3776 4502 3689 4480 3684 4480 3680 4480 3676 4480 3624 4502 3247 4480 3242 4480 3238 4480 3182 4502 2869 4480 2865 4480 2744 4502 2601 4480 2596 4480 2375 4502 2284 4480 2280 4480 1985 4480 1981 4480 1976 4480 1972 4480 1946 4502 1846 4480 1842 4480 1708 4502 1187 4493 1187 4567"/>
+                        </Shape>
+                        <String CONTENT="in shape. The Koryak reindeer-skin tent, however, is clumsier and heavier"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l23" HPOS="1183" VPOS="4619" WIDTH="3542" HEIGHT="100" BASELINE="1183 4684 4725 4684" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4684 1183 4719 4725 4719 4725 4684 4725 4619 1183 4619 1183 4684"/>
+                        </Shape>
+                        <String CONTENT="than the felt habitation (kibitka) of the Kirghiz, and the leather or birch-bark"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l24" HPOS="1183" VPOS="4745" WIDTH="3546" HEIGHT="91" BASELINE="1183 4801 4729 4801" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4801 1183 4836 4729 4836 4729 4801 4729 4745 1183 4745 1183 4801"/>
+                        </Shape>
+                        <String CONTENT="dwelling of the Tungus. The lower part of the outer tent of the Reindeer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l25" HPOS="1183" VPOS="4853" WIDTH="3546" HEIGHT="104" BASELINE="1183 4922 4729 4922" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4922 1183 4957 4729 4957 4729 4922 4729 4866 1183 4853 1183 4922"/>
+                        </Shape>
+                        <String CONTENT="Koryak does not form as regular a circle as do the lower parts of the tents"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l26" HPOS="1179" VPOS="4974" WIDTH="3546" HEIGHT="117" BASELINE="1183 5035 4725 5044" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5035 1179 5070 1200 5087 1205 5087 1209 5087 1213 5087 2900 5070 2952 5091 2956 5091 2960 5091 4721 5070 4725 5044 4721 4983 1183 4974 1183 5035"/>
+                        </Shape>
+                        <String CONTENT="of the above-mentioned tribes. Still it is more symmetrical than that of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l27" HPOS="1174" VPOS="5074" WIDTH="2549" HEIGHT="121" BASELINE="1179 5165 3723 5156" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 5165 1179 5195 3719 5187 3723 5156 3706 5074 3658 5096 3494 5074 3489 5074 3485 5074 3481 5074 3481 5078 3459 5100 3190 5100 3138 5074 3134 5074 3130 5074 3125 5074 3047 5096 2973 5074 2969 5074 2965 5074 2960 5074 2917 5096 2869 5074 2865 5074 2861 5074 2696 5096 2648 5074 2644 5074 2640 5074 2440 5100 2354 5078 2349 5078 2345 5078 1955 5100 1903 5078 1898 5078 1894 5078 1890 5078 1885 5078 1864 5096 1842 5078 1838 5078 1833 5078 1643 5078 1638 5078 1634 5078 1586 5100 1196 5078 1192 5078 1187 5078 1183 5078 1183 5083 1174 5087 1179 5165"/>
+                        </Shape>
+                        <String CONTENT="Reindeer Chukchee, which, on the whole, it resembles.⁶"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l28" HPOS="1400" VPOS="5195" WIDTH="3321" HEIGHT="126" BASELINE="1400 5286 4721 5286" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 5286 1400 5312 4716 5321 4721 5286 4721 5221 4556 5195 4552 5195 4547 5195 4500 5221 4300 5221 4274 5195 4270 5195 4265 5195 4261 5195 4257 5195 4200 5217 4088 5195 4083 5195 3945 5217 3793 5195 3789 5195 3784 5195 3736 5217 3689 5195 3684 5195 3680 5195 3515 5217 3411 5195 3407 5195 3403 5195 3355 5217 3329 5195 3325 5195 3320 5195 3316 5195 3312 5195 3229 5217 3160 5195 3156 5195 3151 5195 2934 5217 2848 5195 2843 5195 2839 5195 2835 5195 2787 5221 2215 5221 2189 5195 2184 5195 2180 5195 2176 5195 2171 5195 2111 5217 2067 5195 2063 5195 2059 5195 2054 5195 1976 5217 1703 5195 1699 5195 1695 5195 1638 5217 1400 5213 1400 5286"/>
+                        </Shape>
+                        <String CONTENT="The frame of the outer tent (yayaˊñɪ) of the Reindeer Koryak consists,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l29" HPOS="1170" VPOS="5312" WIDTH="3555" HEIGHT="143" BASELINE="1174 5408 4725 5395" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5408 1174 5438 2722 5455 2726 5455 2947 5434 3156 5455 3160 5455 3164 5455 3208 5434 3390 5455 3394 5455 3563 5429 3611 5451 3615 5451 3619 5451 4721 5429 4725 5395 4716 5338 4612 5312 4608 5312 4604 5312 4560 5334 4352 5312 4348 5312 4343 5312 4339 5312 4309 5338 3936 5338 3884 5312 3880 5312 3875 5312 3871 5312 3867 5312 3832 5334 3741 5312 3736 5312 3732 5312 3524 5338 3359 5317 3355 5317 3351 5317 3299 5338 2995 5317 2991 5317 2986 5317 2982 5317 2952 5343 2670 5343 2427 5317 2423 5317 2189 5343 1205 5321 1200 5321 1196 5321 1192 5321 1170 5334 1174 5408"/>
+                        </Shape>
+                        <String CONTENT="first of all, of three foundation-posts (Fig. 59), or yeˊḷxel, arranged in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l30" HPOS="1179" VPOS="5464" WIDTH="3542" HEIGHT="91" BASELINE="1179 5525 4721 5525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 5525 1179 5555 4721 5555 4721 5525 4721 5464 1179 5464 1179 5525"/>
+                        </Shape>
+                        <String CONTENT="form of a tripod, and tied together at the top by means of strong thongs."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l31" HPOS="1382" VPOS="5607" WIDTH="1110" HEIGHT="91" BASELINE="1382 5659 2492 5659" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 5659 1382 5698 2492 5698 2492 5659 2492 5607 1382 5607 1382 5659"/>
+                        </Shape>
+                        <String CONTENT="¹ In the Chukchee language ḷɪˊê-ran"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l32" HPOS="1378" VPOS="5676" WIDTH="3356" HEIGHT="100" BASELINE="1382 5733 4734 5741" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 5733 1378 5767 4725 5776 4734 5741 4729 5685 1382 5676 1382 5733"/>
+                        </Shape>
+                        <String CONTENT="² I found no ribs or jaw-bones of whales in the framework of the excavated ancient underground housse of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l33" HPOS="1170" VPOS="5759" WIDTH="3230" HEIGHT="99" BASELINE="1174 5815 4400 5828" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5815 1170 5845 4391 5858 4400 5828 4395 5772 1174 5759 1174 5815"/>
+                        </Shape>
+                        <String CONTENT="the Koryak in Gishiga Bay, while bones of whales were scattered all round the pits of the old dwellings."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l34" HPOS="1382" VPOS="5845" WIDTH="1904" HEIGHT="91" BASELINE="1382 5897 3286 5897" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 5897 1382 5932 3281 5936 3286 5897 3286 5845 1382 5845 1382 5897"/>
+                        </Shape>
+                        <String CONTENT="³ See Bogoras, The Chukchee, Vol. VII, of this series, p. 180."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l35" HPOS="1382" VPOS="5928" WIDTH="3347" HEIGHT="86" BASELINE="1382 5980 4729 5980" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 5980 1382 6014 4729 6014 4729 5980 4729 5928 1382 5928 1382 5980"/>
+                        </Shape>
+                        <String CONTENT="⁴ For a detailed description of the dwellings of the Turkish and Mongol tribes see the interesting paper of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l36" HPOS="1179" VPOS="6001" WIDTH="3542" HEIGHT="96" BASELINE="1183 6062 4721 6053" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 6062 1183 6097 4716 6088 4721 6053 4708 6001 1179 6006 1183 6062"/>
+                        </Shape>
+                        <String CONTENT="N. Charusin, The History of the Development of the Dwellings of the Nomadic and Semi-Nomadic Turkish and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l37" HPOS="1183" VPOS="6088" WIDTH="3538" HEIGHT="91" BASELINE="1183 6140 4721 6140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 6140 1183 6179 4716 6179 4721 6140 4716 6088 1183 6088 1183 6140"/>
+                        </Shape>
+                        <String CONTENT="Mongol Tribes of Russia (Ethnographic Survey, Journal of the Ethnographic Section of the Imperial Society of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l38" HPOS="1183" VPOS="6166" WIDTH="3004" HEIGHT="100" BASELINE="1183 6222 4187 6222" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 6222 1183 6257 4183 6266 4187 6222 4187 6170 1183 6166 1183 6222"/>
+                        </Shape>
+                        <String CONTENT="Friends of Natural History, Anthropology, and Ethnography [Moscow, 1896], Vol. XXVIII, No. 1)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l39" HPOS="1382" VPOS="6244" WIDTH="3339" HEIGHT="100" BASELINE="1382 6296 4721 6296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4708 6244 1382 6244 1382 6296 1382 6344 4716 6344 4721 6296 4716 6261 4708 6244"/>
+                        </Shape>
+                        <String CONTENT="⁵ A detailed description of the different types of Tungus habitations will be given in my work on the Yukaghir."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l40" HPOS="1378" VPOS="6326" WIDTH="1886" HEIGHT="96" BASELINE="1378 6378 3264 6378" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 6378 1378 6413 3260 6422 3264 6378 3264 6326 1378 6326 1378 6378"/>
+                        </Shape>
+                        <String CONTENT="⁶ See Bogoras, The Chukchee, Vol. VII of this series, p. 169."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l41" HPOS="2835" VPOS="6417" WIDTH="221" HEIGHT="122" BASELINE="2843 6500 3056 6491" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2843 6500 2843 6539 3056 6534 3056 6491 3043 6417 2835 6422 2843 6500"/>
+                        </Shape>
+                        <String CONTENT="[447]"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-075_l42" HPOS="1170" VPOS="6500" WIDTH="1587" HEIGHT="104" BASELINE="1174 6565 2757 6556" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 6565 1174 6604 2757 6595 2757 6556 2744 6500 1170 6504 1174 6565"/>
+                        </Shape>
+                        <String CONTENT="57—JESUP NORTH PACIFIC EXPED., VOL. VI, PART 2."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

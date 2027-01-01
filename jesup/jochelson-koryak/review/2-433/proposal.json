@@ -1,0 +1,198 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "767"
+  },
+  "2": {
+   "text": "In Kuel the only season when fire, as well as the drum, cannot be taken",
+   "native": "Kuel"
+  },
+  "3": {
+   "text": "to another house, is the winter, obviously for the reason that the fire and the"
+  },
+  "4": {
+   "text": "drum as family protectors are most needed in winter, when the kalau most",
+   "native": "kalau"
+  },
+  "5": {
+   "text": "frequently visit human habitations. The Reindeer Koryak on the Tɪˊlqai have",
+   "native": "Tɪˊlqai",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "as_printed": {
+    "Tɪˊlqai": "the scan shows an acute stress stroke after the ɪ, before l; the seven-page form Tɪlqai has none"
+   },
+   "second": {
+    "89": {
+     "read": "Tɪˊlqai",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "abandoned all taboos referring to the fire and to the drum. The Reindeer"
+  },
+  "7": {
+   "text": "Koryak on the Palpal have no interdict against taking the drum to another",
+   "native": "Palpal"
+  },
+  "8": {
+   "text": "house; the fire, however, they allow to be carried to the houses of relatives"
+  },
+  "9": {
+   "text": "only. On the Taigonos, ordinary fire may be taken to another house, but",
+   "native": "Taigonos"
+  },
+  "10": {
+   "text": "not the sacred fire obtained by drilling."
+  },
+  "11": {
+   "text": "The skin boat, in all non-Russianized villages, still forms part of the"
+  },
+  "12": {
+   "text": "family cult, and it can belong to but one family.¹ The sacrificial grass and"
+  },
+  "13": {
+   "text": "the alder-branches which are hung on the frame of the skin boat when it is"
+  },
+  "14": {
+   "text": "put away for the winter, must not be taken to another house.² In spring,"
+  },
+  "15": {
+   "text": "when the seal-skin cover is again put on the boat-frame, and the skin boat is"
+  },
+  "16": {
+   "text": "made ready for the sea, the possessor of the boat burns the sacrificial grass"
+  },
+  "17": {
+   "text": "and the branches at his hearth."
+  },
+  "18": {
+   "text": "Russian influence has, on the other hand, also hampered the develop-"
+  },
+  "19": {
+   "text": "ment of some social factors, or has given them a new direction. Owing to"
+  },
+  "20": {
+   "text": "increased security, the tendency to form unions between settlements, camps,"
+  },
+  "21": {
+   "text": "and other groups, for the purpose of protection against enemies, has disappeared."
+  },
+  "22": {
+   "text": "In the concluding chapter I shall give a short history of the conquest and"
+  },
+  "23": {
+   "text": "final subjection of the Koryak by the Russians. Here I will speak of the"
+  },
+  "24": {
+   "text": "present social standing of the so-called “elders” (Russian, starosta [староста]).",
+   "native": "starosta староста",
+   "resolved": "с = U+0441 | т = U+0442 | а = U+0430 | р = U+0440 | о = U+043E",
+   "meaning": {
+    "starosta": "elders",
+    "староста": "elders"
+   },
+   "second": {
+    "92": {
+     "read": "[староста]).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "The obligations of the non-Russianized Koryak to the Russian Administration"
+  },
+  "26": {
+   "text": "consist in the payment of a tribute called yasak, and in free transportation",
+   "native": "yasak",
+   "meaning": {
+    "yasak": "tribute"
+   },
+   "as_printed": {
+    "yasak": "the scan shows no stress mark between a and k, and a comma after; the 2-186 form is yasaˊk"
+   },
+   "second": {
+    "60": {
+     "read": "yasak,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "given by them to Russian officials. Mail also used to be carried without pay,"
+  },
+  "28": {
+   "text": "but recently the Government has fixed a fee for its transportation. To enforce"
+  },
+  "29": {
+   "text": "the duties imposed on the natives, men responsible for them had to be"
+  },
+  "30": {
+   "text": "appointed. For this purpose the Koryak were divided into “clans” (Russian,"
+  },
+  "31": {
+   "text": "roˊdy [роды, sing. родъ]).³ These were purely territorial groups, lacking the",
+   "native": "roˊdy роды родъ",
+   "resolved": "ˊ = U+02CA | р = U+0440 | о = U+043E | д = U+0434 | ы = U+044B | ъ = U+044A",
+   "meaning": {
+    "roˊdy": "clans",
+    "роды": "clans"
+   },
+   "second": {
+    "11": {
+     "read": "[роды,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "30": {
+     "read": "родъ]).³",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "ties of common origin; and the name “clans” given to them is quite artificial."
+  },
+  "33": {
+   "text": "For instance, some settlement of the Maritime Koryak, or a group of Reindeer"
+  },
+  "34": {
+   "text": "Koryak camping within the limits of a certain locality, were called clans."
+  },
+  "35": {
+   "text": "At the present time these clans have ceased to be even territorial groups;"
+  },
+  "36": {
+   "text": "for, since the lists of families belonging to this or that group were first"
+  },
+  "37": {
+   "text": "compiled, many families have moved to another settlement or migrated to"
+  },
+  "38": {
+   "text": "another locality. The officials mistook the loose social structure of the Koryak",
+   "note": "round ink speck below the baseline under the o of Koryak",
+   "class": "artifact"
+  },
+  "39": {
+   "text": "for a fully developed social organization, like that of other Siberian peoples"
+  },
+  "40": {
+   "text": "(the Yakut or Tungus, for instance), whose elders were elected by the members"
+  },
+  "41": {
+   "text": "of the clan or occupied hereditary positions. The territorial groups of the"
+  },
+  "42": {
+   "text": "¹ See Part I, p. 41; p. 747. ² See Part I, p. 78; and Plate VII, Fig. 1, opp. p. 80. ³ See pp. 433-443."
+  },
+  "43": {
+   "text": "97—JESUP NORTH PACIFIC EXPED., VOL. VI, PART 2."
+  }
+ }
+}

@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-169.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-169.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-169" HPOS="1157" VPOS="1209" WIDTH="3542" HEIGHT="5226"><TextLine ID="mz_2-169_l1" HPOS="2323" VPOS="1209" WIDTH="1218" HEIGHT="108" BASELINE="2323 1278 3541 1278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2323 1226 2323 1278 2323 1317 3541 1317 3541 1278 3541 1209 2349 1209 2323 1226"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l2" HPOS="4491" VPOS="1209" WIDTH="182" HEIGHT="104" BASELINE="4495 1287 4673 1278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4651 1209 4491 1213 4495 1287 4495 1313 4673 1313 4673 1278 4660 1209 4651 1209"/>
+                        </Shape>
+                        <String CONTENT="523"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l3" HPOS="1161" VPOS="1408" WIDTH="3525" HEIGHT="104" BASELINE="1166 1473 4686 1482" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 1412 1335 1412 1291 1412 1248 1417 1205 1417 1166 1417 1166 1473 1161 1503 4677 1512 4686 1482 4682 1417 1413 1408 1378 1412"/>
+                        </Shape>
+                        <String CONTENT="from Gishiga to Anadyr and Kamchatka, and the dogs are not exhausted by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l4" HPOS="1161" VPOS="1538" WIDTH="3521" HEIGHT="108" BASELINE="1161 1599 4682 1599" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 1599 1161 1629 4677 1646 4682 1599 4682 1538 1161 1538 1161 1599"/>
+                        </Shape>
+                        <String CONTENT="the frequent trips required for carrying cossacks, officials and mail. Besides,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l5" HPOS="1161" VPOS="1655" WIDTH="3525" HEIGHT="95" BASELINE="1161 1715 4686 1715" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 1715 1161 1746 4682 1750 4686 1715 4682 1655 1161 1655 1161 1715"/>
+                        </Shape>
+                        <String CONTENT="the Koryak dwelling along the main route have to share their dogs’ food"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l6" HPOS="1161" VPOS="1767" WIDTH="3529" HEIGHT="122" BASELINE="1166 1832 4690 1841" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 1832 1161 1858 1257 1884 1261 1884 1265 1884 2219 1867 2956 1889 2960 1889 4686 1867 4690 1841 4686 1776 1166 1767 1166 1832"/>
+                        </Shape>
+                        <String CONTENT="with the teams of the merchants passing by, and with the sedentary Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l7" HPOS="1161" VPOS="1876" WIDTH="3529" HEIGHT="117" BASELINE="1161 1958 4690 1958" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 1958 1161 1993 4690 1993 4690 1958 4690 1897 4638 1876 4634 1876 4630 1876 4625 1876 4573 1897 4521 1876 4517 1876 4513 1876 4508 1876 4456 1897 4287 1876 4283 1876 4278 1876 4218 1897 3758 1876 3754 1876 3554 1897 3476 1876 3472 1876 3468 1876 3463 1876 3459 1876 3429 1902 3182 1902 3004 1876 3000 1876 2995 1876 2991 1876 2956 1902 2605 1902 2471 1876 2466 1876 2462 1876 2401 1897 2236 1876 2232 1876 2228 1876 2223 1876 2193 1902 1963 1902 1838 1876 1833 1876 1829 1876 1738 1897 1591 1876 1586 1876 1456 1897 1239 1876 1235 1876 1231 1876 1161 1897 1161 1958"/>
+                        </Shape>
+                        <String CONTENT="of the other villages. For this reason their own dogs often suffer from lack"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l8" HPOS="1157" VPOS="2019" WIDTH="2033" HEIGHT="91" BASELINE="1157 2080 3190 2080" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2080 1157 2110 3190 2110 3190 2080 3190 2019 1157 2019 1157 2080"/>
+                        </Shape>
+                        <String CONTENT="of food, grow very thin, and are very slow."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l9" HPOS="1365" VPOS="2119" WIDTH="3334" HEIGHT="130" BASELINE="1369 2197 4699 2188" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 2197 1369 2223 3264 2244 3268 2244 3273 2244 3277 2244 3303 2223 3502 2223 3893 2244 3897 2244 3901 2244 3906 2244 3932 2223 4096 2244 4101 2244 4105 2244 4109 2244 4135 2227 4157 2244 4161 2244 4166 2244 4170 2249 4526 2249 4526 2244 4530 2244 4534 2244 4569 2223 4647 2244 4651 2244 4656 2244 4660 2244 4664 2244 4699 2218 4699 2188 4686 2119 1365 2132 1369 2197"/>
+                        </Shape>
+                        <String CONTENT="EFFICIENCY OF THE DOG. — Concerning the efficiency and swiftness of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l10" HPOS="1157" VPOS="2231" WIDTH="3533" HEIGHT="139" BASELINE="1161 2318 4690 2309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 2318 1161 2348 2215 2370 2219 2370 2384 2348 2601 2370 2605 2370 2609 2370 2614 2370 2644 2348 3177 2366 3182 2366 3576 2344 3754 2366 3758 2366 3763 2366 3810 2344 3988 2366 3992 2366 3997 2366 4001 2366 4036 2344 4153 2366 4157 2366 4283 2344 4426 2366 4430 2366 4434 2366 4439 2366 4469 2344 4686 2344 4690 2309 4682 2257 4140 2257 4109 2231 4105 2231 4101 2231 4096 2231 4092 2231 4040 2253 3880 2231 3875 2231 3871 2231 3819 2253 3728 2231 3723 2231 3719 2231 3585 2253 3385 2231 3381 2231 3108 2253 2982 2231 2978 2231 2973 2231 2908 2257 2874 2236 2869 2236 2865 2236 2861 2236 2856 2236 2778 2257 2449 2236 2445 2236 2440 2236 2371 2257 2310 2236 2306 2236 2007 2236 2002 2236 1998 2236 1994 2236 1968 2257 1907 2236 1903 2236 1898 2236 1157 2244 1161 2318"/>
+                        </Shape>
+                        <String CONTENT="dogs, — mainly Koryak dogs, — I will give here only data from my own"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l11" HPOS="1157" VPOS="2353" WIDTH="3533" HEIGHT="117" BASELINE="1161 2439 4690 2431" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 2439 1161 2470 4686 2461 4690 2431 4682 2374 2947 2353 2943 2353 2939 2353 2934 2353 2908 2374 1408 2357 1404 2357 1157 2379 1161 2439"/>
+                        </Shape>
+                        <String CONTENT="experience. The efficiency of a team depends less upon the number of dogs"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l12" HPOS="1161" VPOS="2470" WIDTH="3525" HEIGHT="125" BASELINE="1166 2561 4686 2552" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 2561 1166 2587 4677 2595 4686 2552 4677 2496 3888 2470 3884 2470 3880 2470 3802 2491 3693 2470 3689 2470 3585 2491 3481 2470 3476 2470 3303 2496 2765 2496 2705 2474 2700 2474 2696 2474 2484 2496 2419 2474 2414 2474 2410 2474 2271 2496 2115 2474 2111 2474 1924 2496 1734 2474 1729 2474 1725 2474 1721 2474 1690 2500 1378 2500 1205 2474 1200 2474 1196 2474 1192 2474 1161 2491 1166 2561"/>
+                        </Shape>
+                        <String CONTENT="than upon their quality. A good team must consist of well-fed, adult dogs,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l13" HPOS="1166" VPOS="2617" WIDTH="3524" HEIGHT="91" BASELINE="1166 2678 4690 2678" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 2678 1166 2708 4690 2708 4690 2678 4690 2617 1166 2617 1166 2678"/>
+                        </Shape>
+                        <String CONTENT="that get along well with one another and know their master. Under such"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l14" HPOS="1166" VPOS="2730" WIDTH="3524" HEIGHT="112" BASELINE="1170 2790 4690 2803" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 2790 1166 2821 1187 2838 1192 2838 1196 2838 1200 2838 2319 2821 2349 2842 2354 2842 2358 2842 2362 2842 4686 2825 4690 2803 4686 2743 1170 2730 1170 2790"/>
+                        </Shape>
+                        <String CONTENT="circumstances, even ten dogs (five pairs) are considered a complete team."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l15" HPOS="1170" VPOS="2842" WIDTH="3520" HEIGHT="109" BASELINE="1170 2916 4690 2916" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 2916 1170 2951 4690 2951 4690 2916 4690 2855 1170 2842 1170 2916"/>
+                        </Shape>
+                        <String CONTENT="The teams of the Russians or of Russianized natives are in better condition"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l16" HPOS="1161" VPOS="2968" WIDTH="3525" HEIGHT="95" BASELINE="1166 3029 4686 3037" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 3029 1161 3055 4677 3063 4686 3037 4682 2977 1166 2968 1166 3029"/>
+                        </Shape>
+                        <String CONTENT="than those of the natives. Once I saw a Russian team of twelve dogs which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l17" HPOS="1161" VPOS="3085" WIDTH="3529" HEIGHT="104" BASELINE="1166 3146 4690 3159" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 3146 1161 3176 4682 3189 4690 3159 4686 3098 1166 3085 1166 3146"/>
+                        </Shape>
+                        <String CONTENT="carried about 1000 pounds, besides the dogs’ food and the driver, in two days"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l18" HPOS="1166" VPOS="3189" WIDTH="3524" HEIGHT="121" BASELINE="1166 3276 4690 3276" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 3276 1166 3310 4690 3310 4690 3276 4690 3215 4534 3189 4530 3189 4526 3189 4465 3211 4365 3189 4361 3189 4356 3189 4283 3211 4205 3189 4200 3189 4196 3189 3459 3211 3407 3189 3403 3189 3398 3189 3394 3189 3390 3189 3355 3211 3078 3189 3073 3189 3069 3189 2991 3211 2757 3189 2752 3189 2631 3211 2536 3189 2531 3189 2527 3189 2410 3211 2315 3189 2310 3189 2306 3189 2020 3211 1959 3189 1955 3189 1950 3189 1703 3211 1534 3189 1530 3189 1526 3189 1521 3189 1491 3215 1166 3215 1166 3276"/>
+                        </Shape>
+                        <String CONTENT="over a distance of 100 miles, from Nishne Kolymsk to the mouth of the Omolon."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l19" HPOS="1166" VPOS="3323" WIDTH="3524" HEIGHT="104" BASELINE="1166 3392 4690 3392" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 3392 1166 3427 4690 3427 4690 3392 4690 3332 1166 3323 1166 3392"/>
+                        </Shape>
+                        <String CONTENT="It must be added that the trail was good and smooth. Such feats are very"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l20" HPOS="1157" VPOS="3427" WIDTH="3538" HEIGHT="121" BASELINE="1161 3518 4695 3509" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3518 1161 3548 4690 3540 4695 3509 4686 3449 3056 3427 3052 3427 2917 3449 1443 3431 1439 3431 1157 3453 1161 3518"/>
+                        </Shape>
+                        <String CONTENT="rare, however. Ordinarily the Russian driver, both on the Kolyma and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l21" HPOS="1161" VPOS="3566" WIDTH="3521" HEIGHT="125" BASELINE="1166 3626 4682 3639" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 3626 1161 3652 1391 3683 1395 3683 1569 3661 2089 3683 2093 3683 2449 3665 2479 3687 2484 3687 2488 3687 2492 3687 2657 3665 2852 3665 2882 3687 2887 3687 2891 3687 2895 3687 3043 3665 3099 3687 3104 3687 3108 3687 3424 3665 3815 3691 3819 3691 3823 3691 3828 3691 3862 3670 3936 3691 3940 3691 3945 3691 4677 3674 4682 3639 4677 3574 1166 3566 1166 3626"/>
+                        </Shape>
+                        <String CONTENT="Gishiga, would carry from 350 to 400 pounds a team, approximately 35"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l22" HPOS="1161" VPOS="3670" WIDTH="3529" HEIGHT="130" BASELINE="1166 3761 4690 3752" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 3761 1166 3800 4686 3782 4690 3752 4682 3691 3134 3670 3130 3670 2895 3691 1413 3674 1408 3674 1161 3696 1166 3761"/>
+                        </Shape>
+                        <String CONTENT="pounds per dog, for a distance of 200 miles or over. The Koryak drivers"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l23" HPOS="1166" VPOS="3804" WIDTH="3524" HEIGHT="121" BASELINE="1170 3865 4690 3873" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 3865 1166 3895 3186 3925 3190 3925 4686 3904 4690 3873 4686 3813 1170 3804 1170 3865"/>
+                        </Shape>
+                        <String CONTENT="would take less, from 250 to 350 pounds; and some Koryak drivers, with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l24" HPOS="1166" VPOS="3934" WIDTH="3524" HEIGHT="113" BASELINE="1166 3990 4690 3990" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 3990 1166 4025 1643 4025 1708 4047 1712 4047 1716 4047 1881 4025 4582 4047 4586 4047 4690 4021 4690 3990 4690 3934 1166 3934 1166 3990"/>
+                        </Shape>
+                        <String CONTENT="teams of eight or nine dogs, would take only 200 pounds. Freight-sledges"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l25" HPOS="1166" VPOS="4047" WIDTH="3529" HEIGHT="117" BASELINE="1170 4108 4695 4116" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4108 1166 4134 1348 4160 1352 4160 2861 4142 3078 4164 3082 4164 4690 4142 4695 4116 4690 4055 1170 4047 1170 4108"/>
+                        </Shape>
+                        <String CONTENT="would make from 27 to 50 miles a day; while travelling alone, without"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l26" HPOS="1166" VPOS="4155" WIDTH="3529" HEIGHT="109" BASELINE="1166 4233 4695 4233" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 4233 1166 4264 4695 4264 4695 4233 4690 4155 1166 4168 1166 4233"/>
+                        </Shape>
+                        <String CONTENT="freight, I made from 50 to 65 miles. Only once I covered a distance of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l27" HPOS="1170" VPOS="4285" WIDTH="3520" HEIGHT="113" BASELINE="1174 4350 4690 4359" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 4350 1170 4376 1200 4398 1205 4398 1209 4398 1213 4398 4686 4389 4690 4359 4686 4294 1174 4285 1174 4350"/>
+                        </Shape>
+                        <String CONTENT="100 miles, from the village Paren to Gishiginsk despite a heavy snow-storm,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l28" HPOS="1166" VPOS="4402" WIDTH="3529" HEIGHT="117" BASELINE="1170 4463 4695 4472" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4463 1166 4493 1322 4519 1326 4519 4690 4502 4695 4472 4690 4411 1170 4402 1170 4463"/>
+                        </Shape>
+                        <String CONTENT="without stopping over night. I left Paren at 8 A. M., and reached Gishiginsk"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l29" HPOS="1166" VPOS="4506" WIDTH="3529" HEIGHT="117" BASELINE="1170 4593 4695 4584" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4593 1170 4623 4690 4615 4695 4584 4686 4528 2930 4506 2926 4506 2700 4528 1244 4511 1239 4511 1235 4511 1166 4532 1170 4593"/>
+                        </Shape>
+                        <String CONTENT="at 5 A. M. on the following day. While travelling, we rested twice and drank"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l30" HPOS="1166" VPOS="4645" WIDTH="3529" HEIGHT="100" BASELINE="1166 4710 4695 4710" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 4710 1166 4745 4695 4745 4695 4710 4690 4645 1166 4649 1166 4710"/>
+                        </Shape>
+                        <String CONTENT="tea by the side of a campfire. These rests consumed about three hours, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l31" HPOS="1170" VPOS="4766" WIDTH="3525" HEIGHT="100" BASELINE="1170 4831 4695 4831" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4831 1170 4866 4695 4866 4695 4831 4690 4766 1170 4766 1170 4831"/>
+                        </Shape>
+                        <String CONTENT="we lost nearly two hours on an elevated tundra because the snow-storm had"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l32" HPOS="1170" VPOS="4892" WIDTH="3525" HEIGHT="95" BASELINE="1170 4953 4695 4953" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4953 1170 4987 4695 4987 4695 4953 4695 4892 1170 4892 1170 4953"/>
+                        </Shape>
+                        <String CONTENT="obliterated the trail. Amid such unfavorable conditions we went at the rate"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l33" HPOS="1166" VPOS="4992" WIDTH="3529" HEIGHT="130" BASELINE="1170 5074 4695 5065" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5074 1170 5100 2219 5100 2462 5122 2466 5122 2471 5122 2475 5122 2505 5100 4690 5100 4695 5065 4686 5009 1239 4992 1235 4992 1231 4992 1166 5013 1170 5074"/>
+                        </Shape>
+                        <String CONTENT="of over six miles an hour, thanks to the fine quality of the dogs. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l34" HPOS="1166" VPOS="5104" WIDTH="3529" HEIGHT="122" BASELINE="1170 5195 4695 5187" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 5169 1170 5195 1170 5226 4690 5217 4695 5187 4686 5126 3273 5104 3268 5104 1179 5130 1166 5169"/>
+                        </Shape>
+                        <String CONTENT="average trotting-speed of good dogs is generally from four and a half to six"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l35" HPOS="1170" VPOS="5252" WIDTH="3525" HEIGHT="91" BASELINE="1170 5312 4695 5312" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5312 1170 5343 4695 5343 4695 5312 4695 5252 1170 5252 1170 5312"/>
+                        </Shape>
+                        <String CONTENT="and a half miles an hour. Over short distances I have made between six"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l36" HPOS="1170" VPOS="5364" WIDTH="3520" HEIGHT="100" BASELINE="1170 5429 4690 5429" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5429 1170 5464 4690 5464 4690 5429 4686 5364 1170 5369 1170 5429"/>
+                        </Shape>
+                        <String CONTENT="and a half and ten miles an hour. In general, dogs are inferior in speed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l37" HPOS="1166" VPOS="5486" WIDTH="3524" HEIGHT="108" BASELINE="1170 5546 4690 5555" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5546 1166 5577 1187 5594 1192 5594 1196 5594 1200 5594 4686 5585 4690 5555 4686 5494 1170 5486 1170 5546"/>
+                        </Shape>
+                        <String CONTENT="not only to horses, but even to reindeer; but they occupy the first place,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l38" HPOS="1161" VPOS="5603" WIDTH="3529" HEIGHT="112" BASELINE="1166 5668 4690 5676" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 5668 1161 5689 1231 5715 1235 5715 1239 5715 4686 5711 4690 5676 4686 5611 1166 5603 1166 5668"/>
+                        </Shape>
+                        <String CONTENT="reindeer the second, and horses the last, when capacity of running long"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l39" HPOS="1170" VPOS="5728" WIDTH="3525" HEIGHT="96" BASELINE="1170 5789 4695 5789" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5789 1170 5824 4695 5824 4695 5789 4695 5728 1170 5728 1170 5789"/>
+                        </Shape>
+                        <String CONTENT="distances with only brief rests is considered. They make long journeys without"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l40" HPOS="1166" VPOS="5841" WIDTH="3524" HEIGHT="104" BASELINE="1170 5910 4690 5902" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5910 1170 5945 4686 5936 4690 5902 4682 5845 1166 5841 1170 5910"/>
+                        </Shape>
+                        <String CONTENT="long rests provided the food is good. With a team of fresh reindeer, I once"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l41" HPOS="1170" VPOS="5958" WIDTH="3520" HEIGHT="108" BASELINE="1170 6032 4690 6032" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 6032 1170 6066 4690 6066 4690 6032 4686 5958 1170 5967 1170 6032"/>
+                        </Shape>
+                        <String CONTENT="made 65 miles in six hours, almost without a stop; but before going on, I"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l42" HPOS="1166" VPOS="6079" WIDTH="1079" HEIGHT="113" BASELINE="1170 6140 2245 6149" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 6140 1166 6175 1179 6188 1179 6192 1183 6192 1187 6192 1192 6192 2241 6175 2245 6149 2245 6088 1170 6079 1170 6140"/>
+                        </Shape>
+                        <String CONTENT="had to rest over night."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l43" HPOS="1391" VPOS="6179" WIDTH="3304" HEIGHT="147" BASELINE="1395 6270 4695 6261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 6270 1395 6300 1721 6300 1773 6322 1777 6322 1781 6322 1924 6300 2020 6322 2024 6322 2028 6322 2033 6322 2037 6322 2067 6300 2098 6322 2102 6322 2106 6322 2111 6326 2380 6326 2380 6322 2384 6322 2388 6322 2414 6300 3026 6318 3030 6318 3034 6318 3039 6318 3039 6313 3060 6296 3199 6318 3203 6318 3359 6296 3411 6318 3416 6318 3420 6322 3606 6322 3606 6318 3611 6318 3615 6318 3641 6296 3789 6318 3793 6318 3797 6318 3875 6296 3953 6318 3958 6318 3962 6318 3966 6318 3971 6318 4010 6296 4651 6318 4656 6318 4660 6318 4664 6318 4695 6292 4695 6261 4686 6205 4560 6179 4556 6179 4452 6201 4313 6179 4309 6179 4304 6179 4222 6205 3862 6205 3806 6179 3802 6179 3797 6179 3793 6179 3723 6201 3567 6179 3563 6179 3208 6201 3143 6179 3138 6179 3134 6179 3130 6179 3125 6179 3091 6201 3047 6179 3043 6179 3039 6179 3034 6179 2965 6205 2895 6183 2891 6183 2887 6183 2882 6183 2830 6209 2544 6209 2514 6183 2510 6183 2505 6183 2501 6183 2497 6183 2436 6205 2267 6183 2263 6183 2106 6205 1391 6196 1395 6270"/>
+                        </Shape>
+                        <String CONTENT="These figures, giving the speed of dogs, apply only to a well-trodden"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-169_l44" HPOS="1161" VPOS="6318" WIDTH="3525" HEIGHT="117" BASELINE="1166 6383 4686 6391" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 6383 1161 6417 4677 6435 4686 6391 4682 6326 1166 6318 1166 6383"/>
+                        </Shape>
+                        <String CONTENT="and level trail. When the journey lies over untrodden soft snow, deep snow,"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

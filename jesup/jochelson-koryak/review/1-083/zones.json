@@ -1,0 +1,10 @@
+{"ref": "1-083",
+ "reviewed": {"file": "mz/zones/koryak-1-083.xml", "bands_sha256": "6c7994dd3111f439d9935e2212ef959ac99dcbf564ce97f153c9b49f1b3a9d46",
+              "lines_sha256": "a10384d83a4072c8c96f548ac79901d27a81ef8594bd23d2661410f784084e12"},
+ "bands": 9,
+ "edits": [
+   {"op": "box-line", "line": 1, "x0": 4620, "y0": 1090, "x1": 4810, "y1": 1242,
+    "why": "the printed folio is 59, but line 1's box holds only the 5 (ocr text '5', width 71 = one digit); the box cuts the page number, so it is put round the whole folio"}
+ ],
+ "notes": [],
+ "questions": []}

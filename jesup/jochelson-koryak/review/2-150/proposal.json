@@ -1,0 +1,178 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "footnotes": {
+  "note": "Lines 26-27 are the continuation of a footnote from p. 507; its opening mark is on the previous page."
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "508"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "invention of the harness described here as the East Siberian type, which"
+  },
+  "3": {
+   "text": "is used at present by the Koryak, belong? We do not know the type of"
+  },
+  "4": {
+   "text": "harness used in olden times by the Koryak and Chukchee. It is likewise"
+  },
+  "5": {
+   "text": "unknown what type was used by the Yukaghir who lived between the Lena"
+  },
+  "6": {
+   "text": "and the Kolyma Rivers. I am inclined to think that the primary East"
+  },
+  "7": {
+   "text": "Siberian dog-harness i. e., that of the native dog-breeders of East Siberia —"
+  },
+  "8": {
+   "text": "consisted of one single bight like that of the Gilyak or Kamchadal, but that"
+  },
+  "9": {
+   "text": "the Russian immigrants changed it by adding to the single bight back-bands"
+  },
+  "10": {
+   "text": "and a belly-band, and that the natives afterwards adopted from the Russians the"
+  },
+  "11": {
+   "text": "harness modified in that way. The following considerations support this hypothesis."
+  },
+  "12": {
+   "text": "The East Siberian dog-harness, with its cross back-straps and belly-band,"
+  },
+  "13": {
+   "text": "recalls as I stated before, the back-straps and belly-band employed in the"
+  },
+  "14": {
+   "text": "Russian horse-harness;¹ the Kamchadal have adopted the East Siberian harness"
+  },
+  "15": {
+   "text": "from the Russians; and the Russians, not only all over eastern Siberia, but"
+  },
+  "16": {
+   "text": "even on the Amur River,² employ this harness, evidently imported by them,"
+  },
+  "17": {
+   "text": "and not that of Gilyak type. That the Yakut, according to Middendorf’s"
+  },
+  "18": {
+   "text": "statement, called the East Siberian type the Yakut harness, does not at all"
+  },
+  "19": {
+   "text": "argue that it was actually invented by the Yakut, the northern branch of"
+  },
+  "20": {
+   "text": "whom became dog-breeders very late. Their word for “dog-harness” (aˊlyk)³",
+   "native": "aˊlyk",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "aˊlyk": "dog-harness"
+   },
+   "second": {
+    "94": {
+     "read": "(aˊlyk)³",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "is not a Yakut word, but the Russians of various Siberian localities designate",
+   "note": "comma-shaped speck at the right end of the line, beyond the text",
+   "class": "artifact"
+  },
+  "22": {
+   "text": "the dog-harness by this term."
+  },
+  "23": {
+   "text": "I think that the Eskimo harness too, with three bights, is an improved"
+  },
+  "24": {
+   "text": "type developed from the single-bight harness. The latter can be easily cast"
+  },
+  "25": {
+   "text": "off by the dog, or it slipps off⁴ — a great inconvenience — in driving over"
+  },
+  "26": {
+   "text": "wodurch sie die grösste Zugkraft entwickeln können” (see Dittmar, Reisen in Kamtschatka in den Jahren 1851-",
+   "resolved": "ö = o+U+0308",
+   "second": {
+    "97": {
+     "read": "Jahren 1851 -",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "1855, p. 161)."
+  },
+  "28": {
+   "text": "¹ It is interesting to add here that the West European dog-harness for pulling carts is of the East Siberian"
+  },
+  "29": {
+   "text": "type; i. e., the type is, as I suppose, of Russian origin. The only difference between the West European and the"
+  },
+  "30": {
+   "text": "East Siberian dog-harness lies in their back parts. While the East Siberian dog-harness ends with one trace, which"
+  },
+  "31": {
+   "text": "is fastened to the main line, the West European dog-harness ends in two traces, — one on each side, — which are"
+  },
+  "32": {
+   "text": "fastened to the ends of a whiffletree, as in a double horse-harness. The shape of the back part, and the manner of"
+  },
+  "33": {
+   "text": "attachment to the main line, are another inconvenience of the East Siberian dog-harness; for the dog must run"
+  },
+  "34": {
+   "text": "somewhat obliquely in order to draw with the chest, and this fatigues the dog extremely."
+  },
+  "35": {
+   "text": "² See Schrenck, II, p. 173."
+  },
+  "36": {
+   "text": "³ See Footnote 2, p. 505, alyggaˊ = alyk + ga; -ga is the possessive suffix.",
+   "native": "alyggaˊ alyk ga -ga",
+   "resolved": "ˊ = U+02CA",
+   "breakdown": {
+    "alyggaˊ": "alyk + ga"
+   },
+   "meaning": {
+    "-ga": "the possessive suffix"
+   },
+   "second": {
+    "45": {
+     "read": "=",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "54": {
+     "read": "+ ga;",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "39": {
+     "read": "alyggaˊ",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "50": {
+     "read": "= alyk +",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "63": {
+     "read": "-ga is",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "⁴ It may be noted here, that, according to Dittmar’s description, the former Kamchadal single looped dog-"
+  },
+  "38": {
+   "text": "harness was also prevented from slipping off by fastening the breast-piece to the dog-collar (see p. 507, Footnote 3)."
+  }
+ }
+}

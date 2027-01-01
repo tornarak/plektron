@@ -1,0 +1,151 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "footnotes": {
+  "note": "No unpaired footnote mark: the page's only mark is ¹ (line 9 in the body, line 42 opening its note, '¹ See Part I, p. 96.'). The '2' opening line 36 is the printed price figure of '2 rubles.', same size and baseline as the '2' in 'weighing 2 pounds' on line 34, not a footnote mark."
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "777"
+  },
+  "2": {
+   "text": "reindeer which were roaming near the tents of the Reindeer Koryak on the"
+  },
+  "3": {
+   "text": "other bank. Early in the morning the Maritime Koryak would start crossing"
+  },
+  "4": {
+   "text": "the river to the Reindeer Koryak and the Russian merchants, and back to"
+  },
+  "5": {
+   "text": "their own camp. The skins of foxes and other animals were procured from"
+  },
+  "6": {
+   "text": "the bosom, or brought in bundles, and offered to the merchants in exchange"
+  },
+  "7": {
+   "text": "for goods. The merchants sold knives and spears. During the first two"
+  },
+  "8": {
+   "text": "days the Reindeer Koryak made offerings of reindeer to the owner of the"
+  },
+  "9": {
+   "text": "place and to other deities.¹ On the last day, when the camp was deserted, all"
+  },
+  "10": {
+   "text": "that was left were heaps of antlers of the killed reindeer, and traces of the"
+  },
+  "11": {
+   "text": "numerous fires. Plate XXIV, Fig. 2, represents the train of a Reindeer"
+  },
+  "12": {
+   "text": "Koryak after the close of the fair, ready to leave the deserted camp."
+  },
+  "13": {
+   "text": "Units and Prices. — The average prices which I gave for the export"
+  },
+  "14": {
+   "text": "goods in the above list are the prices made by the merchants for the trading-"
+  },
+  "15": {
+   "text": "companies in Vladivostok, to which place the goods were sent. The actual"
+  },
+  "16": {
+   "text": "cost of these goods to the merchants is determined by the value attached to"
+  },
+  "17": {
+   "text": "the articles received in exchange. These values, as will be seen later, vary"
+  },
+  "18": {
+   "text": "greatly. When the petty traders sell fur skins to the merchants for cash,"
+  },
+  "19": {
+   "text": "the skins are rated at approximately the prices given in the list. Thus, for"
+  },
+  "20": {
+   "text": "example, a red fox varies in price between 4 and 5 rubles; a gray fox,"
+  },
+  "21": {
+   "text": "between 12 and 13 rubles. Squirrels, the exchange units of the Tungus, are"
+  },
+  "22": {
+   "text": "rated at 20 kopeks apiece; a reindeer-skin, at 1 ruble; and a dressed skin"
+  },
+  "23": {
+   "text": "of a grown reindeer-calf, at 1 ruble 50 kopeks; and so on. Koryak who"
+  },
+  "24": {
+   "text": "come to Gishiginsk in the winter also sell fur skins for cash, to pay the"
+  },
+  "25": {
+   "text": "tribute, and to make purchases at the official store. As a rule, however,"
+  },
+  "26": {
+   "text": "trade is still carried on by barter; and the valuation of the import articles"
+  },
+  "27": {
+   "text": "by the merchants depends on the locality where the exchange is expected to"
+  },
+  "28": {
+   "text": "take place. The farther from Gishiginsk it is, the higher become the prices"
+  },
+  "29": {
+   "text": "of the articles. A brick of tea, for instance, — which is one of the most"
+  },
+  "30": {
+   "text": "common units, and weighs about 1.5 pounds, — represents at Gishiginsk the"
+  },
+  "31": {
+   "text": "value of 50 kopeks; but, as one proceeds away from Gishiginsk to the"
+  },
+  "32": {
+   "text": "interior, its price gradually increases up to 2 rubles. At Vladivostok, on the"
+  },
+  "33": {
+   "text": "other hand, a brick cost, during my stay there, 30 kopeks. Another important"
+  },
+  "34": {
+   "text": "exchange unit, a package of tobacco-leaves, weighing 2 pounds or slightly"
+  },
+  "35": {
+   "text": "above that, and rated in Gishiginsk at 60 kopeks, also reaches the price of"
+  },
+  "36": {
+   "text": "2 rubles. Besides, the merchants do some cheating. For instance, special",
+   "as_printed": {
+    "2 rubles": "the printed figure 2 of the price, on the line"
+   },
+   "class": "print",
+   "note": "line opens with the figure 2 of '2 rubles.' (the price), on the baseline, not a footnote mark; the check's footnote-marker arm reads any line-opening digit as a note opener and has no waiver for a body figure",
+   "second": {
+    "6": {
+     "read": "2 rubles.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "orders are placed with Chinese plantations for bricks of smaller weight than"
+  },
+  "38": {
+   "text": "the normal, and tobacco-packages are untied and three are made out of two;"
+  },
+  "39": {
+   "text": "the stems of the tobacco-leaves are soaked in water, which is absorbed by"
+  },
+  "40": {
+   "text": "the tobacco, thus increasing the weight of the package. Iron and brass ware"
+  },
+  "41": {
+   "text": "is sold by the pound, and is rated, iron at from 30 kopeks to 1 ruble; brass,"
+  },
+  "42": {
+   "text": "¹ See Part I, p. 96."
+  }
+ }
+}

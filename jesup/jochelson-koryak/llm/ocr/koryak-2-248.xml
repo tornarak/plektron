@@ -1,0 +1,195 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-248.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-248.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-248" HPOS="1196" VPOS="1200" WIDTH="3551" HEIGHT="5230"><TextLine ID="mz_2-248_l2" HPOS="1218" VPOS="1200" WIDTH="173" HEIGHT="117" BASELINE="1226 1282 1391 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1348 1200 1304 1200 1265 1200 1218 1200 1226 1282 1226 1317 1391 1295 1391 1269 1378 1200 1348 1200"/>
+                        </Shape>
+                        <String CONTENT="592"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-248_l1" HPOS="2375" VPOS="1200" WIDTH="1214" HEIGHT="108" BASELINE="2380 1274 3589 1265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2380 1274 2380 1308 3585 1300 3589 1265 3576 1200 2375 1204 2380 1274"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-248_l3" HPOS="1200" VPOS="1391" WIDTH="3547" HEIGHT="130" BASELINE="1205 1473 4747 1464" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 1473 1205 1499 2965 1521 2969 1521 3242 1499 4742 1499 4747 1464 4738 1391 1387 1391 1382 1391 1200 1412 1205 1473"/>
+                        </Shape>
+                        <String CONTENT="combination-suit only. Hence the question arises, whether the modesty of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-248_l4" HPOS="1200" VPOS="1508" WIDTH="3538" HEIGHT="121" BASELINE="1205 1594 4738 1586" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 1594 1205 1629 4734 1629 4738 1586 4729 1525 1252 1508 1248 1508 1244 1508 1200 1525 1205 1594"/>
+                        </Shape>
+                        <String CONTENT="the Koryak women in this regard is a result of the influence of the Russians,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-248_l5" HPOS="1196" VPOS="1625" WIDTH="3542" HEIGHT="121" BASELINE="1200 1715 4738 1702" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1715 1200 1746 4734 1733 4738 1702 4729 1642 2380 1625 2375 1625 2371 1625 2323 1646 1426 1629 1421 1629 1196 1651 1200 1715"/>
+                        </Shape>
+                        <String CONTENT="or whether it is due to the fact that the sexual relations of the Koryak differ"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-248_l6" HPOS="1196" VPOS="1741" WIDTH="3546" HEIGHT="130" BASELINE="1200 1837 4742 1824" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1837 1200 1871 4738 1858 4742 1824 4734 1763 3559 1741 3554 1741 3550 1741 3472 1763 2592 1746 2588 1746 2358 1767 1231 1750 1226 1750 1222 1750 1218 1750 1196 1763 1200 1837"/>
+                        </Shape>
+                        <String CONTENT="from those prevailing among the Kamchadal and Chukchee,¹ and bring about"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-248_l7" HPOS="1200" VPOS="1863" WIDTH="1405" HEIGHT="125" BASELINE="1205 1954 2605 1945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 1954 1205 1988 2601 1984 2605 1945 2596 1889 2423 1889 2401 1867 2401 1863 2397 1863 2393 1863 2388 1863 2384 1863 2380 1863 2345 1884 2150 1863 2145 1863 2028 1884 1968 1863 1963 1863 1959 1863 1955 1863 1894 1889 1859 1867 1855 1867 1851 1867 1846 1867 1578 1889 1248 1867 1244 1867 1239 1867 1235 1867 1200 1884 1205 1954"/>
+                        </Shape>
+                        <String CONTENT="different standards of modesty."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-248_l8" HPOS="1430" VPOS="1997" WIDTH="3312" HEIGHT="109" BASELINE="1434 2071 4742 2058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 2071 1434 2106 4738 2093 4742 2058 4734 2001 1430 1997 1434 2071"/>
+                        </Shape>
+                        <String CONTENT="When feeling warm or while working, the Koryak women take the right"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-248_l9" HPOS="1205" VPOS="2123" WIDTH="3537" HEIGHT="113" BASELINE="1209 2197 4742 2179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 2197 1209 2223 3836 2236 3841 2236 4105 2214 4708 2231 4712 2231 4716 2231 4721 2231 4742 2210 4742 2179 4734 2123 1205 2123 1209 2197"/>
+                        </Shape>
+                        <String CONTENT="hand out of the combination-dress and let the empty sleeve dangle down"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-248_l10" HPOS="1209" VPOS="2244" WIDTH="3529" HEIGHT="100" BASELINE="1213 2309 4738 2296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2309 1213 2344 4738 2335 4738 2296 4725 2244 1209 2253 1213 2309"/>
+                        </Shape>
+                        <String CONTENT="under the upper garment. At home the Koryak women always wear the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-248_l11" HPOS="1209" VPOS="5096" WIDTH="3533" HEIGHT="138" BASELINE="1213 5182 4742 5174" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5148 1213 5182 1213 5213 2289 5213 2440 5234 2445 5234 2449 5234 2501 5213 2887 5230 2891 5230 3030 5208 3841 5208 3984 5230 3988 5230 3992 5230 4075 5208 4131 5230 4135 5230 4140 5234 4456 5234 4456 5230 4738 5204 4742 5174 4734 5117 2978 5096 2973 5096 2856 5117 1391 5100 1387 5100 1226 5122 1209 5148"/>
+                        </Shape>
+                        <String CONTENT="combination-dress that way. The end of the sleeve is seen hanging down"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-248_l12" HPOS="1218" VPOS="5243" WIDTH="3524" HEIGHT="91" BASELINE="1218 5299 4742 5299" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5299 1218 5334 4742 5334 4742 5299 4742 5243 1218 5243 1218 5299"/>
+                        </Shape>
+                        <String CONTENT="under the skirts of the coat. There are no other openings in the combina-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-248_l13" HPOS="1218" VPOS="5343" WIDTH="3520" HEIGHT="112" BASELINE="1222 5425 4738 5416" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 5425 1222 5455 4734 5455 4738 5416 4729 5347 1252 5343 1248 5343 1244 5343 1239 5343 1218 5356 1222 5425"/>
+                        </Shape>
+                        <String CONTENT="tion-suit save the one in the top of the bodice for getting into it, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-248_l14" HPOS="1213" VPOS="5455" WIDTH="3529" HEIGHT="117" BASELINE="1218 5542 4742 5533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5542 1218 5572 4738 5564 4742 5533 4734 5477 2978 5455 2973 5455 2969 5455 2900 5477 1257 5460 1252 5460 1248 5460 1244 5460 1213 5473 1218 5542"/>
+                        </Shape>
+                        <String CONTENT="those at the insteps for the feet. To satisfy the demands of nature the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-248_l15" HPOS="1218" VPOS="5594" WIDTH="3524" HEIGHT="100" BASELINE="1218 5663 4742 5663" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5663 1218 5694 4742 5694 4742 5663 4742 5603 1218 5594 1218 5663"/>
+                        </Shape>
+                        <String CONTENT="Koryak woman has to free her arms from the sleeves and drop the suit"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-248_l16" HPOS="1213" VPOS="5694" WIDTH="3529" HEIGHT="117" BASELINE="1218 5785 4742 5776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5785 1218 5811 4738 5806 4742 5776 4738 5720 4686 5694 4682 5694 4677 5694 4673 5694 4621 5715 4018 5694 4014 5694 3862 5715 3789 5694 3784 5694 3780 5694 3385 5715 3307 5694 3303 5694 3299 5694 3294 5694 3290 5694 3260 5720 2921 5720 2739 5698 2735 5698 2731 5698 2679 5720 2653 5698 2648 5698 2644 5698 2640 5698 2067 5720 1903 5698 1898 5698 1894 5698 1829 5720 1682 5698 1677 5698 1673 5698 1669 5698 1638 5724 1465 5724 1257 5698 1252 5698 1248 5698 1244 5698 1213 5715 1218 5785"/>
+                        </Shape>
+                        <String CONTENT="down to her feet. The Chukchee women do so openly, while the Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-248_l17" HPOS="1222" VPOS="5841" WIDTH="3520" HEIGHT="91" BASELINE="1222 5897 4742 5897" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 5897 1222 5932 4742 5932 4742 5897 4742 5841 1222 5841 1222 5897"/>
+                        </Shape>
+                        <String CONTENT="women perform this complex operation under the coat. First they take the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-248_l18" HPOS="1209" VPOS="5941" WIDTH="3538" HEIGHT="117" BASELINE="1213 6027 4747 6014" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 6027 1213 6058 4742 6045 4747 6014 4738 5941 2614 5941 2609 5941 2210 5962 1621 5945 1617 5945 1209 5967 1213 6027"/>
+                        </Shape>
+                        <String CONTENT="arms out of the coat-sleeves, then they release the arms from the sleeves of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-248_l19" HPOS="1213" VPOS="6071" WIDTH="3525" HEIGHT="104" BASELINE="1218 6131 4738 6140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 6131 1213 6166 4729 6175 4738 6140 4734 6079 1218 6071 1218 6131"/>
+                        </Shape>
+                        <String CONTENT="the combination-suit and put them back into the coat-sleeves. Then, when"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-248_l20" HPOS="2683" VPOS="6331" WIDTH="616" HEIGHT="99" BASELINE="2687 6387 3299 6396" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3294 6370 3251 6339 3247 6335 2713 6331 2687 6348 2687 6387 2683 6422 3290 6430 3299 6396 3294 6370 3294 6370"/>
+                        </Shape>
+                        <String CONTENT="¹ See Chapter XII."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

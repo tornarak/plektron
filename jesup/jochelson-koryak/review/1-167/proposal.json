@@ -1,0 +1,206 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "123"
+  },
+  "2": {
+   "text": "3. Capella in the constellation of Auriga, Yekeˊñelaqlɪn (“driving with",
+   "native": "Yekeˊñelaqlɪn",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "Yekeˊñelaqlɪn": "driving with reindeer"
+   },
+   "as_typed": "3. Capella in the constellation of Auriga, {?Yeke'n~elaqli_n} (“driving with"
+  },
+  "3": {
+   "text": "reindeer”)."
+  },
+  "4": {
+   "text": "4. The belt of Orion, Enaˊnvenanāña (“the handle of a scraper”) or Ulvei-",
+   "native": "Enaˊnvenanāña Ulvei-",
+   "resolved": "ˊ = U+02CA | ā = a+U+0304 | ñ = n+U+0303",
+   "meaning": {
+    "Enaˊnvenanāña": "the handle of a scraper"
+   },
+   "as_typed": "4. The belt of Orion, {?Ena'nvenana=n~a} (“the handle of a scraper”) or Ulvei-"
+  },
+  "5": {
+   "text": "yinitilaᵋn (“he who carries the bow across”).",
+   "native": "yinitilaᵋn",
+   "resolved": "ᵋ = U+1D4B",
+   "meaning": {
+    "yinitilaᵋn": "he who carries the bow across"
+   },
+   "as_typed": "{?yinitilae_1n} (“he who carries the bow across”)."
+  },
+  "6": {
+   "text": "5. The Polar Star, Ačkaˊp-añaˊi (“nail-star”).",
+   "native": "Ačkaˊp-añaˊi",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Ačkaˊp-añaˊi": "nail-star"
+   },
+   "as_typed": "5. The Polar Star, {?Ac^ka'p-an~a'i} (“nail-star”)."
+  },
+  "7": {
+   "text": "6. The Morning Star, Peˊgeten (“suspended breath”).",
+   "native": "Peˊgeten",
+   "resolved": "ˊ = U+02CA",
+   "doubt": {
+    "Peˊgeten": "Peˊg̣eten"
+   },
+   "meaning": {
+    "Peˊgeten": "suspended breath"
+   },
+   "as_typed": "6. The Morning Star, {?Pe'geten} (“suspended breath”).",
+   "second": {
+    "49": {
+     "read": "Peˊgeten",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "7. The Milky Way, Yaᵋˊveyem (“clay river”).",
+   "native": "Yaᵋˊveyem",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA",
+   "meaning": {
+    "Yaᵋˊveyem": "clay river"
+   },
+   "as_typed": "7. The Milky Way, {?Yae_1'veyem} (“clay river”)."
+  },
+  "9": {
+   "text": "Fig. 58 represents a map of the starry sky drawn by the Koryak Ačeˊpin",
+   "native": "Ačeˊpin",
+   "resolved": "č = c+U+030C | ˊ = U+02CA",
+   "as_typed": "Fig. 58 represents a map of the starry sky drawn by the Koryak {?Ac^e'pin}"
+  },
+  "10": {
+   "text": "of Kamenskoye. In addition to the Milky Way, he seemed to know the fol-"
+  },
+  "11": {
+   "text": "lowing constellations and stars only:"
+  },
+  "12": {
+   "text": "(1) Ursa Major, (2) the Polar Star,"
+  },
+  "13": {
+   "text": "(3) the Pleiades, and (4) Orion. Be-"
+  },
+  "14": {
+   "text": "sides, the last two constellations are"
+  },
+  "15": {
+   "text": "placed on the left side of his map,"
+  },
+  "16": {
+   "text": "instead of on the right. Apparently"
+  },
+  "17": {
+   "text": "Ačeˊpin, who drew that map, made",
+   "native": "Ačeˊpin",
+   "resolved": "č = c+U+030C | ˊ = U+02CA",
+   "as_typed": "{?Ac^e'pin}, who drew that map, made"
+  },
+  "18": {
+   "text": "a mistake when transferring the stars"
+  },
+  "19": {
+   "text": "from the vaulted sky to the map."
+  },
+  "20": {
+   "text": "The wind and the fog are also"
+  },
+  "21": {
+   "text": "regarded as men living in settlements."
+  },
+  "22": {
+   "text": "Thus Wind-Man is called Kɪtɪˊhɪmtɪlaᵋn",
+   "native": "Kɪtɪˊhɪmtɪlaᵋn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B",
+   "as_typed": "Thus Wind-Man is called {?Ki_ti_'hi_mti_lae_1n}"
+  },
+  "23": {
+   "text": "or Kɪtɪy-nɪˊmyisaᵋn (“inhabitant of the",
+   "native": "Kɪtɪy-nɪˊmyisaᵋn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B",
+   "meaning": {
+    "Kɪtɪy-nɪˊmyisaᵋn": "inhabitant of the village of the winds"
+   },
+   "as_typed": "or {?Ki_ti_y-ni_'myisae_1n} (“inhabitant of the"
+  },
+  "24": {
+   "text": "village of the winds”); while Fog-Man"
+  },
+  "25": {
+   "text": "is called Yɪñaˊmtɪlaᵋn, and Fog-Woman,",
+   "native": "Yɪñaˊmtɪlaᵋn",
+   "resolved": "ɪ = U+026A | ñ = n+U+0303 | ˊ = U+02CA | ᵋ = U+1D4B",
+   "as_typed": "is called {Yi_n~a'mti_lae_1n}, and Fog-Woman,"
+  },
+  "26": {
+   "text": "Yɪñaˊm-ñaˊut.",
+   "native": "Yɪñaˊm-ñaˊut",
+   "resolved": "ɪ = U+026A | ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "{?Yi_n~a'm-n~a'ut}."
+  },
+  "27": {
+   "text": "There is no doubt that the primitive"
+  },
+  "28": {
+   "text": "views of nature held by the Koryak are gradually breaking down. In spite"
+  },
+  "29": {
+   "text": "of the fact that the Koryak come in contact only with the lowest representa-"
+  },
+  "30": {
+   "text": "tives of Russian civilization, and that even the formal side of Christianity is"
+  },
+  "31": {
+   "text": "being adopted by them very slowly, the new ideas presented in the mode of"
+  },
+  "32": {
+   "text": "life of the Russians are destroying the Koryak beliefs at an ever-accelerating"
+  },
+  "33": {
+   "text": "rate. Their religion is dwindling down to the mere observation of rites and"
+  },
+  "34": {
+   "text": "of taboos the meaning of which is gradually being lost; and their religious"
+  },
+  "35": {
+   "text": "myths are changing into meaningless tales and fables, or are being forgotten"
+  },
+  "36": {
+   "text": "entirely."
+  },
+  "37": {
+   "text": "It is very interesting to note that a critical attitude toward the ancient"
+  },
+  "38": {
+   "text": "customs does not find equal expression in all places. For instance, the Reindeer"
+  },
+  "39": {
+   "text": "Koryak of the Taigonos Peninsula have assumed a critical attitude toward the"
+  },
+  "40": {
+   "text": "sacred fire-board. Their official chief told me that he has no longer a sacred"
+  },
+  "41": {
+   "text": "fire-board, that he prefers to have real shepherds for his herd. He considers"
+  },
+  "42": {
+   "text": "the drum, however, not only a family guardian, but also the guardian of the"
+  },
+  "43": {
+   "text": "herd. I was unable to acquire for the collection an old drum from the Taigonos"
+  }
+ }
+}

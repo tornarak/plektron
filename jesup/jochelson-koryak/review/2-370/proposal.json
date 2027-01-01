@@ -1,0 +1,44 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "704"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "dog-fur. The flap of shaggy fur sewed on at the neck is raised in the"
+  },
+  "3": {
+   "text": "illustration.¹ This is the way it rests on the corpse, so as to cover the face."
+  },
+  "4": {
+   "text": "The ornamentation is of the same character as in the case of the specimens"
+  },
+  "5": {
+   "text": "in Figs. 205-208, only the embroidery in front is made mostly with colored"
+  },
+  "6": {
+   "text": "silks instead of with the material formerly used for embroidery; namely, sinew-"
+  },
+  "7": {
+   "text": "¹ In the illustration of the funeral coat shown in Part I, Fig. 43, p. 106, this flap is concealed inside so as",
+   "second": {
+    "2": {
+     "read": "¹ In",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "not to cover up the ornamentation on the chest. I call attention to this to prevent the erroneous conclusion that"
+  },
+  "9": {
+   "text": "there are funeral coats without flaps, as is the case with ordinary coats."
+  }
+ }
+}

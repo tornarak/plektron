@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-362.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-362.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-362" HPOS="1192" VPOS="1174" WIDTH="3555" HEIGHT="5239"><TextLine ID="mz_2-362_l2" HPOS="1213" VPOS="1178" WIDTH="217" HEIGHT="117" BASELINE="1213 1243 1430 1243" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 1183 1213 1243 1213 1265 1270 1295 1274 1295 1278 1295 1430 1265 1430 1243 1430 1178 1218 1178 1213 1183"/>
+                        </Shape>
+                        <String CONTENT="696"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-362_l1" HPOS="2354" VPOS="1174" WIDTH="1218" HEIGHT="117" BASELINE="2358 1252 3572 1239" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3524 1174 2354 1183 2358 1252 2358 1291 3567 1278 3572 1239 3563 1200 3524 1174"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-362_l3" HPOS="1192" VPOS="1356" WIDTH="3546" HEIGHT="152" BASELINE="1196 1456 4738 1438" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4400 1365 4369 1365 4352 1382 3992 1382 3875 1356 3871 1356 3867 1356 3862 1356 3832 1382 3728 1360 3723 1360 3719 1360 3671 1382 3086 1360 3082 1360 2887 1386 1803 1369 1799 1369 1794 1369 1790 1369 1760 1391 1252 1369 1248 1369 1244 1369 1192 1391 1196 1456 1196 1486 2002 1508 2007 1508 2011 1508 2102 1482 2514 1482 2544 1503 2549 1503 2553 1503 2557 1503 2696 1482 2791 1503 2796 1503 2800 1503 3299 1499 3303 1499 3307 1499 3338 1477 3693 1499 3697 1499 3849 1473 3893 1495 3897 1495 3901 1495 4473 1473 4656 1495 4660 1495 4664 1495 4738 1464 4738 1438 4729 1382 4439 1382 4413 1365 4400 1365"/>
+                        </Shape>
+                        <String CONTENT="silks. The designs in front are symmetrically arranged. The centre is occu-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-362_l4" HPOS="1200" VPOS="1482" WIDTH="3534" HEIGHT="143" BASELINE="1205 1577 4734 1564" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 1577 1205 1625 4729 1594 4734 1564 4725 1503 3593 1482 3589 1482 3585 1482 3580 1482 3541 1503 1270 1490 1265 1490 1261 1490 1200 1512 1205 1577"/>
+                        </Shape>
+                        <String CONTENT="pied by a double leaf, evidently the same as the leaf with flower which is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-362_l5" HPOS="1196" VPOS="1599" WIDTH="3538" HEIGHT="142" BASELINE="1200 1694 4734 1681" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1694 1200 1720 2367 1741 2371 1741 2375 1741 2380 1741 2414 1720 2657 1720 2791 1741 2796 1741 2800 1741 2895 1720 3676 1737 3680 1737 4088 1715 4591 1737 4595 1737 4729 1711 4734 1681 4729 1625 4630 1599 4625 1599 4621 1599 4617 1599 4569 1620 4213 1599 4209 1599 4205 1599 4200 1599 4174 1620 4135 1599 4131 1599 4127 1599 4122 1599 4118 1599 4088 1625 3901 1625 3780 1599 3776 1599 3602 1620 3559 1599 3554 1599 3550 1599 3546 1599 3468 1625 2718 1603 2713 1603 2566 1625 2505 1603 2501 1603 2497 1603 2492 1603 2488 1603 2458 1625 1881 1607 1877 1607 1872 1607 1807 1629 1708 1607 1703 1607 1504 1629 1473 1607 1469 1607 1465 1607 1235 1607 1231 1607 1226 1607 1222 1607 1196 1625 1200 1694"/>
+                        </Shape>
+                        <String CONTENT="found to the left and to the right in the second position. Adjoining the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-362_l6" HPOS="1200" VPOS="1728" WIDTH="3525" HEIGHT="139" BASELINE="1205 1815 4725 1802" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 1815 1205 1845 2245 1867 2250 1867 4725 1841 4725 1802 4716 1746 2388 1728 2384 1728 2380 1728 2375 1728 2349 1750 1378 1733 1374 1733 1200 1754 1205 1815"/>
+                        </Shape>
+                        <String CONTENT="central leaf is a simple flower, which on the front of the coat occurs again"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-362_l7" HPOS="1196" VPOS="2868" WIDTH="3551" HEIGHT="122" BASELINE="1200 2964 4747 2951" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4664 2873 4621 2873 4604 2873 4569 2890 4252 2890 4218 2873 4187 2873 4174 2873 4157 2886 4122 2873 4101 2873 4057 2873 4014 2873 3971 2873 3966 2873 3776 2886 3684 2873 3667 2873 3624 2873 3593 2873 3550 2890 3498 2868 3494 2868 3489 2868 3485 2868 3429 2890 3117 2868 3112 2868 3108 2868 3021 2890 2960 2868 2956 2868 2952 2868 2947 2868 2891 2890 2830 2868 2826 2868 2822 2868 2817 2868 2744 2890 2622 2868 2618 2868 2614 2868 2562 2890 2497 2868 2492 2868 2488 2868 2484 2868 2479 2868 2449 2890 2289 2873 2284 2873 2280 2873 2210 2894 1235 2873 1231 2873 1226 2873 1222 2873 1196 2890 1200 2964 1200 2990 4747 2977 4747 2951 4738 2890 4669 2873 4664 2873"/>
+                        </Shape>
+                        <String CONTENT="following the flower with double leaf. Under the left arm of the coat the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-362_l8" HPOS="1196" VPOS="3003" WIDTH="3538" HEIGHT="130" BASELINE="1200 3085 4734 3068" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 3085 1200 3111 1612 3133 1617 3133 1621 3133 1625 3133 1656 3111 2054 3128 2059 3128 2241 3107 2336 3128 2341 3128 2345 3128 2349 3128 2419 3107 2540 3128 2544 3128 2549 3128 2609 3107 2800 3128 2804 3128 3017 3102 3433 3124 3437 3124 3606 3102 3719 3124 3723 3124 3919 3098 3992 3120 3997 3120 4001 3120 4729 3098 4734 3068 4725 3011 1322 3003 1317 3003 1196 3024 1200 3085"/>
+                        </Shape>
+                        <String CONTENT="symmetry is broken by the insertion of a single flower in place of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-362_l9" HPOS="1200" VPOS="3120" WIDTH="3534" HEIGHT="134" BASELINE="1205 3202 4734 3189" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3202 1205 3232 2336 3254 2341 3254 2345 3254 2349 3254 2384 3232 3268 3250 3273 3250 4729 3224 4734 3189 4725 3133 1226 3120 1222 3120 1218 3120 1213 3120 1213 3124 1200 3133 1205 3202"/>
+                        </Shape>
+                        <String CONTENT="flower with double leaf, which occupies the corresponding place under the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-362_l10" HPOS="1200" VPOS="6036" WIDTH="3538" HEIGHT="156" BASELINE="1205 6144 4738 6118" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4712 6066 4669 6045 4660 6040 4625 6036 4621 6036 4569 6058 4326 6036 4322 6036 4131 6062 3953 6040 3949 6040 3945 6040 3940 6040 3906 6066 3611 6066 3563 6040 3559 6040 3554 6040 3550 6040 3489 6066 2969 6045 2965 6045 2960 6045 2956 6045 2926 6071 2882 6049 2878 6049 2874 6049 2471 6071 2410 6049 2406 6049 2401 6049 2397 6049 2393 6049 2367 6075 2297 6053 2293 6053 2289 6053 1985 6075 1864 6053 1859 6053 1855 6053 1781 6079 1257 6058 1252 6058 1248 6058 1200 6079 1205 6144 1205 6170 1343 6192 1348 6192 1352 6192 1443 6170 1669 6188 1673 6188 2046 6166 2176 6188 2180 6188 2184 6188 2250 6166 2323 6188 2328 6188 2332 6188 2479 6162 2865 6183 2869 6183 2874 6183 2878 6183 2908 6162 3429 6179 3433 6179 3437 6179 3485 6157 3550 6179 3554 6179 3559 6179 3841 6175 3845 6175 3849 6175 3875 6153 3997 6175 4001 6175 4005 6175 4057 6153 4140 6175 4144 6175 4148 6175 4374 6149 4695 6170 4699 6170 4703 6170 4708 6170 4738 6144 4738 6118 4734 6075 4712 6066"/>
+                        </Shape>
+                        <String CONTENT="right arm. On the back we find four single flowers, all turned in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-362_l11" HPOS="1205" VPOS="6175" WIDTH="3533" HEIGHT="121" BASELINE="1209 6261 4738 6240" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 6261 1209 6287 4027 6296 4031 6296 4226 6274 4673 6292 4677 6292 4682 6292 4738 6266 4738 6240 4729 6175 1985 6175 1981 6175 1976 6175 1903 6196 1508 6179 1504 6179 1205 6201 1209 6261"/>
+                        </Shape>
+                        <String CONTENT="same direction. The color-scheme seems very irregular. In front the central"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-362_l12" HPOS="1205" VPOS="6292" WIDTH="3520" HEIGHT="121" BASELINE="1209 6374 4725 6361" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 6348 1209 6374 1209 6409 4721 6413 4725 6361 4716 6305 1244 6292 1239 6292 1235 6292 1231 6292 1205 6348"/>
+                        </Shape>
+                        <String CONTENT="field is blue with a red leaf. The two adjoining fields are bright yellow,"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

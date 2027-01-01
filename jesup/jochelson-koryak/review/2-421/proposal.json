@@ -1,0 +1,156 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "755",
+   "note": "small vertical speck just left of 755 inside the folio box",
+   "class": "artifact"
+  },
+  "2": {
+   "text": "the present Chukchee irkaᵋlaˊul, Koryak “transformed men” contracted marriage",
+   "native": "irkaᵋlaˊul",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA",
+   "doubt": {
+    "irkaᵋlaˊul": "raised e-like mark may be ᵉ (U+1D49) rather than ᵋ"
+   },
+   "as_printed": {
+    "irkaᵋlaˊul": "dotted i; raised ᵋ directly followed by laˊul, no acute or hyphen after ᵋ"
+   },
+   "second": {
+    "34": {
+     "read": "irkaᵋlaˊul,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "with men, or, when there was another real wife, would be kept as concubines,"
+  },
+  "4": {
+   "text": "and lived with the so-called husband in improper intimacy. This, of course,"
+  },
+  "5": {
+   "text": "cannot be treated as a normal institution of marriage. Such cases were few"
+  },
+  "6": {
+   "text": "in number. Bogoras states that among three thousand Kolyma Chukchee he"
+  },
+  "7": {
+   "text": "registered five cases of men who were believed to be transformed into women;"
+  },
+  "8": {
+   "text": "but of these, only two were “married” to other men.¹ I think abnormal"
+  },
+  "9": {
+   "text": "sexual relations have developed under the influence of the ideas concerning"
+  },
+  "10": {
+   "text": "shamanistic power, which the “metamorphosed” men obtain from the spirits"
+  },
+  "11": {
+   "text": "at whose bidding and with whose help the change of sex is accomplished."
+  },
+  "12": {
+   "text": "These beliefs have found fertile soil in individuals of abnormal physical"
+  },
+  "13": {
+   "text": "and psychical development. With the decadence of shamanism among the"
+  },
+  "14": {
+   "text": "Koryak, and the Russianization of the Kamchadal, these practices have"
+  },
+  "15": {
+   "text": "disappeared in both tribes."
+  },
+  "16": {
+   "text": "POLYANDRY. — I had occasion to observe among the Reindeer Chukchee"
+  },
+  "17": {
+   "text": "of the Kolyma tundra that they would exchange wives for the night, or that"
+  },
+  "18": {
+   "text": "the wife would be placed at the disposal of the transient guest, while the"
+  },
+  "19": {
+   "text": "husband would go off to his herd. Mr. Bogoras, who has studied this ques-"
+  },
+  "20": {
+   "text": "tion more closely, considers this wife-exchange among the Chukchee as a"
+  },
+  "21": {
+   "text": "form of group-marriage. The right of two men to each other’s wife is"
+  },
+  "22": {
+   "text": "stipulated by the mutual agreement of the husbands.² This marriage-union"
+  },
+  "23": {
+   "text": "is contracted mainly among kinsmen (excepting brothers), such as cousins and"
+  },
+  "24": {
+   "text": "second-cousins. A union like this may be contracted among unrelated men"
+  },
+  "25": {
+   "text": "as well. Not infrequently this contract is entered into by a married man and"
+  },
+  "26": {
+   "text": "a bachelor, who thus pledges his future wife to his friend. Each Chukchee"
+  },
+  "27": {
+   "text": "may contract such a union with several persons, who are called “friends in"
+  },
+  "28": {
+   "text": "wives.” The result of such a union is a polygynic-polyandric group-marriage."
+  },
+  "29": {
+   "text": "The families participating in such a marriage-union retain, nevertheless, their"
+  },
+  "30": {
+   "text": "own economic independence, and the children are considered as belonging"
+  },
+  "31": {
+   "text": "to the head of the family in which they are born."
+  },
+  "32": {
+   "text": "In Steller’s³ description of Kamchatka we find a passage in which it"
+  },
+  "33": {
+   "text": "is stated that friends sometimes agree to exchange wives. It is to be regret-"
+  },
+  "34": {
+   "text": "ted that Steller gives no detailed information concerning the character of"
+  },
+  "35": {
+   "text": "such agreements."
+  },
+  "36": {
+   "text": "Krasheninnikoff says that the Reindeer Koryak are jealous beyond meas-"
+  },
+  "37": {
+   "text": "ure, and may kill their wives on the mere suspicion of faithlessness.⁴ On"
+  },
+  "38": {
+   "text": "the other hand, he compares the Maritime Koryak with the Chukchee, and"
+  },
+  "39": {
+   "text": "alleges that among them the host’s wives and daughters are given over to"
+  },
+  "40": {
+   "text": "¹ See Bogoras, Brief Report, p. 31."
+  },
+  "41": {
+   "text": "² For the same marriage-customs among the western Eskimo, see Nelson, p. 292."
+  },
+  "42": {
+   "text": "³ See Steller, p. 347."
+  },
+  "43": {
+   "text": "⁴ See Krasheninnikoff, II, p. 201."
+  }
+ }
+}

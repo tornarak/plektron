@@ -1,0 +1,18 @@
+{
+ "ref": "1-160",
+ "reviewed": {
+  "file": "mz/zones/koryak-1-160.xml",
+  "bands_sha256": "f1d2d9fa26c6d940431d78004a39bc40e262a725d453b4a78b809b31c88e810b",
+  "lines_sha256": "a244f358528754016a7e0d8c68272422e4e8f84e1bc56c6d596e90cc5aaa5402"
+ },
+ "bands": 7,
+ "edits": [
+  {
+   "op": "merge",
+   "band": 5,
+   "why": "the coordinator, off the scan: line 18 goes on from line 17, which opens the paragraph; line 27 is set in, and its band stands"
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

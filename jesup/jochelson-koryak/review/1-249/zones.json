@@ -1,0 +1,11 @@
+{"ref": "1-249",
+ "reviewed": {"file": "mz/zones/koryak-1-249.xml",
+              "bands_sha256": "5ef19bb8e3fc68d9b833c2f72daebf21bb73d053604f0c9a5e0a032671f9aa92",
+              "lines_sha256": "8ca2f0f08102dfca4eddecf7d5cbaa9247c058226e8d038263bbfe572739bb91"},
+ "bands": 6,
+ "edits": [
+   {"op": "add", "y0": 6016, "y1": 6233, "label": "MainZone-Other",
+    "why": "The two unbanded lines at the foot are \"Told by Kiˊuña, a Maritime Koryak woman, in the village / of Big Itkana, Feb. 14, 1901.\" — an attribution under a tale, which the book's conventions make a MainZone-Other band of its own, its second line with it; the machine left both lines in no band."}
+ ],
+ "notes": [],
+ "questions": []}

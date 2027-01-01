@@ -1,0 +1,10 @@
+{"ref": "1-409",
+ "reviewed": {"file": "mz/zones/koryak-1-409.xml", "bands_sha256": "ec6a612d408276ec2bc391964c08987e239bb1f5aaa565d1e99590078bc9b5af",
+              "lines_sha256": "abe48f98c6c5436a2c5b64ed261e26309110ec29b507b64873f69471eaa4413f"},
+ "bands": 4,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "line 40 'ESKIMO AND INDIAN ELEMENTS.' is the heading over the list that follows; the book's convention puts the List of Episodes (1-407 to 1-426) in one MainZone-Other band a page under its headings, and a heading over a list is in the list's band, not a band of its own"},
+   {"op": "merge", "band": 4, "why": "lines 41-53 are the continuation of the same List of Episodes page under the heading 'ESKIMO AND INDIAN ELEMENTS.'; the convention makes the whole page one MainZone-Other band, the numbers hanging left and no entry a paragraph"}
+ ],
+ "notes": [],
+ "questions": []}

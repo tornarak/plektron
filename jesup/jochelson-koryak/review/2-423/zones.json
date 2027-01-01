@@ -1,0 +1,10 @@
+{"ref": "2-423",
+ "reviewed": {"file": "mz/zones/koryak-2-423.xml", "bands_sha256": "71317de5d51bfbd9606313f037628b6dc03ec51e5114fc7f8459a48364b6ae98",
+              "lines_sha256": "830728fa86bc515013c46613c4bff05e35df7c65d4cf260d57a331c221da821b"},
+ "bands": 4,
+ "edits": [
+   {"op": "split", "line": 23, "label": "MainZone-P", "why": "line 23 starts at x 1391 against the margin 1174-1183 (~210 px indent): a new paragraph opening inside band 3, which must split here as MainZone-P (the line before ends the previous paragraph)"},
+   {"op": "split", "line": 39, "label": "MainZone-P", "why": "line 39 starts at x 1404 against the margin 1183 (~220 px indent): the paragraph 'The Koryak are very fond of children' opens here"}
+ ],
+ "notes": [],
+ "questions": []}

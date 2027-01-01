@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="2-183" first="mz_2-183_l41" last="mz_2-183_l44" seen="801c869067" status="proposed" by="model:claude-opus-5-6" note="measurements against dot leaders, two columns; the table runs on at the head of 2-184">
+  <table>
+    <row><cell>Greatest width of front board (i)</cell> <cell>22.0 cm.</cell></row>
+    <row><cell>Greatest width (19 cm. aft from the stem)</cell> <cell>26.5 cm.</cell></row>
+    <row><cell>Width at 1st thwart</cell> <cell>26.3 cm.</cell></row>
+    <row><cell>Width at 2d thwart</cell> <cell>25.0 cm.</cell></row>
+  </table>
+</patch>

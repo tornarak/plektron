@@ -1,0 +1,61 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "382"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "The same passage (BOAS and HUNT, Kwakiutl Texts, p. 45)."
+  },
+  "3": {
+   "text": "Similar episodes (BOAS, Indianische Sagen, pp. 162, 235, 282)."
+  },
+  "4": {
+   "text": "Athapascan. — A man cuts off the head of his wife’s lover (FARRAND, Chilcotin Indians, p. 45)"
+  },
+  "5": {
+   "text": "74. The Fox takes off her privates to dry (p. 182)."
+  },
+  "6": {
+   "text": "Coast of Southern British Columbia. — In former times women could take off their privates"
+  },
+  "7": {
+   "text": "(BOAS, Indianische Sagen, p. 72)."
+  },
+  "8": {
+   "text": "Athapascan. — Raven persuades some women to take off their privates and hang them in"
+  },
+  "9": {
+   "text": "trees, after which he has intercourse with then (FARRAND, Chilcotin Indians, p. 19).",
+   "misprint": {
+    "then": "them"
+   }
+  },
+  "10": {
+   "text": "75. Creator eats excrement (p. 190)."
+  },
+  "11": {
+   "text": "Gull-Man says to Raven-Man, “You live on dog-meat and pick up excrement” (p. 199)."
+  },
+  "12": {
+   "text": "Coast of Northern British Columbia. — The raven Txäˊmsem eats the contents of the",
+   "native": "Txäˊmsem",
+   "resolved": "ä = a+U+0308 | ˊ = U+02CA",
+   "second": {
+    "64": {
+     "read": "Txäˊmsem",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "slave’s stomach. The slave says, “He eats excrement” (BOAS, Tsimshian Texts, p. 41)."
+  }
+ }
+}

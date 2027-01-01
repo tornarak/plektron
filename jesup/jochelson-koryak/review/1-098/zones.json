@@ -1,0 +1,11 @@
+{"ref": "1-098",
+ "reviewed": {"file": "mz/zones/koryak-1-098.xml",
+              "bands_sha256": "aeae63954a1b8e1ecd7de5630c7d5649ae8d4782db545d81fdd99b2bc2f86a8a",
+              "lines_sha256": "7fb9832d472446ca5febd33aa4ca60a6965222670afede59c5f802beb84f3627"},
+ "bands": 4,
+ "edits": [
+   {"op": "add-line", "x0": 1460, "y0": 1126, "x1": 1552, "y1": 1198,
+    "why": "the folio '72' at the left of the running head is printed but held by no line (the unlined row); convention: the running head and its page number stay as the machine has them, and only a page number that is in no line is put right"}
+ ],
+ "notes": [],
+ "questions": []}

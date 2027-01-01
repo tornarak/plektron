@@ -1,0 +1,295 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "119"
+  },
+  "2": {
+   "text": "among the Eskimo, who call the owner inua, as well as among other Siberian",
+   "native": "inua",
+   "meaning": {
+    "inua": "owner"
+   },
+   "language": {
+    "inua": "ypk"
+   }
+  },
+  "3": {
+   "text": "tribes. In discussing the Koryak myths I shall point out the identity of the"
+  },
+  "4": {
+   "text": "elements of which they are composed with episodes from Indian myths, and"
+  },
+  "5": {
+   "text": "how insignificant is the number of Siberian-Asiatic ideas in the Koryak tales."
+  },
+  "6": {
+   "text": "I will not attempt to draw any positive conclusions in regard to their religious"
+  },
+  "7": {
+   "text": "conceptions, but will offer here some comparative material to students better"
+  },
+  "8": {
+   "text": "acquainted with Eskimo-Indian beliefs. I consider the concept that the kalau",
+   "native": "kalau",
+   "language": {
+    "kalau": "kpy"
+   }
+  },
+  "9": {
+   "text": "form a separate class of beings absolutely hostile to men, as due to the influence"
+  },
+  "10": {
+   "text": "of the Asiatic dualistic conception of supernatural powers. The North American"
+  },
+  "11": {
+   "text": "Indians believe that dwellers of the sky, and cannibals evilly disposed toward"
+  },
+  "12": {
+   "text": "men, reside side by side with benevolent agents in one and the same sky.¹"
+  },
+  "13": {
+   "text": "The Eskimo “master” may become a tornaq, a spirit which may be a guardian",
+   "native": "tornaq",
+   "meaning": {
+    "tornaq": "a spirit which may be a guardian of man, or hostile to him"
+   },
+   "language": {
+    "tornaq": "ypk"
+   }
+  },
+  "14": {
+   "text": "of man, or hostile to him.² It is true that many Koryak guardians are called"
+  },
+  "15": {
+   "text": "kalak or kamak, and correspond in this respect to the Eskimo tornaq; but",
+   "native": "kalak kamak tornaq",
+   "language": {
+    "kalak": "kpy",
+    "kamak": "kpy",
+    "tornaq": "ypk"
+   }
+  },
+  "16": {
+   "text": "the class of kalau which commit exclusively evil acts does not seem to occur",
+   "native": "kalau",
+   "language": {
+    "kalau": "kpy"
+   }
+  },
+  "17": {
+   "text": "in American mythologies. The evil kalau correspond exactly to the Yakut",
+   "native": "kalau",
+   "language": {
+    "kalau": "kpy"
+   }
+  },
+  "18": {
+   "text": "abasylaˊr. The Yakut evil spirits (abasylaˊr) are cannibals, and particularly",
+   "native": "abasylaˊr abasylaˊr",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "abasylaˊr": "evil spirits"
+   },
+   "language": {
+    "abasylaˊr": "sah"
+   }
+  },
+  "19": {
+   "text": "soul-eaters; and their characteristic peculiarity, like that of the Chukchee kelet",
+   "native": "kelet",
+   "language": {
+    "kelet": "ckt"
+   },
+   "as_printed": {
+    "kelet": "scan shows k-e-l-e-t, final t printed"
+   },
+   "second": {
+    "96": {
+     "read": "kelet",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "20": {
+   "text": "and the Koryak kalau, is that they are fond of human liver.",
+   "native": "kalau",
+   "language": {
+    "kalau": "kpy"
+   }
+  },
+  "21": {
+   "text": "For purposes of comparison I will state here briefly the classification of"
+  },
+  "22": {
+   "text": "supernatural beings of the Yakut, so far as it is known from my own investi-"
+  },
+  "23": {
+   "text": "gations and from those of other authors."
+  },
+  "24": {
+   "text": "The religious system of the Yakut is well developed. The class of creative"
+  },
+  "25": {
+   "text": "and benevolent deities are called creators (ayiˊ). They live in the sky, on its",
+   "native": "ayiˊ",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "ayiˊ": "creators"
+   },
+   "language": {
+    "ayiˊ": "sah"
+   }
+  },
+  "26": {
+   "text": "eastern side. The majority of them have special names and functions. The"
+  },
+  "27": {
+   "text": "Supreme Being and the chief of the benevolent deities is called Lord-Bright-"
+  },
+  "28": {
+   "text": "Creator (Ayiˊ-Uruˊñ-Toyoˊn). He also personifies the sun. The Chukchee idea",
+   "native": "Ayiˊ-Uruˊñ-Toyoˊn",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Ayiˊ-Uruˊñ-Toyoˊn": "Lord-Bright-Creator"
+   },
+   "language": {
+    "Ayiˊ-Uruˊñ-Toyoˊn": "sah"
+   }
+  },
+  "29": {
+   "text": "of vaˊɪrg̣in³ apparently corresponds to the Yakut ayiˊ.",
+   "native": "vaˊɪrg̣in ayiˊ",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323",
+   "doubt": {
+    "vaˊɪrg̣in": "g̣ => the mark under g looks like an open ring with a downward stem; read as g with dot below"
+   },
+   "language": {
+    "vaˊɪrg̣in": "ckt",
+    "ayiˊ": "sah"
+   },
+   "second": {
+    "13": {
+     "read": "of vaˊɪrg̣in³",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "Abasyˊ (pl. abasylaˊr) is a word which indicates everything evil and",
+   "native": "Abasyˊ abasylaˊr",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Abasyˊ": "everything evil and harmful in nature and spirits hostile to men"
+   },
+   "language": {
+    "Abasyˊ": "sah",
+    "abasylaˊr": "sah"
+   }
+  },
+  "31": {
+   "text": "harmful in nature⁴ and spirits hostile to men. Abasylaˊr are divided into",
+   "native": "Abasylaˊr",
+   "resolved": "ˊ = U+02CA",
+   "language": {
+    "Abasylaˊr": "sah"
+   }
+  },
+  "32": {
+   "text": "“upper,” living in heaven, occupying its western part, and having Great Master"
+  },
+  "33": {
+   "text": "or Great-Lord (Uḷuˊ-Toyoˊn) as their chief; “middle,” living in the “middle",
+   "native": "Uḷuˊ-Toyoˊn",
+   "resolved": "ˊ = U+02CA | ḷ = l+U+0323",
+   "meaning": {
+    "Uḷuˊ-Toyoˊn": "Great-Lord"
+   },
+   "language": {
+    "Uḷuˊ-Toyoˊn": "sah"
+   }
+  },
+  "34": {
+   "text": "place” (ortoˊ-doiduˊ), that is, on earth; and “lower,” inhabiting the lower (allarāˊ-",
+   "native": "ortoˊ-doiduˊ allarāˊ-",
+   "resolved": "ˊ = U+02CA | ā = a+U+0304",
+   "meaning": {
+    "ortoˊ-doiduˊ": "middle place"
+   },
+   "language": {
+    "ortoˊ-doiduˊ": "sah",
+    "allarāˊ-": "sah"
+   }
+  },
+  "35": {
+   "text": "doiduˊ), subterranean world.",
+   "native": "doiduˊ",
+   "resolved": "ˊ = U+02CA",
+   "language": {
+    "doiduˊ": "sah"
+   }
+  },
+  "36": {
+   "text": "Iččiˊ (“owner”) corresponds to the Eskimo inua; but not all objects have",
+   "native": "Iččiˊ inua",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "meaning": {
+    "Iččiˊ": "owner"
+   },
+   "language": {
+    "Iččiˊ": "sah",
+    "inua": "ypk"
+   }
+  },
+  "37": {
+   "text": "iččiˊ, only the more insignificant ones. They are rather malevolent than benev-",
+   "native": "iččiˊ",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "language": {
+    "iččiˊ": "sah"
+   }
+  },
+  "38": {
+   "text": "olent by nature, and approach closer the abasyˊ than ayiˊ.",
+   "native": "abasyˊ ayiˊ",
+   "resolved": "ˊ = U+02CA",
+   "language": {
+    "abasyˊ": "sah",
+    "ayiˊ": "sah"
+   }
+  },
+  "39": {
+   "text": "Tañaraˊ is a word which at present indicates heaven, the Christian God,",
+   "native": "Tañaraˊ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Tañaraˊ": "heaven, the Christian God, and images of the saints of the Greek-Catholic Church (icons)"
+   },
+   "language": {
+    "Tañaraˊ": "sah"
+   }
+  },
+  "40": {
+   "text": "and images of the saints of the Greek-Catholic Church (icons); but formerly,"
+  },
+  "41": {
+   "text": "¹ Boas, Bella Coola Indians, pp. 32, 36."
+  },
+  "42": {
+   "text": "² Id., Baffin-Land Eskimo, p. 236."
+  },
+  "43": {
+   "text": "³ See p. 24."
+  },
+  "44": {
+   "text": "⁴ See Pekarsky, p. 3."
+  }
+ }
+}

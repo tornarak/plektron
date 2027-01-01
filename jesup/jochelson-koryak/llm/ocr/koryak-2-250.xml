@@ -1,0 +1,155 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-250.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-250.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-250" HPOS="1166" VPOS="1174" WIDTH="3581" HEIGHT="5239"><TextLine ID="mz_2-250_l1" HPOS="1183" VPOS="1174" WIDTH="199" HEIGHT="100" BASELINE="1187 1252 1382 1243" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 1252 1187 1274 1382 1269 1382 1243 1369 1174 1183 1178 1187 1252"/>
+                        </Shape>
+                        <String CONTENT="594"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-250_l2" HPOS="2341" VPOS="1174" WIDTH="1213" HEIGHT="104" BASELINE="2341 1243 3554 1243" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3515 1174 2375 1174 2341 1191 2341 1243 2341 1278 3554 1274 3554 1243 3546 1222 3515 1174"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-250_l3" HPOS="1170" VPOS="1369" WIDTH="3577" HEIGHT="117" BASELINE="1174 1447 4747 1438" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 1447 1174 1473 4738 1486 4747 1438 4738 1378 1170 1369 1174 1447"/>
+                        </Shape>
+                        <String CONTENT="long legs, reaching up to the thighs, where they are tied or buttoned on to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-250_l4" HPOS="1174" VPOS="1486" WIDTH="3542" HEIGHT="108" BASELINE="1174 1560 4716 1560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 1560 1174 1594 4716 1594 4716 1560 4712 1486 1174 1499 1174 1560"/>
+                        </Shape>
+                        <String CONTENT="short loin-breeches. Nelson says that the lower garments of the women of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-250_l5" HPOS="1166" VPOS="1599" WIDTH="3542" HEIGHT="116" BASELINE="1170 1681 4708 1672" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 1681 1170 1715 4703 1707 4708 1672 4699 1616 1209 1599 1205 1599 1200 1599 1196 1599 1166 1612 1170 1681"/>
+                        </Shape>
+                        <String CONTENT="the Alaskan Eskimo are boots and trousers combined,¹ while Murdoch says"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-250_l6" HPOS="1170" VPOS="1741" WIDTH="3538" HEIGHT="96" BASELINE="1170 1802 4708 1802" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 1802 1170 1837 4703 1837 4708 1802 4703 1741 1170 1741 1170 1802"/>
+                        </Shape>
+                        <String CONTENT="of the Eskimo of Point Barrow that women’s trousers are combined with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-250_l7" HPOS="1170" VPOS="1837" WIDTH="2540" HEIGHT="134" BASELINE="1174 1923 3710 1910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 1923 1174 1954 2843 1971 2848 1971 3030 1949 3667 1967 3671 1967 3676 1967 3680 1967 3710 1945 3710 1910 3697 1837 1170 1854 1174 1923"/>
+                        </Shape>
+                        <String CONTENT="boots, and that at times even men wear such trousers.²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-250_l8" HPOS="1413" VPOS="1980" WIDTH="3303" HEIGHT="100" BASELINE="1413 2036 4716 2036" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1413 2036 1413 2080 4716 2080 4716 2036 4716 1980 1413 1980 1413 2036"/>
+                        </Shape>
+                        <String CONTENT="Winter Foot-Gear. — Most of the winter foot gear consists of fur boots"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-250_l9" HPOS="1179" VPOS="5672" WIDTH="3537" HEIGHT="126" BASELINE="1183 5767 4716 5754" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4647 5681 4604 5681 4599 5681 4582 5689 4473 5681 4473 5681 4430 5681 4387 5681 4343 5681 4300 5681 4283 5681 4265 5694 3780 5694 3723 5681 3693 5681 3650 5681 3615 5681 3589 5689 3572 5681 3563 5681 3520 5676 3498 5676 3429 5694 2601 5676 2566 5676 2523 5676 2479 5676 2436 5676 2393 5676 2375 5672 2345 5698 1209 5676 1183 5685 1179 5689 1183 5767 1183 5798 4712 5785 4716 5754 4712 5694 4673 5681 4647 5681"/>
+                        </Shape>
+                        <String CONTENT="(plaˊkɪt) and stockings reaching up to the knees. The boots are usually made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-250_l10" HPOS="1187" VPOS="5819" WIDTH="3529" HEIGHT="91" BASELINE="1187 5880 4716 5880" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4712 5819 1187 5819 1187 5880 1187 5910 4716 5910 4716 5880 4716 5824 4712 5819"/>
+                        </Shape>
+                        <String CONTENT="of the skin of the reindeer-leg. Its fur is short, glossy, and of greater dura-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-250_l11" HPOS="1183" VPOS="5910" WIDTH="3529" HEIGHT="117" BASELINE="1187 6001 4712 5993" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4699 5932 4569 5910 4565 5910 4456 5936 4044 5936 4014 5910 4010 5910 4005 5910 4001 5910 3997 5910 3949 5932 3893 5910 3888 5910 3676 5910 3671 5910 3667 5910 3663 5910 3632 5932 3411 5910 3407 5910 3143 5932 2947 5910 2943 5910 2939 5910 2861 5936 2401 5915 2397 5915 2297 5936 2241 5915 2236 5915 2232 5915 2228 5915 2141 5936 2011 5915 2007 5915 2002 5915 1916 5936 1816 5915 1812 5915 1807 5915 1729 5936 1556 5915 1552 5915 1547 5915 1469 5936 1183 5928 1187 6001 1187 6027 4708 6019 4712 5993 4708 5971 4699 5932"/>
+                        </Shape>
+                        <String CONTENT="bility than the fur of other parts of the reindeer. Men’s boots are either"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-250_l12" HPOS="1179" VPOS="6036" WIDTH="3533" HEIGHT="139" BASELINE="1179 6118 4712 6118" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 6118 1179 6149 1456 6149 1486 6170 1491 6170 1495 6170 1500 6170 1708 6149 1872 6170 1877 6175 2102 6175 2102 6170 2106 6170 2111 6170 2141 6149 2475 6170 2479 6170 2583 6149 3771 6170 3776 6170 3780 6170 3836 6149 4122 6170 4127 6170 4500 6149 4651 6170 4656 6170 4660 6170 4712 6144 4712 6118 4712 6062 4552 6036 4547 6036 4543 6036 4478 6058 4278 6036 4274 6036 4270 6036 4205 6058 3637 6036 3632 6036 3472 6058 3359 6036 3355 6036 3351 6036 3268 6058 3060 6036 3056 6036 2943 6058 2748 6036 2744 6036 2739 6036 2735 6036 2705 6062 2488 6062 2354 6036 2349 6036 2345 6036 2341 6036 2306 6062 2102 6062 2046 6036 2041 6036 2037 6036 2033 6036 2028 6036 1998 6062 1682 6062 1508 6036 1504 6036 1500 6036 1421 6058 1235 6036 1231 6036 1226 6036 1179 6058 1179 6118"/>
+                        </Shape>
+                        <String CONTENT="short (Fig. 123, a), reaching a little above the ankle, or they have legs"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-250_l14" HPOS="1170" VPOS="6140" WIDTH="3550" HEIGHT="156" BASELINE="1170 6240 4720 6240" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 6140 4720 6140 4720 6296 1170 6296"/>
+                        </Shape>
+                        <String CONTENT="extending up to the knee (see Plate XXXV, Fig. 2). Both styles have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-250_l15" HPOS="1369" VPOS="6309" WIDTH="525" HEIGHT="100" BASELINE="1374 6365 1894 6374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1374 6365 1369 6400 1885 6409 1894 6374 1890 6318 1374 6309 1374 6365"/>
+                        </Shape>
+                        <String CONTENT="¹ Nelson, p. 30."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-250_l16" HPOS="2874" VPOS="6313" WIDTH="594" HEIGHT="100" BASELINE="2874 6370 3468 6370" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2874 6370 2874 6413 3468 6413 3468 6370 3468 6318 2874 6313 2874 6370"/>
+                        </Shape>
+                        <String CONTENT="² Murdoch, p. 126."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

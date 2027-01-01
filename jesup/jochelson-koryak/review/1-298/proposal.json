@@ -1,0 +1,176 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "254"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "Once Big-Raven went outside and looked around. Large beads were"
+  },
+  "3": {
+   "text": "falling down with snowflakes. He said to his folks, “It looks as though guests"
+  },
+  "4": {
+   "text": "were coming from the clouds to visit us. It used to be the same way before:"
+  },
+  "5": {
+   "text": "whenever the cloud-people were about to visit us, beads would begin to fall"
+  },
+  "6": {
+   "text": "with the snow.” Soon they saw Emeˊmqut and his wife coming down, followed",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "with the snow.” Soon they saw {Eme'mqut} and his wife coming down, followed"
+  },
+  "7": {
+   "text": "by the cloud-people. His reindeer had iron antlers and iron hoofs, and as"
+  },
+  "8": {
+   "text": "they ran it sounded like pealing thunder. The cloud-dwellers followed in the"
+  },
+  "9": {
+   "text": "rear, Cloud-Man among them. They came down to the earth. Emeˊmqut",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "rear, Cloud-Man among them. They came down to the earth. {Eme'mqut}"
+  },
+  "10": {
+   "text": "gave his sister Yiñeˊa-ñeˊut in marriage to Cloud-Man. After they had thus",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "gave his sister {Yin~e'a-n~e'ut} in marriage to Cloud-Man. After they had thus"
+  },
+  "11": {
+   "text": "become related to Emeˊmqut’s family, the cloud-dwellers remained with Big-",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "become related to {Eme'mqut}’s family, the cloud-dwellers remained with Big-"
+  },
+  "12": {
+   "text": "Raven through the summer."
+  },
+  "13": {
+   "text": "Early in the summer, Big-Raven, with the help of his people, launched"
+  },
+  "14": {
+   "text": "his skin boats. After the festival¹ was over, they went whale-hunting. They"
+  },
+  "15": {
+   "text": "killed a whale. Emeˊmqut, Cloud-Man, and the rest of the people, dragged",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "killed a whale. {Eme'mqut}, Cloud-Man, and the rest of the people, dragged"
+  },
+  "16": {
+   "text": "it ashore. At that time Kĭluˊ went out of the house and shouted back through",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "it ashore. At that time {Ki)lu'} went out of the house and shouted back through"
+  },
+  "17": {
+   "text": "the opening, “They are coming, they must be towing a whale!” Mitiˊ would",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "the opening, “They are coming, they must be towing a whale!” {Miti'} would"
+  },
+  "18": {
+   "text": "not believe her, and said, “Kĭluˊ, surely you are lying!” She sent her younger",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "not believe her, and said, “{Ki)lu'}, surely you are lying!” She sent her younger"
+  },
+  "19": {
+   "text": "daughter, Čan˙aˊi-ñaˊut, to see whether it was true. She went out, looked, and",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | n˙ = n+U+02D9 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "daughter, {C^an*a'i-n~a'ut}, to see whether it was true. She went out, looked, and"
+  },
+  "20": {
+   "text": "shouted into the house, “It is true: they are towing a whale!” The skin"
+  },
+  "21": {
+   "text": "boats with the whale were approaching the shore."
+  },
+  "22": {
+   "text": "Then Mitiˊ, Haˊna, Yiñeˊa-ñeˊut Čan˙aˊi-ñaˊut, and Kĭluˊ put on embroidered",
+   "native": "Mitiˊ Haˊna Yiñeˊa-ñeˊut Čan˙aˊi-ñaˊut Kĭluˊ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | Č = C+U+030C | n˙ = n+U+02D9 | ĭ = i+U+0306",
+   "as_typed": "Then {Miti'}, {?Ha'na}, {Yin~e'a-n~e'ut} {C^an*a'i-n~a'ut}, and {Ki)lu'} put on embroidered"
+  },
+  "23": {
+   "text": "dancing-clothes and went out with fire-brands to meet the whale. They sang"
+  },
+  "24": {
+   "text": "and danced on the shore. The people hauled the whale ashore, and began"
+  },
+  "25": {
+   "text": "to carve it. They cut it to pieces, and carried meat and blubber into the"
+  },
+  "26": {
+   "text": "storehouse. On the following day they built inside their house a hut of sedges"
+  },
+  "27": {
+   "text": "for the whale, and made drums, covering them with the pleura of the whale"
+  },
+  "28": {
+   "text": "and with the membrane of its liver. Then they beat the drum and sang."
+  },
+  "29": {
+   "text": "The festival of welcoming the whale was over. They divided the meat,"
+  },
+  "30": {
+   "text": "blubber, and skin. Then Emeˊmqut said, “Let us go up to the river: the",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "blubber, and skin. Then {Eme'mqut} said, “Let us go up to the river: the"
+  },
+  "31": {
+   "text": "women shall pick berries and roots for the feast in celebration of the whale’s"
+  },
+  "32": {
+   "text": "home-sending.” They went up the stream in their skin boat, landed at a place"
+  },
+  "33": {
+   "text": "abounding in berries; and the women picked berries, dug roots, picked willow-"
+  },
+  "34": {
+   "text": "herb (Epilobium angustifolium), and put them into seal-skin bags. At last"
+  },
+  "35": {
+   "text": "Emeˊmqut said to the women, “Hurry up! let us go home.” The women",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "{Eme'mqut} said to the women, “Hurry up! let us go home.” The women"
+  },
+  "36": {
+   "text": "finished gathering, loaded the skin boat, and set out for home. Upon their"
+  },
+  "37": {
+   "text": "arrival, they emptied the skin boat and put everything into the storehouse,"
+  },
+  "38": {
+   "text": "which was filled to the very top. Big-Raven said to the men, “Prepare a"
+  },
+  "39": {
+   "text": "trough to cook puddings in.” So they did. Then the women hauled in some"
+  },
+  "40": {
+   "text": "willow-herb, roots, and berries. Some of them pounded these together with"
+  },
+  "41": {
+   "text": "blubber; others beat the drum and sang shaman-songs. Then they made a"
+  },
+  "42": {
+   "text": "pudding. When it was done, they opened the home-sending festival of the whale"
+  },
+  "43": {
+   "text": "¹ See p. 79."
+  }
+ }
+}

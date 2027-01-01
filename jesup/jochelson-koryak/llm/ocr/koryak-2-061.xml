@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-061.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-061.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-061" HPOS="1148" VPOS="1178" WIDTH="3581" HEIGHT="5248"><TextLine ID="mz_2-061_l1" HPOS="2336" VPOS="1183" WIDTH="1218" HEIGHT="108" BASELINE="2341 1256 3554 1248" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2341 1256 2341 1291 3550 1282 3554 1248 3541 1183 2336 1187 2341 1256"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l2" HPOS="4517" VPOS="1178" WIDTH="195" HEIGHT="130" BASELINE="4521 1265 4712 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4690 1196 4647 1191 4604 1187 4560 1178 4517 1191 4521 1265 4521 1287 4608 1308 4612 1308 4617 1308 4712 1278 4712 1256 4703 1196 4690 1196"/>
+                        </Shape>
+                        <String CONTENT="433"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l3" HPOS="1174" VPOS="1373" WIDTH="3555" HEIGHT="130" BASELINE="1179 1447 4729 1456" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 1447 1174 1482 1205 1503 1209 1503 1213 1503 1218 1503 4725 1486 4729 1456 4721 1373 1179 1382 1179 1447"/>
+                        </Shape>
+                        <String CONTENT="of fishing, and hunting sea-mammals, a few families only, or members of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l4" HPOS="1174" VPOS="1495" WIDTH="3542" HEIGHT="121" BASELINE="1179 1577 4716 1564" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 1577 1179 1616 4712 1603 4716 1564 4708 1508 1200 1495 1196 1495 1192 1495 1187 1495 1187 1499 1174 1508 1179 1577"/>
+                        </Shape>
+                        <String CONTENT="families, remain during summer, without reindeer, at the mouths of these rivers."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l5" HPOS="1174" VPOS="1607" WIDTH="3408" HEIGHT="134" BASELINE="1179 1685 4582 1698" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 1685 1174 1720 1209 1741 1213 1741 1218 1741 1222 1741 4578 1728 4582 1698 4578 1633 3537 1633 3450 1607 3446 1607 3442 1607 1179 1616 1179 1685"/>
+                        </Shape>
+                        <String CONTENT="Officially these Koryak are called the “Taigonos Clan” (Тайгоносскій родъ)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l6" HPOS="1387" VPOS="1728" WIDTH="3334" HEIGHT="122" BASELINE="1391 1815 4721 1802" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 1815 1391 1850 4716 1837 4721 1802 4712 1728 2510 1728 2505 1728 2280 1750 1434 1733 1430 1733 1426 1733 1387 1750 1391 1815"/>
+                        </Shape>
+                        <String CONTENT="According to old official statistics (a census taken in 1882 by the chief"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l7" HPOS="1170" VPOS="1854" WIDTH="3542" HEIGHT="113" BASELINE="1174 1936 4712 1928" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 1936 1174 1967 4708 1958 4712 1928 4703 1871 1252 1854 1248 1854 1244 1854 1170 1876 1174 1936"/>
+                        </Shape>
+                        <String CONTENT="of the district), there were in this clan sixty-nine families (121 men and 130"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l8" HPOS="1174" VPOS="1988" WIDTH="3542" HEIGHT="100" BASELINE="1179 2058 4716 2049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 2058 1179 2088 4712 2080 4716 2049 4703 1988 1174 1993 1179 2058"/>
+                        </Shape>
+                        <String CONTENT="women, making a total of 251 persons);¹ according to Patkanov (1897), the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l9" HPOS="1174" VPOS="2093" WIDTH="3538" HEIGHT="121" BASELINE="1179 2179 4712 2162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 2179 1179 2214 4708 2201 4712 2162 4703 2106 2145 2093 2141 2093 1174 2119 1179 2179"/>
+                        </Shape>
+                        <String CONTENT="number of Taigonos Koryak was 381 persons (202 men, 179 women); while"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l10" HPOS="1170" VPOS="2218" WIDTH="3546" HEIGHT="113" BASELINE="1174 2301 4716 2288" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 2301 1174 2331 4712 2318 4716 2288 4708 2231 1421 2218 1417 2218 1170 2240 1174 2301"/>
+                        </Shape>
+                        <String CONTENT="according to my own enumeration (1901), there were seventy-three families"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l11" HPOS="1170" VPOS="2327" WIDTH="3546" HEIGHT="147" BASELINE="1174 2422 4716 2405" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 2422 1179 2474 1283 2448 1842 2470 1846 2470 1851 2470 1911 2448 2293 2465 2297 2465 2488 2444 2575 2465 2579 2465 2583 2465 2709 2444 2804 2465 2809 2465 2813 2465 3611 2439 3732 2461 3736 2461 3741 2461 3828 2435 3875 2457 3880 2457 3884 2461 4252 2461 4252 2457 4257 2457 4261 2457 4296 2435 4621 2457 4625 2457 4630 2457 4716 2426 4716 2405 4708 2348 3888 2327 3884 2327 3880 2327 3819 2348 3151 2331 3147 2331 1170 2357 1174 2422"/>
+                        </Shape>
+                        <String CONTENT="(168 men, 150 women, or 318 persons in all). The difference between"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l12" HPOS="1174" VPOS="2470" WIDTH="3538" HEIGHT="104" BASELINE="1179 2539 4712 2530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 2539 1179 2569 4703 2574 4712 2530 4703 2470 1174 2470 1179 2539"/>
+                        </Shape>
+                        <String CONTENT="Patkanov’s figures and mine may be accounted for by the fact that, according"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l13" HPOS="1174" VPOS="2565" WIDTH="3538" HEIGHT="121" BASELINE="1179 2656 4712 2647" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 2656 1179 2686 4708 2678 4712 2647 4703 2587 3069 2565 3065 2565 2904 2587 1348 2569 1343 2569 1174 2591 1179 2656"/>
+                        </Shape>
+                        <String CONTENT="to information gathered by myself, 97 of the Taigonos clan died of measles"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l14" HPOS="1170" VPOS="2686" WIDTH="3538" HEIGHT="143" BASELINE="1174 2777 4708 2760" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 2777 1174 2808 2050 2829 2054 2829 2059 2829 2063 2829 2089 2803 2128 2825 2132 2825 2137 2825 2250 2803 2440 2803 2471 2825 2475 2825 2479 2825 2484 2825 2991 2799 3026 2821 3030 2821 3034 2821 3039 2821 3247 2799 3312 2821 3316 2821 3320 2825 3515 2825 3515 2821 3520 2821 3524 2821 3554 2799 4699 2799 4708 2760 4699 2708 3971 2686 3966 2686 3789 2712 1170 2712 1174 2777"/>
+                        </Shape>
+                        <String CONTENT="in 1900. Adding 97 to 318 would give 415; but at the time of my"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l15" HPOS="1174" VPOS="2834" WIDTH="3534" HEIGHT="99" BASELINE="1174 2890 4708 2890" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 2890 1174 2925 4703 2933 4708 2890 4708 2834 1174 2834 1174 2890"/>
+                        </Shape>
+                        <String CONTENT="enumeration about 20 persons from other clans were included. The remaining"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l16" HPOS="1170" VPOS="2933" WIDTH="3251" HEIGHT="113" BASELINE="1174 3016 4421 3007" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 3016 1174 3046 4417 3037 4421 3007 4413 2951 1218 2933 1213 2933 1209 2933 1170 2951 1174 3016"/>
+                        </Shape>
+                        <String CONTENT="difference may be ascribed to the natural increase from 1897 to 1900."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l17" HPOS="1387" VPOS="3050" WIDTH="3325" HEIGHT="117" BASELINE="1391 3137 4712 3124" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 3137 1391 3167 4708 3159 4712 3124 4703 3059 1569 3050 1565 3050 1387 3072 1391 3137"/>
+                        </Shape>
+                        <String CONTENT="2. The three “clans,” called by the Administration the First, Second, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l18" HPOS="1174" VPOS="3159" WIDTH="3529" HEIGHT="151" BASELINE="1179 3258 4703 3241" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 3258 1179 3293 2874 3310 2878 3310 3004 3284 3138 3306 3143 3306 3325 3284 4144 3302 4148 3302 4153 3302 4157 3302 4192 3280 4634 3302 4638 3302 4643 3302 4703 3276 4703 3241 4695 3180 4109 3159 4105 3159 3776 3180 3047 3163 3043 3163 2930 3189 1174 3189 1179 3258"/>
+                        </Shape>
+                        <String CONTENT="Third Gishiga Clans (Первый, Второй, и Третій Гижигинскій родъ). Although"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l19" HPOS="1166" VPOS="3302" WIDTH="3546" HEIGHT="108" BASELINE="1170 3379 4712 3366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 3379 1170 3410 4708 3405 4712 3366 4699 3302 1166 3310 1170 3379"/>
+                        </Shape>
+                        <String CONTENT="they wander in different places, they keep within the limits of a certain area;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l20" HPOS="1166" VPOS="3410" WIDTH="3537" HEIGHT="117" BASELINE="1170 3496 4703 3479" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 3496 1170 3527 4699 3518 4703 3479 4695 3410 2080 3410 2076 3410 2072 3410 2067 3410 2037 3431 1404 3414 1400 3414 1166 3436 1170 3496"/>
+                        </Shape>
+                        <String CONTENT="namely, north of Gishiga and Penshina Bays, between the Penshina and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l21" HPOS="1179" VPOS="3540" WIDTH="3529" HEIGHT="108" BASELINE="1183 3613 4708 3600" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3613 1183 3648 4703 3639 4708 3600 4699 3544 1179 3540 1183 3613"/>
+                        </Shape>
+                        <String CONTENT="Varkhalam Rivers, and partly on the Parapol tundra to the south of Penshina"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l22" HPOS="1170" VPOS="3639" WIDTH="3542" HEIGHT="130" BASELINE="1174 3735 4712 3722" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 3735 1174 3769 4708 3756 4712 3722 4703 3665 4495 3639 4491 3639 4391 3661 4343 3639 4339 3639 4335 3639 4226 3661 4174 3639 4170 3639 4166 3639 4161 3639 4157 3639 4127 3665 3697 3665 3650 3639 3645 3639 3641 3639 3433 3665 3372 3644 3368 3644 3364 3644 3359 3644 3312 3670 2965 3670 2917 3644 2913 3644 2908 3644 2904 3644 2813 3665 2635 3644 2631 3644 2627 3644 2566 3665 2323 3648 2319 3648 2315 3648 2310 3648 2289 3670 2263 3648 2258 3648 2254 3648 2250 3648 2245 3648 2158 3670 2015 3648 2011 3648 1868 3670 1838 3648 1833 3648 1829 3648 1825 3648 1820 3648 1764 3670 1664 3648 1660 3648 1170 3661 1174 3735"/>
+                        </Shape>
+                        <String CONTENT="River. The families of these clans often intermingle; but, as a rule, the First"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l23" HPOS="1166" VPOS="3765" WIDTH="3546" HEIGHT="121" BASELINE="1170 3856 4712 3843" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 3856 1170 3886 4708 3873 4712 3843 4703 3782 2362 3765 2358 3765 2354 3765 2349 3765 2319 3787 1205 3769 1200 3769 1196 3769 1192 3769 1166 3782 1170 3856"/>
+                        </Shape>
+                        <String CONTENT="Gishiga Clan wanders principally between the Varkhalam and Paren Rivers"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l24" HPOS="1170" VPOS="3882" WIDTH="3542" HEIGHT="126" BASELINE="1174 3977 4712 3960" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 3977 1174 4008 4708 3990 4712 3960 4703 3899 2947 3882 2943 3882 2939 3882 2934 3882 2904 3904 2093 3886 2089 3886 2085 3886 2080 3886 2041 3908 1309 3891 1304 3891 1170 3912 1174 3977"/>
+                        </Shape>
+                        <String CONTENT="and their valleys; the Second, along the Tɪlqai and Mikina Rivers; and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l25" HPOS="1174" VPOS="3999" WIDTH="3538" HEIGHT="130" BASELINE="1179 4094 4712 4081" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 4094 1179 4129 4712 4112 4712 4081 4703 4025 4595 3999 4591 3999 4586 3999 4534 4025 4309 4025 4278 3999 4274 3999 4270 3999 4265 3999 4261 3999 4209 4021 4161 3999 4157 3999 4153 3999 4148 3999 4105 4021 3793 3999 3789 3999 3663 4021 3468 4003 3463 4003 3459 4003 3455 4003 3424 4025 3316 4003 3312 4003 3307 4003 3234 4025 3125 4003 3121 4003 3117 4003 3073 4025 3047 4003 3043 4003 3039 4003 3034 4003 3030 4003 2952 4025 2631 4003 2627 4003 2349 4029 2189 4008 2184 4008 2020 4029 1885 4008 1881 4008 1877 4008 1820 4029 1174 4021 1179 4094"/>
+                        </Shape>
+                        <String CONTENT="Third, along the Oklan, a tributary of the Penshina River, and the tundra"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l26" HPOS="1166" VPOS="4121" WIDTH="3537" HEIGHT="130" BASELINE="1170 4212 4703 4199" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4212 1170 4251 4699 4251 4703 4199 4695 4142 3671 4121 3667 4121 3515 4147 1166 4147 1170 4212"/>
+                        </Shape>
+                        <String CONTENT="between the Penshina River and the village of Pustoretsk (Ewleˊwun). During"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l27" HPOS="1166" VPOS="4251" WIDTH="3537" HEIGHT="112" BASELINE="1170 4333 4703 4320" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4333 1170 4363 4699 4350 4703 4320 4695 4264 1209 4251 1205 4251 1200 4251 1196 4251 1166 4264 1170 4333"/>
+                        </Shape>
+                        <String CONTENT="the winter some families of the First Gishiga Clan wander with the Tungus"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l28" HPOS="1170" VPOS="4389" WIDTH="3529" HEIGHT="96" BASELINE="1170 4450 4699 4450" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4450 1170 4480 4695 4485 4699 4450 4699 4389 1170 4389 1170 4450"/>
+                        </Shape>
+                        <String CONTENT="up the Varkhalam, Gishiga, and Paren Rivers, across the Stanovoi Ridge,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l29" HPOS="1161" VPOS="4498" WIDTH="3538" HEIGHT="108" BASELINE="1166 4576 4699 4563" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 4576 1166 4606 4695 4593 4699 4563 4686 4498 1161 4506 1166 4576"/>
+                        </Shape>
+                        <String CONTENT="and go as far as the Omolon and Korkodon, tributaries of the Kolyma River."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l30" HPOS="1374" VPOS="4606" WIDTH="3334" HEIGHT="130" BASELINE="1378 4697 4708 4680" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 4697 1378 4723 3849 4736 3854 4736 3975 4714 4664 4732 4669 4732 4673 4732 4677 4732 4708 4710 4708 4680 4699 4623 3069 4606 3065 4606 3060 4606 3056 4606 3026 4628 1421 4615 1417 4615 1413 4615 1374 4632 1378 4697"/>
+                        </Shape>
+                        <String CONTENT="According to old official statistics, these clans consisted of 423 persons"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l31" HPOS="1157" VPOS="4714" WIDTH="3546" HEIGHT="135" BASELINE="1161 4818 4703 4801" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 4818 1161 4849 4699 4831 4703 4801 4699 4736 4625 4714 4621 4714 4617 4714 4612 4714 4608 4714 4578 4740 4296 4740 4222 4714 4218 4714 4213 4714 4092 4736 4031 4714 4027 4714 4023 4714 4018 4714 4014 4714 3984 4736 3823 4714 3819 4714 3815 4714 3810 4714 3780 4740 3580 4719 3576 4719 3572 4719 3567 4719 3537 4745 3290 4745 3242 4719 3238 4719 3234 4719 3065 4740 3021 4719 3017 4719 3013 4719 3008 4719 2917 4745 2505 4723 2501 4723 2397 4745 2319 4723 2315 4723 2310 4723 2102 4745 2046 4723 2041 4723 2037 4723 2033 4723 1946 4749 1482 4727 1478 4727 1261 4749 1196 4727 1192 4727 1187 4727 1183 4727 1179 4727 1157 4740 1161 4818"/>
+                        </Shape>
+                        <String CONTENT="(152 of the First Clan, 167 of the Second, and 104 of the Third). Patkanov’s"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l32" HPOS="1161" VPOS="4853" WIDTH="3534" HEIGHT="113" BASELINE="1166 4935 4695 4922" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 4935 1166 4966 4690 4953 4695 4922 4686 4866 1187 4853 1183 4853 1179 4853 1174 4853 1174 4857 1161 4866 1166 4935"/>
+                        </Shape>
+                        <String CONTENT="figures show 531 persons (280 men and 251 women).² I succeeded in 1901"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l33" HPOS="1166" VPOS="4974" WIDTH="3537" HEIGHT="109" BASELINE="1170 5052 4703 5039" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5052 1170 5083 4699 5070 4703 5039 4690 4974 1166 4983 1170 5052"/>
+                        </Shape>
+                        <String CONTENT="in enumerating the group of the Second Gishiga Clan only, which roamed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l34" HPOS="1161" VPOS="5087" WIDTH="3538" HEIGHT="130" BASELINE="1166 5174 4699 5156" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 5174 1166 5208 3810 5217 3815 5217 4695 5191 4699 5156 4690 5100 2050 5087 2046 5087 1621 5109 1218 5091 1213 5091 1209 5091 1161 5109 1166 5174"/>
+                        </Shape>
+                        <String CONTENT="along the Tɪlqai River, consisting of twelve families (or 63 persons) living in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l35" HPOS="1166" VPOS="5230" WIDTH="3104" HEIGHT="91" BASELINE="1166 5291 4270 5291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 5291 1166 5321 4270 5321 4270 5291 4270 5230 1166 5230 1166 5291"/>
+                        </Shape>
+                        <String CONTENT="five tents. In these five tents 11 persons died of measles in 1900."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l36" HPOS="1387" VPOS="5312" WIDTH="3321" HEIGHT="143" BASELINE="1391 5421 4708 5399" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 5421 1391 5455 4703 5429 4708 5399 4699 5338 4161 5338 4114 5312 4109 5312 4105 5312 4101 5312 4031 5338 3628 5317 3624 5317 3511 5338 3446 5317 3442 5317 3437 5317 3433 5317 3429 5317 3398 5338 3329 5321 3325 5321 3320 5321 3316 5321 3312 5321 3281 5347 3069 5347 3004 5321 3000 5321 2995 5321 2783 5343 2722 5321 2718 5321 2713 5321 2709 5321 2614 5347 2132 5325 2128 5325 2124 5325 2119 5325 2089 5347 1556 5330 1552 5330 1387 5356 1391 5421"/>
+                        </Shape>
+                        <String CONTENT="3. The Opuka Clan (Опукскій родъ), wandering in the northeastern part"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l37" HPOS="1157" VPOS="5442" WIDTH="3551" HEIGHT="117" BASELINE="1161 5529 4708 5520" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 5529 1161 5559 4708 5551 4708 5520 4699 5464 2991 5442 2986 5442 2835 5464 1239 5447 1235 5447 1231 5447 1157 5468 1161 5529"/>
+                        </Shape>
+                        <String CONTENT="of the district, in the northern part of the Parapol tundra, and partly on the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l38" HPOS="1157" VPOS="5559" WIDTH="3542" HEIGHT="143" BASELINE="1161 5650 4699 5637" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 5650 1161 5681 2332 5702 2336 5702 2341 5702 2401 5676 2917 5676 2952 5698 2956 5698 2960 5698 2965 5698 3264 5676 3394 5698 3398 5698 3524 5672 4140 5672 4192 5694 4196 5694 4200 5694 4695 5668 4699 5637 4690 5581 3945 5559 3940 5559 1157 5585 1161 5650"/>
+                        </Shape>
+                        <String CONTENT="Palpal Ridge. According to the old figures there were 206 of them, while"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l39" HPOS="1153" VPOS="5698" WIDTH="3550" HEIGHT="108" BASELINE="1157 5772 4703 5759" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5772 1157 5806 4699 5793 4703 5759 4690 5698 1153 5707 1157 5772"/>
+                        </Shape>
+                        <String CONTENT="according to Patkanov there were 431 persons;³ but it seems to me that this"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l40" HPOS="1365" VPOS="5919" WIDTH="3139" HEIGHT="95" BASELINE="1369 5975 4504 5984" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 5975 1365 6006 4495 6014 4504 5984 4500 5928 1369 5919 1369 5975"/>
+                        </Shape>
+                        <String CONTENT="¹ According to the census of 1850, the Taigonos clan consisted of 235 persons (104 men, 131 women)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l41" HPOS="1365" VPOS="6010" WIDTH="3338" HEIGHT="91" BASELINE="1365 6062 4703 6062" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 6062 1365 6101 4699 6101 4703 6062 4699 6010 1365 6010 1365 6062"/>
+                        </Shape>
+                        <String CONTENT="² According to Mr. Patkanov’s written information, there were in the First Gishiga Clan 115 persons (70 men,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l42" HPOS="1161" VPOS="6088" WIDTH="3534" HEIGHT="91" BASELINE="1166 6149 4695 6140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 6149 1166 6179 4690 6170 4695 6140 4682 6088 1161 6092 1166 6149"/>
+                        </Shape>
+                        <String CONTENT="45 women); in the Second, 279 persons (140 men, 139 women); in the Third, 137 persons (70 men, 67 women);"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l43" HPOS="1157" VPOS="6162" WIDTH="3533" HEIGHT="99" BASELINE="1161 6227 4690 6214" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 6227 1161 6261 4686 6248 4690 6214 4677 6162 1157 6170 1161 6227"/>
+                        </Shape>
+                        <String CONTENT="but in Mr. Patkanov’s published work (see p. 20) the total number for the three Gishiga Clans shows 590 persons."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l44" HPOS="1361" VPOS="6240" WIDTH="3334" HEIGHT="95" BASELINE="1365 6296 4695 6300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4673 6240 1365 6240 1365 6296 1361 6331 4686 6335 4695 6300 4690 6270 4673 6240"/>
+                        </Shape>
+                        <String CONTENT="³ See Patkanov, p. 20. In his written information Mr. Patkanov gives the total number of this clan as 396"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-061_l45" HPOS="1148" VPOS="6326" WIDTH="984" HEIGHT="100" BASELINE="1153 6387 2132 6383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 6387 1153 6426 2128 6422 2132 6383 2119 6326 1148 6326 1153 6387"/>
+                        </Shape>
+                        <String CONTENT="persons (222 men, 174 women)."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

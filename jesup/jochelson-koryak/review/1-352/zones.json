@@ -1,0 +1,11 @@
+{"ref": "1-352",
+ "reviewed": {"file": "mz/zones/koryak-1-352.xml",
+              "bands_sha256": "d7a00412139327716fdef23c8bf907853b6fb3d4097940d6a9bb1866e6c88a87",
+              "lines_sha256": "558c6a25c2782ce4992871d5421aaca6800510f9a76d37d133d0b4a9e9072117"},
+ "bands": 6,
+ "edits": [
+   {"op": "absorb", "line": 22, "into": "above",
+    "why": "line 22 is the second line of the 'Told by ...' attribution; the convention puts 'Told by ...' in one MainZone-Other band of its own with its second line, so it joins band 6 over it"}
+ ],
+ "notes": [],
+ "questions": []}

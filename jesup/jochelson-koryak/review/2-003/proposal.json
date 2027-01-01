@@ -1,0 +1,164 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "385"
+  },
+  "2": {
+   "text": "form the divides between the Varkhalam, Gishiga, Oklan, Penshina, and other"
+  },
+  "3": {
+   "text": "rivers. The Nalginski spur, at the north of the Koryak territory, abuts"
+  },
+  "4": {
+   "text": "against the Palpal Mountains, and separates the river system of the Anadyr"
+  },
+  "5": {
+   "text": "from the rivers of the Okhotsk Sea. Former travellers¹ thought that the"
+  },
+  "6": {
+   "text": "mountain-ridge of Kamchatka, with its volcanoes, represented an isolated"
+  },
+  "7": {
+   "text": "elevation having nothing in common with the elevations proceeding from the"
+  },
+  "8": {
+   "text": "Stanovoi Ridge, and that, sloping gradually northward, it disappeared in the"
+  },
+  "9": {
+   "text": "mossy tundra of the Parapol Dol (Parapol Valley). However, according to"
+  },
+  "10": {
+   "text": "Slunin,² the Kamchatka Ridge, though sloping northward, turns sharply away"
+  },
+  "11": {
+   "text": "toward the east near the Parapol Dol, and at 170° east of Greenwich meets"
+  },
+  "12": {
+   "text": "the plateau-like elevation of the Palpal."
+  },
+  "13": {
+   "text": "Neither is the Taigonos Ridge, stretching along the eastern part of the"
+  },
+  "14": {
+   "text": "Taigonos Peninsula, an isolated elevation. Passing in the north across"
+  },
+  "15": {
+   "text": "the Gishiga tundra, it meets with a spur of the Stanovoi Ridge, and forms"
+  },
+  "16": {
+   "text": "the watershed between the Gishiga and Paren Rivers."
+  },
+  "17": {
+   "text": "One more elevation is to be mentioned in this connection; namely, the"
+  },
+  "18": {
+   "text": "Mamechenski or Maˊmeč Ridge. It extends between the villages of Rekɪnnok",
+   "native": "Maˊmeč Rekɪnnok",
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ɪ = U+026A",
+   "as_printed": {
+    "Rekɪnnok": "printed without the acute after ɪ"
+   },
+   "second": {
+    "94": {
+     "read": "of Rekɪnnok",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "and Maˊmeč, and ends abruptly on the seashore in vertical rocks, rendering",
+   "native": "Maˊmeč",
+   "resolved": "ˊ = U+02CA | č = c+U+030C"
+  },
+  "20": {
+   "text": "that part of the country inaccessible from that side. Only in winter is it"
+  },
+  "21": {
+   "text": "possible to pass under the ridge, by driving with dogs over the frozen sea."
+  },
+  "22": {
+   "text": "On the east the Maˊmeč Ridge is separated from the northern portion of the",
+   "native": "Maˊmeč",
+   "resolved": "ˊ = U+02CA | č = c+U+030C"
+  },
+  "23": {
+   "text": "Kamchatka Ridge by the tundra of the Parapol Dol."
+  },
+  "24": {
+   "text": "The available data regarding the elevations in the Koryak country"
+  },
+  "25": {
+   "text": "indicate their insignificance, and we infer that they interfere but little with"
+  },
+  "26": {
+   "text": "communication between the various parts of the region; but, on the other"
+  },
+  "27": {
+   "text": "hand, the marshy tundras make communication during summer difficult and"
+  },
+  "28": {
+   "text": "in some places impossible. The Stanovoi Ridge, which forms the western"
+  },
+  "29": {
+   "text": "boundary of the country, attains there a considerable height, though it is far"
+  },
+  "30": {
+   "text": "lower than its southern part or than the Verkhoyansk Ridge."
+  },
+  "31": {
+   "text": "Having crossed the Stanovoi Ridge by way of the upper part and the"
+  },
+  "32": {
+   "text": "source of the Gishiga River, I ascertained the height of that pass to be 950"
+  },
+  "33": {
+   "text": "metres by barometric measurement, while the elevation of the surrounding"
+  },
+  "34": {
+   "text": "heights I estimated at about 1150 metres.³ The height of the crests of the"
+  },
+  "35": {
+   "text": "interior ridges, however, is quite insignificant. Thus I determined the height"
+  },
+  "36": {
+   "text": "of the following crests: —"
+  },
+  "37": {
+   "text": "1. Between the Varkhalam and Gishiga Rivers, a spur of the Stanovoi"
+  },
+  "38": {
+   "text": "¹ Maydell, II, p. 101; Dittmar (Russian), p. 332."
+  },
+  "39": {
+   "text": "² Slunin, I, p. 166."
+  },
+  "40": {
+   "text": "³ The highest pass of the Stanovoi Ridge on the way from Yakutsk to the Udskoi Ostrog (a settlement at"
+  },
+  "41": {
+   "text": "the mouth of the Uda River), as determined by Middendorff (Reise, I, p. 133), is 1290 metres. The two summits"
+  },
+  "42": {
+   "text": "of the Stanovoi Ridge on the way from Yakutsk to Okhotsk are 1260 and 825 metres respectively (Ermann, Reise,"
+  },
+  "43": {
+   "text": "II, pp. 378, 392). The two summits between Yakutsk and Ayan are 940 and 996 metres respectively (Stephanovich,"
+  },
+  "44": {
+   "text": "From Yakutsk to Ayan, Irkutsk, 1896, pp. 106-108). The height of the pass of the Verkhoyansk Ridge, between"
+  },
+  "45": {
+   "text": "Yakutsk and Verkhoyansk, was found by me to be 1550 metres. Maydell as well as Dr. Bunge (see Maydell, I,"
+  },
+  "46": {
+   "text": "p. 33) found it to be about 1500 metres."
+  }
+ }
+}

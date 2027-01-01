@@ -1,0 +1,212 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "374"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "17. Emeˊmqut kills the dog that married his sister (p. 255).",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "17. {Eme'mqut} kills the dog that married his sister (p. 255)."
+  },
+  "3": {
+   "text": "Creator kills the dog that came to his daughter at night (p. 183)."
+  },
+  "4": {
+   "text": "Coast of Southern British Columbia. — A father kills the dog that he found with his"
+  },
+  "5": {
+   "text": "daughter (BOAS, Indianische Sagen, p. 132)."
+  },
+  "6": {
+   "text": "18. A contest between Emeˊmqut’s wife and that of Envious-One as to who will urinate farther (p. 140).",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "18. A contest between {Eme'mqut}’s wife and that of Envious-One as to who will urinate farther (p. 140)."
+  },
+  "7": {
+   "text": "Coast of Southern British Columbia. — The wanderer Qäls and the strong man Sx˙äis",
+   "native": "Qäls Sx˙äis",
+   "resolved": "ä = a+U+0308 | ˙ = U+02D9",
+   "as_printed": {
+    "Qäls": "a capital Q with its tail, ä"
+   }
+  },
+  "8": {
+   "text": "have a contest as to who can urinate farther (BOAS, Indianische Sagen, p. 21)."
+  },
+  "9": {
+   "text": "19. Kalau keep bears instead of dogs (pp. 127, 166), and mountain-sheep instead of reindeer (p. 241).",
+   "native": "Kalau"
+  },
+  "10": {
+   "text": "Bear-People keep bears instead of dogs (p. 156)."
+  },
+  "11": {
+   "text": "Big-Raven uses mice instead of reindeer (pp. 188, 224)."
+  },
+  "12": {
+   "text": "Coast of Southern British Columbia. — People on the other side of the sea keep seals"
+  },
+  "13": {
+   "text": "instead of dogs (BOAS, Indianische Sagen, pp. 88, 120)."
+  },
+  "14": {
+   "text": "Coast of Oregon. — People on the other side of the sea keep sea-otters instead of dogs"
+  },
+  "15": {
+   "text": "(BOAS, Traditions of the Tillamook Indians, Journal of American Folk-Lore, Vol. XI, p. 30)."
+  },
+  "16": {
+   "text": "Athapascan. — A giant keeps bears and other animals instead of dogs (PETITOT, p. 139)."
+  },
+  "17": {
+   "text": "20. Big-Raven steals dried fish from the Reindeer people (p. 183)."
+  },
+  "18": {
+   "text": "Coasts of Northern and Southern British Columbia. — A spirit or bear steals dried fish"
+  },
+  "19": {
+   "text": "out of the houses of the Indians. (BOAS, Indianische Sagen, pp. 78, 149, 189, 207, 254, 256)."
+  },
+  "20": {
+   "text": "Raven steals fish from the Cormorant (Ibid., p. 244)."
+  },
+  "21": {
+   "text": "Grisly-Bear steals fish from Ts’ak˙ (BOAS, Tsimshian Texts, p. 117).",
+   "native": "Ts’ak",
+   "resolved": "˙ = U+02D9",
+   "as_printed": {
+    "Ts’ak˙": "an apostrophe after s, a raised dot after k"
+   }
+  },
+  "22": {
+   "text": "21. Emeˊmqut, who is deserted by his wife, the White-Whale-Woman, searches for her, crying, and",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "21. {Eme'mqut}, who is deserted by his wife, the White-Whale-Woman, searches for her, crying, and"
+  },
+  "23": {
+   "text": "his tears fall down like rain (p. 310)."
+  },
+  "24": {
+   "text": "Coast of Southern British Columbia. — A Beaver cries from jealousy, and produces rain"
+  },
+  "25": {
+   "text": "with his tears (BOAS, Indianische Sagen, pp. 36, 80)."
+  },
+  "26": {
+   "text": "Coast of Washington. — Beaver cries from jealousy, and produces a deluge (BOAS, Kath-"
+  },
+  "27": {
+   "text": "lamet Texts, p. 23)."
+  },
+  "28": {
+   "text": "22. Sculpin-Man kills and eats his travelling-companions (p. 192)."
+  },
+  "29": {
+   "text": "Coast of Northern British Columbia. — Txäˊmsem asks Deer to accompany him, and kills",
+   "native": "Txäˊmsem",
+   "resolved": "ä = a+U+0308 | ˊ = U+02CA",
+   "as_typed": "Coast of Northern British Columbia. — {Txa:'msem} asks Deer to accompany him, and kills",
+   "second": {
+    "50": {
+     "read": "— Txäˊmsem",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "him (BOAS, Tsimshian Texts, p. 64)."
+  },
+  "31": {
+   "text": "Coast of Alaska. — Raven kills and eats his travelling-companion, the Deer (BOAS, In-"
+  },
+  "32": {
+   "text": "dianische Sagen, p. 315)."
+  },
+  "33": {
+   "text": "23. Small pieces of bodies of whales and seals are thrown into the water with the idea that they will be"
+  },
+  "34": {
+   "text": "transformed into living animals — Kamchadal and Koryak (BOGORAS, Anthropologist, p. 660)."
+  },
+  "35": {
+   "text": "Coasts of Northern and Southern British Columbia. — Bones of salmon or other animals"
+  },
+  "36": {
+   "text": "are thrown into the water to be transformed into living fish or other animals (BOAS, Indianische"
+  },
+  "37": {
+   "text": "Sagen, pp. 27, 104, 210, 266; Bella Coola Indians, p. 76)."
+  },
+  "38": {
+   "text": "The chief of the Squirrels asks a young man to burn the meat and bones of the squirrels"
+  },
+  "39": {
+   "text": "whom he has killed, and thus to restore the Squirrel people to life (BOAS, Tsimshian Texts,"
+  },
+  "40": {
+   "text": "p. 212)."
+  },
+  "41": {
+   "text": "Ponca. — Bones of beaver are thrown into the water to be transformed into living beaver"
+  },
+  "42": {
+   "text": "(DORSEY, The Cegiha Language, p. 557)."
+  },
+  "43": {
+   "text": "Athapascan. — Bones of Salmon-Boy are thrown into the water, and he comes to life"
+  },
+  "44": {
+   "text": "again (FARRAND, Chilcotin Indians, p. 24)."
+  },
+  "45": {
+   "text": "Coast of Washington. — Two Salmon-Boys are killed for food, but their bones are saved"
+  },
+  "46": {
+   "text": "and thrown into the water, and the boys come to life again (FARRAND, Quinault Indians, p. 112).",
+   "second": {
+    "77": {
+     "read": "Quinault",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "47": {
+   "text": "24. A giantess carries away children in a basket, but they succeed in making good their escape"
+  },
+  "48": {
+   "text": "(BOGORAS, Anthropologist, p. 623)."
+  },
+  "49": {
+   "text": "Coasts of Northern and Southern British Columbia. — A monster-woman does the same"
+  },
+  "50": {
+   "text": "(BOAS, Indianische Sagen, pp. 57, 110, 224, 241, 249)."
+  },
+  "51": {
+   "text": "25. The chamber-vessel of kalau assails Creator (p. 176).",
+   "native": "kalau"
+  },
+  "52": {
+   "text": "At the inspiration of Big-Raven, the chamber-vessels talk (p. 165)."
+  },
+  "53": {
+   "text": "Coasts of Northern and Southern British Columbia. — The chamber-vessel of a stump"
+  },
+  "54": {
+   "text": "talks (BOAS, Indianische Sagen, p. 268; see also pp. 101, 172, 177, 213, 233)."
+  },
+  "55": {
+   "text": "26. By means of a ruse, Big-Raven eats the berries stored by the women (p. 184)."
+  }
+ }
+}

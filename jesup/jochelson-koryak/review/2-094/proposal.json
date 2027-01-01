@@ -1,0 +1,155 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "462"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "served as a storehouse; and it had a grass plug, which was taken out while"
+  },
+  "3": {
+   "text": "the fire was burning, to secure a draught. In summer the Kamchadal used"
+  },
+  "4": {
+   "text": "to live in conical huts placed upon platforms raised on tall posts. As we"
+  },
+  "5": {
+   "text": "shall see below, the Koryak also put up such structures on piles for their"
+  },
+  "6": {
+   "text": "storehouses."
+  },
+  "7": {
+   "text": "Sternberg states that the Gilyak adopted the Manchurian type of winter"
+  },
+  "8": {
+   "text": "house, which is above ground, only in places near the Amur River.¹ In other"
+  },
+  "9": {
+   "text": "places they preserved their semi-subterranean dwelling of the Koryak type."
+  },
+  "10": {
+   "text": "Schrenck gives a detailed description and a cut of that dwelling.² The smoke-"
+  },
+  "11": {
+   "text": "hole on the roof of the Gilyak house does not serve at present as an entrance,"
+  },
+  "12": {
+   "text": "and they have no ladder; but Sternberg surmises that in former times the"
+  },
+  "13": {
+   "text": "smoke-hole in the roof also served as an entrance, as with the Kamchadal"
+  },
+  "14": {
+   "text": "and Koryak. Even now this opening is used as a door on certain occasions."
+  },
+  "15": {
+   "text": "At the bear festival the Gilyak descend into the house, carrying the skin and"
+  },
+  "16": {
+   "text": "flesh of the killed bear, by means of a pole inserted for the purpose through"
+  },
+  "17": {
+   "text": "the smoke-hole. At the close of the festival all the ritual accessories, as well"
+  },
+  "18": {
+   "text": "as the bones of the bear, are removed from the house through the same"
+  },
+  "19": {
+   "text": "smoke-hole.³ Now the Gilyak enter the house through a narrow passage"
+  },
+  "20": {
+   "text": "which slopes down to the door, similar to the Koryak entrance-room. The"
+  },
+  "21": {
+   "text": "door faces the side most protected from the prevailing winds. The floor of"
+  },
+  "22": {
+   "text": "the house is lower than that of the passage. The hearth is placed in the"
+  },
+  "23": {
+   "text": "middle of the house, under the opening in the roof."
+  },
+  "24": {
+   "text": "The underground house was in common use among the Ainu people as"
+  },
+  "25": {
+   "text": "well. We find in Schrenck⁴ the description of a modern underground dwelling"
+  },
+  "26": {
+   "text": "of the Ainu in the southern part of Saghalin Island. It is entered through"
+  },
+  "27": {
+   "text": "a side-door. The roof extends far enough over the entrance to form in"
+  },
+  "28": {
+   "text": "front of it a covered landing-place or ante-room, with steps leading inside."
+  },
+  "29": {
+   "text": "The hearth is nearer the door; but in dwellings of smaller size it is also"
+  },
+  "30": {
+   "text": "placed in the middle. Large houses possess two hearths at the corners, on"
+  },
+  "31": {
+   "text": "the side of the door, with an opening in the roof over each hearth for the"
+  },
+  "32": {
+   "text": "exit of the smoke. Not infrequently a channel runs from the hearth itself to"
+  },
+  "33": {
+   "text": "the passage, for increasing the draught of the fire. Grimm⁵ describes a modern",
+   "note": "small speck above 'draught' in the white space over the line; not type",
+   "class": "artifact",
+   "second": {
+    "71": {
+     "read": "Grimm⁵",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "Ainu dwelling on the island of Shikotan. The hearth is in the right-hand"
+  },
+  "35": {
+   "text": "corner of the earth hut on the side of the door, while the above-ground"
+  },
+  "36": {
+   "text": "summer hut forms a passage to the winter pit-dwelling."
+  },
+  "37": {
+   "text": "The important questions relating to the remains of ancient subterranean"
+  },
+  "38": {
+   "text": "¹ See Sternberg, The Gilyak (Ethnographical Survey [Moscow, 1904], No. 1, p. 18)."
+  },
+  "39": {
+   "text": "² See cut in Schrenck, II, p. 12."
+  },
+  "40": {
+   "text": "³ See Sternberg, The Gilyak (Ethnographical Survey [Moscow, 1904], No. 1, p. 6)."
+  },
+  "41": {
+   "text": "⁴ Schrenck, II, p. 23."
+  },
+  "42": {
+   "text": "⁵ H. Grimm, Beitrag zur Kenntniss der Koropokguru von Yezo und Bemerkungen über Shikotan Aino",
+   "resolved": "ü = u+U+0308"
+  },
+  "43": {
+   "text": "(Mitteilungen der deutschen Gesellschaft für Natur und Völkerkunde Ostasiens in Tokio, [1889 92, Band V,",
+   "resolved": "ü = u+U+0308 | ö = o+U+0308",
+   "note": "no dash printed between 1889 and 92; the space is blank in the scan",
+   "class": "print"
+  },
+  "44": {
+   "text": "pp. 369-373)."
+  }
+ }
+}

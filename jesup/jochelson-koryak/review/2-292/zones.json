@@ -1,0 +1,25 @@
+{
+  "ref": "2-292",
+  "reviewed": {
+    "file": "mz/zones/koryak-2-292.xml",
+    "bands_sha256": "078b24ea1bb6cc0d460ea65444e979a260828ef9088fb8ec9e8ee36d2df4d497",
+    "lines_sha256": "4bff7f595db7a0b900eede375ecd63f992abff53e405f4af183d2a2f1c025477"
+  },
+  "bands": 9,
+  "edits": [
+    {"op": "merge", "band": 4,
+     "why": "band 4 (2132-2193) holds no line and covers only the blank strip between line 8 and line 9: zoom 9@0 shows bare paper above 'connecting'. It joins band 3 (MainZone-P, line 8)."},
+    {"op": "merge", "band": 6,
+     "why": "lines 10-18 are the narrow column beside the figure (hpos ~3300, width ~1444), the same block as line 9; the machine cut that one beside-figure block into bands 5 and 6 and called 6 MainZone-P though all its lines are flush in the narrow measure and continue the paragraph opened at line 8. 'Beside a figure, it is one band'; it takes band 5's MainZone-Continued."},
+    {"op": "merge", "band": 8,
+     "why": "band 8's first line 20 ('the two boxes.') is flush at hpos 1213 and closes the paragraph begun at line 8; band 7 (line 19, MainZone-Continued) is that paragraph returning to full measure under the figure. Merging into band 7 keeps 19-20 as the one Continued band of text under the figure; the paragraph starts inside band 8 (lines 21, 27, 35) are then split out."},
+    {"op": "split", "line": 21, "label": "MainZone-P",
+     "why": "line 21 'Thread is still made of reindeer-sinew.' is indented to hpos 1434 against the margin at 1213: a paragraph start, MainZone-P."},
+    {"op": "split", "line": 27, "label": "MainZone-P",
+     "why": "line 27 'Plate XXXVII shows women of the Maritime Koryak...' is indented to hpos 1430 against the margin at 1209: a paragraph start, MainZone-P."},
+    {"op": "split", "line": 35, "label": "MainZone-P",
+     "why": "line 35 'DYES. — The Koryak use a variety of dyes...' is indented to hpos 1426 and is a small-caps heading run into its paragraph, closed by a stop and a dash: by the convention it is the paragraph's own first line, in its MainZone-P, not a heading band."}
+  ],
+  "notes": [],
+  "questions": []
+}

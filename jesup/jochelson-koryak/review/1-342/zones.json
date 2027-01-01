@@ -1,0 +1,10 @@
+{"ref": "1-342",
+ "reviewed": {"file": "mz/zones/koryak-1-342.xml", "bands_sha256": "67db69b2e9e35f7b5b4f583b41d7cbc6527e1fb771c803d36fb51de3996546c3",
+              "lines_sha256": "4f9143bd31bda588c5679c4e1e8fb299bd2d5a5aa930a41dc7efc54a72fff5b6"},
+ "bands": 8,
+ "edits": [
+   {"op": "split", "line": 37, "label": "MainZone-P", "why": "line 37 is indented ~70 px ('On the following morning ...'): a new paragraph opens, no continuation of the band above."},
+   {"op": "split", "line": 40, "label": "MainZone-P", "why": "line 40 is indented ~70 px ('She started off.'): a new paragraph opens inside band 7."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,165 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "footnotes": {
+  "note": "An asterisk follows 'Fox.' on line 2; its note is not printed on this page."
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "315"
+  },
+  "2": {
+   "text": "119. Big-Raven and Fox.*",
+   "note": "printed asterisk footnote mark after 'Fox.', not a raised figure 5",
+   "class": "print",
+   "second": {
+    "89": {
+     "read": "Fox.*",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "It was at the time when Big-Raven (Qutkɪnn˙aˊqu) lived. The people",
+   "native": "Qutkɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "as_printed": {
+    "Qutkɪnn˙aˊqu": "scan prints t between u and k (Qutk...), not the i of the book's Quikɪnn˙aˊqu"
+   },
+   "second": {
+    "62": {
+     "read": "(Qutkɪnn˙aˊqu)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "ran short of provisions, and he went to the sea to fish. He threw out his"
+  },
+  "5": {
+   "text": "hook, and caught a small ringed-seal. “I do not want you, you are too small,”"
+  },
+  "6": {
+   "text": "he said. He threw it back into the water, and resumed his angling. Imme-"
+  },
+  "7": {
+   "text": "diately he caught a ground-seal, and exclaimed, “I do not want you, you are"
+  },
+  "8": {
+   "text": "too lean.” He threw his line back into the water, and caught a walrus. “I"
+  },
+  "9": {
+   "text": "do not like you, you are too slender;” and he threw it back into the sea."
+  },
+  "10": {
+   "text": "Then he caught a king-salmon, and said, “I do not like fish.” After that he"
+  },
+  "11": {
+   "text": "caught a whale. “Whale’s meat is not good for eating.” He threw the whale"
+  },
+  "12": {
+   "text": "back, and caught Sea-Master’s child. He thrust a straw through his belly,"
+  },
+  "13": {
+   "text": "and took out of his navel a great mass of marrow. He made the marrow into"
+  },
+  "14": {
+   "text": "a bundle, and carried it home. Fox, who lived in the next house, said, “Ah!"
+  },
+  "15": {
+   "text": "I have children that are just as hungry as yours. Shall we not divide between"
+  },
+  "16": {
+   "text": "us? Where did you get it?” — “In the water-hole.” Fox went to the water-"
+  },
+  "17": {
+   "text": "hole, began to fish, and caught a small seal. “This is excellent food! Shall"
+  },
+  "18": {
+   "text": "I cook it?” She threw it back into the water. Then she caught a ground-seal."
+  },
+  "19": {
+   "text": "“This is a good fat seal! Could I not feed my children with it?” but she threw"
+  },
+  "20": {
+   "text": "it away in the same manner as before. Then she caught a walrus. “Oh!” she"
+  },
+  "21": {
+   "text": "said, “how big it is! Plenty of food in it for my children!” Then, likewise, she"
+  },
+  "22": {
+   "text": "threw it away. After that she caught a whale. “Whale’s meat is very good"
+  },
+  "23": {
+   "text": "eating;” and she threw it into the water. At last she caught the little boy,"
+  },
+  "24": {
+   "text": "and thrust her finger through his belly; but only a small piece of marrow was"
+  },
+  "25": {
+   "text": "in it, and even that was very poor and lean. She took the marrow home."
+  },
+  "26": {
+   "text": "Big-Raven loaded his sledge full of thin pieces of ice, and dragged it"
+  },
+  "27": {
+   "text": "home. While going home, he did not look back; and when he reached his"
+  },
+  "28": {
+   "text": "house, his sledge was full of the choicest whale-meat. Mitiˊ went out to meet",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "29": {
+   "text": "him, and was very glad. Fox said, “Oh! could we not divide? My children"
+  },
+  "30": {
+   "text": "also are very hungry. Where did you get it?” — “On the ice-fields.” She"
+  },
+  "31": {
+   "text": "went to the seashore, and said, “I do not want the thin ice: the thick blocks"
+  },
+  "32": {
+   "text": "are better.” She loaded her sledge full of blocks of ice, and started home."
+  },
+  "33": {
+   "text": "On the way she kept looking back: the ice did not turn to meat, but remained"
+  },
+  "34": {
+   "text": "as before. After that Fox told her son to go to Big-Raven to beg for meat"
+  },
+  "35": {
+   "text": "for a single meal. Fox’s son went to Big-Raven. The latter was sitting in"
+  },
+  "36": {
+   "text": "a ditch, steaming his own flesh. The children were crying from hunger. He"
+  },
+  "37": {
+   "text": "stepped out of the ditch, and there lay the meat of four bears all done, and"
+  },
+  "38": {
+   "text": "ready for eating."
+  },
+  "39": {
+   "text": "Fox’s son went home, and said, “Big-Raven steams his own flesh, and"
+  },
+  "40": {
+   "text": "it becomes bear’s fat.” Fox said, “Quick! dig a ditch for me!” She sat down",
+   "note": "ink blot under 'fat'",
+   "class": "artifact"
+  },
+  "41": {
+   "text": "in the ditch, heaped coals around her body, and burned herself to death."
+  },
+  "42": {
+   "text": "Told in the village of Tɪˊḷḷɪran.",
+   "native": "Tɪˊḷḷɪran",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ḷ = l+U+0323"
+  }
+ }
+}

@@ -1,0 +1,9 @@
+{"ref": "1-207",
+ "reviewed": {"file": "mz/zones/koryak-1-207.xml", "bands_sha256": "289a9841c5d8aad17535a54611e339fb6283076285ffd9d26e983a853a3cc8a6",
+              "lines_sha256": "f72dfe1880c33eba6ab1c44917003ff10903768a9290d2144bc60cdf428c7ff6"},
+ "bands": 5,
+ "edits": [
+   {"op": "split", "line": 39, "label": "MainZone-P", "why": "line 39 opens a paragraph: its head is at x 1433 against the 1233 margin (line 38), and it follows the close of a paragraph at line 38; the band above it is MainZone-P too"}
+ ],
+ "notes": [],
+ "questions": []}

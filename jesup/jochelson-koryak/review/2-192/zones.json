@@ -1,0 +1,8 @@
+{"ref": "2-192",
+ "reviewed": {"file": "mz/zones/koryak-2-192.xml", "bands_sha256": "1a2c828cf7dba300dce470e49e5aed57c791d71c35a877e36f3ca904dd43033e", "lines_sha256": "c74e9e281470da6f72e9f20a7e2f674f2242556c078d3bdc0695efee36aa4f6d"},
+ "bands": 6,
+ "edits": [
+   {"op": "merge", "band": 5, "why": "line 37 'that of the Es-' continues the sentence from line 36 'is the same as' (mid-phrase, lowercase, right column hpos 3988) and line 38 'kimo harpoon-head' is flush at the left margin (hpos 1222 vs 1231 on line 39), so band 5 is not a paragraph start but the rest of the paragraph opened, indented, at line 18"}
+ ],
+ "notes": [],
+ "questions": []}

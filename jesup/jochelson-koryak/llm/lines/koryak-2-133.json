@@ -1,0 +1,4 @@
+{"page": [6000, 7800], "fixes": [
+  {"op": "drop", "line": [4612, 1165, 4634, 1282], "note": "second box over the same printed page number, already covered by line 1's whole box", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [4513, 1170, 4573, 1304], "to": [4490, 1170, 4655, 1305], "note": "the folio's ink is wider than line 1's box and outside it; one box round the whole page number", "by": "model:deepseek-v4p1-flash-1214"}
+]}

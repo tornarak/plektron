@@ -1,0 +1,9 @@
+{"ref": "2-076",
+ "reviewed": {"file": "mz/zones/koryak-2-076.xml", "bands_sha256": "64cba2039efa1e6115a463454ab3bafc93127968def5dd4c89b962ebaeb41059",
+              "lines_sha256": "8d5a0b14e185141e3e3d7fd56804633a12a1026b9d45718342c11b5337d3ef7c"},
+ "bands": 7,
+ "edits": [
+   {"op": "split", "line": 24, "label": "MainZone-P", "why": "line 24 'Poles (g)…' starts at ~1387 px against the flush 1166 px: a new indented paragraph inside band 4, so band 4 splits there into two MainZone-P bands"}
+ ],
+ "notes": [],
+ "questions": []}

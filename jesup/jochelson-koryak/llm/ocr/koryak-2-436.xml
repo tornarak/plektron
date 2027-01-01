@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-436.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-436.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-436" HPOS="1244" VPOS="1165" WIDTH="3563" HEIGHT="5252"><TextLine ID="mz_2-436_l1" HPOS="1261" VPOS="1165" WIDTH="204" HEIGHT="122" BASELINE="1265 1243 1465 1235" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 1174 1265 1243 1265 1265 1356 1287 1361 1287 1365 1287 1465 1256 1465 1235 1452 1165 1261 1170 1261 1174"/>
+                        </Shape>
+                        <String CONTENT="770"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l2" HPOS="2427" VPOS="1170" WIDTH="1210" HEIGHT="104" BASELINE="2427 1235 3637 1235" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3602 1170 2427 1170 2427 1235 2427 1274 3637 1269 3637 1235 3632 1222 3602 1170"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l3" HPOS="1252" VPOS="1352" WIDTH="3551" HEIGHT="121" BASELINE="1257 1443 4803 1434" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 1443 1257 1473 4799 1464 4803 1434 4794 1373 3047 1352 3043 1352 2934 1373 1287 1356 1283 1356 1278 1356 1274 1356 1252 1369 1257 1443"/>
+                        </Shape>
+                        <String CONTENT="found side by side with the communistic principle, but that at the present"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l4" HPOS="1257" VPOS="1486" WIDTH="3537" HEIGHT="108" BASELINE="1257 1560 4794 1560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 1560 1257 1594 4790 1594 4794 1560 4786 1486 1257 1495 1257 1560"/>
+                        </Shape>
+                        <String CONTENT="time the principle of work has become predominant. As I have said before,¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l5" HPOS="1261" VPOS="1594" WIDTH="3538" HEIGHT="113" BASELINE="1261 1681 4799 1681" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 1681 1261 1707 4794 1707 4799 1681 4799 1620 4708 1594 4703 1594 4699 1594 4695 1594 4634 1616 4482 1594 4478 1594 4473 1594 4378 1616 3828 1594 3823 1594 3819 1594 3771 1616 3706 1594 3702 1594 3697 1594 3693 1594 3641 1620 3013 1620 2982 1594 2978 1594 2973 1594 2674 1594 2670 1594 2666 1594 2605 1616 2219 1594 2215 1594 2210 1594 2145 1616 2041 1594 2037 1594 2033 1594 2028 1594 1998 1620 1617 1620 1534 1594 1530 1594 1526 1594 1521 1594 1517 1594 1482 1620 1261 1620 1261 1681"/>
+                        </Shape>
+                        <String CONTENT="not all among the Maritime Koryak are owners of skin boats. For the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l6" HPOS="1252" VPOS="1715" WIDTH="3555" HEIGHT="117" BASELINE="1257 1802 4807 1789" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 1802 1257 1832 4807 1819 4807 1789 4794 1715 1252 1728 1257 1802"/>
+                        </Shape>
+                        <String CONTENT="hunting of sea-animals in boats, many men are required, and the owners of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l7" HPOS="1252" VPOS="1854" WIDTH="3542" HEIGHT="95" BASELINE="1257 1923 4794 1910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 1923 1257 1949 4790 1949 4794 1910 4786 1854 1252 1854 1257 1923"/>
+                        </Shape>
+                        <String CONTENT="boats are eager to accept the services of those who do not own any."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l8" HPOS="1261" VPOS="1954" WIDTH="3542" HEIGHT="113" BASELINE="1265 2040 4803 2032" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 2040 1265 2067 4799 2058 4803 2032 4790 1954 1261 1967 1265 2040"/>
+                        </Shape>
+                        <String CONTENT="The relations of these helpers to the owner of the boat are not those of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l9" HPOS="1252" VPOS="2084" WIDTH="3547" HEIGHT="104" BASELINE="1257 2158 4799 2149" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2158 1257 2188 4794 2184 4799 2149 4786 2084 1252 2088 1257 2158"/>
+                        </Shape>
+                        <String CONTENT="hirelings and master, but of associates with equal rights. The catch is divided"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l10" HPOS="1252" VPOS="2192" WIDTH="3551" HEIGHT="113" BASELINE="1257 2283 4803 2275" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2283 1257 2305 4799 2301 4803 2275 4794 2214 3598 2192 3593 2192 1252 2214 1257 2283"/>
+                        </Shape>
+                        <String CONTENT="into equal parts. In order to obtain more men for his boat, the owner at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l11" HPOS="1252" VPOS="2305" WIDTH="3547" HEIGHT="121" BASELINE="1257 2400 4799 2392" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2400 1257 2426 4794 2418 4799 2392 4794 2331 4729 2305 4725 2305 4721 2305 4716 2305 4630 2327 4521 2305 4517 2305 4513 2305 4508 2305 4473 2327 4118 2305 4114 2305 3867 2327 3702 2305 3697 2305 3468 2327 3372 2305 3368 2305 3364 2305 3190 2327 3121 2305 3117 2305 3112 2305 2882 2331 2063 2309 2059 2309 2054 2309 2007 2331 1890 2309 1885 2309 1881 2309 1799 2331 1656 2309 1651 2309 1408 2331 1313 2309 1309 2309 1304 2309 1300 2309 1252 2331 1257 2400"/>
+                        </Shape>
+                        <String CONTENT="times takes for himself less than his just share. The participants in his"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l12" HPOS="1252" VPOS="2435" WIDTH="3547" HEIGHT="134" BASELINE="1257 2517 4799 2504" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2517 1257 2548 2228 2569 2232 2569 2236 2569 2241 2569 2276 2543 3303 2543 3507 2565 3511 2565 3732 2561 3736 2561 3741 2561 3771 2539 4447 2561 4452 2561 4456 2561 4495 2539 4526 2561 4530 2561 4534 2561 4539 2565 4760 2565 4760 2561 4764 2561 4768 2561 4799 2535 4799 2504 4790 2452 2471 2435 2466 2435 2310 2457 1304 2439 1300 2439 1296 2439 1252 2457 1257 2517"/>
+                        </Shape>
+                        <String CONTENT="chase, on their part, contribute their own harpoons, and supply the owner"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l13" HPOS="1257" VPOS="2548" WIDTH="3546" HEIGHT="121" BASELINE="1261 2639 4803 2630" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 2639 1261 2669 4799 2660 4803 2630 4794 2569 3060 2548 3056 2548 3052 2548 3047 2548 3017 2569 1348 2552 1343 2552 1339 2552 1257 2574 1261 2639"/>
+                        </Shape>
+                        <String CONTENT="with thongs and skins for repairing the boat. When fish and seals are caught"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l14" HPOS="1252" VPOS="2691" WIDTH="3547" HEIGHT="95" BASELINE="1257 2756 4799 2747" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2756 1257 2786 4794 2782 4799 2747 4786 2691 1252 2695 1257 2756"/>
+                        </Shape>
+                        <String CONTENT="with nets, the owners of the latter form groups of several families at each"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l15" HPOS="1252" VPOS="2786" WIDTH="3551" HEIGHT="121" BASELINE="1257 2881 4803 2873" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2881 1257 2907 4799 2899 4803 2873 4799 2812 4734 2786 4729 2786 4725 2786 4721 2786 4669 2808 4604 2786 4599 2786 4595 2786 4591 2786 4508 2808 4473 2786 4469 2786 4465 2786 4460 2786 4122 2808 4057 2786 4053 2786 4049 2786 3940 2808 3914 2786 3910 2786 3906 2786 3628 2786 3624 2786 3619 2786 3546 2808 3312 2786 3307 2786 3112 2808 3052 2786 3047 2786 3043 2786 3039 2786 3034 2786 3004 2812 1894 2790 1890 2790 1885 2790 1820 2816 1252 2816 1257 2881"/>
+                        </Shape>
+                        <String CONTENT="net, among whom the haul of the net is equitably divided. Some individuals"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l16" HPOS="1248" VPOS="2925" WIDTH="3551" HEIGHT="112" BASELINE="1252 3003 4799 2990" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 3003 1252 3037 4794 3020 4799 2990 4786 2925 1248 2933 1252 3003"/>
+                        </Shape>
+                        <String CONTENT="prefer to hunt and fish by themselves. Needed assistance is offered mostly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l17" HPOS="1252" VPOS="3055" WIDTH="3547" HEIGHT="91" BASELINE="1252 3115 4799 3115" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 3115 1252 3146 4799 3146 4799 3115 4799 3055 1252 3055 1252 3115"/>
+                        </Shape>
+                        <String CONTENT="to relatives through blood or marriage. Workmen hired for a certain yearly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l18" HPOS="1257" VPOS="3172" WIDTH="3542" HEIGHT="104" BASELINE="1257 3237 4799 3237" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 3237 1257 3263 4794 3276 4799 3237 4799 3172 1257 3172 1257 3237"/>
+                        </Shape>
+                        <String CONTENT="compensation can be found only in the Russianized settlements. Men serving"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l19" HPOS="1252" VPOS="3267" WIDTH="3547" HEIGHT="121" BASELINE="1257 3358 4799 3349" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 3358 1257 3388 4794 3379 4799 3349 4790 3289 3026 3267 3021 3267 3017 3267 2921 3289 1287 3271 1283 3271 1278 3271 1274 3271 1252 3284 1257 3358"/>
+                        </Shape>
+                        <String CONTENT="for their brides occupy the position of free workmen; if, however, they have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l20" HPOS="1252" VPOS="3388" WIDTH="3547" HEIGHT="139" BASELINE="1257 3479 4799 3470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 3479 1257 3505 2419 3527 2423 3527 2427 3527 2432 3527 2462 3505 3277 3522 3281 3522 3771 3501 4118 3522 4122 3522 4348 3501 4408 3522 4413 3522 4417 3527 4760 3527 4760 3522 4764 3522 4768 3522 4799 3496 4799 3470 4790 3410 3082 3388 3078 3388 3073 3388 3017 3410 1981 3392 1976 3392 1252 3414 1257 3479"/>
+                        </Shape>
+                        <String CONTENT="to support aged parents, a share in the products of hunting and fishing is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l21" HPOS="1252" VPOS="3505" WIDTH="3551" HEIGHT="121" BASELINE="1257 3600 4803 3587" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 3600 1257 3626 4799 3618 4803 3587 4794 3527 3619 3505 3615 3505 3611 3505 3563 3527 2566 3509 2562 3509 1252 3535 1257 3600"/>
+                        </Shape>
+                        <String CONTENT="accorded to them. During the exchanges with tradesmen it becomes evident"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l22" HPOS="1252" VPOS="3626" WIDTH="3551" HEIGHT="117" BASELINE="1257 3717 4803 3709" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 3717 1257 3743 4799 3735 4803 3709 4794 3648 3030 3626 3026 3626 3021 3626 2973 3648 1296 3631 1291 3631 1287 3631 1283 3631 1252 3644 1257 3717"/>
+                        </Shape>
+                        <String CONTENT="that the hunter’s right or ownership is more sharply defined in reference to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l23" HPOS="1257" VPOS="3774" WIDTH="3542" HEIGHT="108" BASELINE="1257 3834 4799 3834" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 3834 1257 3882 4799 3860 4799 3834 4799 3774 1257 3774 1257 3834"/>
+                        </Shape>
+                        <String CONTENT="products of fur-hunting than in reference to objects of consumption. At"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l24" HPOS="1252" VPOS="3860" WIDTH="3547" HEIGHT="126" BASELINE="1257 3956 4799 3943" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 3956 1257 3986 4794 3982 4799 3943 4790 3886 4283 3860 4278 3860 4131 3882 4088 3860 4083 3860 4079 3860 3979 3882 3936 3860 3932 3860 3927 3860 3923 3860 3867 3882 3810 3860 3806 3860 3802 3860 3797 3860 3741 3882 3663 3860 3658 3860 3654 3860 3650 3860 3593 3886 2848 3865 2843 3865 2839 3865 2757 3886 2657 3865 2653 3865 2648 3865 2579 3886 2462 3865 2458 3865 2453 3865 2380 3891 2306 3869 2302 3869 2297 3869 2106 3891 1816 3869 1812 3869 1807 3869 1738 3891 1638 3869 1634 3869 1630 3869 1560 3891 1304 3869 1300 3869 1296 3869 1252 3882 1257 3956"/>
+                        </Shape>
+                        <String CONTENT="home the hunter deals with the skins of the fur-animals he has killed more"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l25" HPOS="1257" VPOS="4008" WIDTH="3537" HEIGHT="113" BASELINE="1257 4077 4794 4077" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 4077 1257 4108 4786 4121 4794 4077 4790 4012 1257 4008 1257 4077"/>
+                        </Shape>
+                        <String CONTENT="independently than does the fisherman with the fish he has caught, exchanging"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l26" HPOS="1248" VPOS="4125" WIDTH="2224" HEIGHT="100" BASELINE="1252 4194 3472 4186" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 4194 1252 4225 3468 4216 3472 4186 3459 4125 1248 4129 1252 4194"/>
+                        </Shape>
+                        <String CONTENT="them frequently for articles he personally needs."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l27" HPOS="1473" VPOS="4246" WIDTH="3326" HEIGHT="100" BASELINE="1478 4316 4799 4303" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1478 4316 1478 4346 4794 4337 4799 4303 4790 4246 1473 4246 1478 4316"/>
+                        </Shape>
+                        <String CONTENT="The position of herdsmen among reindeer-owners is now essentially the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l28" HPOS="1248" VPOS="4342" WIDTH="3551" HEIGHT="130" BASELINE="1252 4437 4799 4424" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 4437 1252 4467 4790 4472 4799 4424 4790 4368 4036 4368 3971 4342 3966 4342 3962 4342 3958 4342 3906 4363 3797 4342 3793 4342 3789 4342 3723 4363 3663 4342 3658 4342 3654 4342 3650 4342 3645 4342 3606 4368 3550 4346 3546 4346 3541 4346 3104 4368 2982 4346 2978 4346 2973 4346 2930 4368 2518 4346 2514 4346 2510 4346 2505 4346 2471 4368 1677 4350 1673 4350 1669 4350 1664 4350 1634 4376 1248 4376 1252 4437"/>
+                        </Shape>
+                        <String CONTENT="same as before;² but, if a herdsman lives with his family in a separate tent,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l29" HPOS="1248" VPOS="4472" WIDTH="3551" HEIGHT="117" BASELINE="1252 4558 4799 4545" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 4558 1252 4589 4794 4580 4799 4545 4790 4480 1300 4472 1296 4472 1291 4472 1248 4489 1252 4558"/>
+                        </Shape>
+                        <String CONTENT="the number of reindeer he will receive during the year to kill is often agreed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l30" HPOS="1257" VPOS="4615" WIDTH="815" HEIGHT="91" BASELINE="1257 4675 2072 4675" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 4675 1257 4706 2072 4706 2072 4675 2072 4615 1257 4615 1257 4675"/>
+                        </Shape>
+                        <String CONTENT="upon in advance."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l31" HPOS="1478" VPOS="4706" WIDTH="3325" HEIGHT="121" BASELINE="1478 4792 4803 4792" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1478 4792 1478 4827 4803 4827 4803 4792 4803 4732 4586 4706 4582 4706 4426 4727 4174 4706 4170 4706 4057 4727 3858 4706 3854 4706 3849 4706 3789 4727 3697 4706 3693 4706 3689 4706 3511 4727 3442 4706 3437 4706 3433 4706 3195 4727 3164 4706 3160 4706 3156 4706 3151 4706 3021 4732 2765 4732 2735 4706 2731 4706 2726 4706 2722 4706 2718 4706 2635 4727 2609 4706 2605 4706 2601 4706 2596 4706 2592 4706 2523 4727 2367 4706 2362 4706 2358 4706 2302 4727 1478 4719 1478 4792"/>
+                        </Shape>
+                        <String CONTENT="Russian influence has further manifested itself in the tendency of large"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l32" HPOS="1252" VPOS="4831" WIDTH="3547" HEIGHT="109" BASELINE="1257 4914 4799 4905" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 4914 1257 4940 4794 4935 4799 4905 4790 4849 1278 4831 1274 4831 1270 4831 1265 4831 1265 4836 1252 4844 1257 4914"/>
+                        </Shape>
+                        <String CONTENT="families to split up into smaller ones. The Koryak assert that in ancient"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l33" HPOS="1252" VPOS="4966" WIDTH="3547" HEIGHT="99" BASELINE="1257 5031 4799 5022" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 4974 1257 5031 1257 5065 4794 5057 4799 5022 4786 4966 1252 4970 1252 4974"/>
+                        </Shape>
+                        <String CONTENT="times the houses were more spacious, and that all relatives, to the number"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l34" HPOS="1252" VPOS="5065" WIDTH="3547" HEIGHT="117" BASELINE="1257 5152 4799 5139" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 5152 1257 5182 4794 5174 4799 5139 4790 5065 2436 5065 2432 5065 2115 5087 1335 5070 1330 5070 1326 5070 1252 5091 1257 5152"/>
+                        </Shape>
+                        <String CONTENT="of forty or more individuals, lived together in one dwelling. In houses of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l35" HPOS="1252" VPOS="5200" WIDTH="3542" HEIGHT="108" BASELINE="1257 5265 4794 5273" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 5265 1252 5291 4786 5308 4794 5273 4790 5208 1257 5200 1257 5265"/>
+                        </Shape>
+                        <String CONTENT="the Maritime Koryak I have never seen more than fifteen individuals. Among"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l36" HPOS="1244" VPOS="5299" WIDTH="3555" HEIGHT="126" BASELINE="1248 5390 4799 5382" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 5390 1248 5425 4794 5416 4799 5382 4786 5308 3806 5321 3745 5299 3741 5299 3736 5299 3732 5299 3676 5321 3619 5299 3615 5299 3611 5299 3606 5299 3563 5321 3329 5299 3325 5299 3320 5299 3316 5299 3290 5321 3229 5299 3225 5299 3221 5299 3216 5299 3160 5321 3030 5299 3026 5299 3021 5299 3017 5299 2986 5330 2679 5330 2627 5304 2622 5304 2618 5304 2614 5304 2540 5325 2319 5304 2315 5304 2310 5304 2258 5325 2232 5304 2228 5304 2223 5304 1933 5304 1929 5304 1924 5304 1877 5325 1478 5304 1473 5304 1469 5304 1408 5325 1304 5304 1300 5304 1296 5304 1244 5325 1248 5390"/>
+                        </Shape>
+                        <String CONTENT="the Reindeer Koryak I found twenty-five individuals in one tent, thirteen of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l37" HPOS="1252" VPOS="5438" WIDTH="3547" HEIGHT="100" BASELINE="1257 5503 4799 5512" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 5503 1252 5529 4790 5538 4799 5512 4790 5438 1257 5438 1257 5503"/>
+                        </Shape>
+                        <String CONTENT="whom, however, were herdsmen and their families. Besides, the sisters and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l38" HPOS="1248" VPOS="5546" WIDTH="3555" HEIGHT="113" BASELINE="1252 5633 4803 5624" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 5611 1252 5633 1252 5659 4803 5650 4803 5624 4794 5564 1300 5546 1296 5546 1291 5546 1270 5555 1248 5611"/>
+                        </Shape>
+                        <String CONTENT="daughters of the master had married into other families, which is of common"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l39" HPOS="1248" VPOS="5663" WIDTH="3546" HEIGHT="122" BASELINE="1252 5754 4794 5746" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 5754 1252 5785 4790 5776 4794 5746 4786 5685 3065 5663 3060 5663 3056 5663 3013 5685 1859 5668 1855 5668 1248 5689 1252 5754"/>
+                        </Shape>
+                        <String CONTENT="occurrence, although in ancient times families related by marriage not infre-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l40" HPOS="1252" VPOS="5798" WIDTH="3547" HEIGHT="104" BASELINE="1257 5876 4799 5863" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 5876 1257 5902 4794 5893 4799 5863 4786 5798 1252 5806 1257 5876"/>
+                        </Shape>
+                        <String CONTENT="quently lived together. In this case, however, the elder brother, with his"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l41" HPOS="1257" VPOS="5902" WIDTH="3542" HEIGHT="117" BASELINE="1261 5993 4799 5984" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 5993 1261 6019 4799 6010 4799 5984 4790 5923 3030 5902 3026 5902 3021 5902 2965 5923 1283 5906 1278 5906 1274 5906 1270 5906 1270 5910 1257 5919 1261 5993"/>
+                        </Shape>
+                        <String CONTENT="family and herds, had also separated from the group, which in ancient times"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l42" HPOS="1261" VPOS="6036" WIDTH="3533" HEIGHT="113" BASELINE="1261 6110 4794 6110" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 6110 1261 6149 4794 6149 4794 6110 4794 6049 1261 6036 1261 6110"/>
+                        </Shape>
+                        <String CONTENT="happened very seldom. But nowadays I have frequently met cousins or brothers"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-436_l44" HPOS="1465" VPOS="6309" WIDTH="442" HEIGHT="108" BASELINE="1465 6361 1907 6361" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1465 6361 1465 6391 1656 6417 1660 6417 1907 6391 1907 6361 1907 6309 1465 6309 1465 6361"/>
+                        </Shape>
+                        <String CONTENT="¹ See p. 538."/>
+                    </TextLine>
+
+                <TextLine ID="mz_2-436_l43" HPOS="3047" VPOS="6296" WIDTH="451" HEIGHT="117" BASELINE="3052 6352 3498 6361" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3485 6300 3052 6296 3052 6352 3047 6383 3273 6413 3277 6413 3494 6391 3498 6361 3498 6357 3485 6300"/>
+                        </Shape>
+                        <String CONTENT="² See p. 766."/>
+                    </TextLine>
+
+                    
+                    </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,483 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-422.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-1-422.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-422" HPOS="1158" VPOS="1008" WIDTH="3542" HEIGHT="5271"><TextLine ID="mz_1-422_l2" HPOS="1175" VPOS="1008" WIDTH="187" HEIGHT="137" BASELINE="1175 1112 1362 1112" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1175 1112 1175 1145 1362 1145 1362 1112 1362 1029 1312 1008 1308 1008 1304 1008 1175 1033 1175 1112"/>
+                        </Shape>
+                        <String CONTENT="378"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l1" HPOS="2308" VPOS="1025" WIDTH="1221" HEIGHT="104" BASELINE="2308 1095 3529 1095" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3516 1041 3487 1025 2329 1025 2308 1033 2308 1095 2308 1129 3529 1125 3529 1095 3529 1025 3516 1025 3516 1041"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l3" HPOS="1483" VPOS="1237" WIDTH="3217" HEIGHT="92" BASELINE="1483 1295 4700 1295" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4691 1250 4650 1250 4608 1250 4566 1245 4525 1245 4483 1241 4441 1241 4400 1241 4358 1237 4316 1237 4275 1237 1483 1237 1483 1295 1483 1329 4700 1329 4700 1295 4700 1250 4691 1250"/>
+                        </Shape>
+                        <String CONTENT="Athapascan. — A man lives with Cloud-Woman, who first appears only in the form of a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l4" HPOS="1400" VPOS="1320" WIDTH="2754" HEIGHT="100" BASELINE="1404 1383 4154 1395" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 1383 1400 1408 4145 1420 4154 1395 4150 1333 1404 1320 1404 1383"/>
+                        </Shape>
+                        <String CONTENT="fog, but later becomes a woman (BOAS, Traditions of the Ts’ets’āˊut, p. 265)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l5" HPOS="1479" VPOS="1420" WIDTH="1929" HEIGHT="96" BASELINE="1483 1479 3408 1475" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 1479 1483 1516 3404 1516 3408 1475 3395 1420 1479 1420 1483 1479"/>
+                        </Shape>
+                        <String CONTENT="A man marries an invisible woman (PETITOT, p. 121)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l6" HPOS="1158" VPOS="1512" WIDTH="3533" HEIGHT="100" BASELINE="1162 1579 4691 1570" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1158 1558 1162 1579 1162 1612 4687 1604 4691 1570 4679 1512 1179 1516 1158 1558"/>
+                        </Shape>
+                        <String CONTENT="51. Big-Raven, or Fox, urges other persons to flee, under the pretext that enemies are coming, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l7" HPOS="1395" VPOS="1612" WIDTH="1667" HEIGHT="92" BASELINE="1395 1666 3062 1666" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 1666 1395 1704 3062 1704 3062 1666 3062 1612 1395 1612 1395 1666"/>
+                        </Shape>
+                        <String CONTENT="takes their provisions (pp. 164, 188, 189, 318)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l8" HPOS="1470" VPOS="1687" WIDTH="3221" HEIGHT="100" BASELINE="1475 1754 4691 1762" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 1754 1470 1779 4683 1787 4691 1762 4687 1704 1475 1687 1475 1754"/>
+                        </Shape>
+                        <String CONTENT="Coasts of Northern and Southern British Columbia. — Raven (or other person), urges"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l9" HPOS="1400" VPOS="1800" WIDTH="3291" HEIGHT="95" BASELINE="1400 1854 4691 1854" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 1854 1400 1895 4691 1883 4691 1854 4691 1800 1400 1800 1400 1854"/>
+                        </Shape>
+                        <String CONTENT="people to flee, under the pretext that enemies are coming, and takes away their provisions"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l10" HPOS="1391" VPOS="1883" WIDTH="1625" HEIGHT="96" BASELINE="1395 1941 3016 1950" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 1941 1391 1970 3008 1979 3016 1950 3012 1891 1395 1883 1395 1941"/>
+                        </Shape>
+                        <String CONTENT="(BOAS, Indianische Sagen, pp. 107, 172, 233)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l11" HPOS="1483" VPOS="1983" WIDTH="2542" HEIGHT="87" BASELINE="1483 2037 4025 2037" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 2037 1483 2070 4025 2070 4025 2037 4025 1983 1483 1983 1483 2037"/>
+                        </Shape>
+                        <String CONTENT="Coast of Alaska. — The same episode about the Raven (Ibid., p. 316)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l12" HPOS="1479" VPOS="2079" WIDTH="3212" HEIGHT="87" BASELINE="1479 2133 4691 2133" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 2133 1479 2166 4691 2166 4691 2133 4691 2079 1479 2079 1479 2133"/>
+                        </Shape>
+                        <String CONTENT="Coast of Washington. — Rabbit makes people believe that a war-party is coming. They"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l13" HPOS="1395" VPOS="2162" WIDTH="2600" HEIGHT="96" BASELINE="1400 2220 3995 2229" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 2220 1395 2250 3987 2258 3995 2229 3991 2170 1400 2162 1400 2220"/>
+                        </Shape>
+                        <String CONTENT="run away, and he steals all their salmon (BOAS, Kathlamet Texts, p. 75)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l14" HPOS="1166" VPOS="2262" WIDTH="3529" HEIGHT="100" BASELINE="1166 2316 4695 2316" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 2304 1166 2316 1166 2362 4695 2354 4695 2316 4695 2262 1200 2262 1166 2304"/>
+                        </Shape>
+                        <String CONTENT="52. Tomwoˊg̣et (Self-created), the grandson of Big-Raven, kills his father, thus avenging his mother’s"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l15" HPOS="1395" VPOS="2350" WIDTH="555" HEIGHT="108" BASELINE="1400 2408 1950 2420" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 2408 1395 2437 1445 2458 1450 2458 1454 2458 1945 2445 1950 2420 1945 2362 1400 2350 1400 2408"/>
+                        </Shape>
+                        <String CONTENT="death (p. 244)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l16" HPOS="1475" VPOS="2450" WIDTH="3220" HEIGHT="87" BASELINE="1475 2504 4695 2504" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 2504 1475 2537 4695 2537 4695 2504 4695 2450 1475 2450 1475 2504"/>
+                        </Shape>
+                        <String CONTENT="Algonquin. — Manabozho learns from his grandmother, the Moon’s daughter, that his"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l17" HPOS="1391" VPOS="2533" WIDTH="3296" HEIGHT="96" BASELINE="1395 2591 4687 2600" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 2591 1391 2620 4679 2629 4687 2600 4683 2541 1395 2533 1395 2591"/>
+                        </Shape>
+                        <String CONTENT="mother was killed by his father, the West-Wind, and starts to kill him (SCHOOLCRAFT, p. 18)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l18" HPOS="1162" VPOS="2633" WIDTH="3521" HEIGHT="100" BASELINE="1166 2695 4683 2687" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1162 2666 1166 2695 1166 2733 4679 2729 4683 2687 4670 2633 1179 2637 1162 2666"/>
+                        </Shape>
+                        <String CONTENT="53. Raven-Man swallows the sun because Big-Raven declines to give his daughter to him in marriage,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l19" HPOS="1400" VPOS="2729" WIDTH="3283" HEIGHT="91" BASELINE="1400 2783 4683 2783" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 2783 1400 2820 4683 2820 4683 2783 4683 2729 1400 2729 1400 2783"/>
+                        </Shape>
+                        <String CONTENT="whereupon the earth is plunged into darkness. Yiñeˊa-ñeˊut, Big-Raven’s daughter, tickles the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l20" HPOS="1395" VPOS="2812" WIDTH="3150" HEIGHT="96" BASELINE="1400 2870 4545 2879" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 2870 1395 2900 4537 2908 4545 2879 4541 2820 1400 2812 1400 2870"/>
+                        </Shape>
+                        <String CONTENT="Raven-Man who swallowed the sun: he opens his mouth, and sets the sun free (p. 252)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l21" HPOS="1470" VPOS="2908" WIDTH="3213" HEIGHT="96" BASELINE="1475 2966 4683 2975" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 2966 1470 2991 4675 3004 4683 2975 4679 2916 1475 2908 1475 2966"/>
+                        </Shape>
+                        <String CONTENT="Pacific Coast. — This corresponds to the episodes of the raven cycle of the Pacific coast,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l22" HPOS="1391" VPOS="3004" WIDTH="2904" HEIGHT="91" BASELINE="1395 3062 4295 3070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 3062 1391 3087 4287 3095 4295 3070 4291 3012 1395 3004 1395 3062"/>
+                        </Shape>
+                        <String CONTENT="in which the Raven liberates the sun (BOAS, Indianische Sagen, p. 360, No. 157)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l23" HPOS="1158" VPOS="3083" WIDTH="3454" HEIGHT="142" BASELINE="1162 3170 4612 3154" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1158 3154 1162 3170 1162 3225 1366 3191 2108 3191 2287 3216 2291 3216 2295 3216 2354 3191 2683 3216 2687 3216 2691 3216 2695 3216 2733 3191 3004 3208 3008 3208 3125 3187 3237 3216 3241 3216 3245 3216 3558 3191 3741 3216 3745 3216 3750 3216 3754 3216 3808 3183 3891 3208 3895 3208 3900 3208 4125 3183 4304 3212 4308 3212 4312 3212 4408 3187 4562 3212 4566 3212 4570 3212 4575 3212 4612 3183 4612 3154 4604 3095 2025 3083 2020 3083 1179 3108 1158 3154"/>
+                        </Shape>
+                        <String CONTENT="54. Yiñeˊa-ñeˊut and Kĭluˊ marry Fish-Men, whereupon Big-Raven’s family begin to fish (p. 296)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l24" HPOS="1300" VPOS="3191" WIDTH="3383" HEIGHT="100" BASELINE="1300 3254 4683 3254" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 3254 1300 3287 4679 3291 4683 3254 4683 3200 1300 3191 1300 3254"/>
+                        </Shape>
+                        <String CONTENT="Big-Raven’s people had nothing to eat. He finds and marries the Salmon-Woman. She spawns,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l25" HPOS="1387" VPOS="3287" WIDTH="3296" HEIGHT="92" BASELINE="1391 3350 4683 3341" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 3350 1391 3379 4679 3370 4683 3341 4670 3287 1387 3291 1391 3350"/>
+                        </Shape>
+                        <String CONTENT="and the people eat the spawn. In his absence, Mitiˊ kills her, and cooks her flesh. Raven"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l26" HPOS="1391" VPOS="3379" WIDTH="3292" HEIGHT="96" BASELINE="1395 3437 4683 3429" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 3437 1395 3475 4679 3466 4683 3429 4670 3379 1391 3383 1395 3437"/>
+                        </Shape>
+                        <String CONTENT="comes home, and dines on the cooked salmon; but Salmon-Woman suddenly steps out of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l27" HPOS="1391" VPOS="3462" WIDTH="3296" HEIGHT="108" BASELINE="1395 3529 4687 3520" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 3529 1395 3570 4683 3562 4687 3520 4675 3462 1391 3475 1395 3529"/>
+                        </Shape>
+                        <String CONTENT="dark store-room, denounces Mitiˊ, and departs for the sea, notwithstanding the entreaties of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l28" HPOS="1395" VPOS="3566" WIDTH="1900" HEIGHT="92" BASELINE="1395 3629 3295 3629" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 3629 1395 3658 3295 3658 3295 3629 3295 3570 1395 3566 1395 3629"/>
+                        </Shape>
+                        <String CONTENT="Big-Raven. Then Big-Raven’s family starve (p. 292)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l29" HPOS="1475" VPOS="3662" WIDTH="3212" HEIGHT="88" BASELINE="1475 3716 4687 3716" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 3716 1475 3750 4687 3750 4687 3716 4687 3662 1475 3662 1475 3716"/>
+                        </Shape>
+                        <String CONTENT="Coast of Southern British Columbia. — Mink marries Salmon-Woman. Salmon-Woman"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l30" HPOS="1395" VPOS="3758" WIDTH="3288" HEIGHT="100" BASELINE="1395 3812 4683 3812" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 3812 1395 3858 4683 3841 4683 3812 4683 3758 1395 3758 1395 3812"/>
+                        </Shape>
+                        <String CONTENT="picks her teeth, and throws the pickings into a dish. They turn into a salmon, which is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l31" HPOS="1395" VPOS="3850" WIDTH="3292" HEIGHT="87" BASELINE="1395 3904 4687 3904" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 3904 1395 3937 4687 3937 4687 3904 4687 3850 1395 3850 1395 3904"/>
+                        </Shape>
+                        <String CONTENT="cooked, and serves as food for the Mink. After a while, Salmon-Woman, angered by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l32" HPOS="1395" VPOS="3937" WIDTH="3292" HEIGHT="100" BASELINE="1400 4000 4687 3991" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 4000 1400 4037 4683 4029 4687 3991 4679 3937 1395 3937 1400 4000"/>
+                        </Shape>
+                        <String CONTENT="brutality of her husband, departs for the river, notwithstanding his entreaties, and Mink has"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l33" HPOS="1395" VPOS="4041" WIDTH="1830" HEIGHT="88" BASELINE="1395 4095 3225 4095" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 4095 1395 4129 3225 4129 3225 4095 3225 4041 1395 4041 1395 4095"/>
+                        </Shape>
+                        <String CONTENT="no more salmon (BOAS, Indianische Sagen, p. 159)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l34" HPOS="1479" VPOS="4129" WIDTH="3208" HEIGHT="91" BASELINE="1479 4183 4687 4183" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 4183 1479 4220 4683 4220 4687 4183 4683 4129 1479 4129 1479 4183"/>
+                        </Shape>
+                        <String CONTENT="Coast of Northern British Columbia. — Raven catches a fish, which turns into a woman."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l35" HPOS="1395" VPOS="4220" WIDTH="2355" HEIGHT="96" BASELINE="1395 4279 3750 4279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 4279 1395 4316 3750 4316 3750 4279 3750 4225 1395 4220 1395 4279"/>
+                        </Shape>
+                        <String CONTENT="Raven marries her, and then catches many salmon (Ibid., p. 246)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l36" HPOS="1466" VPOS="4312" WIDTH="3225" HEIGHT="96" BASELINE="1470 4375 4691 4366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1470 4375 1470 4408 4687 4400 4691 4366 4679 4312 1466 4316 1470 4375"/>
+                        </Shape>
+                        <String CONTENT="Txäˊmsem marries a Salmon-Woman, and thus obtains salmon. He scolds her, and all the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l37" HPOS="1387" VPOS="4404" WIDTH="1821" HEIGHT="91" BASELINE="1391 4462 3208 4470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 4462 1387 4487 3200 4495 3208 4470 3204 4412 1391 4404 1391 4462"/>
+                        </Shape>
+                        <String CONTENT="salmon disappear (BOAS, Tsimshian Texts, p. 237)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l38" HPOS="1475" VPOS="4504" WIDTH="3212" HEIGHT="87" BASELINE="1475 4558 4687 4558" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 4558 1475 4591 4687 4591 4687 4558 4687 4504 1475 4504 1475 4558"/>
+                        </Shape>
+                        <String CONTENT="Coast of Washington. — A man marries a Salmon-Girl, and the Quinault River gets plenty"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l39" HPOS="1391" VPOS="4587" WIDTH="1729" HEIGHT="96" BASELINE="1395 4645 3120 4654" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 4645 1391 4675 3112 4683 3120 4654 3116 4595 1395 4587 1395 4645"/>
+                        </Shape>
+                        <String CONTENT="of salmon (FARRAND, Quinault Indians, p. 112)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l40" HPOS="1466" VPOS="4683" WIDTH="3221" HEIGHT="96" BASELINE="1470 4745 4687 4737" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1470 4745 1470 4775 4679 4779 4687 4737 4675 4683 1466 4687 1470 4745"/>
+                        </Shape>
+                        <String CONTENT="Athapascan. — A man marries a Marmot-Woman, and he kills many marmots (BOAS,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l41" HPOS="1404" VPOS="4783" WIDTH="1329" HEIGHT="87" BASELINE="1404 4837 2733 4837" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 4837 1404 4870 2733 4870 2733 4837 2733 4783 1404 4783 1404 4837"/>
+                        </Shape>
+                        <String CONTENT="Traditions of the Ts’ets’āˊut, p. 263)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l42" HPOS="1166" VPOS="4866" WIDTH="3525" HEIGHT="113" BASELINE="1166 4937 4691 4925" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 4937 1166 4979 4691 4954 4691 4925 4679 4866 1195 4875 1166 4937"/>
+                        </Shape>
+                        <String CONTENT="55. The Wolf kills Ptarmigan-Man’s reindeer; and Ptarmigan-Man, by magic, turns them into ptar-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l43" HPOS="1391" VPOS="4966" WIDTH="1179" HEIGHT="92" BASELINE="1395 5029 2570 5020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 5029 1395 5058 2566 5050 2570 5020 2558 4966 1391 4970 1395 5029"/>
+                        </Shape>
+                        <String CONTENT="migans, which fly away (p. 212)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l44" HPOS="1295" VPOS="5054" WIDTH="3396" HEIGHT="91" BASELINE="1300 5116 4691 5104" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 5116 1300 5145 4691 5133 4691 5104 4679 5054 1295 5054 1300 5116"/>
+                        </Shape>
+                        <String CONTENT="Mitiˊ cooks a meal. Fox-Woman kicks the kettle, and turns it over. Then the meat of a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l45" HPOS="1387" VPOS="5154" WIDTH="2583" HEIGHT="87" BASELINE="1391 5212 3970 5204" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 5212 1391 5241 3970 5233 3970 5204 3958 5154 1387 5158 1391 5212"/>
+                        </Shape>
+                        <String CONTENT="mountain-sheep comes back to life, and walks out of the house (p. 321)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l46" HPOS="1475" VPOS="5241" WIDTH="3212" HEIGHT="96" BASELINE="1479 5304 4687 5291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 5304 1479 5337 4683 5329 4687 5291 4675 5241 1475 5250 1479 5304"/>
+                        </Shape>
+                        <String CONTENT="Athapascan. — “Moss-Child,” by means of incantation, revives the flesh of killed bulls."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l47" HPOS="1400" VPOS="5337" WIDTH="2033" HEIGHT="92" BASELINE="1404 5400 3433 5391" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 5400 1404 5429 3429 5420 3433 5391 3420 5337 1400 5341 1404 5400"/>
+                        </Shape>
+                        <String CONTENT="They run away, and the people starve (PETITOT, p. 192)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l48" HPOS="1479" VPOS="5425" WIDTH="2196" HEIGHT="95" BASELINE="1483 5487 3675 5495" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 5487 1479 5512 3666 5520 3675 5495 3670 5433 1483 5425 1483 5487"/>
+                        </Shape>
+                        <String CONTENT="Efwa-eˊkeˊ revives killed birds, which fly away (Ibid., p. 223)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l49" HPOS="1483" VPOS="5525" WIDTH="3208" HEIGHT="91" BASELINE="1483 5583 4691 5583" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 5583 1483 5616 4687 5616 4691 5583 4687 5525 1483 5525 1483 5583"/>
+                        </Shape>
+                        <String CONTENT="A dried salmon hanging on the roof hits Raven’s head. He is angry, and throws it out-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l50" HPOS="1400" VPOS="5620" WIDTH="3291" HEIGHT="92" BASELINE="1400 5675 4691 5675" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 5675 1400 5712 4691 5712 4691 5675 4691 5620 1400 5620 1400 5675"/>
+                        </Shape>
+                        <String CONTENT="doors, where it comes to life, and revives the other salmon, and they all escape to the water"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l51" HPOS="1395" VPOS="5708" WIDTH="1317" HEIGHT="96" BASELINE="1400 5766 2712 5775" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 5766 1395 5795 2704 5804 2712 5775 2708 5716 1400 5708 1400 5766"/>
+                        </Shape>
+                        <String CONTENT="(FARRAND, Chilcotin Indians, p. 19)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l52" HPOS="1479" VPOS="5783" WIDTH="3216" HEIGHT="112" BASELINE="1483 5866 4695 5858" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 5866 1483 5895 4695 5887 4695 5858 4687 5804 3087 5783 3083 5783 2895 5804 1504 5787 1500 5787 1495 5787 1491 5787 1491 5791 1479 5800 1483 5866"/>
+                        </Shape>
+                        <String CONTENT="Marmot-Woman revives the dried meat of killed marmots. She throws on it the skins, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l53" HPOS="1395" VPOS="5895" WIDTH="2763" HEIGHT="92" BASELINE="1400 5954 4158 5962" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 5954 1395 5979 4150 5987 4158 5962 4154 5904 1400 5895 1400 5954"/>
+                        </Shape>
+                        <String CONTENT="all the marmots run up the hills (BOAS, Traditions of the Ts’ets’āˊut, p. 265)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l54" HPOS="1170" VPOS="5995" WIDTH="3113" HEIGHT="96" BASELINE="1170 6050 4283 6050" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 6000 1170 6050 1170 6091 4283 6083 4283 6050 4283 5995 1175 5995 1170 6000"/>
+                        </Shape>
+                        <String CONTENT="56. Arrows supplied with eyes fly without a bow wherever they are sent (pp. 125, 186)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l55" HPOS="1483" VPOS="6083" WIDTH="3208" HEIGHT="96" BASELINE="1487 6141 4691 6133" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 6141 1487 6179 4691 6170 4691 6133 4679 6083 1483 6087 1487 6141"/>
+                        </Shape>
+                        <String CONTENT="Coast of Alaska. — The Raven Yētl transforms a bird into an arrow, which flies to wherever"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-422_l56" HPOS="1404" VPOS="6170" WIDTH="1700" HEIGHT="109" BASELINE="1408 6229 3104 6241" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 6229 1404 6266 3095 6279 3104 6241 3100 6183 1408 6170 1408 6229"/>
+                        </Shape>
+                        <String CONTENT="Raven points (BOAS, Indianische Sagen, p. 318)."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

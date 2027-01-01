@@ -1,0 +1,174 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "160"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "put an arrow, saying, “When Creator grows up, and begins to understand"
+  },
+  "3": {
+   "text": "things, let him see how food is procured by means of arrows.”"
+  },
+  "4": {
+   "text": "At that very same time Twilight-Man (G̣iˊthilɪlaᵋn) also left his country",
+   "native": "G̣iˊthilɪlaᵋn",
+   "resolved": "G̣ = G+U+0323 | ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B"
+  },
+  "5": {
+   "text": "on account of his failure to send a whale home. The whale he had caught"
+  },
+  "6": {
+   "text": "did not wish to leave. Twilight-Man had a little daughter, Mitiˊ, who had",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "7": {
+   "text": "recently been born to him. He deserted his house, leaving his little girl all"
+  },
+  "8": {
+   "text": "alone there. He put a strangled marmot near her, with a noose around its"
+  },
+  "9": {
+   "text": "neck, saying, “When she grows up, and learns to understand things, she will"
+  },
+  "10": {
+   "text": "see how food may be procured.”"
+  },
+  "11": {
+   "text": "When Creator grew up and came to the years of understanding, he looked"
+  },
+  "12": {
+   "text": "around, noticed the bow and arrow near him, and the piece of meat with the"
+  },
+  "13": {
+   "text": "arrow in it, and thought, “This must be food.” He ate, and felt well. Then"
+  },
+  "14": {
+   "text": "he had to go outside. He walked around the house. Then he went some"
+  },
+  "15": {
+   "text": "distance from the house, and saw a mountain-buck (Ovis nivicola Eschscholtz)."
+  },
+  "16": {
+   "text": "He took his bow, shot an arrow, killed the buck, and carried it home."
+  },
+  "17": {
+   "text": "Mitiˊ also began to understand things, and, seeing the marmot strangled",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "18": {
+   "text": "by the noose near her, she said, “This seems to be food.” She ate the marmot.",
+   "second": {
+    "4": {
+     "read": "by the",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "After having eaten, she had to go outside. She went out, and took the noose"
+  },
+  "20": {
+   "text": "along. Then she walked around her house, and saw a marmot near its hole."
+  },
+  "21": {
+   "text": "She set her noose, and soon the marmot was caught in it. Mitiˊ took the",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "22": {
+   "text": "marmot, carried it home, skinned it, and ate it."
+  },
+  "23": {
+   "text": "Once, when Creator was hunting a mountain-buck, he came to an under-"
+  },
+  "24": {
+   "text": "ground house from which smoke was rising. He entered the house, saw"
+  },
+  "25": {
+   "text": "Mitiˊ, and said to her, “I thought I was the only man on earth.” She said,",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "26": {
+   "text": "“I also thought that I was the only human being living.” Creator said, “Well,"
+  },
+  "27": {
+   "text": "I shall marry you. Let us live together.” She answered, “All right; let us"
+  },
+  "28": {
+   "text": "live together. We two are all alone on the earth.”"
+  },
+  "29": {
+   "text": "After Creator had married Mitiˊ, he said to her, “Go outside. There is",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "30": {
+   "text": "a mountain-buck that I killed not long ago. Take off its skin.” She went"
+  },
+  "31": {
+   "text": "outside, found the wild mountain-buck, and tried to skin it, but did not succeed,"
+  },
+  "32": {
+   "text": "for she did not know how to do it. She called, “Creator, I cannot take off"
+  },
+  "33": {
+   "text": "the skin.” He came out and showed her how to do it",
+   "second": {
+    "97": {
+     "read": "to do it",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "Thus they lived. He would go hunting, she would stay at home. Soon"
+  },
+  "35": {
+   "text": "she was with child, and gave birth to a son, whom she named Emeˊmqut.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "36": {
+   "text": "Then a daughter was born to them, whom she named Yiñeˊa-ñeˊut. Right",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "37": {
+   "text": "after she was born, they took her out, and placed her in a separate under-"
+  },
+  "38": {
+   "text": "ground house. Emeˊmqut did not know that he had a sister; but Mitiˊ told",
+   "native": "Emeˊmqut Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "39": {
+   "text": "Yiñeˊa-ñeˊut that she had a brother, Emeˊmqut by name.",
+   "native": "Yiñeˊa-ñeˊut Emeˊmqut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "40": {
+   "text": "When Emeˊmqut became a man, he began to go hunting. Every day",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "41": {
+   "text": "he would kill wild reindeer, which he would drag home. Once he was coming"
+  },
+  "42": {
+   "text": "back from hunting, carrying a wild reindeer on his back. Suddenly he noticed"
+  },
+  "43": {
+   "text": "a little underground house. He went in, and saw a young girl sitting there."
+  }
+ }
+}

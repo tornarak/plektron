@@ -1,0 +1,186 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "550"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "Koryak say that until lately three American whalers used to go to Penshina"
+  },
+  "3": {
+   "text": "Bay every summer, but in the last two or three years only one went."
+  },
+  "4": {
+   "text": "Evidently the whales have left for the open sea to escape being hunted in"
+  },
+  "5": {
+   "text": "the bays. While entering Nayakhan Bay¹ in a boat, we saw a great number"
+  },
+  "6": {
+   "text": "of whales blowing far away in the mouth of Gishiga Bay. The Koryak do"
+  },
+  "7": {
+   "text": "not venture to go whaling in their skin boats in the open sea. During"
+  },
+  "8": {
+   "text": "their expeditions they do not go far from shore. In calm weather they"
+  },
+  "9": {
+   "text": "cross Penshina Bay only at its narrow part, from Maˊmeč to Itkana or from",
+   "native": "Maˊmeč",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "as_typed": "cross Penshina Bay only at its narrow part, from {?Ma'mec^} to Itkana or from"
+  },
+  "10": {
+   "text": "Maˊmeč to Kamenskoye. If the Koryak have obtained any whales during",
+   "native": "Maˊmeč",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "as_typed": "{?Ma'mec^} to Kamenskoye. If the Koryak have obtained any whales during"
+  },
+  "11": {
+   "text": "the last few years, they have either been dead ones drifted ashore — whales"
+  },
+  "12": {
+   "text": "wounded by whalers, but not caught by them, or those that perished from"
+  },
+  "13": {
+   "text": "the attacks of the killer-whales — or whales killed by the American whale-"
+  },
+  "14": {
+   "text": "men and left to them. In the latter case, the whalers take off the skin,"
+  },
+  "15": {
+   "text": "blubber, and whalebone, and, after informing the Koryak, throw the rest of"
+  },
+  "16": {
+   "text": "the body ashore, or even tow it to the nearest settlement. The Koryak"
+  },
+  "17": {
+   "text": "speak with gratitude of these acts of the American whalers or at-ayim (i. e.,",
+   "native": "at-ayim",
+   "meaning": {
+    "at-ayim": "chiefs of the boats"
+   },
+   "language": {
+    "at-ayim": "kpy"
+   }
+  },
+  "18": {
+   "text": "“chiefs of the boats”); but probably the rapacious pursuit of whales by whalers"
+  },
+  "19": {
+   "text": "is the principal cause of their disappearance from the Koryak bays. In the"
+  },
+  "20": {
+   "text": "summer of 1900 the Koryak of Penshina Bay had two dead whales. One"
+  },
+  "21": {
+   "text": "was cast out by the sea near the settlement Maˊmeč, and the other was",
+   "native": "Maˊmeč",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "as_typed": "was cast out by the sea near the settlement {?Ma'mec^}, and the other was"
+  },
+  "22": {
+   "text": "taken to the village Itkana by an American whaler, — the only one that"
+  },
+  "23": {
+   "text": "year in Penshina Bay. It goes without saying that whaling by foreign"
+  },
+  "24": {
+   "text": "whalers in Koryak waters is considered illegitimate by the Russians, and"
+  },
+  "25": {
+   "text": "is possible only because of the absence of a Russian cruiser."
+  },
+  "26": {
+   "text": "Exactly what species of whale the Koryak hunted is difficult to say."
+  },
+  "27": {
+   "text": "The whale which they honored with a festival is called by them yūˊñɪn.",
+   "native": "yūˊñɪn",
+   "resolved": "ū = u+U+0304 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "yūˊñɪn": "the whale which they honored with a festival"
+   },
+   "language": {
+    "yūˊñɪn": "kpy"
+   },
+   "as_typed": "The whale which they honored with a festival is called by them {?yu='n~i_n}."
+  },
+  "28": {
+   "text": "According to their description, this is the largest of all whales, with a skin of"
+  },
+  "29": {
+   "text": "dark color and with black whalebone. When killed, the whale does not sink,"
+  },
+  "30": {
+   "text": "owing to its blubber. This is evidently the Greenland whale (Balæna"
+  },
+  "31": {
+   "text": "mysticetus L.). Another whale is called “diarrhœa-whale” (poqlāˊ-yūˊñɪn). It is",
+   "native": "poqlāˊ-yūˊñɪn",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA | ū = u+U+0304 | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "poqlāˊ-yūˊñɪn": "diarrhœa-whale"
+   },
+   "as_typed": "mysticetus L.). Another whale is called “diarrhœa-whale” ({?poqla='-yu='n~i_n}). It is"
+  },
+  "32": {
+   "text": "small, and has white whalebone. The Koryak never hunted it, but ate it when"
+  },
+  "33": {
+   "text": "washed ashore by the sea. A third kind of whale is called luˊkulaᵋn, and",
+   "native": "luˊkulaᵋn",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B",
+   "as_typed": "washed ashore by the sea. A third kind of whale is called {?lu'kulae_1n}, and"
+  },
+  "34": {
+   "text": "is met with in the ocean, but never enters the bays. Finally the Koryak"
+  },
+  "35": {
+   "text": "are also familiar with the killer-whale (Orca gladiator Gill), which they call"
+  },
+  "36": {
+   "text": "“wedge-whale” (wuˊli-yūˊñɪn); but I did not observe that it is an object of",
+   "native": "wuˊli-yūˊñɪn",
+   "resolved": "ˊ = U+02CA | ū = u+U+0304 | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "wuˊli-yūˊñɪn": "wedge-whale"
+   },
+   "language": {
+    "wuˊli-yūˊñɪn": "kpy"
+   },
+   "as_typed": "“wedge-whale” ({?wu'li-yu='n~i_n}); but I did not observe that it is an object of"
+  },
+  "37": {
+   "text": "cult, as among the Gilyak, who consider it a beneficent spirit, that kills"
+  },
+  "38": {
+   "text": "large whales for them. Krasheninnikoff says that the Kamchadal dread the"
+  },
+  "39": {
+   "text": "killer-whale so much, that they not only do not kill it, but do not even"
+  },
+  "40": {
+   "text": "approach it, for fear that it will upset the boat of the hunter. Whenever"
+  },
+  "41": {
+   "text": "they saw a killer-whale approaching their boats, they sacrificed to it, praying"
+  },
+  "42": {
+   "text": "that it might do them no harm.²"
+  },
+  "43": {
+   "text": "¹ Compare p. 403."
+  },
+  "44": {
+   "text": "² See Krasheninnikoff, I, p. 426."
+  }
+ }
+}

@@ -1,0 +1,169 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "444"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK.",
+   "note": "a speck left of JOCHELSON, not type",
+   "class": "artifact"
+  },
+  "2": {
+   "text": "(87 men, 81 women) with twenty houses. Patkanov (census of 1897) informs"
+  },
+  "3": {
+   "text": "me that there are only 103 persons (56 men, 47 women). It is difficult to"
+  },
+  "4": {
+   "text": "explain the difference between these figures."
+  },
+  "5": {
+   "text": "45. Dranka. Here are found, according to Patkanov (census of 1897), 82",
+   "second": {
+    "91": {
+     "read": "1897),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "persons (36 men, 46 women); the governor’s report (1898) gives 86 persons"
+  },
+  "7": {
+   "text": "(38 men, 48 women) with thirteen houses."
+  },
+  "8": {
+   "text": "46. Ivashka. Here, according to both sources named, were 37 persons"
+  },
+  "9": {
+   "text": "(19 men, 18 women) with six houses."
+  },
+  "10": {
+   "text": "47. Khalula or Khalulinskoye. Here, according to both sources, were"
+  },
+  "11": {
+   "text": "21 persons (11 men, 10 women) with three houses."
+  },
+  "12": {
+   "text": "48. Uka. According to both sources, 10 persons (5 men, 5 women)"
+  },
+  "13": {
+   "text": "with three houses were found here."
+  },
+  "14": {
+   "text": "49. Osernoye or Oserna. According to the census of 1897, 46 persons"
+  },
+  "15": {
+   "text": "(25 men, 21 women) lived here, while the governor’s report gives 43 inhabit-"
+  },
+  "16": {
+   "text": "ants (23 men, 20 women) living in six houses."
+  },
+  "17": {
+   "text": "Mr. Bogoras does not furnish any information with reference to the above"
+  },
+  "18": {
+   "text": "six villages. The inhabitants of the villages 44-49 are also known under"
+  },
+  "19": {
+   "text": "the name of “Uka people” or Ukintsi (Укинцы)."
+  },
+  "20": {
+   "text": "50. Voyampolka. According to the census of 1897 and the governor’s"
+  },
+  "21": {
+   "text": "report of 1898, there were 127 inhabitants (63 men, 64 women) with seven-"
+  },
+  "22": {
+   "text": "teen houses, while according to Mr. Bogoras (1901) there were only 93 persons"
+  },
+  "23": {
+   "text": "(50 men, 43 women)."
+  },
+  "24": {
+   "text": "51. Kakhtana. Here were found, according to the census of 1897 and",
+   "second": {
+    "90": {
+     "read": "1897",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "the governor’s figures of 1898, 235 inhabitants (115 men, 120 women); but"
+  },
+  "26": {
+   "text": "Mr. Bogoras found only 163 persons (84 men, 79 women). During the"
+  },
+  "27": {
+   "text": "epidemic of measles in 1900, they lost, according to Mr. Bogoras, 36 persons."
+  },
+  "28": {
+   "text": "52. Pallan. This settlement had, according to the census of 1897, 203"
+  },
+  "29": {
+   "text": "persons (100 men, 103 women); the governor’s report of 1898 gives 226",
+   "note": "a speck between report and of, not type",
+   "class": "artifact"
+  },
+  "30": {
+   "text": "inhabitants (112 men, 114 women); while Mr. Bogoras (1901) found here"
+  },
+  "31": {
+   "text": "only 132 Koryak (63 men, 69 women) and 20 Russians. In 1900, 35 persons"
+  },
+  "32": {
+   "text": "died here of measles."
+  },
+  "33": {
+   "text": "53. Kinkil. According to both the census of 1897 and the governor’s"
+  },
+  "34": {
+   "text": "report for 1898, 133 persons (67 men, 66 women) were found here; but"
+  },
+  "35": {
+   "text": "Mr. Bogoras found only 89 (50 men, 39 women). In 1900, 42 persons died"
+  },
+  "36": {
+   "text": "here of measles."
+  },
+  "37": {
+   "text": "54. Lesna or Lesnovskoye. By both the census of 1897 and the"
+  },
+  "38": {
+   "text": "governor’s report (1898) there were 180 inhabitants here (86 men, 94 women)"
+  },
+  "39": {
+   "text": "with nineteen houses; but Mr. Bogoras (1901) found only 146 persons"
+  },
+  "40": {
+   "text": "(71 men, 75 women). In this settlement 70 persons died of measles in 1900."
+  },
+  "41": {
+   "text": "The inhabitants of the last five villages are known under the name of"
+  },
+  "42": {
+   "text": "the “Pallan people” or Pallantsi (Паланцы). Their total number, according to",
+   "as_printed": {
+    "Паланцы": "a Cyrillic ц where the draft has н"
+   },
+   "second": {
+    "49": {
+     "read": "(Паланцы).",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "50": {
+     "read": "(Паланцы).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "43": {
+   "text": "the census of 1897, shows 878 persons, while Mr. Bogoras (1901) found only"
+  }
+ }
+}

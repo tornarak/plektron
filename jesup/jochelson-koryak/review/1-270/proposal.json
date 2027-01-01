@@ -1,0 +1,199 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "226"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "and said, “I shall marry Yiñeˊa-ñeˊut now.” But his mother objected, “I also",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "note": "tiny ink specks just after the closing quote of now.”",
+   "class": "artifact"
+  },
+  "3": {
+   "text": "have made incantations, and I have seen that her brother Emeˊmqut married",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "4": {
+   "text": "her before.” — “This is not true,” answered Fog-Man; “he did not.”"
+  },
+  "5": {
+   "text": "Fog-Man married Yiñeˊa-ñeˊut, and children were born to them. One",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "6": {
+   "text": "day Fog-Man asked his wife, “Is it true that your father wanted to marry",
+   "note": "small raised speck between Fog-Man and asked",
+   "class": "artifact"
+  },
+  "7": {
+   "text": "you to your brother?” — “It is true,” she answered. “That is why I ran"
+  },
+  "8": {
+   "text": "away to you.” — “Let us go and visit your father,” said Fog-Man. Yiñeˊa-",
+   "native": "Yiñeˊa-",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "second": {
+    "94": {
+     "read": "Yiñeˊa-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Yiñeˊañeˊut": "Yiñeˊa- at line 8 and ñeˊut at line 9; the hyphen is printed at the line end"
+   }
+  },
+  "9": {
+   "text": "ñeˊut answered, “I will not go. I am ashamed to go to my father: he wanted",
+   "native": "ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "10": {
+   "text": "to marry me to my brother.” — “Well, never mind: let us go. My incantations"
+  },
+  "11": {
+   "text": "caused your father to wish it.”"
+  },
+  "12": {
+   "text": "Fog-Man killed some reindeer for the journey, and Yiñeˊa-ñeˊut cooked",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "13": {
+   "text": "the meat. They made a covered sledge of iron for the children. Yiñeˊa-ñeˊut",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "14": {
+   "text": "gave birth only to boys. They cooked plenty of fat meat, and started off."
+  },
+  "15": {
+   "text": "When they came near Big-Raven’s, Fog-Man asked his wife, “Have we still"
+  },
+  "16": {
+   "text": "far to go?” — “We have covered half of the way,” answered Yiñeˊa-ñeˊut.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "17": {
+   "text": "“Let us stop here over night, and we shall arrive to-morrow.” They stopped"
+  },
+  "18": {
+   "text": "for the night, put up a tent, and went to bed. When Fog-Man was asleep,"
+  },
+  "19": {
+   "text": "Yiñeˊa-ñeˊut got up cautiously and walked to her father’s house. She descended",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "20": {
+   "text": "into the underground house, felt her way to her mother’s bed, and fumbled"
+  },
+  "21": {
+   "text": "around to find her mother’s head. Mitiˊ woke up and asked, “Who is fumbling",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "22": {
+   "text": "around my head?” Yiñeˊa-ñeˊut said, “I am your daughter, I have come.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "23": {
+   "text": "I am married, and now I have come here with my husband. We are stopping"
+  },
+  "24": {
+   "text": "for the night not far from here, and I have run ahead to inform you of our"
+  },
+  "25": {
+   "text": "arrival.” After that, she returned to her tent, and lay down with her husband."
+  },
+  "26": {
+   "text": "They got up on the following morning, and started off to Big-Raven’s house."
+  },
+  "27": {
+   "text": "When they were approaching, Mitiˊ went out to meet them with a fire-brand.",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "28": {
+   "text": "Then Kĭluˊ came out to meet them, and Emeˊmqut followed her. Emeˊmqut",
+   "native": "Kĭluˊ Emeˊmqut Emeˊmqut",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA"
+  },
+  "29": {
+   "text": "asked his sister, “Where do you come from?” She answered, “Fog-Man made"
+  },
+  "30": {
+   "text": "me come to him, and he has married me.” The guests were conducted into"
+  },
+  "31": {
+   "text": "the underground house, and were given food to eat. Emeˊmqut asked his",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "32": {
+   "text": "sister whether her husband had a sister. She answered in the affirmative."
+  },
+  "33": {
+   "text": "“Then I am going with you to serve for your husband’s sister,” said Emeˊmqut.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "34": {
+   "text": "When Fog-Man and his wife started on their return journey, Emeˊmqut",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "35": {
+   "text": "went with them. Fog-Man’s mother met them, carrying a fire-brand. On"
+  },
+  "36": {
+   "text": "seeing Emeˊmqut, she asked, “Who is that who has come with you?” —",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "37": {
+   "text": "“This is my brother,” answered Yiñeˊa-ñeˊut. “He came to woo my sister-",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "38": {
+   "text": "in-law and to serve for her.” When they entered the tent, Fog-Man said to"
+  },
+  "39": {
+   "text": "his mother, “Let Emeˊmqut marry her right now, without service. I did not",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "40": {
+   "text": "serve for my wife, either.” His mother consented, and said to Emeˊmqut,",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "41": {
+   "text": "“Well, go ahead, catch your wife.” Emeˊmqut ran after Fog-Man’s sister,",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "42": {
+   "text": "caught her, and she gave birth then and there. Fog-Man asked his mother,"
+  },
+  "43": {
+   "text": "“Well, has Emeˊmqut married her?” — “Yes, he has married her, and a son",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "note": "opening quotation mark heavily inked into a blob",
+   "class": "artifact"
+  }
+ }
+}

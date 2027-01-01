@@ -1,0 +1,165 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "602"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "by the moss and powder, and remain there until the mother unties the flap."
+  },
+  "3": {
+   "text": "The soiled moss is thrown out, the babe’s body is wiped with clean moss,"
+  },
+  "4": {
+   "text": "and the flap is tied up anew. In infants’s suits, the sleeves and the legs are",
+   "as_printed": {
+    "infants’s": "apostrophe then s, as the scan prints it"
+   },
+   "second": {
+    "48": {
+     "read": "In infants’s",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "sewed up.¹ Nurslings up to a year and over have two suits, — one for the"
+  },
+  "6": {
+   "text": "daytime, made of soft fawn-skins; and one for the night, made of thin skins"
+  },
+  "7": {
+   "text": "of new-born fawns, or of curried leather. Older children sleep naked at night,"
+  },
+  "8": {
+   "text": "like adults, and hence have only suits for the day. Children’s night-suits are"
+  },
+  "9": {
+   "text": "made light to keep them from being too hot under the fur blanket. The"
+  },
+  "10": {
+   "text": "night-suit is put on infants to prevent soiling the bedding. This preventive"
+  },
+  "11": {
+   "text": "is the more necessary, as the Koryak have no cradles or cribs, and the"
+  },
+  "12": {
+   "text": "children sleep with their mother under one blanket made of reindeer-skins."
+  },
+  "13": {
+   "text": "Children able to walk run about the house or the camp with the flap"
+  },
+  "14": {
+   "text": "untied, and dangling down like a tail. When it is time to break camp, these"
+  },
+  "15": {
+   "text": "children, like nurslings, have their flaps tied up. When children begin to"
+  },
+  "16": {
+   "text": "walk, slits are made at the wrist parts of their sleeves to enable them to"
+  },
+  "17": {
+   "text": "stick their little hands out and take them in; and instead of closed trousers,"
+  },
+  "18": {
+   "text": "boots with separate stockings are given them. In the camps of the Reindeer"
+  },
+  "19": {
+   "text": "Koryak I had occasion to see children seven or eight years old in children’s"
+  },
+  "20": {
+   "text": "combination-suits with the flaps hanging down at the back. On Plate XXXIII,"
+  },
+  "21": {
+   "text": "Fig. 1, are represented a boy and girl of seven or eight years, with their"
+  },
+  "22": {
+   "text": "flaps tied up. As this was in April, at a temperature of not lower than"
+  },
+  "23": {
+   "text": "—15° C., they no longer wore their hoods; and the girl had even freed her",
+   "second": {
+    "3": {
+     "read": "—15°",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "24": {
+   "text": "right arm, and was playing in the cold with her breast bare. Plate XXXIII,"
+  },
+  "25": {
+   "text": "Fig. 2, represents a boy without coat. At about the age of five, boys and"
+  },
+  "26": {
+   "text": "girls begin to wear men’s and women’s clothing (Plate XXXIV)."
+  },
+  "27": {
+   "text": "COATS WITH TAILS. — It is interesting to note that the skirts of funeral"
+  },
+  "28": {
+   "text": "coats,² chiefly those of men, terminate at the back in a tail-like flap. This"
+  },
+  "29": {
+   "text": "flap has a special name, ñoiñɪn. It is evident that in former times even",
+   "native": "ñoiñɪn",
+   "resolved": "ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "ñoiñɪn": "special name of the flap"
+   }
+  },
+  "30": {
+   "text": "common coats were cut that way. In some myths we find tails described and",
+   "note": "ink blot between cut and that",
+   "class": "artifact"
+  },
+  "31": {
+   "text": "considered as ornaments of ordinary coats.³ In describing Kamchatka clothing,"
+  },
+  "32": {
+   "text": "Steller⁴ says that only women’s coats were furnished with tails; while Krash-"
+  },
+  "33": {
+   "text": "eninnikoff⁵ says that men, too, used to wear tailed coats, and that accordingly"
+  },
+  "34": {
+   "text": "the round and tailed coats were distinguished. On the Kolyma tundra the"
+  },
+  "35": {
+   "text": "cut-away coat of the Reindeer Yukaghir, who have adopted this style from"
+  },
+  "36": {
+   "text": "the Tungus, has a tail behind. Something similar is found in the coat of"
+  },
+  "37": {
+   "text": "the Yenisei Tungus, as described by Middendorf.⁶ As is well known, the"
+  },
+  "38": {
+   "text": "peculiar coat of many Eskimo women is cut in deep at the sides, so that in"
+  },
+  "39": {
+   "text": "¹ See Bogoras, The Chukchee, Vol. VII of this series, Fig. 184, p. 252."
+  },
+  "40": {
+   "text": "² See Fig. 225; also Part I, Fig. 44, p. 106."
+  },
+  "41": {
+   "text": "³ See, for instance, Tale 59, p. 217. The wife of Envious-One had an embroidered fur coat with a tail."
+  },
+  "42": {
+   "text": "⁴ Steller, p. 307."
+  },
+  "43": {
+   "text": "⁵ Krasheninnikoff, II, p. 61."
+  },
+  "44": {
+   "text": "⁶ Middendorf, p. 702."
+  }
+ }
+}

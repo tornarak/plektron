@@ -1,0 +1,235 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-064.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-064.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-064" HPOS="1441" VPOS="1054" WIDTH="3542" HEIGHT="3150"><TextLine ID="mz_1-064_l2" HPOS="1420" VPOS="1054" WIDTH="2410" HEIGHT="131" BASELINE="1420 1141 3830 1141" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 1054 3830 1054 3830 1185 1420 1185"/>
+                        </Shape>
+                        <String CONTENT="46 JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-064_l3" HPOS="1445" VPOS="1254" WIDTH="3534" HEIGHT="121" BASELINE="1450 1350 4979 1337" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4904 1262 4862 1262 4858 1258 4791 1275 4604 1254 4600 1254 4595 1254 4537 1279 4345 1279 4316 1254 4312 1254 4308 1254 4304 1254 3795 1279 3758 1258 3754 1258 3750 1258 3745 1258 3741 1258 3679 1279 3554 1258 3550 1258 3545 1258 3462 1279 3283 1258 3279 1258 3275 1258 3216 1283 3025 1283 2991 1258 2987 1258 2983 1258 2979 1258 2583 1283 2441 1262 2437 1262 2433 1262 2366 1283 2312 1262 2308 1262 2304 1262 2058 1283 1445 1275 1450 1350 1450 1375 4975 1366 4979 1337 4975 1279 4933 1262 4904 1262"/>
+                        </Shape>
+                        <String CONTENT="It is worn around the neck. It consists of a thong braided together with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-064_l4" HPOS="1450" VPOS="1379" WIDTH="3525" HEIGHT="116" BASELINE="1454 1466 4975 1458" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1454 1466 1454 1495 4970 1487 4975 1458 4966 1400 3283 1379 3279 1379 3275 1379 3204 1400 1541 1383 1537 1383 1533 1383 1450 1404 1454 1466"/>
+                        </Shape>
+                        <String CONTENT="reindeer-hair, and beads strung on it. Sometimes a guardian representing a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-064_l5" HPOS="1454" VPOS="1512" WIDTH="3391" HEIGHT="108" BASELINE="1454 1587 4845 1587" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1454 1587 1454 1616 4841 1620 4845 1587 4845 1525 1454 1512 1454 1587"/>
+                        </Shape>
+                        <String CONTENT="human figure or some animal is appended to such an amulet (Fig. 17, b)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-064_l6" HPOS="1666" VPOS="1616" WIDTH="3313" HEIGHT="121" BASELINE="1670 1708 4979 1695" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1670 1708 1670 1737 4975 1725 4979 1695 4975 1641 4887 1616 4883 1616 4879 1616 4875 1616 4820 1641 4616 1641 4591 1616 4587 1616 4583 1616 4579 1616 4300 1637 3937 1616 3933 1616 3929 1616 3866 1641 1666 1633 1670 1708"/>
+                        </Shape>
+                        <String CONTENT="Tattooing, so far as it is not done as a matter of fashion, is also to be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-064_l7" HPOS="1441" VPOS="1750" WIDTH="3542" HEIGHT="108" BASELINE="1445 1829 4983 1812" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1445 1829 1445 1858 4979 1841 4983 1812 4970 1750 1441 1762 1445 1829"/>
+                        </Shape>
+                        <String CONTENT="classed with amulets. Aching parts of the body are tattooed in order to drive"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-064_l8" HPOS="1441" VPOS="1862" WIDTH="3534" HEIGHT="113" BASELINE="1445 1950 4975 1937" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1445 1950 1445 1975 4970 1966 4975 1937 4966 1879 2729 1862 2725 1862 1441 1887 1445 1950"/>
+                        </Shape>
+                        <String CONTENT="away the pain. Tattooing is thus made to serve as an amulet or guardian."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-064_l9" HPOS="1450" VPOS="1987" WIDTH="3533" HEIGHT="108" BASELINE="1454 2066 4983 2058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1454 2066 1454 2095 4979 2087 4983 2058 4970 1987 1450 1991 1454 2066"/>
+                        </Shape>
+                        <String CONTENT="The design of the tattooing frequently represents a human figure. The method"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-064_l10" HPOS="1445" VPOS="2091" WIDTH="3534" HEIGHT="125" BASELINE="1450 2187 4979 2175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1450 2187 1450 2216 4975 2204 4979 2175 4975 2116 4900 2091 4895 2091 4891 2091 4366 2112 4262 2091 4258 2091 4162 2112 4112 2091 4108 2091 4104 2091 4100 2091 4033 2112 3970 2091 3966 2091 3962 2091 3958 2091 3954 2091 3920 2112 3683 2095 3679 2095 3454 2116 3408 2095 3404 2095 3400 2095 3395 2095 3337 2116 3287 2095 3283 2095 3279 2095 3275 2095 3270 2095 3237 2116 3183 2095 3179 2095 3175 2095 3041 2116 2937 2095 2933 2095 2929 2095 2925 2095 2895 2120 2725 2120 2658 2095 2654 2095 2650 2095 2645 2095 2641 2095 2612 2116 2420 2100 2416 2100 2412 2100 2408 2100 2375 2120 1691 2100 1687 2100 1683 2100 1595 2120 1529 2100 1525 2100 1520 2100 1516 2100 1445 2120 1450 2187"/>
+                        </Shape>
+                        <String CONTENT="of tattooing is the following. Pounded charcoal is mixed with oil. A thin"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-064_l11" HPOS="1441" VPOS="2212" WIDTH="3538" HEIGHT="125" BASELINE="1445 2312 4979 2291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1445 2312 1445 2337 4975 2329 4979 2291 4970 2233 4270 2212 4266 2212 4262 2212 4216 2233 1500 2229 1495 2229 1491 2229 1441 2245 1445 2312"/>
+                        </Shape>
+                        <String CONTENT="sinew thread twisted with a woman’s hair is blackened in it, and then, by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-064_l12" HPOS="1441" VPOS="2341" WIDTH="3534" HEIGHT="117" BASELINE="1445 2429 4975 2412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1445 2429 1445 2458 4970 2445 4975 2412 4966 2354 2337 2341 2333 2341 2329 2341 2275 2362 1837 2345 1833 2345 1441 2366 1445 2429"/>
+                        </Shape>
+                        <String CONTENT="means of a fine needle, is drawn through the skin. This kind of tattooing is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-064_l13" HPOS="1441" VPOS="2454" WIDTH="3538" HEIGHT="141" BASELINE="1445 2550 4979 2533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1445 2550 1445 2595 4975 2562 4979 2533 4970 2475 4112 2454 4108 2454 4104 2454 4100 2454 4070 2475 3300 2458 3295 2458 3100 2479 1545 2466 1541 2466 1441 2487 1445 2550"/>
+                        </Shape>
+                        <String CONTENT="called g̣etɪˊplɪn (“pierced”). It is practised on women as well as on men: while"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-064_l14" HPOS="1450" VPOS="2587" WIDTH="3533" HEIGHT="125" BASELINE="1454 2670 4983 2654" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1454 2670 1454 2712 4979 2683 4983 2654 4975 2595 1483 2587 1479 2587 1475 2587 1470 2587 1450 2600 1454 2670"/>
+                        </Shape>
+                        <String CONTENT="tattooing as an adornment is practised on women only, and is called lōᵋ-keˊle"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-064_l15" HPOS="1458" VPOS="2720" WIDTH="3471" HEIGHT="109" BASELINE="1462 2783 4929 2775" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 2783 1462 2829 4925 2808 4929 2775 4920 2720 1458 2720 1462 2783"/>
+                        </Shape>
+                        <String CONTENT="(“face-painting”). Some women tattoo the face as a charm against barrenness."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-064_l16" HPOS="1666" VPOS="2812" WIDTH="3313" HEIGHT="125" BASELINE="1670 2908 4979 2895" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1670 2908 1670 2937 4975 2925 4979 2895 4975 2837 4887 2812 4883 2812 4879 2812 4875 2812 4808 2833 4679 2812 4675 2812 4500 2833 4262 2812 4258 2812 3979 2833 3912 2812 3908 2812 3904 2812 3900 2812 3895 2812 3862 2837 3741 2816 3737 2816 3612 2837 3475 2816 3470 2816 3466 2816 3420 2837 3137 2816 3133 2816 3129 2816 3050 2837 1666 2833 1670 2908"/>
+                        </Shape>
+                        <String CONTENT="The method of charming amulets and making incantations will be dis-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-064_l17" HPOS="1445" VPOS="2941" WIDTH="1755" HEIGHT="113" BASELINE="1450 3025 3200 3020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1450 3025 1450 3054 3195 3050 3200 3020 3187 2941 2979 2962 2908 2941 2904 2941 2900 2941 2895 2941 2837 2966 2504 2966 2450 2941 2445 2941 2441 2941 2437 2941 2362 2962 2287 2941 2283 2941 2279 2941 2275 2941 2270 2941 2241 2962 2062 2941 2058 2941 2054 2941 2050 2941 2050 2945 2029 2966 1762 2966 1708 2941 1704 2941 1700 2941 1445 2966 1450 3025"/>
+                        </Shape>
+                        <String CONTENT="cussed more fully in the next chapter.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-064_l18" HPOS="1650" VPOS="3054" WIDTH="3333" HEIGHT="121" BASELINE="1654 3150 4983 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1654 3150 1654 3175 4979 3162 4983 3137 4975 3079 4304 3054 4300 3054 4200 3075 4095 3054 4091 3054 4087 3054 4045 3075 3983 3054 3979 3054 3975 3054 3845 3079 3716 3058 3712 3058 3708 3058 3654 3079 3466 3058 3462 3058 3458 3058 3454 3058 3420 3083 3145 3083 2933 3058 2929 3058 2925 3058 2879 3079 2762 3058 2758 3058 2754 3058 2691 3083 1691 3062 1687 3062 1683 3062 1679 3062 1650 3079 1654 3150"/>
+                        </Shape>
+                        <String CONTENT="GENERAL REMARKS. — We have seen that the majority of the guardians"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-064_l19" HPOS="1445" VPOS="3175" WIDTH="3534" HEIGHT="120" BASELINE="1450 3270 4979 3258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1450 3270 1450 3295 4975 3283 4979 3258 4970 3200 3825 3175 3820 3175 3637 3200 3537 3179 3533 3179 3529 3179 3479 3200 3429 3179 3425 3179 3420 3179 3208 3200 3108 3179 3104 3179 2820 3200 2712 3179 2708 3179 2704 3179 2620 3204 2579 3183 2575 3183 2570 3183 2225 3204 2020 3183 2016 3183 2012 3183 1933 3204 1679 3183 1675 3183 1445 3208 1450 3270"/>
+                        </Shape>
+                        <String CONTENT="are family deities. Only the guardian of the habitation has a tendency to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-064_l20" HPOS="1450" VPOS="3320" WIDTH="3520" HEIGHT="105" BASELINE="1454 3387 4970 3379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1454 3387 1454 3425 4966 3425 4970 3379 4962 3320 1450 3320 1454 3387"/>
+                        </Shape>
+                        <String CONTENT="become a village protectors. On the other hand, only amulets against diseases,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-064_l21" HPOS="1441" VPOS="3412" WIDTH="3538" HEIGHT="142" BASELINE="1445 3512 4979 3495" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1445 3512 1445 3537 2958 3554 2962 3554 2966 3554 2970 3554 3000 3533 3129 3554 3133 3554 3279 3529 3433 3550 3437 3550 4975 3525 4979 3495 4970 3433 4154 3412 4150 3412 3925 3437 3679 3416 3675 3416 3670 3416 3600 3437 2475 3420 2470 3420 2466 3420 2387 3441 2325 3420 2320 3420 2316 3420 2129 3445 2016 3425 2012 3425 1662 3445 1587 3425 1583 3425 1579 3425 1441 3445 1445 3512"/>
+                        </Shape>
+                        <String CONTENT="and a certain kind of tattooing, figure as guardians of individuals. All the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-064_l22" HPOS="1441" VPOS="3541" WIDTH="3534" HEIGHT="113" BASELINE="1445 3629 4975 3616" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1445 3629 1445 3654 4970 3645 4975 3616 4966 3558 2633 3541 2629 3541 2625 3541 2620 3541 2595 3562 1545 3545 1541 3545 1441 3566 1445 3629"/>
+                        </Shape>
+                        <String CONTENT="other guardians are closely connected with the household fireplace and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-064_l23" HPOS="1450" VPOS="3658" WIDTH="3529" HEIGHT="121" BASELINE="1454 3750 4979 3741" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1454 3750 1454 3775 4970 3779 4979 3741 4970 3683 3508 3658 3504 3658 3500 3658 3454 3679 3133 3662 3129 3662 3125 3662 3120 3662 3091 3687 2658 3687 2529 3662 2525 3662 2395 3683 2145 3662 2141 3662 2137 3662 2083 3683 1883 3662 1879 3662 1766 3683 1575 3662 1570 3662 1450 3687 1454 3750"/>
+                        </Shape>
+                        <String CONTENT="welfare of the family. They cannot be transferred into a family of strangers;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-064_l24" HPOS="1454" VPOS="3779" WIDTH="3529" HEIGHT="141" BASELINE="1458 3870 4983 3858" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1458 3870 1458 3904 2491 3920 2495 3920 2795 3900 3358 3916 3362 3916 4983 3887 4983 3858 4970 3779 1454 3791 1458 3870"/>
+                        </Shape>
+                        <String CONTENT="but they may be temporarily engaged by one or another of the members of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-064_l25" HPOS="1454" VPOS="3904" WIDTH="496" HEIGHT="125" BASELINE="1454 3987 1950 3987" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1454 3987 1454 4029 1950 4029 1950 3987 1950 3929 1670 3904 1666 3904 1554 3925 1508 3904 1504 3904 1500 3904 1495 3904 1454 3925 1454 3987"/>
+                        </Shape>
+                        <String CONTENT="the family."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-064_l26" HPOS="2933" VPOS="4087" WIDTH="571" HEIGHT="117" BASELINE="2937 4145 3504 4137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2937 4145 2937 4175 3212 4204 3216 4204 3220 4204 3266 4183 3450 4200 3454 4200 3458 4200 3462 4200 3504 4170 3504 4137 3491 4087 2933 4091 2937 4145"/>
+                        </Shape>
+                        <String CONTENT="¹ See pp. 59-64."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,222 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "440"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "single white person had traversed the entire Kerek territory. From the south"
+  },
+  "3": {
+   "text": "the Russians communicated with the Kerek of the villages Kavačat and Ilpi.",
+   "native": "Kavačat Ilpi",
+   "resolved": "č = c+U+030C",
+   "as_typed": "the Russians communicated with the Kerek of the villages {Kavac^at} and Ilpi.",
+   "as_printed": {
+    "Ilpi": "Ilpi printed without accent mark"
+   },
+   "second": {
+    "96": {
+     "read": "Ilpi.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "Ankudinov, the assistant of the chief of the Anadyr district, was the first"
+  },
+  "5": {
+   "text": "one to reach (1897) the first Kerek settlements in the north, going from the"
+  },
+  "6": {
+   "text": "mouth of the Anadyr River; but Mr. Bogoras was the first (1901) to pass"
+  },
+  "7": {
+   "text": "with dog-sledges along the seashore, and visit all the Kerek settlements."
+  },
+  "8": {
+   "text": "A part of the southern Kerek have been assessed for tribute only recently,"
+  },
+  "9": {
+   "text": "but official data concerning them are very much confused. The same may"
+  },
+  "10": {
+   "text": "be said with reference to the settlements and numbers of the Opuka and",
+   "native": "Opuka"
+  },
+  "11": {
+   "text": "Poqaˊč Koryak, the nearest neighbors of the Kerek. I shall therefore at first",
+   "native": "Poqaˊč",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "as_typed": "{?Poqa'c^} Koryak, the nearest neighbors of the Kerek. I shall therefore at first",
+   "as_printed": {
+    "Poqaˊč": "accent stroke printed after a; two spellings occur on the page"
+   },
+   "second": {
+    "4": {
+     "read": "Poqaˊč",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "proceed with the data relating to the settlements of the Kerek as well as to"
+  },
+  "13": {
+   "text": "those of the Opuka, Poqač, and Qaˊyɪlɪn Koryak, from north to south,",
+   "native": "Opuka Poqač Qaˊyɪlɪn",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ɪ = U+026A",
+   "as_typed": "those of the Opuka, {Poqac^}, and {Qa'yi_li_n} Koryak, from north to south,"
+  },
+  "14": {
+   "text": "according to the data collected by Mr. Bogoras."
+  },
+  "15": {
+   "text": "Kerek Villages. 20-32. Hačhatahɪn and Keˊñiun have one house each",
+   "native": "Hačhatahɪn Keˊñiun",
+   "resolved": "č = c+U+030C | ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "Kerek Villages. 20-32. {?Hac^hatahi_n} and {?Ke'n~iun} have one house each"
+  },
+  "16": {
+   "text": "with 25 inhabitants. Vatɪˊrkan has three underground houses with about 50",
+   "native": "Vatɪˊrkan",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "note": "small speck below r in Vatɪˊrkan looks off-centre, read as plain r",
+   "class": "artifact",
+   "as_typed": "with 25 inhabitants. {Vati_'rkan} has three underground houses with about 50"
+  },
+  "17": {
+   "text": "persons. The settlements Annon, Malᴀn, Yagnon, and Ukɪlᴀn, have one",
+   "native": "Annon Malᴀn Yagnon Ukɪlᴀn",
+   "resolved": "ᴀ = U+1D00 | ɪ = U+026A",
+   "as_typed": "persons. The settlements Annon, {?Mala_n}, Yagnon, and {Uki_la_n}, have one"
+  },
+  "18": {
+   "text": "house each with 25 inhabitants. Ilpi (on the mouth of the river of the same",
+   "native": "Ilpi"
+  },
+  "19": {
+   "text": "name) has three houses with 50 persons approximately. The settlements"
+  },
+  "20": {
+   "text": "Mečivnen, Tapan, Vaimentahɪn, and Tapatahɪn have one house each, contain-",
+   "native": "Mečivnen Tapan Vaimentahɪn Tapatahɪn",
+   "resolved": "č = c+U+030C | ɪ = U+026A",
+   "as_typed": "{Mec^ivnen}, Tapan, {Vaimentahi_n}, and {Tapatahi_n} have one house each, contain-"
+  },
+  "21": {
+   "text": "ing about 25 persons. Kavačat has 21 inhabitants. According to these",
+   "native": "Kavačat",
+   "resolved": "č = c+U+030C",
+   "as_typed": "ing about 25 persons. {Kavac^at} has 21 inhabitants. According to these"
+  },
+  "22": {
+   "text": "data, the total number of Kerek is 371 persons."
+  },
+  "23": {
+   "text": "The settlements of the Opuka and Poqač Maritime Koryak, according",
+   "native": "Opuka Poqač",
+   "resolved": "č = c+U+030C",
+   "as_typed": "The settlements of the Opuka and {Poqac^} Maritime Koryak, according"
+  },
+  "24": {
+   "text": "to Mr. Bogoras, are the following."
+  },
+  "25": {
+   "text": "33, 34. The Opuka Koryak live in two villages on the Opuka River, —",
+   "native": "Opuka Opuka"
+  },
+  "26": {
+   "text": "Čimiˊtqa with five underground houses; and Opuka, near the mouth of the",
+   "native": "Čimiˊtqa Opuka",
+   "resolved": "č = c+U+030C | ˊ = U+02CA",
+   "as_typed": "{C^imi'tqa} with five underground houses; and Opuka, near the mouth of the"
+  },
+  "27": {
+   "text": "river, with four houses. The inhabitants number about 90."
+  },
+  "28": {
+   "text": "35. The Poqaˊč Koryak live along the Poqač River. Their underground",
+   "native": "Poqaˊč Poqač",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "as_typed": "35. The {?Poqa'c^} Koryak live along the {Poqac^} River. Their underground"
+  },
+  "29": {
+   "text": "houses, nine in number, are scattered along the river, and their population"
+  },
+  "30": {
+   "text": "is about 90."
+  },
+  "31": {
+   "text": "36. Khailino (Russian Хаилино, Koryak Qaˊyɪlɪn) is situated on the upper",
+   "native": "Qaˊyɪlɪn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "language": {
+    "Qaˊyɪlɪn": "kpy"
+   },
+   "as_typed": "36. Khailino (Russian Хаилино, Koryak {Qa'yi_li_n}) is situated on the upper",
+   "as_printed": {
+    "Хаилино": "Cyrillic Хаилино, as printed"
+   },
+   "second": {
+    "35": {
+     "read": "Хаилино,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "36": {
+     "read": "Хаилино,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "course of the Vivnɪk River. According to the data of Mr. Bogoras (1901),",
+   "native": "Vivnɪk",
+   "resolved": "ɪ = U+026A",
+   "as_typed": "course of the {?Vivni_k} River. According to the data of Mr. Bogoras (1901),"
+  },
+  "33": {
+   "text": "there were in Khailino seven underground houses; but he counted the"
+  },
+  "34": {
+   "text": "inhabitants of five of them only, in which he found 67 persons. From the"
+  },
+  "35": {
+   "text": "statistical report for 1898 of the governor of the Maritime Province we also"
+  },
+  "36": {
+   "text": "see that the Khailino settlement had seven underground houses with 93"
+  },
+  "37": {
+   "text": "inhabitants. Thus the figure of 1898 may agree with that of Mr. Bogoras."
+  },
+  "38": {
+   "text": "The number of the Kerek, together with the number of the Opuka,",
+   "native": "Opuka"
+  },
+  "39": {
+   "text": "Poqaˊč, and Khailino Koryak, shows, according to the enumeration of Mr.",
+   "native": "Poqaˊč",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "as_typed": "{?Poqa'c^}, and Khailino Koryak, shows, according to the enumeration of Mr."
+  },
+  "40": {
+   "text": "Bogoras,¹ a total of 644 persons. I take this total in order to be able to"
+  },
+  "41": {
+   "text": "compare the data of Mr. Bogoras with those of the census of 1897."
+  },
+  "42": {
+   "text": "¹ For the village of Qaˊyɪlɪn only, I take the figure 93 of the report of the governor.",
+   "native": "Qaˊyɪlɪn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "as_typed": "¹ For the village of {Qa'yi_li_n} only, I take the figure 93 of the report of the governor."
+  }
+ }
+}

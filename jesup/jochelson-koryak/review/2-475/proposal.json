@@ -1,0 +1,165 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "803"
+  },
+  "2": {
+   "text": "for, which were generally granted by the chief, who was anxious to get rid"
+  },
+  "3": {
+   "text": "of his tiresome guests. The results of the barter were very favorable to the"
+  },
+  "4": {
+   "text": "Chukchee. They had. received presents which in value greatly exceeded their",
+   "misprint": {
+    "had.": "had"
+   },
+   "second": {
+    "23": {
+     "read": "had.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "tribute; the hides meanwhile were ceremoniously stamped with the official"
+  },
+  "6": {
+   "text": "seal and despatched to the Court Treasury in St. Petersburg as a token of"
+  },
+  "7": {
+   "text": "Chukchee submissiveness.¹ In other cases, like that of the Yukaghir, — to"
+  },
+  "8": {
+   "text": "be treated in Vol. IX of this series, — even a very moderate tribute had a"
+  },
+  "9": {
+   "text": "fatal effect on the economic life of the people."
+  },
+  "10": {
+   "text": "In order to demonstrate to what extent the State expenditures for the"
+  },
+  "11": {
+   "text": "northeastern districts exceed the revenues, I shall present the data for the"
+  },
+  "12": {
+   "text": "Gishiga district. I have in my possession the official reports on that region"
+  },
+  "13": {
+   "text": "for the year 1897. The total tribute for that year amounts to 1119 rubles"
+  },
+  "14": {
+   "text": "(364 rubles in currency, and 755 in furs), of which sum the Koryak paid"
+  },
+  "15": {
+   "text": "745 rubles, and the Tungus 374. The “voluntary contributions” made by"
+  },
+  "16": {
+   "text": "the Palpal Chukchee and Koryak at the Chukchee fair² amounted to another"
+  },
+  "17": {
+   "text": "73 rubles. The natives regard the tribute as a present to the Czar. As we"
+  },
+  "18": {
+   "text": "have seen, it does not go to the State Treasury. The revenues of the"
+  },
+  "19": {
+   "text": "Treasury from the district of Gishiginsk consisted of the so-called Zemstvo"
+  },
+  "20": {
+   "text": "taxes³ to the amount of 163 rubles, and taxes of merchants to the amount"
+  },
+  "21": {
+   "text": "of 1606 rubles. I have not been able to obtain the exact figures of the"
+  },
+  "22": {
+   "text": "expenditures for the administration of the district, but I consider 40,000"
+  },
+  "23": {
+   "text": "rubles a conservative estimate. The maintenance of the district chief, his"
+  },
+  "24": {
+   "text": "assistant, the secretary, and their offices, amounts to no less than 12,000"
+  },
+  "25": {
+   "text": "rubles a year. The salary of the chief alone is 4500 rubles. Then follow"
+  },
+  "26": {
+   "text": "the salaries of a priest in Gishiginsk, of a missionary, a physician, and two",
+   "note": "a small comma-shaped speck sits below the baseline in the gap between “a” and “priest”; not type",
+   "class": "artifact"
+  },
+  "27": {
+   "text": "assistant surgeons, who also reside in Gishiginsk, and scarcely ever visit the"
+  },
+  "28": {
+   "text": "Koryak camps and villages.⁴ The last item is the maintenance of the Cos-"
+  },
+  "29": {
+   "text": "sack detachment, which is the largest single expenditure in the budget for"
+  },
+  "30": {
+   "text": "the administration of the district."
+  },
+  "31": {
+   "text": "A few words should be said regarding the Gishiginsk Cossacks. Although"
+  },
+  "32": {
+   "text": "these Cossacks are the descendants of the warriors who conquered Siberia,"
+  },
+  "33": {
+   "text": "they are no longer military men, nor are they controlled by the Ministry of"
+  },
+  "34": {
+   "text": "War. Since 1822 they have been under the Ministry of the Interior, and"
+  },
+  "35": {
+   "text": "are used by the district chief for police and messenger services. This archaic"
+  },
+  "36": {
+   "text": "institution of a staff of civil Cossacks still survives in all the district towns"
+  },
+  "37": {
+   "text": "of the Province of Yakutsk, and among those of the Maritime Province"
+  },
+  "38": {
+   "text": "¹ Dr. S. I. Mitzkevich, the former physician of the Kolyma district, told me that during his visit to the"
+  },
+  "39": {
+   "text": "Anui fair in 1901, the chief of the district did not bring any presents for the Chukchee tribute-payers; and the"
+  },
+  "40": {
+   "text": "Chukchee of the Chukchee Peninsula, on being informed of this, requested the return to them of the tribute skins"
+  },
+  "41": {
+   "text": "which they had given to the chief. Their request was granted."
+  },
+  "42": {
+   "text": "² See p. 776.",
+   "note": "note opener: ink reads as a raised 3 on the scan; keyed 2 so it pairs with the body reference “fair²” at line 16",
+   "class": "print",
+   "second": {
+    "4": {
+     "read": "² See",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "43": {
+   "text": "³ Since 1893 the Maritime Koryak and other settled peoples had to pay, in addition to the tribute, taxes"
+  },
+  "44": {
+   "text": "amounting to 4 kopeks per soul. These taxes were raised to cover local expenses, such as repairs of roads, etc."
+  },
+  "45": {
+   "text": "⁴ This was true at least of the medical staff during my stay in the Gishiga district."
+  }
+ }
+}

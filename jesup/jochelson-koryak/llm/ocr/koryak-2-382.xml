@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-382.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-382.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-382" HPOS="1265" VPOS="1196" WIDTH="3547" HEIGHT="5226"><TextLine ID="mz_2-382_l1" HPOS="1270" VPOS="1196" WIDTH="203" HEIGHT="121" BASELINE="1278 1282 1473 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1278 1282 1278 1317 1473 1295 1473 1269 1460 1196 1270 1204 1278 1282"/>
+                        </Shape>
+                        <String CONTENT="716"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l2" HPOS="2432" VPOS="1209" WIDTH="1209" HEIGHT="108" BASELINE="2432 1282 3641 1274" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3598 1217 3576 1209 2466 1209 2432 1252 2432 1282 2432 1317 3637 1308 3641 1274 3628 1235 3598 1217"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l3" HPOS="1469" VPOS="1395" WIDTH="3330" HEIGHT="126" BASELINE="1473 1490 4799 1482" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4764 1434 4721 1434 4677 1430 4634 1430 4591 1425 4547 1425 4504 1425 4460 1421 4417 1421 4374 1417 4330 1417 4287 1412 4244 1412 4200 1412 4157 1408 4114 1408 4096 1404 3554 1395 3550 1395 3546 1395 3489 1417 3416 1395 3411 1395 3407 1395 3403 1395 3398 1395 3364 1421 3130 1421 2705 1399 2700 1399 1920 1421 1859 1399 1855 1399 1851 1399 1669 1421 1495 1399 1491 1399 1486 1399 1482 1399 1482 1404 1469 1412 1473 1490 1473 1516 4790 1521 4799 1482 4790 1434 4764 1434"/>
+                        </Shape>
+                        <String CONTENT="Fig. 236 represents a small square rug, elegantly and beautifully made,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l4" HPOS="1274" VPOS="1547" WIDTH="3520" HEIGHT="104" BASELINE="1274 1607 4794 1607" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 1607 1274 1633 4790 1651 4794 1607 4794 1547 1274 1547 1274 1607"/>
+                        </Shape>
+                        <String CONTENT="with pictographic ornaments in the centre. The same group — a man sitting"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l5" HPOS="1270" VPOS="1651" WIDTH="3529" HEIGHT="108" BASELINE="1274 1728 4799 1711" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 1728 1274 1759 4794 1750 4799 1711 4786 1651 1270 1651 1274 1728"/>
+                        </Shape>
+                        <String CONTENT="in a sleigh drawn by two white reindeer and a black one — is represented"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l6" HPOS="1270" VPOS="1776" WIDTH="3524" HEIGHT="108" BASELINE="1274 1850 4794 1837" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 1850 1274 1876 4786 1884 4794 1837 4786 1776 1270 1776 1274 1850"/>
+                        </Shape>
+                        <String CONTENT="in the upper and the lower rows. The hind reindeer is evidently drawing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l7" HPOS="1270" VPOS="1902" WIDTH="3529" HEIGHT="95" BASELINE="1270 1962 4799 1962" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 1962 1270 1997 4799 1997 4799 1962 4799 1902 1270 1902 1270 1962"/>
+                        </Shape>
+                        <String CONTENT="the sleigh, although the sleigh and the man are too small in comparison with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l8" HPOS="1265" VPOS="2001" WIDTH="3538" HEIGHT="109" BASELINE="1270 2084 4803 2075" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 2084 1270 2110 4799 2101 4803 2075 4794 2019 1304 2001 1300 2001 1296 2001 1291 2001 1265 2014 1270 2084"/>
+                        </Shape>
+                        <String CONTENT="the reindeer. The second and third rows from the bottom represent two"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l9" HPOS="1270" VPOS="2123" WIDTH="3537" HEIGHT="113" BASELINE="1274 2205 4807 2192" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 2205 1274 2236 4803 2223 4807 2192 4799 2123 1391 2123 1387 2123 1270 2145 1274 2205"/>
+                        </Shape>
+                        <String CONTENT="wolves pursuing two reindeer. In the lower row the group is made up of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l10" HPOS="1270" VPOS="2231" WIDTH="3529" HEIGHT="122" BASELINE="1274 2314 4799 2322" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 2262 1274 2314 1270 2344 4790 2353 4799 2322 4799 2262 4708 2236 4703 2236 4699 2236 4213 2257 4031 2236 4027 2236 4023 2236 4018 2236 3988 2262 3715 2262 3663 2236 3658 2236 3654 2236 3650 2236 3645 2236 3606 2262 3043 2262 3013 2231 3008 2231 3004 2231 3000 2231 2995 2231 2943 2253 2861 2231 2856 2231 2852 2231 2848 2231 2796 2253 2739 2231 2735 2231 2731 2231 2557 2253 2453 2231 2449 2231 2445 2231 2371 2253 2297 2231 2293 2231 2289 2231 2284 2231 2219 2253 2141 2231 2137 2231 2132 2231 2128 2231 2054 2257 1708 2257 1647 2231 1643 2231 1638 2231 1634 2231 1569 2253 1430 2231 1426 2231 1278 2249 1274 2262"/>
+                        </Shape>
+                        <String CONTENT="white silhouettes of animals, while in the upper row they are dark. The white"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l11" HPOS="1265" VPOS="2374" WIDTH="3521" HEIGHT="100" BASELINE="1270 2435 4786 2444" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 2435 1265 2465 4777 2474 4786 2444 4781 2383 1270 2374 1270 2435"/>
+                        </Shape>
+                        <String CONTENT="animals are sewed to squares of dark skin, which are set into the rug."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l12" HPOS="1274" VPOS="2491" WIDTH="3525" HEIGHT="104" BASELINE="1278 2565 4799 2556" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1278 2565 1278 2595 4794 2591 4799 2556 4790 2496 1274 2491 1278 2565"/>
+                        </Shape>
+                        <String CONTENT="The same is done with the white sledge in the left-hand lower corner. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l13" HPOS="3676" VPOS="2595" WIDTH="1123" HEIGHT="135" BASELINE="3680 2682 4799 2673" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3680 2682 3680 2708 3988 2730 3992 2730 4322 2704 4413 2725 4417 2725 4421 2725 4426 2725 4495 2704 4517 2721 4517 2725 4521 2725 4526 2725 4530 2730 4747 2730 4747 2725 4751 2725 4799 2699 4799 2673 4790 2617 4335 2595 4330 2595 3676 2621 3680 2682"/>
+                        </Shape>
+                        <String CONTENT="reindeer can be distin-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l14" HPOS="3680" VPOS="2712" WIDTH="1123" HEIGHT="126" BASELINE="3684 2803 4803 2795" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3684 2803 3684 2838 4803 2821 4803 2795 4794 2738 4608 2712 4604 2712 4599 2712 4595 2712 4595 2717 4573 2738 4395 2738 4343 2712 4339 2712 4335 2712 4330 2712 4326 2712 4296 2734 3806 2717 3802 2717 3680 2743 3684 2803"/>
+                        </Shape>
+                        <String CONTENT="guished from the wolves"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l15" HPOS="3680" VPOS="2834" WIDTH="1119" HEIGHT="134" BASELINE="3684 2920 4799 2912" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3684 2920 3684 2946 3988 2968 3992 2968 3997 2968 4075 2946 4118 2968 4122 2968 4127 2968 4794 2942 4799 2912 4790 2855 4556 2834 4552 2834 3680 2855 3684 2920"/>
+                        </Shape>
+                        <String CONTENT="by the absence of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l16" HPOS="3684" VPOS="2955" WIDTH="1115" HEIGHT="134" BASELINE="3684 3042 4799 3042" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3684 3042 3684 3063 3741 3089 3745 3089 3750 3089 3854 3068 3923 3089 3927 3089 3932 3089 4088 3068 4183 3089 4187 3089 4192 3089 4196 3089 4270 3068 4339 3089 4343 3089 4348 3089 4473 3068 4530 3089 4534 3089 4539 3089 4799 3076 4799 3042 4799 2977 4734 2955 4729 2955 4725 2955 4721 2955 4638 2977 4153 2955 4148 2955 4144 2955 4096 2977 4049 2955 4044 2955 4040 2955 4036 2955 4031 2955 4031 2959 4010 2981 3862 2981 3793 2955 3789 2955 3784 2955 3684 2977 3684 3042"/>
+                        </Shape>
+                        <String CONTENT="tail and by the hoofs,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l17" HPOS="3680" VPOS="3072" WIDTH="1119" HEIGHT="117" BASELINE="3684 3159 4799 3150" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3684 3159 3684 3189 4794 3189 4799 3150 4790 3098 4434 3072 4430 3072 4426 3072 4352 3094 4278 3072 4274 3072 4270 3072 4265 3072 4261 3072 4222 3098 3763 3076 3758 3076 3754 3076 3680 3102 3684 3159"/>
+                        </Shape>
+                        <String CONTENT="which are clearly seen"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l18" HPOS="3680" VPOS="3193" WIDTH="1123" HEIGHT="122" BASELINE="3684 3280 4803 3271" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3684 3280 3684 3315 4799 3306 4803 3271 4794 3215 4239 3193 4235 3193 4231 3193 4226 3193 4187 3215 3697 3198 3693 3198 3689 3198 3684 3198 3684 3202 3680 3202 3684 3280"/>
+                        </Shape>
+                        <String CONTENT="in spite of the smallness"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l19" HPOS="3676" VPOS="3310" WIDTH="1123" HEIGHT="121" BASELINE="3680 3397 4799 3388" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3680 3397 3680 3431 4794 3423 4799 3388 4790 3332 4369 3310 4365 3310 4361 3310 4356 3310 4356 3315 4335 3332 4018 3315 4014 3315 3910 3336 3758 3315 3754 3315 3750 3315 3676 3332 3680 3397"/>
+                        </Shape>
+                        <String CONTENT="of the figures. The rein-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l20" HPOS="3684" VPOS="3462" WIDTH="1110" HEIGHT="108" BASELINE="3684 3518 4794 3518" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3684 3518 3684 3548 3710 3566 3715 3566 3719 3566 3723 3570 3871 3570 3871 3566 3875 3566 3880 3566 3880 3561 3901 3544 4044 3566 4049 3566 4794 3544 4794 3518 4794 3462 3684 3462 3684 3518"/>
+                        </Shape>
+                        <String CONTENT="deer have no antlers."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l21" HPOS="3689" VPOS="3548" WIDTH="1110" HEIGHT="139" BASELINE="3693 3639 4799 3626" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3693 3639 3693 3665 4382 3687 4387 3687 4612 3683 4617 3683 4621 3683 4621 3678 4643 3661 4747 3683 4751 3683 4755 3683 4760 3683 4799 3657 4799 3626 4790 3570 4543 3548 4539 3548 3689 3570 3693 3639"/>
+                        </Shape>
+                        <String CONTENT="These are evidently ei-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l22" HPOS="3680" VPOS="3691" WIDTH="1110" HEIGHT="113" BASELINE="3684 3752 4790 3765" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3684 3752 3680 3791 3697 3804 3702 3804 3706 3804 3710 3804 4786 3795 4790 3765 4790 3704 3684 3691 3684 3752"/>
+                        </Shape>
+                        <String CONTENT="ther reindeer in spring,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l23" HPOS="3676" VPOS="3791" WIDTH="1123" HEIGHT="134" BASELINE="3680 3882 4799 3869" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3680 3882 3680 3904 4044 3925 4049 3925 4291 3899 4417 3921 4421 3921 4426 3921 4491 3895 4547 3917 4552 3917 4556 3921 4764 3921 4764 3917 4768 3917 4773 3917 4799 3891 4799 3869 4790 3813 4547 3791 4543 3791 4539 3791 4534 3791 4534 3795 4513 3813 4300 3795 4296 3795 4291 3795 4287 3795 4287 3800 4265 3817 3897 3800 3893 3800 3888 3800 3884 3800 3884 3804 3862 3826 3676 3826 3680 3882"/>
+                        </Shape>
+                        <String CONTENT="or fawns. The latter"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l24" HPOS="3680" VPOS="3934" WIDTH="1123" HEIGHT="91" BASELINE="3684 3999 4803 3990" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3684 3999 3684 4025 4799 4016 4803 3990 4790 3934 3680 3938 3684 3999"/>
+                        </Shape>
+                        <String CONTENT="seems to be the more"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l25" HPOS="3684" VPOS="4029" WIDTH="1119" HEIGHT="122" BASELINE="3684 4116 4803 4116" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3684 4116 3684 4151 4803 4151 4803 4116 4803 4055 4647 4029 4643 4029 4638 4029 4591 4051 4543 4029 4539 4029 4534 4029 4530 4029 4473 4051 4317 4029 4313 4029 4309 4029 4257 4051 4075 4029 4070 4029 4066 4029 4010 4051 3888 4029 3884 4029 3684 4047 3684 4116"/>
+                        </Shape>
+                        <String CONTENT="likely, since the reindeer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l26" HPOS="3676" VPOS="4155" WIDTH="1123" HEIGHT="113" BASELINE="3680 4242 4799 4233" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3680 4242 3680 4268 4794 4259 4799 4233 4790 4177 4296 4155 4291 4155 4287 4155 4226 4177 3932 4160 3927 4160 3676 4181 3680 4242"/>
+                        </Shape>
+                        <String CONTENT="are shown of the same"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l27" HPOS="3676" VPOS="4290" WIDTH="1123" HEIGHT="95" BASELINE="3680 4359 4799 4346" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3680 4359 3680 4385 4794 4372 4799 4346 4790 4290 3676 4290 3680 4359"/>
+                        </Shape>
+                        <String CONTENT="size as the wolves. Al-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l28" HPOS="3680" VPOS="4394" WIDTH="1123" HEIGHT="134" BASELINE="3684 4480 4803 4463" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3684 4480 3684 4515 4239 4528 4244 4528 4799 4498 4803 4463 4794 4407 3958 4394 3953 4394 3949 4394 3888 4415 3710 4398 3706 4398 3702 4398 3697 4398 3680 4411 3684 4480"/>
+                        </Shape>
+                        <String CONTENT="though the polar wolves"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l29" HPOS="3680" VPOS="4532" WIDTH="1119" HEIGHT="117" BASELINE="3684 4597 4799 4589" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3684 4597 3684 4628 4231 4649 4235 4649 4560 4623 4755 4645 4760 4645 4764 4645 4768 4645 4799 4619 4799 4589 4786 4532 3680 4537 3684 4597"/>
+                        </Shape>
+                        <String CONTENT="are very large, yet they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l30" HPOS="3680" VPOS="4658" WIDTH="1119" HEIGHT="104" BASELINE="3680 4714 4799 4714" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3680 4714 3680 4745 3697 4762 3702 4762 3706 4762 3710 4762 3854 4740 3932 4762 3936 4762 3940 4762 4799 4736 4799 4714 4799 4658 3680 4658 3680 4714"/>
+                        </Shape>
+                        <String CONTENT="are smaller than full-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l31" HPOS="3684" VPOS="4749" WIDTH="1115" HEIGHT="134" BASELINE="3689 4840 4799 4831" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3689 4840 3689 4883 3984 4862 4395 4879 4400 4879 4404 4879 4460 4857 4764 4879 4768 4879 4773 4879 4777 4879 4777 4875 4799 4853 4799 4831 4790 4775 4604 4749 4599 4749 4595 4749 4591 4749 4591 4753 4569 4775 4339 4775 4265 4749 4261 4749 4257 4749 4252 4749 4248 4749 4248 4753 4226 4771 4161 4753 4157 4753 4153 4753 3684 4779 3689 4840"/>
+                        </Shape>
+                        <String CONTENT="grown reindeer. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l32" HPOS="3680" VPOS="4892" WIDTH="1123" HEIGHT="108" BASELINE="3684 4957 4803 4948" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3684 4957 3684 4983 4764 5000 4768 5000 4773 5000 4777 5000 4803 4974 4803 4948 4790 4892 3680 4896 3684 4957"/>
+                        </Shape>
+                        <String CONTENT="wolves are recognized"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l33" HPOS="3676" VPOS="4992" WIDTH="1136" HEIGHT="134" BASELINE="3680 5078 4812 5070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3680 5078 3680 5100 3745 5126 3750 5126 3754 5126 3758 5126 3819 5104 4495 5122 4500 5122 4504 5122 4508 5122 4508 5117 4530 5100 4768 5122 4773 5122 4777 5122 4781 5122 4812 5096 4812 5070 4803 5009 3697 4992 3693 4992 3689 4992 3684 4992 3684 4996 3680 4996 3676 4996 3680 5078"/>
+                        </Shape>
+                        <String CONTENT="by their straight, thick"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l34" HPOS="3676" VPOS="5109" WIDTH="1123" HEIGHT="138" BASELINE="3680 5195 4799 5187" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3680 5195 3680 5221 4231 5247 4235 5247 4239 5247 4244 5247 4287 5217 4556 5217 4578 5239 4578 5243 4582 5243 4586 5243 4591 5243 4794 5213 4799 5187 4790 5135 4452 5135 4395 5109 4391 5109 4387 5109 3888 5135 3715 5113 3710 5113 3706 5113 3702 5113 3676 5130 3680 5195"/>
+                        </Shape>
+                        <String CONTENT="tails. Dogs, when pur-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l35" HPOS="1265" VPOS="5239" WIDTH="3529" HEIGHT="108" BASELINE="1270 5317 4794 5304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 5317 1270 5347 4790 5338 4794 5304 4781 5239 1265 5247 1270 5317"/>
+                        </Shape>
+                        <String CONTENT="suing wild animals, turn their tails upward. Owing to a lack of knowledge"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l36" HPOS="1270" VPOS="5347" WIDTH="3529" HEIGHT="121" BASELINE="1274 5438 4799 5425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 5438 1274 5468 4794 5455 4799 5425 4790 5369 3624 5347 3619 5347 3615 5347 3537 5369 1339 5356 1335 5356 1330 5356 1270 5377 1274 5438"/>
+                        </Shape>
+                        <String CONTENT="of perspective on the part of the women artists, all the running animals are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l37" HPOS="1270" VPOS="5468" WIDTH="3529" HEIGHT="135" BASELINE="1274 5559 4799 5546" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 5559 1274 5603 4794 5577 4799 5546 4790 5486 2497 5468 2492 5468 2488 5468 2436 5490 1326 5473 1322 5473 1317 5473 1270 5490 1274 5559"/>
+                        </Shape>
+                        <String CONTENT="placed in one line, which deprives the wolves in the hunting-scenes of realism"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l38" HPOS="1270" VPOS="5590" WIDTH="3529" HEIGHT="117" BASELINE="1274 5676 4799 5668" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 5676 1274 5707 4794 5698 4799 5668 4790 5611 3034 5590 3030 5590 2826 5611 1404 5594 1400 5594 1270 5616 1274 5676"/>
+                        </Shape>
+                        <String CONTENT="and vividness. Somewhat more vivid is the scene in which two skin boats"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l39" HPOS="1270" VPOS="5711" WIDTH="3529" HEIGHT="117" BASELINE="1274 5793 4799 5780" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 5793 1274 5828 4794 5815 4799 5780 4790 5728 2466 5711 2462 5711 2458 5711 2401 5733 1508 5715 1504 5715 1270 5737 1274 5793"/>
+                        </Shape>
+                        <String CONTENT="are towing a captured whale, but that is because as a matter of fact these"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l40" HPOS="1270" VPOS="5824" WIDTH="3529" HEIGHT="121" BASELINE="1274 5915 4799 5906" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 5915 1274 5945 4794 5936 4799 5906 4790 5850 4591 5824 4586 5824 4452 5845 3789 5824 3784 5824 3628 5845 3598 5824 3593 5824 3589 5824 3299 5824 3294 5824 3030 5850 2917 5828 2913 5828 2783 5850 2037 5828 2033 5828 2028 5828 1955 5850 1838 5828 1833 5828 1586 5850 1330 5828 1326 5828 1322 5828 1270 5850 1274 5915"/>
+                        </Shape>
+                        <String CONTENT="objects usually form one line. The wound of the whale is indicated by a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l41" HPOS="1270" VPOS="5945" WIDTH="3529" HEIGHT="121" BASELINE="1274 6036 4799 6027" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 6036 1274 6066 4794 6058 4799 6027 4790 5967 3034 5945 3030 5945 3026 5945 3021 5945 2986 5967 1443 5949 1439 5949 1270 5971 1274 6036"/>
+                        </Shape>
+                        <String CONTENT="small tuft of red yarn, which appears in the illustration as a black speck near"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l42" HPOS="1270" VPOS="6062" WIDTH="3533" HEIGHT="121" BASELINE="1274 6153 4803 6144" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 6153 1274 6183 4799 6175 4803 6144 4799 6088 4699 6062 4695 6062 4690 6062 4686 6062 4617 6084 4378 6062 4374 6062 4369 6062 4322 6088 4040 6088 4001 6062 3997 6062 3992 6062 3988 6062 3984 6062 3940 6084 3888 6062 3884 6062 3880 6062 3763 6084 3693 6062 3689 6062 3684 6062 3580 6084 3468 6062 3463 6062 3459 6062 3416 6084 3299 6062 3294 6062 3143 6084 3082 6062 3078 6062 3073 6062 3069 6062 3065 6062 3026 6088 2965 6066 2960 6066 2956 6066 2419 6088 2245 6066 2241 6066 2124 6088 1950 6066 1946 6066 1942 6066 1851 6088 1825 6066 1820 6066 1816 6066 1556 6066 1552 6066 1426 6088 1313 6066 1309 6066 1304 6066 1300 6066 1270 6084 1274 6153"/>
+                        </Shape>
+                        <String CONTENT="the tail end. The whale on the right is evidently placed there to fill up the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l43" HPOS="1270" VPOS="6179" WIDTH="3533" HEIGHT="130" BASELINE="1274 6274 4803 6261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 6274 1274 6309 4803 6296 4803 6261 4794 6201 4413 6179 4408 6179 4404 6179 4313 6201 4283 6179 4278 6179 4274 6179 4270 6179 4265 6179 4179 6201 4118 6179 4114 6179 4109 6179 3932 6201 3888 6179 3884 6179 3880 6179 3875 6179 3828 6201 3706 6179 3702 6179 3697 6179 3615 6205 3537 6183 3533 6183 3528 6183 3381 6205 3312 6183 3307 6183 3303 6183 3190 6205 3030 6183 3026 6183 3021 6183 2969 6205 1270 6205 1274 6274"/>
+                        </Shape>
+                        <String CONTENT="black background, and the same may be said of the skin boat in the left-hand"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-382_l44" HPOS="1270" VPOS="6326" WIDTH="1118" HEIGHT="96" BASELINE="1274 6391 2388 6383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 6391 1274 6422 2388 6417 2388 6383 2375 6326 1270 6331 1274 6391"/>
+                        </Shape>
+                        <String CONTENT="corner above the whale."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

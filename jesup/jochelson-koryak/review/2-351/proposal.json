@@ -1,0 +1,176 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "685"
+  },
+  "2": {
+   "text": "covered with more or less realistic designs, while the decoration of ordinary"
+  },
+  "3": {
+   "text": "garments represents geometrical motives. I have stated that the same"
+  },
+  "4": {
+   "text": "phenomenon occurs among the Yakut and Tungus in reference to the decor-"
+  },
+  "5": {
+   "text": "ation of their shaman’s and ordinary wearing-apparel. We see the reverse"
+  },
+  "6": {
+   "text": "among the Koryak. Their funeral and dancing garments are covered with"
+  },
+  "7": {
+   "text": "geometrical designs, and realistic designs are found only among the decorative"
+  },
+  "8": {
+   "text": "motives of ordinary coats and on fur rugs."
+  },
+  "9": {
+   "text": "In the ornamentation of funeral garments there is only one case of a"
+  },
+  "10": {
+   "text": "figure resembling a starfish,¹ and another resembling a frog. An ancient"
+  },
+  "11": {
+   "text": "Chukchee quiver has embroidered figures resembling the Russian letter Ж,²",
+   "second": {
+    "5": {
+     "read": "Chukchee",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "which could be mistaken for a conventionalized frog. I point this out, be-"
+  },
+  "13": {
+   "text": "cause, in the Gilyak cult, the frog plays an important part, and its figure"
+  },
+  "14": {
+   "text": "serves as an amulet.³ In Yukaghir mythology the frog is mentioned,⁴ but neither"
+  },
+  "15": {
+   "text": "in the Koryak nor in the Chukchee myths do we meet with the frog.⁵"
+  },
+  "16": {
+   "text": "This may be the proper place to say a few words as to the part played"
+  },
+  "17": {
+   "text": "by figures in the decorative art of the Koryak in general. If we are to"
+  },
+  "18": {
+   "text": "assume that, in the case of all tribes, every ornament has, or had at one"
+  },
+  "19": {
+   "text": "time, a certain meaning, then I must confess that I have not succeeded in"
+  },
+  "20": {
+   "text": "finding the required explanations, either because the Koryak have forgotten"
+  },
+  "21": {
+   "text": "the meaning of their ancient ornaments, or because the particular persons"
+  },
+  "22": {
+   "text": "from whom I tried to obtain the explanations were not familiar with them,"
+  },
+  "23": {
+   "text": "in which case the subject still remains to be investigated."
+  },
+  "24": {
+   "text": "I was able to ascertain that all ornamental designs on dresses, as well"
+  },
+  "25": {
+   "text": "as the tattooings, are called by the same name — kaˊli or keˊle — as is",
+   "native": "kaˊli keˊle",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "kaˊli": "all ornamental designs on dresses, as well as the tattooings",
+    "keˊle": "all ornamental designs on dresses, as well as the tattooings"
+   },
+   "language": {
+    "kaˊli": "krk",
+    "keˊle": "krk"
+   },
+   "as_printed": {
+    "kaˊli": "k a ˊ l i, stress mark after a, final i (not Kaˊla)",
+    "keˊle": "k e ˊ l e, stress mark after e, final e (not kele)"
+   },
+   "second": {
+    "73": {
+     "read": "kaˊli",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "85": {
+     "read": "keˊle",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "used by the Koryak to designate, not only all kinds of drawings, but also"
+  },
+  "27": {
+   "text": "the printing in books and Russian letters. Some Koryak said that simple,"
+  },
+  "28": {
+   "text": "double, and concentric circles represent the sun, the moon, or the stars. I"
+  },
+  "29": {
+   "text": "was told on one occasion that zigzags represent mountains; on another, that"
+  },
+  "30": {
+   "text": "they represent waves. Cross-like figures are supposed to represent flying"
+  },
+  "31": {
+   "text": "birds; but I was told that as a general rule the ornament had no special"
+  },
+  "32": {
+   "text": "significance. Even the information as to zigzags I obtained only after insistent"
+  },
+  "33": {
+   "text": "questioning, which may have stimulated the answer. The impression obtained"
+  },
+  "34": {
+   "text": "by me was, that the persons interrogated were considering their replies while"
+  },
+  "35": {
+   "text": "being questioned. For that reason, I do not attach special importance to"
+  },
+  "36": {
+   "text": "their answers. It will be clearly apparent from what follows, that the women"
+  },
+  "37": {
+   "text": "¹ See woman’s funeral overcoat, Part I, Fig. 51, p. 108."
+  },
+  "38": {
+   "text": "² See Bogoras, Chukchee Material Life, Plate XI, Fig. 2."
+  },
+  "39": {
+   "text": "³ See Schrenck, III, p. 750."
+  },
+  "40": {
+   "text": "⁴ See Jochelson, Yukaghir Materials, p. 5."
+  },
+  "41": {
+   "text": "⁵ Mr. Sternberg has called my attention to the resemblance of some figures in the Koryak-Chukchee decorative"
+  },
+  "42": {
+   "text": "art to Gilyak representations of the frog; but I have never seen a frog in the country of the Koryak. Neither"
+  },
+  "43": {
+   "text": "Krasheninnikoff (I, p. 492) nor Dittmar (Reisen in Kamtschatka, p. 345) found it in Kamchatka. If the ornament"
+  },
+  "44": {
+   "text": "in question really represents a frog, this pattern must have been adopted from the south. I should add, however,"
+  },
+  "45": {
+   "text": "that, according to Slunin’s assertions (see Slunin, I, p. 339), one species of frog has been found in Kamchatka."
+  }
+ }
+}

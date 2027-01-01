@@ -1,0 +1,347 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-171.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-171.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-171" HPOS="1144" VPOS="1837" WIDTH="3564" HEIGHT="4697"><TextLine ID="mz_2-171_l1" HPOS="1859" VPOS="1837" WIDTH="2120" HEIGHT="130" BASELINE="1864 1932 3979 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3945 1858 3927 1850 3901 1841 3897 1841 3893 1841 3307 1863 2908 1837 2904 1837 2778 1858 2683 1837 2679 1837 2674 1837 1864 1854 1864 1932 1859 1958 3971 1967 3979 1941 3979 1897 3945 1858"/>
+                        </Shape>
+                        <String CONTENT="VII. — FISHING, HUNTING, AND WAR."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l2" HPOS="1356" VPOS="2084" WIDTH="3313" HEIGHT="126" BASELINE="1361 2179 4669 2171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1361 2179 1361 2210 4664 2210 4669 2171 4656 2093 4062 2106 3966 2084 3962 2084 3958 2084 3953 2084 3897 2106 3780 2084 3776 2084 3658 2106 3606 2084 3602 2084 3598 2084 3593 2084 3546 2106 3494 2084 3489 2084 3485 2084 3381 2106 3333 2084 3329 2084 3325 2084 3320 2084 3247 2106 3190 2084 3186 2084 3182 2084 3177 2084 3125 2106 3073 2084 3069 2084 3065 2084 3060 2084 3056 2084 3021 2106 2822 2088 2817 2088 2609 2110 2562 2088 2557 2088 2553 2088 2453 2110 2401 2088 2397 2088 2393 2088 2388 2088 2315 2110 2184 2088 2180 2088 2176 2088 2098 2110 2015 2088 2011 2088 2007 2088 2002 2088 1998 2088 1968 2114 1716 2114 1382 2088 1378 2088 1374 2088 1369 2088 1369 2093 1356 2101 1361 2179"/>
+                        </Shape>
+                        <String CONTENT="FISHING. — As fish is the principal food of the Maritime Koryak, I"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l3" HPOS="1144" VPOS="2205" WIDTH="3529" HEIGHT="126" BASELINE="1148 2301 4673 2288" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 2301 1148 2331 4669 2318 4673 2288 4664 2231 4031 2231 3971 2205 3966 2205 3962 2205 3958 2205 3897 2227 3832 2205 3828 2205 3823 2205 3819 2205 3815 2205 3784 2227 3021 2210 3017 2210 3013 2210 2934 2231 2826 2210 2822 2210 2817 2210 2813 2210 2783 2231 2722 2210 2718 2210 2713 2210 2583 2231 2341 2210 2336 2210 2111 2236 1196 2214 1192 2214 1187 2214 1183 2214 1144 2236 1148 2301"/>
+                        </Shape>
+                        <String CONTENT="shall begin with a description of the fishing-industry. It is necessary to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l4" HPOS="1144" VPOS="2331" WIDTH="3538" HEIGHT="121" BASELINE="1148 2422 4682 2409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 2422 1148 2452 4677 2439 4682 2409 4673 2353 3511 2331 3507 2331 3502 2331 3459 2353 2536 2335 2531 2335 1144 2361 1148 2422"/>
+                        </Shape>
+                        <String CONTENT="remark that my own observations apply in the main to the bays and rivers"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l5" HPOS="1148" VPOS="2474" WIDTH="3534" HEIGHT="100" BASELINE="1148 2535 4682 2535" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 2535 1148 2574 4682 2574 4682 2535 4682 2474 1148 2474 1148 2535"/>
+                        </Shape>
+                        <String CONTENT="of the Sea of Okhotsk; but through inquiry I have also gathered some inform-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l6" HPOS="1148" VPOS="2569" WIDTH="3438" HEIGHT="122" BASELINE="1153 2656 4586 2647" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 2656 1153 2691 4582 2682 4586 2647 4578 2591 2874 2569 2869 2569 2865 2569 2817 2591 1239 2574 1235 2574 1231 2574 1148 2595 1153 2656"/>
+                        </Shape>
+                        <String CONTENT="ation concerning the fishing-pursuits of the people who live on Bering Sea."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l7" HPOS="1356" VPOS="2686" WIDTH="3321" HEIGHT="122" BASELINE="1361 2777 4677 2769" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1361 2777 1361 2808 4673 2799 4677 2769 4673 2712 4604 2686 4599 2686 4595 2686 4443 2708 4239 2686 4235 2686 4231 2686 4192 2708 4148 2686 4144 2686 4140 2686 4135 2686 4131 2686 4096 2708 3932 2686 3927 2686 3923 2686 3871 2708 3797 2686 3793 2686 3789 2686 3663 2708 3598 2686 3593 2686 3589 2686 3455 2708 3377 2686 3372 2686 3368 2686 3364 2686 3273 2708 2835 2691 2830 2691 2826 2691 2822 2691 2796 2712 2692 2691 2687 2691 2683 2691 2622 2712 2540 2691 2536 2691 2531 2691 2111 2712 2080 2691 2076 2691 2072 2691 1812 2691 1807 2691 1656 2712 1630 2691 1625 2691 1621 2691 1408 2691 1404 2691 1400 2691 1395 2691 1356 2708 1361 2777"/>
+                        </Shape>
+                        <String CONTENT="Species of Fish. — While the fishermen of arctic Siberia subsist mainly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l8" HPOS="1148" VPOS="2808" WIDTH="3534" HEIGHT="121" BASELINE="1153 2894 4682 2886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 2894 1153 2929 4677 2920 4682 2886 4673 2829 3052 2808 3047 2808 2770 2829 1374 2812 1369 2812 1148 2834 1153 2894"/>
+                        </Shape>
+                        <String CONTENT="on Coregonus, a genus of the family Salmonidæ, which ascend the rivers"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l9" HPOS="1148" VPOS="2925" WIDTH="3534" HEIGHT="121" BASELINE="1153 3016 4682 3007" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3016 1153 3046 4677 3037 4682 3007 4673 2951 4482 2925 4478 2925 4473 2925 4395 2946 4140 2925 4135 2925 4131 2925 4088 2946 4040 2925 4036 2925 4031 2925 3758 2946 3442 2925 3437 2925 3320 2946 3268 2925 3264 2925 3260 2925 3255 2925 3208 2946 3151 2925 3147 2925 3143 2925 3039 2946 2986 2925 2982 2925 2978 2925 2973 2925 2908 2951 2882 2929 2878 2929 2874 2929 2869 2929 2865 2929 2809 2951 2757 2929 2752 2929 2748 2929 2744 2929 2683 2951 2627 2929 2622 2929 2618 2929 2614 2929 2562 2951 2510 2929 2505 2929 2501 2929 2276 2951 2219 2929 2215 2929 2210 2929 2041 2951 1946 2929 1942 2929 1937 2929 1820 2951 1638 2929 1634 2929 1630 2929 1565 2951 1465 2929 1460 2929 1456 2929 1361 2951 1183 2929 1179 2929 1174 2929 1170 2929 1148 2946 1153 3016"/>
+                        </Shape>
+                        <String CONTENT="from the Polar Sea, the principal food of the inhabitants of the northern"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l10" HPOS="1153" VPOS="3076" WIDTH="3533" HEIGHT="91" BASELINE="1153 3133 4686 3133" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3133 1153 3167 4686 3167 4686 3133 4673 3076 1153 3076 1153 3133"/>
+                        </Shape>
+                        <String CONTENT="coasts of the Pacific Ocean consists of Oncorhynchus, another genus of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l11" HPOS="1148" VPOS="3163" WIDTH="3538" HEIGHT="126" BASELINE="1153 3258 4686 3245" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3258 1153 3289 4682 3276 4686 3245 4669 3185 4582 3163 4578 3163 4573 3163 4569 3163 4513 3185 3450 3167 3446 3167 3442 3167 3390 3189 2583 3167 2579 3167 2575 3167 2497 3189 1439 3172 1434 3172 1430 3172 1426 3172 1395 3198 1148 3198 1153 3258"/>
+                        </Shape>
+                        <String CONTENT="same family.¹ The leading position as a means of sustenance belongs to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l12" HPOS="1148" VPOS="3293" WIDTH="3534" HEIGHT="134" BASELINE="1153 3375 4682 3362" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3375 1153 3405 1326 3427 1330 3427 1695 3405 1764 3427 1768 3427 1773 3427 1998 3405 2089 3427 2093 3427 2098 3427 2371 3401 2492 3423 2497 3423 4677 3397 4682 3362 4673 3306 1187 3293 1183 3293 1179 3293 1174 3293 1148 3306 1153 3375"/>
+                        </Shape>
+                        <String CONTENT="dog-salmon (Oncorhynchus lagocephalus, or O. keta). For this reason the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l13" HPOS="1153" VPOS="3436" WIDTH="3529" HEIGHT="91" BASELINE="1153 3492 4682 3492" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3492 1153 3527 4682 3527 4682 3492 4682 3436 1153 3436 1153 3492"/>
+                        </Shape>
+                        <String CONTENT="dog-salmon, whose proper name is qetaˊ or qetāqet, is often called ḷɪg̣iˊ-anāˊn"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l14" HPOS="1153" VPOS="3518" WIDTH="3529" HEIGHT="134" BASELINE="1157 3622 4682 3605" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3622 1157 3652 4677 3635 4682 3605 4677 3544 4617 3518 4612 3518 4608 3518 4604 3518 4599 3518 4565 3544 4274 3544 4235 3518 4231 3518 4226 3518 4222 3518 4218 3518 4127 3540 4092 3518 4088 3518 4083 3518 4079 3518 4075 3518 4001 3540 3949 3518 3945 3518 3940 3518 3789 3544 3034 3522 3030 3522 3026 3522 3021 3522 2991 3544 2661 3527 2657 3527 2653 3527 2648 3527 2618 3548 2054 3527 2050 3527 2046 3527 2041 3527 2007 3553 1179 3531 1174 3531 1170 3531 1166 3531 1166 3535 1153 3544 1157 3622"/>
+                        </Shape>
+                        <String CONTENT="(“genuine fish”) or simply ᴇˊnēm (“fish”). Next in importance is the humpback"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l15" HPOS="1153" VPOS="3648" WIDTH="3529" HEIGHT="121" BASELINE="1157 3739 4682 3722" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3739 1157 3769 4677 3756 4682 3722 4673 3661 2037 3648 2033 3648 2028 3648 1985 3670 1248 3652 1244 3652 1239 3652 1153 3674 1157 3739"/>
+                        </Shape>
+                        <String CONTENT="salmon (Oncorhynchus proteus Pall. or O. horbusha; Koryak, kalāˊḷɪn). The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l16" HPOS="1157" VPOS="3769" WIDTH="3525" HEIGHT="122" BASELINE="1157 3856 4682 3856" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3856 1157 3882 4677 3891 4682 3856 4682 3795 3706 3769 3702 3769 3697 3769 3628 3791 3572 3769 3567 3769 3563 3769 3429 3791 3368 3769 3364 3769 3359 3769 3355 3769 3277 3791 3104 3769 3099 3769 2995 3791 2904 3769 2900 3769 2895 3769 2891 3769 2830 3791 2770 3769 2765 3769 2761 3769 2640 3791 2570 3769 2566 3769 2562 3769 2557 3769 2553 3769 2523 3795 2267 3795 2210 3769 2206 3769 2202 3769 2041 3791 1976 3769 1972 3769 1968 3769 1963 3769 1885 3791 1764 3769 1760 3769 1578 3791 1465 3769 1460 3769 1343 3791 1287 3769 1283 3769 1278 3769 1157 3791 1157 3856"/>
+                        </Shape>
+                        <String CONTENT="red salmon (O. lycaodon or O. niarka; Koryak, wiyuˊwi) is less important,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l17" HPOS="1153" VPOS="3886" WIDTH="3533" HEIGHT="117" BASELINE="1157 3973 4686 3964" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3973 1157 4003 4682 3995 4686 3964 4673 3904 2917 3886 2913 3886 2778 3908 1179 3891 1174 3891 1170 3891 1166 3891 1166 3895 1153 3904 1157 3973"/>
+                        </Shape>
+                        <String CONTENT="for only few of these enter the Koryak rivers; greater numbers of them are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l18" HPOS="1153" VPOS="3999" WIDTH="3533" HEIGHT="148" BASELINE="1157 4094 4686 4081" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4094 1157 4125 1374 4147 1378 4147 1526 4125 1612 4147 1617 4147 1621 4147 1625 4147 1630 4147 1660 4125 1820 4142 1825 4142 2739 4121 3225 4142 3229 4142 3485 4121 3975 4138 3979 4138 3984 4138 3988 4138 4023 4116 4092 4138 4096 4138 4101 4142 4647 4142 4647 4138 4651 4138 4656 4138 4686 4112 4686 4081 4673 4021 4508 3999 4504 3999 4361 4021 4326 3999 4322 3999 4317 3999 4313 3999 4148 4021 4057 3999 4053 3999 4049 3999 3949 4021 3871 3999 3867 3999 3862 3999 3693 4021 3650 3999 3645 3999 3641 3999 3494 4025 2787 4003 2783 4003 2644 4025 2518 4003 2514 4003 2510 4003 2419 4025 2358 4003 2354 4003 2349 4003 2210 4029 2184 4008 2180 4008 2176 4008 2171 4008 2167 4008 2119 4029 1738 4008 1734 4008 1729 4008 1647 4029 1526 4008 1521 4008 1517 4008 1513 4008 1478 4029 1369 4008 1365 4008 1153 4034 1157 4094"/>
+                        </Shape>
+                        <String CONTENT="caught by the Kamchadal. The chawicha (Salmo orientalis; Koryak, aˊvač"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l19" HPOS="1153" VPOS="4129" WIDTH="3533" HEIGHT="117" BASELINE="1157 4212 4686 4203" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4212 1157 4246 4682 4238 4686 4203 4673 4142 1361 4129 1356 4129 1153 4151 1157 4212"/>
+                        </Shape>
+                        <String CONTENT="or eˊvič), too, belongs to the rare visitors of the Koryak rivers; but it enters"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l20" HPOS="1157" VPOS="4246" WIDTH="3529" HEIGHT="117" BASELINE="1157 4333 4686 4333" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4333 1157 4363 4686 4363 4686 4333 4677 4268 4547 4246 4543 4246 4339 4268 3697 4246 3693 4246 3485 4268 3390 4246 3385 4246 3381 4246 2874 4268 2804 4246 2800 4246 2796 4246 2791 4246 2731 4268 2510 4246 2505 4246 2384 4268 2267 4246 2263 4246 2119 4268 2024 4246 2020 4246 2015 4246 1825 4268 1764 4246 1760 4246 1755 4246 1621 4268 1426 4246 1421 4246 1265 4268 1213 4246 1209 4246 1205 4246 1200 4246 1157 4268 1157 4333"/>
+                        </Shape>
+                        <String CONTENT="the rivers of southern Kamchatka in great numbers. The kundscha (Salmo"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l21" HPOS="1157" VPOS="4381" WIDTH="3520" HEIGHT="99" BASELINE="1161 4446 4677 4454" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 4446 1157 4472 4669 4480 4677 4454 4673 4389 1161 4381 1161 4446"/>
+                        </Shape>
+                        <String CONTENT="leucomænis Pall.) is quite as rare, but it is met with near the village of Yamsk."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l22" HPOS="1369" VPOS="4485" WIDTH="3308" HEIGHT="121" BASELINE="1374 4576 4677 4567" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1374 4576 1374 4606 4673 4597 4677 4567 4669 4511 3498 4485 3494 4485 3489 4485 3416 4506 3312 4485 3307 4485 3303 4485 3299 4485 3268 4511 3017 4511 2891 4489 2887 4489 2882 4489 2804 4511 2696 4489 2692 4489 2687 4489 2592 4511 2410 4489 2406 4489 2401 4489 2397 4489 2367 4515 2037 4515 1820 4489 1816 4489 1812 4489 1716 4511 1395 4489 1391 4489 1387 4489 1382 4489 1382 4493 1369 4502 1374 4576"/>
+                        </Shape>
+                        <String CONTENT="Salmon of the genus Oncorhynchus enter the rivers in summer to spawn."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l23" HPOS="1161" VPOS="4623" WIDTH="3525" HEIGHT="100" BASELINE="1166 4693 4686 4684" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 4693 1166 4723 4682 4714 4686 4684 4677 4628 1161 4623 1166 4693"/>
+                        </Shape>
+                        <String CONTENT="They do not return to the sea, but continue to ascend the rivers until com-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l24" HPOS="1157" VPOS="4719" WIDTH="3529" HEIGHT="138" BASELINE="1161 4818 4686 4801" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 4818 1161 4857 4682 4831 4686 4801 4677 4745 4387 4745 4356 4719 4352 4719 4348 4719 4343 4719 4244 4740 4192 4719 4187 4719 4183 4719 4179 4719 4174 4719 4140 4745 3871 4745 3823 4719 3819 4719 3815 4719 3810 4719 3806 4719 3763 4745 3056 4723 3052 4723 3047 4723 3043 4723 3017 4745 2917 4723 2913 4723 2908 4723 2809 4749 2076 4727 2072 4727 2067 4727 2063 4727 2028 4753 1959 4732 1955 4732 1950 4732 1482 4753 1218 4732 1213 4732 1209 4732 1157 4753 1161 4818"/>
+                        </Shape>
+                        <String CONTENT="pletely exhausted. Then they die. Not infrequently the river carries back to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l25" HPOS="1166" VPOS="4844" WIDTH="3542" HEIGHT="122" BASELINE="1166 4931 4708 4931" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 4931 1166 4966 4708 4966 4708 4931 4708 4862 4673 4844 4669 4844 4664 4844 4660 4844 4656 4844 4599 4866 3567 4844 3563 4844 3299 4866 3177 4844 3173 4844 3169 4844 3121 4870 2709 4870 2527 4844 2523 4844 2384 4866 2250 4844 2245 4844 2241 4844 2236 4844 2210 4866 2158 4844 2154 4844 2150 4844 2145 4844 2076 4866 1794 4844 1790 4844 1682 4866 1630 4844 1625 4844 1621 4844 1617 4844 1612 4844 1582 4870 1313 4870 1222 4844 1218 4844 1213 4844 1209 4844 1166 4866 1166 4931"/>
+                        </Shape>
+                        <String CONTENT="the sea the half-dead fish, which are not able to withstand the current, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l26" HPOS="1166" VPOS="4966" WIDTH="3524" HEIGHT="134" BASELINE="1166 5048 4690 5048" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 5048 1166 5074 1296 5100 1300 5100 1304 5100 1387 5078 2258 5100 2263 5100 2375 5078 3186 5100 3190 5100 3195 5100 3281 5078 3342 5100 3346 5100 3351 5100 4690 5074 4690 5048 4690 4992 4586 4966 4582 4966 4578 4966 4521 4987 4430 4966 4426 4966 4421 4966 2540 4987 2427 4966 2423 4966 2276 4987 2137 4966 2132 4966 2128 4966 2124 4966 2093 4992 1903 4992 1634 4966 1630 4966 1625 4966 1565 4987 1465 4966 1460 4966 1326 4987 1209 4966 1205 4966 1200 4966 1196 4966 1166 4983 1166 5048"/>
+                        </Shape>
+                        <String CONTENT="they die before reaching the sea. In early spring, the fry hatched in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l27" HPOS="1161" VPOS="5109" WIDTH="3525" HEIGHT="95" BASELINE="1161 5169 4686 5169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 5169 1161 5204 4686 5204 4686 5169 4677 5109 1161 5109 1161 5169"/>
+                        </Shape>
+                        <String CONTENT="rivers drift down to the sea, grow up there, and, having reached full maturity"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l28" HPOS="1157" VPOS="5221" WIDTH="3529" HEIGHT="113" BASELINE="1161 5278 4686 5286" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 5278 1157 5317 1183 5334 1187 5334 1192 5334 1196 5334 4682 5317 4686 5286 4677 5226 1161 5221 1161 5278"/>
+                        </Shape>
+                        <String CONTENT="after several years, again ascend the river to spawn, and perish there. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l29" HPOS="1161" VPOS="5317" WIDTH="3521" HEIGHT="125" BASELINE="1166 5408 4682 5399" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 5408 1166 5442 4677 5434 4682 5399 4669 5330 4157 5338 4127 5317 4122 5317 4118 5317 4114 5317 3962 5338 3927 5317 3923 5317 3919 5317 3914 5317 3910 5317 3858 5338 3745 5317 3741 5317 3736 5317 3680 5338 3619 5317 3615 5317 3611 5317 3606 5317 3524 5338 3273 5317 3268 5317 3160 5338 3017 5317 3013 5317 2878 5347 2566 5347 2518 5321 2514 5321 2510 5321 2406 5343 2319 5321 2315 5321 2310 5321 2154 5343 2046 5321 2041 5321 1907 5343 1703 5321 1699 5321 1591 5343 1257 5321 1252 5321 1248 5321 1161 5347 1166 5408"/>
+                        </Shape>
+                        <String CONTENT="migration of the salmon has been termed by Middendorf “migration of death”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l30" HPOS="1157" VPOS="5442" WIDTH="672" HEIGHT="122" BASELINE="1157 5529 1829 5529" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5529 1157 5564 1829 5564 1829 5529 1829 5464 1773 5442 1768 5442 1764 5442 1760 5442 1699 5464 1591 5442 1586 5442 1582 5442 1578 5442 1578 5447 1556 5468 1339 5468 1200 5442 1196 5442 1192 5442 1187 5442 1157 5460 1157 5529"/>
+                        </Shape>
+                        <String CONTENT="(Totwandern)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l31" HPOS="1374" VPOS="5564" WIDTH="3312" HEIGHT="121" BASELINE="1378 5650 4686 5642" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 5650 1378 5685 4682 5676 4686 5642 4677 5581 1421 5564 1417 5564 1413 5564 1374 5581 1378 5650"/>
+                        </Shape>
+                        <String CONTENT="Among the other Salmonidæ the most important in the household economy"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l32" HPOS="1157" VPOS="5698" WIDTH="3533" HEIGHT="121" BASELINE="1161 5763 4690 5772" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 5763 1157 5793 1196 5815 1200 5815 1205 5815 2826 5798 2921 5819 2926 5819 2930 5819 4686 5798 4690 5772 4686 5707 1161 5698 1161 5763"/>
+                        </Shape>
+                        <String CONTENT="of the Koryak is the small uyoˊk (уёкъ) of the Russians (Salmo socialis;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l33" HPOS="1365" VPOS="5915" WIDTH="3325" HEIGHT="99" BASELINE="1369 5971 4690 5980" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 5971 1365 6006 4682 6014 4690 5980 4686 5923 1369 5915 1369 5971"/>
+                        </Shape>
+                        <String CONTENT="¹ Some species of Coregonus — such as Coregonus leucichtys, Coregonus muksun, and Coregonus clupeoides —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l34" HPOS="1166" VPOS="6006" WIDTH="3520" HEIGHT="91" BASELINE="1166 6058 4686 6058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 6058 1166 6097 4686 6097 4686 6058 4677 6006 1166 6006 1166 6058"/>
+                        </Shape>
+                        <String CONTENT="enter the largest and longest river of Bering Sea on the Siberian side (the Anadyr), and the largest river of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l35" HPOS="1166" VPOS="6075" WIDTH="3520" HEIGHT="104" BASELINE="1170 6131 4686 6144" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 6131 1166 6166 4677 6179 4686 6144 4682 6088 1170 6075 1170 6131"/>
+                        </Shape>
+                        <String CONTENT="Okhotsk Sea (the Penshina), in great quantities. The inhabitants of the village Markova (about 530 miles from the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l36" HPOS="1170" VPOS="6162" WIDTH="3516" HEIGHT="91" BASELINE="1174 6218 4686 6227" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4656 6166 1174 6162 1174 6218 1170 6244 4677 6253 4686 6227 4682 6214 4656 6166"/>
+                        </Shape>
+                        <String CONTENT="mouth of the river Anadyr) catch these fish every summer. I was also told of these fish by the inhabitants of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l37" HPOS="1170" VPOS="6235" WIDTH="3512" HEIGHT="109" BASELINE="1174 6292 4682 6309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 6292 1170 6331 4673 6344 4682 6309 4677 6253 1174 6235 1174 6292"/>
+                        </Shape>
+                        <String CONTENT="Russian settlement Penshinsk, about 330 miles from the mouth of the Penshina. Coregonus leucichtys appears as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l38" HPOS="1166" VPOS="6318" WIDTH="2085" HEIGHT="104" BASELINE="1170 6374 3251 6383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 6374 1166 6409 3242 6422 3251 6383 3247 6326 1170 6318 1170 6374"/>
+                        </Shape>
+                        <String CONTENT="early as the middle of June; Coregonus clupeoides in September only."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-171_l39" HPOS="2817" VPOS="6417" WIDTH="217" HEIGHT="117" BASELINE="2826 6500 3034 6491" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2826 6500 2826 6534 3030 6530 3034 6491 3021 6417 2817 6422 2826 6500"/>
+                        </Shape>
+                        <String CONTENT="[525]"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,153 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "419"
+  },
+  "2": {
+   "text": "the settlements of the Maritime Koryak, we often came across syphilitic"
+  },
+  "3": {
+   "text": "patients; but all the cases were either in the tertiary stage or were instances"
+  },
+  "4": {
+   "text": "of hereditary syphilis. From the Report of 1884, by the district physician"
+  },
+  "5": {
+   "text": "Uspenski, I have taken the following interesting data: —"
+  },
+  "6": {
+   "text": "Syphilis developed, particularly during the seventies of the last century,"
+  },
+  "7": {
+   "text": "in the Gishiga district. The Government then established a special hospital"
+  },
+  "8": {
+   "text": "for syphilitics in Gishiginsk, where the Koryak went readily to be treated."
+  },
+  "9": {
+   "text": "In 1880 this hospital was closed, and syphilis spread more virulently."
+  },
+  "10": {
+   "text": "Dr. Uspenski, on his inspection tour of 1884 over the Koryak settlements"
+  },
+  "11": {
+   "text": "of the western shores of Penshina Bay, found in 91 houses 42 persons suffering"
+  },
+  "12": {
+   "text": "from syphilis; among the Taigonos Koryak, 19 infected in 9 camps; and"
+  },
+  "13": {
+   "text": "among the Reindeer Koryak of Opuka on the Palpal, 16 in 10 camps."
+  },
+  "14": {
+   "text": "Among the Alutor Koryak he did not find a single case: so that little nook"
+  },
+  "15": {
+   "text": "on the Pacific had not been touched by the disease."
+  },
+  "16": {
+   "text": "The idea is prevalent among the Russians, for some reason or other,"
+  },
+  "17": {
+   "text": "that the presence of syphilis among the Koryak is due to the sailors of"
+  },
+  "18": {
+   "text": "American whaling-vessels. This was the opinion of the chief of the Gishiga"
+  },
+  "19": {
+   "text": "district¹ and of Dr. Uspenski in the above-mentioned report. In support of"
+  },
+  "20": {
+   "text": "this opinion, Dr. Uspenski pointed out that, while he found among the Koryak"
+  },
+  "21": {
+   "text": "near Gishiga numerous cases of syphilis in its contagious stage, on a wholesale"
+  },
+  "22": {
+   "text": "examination of the cossacks and their families of Gishiga he discovered that"
+  },
+  "23": {
+   "text": "five persons out of a hundred showed traces of former venereal disease, but"
+  },
+  "24": {
+   "text": "not one of its contagious form."
+  },
+  "25": {
+   "text": "Dr. Slunin also says that some settlements along the Okhotsk Sea, as"
+  },
+  "26": {
+   "text": "Yamsk (Russianized Koryak) and Arman (Tungus), which were often visited"
+  },
+  "27": {
+   "text": "by American whalers, have a bad reputation.² George Kennan also is of the"
+  },
+  "28": {
+   "text": "opinion that the American whalers have imported syphilis to the Koryak of"
+  },
+  "29": {
+   "text": "Penshina Bay.³ However, I do not believe that the Koryak are exceptional"
+  },
+  "30": {
+   "text": "among the Siberian tribes. All the tribes of northeastern Siberia, the"
+  },
+  "31": {
+   "text": "Chukchee and Kamchadal among them, contracted syphilis from the Russians"
+  },
+  "32": {
+   "text": "long before the appearance of American whalers in Bering and Okhotsk Seas."
+  },
+  "33": {
+   "text": "It is known, for instance, that among the Kamchadal syphilis was particularly"
+  },
+  "34": {
+   "text": "widespread after the arrival (in 1799) of an infantry regiment under the"
+  },
+  "35": {
+   "text": "command of Major-General Somoff at Petropavlovsk.⁴"
+  },
+  "36": {
+   "text": "There is another interesting feature in connection with the appearance"
+  },
+  "37": {
+   "text": "of syphilis among the Koryak. As we shall see later, in the chapter treating"
+  },
+  "38": {
+   "text": "¹ See Government Archives of the Gishiga District, 1884, Case 1094."
+  },
+  "39": {
+   "text": "² Slunin, I, p. 522."
+  },
+  "40": {
+   "text": "³ Kennan, Tent-Life in Siberia (London, 1870), p. 233."
+  },
+  "41": {
+   "text": "⁴ After the first visits to Petropavlovsk by foreign vessels, — namely, by the English expedition under"
+  },
+  "42": {
+   "text": "Captain Cook, who had been killed not long before the visit, and by the expedition of the French navigator La"
+  },
+  "43": {
+   "text": "Pérouse, — the Russian Government thought it necessary to put the port of Petropavlovsk under military",
+   "resolved": "é = e+U+0301",
+   "doubt": {
+    "Pérouse": "é => acute accent is set above the e, not after it; may be U+00E9 or e+U+0301"
+   },
+   "second": {
+    "4": {
+     "read": "Pérouse,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "44": {
+   "text": "administration."
+  }
+ }
+}

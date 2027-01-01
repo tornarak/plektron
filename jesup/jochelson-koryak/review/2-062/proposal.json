@@ -1,0 +1,175 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "434"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "figure is below their actual number. On the Palpal Ridge the Reindeer"
+  },
+  "3": {
+   "text": "Koryak move from place to place together with the Chukchee, and many"
+  },
+  "4": {
+   "text": "of them do not pay any tribute."
+  },
+  "5": {
+   "text": "4. The group of the Gishiga district, wandering chiefly upon the Parapol"
+  },
+  "6": {
+   "text": "Dol (Парапольскій Долъ), between the rivers Talovka, Lesna, and Vɪvnik.",
+   "native": "Vɪvnik",
+   "resolved": "ɪ = U+026A",
+   "as_printed": {
+    "Долъ": "Долъ, Cyrillic Д at the head (о, л, ъ)"
+   },
+   "second": {
+    "28": {
+     "read": "Долъ),",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "29": {
+     "read": "Долъ),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "This group is not recognized at all in the old official reports. According to"
+  },
+  "8": {
+   "text": "information gathered by me at second-hand, there are over sixty families in it."
+  },
+  "9": {
+   "text": "Patkanov says (p. 20) that, with reference to 566 Reindeer Koryak of the"
+  },
+  "10": {
+   "text": "Gishiga district, there is no indication in the census as to the clan to which"
+  },
+  "11": {
+   "text": "they belong; but he does not say in what locality these 566 persons are"
+  },
+  "12": {
+   "text": "entered. It is likely that these may be the Koryak of the group here men-"
+  },
+  "13": {
+   "text": "tioned.¹"
+  },
+  "14": {
+   "text": "In this connection it should be mentioned, that, according to data gath-"
+  },
+  "15": {
+   "text": "ered by me from the Gishiga archives, there was up to 1850 a Vetvei-"
+  },
+  "16": {
+   "text": "Alutor clan of Reindeer Koryak assessed with fur-tribute (yasak); but since"
+  },
+  "17": {
+   "text": "that year no tribute has been returned from them. In 1859, at the time of"
+  },
+  "18": {
+   "text": "the tenth census “revision” (ревизская сказка), the Russian census taken for"
+  },
+  "19": {
+   "text": "fiscal purposes, for purposes of assessment), no trace of this clan could be found,",
+   "note": "unmatched closing parenthesis: 'assessment)' has no opening parenthesis anywhere in the sentence",
+   "class": "print"
+  },
+  "20": {
+   "text": "and at present it is not mentioned anywhere.² In the archives of 1873 I",
+   "second": {
+    "98": {
+     "read": "of 1873 I",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "again came across an inquiry, by the provincial Administration, about this"
+  },
+  "22": {
+   "text": "clan of the Reindeer Koryak. In reply to this inquiry, the chief of the Gishiga"
+  },
+  "23": {
+   "text": "district reported that the Koryak of this clan had gone to the Reindeer Koryak,"
+  },
+  "24": {
+   "text": "near Tighil, of the Petropavlovsk district. The chief of the Petropavlovsk"
+  },
+  "25": {
+   "text": "district, in his turn, reported that the clan in question had moved back to"
+  },
+  "26": {
+   "text": "the Gishiga district. Since then no mention of this clan has been made in"
+  },
+  "27": {
+   "text": "the archives."
+  },
+  "28": {
+   "text": "Besides the Reindeer Koryak proper of the Gishiga district, enumerated"
+  },
+  "29": {
+   "text": "in the above four divisions, there are small detachments of Koryak, who,"
+  },
+  "30": {
+   "text": "though wandering with reindeer, do not constitute independent reindeer groups."
+  },
+  "31": {
+   "text": "The families of these detachments are connected by family ties with the in-"
+  },
+  "32": {
+   "text": "habitants of one or another of the villages of the Maritime Koryak near which"
+  },
+  "33": {
+   "text": "they wander and with which they form an administrative unit. Frequently"
+  },
+  "34": {
+   "text": "one part of the family lives in the settlement, while another part wanders"
+  },
+  "35": {
+   "text": "with the herd; or a family wandering with reindeer will have in its herd"
+  },
+  "36": {
+   "text": "reindeer belonging to relatives living permanently in a settlement. We find"
+  },
+  "37": {
+   "text": "this class of Reindeer people in northern Kamchatka and along the shores of"
+  },
+  "38": {
+   "text": "Bering Sea. Mr. Patkanov informs me, however, that, according to the census"
+  },
+  "39": {
+   "text": "of 1897, 31 Reindeer people (16 men, 15 women) who wander in the valley"
+  },
+  "40": {
+   "text": "¹ According to written statements of Mr. Patkanov, the total number of Reindeer Koryak of the Gishiga"
+  },
+  "41": {
+   "text": "district which do not belong to any officially recognized clan is 590 persons (324 men, 266 women). They wander"
+  },
+  "42": {
+   "text": "in different localities of the northeastern part of the district."
+  },
+  "43": {
+   "text": "² Mr. Patkanov mentions in his written information a Vetvei clan (Ветвейскій родъ) consisting of 21 persons",
+   "as_printed": {
+    "Ветвейскій": "Ветвейскій, Cyrillic В and й (и with breve) at both places"
+   },
+   "second": {
+    "66": {
+     "read": "clan (Ветвейскій",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "44": {
+   "text": "(8 men, 13 women), but its wandering-place is designated as unknown."
+  }
+ }
+}

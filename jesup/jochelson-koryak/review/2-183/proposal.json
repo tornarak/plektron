@@ -1,0 +1,168 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "footnotes": {
+  "note": "The raised ² after 'beams (b).' on line 19 has no note printed on this page; the bottom of the page holds only the signature line, so the note's other half is on another page."
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "535"
+  },
+  "2": {
+   "text": "The keel or central timber (čīˊḷᴇq, “backbone”), shown in a, is made of",
+   "native": "čīˊḷᴇq",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ḷ = l+U+0323 | ᴇ = U+1D07 | ī = i+U+0304",
+   "second": {
+    "44": {
+     "read": "(čīˊḷᴇq,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "a single long timber bent upward in the direction of the prow, after the"
+  },
+  "4": {
+   "text": "fashion of a sledge-runner. The fore-end of the prow terminates in a fork,"
+  },
+  "5": {
+   "text": "through which the harpoon-line is passed when the harpoon is hurled at a"
+  },
+  "6": {
+   "text": "sea-mammal. Sometimes this fork, on which a human face is carved to serve"
+  },
+  "7": {
+   "text": "as a protector for the boat, is made of a separate piece of wood, and is tied"
+  },
+  "8": {
+   "text": "with thongs to the upturned fore-end of the keel. At the stern the central"
+  },
+  "9": {
+   "text": "timber is turned up at an angle (aˊ). Generally the stern post is made",
+   "native": "aˊ",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "49": {
+     "read": "(aˊ).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "separately, of the lower part of a tree and its root, which join at a right or"
+  },
+  "11": {
+   "text": "obtuse angle, according to the kind of tree selected. The bent stern post is"
+  },
+  "12": {
+   "text": "then fastened to the central timber by means of thongs, which pass through"
+  },
+  "13": {
+   "text": "drilled holes. The bottom of the skin boat is formed by the flat part of the"
+  },
+  "14": {
+   "text": "central timber and the lateral curved double beams on either side (b), the"
+  },
+  "15": {
+   "text": "ends of which are fastened to the central timber aft at the angle of the stern,"
+  },
+  "16": {
+   "text": "and forward at the place where the keel begins to curve upwards. To the"
+  },
+  "17": {
+   "text": "flat bottom of the frame belong also the cross-bars (c), which are fastened by"
+  },
+  "18": {
+   "text": "thongs passing through holes in the central timber (a) and the two side-"
+  },
+  "19": {
+   "text": "beams (b).²"
+  },
+  "20": {
+   "text": "The sides of the boat are formed, in the first place, by the ribs (d)."
+  },
+  "21": {
+   "text": "The mid-ribs passing from the curved side-beam (b) are shorter than the ribs"
+  },
+  "22": {
+   "text": "which issue immediately from the central timber (a) near the prow. These"
+  },
+  "23": {
+   "text": "also form a more obtuse angle with the bottom than do the mid-ribs. The"
+  },
+  "24": {
+   "text": "ribs are fastened with thongs to the curved lateral bottom beams (b) of the"
+  },
+  "25": {
+   "text": "boat on its inner side, and to the central timber and to the gunwales (e) on"
+  },
+  "26": {
+   "text": "the outside. The wooden frame is further strengthened by the rails (f), which"
+  },
+  "27": {
+   "text": "run along under the gunwales, and are fastened to the inside of the ribs, and"
+  },
+  "28": {
+   "text": "the double longitudinal cleats (g), which are fastened to the ribs both on the"
+  },
+  "29": {
+   "text": "inside and on the outside. The outer cleat is of one piece; while the inner"
+  },
+  "30": {
+   "text": "one consists of separate pieces, and is not continuous. They serve both to"
+  },
+  "31": {
+   "text": "strengthen the frame and as steps to avoid treading on the skin covering"
+  },
+  "32": {
+   "text": "while boarding the boat, and to prevent the cargo from pressing against it."
+  },
+  "33": {
+   "text": "Both forward and aft a bow is attached to the rails (f), which rests on the"
+  },
+  "34": {
+   "text": "inner side of the frame, against the upturned central timber. Thwarts for the"
+  },
+  "35": {
+   "text": "oarsmen (h) rest on the rails (f), and are tied with thongs to the gunwales (e)."
+  },
+  "36": {
+   "text": "At the prow and stern semicircular boards also rest on the rails (f). They"
+  },
+  "37": {
+   "text": "are tied to the bows of the gunwale. At the stern this board serves as a"
+  },
+  "38": {
+   "text": "seat for the steersman, while that at the prow (i) is the seat of the harpooneer."
+  },
+  "39": {
+   "text": "The model represented in Fig. 80 has the following measurements: —"
+  },
+  "40": {
+   "text": "Greatest width of front board (i) 22.0 cm."
+  },
+  "41": {
+   "text": "Greatest width (19 cm. aft from the stem) 26.5 cm."
+  },
+  "42": {
+   "text": "Width at 1st thwart 26.3 cm.",
+   "second": {
+    "37": {
+     "read": "thwart",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "43": {
+   "text": "Width at 2d thwart 25.0 cm."
+  },
+  "44": {
+   "text": "68—JESUP NORTH PACIFIC EXPED., VOL. VI. PART 2."
+  }
+ }
+}

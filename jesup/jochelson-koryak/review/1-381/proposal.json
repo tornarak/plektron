@@ -1,0 +1,170 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "footnotes": {
+  "note": "The raised asterisk after 'Daughters.' on line 23 is a footnote mark; its note is not on this page (it belongs to another page)."
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK.",
+   "note": "small speck just after the final period",
+   "class": "artifact"
+  },
+  "1": {
+   "text": "337"
+  },
+  "2": {
+   "text": "and said, “There is that miserable bird! Why does it come here?” Raven"
+  },
+  "3": {
+   "text": "said nothing. Another girl passed by. “Oh!” she said, “this poor bird has"
+  },
+  "4": {
+   "text": "come here again!” and she fed it with scraps of meat and with crumbs of"
+  },
+  "5": {
+   "text": "pudding. After that Raven went home, and, meeting Emeˊmqut, he said to",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "pudding. After that Raven went home, and, meeting {Eme'mqut}, he said to"
+  },
+  "6": {
+   "text": "him, “I have found a good bride for you. Go and choose for yourself."
+  },
+  "7": {
+   "text": "Take the pleasant one, but leave the one that is cross-tempered.”"
+  },
+  "8": {
+   "text": "Emeˊmqut transformed himself into a raven, and flew to the village. He",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "{Eme'mqut} transformed himself into a raven, and flew to the village. He"
+  },
+  "9": {
+   "text": "also alighted on a tree. One girl passed by, and said, “There is that miserable"
+  },
+  "10": {
+   "text": "bird again!” He let her go by. The other girl said, “There is that poor"
+  },
+  "11": {
+   "text": "bird again!” and fed it with meat and pudding. Emeˊmqut dropped down",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "12": {
+   "text": "from the tree, and caught the girl. In the next moment a small child was"
+  },
+  "13": {
+   "text": "heard crying in her arms."
+  },
+  "14": {
+   "text": "They went home. Raven whistled, and several reindeer came to him one"
+  },
+  "15": {
+   "text": "by one. Some were spotted; others were black; still others, pure white. He"
+  },
+  "16": {
+   "text": "gave the spotted ones to his son, and the white ones to his daughter-in-law."
+  },
+  "17": {
+   "text": "The black ones he drove himself. They arrived at their house. Emeˊmqut",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "18": {
+   "text": "said to his mother, “Mother, I have brought a young bride. Kick the walls"
+  },
+  "19": {
+   "text": "of the house [to make it larger]!” Mitiˊ kicked and pushed the walls, and",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "of the house [to make it larger]!” {Miti'} kicked and pushed the walls, and"
+  },
+  "20": {
+   "text": "the house became larger. After that they lived well, and so they still live,"
+  },
+  "21": {
+   "text": "even at the present time. That’s all."
+  },
+  "22": {
+   "text": "Told in the village of Sedaˊnka.",
+   "native": "Sedaˊnka",
+   "resolved": "ˊ = U+02CA",
+   "note": "small speck before 'Told'",
+   "class": "artifact",
+   "as_typed": "Told in the village of {Seda'nka}."
+  },
+  "23": {
+   "text": "137. Kutq’s Daughters.*",
+   "native": "Kutq",
+   "as_typed": "137. {Kutq}’s Daughters.*",
+   "second": {
+    "76": {
+     "read": "Daughters.*",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "24": {
+   "text": "Two daughters of Raven (Kutq) found a whale, and entered its body.",
+   "native": "Kutq",
+   "meaning": {
+    "Kutq": "Raven"
+   },
+   "as_typed": "Two daughters of Raven ({Kutq}) found a whale, and entered its body."
+  },
+  "25": {
+   "text": "Then they began to float on the sea with the whale. After a long time they"
+  },
+  "26": {
+   "text": "drifted ashore. The younger one was sleeping. The elder one came out, and,"
+  },
+  "27": {
+   "text": "walking along the shore, began to gather willow-herb (Epilobium angustifolium)."
+  },
+  "28": {
+   "text": "She brought back what she had gathered, and put it under the pillow of her"
+  },
+  "29": {
+   "text": "sister. Then the latter dreamed. “Oh!” she said, “I dreamed I was eating"
+  },
+  "30": {
+   "text": "willow-herb.” — “Well,” said the other, “look under your pillow.” The younger"
+  },
+  "31": {
+   "text": "one looked under her pillow, and found the willow-herb and various kinds of"
+  },
+  "32": {
+   "text": "leaves and grasses."
+  },
+  "33": {
+   "text": "They went out and walked along the shore. Close by was a village of"
+  },
+  "34": {
+   "text": "the people of that country. The elder sister said, “I shall be married there."
+  },
+  "35": {
+   "text": "I shall transform you into a she-bear, and leave you here. When a suitor"
+  },
+  "36": {
+   "text": "comes to take you, you must refuse him. The last to come will be the"
+  },
+  "37": {
+   "text": "worst of all. He will carry a spear of shell. That one you must allow to"
+  },
+  "38": {
+   "text": "take you.” She transformed her into a she-bear, and tied her to a tree."
+  },
+  "39": {
+   "text": "Then she went to the village. Immediately she was married there. Then"
+  },
+  "40": {
+   "text": "she said, “Down on the coast is still another girl.” All the young men of"
+  },
+  "41": {
+   "text": "43—JESUP NORTH PACIFIC EXPED., VOL. VI."
+  }
+ }
+}

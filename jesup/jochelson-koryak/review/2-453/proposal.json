@@ -1,0 +1,185 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "781"
+  },
+  "2": {
+   "text": "“These are not children,” she answers, “but sacks filled with moss.” — “Let"
+  },
+  "3": {
+   "text": "it be moss,” replies Kaˊla, and grabs the hindmost child. He does the same",
+   "native": "Kaˊla",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "it be moss,” replies {Ka'la}, and grabs the hindmost child. He does the same"
+  },
+  "4": {
+   "text": "with all the other children; but when he gets to the mother, she kills him"
+  },
+  "5": {
+   "text": "and takes back all her children. The designation of children as “sacks filled"
+  },
+  "6": {
+   "text": "with moss” recalls an episode of the Koryak-Eskimo tales, where the people"
+  },
+  "7": {
+   "text": "save themselves from a cannibal through flight, leaving in their stead clothes"
+  },
+  "8": {
+   "text": "stuffed with moss.¹"
+  },
+  "9": {
+   "text": "In the “marmot game” the participants join hands and form a circle;",
+   "as_printed": {
+    "participants": "participants"
+   },
+   "second": {
+    "46": {
+     "read": "participants",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "while two individuals represent a dog pursuing a marmot, which keeps on"
+  },
+  "11": {
+   "text": "leaving and entering the circle."
+  },
+  "12": {
+   "text": "A very common game, or rather physical exercise, is that of running"
+  },
+  "13": {
+   "text": "around a circle. In the villages of the Maritime as well as in the camps"
+  },
+  "14": {
+   "text": "of the Reindeer Koryak, when the day’s work is done, and before supper is"
+  },
+  "15": {
+   "text": "served, youths may be seen running around in a circle, while the old people"
+  },
+  "16": {
+   "text": "sit on the snow not far away from the players. From the running, a firm"
+  },
+  "17": {
+   "text": "circle is trodden down in the snow. The evening games are discontinued"
+  },
+  "18": {
+   "text": "with the approach of spring, when frosts no longer occur."
+  },
+  "19": {
+   "text": "Besides racing, various kinds of contests are arranged. Before a fight the"
+  },
+  "20": {
+   "text": "young men strip themselves to the belt and rub their bodies with snow. Various"
+  },
+  "21": {
+   "text": "forms of combats are represented in the carvings in Figs. 166 and 167 (pp. 650,"
+  },
+  "22": {
+   "text": "651). Among the Reindeer Koryak a common form of contest is jumping over"
+  },
+  "23": {
+   "text": "a reindeer. Ball-playing is as popular with the Koryak as it is with the"
+  },
+  "24": {
+   "text": "Chukchee.² In olden times the Koryak, like the Eskimo, used to have a"
+  },
+  "25": {
+   "text": "ball-game with strangers before entertaining them.³ Small children play with"
+  },
+  "26": {
+   "text": "dolls, represented in Figs. 186 and 187 (pp. 669, 670); also with animals carved"
+  },
+  "27": {
+   "text": "of wood or bone, and toy vessels, drums, and tents. The older children play"
+  },
+  "28": {
+   "text": "dog and reindeer driving. Some put on the harness, others sit on the sledge"
+  },
+  "29": {
+   "text": "(Plate XXXIX). Children have races and contests similar to those of adults."
+  },
+  "30": {
+   "text": "A favorite game of boys of the Reindeer Koryak is the following. A"
+  },
+  "31": {
+   "text": "long thong is fastened to an inclined pole sticking out of the snow. To"
+  },
+  "32": {
+   "text": "the lower end of the thong a piece of wood or a bone is attached. The"
+  },
+  "33": {
+   "text": "thong is swung to and fro, and the players try to lasso the stone. Thus the"
+  },
+  "34": {
+   "text": "boys acquire practice in the skilful handling of the lasso, presently to be"
+  },
+  "35": {
+   "text": "used in catching running reindeer (see Plate XXI, Fig. 2). Of similar character"
+  },
+  "36": {
+   "text": "are the target-shooting contests of the boys, in which toy boys are used.",
+   "misprint": {
+    "toy boys": "toy bows"
+   }
+  },
+  "37": {
+   "text": "An old mitten suspended on a stick in the snow serves as a target."
+  },
+  "38": {
+   "text": "Among other toys, the spinning-top must be mentioned. There is also"
+  },
+  "39": {
+   "text": "a kind of cup-and-ball game called oxxaˊltɪn, in which a hollow piece of wood",
+   "native": "oxxaˊltɪn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "oxxaˊltɪn": "a kind of cup-and-ball game"
+   },
+   "as_typed": "a kind of cup-and-ball game called {?oxxa'lti_n}, in which a hollow piece of wood"
+  },
+  "40": {
+   "text": "is thrown up and caught on a peg provided with a cross-piece. The"
+  },
+  "41": {
+   "text": "Chukchee have a somewhat similar game called oˊkkal.⁴",
+   "native": "oˊkkal",
+   "resolved": "ˊ = U+02CA",
+   "language": {
+    "oˊkkal": "ckt"
+   },
+   "meaning": {
+    "oˊkkal": "a somewhat similar game"
+   },
+   "as_typed": "Chukchee have a somewhat similar game called {?o'kkal}.⁴",
+   "second": {
+    "92": {
+     "read": "oˊkkal.⁴",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "42": {
+   "text": "¹ See Part I, pp. 181, 212, 331, 364, 365. ² See Bogoras, The Chukchee, Vol. VII of this series, p. 271."
+  },
+  "43": {
+   "text": "³ See Part I, pp. 129, 163."
+  },
+  "44": {
+   "text": "⁴ Ibid., p. 272.",
+   "second": {
+    "3": {
+     "read": "4",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

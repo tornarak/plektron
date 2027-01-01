@@ -1,0 +1,21 @@
+{
+  "ref": "1-080",
+  "reviewed": {
+    "file": "mz/zones/koryak-1-080.xml",
+    "bands_sha256": "79f3f87142f7766f4d263e620f1abe4153071e0ca0d6a836cf4d3f9c2ee2049b",
+    "lines_sha256": "9bc5aaaba546691be62456cbb3ace218cadcf94ed52c64ff0d229d1fa2c92b4a"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "add-line",
+      "x0": 1636,
+      "y0": 1132,
+      "x1": 1734,
+      "y1": 1222,
+      "why": "The page number 56 at the head is printed but has no line; the unlined row is the folio, and the convention says a page number in no line is put right."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

@@ -1,0 +1,10 @@
+{"ref": "1-205",
+ "reviewed": {"file": "mz/zones/koryak-1-205.xml", "bands_sha256": "d219d38220d1642ac58648a938a68d98262718f99e5c7255e376e4fd976501f8",
+              "lines_sha256": "68657fa63fbbf684cd9bde759f4ff259b811b6d324f5a9ca7e701c3659402f18"},
+ "bands": 10,
+ "edits": [
+   {"op": "add", "y0": 6100, "y1": 6295, "label": "MainZone-Other",
+    "why": "\"Told by …\" at the foot of the tale (lines 42-43) is a MainZone-Other band of its own, its second line with it; the machine left both lines unbanded"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,177 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "187"
+  },
+  "2": {
+   "text": "house. They would not let them outside without a guard. The Wolves did"
+  },
+  "3": {
+   "text": "not go to sleep at night, but kept watch over Emeˊmqut and his wife, because",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "4": {
+   "text": "they wished to kill them in the morning. But Emeˊmqut caused the Wolves",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "5": {
+   "text": "to fall sound asleep, and he and his wife escaped. When the Wolves woke"
+  },
+  "6": {
+   "text": "up in the morning, and saw that Emeˊmqut and his wife were gone, they ran",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "7": {
+   "text": "in pursuit of them. When Emeˊmqut saw that the Wolves were catching up",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "8": {
+   "text": "with them, he produced a chip of wood from his bosom, and threw it behind"
+  },
+  "9": {
+   "text": "him, and it turned into a dense forest. The Wolves, however, made their"
+  },
+  "10": {
+   "text": "way through the forest. Then Emeˊmqut took out a pebble, and threw it",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "11": {
+   "text": "back over his shoulder, and a high mountain-ridge arose between them and"
+  },
+  "12": {
+   "text": "the Wolves; but the Wolves got across the mountain-ridge. Then Emeˊmqut",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "13": {
+   "text": "took out his arrow with eyes, shot it at the Wolves, and it killed off all of"
+  },
+  "14": {
+   "text": "them. Thereupon Emeˊmqut went on his way to Big-Light’s. That’s all.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "15": {
+   "text": "Told by Ñeˊuñuto, a Reindeer Koryak woman, in camp",
+   "native": "Ñeˊuñuto",
+   "resolved": "Ñ = N+U+0303 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "16": {
+   "text": "on Topolovka River, April 18, 1901."
+  },
+  "17": {
+   "text": "39. How Emeˊmqut took a Kala’s Wives.",
+   "native": "Emeˊmqut Kala’s",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "73": {
+     "read": "Kala’s",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "Envious-One (Nɪpaiˊvatɪčñɪn) was Emeˊmqut’s cousin. He was practising",
+   "native": "Nɪpaiˊvatɪčñɪn Emeˊmqut’s",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ñ = n+U+0303",
+   "meaning": {
+    "Nɪpaiˊvatɪčñɪn": "Envious-One"
+   }
+  },
+  "19": {
+   "text": "for the races, and one night he ran a very long time in order to exercise his"
+  },
+  "20": {
+   "text": "legs. Suddenly he noticed that he had run up to the underground house of"
+  },
+  "21": {
+   "text": "a kala. Cautiously he got up on the roof, looked into the opening, and saw",
+   "native": "kala"
+  },
+  "22": {
+   "text": "the kala sitting with two pretty wives, one on each side of him. Then he",
+   "native": "kala"
+  },
+  "23": {
+   "text": "ran home. He entered his underground house, and told his cousin Yiñeˊa-ñeˊut",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "24": {
+   "text": "what he had seen. Emeˊmqut heard him talking, and asked Envious-One what",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "25": {
+   "text": "he was talking about. “Nothing,” answered the latter. “Nothing!” said"
+  },
+  "26": {
+   "text": "Emeˊmqut. “I heard you tell her that you had found a kala sitting with his",
+   "native": "Emeˊmqut kala",
+   "resolved": "ˊ = U+02CA"
+  },
+  "27": {
+   "text": "two pretty wives.” — “Yes, I found him. But you cannot get his wives,”"
+  },
+  "28": {
+   "text": "replied Envious-One. “He is stronger than you.” — “Yes, I will take them,”"
+  },
+  "29": {
+   "text": "said Emeˊmqut.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "30": {
+   "text": "He assaulted his cousin Kĭluˊ, killed her, cut off her leg, and went to",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA"
+  },
+  "31": {
+   "text": "the kala with her leg. As soon as he arrived, he swung the leg before him.",
+   "native": "kala"
+  },
+  "32": {
+   "text": "This made the kala sick, and he died. Then Emeˊmqut carried off his wives",
+   "native": "kala Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "33": {
+   "text": "to his house, and married them. He brought Kĭluˊ’s leg along, put it back",
+   "native": "Kĭluˊ’s",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA"
+  },
+  "34": {
+   "text": "in its place, and revived Kĭluˊ. Then he went outside, pulled out the post to",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA"
+  },
+  "35": {
+   "text": "which the dogs used to be tied, and reindeer came from the hole he had made."
+  },
+  "36": {
+   "text": "A large herd came out, and Emeˊmqut lived in affluence. That’s all.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "37": {
+   "text": "Told by Ñeˊuñuto, a Reindeer Koryak woman, in camp",
+   "native": "Ñeˊuñuto",
+   "resolved": "Ñ = N+U+0303 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "38": {
+   "text": "on Topolovka River, April 18, 1901."
+  }
+ }
+}

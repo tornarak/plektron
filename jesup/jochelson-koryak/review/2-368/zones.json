@@ -1,0 +1,12 @@
+{"ref": "2-368",
+ "reviewed": {"file": "mz/zones/koryak-2-368.xml",
+              "bands_sha256": "d2b6a5d72f98ccfaf816919e9138990c30c5c128b3d1acdb33cb39f7c8e1af90",
+              "lines_sha256": "29ac1fd57f386ecddf741df21319c2a5b711db3c4fedd62d26e3e0dee00e9b9e"},
+ "bands": 7,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "line 15 (\"ously described, and is shown in Fig. 222. Under\") is the continuation of the same paragraph as lines 2-14, flush at hpos 2557 beside the figure; the convention makes text beside a figure one band, so the machine's cut at line 15 goes."},
+   {"op": "merge", "band": 4, "why": "band 4 holds no lines at all: y 2999-3068 is only the gap between lines 15 and 16 inside one continuing paragraph, and no ink lies in it; merging it into the band above removes this empty cut."},
+   {"op": "merge", "band": 5, "why": "lines 16-19 continue the same paragraph as lines 2-15 (no indent: hpos 2553-2566, flush with the measure beside the figure), so bands 2-5 are one MainZone-Continued band, as the convention requires beside a figure."}
+ ],
+ "notes": [],
+ "questions": []}

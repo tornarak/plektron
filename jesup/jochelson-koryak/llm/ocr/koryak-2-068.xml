@@ -1,0 +1,379 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-068.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-068.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-068" HPOS="1192" VPOS="1178" WIDTH="3568" HEIGHT="5235"><TextLine ID="mz_2-068_l1" HPOS="1192" VPOS="1178" WIDTH="229" HEIGHT="117" BASELINE="1196 1248 1421 1239" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 1248 1196 1265 1296 1295 1300 1295 1304 1295 1309 1295 1421 1256 1421 1239 1408 1178 1192 1183 1196 1248"/>
+                        </Shape>
+                        <String CONTENT="440"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l2" HPOS="2375" VPOS="1178" WIDTH="1214" HEIGHT="109" BASELINE="2375 1248 3589 1248" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3546 1178 2375 1178 2375 1248 2375 1287 3589 1287 3589 1248 3589 1200 3546 1178"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l3" HPOS="1196" VPOS="1356" WIDTH="3555" HEIGHT="126" BASELINE="1200 1456 4751 1443" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4708 1382 4664 1382 4630 1382 4621 1382 4404 1382 4391 1373 4361 1373 4317 1373 4274 1373 4231 1369 4153 1378 4109 1365 4101 1365 4057 1365 4014 1365 3971 1365 3962 1360 3771 1378 3719 1356 3715 1356 3710 1356 3546 1382 3481 1360 3476 1360 3472 1360 2913 1382 2700 1360 2696 1360 2332 1386 2302 1365 2297 1365 2293 1365 2289 1365 1760 1386 1582 1365 1578 1365 1469 1386 1257 1365 1252 1365 1248 1365 1196 1382 1200 1456 1200 1482 4747 1473 4751 1443 4747 1382 4708 1382"/>
+                        </Shape>
+                        <String CONTENT="single white person had traversed the entire Kerek territory. From the south"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l4" HPOS="1205" VPOS="1482" WIDTH="3542" HEIGHT="121" BASELINE="1205 1568 4747 1568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 1568 1205 1603 4747 1603 4747 1568 4747 1503 4695 1482 4690 1482 4473 1482 4469 1482 4465 1482 4460 1482 4430 1503 3940 1482 3936 1482 3736 1503 3615 1482 3611 1482 3498 1503 3407 1482 3403 1482 3398 1482 3394 1482 3390 1482 3359 1503 3307 1482 3303 1482 3299 1482 3186 1503 3138 1482 3134 1482 3130 1482 3125 1482 3039 1503 2921 1482 2917 1482 2913 1482 2822 1503 2770 1482 2765 1482 2761 1482 2757 1482 2679 1503 2570 1482 2566 1482 2562 1482 2471 1503 2423 1482 2419 1482 2414 1482 2267 1503 2206 1482 2202 1482 2197 1482 2193 1482 2137 1508 1686 1508 1634 1482 1630 1482 1625 1482 1621 1482 1539 1503 1426 1482 1421 1482 1313 1503 1261 1482 1257 1482 1252 1482 1248 1482 1235 1486 1205 1568"/>
+                        </Shape>
+                        <String CONTENT="the Russians communicated with the Kerek of the villages Kavačat and Ilpi."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l5" HPOS="1417" VPOS="1599" WIDTH="3334" HEIGHT="125" BASELINE="1421 1694 4751 1685" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1421 1694 1421 1724 4747 1715 4751 1685 4742 1625 4604 1599 4599 1599 4595 1599 4552 1620 4434 1599 4430 1599 4426 1599 4378 1625 4075 1625 4023 1599 4018 1599 4014 1599 4010 1599 3932 1620 3854 1599 3849 1599 3845 1599 3841 1599 3763 1620 3663 1599 3658 1599 3654 1599 3650 1599 3624 1620 3489 1599 3485 1599 3364 1620 3216 1599 3212 1599 3208 1599 3151 1620 3091 1599 3086 1599 3082 1599 2908 1625 2774 1603 2770 1603 2124 1625 2015 1603 2011 1603 2007 1603 1920 1625 1465 1603 1460 1603 1456 1603 1452 1603 1417 1620 1421 1694"/>
+                        </Shape>
+                        <String CONTENT="Ankudinov, the assistant of the chief of the Anadyr district, was the first"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l6" HPOS="1205" VPOS="1746" WIDTH="3546" HEIGHT="95" BASELINE="1205 1806 4751 1806" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 1806 1205 1841 4751 1841 4751 1806 4751 1746 1213 1746 1205 1806"/>
+                        </Shape>
+                        <String CONTENT="one to reach (1897) the first Kerek settlements in the north, going from the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l7" HPOS="1205" VPOS="1837" WIDTH="3546" HEIGHT="125" BASELINE="1205 1932 4751 1919" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 1932 1205 1962 4747 1949 4751 1919 4742 1863 3888 1837 3884 1837 3776 1858 3715 1837 3710 1837 3706 1837 3702 1837 3697 1837 3667 1863 3190 1863 3082 1841 3078 1841 3073 1841 3004 1863 2869 1841 2865 1841 2861 1841 2809 1863 2657 1841 2653 1841 2648 1841 2553 1863 2384 1841 2380 1841 2375 1841 2263 1867 1617 1845 1612 1845 1504 1867 1434 1845 1430 1845 1426 1845 1222 1871 1205 1932"/>
+                        </Shape>
+                        <String CONTENT="mouth of the Anadyr River; but Mr. Bogoras was the first (1901) to pass"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l8" HPOS="1205" VPOS="1962" WIDTH="3325" HEIGHT="118" BASELINE="1205 2045 4530 2045" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 2045 1205 2080 4530 2080 4530 2045 4530 1988 3689 1962 3684 1962 3680 1962 3589 1984 3541 1962 3537 1962 3533 1962 3528 1962 3481 1984 3394 1962 3390 1962 3385 1962 3381 1962 3303 1984 3177 1962 3173 1962 3169 1962 3099 1984 3043 1962 3039 1962 3034 1962 2705 1984 2648 1962 2644 1962 2640 1962 2635 1962 2631 1962 2596 1988 2380 1988 2319 1962 2315 1962 2310 1962 2128 1984 2050 1962 2046 1962 2041 1962 2037 1962 1946 1984 1677 1962 1673 1962 1556 1984 1491 1962 1486 1962 1482 1962 1478 1962 1404 1984 1296 1962 1291 1962 1287 1962 1226 1975 1205 2045"/>
+                        </Shape>
+                        <String CONTENT="with dog-sledges along the seashore, and visit all the Kerek settlements."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l9" HPOS="1417" VPOS="2097" WIDTH="3330" HEIGHT="108" BASELINE="1421 2162 4747 2171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1421 2162 1417 2192 4738 2205 4747 2171 4742 2106 1421 2097 1421 2162"/>
+                        </Shape>
+                        <String CONTENT="A part of the southern Kerek have been assessed for tribute only recently,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l10" HPOS="1200" VPOS="2210" WIDTH="3547" HEIGHT="121" BASELINE="1205 2279 4747 2288" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 2279 1200 2314 1222 2331 1226 2331 1231 2331 1235 2331 4742 2314 4747 2288 4742 2227 1218 2210 1205 2279"/>
+                        </Shape>
+                        <String CONTENT="but official data concerning them are very much confused. The same may"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l11" HPOS="1205" VPOS="2327" WIDTH="3546" HEIGHT="108" BASELINE="1205 2409 4751 2396" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 2409 1205 2435 4747 2431 4751 2396 4742 2335 1226 2327 1205 2409"/>
+                        </Shape>
+                        <String CONTENT="be said with reference to the settlements and numbers of the Opuka and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l12" HPOS="1196" VPOS="2435" WIDTH="3559" HEIGHT="126" BASELINE="1200 2530 4755 2522" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2530 1200 2561 4751 2552 4755 2522 4747 2461 4612 2435 4608 2435 4604 2435 4552 2457 4257 2435 4252 2435 4101 2457 4057 2435 4053 2435 4049 2435 4044 2435 3984 2457 3923 2435 3919 2435 3914 2435 3910 2435 3862 2457 3815 2435 3810 2435 3806 2435 3802 2435 3745 2457 3689 2435 3684 2435 3680 2435 3550 2457 3494 2435 3489 2435 3485 2435 3481 2435 3403 2457 3281 2435 3277 2435 3273 2435 3182 2457 3026 2435 3021 2435 3017 2435 2965 2461 2752 2439 2748 2439 2089 2461 1981 2439 1976 2439 1972 2439 1890 2461 1859 2439 1855 2439 1851 2439 1439 2439 1434 2439 1330 2461 1222 2439 1218 2439 1213 2439 1209 2439 1209 2444 1196 2452 1200 2530"/>
+                        </Shape>
+                        <String CONTENT="Poqaˊč Koryak, the nearest neighbors of the Kerek. I shall therefore at first"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l13" HPOS="1196" VPOS="2556" WIDTH="3555" HEIGHT="135" BASELINE="1200 2652 4751 2639" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2652 1200 2691 4747 2669 4751 2639 4742 2582 3823 2556 3819 2556 3715 2578 3567 2556 3563 2556 3559 2556 3498 2582 3117 2561 3112 2561 2921 2582 2809 2561 2804 2561 2605 2582 2384 2561 2380 2561 2375 2561 2263 2587 1677 2565 1673 2565 1669 2565 1595 2587 1517 2565 1513 2565 1508 2565 1196 2591 1200 2652"/>
+                        </Shape>
+                        <String CONTENT="proceed with the data relating to the settlements of the Kerek as well as to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l14" HPOS="1205" VPOS="2678" WIDTH="3542" HEIGHT="130" BASELINE="1205 2769 4747 2760" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 2769 1205 2795 4738 2808 4747 2760 4742 2704 4669 2678 4664 2678 4660 2678 4656 2678 4582 2704 4248 2704 4200 2678 4196 2678 4192 2678 3862 2699 3758 2678 3754 2678 3750 2678 3658 2699 3598 2678 3593 2678 3589 2678 3585 2678 3524 2699 3333 2678 3329 2678 3325 2678 3255 2699 2973 2678 2969 2678 2965 2678 2904 2704 2856 2682 2852 2682 2848 2682 2739 2704 1937 2682 1933 2682 1929 2682 1838 2704 1725 2682 1721 2682 1716 2682 1664 2704 1591 2682 1586 2682 1582 2682 1443 2704 1252 2682 1248 2682 1244 2682 1239 2682 1231 2682 1205 2769"/>
+                        </Shape>
+                        <String CONTENT="those of the Opuka, Poqač, and Qaˊyɪlɪn Koryak, from north to south,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l15" HPOS="1205" VPOS="2799" WIDTH="2219" HEIGHT="121" BASELINE="1205 2890 3424 2881" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 2890 1205 2920 3420 2912 3424 2881 3416 2821 2328 2799 2323 2799 2319 2799 2315 2799 2284 2821 1460 2803 1456 2803 1222 2825 1205 2890"/>
+                        </Shape>
+                        <String CONTENT="according to the data collected by Mr. Bogoras."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l16" HPOS="1421" VPOS="2920" WIDTH="3334" HEIGHT="117" BASELINE="1421 3007 4755 3007" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1421 3007 1421 3037 4755 3037 4755 3007 4742 2938 4703 2920 4699 2920 4695 2920 4690 2920 4634 2942 2674 2920 2670 2920 2666 2920 2661 2920 2631 2946 2007 2946 1790 2920 1786 2920 1781 2920 1738 2942 1686 2920 1682 2920 1677 2920 1673 2920 1625 2942 1469 2920 1465 2920 1460 2920 1421 2938 1421 3007"/>
+                        </Shape>
+                        <String CONTENT="Kerek Villages. 20-32. Hačhatahɪn and Keˊñiun have one house each"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l17" HPOS="1200" VPOS="3055" WIDTH="3547" HEIGHT="99" BASELINE="1205 3120 4747 3128" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3120 1200 3146 4738 3154 4747 3128 4742 3063 1213 3055 1205 3120"/>
+                        </Shape>
+                        <String CONTENT="with 25 inhabitants. Vatɪˊrkan has three underground houses with about 50"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l18" HPOS="1205" VPOS="3154" WIDTH="3546" HEIGHT="139" BASELINE="1205 3254 4751 3241" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3254 1205 3293 4747 3267 4751 3241 4742 3180 3919 3154 3914 3154 3910 3154 3867 3176 3815 3154 3810 3154 3806 3154 3802 3154 3728 3176 2882 3159 2878 3159 2683 3180 2523 3159 2518 3159 2514 3159 2510 3159 2479 3180 1699 3163 1695 3163 1690 3163 1686 3163 1656 3189 1222 3189 1205 3254"/>
+                        </Shape>
+                        <String CONTENT="persons. The settlements Annon, Malᴀn, Yagnon, and Ukɪlᴀn, have one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l19" HPOS="1205" VPOS="3276" WIDTH="3550" HEIGHT="121" BASELINE="1205 3366 4755 3358" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3366 1205 3397 4751 3388 4755 3358 4729 3297 4283 3276 4278 3276 4062 3297 4018 3276 4014 3276 4010 3276 3871 3297 3715 3276 3710 3276 3602 3297 3541 3276 3537 3276 3533 3276 3277 3297 3173 3276 3169 3276 3164 3276 3082 3297 2973 3276 2969 3276 2965 3276 2960 3276 2930 3297 2908 3280 2904 3280 2900 3280 2895 3280 1955 3302 1825 3280 1820 3280 1721 3302 1651 3280 1647 3280 1643 3280 1473 3302 1235 3280 1231 3280 1205 3366"/>
+                        </Shape>
+                        <String CONTENT="house each with 25 inhabitants. Ilpi (on the mouth of the river of the same"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l20" HPOS="1205" VPOS="3397" WIDTH="3550" HEIGHT="121" BASELINE="1209 3488 4755 3475" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3488 1209 3518 4751 3505 4755 3475 4734 3414 3567 3397 3563 3397 3559 3397 3554 3397 3515 3418 2492 3401 2488 3401 2380 3423 1439 3405 1434 3405 1205 3427 1209 3488"/>
+                        </Shape>
+                        <String CONTENT="name) has three houses with 50 persons approximately. The settlements"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l21" HPOS="1209" VPOS="3535" WIDTH="3546" HEIGHT="104" BASELINE="1209 3605 4755 3605" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3605 1209 3639 4755 3639 4755 3605 4738 3540 1209 3535 1209 3605"/>
+                        </Shape>
+                        <String CONTENT="Mečivnen, Tapan, Vaimentahɪn, and Tapatahɪn have one house each, contain-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l22" HPOS="1205" VPOS="3657" WIDTH="3555" HEIGHT="117" BASELINE="1209 3726 4760 3717" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3726 1209 3752 1361 3774 1365 3774 1369 3774 1374 3774 1404 3752 1768 3752 1864 3774 1868 3774 1872 3774 1877 3774 1881 3774 1911 3752 1989 3774 1994 3774 1998 3774 3832 3748 3862 3769 3867 3769 3871 3769 3875 3774 4426 3774 4426 3769 4430 3769 4491 3748 4517 3769 4521 3769 4526 3769 4530 3774 4721 3774 4721 3769 4725 3769 4729 3769 4760 3743 4760 3717 4751 3661 1205 3657 1209 3726"/>
+                        </Shape>
+                        <String CONTENT="ing about 25 persons. Kavačat has 21 inhabitants. According to these"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l23" HPOS="1205" VPOS="3752" WIDTH="2237" HEIGHT="126" BASELINE="1205 3847 3442 3834" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3847 1205 3878 3437 3865 3442 3834 3433 3778 2804 3778 2748 3752 2744 3752 2739 3752 2735 3752 2687 3778 2666 3756 2661 3756 2657 3756 2653 3756 2154 3778 2098 3756 2093 3756 2089 3756 1911 3782 1864 3761 1859 3761 1855 3761 1617 3782 1508 3761 1504 3761 1500 3761 1404 3782 1244 3761 1239 3761 1235 3761 1231 3761 1205 3847"/>
+                        </Shape>
+                        <String CONTENT="data, the total number of Kerek is 371 persons."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l24" HPOS="1430" VPOS="3891" WIDTH="3325" HEIGHT="112" BASELINE="1434 3964 4755 3956" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 3964 1434 3995 4747 4003 4755 3956 4747 3895 1430 3891 1434 3964"/>
+                        </Shape>
+                        <String CONTENT="The settlements of the Opuka and Poqač Maritime Koryak, according"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l25" HPOS="1200" VPOS="3995" WIDTH="1596" HEIGHT="134" BASELINE="1205 4077 2796 4086" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4077 1200 4112 1226 4129 1231 4129 1235 4129 1239 4129 2791 4112 2796 4086 2791 4025 2653 3999 2371 3999 2367 3999 2362 3999 2358 3999 2358 4003 2336 4021 2236 3999 2232 3999 2228 3999 2163 4021 1682 4021 1634 3995 1630 3995 1625 3995 1621 3995 1543 4016 1456 3995 1452 3995 1447 3995 1213 4012 1205 4077"/>
+                        </Shape>
+                        <String CONTENT="to Mr. Bogoras, are the following."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l26" HPOS="1421" VPOS="4112" WIDTH="3330" HEIGHT="134" BASELINE="1426 4220 2592 4199 4751 4199" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1426 4220 1426 4238 4513 4246 4517 4246 4747 4220 4751 4199 4747 4134 4322 4112 4317 4112 4313 4112 4222 4134 4187 4112 4183 4112 4179 4112 4174 4112 4170 4112 4101 4134 4001 4112 3997 4112 3992 4112 3936 4134 3832 4112 3828 4112 3823 4112 3819 4112 3784 4134 3346 4116 3342 4116 3047 4138 2973 4116 2969 4116 2965 4116 2960 4116 2917 4138 2458 4116 2453 4116 2449 4116 2362 4142 2293 4121 2289 4121 2284 4121 2024 4142 1842 4121 1838 4121 1833 4121 1829 4121 1799 4142 1473 4125 1469 4125 1465 4125 1421 4142 1426 4220"/>
+                        </Shape>
+                        <String CONTENT="33, 34. The Opuka Koryak live in two villages on the Opuka River, —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l27" HPOS="1205" VPOS="4233" WIDTH="3555" HEIGHT="122" BASELINE="1205 4324 4760 4316" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4324 1205 4355 4755 4346 4760 4316 4751 4259 4647 4233 4643 4233 4638 4233 4595 4255 4565 4233 4560 4233 4556 4233 4552 4233 4547 4233 4469 4255 4356 4233 4352 4233 4040 4255 3992 4233 3988 4233 3984 4233 3979 4233 3975 4233 3940 4259 3632 4259 3537 4233 3533 4233 3528 4233 3524 4233 3476 4255 3368 4233 3364 4233 3359 4233 3355 4233 3325 4255 3268 4233 3264 4233 3260 4233 3138 4255 2752 4238 2748 4238 2744 4238 2739 4238 2713 4259 2687 4238 2683 4238 2679 4238 2674 4238 2067 4259 1920 4238 1916 4238 1911 4238 1851 4259 1725 4238 1721 4238 1586 4259 1226 4238 1222 4238 1218 4238 1205 4324"/>
+                        </Shape>
+                        <String CONTENT="Čimiˊtqa with five underground houses; and Opuka, near the mouth of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l28" HPOS="1209" VPOS="4381" WIDTH="2736" HEIGHT="95" BASELINE="1209 4441 3945 4441" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4441 1209 4476 3945 4476 3945 4441 3945 4381 1209 4381 1209 4441"/>
+                        </Shape>
+                        <String CONTENT="river, with four houses. The inhabitants number about 90."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l29" HPOS="1426" VPOS="4467" WIDTH="3334" HEIGHT="135" BASELINE="1430 4576 2176 4558 4760 4558" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 4576 1430 4602 4755 4584 4760 4558 4755 4489 4734 4467 4729 4467 4725 4467 4721 4467 4716 4467 4669 4489 4326 4467 4322 4467 4131 4489 4088 4467 4083 4467 4079 4467 4075 4467 4027 4489 3914 4467 3910 4467 3906 4467 3841 4498 3667 4498 3637 4472 3632 4472 3628 4472 3624 4472 2956 4493 2830 4472 2826 4472 2692 4493 2484 4472 2479 4472 2341 4493 2102 4472 2098 4472 1989 4493 1885 4472 1881 4472 1877 4472 1786 4493 1669 4472 1664 4472 1426 4498 1430 4576"/>
+                        </Shape>
+                        <String CONTENT="35. The Poqaˊč Koryak live along the Poqač River. Their underground"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l30" HPOS="1213" VPOS="4610" WIDTH="3542" HEIGHT="109" BASELINE="1213 4680 4755 4680" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 4680 1213 4719 4755 4719 4755 4680 4738 4619 1222 4610 1213 4680"/>
+                        </Shape>
+                        <String CONTENT="houses, nine in number, are scattered along the river, and their population"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l31" HPOS="1205" VPOS="4736" WIDTH="585" HEIGHT="95" BASELINE="1209 4797 1790 4805" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4797 1205 4823 1781 4831 1790 4805 1790 4745 1209 4736 1209 4797"/>
+                        </Shape>
+                        <String CONTENT="is about 90."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l32" HPOS="1426" VPOS="4827" WIDTH="3334" HEIGHT="130" BASELINE="1430 4927 4760 4914" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 4927 1430 4957 4755 4944 4760 4914 4751 4853 4144 4853 4092 4827 4088 4827 4083 4827 3910 4849 3836 4827 3832 4827 3828 4827 3823 4827 3736 4849 3684 4827 3680 4827 3676 4827 3671 4827 3667 4827 3641 4849 3619 4831 3615 4831 3611 4831 3281 4831 3277 4831 3273 4831 3216 4853 3190 4831 3186 4831 3182 4831 2900 4831 2895 4831 2891 4831 2822 4853 2540 4831 2536 4831 2531 4831 2445 4857 2341 4836 2336 4836 2024 4857 1664 4836 1660 4836 1656 4836 1591 4857 1530 4836 1526 4836 1521 4836 1517 4836 1426 4862 1430 4927"/>
+                        </Shape>
+                        <String CONTENT="36. Khailino (Russian Хаилино, Koryak Qaˊyɪlɪn) is situated on the upper"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l33" HPOS="1209" VPOS="4979" WIDTH="3542" HEIGHT="99" BASELINE="1209 5044 4751 5044" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5044 1209 5070 4747 5078 4751 5044 4751 4979 1209 4979 1209 5044"/>
+                        </Shape>
+                        <String CONTENT="course of the Vivnɪk River. According to the data of Mr. Bogoras (1901),"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l34" HPOS="1213" VPOS="5070" WIDTH="3542" HEIGHT="121" BASELINE="1213 5165 4755 5152" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 5165 1213 5191 4751 5182 4755 5152 4734 5091 4643 5070 4638 5070 4634 5070 4582 5091 4508 5070 4504 5070 4500 5070 4495 5070 4447 5096 4062 5096 4005 5070 4001 5070 3997 5070 3992 5070 3927 5091 3784 5070 3780 5070 3776 5070 3771 5070 3741 5091 2878 5074 2874 5074 2384 5100 2258 5078 2254 5078 1460 5100 1248 5078 1244 5078 1239 5078 1213 5165"/>
+                        </Shape>
+                        <String CONTENT="there were in Khailino seven underground houses; but he counted the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l35" HPOS="1213" VPOS="5195" WIDTH="3542" HEIGHT="113" BASELINE="1213 5282 4755 5273" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 5282 1213 5308 4751 5299 4755 5273 4734 5208 1244 5195 1239 5195 1213 5282"/>
+                        </Shape>
+                        <String CONTENT="inhabitants of five of them only, in which he found 67 persons. From the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l36" HPOS="1213" VPOS="5312" WIDTH="3542" HEIGHT="130" BASELINE="1213 5403 4755 5390" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 5403 1213 5434 4708 5442 4712 5442 4716 5442 4721 5442 4755 5421 4755 5390 4734 5325 2388 5312 2384 5312 2193 5334 1365 5317 1361 5317 1231 5334 1213 5403"/>
+                        </Shape>
+                        <String CONTENT="statistical report for 1898 of the governor of the Maritime Province we also"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l37" HPOS="1218" VPOS="5460" WIDTH="3520" HEIGHT="104" BASELINE="1218 5520 4738 5520" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5520 1218 5546 4734 5564 4738 5520 4738 5460 1218 5460 1218 5520"/>
+                        </Shape>
+                        <String CONTENT="see that the Khailino settlement had seven underground houses with 93"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l38" HPOS="1218" VPOS="5555" WIDTH="3529" HEIGHT="117" BASELINE="1218 5642 4747 5642" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5642 1218 5672 4747 5672 4747 5642 4747 5581 4473 5581 4426 5555 4421 5555 4417 5555 4413 5555 4322 5577 4257 5555 4252 5555 4248 5555 4027 5577 3862 5555 3858 5555 3854 5555 3789 5577 3723 5555 3719 5555 3715 5555 3559 5581 3026 5581 2995 5555 2991 5555 2986 5555 2705 5555 2700 5555 2696 5555 2648 5577 2393 5555 2388 5555 2384 5555 2310 5577 2197 5555 2193 5555 2189 5555 2124 5577 1950 5555 1946 5555 1812 5577 1218 5572 1218 5642"/>
+                        </Shape>
+                        <String CONTENT="inhabitants. Thus the figure of 1898 may agree with that of Mr. Bogoras."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l39" HPOS="1434" VPOS="5668" WIDTH="3317" HEIGHT="134" BASELINE="1439 5754 4751 5763" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1439 5754 1434 5780 1465 5802 1469 5802 1473 5802 1478 5802 4747 5793 4751 5763 4747 5698 4625 5672 4426 5672 4421 5672 4417 5672 4413 5672 4387 5694 4291 5672 4287 5672 4283 5672 4218 5694 4187 5672 4183 5672 4179 5672 4174 5672 4170 5672 4075 5694 3871 5672 3867 5672 3572 5694 3515 5672 3511 5672 3507 5672 3502 5672 3407 5694 3303 5672 3299 5672 3121 5694 3052 5668 3047 5668 3043 5668 2887 5694 2713 5694 2687 5668 2683 5668 2679 5668 2674 5668 2670 5668 2609 5689 2527 5668 2523 5668 2518 5668 2410 5689 2297 5668 2293 5668 2289 5668 2236 5689 2180 5668 2176 5668 2171 5668 2167 5668 2119 5694 1937 5694 1907 5668 1903 5668 1898 5668 1894 5668 1890 5668 1846 5689 1439 5685 1439 5754"/>
+                        </Shape>
+                        <String CONTENT="The number of the Kerek, together with the number of the Opuka,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l40" HPOS="1213" VPOS="5789" WIDTH="3534" HEIGHT="121" BASELINE="1218 5880 4747 5871" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5880 1218 5910 4742 5906 4747 5871 4742 5815 4669 5789 4664 5789 4660 5789 4478 5811 4274 5789 4270 5789 4265 5789 4218 5815 3806 5815 3732 5789 3728 5789 3723 5789 3719 5789 3654 5811 3342 5789 3338 5789 2973 5815 2757 5793 2752 5793 2748 5793 2683 5815 2566 5793 2276 5793 2271 5793 2267 5793 2263 5793 2232 5815 2098 5793 2093 5793 1213 5806 1218 5880"/>
+                        </Shape>
+                        <String CONTENT="Poqaˊč, and Khailino Koryak, shows, according to the enumeration of Mr."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l41" HPOS="1222" VPOS="5928" WIDTH="3529" HEIGHT="104" BASELINE="1222 5997 4751 5997" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 5997 1222 6032 4751 6032 4751 5997 4751 5936 1222 5928 1222 5997"/>
+                        </Shape>
+                        <String CONTENT="Bogoras,¹ a total of 644 persons. I take this total in order to be able to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l42" HPOS="1218" VPOS="6049" WIDTH="3130" HEIGHT="117" BASELINE="1222 6110 4348 6118" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 6110 1218 6149 1239 6166 1244 6166 1248 6166 1252 6166 4343 6149 4348 6118 4343 6058 1222 6049 1222 6110"/>
+                        </Shape>
+                        <String CONTENT="compare the data of Mr. Bogoras with those of the census of 1897."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-068_l43" HPOS="1643" VPOS="6313" WIDTH="2640" HEIGHT="100" BASELINE="1647 6370 4283 6378" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1647 6370 1643 6409 4274 6413 4283 6378 4278 6322 1647 6313 1647 6370"/>
+                        </Shape>
+                        <String CONTENT="¹ For the village of Qaˊyɪlɪn only, I take the figure 93 of the report of the governor."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

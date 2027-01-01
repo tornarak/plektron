@@ -1,0 +1,9 @@
+{"ref": "1-055",
+ "reviewed": {"file": "mz/zones/koryak-1-055.xml", "bands_sha256": "edc16289574dd98425e687231512b4c7aec1461ae3c1a8a75f09eed9f677498d",
+              "lines_sha256": "3784fb345f9ee23ebe451b0821278ea2d82b17e49f37d76f91c87056cefa7317"},
+ "bands": 3,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "band 3 is an empty 59 px sliver (y 6258-6317) holding no line, lying over the descender ink of line 43 at the foot of the body paragraph: there is no indented paragraph start there, so MainZone-P contradicts the scan; it joins the body band above it, which is the same paragraph (MainZone-Continued)."}
+ ],
+ "notes": [],
+ "questions": []}

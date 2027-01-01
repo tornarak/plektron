@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-147.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-147.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-147" HPOS="1308" VPOS="1029" WIDTH="3554" HEIGHT="5425"><TextLine ID="mz_1-147_l1" HPOS="2458" VPOS="1029" WIDTH="1229" HEIGHT="112" BASELINE="2462 1100 3687 1108" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3675 1033 2475 1029 2462 1037 2462 1100 2458 1133 3679 1141 3687 1108 3683 1045 3675 1033"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l2" HPOS="4654" VPOS="1050" WIDTH="179" HEIGHT="100" BASELINE="4658 1120 4833 1112" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4820 1058 4783 1050 4654 1054 4658 1120 4658 1150 4829 1150 4833 1112 4820 1058 4820 1058"/>
+                        </Shape>
+                        <String CONTENT="105"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l3" HPOS="1316" VPOS="1237" WIDTH="3538" HEIGHT="117" BASELINE="1316 1325 4854 1325" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1712 1237 1708 1237 1637 1262 1600 1241 1566 1241 1558 1241 1475 1262 1316 1254 1316 1325 1316 1354 4854 1354 4854 1325 4854 1262 4791 1237 4787 1237 4783 1237 4779 1237 4725 1266 4412 1266 4370 1237 4366 1237 4362 1237 4358 1237 4354 1237 4300 1262 4208 1237 4204 1237 4200 1237 4195 1237 4108 1262 4054 1237 4050 1237 4045 1237 3950 1258 3900 1237 3895 1237 3891 1237 3887 1237 3883 1237 3850 1262 3770 1237 3766 1237 3762 1237 3758 1237 3691 1262 3495 1237 3491 1237 3487 1237 3391 1262 3137 1237 3133 1237 3129 1237 3054 1262 2970 1237 2966 1237 2962 1237 2958 1237 2883 1262 2791 1237 2787 1237 2783 1237 2779 1237 2712 1262 2645 1237 2641 1237 2500 1237 2495 1237 2491 1237 2487 1237 2450 1262 2275 1241 2270 1241 2083 1258 2050 1237 2045 1237 2041 1237 2037 1237 1850 1262 1716 1237 1712 1237"/>
+                        </Shape>
+                        <String CONTENT="in all the settlements. Only in the house where the body lies is no work"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l4" HPOS="1316" VPOS="1383" WIDTH="3542" HEIGHT="92" BASELINE="1316 1441 4858 1441" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1316 1441 1316 1475 4854 1475 4858 1441 4854 1383 1316 1383 1316 1441"/>
+                        </Shape>
+                        <String CONTENT="done, except the preparation of the pyre and of the funeral clothes for the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l5" HPOS="1308" VPOS="1495" WIDTH="3546" HEIGHT="109" BASELINE="1312 1558 4854 1566" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1312 1558 1308 1587 1333 1604 1337 1604 1341 1604 1345 1604 4850 1595 4854 1566 4850 1504 1312 1495 1312 1558"/>
+                        </Shape>
+                        <String CONTENT="dead. People from other houses come to assist in this work. The men help"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l6" HPOS="1316" VPOS="1612" WIDTH="3538" HEIGHT="108" BASELINE="1316 1683 4854 1683" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1316 1683 1316 1720 4854 1720 4854 1683 4854 1625 1316 1612 1316 1683"/>
+                        </Shape>
+                        <String CONTENT="in preparing the pyre, and stay up during the night, while the women help"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l7" HPOS="1312" VPOS="1741" WIDTH="1354" HEIGHT="92" BASELINE="1312 1800 2666 1800" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1312 1800 1312 1829 2662 1833 2666 1800 2666 1741 1312 1741 1312 1800"/>
+                        </Shape>
+                        <String CONTENT="in sewing the funeral clothes."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l8" HPOS="1529" VPOS="1854" WIDTH="3333" HEIGHT="104" BASELINE="1529 1920 4862 1920" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1529 1920 1529 1958 4862 1958 4862 1920 4862 1858 1529 1854 1529 1920"/>
+                        </Shape>
+                        <String CONTENT="Before being burned, the body is clothed in special, beautifully embroidered"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l9" HPOS="1308" VPOS="1954" WIDTH="3554" HEIGHT="121" BASELINE="1312 2045 4862 2037" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1312 2045 1312 2075 4858 2066 4862 2037 4854 1979 4750 1954 4745 1954 4645 1975 4416 1954 4412 1954 4129 1975 4079 1954 4075 1954 4070 1954 3958 1975 3845 1954 3841 1954 3837 1954 3775 1975 3712 1954 3708 1954 3704 1954 3583 1975 3458 1954 3454 1954 3312 1975 3162 1954 3158 1954 3154 1954 3075 1979 2995 1958 2991 1958 2987 1958 2983 1958 2891 1979 2233 1958 2229 1958 2225 1958 2220 1958 2191 1983 1670 1983 1641 1958 1637 1958 1633 1958 1341 1958 1337 1958 1333 1958 1329 1958 1308 1970 1312 2045"/>
+                        </Shape>
+                        <String CONTENT="funeral garments. The coat is made of the skin of white fawns (thus white"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l10" HPOS="1308" VPOS="2104" WIDTH="3554" HEIGHT="91" BASELINE="1308 2162 4862 2162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1308 2162 1308 2195 4862 2195 4862 2162 4862 2104 1308 2104 1308 2162"/>
+                        </Shape>
+                        <String CONTENT="appears to be the color appropriate to death); and it is nearly covered with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l11" HPOS="1312" VPOS="2216" WIDTH="3550" HEIGHT="104" BASELINE="1312 2283 4862 2283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1312 2283 1312 2320 4862 2320 4862 2283 4858 2216 1312 2216 1312 2283"/>
+                        </Shape>
+                        <String CONTENT="embroidery, especially in front, done with sinew-thread, dyed reindeer-hair, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l12" HPOS="1312" VPOS="2320" WIDTH="3546" HEIGHT="113" BASELINE="1312 2404 4858 2404" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4854 2341 4766 2320 4762 2320 4758 2320 4629 2341 3520 2320 3516 2320 3512 2320 3445 2341 3229 2320 3225 2320 3220 2320 3133 2341 2970 2320 2966 2320 2812 2341 2641 2320 2637 2320 2487 2341 2420 2320 2416 2320 2412 2320 2283 2341 2133 2320 2129 2320 2125 2320 2033 2341 1912 2320 1908 2320 1779 2341 1654 2320 1650 2320 1537 2341 1391 2320 1387 2320 1383 2320 1312 2341 1312 2404 1312 2433 4858 2433 4858 2404 4858 2362 4854 2341"/>
+                        </Shape>
+                        <String CONTENT="often also with silks of various colors obtained from Russian traders. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l13" HPOS="1308" VPOS="2437" WIDTH="3554" HEIGHT="117" BASELINE="1312 2525 4862 2516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1312 2525 1312 2554 4858 2545 4862 2516 4854 2458 3087 2437 3083 2437 3079 2437 3012 2458 1337 2441 1333 2441 1329 2441 1325 2441 1308 2454 1312 2525"/>
+                        </Shape>
+                        <String CONTENT="funeral garments are also trimmed with fringe and strips made of the soft"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l14" HPOS="1312" VPOS="2579" WIDTH="3550" HEIGHT="96" BASELINE="1312 2637 4862 2637" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1312 2637 1312 2675 4862 2675 4862 2637 4862 2579 1312 2579 1312 2637"/>
+                        </Shape>
+                        <String CONTENT="downy hair of the young seal dyed red, and with little tassels of colored sinew-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l15" HPOS="1308" VPOS="2675" WIDTH="3554" HEIGHT="120" BASELINE="1312 2766 4862 2758" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1312 2766 1312 2795 4858 2787 4862 2758 4858 2700 4808 2675 4804 2675 4800 2675 4700 2695 4445 2675 4441 2675 4437 2675 4358 2695 4316 2675 4312 2675 4308 2675 4304 2675 4262 2695 4216 2675 4212 2675 4208 2675 4204 2675 4200 2675 4166 2700 3470 2700 3287 2675 3283 2675 3045 2700 2845 2679 2841 2679 2429 2700 2316 2679 2312 2679 2308 2679 2250 2700 2112 2679 1354 2679 1350 2679 1345 2679 1341 2679 1308 2695 1312 2766"/>
+                        </Shape>
+                        <String CONTENT="thread and hair from the reindeer’s mane. They are ornamented, besides, with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l16" HPOS="1308" VPOS="2791" WIDTH="3550" HEIGHT="134" BASELINE="1312 2875 4858 2887" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1312 2875 1308 2908 1333 2925 1337 2925 1341 2925 1345 2925 4854 2920 4858 2887 4854 2825 4058 2800 4054 2800 4050 2800 4045 2800 4016 2820 3962 2800 3958 2800 3954 2800 3950 2800 3945 2800 3912 2820 3787 2800 3783 2800 3779 2800 3704 2820 3675 2795 3670 2795 3666 2795 3662 2795 3658 2795 3600 2816 3333 2795 3329 2795 3208 2816 3154 2795 3150 2795 3145 2795 3141 2795 3066 2816 2987 2795 2983 2795 2979 2795 2975 2795 2895 2816 2670 2795 2666 2795 2662 2795 2600 2816 2550 2795 2545 2795 2541 2795 2254 2812 2212 2791 2208 2791 2204 2791 2079 2812 1954 2791 1950 2791 1850 2812 1758 2791 1754 2791 1750 2791 1745 2791 1741 2791 1708 2812 1525 2791 1520 2791 1516 2791 1470 2812 1408 2791 1404 2791 1400 2791 1312 2804 1312 2875"/>
+                        </Shape>
+                        <String CONTENT="black and white stripes and pieces of soft skin, — the black being from young"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l17" HPOS="1312" VPOS="2920" WIDTH="3546" HEIGHT="113" BASELINE="1312 3000 4858 3000" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1312 3000 1312 3033 4858 3033 4858 3000 4858 2941 4766 2920 4762 2920 4758 2920 4608 2941 4566 2920 4562 2920 4558 2920 4445 2941 4325 2920 4320 2920 3945 2941 3658 2920 3654 2920 3508 2941 3383 2920 3379 2920 3220 2941 3145 2920 3141 2920 3137 2920 2866 2941 2762 2920 2758 2920 2604 2941 2545 2920 2541 2920 2537 2920 2533 2920 2445 2941 2366 2920 2362 2920 2358 2920 2354 2920 2283 2941 2104 2920 2100 2920 2095 2920 2033 2941 1870 2920 1866 2920 1758 2941 1654 2920 1650 2920 1541 2941 1466 2920 1462 2920 1458 2920 1312 2941 1312 3000"/>
+                        </Shape>
+                        <String CONTENT="seals, the white from dogs’ necks, — also with a border of black and white"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l18" HPOS="1308" VPOS="3033" WIDTH="3554" HEIGHT="137" BASELINE="1312 3125 4862 3116" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1312 3125 1312 3150 2929 3150 3079 3170 3083 3170 3087 3170 3166 3145 3408 3166 3412 3166 3416 3166 3420 3166 3450 3145 3979 3166 3983 3166 3987 3166 4050 3145 4079 3166 4083 3166 4087 3166 4091 3166 4858 3145 4862 3116 4854 3058 4691 3033 4687 3033 4683 3033 4608 3058 4170 3058 4125 3033 4120 3033 4116 3033 4112 3033 4050 3054 4004 3033 4000 3033 3995 3033 3991 3033 3916 3058 3387 3058 3258 3033 3254 3033 3033 3058 2983 3037 2979 3037 2975 3037 2829 3058 2158 3037 2154 3037 2150 3037 2145 3037 2112 3058 2037 3037 2033 3037 2029 3037 1908 3058 1829 3037 1825 3037 1820 3037 1608 3058 1370 3037 1366 3037 1362 3037 1308 3058 1312 3125"/>
+                        </Shape>
+                        <String CONTENT="checks made of the fur of fawns’ legs. The trousers and shoes, as well as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l19" HPOS="1308" VPOS="3162" WIDTH="3554" HEIGHT="113" BASELINE="1312 3245 4862 3237" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1312 3245 1312 3275 4858 3270 4862 3237 4854 3170 1354 3162 1350 3162 1345 3162 1308 3179 1312 3245"/>
+                        </Shape>
+                        <String CONTENT="the quiver for the arrows and the bow-case, and the cap and belt, are ornamented"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l20" HPOS="1308" VPOS="3291" WIDTH="3554" HEIGHT="104" BASELINE="1312 3366 4862 3354" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1312 3366 1312 3395 4858 3387 4862 3354 4850 3291 1308 3295 1312 3366"/>
+                        </Shape>
+                        <String CONTENT="in the same manner. The lower edge of the coat, the sleeves, and the hood"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l21" HPOS="1312" VPOS="3400" WIDTH="1375" HEIGHT="133" BASELINE="1312 3479 2687 3479" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1312 3479 1312 3508 1612 3533 1616 3533 1791 3512 2337 3512 2437 3533 2441 3533 2687 3508 2687 3479 2687 3425 2579 3400 2575 3400 2570 3400 2516 3420 1900 3400 1895 3400 1891 3400 1804 3420 1754 3400 1750 3400 1745 3400 1741 3400 1737 3400 1737 3404 1716 3420 1595 3400 1591 3400 1587 3400 1583 3400 1583 3404 1562 3425 1312 3425 1312 3479"/>
+                        </Shape>
+                        <String CONTENT="are edged with white dog-fur."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l22" HPOS="1529" VPOS="3512" WIDTH="3333" HEIGHT="117" BASELINE="1533 3600 4862 3591" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1533 3600 1533 3629 4858 3620 4862 3591 4858 3537 4787 3512 4783 3512 4779 3512 4775 3512 4770 3512 4737 3533 4512 3512 4508 3512 4504 3512 4462 3533 4412 3512 4408 3512 4404 3512 4400 3512 4354 3533 4212 3512 4208 3512 4204 3512 4154 3533 4045 3512 4041 3512 4037 3512 3991 3537 3708 3537 3679 3512 3675 3512 3670 3512 3666 3512 3120 3537 3050 3516 3045 3516 3041 3516 3037 3516 2983 3537 2845 3516 2841 3516 2683 3541 2291 3541 2225 3516 2220 3516 2216 3516 1529 3529 1533 3600"/>
+                        </Shape>
+                        <String CONTENT="The coat of the woman differs from that of the man in that it is made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l23" HPOS="1312" VPOS="3633" WIDTH="3550" HEIGHT="121" BASELINE="1312 3720 4862 3720" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4858 3654 4729 3633 4725 3633 4720 3633 4670 3654 4629 3633 4625 3633 4620 3633 4616 3633 4562 3654 4262 3633 4258 3633 4254 3633 4208 3658 3937 3658 3820 3633 3816 3633 3716 3654 3670 3633 3666 3633 3662 3633 3658 3633 3587 3654 3537 3633 3533 3633 3529 3633 3525 3633 3470 3654 3308 3633 3304 3633 3300 3633 3212 3654 3095 3633 3091 3633 2941 3654 2887 3633 2883 3633 2879 3633 2875 3633 2820 3654 2712 3633 2708 3633 2704 3633 2625 3654 2575 3633 2570 3633 2566 3633 2562 3633 2516 3654 2475 3633 2470 3633 2466 3633 2370 3654 2320 3633 2316 3633 2312 3633 2308 3633 2233 3654 2133 3633 2129 3633 1995 3654 1879 3633 1875 3633 1716 3654 1662 3633 1658 3633 1654 3633 1650 3633 1645 3633 1612 3654 1562 3633 1558 3633 1554 3633 1454 3654 1408 3633 1404 3633 1400 3633 1395 3633 1312 3654 1312 3720 1312 3754 4862 3754 4862 3720 4862 3666 4858 3654"/>
+                        </Shape>
+                        <String CONTENT="of reindeer-skin with the hair side in. The hide is dyed brown with a solution"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l24" HPOS="1308" VPOS="3754" WIDTH="3550" HEIGHT="121" BASELINE="1312 3837 4858 3845" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1312 3837 1308 3862 4850 3875 4858 3845 4858 3779 4825 3758 4820 3758 4816 3758 4812 3758 4308 3779 4104 3758 4100 3758 3675 3779 3608 3758 3604 3758 3600 3758 3595 3758 3545 3783 3254 3783 3154 3758 3150 3758 3145 3758 3083 3779 2787 3754 2783 3754 2608 3775 2508 3754 2504 3754 2362 3775 2166 3754 2162 3754 2158 3754 2108 3775 1954 3754 1950 3754 1945 3754 1900 3775 1854 3754 1850 3754 1845 3754 1841 3754 1837 3754 1804 3775 1720 3754 1716 3754 1712 3754 1708 3754 1641 3775 1591 3754 1587 3754 1583 3754 1312 3770 1312 3837"/>
+                        </Shape>
+                        <String CONTENT="of alder-bark in urine. The designs on the woman’s coat are less complicated,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l25" HPOS="1308" VPOS="3879" WIDTH="3554" HEIGHT="116" BASELINE="1308 3962 4862 3962" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1308 3962 1308 3995 4862 3995 4862 3962 4862 3900 4812 3879 4808 3879 4804 3879 4587 3900 4508 3879 4504 3879 4500 3879 4341 3900 4066 3879 4062 3879 3937 3900 3875 3879 3870 3879 3866 3879 3645 3900 3545 3879 3541 3879 3537 3879 3533 3879 3495 3904 3241 3904 3129 3879 3125 3879 3008 3900 2904 3879 2900 3879 2895 3879 2891 3879 2854 3904 2645 3904 2462 3879 2458 3879 2300 3900 2229 3879 2225 3879 2220 3879 2216 3879 2141 3900 1829 3879 1825 3879 1625 3900 1566 3879 1562 3879 1558 3879 1554 3879 1550 3879 1520 3900 1462 3879 1458 3879 1454 3879 1308 3900 1308 3962"/>
+                        </Shape>
+                        <String CONTENT="and the embroidery less elaborate, than those on the man’s. The way in which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l26" HPOS="1312" VPOS="4000" WIDTH="3546" HEIGHT="116" BASELINE="1312 4083 4858 4083" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1312 4083 1312 4116 4858 4116 4858 4083 4858 4025 4691 4000 4687 4000 4683 4000 4616 4020 2762 4000 2758 4000 2754 4000 2712 4020 2479 4000 2475 4000 2362 4020 2283 4000 2279 4000 2275 4000 1895 4020 1641 4000 1637 4000 1470 4020 1362 4000 1358 4000 1354 4000 1312 4020 1312 4083"/>
+                        </Shape>
+                        <String CONTENT="these clothes are made will be described in detail later on. Figs. 43-55 show"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l27" HPOS="1308" VPOS="4116" WIDTH="2933" HEIGHT="113" BASELINE="1312 4195 4241 4204" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1312 4195 1308 4220 4233 4229 4241 4204 4237 4145 4050 4145 4025 4120 4020 4120 4016 4120 3720 4120 3716 4120 3712 4120 3708 4120 3687 4141 3637 4120 3633 4120 3629 4120 2579 4137 2554 4116 2550 4116 2545 4116 2541 4116 2379 4141 2045 4141 2020 4116 2016 4116 2012 4116 2008 4116 2004 4116 1920 4137 1791 4116 1787 4116 1312 4133 1312 4195"/>
+                        </Shape>
+                        <String CONTENT="funeral suits of a man and a woman, and a child’s funeral cap."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l28" HPOS="1525" VPOS="4237" WIDTH="3333" HEIGHT="117" BASELINE="1529 4320 4858 4312" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1529 4320 1529 4354 4854 4345 4858 4312 4850 4258 3191 4237 3187 4237 2979 4262 1525 4262 1529 4320"/>
+                        </Shape>
+                        <String CONTENT="Since it takes a long time to embroider and ornament such a coat, — a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l29" HPOS="1312" VPOS="4379" WIDTH="3550" HEIGHT="91" BASELINE="1316 4445 4862 4437" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1316 4445 1316 4470 4858 4462 4862 4437 4850 4379 1312 4383 1316 4445"/>
+                        </Shape>
+                        <String CONTENT="woman may be working on one coat an entire winter, — these garments are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l30" HPOS="1312" VPOS="4479" WIDTH="3550" HEIGHT="129" BASELINE="1312 4562 4862 4562" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1312 4562 1312 4608 4862 4591 4862 4562 4862 4504 4512 4479 4508 4479 4504 4479 4416 4500 4354 4479 4350 4479 4345 4479 3770 4500 3704 4479 3700 4479 3695 4479 3570 4500 3458 4479 3454 4479 3450 4479 3383 4500 3270 4479 3266 4479 3262 4479 3170 4500 3075 4479 3070 4479 3066 4479 3062 4479 3029 4500 2970 4479 2966 4479 2962 4479 2829 4500 2700 4479 2695 4479 2691 4479 2620 4500 2387 4479 2383 4479 2379 4479 2375 4479 2341 4504 2050 4504 1987 4479 1983 4479 1979 4479 1850 4500 1679 4479 1675 4479 1312 4500 1312 4562"/>
+                        </Shape>
+                        <String CONTENT="prepared in advance. Every Koryak has his funeral garment ready, but not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l31" HPOS="1312" VPOS="4595" WIDTH="3550" HEIGHT="117" BASELINE="1312 4683 4862 4683" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1312 4683 1312 4712 4862 4712 4862 4683 4862 4616 4812 4595 4808 4595 4804 4595 4800 4595 4745 4616 4545 4595 4541 4595 4537 4595 4483 4616 4037 4595 4033 4595 4029 4595 3983 4620 3683 4620 3629 4595 3625 4595 3620 4595 3616 4595 3612 4595 3579 4616 3516 4595 3512 4595 3508 4595 3504 4595 3445 4616 3391 4595 3387 4595 3383 4595 3204 4616 3141 4595 3137 4595 3133 4595 3129 4595 3070 4616 2862 4595 2858 4595 2654 4616 2579 4595 2575 4595 2570 4595 2387 4616 2325 4595 2320 4595 2316 4595 2312 4595 2254 4616 2179 4595 2175 4595 2170 4595 2075 4616 2016 4595 2012 4595 2008 4595 2004 4595 1945 4616 1737 4595 1733 4595 1729 4595 1654 4616 1575 4595 1570 4595 1566 4595 1562 4595 1558 4595 1529 4616 1475 4595 1470 4595 1466 4595 1312 4616 1312 4683"/>
+                        </Shape>
+                        <String CONTENT="entirely finished. It is a sin to finish funeral clothes completely, as, in such"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l32" HPOS="1312" VPOS="4741" WIDTH="3550" HEIGHT="92" BASELINE="1312 4800 4862 4800" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1312 4800 1312 4833 4862 4833 4862 4800 4862 4741 1312 4741 1312 4800"/>
+                        </Shape>
+                        <String CONTENT="case, the person for whom they are intended will die soon. Thus the coat is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l33" HPOS="1312" VPOS="4854" WIDTH="3546" HEIGHT="112" BASELINE="1316 4916 4858 4925" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1316 4916 1312 4950 1333 4966 1337 4966 1341 4966 1345 4966 4854 4958 4858 4925 4854 4862 1316 4854 1316 4916"/>
+                        </Shape>
+                        <String CONTENT="made ready except the edge of the hood; the boots have no soles; the belt,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l34" HPOS="1312" VPOS="4958" WIDTH="3546" HEIGHT="117" BASELINE="1316 5045 4858 5037" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1316 5045 1316 5075 4854 5066 4858 5037 4850 4979 3087 4958 3083 4958 3079 4958 3004 4979 1483 4962 1479 4962 1312 4983 1316 5045"/>
+                        </Shape>
+                        <String CONTENT="no buckles, etc.; and after a person dies, a good deal of work remains to be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l35" HPOS="1316" VPOS="5100" WIDTH="3542" HEIGHT="95" BASELINE="1316 5158 4858 5158" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1316 5158 1316 5195 4854 5195 4858 5158 4854 5100 1316 5100 1316 5158"/>
+                        </Shape>
+                        <String CONTENT="done before the deceased is fully prepared for his journey to the other world."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l36" HPOS="1325" VPOS="5208" WIDTH="3529" HEIGHT="117" BASELINE="1325 5283 4854 5283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1325 5283 1325 5312 4850 5325 4854 5283 4854 5220 1325 5208 1325 5283"/>
+                        </Shape>
+                        <String CONTENT="The women of the neighboring houses, under the supervision of some old woman,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l37" HPOS="1312" VPOS="5312" WIDTH="3542" HEIGHT="142" BASELINE="1316 5404 4854 5391" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1316 5404 1316 5429 1450 5454 1454 5454 1458 5454 1537 5429 2358 5445 2362 5445 2866 5425 3108 5445 3112 5445 3250 5425 3450 5445 3454 5445 3458 5445 3504 5425 3541 5450 3545 5450 3550 5450 3554 5450 3833 5445 3837 5445 3841 5445 3879 5420 4262 5445 4266 5445 4850 5429 4854 5391 4845 5337 3950 5312 3945 5312 3808 5333 3733 5312 3729 5312 3725 5312 3720 5312 3629 5341 3366 5341 3320 5316 3316 5316 3312 5316 3308 5316 3250 5337 3170 5316 3166 5316 3162 5316 3158 5316 3112 5337 3066 5316 3062 5316 3058 5316 2866 5337 2816 5316 2812 5316 2808 5316 2600 5337 2525 5316 2520 5316 2516 5316 2283 5341 2141 5320 2137 5320 1945 5341 1862 5320 1858 5320 1854 5320 1312 5333 1316 5404"/>
+                        </Shape>
+                        <String CONTENT="help in this work. Their final work is done openly, while the preparatory"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l38" HPOS="1312" VPOS="5437" WIDTH="3546" HEIGHT="117" BASELINE="1312 5520 4858 5520" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1312 5520 1312 5554 4858 5554 4858 5520 4858 5462 4341 5437 4337 5437 4333 5437 4329 5437 4300 5462 3933 5462 3866 5437 3862 5437 3858 5437 3733 5458 3662 5437 3658 5437 3654 5437 3650 5437 3645 5437 3612 5462 3366 5462 3154 5437 3150 5437 3145 5437 3141 5437 3108 5458 3045 5437 3041 5437 3037 5437 2904 5458 2795 5437 2791 5437 2787 5437 2729 5458 2541 5437 2537 5437 2379 5458 2329 5437 2325 5437 1995 5437 1991 5437 1866 5458 1804 5437 1800 5437 1795 5437 1558 5458 1495 5437 1491 5437 1487 5437 1312 5458 1312 5520"/>
+                        </Shape>
+                        <String CONTENT="sewing and embroidering of the funeral clothes are done in secret. The women"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l39" HPOS="1316" VPOS="5554" WIDTH="3542" HEIGHT="121" BASELINE="1320 5645 4858 5637" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1320 5645 1320 5675 4854 5666 4858 5637 4854 5579 4762 5554 4758 5554 4754 5554 4750 5554 4687 5575 4608 5554 4604 5554 4600 5554 4595 5554 4545 5575 4187 5554 4183 5554 4045 5575 3987 5554 3983 5554 3979 5554 3975 5554 3933 5575 3720 5554 3716 5554 3429 5575 3279 5554 3275 5554 3270 5554 3204 5575 1766 5558 1762 5558 1562 5579 1491 5558 1487 5558 1483 5558 1316 5583 1320 5645"/>
+                        </Shape>
+                        <String CONTENT="work on funeral clothes mostly at night, when everybody is asleep, or in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l40" HPOS="1312" VPOS="5675" WIDTH="3550" HEIGHT="120" BASELINE="1316 5766 4862 5754" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1316 5766 1316 5795 4858 5783 4862 5754 4854 5695 3679 5675 3675 5675 3670 5675 3583 5695 2537 5679 2533 5679 2529 5679 2475 5700 1350 5683 1345 5683 1341 5683 1337 5683 1312 5695 1316 5766"/>
+                        </Shape>
+                        <String CONTENT="daytime if there are no strangers in the house. If a person comes into the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l41" HPOS="1320" VPOS="5808" WIDTH="3538" HEIGHT="104" BASELINE="1320 5879 4858 5879" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1320 5879 1320 5912 4858 5912 4858 5879 4858 5820 1320 5808 1320 5879"/>
+                        </Shape>
+                        <String CONTENT="house when a woman is sewing on these garments, they are concealed in a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l42" HPOS="1316" VPOS="5912" WIDTH="3542" HEIGHT="138" BASELINE="1320 6004 4858 5991" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1320 6004 1320 6029 2487 6050 2491 6050 2495 6050 2541 6029 4816 6041 4820 6041 4825 6041 4829 6041 4858 6020 4858 5991 4850 5937 4425 5937 4395 5912 4391 5912 4387 5912 4383 5912 4379 5912 4316 5933 4145 5912 4141 5912 3779 5933 3712 5912 3708 5912 3704 5912 3700 5912 3695 5912 3662 5937 3512 5916 3508 5916 3379 5937 3304 5916 3300 5916 3295 5916 3291 5916 3237 5937 2800 5916 2562 5916 2558 5916 2554 5916 2483 5941 2358 5920 2141 5920 2137 5920 2133 5920 2129 5920 2100 5941 1900 5920 1895 5920 1704 5941 1316 5933 1320 6004"/>
+                        </Shape>
+                        <String CONTENT="bag or under a blanket; for if any one should notice that funeral garments"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l43" HPOS="1312" VPOS="6029" WIDTH="3538" HEIGHT="125" BASELINE="1316 6125 4850 6108" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1316 6125 1316 6154 4845 6145 4850 6108 4845 6054 4758 6029 4754 6029 4750 6029 4745 6029 4687 6050 4495 6029 4491 6029 4487 6029 4437 6054 4120 6054 3966 6029 3962 6029 3958 6029 3887 6054 3212 6033 3208 6033 3070 6058 2370 6037 2366 6037 2362 6037 2312 6058 1512 6041 1508 6041 1312 6066 1316 6125"/>
+                        </Shape>
+                        <String CONTENT="are being made, one of the inhabitants of the house would have to die. On"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l44" HPOS="1316" VPOS="6145" WIDTH="3534" HEIGHT="138" BASELINE="1320 6245 4850 6229" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1320 6245 1320 6283 4850 6270 4850 6229 4837 6166 4408 6166 4337 6145 4333 6145 4329 6145 4183 6166 4141 6145 4137 6145 4133 6145 4037 6166 3983 6145 3979 6145 3975 6145 3970 6145 3870 6175 3504 6175 3437 6150 3433 6150 3429 6150 3166 6170 3116 6150 3112 6150 3108 6150 2945 6175 2866 6154 2862 6154 2858 6154 2587 6175 2295 6154 2291 6154 2175 6179 2095 6158 2091 6158 2087 6158 1862 6179 1579 6158 1575 6158 1475 6179 1362 6158 1358 6158 1354 6158 1350 6158 1316 6175 1320 6245"/>
+                        </Shape>
+                        <String CONTENT="the other hand, funeral garments should be as nice as possible, that the deceased"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-147_l45" HPOS="1316" VPOS="6354" WIDTH="1354" HEIGHT="100" BASELINE="1320 6420 2670 6408" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1320 6420 1320 6454 2666 6445 2670 6408 2658 6354 1316 6362 1320 6420"/>
+                        </Shape>
+                        <String CONTENT="14—JESUP NORTH PACIFIC EXPED., VOL. VI."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

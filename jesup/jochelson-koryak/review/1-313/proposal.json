@@ -1,0 +1,184 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "269"
+  },
+  "2": {
+   "text": "you to marry, then I should have a friend. I am going to take you to my"
+  },
+  "3": {
+   "text": "younger sister, Čanaˊi-ñaˊut, and you must woo her.” — “All right,” answered",
+   "native": "Čanaˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˊ = U+02CA | ñ = n+U+0303",
+   "doubt": {
+    "Čanaˊi-ñaˊut": "Čan˙aˊi-ñaˊut (no raised dot after n printed)"
+   },
+   "as_printed": {
+    "Čanaˊi-ñaˊut": "no raised dot after n printed; other pages print Čan˙aˊi-ñaˊut"
+   },
+   "second": {
+    "29": {
+     "read": "Čanaˊi-ñaˊut,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "Twilight-Man."
+  },
+  "5": {
+   "text": "They went on reindeer-sledges to visit Big-Raven, who asked his daughter,"
+  },
+  "6": {
+   "text": "“Who is this Reindeer man that you brought with you?” — “It is Twilight-"
+  },
+  "7": {
+   "text": "Man,” answered Yiñeˊa-ñeˊut. “I want him to marry my younger sister. When",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "8": {
+   "text": "my husband goes out, I always remain all alone in the camp; and now we shall"
+  },
+  "9": {
+   "text": "be two friends, two sisters.” — “All right,” said Big-Raven, “take your sister.”"
+  },
+  "10": {
+   "text": "To his son Emeˊmqut he said, “Divide the herd, and give the greater half",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "11": {
+   "text": "of the reindeer to your sister, because Twilight-Man is a good herdsman.”"
+  },
+  "12": {
+   "text": "Emeˊmqut picked out the reindeer, and Yiñeˊa-ñeˊut went away with Twilight-",
+   "native": "Emeˊmqut Yiñeˊa-ñeˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "13": {
+   "text": "Man and Čan˙aˊi-ñaˊut, and they took the herd of reindeer with them.",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "14": {
+   "text": "When they arrived at their camp, they were met by Twilight-Man’s mother,"
+  },
+  "15": {
+   "text": "who was glad to see her only son married. They got along very well."
+  },
+  "16": {
+   "text": "Twilight-Man’s mother cared for her daughter-in-law, petted her, and fed her"
+  },
+  "17": {
+   "text": "with reindeer-tongues."
+  },
+  "18": {
+   "text": "Emeˊmqut once went to the games at Lower Village¹ (Taivɪvoˊlaken),",
+   "native": "Emeˊmqut Taivɪvoˊlaken",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A"
+  },
+  "19": {
+   "text": "— running, wrestling, ball-playing, — and on his way there he stopped at"
+  },
+  "20": {
+   "text": "the camp of his brothers-in-law to invite them to go with him to the games"
+  },
+  "21": {
+   "text": "in Lower Village. Frost-Man said that he would go; but Twilight-Man refused,"
+  },
+  "22": {
+   "text": "saying, “I cannot leave the herd.” Then Yiñeˊa-ñeˊut said to her brother,",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "23": {
+   "text": "“Now you will understand why I asked father to give him more reindeer. He"
+  },
+  "24": {
+   "text": "is a good herdsman, and will not leave the herd. Emeˊmqut and Frost-Man",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "25": {
+   "text": "went without him, and Twilight-Man moved with his reindeer from Frost-"
+  },
+  "26": {
+   "text": "Man’s camp."
+  },
+  "27": {
+   "text": "Emeˊmqut and Frost-Man arrived at Lower Village, and the games com-",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "28": {
+   "text": "menced. There was a runner in Lower Village, Fog-Man (Yɪñaˊmtɪlaᵋn) by",
+   "native": "Yɪñaˊmtɪlaᵋn",
+   "resolved": "ɪ = U+026A | ñ = n+U+0303 | ˊ = U+02CA | ᵋ = U+1D4B"
+  },
+  "29": {
+   "text": "name, who could outrun everybody. Emeˊmqut was unable to beat him.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "30": {
+   "text": "Then he said to Frost-Man, “Let us go home and bring Twilight-Man here:"
+  },
+  "31": {
+   "text": "let him try to outrun Fog-Man.” They started for their camp. Emeˊmqut",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "32": {
+   "text": "stopped at his father’s house, but did not stay there over night: he went"
+  },
+  "33": {
+   "text": "right ahead to Frost-Man’s camp. Yiñeˊa-ñeˊut asked him, “Well, who won",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "34": {
+   "text": "the races?” Emeˊmqut replied, “Fog-Man outran us all.” Then Yiñeˊa-ñeˊut",
+   "native": "Emeˊmqut Yiñeˊa-ñeˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "35": {
+   "text": "said, “Bring me a good reindeer. I am going to find Twilight-Man, and will"
+  },
+  "36": {
+   "text": "ask him to go with you to Lower Village. He will outrun Fog-Man.”"
+  },
+  "37": {
+   "text": "They gave her a reindeer, and she went to her sister, whom she asked,"
+  },
+  "38": {
+   "text": "“Where is your husband?” — “He is watching the herd,” replied her sister."
+  },
+  "39": {
+   "text": "Twilight-Man soon came home. Yiñeˊa-ñeˊut said to him, “Go with Emeˊmqut",
+   "native": "Yiñeˊa-ñeˊut Emeˊmqut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "40": {
+   "text": "and Frost-Man to the races at Lower Village. They could not outrun Fog-"
+  },
+  "41": {
+   "text": "Man, so you must do it.” He answered, “How can I go? Who will take"
+  },
+  "42": {
+   "text": "charge of the reindeer?” — “Never mind them,” said Yiñeˊa-ñeˊut. “Perhaps",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "43": {
+   "text": "¹ This is the village of the lower world (see p. 121)."
+  }
+ }
+}

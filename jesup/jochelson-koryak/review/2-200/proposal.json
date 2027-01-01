@@ -1,0 +1,183 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "552"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "head of such a spear (aˊut) is shown in Fig. 136, a. It is 15 cm. in length.",
+   "native": "aˊut",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "aˊut": "spear"
+   },
+   "as_printed": {
+    "aˊut": "aˊut, printed with u, not l"
+   },
+   "second": {
+    "31": {
+     "read": "(aˊut)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "The lower narrow part of the aˊut is fitted into a hollow at the thicker end",
+   "native": "aˊut",
+   "resolved": "ˊ = U+02CA",
+   "as_printed": {
+    "aˊut": "aˊut, printed with u, not l"
+   },
+   "second": {
+    "41": {
+     "read": "aˊut",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "of the wooden spear-shaft, which is wound with a thong. When the whale"
+  },
+  "5": {
+   "text": "is dead, its carcass, which is studded with harpoons and spears, is taken in"
+  },
+  "6": {
+   "text": "tow by all the boats that have participated in the hunt, as shown in"
+  },
+  "7": {
+   "text": "Fig. 247, and is hauled to the village."
+  },
+  "8": {
+   "text": "Krasheninnikoff relates¹ that in his time the people of Alutor caught"
+  },
+  "9": {
+   "text": "whales in the bays in enormous nets made of smoke-dried walrus-hide thongs"
+  },
+  "10": {
+   "text": "as stout as a man’s arm.²"
+  },
+  "11": {
+   "text": "White whales (Delphinapterus leucas) are hunted in the same way as"
+  },
+  "12": {
+   "text": "thong-seals. The white whale (Russian belukha [бѣлуха]; Koryak, yiyiˊñɪn),",
+   "native": "yiyiˊñɪn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303",
+   "meaning": {
+    "yiyiˊñɪn": "white whale"
+   },
+   "language": {
+    "yiyiˊñɪn": "krk"
+   },
+   "as_printed": {
+    "бѣлуха": "Cyrillic х, as set in the Cyrillic word"
+   },
+   "second": {
+    "67": {
+     "read": "[бѣлуха];",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "68": {
+     "read": "[бѣлуха];",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "too, comes into the bays and river-estuaries with the flood-tide in pursuit of"
+  },
+  "14": {
+   "text": "fish, and goes back to the open sea with the ebb-tide. The full-grown white"
+  },
+  "15": {
+   "text": "whale measures four metres and upward in length. Not infrequently it runs"
+  },
+  "16": {
+   "text": "into the nets set for catching thong-seals. Both sealing-harpoons with iron"
+  },
+  "17": {
+   "text": "heads and whaling-harpoons with stone heads are used in hunting white"
+  },
+  "18": {
+   "text": "whales. When the white whale is worn out from wounds, it is despatched"
+  },
+  "19": {
+   "text": "with a stone spear in the manner described above. If the white whale"
+  },
+  "20": {
+   "text": "does not hurry to return to sea with the ebb-tide, while the water is still"
+  },
+  "21": {
+   "text": "high, the hunters block the river-mouth in their kayaks, and drive them back"
+  },
+  "22": {
+   "text": "into the river by means of shouts and by striking the water with their oars"
+  },
+  "23": {
+   "text": "until the estuary becomes shallow and the white whale remains almost high"
+  },
+  "24": {
+   "text": "and dry. It is then easily killed with rifles and spears. In this way the"
+  },
+  "25": {
+   "text": "Koryak sometimes shut whole shoals of white whales within the river-mouths,"
+  },
+  "26": {
+   "text": "as was the case in the summer of 1899, when the Koryak hemmed in sixteen"
+  },
+  "27": {
+   "text": "white whales in the estuary of the river Ovekova. Still the number of these"
+  },
+  "28": {
+   "text": "animals caught is insignificant in comparison with the enormous quantities"
+  },
+  "29": {
+   "text": "found in the Koryak waters. Thus during the summer of 1900 the inhabit-",
+   "second": {
+    "79": {
+     "read": "1900",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "ants of Kamenskoye caught nine white whales; those of Itkana, six; and"
+  },
+  "31": {
+   "text": "those of Kuel, only two. Plate XXVIII, Fig. 2, shows how the inhabitants of"
+  },
+  "32": {
+   "text": "Kuel haul a white whale caught in seal-nets on dog-sleds over the coast-ice"
+  },
+  "33": {
+   "text": "to the settlement. This photograph was taken in the beginning of October.³"
+  },
+  "34": {
+   "text": "¹ See Krasheninnikoff, I, p. 421."
+  },
+  "35": {
+   "text": "² In looking over the annual reports of the commander of the district, in the Gishiga archives I found some"
+  },
+  "36": {
+   "text": "data as to the number of whales killed by the Koryak in certain years. Judging by other statistical data contained"
+  },
+  "37": {
+   "text": "in these reports, these numbers are doubtless also below the actual. A catch of two whales is recorded for 1848 in"
+  },
+  "38": {
+   "text": "Paren, and of two whales in Kamenskoye; for 1856, three whales in Kamenskoye; for 1886, six whales in the"
+  },
+  "39": {
+   "text": "whole of Penshina Bay."
+  },
+  "40": {
+   "text": "³ See description of festival, Part I, pp. 69-77."
+  }
+ }
+}

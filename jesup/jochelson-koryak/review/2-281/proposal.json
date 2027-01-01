@@ -1,0 +1,165 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "617"
+  },
+  "2": {
+   "text": "the furnace and anvil, especially if the sluggishness of movement of the"
+  },
+  "3": {
+   "text": "primitive blacksmith and the lack of concentration upon his labor are taken"
+  },
+  "4": {
+   "text": "into consideration. Our common village blacksmith, in making small articles"
+  },
+  "5": {
+   "text": "such as the primitive blacksmiths produce, manages without an assistant."
+  },
+  "6": {
+   "text": "Standing near the furnace, he pulls the rope of the bellows, and, when the"
+  },
+  "7": {
+   "text": "iron has become red-hot, he takes it from the furnace and turns around to"
+  },
+  "8": {
+   "text": "the anvil."
+  },
+  "9": {
+   "text": "To turn again to the Koryak blacksmith. The single bellows are used",
+   "note": "a solid ink blot fills the word space between 'Koryak' and 'blacksmith'; it is not a letter and not part of either word",
+   "class": "artifact",
+   "second": {
+    "45": {
+     "read": "Koryak blacksmith.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "lying on the ground; and the furnace, too, like that of the Yakut blacksmith,"
+  },
+  "11": {
+   "text": "is built in the ground. He needs an assistant, who, sitting down flat, raises"
+  },
+  "12": {
+   "text": "and lowers the bellows by means of a handle.¹ A Koryak smithy is less"
+  },
+  "13": {
+   "text": "mobile than a Yakut one. The chief blacksmiths (one, Čᴇquˊl by name, in",
+   "native": "Čᴇquˊl",
+   "resolved": "Č = C+U+030C | ᴇ = U+1D07 | ˊ = U+02CA",
+   "as_printed": {
+    "Čᴇquˊl": "a caron on the C, plain at 600 dpi; the list of names, 2-485, prints none"
+   }
+  },
+  "14": {
+   "text": "the village of Kuel; and the other, Kɪyaˊučñɪn by name, in the Paren set-",
+   "native": "Kɪyaˊučñɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ñ = n+U+0303"
+  },
+  "15": {
+   "text": "tlement) have built special smithies separate from the living-apartments. They"
+  },
+  "16": {
+   "text": "are small log-cabins of about the height of a man. A large window cut in"
+  },
+  "17": {
+   "text": "the wall, and left completely open, serves as an entrance. In the ceiling,"
+  },
+  "18": {
+   "text": "the logs of which are covered with earth, a square hole is cut out in the"
+  },
+  "19": {
+   "text": "middle, which lies above the furnace. A small anvil is placed on a low"
+  },
+  "20": {
+   "text": "block quite near the furnace, and the blacksmith sits² by the anvil on a low"
+  },
+  "21": {
+   "text": "stool. The Koryak blacksmith’s tools are not numerous. They consist of"
+  },
+  "22": {
+   "text": "two or three hammers and forge-tongs of two or three sizes. The tools"
+  },
+  "23": {
+   "text": "nowadays are bought of Russian merchants; but along with the Russian, Chinese"
+  },
+  "24": {
+   "text": "hammers, brought from Vladivostok, are also met with. The geological"
+  },
+  "25": {
+   "text": "hammers brought by me from America met with complete approval on the"
+  },
+  "26": {
+   "text": "part of Koryak blacksmiths. The bellows of the chief Koryak blacksmith"
+  },
+  "27": {
+   "text": "are of rather large size. They give an intermittent but strong current of"
+  },
+  "28": {
+   "text": "air, nevertheless thick pig-iron is but poorly heated in the furnace. Koryak"
+  },
+  "29": {
+   "text": "blacksmiths prefer to work in bar or thin block iron. Besides, they are"
+  },
+  "30": {
+   "text": "unfamiliar with the art of working with two hammers. They know quite"
+  },
+  "31": {
+   "text": "well how to weld iron; but only the best artisans, such as the blacksmiths"
+  },
+  "32": {
+   "text": "mentioned above, succeed in obliterating all traces of welding. They are"
+  },
+  "33": {
+   "text": "not acquainted with the art of tempering; and iron arms or knives made by"
+  },
+  "34": {
+   "text": "them are distinguished by their flexibility, but the blades of good spears"
+  },
+  "35": {
+   "text": "and knives have a thin steel plate welded to the iron. Thin steel blocks"
+  },
+  "36": {
+   "text": "bought for this purpose are purchased by the blacksmiths from merchants"
+  },
+  "37": {
+   "text": "or from the Government depot. The steel loses a considerable degree of"
+  },
+  "38": {
+   "text": "its hardness in the furnace, but the finished blade of the knife or axe is still"
+  },
+  "39": {
+   "text": "hard enough. The stock of coal for the furnace is usually made by the"
+  },
+  "40": {
+   "text": "¹ From Maak’s description of a Gold blacksmith, it appears, however (Journey to the Amur, p. 207 and Plate II),"
+  },
+  "41": {
+   "text": "that he did manage to get along with his single bellows without an assistant."
+  },
+  "42": {
+   "text": "² The Yakut and Tungus blacksmiths, too, work sitting. The same is stated by Andree (Die Metalle bei",
+   "second": {
+    "86": {
+     "read": "(l)ie",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "43": {
+   "text": "den Naturvölkern, p. 80) concerning gipsy blacksmiths. This is probably explained by the fact that the furnace of",
+   "resolved": "ö = o+U+0308"
+  },
+  "44": {
+   "text": "these blacksmiths is on the ground, and the anvil must therefore be not much above the ground."
+  }
+ }
+}

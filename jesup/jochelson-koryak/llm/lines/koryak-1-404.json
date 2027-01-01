@@ -1,0 +1,17 @@
+{"page": [6000, 7500], "fixes": [
+  {"op": "add", "box": [1352, 3014, 1424, 3090], "id": "corr_1-404-3014", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "add", "box": [1352, 3122, 1424, 3182], "id": "corr_1-404-3122", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "add", "box": [1354, 3216, 1426, 3263], "id": "corr_1-404-3216", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "add", "box": [1358, 3404, 1426, 3460], "id": "corr_1-404-3404", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "add", "box": [1586, 3010, 1634, 3052], "id": "corr_1-404-3010", "by": "model:claude-opus-5-6"},
+  {"op": "add", "box": [1882, 3010, 1930, 3052], "id": "corr_1-404-3010-1882", "by": "model:claude-opus-5-6"},
+  {"op": "add", "box": [1586, 3102, 1634, 3144], "id": "corr_1-404-3102", "by": "model:claude-opus-5-6"},
+  {"op": "add", "box": [1882, 3102, 1930, 3144], "id": "corr_1-404-3102-1882", "by": "model:claude-opus-5-6"},
+  {"op": "add", "box": [1586, 3196, 1634, 3238], "id": "corr_1-404-3196", "by": "model:claude-opus-5-6"},
+  {"op": "add", "box": [1882, 3196, 1930, 3238], "id": "corr_1-404-3196-1882", "by": "model:claude-opus-5-6"},
+  {"op": "add", "box": [1586, 3288, 1634, 3330], "id": "corr_1-404-3288", "by": "model:claude-opus-5-6"},
+  {"op": "add", "box": [1882, 3288, 1930, 3330], "id": "corr_1-404-3288-1882", "by": "model:claude-opus-5-6"},
+  {"op": "add", "box": [1586, 3382, 1634, 3424], "id": "corr_1-404-3382", "by": "model:claude-opus-5-6"},
+  {"op": "add", "box": [1882, 3382, 1930, 3424], "id": "corr_1-404-3382-1882", "by": "model:claude-opus-5-6"},
+  {"op": "add", "box": [2142, 3288, 2190, 3330], "id": "corr_1-404-3288-2142", "by": "model:claude-opus-5-6"}
+]}

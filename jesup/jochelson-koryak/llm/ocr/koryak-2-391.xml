@@ -1,0 +1,275 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-391.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-391.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-391" HPOS="1135" VPOS="1213" WIDTH="3538" HEIGHT="5239"><TextLine ID="mz_2-391_l1" HPOS="2302" VPOS="1213" WIDTH="1218" HEIGHT="113" BASELINE="2306 1287 3520 1278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3472 1213 2315 1217 2302 1230 2306 1287 2306 1326 3515 1317 3520 1278 3511 1261 3472 1213"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l2" HPOS="4460" VPOS="1213" WIDTH="165" HEIGHT="117" BASELINE="4469 1295 4625 1287" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4591 1213 4547 1213 4508 1213 4460 1213 4469 1295 4469 1326 4621 1330 4625 1287 4612 1213 4591 1213"/>
+                        </Shape>
+                        <String CONTENT="725"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l3" HPOS="1140" VPOS="1430" WIDTH="3516" HEIGHT="99" BASELINE="1140 1495 4656 1495" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 1495 1140 1521 4651 1529 4656 1495 4656 1430 1140 1430 1140 1495"/>
+                        </Shape>
+                        <String CONTENT="and his sledge (which, by the way, are too small in proportion to the dogs)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l4" HPOS="1135" VPOS="1529" WIDTH="3521" HEIGHT="113" BASELINE="1140 1612 4656 1603" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 1612 1140 1642 4651 1633 4656 1603 4647 1547 1278 1529 1274 1529 1135 1551 1140 1612"/>
+                        </Shape>
+                        <String CONTENT="and three dogs are represented from one point of view; and the other row"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l5" HPOS="1135" VPOS="1646" WIDTH="3516" HEIGHT="130" BASELINE="1140 1733 4651 1724" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 1733 1140 1763 4643 1776 4651 1724 4643 1664 1222 1646 1218 1646 1213 1646 1135 1668 1140 1733"/>
+                        </Shape>
+                        <String CONTENT="of dogs, from another. It is interesting to note that this manner of drawing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l6" HPOS="1135" VPOS="1767" WIDTH="3525" HEIGHT="117" BASELINE="1140 1854 4660 1845" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 1854 1140 1884 4656 1876 4660 1845 4651 1785 1161 1767 1157 1767 1153 1767 1148 1767 1148 1772 1135 1780 1140 1854"/>
+                        </Shape>
+                        <String CONTENT="is not an individual characteristic, as I have similar drawings of dog-sleighs"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l7" HPOS="1135" VPOS="1884" WIDTH="3525" HEIGHT="117" BASELINE="1140 1971 4660 1962" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 1971 1140 2001 4656 1993 4660 1962 4651 1906 3030 1884 3026 1884 2731 1906 1304 1889 1300 1889 1135 1910 1140 1971"/>
+                        </Shape>
+                        <String CONTENT="made by different artists. It is singular that one boy in Kamenskoye, seven-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l8" HPOS="1140" VPOS="2032" WIDTH="3520" HEIGHT="91" BASELINE="1140 2093 4660 2093" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 2093 1140 2123 4660 2123 4660 2093 4660 2032 1140 2032 1140 2093"/>
+                        </Shape>
+                        <String CONTENT="teen years old, — the author of the map Fig. 251, — made a few drawings"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l9" HPOS="1140" VPOS="2140" WIDTH="3516" HEIGHT="104" BASELINE="1144 2214 4656 2205" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2214 1144 2244 4651 2240 4656 2205 4643 2140 1140 2145 1144 2214"/>
+                        </Shape>
+                        <String CONTENT="in which the dogs and reindeer, hitched to teams, are represented one behind"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l10" HPOS="1140" VPOS="2240" WIDTH="3516" HEIGHT="121" BASELINE="1144 2331 4656 2318" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2331 1144 2361 4651 2348 4656 2318 4647 2262 3515 2240 3511 2240 3507 2240 3433 2262 1183 2249 1179 2249 1174 2249 1170 2249 1140 2262 1144 2331"/>
+                        </Shape>
+                        <String CONTENT="the other, as they appear to the observer who stands on the side. In a few"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l11" HPOS="1140" VPOS="2361" WIDTH="3520" HEIGHT="122" BASELINE="1144 2448 4660 2439" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2448 1144 2483 4656 2474 4660 2439 4651 2383 2900 2361 2895 2361 2891 2361 2804 2383 1443 2366 1439 2366 1140 2387 1144 2448"/>
+                        </Shape>
+                        <String CONTENT="cases the fault of primitive drawings of representing solid objects as transparent"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l12" HPOS="1144" VPOS="2504" WIDTH="3516" HEIGHT="100" BASELINE="1148 2569 4660 2561" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 2569 1148 2604 4656 2595 4660 2561 4651 2504 1144 2504 1148 2569"/>
+                        </Shape>
+                        <String CONTENT="is also avoided; and the right-hand animal covers the greater part of the left-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l13" HPOS="1140" VPOS="2617" WIDTH="3520" HEIGHT="104" BASELINE="1144 2691 4660 2682" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2691 1144 2721 4656 2721 4660 2682 4647 2617 1140 2621 1144 2691"/>
+                        </Shape>
+                        <String CONTENT="hand one. In these cases I suspect that the boy was imitating a printed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l14" HPOS="1144" VPOS="2747" WIDTH="1405" HEIGHT="95" BASELINE="1144 2808 2549 2808" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2808 1144 2842 2549 2842 2549 2808 2549 2747 1144 2747 1144 2808"/>
+                        </Shape>
+                        <String CONTENT="illustration which he had seen."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l15" HPOS="1361" VPOS="2838" WIDTH="3303" HEIGHT="134" BASELINE="1365 2938 4664 2925" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 2938 1365 2964 4625 2972 4630 2972 4634 2972 4638 2972 4664 2951 4664 2925 4656 2864 4166 2864 4140 2838 4135 2838 4131 2838 4127 2838 4122 2838 4062 2860 3793 2838 3789 2838 3671 2860 3585 2838 3580 2838 3576 2838 3572 2838 3567 2838 3541 2864 3459 2842 3455 2842 3450 2842 3446 2842 3351 2864 3186 2842 3182 2842 3177 2842 3117 2864 3052 2842 3047 2842 3043 2842 2640 2864 2462 2842 2458 2842 2453 2842 2397 2868 1361 2860 1365 2938"/>
+                        </Shape>
+                        <String CONTENT="Fig. 245 represents a sheet on which the artist has drawn five separate"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l16" HPOS="1135" VPOS="2968" WIDTH="3525" HEIGHT="130" BASELINE="1140 3050 4660 3042" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 3050 1140 3081 4625 3098 4630 3098 4634 3098 4638 3098 4660 3076 4660 3042 4651 2985 1244 2968 1239 2968 1135 2990 1140 3050"/>
+                        </Shape>
+                        <String CONTENT="subjects. That in a represents a hunter in a kayak stealing up to an ice-floe"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l17" HPOS="1148" VPOS="4758" WIDTH="3525" HEIGHT="117" BASELINE="1153 4844 4673 4836" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3273 4758 3229 4758 3186 4758 3143 4758 3099 4758 3056 4758 3013 4758 2969 4758 2926 4758 2895 4775 1391 4758 1387 4758 1148 4779 1153 4844 1153 4875 4669 4866 4673 4836 4664 4775 3290 4758 3273 4758"/>
+                        </Shape>
+                        <String CONTENT="on which there is a seal; b represents hunters in a large skin boat, who are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l18" HPOS="1148" VPOS="4875" WIDTH="3521" HEIGHT="134" BASELINE="1153 4970 4669 4957" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 4970 1153 5009 4664 4983 4669 4957 4660 4896 3572 4875 3567 4875 3563 4875 3468 4896 1270 4883 1265 4883 1148 4905 1153 4970"/>
+                        </Shape>
+                        <String CONTENT="pulling themselves up to an ice-floe by means of a hook; while engaged in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l19" HPOS="1148" VPOS="5000" WIDTH="3521" HEIGHT="113" BASELINE="1153 5083 4669 5074" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5083 1153 5113 4664 5104 4669 5074 4660 5018 1192 5000 1187 5000 1183 5000 1179 5000 1148 5013 1153 5083"/>
+                        </Shape>
+                        <String CONTENT="this, the hunters have ceased to row. c represents a hunter about to attack"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l20" HPOS="1153" VPOS="5117" WIDTH="3516" HEIGHT="113" BASELINE="1157 5204 4669 5195" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5204 1157 5230 4664 5221 4669 5195 4660 5139 2965 5117 2960 5117 2856 5139 1278 5122 1274 5122 1153 5143 1157 5204"/>
+                        </Shape>
+                        <String CONTENT="a bear with a spear. d represents a foot-race, and here there seems to be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l21" HPOS="1153" VPOS="5234" WIDTH="3520" HEIGHT="117" BASELINE="1157 5325 4673 5317" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5325 1157 5351 4669 5343 4673 5317 4664 5256 3138 5234 3134 5234 1153 5260 1157 5325"/>
+                        </Shape>
+                        <String CONTENT="a suggestion of linear perspective, since the figures of the runners become"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l22" HPOS="1153" VPOS="5373" WIDTH="3516" HEIGHT="108" BASELINE="1153 5442 4669 5442" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5442 1153 5468 4664 5481 4669 5442 4669 5382 1153 5373 1153 5442"/>
+                        </Shape>
+                        <String CONTENT="larger from right to left. e represents a group of hunters who are thrusting"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l23" HPOS="1148" VPOS="5494" WIDTH="3516" HEIGHT="96" BASELINE="1153 5559 4664 5551" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5559 1153 5590 4660 5581 4664 5551 4651 5494 1148 5499 1153 5559"/>
+                        </Shape>
+                        <String CONTENT="their harpoons at seals which they have come across on the beach at low"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l24" HPOS="1148" VPOS="5590" WIDTH="3521" HEIGHT="125" BASELINE="1153 5685 4669 5672" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5685 1153 5715 4664 5702 4669 5672 4660 5616 4118 5616 4027 5590 4023 5590 4018 5590 4014 5590 3932 5611 3806 5590 3802 5590 3797 5590 3793 5590 3763 5611 2817 5594 2813 5594 2475 5616 2323 5594 2319 5594 2315 5594 2271 5616 2054 5598 2050 5598 2046 5598 2041 5598 2011 5620 1456 5598 1452 5598 1335 5620 1205 5598 1200 5598 1196 5598 1148 5620 1153 5685"/>
+                        </Shape>
+                        <String CONTENT="tide; the seals are hastening to get back into the water. The line represents"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l25" HPOS="1148" VPOS="5720" WIDTH="3521" HEIGHT="112" BASELINE="1153 5806 4669 5798" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5806 1153 5832 4664 5824 4669 5798 4660 5737 1200 5720 1196 5720 1192 5720 1148 5737 1153 5806"/>
+                        </Shape>
+                        <String CONTENT="the edge of the water, and the zigzags indicate the waves on the beach."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l26" HPOS="1153" VPOS="5832" WIDTH="3520" HEIGHT="122" BASELINE="1157 5923 4673 5915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5923 1157 5954 4669 5945 4673 5915 4664 5854 3130 5832 3125 5832 2817 5858 1153 5858 1157 5923"/>
+                        </Shape>
+                        <String CONTENT="Here, as in the other drawings, we have, in the absence of perspective, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l27" HPOS="1153" VPOS="5967" WIDTH="3516" HEIGHT="108" BASELINE="1157 6045 4669 6032" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 6045 1157 6075 4664 6066 4669 6032 4656 5967 1153 5980 1157 6045"/>
+                        </Shape>
+                        <String CONTENT="arrangement of one object above the other. One of the hunters is represented"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l28" HPOS="1157" VPOS="6071" WIDTH="1981" HEIGHT="125" BASELINE="1161 6162 3138 6153" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 6162 1161 6192 3130 6196 3138 6153 3130 6097 2193 6071 2189 6071 2184 6071 2180 6071 2141 6092 2124 6079 2124 6075 2119 6075 2115 6075 2111 6075 2106 6075 2054 6101 1712 6101 1664 6075 1660 6075 1656 6075 1651 6075 1647 6075 1608 6101 1387 6101 1187 6075 1183 6075 1179 6075 1174 6075 1174 6079 1157 6092 1161 6162"/>
+                        </Shape>
+                        <String CONTENT="falling to the ground during the quick run."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l29" HPOS="1369" VPOS="6214" WIDTH="3304" HEIGHT="112" BASELINE="1374 6287 4673 6274" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1374 6287 1374 6313 3567 6326 3572 6326 3576 6326 3641 6305 4669 6305 4673 6274 4664 6214 1369 6214 1374 6287"/>
+                        </Shape>
+                        <String CONTENT="Fig. 246 represents two subjects. In a, several hunters in kayaks are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-391_l30" HPOS="1157" VPOS="6339" WIDTH="3507" HEIGHT="113" BASELINE="1157 6396 4664 6396" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 6396 1157 6452 4664 6448 4664 6396 4664 6339 1157 6339 1157 6396"/>
+                        </Shape>
+                        <String CONTENT="pursuing a seal on a shallow beach; the seal cannot dive, but glides along"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,226 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "40"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "twigs having a very remote similarity to human figures serve this purpose."
+  },
+  "3": {
+   "text": "They are also called “protectors” (ineˊnǰulanu). However, this latter term is",
+   "native": "ineˊnǰulanu",
+   "resolved": "ˊ = U+02CA | ǰ = j+U+030C",
+   "meaning": {
+    "ineˊnǰulanu": "protectors"
+   },
+   "second": {
+    "53": {
+     "read": "(ineˊnǰulanu).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "applied to the entire group of guardian-charms. The"
+  },
+  "5": {
+   "text": "people usually wear the little kalaks attached to the",
+   "native": "kalaks",
+   "second": {
+    "64": {
+     "read": "kalaks",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "belt, when travelling or hunting without companions."
+  },
+  "7": {
+   "text": "The Koryak are afraid to drive or walk alone through"
+  },
+  "8": {
+   "text": "the woods or in the wilderness, because they believe"
+  },
+  "9": {
+   "text": "that evil spirits (kalau), which haunt such places in large",
+   "native": "kalau"
+  },
+  "10": {
+   "text": "numbers, may easily overcome a lonely traveller. In"
+  },
+  "11": {
+   "text": "such cases the little kalaks replace fellow-travellers, and",
+   "native": "kalaks",
+   "second": {
+    "42": {
+     "read": "kalaks",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "serve as guardians against evil spirits. Another string"
+  },
+  "13": {
+   "text": "of guardians (Fig. 7, b) contains a small human figure"
+  },
+  "14": {
+   "text": "made of grass, charmed beads representing drums, and"
+  },
+  "15": {
+   "text": "wolf’s and hare’s hair braided with sinew-thread. The"
+  },
+  "16": {
+   "text": "Reindeer Koryak call the string of guardians okkaˊmak-lōᵋ;",
+   "native": "okkaˊmak-lōᵋ",
+   "resolved": "ˊ = U+02CA | ō = o+U+0304 | ᵋ = U+1D4B",
+   "language": {
+    "okkaˊmak-lōᵋ": "kpy"
+   },
+   "meaning": {
+    "okkaˊmak-lōᵋ": "wooden kamak face"
+   },
+   "doubt": {
+    "okkaˊmak-lōᵋ": "final superscript may be ᵉ (small e) rather than ᵋ"
+   },
+   "second": {
+    "88": {
+     "read": "okkaˊmak-lōᵋ;",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "that is, “wooden kamak face.”¹ A snow-beater of antler,",
+   "native": "kamak"
+  },
+  "18": {
+   "text": "with a handle carved in the form of a raven-beak (Fig. 8),"
+  },
+  "19": {
+   "text": "is also regarded as a fellow-traveller and guardian."
+  },
+  "20": {
+   "text": "The-Searching-Kamak-Face. — This kalak (En˙aˊyɪs-kaˊmak-lōᵋ, literally",
+   "native": "kalak En˙aˊyɪs-kaˊmak-lōᵋ",
+   "resolved": "˙ = U+02D9 | ˊ = U+02CA | ɪ = U+026A | ō = o+U+0304 | ᵋ = U+1D4B",
+   "meaning": {
+    "En˙aˊyɪs-kaˊmak-lōᵋ": "the searching kamak face"
+   },
+   "doubt": {
+    "En˙aˊyɪs-kaˊmak-lōᵋ": "final superscript may be ᵉ (small e) rather than ᵋ"
+   },
+   "as_printed": {
+    "kalak": "kalak (l printed, not m)"
+   },
+   "second": {
+    "51": {
+     "read": "kalak",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "71": {
+     "read": "(En˙aˊyɪs-kaˊmak-lōᵋ,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "70": {
+     "read": "(En˙aˊyɪs-kaˊmak-lōᵋ,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "“the searching kamak face”) is the special protector of babies. It is usually",
+   "native": "kamak"
+  },
+  "22": {
+   "text": "sewed to the back of the child’s shirt-collar² (Fig. 9, a). In the village of"
+  },
+  "23": {
+   "text": "Paren I obtained such a protector attached to a strap (Fig. 9, b), which",
+   "native": "Paren"
+  },
+  "24": {
+   "text": "the child used to wear around the neck, under the shirt, like a cross; but"
+  },
+  "25": {
+   "text": "¹ See p. 38, Footnote 3.",
+   "as_printed": {
+    "Footnote": "Footnote (t printed, not n)"
+   },
+   "second": {
+    "71": {
+     "read": "Footnote",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "2": {
+     "read": "¹ See",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "² It is interesting to compare this with the custom of the Eskimo of Baffin Land, where a woman who",
+   "second": {
+    "1": {
+     "read": "² It",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "is with child wears an amulet attached to the back of her inner shirt (BOAS, Baffin-Land Eskimo, p. 143); and",
+   "as_printed": {
+    "back": "back (b printed, not h)",
+    "BOAS": "small capitals BOAS",
+    "Eskimo": "italic Eskimo"
+   },
+   "second": {
+    "44": {
+     "read": "back of",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "67": {
+     "read": "(Boas,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "84": {
+     "read": "Eskimo,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "76": {
+     "read": "(Boas, Baffin-Land Eskimo,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "among the Central Eskimo, amulets are always worn on the middle of the back of the inner jacket (BOAS,",
+   "as_printed": {
+    "middle": "middle (d printed, not f)"
+   },
+   "second": {
+    "58": {
+     "read": "middle",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "Central Eskimo, p. 592).",
+   "second": {
+    "31": {
+     "read": "Central Eskimo, p.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

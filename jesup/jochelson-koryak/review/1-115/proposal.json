@@ -1,0 +1,41 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "83"
+  },
+  "2": {
+   "text": "thus representing the characteristic form of the Koryak nose. The groove"
+  },
+  "3": {
+   "text": "between the lips apparently represents the teeth, two lines on the cheeks"
+  },
+  "4": {
+   "text": "represent tattooing. The eyes are straight, and not narrow. Fig. 35, d,",
+   "second": {
+    "98": {
+     "read": "d,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "d,": "a comma"
+   }
+  },
+  "5": {
+   "text": "represents a mask of a similar character. The masks shown in Fig. 35, a-c,"
+  },
+  "6": {
+   "text": "have small openings for the eyes and mouth. Eyebrows, upper lip, and chin"
+  },
+  "7": {
+   "text": "are painted with coal. The one shown in Fig. 35, c, has a cross on the"
+  }
+ }
+}

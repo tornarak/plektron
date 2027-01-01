@@ -1,0 +1,483 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-414.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-1-414.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-414" HPOS="1220" VPOS="1037" WIDTH="3542" HEIGHT="5250"><TextLine ID="mz_1-414_l2" HPOS="1237" VPOS="1054" WIDTH="196" HEIGHT="112" BASELINE="1241 1133 1433 1125" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1237 1095 1241 1133 1241 1166 1433 1141 1433 1125 1420 1054 1254 1054 1237 1095"/>
+                        </Shape>
+                        <String CONTENT="370"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l1" HPOS="2370" VPOS="1037" WIDTH="1217" HEIGHT="108" BASELINE="2375 1112 3587 1104" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3579 1062 3541 1037 2370 1041 2370 1045 2375 1112 2375 1145 3583 1137 3587 1104 3579 1062 3579 1062"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l3" HPOS="1504" VPOS="1233" WIDTH="3250" HEIGHT="108" BASELINE="1508 1308 4754 1300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4712 1262 4670 1262 4629 1258 4587 1258 4545 1254 4504 1254 4462 1254 4420 1250 4379 1250 4337 1250 4312 1245 1545 1233 1541 1233 1537 1233 1533 1233 1504 1250 1508 1308 1508 1341 4750 1333 4754 1300 4745 1262 4712 1262"/>
+                        </Shape>
+                        <String CONTENT="European. — In the Greek legend of the Argonauts, Medea and Jason, pursued in their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l4" HPOS="1429" VPOS="1345" WIDTH="3325" HEIGHT="92" BASELINE="1429 1404 4754 1404" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1429 1404 1429 1437 4754 1437 4754 1404 4754 1345 1429 1345 1429 1404"/>
+                        </Shape>
+                        <String CONTENT="flight by Medea’s father, kill her brother, and scatter the fragments of his body on the sea."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l5" HPOS="1425" VPOS="1437" WIDTH="2891" HEIGHT="92" BASELINE="1429 1500 4316 1491" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1429 1500 1429 1529 4312 1525 4316 1491 4304 1437 1425 1441 1429 1500"/>
+                        </Shape>
+                        <String CONTENT="Her father pausing for the burial of the remains, they gain time for their escape."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l6" HPOS="1233" VPOS="1525" WIDTH="3529" HEIGHT="108" BASELINE="1237 1600 4762 1583" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1237 1600 1237 1633 4758 1616 4762 1583 4750 1525 1233 1537 1237 1600"/>
+                        </Shape>
+                        <String CONTENT="3. The magic flight, or the throwing-back by pursued people of different objects, such as a chip of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l7" HPOS="1425" VPOS="1620" WIDTH="3329" HEIGHT="92" BASELINE="1429 1679 4754 1687" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1429 1679 1425 1704 4745 1712 4754 1687 4750 1629 1429 1620 1429 1679"/>
+                        </Shape>
+                        <String CONTENT="wood, a stone, etc., which turn into a forest, a mountain-ridge, or a river (pp. 112, 187, 257)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l8" HPOS="1500" VPOS="1712" WIDTH="3250" HEIGHT="96" BASELINE="1504 1775 4750 1766" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 1775 1504 1808 4745 1800 4750 1766 4737 1712 1500 1716 1504 1775"/>
+                        </Shape>
+                        <String CONTENT="Coasts of Northern and Southern British Columbia. — A pursued deer throws back a piece"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l9" HPOS="1429" VPOS="1812" WIDTH="3325" HEIGHT="92" BASELINE="1429 1870 4754 1870" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1429 1870 1429 1900 4750 1904 4754 1870 4754 1812 1429 1812 1429 1870"/>
+                        </Shape>
+                        <String CONTENT="of fat, which turns into a lake; he then throws some of his hair, which turns into woods (BOAS,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l10" HPOS="1425" VPOS="1904" WIDTH="2358" HEIGHT="91" BASELINE="1429 1966 3783 1958" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1429 1966 1429 1995 3779 1991 3783 1958 3770 1904 1425 1908 1429 1966"/>
+                        </Shape>
+                        <String CONTENT="Indianische Sagen, p. 187). (See also pp. 99, 164, 224, 240, 268)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l11" HPOS="1504" VPOS="2000" WIDTH="3008" HEIGHT="91" BASELINE="1504 2058 4512 2058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 2058 1504 2091 4512 2091 4512 2058 4512 2000 1504 2000 1504 2058"/>
+                        </Shape>
+                        <String CONTENT="Cumberland Sound. — For a similar episode, see BOAS, Baffin-Land Eskimo, p. 177."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l12" HPOS="1508" VPOS="2095" WIDTH="2487" HEIGHT="88" BASELINE="1508 2150 3995 2150" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 2150 1508 2175 3991 2183 3995 2150 3995 2095 1508 2095 1508 2150"/>
+                        </Shape>
+                        <String CONTENT="Central Eskimo. — A similar episode (BOAS, Central Eskimo, p. 619)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l13" HPOS="1495" VPOS="2183" WIDTH="3259" HEIGHT="92" BASELINE="1500 2245 4754 2237" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 2245 1500 2275 4750 2266 4754 2237 4741 2183 1495 2187 1500 2245"/>
+                        </Shape>
+                        <String CONTENT="Athapascan. — Pursued men throw parts of a caribou stomach over their shoulders, which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l14" HPOS="1425" VPOS="2279" WIDTH="2704" HEIGHT="91" BASELINE="1425 2337 4129 2337" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1425 2337 1425 2370 4129 2370 4129 2337 4129 2279 1425 2279 1425 2337"/>
+                        </Shape>
+                        <String CONTENT="are transformed into mountains (BOAS, Traditions of the Ts’ets’āˊut, p. 260)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l15" HPOS="1500" VPOS="2366" WIDTH="3254" HEIGHT="100" BASELINE="1504 2433 4754 2420" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 2433 1504 2466 4750 2458 4754 2420 4741 2366 1500 2375 1504 2433"/>
+                        </Shape>
+                        <String CONTENT="Coast of Washington. — Wild-cat, pursued by a woman-monster, turns his dog into a mountain,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l16" HPOS="1420" VPOS="2458" WIDTH="2609" HEIGHT="104" BASELINE="1425 2525 4029 2512" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1425 2525 1425 2562 4025 2562 4029 2512 4016 2458 1420 2466 1425 2525"/>
+                        </Shape>
+                        <String CONTENT="which the old woman has to climb (FARRAND, Quinault Indians, p. 116)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l17" HPOS="1495" VPOS="2550" WIDTH="3259" HEIGHT="100" BASELINE="1500 2612 4754 2600" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 2612 1500 2650 4750 2637 4754 2600 4741 2550 1495 2558 1500 2612"/>
+                        </Shape>
+                        <String CONTENT="Samoyed. — Two women, pursued by a cannibal, throw back a comb and a steel of a strike-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l18" HPOS="1412" VPOS="2625" WIDTH="3333" HEIGHT="120" BASELINE="1416 2716 4745 2700" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 2716 1416 2745 4741 2733 4745 2700 4737 2645 3916 2625 3912 2625 3908 2625 3904 2625 3904 2629 3883 2645 1491 2637 1487 2637 1483 2637 1412 2658 1416 2716"/>
+                        </Shape>
+                        <String CONTENT="a-light, which turn into a forest and a mountain (CASTREN, Ethnologische Vorlesungen, p. 165)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l19" HPOS="1491" VPOS="2741" WIDTH="3263" HEIGHT="92" BASELINE="1495 2804 4754 2795" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 2804 1495 2833 4750 2825 4754 2795 4741 2741 1491 2745 1495 2804"/>
+                        </Shape>
+                        <String CONTENT="Russian. — Episodes of the magic flight are found in the tales of Russians on the Kolyma"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l20" HPOS="1416" VPOS="2833" WIDTH="3146" HEIGHT="96" BASELINE="1420 2900 4562 2891" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 2900 1420 2929 4558 2920 4562 2891 4550 2833 1416 2837 1420 2900"/>
+                        </Shape>
+                        <String CONTENT="and Anadyr Rivers, and of the Russianized Yukaghir (BOGORAS, Anthropologist, p. 673)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l21" HPOS="1220" VPOS="2912" WIDTH="3534" HEIGHT="138" BASELINE="1225 3000 4754 2979" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1220 2966 1225 3000 1225 3050 2033 3020 2304 3037 2308 3037 2829 3016 3091 3041 3095 3041 3583 3012 3991 3037 3995 3037 4208 3008 4712 3029 4716 3029 4720 3029 4725 3029 4754 3004 4754 2979 4745 2925 2637 2912 2633 2912 2445 2933 1937 2916 1933 2916 1929 2916 1925 2916 1900 2937 1337 2920 1333 2920 1241 2937 1220 2966"/>
+                        </Shape>
+                        <String CONTENT="4. Emeˊmqut kills the ancient ancestral old woman, takes off her skin, and puts it on in order to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l22" HPOS="1416" VPOS="3033" WIDTH="842" HEIGHT="87" BASELINE="1416 3087 2258 3087" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 3087 1416 3120 2258 3120 2258 3087 2258 3033 1416 3033 1416 3087"/>
+                        </Shape>
+                        <String CONTENT="look like her (p. 322)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l23" HPOS="1487" VPOS="3108" WIDTH="3263" HEIGHT="100" BASELINE="1491 3179 4750 3162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 3179 1491 3208 4745 3195 4750 3162 4737 3108 1487 3120 1491 3179"/>
+                        </Shape>
+                        <String CONTENT="Mongol-Turk. — Geser kills the monster Dyr and his horse. He puts on Dyr’s skin in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l24" HPOS="1416" VPOS="3204" WIDTH="3329" HEIGHT="104" BASELINE="1420 3270 4745 3258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 3270 1420 3308 4741 3308 4745 3258 4733 3204 1416 3212 1420 3270"/>
+                        </Shape>
+                        <String CONTENT="order to look like him, and on his own steed he puts the skin of the killed horse (POTANIN,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l25" HPOS="1433" VPOS="3308" WIDTH="1058" HEIGHT="92" BASELINE="1433 3366 2491 3366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1433 3366 1433 3400 2491 3400 2491 3366 2491 3308 1433 3308 1433 3366"/>
+                        </Shape>
+                        <String CONTENT="Voyage of 1884-86, II, p. 26)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l26" HPOS="1495" VPOS="3391" WIDTH="3255" HEIGHT="96" BASELINE="1500 3454 4750 3445" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 3454 1500 3487 4745 3479 4750 3445 4737 3391 1495 3395 1500 3454"/>
+                        </Shape>
+                        <String CONTENT="A woman-monster kills a young beauty, takes off the skin of her face and puts it on, in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l27" HPOS="1412" VPOS="3487" WIDTH="2192" HEIGHT="96" BASELINE="1416 3554 3604 3541" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 3554 1416 3583 3600 3575 3604 3541 3591 3487 1412 3495 1416 3554"/>
+                        </Shape>
+                        <String CONTENT="order to look like the beautiful woman (KHUDYAKOFF, p. 82)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l28" HPOS="1491" VPOS="3566" WIDTH="3259" HEIGHT="113" BASELINE="1495 3645 4750 3625" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 3645 1495 3679 4745 3658 4750 3625 4737 3566 1491 3587 1495 3645"/>
+                        </Shape>
+                        <String CONTENT="Algonquin. — Manabozho kills a female spirit in the disguise of an old woman, takes off"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l29" HPOS="1412" VPOS="3670" WIDTH="2533" HEIGHT="96" BASELINE="1416 3733 3945 3725" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 3733 1416 3766 3941 3758 3945 3725 3933 3670 1412 3675 1416 3733"/>
+                        </Shape>
+                        <String CONTENT="her skin, and puts it on in order to look like her (SCHOOLCRAFT, p.41)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l30" HPOS="1491" VPOS="3762" WIDTH="2775" HEIGHT="100" BASELINE="1495 3833 4266 3820" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 3833 1495 3862 4262 3850 4266 3820 4254 3762 1491 3770 1495 3833"/>
+                        </Shape>
+                        <String CONTENT="He kills the prince of serpents, takes off his skin, and puts it on (Ibid., p.42)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l31" HPOS="1500" VPOS="3854" WIDTH="3254" HEIGHT="104" BASELINE="1504 3925 4754 3908" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 3925 1504 3958 4750 3941 4754 3908 4741 3854 1500 3866 1504 3925"/>
+                        </Shape>
+                        <String CONTENT="Central Eskimo. — Old woman kills young woman, and puts on her skin (BOAS, Central"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l32" HPOS="1416" VPOS="3954" WIDTH="609" HEIGHT="96" BASELINE="1420 4012 2025 4020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 4012 1416 4041 2016 4050 2025 4020 2025 3962 1420 3954 1420 4012"/>
+                        </Shape>
+                        <String CONTENT="Eskimo, p. 624)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l33" HPOS="1491" VPOS="4041" WIDTH="3259" HEIGHT="104" BASELINE="1495 4112 4750 4095" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 4112 1495 4145 4745 4129 4750 4095 4737 4041 1491 4054 1495 4112"/>
+                        </Shape>
+                        <String CONTENT="Athapascan. — Fisher and Marten kill two women and put on their skins, in order to look"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l34" HPOS="1420" VPOS="4133" WIDTH="1659" HEIGHT="96" BASELINE="1425 4200 3079 4204" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1425 4200 1420 4229 3075 4229 3079 4204 3075 4145 1425 4133 1425 4200"/>
+                        </Shape>
+                        <String CONTENT="like them (FARRAND, Chilcotin Indians, p. 41)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l35" HPOS="1229" VPOS="4229" WIDTH="2879" HEIGHT="112" BASELINE="1233 4304 4108 4287" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1229 4283 1233 4304 1233 4341 4108 4312 4108 4287 4095 4229 1266 4241 1229 4283"/>
+                        </Shape>
+                        <String CONTENT="5. Animals throw off their skins and turn into human beings (pp. 131, 156, 338)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l36" HPOS="1491" VPOS="4320" WIDTH="3259" HEIGHT="96" BASELINE="1495 4391 4750 4375" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 4391 1495 4416 4750 4400 4750 4375 4737 4320 1491 4333 1495 4391"/>
+                        </Shape>
+                        <String CONTENT="Mongol-Turk and European. — In the tales of the Old World, episodes occur in which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l37" HPOS="1412" VPOS="4412" WIDTH="3329" HEIGHT="104" BASELINE="1416 4483 4741 4466" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 4483 1416 4516 4737 4500 4741 4466 4729 4412 1412 4425 1416 4483"/>
+                        </Shape>
+                        <String CONTENT="female birds (mainly swans) take off their plumage, and bathe in the form of women; for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l38" HPOS="1408" VPOS="4504" WIDTH="3337" HEIGHT="104" BASELINE="1412 4579 4745 4558" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1412 4579 1412 4608 4741 4591 4745 4558 4733 4504 1408 4520 1412 4579"/>
+                        </Shape>
+                        <String CONTENT="example, story of seven storks (KHUDYAKOFF, p. 76), tales of three Swan-Women (Traditions"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l39" HPOS="1420" VPOS="4600" WIDTH="2771" HEIGHT="104" BASELINE="1425 4679 4191 4662" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1425 4679 1425 4704 4187 4687 4191 4662 4183 4608 1487 4600 1483 4600 1479 4600 1420 4620 1425 4679"/>
+                        </Shape>
+                        <String CONTENT="of the Buryat, pp. 114, 115, 125), tale of Swan-Women (POTANIN, IV, p. 24)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l40" HPOS="1491" VPOS="4691" WIDTH="3254" HEIGHT="121" BASELINE="1495 4762 4745 4745" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 4762 1495 4812 4741 4783 4745 4745 4733 4691 1491 4704 1495 4762"/>
+                        </Shape>
+                        <String CONTENT="Coast of Southern British Columbia. — Wolves take off their skins, and turn into men"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l41" HPOS="1416" VPOS="4779" WIDTH="1184" HEIGHT="112" BASELINE="1420 4862 2600 4850" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 4862 1420 4891 2595 4887 2600 4850 2591 4795 1808 4779 1804 4779 1800 4779 1795 4779 1770 4800 1445 4783 1441 4783 1437 4783 1433 4783 1416 4791 1420 4862"/>
+                        </Shape>
+                        <String CONTENT="(BOAS, Indianische Sagen, p. 86)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l42" HPOS="1504" VPOS="4887" WIDTH="2862" HEIGHT="92" BASELINE="1504 4945 4366 4945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 4945 1504 4979 4366 4979 4366 4945 4366 4887 1504 4887 1504 4945"/>
+                        </Shape>
+                        <String CONTENT="Thunder-birds take off their plumage, and turn into human beings (Ibid., p. 97)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l43" HPOS="1495" VPOS="4983" WIDTH="2621" HEIGHT="87" BASELINE="1500 5041 4116 5037" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 5041 1500 5070 4112 5066 4116 5037 4104 4983 1495 4983 1500 5041"/>
+                        </Shape>
+                        <String CONTENT="Geese take off their plumage, and turn into human beings (Ibid., p. 147)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l44" HPOS="1500" VPOS="5070" WIDTH="2633" HEIGHT="96" BASELINE="1504 5133 4133 5125" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 5133 1504 5166 4129 5158 4133 5125 4120 5070 1500 5075 1504 5133"/>
+                        </Shape>
+                        <String CONTENT="Eagles take off their plumage, and turn into human beings (Ibid., p. 203)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l45" HPOS="1504" VPOS="5150" WIDTH="3250" HEIGHT="133" BASELINE="1508 5233 4754 5208" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 5233 1508 5283 4754 5237 4754 5208 4741 5150 1504 5175 1508 5233"/>
+                        </Shape>
+                        <String CONTENT="Cumberland Sound. — A fox takes off her skin, and turns into a woman (BOAS, Baffin-Land"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l46" HPOS="1420" VPOS="5270" WIDTH="609" HEIGHT="92" BASELINE="1420 5325 2029 5325" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 5325 1420 5362 2029 5362 2029 5325 2029 5270 1420 5270 1420 5325"/>
+                        </Shape>
+                        <String CONTENT="Eskimo, p. 224)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l47" HPOS="1500" VPOS="5341" WIDTH="3250" HEIGHT="113" BASELINE="1504 5420 4750 5395" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 5420 1504 5454 4745 5429 4750 5395 4737 5341 1500 5362 1504 5420"/>
+                        </Shape>
+                        <String CONTENT="Athapascan. — A woman destroys the dog-blanket of her children, and they retain human"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l48" HPOS="1412" VPOS="5429" WIDTH="1463" HEIGHT="116" BASELINE="1416 5512 2875 5504" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 5512 1416 5545 2870 5541 2875 5504 2866 5450 2145 5429 2141 5429 2033 5450 1450 5433 1445 5433 1441 5433 1437 5433 1412 5445 1416 5512"/>
+                        </Shape>
+                        <String CONTENT="form (FARRAND, Chilcotin Indians, p. 9)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l49" HPOS="1504" VPOS="5516" WIDTH="3250" HEIGHT="121" BASELINE="1508 5604 4754 5583" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 5604 1508 5637 4750 5616 4754 5583 4741 5516 1504 5545 1508 5604"/>
+                        </Shape>
+                        <String CONTENT="A marmot takes off her skin, and is transformed into a stout woman (BOAS, Traditions of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l50" HPOS="1420" VPOS="5641" WIDTH="825" HEIGHT="88" BASELINE="1420 5700 2245 5700" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 5700 1420 5729 2245 5729 2245 5700 2245 5641 1420 5641 1420 5700"/>
+                        </Shape>
+                        <String CONTENT="the Ts’ets’āˊut, p. 263)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l51" HPOS="1225" VPOS="5725" WIDTH="2433" HEIGHT="95" BASELINE="1229 5791 3658 5779" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1266 5741 1225 5775 1229 5791 1229 5820 3654 5812 3658 5779 3645 5725 1266 5733 1266 5741"/>
+                        </Shape>
+                        <String CONTENT="6. Big-Raven makes wooden reindeer, and they come to life (p. 22)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l52" HPOS="1329" VPOS="5820" WIDTH="2354" HEIGHT="92" BASELINE="1333 5883 3683 5875" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1333 5883 1333 5912 3679 5904 3683 5875 3670 5820 1329 5825 1333 5883"/>
+                        </Shape>
+                        <String CONTENT="Yiñeˊa-ñeˊut makes a wooden whale, and it comes to life (p. 232)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l53" HPOS="1325" VPOS="5912" WIDTH="1537" HEIGHT="96" BASELINE="1329 5983 2862 5966" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1325 5962 1329 5983 1329 6008 2862 6008 2862 5966 2850 5912 1341 5925 1325 5962"/>
+                        </Shape>
+                        <String CONTENT="Emeˊmqut makes a wooden whale (p. 286)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l54" HPOS="1500" VPOS="5995" WIDTH="3250" HEIGHT="105" BASELINE="1504 6070 4750 6050" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 6070 1504 6100 4750 6079 4750 6050 4737 5995 1500 6012 1504 6070"/>
+                        </Shape>
+                        <String CONTENT="Mongol-Turk. — Geser makes a horse from bark, and it comes to life (POTANIN, Voyage"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l55" HPOS="1433" VPOS="6108" WIDTH="675" HEIGHT="92" BASELINE="1433 6166 2108 6166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1433 6166 1433 6200 2108 6200 2108 6166 2108 6108 1433 6108 1433 6166"/>
+                        </Shape>
+                        <String CONTENT="of 1884-86, p. 62)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-414_l56" HPOS="1500" VPOS="6170" WIDTH="2625" HEIGHT="117" BASELINE="1504 6254 4125 6245" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 6254 1504 6287 4125 6279 4125 6245 4116 6191 2812 6170 2808 6170 2804 6170 2800 6170 2766 6191 1537 6175 1533 6175 1529 6175 1525 6175 1500 6187 1504 6254"/>
+                        </Shape>
+                        <String CONTENT="Seven travellers make a wooden bird, and it comes to life (Ibid., p. 148)."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

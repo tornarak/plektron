@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-105.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-105.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-105" HPOS="1118" VPOS="1161" WIDTH="3551" HEIGHT="5261"><TextLine ID="mz_2-105_l2" HPOS="2280" VPOS="1187" WIDTH="1209" HEIGHT="108" BASELINE="2284 1261 3489 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3463 1187 2293 1191 2280 1204 2284 1261 2284 1295 3485 1287 3489 1252 3476 1196 3463 1187"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l1" HPOS="4456" VPOS="1161" WIDTH="182" HEIGHT="152" BASELINE="4460 1261 4638 1248" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4625 1178 4595 1165 4582 1165 4556 1161 4504 1178 4495 1187 4456 1226 4460 1261 4460 1291 4508 1313 4513 1313 4517 1313 4521 1313 4638 1278 4638 1248 4634 1243 4625 1178"/>
+                        </Shape>
+                        <String CONTENT="467"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l3" HPOS="1122" VPOS="1373" WIDTH="3534" HEIGHT="143" BASELINE="1127 1473 4656 1460" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4643 1395 4565 1373 4560 1373 4556 1373 4200 1395 4148 1373 4144 1373 4140 1373 4135 1373 4131 1373 4101 1395 3797 1373 3793 1373 3602 1395 3528 1373 3524 1373 3520 1373 3515 1373 3459 1404 3091 1404 3056 1378 3052 1378 3047 1378 3043 1378 3039 1378 2982 1399 2796 1378 2791 1378 2787 1378 2722 1399 2514 1378 2510 1378 2184 1404 2007 1382 2002 1382 1851 1404 1677 1386 1643 1386 1599 1391 1595 1391 1552 1404 1504 1391 1469 1395 1426 1395 1413 1395 1387 1404 1231 1399 1209 1404 1166 1404 1122 1404 1127 1473 1127 1495 1491 1516 1495 1516 1500 1516 1504 1516 1534 1495 2054 1512 2059 1512 2336 1490 4651 1490 4656 1460 4651 1404 4643 1395"/>
+                        </Shape>
+                        <String CONTENT="Fig. 1), three stakes are driven at each corner of an elongated rectangle."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l4" HPOS="1127" VPOS="1495" WIDTH="3529" HEIGHT="125" BASELINE="1131 1586 4656 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 1586 1131 1616 4647 1620 4656 1577 4647 1521 4400 1521 4369 1495 4365 1495 4361 1495 4356 1495 4235 1521 3949 1521 3901 1495 3897 1495 3893 1495 3888 1495 3828 1516 3702 1495 3697 1495 3580 1516 3455 1495 3450 1495 3182 1516 2826 1499 2822 1499 2817 1499 2813 1499 2783 1521 2644 1499 2640 1499 2635 1499 2566 1521 2241 1499 2236 1499 2232 1499 2167 1521 1127 1516 1131 1586"/>
+                        </Shape>
+                        <String CONTENT="These stakes meet at the top, thus forming tripods. Two long cross-beams,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l5" HPOS="1122" VPOS="1642" WIDTH="3538" HEIGHT="95" BASELINE="1122 1698 4660 1698" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1698 1122 1737 4656 1737 4660 1698 4656 1642 1122 1642 1122 1698"/>
+                        </Shape>
+                        <String CONTENT="the long sides of the platform, are placed on top of these tripods, and are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l6" HPOS="1122" VPOS="1763" WIDTH="3534" HEIGHT="100" BASELINE="1122 1824 4656 1824" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1824 1122 1850 4651 1863 4656 1824 4656 1763 1122 1763 1122 1824"/>
+                        </Shape>
+                        <String CONTENT="supported in two or three places by additional posts. Across these long"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l7" HPOS="1122" VPOS="1876" WIDTH="3538" HEIGHT="95" BASELINE="1122 1941 4660 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1941 1122 1971 4656 1971 4660 1941 4656 1884 1122 1876 1122 1941"/>
+                        </Shape>
+                        <String CONTENT="beams, and tied to them with thongs, four or five cross-pieces are laid at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l8" HPOS="1118" VPOS="1993" WIDTH="3538" HEIGHT="121" BASELINE="1122 2062 4656 2049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2062 1122 2093 1257 2114 1261 2114 1387 2093 2046 2110 2050 2110 3364 2088 3472 2110 3476 2110 3819 2084 4101 2106 4105 2106 4109 2106 4157 2084 4309 2106 4313 2106 4651 2084 4656 2049 4643 1993 1118 2001 1122 2062"/>
+                        </Shape>
+                        <String CONTENT="equal distances from one another. These are supported in the middle by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l9" HPOS="1118" VPOS="2093" WIDTH="3542" HEIGHT="134" BASELINE="1122 2188 4660 2175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2188 1122 2227 4656 2201 4660 2175 4651 2114 3563 2093 3559 2093 3554 2093 3468 2114 2406 2097 2401 2097 1118 2123 1122 2188"/>
+                        </Shape>
+                        <String CONTENT="posts on which rests the platform, which is made of long stakes or of split"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l10" HPOS="1118" VPOS="2210" WIDTH="3533" HEIGHT="125" BASELINE="1122 2305 4651 2292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2305 1122 2335 4647 2327 4651 2292 4647 2236 4578 2210 4573 2210 4569 2210 4565 2210 4521 2231 4313 2210 4309 2210 4304 2210 4300 2210 4270 2236 4062 2236 3875 2210 3871 2210 3667 2231 3615 2210 3611 2210 3606 2210 3602 2210 3598 2210 3567 2231 3411 2214 3407 2214 3403 2214 3346 2236 3247 2214 3242 2214 3008 2236 2878 2214 2874 2214 2869 2214 2800 2236 2718 2214 2713 2214 2709 2214 2531 2236 2449 2214 2445 2214 2440 2214 2193 2240 1946 2218 1942 2218 1118 2231 1122 2305"/>
+                        </Shape>
+                        <String CONTENT="logs. The storehouse is placed in the middle of such a platform. It is in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l11" HPOS="1118" VPOS="2331" WIDTH="3542" HEIGHT="121" BASELINE="1122 2426 4660 2413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2426 1122 2452 4656 2439 4660 2413 4651 2357 4274 2331 4270 2331 4265 2331 4200 2353 4144 2331 4140 2331 4135 2331 4023 2353 3958 2331 3953 2331 3949 2331 3823 2353 3372 2335 3368 2335 3364 2335 3359 2335 3325 2357 2384 2335 2380 2335 2375 2335 2371 2335 2345 2357 2236 2340 2232 2340 2085 2361 2024 2340 2020 2340 2015 2340 1539 2361 1348 2340 1343 2340 1339 2340 1278 2361 1170 2340 1166 2340 1161 2340 1157 2340 1118 2357 1122 2426"/>
+                        </Shape>
+                        <String CONTENT="the form of a gable-roof. Two logs or rafters, the upper ends of which are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l12" HPOS="1118" VPOS="2465" WIDTH="3542" HEIGHT="113" BASELINE="1122 2548 4660 2526" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2548 1122 2578 4656 2561 4660 2526 4651 2470 1304 2465 1300 2465 1118 2487 1122 2548"/>
+                        </Shape>
+                        <String CONTENT="so tied together as to form an acute angle, are placed three or four metres"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l13" HPOS="1118" VPOS="2578" WIDTH="3542" HEIGHT="130" BASELINE="1122 2660 4660 2652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2660 1122 2686 1998 2686 2210 2708 2215 2708 2219 2708 2293 2686 2462 2708 2466 2708 2471 2708 2475 2708 2514 2686 3104 2704 3108 2704 3112 2704 3117 2704 3147 2682 3667 2682 3828 2704 3832 2704 3836 2704 3910 2682 4053 2704 4057 2704 4062 2704 4122 2682 4148 2704 4153 2704 4157 2704 4161 2708 4408 2708 4408 2704 4413 2704 4482 2682 4617 2704 4621 2704 4625 2704 4630 2704 4660 2678 4660 2652 4651 2595 1161 2578 1157 2578 1153 2578 1148 2578 1118 2591 1122 2660"/>
+                        </Shape>
+                        <String CONTENT="distant from two other logs tied in like manner. The two angles are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l14" HPOS="1118" VPOS="2691" WIDTH="3542" HEIGHT="143" BASELINE="1122 2786 4660 2773" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2786 1122 2812 2210 2834 2215 2834 2393 2808 3173 2829 3177 2829 3182 2829 3229 2808 4400 2825 4404 2825 4408 2825 4482 2803 4556 2825 4560 2825 4565 2825 4569 2825 4660 2799 4660 2773 4651 2717 4027 2691 4023 2691 4018 2691 3945 2712 3884 2691 3880 2691 3875 2691 3871 2691 3867 2691 3836 2712 3030 2695 3026 2695 2921 2717 2813 2695 2809 2695 2804 2695 2713 2717 2484 2695 2479 2695 2358 2717 2306 2695 2302 2695 2297 2695 2293 2695 2228 2721 1530 2699 1526 2699 1118 2725 1122 2786"/>
+                        </Shape>
+                        <String CONTENT="connected by a ridge-pole. From the ridge down, on each side, poles are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l15" HPOS="1118" VPOS="2808" WIDTH="3542" HEIGHT="138" BASELINE="1122 2907 4660 2894" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2907 1122 2946 4656 2920 4660 2894 4656 2834 4586 2808 4582 2808 4578 2808 4170 2829 4062 2808 4057 2808 4053 2808 3971 2829 3919 2808 3914 2808 3910 2808 3906 2808 3901 2808 3875 2829 3750 2808 3745 2808 3741 2808 3676 2829 3502 2808 3498 2808 3494 2808 3398 2838 3039 2838 2973 2812 2969 2812 2965 2812 2800 2834 2705 2812 2700 2812 2696 2812 2692 2812 2687 2812 2653 2834 2271 2816 2267 2816 2263 2816 2258 2816 2228 2842 1890 2842 1794 2816 1790 2816 1786 2816 1781 2816 1721 2838 1578 2816 1573 2816 1452 2838 1387 2816 1382 2816 1378 2816 1274 2838 1196 2816 1192 2816 1187 2816 1183 2816 1118 2838 1122 2907"/>
+                        </Shape>
+                        <String CONTENT="placed. All the spaces between the poles are carefully filled with hay. To"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l16" HPOS="1122" VPOS="2933" WIDTH="3538" HEIGHT="135" BASELINE="1127 3029 4660 3011" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 3029 1127 3068 4656 3042 4660 3011 4651 2951 2908 2933 2904 2933 2900 2933 2895 2933 2865 2955 1192 2942 1187 2942 1183 2942 1122 2964 1127 3029"/>
+                        </Shape>
+                        <String CONTENT="give greater firmness to the sloping sides of the storehouse, heavy logs are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l17" HPOS="1122" VPOS="3068" WIDTH="3542" HEIGHT="104" BASELINE="1127 3141 4664 3128" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 3141 1127 3172 4660 3159 4664 3128 4651 3068 1122 3072 1127 3141"/>
+                        </Shape>
+                        <String CONTENT="leaned against them, reaching up to the ridge. The two ends are formed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l18" HPOS="1127" VPOS="3189" WIDTH="3537" HEIGHT="104" BASELINE="1131 3258 4664 3250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3258 1131 3293 4660 3284 4664 3250 4656 3193 1127 3189 1131 3258"/>
+                        </Shape>
+                        <String CONTENT="by stakes put in a somewhat slanting position. Into one of the sloping sides"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l19" HPOS="1122" VPOS="3293" WIDTH="3538" HEIGHT="121" BASELINE="1127 3379 4660 3371" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 3379 1127 3414 4656 3405 4660 3371 4651 3315 2917 3293 2913 3293 2908 3293 2839 3315 1157 3297 1153 3297 1148 3297 1144 3297 1122 3310 1127 3379"/>
+                        </Shape>
+                        <String CONTENT="facing the ladder, a frame is put, in which a door swings on wooden hinges."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l20" HPOS="1127" VPOS="3410" WIDTH="3533" HEIGHT="130" BASELINE="1131 3501 4660 3492" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3501 1131 3527 4651 3540 4660 3492 4651 3436 4478 3410 4473 3410 4469 3410 4413 3436 3988 3436 3949 3410 3945 3410 3940 3410 3936 3410 3828 3431 3684 3410 3680 3410 3572 3431 3407 3410 3403 3410 3398 3410 3346 3431 3320 3410 3316 3410 3312 3410 3307 3410 2969 3431 2913 3410 2908 3410 2904 3410 2900 3410 2895 3410 2861 3436 2618 3414 2614 3414 2501 3436 2241 3414 2236 3414 2232 3414 2176 3436 2115 3414 2111 3414 2106 3414 1127 3427 1131 3501"/>
+                        </Shape>
+                        <String CONTENT="The platform around the storehouse is fenced in. For this purpose, long"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l21" HPOS="1118" VPOS="3548" WIDTH="3546" HEIGHT="104" BASELINE="1122 3622 4664 3609" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3622 1122 3652 4660 3639 4664 3609 4651 3548 1118 3557 1122 3622"/>
+                        </Shape>
+                        <String CONTENT="stakes (four or six on each side) are driven into the ground around the longer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l22" HPOS="1118" VPOS="3648" WIDTH="3542" HEIGHT="126" BASELINE="1122 3743 4660 3730" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3743 1122 3774 4656 3761 4660 3730 4651 3670 3945 3648 3940 3648 3802 3670 3667 3648 3663 3648 3541 3670 3489 3648 3485 3648 3481 3648 3476 3648 3472 3648 3433 3674 2601 3652 2596 3652 2475 3674 2184 3657 2180 3657 2176 3657 2171 3657 2141 3678 1183 3657 1179 3657 1174 3657 1118 3674 1122 3743"/>
+                        </Shape>
+                        <String CONTENT="sides of the platform. These stakes are as high as the ridge of the storehouse."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l23" HPOS="1131" VPOS="3791" WIDTH="3533" HEIGHT="100" BASELINE="1135 3860 4664 3852" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3860 1135 3891 4660 3882 4664 3852 4656 3795 1131 3791 1135 3860"/>
+                        </Shape>
+                        <String CONTENT="To keep them from moving, they are fastened in notches in the cross-beams"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l24" HPOS="1122" VPOS="3895" WIDTH="3542" HEIGHT="139" BASELINE="1127 3982 4664 3964" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 3982 1127 4012 1460 4012 1534 4034 1539 4034 1543 4034 1898 4012 3476 4025 3481 4025 3485 4025 3533 4003 3563 4025 3567 4025 3572 4025 3576 4025 3580 4025 3663 4003 3728 4025 3732 4025 3736 4025 3741 4025 3836 3999 3949 4021 3953 4021 4660 3999 4664 3964 4656 3908 2011 3895 2007 3895 2002 3895 1959 3917 1196 3899 1192 3899 1187 3899 1122 3921 1127 3982"/>
+                        </Shape>
+                        <String CONTENT="of the platform. Through holes in the upper part of the stakes, above the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l25" HPOS="1122" VPOS="4008" WIDTH="3542" HEIGHT="139" BASELINE="1127 4103 4664 4090" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 4103 1127 4147 4660 4121 4664 4090 4656 4034 4339 4008 4335 4008 4157 4029 4122 4008 4118 4008 4114 4008 4109 4008 4105 4008 4053 4029 3988 4008 3984 4008 3979 4008 3975 4008 3927 4034 3572 4034 3489 4008 3485 4008 3481 4008 3476 4008 3403 4034 2354 4012 2349 4012 2345 4012 2276 4038 1192 4016 1187 4016 1183 4016 1122 4038 1127 4103"/>
+                        </Shape>
+                        <String CONTENT="platform, rails are put, which form the fence. The part of the platform"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l26" HPOS="1135" VPOS="4155" WIDTH="3529" HEIGHT="96" BASELINE="1135 4216 4664 4216" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4216 1135 4251 4664 4251 4664 4216 4664 4155 1135 4155 1135 4216"/>
+                        </Shape>
+                        <String CONTENT="where the ladder is placed is not fenced in. The fence around the platform"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l27" HPOS="1127" VPOS="4272" WIDTH="3537" HEIGHT="96" BASELINE="1131 4337 4664 4329" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4337 1131 4368 4660 4359 4664 4329 4656 4272 1127 4272 1131 4337"/>
+                        </Shape>
+                        <String CONTENT="is for the safety of women and children. Fish, nets, skins, and other house-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l28" HPOS="1131" VPOS="4389" WIDTH="3533" HEIGHT="100" BASELINE="1135 4454 4664 4446" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4454 1135 4489 4660 4480 4664 4446 4656 4389 1131 4389 1135 4454"/>
+                        </Shape>
+                        <String CONTENT="hold articles, are often hung on it. The ladder for getting to the platform"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l29" HPOS="1127" VPOS="4515" WIDTH="3537" HEIGHT="100" BASELINE="1131 4580 4664 4571" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4580 1131 4606 4656 4615 4664 4571 4656 4515 1127 4515 1131 4580"/>
+                        </Shape>
+                        <String CONTENT="is like the one used for entering the house; but it is put in a slanting"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l30" HPOS="1131" VPOS="4619" WIDTH="3533" HEIGHT="130" BASELINE="1135 4701 4664 4693" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4701 1135 4749 4660 4723 4664 4693 4656 4636 1283 4619 1278 4619 1131 4641 1135 4701"/>
+                        </Shape>
+                        <String CONTENT="position, so that it is easier to get up to the platform than to get out of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l31" HPOS="1131" VPOS="4753" WIDTH="3529" HEIGHT="104" BASELINE="1135 4818 4660 4810" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4818 1135 4849 4651 4857 4660 4810 4651 4753 1131 4753 1135 4818"/>
+                        </Shape>
+                        <String CONTENT="house. When leaving the winter house for a summer village, or vice versâ,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l32" HPOS="1127" VPOS="4857" WIDTH="2709" HEIGHT="113" BASELINE="1131 4940 3836 4931" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4940 1131 4970 3832 4961 3836 4931 3828 4875 1166 4857 1161 4857 1157 4857 1153 4857 1127 4870 1131 4940"/>
+                        </Shape>
+                        <String CONTENT="the storehouse ladder is removed and put on the platform."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l33" HPOS="1343" VPOS="4987" WIDTH="3326" HEIGHT="104" BASELINE="1348 5057 4669 5048" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1348 5057 1348 5091 4664 5083 4669 5048 4656 4987 1343 4992 1348 5057"/>
+                        </Shape>
+                        <String CONTENT="Poles are often fastened under the platform for hanging up clothes; and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l34" HPOS="1131" VPOS="5117" WIDTH="2449" HEIGHT="91" BASELINE="1131 5174 3580 5174" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 5174 1131 5208 3580 5208 3580 5174 3580 5117 1131 5117 1131 5174"/>
+                        </Shape>
+                        <String CONTENT="during the summer rains, fish are hung there to dry."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l35" HPOS="1352" VPOS="5226" WIDTH="3317" HEIGHT="104" BASELINE="1356 5299 4669 5291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1356 5299 1356 5330 4664 5321 4669 5291 4660 5230 1352 5226 1356 5299"/>
+                        </Shape>
+                        <String CONTENT="The settlements of Maritime Koryak (nɪˊmnɪm, nᴀˊmnᴀm, nᴇˊmnᴇm, or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l36" HPOS="1127" VPOS="5325" WIDTH="3537" HEIGHT="122" BASELINE="1131 5421 4664 5408" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 5421 1131 5447 4660 5438 4664 5408 4651 5338 3819 5347 3667 5325 3663 5325 3047 5351 2848 5330 2843 5330 2839 5330 2835 5330 2804 5356 2575 5356 2328 5330 2323 5330 2319 5330 2267 5356 2106 5334 2102 5334 1846 5356 1686 5334 1682 5334 1677 5334 1591 5356 1565 5334 1560 5334 1556 5334 1248 5334 1244 5334 1127 5356 1131 5421"/>
+                        </Shape>
+                        <String CONTENT="neˊmnem) often consist of but one house, as the settlements on the Tɪlqai"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l37" HPOS="1131" VPOS="5468" WIDTH="3533" HEIGHT="100" BASELINE="1135 5533 4664 5525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5533 1135 5568 4660 5559 4664 5525 4656 5468 1131 5468 1135 5533"/>
+                        </Shape>
+                        <String CONTENT="River, or those on the Poqač River, or those of the Kerek; but sometimes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l38" HPOS="1131" VPOS="5572" WIDTH="3538" HEIGHT="113" BASELINE="1135 5655 4669 5646" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5655 1135 5685 4664 5676 4669 5646 4660 5590 1174 5572 1170 5572 1166 5572 1161 5572 1131 5585 1135 5655"/>
+                        </Shape>
+                        <String CONTENT="they form villages of considerable size. For instance, in Kamenskoye there"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l39" HPOS="1131" VPOS="5689" WIDTH="3538" HEIGHT="135" BASELINE="1135 5776 4669 5767" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5776 1135 5802 2223 5824 2228 5824 2232 5824 2306 5802 3121 5819 3125 5819 3130 5819 3134 5819 3164 5798 3914 5798 3975 5819 3979 5819 3984 5819 3988 5819 4053 5798 4083 5819 4088 5819 4092 5819 4096 5824 4395 5824 4395 5819 4400 5819 4473 5798 4625 5819 4630 5819 4634 5819 4638 5819 4669 5793 4669 5767 4660 5711 2978 5689 2973 5689 2826 5711 1413 5694 1408 5694 1131 5715 1135 5776"/>
+                        </Shape>
+                        <String CONTENT="are about thirty houses inhabited during winter. From a distance this"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l40" HPOS="1135" VPOS="5832" WIDTH="3525" HEIGHT="100" BASELINE="1135 5893 4660 5893" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5893 1135 5928 4656 5932 4660 5893 4660 5832 1135 5832 1135 5893"/>
+                        </Shape>
+                        <String CONTENT="settlement, with its storm-roofs and its many storehouses scattered on all sides,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l41" HPOS="1135" VPOS="5936" WIDTH="3534" HEIGHT="126" BASELINE="1140 6019 4669 6006" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 6019 1140 6062 4664 6036 4669 6006 4660 5949 1196 5936 1192 5936 1187 5936 1135 5954 1140 6019"/>
+                        </Shape>
+                        <String CONTENT="gives one the impression of a large though singular town. In the settlement"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l42" HPOS="1131" VPOS="6053" WIDTH="3533" HEIGHT="113" BASELINE="1135 6136 4664 6127" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 6136 1135 6166 4660 6157 4664 6127 4651 6053 1131 6062 1135 6136"/>
+                        </Shape>
+                        <String CONTENT="Kuel there are from thirteen to fifteen inhabited houses in the summer, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l43" HPOS="1131" VPOS="6183" WIDTH="3533" HEIGHT="126" BASELINE="1135 6257 4664 6244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 6257 1135 6283 1751 6309 1755 6309 2362 6283 3264 6305 3268 6305 3585 6279 4252 6300 4257 6300 4261 6300 4304 6279 4330 6300 4335 6300 4339 6300 4343 6305 4625 6305 4625 6300 4630 6300 4634 6300 4664 6274 4664 6244 4651 6183 1131 6192 1135 6257"/>
+                        </Shape>
+                        <String CONTENT="seven or eight in winter. The peculiar impression made by these villages"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-105_l44" HPOS="1131" VPOS="6283" WIDTH="2718" HEIGHT="139" BASELINE="1135 6370 3849 6378" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 6370 1131 6400 1148 6417 1148 6422 1153 6422 1157 6422 1161 6422 3845 6404 3849 6378 3849 6313 3004 6287 3000 6287 2995 6287 2991 6287 2991 6292 2969 6313 2735 6313 2614 6287 2609 6287 2605 6287 2527 6309 2501 6283 2497 6283 2492 6283 2488 6283 2484 6283 2432 6305 2384 6283 2380 6283 2375 6283 2171 6305 1989 6283 1985 6283 1981 6283 1907 6305 1781 6283 1777 6283 1773 6283 1725 6305 1621 6283 1617 6283 1612 6283 1608 6283 1569 6309 1369 6309 1348 6287 1348 6283 1343 6283 1339 6283 1335 6283 1135 6300 1135 6370"/>
+                        </Shape>
+                        <String CONTENT="is shown in the view of Kuel given on Plate XXIII, Fig. 2."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

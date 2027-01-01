@@ -1,0 +1,198 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "148"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "Soon his wives went out, and, seeing that tears were running from his"
+  },
+  "3": {
+   "text": "lance, they said, “Our husband is dead now.” Then they tied some whale-"
+  },
+  "4": {
+   "text": "bone around their bodies. After a while, Kĭluˊ came and said to them, “Come,",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA"
+  },
+  "5": {
+   "text": "Illaˊ is calling you.” They went. Illaˊ said to his sister, “Make a bed for us:",
+   "native": "Illaˊ Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "6": {
+   "text": "we will lie down to sleep.” Kĭluˊ made the bed, and Illaˊ lay down with",
+   "native": "Kĭluˊ Illaˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "second": {
+    "43": {
+     "read": "Kĭluˊ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "Emeˊmqut’s wives. They tried to lie close to Illaˊ, and pricked and wounded",
+   "native": "Emeˊmqut’s Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "8": {
+   "text": "him all over. After a while, when they went outside, both stepped acciden-"
+  },
+  "9": {
+   "text": "tally upon the skin, and fell down into the lower world."
+  },
+  "10": {
+   "text": "Having fallen into the lower world, Emeˊmqut found himself in a vast",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "11": {
+   "text": "open country. He walked about, and came upon a dilapidated empty under-"
+  },
+  "12": {
+   "text": "ground house. This was the abode of Sun-Man’s daughter (Teikeˊmtɪlaᵋn-ña-",
+   "native": "Teikeˊmtɪlaᵋn-ña-",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B | ñ = n+U+0303",
+   "meaning": {
+    "Teikeˊmtɪlaᵋn-ña-": "Sun-Man’s daughter"
+   }
+  },
+  "13": {
+   "text": "vaˊkɪk). Her name was Mould-Woman (Iklā-ñaˊut). Sun-Man covered her",
+   "native": "vaˊkɪk Iklā-ñaˊut",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ā = a+U+0304 | ñ = n+U+0303",
+   "meaning": {
+    "Iklā-ñaˊut": "Mould-Woman"
+   }
+  },
+  "14": {
+   "text": "with a coating of mould, and let her down into the lower world, that the people"
+  },
+  "15": {
+   "text": "on earth might not be tempted by her dazzling beauty. Emeˊmqut stopped",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "16": {
+   "text": "near the house, and began to cry. Suddenly he heard Mould-Woman’s voice"
+  },
+  "17": {
+   "text": "behind him, saying, “You are such a nice-looking young man, why do you"
+  },
+  "18": {
+   "text": "cry?” Emeˊmqut answered, “I thought that I was all alone here. Now, since",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "19": {
+   "text": "I have seen you, I feel better. Let us live together. I will take you for my"
+  },
+  "20": {
+   "text": "wife.” Emeˊmqut married her, and they settled down to live together.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "21": {
+   "text": "When Emeˊmqut’s wives fell down into the lower world, they also found",
+   "native": "Emeˊmqut’s",
+   "resolved": "ˊ = U+02CA"
+  },
+  "22": {
+   "text": "themselves in a vast open country. They wandered about, and soon fell in"
+  },
+  "23": {
+   "text": "with Mould-Woman. They said to her, “We are Emeˊmqut’s wives.” She",
+   "native": "Emeˊmqut’s",
+   "resolved": "ˊ = U+02CA"
+  },
+  "24": {
+   "text": "replied, “So am I.” — “Well, then don’t tell your husband that we are here."
+  },
+  "25": {
+   "text": "You are bad-looking; and when he finds out that we are here, he will desert"
+  },
+  "26": {
+   "text": "you and come to look for us.” Mould-Woman returned home. After she had"
+  },
+  "27": {
+   "text": "met the two women, she used to go out to visit them; and Emeˊmqut noticed",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "28": {
+   "text": "her frequent absence. He asked her, “Is there some one near our house?” —"
+  },
+  "29": {
+   "text": "“No, there is no one there,” she replied."
+  },
+  "30": {
+   "text": "Once when she went out, Emeˊmqut followed her stealthily. She sang",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "31": {
+   "text": "as she went, “My husband is a valiant man: he kills all the whales; he kills"
+  },
+  "32": {
+   "text": "all the reindeer!” and Emeˊmqut walked behind her, and laughed. She heard",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "33": {
+   "text": "his laughter, turned around, but there was no one to be seen, for Emeˊmqut",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "34": {
+   "text": "had suddenly turned into a reindeer-hair. Then she said to her buttocks,"
+  },
+  "35": {
+   "text": "“Buttocks, why do you laugh?” She went on singing. Emeˊmqut again",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "36": {
+   "text": "laughed behind her. She looked back again, but Emeˊmqut had turned into",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "37": {
+   "text": "a little bush."
+  },
+  "38": {
+   "text": "Thus she reached the place where Emeˊmqut’s former wives were. Emeˊm-",
+   "native": "Emeˊmqut’s Emeˊm-",
+   "resolved": "ˊ = U+02CA"
+  },
+  "39": {
+   "text": "qut suddenly jumped out in front of her. She was so much frightened that",
+   "native": "qut"
+  },
+  "40": {
+   "text": "she fell down dead. Then the coating that covered her cracked, broke in two,"
+  },
+  "41": {
+   "text": "and the real handsome and brilliant daughter of Sun-Man appeared from it."
+  },
+  "42": {
+   "text": "Emeˊmqut took all his three wives and settled down.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "43": {
+   "text": "Once Emeˊmqut said to his wives, “The Fly-Agaric-Men (Wapaˊqalaᵋnu)",
+   "native": "Emeˊmqut Wapaˊqalaᵋnu",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B",
+   "meaning": {
+    "Wapaˊqalaᵋnu": "The Fly-Agaric-Men"
+   }
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{"ref": "1-152",
+ "reviewed": {"file": "mz/zones/koryak-1-152.xml", "bands_sha256": "1b886f360023a20771b5f81bca8427aa966bb67abb9bc8601f53d5912e1a6ad5",
+              "lines_sha256": "90f24e1bee904e6580f7b81979c81d805a151f5ba837646a7c040424c2ce1394"},
+ "bands": 5,
+ "edits": [
+   {"op": "split", "line": 15, "label": "MainZone-P",
+    "why": "line 15 'The deceased is dressed…' is indented ~70 px after line 14 ends a paragraph ('taken out. … weep softly, quietly wiping away their tears.'): a new paragraph start, which splits band 3 (lines 4-14, 15-34) into two MainZone-P bands"}
+ ],
+ "notes": [],
+ "questions": []}

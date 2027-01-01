@@ -1,0 +1,257 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "526"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "Koryak, hɪtg̣ɪˊyɪt), which belongs to the genus of smelts (Osmerus). Other",
+   "native": "hɪtg̣ɪˊyɪt",
+   "resolved": "ɪ = U+026A | g̣ = g+U+0323 | ˊ = U+02CA",
+   "language": {
+    "hɪtg̣ɪˊyɪt": "kpy"
+   },
+   "second": {
+    "18": {
+     "read": "hɪtg̣ɪˊyɪt),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "species of Osmerus, too, occur, but in small numbers as compared with the"
+  },
+  "4": {
+   "text": "uyoˊk. The uyoˊk goes with the tide to the river-mouths and bays to spawn,",
+   "native": "uyoˊk",
+   "resolved": "ˊ = U+02CA"
+  },
+  "5": {
+   "text": "in such dense masses that at low tide the shore is covered with a solid layer"
+  },
+  "6": {
+   "text": "of roe. After spawning, the uyoˊk returns to the sea.",
+   "native": "uyoˊk",
+   "resolved": "ˊ = U+02CA"
+  },
+  "7": {
+   "text": "The salveline (Salvelinus malma Walb), which belongs to the genus"
+  },
+  "8": {
+   "text": "Salmo, also plays a rôle of some importance. The Koryak distinguish two",
+   "resolved": "ô = o+U+0302"
+  },
+  "9": {
+   "text": "kinds of salveline, — the large (uitɪˊwɪt) and the small (qaiˊtɪwɪt), — but these",
+   "native": "uitɪˊwɪt qaiˊtɪwɪt",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "meaning": {
+    "uitɪˊwɪt": "the large",
+    "qaiˊtɪwɪt": "the small"
+   },
+   "second": {
+    "45": {
+     "read": "(uitɪˊwɪt)",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "78": {
+     "read": "(qaiˊtɪwɪt),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "are clearly of the same species, at different ages. This may be gathered also"
+  },
+  "11": {
+   "text": "from the meaning of the Koryak word qai (“young”). The salveline spends",
+   "native": "qai",
+   "language": {
+    "qai": "kpy"
+   },
+   "meaning": {
+    "qai": "young"
+   },
+   "second": {
+    "52": {
+     "read": "qai",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "a rather long time in freash water. Together with other fish migrating in",
+   "misprint": {
+    "freash": "fresh"
+   }
+  },
+  "13": {
+   "text": "shoals, it reaches the rivers in summer, ascends their mountain-tributaries in"
+  },
+  "14": {
+   "text": "autumn, and goes down to the sea towards spring."
+  },
+  "15": {
+   "text": "In the rivers is found also the grayling, of the genus Thymallus. The"
+  },
+  "16": {
+   "text": "catch of tom-cod (Eleginus Navaga; Koryak wēˊgen), of the family Gadidæ,",
+   "native": "wēˊgen",
+   "resolved": "ē = e+U+0304 | ˊ = U+02CA",
+   "language": {
+    "wēˊgen": "kpy"
+   },
+   "meaning": {
+    "wēˊgen": "tom-cod"
+   },
+   "as_printed": {
+    "wēˊgen": "scan shows no dot under g; draft has wēˊg̣en"
+   },
+   "second": {
+    "62": {
+     "read": "wēˊgen), of",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "64": {
+     "read": "wēˊgen), of",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "is also used, but not so much as the various species of salmon. Herring"
+  },
+  "18": {
+   "text": "(Clupea harengus; Koryak, ukiiˊ) enter the mouths of some rivers, but not",
+   "native": "ukiiˊ",
+   "resolved": "ˊ = U+02CA",
+   "language": {
+    "ukiiˊ": "kpy"
+   },
+   "meaning": {
+    "ukiiˊ": "Herring"
+   },
+   "second": {
+    "17": {
+     "read": "harengus;",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "39": {
+     "read": "ukiiˊ)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "every year, as is the case on the east coast of Kamchatka. In the river-"
+  },
+  "20": {
+   "text": "mouths flounders (Pleuronectidæ; Koryak, aˊlpɪ) are also procured.",
+   "native": "aˊlpɪ",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "language": {
+    "aˊlpɪ": "kpy"
+   },
+   "meaning": {
+    "aˊlpɪ": "flounders"
+   },
+   "second": {
+    "67": {
+     "read": "aˊlpɪ)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "Finally we must mention the eel-pout (walāˊñɪn) and the pike (tutkɪˊtūt),",
+   "native": "walāˊñɪn tutkɪˊtūt",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ū = u+U+0304",
+   "meaning": {
+    "walāˊñɪn": "eel-pout",
+    "tutkɪˊtūt": "pike"
+   },
+   "second": {
+    "91": {
+     "read": "(tutkɪˊtūt),",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "57": {
+     "read": "(walāˊñɪn)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "which at times are caught in river-nets, but are not specially sought by the"
+  },
+  "23": {
+   "text": "Koryak."
+  },
+  "24": {
+   "text": "Fishing-Seasons. — The dog-salmon, the principal object of the Koryak"
+  },
+  "25": {
+   "text": "fisheries, does not enter all the rivers at the same time, but its migration"
+  },
+  "26": {
+   "text": "begins approximately in the early or middle part of July. The main run"
+  },
+  "27": {
+   "text": "lasts three or four weeks, but continues, with diminished numbers of fish,"
+  },
+  "28": {
+   "text": "until the end of August. The fish enters the rivers at high tide: therefore"
+  },
+  "29": {
+   "text": "the fishermen, before high tide, assemble off the mouth of the river; and"
+  },
+  "30": {
+   "text": "after high tide, higher up the river. The dog-salmon does not go far up the"
+  },
+  "31": {
+   "text": "river. Even in the river Gishiga — next to the Penshina, the largest of the"
+  },
+  "32": {
+   "text": "Koryak rivers — it does not ascend farther than sixty-five miles from the"
+  },
+  "33": {
+   "text": "mouth. On my route from Gishiga to the Kolyma, however, I met with dog-"
+  },
+  "34": {
+   "text": "salmon in the Gishiga River up to eighty or eighty-five miles from its mouth."
+  },
+  "35": {
+   "text": "There fish that had perished were still met with in the shallows and on the"
+  },
+  "36": {
+   "text": "dried-up river-banks, while in the swift arms of the river dying dog-salmon"
+  },
+  "37": {
+   "text": "were making their last struggles against the current. The last fishermen I"
+  },
+  "38": {
+   "text": "saw engaged in catching dog-salmon were approximately sixty-five miles from"
+  },
+  "39": {
+   "text": "the mouth of the river. They were Reindeer Tungus, who were preparing"
+  },
+  "40": {
+   "text": "their winter supplies of fish. A little below them were Reindeer Koryak and"
+  },
+  "41": {
+   "text": "other Tungus. Russian fishermen do not ascend the river above thirty miles"
+  },
+  "42": {
+   "text": "from its mouth. The farther up the river the dog-salmon is caught, the drier"
+  },
+  "43": {
+   "text": "and less savory it is."
+  }
+ }
+}

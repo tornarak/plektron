@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-078.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-078.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-078" HPOS="1183" VPOS="1183" WIDTH="3551" HEIGHT="5221"><TextLine ID="mz_2-078_l1" HPOS="1192" VPOS="1183" WIDTH="212" HEIGHT="125" BASELINE="1196 1261 1404 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 1261 1196 1278 1287 1308 1291 1308 1296 1308 1300 1308 1404 1274 1404 1252 1391 1183 1192 1187 1196 1261"/>
+                        </Shape>
+                        <String CONTENT="450"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l2" HPOS="2358" VPOS="1183" WIDTH="1209" HEIGHT="108" BASELINE="2358 1252 3567 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3533 1183 2358 1183 2358 1252 2358 1291 3567 1287 3567 1252 3567 1209 3533 1183"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l3" HPOS="1404" VPOS="1365" WIDTH="3325" HEIGHT="121" BASELINE="1408 1460 4729 1451" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4699 1382 4656 1382 4612 1382 4569 1382 4565 1378 4543 1386 4088 1369 4049 1369 4023 1365 3975 1365 3971 1365 3828 1386 3676 1365 3671 1365 3446 1386 3390 1365 3385 1365 3381 1365 3056 1391 3004 1369 3000 1369 2995 1369 2882 1391 2731 1369 2726 1369 2722 1369 2670 1391 2622 1369 2618 1369 2614 1369 2514 1391 2458 1369 2453 1369 2449 1369 2445 1369 2362 1391 2180 1369 2176 1369 1404 1386 1408 1460 1408 1486 4725 1477 4729 1451 4725 1391 4699 1382 4699 1382"/>
+                        </Shape>
+                        <String CONTENT="The cover consists of reindeer-skins sewed together, with the hair side"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l4" HPOS="1183" VPOS="1486" WIDTH="3551" HEIGHT="121" BASELINE="1187 1577 4734 1568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 1577 1187 1607 4729 1599 4734 1568 4725 1508 3121 1486 3117 1486 2947 1508 1413 1490 1408 1490 1183 1512 1187 1577"/>
+                        </Shape>
+                        <String CONTENT="out (Plate XIX, Fig. 1). Worn-out skins which have previously served for the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l5" HPOS="1187" VPOS="1629" WIDTH="3547" HEIGHT="95" BASELINE="1192 1694 4734 1685" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 1694 1192 1724 4729 1720 4734 1685 4721 1629 1187 1629 1192 1694"/>
+                        </Shape>
+                        <String CONTENT="inner tent are used for making this cover. In order to lessen its weight"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l6" HPOS="1192" VPOS="1724" WIDTH="3533" HEIGHT="130" BASELINE="1196 1819 4725 1806" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 1819 1196 1854 4721 1841 4725 1806 4716 1746 3546 1724 3541 1724 3537 1724 3533 1724 3533 1728 3511 1746 1270 1733 1265 1733 1261 1733 1192 1754 1196 1819"/>
+                        </Shape>
+                        <String CONTENT="when moving from place to place, the hair is clipped close with a sharp knife."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l7" HPOS="1187" VPOS="1845" WIDTH="3542" HEIGHT="126" BASELINE="1192 1941 4729 1923" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 1941 1192 1971 4725 1958 4729 1923 4721 1867 4339 1845 4335 1845 1187 1867 1192 1941"/>
+                        </Shape>
+                        <String CONTENT="It is made in two or more pieces. The upper part of the cover, where the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l8" HPOS="1183" VPOS="1984" WIDTH="3546" HEIGHT="109" BASELINE="1187 2058 4729 2040" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2058 1187 2093 4725 2075 4729 2040 4716 1984 1183 1997 1187 2058"/>
+                        </Shape>
+                        <String CONTENT="smoke accumulates, is made of much-worn skins sewed together. The lower"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l9" HPOS="1187" VPOS="2088" WIDTH="3542" HEIGHT="135" BASELINE="1192 2184 4729 2171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 2184 1192 2223 4725 2197 4729 2171 4721 2110 3554 2088 3550 2088 3546 2088 3485 2110 2427 2093 2423 2093 2419 2093 2358 2114 1361 2097 1356 2097 1187 2119 1192 2184"/>
+                        </Shape>
+                        <String CONTENT="parts, consisting usually of two pieces, are attached to it. The ends of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l10" HPOS="1187" VPOS="2205" WIDTH="3542" HEIGHT="122" BASELINE="1192 2301 4729 2288" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 2301 1192 2327 4725 2318 4729 2288 4725 2231 4625 2205 4621 2205 4617 2205 4612 2205 4569 2227 4543 2205 4539 2205 4534 2205 4530 2205 4088 2227 3984 2205 3979 2205 3858 2227 3732 2205 3728 2205 3723 2205 3719 2205 3684 2227 3606 2205 3602 2205 3598 2205 3593 2205 3537 2231 2748 2210 2744 2210 2739 2210 2735 2210 2700 2231 2393 2214 2388 2214 2215 2236 2106 2214 2102 2214 2098 2214 2093 2214 2054 2240 1833 2240 1686 2214 1682 2214 1187 2240 1192 2301"/>
+                        </Shape>
+                        <String CONTENT="cover overlap on the entrance side of the tent. Inside, the parts of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l11" HPOS="1192" VPOS="2327" WIDTH="3533" HEIGHT="121" BASELINE="1196 2418 4725 2409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2418 1196 2448 4721 2439 4725 2409 4716 2348 2965 2327 2960 2327 2956 2327 2891 2348 1725 2331 1721 2331 1192 2353 1196 2418"/>
+                        </Shape>
+                        <String CONTENT="cover are fastened firmly together and to the stakes and poles with thongs."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l12" HPOS="1196" VPOS="2444" WIDTH="3533" HEIGHT="125" BASELINE="1200 2535 4729 2522" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2535 1200 2569 4725 2556 4729 2522 4721 2465 3706 2444 3702 2444 3476 2470 1196 2470 1200 2535"/>
+                        </Shape>
+                        <String CONTENT="The lower ends of the cover are tucked under, and weighted down inside the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l13" HPOS="1187" VPOS="2565" WIDTH="3542" HEIGHT="121" BASELINE="1192 2656 4729 2647" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 2656 1192 2686 4725 2678 4729 2647 4721 2587 2978 2565 2973 2565 2969 2565 2965 2565 2939 2587 1517 2569 1513 2569 1187 2591 1192 2656"/>
+                        </Shape>
+                        <String CONTENT="tent with stones and heavy bags filled with clothes, or with loaded sledges."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l14" HPOS="1192" VPOS="2712" WIDTH="3537" HEIGHT="96" BASELINE="1192 2773 4729 2773" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 2773 1192 2803 4721 2808 4729 2773 4725 2712 1192 2712 1192 2773"/>
+                        </Shape>
+                        <String CONTENT="Outside, around the cylindrical and conical parts, as well as up and down,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l15" HPOS="1187" VPOS="2803" WIDTH="3547" HEIGHT="122" BASELINE="1192 2899 4734 2886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 2899 1192 2925 4729 2916 4734 2886 4725 2825 3550 2803 3546 2803 3424 2825 2397 2808 2393 2808 2267 2829 1231 2812 1226 2812 1222 2812 1218 2812 1187 2825 1192 2899"/>
+                        </Shape>
+                        <String CONTENT="the cover is fastened with thongs the ends of which are attached to loaded"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l16" HPOS="1187" VPOS="2946" WIDTH="3542" HEIGHT="104" BASELINE="1192 3011 4729 3003" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3011 1192 3050 4725 3042 4729 3003 4716 2946 1187 2951 1192 3011"/>
+                        </Shape>
+                        <String CONTENT="sledges surrounding the tent and to stakes driven into the ground or the snow."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l17" HPOS="1196" VPOS="3063" WIDTH="3533" HEIGHT="104" BASELINE="1200 3137 4729 3124" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 3137 1200 3167 4725 3154 4729 3124 4721 3068 1196 3063 1200 3137"/>
+                        </Shape>
+                        <String CONTENT="Water is poured over the snow around these stakes, which freezes and thus"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l18" HPOS="1187" VPOS="3163" WIDTH="3547" HEIGHT="143" BASELINE="1192 3258 4734 3245" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3258 1192 3284 2137 3284 2367 3306 2371 3306 2375 3306 2380 3306 2414 3280 2713 3302 2718 3302 3203 3280 3320 3302 3325 3302 3329 3302 3390 3280 4430 3297 4434 3297 4439 3297 4443 3297 4478 3276 4643 3297 4647 3297 4651 3297 4734 3271 4734 3245 4725 3189 4573 3163 4569 3163 4565 3163 4504 3185 3793 3163 3789 3163 3784 3163 3719 3185 3550 3163 3546 3163 3541 3163 3442 3189 2549 3167 2544 3167 2150 3193 1573 3172 1569 3172 1565 3172 1482 3193 1335 3172 1330 3172 1187 3198 1192 3258"/>
+                        </Shape>
+                        <String CONTENT="makes the snow a solid, resisting mass of ice. Light driving-sledges, when"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l19" HPOS="1187" VPOS="3293" WIDTH="3547" HEIGHT="117" BASELINE="1192 3379 4734 3362" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3379 1192 3410 4729 3392 4734 3362 4725 3306 2076 3293 2072 3293 2067 3293 1989 3315 1326 3297 1322 3297 1187 3319 1192 3379"/>
+                        </Shape>
+                        <String CONTENT="not in use, are tied to the roof of the house, thus fastening the cover to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l20" HPOS="1187" VPOS="3405" WIDTH="503" HEIGHT="117" BASELINE="1192 3496 1690 3488" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3496 1192 3522 1690 3514 1690 3488 1682 3431 1434 3405 1430 3405 1426 3405 1421 3405 1378 3431 1235 3410 1231 3410 1226 3410 1222 3410 1187 3427 1192 3496"/>
+                        </Shape>
+                        <String CONTENT="the frame."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l21" HPOS="1413" VPOS="3544" WIDTH="3321" HEIGHT="100" BASELINE="1417 3613 4734 3600" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1417 3613 1417 3644 4729 3631 4734 3600 4725 3544 1413 3544 1417 3613"/>
+                        </Shape>
+                        <String CONTENT="The Koryak outer tents are usually more spacious than those of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l22" HPOS="1187" VPOS="3644" WIDTH="3547" HEIGHT="121" BASELINE="1192 3735 4734 3726" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3735 1192 3765 4729 3756 4734 3726 4725 3670 4053 3670 3992 3644 3988 3644 3984 3644 3854 3665 3723 3644 3719 3644 3715 3644 3710 3644 3680 3670 3164 3670 3095 3644 3091 3644 3086 3644 3082 3644 3078 3644 3047 3665 1768 3648 1764 3648 1630 3670 1226 3648 1222 3648 1218 3648 1213 3648 1187 3665 1192 3735"/>
+                        </Shape>
+                        <String CONTENT="Chukchee. Several Koryak families live in one tent. The sleeping-tents are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l23" HPOS="1187" VPOS="3765" WIDTH="3542" HEIGHT="134" BASELINE="1192 3856 4729 3843" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3856 1192 3899 4725 3878 4729 3843 4721 3787 3580 3765 3576 3765 3572 3765 3511 3787 1257 3774 1252 3774 1248 3774 1187 3795 1192 3856"/>
+                        </Shape>
+                        <String CONTENT="placed all around the inner space of the tent, with the exception of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l24" HPOS="1187" VPOS="3908" WIDTH="646" HEIGHT="95" BASELINE="1192 3964 1833 3973" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3964 1187 3995 1825 4003 1833 3973 1829 3917 1192 3908 1192 3964"/>
+                        </Shape>
+                        <String CONTENT="entrance side."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l25" HPOS="1413" VPOS="4025" WIDTH="3321" HEIGHT="100" BASELINE="1417 4090 4734 4081" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1417 4090 1417 4125 4729 4116 4734 4081 4725 4025 1413 4025 1417 4090"/>
+                        </Shape>
+                        <String CONTENT="The Chukchee have usually only one sleeping-tent, near the wall opposite"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l26" HPOS="1187" VPOS="4125" WIDTH="3547" HEIGHT="117" BASELINE="1192 4216 4734 4207" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 4216 1192 4242 4729 4233 4734 4207 4729 4151 4664 4125 4660 4125 4656 4125 4547 4147 4356 4125 4352 4125 4348 4125 4343 4125 4313 4151 3736 4151 3624 4125 3619 4125 3615 4125 3546 4147 3472 4125 3468 4125 3463 4125 3459 4125 3411 4147 3255 4125 3251 4125 3247 4125 3242 4125 3212 4151 3021 4151 2965 4125 2960 4125 2956 4125 2952 4125 2900 4151 2250 4129 2245 4129 2007 4151 1881 4129 1877 4129 1872 4129 1868 4129 1838 4155 1352 4155 1239 4129 1235 4129 1231 4129 1226 4129 1187 4147 1192 4216"/>
+                        </Shape>
+                        <String CONTENT="the entrance, for unrelated families do not live in the same tent. For this"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l27" HPOS="1187" VPOS="4264" WIDTH="3547" HEIGHT="117" BASELINE="1192 4324 4734 4333" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 4324 1187 4355 3390 4381 3394 4381 4729 4359 4734 4333 4729 4272 1192 4264 1192 4324"/>
+                        </Shape>
+                        <String CONTENT="reason the sides of the tent are drawn closer together. The front part with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l28" HPOS="1192" VPOS="4394" WIDTH="3542" HEIGHT="91" BASELINE="1192 4450 4734 4450" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 4450 1192 4485 4734 4485 4734 4450 4734 4394 1192 4394 1192 4450"/>
+                        </Shape>
+                        <String CONTENT="the entrance looks as though it were truncated; and the back part, which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l29" HPOS="1187" VPOS="4485" WIDTH="3547" HEIGHT="117" BASELINE="1192 4576 4734 4567" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 4576 1192 4602 4729 4593 4734 4567 4725 4511 4495 4485 4491 4485 4348 4506 4296 4485 4291 4485 4287 4485 3906 4506 3810 4485 3806 4485 3802 4485 3797 4485 3715 4506 3541 4485 3537 4485 3429 4506 3364 4485 3359 4485 3355 4485 3351 4485 3294 4506 3125 4485 3121 4485 3117 4485 3112 4485 3082 4506 2978 4485 2973 4485 2969 4485 2965 4485 2965 4489 2943 4506 2783 4489 2778 4489 2536 4511 2423 4489 2419 4489 2414 4489 2362 4511 1656 4489 1651 4489 1647 4489 1560 4511 1434 4489 1430 4489 1187 4515 1192 4576"/>
+                        </Shape>
+                        <String CONTENT="contains the inner tent, is extended backward. The diameter of a large"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l30" HPOS="1192" VPOS="4628" WIDTH="3537" HEIGHT="99" BASELINE="1196 4697 4729 4688" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4697 1196 4727 4725 4727 4729 4688 4721 4628 1192 4628 1196 4697"/>
+                        </Shape>
+                        <String CONTENT="Koryak tent is from eight to nine metres. The middle space is so taken up"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l31" HPOS="1196" VPOS="4727" WIDTH="3533" HEIGHT="117" BASELINE="1200 4814 4729 4805" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 4814 1200 4844 4725 4836 4729 4805 4721 4745 1283 4727 1278 4727 1274 4727 1196 4749 1200 4814"/>
+                        </Shape>
+                        <String CONTENT="with poles and stakes that it reminds one of the scaffolding of a building in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l32" HPOS="1196" VPOS="4875" WIDTH="3533" HEIGHT="91" BASELINE="1196 4935 4729 4935" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4935 1196 4961 4725 4966 4729 4935 4729 4875 1196 4875 1196 4935"/>
+                        </Shape>
+                        <String CONTENT="course of construction. The hearth is not placed in the centre of the tent,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l33" HPOS="1192" VPOS="4961" WIDTH="3542" HEIGHT="122" BASELINE="1196 5052 4734 5039" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5052 1196 5083 4729 5074 4734 5039 4725 4983 3554 4961 3550 4961 3546 4961 3541 4961 3511 4983 2462 4966 2458 4966 1192 4992 1196 5052"/>
+                        </Shape>
+                        <String CONTENT="as with the Tungus, but is on the middle of a line drawn from the front"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l34" HPOS="1196" VPOS="5100" WIDTH="3533" HEIGHT="121" BASELINE="1200 5161 4729 5169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 5161 1196 5187 1287 5217 1291 5217 1296 5217 1408 5195 1473 5217 1478 5217 1482 5217 1486 5217 1560 5195 1621 5217 1625 5217 1630 5217 1768 5195 1820 5217 1825 5217 1829 5217 4001 5200 4049 5221 4053 5221 4057 5221 4725 5195 4729 5169 4725 5109 1200 5100 1200 5161"/>
+                        </Shape>
+                        <String CONTENT="wall of the sleeping-tent in the rear to the entrance. The opening for the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l35" HPOS="1192" VPOS="5204" WIDTH="3542" HEIGHT="121" BASELINE="1196 5291 4734 5278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5291 1196 5325 4729 5312 4734 5278 4725 5221 2458 5204 2453 5204 2449 5204 2362 5226 1378 5208 1374 5208 1192 5230 1196 5291"/>
+                        </Shape>
+                        <String CONTENT="smoke (see Plate XIX, Fig. 1) is therefore rather in the direction of the slope of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l36" HPOS="1192" VPOS="5330" WIDTH="3537" HEIGHT="112" BASELINE="1196 5408 4729 5399" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5408 1196 5442 4725 5434 4729 5399 4721 5347 1231 5330 1226 5330 1222 5330 1218 5330 1192 5343 1196 5408"/>
+                        </Shape>
+                        <String CONTENT="the roof on the side of the entrance. The back part is covered to the tops"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l37" HPOS="1187" VPOS="5442" WIDTH="612" HEIGHT="139" BASELINE="1192 5520 1799 5529" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5520 1187 5559 1218 5577 1222 5577 1226 5577 1231 5577 1486 5559 1508 5577 1508 5581 1513 5581 1517 5581 1521 5581 1794 5559 1799 5529 1794 5473 1673 5447 1669 5447 1434 5464 1413 5447 1413 5442 1408 5442 1404 5442 1400 5442 1192 5460 1192 5520"/>
+                        </Shape>
+                        <String CONTENT="of the poles."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l38" HPOS="1413" VPOS="5559" WIDTH="3321" HEIGHT="122" BASELINE="1417 5650 4734 5642" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1417 5650 1417 5681 4729 5672 4734 5642 4729 5585 4634 5559 4630 5559 4625 5559 4621 5559 4569 5581 4486 5559 4482 5559 4478 5559 4473 5559 4430 5581 4365 5559 4361 5559 4356 5559 4352 5559 4274 5581 4140 5559 4135 5559 4131 5559 4083 5585 3923 5585 3897 5559 3893 5559 3888 5559 3884 5559 3880 5559 3823 5581 3494 5559 3489 5559 3008 5585 2904 5564 2900 5564 2718 5585 2479 5564 2475 5564 2471 5564 2410 5585 2375 5564 2371 5564 2367 5564 2362 5564 2219 5585 2050 5564 2046 5564 1937 5585 1816 5564 1812 5564 1807 5564 1751 5585 1647 5564 1643 5564 1413 5572 1417 5650"/>
+                        </Shape>
+                        <String CONTENT="While, in other Asiatic movable tents of the type here described, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l39" HPOS="1192" VPOS="5685" WIDTH="3542" HEIGHT="117" BASELINE="1196 5772 4734 5763" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5772 1196 5802 4729 5793 4734 5763 4725 5707 3437 5685 3433 5685 1192 5707 1196 5772"/>
+                        </Shape>
+                        <String CONTENT="inner tent serves as a bedroom only, among the Koryak and Chukchee it"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l40" HPOS="1192" VPOS="5802" WIDTH="3542" HEIGHT="126" BASELINE="1196 5889 4734 5880" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5889 1196 5923 4725 5928 4734 5880 4725 5824 2965 5802 2960 5802 2956 5802 2952 5802 2921 5824 1768 5806 1764 5806 1192 5828 1196 5889"/>
+                        </Shape>
+                        <String CONTENT="serves as a living-room also, particularly in winter. The inner tent (yoyoˊñɪ)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l41" HPOS="1187" VPOS="5919" WIDTH="3542" HEIGHT="126" BASELINE="1192 6014 4729 6001" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 6014 1192 6045 4725 6032 4729 6001 4721 5945 4513 5919 4508 5919 4369 5941 4326 5919 4322 5919 4317 5919 4109 5941 4049 5919 4044 5919 4040 5919 4036 5919 3992 5941 3927 5919 3923 5919 3919 5919 3914 5919 3910 5919 3875 5945 3663 5945 3593 5919 3589 5919 3585 5919 3580 5919 3576 5919 3537 5945 3459 5923 3455 5923 3450 5923 2861 5945 2696 5923 2692 5923 2687 5923 2683 5923 2653 5945 2531 5923 2527 5923 2158 5949 1521 5928 1517 5928 1513 5928 1452 5949 1361 5928 1356 5928 1352 5928 1348 5928 1287 5949 1218 5928 1213 5928 1209 5928 1205 5928 1200 5928 1200 5932 1187 5941 1192 6014"/>
+                        </Shape>
+                        <String CONTENT="is in the form of a rectangular box placed upside down. It is made of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l42" HPOS="1192" VPOS="6036" WIDTH="3537" HEIGHT="130" BASELINE="1196 6131 4729 6118" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 6131 1196 6166 4725 6153 4729 6118 4721 6058 3559 6036 3554 6036 3550 6036 3546 6036 3511 6058 1244 6045 1239 6045 1235 6045 1192 6062 1196 6131"/>
+                        </Shape>
+                        <String CONTENT="dressed hairy skin of full-grown reindeer killed in the fall, with the hair side"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l43" HPOS="1200" VPOS="6166" WIDTH="2220" HEIGHT="121" BASELINE="1200 6253 3420 6253" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 6253 1200 6279 3416 6287 3420 6253 3420 6183 3390 6166 3385 6166 3381 6166 3377 6166 3372 6166 3312 6188 3121 6166 3117 6166 3000 6188 2848 6166 2843 6166 2839 6166 2800 6188 2770 6166 2765 6166 2761 6166 2757 6166 2752 6166 2705 6188 2553 6166 2549 6166 2544 6166 2479 6188 2297 6166 2293 6166 2289 6166 2228 6188 2154 6166 2150 6166 2145 6166 1998 6188 1955 6166 1950 6166 1946 6166 1200 6183 1200 6253"/>
+                        </Shape>
+                        <String CONTENT="in, and is sewed with sinew-thread (see Fig. 59)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-078_l44" HPOS="1413" VPOS="6305" WIDTH="3321" HEIGHT="99" BASELINE="1417 6370 4734 6361" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1417 6370 1417 6404 4734 6396 4734 6361 4725 6305 1413 6305 1417 6370"/>
+                        </Shape>
+                        <String CONTENT="I did not see among the Reindeer Koryak such spacious inner tents as"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

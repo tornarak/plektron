@@ -1,0 +1,11 @@
+{"ref": "1-066",
+ "reviewed": {"file": "mz/zones/koryak-1-066.xml",
+              "bands_sha256": "0904fa0af721150ddb9aa5d31cb28f23ab5e18813ae5273f7579941577d8364a",
+              "lines_sha256": "3fb8089a0069e5810e4d5a987293bd5417ee9e60d8aab71a38a6020d608fcc72"},
+ "bands": 6,
+ "edits": [
+   {"op": "merge", "band": 4,
+    "why": "line 9 ('performed by shamans who have died recently, but at the present time there') is flush at the left margin (hpos 1491, line 8 at 1487) and runs straight on from band 3's line 8 ('...The Koryak tell of miracles'): it is the middle of the paragraph begun at indented line 7, not a new MainZone-P; the band continues in the right column beside the blotted figure (lines 13-18, flush at hpos 3779) and ends at line 18 'disease.²'"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,153 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "529"
+  },
+  "2": {
+   "text": "means of which a heavy stone anchor is attached to the lower corner of the"
+  },
+  "3": {
+   "text": "net. After the net has been pushed into the water, the pole is pulled back"
+  },
+  "4": {
+   "text": "and the shore end of the long top line from which the net is suspended is"
+  },
+  "5": {
+   "text": "tied to it. Some fishermen tie this end to a stake driven into the bank of"
+  },
+  "6": {
+   "text": "the river. The stone anchor is called čaqaˊg̣ɪn (“ground stone”); and the net,",
+   "native": "čaqaˊg̣ɪn",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A",
+   "meaning": {
+    "čaqaˊg̣ɪn": "ground stone"
+   }
+  },
+  "7": {
+   "text": "ḷoḷaiˊpañɪn, which means “into the eyes enters [the fish].” This name points",
+   "native": "ḷoḷaiˊpañɪn",
+   "resolved": "ḷ = l+U+0323 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "ḷoḷaiˊpañɪn": "into the eyes enters [the fish]"
+   },
+   "second": {
+    "8": {
+     "read": "ḷoḷaiˊpañɪn,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "to the casting of the net, because the fish becomes entangled in its meshes."
+  },
+  "9": {
+   "text": "The ḷoḷaiˊpañɪn nets are set",
+   "native": "ḷoḷaiˊpañɪn",
+   "resolved": "ḷ = l+U+0323 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A"
+  },
+  "10": {
+   "text": "up along the seacoast as well"
+  },
+  "11": {
+   "text": "as in rivers, in the latter case"
+  },
+  "12": {
+   "text": "in quiet spots."
+  },
+  "13": {
+   "text": "Measures for making this"
+  },
+  "14": {
+   "text": "kind of net, — one of bone"
+  },
+  "15": {
+   "text": "of whale, the other of the leg-"
+  },
+  "16": {
+   "text": "bone of the wild reindeer, —"
+  },
+  "17": {
+   "text": "and a wooden netting-needle,"
+  },
+  "18": {
+   "text": "are shown in Fig. 71."
+  },
+  "19": {
+   "text": "For catching the salveline"
+  },
+  "20": {
+   "text": "and grayling, nets of the same"
+  },
+  "21": {
+   "text": "type, made of nettle-thread, but"
+  },
+  "22": {
+   "text": "with meshes of smaller size,"
+  },
+  "23": {
+   "text": "with sinkers made of whale-"
+  },
+  "24": {
+   "text": "vertebræ and with wooden floats, are set in the rivers. The Reindeer Koryak,"
+  },
+  "25": {
+   "text": "who fish the salveline and grayling in summer in the tributaries of the larger"
+  },
+  "26": {
+   "text": "mountain-streams, make their nets of sinew-thread, or buy nets made of"
+  },
+  "27": {
+   "text": "nettle-thread from the Maritime Koryak, whose women are experts in nettle-"
+  },
+  "28": {
+   "text": "working."
+  },
+  "29": {
+   "text": "The Palpal Reindeer Koryak, who fish dog-salmon, humpback salmon,"
+  },
+  "30": {
+   "text": "salveline, and rarely chawicha, in the Opuka, Poˊqač, and Qayɪlɪn Rivers",
+   "native": "Poˊqač Qayɪlɪn",
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ɪ = U+026A",
+   "as_printed": {
+    "Qayɪlɪn": "no stress mark printed (Q-a-y-ɪ-l-ɪ-n)",
+    "Poˊqač": "the stress stroke is printed after the o, c with a hook"
+   },
+   "second": {
+    "85": {
+     "read": "Qayɪlɪn",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "69": {
+     "read": "Poˊqač,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "every summer, make nets principally of sinew-thread. The club for stunning"
+  },
+  "32": {
+   "text": "the fish (Fig. 72) is usually made of heavy stone-pine wood."
+  },
+  "33": {
+   "text": "Fig. 73 represents a fyke for salveline, with hoops. It is netted of"
+  },
+  "34": {
+   "text": "nettle-thread. It is placed in shallow and swift places in the river. For this",
+   "second": {
+    "96": {
+     "read": "this",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

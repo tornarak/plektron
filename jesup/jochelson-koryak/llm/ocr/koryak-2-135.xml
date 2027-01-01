@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-135.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-135.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-135" HPOS="1109" VPOS="1204" WIDTH="3551" HEIGHT="5218"><TextLine ID="mz_2-135_l1" HPOS="2276" VPOS="1204" WIDTH="1213" HEIGHT="104" BASELINE="2276 1274 3489 1274" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2276 1274 2276 1308 3489 1304 3489 1274 3489 1204 2276 1204 2276 1274"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l2" HPOS="4447" VPOS="1213" WIDTH="191" HEIGHT="95" BASELINE="4447 1278 4638 1278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4447 1235 4447 1278 4447 1308 4638 1308 4638 1278 4638 1213 4469 1213 4447 1235"/>
+                        </Shape>
+                        <String CONTENT="493"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l3" HPOS="1326" VPOS="1382" WIDTH="3321" HEIGHT="126" BASELINE="1330 1477 4647 1469" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1330 1477 1330 1508 4643 1499 4647 1469 4643 1408 4547 1382 4543 1382 4539 1382 4534 1382 4482 1404 4075 1382 4070 1382 4066 1382 4023 1404 3975 1382 3971 1382 3966 1382 3854 1404 3806 1382 3802 1382 3797 1382 3650 1404 3572 1382 3567 1382 3563 1382 3559 1382 3498 1404 3381 1382 3377 1382 3372 1382 3325 1404 3199 1382 3195 1382 3190 1382 3138 1404 3086 1382 3082 1382 3078 1382 2956 1408 2804 1386 2800 1386 2796 1386 2722 1408 2562 1386 2557 1386 2367 1408 2302 1386 2297 1386 2293 1386 2289 1386 2228 1412 1903 1412 1673 1386 1669 1386 1473 1408 1352 1386 1348 1386 1343 1386 1339 1386 1339 1391 1326 1399 1330 1477"/>
+                        </Shape>
+                        <String CONTENT="The relative proportion of males and females in a herd differs in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l4" HPOS="1109" VPOS="1508" WIDTH="3534" HEIGHT="121" BASELINE="1114 1599 4643 1590" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 1599 1114 1629 4638 1620 4643 1590 4634 1525 1135 1508 1131 1508 1127 1508 1122 1508 1122 1512 1109 1521 1114 1599"/>
+                        </Shape>
+                        <String CONTENT="Koryak and Yakut herds. A Koryak herd is intended principally for slaughter."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l5" HPOS="1122" VPOS="1646" WIDTH="3521" HEIGHT="126" BASELINE="1127 1715 4643 1707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 1715 1127 1746 1374 1767 1378 1767 2406 1746 2436 1767 2440 1767 2445 1767 2449 1772 2735 1772 2735 1767 2739 1767 2744 1767 2774 1746 4638 1746 4643 1707 4634 1646 1122 1646 1127 1715"/>
+                        </Shape>
+                        <String CONTENT="To prevent the herd from greatly diminishing, the Koryak kill principally"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l6" HPOS="1114" VPOS="1741" WIDTH="3533" HEIGHT="130" BASELINE="1118 1841 4647 1824" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 1841 1118 1871 4643 1854 4647 1824 4638 1767 4530 1741 4526 1741 4521 1741 4469 1763 4153 1741 4148 1741 4144 1741 4140 1741 4101 1767 3758 1767 3702 1746 3697 1746 3693 1746 3585 1767 3446 1746 3442 1746 3437 1746 3346 1767 2475 1750 2471 1750 2466 1750 2419 1772 2106 1750 2102 1750 1920 1776 1434 1754 1430 1754 1274 1776 1157 1754 1153 1754 1148 1754 1144 1754 1114 1772 1118 1841"/>
+                        </Shape>
+                        <String CONTENT="the males, young bucks, or old barren females. For this reason the females"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l7" HPOS="1114" VPOS="1880" WIDTH="3533" HEIGHT="130" BASELINE="1118 1962 4647 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 1962 1118 1988 1621 2010 1625 2010 2015 1984 2358 2006 2362 2006 2596 1980 3047 2001 3052 2001 3286 1975 3567 1997 3572 1997 4643 1975 4647 1941 4634 1880 1114 1889 1118 1962"/>
+                        </Shape>
+                        <String CONTENT="in a Koryak herd usually are from sixty to seventy per cent of the total"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l8" HPOS="1114" VPOS="1988" WIDTH="3533" HEIGHT="122" BASELINE="1114 2075 4647 2075" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 2075 1114 2101 4643 2110 4647 2075 4647 2014 4517 1988 4513 1988 4508 1988 4413 2010 4304 1988 4300 1988 3849 2010 3732 1988 3728 1988 3624 2010 3502 1988 3498 1988 3277 2010 3173 1988 3169 1988 3164 1988 3121 2010 3060 1988 3056 1988 3052 1988 2874 2010 2731 1988 2726 1988 2384 2010 2328 1988 2323 1988 2319 1988 2158 2010 2111 1988 2106 1988 2102 1988 1959 2010 1842 1988 1838 1988 1716 2010 1612 1988 1608 1988 1378 2010 1326 1988 1322 1988 1317 1988 1114 2010 1114 2075"/>
+                        </Shape>
+                        <String CONTENT="number. The Koryak, when speaking of the wealth of a reindeer-breeder,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l9" HPOS="1109" VPOS="2110" WIDTH="3538" HEIGHT="121" BASELINE="1114 2197 4647 2184" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 2197 1114 2231 4643 2218 4647 2184 4638 2127 2289 2110 2284 2110 2098 2132 1235 2114 1231 2114 1109 2136 1114 2197"/>
+                        </Shape>
+                        <String CONTENT="quite often have in mind only the number of grown does, not counting the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l10" HPOS="1109" VPOS="2227" WIDTH="807" HEIGHT="117" BASELINE="1114 2318 1916 2309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 2318 1114 2344 1916 2335 1916 2309 1907 2253 1643 2227 1638 2227 1634 2227 1630 2227 1599 2249 1556 2227 1552 2227 1547 2227 1543 2227 1469 2253 1127 2231 1122 2231 1118 2231 1114 2231 1114 2236 1109 2236 1114 2318"/>
+                        </Shape>
+                        <String CONTENT="bucks and fawns."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l11" HPOS="1317" VPOS="2344" WIDTH="3334" HEIGHT="139" BASELINE="1322 2435 4651 2426" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1322 2435 1322 2461 2280 2483 2284 2483 2289 2483 2293 2483 2323 2461 2952 2478 2956 2478 3446 2457 3476 2478 3481 2478 3485 2478 3489 2483 3945 2483 3945 2478 3949 2478 4001 2457 4027 2478 4031 2478 4036 2478 4040 2483 4400 2483 4400 2478 4513 2457 4595 2478 4599 2478 4604 2478 4608 2478 4612 2478 4651 2452 4651 2426 4643 2366 2986 2344 2982 2344 2978 2344 2926 2366 1365 2348 1361 2348 1356 2348 1317 2366 1322 2435"/>
+                        </Shape>
+                        <String CONTENT="On the other hand, the Yakut reindeer are principally considered as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l12" HPOS="1114" VPOS="2465" WIDTH="3533" HEIGHT="126" BASELINE="1118 2556 4647 2548" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2556 1118 2587 4638 2591 4647 2548 4638 2487 3021 2465 3017 2465 2787 2487 1287 2470 1283 2470 1114 2491 1118 2556"/>
+                        </Shape>
+                        <String CONTENT="working-animals; and more value is therefore attached to the bucks, as being"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l13" HPOS="1109" VPOS="2587" WIDTH="3542" HEIGHT="125" BASELINE="1114 2682 4651 2665" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 2682 1114 2712 4647 2695 4651 2665 4643 2604 2895 2587 2891 2587 2887 2587 2882 2587 2856 2608 1153 2595 1148 2595 1144 2595 1140 2595 1109 2608 1114 2682"/>
+                        </Shape>
+                        <String CONTENT="the stronger. Only under exceptional circumstances do the Yakut kill reindeer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l14" HPOS="1114" VPOS="2712" WIDTH="3542" HEIGHT="113" BASELINE="1118 2795 4656 2786" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2795 1118 2825 4651 2816 4656 2786 4647 2730 1148 2712 1144 2712 1140 2712 1135 2712 1114 2725 1118 2795"/>
+                        </Shape>
+                        <String CONTENT="for food; nor do they sell them for food at all, since the meat would prove"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l15" HPOS="1114" VPOS="2825" WIDTH="3537" HEIGHT="121" BASELINE="1118 2916 4651 2907" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2916 1118 2946 4647 2938 4651 2907 4643 2847 2882 2825 2878 2825 2874 2825 2796 2847 1617 2829 1612 2829 1114 2851 1118 2916"/>
+                        </Shape>
+                        <String CONTENT="too expensive. The polar Yakut herdsmen subsist principally on fish with a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l16" HPOS="1114" VPOS="2946" WIDTH="3542" HEIGHT="122" BASELINE="1118 3037 4656 3024" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 3037 1118 3068 4651 3055 4656 3024 4647 2968 3489 2946 3485 2946 3481 2946 3476 2946 3450 2968 1283 2955 1278 2955 1114 2977 1118 3037"/>
+                        </Shape>
+                        <String CONTENT="modicum of imported flour. At times they have horse-meat or beef, cow’s"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l17" HPOS="1114" VPOS="3063" WIDTH="3533" HEIGHT="130" BASELINE="1118 3159 4647 3146" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 3159 1118 3189 4638 3193 4647 3146 4638 3085 3589 3063 3585 3063 3459 3089 1114 3089 1118 3159"/>
+                        </Shape>
+                        <String CONTENT="butter, and milk, all of which are brought in the winter, in a frozen state,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l18" HPOS="1118" VPOS="3211" WIDTH="3533" HEIGHT="99" BASELINE="1118 3271 4651 3271" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 3271 1118 3310 4651 3310 4651 3271 4651 3211 1118 3211 1118 3271"/>
+                        </Shape>
+                        <String CONTENT="from the more southern Yakut settlements, where cattle-breeding is carried on."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l19" HPOS="1118" VPOS="3297" WIDTH="3538" HEIGHT="130" BASELINE="1122 3397 4656 3384" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3397 1122 3427 4651 3414 4656 3384 4647 3323 4395 3297 4391 3297 4283 3319 4252 3297 4248 3297 4244 3297 4239 3297 4235 3297 4170 3319 4140 3297 4135 3297 4131 3297 4127 3297 4122 3297 4118 3297 4088 3323 3901 3323 3854 3297 3849 3297 3845 3297 3841 3297 3750 3319 3697 3297 3693 3297 3689 3297 3576 3319 3515 3297 3511 3297 3507 3297 3502 3297 3416 3323 2640 3302 2635 3302 2501 3323 2341 3302 2336 3302 2332 3302 2328 3302 2289 3328 2171 3306 2167 3306 2028 3328 1968 3306 1963 3306 1959 3306 1829 3328 1530 3306 1526 3306 1118 3323 1122 3397"/>
+                        </Shape>
+                        <String CONTENT="The Yakut would rather kill a female than a working buck; and the bucks"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l20" HPOS="1109" VPOS="3431" WIDTH="3547" HEIGHT="117" BASELINE="1114 3518 4656 3505" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 3518 1114 3548 4651 3535 4656 3505 4647 3444 1179 3431 1174 3431 1170 3431 1109 3449 1114 3518"/>
+                        </Shape>
+                        <String CONTENT="all work, — not only the geldings, but those kept for breeding also. For that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l21" HPOS="1109" VPOS="3544" WIDTH="3547" HEIGHT="126" BASELINE="1114 3639 4656 3622" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 3639 1114 3670 4651 3652 4656 3622 4647 3561 3056 3544 3052 3544 1109 3574 1114 3639"/>
+                        </Shape>
+                        <String CONTENT="reason, it is quite common to find in a Yakut herd the number of females"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l22" HPOS="1114" VPOS="3661" WIDTH="3537" HEIGHT="126" BASELINE="1118 3756 4651 3743" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 3756 1118 3787 4647 3774 4651 3743 4643 3683 3472 3661 3468 3661 3463 3661 3459 3661 3424 3687 1114 3687 1118 3756"/>
+                        </Shape>
+                        <String CONTENT="less than that of the males, the proportion of the former being from forty to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l23" HPOS="1114" VPOS="3791" WIDTH="3537" HEIGHT="121" BASELINE="1118 3878 4651 3869" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 3878 1118 3904 4643 3912 4651 3869 4643 3808 1148 3791 1144 3791 1140 3791 1135 3791 1114 3804 1118 3878"/>
+                        </Shape>
+                        <String CONTENT="fifty per cent. The Yakut harness even the female reindeer, not excepting"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l24" HPOS="1118" VPOS="3912" WIDTH="3533" HEIGHT="113" BASELINE="1122 3995 4651 3982" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3995 1122 4025 4647 4016 4651 3982 4643 3917 1157 3912 1153 3912 1148 3912 1144 3912 1118 3925 1122 3995"/>
+                        </Shape>
+                        <String CONTENT="the pregnant ones. I had occasion to drive pregnant does on the post-road"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l25" HPOS="1118" VPOS="4029" WIDTH="3542" HEIGHT="113" BASELINE="1122 4112 4660 4099" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4112 1122 4142 4656 4129 4660 4099 4647 4029 1118 4051 1122 4112"/>
+                        </Shape>
+                        <String CONTENT="even in April, when they were about to be delivered. In the two types of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l26" HPOS="1118" VPOS="4142" WIDTH="3538" HEIGHT="126" BASELINE="1122 4233 4656 4220" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4233 1122 4268 4651 4255 4656 4220 4647 4164 3528 4142 3524 4142 3520 4142 3468 4164 2384 4147 2380 4147 1118 4173 1122 4233"/>
+                        </Shape>
+                        <String CONTENT="uses of the reindeer just described we also find a different treatment of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l27" HPOS="1122" VPOS="4290" WIDTH="1691" HEIGHT="95" BASELINE="1122 4350 2813 4350" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4350 1122 4385 2813 4385 2813 4350 2813 4290 1122 4290 1122 4350"/>
+                        </Shape>
+                        <String CONTENT="reindeer from the day of their birth."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l28" HPOS="1339" VPOS="4402" WIDTH="3321" HEIGHT="100" BASELINE="1343 4472 4660 4463" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 4472 1343 4502 4656 4493 4660 4463 4651 4402 1339 4402 1343 4472"/>
+                        </Shape>
+                        <String CONTENT="The period of rut of the domesticated reindeer continues from the end"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l29" HPOS="1114" VPOS="4502" WIDTH="3546" HEIGHT="121" BASELINE="1118 4593 4660 4584" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 4593 1118 4623 4656 4615 4660 4584 4651 4524 2943 4502 2939 4502 2796 4524 1200 4506 1196 4506 1192 4506 1114 4528 1118 4593"/>
+                        </Shape>
+                        <String CONTENT="of September until the beginning of November, while delivery takes place"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l30" HPOS="1122" VPOS="4619" WIDTH="3534" HEIGHT="147" BASELINE="1127 4714 4656 4701" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 4714 1127 4745 2184 4766 2189 4766 2328 4740 2436 4762 2440 4762 2843 4740 2917 4762 2921 4762 2926 4762 2930 4762 3000 4740 3541 4758 3546 4758 3550 4758 3606 4736 4235 4758 4239 4758 4244 4758 4248 4758 4278 4736 4304 4758 4309 4758 4313 4758 4317 4762 4612 4762 4612 4758 4617 4758 4621 4758 4656 4732 4656 4701 4647 4645 4504 4619 4500 4619 4495 4619 4491 4619 4456 4645 4096 4645 4040 4619 4036 4619 4031 4619 3828 4641 3702 4619 3697 4619 3693 4619 3689 4619 3658 4641 2302 4623 2297 4623 2293 4623 2241 4649 2080 4628 2076 4628 2072 4628 1998 4649 1946 4628 1942 4628 1937 4628 1933 4628 1864 4649 1790 4628 1786 4628 1781 4628 1777 4628 1721 4649 1634 4628 1630 4628 1625 4628 1621 4628 1552 4649 1179 4628 1174 4628 1170 4628 1122 4645 1127 4714"/>
+                        </Shape>
+                        <String CONTENT="between the beginning of April and the end of May. The greatest number"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l31" HPOS="1118" VPOS="4736" WIDTH="3542" HEIGHT="156" BASELINE="1122 4836 4660 4818" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4836 1122 4892 1278 4866 2137 4883 2141 4883 2145 4883 2150 4883 2180 4862 2367 4862 2557 4883 2562 4883 2926 4857 3702 4879 3706 4879 3710 4879 3715 4879 3745 4857 4465 4875 4469 4875 4473 4875 4534 4853 4612 4875 4617 4875 4621 4875 4625 4875 4630 4875 4660 4849 4660 4818 4647 4749 4495 4758 4460 4736 4456 4736 4452 4736 4447 4736 4443 4736 4391 4758 4309 4736 4304 4736 4300 4736 4200 4758 4148 4736 4144 4736 4140 4736 4135 4736 4131 4736 4101 4758 4049 4736 4044 4736 4040 4736 4036 4736 3953 4758 3910 4736 3906 4736 3901 4736 3897 4736 3893 4736 3862 4762 3585 4762 3541 4740 3537 4740 3533 4740 3433 4762 3398 4740 3394 4740 3390 4740 3385 4740 3381 4740 3377 4740 3342 4762 3286 4740 3281 4740 3277 4740 3052 4762 2995 4740 2991 4740 2986 4740 2982 4740 2978 4740 2943 4762 2709 4745 2705 4745 2575 4766 2375 4745 2371 4745 2367 4745 2310 4766 2241 4745 2236 4745 2232 4745 2228 4745 2163 4766 2080 4745 2076 4745 2072 4745 1950 4775 1539 4775 1200 4749 1196 4749 1192 4749 1118 4771 1122 4836"/>
+                        </Shape>
+                        <String CONTENT="of births occurs early in May. Both the period of rut and of the birth of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l32" HPOS="1118" VPOS="4866" WIDTH="3538" HEIGHT="117" BASELINE="1122 4953 4656 4944" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4953 1122 4983 4651 4974 4656 4944 4647 4888 2887 4866 2882 4866 2878 4866 2791 4888 1161 4870 1157 4870 1153 4870 1148 4870 1118 4883 1122 4953"/>
+                        </Shape>
+                        <String CONTENT="the fawns takes place among the wild reindeer from ten to fourteen days"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l33" HPOS="1118" VPOS="5009" WIDTH="1851" HEIGHT="95" BASELINE="1122 5074 2969 5065" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5074 1122 5104 2965 5096 2969 5065 2960 5009 1118 5009 1122 5074"/>
+                        </Shape>
+                        <String CONTENT="later than among the domesticated race."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l34" HPOS="1330" VPOS="5096" WIDTH="3326" HEIGHT="143" BASELINE="1335 5195 4656 5178" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1335 5195 1335 5221 2557 5239 2562 5239 2566 5239 2631 5217 2965 5239 2969 5239 2973 5239 2978 5239 3008 5213 3437 5234 3442 5234 4651 5208 4656 5178 4647 5122 4539 5096 4534 5096 4530 5096 4526 5096 4486 5122 3906 5122 3845 5096 3841 5096 3836 5096 3832 5096 3828 5096 3802 5122 3750 5100 3745 5100 3741 5100 3736 5100 3684 5122 3663 5100 3658 5100 3654 5100 3650 5100 3515 5122 3450 5100 3446 5100 3442 5100 3437 5100 3433 5100 3411 5122 3342 5100 3338 5100 3333 5100 3182 5122 3078 5100 3073 5100 3069 5100 2982 5126 2900 5104 2895 5104 2891 5104 2640 5126 2514 5104 2163 5104 2158 5104 2154 5104 2102 5130 2002 5109 1998 5109 1833 5130 1604 5109 1599 5109 1330 5122 1335 5195"/>
+                        </Shape>
+                        <String CONTENT="In the month of March, usually, the reindeer-breeder separates the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l35" HPOS="1122" VPOS="5221" WIDTH="3529" HEIGHT="135" BASELINE="1127 5317 4651 5304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 5317 1127 5356 4647 5334 4651 5304 4643 5243 3576 5221 3572 5221 3455 5243 2523 5226 2518 5226 1122 5252 1127 5317"/>
+                        </Shape>
+                        <String CONTENT="pregnant does from the rest of the herd, and keeps them in another pasture."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l36" HPOS="1127" VPOS="5360" WIDTH="3529" HEIGHT="100" BASELINE="1131 5429 4656 5421" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 5429 1131 5460 4651 5451 4656 5421 4647 5364 1127 5360 1131 5429"/>
+                        </Shape>
+                        <String CONTENT="The herdsmen must look out for all the new-born fawns to prevent their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l37" HPOS="1127" VPOS="5464" WIDTH="3524" HEIGHT="121" BASELINE="1127 5551 4651 5551" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 5551 1127 5577 4647 5585 4651 5551 4651 5490 3238 5464 3234 5464 3229 5464 3164 5486 3095 5464 3091 5464 3086 5464 2952 5486 2757 5464 2752 5464 2748 5464 2679 5486 2562 5464 2557 5464 2380 5486 2328 5464 2323 5464 2319 5464 2176 5486 2111 5464 2106 5464 2102 5464 2098 5464 2093 5464 2059 5486 1994 5464 1989 5464 1985 5464 1981 5464 1907 5486 1851 5464 1846 5464 1842 5464 1838 5464 1764 5486 1703 5464 1699 5464 1695 5464 1690 5464 1686 5464 1656 5490 1426 5490 1352 5464 1348 5464 1343 5464 1339 5464 1257 5486 1166 5464 1161 5464 1157 5464 1153 5464 1148 5464 1127 5477 1127 5551"/>
+                        </Shape>
+                        <String CONTENT="freezing to death during the cold nights. I visited at the period of delivery,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l38" HPOS="1131" VPOS="5607" WIDTH="3525" HEIGHT="95" BASELINE="1131 5668 4656 5668" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 5668 1131 5702 4656 5702 4656 5668 4656 5607 1131 5607 1131 5668"/>
+                        </Shape>
+                        <String CONTENT="on May 7, 1901, a herd of does belonging to the Taigonos chieftain. More"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l39" HPOS="1122" VPOS="5728" WIDTH="3534" HEIGHT="91" BASELINE="1122 5789 4656 5789" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5789 1122 5819 4656 5819 4656 5789 4656 5728 1122 5728 1122 5789"/>
+                        </Shape>
+                        <String CONTENT="than half of them had already given birth to fawns. The place was an"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l40" HPOS="1118" VPOS="5824" WIDTH="3538" HEIGHT="117" BASELINE="1122 5910 4656 5902" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5910 1122 5941 4651 5932 4656 5902 4647 5845 2887 5824 2882 5824 2878 5824 2874 5824 2839 5845 1261 5828 1257 5828 1118 5850 1122 5910"/>
+                        </Shape>
+                        <String CONTENT="entirely open, treeless tundra, near the Chaibuga River. The snow, blown"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l41" HPOS="1122" VPOS="5971" WIDTH="3534" HEIGHT="91" BASELINE="1122 6027 4656 6027" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 6027 1122 6062 4656 6062 4656 6027 4656 5971 1122 5971 1122 6027"/>
+                        </Shape>
+                        <String CONTENT="about by winter winds, was not deep. During the day it was beginning to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l42" HPOS="1122" VPOS="6071" WIDTH="3534" HEIGHT="117" BASELINE="1127 6153 4656 6136" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 6153 1127 6188 4651 6170 4656 6136 4647 6075 1161 6071 1157 6071 1153 6071 1148 6071 1122 6084 1127 6153"/>
+                        </Shape>
+                        <String CONTENT="thaw from the sun’s rays, and here and there black hillocks, and earth covered"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l43" HPOS="1127" VPOS="6188" WIDTH="3524" HEIGHT="112" BASELINE="1131 6270 4651 6257" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 6270 1131 6300 4651 6287 4651 6257 4643 6192 1205 6188 1200 6188 1196 6188 1127 6209 1131 6270"/>
+                        </Shape>
+                        <String CONTENT="with lichen, moss, and the previous year’s grass, could be seen. The herd"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-135_l44" HPOS="1127" VPOS="6322" WIDTH="3520" HEIGHT="100" BASELINE="1131 6391 4647 6378" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 6374 1131 6391 1131 6422 4647 6417 4647 6378 4634 6322 1144 6331 1127 6374"/>
+                        </Shape>
+                        <String CONTENT="was scattered over an enormous area. Each doe seemed to keep apart with"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

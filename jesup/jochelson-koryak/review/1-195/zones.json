@@ -1,0 +1,9 @@
+{"ref": "1-195",
+ "reviewed": {"file": "mz/zones/koryak-1-195.xml", "bands_sha256": "ff9d2af5302582bc09eafb1338b30b5d3bba5d6607abed1f22d72ab39dc349bb",
+              "lines_sha256": "093d43f8f08a9afb6de7523728e17b2613edb1893159bc240f5bbc20f8fb06e7"},
+ "bands": 11,
+ "edits": [
+   {"op": "add-line", "x0": 4638, "y0": 1086, "x1": 4772, "y1": 1158, "why": "uncovered ink at the right of the running title is the printed folio '151'; line 0's box (2429-3662) covers only 'JOCHELSON, THE KORYAK.' and the convention says a page number in no line is put right"}
+ ],
+ "notes": [],
+ "questions": []}

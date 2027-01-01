@@ -1,0 +1,156 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK. 99",
+   "second": {
+    "80": {
+     "read": "99",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "1": {
+   "text": "“Wuˊtɪna g̣ɪñkɪnaˊyit, tiˊtkɪtit, aᵋttaˊpil tᴇˊñtɪñin.”",
+   "native": "Wuˊtɪna g̣ɪñkɪnaˊyit tiˊtkɪtit aᵋttaˊpil tᴇˊñtɪñin",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ñ = n+U+0303 | ᵋ = U+1D4B | ᴇ = U+1D07",
+   "second": {
+    "30": {
+     "read": "“Wuˊtɪna g̣ɪñkɪnaˊyit, tiˊtkɪtit,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "80": {
+     "read": "aᵋttaˊpil tᴇˊñtɪñin.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "2": {
+   "text": "“This in thy side, Sun, a little dog (I) delivered.”",
+   "second": {
+    "30": {
+     "read": "in thy side,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "In Kuel, the Koryak Qaiviˊlok smeared the guardian of the nets with",
+   "native": "Qaiviˊlok",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "36": {
+     "read": "Qaiviˊlok",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "the blubber of a seal which he had caught, and said, —"
+  },
+  "5": {
+   "text": "“Qakɪntatvaˊtɪtkɪn qoˊnpɪñ eᵋnaˊan mɪtčɪˊnyɪt.”",
+   "native": "Qakɪntatvaˊtɪtkɪn qoˊnpɪñ eᵋnaˊan mɪtčɪˊnyɪt",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | ᵋ = U+1D4B | č = c+U+030C",
+   "second": {
+    "36": {
+     "read": "“Qakɪntatvaˊtɪtkɪn qoˊnpɪñ eᵋnaˊan",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "87": {
+     "read": "mɪtčɪˊnyɪt.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "“Give luck always thus (I) will proceed.”¹",
+   "second": {
+    "19": {
+     "read": "‘Give luck",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "33": {
+     "read": "always",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "When the official chief of the Reindeer people of Taigonos went down"
+  },
+  "8": {
+   "text": "to the sea in the summer to hunt seals, he killed a reindeer, and, addressing"
+  },
+  "9": {
+   "text": "the sea, said, —"
+  },
+  "10": {
+   "text": "“Añqaiˊtɪñ qoyāˊña, aᵋˊḷḷai ha g̣ɪˊčᴇ. Alaˊpka g̣ɪˊmma yaq yakyulaˊitɪn?”",
+   "native": "Añqaiˊtɪñ qoyāˊña aᵋˊḷḷai ha g̣ɪˊčᴇ Alaˊpka g̣ɪˊmma yaq yakyulaˊitɪn",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ɪ = U+026A | ā = a+U+0304 | ᵋ = U+1D4B | ḷ = l+U+0323 | g̣ = g+U+0323 | č = c+U+030C | ᴇ = U+1D07",
+   "as_printed": {
+    "qoyāˊña": "macron over the a (a+U+0304), not a diaeresis",
+    "aᵋˊḷḷai": "a dot under each of the two l letters"
+   },
+   "second": {
+    "20": {
+     "read": "qoyāˊña,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "33": {
+     "read": "aᵋˊḷḷai",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "27": {
+     "read": "qoyāˊña, aᵋˊḷḷai",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "7": {
+     "read": "“Añqaiˊtɪñ",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "51": {
+     "read": "ha g̣ɪˊčᴇ. Alaˊpka",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "82": {
+     "read": "g̣ɪˊmma yaq yakyulaˊitɪn?”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "11": {
+   "text": "“(To the) sea (a) reindeer, Oh, yet thou. (If) not I how for life?”",
+   "second": {
+    "44": {
+     "read": "Oh, mother.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "57": {
+     "read": "thou.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "74": {
+     "read": "(If) not lookest I",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "mother, lookest"
+  },
+  "13": {
+   "text": "In free translation this prayer means, “To the sea (I offer) a reindeer; yet"
+  },
+  "14": {
+   "text": "thou art our mother. If thou wilt not look, how shall we live?”"
+  },
+  "15": {
+   "text": "¹ That is, smear."
+  }
+ }
+}

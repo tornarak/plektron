@@ -1,0 +1,379 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-005.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-005.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-005" HPOS="1105" VPOS="1170" WIDTH="3568" HEIGHT="5256"><TextLine ID="mz_2-005_l2" HPOS="2276" VPOS="1196" WIDTH="1213" HEIGHT="104" BASELINE="2276 1265 3489 1265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3481 1196 2276 1196 2276 1265 2276 1300 3489 1300 3489 1265 3489 1200 3481 1196"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l1" HPOS="4447" VPOS="1170" WIDTH="174" HEIGHT="125" BASELINE="4452 1265 4621 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4578 1183 4530 1174 4508 1170 4465 1183 4447 1204 4452 1265 4452 1295 4617 1291 4621 1256 4617 1191 4578 1183"/>
+                        </Shape>
+                        <String CONTENT="387"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l3" HPOS="1114" VPOS="1404" WIDTH="3529" HEIGHT="99" BASELINE="1114 1469 4643 1469" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 1408 1114 1412 1114 1469 1114 1495 4638 1503 4643 1469 4643 1404 1179 1404 1157 1408"/>
+                        </Shape>
+                        <String CONTENT="on rocks. The lichen and moss tundras are frequently intermixed, one forming"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l4" HPOS="1109" VPOS="1495" WIDTH="3534" HEIGHT="138" BASELINE="1114 1586 4643 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 1586 1114 1612 2570 1633 2575 1633 2692 1612 2813 1633 2817 1633 2822 1633 2882 1607 3459 1629 3463 1629 3593 1607 4296 1629 4300 1629 4304 1629 4309 1629 4335 1612 4356 1629 4361 1629 4365 1629 4369 1633 4604 1633 4604 1629 4608 1629 4612 1629 4643 1603 4643 1577 4634 1521 4400 1495 4395 1495 4226 1516 4174 1495 4170 1495 4166 1495 4161 1495 4118 1516 4070 1495 4066 1495 4062 1495 3875 1516 3828 1495 3823 1495 3819 1495 3541 1516 3342 1495 3338 1495 3333 1495 3290 1516 3234 1495 3229 1495 3225 1495 3221 1495 3160 1516 3060 1495 3056 1495 2869 1521 2761 1499 2757 1499 2752 1499 2692 1521 2336 1499 2332 1499 2167 1521 1955 1499 1950 1499 1833 1521 1703 1499 1699 1499 1695 1499 1621 1521 1513 1499 1508 1499 1504 1499 1447 1521 1387 1499 1382 1499 1378 1499 1109 1516 1114 1586"/>
+                        </Shape>
+                        <String CONTENT="islands in the other. Wherever the tundra is hilly, or where it has slopes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l5" HPOS="1114" VPOS="1638" WIDTH="3225" HEIGHT="112" BASELINE="1118 1698 4339 1707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 1698 1114 1728 1148 1750 1153 1750 1157 1750 1161 1750 4335 1733 4339 1707 4335 1646 1118 1638 1118 1698"/>
+                        </Shape>
+                        <String CONTENT="which serve to drain certain parts of it, phanerogamous plants appear."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l6" HPOS="1326" VPOS="1754" WIDTH="3321" HEIGHT="100" BASELINE="1330 1815 4647 1824" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1330 1815 1326 1845 4638 1854 4647 1824 4643 1763 1330 1754 1330 1815"/>
+                        </Shape>
+                        <String CONTENT="However, the large tundras enumerated above do not represent a contin-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l7" HPOS="1109" VPOS="1880" WIDTH="3538" HEIGHT="95" BASELINE="1114 1945 4647 1936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 1945 1114 1975 4643 1967 4647 1936 4634 1880 1109 1884 1114 1945"/>
+                        </Shape>
+                        <String CONTENT="uous plain surface. At some places they are cut up by ravines or by dales"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l8" HPOS="1118" VPOS="2001" WIDTH="3525" HEIGHT="100" BASELINE="1118 2062 4643 2062" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2062 1118 2093 4638 2101 4643 2062 4643 2001 1118 2001 1118 2062"/>
+                        </Shape>
+                        <String CONTENT="watered by rivulets, or they form a hilly surface with mounds and rocks,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l9" HPOS="1114" VPOS="2123" WIDTH="3529" HEIGHT="95" BASELINE="1114 2184 4643 2184" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 2184 1114 2218 4643 2218 4643 2184 4643 2123 1114 2123 1114 2184"/>
+                        </Shape>
+                        <String CONTENT="denuded by atmospheric influences. In this manner, plain marshy, swampy"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l10" HPOS="1114" VPOS="2244" WIDTH="3529" HEIGHT="100" BASELINE="1114 2305 4643 2305" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 2305 1114 2331 4638 2344 4643 2305 4643 2244 1114 2244 1114 2305"/>
+                        </Shape>
+                        <String CONTENT="spaces, covered with stagnant water which cannot penetrate the frozen soil,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l11" HPOS="1105" VPOS="2353" WIDTH="3542" HEIGHT="104" BASELINE="1109 2426 4647 2413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 2426 1109 2457 4643 2444 4647 2413 4634 2353 1105 2361 1109 2426"/>
+                        </Shape>
+                        <String CONTENT="alternate with more or less dry earthy or stony slopes from which all precipi-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l12" HPOS="1109" VPOS="2452" WIDTH="3542" HEIGHT="122" BASELINE="1114 2543 4651 2535" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 2543 1114 2574 4647 2565 4651 2535 4643 2478 3767 2452 3763 2452 3602 2474 3476 2452 3472 2452 3190 2474 3069 2452 3065 2452 3060 2452 3000 2474 2848 2457 2843 2457 2839 2457 2835 2457 2809 2478 2739 2457 2735 2457 2731 2457 2726 2457 2657 2478 2609 2457 2605 2457 2601 2457 2596 2457 2549 2478 2388 2457 2384 2457 2102 2478 2020 2457 2015 2457 2011 2457 1903 2478 1742 2457 1738 2457 1521 2478 1452 2457 1447 2457 1443 2457 1439 2457 1374 2478 1244 2457 1239 2457 1109 2483 1114 2543"/>
+                        </Shape>
+                        <String CONTENT="tation is carried off, or with dank dome-like or oblong hills standing alone"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l13" HPOS="1114" VPOS="2595" WIDTH="3537" HEIGHT="100" BASELINE="1118 2660 4651 2652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2660 1118 2695 4647 2686 4651 2652 4643 2595 1114 2595 1118 2660"/>
+                        </Shape>
+                        <String CONTENT="in the midst of the tundra, and often covered with bushes and trees. These"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l14" HPOS="1114" VPOS="2691" WIDTH="3529" HEIGHT="130" BASELINE="1118 2786 4643 2773" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2786 1118 2821 4638 2808 4643 2773 4634 2712 3468 2691 3463 2691 3459 2691 3411 2717 1114 2717 1118 2786"/>
+                        </Shape>
+                        <String CONTENT="hills are called yedoma (ѣдома) by the Russian settlers of northern Siberia, —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l15" HPOS="1118" VPOS="2838" WIDTH="1262" HEIGHT="95" BASELINE="1122 2903 2380 2894" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2903 1122 2933 2375 2925 2380 2894 2367 2838 1118 2842 1122 2903"/>
+                        </Shape>
+                        <String CONTENT="a name of unknown origin."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l16" HPOS="1339" VPOS="2942" WIDTH="3317" HEIGHT="108" BASELINE="1343 3011 4656 3020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 3011 1339 3046 4647 3050 4656 3020 4656 2959 1343 2942 1343 3011"/>
+                        </Shape>
+                        <String CONTENT="Neither are these tundras entirely devoid of arboreal vegetation, which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l17" HPOS="1118" VPOS="3076" WIDTH="3538" HEIGHT="96" BASELINE="1118 3137 4656 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 3137 1118 3172 4651 3172 4656 3137 4651 3081 1118 3076 1118 3137"/>
+                        </Shape>
+                        <String CONTENT="is found here and there, forming, as it were, oases. Some ravines and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l18" HPOS="1122" VPOS="3189" WIDTH="3529" HEIGHT="108" BASELINE="1122 3263 4651 3263" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3263 1122 3289 4647 3297 4651 3263 4651 3202 1122 3189 1122 3263"/>
+                        </Shape>
+                        <String CONTENT="banks of some streams have a scant growth of slender willows, thin poplars,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l19" HPOS="1118" VPOS="3319" WIDTH="3538" HEIGHT="95" BASELINE="1118 3379 4656 3379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 3379 1118 3414 4651 3414 4656 3379 4651 3319 1118 3319 1118 3379"/>
+                        </Shape>
+                        <String CONTENT="and crooked, stunted birches; and the summits and slopes of hills are often"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l20" HPOS="1114" VPOS="3418" WIDTH="3546" HEIGHT="113" BASELINE="1118 3501 4660 3492" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 3501 1118 3531 4656 3522 4660 3492 4651 3436 1434 3418 1430 3418 1114 3440 1118 3501"/>
+                        </Shape>
+                        <String CONTENT="covered with low stone-pines, which serve as the only but excellent fuel for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l21" HPOS="1114" VPOS="3535" WIDTH="3546" HEIGHT="122" BASELINE="1118 3622 4660 3609" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 3622 1118 3657 4656 3644 4660 3609 4651 3553 2297 3535 2293 3535 2128 3557 1157 3540 1153 3540 1148 3540 1144 3540 1114 3553 1118 3622"/>
+                        </Shape>
+                        <String CONTENT="the nomadic Koryak and for travellers who occasionally spend the night in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l22" HPOS="1118" VPOS="3648" WIDTH="3542" HEIGHT="126" BASELINE="1122 3743 4660 3730" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3743 1122 3774 4656 3761 4660 3730 4651 3674 3789 3648 3784 3648 3550 3670 3485 3648 3481 3648 3476 3648 3472 3648 3468 3648 3420 3678 3078 3678 3026 3652 3021 3652 3017 3652 3013 3652 3008 3652 2982 3674 2930 3652 2926 3652 2921 3652 2917 3652 2830 3674 2770 3652 2765 3652 2761 3652 2536 3674 2388 3652 2384 3652 2380 3652 2293 3678 2241 3657 2236 3657 2232 3657 2119 3678 1565 3657 1560 3657 1421 3678 1300 3657 1296 3657 1118 3683 1122 3743"/>
+                        </Shape>
+                        <String CONTENT="tundra. The hard and solid wood of the stone-pine and its creeping roots"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l23" HPOS="1122" VPOS="3795" WIDTH="1856" HEIGHT="100" BASELINE="1122 3860 2978 3860" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3860 1122 3895 2978 3895 2978 3860 2978 3800 1122 3795 1122 3860"/>
+                        </Shape>
+                        <String CONTENT="burn slowly, and produce a strong heat."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l24" HPOS="1339" VPOS="3917" WIDTH="3325" HEIGHT="95" BASELINE="1339 3977 4664 3977" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 3977 1339 4012 4664 4012 4664 3977 4664 3917 1339 3917 1339 3977"/>
+                        </Shape>
+                        <String CONTENT="COASTS. — The coasts of the Koryak territory, particularly those of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l25" HPOS="1127" VPOS="4012" WIDTH="3537" HEIGHT="122" BASELINE="1127 4094 4664 4094" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 4094 1127 4134 4660 4134 4664 4094 4664 4038 4595 4012 4591 4012 4586 4012 1907 4034 1825 4012 1820 4012 1816 4012 1686 4034 1595 4012 1591 4012 1586 4012 1582 4012 1513 4034 1460 4012 1456 4012 1452 4012 1330 4034 1166 4012 1161 4012 1157 4012 1153 4012 1127 4029 1127 4094"/>
+                        </Shape>
+                        <String CONTENT="Okhotsk Sea, have many small bays, which evidently have proved favorable"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l26" HPOS="1127" VPOS="4138" WIDTH="3542" HEIGHT="113" BASELINE="1131 4220 4669 4212" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4220 1131 4251 4664 4242 4669 4212 4647 4138 1161 4138 1157 4138 1153 4138 1148 4138 1127 4151 1131 4220"/>
+                        </Shape>
+                        <String CONTENT="to the formation of permanent Maritime settlements. With the exception of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l27" HPOS="1127" VPOS="4277" WIDTH="3537" HEIGHT="95" BASELINE="1127 4337 4664 4337" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 4337 1127 4372 4660 4372 4664 4337 4660 4277 1127 4277 1127 4337"/>
+                        </Shape>
+                        <String CONTENT="the eastern shore of Kamchatka, almost the entire coast-line is a continuous"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l28" HPOS="1127" VPOS="4389" WIDTH="3537" HEIGHT="104" BASELINE="1131 4459 4664 4446" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4459 1131 4493 4660 4480 4664 4446 4651 4389 1127 4398 1131 4459"/>
+                        </Shape>
+                        <String CONTENT="steep rocky shore (either of granite or gneiss, as for instance on the Taigonos"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l29" HPOS="1135" VPOS="4506" WIDTH="3529" HEIGHT="104" BASELINE="1135 4576 4664 4576" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4576 1135 4610 4664 4610 4664 4576 4664 4515 1135 4506 1135 4576"/>
+                        </Shape>
+                        <String CONTENT="Peninsula, or of schistose rock), with reefs and small rocky islands lying near"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l30" HPOS="1127" VPOS="4619" WIDTH="3533" HEIGHT="108" BASELINE="1131 4697 4660 4688" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4697 1131 4727 4656 4719 4660 4688 4651 4632 1127 4619 1131 4697"/>
+                        </Shape>
+                        <String CONTENT="by, upon which the Koryak of former times used to seek shelter when at-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l31" HPOS="1127" VPOS="4736" WIDTH="3537" HEIGHT="126" BASELINE="1131 4818 4664 4805" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4818 1131 4849 3481 4862 3485 4862 4660 4836 4664 4805 4656 4749 1166 4736 1161 4736 1157 4736 1153 4736 1127 4749 1131 4818"/>
+                        </Shape>
+                        <String CONTENT="tacked by enemies. Only the mouths of the rivers are sandy. For this reason"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l32" HPOS="1127" VPOS="4853" WIDTH="3542" HEIGHT="117" BASELINE="1131 4940 4669 4931" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4940 1131 4970 4664 4961 4669 4931 4651 4866 1179 4853 1174 4853 1170 4853 1127 4870 1131 4940"/>
+                        </Shape>
+                        <String CONTENT="the shores, particularly those of the bays of the Okhotsk Sea, are very difficult"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l33" HPOS="1127" VPOS="4974" WIDTH="3537" HEIGHT="117" BASELINE="1131 5061 4664 5044" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 5061 1131 5091 4660 5078 4664 5044 4656 4987 2015 4974 2011 4974 1751 4996 1200 4979 1196 4979 1192 4979 1127 5000 1131 5061"/>
+                        </Shape>
+                        <String CONTENT="of access by vessels. Besides, the water in the bays is very shallow, and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l34" HPOS="1131" VPOS="5091" WIDTH="3533" HEIGHT="117" BASELINE="1135 5178 4664 5169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5178 1135 5208 4660 5200 4664 5169 4656 5113 2947 5091 2943 5091 2826 5113 1313 5096 1309 5096 1131 5117 1135 5178"/>
+                        </Shape>
+                        <String CONTENT="sand-bars and sand-banks at the mouths of the rivers prevent vessels from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l35" HPOS="1131" VPOS="5226" WIDTH="1058" HEIGHT="112" BASELINE="1135 5286 2189 5295" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5286 1131 5321 1157 5338 1161 5338 1166 5338 1170 5338 2184 5321 2189 5295 2184 5234 1135 5226 1135 5286"/>
+                        </Shape>
+                        <String CONTENT="coming close to shore."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l36" HPOS="1365" VPOS="5325" WIDTH="3304" HEIGHT="122" BASELINE="1365 5416 4669 5416" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 5416 1365 5447 4669 5447 4669 5416 4664 5347 4513 5325 4508 5325 4504 5325 4439 5347 4382 5325 4378 5325 4374 5325 4369 5325 4326 5347 4209 5325 4205 5325 4044 5347 3936 5325 3932 5325 3927 5325 3875 5347 3784 5325 3780 5325 3776 5325 3771 5325 3767 5325 3732 5347 3611 5325 3606 5325 3502 5347 3390 5325 3385 5325 3229 5347 2986 5325 2796 5325 2791 5325 2787 5325 2783 5325 2761 5347 2735 5325 2731 5325 2726 5325 2722 5325 2718 5325 2661 5347 2432 5325 2427 5325 2423 5325 2341 5347 1365 5334 1365 5416"/>
+                        </Shape>
+                        <String CONTENT="The largest bays are those of Gishiga and Penshina in the Okhotsk Sea,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l37" HPOS="1135" VPOS="5460" WIDTH="3538" HEIGHT="108" BASELINE="1135 5533 4673 5533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5533 1135 5568 4669 5568 4673 5533 4664 5460 1135 5468 1135 5533"/>
+                        </Shape>
+                        <String CONTENT="and Baron Korff’s Bay in Bering Sea. It is curious that on Steller’s map of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l38" HPOS="1131" VPOS="5559" WIDTH="3533" HEIGHT="130" BASELINE="1135 5655 4664 5642" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5655 1135 5689 4660 5676 4664 5642 4660 5577 4638 5559 4634 5559 4630 5559 4625 5559 4430 5581 4395 5559 4391 5559 4387 5559 4382 5559 4205 5581 4148 5559 4144 5559 4140 5559 4135 5559 4083 5581 4040 5559 4036 5559 4031 5559 4027 5559 4023 5559 3992 5585 3780 5585 3732 5559 3728 5559 3723 5559 3719 5559 3650 5581 3602 5559 3598 5559 3593 5559 3589 5559 3585 5559 3554 5581 2822 5564 2817 5564 2813 5564 2761 5585 2670 5564 2666 5564 2661 5564 2657 5564 2570 5585 2440 5564 2436 5564 2302 5590 2158 5568 2154 5568 1877 5590 1842 5568 1838 5568 1833 5568 1374 5568 1369 5568 1365 5568 1287 5590 1174 5568 1170 5568 1166 5568 1161 5568 1131 5585 1135 5655"/>
+                        </Shape>
+                        <String CONTENT="the Okhotsk-Kamchatka region the Taigonos Peninsula is not indicated, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l39" HPOS="1131" VPOS="5707" WIDTH="3533" HEIGHT="99" BASELINE="1135 5776 4664 5763" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5776 1135 5806 4660 5798 4664 5763 4651 5707 1131 5715 1135 5776"/>
+                        </Shape>
+                        <String CONTENT="the two bays which are separated from each other by that peninsula are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l40" HPOS="1131" VPOS="5824" WIDTH="3533" HEIGHT="121" BASELINE="1135 5884 4664 5893" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5884 1131 5910 1244 5941 1248 5941 1252 5941 1473 5919 1552 5941 1556 5941 1560 5941 2778 5919 2904 5945 2908 5945 4660 5919 4664 5893 4660 5832 1135 5824 1135 5884"/>
+                        </Shape>
+                        <String CONTENT="thrown together under the name of Penshina Bay.¹ Gishiga Bay extends into"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l41" HPOS="1135" VPOS="5928" WIDTH="3525" HEIGHT="125" BASELINE="1135 6014 4660 6014" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 6014 1135 6040 4656 6053 4660 6014 4660 5954 4486 5928 4482 5928 3927 5949 3832 5928 3828 5928 3823 5928 3819 5928 3763 5949 3377 5928 3372 5928 3368 5928 3290 5949 3242 5928 3238 5928 3234 5928 3112 5949 3065 5928 3060 5928 3056 5928 3052 5928 2960 5949 2843 5928 2839 5928 2661 5949 2566 5928 2562 5928 2557 5928 2553 5928 2479 5954 2072 5954 2024 5928 2020 5928 2015 5928 1872 5949 1820 5928 1816 5928 1812 5928 1608 5949 1543 5928 1539 5928 1534 5928 1291 5949 1187 5928 1183 5928 1179 5928 1135 5949 1135 6014"/>
+                        </Shape>
+                        <String CONTENT="the .continent for about 170 miles. The head of Gishiga Bay is so shallow,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l42" HPOS="1131" VPOS="6066" WIDTH="3533" HEIGHT="117" BASELINE="1135 6131 4664 6123" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 6131 1135 6162 2891 6183 2895 6183 2900 6183 2956 6162 4630 6179 4634 6179 4638 6179 4643 6179 4664 6157 4664 6123 4651 6066 1131 6071 1135 6131"/>
+                        </Shape>
+                        <String CONTENT="that steamers have to anchor from sixteen to twenty miles below the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-005_l43" HPOS="2427" VPOS="6322" WIDTH="941" HEIGHT="104" BASELINE="2432 6378 3368 6391" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2432 6378 2427 6413 3359 6426 3368 6391 3368 6335 2432 6322 2432 6378"/>
+                        </Shape>
+                        <String CONTENT="¹ See Steller, map opp. p. 12."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

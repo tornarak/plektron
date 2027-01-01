@@ -1,0 +1,164 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "120"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "before the Yakut had embraced Christianity, it was applied to household"
+  },
+  "3": {
+   "text": "guardians and charms."
+  },
+  "4": {
+   "text": "The Yakut shamans are divided into kind shamans (ayiˊ-oyunaˊ) and evil-",
+   "native": "ayiˊ-oyunaˊ",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "ayiˊ-oyunaˊ": "kind shamans"
+   }
+  },
+  "5": {
+   "text": "minded ones (abasyˊ-oyunaˊ); and their guardian spirits are accordingly either",
+   "native": "abasyˊ-oyunaˊ",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "abasyˊ-oyunaˊ": "evil-minded ones"
+   }
+  },
+  "6": {
+   "text": "creative deities or evil spirits. Owing to the decline of professional shamanism"
+  },
+  "7": {
+   "text": "among the Koryak, this division is not marked, but it does exist among the"
+  },
+  "8": {
+   "text": "Chukchee."
+  },
+  "9": {
+   "text": "Among the objects believed by the Koryak to be endowed with particular"
+  },
+  "10": {
+   "text": "power is fly-agaric (wāˊpaq, Agaricus muscarius). The method of gathering and",
+   "native": "wāˊpaq",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+   "meaning": {
+    "wāˊpaq": "fly-agaric"
+   }
+  },
+  "11": {
+   "text": "the use made of this poisonous fungus will be described later on. It may suffice"
+  },
+  "12": {
+   "text": "here to point out the mythologic concept of the Koryak regarding fly-agaric."
+  },
+  "13": {
+   "text": "Once, so the Koryak relate, Big-Raven had caught a whale, and could not"
+  },
+  "14": {
+   "text": "send it to its home in the sea. He was unable to lift the grass bag containing"
+  },
+  "15": {
+   "text": "travelling-provisions for the whale.¹ Big-Raven applied to Existence (Vahɪˊyñɪn)",
+   "native": "Vahɪˊyñɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Vahɪˊyñɪn": "Existence"
+   }
+  },
+  "16": {
+   "text": "to help him. The deity said to him, “Go to a level place near the sea: there"
+  },
+  "17": {
+   "text": "thou wilt find white soft stalks with spotted hats. These are the spirits wāˊpaq.",
+   "native": "wāˊpaq",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA"
+  },
+  "18": {
+   "text": "Eat some of them, and they will help thee.” Big-Raven went. Then the"
+  },
+  "19": {
+   "text": "Supreme Being spat upon the earth, and out of his saliva the agaric appeared."
+  },
+  "20": {
+   "text": "Big-Raven found the fungus, ate of it, and began to feel gay. He started to"
+  },
+  "21": {
+   "text": "dance. The Fly-Agaric said to him, “How is it that thou, being such a strong"
+  },
+  "22": {
+   "text": "man, canst not lift the bag?” — “That is right,” said Big-Raven. “I am a"
+  },
+  "23": {
+   "text": "strong man. I shall go and lift the travelling-bag.” He went, lifted the bag"
+  },
+  "24": {
+   "text": "at once, and sent the whale home. Then the Agaric showed him how the"
+  },
+  "25": {
+   "text": "whale was going out to sea, and how he would return to his comrades. Then"
+  },
+  "26": {
+   "text": "Big-Raven said, “Let the Agaric remain on earth, and let my children see"
+  },
+  "27": {
+   "text": "what it will show them.”"
+  },
+  "28": {
+   "text": "The idea of the Koryak is, that a person drugged with agaric fungi does"
+  },
+  "29": {
+   "text": "what the spirits residing in them (wāˊpaq) tell him to do. “Here I am, lying here",
+   "native": "wāˊpaq",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA"
+  },
+  "30": {
+   "text": "and feeling so sad,” said old Euwinpet from Paren to me; “but, should I eat"
+  },
+  "31": {
+   "text": "some agaric, I should get up and commence to talk and dance. There is an"
+  },
+  "32": {
+   "text": "old man with white hair. If he should eat some agaric, and if he were then"
+  },
+  "33": {
+   "text": "told by it, ‘You have just been born,’ the old man would at once begin to"
+  },
+  "34": {
+   "text": "cry like a new-born baby. Or, if the Agaric should say to a man, ‘You will"
+  },
+  "35": {
+   "text": "melt away soon,’ then the man would see his legs, arms, and body melt away,"
+  },
+  "36": {
+   "text": "and he would say, ‘Oh! why have I eaten of the agaric? Now I am gone!’"
+  },
+  "37": {
+   "text": "Or, should the Agaric say, ‘Go to The-One-on-High,’ the man would go to"
+  },
+  "38": {
+   "text": "The-One-on-High. The latter would put him on the palm of his hand, and"
+  },
+  "39": {
+   "text": "twist him like a thread, so that his bones would crack, and the entire world"
+  },
+  "40": {
+   "text": "would twirl around. ‘Oh, I am dead!’ that man would say. ‘Why have I"
+  },
+  "41": {
+   "text": "eaten the agaric?’ But when he came to, he would eat it again, because"
+  },
+  "42": {
+   "text": "sometimes it is pleasant and cheerful. Besides, the Agaric would tell every"
+  },
+  "43": {
+   "text": "¹ See pp. 75, 76."
+  }
+ }
+}

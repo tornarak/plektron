@@ -1,0 +1,189 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "489",
+   "note": "small mark left of the page number is a speck, not type",
+   "class": "artifact"
+  },
+  "2": {
+   "text": "short leather thong. When all the required reindeer are secured in this",
+   "note": "small marks after 'leather' and at line end are specks; no full stop printed at line end",
+   "class": "artifact",
+   "second": {
+    "97": {
+     "read": "this",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "manner, the watchers drive the herd to one side."
+  },
+  "4": {
+   "text": "The tied-up reindeer remain behind until they are entirely separated"
+  },
+  "5": {
+   "text": "from the free reindeer. Then they are driven back to the old pasture. I",
+   "second": {
+    "92": {
+     "read": "pasture. I",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "once witnessed the separation of a large herd, and saw what an amount of"
+  },
+  "7": {
+   "text": "trouble this primitive method of surrounding the herd with people gives."
+  },
+  "8": {
+   "text": "Refractory reindeer break through the chain constantly, and lead away the",
+   "note": "small mark after 'the' at line end is a speck, not punctuation",
+   "class": "artifact"
+  },
+  "9": {
+   "text": "rest of the herd. The fleeing reindeer then have to be rounded up, and"
+  },
+  "10": {
+   "text": "returned to the enclosure. If the herd is not large, the enclosure is made"
+  },
+  "11": {
+   "text": "of sledges arranged in a semicircle."
+  },
+  "12": {
+   "text": "The Yakut reindeer-breeders have regular enclosures, made of poles,"
+  },
+  "13": {
+   "text": "near their houses. The enclosure is in the shape of a rectangle, the sides",
+   "note": "small mark after 'sides' at line end is a speck, not punctuation",
+   "class": "artifact"
+  },
+  "14": {
+   "text": "of which form high fences, so that the reindeer cannot jump over them."
+  },
+  "15": {
+   "text": "The rectangle is approached at one corner by a long passage, continuing one",
+   "note": "small mark after 'one' at line end is a speck, not punctuation",
+   "class": "artifact"
+  },
+  "16": {
+   "text": "of the short sides of the rectangle, through which the reindeer are driven."
+  },
+  "17": {
+   "text": "Inside the enclosure, the herdsmen very seldom make use of the lasso, but",
+   "note": "raised dot after 'seldom' is a speck, not type",
+   "class": "artifact"
+  },
+  "18": {
+   "text": "capture their reindeer with their hands. Such enclosures are to be found at"
+  },
+  "19": {
+   "text": "all the polar post-stations of the Yakut territory. Whenever reindeer are"
+  },
+  "20": {
+   "text": "required to carry mail or passengers, the entire herd is brought from the"
+  },
+  "21": {
+   "text": "pastures inside the enclosure, and, after the necessary reindeer have been"
+  },
+  "22": {
+   "text": "selected, the herd is set free."
+  },
+  "23": {
+   "text": "The size of reindeer-herds among the Koryak is, in my opinion, greatly"
+  },
+  "24": {
+   "text": "exaggerated by some writers. For example, Slunin says that the Koryak"
+  },
+  "25": {
+   "text": "herds number from ten to eighteen thousand head.¹ I had an opportunity",
+   "note": "small mark after 'opportunity' at line end is a speck; no comma printed",
+   "class": "artifact"
+  },
+  "26": {
+   "text": "of seeing some of the herds mentioned by Slunin, and our figures are greatly"
+  },
+  "27": {
+   "text": "at variance. For instance, the Koryak Kulo, according to my information,"
+  },
+  "28": {
+   "text": "had a herd of not more than three thousand reindeer; while, according to",
+   "note": "small mark after 'to' at line end is a speck; no full stop printed",
+   "class": "artifact",
+   "second": {
+    "98": {
+     "read": "to",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "Slunin, it numbered fifteen thousand."
+  },
+  "30": {
+   "text": "On my way from the Gishiga to the Kolyma River I spent two days in"
+  },
+  "31": {
+   "text": "the camp of a wealthy Tungus by the name of Abraham, whose herd was",
+   "note": "small mark after 'was' at line end is a speck; no full stop printed",
+   "class": "artifact",
+   "second": {
+    "97": {
+     "read": "was",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "estimated by Slunin at eighteen thousand head.² I myself saw that herd."
+  },
+  "33": {
+   "text": "It was not very large, and I was told that there were eight hundred reindeer"
+  },
+  "34": {
+   "text": "in it. It is quite possible that not all of Abraham’s reindeer were there, but"
+  },
+  "35": {
+   "text": "that part of the herd was elsewhere. Even if we were to multiply by five",
+   "note": "small mark after 'five' at line end is a speck; no comma printed",
+   "class": "artifact"
+  },
+  "36": {
+   "text": "the number that was given to us, we should get only four thousand, and"
+  },
+  "37": {
+   "text": "even that number is too large for the herd of a Tungus breeder in the"
+  },
+  "38": {
+   "text": "Gishiga district. In the district of Verkhoyansk I knew a Tungus who had"
+  },
+  "39": {
+   "text": "¹ See Slunin, I, p. 634. Krasheninnikoff (II, p. 208) also gives improbable figures concerning the numbers"
+  },
+  "40": {
+   "text": "of Koryak reindeer. He says that rich Koryak have from ten to thirty thousand reindeer, and more. The elder"
+  },
+  "41": {
+   "text": "Etel Sopliskoff had nearly a hundred thousand head. Kennan (p. 195) gives similar incredible figures. He asserts",
+   "note": "small mark after 'asserts' at line end is a speck; no comma printed",
+   "class": "artifact"
+  },
+  "42": {
+   "text": "that the Reindeer Koryak of northern Kamchatka have herds of from eight thousand to twelve thousand head, and"
+  },
+  "43": {
+   "text": "one of them had thirty thousand reindeer."
+  },
+  "44": {
+   "text": "² Slunin, I, p. 634."
+  }
+ }
+}

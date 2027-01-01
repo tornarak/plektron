@@ -1,0 +1,11 @@
+{"ref": "1-130",
+ "reviewed": {"file": "mz/zones/koryak-1-130.xml",
+              "bands_sha256": "7965e20d61fa7dea7bcf91de16ab2ddb16c2d7e2a9b4ab9af9fa42db66bf1cc7",
+              "lines_sha256": "911840ad2653acf266be4d07ea375852ea72b20b8d8ac14526a8abecc69933f5"},
+ "bands": 5,
+ "edits": [
+   {"op": "split", "line": 27, "label": "MainZone-P",
+    "why": "line 27 'The offering of a reindeer' is set in ~350 px from the margin (zoom 27@0) while line 28 returns flush: a new paragraph opening inside band 4, which is MainZone-P: paragraph start"}
+ ],
+ "notes": [],
+ "questions": []}

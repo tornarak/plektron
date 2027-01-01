@@ -1,0 +1,151 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "400"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "found, though very seldom, on the northern coast of the Okhotsk Sea;"
+  },
+  "3": {
+   "text": "however, I never observed that tree in the region of Gishiga and Penshina Bays."
+  },
+  "4": {
+   "text": "Of the deciduous trees there are the following species, — three kinds"
+  },
+  "5": {
+   "text": "of birch (Betula alba L., B. Ermanii, and B. nana), the fragrant poplar"
+  },
+  "6": {
+   "text": "(Populus suaveola Fisch.), the aspen (Populus tremula L.), and two kinds"
+  },
+  "7": {
+   "text": "of alder (Alnus incana Wild. and Alnaster fruticosus Ledb.). In addition to",
+   "misprint": {
+    "Wild.": "Willd."
+   },
+   "second": {
+    "34": {
+     "read": "Wild.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "these species of trees, there are to be found in the river-valleys a few"
+  },
+  "9": {
+   "text": "varieties of willows, which frequently reach quite a luxurious development and"
+  },
+  "10": {
+   "text": "height, having thick, tree-like trunks."
+  },
+  "11": {
+   "text": "While in all other parts of Siberia, particularly in the north, the conif-"
+  },
+  "12": {
+   "text": "erous trees preponderate over the deciduous trees, we meet here mainly the"
+  },
+  "13": {
+   "text": "above-mentioned deciduous trees, which furnish less durable material for"
+  },
+  "14": {
+   "text": "building and manufacturing purposes, and which, when used for fuel, do not"
+  },
+  "15": {
+   "text": "produce as much heat as do the coniferous trees."
+  },
+  "16": {
+   "text": "In the absence of other species of coniferous trees, except the abovenamed"
+  },
+  "17": {
+   "text": "Larix Dahurica and Pinus pumila, — such as the Siberian spruce, the"
+  },
+  "18": {
+   "text": "pine, the two species of fir, Picea obovata Ledb. and Picea Ajanensis Fisch.,"
+  },
+  "19": {
+   "text": "which are represented in the southern region of the Okhotsk Sea,¹ — the",
+   "note": "small stray comma-shaped speck between 'region' and 'of'",
+   "class": "artifact"
+  },
+  "20": {
+   "text": "Koryak territory (namely, the northern part of the Okhotsk Sea and northern"
+  },
+  "21": {
+   "text": "Kamchatka) does not differ from the arctic strip of Siberia west of the"
+  },
+  "22": {
+   "text": "Stanovoi Ridge. In the Yakut Province the northern spruce, so characteristic"
+  },
+  "23": {
+   "text": "of the woods of the southwestern parts of eastern Siberia, disappears north"
+  },
+  "24": {
+   "text": "of Olekminsk, and the Verkhoyansk Ridge forms the northern limit, which"
+  },
+  "25": {
+   "text": "the pine and fir do not cross. East of the Stanovoi Ridge the spruce disap-"
+  },
+  "26": {
+   "text": "pears near the Uda River, and the pine and the fir reach to the north as"
+  },
+  "27": {
+   "text": "far only as Okhotsk. In Kamchatka the Siberian spruce (Abies Siberica Ledb.)"
+  },
+  "28": {
+   "text": "and the fir (Picea Ajanensis Fisch.) are to be found in the extreme southern"
+  },
+  "29": {
+   "text": "part only, along the Kamchatka River and in Kronotzki Bay.²"
+  },
+  "30": {
+   "text": "In the distribution of the larch and of the dwarf cedar the Koryak"
+  },
+  "31": {
+   "text": "territory differs materially from the arctic region of Siberia west of the Stanovoi"
+  },
+  "32": {
+   "text": "Ridge. There the larch (Larix Dahurica Turcz) is the tree that forms the"
+  },
+  "33": {
+   "text": "northern limit of woods, — like the American fir of North America, — and"
+  },
+  "34": {
+   "text": "also reaches highest up on the mountains; there we find the poplar and the"
+  },
+  "35": {
+   "text": "aspen only in the river-valleys far to the south of the northern tundra; and"
+  },
+  "36": {
+   "text": "in a similar manner the stone-pine or creeping cedar (Pinus pumila Pall.)"
+  },
+  "37": {
+   "text": "covers the slopes of mountains at the source or at the middle course of the"
+  },
+  "38": {
+   "text": "rivers of the Yana-Kolymsk region, without extending far northward. Here,"
+  },
+  "39": {
+   "text": "however, in the Koryak territory, the deciduous varieties, the poplar and the"
+  },
+  "40": {
+   "text": "aspen, are the trees found to form the limits of arboreal growth (the southeast-"
+  },
+  "41": {
+   "text": "¹ See Slunin, p 269. According to Korshinsky, there are the varieties Picea excels. Link and Picea Ajanensis"
+  },
+  "42": {
+   "text": "Fisch. (l. c., p. 46)."
+  },
+  "43": {
+   "text": "² See Krasheninnikoff, I, p. 44; Slunin, I, p. 306; Korshinsky, p. 46, map; Dittmar, p. 765."
+  }
+ }
+}

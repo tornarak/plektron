@@ -1,0 +1,175 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "235",
+   "note": "small speck just left of the folio",
+   "class": "artifact"
+  },
+  "2": {
+   "text": "use him for errands. He will carry out all your orders.” However, he did"
+  },
+  "3": {
+   "text": "not take the boy, but only the willow."
+  },
+  "4": {
+   "text": "When he came home, his wife asked him, “Where have you been?” —"
+  },
+  "5": {
+   "text": "“Well, I have been in the woods and cut down a willow, but it was stolen"
+  },
+  "6": {
+   "text": "from me. I have recovered it from the Hares. First I pulled off the little"
+  },
+  "7": {
+   "text": "one’s skin, and then I restored it to him. In payment, the Hares offered me"
+  },
+  "8": {
+   "text": "a herd of reindeer, but I did not take them. I asked only for the willow."
+  },
+  "9": {
+   "text": "They gave it to me, and I have brought it home.” That’s all."
+  },
+  "10": {
+   "text": "Told by Anne Qačiˊlqut (Strongly-arisen), a Koryak woman,",
+   "native": "Qačiˊlqut",
+   "resolved": "č = c+U+030C | ˊ = U+02CA",
+   "meaning": {
+    "Qačiˊlqut": "Strongly-arisen"
+   }
+  },
+  "11": {
+   "text": "in the village of Kamenskoye, November, 1900."
+  },
+  "12": {
+   "text": "73. How Big-Raven burnt up the Kamaks."
+  },
+  "13": {
+   "text": "Big-Raven (Quikɪnn˙aˊqu) said, “The kamaks want to devour all our",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "14": {
+   "text": "children. Heat plenty of stones, we shall kill all the kamaks with them.”"
+  },
+  "15": {
+   "text": "Big-Raven took some sedge-grass (Carex), twisted it together with hare’s hair,"
+  },
+  "16": {
+   "text": "and began to swing it. The kamaks came, descended the back of the"
+  },
+  "17": {
+   "text": "ladder, and screamed, “Če-re-re-re! what is the old man calling us for?” Big-",
+   "native": "Če-re-re-re",
+   "resolved": "Č = C+U+030C"
+  },
+  "18": {
+   "text": "Raven put red-hot stones on the front side of the house, which is assigned to"
+  },
+  "19": {
+   "text": "guests, and said to the kamaks, “Come on! the place is ready for you.”"
+  },
+  "20": {
+   "text": "They came, sat down on the place assigned to guests, and cried out, “Če-re-",
+   "native": "Če-re-",
+   "resolved": "Č = C+U+030C"
+  },
+  "21": {
+   "text": "re-re!” They were roasted. The kamaks who came later also sat down on",
+   "native": "re-re"
+  },
+  "22": {
+   "text": "the stones, were burnt, and screamed, “Če-re-re-re!” But Big-Raven kept on",
+   "native": "Če-re-re-re",
+   "resolved": "Č = C+U+030C",
+   "second": {
+    "61": {
+     "read": "“Če-re-re-re!”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "swinging his wand of sedge and hare’s hair, and struck them with it. Finally"
+  },
+  "24": {
+   "text": "the great old kamak came and said, “Če-re-re-re! why does the old man",
+   "native": "Če-re-re-re",
+   "resolved": "Č = C+U+030C"
+  },
+  "25": {
+   "text": "call me?” Big-Raven answered, “We shall enjoy very much spending a night"
+  },
+  "26": {
+   "text": "together. All your friends are already asleep here: I have prepared a soft"
+  },
+  "27": {
+   "text": "bed for them.” The great kamak also sat down on the glowing stones, and"
+  },
+  "28": {
+   "text": "cried out, “Če-re-re-re! the bottom of my trousers (quˊyɪm) is burning!” All",
+   "native": "Če-re-re-re quˊyɪm",
+   "resolved": "Č = C+U+030C | ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "quˊyɪm": "trousers"
+   },
+   "second": {
+    "72": {
+     "read": "(quˊyɪm) is",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "the kamaks were burnt. Only ashes were left of them. Big-Raven covered"
+  },
+  "30": {
+   "text": "the ashes with sedge and hare’s hair, pressed them with stones, and said, “I"
+  },
+  "31": {
+   "text": "have killed all the kamaks: now the children will always be well, and will"
+  },
+  "32": {
+   "text": "never be sick again.”"
+  },
+  "33": {
+   "text": "Mitiˊ, Big-Raven’s wife, said to the children, “Now you may run about",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "34": {
+   "text": "freely outdoors, father has killed all the kamaks.” But there remained one"
+  },
+  "35": {
+   "text": "old woman, the old kamak’s wife. She said at home, “Why do the old man"
+  },
+  "36": {
+   "text": "and the children stay away so long? I am going to look for them.” She"
+  },
+  "37": {
+   "text": "started, and finally reached Big-Raven’s house. Big-Raven had just gone to"
+  },
+  "38": {
+   "text": "bed, when he heard a noise. The old kamak-woman (kamaˊkeña) cried, “Če-",
+   "native": "kamaˊkeña Če-",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | Č = C+U+030C",
+   "meaning": {
+    "kamaˊkeña": "kamak-woman"
+   }
+  },
+  "39": {
+   "text": "re-re-re!” Big-Raven said to Mitiˊ, “A short time ago you said that the old",
+   "native": "re-re-re Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "40": {
+   "text": "kamak had no wife, and there she is coming now!” But to the kamak-"
+  }
+ }
+}

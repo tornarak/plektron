@@ -1,0 +1,9 @@
+{"ref": "1-360",
+ "reviewed": {"file": "mz/zones/koryak-1-360.xml", "bands_sha256": "ca386066248a50a859e245755c34aa1fc53d45611ee413a0b4c1477a6b59af73",
+              "lines_sha256": "5f8bc0dcbdf511d89e87751f51e4e82c5821b971a893c9eb8dc63e005738f788"},
+ "bands": 10,
+ "edits": [
+   {"op": "split", "line": 20, "label": "MainZone-P", "why": "line 20 'Next morning Big-Raven' is set in ~70 px from the margin like line 14: a paragraph start inside band 6, so the band splits there"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,83 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "524"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "or hummocky ice, driving, even with good dogs, is considerably slower,"
+  },
+  "3": {
+   "text": "because the sledge sinks into the snow, or on account of the necessity of"
+  },
+  "4": {
+   "text": "clearing obstacles."
+  },
+  "5": {
+   "text": "The value of an ordinary Koryak dog ranges from 8 to 12 rubles. A"
+  },
+  "6": {
+   "text": "“leader” costs 15 rubles. A particularly bright ”leader” costs from 20 to"
+  },
+  "7": {
+   "text": "25 rubles."
+  },
+  "8": {
+   "text": "The fee for carrying freight is usually 1 ruble per pud (36 pounds) for"
+  },
+  "9": {
+   "text": "100 versts (66 miles); but merchants pay less, particularly to Koryak drivers, —"
+  },
+  "10": {
+   "text": "2.50 rubles or 2 rubles for a whole sledge-load of 5 pud."
+  },
+  "11": {
+   "text": "A passenger-sledge (counting, of course, a single passenger only) costs"
+  },
+  "12": {
+   "text": "3 kopeks per verst, or 3 rubles per 100 versts, at the mail-carrier’s rate,",
+   "second": {
+    "7": {
+     "read": "kopeks",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "which has been established by the government. I usually paid 10 rubles per"
+  },
+  "14": {
+   "text": "driving-sledge for such distances as Paren-Gishiga or Paren-Kamenskoye,",
+   "second": {
+    "23": {
+     "read": "for̀",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "approximately 150 and 200 versts (100 and 132 miles); but for long",
+   "second": {
+    "29": {
+     "read": "ánd",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "distances, without relay of dogs, the fee is lower. Thus from Gishiginsk to"
+  },
+  "17": {
+   "text": "Anadyr (a distance of some 800 versts, or 530 miles) a sledge for a trip"
+  },
+  "18": {
+   "text": "one way costs 25 rubles."
+  }
+ }
+}

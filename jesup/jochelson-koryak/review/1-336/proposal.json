@@ -1,0 +1,184 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "footnotes": {
+  "note": "The asterisk after 'Fish-Woman.' on line 21 has no matching note on this page; the only note printed on the page is note 1 (line 41, keyed at line 30)."
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "292"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "After some time a reindeer-breeder married the girl, and she bore one"
+  },
+  "3": {
+   "text": "child, and then another. From that time on, she would cry again, saying,"
+  },
+  "4": {
+   "text": "“Now the kamak will surely eat us all!” One day, when her husband had",
+   "native": "kamak"
+  },
+  "5": {
+   "text": "gone out, the kamak really came and ate her. She succeeded, however, in",
+   "native": "kamak"
+  },
+  "6": {
+   "text": "snatching up a tailoring-knife. With this she ripped up the kamak’s belly,",
+   "native": "kamak"
+  },
+  "7": {
+   "text": "and came out again. In the morning, when she got up, she saw a kamak-",
+   "native": "kamak"
+  },
+  "8": {
+   "text": "woman busying herself around the place. “Who are you?” she asked. “We"
+  },
+  "9": {
+   "text": "ate you yesterday.” After this the kamak-woman came to be an ordinary",
+   "native": "kamak",
+   "as_printed": {
+    "kamak": "printed hyphenated in kamak-woman"
+   },
+   "second": {
+    "54": {
+     "read": "kamak-woman",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "human being."
+  },
+  "11": {
+   "text": "The sons of Big-Raven’s daughter were now full-grown, and one of them"
+  },
+  "12": {
+   "text": "married the kamak-woman. Then the husband of Big-Raven’s daughter came",
+   "native": "kamak",
+   "as_printed": {
+    "kamak": "printed hyphenated in kamak-woman"
+   },
+   "second": {
+    "21": {
+     "read": "kamak-woman.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "back. Her other son also married, and they all went to visit Big-Raven."
+  },
+  "14": {
+   "text": "When they were approaching Big-Raven’s house, somebody exclaimed, “They"
+  },
+  "15": {
+   "text": "have brought back your daughter!” But Big-Raven said, “My daughter was"
+  },
+  "16": {
+   "text": "carried away by a kamak. How can they bring her back now!” Then she",
+   "native": "kamak"
+  },
+  "17": {
+   "text": "looked down into the house, and said, “Here I am! Really I have come"
+  },
+  "18": {
+   "text": "back!” They entered the house, and from that time they all lived together,"
+  },
+  "19": {
+   "text": "and were very rich. That’s all."
+  },
+  "20": {
+   "text": "Told in the maritime village Kamenskoye."
+  },
+  "21": {
+   "text": "104. Big-Raven and Fish-Woman.*",
+   "second": {
+    "80": {
+     "read": "Fish-Woman.*",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "It was at the time when Big-Raven (Quikɪnn˙aˊqu) and his people lived.",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "23": {
+   "text": "They had nothing to eat: so Big-Raven went down to the sea. Finding"
+  },
+  "24": {
+   "text": "Fish-Woman (ᴇneˊm-ñeˊut) there, he took her home. She spawned, and the",
+   "native": "ᴇneˊm-ñeˊut",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "25": {
+   "text": "people ate the spawn. After a while Big-Raven married Fish-Woman. Mitiˊ",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "26": {
+   "text": "grew angry; and one day, when Big-Raven had gone out, Mitiˊ struck Fish-",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "27": {
+   "text": "Woman, and killed her. Then she cooked her meat. Some of it she ate"
+  },
+  "28": {
+   "text": "herself; the other part she left for her husband. Big-Raven came home, and"
+  },
+  "29": {
+   "text": "called out, “Fish-Woman, come out!” Then the one who had been cooked"
+  },
+  "30": {
+   "text": "not long before came out of the storeroom.¹ She placed some food before him,"
+  },
+  "31": {
+   "text": "and said, “Mitiˊ has killed me and cooked my flesh.”",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "32": {
+   "text": "Next morning Big-Raven again went away from his house. Mitiˊ imme-",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "33": {
+   "text": "diately caught Fish-Woman, and struck her on the head with a club. “Now,”"
+  },
+  "34": {
+   "text": "she thought, “I have killed her!” But when Big-Raven came back, she came"
+  },
+  "35": {
+   "text": "to life again, and gave him food, as before. After that Fish-Woman went"
+  },
+  "36": {
+   "text": "away, saying, “If I stay here, Mitiˊ will surely make an end of me.” Big-",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "37": {
+   "text": "Raven came home, but she was gone. He went to the sea, and called,"
+  },
+  "38": {
+   "text": "“Fish-Woman, come here!” She answered, “No, I will not come. Mitiˊ will",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "39": {
+   "text": "kill me again.” She did not come back. That’s all."
+  },
+  "40": {
+   "text": "Told in the maritime village Kamenskoye."
+  },
+  "41": {
+   "text": "¹ See p. 285."
+  }
+ }
+}

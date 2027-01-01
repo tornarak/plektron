@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-414.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness zones accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/koryak-1-414.xml; in.bands_sha256: 60268221cc4136898dadd9249957e796dda7900cc36c78776c833e0f8a7d65f7; in.bands_by: harness zones predict --decode dp; in.verdict: review/1-414/zones.json; in.verdict_sha256: 7771f0c1902b7c8f9468c71ed490c001735a99c8965b87e54faba6d29af68cab; in.verdict_by: model:deepseek-v4p1-flash-1214</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="RunningTitleZone" DESCRIPTION="block type RunningTitleZone"/>
+    <OtherTag ID="BT2" LABEL="MainZone-Other" DESCRIPTION="block type MainZone-Other"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="1220" VPOS="1000" WIDTH="3534" HEIGHT="200" ID="dp_1-414_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1220 1000 4754 1000 4754 1200 1220 1200"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1220" VPOS="1217" WIDTH="3534" HEIGHT="5083" ID="dp_1-414_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1220 1217 4754 1217 4754 6300 1220 6300"/>
+          </Shape>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

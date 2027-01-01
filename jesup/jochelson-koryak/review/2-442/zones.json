@@ -1,0 +1,9 @@
+{"ref": "2-442",
+ "reviewed": {"file": "mz/zones/koryak-2-442.xml", "bands_sha256": "f2b306abdd0fd470444abd39950190ad623e18d43a93cf1284ad00869561becb",
+              "lines_sha256": "e22c84fd49a7ea704b73315ba3661d24014c27c99c89900b94d006ef5970c2a1"},
+ "bands": 3,
+ "edits": [
+   {"op": "split", "line": 28, "label": "MainZone-P", "why": "line 28 'I witnessed…' is indented ~70 px from the margin (zoom 28@0 shows the 'I' set in) while lines 3–27 are flush: a new paragraph opens here, MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

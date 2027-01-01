@@ -1,0 +1,67 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "594"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "long legs, reaching up to the thighs, where they are tied or buttoned on to",
+   "note": "small ink speck after 'to', not a printed mark",
+   "class": "artifact"
+  },
+  "3": {
+   "text": "short loin-breeches. Nelson says that the lower garments of the women of"
+  },
+  "4": {
+   "text": "the Alaskan Eskimo are boots and trousers combined,¹ while Murdoch says"
+  },
+  "5": {
+   "text": "of the Eskimo of Point Barrow that women’s trousers are combined with"
+  },
+  "6": {
+   "text": "boots, and that at times even men wear such trousers.²"
+  },
+  "7": {
+   "text": "Winter Foot-Gear. — Most of the winter foot gear consists of fur boots"
+  },
+  "8": {
+   "text": "(plaˊkɪt) and stockings reaching up to the knees. The boots are usually made",
+   "native": "plaˊkɪt",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A"
+  },
+  "9": {
+   "text": "of the skin of the reindeer-leg. Its fur is short, glossy, and of greater dura-"
+  },
+  "10": {
+   "text": "bility than the fur of other parts of the reindeer. Men’s boots are either"
+  },
+  "11": {
+   "text": "short (Fig. 123, a), reaching a little above the ankle, or they have legs"
+  },
+  "12": {
+   "text": "extending up to the knee (see Plate XXXV, Fig. 2). Both styles have",
+   "second": {
+    "81": {
+     "read": "2). Both styles",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "97": {
+     "read": "have",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "¹ Nelson, p. 30."
+  },
+  "14": {
+   "text": "² Murdoch, p. 126."
+  }
+ }
+}

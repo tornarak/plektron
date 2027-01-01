@@ -1,0 +1,483 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-418.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-1-418.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-418" HPOS="1258" VPOS="1025" WIDTH="3550" HEIGHT="5254"><TextLine ID="mz_1-418_l2" HPOS="1258" VPOS="1041" WIDTH="212" HEIGHT="125" BASELINE="1266 1125 1470 1112" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1266 1125 1266 1145 1308 1166 1312 1166 1316 1166 1470 1133 1470 1112 1458 1041 1258 1050 1266 1125"/>
+                        </Shape>
+                        <String CONTENT="374"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l1" HPOS="2404" VPOS="1025" WIDTH="1221" HEIGHT="112" BASELINE="2408 1091 3625 1100" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3616 1083 3575 1037 3554 1025 2445 1025 2412 1058 2408 1091 2404 1137 3620 1137 3625 1100 3616 1083 3616 1083"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l3" HPOS="1275" VPOS="1245" WIDTH="2112" HEIGHT="88" BASELINE="1275 1304 3387 1304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1275 1304 1275 1333 3387 1333 3387 1304 3387 1245 1275 1245 1275 1304"/>
+                        </Shape>
+                        <String CONTENT="17. Emeˊmqut kills the dog that married his sister (p. 255)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l4" HPOS="1395" VPOS="1320" WIDTH="2342" HEIGHT="109" BASELINE="1395 1400 3737 1400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 1400 1395 1429 3737 1429 3737 1400 3737 1341 1433 1320 1429 1320 1425 1320 1395 1333 1395 1400"/>
+                        </Shape>
+                        <String CONTENT="Creator kills the dog that came to his daughter at night (p. 183)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l5" HPOS="1575" VPOS="1425" WIDTH="3220" HEIGHT="95" BASELINE="1579 1487 4795 1479" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4783 1429 4741 1429 4700 1429 4658 1425 1575 1429 1579 1487 1579 1520 4791 1512 4795 1479 4783 1429 4783 1429"/>
+                        </Shape>
+                        <String CONTENT="Coast of Southern British Columbia. — A father kills the dog that he found with his"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l6" HPOS="1504" VPOS="1525" WIDTH="1558" HEIGHT="91" BASELINE="1504 1583 3062 1583" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 1583 1504 1616 3062 1616 3062 1583 3062 1525 1504 1525 1504 1583"/>
+                        </Shape>
+                        <String CONTENT="daughter (BOAS, Indianische Sagen, p. 132)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l7" HPOS="1266" VPOS="1608" WIDTH="3529" HEIGHT="100" BASELINE="1270 1666 4795 1679" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 1666 1266 1695 4787 1708 4795 1679 4791 1620 1270 1608 1270 1666"/>
+                        </Shape>
+                        <String CONTENT="18. A contest between Emeˊmqut’s wife and that of Envious-One as to who will urinate farther (p. 140)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l8" HPOS="1579" VPOS="1712" WIDTH="3221" HEIGHT="88" BASELINE="1579 1766 4800 1766" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1579 1766 1579 1800 4800 1800 4800 1766 4800 1712 1579 1712 1579 1766"/>
+                        </Shape>
+                        <String CONTENT="Coast of Southern British Columbia. — The wanderer Qäls and the strong man Sx˙äis"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l9" HPOS="1491" VPOS="1795" WIDTH="2796" HEIGHT="100" BASELINE="1495 1854 4287 1866" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 1854 1491 1883 4279 1895 4287 1866 4283 1808 1495 1795 1495 1854"/>
+                        </Shape>
+                        <String CONTENT="have a contest as to who can urinate farther (BOAS, Indianische Sagen, p. 21)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l10" HPOS="1270" VPOS="1887" WIDTH="3525" HEIGHT="104" BASELINE="1275 1950 4795 1962" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1275 1950 1270 1979 4787 1991 4795 1962 4791 1900 1275 1887 1275 1950"/>
+                        </Shape>
+                        <String CONTENT="19. Kalau keep bears instead of dogs (pp. 127, 166), and mountain-sheep instead of reindeer (p. 241)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l11" HPOS="1404" VPOS="1991" WIDTH="1725" HEIGHT="88" BASELINE="1404 2045 3129 2045" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 2045 1404 2079 3129 2079 3129 2045 3129 1991 1404 1991 1404 2045"/>
+                        </Shape>
+                        <String CONTENT="Bear-People keep bears instead of dogs (p. 156)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l12" HPOS="1408" VPOS="2079" WIDTH="1979" HEIGHT="96" BASELINE="1408 2141 3387 2141" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 2141 1408 2175 3387 2175 3387 2141 3387 2087 1408 2079 1408 2141"/>
+                        </Shape>
+                        <String CONTENT="Big-Raven uses mice instead of reindeer (pp. 188, 224)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l13" HPOS="1583" VPOS="2166" WIDTH="3221" HEIGHT="100" BASELINE="1587 2225 4804 2237" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1587 2225 1583 2254 4795 2266 4804 2237 4800 2179 1587 2166 1587 2225"/>
+                        </Shape>
+                        <String CONTENT="Coast of Southern British Columbia. — People on the other side of the sea keep seals"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l14" HPOS="1504" VPOS="2270" WIDTH="1962" HEIGHT="92" BASELINE="1504 2329 3466 2329" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 2329 1504 2362 3466 2362 3466 2329 3466 2270 1504 2270 1504 2329"/>
+                        </Shape>
+                        <String CONTENT="instead of dogs (BOAS, Indianische Sagen, pp. 88, 120)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l15" HPOS="1587" VPOS="2354" WIDTH="3213" HEIGHT="96" BASELINE="1591 2412 4800 2425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1591 2412 1587 2437 4791 2450 4800 2425 4795 2366 1591 2354 1591 2412"/>
+                        </Shape>
+                        <String CONTENT="Coast of Oregon. — People on the other side of the sea keep sea-otters instead of dogs"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l16" HPOS="1504" VPOS="2458" WIDTH="3296" HEIGHT="92" BASELINE="1504 2516 4800 2516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 2516 1504 2550 4800 2550 4800 2516 4800 2458 1504 2458 1504 2516"/>
+                        </Shape>
+                        <String CONTENT="(BOAS, Traditions of the Tillamook Indians, Journal of American Folk-Lore, Vol. XI, p. 30)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l17" HPOS="1579" VPOS="2541" WIDTH="3216" HEIGHT="100" BASELINE="1583 2600 4795 2616" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1583 2600 1579 2625 4787 2641 4795 2616 4791 2558 1583 2541 1583 2600"/>
+                        </Shape>
+                        <String CONTENT="Athapascan. — A giant keeps bears and other animals instead of dogs (PETITOT, p. 139)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l18" HPOS="1262" VPOS="2637" WIDTH="2363" HEIGHT="92" BASELINE="1266 2695 3625 2704" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1266 2675 1266 2695 1262 2720 3616 2729 3625 2704 3620 2645 1291 2637 1266 2675"/>
+                        </Shape>
+                        <String CONTENT="20. Big-Raven steals dried fish from the Reindeer people (p. 183)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l19" HPOS="1579" VPOS="2725" WIDTH="3221" HEIGHT="100" BASELINE="1583 2783 4800 2795" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1583 2783 1579 2812 4791 2825 4800 2795 4795 2737 1583 2725 1583 2783"/>
+                        </Shape>
+                        <String CONTENT="Coasts of Northern and Southern British Columbia. — A spirit or bear steals dried fish"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l20" HPOS="1500" VPOS="2816" WIDTH="3300" HEIGHT="109" BASELINE="1504 2875 4800 2895" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 2875 1500 2904 4791 2925 4800 2895 4795 2837 1504 2816 1504 2875"/>
+                        </Shape>
+                        <String CONTENT="out of the houses of the Indians. (BOAS, Indianische Sagen, pp. 78, 149, 189, 207, 254, 256)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l21" HPOS="1579" VPOS="2916" WIDTH="1883" HEIGHT="96" BASELINE="1583 2975 3462 2983" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1583 2975 1579 3004 3454 3012 3462 2983 3458 2925 1583 2916 1583 2975"/>
+                        </Shape>
+                        <String CONTENT="Raven steals fish from the Cormorant (Ibid., p. 244)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l22" HPOS="1575" VPOS="3004" WIDTH="2412" HEIGHT="100" BASELINE="1579 3062 3987 3075" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1579 3062 1575 3091 3979 3104 3987 3075 3983 3016 1579 3004 1579 3062"/>
+                        </Shape>
+                        <String CONTENT="Grisly-Bear steals fish from Ts’ak˙ (BOAS, Tsimshian Texts, p. 117)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l23" HPOS="1270" VPOS="3108" WIDTH="3534" HEIGHT="96" BASELINE="1270 3166 4804 3166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 3133 1270 3166 1270 3204 4804 3204 4804 3166 4804 3108 1300 3108 1270 3133"/>
+                        </Shape>
+                        <String CONTENT="21. Emeˊmqut, who is deserted by his wife, the White-Whale-Woman, searches for her, crying, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l24" HPOS="1495" VPOS="3195" WIDTH="1346" HEIGHT="96" BASELINE="1500 3254 2841 3262" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 3254 1495 3283 2833 3291 2841 3262 2837 3204 1500 3195 1500 3254"/>
+                        </Shape>
+                        <String CONTENT="his tears fall down like rain (p. 310)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l25" HPOS="1587" VPOS="3287" WIDTH="3213" HEIGHT="96" BASELINE="1591 3345 4800 3354" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1591 3345 1587 3375 4791 3383 4800 3354 4795 3295 1591 3287 1591 3345"/>
+                        </Shape>
+                        <String CONTENT="Coast of Southern British Columbia. — A Beaver cries from jealousy, and produces rain"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l26" HPOS="1504" VPOS="3383" WIDTH="1858" HEIGHT="96" BASELINE="1508 3441 3362 3450" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 3441 1504 3466 3354 3479 3362 3450 3358 3391 1508 3383 1508 3441"/>
+                        </Shape>
+                        <String CONTENT="with his tears (BOAS, Indianische Sagen, pp. 36, 80)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l27" HPOS="1587" VPOS="3479" WIDTH="3217" HEIGHT="91" BASELINE="1591 3537 4804 3541" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1591 3537 1587 3566 4795 3570 4804 3541 4800 3483 1591 3479 1591 3537"/>
+                        </Shape>
+                        <String CONTENT="Coast of Washington. — Beaver cries from jealousy, and produces a deluge (BOAS, Kath-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l28" HPOS="1508" VPOS="3579" WIDTH="704" HEIGHT="87" BASELINE="1508 3633 2212 3633" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 3633 1508 3666 2212 3666 2212 3633 2212 3579 1508 3579 1508 3633"/>
+                        </Shape>
+                        <String CONTENT="lamet Texts, p. 23)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l29" HPOS="1270" VPOS="3662" WIDTH="2330" HEIGHT="96" BASELINE="1275 3729 3600 3720" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 3700 1275 3729 1275 3758 3595 3750 3600 3720 3587 3662 1291 3666 1270 3700"/>
+                        </Shape>
+                        <String CONTENT="22. Sculpin-Man kills and eats his travelling-companions (p. 192)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l30" HPOS="1587" VPOS="3762" WIDTH="3217" HEIGHT="92" BASELINE="1587 3816 4804 3816" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1587 3816 1587 3854 4804 3854 4804 3816 4804 3762 1587 3762 1587 3816"/>
+                        </Shape>
+                        <String CONTENT="Coast of Northern British Columbia. — Txäˊmsem asks Deer to accompany him, and kills"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l31" HPOS="1504" VPOS="3858" WIDTH="1316" HEIGHT="87" BASELINE="1504 3912 2820 3912" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 3912 1504 3945 2820 3945 2820 3912 2820 3858 1504 3858 1504 3912"/>
+                        </Shape>
+                        <String CONTENT="him (BOAS, Tsimshian Texts, p. 64)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l32" HPOS="1587" VPOS="3941" WIDTH="3217" HEIGHT="96" BASELINE="1591 4000 4804 4008" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1591 4000 1587 4029 4795 4037 4804 4008 4800 3950 1591 3941 1591 4000"/>
+                        </Shape>
+                        <String CONTENT="Coast of Alaska. — Raven kills and eats his travelling-companion, the Deer (BOAS, In-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l33" HPOS="1504" VPOS="4037" WIDTH="891" HEIGHT="92" BASELINE="1508 4095 2395 4104" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 4095 1504 4120 2387 4129 2395 4104 2391 4045 1508 4037 1508 4095"/>
+                        </Shape>
+                        <String CONTENT="dianische Sagen, p. 315)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l34" HPOS="1275" VPOS="4129" WIDTH="3529" HEIGHT="96" BASELINE="1279 4195 4804 4187" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1275 4150 1279 4195 1279 4225 4804 4216 4804 4187 4791 4129 1291 4133 1275 4150"/>
+                        </Shape>
+                        <String CONTENT="23. Small pieces of bodies of whales and seals are thrown into the water with the idea that they will be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l35" HPOS="1500" VPOS="4220" WIDTH="3291" HEIGHT="100" BASELINE="1504 4279 4791 4291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 4279 1500 4308 4783 4320 4791 4291 4787 4233 1504 4220 1504 4279"/>
+                        </Shape>
+                        <String CONTENT="transformed into living animals — Kamchadal and Koryak (BOGORAS, Anthropologist, p. 660)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l36" HPOS="1583" VPOS="4312" WIDTH="3221" HEIGHT="96" BASELINE="1587 4370 4804 4379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1587 4370 1583 4400 4795 4408 4804 4379 4800 4320 1587 4312 1587 4370"/>
+                        </Shape>
+                        <String CONTENT="Coasts of Northern and Southern British Columbia. — Bones of salmon or other animals"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l37" HPOS="1504" VPOS="4404" WIDTH="3300" HEIGHT="104" BASELINE="1508 4458 4804 4470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 4458 1504 4495 4795 4508 4804 4470 4800 4416 1508 4404 1508 4458"/>
+                        </Shape>
+                        <String CONTENT="are thrown into the water to be transformed into living fish or other animals (BOAS, Indianische"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l38" HPOS="1504" VPOS="4504" WIDTH="2075" HEIGHT="91" BASELINE="1508 4558 3579 4566" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 4558 1504 4587 3570 4595 3579 4566 3575 4512 1508 4504 1508 4558"/>
+                        </Shape>
+                        <String CONTENT="Sagen, pp. 27, 104, 210, 266; Bella Coola Indians, p. 76)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l39" HPOS="1587" VPOS="4600" WIDTH="3217" HEIGHT="91" BASELINE="1587 4654 4804 4654" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1587 4654 1587 4691 4804 4691 4804 4654 4804 4600 1587 4600 1587 4654"/>
+                        </Shape>
+                        <String CONTENT="The chief of the Squirrels asks a young man to burn the meat and bones of the squirrels"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l40" HPOS="1504" VPOS="4687" WIDTH="3296" HEIGHT="100" BASELINE="1508 4745 4800 4754" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 4745 1504 4775 4791 4787 4800 4754 4795 4695 1508 4687 1508 4745"/>
+                        </Shape>
+                        <String CONTENT="whom he has killed, and thus to restore the Squirrel people to life (BOAS, Tsimshian Texts,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l41" HPOS="1508" VPOS="4783" WIDTH="287" HEIGHT="96" BASELINE="1512 4845 1795 4837" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1512 4845 1512 4879 1791 4875 1795 4837 1783 4783 1508 4787 1512 4845"/>
+                        </Shape>
+                        <String CONTENT="p. 212)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l42" HPOS="1579" VPOS="4875" WIDTH="3229" HEIGHT="91" BASELINE="1583 4933 4808 4937" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1583 4933 1579 4962 4800 4966 4808 4937 4804 4879 1583 4875 1583 4933"/>
+                        </Shape>
+                        <String CONTENT="Ponca. — Bones of beaver are thrown into the water to be transformed into living beaver"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l43" HPOS="1500" VPOS="4962" WIDTH="1450" HEIGHT="104" BASELINE="1504 5025 2950 5037" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 5025 1500 5050 2941 5066 2950 5037 2950 4975 1504 4962 1504 5025"/>
+                        </Shape>
+                        <String CONTENT="(DORSEY, The Cegiha Language, p. 557)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l44" HPOS="1579" VPOS="5054" WIDTH="3225" HEIGHT="100" BASELINE="1583 5112 4804 5125" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1583 5112 1579 5141 4795 5154 4804 5125 4800 5066 1583 5054 1583 5112"/>
+                        </Shape>
+                        <String CONTENT="Athapascan. — Bones of Salmon-Boy are thrown into the water, and he comes to life"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l45" HPOS="1500" VPOS="5154" WIDTH="1541" HEIGHT="91" BASELINE="1504 5212 3041 5220" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 5212 1500 5237 3033 5245 3041 5220 3037 5162 1504 5154 1504 5212"/>
+                        </Shape>
+                        <String CONTENT="again (FARRAND, Chilcotin Indians, p. 24)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l46" HPOS="1583" VPOS="5241" WIDTH="3225" HEIGHT="100" BASELINE="1587 5300 4808 5312" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1587 5300 1583 5329 4800 5341 4808 5312 4804 5254 1587 5241 1587 5300"/>
+                        </Shape>
+                        <String CONTENT="Coast of Washington. — Two Salmon-Boys are killed for food, but their bones are saved"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l47" HPOS="1508" VPOS="5337" WIDTH="3292" HEIGHT="100" BASELINE="1512 5395 4800 5408" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1512 5395 1508 5425 4791 5437 4800 5408 4795 5350 1512 5337 1512 5395"/>
+                        </Shape>
+                        <String CONTENT="and thrown into the water, and the boys come to life again (FARRAND, Quinault Indians, p. 112)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l48" HPOS="1270" VPOS="5441" WIDTH="3530" HEIGHT="92" BASELINE="1270 5500 4800 5500" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 5470 1270 5500 1270 5533 4800 5533 4800 5500 4800 5441 1300 5441 1270 5470"/>
+                        </Shape>
+                        <String CONTENT="24. A giantess carries away children in a basket, but they succeed in making good their escape"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l49" HPOS="1504" VPOS="5520" WIDTH="1221" HEIGHT="100" BASELINE="1508 5579 2725 5587" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 5579 1504 5612 2716 5620 2725 5587 2720 5529 1508 5520 1508 5579"/>
+                        </Shape>
+                        <String CONTENT="(BOGORAS, Anthropologist, p. 623)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l50" HPOS="1579" VPOS="5612" WIDTH="3225" HEIGHT="104" BASELINE="1583 5670 4804 5683" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1583 5670 1579 5704 4795 5716 4804 5683 4800 5625 1583 5612 1583 5670"/>
+                        </Shape>
+                        <String CONTENT="Coasts of Northern and Southern British Columbia. — A monster-woman does the same"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l51" HPOS="1504" VPOS="5712" WIDTH="1950" HEIGHT="96" BASELINE="1508 5766 3454 5779" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 5766 1504 5795 3445 5808 3454 5779 3450 5725 1508 5712 1508 5766"/>
+                        </Shape>
+                        <String CONTENT="(BOAS, Indianische Sagen, pp. 57, 110, 224, 241, 249)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l52" HPOS="1275" VPOS="5800" WIDTH="2012" HEIGHT="95" BASELINE="1279 5858 3287 5866" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1279 5858 1275 5887 3279 5895 3287 5866 3283 5808 1279 5800 1279 5858"/>
+                        </Shape>
+                        <String CONTENT="25. The chamber-vessel of kalau assails Creator (p. 176)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l53" HPOS="1412" VPOS="5904" WIDTH="2367" HEIGHT="91" BASELINE="1412 5958 3779 5958" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1412 5958 1412 5995 3779 5995 3779 5958 3779 5904 1412 5904 1412 5958"/>
+                        </Shape>
+                        <String CONTENT="At the inspiration of Big-Raven, the chamber-vessels talk (p. 165)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l54" HPOS="1587" VPOS="5987" WIDTH="3217" HEIGHT="100" BASELINE="1591 6045 4804 6058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1591 6045 1587 6075 4795 6087 4804 6058 4800 6000 1591 5987 1591 6045"/>
+                        </Shape>
+                        <String CONTENT="Coasts of Northern and Southern British Columbia. — The chamber-vessel of a stump"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l55" HPOS="1508" VPOS="6079" WIDTH="2762" HEIGHT="108" BASELINE="1512 6137 4270 6158" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1512 6137 1508 6166 4262 6187 4270 6158 4266 6100 1512 6079 1512 6137"/>
+                        </Shape>
+                        <String CONTENT="talks (BOAS, Indianische Sagen, p. 268; see also pp. 101, 172, 177, 213, 233)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-418_l56" HPOS="1270" VPOS="6170" WIDTH="2946" HEIGHT="109" BASELINE="1275 6229 4216 6245" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1275 6229 1270 6262 4208 6279 4216 6245 4212 6187 1275 6170 1275 6229"/>
+                        </Shape>
+                        <String CONTENT="26. By means of a ruse, Big-Raven eats the berries stored by the women (p. 184)."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-173.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-173.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-173" HPOS="1170" VPOS="1200" WIDTH="3555" HEIGHT="5378"><TextLine ID="mz_2-173_l1" HPOS="2336" VPOS="1200" WIDTH="1223" HEIGHT="113" BASELINE="2341 1278 3559 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3507 1200 2336 1204 2341 1278 2341 1313 3554 1304 3559 1269 3546 1204 3507 1200"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l2" HPOS="4521" VPOS="1204" WIDTH="169" HEIGHT="100" BASELINE="4526 1278 4690 1274" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4651 1217 4608 1213 4565 1204 4521 1204 4526 1278 4526 1304 4686 1304 4690 1274 4677 1217 4651 1217"/>
+                        </Shape>
+                        <String CONTENT="527"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l3" HPOS="1400" VPOS="1404" WIDTH="3321" HEIGHT="104" BASELINE="1400 1473 4721 1473" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 1473 1400 1508 4721 1508 4721 1473 4721 1412 1400 1404 1400 1473"/>
+                        </Shape>
+                        <String CONTENT="The principal Russian fishing-stations for the capture of dog-salmon are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l4" HPOS="1174" VPOS="1503" WIDTH="3547" HEIGHT="122" BASELINE="1179 1586 4721 1594" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 1525 1179 1586 1174 1616 4712 1625 4721 1594 4721 1534 4630 1508 4625 1508 4621 1508 4343 1529 4014 1508 4010 1508 4005 1508 4001 1508 3971 1534 3750 1534 3684 1508 3680 1508 3676 1508 3433 1529 3381 1508 3377 1508 3372 1508 3368 1508 3320 1529 3268 1508 3264 1508 3260 1508 3082 1529 3034 1508 3030 1508 3026 1508 3021 1508 2982 1529 2943 1503 2939 1503 2934 1503 2930 1503 1179 1521 1179 1525"/>
+                        </Shape>
+                        <String CONTENT="situated between the town of Gishiginsk and the settlement Kushka (at the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l5" HPOS="1179" VPOS="1629" WIDTH="3542" HEIGHT="117" BASELINE="1183 1715 4721 1707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1715 1183 1746 4716 1737 4721 1707 4712 1651 3000 1629 2995 1629 2991 1629 2939 1651 1400 1633 1395 1633 1179 1655 1183 1715"/>
+                        </Shape>
+                        <String CONTENT="mouth of the river), not more than thirteen miles apart. In all the other"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l6" HPOS="1179" VPOS="1750" WIDTH="3537" HEIGHT="121" BASELINE="1179 1837 4716 1837" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 1837 1179 1871 4712 1871 4716 1837 4716 1776 4643 1750 4638 1750 4634 1750 4473 1772 4400 1750 4395 1750 4391 1750 4387 1750 4313 1772 3875 1750 3871 1750 3867 1750 3862 1750 3832 1776 3247 1776 3138 1750 3134 1750 3130 1750 3065 1772 2995 1750 2991 1750 2986 1750 2839 1772 2735 1750 2731 1750 2562 1772 2488 1750 2484 1750 2479 1750 2475 1750 2414 1772 2315 1750 2310 1750 2306 1750 2250 1772 2189 1750 2184 1750 2180 1750 1989 1772 1959 1750 1955 1750 1950 1750 1660 1750 1656 1750 1651 1750 1647 1750 1612 1772 1513 1750 1508 1750 1504 1750 1430 1772 1239 1750 1235 1750 1231 1750 1179 1772 1179 1837"/>
+                        </Shape>
+                        <String CONTENT="rivers the Koryak catch the dog-salmon in the estuary or a few miles above it."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l7" HPOS="1395" VPOS="1867" WIDTH="3330" HEIGHT="121" BASELINE="1400 1958 4725 1949" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 1958 1400 1988 4721 1980 4725 1949 4716 1893 4612 1867 4608 1867 4604 1867 4552 1889 4235 1867 4231 1867 4226 1867 4153 1889 3793 1867 3789 1867 3784 1867 3715 1889 3494 1867 3489 1867 3485 1867 3416 1889 1395 1889 1400 1958"/>
+                        </Shape>
+                        <String CONTENT="The humpback salmon enters the rivers nearly at the same time as the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l8" HPOS="1174" VPOS="1988" WIDTH="3547" HEIGHT="118" BASELINE="1179 2075 4721 2067" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 2075 1179 2106 4716 2097 4721 2067 4712 2010 2947 1988 2943 1988 2939 1988 2874 2010 1218 1993 1213 1993 1209 1993 1205 1993 1174 2006 1179 2075"/>
+                        </Shape>
+                        <String CONTENT="dog-salmon. As compared with the dog-salmon, the humpback salmon visits"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l9" HPOS="1183" VPOS="2136" WIDTH="3538" HEIGHT="91" BASELINE="1183 2197 4721 2197" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2197 1183 2227 4716 2227 4721 2197 4716 2136 1183 2136 1183 2197"/>
+                        </Shape>
+                        <String CONTENT="the Koryak rivers in very insignificant numbers only, but in some years it"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l10" HPOS="1174" VPOS="2249" WIDTH="3551" HEIGHT="99" BASELINE="1179 2318 4725 2309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 2318 1179 2348 4721 2340 4725 2309 4716 2249 1174 2249 1179 2318"/>
+                        </Shape>
+                        <String CONTENT="happens that the main run of fish consists of humpback salmon. In those"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l11" HPOS="1179" VPOS="2348" WIDTH="1712" HEIGHT="130" BASELINE="1183 2439 2891 2431" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2439 1183 2478 2887 2461 2891 2431 2882 2370 2193 2348 2189 2348 1179 2374 1183 2439"/>
+                        </Shape>
+                        <String CONTENT="years the dog-salmon is seldom seen."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l12" HPOS="1395" VPOS="2491" WIDTH="3330" HEIGHT="96" BASELINE="1395 2552 4725 2552" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 2552 1395 2587 4725 2587 4725 2552 4725 2491 1395 2491 1395 2552"/>
+                        </Shape>
+                        <String CONTENT="At the end of May or in the beginning of June, Salmo socialis comes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l13" HPOS="1179" VPOS="2613" WIDTH="3546" HEIGHT="95" BASELINE="1179 2673 4725 2673" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 2673 1179 2708 4725 2708 4725 2673 4725 2613 1179 2613 1179 2673"/>
+                        </Shape>
+                        <String CONTENT="to the river-mouths or to the shallow bays to spawn. It does not ascend the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l14" HPOS="1174" VPOS="2725" WIDTH="3547" HEIGHT="100" BASELINE="1179 2786 4721 2795" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 2786 1174 2816 4712 2825 4721 2795 4716 2734 1179 2725 1179 2786"/>
+                        </Shape>
+                        <String CONTENT="rivers any considerable distance. The run lasts from seven to ten days, after"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l15" HPOS="1183" VPOS="2829" WIDTH="1509" HEIGHT="113" BASELINE="1183 2912 2692 2912" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2912 1183 2938 2687 2942 2692 2912 2692 2855 2362 2829 2358 2829 2354 2829 2349 2829 2319 2855 1829 2855 1699 2829 1695 2829 1586 2851 1530 2829 1526 2829 1521 2829 1517 2829 1452 2851 1430 2834 1430 2829 1426 2829 1421 2829 1270 2829 1265 2829 1261 2829 1183 2851 1183 2912"/>
+                        </Shape>
+                        <String CONTENT="which the fish return to the sea."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l16" HPOS="1400" VPOS="2959" WIDTH="3325" HEIGHT="109" BASELINE="1400 3033 4725 3033" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 3033 1400 3068 4725 3068 4725 3033 4725 2972 1400 2959 1400 3033"/>
+                        </Shape>
+                        <String CONTENT="The salveline enters the rivers somewhat later than the dog-salmon, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l17" HPOS="1174" VPOS="3068" WIDTH="3551" HEIGHT="125" BASELINE="1174 3154 4725 3154" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 3154 1174 3193 4725 3180 4725 3154 4725 3089 4669 3068 4664 3068 4660 3068 4656 3068 4599 3089 4539 3068 4534 3068 4530 3068 4417 3089 4196 3068 4192 3068 4044 3089 3940 3068 3936 3068 3242 3089 3073 3068 3069 3068 3065 3068 3017 3089 2965 3068 2960 3068 2956 3068 2700 3089 2332 3068 2328 3068 2323 3068 2232 3089 2141 3068 2137 3068 2132 3068 1898 3089 1794 3068 1790 3068 1677 3089 1573 3068 1569 3068 1174 3089 1174 3154"/>
+                        </Shape>
+                        <String CONTENT="goes rather far up the chief rivers and their tributaries. Not infrequently it"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l18" HPOS="1179" VPOS="3189" WIDTH="3546" HEIGHT="117" BASELINE="1179 3276 4725 3276" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 3276 1179 3306 4725 3306 4725 3276 4725 3211 4673 3189 4669 3189 4664 3189 4660 3189 4591 3211 2514 3189 2510 3189 2388 3211 2197 3189 2193 3189 2189 3189 2119 3211 2046 3189 2041 3189 2037 3189 2033 3189 2028 3189 1998 3211 1790 3189 1786 3189 1673 3211 1560 3189 1556 3189 1552 3189 1486 3211 1417 3189 1413 3189 1408 3189 1179 3211 1179 3276"/>
+                        </Shape>
+                        <String CONTENT="spends the winter in these tributaries, and in spring descends to the sea. It"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l19" HPOS="1179" VPOS="3328" WIDTH="2922" HEIGHT="99" BASELINE="1179 3392 4101 3392" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 3392 1179 3427 4101 3427 4101 3392 4101 3332 1179 3328 1179 3392"/>
+                        </Shape>
+                        <String CONTENT="is fished in the rivers in summer and until late in the autumn."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l20" HPOS="1400" VPOS="3431" WIDTH="3325" HEIGHT="126" BASELINE="1404 3505 4725 3514" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 3505 1400 3531 1495 3557 1500 3557 1504 3557 4721 3540 4725 3514 4721 3449 1404 3431 1404 3505"/>
+                        </Shape>
+                        <String CONTENT="Tom-cod is caught in the river-mouths and bays chiefly in the fall; but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l21" HPOS="1174" VPOS="3566" WIDTH="3547" HEIGHT="99" BASELINE="1179 3635 4721 3622" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 3635 1179 3665 4716 3657 4721 3622 4712 3566 1174 3566 1179 3635"/>
+                        </Shape>
+                        <String CONTENT="it is sought both in summer and in winter, in the latter season in ice-holes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l22" HPOS="1174" VPOS="3687" WIDTH="3542" HEIGHT="95" BASELINE="1179 3752 4716 3743" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 3752 1179 3782 4712 3778 4716 3743 4708 3687 1174 3687 1179 3752"/>
+                        </Shape>
+                        <String CONTENT="in the rivers. Tom-cod is found all the year round in Itkana Bay, but even"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l23" HPOS="1174" VPOS="3804" WIDTH="3551" HEIGHT="117" BASELINE="1179 3865 4725 3873" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 3865 1174 3895 1200 3917 1205 3917 1209 3917 1213 3921 1404 3921 1404 3917 1408 3917 1413 3917 1439 3895 1508 3917 1513 3917 1517 3917 1647 3895 1673 3917 1677 3917 1682 3917 1686 3921 2046 3921 2046 3917 2050 3917 2098 3895 2440 3895 2497 3917 2501 3917 2505 3917 2683 3895 2713 3917 2718 3917 2722 3917 2726 3917 3802 3899 3845 3921 3849 3921 3854 3921 4721 3895 4725 3873 4721 3813 1179 3804 1179 3865"/>
+                        </Shape>
+                        <String CONTENT="there the principal catch takes place in autumn. In spring, before the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l24" HPOS="1174" VPOS="3925" WIDTH="3542" HEIGHT="100" BASELINE="1179 3990 4716 3982" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 3990 1179 4025 4712 4016 4716 3982 4708 3925 1174 3925 1179 3990"/>
+                        </Shape>
+                        <String CONTENT="beginning of the salmon-run, the Koryak have such a craving for fresh fish"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l25" HPOS="1179" VPOS="4042" WIDTH="3542" HEIGHT="105" BASELINE="1179 4112 4721 4112" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 4112 1179 4147 4721 4147 4721 4112 4716 4042 1179 4047 1179 4112"/>
+                        </Shape>
+                        <String CONTENT="that the inhabitants of the villages on the Paren and Kamenskoye side, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l26" HPOS="1170" VPOS="4142" WIDTH="3551" HEIGHT="143" BASELINE="1174 4225 4721 4233" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 4225 1170 4255 3325 4285 3329 4285 4716 4264 4721 4233 4716 4173 3715 4147 3710 4147 3585 4168 3455 4147 3450 4147 3333 4168 3229 4147 3225 4147 3221 4147 3130 4168 3004 4147 3000 4147 2995 4147 2991 4147 2960 4168 2865 4142 2861 4142 2856 4142 2679 4164 2575 4142 2570 4142 2449 4164 2323 4142 2319 4142 2206 4168 1955 4168 1924 4142 1920 4142 1916 4142 1911 4142 1907 4142 1851 4164 1825 4142 1820 4142 1816 4142 1812 4142 1807 4142 1729 4168 1547 4168 1517 4142 1513 4142 1508 4142 1504 4142 1500 4142 1439 4164 1174 4164 1174 4225"/>
+                        </Shape>
+                        <String CONTENT="even those of the opposite side of Penshina Bay (from Maˊmeč), go to Itkana"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l27" HPOS="1174" VPOS="4268" WIDTH="742" HEIGHT="113" BASELINE="1174 4350 1916 4350" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 4350 1174 4381 1916 4381 1916 4350 1916 4285 1885 4268 1881 4268 1877 4268 1872 4268 1486 4290 1348 4268 1343 4268 1339 4268 1335 4268 1335 4272 1313 4294 1174 4294 1174 4350"/>
+                        </Shape>
+                        <String CONTENT="to fish tom-cod."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l28" HPOS="1391" VPOS="4385" WIDTH="3325" HEIGHT="139" BASELINE="1391 4467 4716 4467" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 4467 1391 4498 1686 4524 1690 4524 2328 4502 2692 4502 2722 4524 2726 4524 2731 4524 2735 4524 4365 4502 4673 4524 4677 4524 4682 4524 4686 4524 4716 4502 4716 4467 4716 4411 4560 4385 4556 4385 3429 4407 3372 4385 3368 4385 3364 4385 3177 4407 3091 4385 3086 4385 3082 4385 3078 4385 2991 4407 2770 4385 2765 4385 2761 4385 2683 4407 2570 4385 2566 4385 2562 4385 2557 4385 2527 4411 2297 4411 2245 4385 2241 4385 2236 4385 2124 4407 1812 4385 1807 4385 1803 4385 1708 4407 1434 4385 1430 4385 1426 4385 1421 4385 1391 4402 1391 4467"/>
+                        </Shape>
+                        <String CONTENT="Fishing-Implements. — To judge from the primitive form of fishing-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l29" HPOS="1170" VPOS="4506" WIDTH="3551" HEIGHT="117" BASELINE="1170 4593 4721 4593" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4593 1170 4623 4721 4623 4721 4593 4721 4532 4517 4506 4513 4506 4508 4506 4452 4528 4300 4506 4075 4506 4070 4506 4066 4506 4062 4506 4036 4528 3936 4506 3932 4506 3927 4506 3875 4528 3754 4506 3750 4506 3745 4506 3689 4532 3251 4532 3216 4506 3212 4506 3208 4506 3203 4506 3199 4506 3138 4528 3073 4506 3069 4506 3065 4506 2852 4528 2822 4506 2817 4506 2813 4506 2809 4506 2804 4506 2722 4528 2670 4506 2666 4506 2661 4506 2397 4528 2197 4506 2193 4506 2189 4506 2119 4528 2093 4506 2089 4506 2085 4506 2080 4506 2076 4506 1989 4528 1916 4506 1911 4506 1907 4506 1803 4528 1391 4506 1387 4506 1170 4524 1170 4593"/>
+                        </Shape>
+                        <String CONTENT="implements and of the material of which they are made, the Russians have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l30" HPOS="1174" VPOS="4628" WIDTH="3551" HEIGHT="117" BASELINE="1174 4714 4725 4714" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 4714 1174 4745 4725 4745 4725 4714 4725 4654 4621 4628 4617 4628 4612 4628 4552 4649 4486 4628 4482 4628 4478 4628 4473 4628 4400 4649 4265 4628 4261 4628 3910 4649 3706 4628 3702 4628 3697 4628 3641 4649 3585 4628 3580 4628 3576 4628 3442 4649 3251 4628 3247 4628 3130 4649 3069 4628 3065 4628 3060 4628 3056 4628 2995 4649 2934 4628 2930 4628 2926 4628 2705 4649 2609 4628 2605 4628 2601 4628 2596 4628 2592 4628 2553 4654 2137 4654 1846 4628 1842 4628 1838 4628 1781 4649 1738 4628 1734 4628 1478 4628 1473 4628 1174 4649 1174 4714"/>
+                        </Shape>
+                        <String CONTENT="exerted little influence upon the methods of Koryak fishing. Although the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l31" HPOS="1174" VPOS="4771" WIDTH="3551" HEIGHT="91" BASELINE="1174 4827 4725 4827" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 4827 1174 4862 4725 4862 4725 4827 4725 4771 1174 4771 1174 4827"/>
+                        </Shape>
+                        <String CONTENT="salmon-run in the Koryak rivers is not so abundant and varied as in those"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l32" HPOS="1174" VPOS="4862" WIDTH="3547" HEIGHT="121" BASELINE="1179 4953 4721 4944" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 4953 1179 4983 4716 4974 4721 4944 4712 4888 4560 4862 4556 4862 4552 4862 4504 4883 4036 4862 4031 4862 3836 4883 3745 4862 3741 4862 3736 4862 3481 4883 3385 4862 3381 4862 3377 4862 3186 4883 3125 4862 3121 4862 3117 4862 3112 4862 3108 4862 3078 4883 2882 4866 2878 4866 2874 4866 2869 4866 2835 4888 1257 4866 1252 4866 1248 4866 1174 4892 1179 4953"/>
+                        </Shape>
+                        <String CONTENT="of Kamchatka, the dog-salmon run alone is so heavy, that, with good seine-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l33" HPOS="1179" VPOS="5000" WIDTH="3533" HEIGHT="100" BASELINE="1183 5061 4712 5070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5061 1179 5091 4703 5100 4712 5070 4708 5009 1183 5000 1183 5061"/>
+                        </Shape>
+                        <String CONTENT="nets, the Koryak would be able to take in their whole annual supply of fish"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l34" HPOS="1179" VPOS="5117" WIDTH="3533" HEIGHT="113" BASELINE="1183 5182 4712 5195" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5182 1179 5208 4703 5230 4712 5195 4708 5126 1183 5117 1183 5182"/>
+                        </Shape>
+                        <String CONTENT="within a few days; but they are as yet unfamiliar with seine-nets. For making"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l35" HPOS="1170" VPOS="5226" WIDTH="3538" HEIGHT="117" BASELINE="1174 5299 4708 5312" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5299 1170 5330 4699 5343 4708 5312 4703 5252 3628 5252 3533 5226 3528 5226 3524 5226 1174 5234 1174 5299"/>
+                        </Shape>
+                        <String CONTENT="nets, they use nettle-fibre, which they spin in a primitive and imperfect manner."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l36" HPOS="1387" VPOS="5356" WIDTH="3329" HEIGHT="117" BASELINE="1391 5421 4716 5434" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 5421 1387 5447 1430 5473 1434 5473 1439 5473 4712 5464 4716 5434 4712 5369 1391 5356 1391 5421"/>
+                        </Shape>
+                        <String CONTENT="On the Gishiga River the Russian settlers employ seines and other nets,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l37" HPOS="1174" VPOS="5477" WIDTH="3542" HEIGHT="104" BASELINE="1179 5538 4716 5551" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 5538 1174 5568 4708 5581 4716 5551 4712 5490 1179 5477 1179 5538"/>
+                        </Shape>
+                        <String CONTENT="which they make of imported Russian or oftener American twine. They are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l38" HPOS="1174" VPOS="5585" WIDTH="3538" HEIGHT="130" BASELINE="1174 5672 4712 5672" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5672 1174 5698 4703 5715 4712 5672 4708 5611 4582 5585 4578 5585 4430 5607 4174 5585 4170 5585 4166 5585 4161 5585 4131 5611 3797 5611 3736 5585 3732 5585 3728 5585 3723 5585 3650 5607 3507 5585 3502 5585 3498 5585 3442 5607 3281 5585 3277 5585 3273 5585 3208 5607 3147 5585 3143 5585 3138 5585 3134 5585 3065 5607 2939 5585 2934 5585 2930 5585 2926 5585 2895 5611 2687 5611 2544 5585 2540 5585 2375 5607 2223 5585 2219 5585 2215 5585 2145 5607 1994 5585 1989 5585 1755 5607 1682 5585 1677 5585 1673 5585 1669 5585 1664 5585 1634 5607 1439 5585 1434 5585 1174 5607 1174 5672"/>
+                        </Shape>
+                        <String CONTENT="organized in artels.¹ From three to five families join forces, each procuring"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l39" HPOS="1170" VPOS="5715" WIDTH="3542" HEIGHT="109" BASELINE="1174 5789 4712 5780" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5789 1174 5824 4708 5815 4712 5780 4699 5715 1170 5728 1174 5789"/>
+                        </Shape>
+                        <String CONTENT="one net or part of the seine, about sixteen or eighteen metres in length, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l40" HPOS="1179" VPOS="5850" WIDTH="3533" HEIGHT="91" BASELINE="1179 5910 4712 5910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 5910 1179 5941 4712 5941 4712 5910 4712 5850 1179 5850 1179 5910"/>
+                        </Shape>
+                        <String CONTENT="from four to five metres in width. Such a net is from fifty-five to seventy"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l41" HPOS="1179" VPOS="5945" WIDTH="3546" HEIGHT="117" BASELINE="1179 6027 4725 6027" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 6027 1179 6062 4725 6062 4725 6027 4721 5949 3216 5967 3156 5945 3151 5945 3147 5945 3143 5945 3138 5945 3108 5971 2891 5971 2826 5945 2822 5945 2817 5945 2700 5967 2583 5945 2579 5945 2575 5945 2527 5971 2236 5971 2176 5945 2171 5945 2167 5945 1976 5967 1790 5945 1786 5945 1656 5967 1569 5945 1565 5945 1560 5945 1556 5945 1504 5967 1352 5945 1348 5945 1179 5967 1179 6027"/>
+                        </Shape>
+                        <String CONTENT="meshes in width, and every side of a mesh measures from three and a half"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l42" HPOS="1179" VPOS="6084" WIDTH="3537" HEIGHT="95" BASELINE="1179 6149 4716 6149" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 6149 1179 6179 4712 6179 4716 6149 4708 6084 1179 6088 1179 6149"/>
+                        </Shape>
+                        <String CONTENT="to five centimetres. To make a seine-net these separate nets are sewed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l43" HPOS="1174" VPOS="6201" WIDTH="3538" HEIGHT="121" BASELINE="1179 6261 4712 6270" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 6261 1174 6287 1239 6318 1244 6318 1248 6318 2458 6296 2960 6322 2965 6322 2969 6322 3030 6300 3498 6300 3563 6322 3567 6322 3572 6322 4708 6296 4712 6270 4708 6209 1179 6201 1179 6261"/>
+                        </Shape>
+                        <String CONTENT="together. The net, when in position, is about eighty metres long. For"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l44" HPOS="1378" VPOS="6344" WIDTH="2497" HEIGHT="95" BASELINE="1382 6400 3875 6404" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 6400 1378 6435 3867 6439 3875 6404 3871 6348 1382 6344 1382 6400"/>
+                        </Shape>
+                        <String CONTENT="¹ Artel (артель) means in Russian a company of workers, also a gang of seiners."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-173_l45" HPOS="1174" VPOS="6474" WIDTH="1596" HEIGHT="104" BASELINE="1179 6530 2770 6539" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 6530 1174 6569 2761 6578 2770 6539 2765 6482 1179 6474 1179 6530"/>
+                        </Shape>
+                        <String CONTENT="67—JESUP NORTH PACIFIC EXPED., VOL. VI, PART 2."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

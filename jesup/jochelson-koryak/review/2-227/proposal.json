@@ -1,0 +1,131 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "573"
+  },
+  "2": {
+   "text": "may remain with a scanty supply for winter use, owing to their ignorance of"
+  },
+  "3": {
+   "text": "other methods of preserving fish than by sun-drying. The weather most",
+   "second": {
+    "9": {
+     "read": "other methods",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "favorable for preparing the yukola is during clear cool days, with a strong"
+  },
+  "5": {
+   "text": "wind that scatters the flies. In general, yukola made of dog-salmon seemed"
+  },
+  "6": {
+   "text": "to me tasteless and dry; it cannot be compared with the fat juicy yukola"
+  },
+  "7": {
+   "text": "made of the Coregonidæ of the Arctic rivers. Hence the Koryak, when"
+  },
+  "8": {
+   "text": "eating dog-salmon yukola, dip it in seal-oil."
+  },
+  "9": {
+   "text": "After the strips of meat for yukola have been cut off, some flesh still"
+  },
+  "10": {
+   "text": "remains on the skeleton of the fish. A portion of this is cut off in thin"
+  },
+  "11": {
+   "text": "slices, and dried in the sun on the sand or gravel of the river-banks. The"
+  },
+  "12": {
+   "text": "skeletons of the fish are hung up to dry on ordinary drying-frames, and in"
+  },
+  "13": {
+   "text": "winter serve as food for the dogs."
+  },
+  "14": {
+   "text": "It is interesting to note that in cutting up herring, the ancient bone"
+  },
+  "15": {
+   "text": "knife only is used. Such a knife, made of the jaw-bone of a white whale,"
+  },
+  "16": {
+   "text": "is represented in Fig. 108. All other fish is cut with modern iron knives."
+  },
+  "17": {
+   "text": "This may be due to the con-"
+  },
+  "18": {
+   "text": "venience of the bone knife,"
+  },
+  "19": {
+   "text": "— which is similarly still used"
+  },
+  "20": {
+   "text": "by the Koskimo of Vancouver"
+  },
+  "21": {
+   "text": "Island for cutting herring, —"
+  },
+  "22": {
+   "text": "or it may be a taboo pointing"
+  },
+  "23": {
+   "text": "to the fact that in former times herring played a more important part in the"
+  },
+  "24": {
+   "text": "food of the Koryak than it does now. With reference to other species of"
+  },
+  "25": {
+   "text": "fish, a taboo is observed of not cutting them across the body, but length-"
+  },
+  "26": {
+   "text": "wise only."
+  },
+  "27": {
+   "text": "I have already mentioned that in certain settlements, as in Itkana, where"
+  },
+  "28": {
+   "text": "the catch of large salmon is small, the principal winter supply of fish consists"
+  },
+  "29": {
+   "text": "of uyoˊk (Salmo socialis). This small fish is dried on the sand or gravel of",
+   "native": "uyoˊk",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "uyoˊk": "Salmo socialis"
+   },
+   "as_typed": "of {uyo'k} (Salmo socialis). This small fish is dried on the sand or gravel of"
+  },
+  "30": {
+   "text": "the shore, on which it is spread in a thick layer. Heaps of fish are"
+  },
+  "31": {
+   "text": "frequently turned over with rakes (Fig. 109) the teeth of which are made of"
+  },
+  "32": {
+   "text": "reindeer-antler. This fish, like the dried dog-salmon, is eaten in winter,"
+  },
+  "33": {
+   "text": "dipped in seal-oil; or it is mixed with roots and boiled, and eaten as a gruel."
+  },
+  "34": {
+   "text": "If the summer is rainy, the heaps of Salmo socialis turn into one mal-odorous"
+  },
+  "35": {
+   "text": "mass, which freezes with the advent of cold nights. In Itkana every house-"
+  },
+  "36": {
+   "text": "owner stores up for winter two or three storehouses full of this small fish."
+  }
+ }
+}

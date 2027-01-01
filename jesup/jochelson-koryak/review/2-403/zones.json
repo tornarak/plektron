@@ -1,0 +1,11 @@
+{"ref": "2-403",
+ "reviewed": {"file": "mz/zones/koryak-2-403.xml",
+              "bands_sha256": "9419f67554862d6808d4bc7dd990e78ea78eb2fac32635bd10650dca5b250648",
+              "lines_sha256": "59859561e9f9dc41dd5c71d06e0395e29631896174aefd0f1b516a30173620e3"},
+ "bands": 6,
+ "edits": [
+   {"op": "split", "line": 13, "label": "MainZone-P",
+    "why": "line 13 ('The aversion to cohabitation…') opens a new paragraph: the head is indented ~200 px like line 2 (a speck in the margin at line 13's left hides it and puts the line box at x 1174), and line 12 ends with a full stop, 'step-daughter.'; MainZone-P begins here."}
+ ],
+ "notes": [],
+ "questions": []}

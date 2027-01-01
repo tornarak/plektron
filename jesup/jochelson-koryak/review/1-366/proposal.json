@@ -1,0 +1,175 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "322"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "126. Raven and Wolf.*",
+   "second": {
+    "85": {
+     "read": "Wolf.*",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "Raven (Quˊikɪy) said to his wife, “I want to go coasting. Give me a",
+   "native": "Quˊikɪy",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "Quˊikɪy": "Raven"
+   },
+   "as_printed": {
+    "Quˊikɪy": "accent after u, as printed (1-035 has accent after i)"
+   },
+   "second": {
+    "15": {
+     "read": "(Quˊikɪy)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "sled!” She gave him a salveline. He refused to take it, and said, “It is too"
+  },
+  "5": {
+   "text": "soft: it will break into pieces.” Then she gave him a seal. He rejected it"
+  },
+  "6": {
+   "text": "also, saying, “It is too round: it will roll away.” Then she gave him an old"
+  },
+  "7": {
+   "text": "dog-skin. On this he coasted down hill. A Wolf passed by, and said, “Let"
+  },
+  "8": {
+   "text": "me, too, coast down hill.” — “How can you? You have no sled: you will"
+  },
+  "9": {
+   "text": "fall into the water.” — “Oh, no! My legs are long: I will brace them against"
+  },
+  "10": {
+   "text": "the stones.” Wolf coasted down the hill, fell into the water, and cried, “Help"
+  },
+  "11": {
+   "text": "me out of this! I will give you a herd of water-bugs!” — “I do not want"
+  },
+  "12": {
+   "text": "it!” — “Help me out, and I will give you a herd of mice!” — “I do not"
+  },
+  "13": {
+   "text": "want it!” — “Help me out, and I will give you my sister, the one with"
+  },
+  "14": {
+   "text": "resplendent (metal) ear-rings!” Then Raven helped him out. Wolf said, “Fare"
+  },
+  "15": {
+   "text": "thee well! I am an inlander. I will go inland, far into the country. Where"
+  },
+  "16": {
+   "text": "are you going?” — “I belong to the coast. I will stay here, close to the"
+  },
+  "17": {
+   "text": "seashore.” Wolf went his way. Raven transformed himself into a reindeer-"
+  },
+  "18": {
+   "text": "carcass, and lay down across Wolf’s path. Wolf ate of it. Then Raven"
+  },
+  "19": {
+   "text": "revived within his belly, and cried, “Qu!” Wolf started to run. Raven tore"
+  },
+  "20": {
+   "text": "out his heart, and dashed it against the ground. Wolf died. Raven dragged"
+  },
+  "21": {
+   "text": "the body to his house, and said to Mitiˊ, “I have killed a wolf! Dance before",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "22": {
+   "text": "the carcass!” Mitiˊ began to dance, and to sing, “Haˊke, haˊke, ka haˊke!",
+   "native": "Mitiˊ Haˊke haˊke haˊke",
+   "resolved": "ˊ = U+02CA"
+  },
+  "23": {
+   "text": "Huk, huk! My husband killed one with a long tail!” Wolf’s brothers followed"
+  },
+  "24": {
+   "text": "the trail; but Raven dropped on the trail a couple of whalebone mushrooms.¹"
+  },
+  "25": {
+   "text": "They swallowed them, and were killed. Raven’s people dragged them into"
+  },
+  "26": {
+   "text": "the sleeping-room of Raven’s daughters, Yiñˊîa-ñeˊwhut and Čann˙aˊy-ñaˊwut,",
+   "native": "Yiñˊîa-ñeˊwhut Čann˙aˊy-ñaˊwut",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | î = i+U+0302 | Č = C+U+030C"
+  },
+  "27": {
+   "text": "pretending that these were the girls’ bridegrooms. The oldest of Wolf’s"
+  },
+  "28": {
+   "text": "brothers, whose name was Longe-Distance-between-Ears (Meiˊñɪ-viˊču-wuˊthɪr,",
+   "native": "Meiˊñɪ-viˊču-wuˊthɪr",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | č = c+U+030C",
+   "meaning": {
+    "Meiˊñɪ-viˊču-wuˊthɪr": "Longe-Distance-between-Ears"
+   },
+   "breakdown": {
+    "Meiˊñɪ-viˊču-wuˊthɪr": "large-[between-the]-ears-interval"
+   }
+  },
+  "29": {
+   "text": "literally “large-[between-the]-ears-interval”), followed Raven’s trail. Again"
+  },
+  "30": {
+   "text": "Raven dropped a couple of whalebone mushrooms. Wolf, however, did not"
+  },
+  "31": {
+   "text": "swallow them, but took them to Raven’s house. “What are these?” he asked"
+  },
+  "32": {
+   "text": "Raven. “These are my children’s toys.” — “And where are my brothers?"
+  },
+  "33": {
+   "text": "Their trail seems to lead here.” — “No, they did not come here.” Wolf and"
+  },
+  "34": {
+   "text": "his hosts went to sleep. In the night-time Wolf stole into the girls’ sleeping-"
+  },
+  "35": {
+   "text": "room, wakened his dead brothers, and they led the girls away."
+  },
+  "36": {
+   "text": "Next morning Emeˊmqut said, “Now I will at least steal the Wolves’",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "37": {
+   "text": "sister.” He asked The-Master-on-High (G̣ɪčhoˊl-Etɪˊnvɪlaᵋn) to let down for him",
+   "native": "G̣ɪčhoˊl-Etɪˊnvɪlaᵋn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B | G̣ = G+U+0323 | č = c+U+030C | E = U+0045",
+   "meaning": {
+    "G̣ɪčhoˊl-Etɪˊnvɪlaᵋn": "The-Master-on-High"
+   }
+  },
+  "38": {
+   "text": "the ancestral old woman. Then he killed the old woman, skinned her, put"
+  },
+  "39": {
+   "text": "¹ A well-known contrivance, made of a slender spit of whalebone bent around, tied with sinew, and then"
+  },
+  "40": {
+   "text": "covered with hard, frozen tallow. When swallowed by a wolf, the tallow melts, the sinew string gets loosened,"
+  },
+  "41": {
+   "text": "and the sharp ends of the spit break through the walls of the stomach."
+  }
+ }
+}

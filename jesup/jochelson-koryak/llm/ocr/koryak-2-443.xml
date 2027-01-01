@@ -1,0 +1,379 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-443.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-443.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-443" HPOS="1287" VPOS="1174" WIDTH="3564" HEIGHT="5239"><TextLine ID="mz_2-443_l1" HPOS="2471" VPOS="1178" WIDTH="1218" HEIGHT="104" BASELINE="2475 1243 3689 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3645 1178 3073 1178 3039 1178 2995 1178 2952 1178 2908 1178 2865 1178 2822 1178 2778 1178 2735 1178 2692 1178 2648 1178 2605 1178 2562 1178 2518 1178 2475 1183 2475 1243 2471 1278 3680 1282 3689 1252 3680 1217 3645 1178"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l2" HPOS="4651" VPOS="1174" WIDTH="165" HEIGHT="113" BASELINE="4656 1265 4816 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4781 1183 4747 1174 4673 1178 4651 1209 4656 1265 4656 1287 4812 1287 4816 1256 4803 1183 4781 1183"/>
+                        </Shape>
+                        <String CONTENT="777"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l3" HPOS="1309" VPOS="1391" WIDTH="3542" HEIGHT="95" BASELINE="1309 1456 4851 1456" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1309 1456 1309 1486 4851 1486 4851 1456 4851 1391 1309 1391 1309 1456"/>
+                        </Shape>
+                        <String CONTENT="reindeer which were roaming near the tents of the Reindeer Koryak on the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l4" HPOS="1309" VPOS="1512" WIDTH="3537" HEIGHT="104" BASELINE="1309 1577 4846 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1309 1577 1309 1603 4838 1616 4846 1577 4842 1512 1309 1512 1309 1577"/>
+                        </Shape>
+                        <String CONTENT="other bank. Early in the morning the Maritime Koryak would start crossing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l5" HPOS="1304" VPOS="1612" WIDTH="3542" HEIGHT="112" BASELINE="1309 1698 4846 1685" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1309 1698 1309 1724 4842 1711 4846 1685 4838 1625 1356 1612 1352 1612 1348 1612 1304 1629 1309 1698"/>
+                        </Shape>
+                        <String CONTENT="the river to the Reindeer Koryak and the Russian merchants, and back to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l6" HPOS="1309" VPOS="1754" WIDTH="3537" HEIGHT="91" BASELINE="1309 1811 4846 1811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1309 1811 1309 1845 4842 1845 4846 1811 4842 1754 1309 1754 1309 1811"/>
+                        </Shape>
+                        <String CONTENT="their own camp. The skins of foxes and other animals were procured from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l7" HPOS="1313" VPOS="1871" WIDTH="3538" HEIGHT="96" BASELINE="1313 1932 4851 1932" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1313 1932 1313 1967 4846 1967 4851 1932 4846 1871 1313 1871 1313 1932"/>
+                        </Shape>
+                        <String CONTENT="the bosom, or brought in bundles, and offered to the merchants in exchange"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l8" HPOS="1304" VPOS="1962" WIDTH="3542" HEIGHT="135" BASELINE="1309 2049 4846 2040" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1309 2049 1309 2080 2995 2097 3000 2097 3455 2075 3550 2097 3554 2097 3559 2097 3871 2075 4205 2097 4209 2097 4213 2097 4218 2097 4248 2075 4387 2097 4391 2097 4395 2097 4400 2097 4430 2075 4599 2097 4604 2097 4608 2097 4651 2075 4799 2097 4803 2097 4807 2097 4812 2097 4846 2071 4846 2040 4838 1988 4473 1962 4469 1962 4352 1984 4300 1962 4296 1962 4291 1962 4131 1984 4070 1962 4066 1962 4062 1962 4057 1962 3979 1984 3897 1962 3893 1962 3888 1962 3884 1962 3880 1962 3845 1988 3437 1988 3377 1962 3372 1962 3368 1962 3364 1962 3286 1984 2748 1967 2744 1967 2739 1967 2735 1967 2696 1993 2462 1993 2367 1967 2362 1967 2358 1967 2098 1988 1916 1967 1911 1967 1781 1988 1695 1967 1690 1967 1686 1967 1460 1988 1343 1967 1339 1967 1335 1967 1330 1967 1304 1984 1309 2049"/>
+                        </Shape>
+                        <String CONTENT="for goods. The merchants sold knives and spears. During the first two"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l9" HPOS="1309" VPOS="2110" WIDTH="3537" HEIGHT="91" BASELINE="1309 2171 4846 2171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1309 2171 1309 2201 4842 2201 4846 2171 4842 2110 1309 2110 1309 2171"/>
+                        </Shape>
+                        <String CONTENT="days the Reindeer Koryak made offerings of reindeer to the owner of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l10" HPOS="1309" VPOS="2210" WIDTH="3537" HEIGHT="125" BASELINE="1313 2292 4846 2279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1313 2292 1313 2335 4842 2318 4846 2279 4838 2218 1369 2210 1365 2210 1361 2210 1309 2227 1313 2292"/>
+                        </Shape>
+                        <String CONTENT="place and to other deities.¹ On the last day, when the camp was deserted, all"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l11" HPOS="1309" VPOS="2322" WIDTH="3537" HEIGHT="122" BASELINE="1313 2409 4846 2400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1313 2409 1313 2444 4842 2435 4846 2400 4838 2344 3078 2322 3073 2322 3069 2322 3017 2344 1352 2327 1348 2327 1343 2327 1339 2327 1309 2340 1313 2409"/>
+                        </Shape>
+                        <String CONTENT="that was left were heaps of antlers of the killed reindeer, and traces of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l12" HPOS="1309" VPOS="2448" WIDTH="3537" HEIGHT="130" BASELINE="1313 2530 4846 2522" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1313 2530 1313 2556 2462 2556 2683 2578 2687 2578 2692 2578 2761 2556 2930 2578 2934 2578 2939 2578 2995 2556 3069 2578 3073 2578 3078 2578 3082 2578 3086 2578 3125 2552 3225 2574 3229 2578 3576 2578 3576 2574 3580 2574 3585 2574 3611 2552 3689 2574 3693 2574 3697 2574 3828 2552 3932 2574 3936 2574 4109 2552 4174 2574 4179 2574 4183 2574 4187 2574 4274 2552 4317 2574 4322 2574 4326 2574 4330 2574 4391 2552 4434 2574 4439 2574 4443 2578 4803 2578 4803 2574 4807 2574 4812 2574 4846 2548 4846 2522 4838 2465 1842 2448 1838 2448 1309 2470 1313 2530"/>
+                        </Shape>
+                        <String CONTENT="numerous fires. Plate XXIV, Fig. 2, represents the train of a Reindeer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l13" HPOS="1313" VPOS="2582" WIDTH="3187" HEIGHT="100" BASELINE="1313 2652 4500 2652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1313 2652 1313 2682 4495 2682 4500 2652 4495 2591 1313 2582 1313 2652"/>
+                        </Shape>
+                        <String CONTENT="Koryak after the close of the fair, ready to leave the deserted camp."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l14" HPOS="1530" VPOS="2686" WIDTH="3321" HEIGHT="135" BASELINE="1530 2773 4851 2773" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1530 2773 1530 2799 1573 2821 1578 2821 1582 2821 1812 2799 3073 2821 3078 2821 4534 2799 4807 2821 4812 2821 4816 2821 4820 2821 4851 2799 4851 2773 4851 2712 4452 2712 4404 2686 4400 2686 4395 2686 4274 2708 4209 2686 4205 2686 4200 2686 4196 2686 4192 2686 4166 2712 3914 2712 3849 2686 3845 2686 3841 2686 3836 2686 3793 2708 3615 2686 3611 2686 3411 2708 3346 2686 3342 2686 3338 2686 3333 2686 3329 2686 3290 2712 2813 2712 2640 2686 2635 2686 2631 2686 2627 2686 2596 2712 2345 2712 2119 2686 2115 2686 2111 2686 2106 2686 2076 2708 2020 2686 2015 2686 2011 2686 1799 2708 1573 2686 1569 2686 1565 2686 1560 2686 1530 2704 1530 2773"/>
+                        </Shape>
+                        <String CONTENT="Units and Prices. — The average prices which I gave for the export"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l15" HPOS="1304" VPOS="2803" WIDTH="3542" HEIGHT="135" BASELINE="1309 2894 4846 2886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1309 2894 1309 2938 4842 2916 4846 2886 4838 2825 3225 2803 3221 2803 3065 2825 1504 2808 1500 2808 1304 2829 1309 2894"/>
+                        </Shape>
+                        <String CONTENT="goods in the above list are the prices made by the merchants for the trading-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l16" HPOS="1304" VPOS="2929" WIDTH="3538" HEIGHT="113" BASELINE="1309 3011 4842 2998" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1309 3011 1309 3042 4838 3033 4842 2998 4833 2938 1643 2929 1638 2929 1304 2951 1309 3011"/>
+                        </Shape>
+                        <String CONTENT="companies in Vladivostok, to which place the goods were sent. The actual"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l17" HPOS="1304" VPOS="3042" WIDTH="3538" HEIGHT="121" BASELINE="1309 3133 4842 3124" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1309 3133 1309 3163 4838 3154 4842 3124 4833 3063 3073 3042 3069 3042 3065 3042 3021 3063 1604 3046 1599 3046 1304 3068 1309 3133"/>
+                        </Shape>
+                        <String CONTENT="cost of these goods to the merchants is determined by the value attached to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l18" HPOS="1300" VPOS="3163" WIDTH="3538" HEIGHT="117" BASELINE="1304 3254 4838 3245" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 3254 1304 3280 4833 3276 4838 3245 4829 3185 3069 3163 3065 3163 2934 3185 1343 3167 1339 3167 1335 3167 1330 3167 1300 3180 1304 3254"/>
+                        </Shape>
+                        <String CONTENT="the articles received in exchange. These values, as will be seen later, vary"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l19" HPOS="1304" VPOS="3280" WIDTH="3534" HEIGHT="134" BASELINE="1309 3375 4838 3366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1309 3375 1309 3414 4833 3405 4838 3366 4833 3306 4760 3280 4755 3280 4751 3280 4747 3280 4699 3302 4456 3280 4452 3280 4447 3280 4443 3280 4413 3306 4213 3306 4166 3280 4161 3280 4157 3280 4153 3280 4148 3280 4118 3306 3862 3306 3802 3280 3797 3280 3793 3280 3533 3302 3394 3280 3390 3280 3385 3280 3290 3302 3177 3280 3173 3280 3169 3280 3164 3280 3134 3302 3078 3280 3073 3280 3069 3280 3065 3280 2991 3306 1773 3284 1768 3284 1638 3306 1543 3284 1539 3284 1534 3284 1304 3310 1309 3375"/>
+                        </Shape>
+                        <String CONTENT="greatly. When the petty traders sell fur skins to the merchants for cash,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l20" HPOS="1309" VPOS="3427" WIDTH="3533" HEIGHT="95" BASELINE="1309 3488 4842 3488" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1309 3488 1309 3522 4842 3522 4842 3488 4842 3427 1309 3427 1309 3488"/>
+                        </Shape>
+                        <String CONTENT="the skins are rated at approximately the prices given in the list. Thus, for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l21" HPOS="1304" VPOS="3553" WIDTH="3534" HEIGHT="95" BASELINE="1304 3609 4838 3609" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 3609 1304 3635 4833 3648 4838 3609 4838 3553 1304 3553 1304 3609"/>
+                        </Shape>
+                        <String CONTENT="example, a red fox varies in price between 4 and 5 rubles; a gray fox,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l22" HPOS="1300" VPOS="3661" WIDTH="3542" HEIGHT="100" BASELINE="1304 3730 4842 3722" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 3730 1304 3761 4838 3752 4842 3722 4833 3665 1300 3661 1304 3730"/>
+                        </Shape>
+                        <String CONTENT="between 12 and 13 rubles. Squirrels, the exchange units of the Tungus, are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l23" HPOS="1304" VPOS="3791" WIDTH="3534" HEIGHT="91" BASELINE="1304 3847 4838 3847" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 3847 1304 3882 4838 3882 4838 3847 4838 3791 1304 3791 1304 3847"/>
+                        </Shape>
+                        <String CONTENT="rated at 20 kopeks apiece; a reindeer-skin, at 1 ruble; and a dressed skin"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l24" HPOS="1300" VPOS="3908" WIDTH="3542" HEIGHT="91" BASELINE="1300 3964 4842 3964" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 3964 1300 3999 4842 3999 4842 3964 4842 3908 1322 3908 1300 3964"/>
+                        </Shape>
+                        <String CONTENT="of a grown reindeer-calf, at 1 ruble 50 kopeks; and so on. Koryak who"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l25" HPOS="1296" VPOS="4003" WIDTH="3542" HEIGHT="113" BASELINE="1296 4086 4838 4086" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1296 4086 1296 4116 4838 4116 4838 4086 4838 4025 4747 4003 4742 4003 4738 4003 4734 4003 4664 4029 4261 4029 4200 4003 4196 4003 4192 4003 4027 4025 3914 4003 3910 4003 3784 4025 3654 4003 3650 4003 3645 4003 3550 4025 3437 4003 3433 4003 3429 4003 3385 4025 3299 4003 3294 4003 3290 4003 3095 4025 3021 4003 3017 4003 3013 4003 3008 4003 2913 4025 2709 4003 2705 4003 2570 4025 2462 4003 2458 4003 2453 4003 2367 4025 2297 4003 2293 4003 2289 4003 2284 4003 2219 4025 2193 4003 2189 4003 2184 4003 1786 4003 1781 4003 1777 4003 1773 4003 1738 4029 1296 4029 1296 4086"/>
+                        </Shape>
+                        <String CONTENT="come to Gishiginsk in the winter also sell fur skins for cash, to pay the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l26" HPOS="1300" VPOS="4121" WIDTH="3538" HEIGHT="121" BASELINE="1300 4212 4838 4203" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 4212 1300 4238 4829 4242 4838 4203 4829 4147 4491 4147 4434 4121 4430 4121 4426 4121 4421 4121 4348 4142 4283 4121 4278 4121 4274 4121 4031 4142 3945 4121 3940 4121 3936 4121 3932 4121 3927 4121 3897 4147 3533 4147 3502 4121 3498 4121 3494 4121 3273 4121 3268 4121 3147 4142 3073 4121 3069 4121 3065 4121 3060 4121 2995 4147 2562 4125 2557 4125 2306 4147 2202 4125 2197 4125 2011 4147 1946 4125 1942 4125 1937 4125 1933 4125 1890 4147 1825 4125 1820 4125 1816 4125 1608 4147 1387 4125 1382 4125 1378 4125 1322 4142 1300 4212"/>
+                        </Shape>
+                        <String CONTENT="tribute, and to make purchases at the official store. As a rule, however,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l27" HPOS="1300" VPOS="4238" WIDTH="3538" HEIGHT="134" BASELINE="1300 4333 4838 4320" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 4333 1300 4355 3650 4372 3654 4372 3823 4350 4799 4368 4803 4368 4807 4368 4812 4368 4838 4346 4838 4320 4829 4259 3676 4238 3671 4238 3667 4238 3663 4238 3624 4259 2501 4242 2497 4242 2492 4242 2488 4242 2462 4264 1335 4246 1330 4246 1326 4246 1300 4333"/>
+                        </Shape>
+                        <String CONTENT="trade is still carried on by barter; and the valuation of the import articles"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l28" HPOS="1300" VPOS="4389" WIDTH="3533" HEIGHT="91" BASELINE="1300 4446 4833 4446" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 4446 1300 4480 4833 4480 4833 4446 4833 4389 1322 4389 1300 4446"/>
+                        </Shape>
+                        <String CONTENT="by the merchants depends on the locality where the exchange is expected to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l29" HPOS="1300" VPOS="4476" WIDTH="3533" HEIGHT="126" BASELINE="1300 4571 4833 4558" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 4571 1300 4602 4829 4589 4833 4558 4825 4502 4669 4476 4664 4476 4660 4476 4656 4476 4617 4502 4062 4502 4014 4476 4010 4476 4005 4476 3858 4498 3671 4476 3667 4476 3663 4476 3658 4476 3628 4502 3541 4480 3537 4480 3533 4480 3528 4480 3472 4502 3359 4480 3355 4480 3173 4502 3125 4480 3121 4480 3117 4480 3112 4480 3108 4480 3073 4502 3034 4480 3030 4480 2735 4480 2731 4480 2726 4480 2666 4502 2484 4480 2479 4480 2475 4480 2471 4480 2440 4506 2310 4485 2306 4485 1777 4506 1599 4485 1595 4485 1591 4485 1500 4506 1395 4485 1391 4485 1387 4485 1317 4502 1300 4571"/>
+                        </Shape>
+                        <String CONTENT="take place. The farther from Gishiginsk it is, the higher become the prices"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l30" HPOS="1296" VPOS="4606" WIDTH="3537" HEIGHT="113" BASELINE="1296 4688 4833 4688" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1296 4688 1296 4719 4829 4719 4833 4688 4829 4632 3728 4606 3723 4606 3719 4606 3654 4632 3273 4632 3082 4606 3078 4606 3073 4606 3069 4606 3039 4628 2921 4606 2917 4606 2913 4606 2826 4628 2622 4606 2618 4606 2497 4628 2471 4606 2466 4606 2462 4606 2271 4606 2267 4606 2263 4606 2210 4628 2154 4606 2150 4606 2145 4606 1981 4628 1790 4606 1786 4606 1608 4628 1500 4606 1495 4606 1491 4606 1447 4628 1387 4606 1382 4606 1378 4606 1374 4606 1296 4628 1296 4688"/>
+                        </Shape>
+                        <String CONTENT="of the articles. A brick of tea, for instance, — which is one of the most"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l31" HPOS="1291" VPOS="4740" WIDTH="3542" HEIGHT="100" BASELINE="1296 4805 4833 4797" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1296 4805 1296 4840 4829 4831 4833 4797 4820 4740 1291 4745 1296 4805"/>
+                        </Shape>
+                        <String CONTENT="common units, and weighs about 1.5 pounds, — represents at Gishiginsk the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l32" HPOS="1300" VPOS="4844" WIDTH="3529" HEIGHT="113" BASELINE="1304 4927 4829 4918" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 4927 1304 4957 4825 4948 4829 4918 4820 4862 1408 4844 1404 4844 1300 4866 1304 4927"/>
+                        </Shape>
+                        <String CONTENT="value of 50 kopeks; but, as one proceeds away from Gishiginsk to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l33" HPOS="1291" VPOS="4961" WIDTH="3542" HEIGHT="117" BASELINE="1296 5048 4833 5039" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1296 5048 1296 5078 4829 5070 4833 5039 4825 4983 3476 4961 3472 4961 1291 4983 1296 5048"/>
+                        </Shape>
+                        <String CONTENT="interior, its price gradually increases up to 2 rubles. At Vladivostok, on the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l34" HPOS="1291" VPOS="5083" WIDTH="3547" HEIGHT="117" BASELINE="1296 5165 4838 5156" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1296 5165 1296 5200 4833 5195 4838 5156 4829 5100 1382 5083 1378 5083 1374 5083 1291 5104 1296 5165"/>
+                        </Shape>
+                        <String CONTENT="other hand, a brick cost, during my stay there, 30 kopeks. Another important"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l35" HPOS="1291" VPOS="5226" WIDTH="3538" HEIGHT="117" BASELINE="1291 5282 4829 5282" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 5282 1291 5312 1599 5338 1604 5338 1725 5317 1950 5338 1955 5338 1959 5338 2002 5317 2128 5338 2132 5343 2449 5343 2449 5338 2453 5338 2505 5317 3225 5317 3316 5338 3320 5338 3325 5338 3329 5338 3377 5317 3541 5338 3546 5338 4482 5317 4781 5338 4786 5338 4790 5338 4794 5338 4829 5312 4829 5282 4825 5226 1309 5226 1291 5282"/>
+                        </Shape>
+                        <String CONTENT="exchange unit, a package of tobacco-leaves, weighing 2 pounds or slightly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l36" HPOS="1291" VPOS="5321" WIDTH="3542" HEIGHT="130" BASELINE="1291 5403 4833 5395" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 5403 1291 5434 4656 5451 4660 5451 4833 5425 4833 5395 4825 5321 1356 5321 1352 5321 1348 5321 1313 5330 1291 5403"/>
+                        </Shape>
+                        <String CONTENT="above that, and rated in Gishiginsk at 60 kopeks, also reaches the price of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l37" HPOS="1296" VPOS="5442" WIDTH="3533" HEIGHT="113" BASELINE="1296 5525 4829 5525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1296 5525 1296 5555 4829 5555 4829 5525 4825 5451 4443 5464 4101 5442 4096 5442 4092 5442 4088 5442 4057 5464 3893 5442 3888 5442 3702 5464 3442 5442 3437 5442 3433 5442 3429 5442 3394 5468 3056 5468 2978 5442 2973 5442 2969 5442 2965 5442 2878 5464 2648 5442 2644 5442 2375 5464 2267 5442 2263 5442 2141 5464 1829 5442 1825 5442 1703 5464 1530 5442 1526 5442 1296 5464 1296 5525"/>
+                        </Shape>
+                        <String CONTENT="2 rubles. Besides, the merchants do some cheating. For instance, special"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l38" HPOS="1291" VPOS="5559" WIDTH="3538" HEIGHT="122" BASELINE="1291 5650 4829 5637" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 5650 1291 5681 4825 5672 4829 5637 4820 5577 2471 5559 2466 5559 2462 5559 2375 5581 1421 5564 1417 5564 1309 5581 1291 5650"/>
+                        </Shape>
+                        <String CONTENT="orders are placed with Chinese plantations for bricks of smaller weight than"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l39" HPOS="1291" VPOS="5685" WIDTH="3538" HEIGHT="117" BASELINE="1291 5767 4829 5759" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 5767 1291 5798 4820 5802 4829 5759 4820 5702 1330 5685 1326 5685 1322 5685 1317 5685 1291 5767"/>
+                        </Shape>
+                        <String CONTENT="the normal, and tobacco-packages are untied and three are made out of two;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l40" HPOS="1291" VPOS="5806" WIDTH="3534" HEIGHT="109" BASELINE="1291 5889 4825 5876" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 5889 1291 5915 4820 5910 4825 5876 4816 5819 1326 5806 1322 5806 1317 5806 1291 5889"/>
+                        </Shape>
+                        <String CONTENT="the stems of the tobacco-leaves are soaked in water, which is absorbed by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l41" HPOS="1291" VPOS="5923" WIDTH="3538" HEIGHT="126" BASELINE="1296 6006 4829 5997" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1296 6006 1296 6032 4790 6049 4794 6049 4799 6049 4803 6049 4829 6027 4829 5997 4820 5941 1330 5923 1326 5923 1322 5923 1317 5923 1291 5936 1296 6006"/>
+                        </Shape>
+                        <String CONTENT="the tobacco, thus increasing the weight of the package. Iron and brass ware"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l42" HPOS="1287" VPOS="6053" WIDTH="3533" HEIGHT="113" BASELINE="1291 6114 4820 6127" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 6114 1287 6149 4812 6166 4820 6127 4816 6066 1313 6053 1291 6114"/>
+                        </Shape>
+                        <String CONTENT="is sold by the pound, and is rated, iron at from 30 kopeks to 1 ruble; brass,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-443_l43" HPOS="2744" VPOS="6322" WIDTH="641" HEIGHT="91" BASELINE="2744 6374 3385 6374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2744 6374 2744 6413 3385 6413 3385 6374 3385 6322 2744 6322 2744 6374"/>
+                        </Shape>
+                        <String CONTENT="¹ See Part I, p. 96."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

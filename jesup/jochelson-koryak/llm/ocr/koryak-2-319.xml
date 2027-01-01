@@ -1,0 +1,179 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-319.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-319.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-319" HPOS="1118" VPOS="1187" WIDTH="3559" HEIGHT="5226"><TextLine ID="mz_2-319_l1" HPOS="2284" VPOS="1200" WIDTH="1210" HEIGHT="108" BASELINE="2284 1269 3494 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3468 1200 2284 1200 2284 1269 2284 1308 3494 1304 3494 1269 3494 1209 3468 1200"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-319_l2" HPOS="4456" VPOS="1187" WIDTH="195" HEIGHT="139" BASELINE="4456 1278 4651 1278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4630 1222 4604 1196 4539 1187 4500 1191 4456 1196 4456 1278 4456 1300 4526 1326 4530 1326 4534 1326 4651 1300 4651 1278 4647 1261 4630 1222"/>
+                        </Shape>
+                        <String CONTENT="653"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-319_l3" HPOS="1330" VPOS="1382" WIDTH="3326" HEIGHT="121" BASELINE="1335 1473 4656 1464" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3758 1386 3715 1386 3693 1382 3598 1382 3593 1382 3589 1382 3537 1404 3468 1382 3463 1382 3459 1382 3316 1404 3242 1382 3238 1382 3234 1382 3056 1408 1330 1408 1335 1473 1335 1503 4651 1495 4656 1464 4647 1408 3771 1386 3758 1386"/>
+                        </Shape>
+                        <String CONTENT="It should be noted that most of the carvings in Figs. 169 and 170 are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-319_l4" HPOS="1118" VPOS="1521" WIDTH="3533" HEIGHT="104" BASELINE="1122 1586 4651 1594" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1586 1118 1616 4643 1625 4651 1594 4651 1521 1122 1521 1122 1586"/>
+                        </Shape>
+                        <String CONTENT="made without mountings; and, in order to give them stability, the artist had"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-319_l5" HPOS="1118" VPOS="1625" WIDTH="3520" HEIGHT="125" BASELINE="1122 1715 4638 1707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1715 1122 1746 4630 1750 4638 1707 4630 1651 4053 1625 4049 1625 3784 1646 3715 1625 3710 1625 3706 1625 3702 1625 3637 1646 3472 1625 3468 1625 3312 1646 3229 1625 3225 1625 3221 1625 3030 1646 2965 1625 2960 1625 2956 1625 2952 1625 2869 1651 2028 1629 2024 1629 1838 1651 1721 1629 1716 1629 1712 1629 1708 1629 1669 1651 1157 1633 1153 1633 1148 1633 1144 1633 1118 1646 1122 1715"/>
+                        </Shape>
+                        <String CONTENT="to guess at the position of the centre of gravity. The drum, which is heavy"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-319_l6" HPOS="1122" VPOS="1759" WIDTH="3538" HEIGHT="108" BASELINE="1122 1832 4660 1832" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1832 1122 1867 4656 1867 4660 1832 4651 1759 1122 1767 1122 1832"/>
+                        </Shape>
+                        <String CONTENT="as compared with the figure of the man, is designed to shift the centre of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-319_l7" HPOS="1118" VPOS="1863" WIDTH="3533" HEIGHT="130" BASELINE="1122 1958 4651 1945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1958 1122 1993 4647 1980 4651 1945 4647 1889 4565 1863 4560 1863 4556 1863 4552 1863 4547 1863 4517 1884 3841 1863 3836 1863 3832 1863 3828 1863 3793 1884 3745 1863 3741 1863 3736 1863 3567 1884 3476 1863 3472 1863 3468 1863 3463 1863 3459 1863 3416 1889 3290 1867 3286 1867 3281 1867 3234 1889 3190 1867 3186 1867 3182 1867 2921 1889 2687 1867 2683 1867 2679 1867 2622 1889 2414 1867 2410 1867 2106 1893 1326 1871 1322 1871 1118 1897 1122 1958"/>
+                        </Shape>
+                        <String CONTENT="gravity to the fore part of the figure. All the drums held by the men in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-319_l8" HPOS="1122" VPOS="1997" WIDTH="3534" HEIGHT="113" BASELINE="1127 2080 4656 2067" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 2080 1127 2110 4656 2101 4656 2067 4647 2023 4001 2023 3953 1997 3914 2023 3689 2023 3619 1997 3390 2027 3351 2001 3294 2027 3212 2001 3060 2027 2861 2001 2796 2027 2692 2001 2401 2027 2336 2001 2297 2032 1985 2006 1855 2032 1794 2006 1122 2019 1127 2080"/>
+                        </Shape>
+                        <String CONTENT="Fig. 169 and in Fig. 170 b, and the drum-sticks belonging to them, are carved"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-319_l9" HPOS="1140" VPOS="5217" WIDTH="3533" HEIGHT="121" BASELINE="1140 5304 4673 5304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4608 5230 4565 5230 4521 5230 4495 5239 4452 5230 4434 5230 4391 5230 4348 5230 4326 5230 4283 5239 4257 5230 4218 5230 4174 5230 4166 5230 4144 5239 3953 5230 3914 5230 3871 5230 3828 5230 3784 5226 3741 5226 3697 5226 3654 5226 3611 5226 3580 5226 3446 5239 3420 5226 3394 5226 3351 5226 3307 5226 3264 5226 3221 5226 3177 5226 3134 5226 3091 5226 3047 5226 3004 5226 2960 5226 2917 5226 2874 5221 2856 5221 2692 5239 2510 5221 2484 5221 2445 5221 2401 5239 2171 5221 2137 5221 2093 5221 2059 5239 1955 5217 1950 5217 1781 5239 1673 5217 1669 5217 1664 5217 1599 5239 1508 5217 1504 5217 1500 5217 1148 5239 1140 5252 1140 5304 1140 5338 4673 5338 4673 5304 4673 5243 4621 5230 4608 5230"/>
+                        </Shape>
+                        <String CONTENT="separately from the human figure, and inserted in notches in the hands, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-319_l10" HPOS="1140" VPOS="5360" WIDTH="3529" HEIGHT="95" BASELINE="1140 5421 4669 5421" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 5421 1140 5455 4669 5455 4669 5421 4669 5360 1140 5360 1140 5421"/>
+                        </Shape>
+                        <String CONTENT="fingers being left entirely unfinished. On the contrary, the carving shown"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-319_l11" HPOS="1140" VPOS="5477" WIDTH="3533" HEIGHT="100" BASELINE="1140 5546 4673 5546" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4669 5477 1140 5477 1140 5546 1140 5577 4673 5577 4673 5546 4673 5490 4669 5477"/>
+                        </Shape>
+                        <String CONTENT="in Fig. 170, a, representing a dancer with a drum and a drum-stick, is wrought"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-319_l12" HPOS="1140" VPOS="5603" WIDTH="3529" HEIGHT="95" BASELINE="1140 5663 4669 5663" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 5663 1140 5698 4669 5698 4669 5663 4669 5603 1140 5603 1140 5663"/>
+                        </Shape>
+                        <String CONTENT="from one piece of walrus-tusk, including the base. This figure was made on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-319_l13" HPOS="1135" VPOS="5694" WIDTH="3538" HEIGHT="117" BASELINE="1140 5785 4673 5776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 5785 1140 5811 4669 5802 4673 5776 4664 5720 2982 5694 2978 5694 2770 5720 2627 5698 2622 5698 1929 5720 1647 5698 1643 5698 1638 5698 1578 5720 1400 5698 1395 5698 1391 5698 1300 5720 1179 5698 1174 5698 1170 5698 1166 5698 1135 5715 1140 5785"/>
+                        </Shape>
+                        <String CONTENT="the river Opuka. Its extremities are finished better than those in the pre-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-319_l14" HPOS="1144" VPOS="5819" WIDTH="3525" HEIGHT="113" BASELINE="1148 5902 4669 5893" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5902 1148 5932 4664 5928 4669 5893 4660 5837 1270 5819 1265 5819 1144 5841 1148 5902"/>
+                        </Shape>
+                        <String CONTENT="ceding figures, and the hands have carved fingers as well. The drum-stick"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-319_l15" HPOS="1144" VPOS="5954" WIDTH="3533" HEIGHT="112" BASELINE="1148 6023 4677 6014" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 6023 1148 6049 4638 6066 4643 6066 4647 6066 4651 6066 4677 6045 4677 6014 4669 5958 1144 5954 1148 6023"/>
+                        </Shape>
+                        <String CONTENT="is too large as compared with the drum; but this license was taken to give"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-319_l16" HPOS="1144" VPOS="6079" WIDTH="3529" HEIGHT="91" BASELINE="1144 6140 4673 6140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 6140 1144 6170 4673 6170 4673 6140 4673 6079 1144 6079 1144 6140"/>
+                        </Shape>
+                        <String CONTENT="support to the drum. It should be noted that not all the figures show the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-319_l17" HPOS="1144" VPOS="6179" WIDTH="3525" HEIGHT="139" BASELINE="1148 6261 4669 6253" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 6261 1148 6296 2770 6318 2774 6318 2947 6296 4669 6296 4669 6253 4660 6183 1521 6179 1517 6179 1144 6201 1148 6261"/>
+                        </Shape>
+                        <String CONTENT="upper edge of the trousers, although it is supposed that the men are stripped"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-319_l18" HPOS="1144" VPOS="6296" WIDTH="785" HEIGHT="117" BASELINE="1144 6378 1929 6378" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 6378 1144 6413 1929 6413 1929 6378 1929 6318 1859 6296 1855 6296 1851 6296 1846 6296 1781 6318 1760 6296 1755 6296 1751 6296 1747 6296 1625 6318 1569 6296 1565 6296 1560 6296 1356 6318 1270 6296 1265 6296 1261 6296 1144 6318 1144 6378"/>
+                        </Shape>
+                        <String CONTENT="only to the belt."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

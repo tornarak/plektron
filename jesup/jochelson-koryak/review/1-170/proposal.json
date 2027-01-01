@@ -1,0 +1,189 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "126"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "ñeˊut, “I have come with news for you, and you throw me to the ground.” —",
+   "native": "ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "3": {
+   "text": "“Why did you come crawling upon my face, and not in the proper way?”"
+  },
+  "4": {
+   "text": "rejoined Yiñeˊa-ñeˊut. The old woman said then, “Sedge-Man’s daughters",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "5": {
+   "text": "killed your brothers, your father, mother, and all the rest of your folks.”"
+  },
+  "6": {
+   "text": "Yiñeˊa-ñeˊut asked, “How shall we live now?” — “Kill those girls, and then",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "7": {
+   "text": "bring your people back to life; but first of all get their arrow that has a mouth.”"
+  },
+  "8": {
+   "text": "They accompanied the old woman. First they went to their father’s house,"
+  },
+  "9": {
+   "text": "and found all the people killed. On the following morning they started off to"
+  },
+  "10": {
+   "text": "the two sisters. They arrived there when the sisters were still asleep. They"
+  },
+  "11": {
+   "text": "entered the house, found the arrow, and concealed it. Then they went out-"
+  },
+  "12": {
+   "text": "side and shouted, “Girls, come out! We have come to have a shooting-"
+  },
+  "13": {
+   "text": "match!” The two sisters did not come out, but said, “Girls, why should we"
+  },
+  "14": {
+   "text": "fight? Better come in: let us live together.” But Yiñeˊa-ñeˊut said, “You",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "15": {
+   "text": "killed our brothers and parents. We will not live with you: we will fight"
+  },
+  "16": {
+   "text": "with you.”"
+  },
+  "17": {
+   "text": "Those girls came out of their house, and their shooting-match with Yiñeˊa-",
+   "native": "Yiñeˊa-",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "second": {
+    "94": {
+     "read": "Yiñeˊa-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Yiñeˊañeˊut": "the scan prints Yiñeˊa- at the line end and ñeˊut on the next line, the name's own hyphen at the break"
+   }
+  },
+  "18": {
+   "text": "ñeˊut and her sister began. They shot off all their arrows, but no one was",
+   "native": "ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "19": {
+   "text": "killed on either side. The two girls said, “Girls, let us stop shooting: let us"
+  },
+  "20": {
+   "text": "live together.” — “No,” replied Yiñeˊa-ñeˊut, “we will not stop now; let us",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "21": {
+   "text": "finish first.” Then those girls said, “Let us have a contest in shamanistic skill.”"
+  },
+  "22": {
+   "text": "The elder of the two girls pronounced an incantation, and the sea rose,"
+  },
+  "23": {
+   "text": "and flooded the earth. Yiñeˊa-ñeˊut and her sister had snowshoes on, and they",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "24": {
+   "text": "were raised up with the water; but the two girls were drowning. The elder"
+  },
+  "25": {
+   "text": "one ceased her incantation, and the waters receded. Then Yiñeˊa-ñeˊut began",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "26": {
+   "text": "in her turn. A storm broke out, and the snow drifted, and covered up the"
+  },
+  "27": {
+   "text": "girls. They implored her, saying, “Stop; let us live together.” Yiñeˊa-ñeˊut",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "28": {
+   "text": "caused the storm to stop; but she said to the girls, “I will not live with you."
+  },
+  "29": {
+   "text": "I want to finish our combat: let us fight again.” She ordered Čan˙aˊi-ñaˊut to",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "30": {
+   "text": "get the arrow with the mouth. “Get it quick!” she said. “It is time to put"
+  },
+  "31": {
+   "text": "an end to them, else they will keep annoying us for a long while.” Yiñeˊa-",
+   "native": "Yiñeˊa-",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "32": {
+   "text": "ñeˊut took the arrow and bewitched it, saying, “Just as you used to serve",
+   "native": "ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "33": {
+   "text": "them, serve me: pass through one, and enter into the other.”"
+  },
+  "34": {
+   "text": "The arrow went flying, and killed both sisters at once. Then Yiñeˊa-ñeˊut",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "35": {
+   "text": "revived her brothers. When they arose, Emeˊmqut asked, “And where are",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "36": {
+   "text": "those girls?” Yiñeˊa-ñeˊut replied, “You were unable to master these women,",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "37": {
+   "text": "and I killed them.” — “Bring them also back to life,” Emeˊmqut said. Yiñeˊa-",
+   "native": "Emeˊmqut Yiñeˊa-",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "38": {
+   "text": "ñeˊut revived the girls, and Emeˊmqut married the elder one, who said to him,",
+   "native": "ñeˊut Emeˊmqut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "39": {
+   "text": "“Why have you married me? My brothers will come and kill you and me.”"
+  },
+  "40": {
+   "text": "Yiñeˊa-ñeˊut went home, and restored all her people to life. Čan˙aˊi-ñaˊut remained",
+   "native": "Yiñeˊa-ñeˊut Čan˙aˊi-ñaˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | Č = C+U+030C | ˙ = U+02D9"
+  },
+  "41": {
+   "text": "with her brothers."
+  },
+  "42": {
+   "text": "Then they went to visit his wife’s father. As soon as her brothers saw"
+  },
+  "43": {
+   "text": "Emeˊmqut, they killed him; but Yiñeˊa-ñeˊut came at night, and revived him.",
+   "native": "Emeˊmqut Yiñeˊa-ñeˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  }
+ }
+}

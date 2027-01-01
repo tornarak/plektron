@@ -1,0 +1,138 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "533"
+  },
+  "2": {
+   "text": "caught.¹ The sinker is now made of lead, and the hook of iron; but in"
+  },
+  "3": {
+   "text": "olden times the sinker was of stone, and the hook of bone. Plate XXVIII,"
+  },
+  "4": {
+   "text": "Fig. 1, represents a Koryak girl, muffled up in a winter overcoat, sitting"
+  },
+  "5": {
+   "text": "with fishing-tackle on a bag spread out by the ice-hole. Near by lie a pile"
+  },
+  "6": {
+   "text": "of tom-cod, a club for stunning the fish, and a ladle or shovel for clearing"
+  },
+  "7": {
+   "text": "the ice-hole from ice."
+  },
+  "8": {
+   "text": "In Fig. 77 a, is illustrated such a shovel made of deer-antler, and"
+  },
+  "9": {
+   "text": "fastened to a stick by means of thongs. The length of the handle enables"
+  },
+  "10": {
+   "text": "the angler to clear the ice-hole without leaving his position. Fig. 77 b,"
+  },
+  "11": {
+   "text": "represents a ladle made of the horn of a mountain-sheep, which is sometimes"
+  },
+  "12": {
+   "text": "used instead of a shovel. The catch of tom-cod from under ice is particularly"
+  },
+  "13": {
+   "text": "abundant in the mouths of rivers in the beginning of winter. Women, girls,"
+  },
+  "14": {
+   "text": "and boys engage in angling. Thickly studded with ice-holes, and muffled"
+  },
+  "15": {
+   "text": "figures sitting near them, the river presents an odd appearance. At Itkana,"
+  },
+  "16": {
+   "text": "in the fall, men too engage in fishing tom-cod, which is then particularly"
+  },
+  "17": {
+   "text": "abundant in Itkana Bay."
+  },
+  "18": {
+   "text": "Fig. 78 shows a tackle used for the salveline and grayling. The line"
+  },
+  "19": {
+   "text": "is twisted of sinew-thread. Another hook used for flounder, cod, and sculpin,"
+  },
+  "20": {
+   "text": "has a stone sinker and a bone barb."
+  },
+  "21": {
+   "text": "Fig. 79 shows an iron hook (kɪyīˊki) for dog-salmon. Its lower end is",
+   "native": "kɪyīˊki",
+   "resolved": "ɪ = U+026A | ī = i+U+0304 | ˊ = U+02CA",
+   "doubt": {
+    "kɪyīˊki": "kɪyĭˊki (breve over i) or kɪyɪˊki (small capital ɪ)"
+   },
+   "as_typed": "Fig. 79 shows an iron hook ({?ki_yi='ki}) for dog-salmon. Its lower end is",
+   "second": {
+    "45": {
+     "read": "(kɪyīˊki) for",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "46": {
+     "read": "(kɪyīˊki) for",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "tied with a strip of skin to a long pole. When the sharp end of the hook"
+  },
+  "23": {
+   "text": "has caught the fish, the hook slips off from the pole after the manner of a"
+  },
+  "24": {
+   "text": "harpoon, and remains hanging on a long line, the end of which is shown in"
+  },
+  "25": {
+   "text": "the illustration. Such hooks are widely used by the Tungus, from whom I"
+  },
+  "26": {
+   "text": "believe the Koryak have borrowed them. On Plate XXVII, Fig, 2, is shown",
+   "misprint": {
+    "Fig,": "Fig."
+   }
+  },
+  "27": {
+   "text": "a boy with such a hook, on the seashore. A similar hook of smaller size is"
+  },
+  "28": {
+   "text": "used by the Koryak for salveline. In olden times the Koryak employed"
+  },
+  "29": {
+   "text": "bone hooks and barbed harpoons to catch fish. In excavating ancient under-"
+  },
+  "30": {
+   "text": "ground houses I found fragments of such implements."
+  },
+  "31": {
+   "text": "The Maritime Koryak build hardly any weirs (aiˊpai), nor do they set",
+   "native": "aiˊpai",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "The Maritime Koryak build hardly any weirs ({?ai'pai}), nor do they set",
+   "second": {
+    "70": {
+     "read": "(aiˊpai), nor",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "¹ A somewhat similar contrivance is found in the fishlng-tackle of the Alaskan Eskimo (cf. Nelson, p. 175).",
+   "misprint": {
+    "fishlng": "fishing"
+   }
+  }
+ }
+}

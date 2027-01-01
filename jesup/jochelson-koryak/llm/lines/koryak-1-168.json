@@ -1,0 +1,11 @@
+{"page": [6000, 7500], "fixes": [
+  {"op": "split", "line": [3579, 5112, 4275, 5195], "at": 3988, "id": "corr_1-168-5112-3988", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "drop", "line": [2904, 5491, 2954, 5570], "note": "line 44's box holds a single dot of the dotted leader in the Anadyr row, not a printed line.", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "drop", "line": [2995, 5491, 3054, 5562], "note": "line 45's box holds a single dot of the dotted leader in the Anadyr row, not a printed line.", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "drop", "line": [3100, 5491, 3150, 5570], "note": "line 46's box holds a single dot of the dotted leader in the Anadyr row, not a printed line.", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "drop", "line": [3208, 5491, 3241, 5575], "note": "line 47's box holds a single dot of the dotted leader in the Anadyr row, not a printed line.", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "drop", "line": [3312, 5491, 3341, 5579], "note": "line 48's box holds a single dot of the dotted leader in the Anadyr row, not a printed line.", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "drop", "line": [3412, 5491, 3437, 5579], "note": "line 49's box holds a single dot of the dotted leader in the Anadyr row, not a printed line; its OCR '2' is spurious.", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "add", "box": [4180, 5412, 4236, 5468], "id": "corr_1-168-5412", "by": "model:claude-opus-5-6"},
+  {"op": "add", "box": [3816, 5504, 3874, 5560], "id": "corr_1-168-5504", "by": "model:claude-opus-5-6"}
+]}

@@ -1,0 +1,411 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-036.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-036.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-036" HPOS="1470" VPOS="1075" WIDTH="3563" HEIGHT="5262"><TextLine ID="mz_1-036_l2" HPOS="1508" VPOS="1075" WIDTH="121" HEIGHT="116" BASELINE="1508 1166 1629 1166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1591 1087 1554 1075 1541 1079 1508 1120 1508 1166 1508 1191 1629 1191 1629 1166 1629 1095 1591 1087"/>
+                        </Shape>
+                        <String CONTENT="18"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l1" HPOS="2641" VPOS="1091" WIDTH="1225" HEIGHT="104" BASELINE="2641 1158 3866 1158" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3854 1091 2641 1091 2641 1158 2641 1195 3866 1195 3866 1158 3866 1112 3854 1091"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l3" HPOS="1695" VPOS="1283" WIDTH="3334" HEIGHT="121" BASELINE="1700 1375 5029 1366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4987 1300 4945 1300 4904 1300 4862 1295 4804 1304 4700 1291 4695 1291 4654 1291 4612 1287 4591 1308 4179 1308 4120 1283 4116 1283 4112 1283 4000 1304 3937 1283 3933 1283 3929 1283 3925 1283 3920 1283 3891 1308 3708 1308 3650 1283 3645 1283 3641 1283 3637 1283 3633 1283 3600 1308 3312 1308 3266 1287 3262 1287 3258 1287 3254 1287 3195 1308 3166 1287 3162 1287 3158 1287 3154 1287 3150 1287 3100 1308 2387 1287 2383 1287 2379 1287 2287 1308 2166 1287 2162 1287 2037 1308 1741 1287 1737 1287 1733 1287 1729 1287 1695 1304 1700 1375 1700 1404 5025 1400 5029 1366 5025 1308 5004 1300 4987 1300"/>
+                        </Shape>
+                        <String CONTENT="All the tales about Big-Raven belong to the cycle of raven myths which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l4" HPOS="1483" VPOS="1412" WIDTH="3546" HEIGHT="113" BASELINE="1483 1495 5029 1495" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 1495 1483 1525 5029 1525 5029 1495 5029 1433 4979 1412 4975 1412 4750 1412 4745 1412 4741 1412 4737 1412 4708 1433 4612 1412 4608 1412 4050 1433 4020 1412 4016 1412 4012 1412 3775 1412 3770 1412 3766 1412 3691 1433 3591 1412 3587 1412 3583 1412 3579 1412 3541 1437 3241 1437 3150 1412 3145 1412 3141 1412 2787 1433 2675 1412 2670 1412 2666 1412 2587 1433 2458 1412 2454 1412 2450 1412 2370 1433 2266 1412 2262 1412 2258 1412 2254 1412 2225 1437 2041 1437 1912 1412 1908 1412 1483 1433 1483 1495"/>
+                        </Shape>
+                        <String CONTENT="are popular on the American as well as on the Asiatic shores of the North"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l5" HPOS="1479" VPOS="1520" WIDTH="3550" HEIGHT="125" BASELINE="1483 1616 5029 1608" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 1616 1483 1645 5025 1637 5029 1608 5020 1550 4833 1520 4829 1520 4825 1520 4820 1520 4783 1545 4437 1525 4433 1525 4333 1545 4287 1525 4283 1525 4279 1525 4275 1525 4225 1545 4191 1525 4187 1525 4183 1525 4179 1525 4175 1525 4170 1525 4141 1550 3891 1550 3854 1520 3850 1520 3845 1520 3841 1520 3837 1520 3791 1545 3754 1520 3750 1520 3745 1520 3741 1520 3470 1545 3437 1520 3433 1520 3429 1520 3320 1520 3316 1520 3312 1520 3250 1550 3200 1525 3195 1525 3191 1525 3000 1545 2900 1525 2895 1525 2891 1525 2887 1525 2854 1550 2762 1525 2758 1525 2754 1525 2750 1525 2691 1550 2608 1525 2604 1525 2600 1525 2429 1550 2287 1525 2283 1525 2279 1525 2187 1550 1895 1525 1891 1525 1887 1525 1804 1550 1733 1525 1729 1525 1725 1525 1479 1541 1483 1616"/>
+                        </Shape>
+                        <String CONTENT="Pacific Ocean. But while the Kuˊrkɪl of the Chukchee, and the Raven of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l6" HPOS="1487" VPOS="1650" WIDTH="3546" HEIGHT="116" BASELINE="1487 1733 5033 1733" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 1733 1487 1766 5033 1766 5033 1733 5033 1670 4958 1650 4954 1650 4950 1650 4945 1650 4895 1670 4829 1650 4825 1650 4820 1650 4816 1650 4766 1670 4716 1650 4712 1650 4708 1650 4704 1650 4633 1670 4591 1650 4587 1650 4583 1650 4579 1650 4500 1675 4208 1675 4162 1650 4158 1650 4154 1650 4150 1650 4091 1670 4058 1650 4054 1650 4050 1650 4045 1650 3933 1670 3770 1650 3766 1650 3762 1650 3708 1670 3679 1650 3675 1650 3670 1650 3666 1650 3662 1650 3608 1670 3512 1650 3508 1650 3504 1650 3450 1670 3391 1650 3387 1650 3383 1650 3254 1670 1487 1658 1487 1733"/>
+                        </Shape>
+                        <String CONTENT="North American Indians, play a part only in their mythology, particularly in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l7" HPOS="1479" VPOS="1766" WIDTH="3550" HEIGHT="129" BASELINE="1483 1845 5029 1854" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 1845 1479 1870 1737 1895 1741 1895 5025 1879 5029 1854 5029 1791 4995 1770 4991 1770 4987 1770 4983 1770 4020 1791 3837 1770 3833 1770 3675 1791 3554 1770 3550 1770 3350 1791 3258 1766 3254 1766 3250 1766 3087 1787 2929 1766 2925 1766 2691 1787 2566 1766 2562 1766 2558 1766 2487 1791 2258 1791 2212 1766 2208 1766 2204 1766 2200 1766 2141 1787 2108 1766 2104 1766 2100 1766 2095 1766 2091 1766 2033 1787 1870 1766 1866 1766 1862 1766 1791 1791 1595 1791 1566 1766 1562 1766 1558 1766 1554 1766 1550 1766 1483 1783 1483 1845"/>
+                        </Shape>
+                        <String CONTENT="the myths relating to the creation of the world, and have no connection with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l8" HPOS="1479" VPOS="1912" WIDTH="3550" HEIGHT="96" BASELINE="1479 1970 5029 1970" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 1970 1479 2008 5029 2008 5029 1970 5029 1912 1479 1912 1479 1970"/>
+                        </Shape>
+                        <String CONTENT="religious observances, Big-Raven (Quikɪnn˙aˊqu) plays an important part in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l9" HPOS="1479" VPOS="2008" WIDTH="3554" HEIGHT="117" BASELINE="1479 2095 5033 2095" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 2095 1479 2125 5033 2125 5033 2095 5033 2033 4925 2008 4920 2008 4804 2029 4683 2008 4679 2008 4070 2029 3954 2008 3950 2008 3945 2008 3862 2029 3816 2008 3812 2008 3808 2008 3804 2008 3725 2029 3641 2008 3637 2008 3633 2008 3458 2029 3237 2008 3233 2008 3095 2029 3045 2008 3041 2008 3037 2008 2900 2029 2775 2008 2770 2008 2766 2008 2683 2029 2537 2008 2533 2008 2529 2008 2479 2033 2016 2033 1962 2008 1958 2008 1954 2008 1816 2029 1583 2008 1579 2008 1479 2029 1479 2095"/>
+                        </Shape>
+                        <String CONTENT="religious observances of the Koryak. Steller calls the Kamchadal Kuˊtka “the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l10" HPOS="1479" VPOS="2125" WIDTH="3546" HEIGHT="137" BASELINE="1483 2216 5025 2208" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 2216 1483 2254 2520 2241 3045 2262 3050 2262 3054 2262 3058 2262 3091 2237 3945 2237 4179 2258 4183 2258 4187 2258 4237 2237 4404 2258 4408 2258 4412 2258 4458 2237 4483 2258 4487 2258 4491 2258 4495 2262 4704 2262 4704 2258 4708 2258 4712 2258 4737 2237 4766 2258 4770 2258 4775 2258 4779 2262 5020 2262 5025 2208 5016 2150 4770 2125 4766 2125 4762 2125 4758 2125 4725 2150 4450 2150 4404 2125 4400 2125 4395 2125 4216 2145 4108 2125 4104 2125 4100 2125 4095 2125 4066 2150 3837 2150 3783 2125 3779 2125 3775 2125 3770 2125 3708 2145 3654 2125 3650 2125 3645 2125 3491 2145 2916 2129 2912 2129 2908 2129 2866 2150 2795 2129 2791 2129 2787 2129 2662 2150 2537 2129 2533 2129 2429 2150 2366 2129 2362 2129 2358 2129 2354 2129 2350 2129 2316 2150 2250 2129 2245 2129 2241 2129 2120 2150 1925 2129 1920 2129 1916 2129 1912 2129 1883 2150 1700 2133 1695 2133 1479 2154 1483 2216"/>
+                        </Shape>
+                        <String CONTENT="greatest deity of the Kamchadal, who created the world and every living"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l11" HPOS="1479" VPOS="2266" WIDTH="3550" HEIGHT="117" BASELINE="1483 2333 5029 2325" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 2333 1483 2362 1729 2383 1733 2383 1737 2383 1741 2383 1775 2362 5025 2362 5029 2325 5020 2266 1479 2266 1483 2333"/>
+                        </Shape>
+                        <String CONTENT="being.”¹ Like the heroes of the other raven myths, Big-Raven of the Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l12" HPOS="1475" VPOS="2370" WIDTH="3550" HEIGHT="113" BASELINE="1479 2450 5025 2441" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 2450 1479 2483 5020 2479 5025 2441 5016 2379 2083 2370 2079 2370 1475 2391 1479 2450"/>
+                        </Shape>
+                        <String CONTENT="appears merely as the transformer of the world. Everything in the world had"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l13" HPOS="1475" VPOS="2500" WIDTH="3550" HEIGHT="104" BASELINE="1479 2562 5025 2575" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 2562 1475 2591 5016 2604 5025 2575 5020 2512 1479 2500 1479 2562"/>
+                        </Shape>
+                        <String CONTENT="existed before he appeared. His creative activity consisted in revealing things"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l14" HPOS="1483" VPOS="2620" WIDTH="3546" HEIGHT="105" BASELINE="1483 2691 5029 2691" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 2691 1483 2725 5029 2725 5029 2691 5029 2633 1483 2620 1483 2691"/>
+                        </Shape>
+                        <String CONTENT="heretofore concealed, and turning some things into others; and, since every-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l15" HPOS="1479" VPOS="2729" WIDTH="3554" HEIGHT="116" BASELINE="1479 2812 5033 2812" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 2812 1479 2845 5033 2845 5033 2812 5033 2754 4929 2729 4925 2729 4920 2729 4858 2750 4833 2729 4829 2729 4825 2729 4820 2729 4670 2750 4545 2729 4541 2729 4537 2729 4470 2750 4383 2729 4379 2729 4375 2729 4370 2729 4291 2750 3733 2729 3729 2729 3441 2750 3383 2729 3379 2729 3375 2729 3370 2729 3291 2750 3112 2729 3108 2729 3104 2729 3016 2750 2962 2729 2958 2729 2954 2729 2833 2750 2808 2729 2804 2729 2800 2729 2583 2729 2579 2729 2295 2750 2229 2729 2225 2729 2220 2729 2216 2729 2212 2729 2179 2754 1845 2754 1779 2729 1775 2729 1770 2729 1658 2750 1529 2729 1525 2729 1520 2729 1479 2750 1479 2812"/>
+                        </Shape>
+                        <String CONTENT="thing in nature is regarded by the Koryak as animated, he only changed the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l16" HPOS="1475" VPOS="2862" WIDTH="3554" HEIGHT="113" BASELINE="1479 2925 5029 2933" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 2925 1475 2958 1495 2975 1500 2975 1504 2975 1508 2975 5025 2958 5029 2933 5025 2870 1479 2862 1479 2925"/>
+                        </Shape>
+                        <String CONTENT="form of the animated substance. Some things he brought down ready made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l17" HPOS="1479" VPOS="2962" WIDTH="3550" HEIGHT="142" BASELINE="1483 3054 5029 3041" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 3054 1483 3083 2529 3083 2658 3104 2662 3104 2920 3079 3141 3100 3145 3100 3245 3079 3508 3100 3512 3100 3745 3079 5025 3079 5029 3041 5020 2987 4920 2962 4916 2962 4912 2962 4866 2987 4129 2987 3845 2962 3841 2962 3837 2962 3833 2962 3791 2987 2966 2966 2962 2966 2958 2966 2954 2966 2920 2987 2108 2970 2104 2970 2100 2970 2095 2970 2062 2991 1987 2970 1983 2970 1979 2970 1587 2991 1520 2970 1516 2970 1512 2970 1508 2970 1504 2970 1479 2987 1483 3054"/>
+                        </Shape>
+                        <String CONTENT="to our earth from the Supreme Being in heaven. Big-Raven appears as the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l18" HPOS="1479" VPOS="3083" WIDTH="3550" HEIGHT="125" BASELINE="1483 3175 5029 3162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 3175 1483 3208 5025 3195 5029 3162 5020 3108 4920 3083 4916 3083 4912 3083 4908 3083 4875 3104 4704 3083 4700 3083 4695 3083 4691 3083 4654 3108 4300 3108 4241 3083 4237 3083 4233 3083 4029 3104 3883 3083 3879 3083 3875 3083 3870 3083 3837 3108 3750 3087 3745 3087 3741 3087 3737 3087 3679 3108 3458 3087 3454 3087 3450 3087 3358 3108 3195 3087 3191 3087 3187 3087 3133 3108 2612 3091 2608 3091 2483 3112 2329 3091 2325 3091 1683 3112 1508 3091 1504 3091 1500 3091 1495 3091 1479 3104 1483 3175"/>
+                        </Shape>
+                        <String CONTENT="first man, the father and protector of the Koryak; but at the same time he"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l19" HPOS="1479" VPOS="3220" WIDTH="3546" HEIGHT="105" BASELINE="1483 3295 5025 3283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 3295 1483 3325 5020 3325 5025 3283 5012 3220 1479 3220 1483 3295"/>
+                        </Shape>
+                        <String CONTENT="is a powerful shaman and a supernatural being. His name figures in all"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l20" HPOS="1479" VPOS="3345" WIDTH="3546" HEIGHT="109" BASELINE="1479 3416 5025 3416" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 3416 1479 3441 5020 3454 5025 3416 5025 3354 1479 3345 1479 3416"/>
+                        </Shape>
+                        <String CONTENT="incantations. These are either prayers addressed to him, or, in cases of treating"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l21" HPOS="1475" VPOS="3462" WIDTH="3554" HEIGHT="100" BASELINE="1479 3525 5029 3533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 3525 1475 3554 5020 3562 5029 3533 5025 3470 1479 3462 1479 3525"/>
+                        </Shape>
+                        <String CONTENT="the sick, dramatic representations of myths relating how Big-Raven treated his"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l22" HPOS="1475" VPOS="3566" WIDTH="3550" HEIGHT="117" BASELINE="1479 3650 5025 3641" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 3650 1479 3683 5020 3675 5025 3641 5016 3587 3504 3566 3500 3566 3241 3587 1762 3570 1758 3570 1475 3591 1479 3650"/>
+                        </Shape>
+                        <String CONTENT="own children, the patient personifying one of Big-Raven’s children. His pres-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l23" HPOS="1475" VPOS="3704" WIDTH="3554" HEIGHT="112" BASELINE="1479 3762 5029 3770" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 3762 1475 3795 1508 3816 1512 3816 1516 3816 1520 3816 5025 3800 5029 3770 5025 3712 1479 3704 1479 3762"/>
+                        </Shape>
+                        <String CONTENT="ence is presupposed in pronouncing the incantation, and sick people are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l24" HPOS="1475" VPOS="3808" WIDTH="3554" HEIGHT="112" BASELINE="1479 3895 5029 3887" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 3895 1479 3920 5025 3916 5029 3887 5020 3829 3254 3808 3250 3808 3245 3808 3241 3808 3204 3829 1512 3812 1508 3812 1504 3812 1500 3812 1475 3825 1479 3895"/>
+                        </Shape>
+                        <String CONTENT="treated by means of his name. In the same manner he is supposed to be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l25" HPOS="1475" VPOS="3929" WIDTH="3554" HEIGHT="129" BASELINE="1479 4016 5029 4004" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 4016 1479 4058 5025 4033 5029 4004 5020 3945 2662 3929 2658 3929 2654 3929 2570 3950 1787 3933 1783 3933 1475 3954 1479 4016"/>
+                        </Shape>
+                        <String CONTENT="present at every shamanistic ceremony. When the shamans of the Maritime"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l26" HPOS="1483" VPOS="4045" WIDTH="3521" HEIGHT="117" BASELINE="1487 4129 5004 4125" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 4129 1487 4162 5000 4158 5004 4125 4987 4045 4912 4066 4816 4045 4812 4045 4808 4045 4758 4066 4533 4045 4529 4045 4525 4045 4479 4066 4245 4045 4025 4045 4020 4045 4016 4045 4012 4045 3983 4066 3783 4045 3779 4045 3620 4070 3295 4070 3266 4045 3262 4045 3258 4045 3254 4045 3250 4045 3183 4066 2983 4045 2979 4045 2783 4066 2645 4045 2641 4045 2637 4045 2583 4066 2541 4045 2537 4045 2533 4045 2354 4070 1837 4070 1804 4045 1800 4045 1795 4045 1791 4045 1483 4062 1487 4129"/>
+                        </Shape>
+                        <String CONTENT="Koryak commence their incantations, they say, “There, Big-Raven is coming!”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l27" HPOS="1483" VPOS="4162" WIDTH="3542" HEIGHT="121" BASELINE="1487 4250 5025 4241" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 4250 1487 4283 5020 4279 5025 4241 5016 4187 4558 4187 4520 4162 4516 4162 4512 4162 4508 4162 4504 4162 4500 4162 4462 4187 4083 4187 4037 4162 4033 4162 4029 4162 3866 4187 3695 4187 3666 4162 3662 4162 3658 4162 3654 4162 3479 4183 3412 4162 3408 4162 3404 4162 3400 4162 3395 4162 3370 4183 3300 4162 3295 4162 3291 4162 3287 4162 3283 4162 3245 4187 3083 4166 3079 4166 3075 4166 3016 4191 2787 4191 2758 4166 2754 4166 2750 4166 2745 4166 2625 4187 2487 4166 2483 4166 2479 4166 2391 4187 2283 4166 2279 4166 2154 4187 1995 4166 1991 4166 1483 4179 1487 4250"/>
+                        </Shape>
+                        <String CONTENT="The Reindeer Koryak told me that during shamanistic ceremonies a raven"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l28" HPOS="1479" VPOS="4287" WIDTH="3546" HEIGHT="133" BASELINE="1483 4366 5025 4375" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 4366 1479 4395 1512 4416 1516 4416 1520 4416 1525 4416 1529 4416 1595 4395 1662 4416 1666 4416 1670 4416 1675 4416 1729 4395 1787 4416 1791 4416 1795 4420 2091 4420 2091 4416 2095 4416 2100 4416 2129 4395 2183 4416 2187 4416 2191 4416 2441 4395 2533 4416 2537 4416 2541 4420 2737 4420 2737 4416 2741 4416 2745 4416 2775 4395 3462 4420 3466 4420 3470 4420 3529 4400 5016 4404 5025 4375 5020 4316 4154 4291 4150 4291 4145 4291 4141 4291 4116 4312 4000 4291 3995 4291 3991 4291 3933 4312 3783 4291 3779 4291 3775 4291 3770 4291 3737 4312 3670 4291 3666 4291 3662 4291 3425 4312 3250 4287 3245 4287 3241 4287 3175 4308 3104 4287 3100 4287 3095 4287 3091 4287 3016 4308 2837 4287 2833 4287 2829 4287 2762 4308 2633 4287 2629 4287 2466 4312 2141 4312 2108 4287 2104 4287 2100 4287 2095 4287 1483 4304 1483 4366"/>
+                        </Shape>
+                        <String CONTENT="or a sea-gull comes flying into the house, and that the host will then say,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l29" HPOS="1495" VPOS="4416" WIDTH="3534" HEIGHT="125" BASELINE="1500 4483 5029 4491" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 4483 1495 4508 1575 4537 1579 4537 1583 4541 1941 4541 1941 4537 1945 4537 1950 4537 1979 4516 2162 4537 2166 4537 3104 4516 3350 4541 3354 4541 3470 4520 4025 4520 4062 4541 4066 4541 4070 4541 4075 4541 5025 4516 5029 4491 5025 4429 1500 4416 1500 4483"/>
+                        </Shape>
+                        <String CONTENT="“Slaughter a reindeer, Big-Raven is coming!” I had no opportunity to witness"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l30" HPOS="1475" VPOS="4525" WIDTH="3554" HEIGHT="129" BASELINE="1479 4616 5029 4604" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 4616 1479 4654 5025 4633 5029 4604 5020 4541 2662 4525 2658 4525 2654 4525 2604 4545 1816 4529 1812 4529 1475 4550 1479 4616"/>
+                        </Shape>
+                        <String CONTENT="personally any sacrificial offering to Big-Raven; but at the fawn festival,² which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l31" HPOS="1475" VPOS="4641" WIDTH="3554" HEIGHT="121" BASELINE="1479 4733 5029 4725" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 4733 1479 4762 5025 4754 5029 4725 5020 4666 4916 4641 4912 4641 4908 4641 4858 4662 4691 4641 4687 4641 4683 4641 4629 4662 4266 4641 4262 4641 4258 4641 4195 4662 4016 4641 4012 4641 4008 4641 3958 4662 3758 4641 3754 4641 3645 4662 3595 4641 3591 4641 3587 4641 3450 4662 3320 4641 3316 4641 3312 4641 3220 4666 3137 4645 3133 4645 2887 4645 2883 4645 2879 4645 2875 4645 2845 4666 2750 4645 2745 4645 2741 4645 2683 4666 2562 4645 2558 4645 2554 4645 2500 4666 2445 4645 2441 4645 2437 4645 2308 4666 2262 4645 2258 4645 2254 4645 1475 4662 1479 4733"/>
+                        </Shape>
+                        <String CONTENT="is now observed only by the Reindeer Koryak of the Palpal Mountains, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l32" HPOS="1479" VPOS="4766" WIDTH="3229" HEIGHT="117" BASELINE="1479 4850 4708 4850" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 4850 1479 4883 4708 4883 4708 4850 4708 4791 4441 4766 4437 4766 3100 4787 3075 4766 3070 4766 3066 4766 2779 4766 2775 4766 2666 4787 2612 4766 2608 4766 2604 4766 2462 4787 2279 4766 2275 4766 2270 4766 2266 4766 2237 4791 2070 4791 1891 4766 1887 4766 1704 4787 1637 4766 1633 4766 1629 4766 1479 4787 1479 4850"/>
+                        </Shape>
+                        <String CONTENT="antlers piled up during the festival constitute a sacrifice to Big-Raven."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l33" HPOS="1695" VPOS="4900" WIDTH="3334" HEIGHT="100" BASELINE="1700 4970 5029 4962" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1700 4970 1700 5000 5025 4991 5029 4962 5020 4900 1695 4900 1700 4970"/>
+                        </Shape>
+                        <String CONTENT="The name Tenantoˊmwᴀn,³ but not his other two names, is always used"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l34" HPOS="1470" VPOS="5016" WIDTH="3550" HEIGHT="109" BASELINE="1475 5095 5020 5079" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 5095 1475 5125 5016 5116 5020 5079 5008 5016 1470 5020 1475 5095"/>
+                        </Shape>
+                        <String CONTENT="in incantations, as will be seen later on from the texts which I succeeded in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l35" HPOS="1470" VPOS="5125" WIDTH="2646" HEIGHT="116" BASELINE="1475 5212 4116 5204" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 5212 1475 5241 4112 5241 4116 5204 4104 5141 3091 5145 2962 5125 2958 5125 2400 5150 2300 5129 2295 5129 2179 5150 2025 5129 2020 5129 1908 5150 1729 5129 1725 5129 1470 5150 1475 5212"/>
+                        </Shape>
+                        <String CONTENT="recording. His wife appears under one name only, Mitiˊ."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l36" HPOS="1695" VPOS="5245" WIDTH="3325" HEIGHT="121" BASELINE="1695 5329 5020 5329" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1695 5329 1695 5358 5016 5366 5020 5329 5020 5266 4962 5245 4958 5245 4954 5245 4737 5266 4570 5245 4370 5245 4366 5245 4362 5245 4358 5245 4329 5266 4087 5245 3854 5245 3850 5245 3845 5245 3841 5245 3816 5266 3770 5245 3766 5245 3762 5245 3612 5266 3462 5245 3458 5245 3354 5270 2708 5270 2650 5245 2645 5245 2641 5245 2525 5266 2325 5245 2320 5245 1695 5258 1695 5329"/>
+                        </Shape>
+                        <String CONTENT="In some of the myths we meet, together with Big-Raven (Quikɪnn˙aˊqu),"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l37" HPOS="1475" VPOS="5383" WIDTH="3545" HEIGHT="96" BASELINE="1479 5450 5020 5441" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 5450 1479 5479 5016 5470 5020 5441 5008 5383 1475 5387 1479 5450"/>
+                        </Shape>
+                        <String CONTENT="who turns into a raven only when putting on a raven’s coat, the real raven"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l38" HPOS="1475" VPOS="5475" WIDTH="3550" HEIGHT="137" BASELINE="1479 5575 5025 5558" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 5575 1479 5604 4133 5612 4137 5612 5020 5587 5025 5558 5016 5495 4750 5475 4745 5475 4550 5495 4504 5475 4500 5475 4495 5475 4491 5475 4487 5475 4454 5500 3737 5500 3662 5479 3658 5479 3654 5479 3650 5479 3595 5500 3475 5479 3470 5479 3466 5479 3462 5479 3429 5500 3166 5483 3162 5483 3158 5483 3095 5504 3045 5483 3041 5483 3037 5483 3033 5483 3029 5483 3000 5504 2966 5483 2962 5483 2958 5483 2425 5483 2420 5483 2416 5483 2412 5483 2379 5504 1879 5487 1875 5487 1870 5487 1791 5508 1508 5487 1504 5487 1500 5487 1495 5487 1475 5500 1479 5575"/>
+                        </Shape>
+                        <String CONTENT="(vaˊlvᴇ, “raven;” or Valvaˊmtɪlaᵋn,⁴ “Raven-Man”) as a representative of birds"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l39" HPOS="1691" VPOS="5654" WIDTH="3334" HEIGHT="91" BASELINE="1695 5708 5025 5716" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1695 5708 1691 5737 5016 5745 5025 5716 5020 5662 1695 5654 1695 5708"/>
+                        </Shape>
+                        <String CONTENT="¹ Steller, p. 253. But on p. 255 he says, “If it is at all permissible to speak of any kind of a god, we"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l40" HPOS="1479" VPOS="5741" WIDTH="3546" HEIGHT="96" BASELINE="1483 5804 5025 5791" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 5804 1483 5837 5020 5825 5025 5791 5012 5741 1479 5750 1483 5804"/>
+                        </Shape>
+                        <String CONTENT="do not find any description of his nature, faculties, or deeds, though there is a name for him, in the Kamchadal"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l41" HPOS="1479" VPOS="5829" WIDTH="3541" HEIGHT="87" BASELINE="1483 5887 5020 5879" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 5887 1483 5916 5016 5908 5020 5879 5008 5829 1479 5833 1483 5887"/>
+                        </Shape>
+                        <String CONTENT="language. They, the Kamchadals, call him Dūstechtschitsch.” This is evidently the Supreme Being of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l42" HPOS="1487" VPOS="5920" WIDTH="3538" HEIGHT="88" BASELINE="1487 5970 5025 5970" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 5970 1487 6008 5025 6008 5025 5970 5025 5920 1487 5920 1487 5970"/>
+                        </Shape>
+                        <String CONTENT="Kamchadal, corresponding to the supreme benevolent deity of the Koryak. Unfortunately, Steller does not give"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l43" HPOS="1479" VPOS="5995" WIDTH="3537" HEIGHT="92" BASELINE="1483 6054 5016 6045" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 6054 1483 6087 5016 6079 5016 6045 5004 5995 1479 6000 1483 6054"/>
+                        </Shape>
+                        <String CONTENT="any further information about that deity. At the present time the Kamchadal call the Christian God by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l44" HPOS="1483" VPOS="6087" WIDTH="550" HEIGHT="92" BASELINE="1483 6141 2033 6141" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 6141 1483 6179 2033 6179 2033 6141 2033 6087 1483 6087 1483 6141"/>
+                        </Shape>
+                        <String CONTENT="name Dusteˊqčič."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l46" HPOS="1700" VPOS="6166" WIDTH="1241" HEIGHT="92" BASELINE="1700 6220 2941 6220" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1700 6220 1700 6258 2941 6258 2941 6220 2941 6166 1700 6166 1700 6220"/>
+                        </Shape>
+                        <String CONTENT="² See Chapter V, The Fawn Festival."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l45" HPOS="3545" VPOS="6158" WIDTH="896" HEIGHT="100" BASELINE="3550 6212 4441 6225" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3550 6212 3545 6245 4433 6258 4441 6225 4437 6170 3550 6158 3550 6212"/>
+                        </Shape>
+                        <String CONTENT="³ Chukchee, Têˊnantoˊmg̣ɪn."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-036_l47" HPOS="1700" VPOS="6245" WIDTH="1045" HEIGHT="92" BASELINE="1704 6304 2745 6295" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1704 6304 1704 6337 2741 6333 2745 6295 2733 6245 1700 6250 1704 6304"/>
+                        </Shape>
+                        <String CONTENT="⁴ The ending-laᵋn means “man.”"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

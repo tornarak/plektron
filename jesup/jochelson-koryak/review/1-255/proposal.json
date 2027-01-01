@@ -1,0 +1,169 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "211"
+  },
+  "2": {
+   "text": "55. Ptarmigan-Man."
+  },
+  "3": {
+   "text": "Ptarmigan-Man (Ḷaxḷaˊñelaᵋn) was caught in a noose. Illaˊ took him out",
+   "native": "Ḷaxḷaˊñelaᵋn Illaˊ",
+   "resolved": "ḷ = l+U+0323 | ˊ = U+02CA | ñ = n+U+0303 | ᵋ = U+1D4B | Ḷ = L+U+0323",
+   "as_printed": {
+    "Ḷaxḷaˊñelaᵋn": "a full capital with a dot under it; the list of names, 2-486, prints a small one"
+   }
+  },
+  "4": {
+   "text": "and carried him home. There they gave him some pudding, and let him go."
+  },
+  "5": {
+   "text": "When he came home, his wife asked him, “Where have you been so long?”"
+  },
+  "6": {
+   "text": "He answered, “They caught me in a trap, then they gave me something to"
+  },
+  "7": {
+   "text": "eat and let me go. Leave me! Henceforth I will live here alone. They"
+  },
+  "8": {
+   "text": "may catch me again, and I do not want you to worry about me.”"
+  },
+  "9": {
+   "text": "Ptarmigan-Woman (Ḷaxḷaˊña-ñaˊut) went away, and her husband staid alone.",
+   "native": "Ḷaxḷaˊña-ñaˊut",
+   "resolved": "ḷ = l+U+0323 | ˊ = U+02CA | ñ = n+U+0303 | Ḷ = L+U+0323",
+   "as_printed": {
+    "Ḷaxḷaˊña-ñaˊut": "a full capital with a dot under it; the list of names, 2-486, prints a small one"
+   }
+  },
+  "10": {
+   "text": "He had taken a fancy to Yiñeˊa-ñeˊut while he was in the house of Big-Grand-",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "11": {
+   "text": "father (Ačičen˙aˊqu). One day he met her when she went to the woods to",
+   "native": "Ačičen˙aˊqu",
+   "resolved": "č = c+U+030C | ˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "12": {
+   "text": "chop some willow-branches, and said to her, “Come with me, I want to marry"
+  },
+  "13": {
+   "text": "you.” She went with him into his tent, and became his wife. They went to"
+  },
+  "14": {
+   "text": "bed. Next morning Ptarmigan-Man got up and went outside. He saw Broad-"
+  },
+  "15": {
+   "text": "soled-One (Umyaˊɪlhɪn¹), who asked him, “Why did you stay in bed so late",
+   "native": "Umyaˊɪlhɪn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "Umyaˊɪlhɪn": "A mythical name for the wolf."
+   }
+  },
+  "16": {
+   "text": "this morning?” Ptarmigan-Man answered, “Because I got married. Now I"
+  },
+  "17": {
+   "text": "am going to attend to my hunting.” — “Well, go and look after the traps,”"
+  },
+  "18": {
+   "text": "said Broad-soled-One. Ptarmigan-Man went away; and Broad-soled-One went"
+  },
+  "19": {
+   "text": "to his tent, and called out, “Yiñeˊa-ñeˊut, come here!” She went out, and",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "20": {
+   "text": "Broad-soled-One took her and carried her away."
+  },
+  "21": {
+   "text": "When Ptarmigan-Man came home and did not find his wife, he felt very"
+  },
+  "22": {
+   "text": "much aggrieved. Soon Yiñeˊa-ñeˊut’s sister, Čan˙aˊi-ñaˊut, went to the woods",
+   "native": "Yiñeˊa-ñeˊut’s Čan˙aˊi-ñaˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | č = c+U+030C | ˙ = U+02D9"
+  },
+  "23": {
+   "text": "to get some willow-branches. Ptarmigan-Man saw her, took her to his tent,"
+  },
+  "24": {
+   "text": "and married her."
+  },
+  "25": {
+   "text": "Next morning Ptarmigan-Man went out and saw Wolverene-Man (Qepɪˊm-",
+   "native": "Qepɪˊm-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA"
+  },
+  "26": {
+   "text": "telaᵋn). Wolverene-Man asked him, “Why did you get up so late?” Ptarmigan-",
+   "native": "telaᵋn",
+   "resolved": "ᵋ = U+1D4B"
+  },
+  "27": {
+   "text": "Man replied, “I got married yesterday, and now I am going to look after my"
+  },
+  "28": {
+   "text": "traps.” — “Go,” said Wolverene-Man, and went into the tent. He called"
+  },
+  "29": {
+   "text": "Čan˙aˊi-ñaˊut and took her to his tent.",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "č = c+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "30": {
+   "text": "When Ptarmigan-Man returned in the evening and did not find his wife,"
+  },
+  "31": {
+   "text": "he went to look for her. In the mean time her younger sister, Ičiˊme-ñeˊut,",
+   "native": "Ičiˊme-ñeˊut",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "32": {
+   "text": "had gone to the woods to get some willow-branches. Ptarmigan-Man took"
+  },
+  "33": {
+   "text": "her to his tent, and married her. Next morning Ptarmigan-Man saw Wolverene-"
+  },
+  "34": {
+   "text": "Man and Broad-soled-One taking their wives to Big-Raven (Quikɪnn˙aˊqu).",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "35": {
+   "text": "They had very few reindeer. Then Ptarmigan-Man said, “I also am going to"
+  },
+  "36": {
+   "text": "take my wife to her father.” He harnessed many reindeer, and took the"
+  },
+  "37": {
+   "text": "whole herd along. When they arrived at Big-Raven’s house, Yiñeˊa-ñeˊut",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "38": {
+   "text": "began to envy her younger sister because she had a wealthy husband, and"
+  },
+  "39": {
+   "text": "she said to her own husband, “Go and take some reindeer from Ptarmigan-"
+  },
+  "40": {
+   "text": "Man.” Broad-soled-One went out at night-time and killed the reindeer. Some-"
+  },
+  "41": {
+   "text": "¹ A mythical name for the wolf."
+  }
+ }
+}

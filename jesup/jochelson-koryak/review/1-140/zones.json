@@ -1,0 +1,11 @@
+{"ref": "1-140",
+ "reviewed": {"file": "mz/zones/koryak-1-140.xml",
+              "bands_sha256": "c1bbb8eaa92bc7aba4dcaf22b6356673276b15f5694dd91148d7dc56caedd5b3",
+              "lines_sha256": "082bb2072613f60f649de298792ac0edd5546c8367e7e7caac60e1fd8b371c0b"},
+ "bands": 10,
+ "edits": [
+   {"op": "add-line", "x0": 1404, "y0": 1088, "x1": 1502, "y1": 1176,
+    "why": "the printed folio '98' at the head is uncovered ink in no line; the running-head convention says a page number in no line is put right, and band 1 covers its vertical span."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="2-426" first="mz_2-426_l3" last="mz_2-426_l42" seen="8685f25472" status="proposed" by="model:claude-opus-5-6" note="Kinship terms by blood, the rest of the table headed Consanguinity on 2-425: term and meaning in two columns joined by dot leaders. The print indents the terms formed on another; a table row does not carry that.">
+  <table>
+    <row><cell>ᴇllaᵋˊ (vaˊva, aˊmma, terms of endearment
+used by Reindeer Koryak)</cell> <cell>Mother.</cell></row>
+    <row><cell>ᴇˊnpɪčɪket (dual of ᴇˊnpɪč, “the fathers”)</cell> <cell>Parents.</cell></row>
+    <row><cell>Qaitakaˊḷñɪn</cell> <cell>Brother.</cell></row>
+    <row><cell>ᴇniˊnelaᵋn</cell> <cell>Eldest brother.</cell></row>
+    <row><cell>ᴇtčaˊñɪ</cell> <cell>Younger brother.</cell></row>
+    <row><cell>Čāˊkɪt</cell> <cell>Sister.</cell></row>
+    <row><cell>Enpɪˊčɪ-čāˊkɪt</cell> <cell>Eldest sister.</cell></row>
+    <row><cell>Ñenča-čāˊkɪt</cell> <cell>Younger sister.</cell></row>
+    <row><cell>Yɪḷaˊḷñɪ-tuˊmg̣ɪn (female cousin, ñaˊu-yɪḷaˊlñɪ-tuˊmg̣ɪn)</cell> <cell>Cousin, paternal and maternal.</cell></row>
+    <row><cell>Kmiñɪn¹ or akɪk</cell> <cell>Son.</cell></row>
+    <row><cell>Yiˊḷñɪ-kmiˊñɪn (“linked son”)</cell> <cell>Grandson.</cell></row>
+    <row><cell>Ñavaˊkɪk</cell> <cell>Daughter.</cell></row>
+    <row><cell>Yiˊḷñɪ-ñavakɪk (“linked daughter”)</cell> <cell>Grand-daughter.</cell></row>
+    <row><cell>Illawaˊ (niece, ñaˊu-illawaˊ)²</cell> <cell>Brother’s or sister’s child.</cell></row>
+  </table>
+</patch>

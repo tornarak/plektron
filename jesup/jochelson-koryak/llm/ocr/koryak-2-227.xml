@@ -1,0 +1,331 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-227.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-227.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-227" HPOS="1109" VPOS="1217" WIDTH="3555" HEIGHT="5222"><TextLine ID="mz_2-227_l1" HPOS="2284" VPOS="1217" WIDTH="1210" HEIGHT="104" BASELINE="2284 1282 3494 1282" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3468 1217 2284 1217 2284 1282 2284 1321 3494 1321 3494 1282 3494 1226 3468 1217"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l2" HPOS="4447" VPOS="1217" WIDTH="187" HEIGHT="126" BASELINE="4452 1300 4634 1291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4621 1239 4578 1226 4547 1217 4447 1222 4452 1300 4452 1321 4534 1343 4539 1343 4543 1343 4634 1317 4634 1291 4621 1239 4621 1239"/>
+                        </Shape>
+                        <String CONTENT="573"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l3" HPOS="1114" VPOS="1412" WIDTH="3546" HEIGHT="122" BASELINE="1118 1490 4660 1482" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 1490 1118 1521 4617 1534 4621 1534 4625 1534 4630 1534 4660 1512 4660 1482 4647 1412 1114 1425 1118 1490"/>
+                        </Shape>
+                        <String CONTENT="may remain with a scanty supply for winter use, owing to their ignorance of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l4" HPOS="1114" VPOS="1538" WIDTH="3542" HEIGHT="113" BASELINE="1118 1603 4656 1612" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 1603 1114 1633 1140 1651 1144 1651 1148 1651 1153 1651 4651 1633 4656 1612 4651 1547 1118 1538 1118 1603"/>
+                        </Shape>
+                        <String CONTENT="other methods of preserving fish than by sun-drying. The weather most"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l5" HPOS="1114" VPOS="1659" WIDTH="3537" HEIGHT="117" BASELINE="1118 1724 4651 1733" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 1724 1114 1750 1773 1776 1777 1776 4647 1767 4651 1733 4647 1668 1118 1659 1118 1724"/>
+                        </Shape>
+                        <String CONTENT="favorable for preparing the yukola is during clear cool days, with a strong"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l6" HPOS="1122" VPOS="1763" WIDTH="3529" HEIGHT="117" BASELINE="1122 1845 4651 1845" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1845 1122 1880 4651 1880 4651 1845 4651 1780 4617 1763 4612 1763 4608 1763 4604 1763 4534 1789 4157 1789 4049 1763 4044 1763 3880 1785 3715 1763 3710 1763 3598 1785 3524 1763 3520 1763 3515 1763 3307 1785 3130 1763 3125 1763 2986 1785 2926 1763 2921 1763 2917 1763 2592 1785 2501 1763 2497 1763 2492 1763 2362 1785 2206 1763 2202 1763 2197 1763 2145 1785 2037 1763 2033 1763 2028 1763 2024 1763 1994 1789 1591 1789 1430 1763 1426 1763 1421 1763 1374 1785 1200 1763 1196 1763 1192 1763 1122 1785 1122 1845"/>
+                        </Shape>
+                        <String CONTENT="wind that scatters the flies. In general, yukola made of dog-salmon seemed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l7" HPOS="1118" VPOS="1906" WIDTH="3538" HEIGHT="113" BASELINE="1118 1967 4656 1967" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 1967 1118 1997 2119 1997 2202 2019 2206 2019 2210 2019 2354 1997 4612 2019 4617 2019 4621 2019 4625 2019 4656 1993 4656 1967 4651 1906 1118 1906 1118 1967"/>
+                        </Shape>
+                        <String CONTENT="to me tasteless and dry; it cannot be compared with the fat juicy yukola"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l8" HPOS="1114" VPOS="1997" WIDTH="3537" HEIGHT="139" BASELINE="1118 2080 4651 2093" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2080 1114 2106 2297 2132 2302 2132 3420 2114 3468 2136 3472 2136 3476 2136 4647 2114 4651 2093 4647 2032 4005 2006 4001 2006 3997 2006 3932 2027 3832 2006 3828 2006 3650 2027 3472 2001 3468 2001 3463 2001 3416 2023 2787 2001 2783 2001 2778 2001 2683 2023 2583 2001 2579 2001 2575 2001 2531 2023 2471 2001 2466 2001 2462 2001 2336 2023 2280 1997 2276 1997 2271 1997 2119 2019 1903 1997 1898 1997 1894 1997 1812 2019 1656 1997 1651 1997 1647 1997 1595 2019 1543 1997 1539 1997 1534 1997 1118 2014 1118 2080"/>
+                        </Shape>
+                        <String CONTENT="made of the Coregonidæ of the Arctic rivers. Hence the Koryak, when"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l9" HPOS="1118" VPOS="2114" WIDTH="2007" HEIGHT="148" BASELINE="1122 2197 3125 2210" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2197 1118 2227 1192 2253 1196 2253 1200 2257 1404 2257 1404 2253 1408 2253 1413 2253 1443 2231 1543 2253 1547 2253 1950 2236 1972 2253 1972 2257 1976 2257 1981 2257 1985 2262 2297 2262 2297 2257 2302 2257 2354 2236 2453 2262 2458 2262 2462 2262 2466 2262 2471 2262 2501 2240 3121 2240 3125 2210 3125 2145 3091 2123 3086 2123 3082 2123 3078 2123 2735 2145 2657 2123 2653 2123 2648 2123 2644 2123 2640 2123 2605 2145 2549 2123 2544 2123 2540 2123 2536 2123 2488 2145 2445 2119 2440 2119 2436 2119 2432 2119 2427 2119 2349 2140 2093 2119 2089 2119 1829 2140 1755 2114 1751 2114 1747 2114 1742 2114 1673 2136 1504 2114 1500 2114 1495 2114 1447 2136 1287 2114 1283 2114 1122 2132 1122 2197"/>
+                        </Shape>
+                        <String CONTENT="eating dog-salmon yukola, dip it in seal-oil."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l10" HPOS="1326" VPOS="2257" WIDTH="3325" HEIGHT="113" BASELINE="1330 2318 4651 2327" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1330 2318 1326 2353 1348 2370 1352 2370 1356 2370 1361 2370 4647 2353 4651 2327 4647 2257 1330 2257 1330 2318"/>
+                        </Shape>
+                        <String CONTENT="After the strips of meat for yukola have been cut off, some flesh still"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l11" HPOS="1109" VPOS="2379" WIDTH="3538" HEIGHT="112" BASELINE="1114 2439 4647 2448" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 2439 1109 2474 1135 2491 1140 2491 1144 2491 1148 2491 4643 2474 4647 2448 4643 2387 1114 2379 1114 2439"/>
+                        </Shape>
+                        <String CONTENT="remains on the skeleton of the fish. A portion of this is cut off in thin"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l12" HPOS="1114" VPOS="2500" WIDTH="3537" HEIGHT="95" BASELINE="1118 2561 4651 2569" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2561 1114 2587 4643 2595 4651 2569 4647 2509 1118 2500 1118 2561"/>
+                        </Shape>
+                        <String CONTENT="slices, and dried in the sun on the sand or gravel of the river-banks. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l13" HPOS="1114" VPOS="2617" WIDTH="3537" HEIGHT="121" BASELINE="1118 2682 4651 2691" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2682 1114 2708 1400 2734 1404 2734 2882 2717 2995 2738 3000 2738 4647 2717 4651 2691 4647 2626 1118 2617 1118 2682"/>
+                        </Shape>
+                        <String CONTENT="skeletons of the fish are hung up to dry on ordinary drying-frames, and in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l14" HPOS="1122" VPOS="2747" WIDTH="1600" HEIGHT="95" BASELINE="1122 2803 2722 2803" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2803 1122 2829 2718 2842 2722 2803 2722 2747 1122 2747 1122 2803"/>
+                        </Shape>
+                        <String CONTENT="winter serve as food for the dogs."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l15" HPOS="1339" VPOS="2851" WIDTH="3317" HEIGHT="108" BASELINE="1339 2929 4656 2929" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 2929 1339 2959 4656 2959 4656 2929 4656 2868 1339 2851 1339 2929"/>
+                        </Shape>
+                        <String CONTENT="It is interesting to note that in cutting up herring, the ancient bone"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l16" HPOS="1114" VPOS="2955" WIDTH="3533" HEIGHT="134" BASELINE="1118 3037 4647 3055" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 3037 1114 3063 4638 3089 4647 3055 4647 2994 4573 2968 4569 2968 4565 2968 3975 2990 3906 2968 3901 2968 3897 2968 3789 2990 3615 2964 3611 2964 3485 2985 3442 2964 3437 2964 3433 2964 3429 2964 3377 2985 3290 2964 3286 2964 3281 2964 3095 2985 2991 2964 2986 2964 2748 2981 2718 2959 2713 2959 2709 2959 2705 2959 2479 2981 2154 2959 2150 2959 2037 2981 2007 2955 2002 2955 1998 2955 1994 2955 1989 2955 1898 2977 1703 2955 1699 2955 1695 2955 1638 2977 1547 2955 1543 2955 1539 2955 1534 2955 1469 2977 1118 2968 1118 3037"/>
+                        </Shape>
+                        <String CONTENT="knife only is used. Such a knife, made of the jaw-bone of a white whale,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l17" HPOS="1114" VPOS="3094" WIDTH="3533" HEIGHT="125" BASELINE="1118 3163 4647 3172" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 3163 1114 3189 1326 3215 1330 3215 2709 3198 2887 3219 2891 3219 4643 3198 4647 3172 4643 3107 1118 3094 1118 3163"/>
+                        </Shape>
+                        <String CONTENT="is represented in Fig. 108. All other fish is cut with modern iron knives."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l18" HPOS="1131" VPOS="3206" WIDTH="1275" HEIGHT="126" BASELINE="1131 3284 2406 3284" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3284 1131 3310 1465 3332 1469 3332 2406 3310 2406 3284 2406 3224 1131 3206 1131 3284"/>
+                        </Shape>
+                        <String CONTENT="This may be due to the con-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l19" HPOS="1127" VPOS="3332" WIDTH="1279" HEIGHT="117" BASELINE="1131 3392 2406 3405" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3392 1127 3427 1153 3444 1157 3444 1161 3444 1166 3444 1547 3427 1569 3444 1569 3449 1573 3449 1578 3449 1582 3449 2401 3431 2406 3405 2401 3345 1131 3332 1131 3392"/>
+                        </Shape>
+                        <String CONTENT="venience of the bone knife,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l20" HPOS="1127" VPOS="3436" WIDTH="1279" HEIGHT="121" BASELINE="1127 3522 2406 3522" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 3522 1127 3557 2406 3557 2406 3522 2406 3453 2384 3436 2380 3436 2375 3436 2371 3436 2367 3436 2362 3436 2323 3457 1686 3436 1682 3436 1677 3436 1617 3457 1560 3436 1556 3436 1552 3436 1547 3436 1543 3436 1521 3453 1504 3440 1504 3436 1500 3436 1495 3436 1352 3436 1348 3436 1127 3457 1127 3522"/>
+                        </Shape>
+                        <String CONTENT="— which is similarly still used"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l21" HPOS="1127" VPOS="3574" WIDTH="1283" HEIGHT="104" BASELINE="1127 3639 2410 3639" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 3639 1127 3678 2410 3678 2410 3639 2410 3579 1127 3574 1127 3639"/>
+                        </Shape>
+                        <String CONTENT="by the Koskimo of Vancouver"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l22" HPOS="1135" VPOS="3678" WIDTH="1253" HEIGHT="113" BASELINE="1140 3761 2388 3765" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 3761 1135 3791 2384 3791 2388 3765 2384 3700 1140 3678 1140 3761"/>
+                        </Shape>
+                        <String CONTENT="Island for cutting herring, —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l23" HPOS="1122" VPOS="3804" WIDTH="1275" HEIGHT="121" BASELINE="1122 3886 2397 3886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3886 1122 3917 2393 3925 2397 3886 2397 3826 1270 3804 1265 3804 1122 3821 1122 3886"/>
+                        </Shape>
+                        <String CONTENT="or it may be a taboo pointing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l24" HPOS="1122" VPOS="3943" WIDTH="3538" HEIGHT="95" BASELINE="1122 4008 4660 4008" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4008 1122 4038 4656 4038 4660 4008 4656 3943 1122 3943 1122 4008"/>
+                        </Shape>
+                        <String CONTENT="to the fact that in former times herring played a more important part in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l25" HPOS="1114" VPOS="4034" WIDTH="3546" HEIGHT="121" BASELINE="1118 4125 4660 4116" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 4125 1118 4155 4656 4151 4660 4116 4647 4042 3602 4055 3455 4034 3450 4034 3316 4055 3286 4034 3281 4034 3277 4034 3086 4034 3082 4034 3078 4034 3073 4034 3043 4060 2631 4060 2557 4038 2553 4038 2549 4038 2544 4038 2466 4060 2410 4038 2406 4038 2401 4038 2271 4060 2176 4038 2171 4038 2167 4038 2163 4038 2080 4060 2054 4038 2050 4038 2046 4038 1751 4038 1747 4038 1742 4038 1686 4060 1573 4038 1569 4038 1565 4038 1560 4038 1530 4060 1460 4038 1456 4038 1452 4038 1447 4038 1365 4060 1339 4038 1335 4038 1330 4038 1148 4038 1144 4038 1140 4038 1135 4038 1114 4051 1118 4125"/>
+                        </Shape>
+                        <String CONTENT="food of the Koryak than it does now. With reference to other species of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l26" HPOS="1118" VPOS="4186" WIDTH="3538" HEIGHT="91" BASELINE="1118 4246 4656 4246" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 4246 1118 4277 4651 4277 4656 4246 4651 4186 1118 4186 1118 4246"/>
+                        </Shape>
+                        <String CONTENT="fish, a taboo is observed of not cutting them across the body, but length-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l27" HPOS="1122" VPOS="4281" WIDTH="482" HEIGHT="134" BASELINE="1122 4363 1604 4363" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4363 1122 4389 1495 4415 1500 4415 1604 4389 1604 4363 1604 4307 1213 4281 1209 4281 1205 4281 1122 4303 1122 4363"/>
+                        </Shape>
+                        <String CONTENT="wise only."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l28" HPOS="1335" VPOS="4415" WIDTH="3325" HEIGHT="104" BASELINE="1335 4485 4660 4485" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4651 4420 1335 4415 1335 4485 1335 4519 4660 4519 4660 4485 4660 4467 4651 4420"/>
+                        </Shape>
+                        <String CONTENT="I have already mentioned that in certain settlements, as in Itkana, where"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l29" HPOS="1118" VPOS="4519" WIDTH="3542" HEIGHT="117" BASELINE="1118 4606 4660 4606" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 4606 1118 4636 4660 4636 4660 4606 4660 4545 4508 4519 4504 4519 4500 4519 4495 4519 4460 4541 4062 4519 4057 4519 4053 4519 3962 4541 3875 4519 3871 4519 3867 4519 3641 4541 3437 4519 3433 4519 3429 4519 3346 4541 3286 4519 3281 4519 3277 4519 3273 4519 3229 4541 3164 4519 3160 4519 3156 4519 3151 4519 3147 4519 3112 4541 3039 4519 3034 4519 3030 4519 2852 4541 2791 4519 2787 4519 2783 4519 2778 4519 2713 4541 2627 4519 2622 4519 2618 4519 2410 4541 2354 4519 2349 4519 2345 4519 2189 4541 2076 4519 2072 4519 2067 4519 2063 4519 2024 4545 1799 4545 1660 4519 1656 4519 1552 4541 1491 4519 1486 4519 1482 4519 1274 4541 1170 4519 1166 4519 1161 4519 1118 4541 1118 4606"/>
+                        </Shape>
+                        <String CONTENT="the catch of large salmon is small, the principal winter supply of fish consists"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l30" HPOS="1122" VPOS="4641" WIDTH="3542" HEIGHT="117" BASELINE="1122 4727 4664 4727" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4727 1122 4758 4664 4758 4664 4727 4660 4658 4066 4662 4010 4641 4005 4641 4001 4641 3789 4662 3693 4641 3689 4641 3684 4641 3485 4662 3255 4641 3251 4641 3247 4641 3186 4662 3121 4641 3117 4641 3112 4641 3108 4641 3069 4662 3043 4641 3039 4641 3034 4641 2809 4641 2804 4641 2596 4662 2406 4641 2401 4641 2284 4662 2258 4641 2254 4641 2250 4641 2054 4641 2050 4641 1829 4662 1621 4641 1617 4641 1517 4662 1491 4641 1486 4641 1482 4641 1205 4641 1200 4641 1196 4641 1122 4662 1122 4727"/>
+                        </Shape>
+                        <String CONTENT="of uyoˊk (Salmo socialis). This small fish is dried on the sand or gravel of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l31" HPOS="1118" VPOS="4753" WIDTH="3538" HEIGHT="143" BASELINE="1122 4836 4656 4849" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4836 1118 4866 1144 4888 1148 4888 1153 4888 1157 4888 1296 4866 1361 4888 1365 4888 1369 4892 1617 4892 1617 4888 1621 4888 1625 4888 1651 4866 1695 4888 1699 4888 1703 4888 1816 4866 2106 4888 2111 4888 2115 4888 2180 4866 2206 4888 2210 4888 2215 4888 2219 4888 2223 4888 2297 4866 2380 4892 2384 4892 2388 4892 2393 4892 2397 4892 2432 4870 2497 4892 2501 4892 2505 4892 3398 4870 3472 4896 3476 4896 3481 4896 3667 4875 3936 4896 3940 4896 4478 4875 4608 4896 4612 4896 4617 4896 4621 4896 4651 4870 4656 4849 4651 4788 3780 4762 3776 4762 3641 4784 3450 4758 3446 4758 3442 4758 3381 4779 3320 4758 3316 4758 3312 4758 2926 4779 2856 4758 2852 4758 2848 4758 2843 4758 2796 4779 2744 4758 2739 4758 2735 4758 2731 4758 2726 4758 2696 4784 2410 4784 2349 4758 2345 4758 2341 4758 2336 4758 2332 4758 2297 4779 2232 4753 2228 4753 2223 4753 2219 4753 2167 4775 2102 4753 2098 4753 2093 4753 1122 4771 1122 4836"/>
+                        </Shape>
+                        <String CONTENT="the shore, on which it is spread in a thick layer. Heaps of fish are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l32" HPOS="1118" VPOS="4892" WIDTH="3546" HEIGHT="121" BASELINE="1122 4953 4664 4961" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4953 1118 4987 1231 5013 1235 5013 4660 4996 4664 4961 4660 4892 1122 4892 1122 4953"/>
+                        </Shape>
+                        <String CONTENT="frequently turned over with rakes (Fig. 109) the teeth of which are made of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l33" HPOS="1109" VPOS="5832" WIDTH="3542" HEIGHT="135" BASELINE="1114 5919 4651 5932" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5850 1114 5876 1114 5919 1109 5949 1131 5967 1135 5967 1140 5967 1144 5967 4647 5962 4651 5932 4647 5867 4183 5841 4179 5841 4174 5841 4170 5841 4140 5867 3823 5867 3763 5841 3758 5841 3754 5841 3546 5863 3472 5837 3468 5837 3463 5837 3346 5858 2891 5837 2887 5837 2744 5858 2696 5837 2692 5837 2687 5837 2531 5858 2427 5837 2423 5837 2323 5858 2293 5832 2289 5832 2284 5832 2280 5832 2154 5854 2050 5832 2046 5832 1868 5854 1664 5832 1660 5832 1656 5832 1608 5854 1348 5832 1343 5832 1157 5845 1157 5850"/>
+                        </Shape>
+                        <String CONTENT="reindeer-antler. This fish, like the dried dog-salmon, is eaten in winter,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l34" HPOS="1114" VPOS="5962" WIDTH="3537" HEIGHT="130" BASELINE="1118 6049 4651 6040" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 6049 1118 6075 4617 6092 4621 6092 4625 6092 4630 6092 4651 6071 4651 6040 4643 5980 1157 5962 1153 5962 1148 5962 1144 5962 1114 5975 1118 6049"/>
+                        </Shape>
+                        <String CONTENT="dipped in seal-oil; or it is mixed with roots and boiled, and eaten as a gruel."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l35" HPOS="1118" VPOS="6092" WIDTH="3538" HEIGHT="104" BASELINE="1122 6157 4656 6166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 6157 1118 6188 4647 6196 4656 6166 4651 6105 1122 6092 1122 6157"/>
+                        </Shape>
+                        <String CONTENT="If the summer is rainy, the heaps of Salmo socialis turn into one mal-odorous"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l36" HPOS="1118" VPOS="6196" WIDTH="3538" HEIGHT="135" BASELINE="1122 6287 4656 6279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 6287 1122 6313 4591 6331 4595 6331 4599 6331 4656 6305 4656 6279 4647 6222 4365 6196 4361 6196 4356 6196 4352 6196 4322 6222 3871 6222 3754 6196 3750 6196 3745 6196 3689 6218 3611 6196 3606 6196 3602 6196 3472 6218 3273 6196 3268 6196 3264 6196 3190 6218 3078 6196 3073 6196 3069 6196 2986 6218 2921 6196 2917 6196 2913 6196 2908 6196 2904 6196 2856 6222 1768 6201 1764 6201 1760 6201 1699 6222 1504 6201 1500 6201 1118 6227 1122 6287"/>
+                        </Shape>
+                        <String CONTENT="mass, which freezes with the advent of cold nights. In Itkana every house-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-227_l37" HPOS="1118" VPOS="6335" WIDTH="3529" HEIGHT="104" BASELINE="1122 6396 4647 6409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 6396 1118 6426 4638 6439 4647 6409 4643 6348 1122 6335 1122 6396"/>
+                        </Shape>
+                        <String CONTENT="owner stores up for winter two or three storehouses full of this small fish."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

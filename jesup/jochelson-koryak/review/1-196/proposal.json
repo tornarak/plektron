@@ -1,0 +1,189 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "152"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "(Apkaˊwka), and his wife’s name was Yam-ñaˊut. They came out, and said,",
+   "native": "Apkaˊwka Yam-ñaˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "({?Apka'wka}), and his wife’s name was {?Yam-n~a'ut}. They came out, and said,"
+  },
+  "3": {
+   "text": "“Aha! food has come of itself to us. We shall eat you now.”"
+  },
+  "4": {
+   "text": "In order to save themselves, Kĭluˊ invented some lies, hoping to deceive",
+   "native": "Kĭluˊ",
+   "resolved": "ˊ = U+02CA | ĭ = i+U+0306",
+   "as_typed": "In order to save themselves, {Ki)lu'} invented some lies, hoping to deceive"
+  },
+  "5": {
+   "text": "them. She said to them, “Mother said to me, ‘Go and pay a visit to your"
+  },
+  "6": {
+   "text": "aunt.’ Your wife, Able-to-do-Everything, is our own aunt.” Able-to-do-Every-"
+  },
+  "7": {
+   "text": "thing replied, “I never heard that my wife was your mother’s sister.” Yam-"
+  },
+  "8": {
+   "text": "ñaˊut also denied their relationship. But Kĭluˊ insisted, saying to the woman,",
+   "native": "ñaˊut Kĭluˊ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ĭ = i+U+0306",
+   "as_typed": "{?n~a'ut} also denied their relationship. But {Ki)lu'} insisted, saying to the woman,",
+   "as_printed": {
+    "ñaˊut": "n-tilde, a, stress, u, final t; the second half of the hyphenated Yam- from line 7 (cf. Yam-ñaˊut lines 2 and 11)"
+   },
+   "second": {
+    "3": {
+     "read": "ñaˊut",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "57": {
+     "read": "Kĭluˊ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "“You cannot possibly know it. Your mother gave birth to you outside, while"
+  },
+  "10": {
+   "text": "playing games; and Able-to-do-Everything found you and carried you away.” —"
+  },
+  "11": {
+   "text": "“It may be true,” said Yam-ñaˊut. They gave food to Kĭluˊ and Illaˊ; and",
+   "native": "Yam-ñaˊut Kĭluˊ Illaˊ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ĭ = i+U+0306",
+   "as_typed": "“It may be true,” said {?Yam-n~a'ut}. They gave food to {Ki)lu'} and {Illa'}; and"
+  },
+  "12": {
+   "text": "Able-to-do-Everything said to his wife, “Let us feed them well: we will eat"
+  },
+  "13": {
+   "text": "them later on.”"
+  },
+  "14": {
+   "text": "After they had eaten a hearty meal, Kĭluˊ eased herself over the kala,",
+   "native": "Kĭluˊ kala",
+   "resolved": "ˊ = U+02CA | ĭ = i+U+0306",
+   "as_typed": "After they had eaten a hearty meal, {Ki)lu'} eased herself over the kala,"
+  },
+  "15": {
+   "text": "and broke wind so violently that it completely tore up the kalau, killing them",
+   "native": "kalau"
+  },
+  "16": {
+   "text": "all. Then she said to her brother, “Go and gather up their herd while I am"
+  },
+  "17": {
+   "text": "preparing the riding and freight sledges.” Illaˊ went out, drove up the herd,",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "preparing the riding and freight sledges.” {Illa'} went out, drove up the herd,"
+  },
+  "18": {
+   "text": "and also brought a young kala along, who was watching the reindeer. They",
+   "native": "kala"
+  },
+  "19": {
+   "text": "took all the kalau’s property along, and went off.",
+   "native": "kalau’s"
+  },
+  "20": {
+   "text": "Soon they arrived at Creator’s house, where they unloaded the freight-"
+  },
+  "21": {
+   "text": "sledges. Some of them were loaded with clothing, and others with human"
+  },
+  "22": {
+   "text": "bodies. Creator kicked the bodies with his foot, and they revived. Then he"
+  },
+  "23": {
+   "text": "noticed that one reindeer in the herd was so stout that it dragged its belly"
+  },
+  "24": {
+   "text": "along the ground while walking. He struck it with his staff. The belly"
+  },
+  "25": {
+   "text": "burst, and two pretty girls came out of it. Emeˊmqut and Illaˊ took them",
+   "native": "Emeˊmqut Illaˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "burst, and two pretty girls came out of it. {Eme'mqut} and {Illa'} took them"
+  },
+  "26": {
+   "text": "for their wives. The young kala married Kĭluˊ, and they all lived in affluence.",
+   "native": "kala Kĭluˊ",
+   "resolved": "ˊ = U+02CA | ĭ = i+U+0306",
+   "as_typed": "for their wives. The young kala married {Ki)lu'}, and they all lived in affluence."
+  },
+  "27": {
+   "text": "That’s all."
+  },
+  "28": {
+   "text": "Told by Kučāˊñin, a Reindeer Koryak woman, in camp",
+   "native": "Kučāˊñin",
+   "resolved": "č = c+U+030C | ā = a+U+0304 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "Told by {?Kuc^a='n~in}, a Reindeer Koryak woman, in camp"
+  },
+  "29": {
+   "text": "on Chaibuga River, April, 1901."
+  },
+  "30": {
+   "text": "16. How Yiñeˊa-ñeˊut was married to a Seal.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "16. How {Yin~e'a-n~e'ut} was married to a Seal."
+  },
+  "31": {
+   "text": "It was at the time when Creator (Tenantoˊmwᴀn) lived. Once he said",
+   "native": "Tenantoˊmwᴀn",
+   "resolved": "ˊ = U+02CA | ᴀ = U+1D00",
+   "as_typed": "It was at the time when Creator ({Tenanto'mwa_n}) lived. Once he said"
+  },
+  "32": {
+   "text": "to his wife Mitiˊ, “I am going to the seashore.” He arrived at the seashore,",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "to his wife {Miti'}, “I am going to the seashore.” He arrived at the seashore,"
+  },
+  "33": {
+   "text": "and heard somebody singing. He looked around, and soon he noticed not"
+  },
+  "34": {
+   "text": "far away a seal, who was lying there, singing. “What a nice song you have!”"
+  },
+  "35": {
+   "text": "said Creator to Seal. “Sell it to me: I will give you half of my herd for it.”"
+  },
+  "36": {
+   "text": "Seal replied, “I don’t need your reindeer.” — “Well,” continued Creator, “I"
+  },
+  "37": {
+   "text": "will give you my daughter Yiñeˊa-ñeˊut in marriage if you will give me your",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "will give you my daughter {Yin~e'a-n~e'ut} in marriage if you will give me your"
+  },
+  "38": {
+   "text": "song.” Seal accepted this offer. He spat out the song into Creator’s mouth."
+  },
+  "39": {
+   "text": "Creator returned home, and Seal followed him. Upon his arrival, he said"
+  },
+  "40": {
+   "text": "to Mitiˊ, “I have promised our daughter for a song.” — “All right!” she said.",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "to {Miti'}, “I have promised our daughter for a song.” — “All right!” she said."
+  }
+ }
+}

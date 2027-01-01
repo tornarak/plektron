@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-188.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-188.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-188" HPOS="1231" VPOS="1191" WIDTH="3572" HEIGHT="5252"><TextLine ID="mz_2-188_l1" HPOS="1244" VPOS="1191" WIDTH="216" HEIGHT="126" BASELINE="1252 1269 1460 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 1269 1252 1295 1296 1317 1300 1317 1304 1317 1460 1278 1460 1256 1447 1191 1244 1200 1252 1269"/>
+                        </Shape>
+                        <String CONTENT="540"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l2" HPOS="2406" VPOS="1191" WIDTH="1205" HEIGHT="109" BASELINE="2410 1265 3611 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3576 1200 3559 1191 2406 1196 2406 1200 2410 1265 2410 1300 3606 1291 3611 1256 3602 1217 3576 1200"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l3" HPOS="1235" VPOS="1369" WIDTH="3538" HEIGHT="130" BASELINE="1239 1469 4773 1451" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4747 1404 4703 1404 4660 1399 4617 1399 4573 1395 4530 1395 4486 1391 4443 1391 4400 1391 4356 1386 4313 1386 4270 1382 4226 1382 4183 1378 4140 1378 4096 1378 4053 1373 4031 1373 3953 1391 3897 1369 3893 1369 3888 1369 3884 1369 3828 1399 3459 1399 3398 1373 3394 1373 3390 1373 3385 1373 3303 1395 3216 1373 3212 1373 3208 1373 3203 1373 3112 1395 3052 1373 3047 1373 3043 1373 3039 1373 2960 1399 2869 1378 2865 1378 2861 1378 2640 1399 2479 1378 2475 1378 2471 1378 2466 1378 2436 1399 2250 1378 2245 1378 2241 1378 2176 1399 1816 1382 1812 1382 1807 1382 1803 1382 1773 1408 1426 1408 1287 1382 1283 1382 1278 1382 1274 1382 1235 1399 1239 1469 1239 1499 4768 1482 4773 1451 4764 1404 4747 1404"/>
+                        </Shape>
+                        <String CONTENT="this reason the ribs which join keel and rails slant upward. Thus the cross-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l4" HPOS="1239" VPOS="1495" WIDTH="3529" HEIGHT="121" BASELINE="1244 1590 4768 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 1590 1244 1616 4764 1607 4768 1577 4760 1516 3624 1495 3619 1495 3615 1495 3572 1516 2466 1499 2462 1499 2306 1521 1417 1503 1413 1503 1239 1525 1244 1590"/>
+                        </Shape>
+                        <String CONTENT="section of the bottom of the kayak has the form of an obtuse angle. Thin"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l5" HPOS="1239" VPOS="1616" WIDTH="3534" HEIGHT="121" BASELINE="1244 1707 4773 1698" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 1707 1244 1737 4768 1728 4773 1698 4764 1638 3255 1616 3251 1616 1239 1638 1244 1707"/>
+                        </Shape>
+                        <String CONTENT="boards fastened with thongs to the inner sides of the ribs, and running the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l6" HPOS="1239" VPOS="1728" WIDTH="3534" HEIGHT="139" BASELINE="1244 1828 4773 1811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 1828 1244 1858 3884 1867 3888 1867 4768 1841 4773 1811 4764 1750 4413 1728 4408 1728 4231 1750 4157 1728 4153 1728 4148 1728 4027 1750 3971 1728 3966 1728 3962 1728 3958 1728 3884 1754 3841 1733 3836 1733 3832 1733 3828 1733 3780 1754 3524 1733 3520 1733 3320 1754 3229 1733 3225 1733 3221 1733 3216 1733 3134 1754 2514 1737 2510 1737 2505 1737 2427 1759 2367 1737 2362 1737 2358 1737 2354 1737 2258 1759 2158 1737 2154 1737 2150 1737 2145 1737 2111 1763 1872 1741 1868 1741 1742 1763 1682 1741 1677 1741 1673 1741 1669 1741 1599 1763 1274 1741 1270 1741 1265 1741 1261 1741 1239 1759 1244 1828"/>
+                        </Shape>
+                        <String CONTENT="full length of the kayak, between the rails and the keel, give additional"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l7" HPOS="1235" VPOS="1850" WIDTH="3538" HEIGHT="130" BASELINE="1239 1954 4773 1932" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 1954 1239 1980 4768 1967 4773 1932 4764 1876 4660 1850 4656 1850 4651 1850 4608 1871 4369 1850 4365 1850 4361 1850 4278 1871 3849 1854 3845 1854 3710 1876 3628 1854 3624 1854 3619 1854 3277 1880 3208 1858 3203 1858 3199 1858 2887 1880 2670 1858 2666 1858 2661 1858 2596 1884 2458 1863 2453 1863 2210 1884 2020 1863 2015 1863 2011 1863 1933 1889 1868 1867 1864 1867 1859 1867 1630 1889 1599 1867 1595 1867 1591 1867 1313 1867 1309 1867 1304 1867 1235 1889 1239 1954"/>
+                        </Shape>
+                        <String CONTENT="strength. The deck is formed by cross-bars running from one rail to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l8" HPOS="1239" VPOS="1980" WIDTH="3529" HEIGHT="117" BASELINE="1244 2067 4768 2049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 2067 1244 2097 4764 2080 4768 2049 4760 1993 2124 1980 2119 1980 2115 1980 2111 1980 2076 2001 1339 1984 1335 1984 1330 1984 1239 2006 1244 2067"/>
+                        </Shape>
+                        <String CONTENT="other. The manhole is near the middle of the deck, which is also strength-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l9" HPOS="1239" VPOS="2093" WIDTH="3525" HEIGHT="125" BASELINE="1244 2188 4764 2175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 2188 1244 2218 4760 2210 4764 2175 4755 2119 3697 2093 3693 2093 3511 2119 3481 2097 3476 2097 3472 2097 3468 2097 3463 2097 3403 2119 3078 2097 3073 2097 2835 2119 2657 2097 2653 2097 2510 2119 2419 2097 2414 2097 2410 2097 2280 2123 2215 2101 2210 2101 2206 2101 2202 2101 2132 2123 1894 2101 1890 2101 1885 2101 1833 2123 1699 2101 1695 2101 1690 2101 1643 2123 1430 2101 1426 2101 1239 2127 1244 2188"/>
+                        </Shape>
+                        <String CONTENT="ened by longitudinal strips. The manhole is formed by an oval hoop. A"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l10" HPOS="1235" VPOS="2214" WIDTH="3542" HEIGHT="121" BASELINE="1239 2309 4777 2292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 2309 1239 2335 4773 2318 4777 2292 4768 2236 4391 2214 4387 2214 1235 2240 1239 2309"/>
+                        </Shape>
+                        <String CONTENT="broad board lying at the bottom of the boat under the rear end of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l11" HPOS="1239" VPOS="2340" WIDTH="3529" HEIGHT="121" BASELINE="1244 2431 4768 2413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 2431 1244 2461 4764 2444 4768 2413 4760 2357 3095 2340 3091 2340 2908 2361 1426 2348 1421 2348 1239 2370 1244 2431"/>
+                        </Shape>
+                        <String CONTENT="manhole serves as a seat, which is usually covered with a piece of sealskin."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l12" HPOS="1235" VPOS="2461" WIDTH="3568" HEIGHT="134" BASELINE="1239 2548 4803 2530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 2548 1239 2578 2167 2595 2171 2595 2176 2595 2180 2595 2215 2574 2419 2574 2575 2595 2579 2595 3455 2569 3485 2591 3489 2591 3494 2591 3498 2595 3849 2595 3849 2591 3854 2591 3927 2565 4387 2587 4391 2591 4738 2591 4738 2587 4742 2587 4803 2561 4803 2530 4790 2461 1235 2478 1239 2548"/>
+                        </Shape>
+                        <String CONTENT="Like the skin boat, the kayak is covered with thong-seal skins. Ordinarily"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l13" HPOS="1231" VPOS="2591" WIDTH="3546" HEIGHT="108" BASELINE="1235 2669 4777 2656" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 2669 1235 2699 4777 2682 4777 2656 4764 2591 1231 2600 1235 2669"/>
+                        </Shape>
+                        <String CONTENT="two skins, the hair of which is not always removed, are sufficient. After the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l14" HPOS="1231" VPOS="2695" WIDTH="3542" HEIGHT="147" BASELINE="1235 2790 4773 2777" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 2790 1235 2842 1530 2816 2375 2834 2380 2834 2384 2834 2388 2834 2419 2812 2666 2812 2869 2834 2874 2834 3095 2812 3208 2834 3212 2834 3936 2808 4721 2829 4725 2829 4729 2829 4734 2829 4773 2803 4773 2777 4764 2717 3693 2695 3689 2695 3494 2717 2514 2699 2510 2699 1231 2721 1235 2790"/>
+                        </Shape>
+                        <String CONTENT="kayak has been covered with skin, the manhole is placed in position. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l15" HPOS="1231" VPOS="2834" WIDTH="3537" HEIGHT="108" BASELINE="1235 2912 4768 2890" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 2912 1235 2942 4764 2925 4768 2890 4755 2834 1231 2851 1235 2912"/>
+                        </Shape>
+                        <String CONTENT="cover is so cut at the manhole as to leave enough material to turn in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l16" HPOS="1235" VPOS="2938" WIDTH="2853" HEIGHT="117" BASELINE="1239 3029 4088 3020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 3029 1239 3055 4083 3046 4088 3020 4079 2959 2661 2938 2657 2938 2549 2959 1326 2942 1322 2942 1317 2942 1235 2964 1239 3029"/>
+                        </Shape>
+                        <String CONTENT="edges, which are sewed around the hoop by means of thongs."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l17" HPOS="1452" VPOS="3050" WIDTH="3316" HEIGHT="126" BASELINE="1456 3146 4768 3133" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 3146 1456 3176 4764 3163 4768 3133 4764 3076 4716 3050 4712 3050 4708 3050 4703 3050 4660 3072 4140 3050 4135 3050 4131 3050 4044 3072 4018 3050 4014 3050 4010 3050 3797 3050 3793 3050 3789 3050 3697 3072 3671 3050 3667 3050 3663 3050 3658 3050 3654 3050 3602 3076 3541 3055 3537 3055 3533 3055 3112 3076 3047 3055 3043 3055 3039 3055 3034 3055 2991 3076 2852 3055 2848 3055 2843 3055 2839 3055 2804 3081 1452 3081 1456 3146"/>
+                        </Shape>
+                        <String CONTENT="The kayak is very light, so that it can easily be lifted with one hand."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l18" HPOS="1235" VPOS="3172" WIDTH="3533" HEIGHT="147" BASELINE="1239 3271 4768 3250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 3271 1239 3297 1695 3319 1699 3319 1946 3293 2549 3315 2553 3315 2843 3289 3026 3310 3030 3310 3034 3310 3039 3310 3069 3289 3147 3310 3151 3310 3156 3310 3390 3284 3641 3306 3645 3306 3650 3306 3723 3284 3767 3306 3771 3306 3776 3306 3932 3284 3975 3306 3979 3306 3984 3306 4144 3280 4239 3302 4244 3302 4248 3302 4252 3302 4296 3280 4335 3302 4339 3302 4343 3302 4764 3284 4768 3250 4760 3193 4092 3172 4088 3172 4083 3172 4018 3193 3420 3176 3416 3176 3229 3202 1235 3202 1239 3271"/>
+                        </Shape>
+                        <String CONTENT="The weight of one is 32 pounds. Its length is 269 cm. and its maximum"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l19" HPOS="1235" VPOS="3293" WIDTH="3408" HEIGHT="121" BASELINE="1239 3384 4643 3375" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 3384 1239 3414 4638 3405 4643 3375 4634 3319 4452 3319 4421 3293 4417 3293 4413 3293 4408 3293 4404 3293 4326 3315 4239 3293 4235 3293 4231 3293 4226 3293 4161 3315 3893 3293 3888 3293 3884 3293 3832 3315 3728 3293 3723 3293 3719 3293 3715 3293 3684 3319 3255 3319 3225 3293 3221 3293 3216 3293 2939 3293 2934 3293 2930 3293 2874 3319 2601 3297 2596 3297 2592 3297 2588 3297 2557 3319 2510 3297 2505 3297 2501 3297 2137 3319 2041 3297 2037 3297 2033 3297 1920 3319 1859 3297 1855 3297 1851 3297 1630 3319 1565 3297 1560 3297 1556 3297 1552 3297 1491 3319 1330 3297 1326 3297 1322 3297 1235 3323 1239 3384"/>
+                        </Shape>
+                        <String CONTENT="width (i. e., the diameter of the manhole) is 75 cm. Its height is 28 cm."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l20" HPOS="1452" VPOS="3414" WIDTH="3321" HEIGHT="121" BASELINE="1456 3505 4773 3492" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 3505 1456 3535 4768 3522 4773 3492 4764 3436 3745 3414 3741 3414 3524 3440 1452 3440 1456 3505"/>
+                        </Shape>
+                        <String CONTENT="Near the prow and the stern of the kayak, skin handles are sewed for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l21" HPOS="1231" VPOS="3548" WIDTH="3542" HEIGHT="130" BASELINE="1235 3631 4773 3609" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3631 1235 3678 4768 3639 4773 3609 4760 3548 1231 3566 1235 3631"/>
+                        </Shape>
+                        <String CONTENT="pulling it out of the water, either upon shore or upon floating ice, or for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l22" HPOS="1231" VPOS="3665" WIDTH="3542" HEIGHT="117" BASELINE="1235 3748 4773 3730" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3748 1235 3782 4768 3765 4773 3730 4764 3670 1465 3665 1460 3665 1231 3687 1235 3748"/>
+                        </Shape>
+                        <String CONTENT="carrying it across promontories. In certain settlements only a double-bladed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l23" HPOS="1231" VPOS="3765" WIDTH="3533" HEIGHT="134" BASELINE="1235 3869 4764 3847" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3869 1235 3899 4760 3886 4764 3847 4760 3791 4708 3765 4703 3765 4699 3765 4695 3765 4651 3787 4205 3765 4200 3765 4196 3765 4153 3787 4118 3765 4114 3765 4109 3765 4105 3765 4101 3765 4053 3791 4018 3769 4014 3769 4010 3769 4005 3769 4001 3769 3958 3791 3645 3769 3641 3769 3498 3791 3450 3769 3446 3769 3442 3769 3316 3795 3238 3774 3234 3774 3229 3774 3225 3774 3173 3795 3104 3774 3099 3774 3095 3774 2952 3795 2908 3774 2904 3774 2900 3774 2895 3774 2813 3795 2618 3778 2614 3778 2609 3778 2605 3778 2575 3800 1959 3778 1955 3778 1950 3778 1894 3804 1465 3782 1460 3782 1231 3808 1235 3869"/>
+                        </Shape>
+                        <String CONTENT="oar, like that of the Eskimo, is used with these kayaks. It is held with both"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l24" HPOS="1235" VPOS="3891" WIDTH="3529" HEIGHT="130" BASELINE="1239 3990 4764 3973" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 3990 1239 4021 4760 4008 4764 3973 4755 3912 3988 3891 3984 3891 3871 3917 1235 3917 1239 3990"/>
+                        </Shape>
+                        <String CONTENT="hands, in the middle, and the two terminal blades are used alternately. In"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l25" HPOS="1231" VPOS="4016" WIDTH="3546" HEIGHT="122" BASELINE="1235 4103 4777 4086" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 4103 1235 4138 4773 4121 4777 4086 4764 4016 1231 4042 1235 4103"/>
+                        </Shape>
+                        <String CONTENT="Itkana and Paren two paddles with short handles are used, the blades of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l26" HPOS="1235" VPOS="4129" WIDTH="3533" HEIGHT="130" BASELINE="1239 4229 4768 4212" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 4229 1239 4259 4764 4242 4768 4212 4764 4155 4664 4129 4660 4129 4656 4129 4556 4151 4500 4129 4495 4129 4491 4129 4304 4151 4122 4129 4118 4129 3875 4155 3806 4134 3802 4134 3797 4134 3498 4155 3455 4134 3450 4134 3186 4134 3182 4134 2969 4160 2891 4138 2887 4138 2882 4138 2380 4160 2245 4138 2241 4138 2111 4164 1313 4142 1309 4142 1304 4142 1235 4168 1239 4229"/>
+                        </Shape>
+                        <String CONTENT="which have on one side pieces of bone of whale sewed on, which look like"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l27" HPOS="1231" VPOS="4255" WIDTH="3546" HEIGHT="139" BASELINE="1235 4350 4777 4329" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 4350 1235 4372 1929 4394 1933 4394 2354 4372 2384 4394 2388 4394 2393 4394 2397 4394 2540 4372 2618 4394 2622 4394 2627 4394 2631 4394 2683 4368 3286 4389 3290 4389 3294 4389 3372 4363 4057 4385 4062 4385 4066 4385 4070 4385 4114 4359 4153 4381 4157 4381 4161 4381 4166 4381 4239 4359 4291 4381 4296 4381 4300 4381 4430 4359 4456 4381 4460 4381 4465 4381 4469 4381 4638 4359 4729 4381 4734 4381 4738 4381 4742 4381 4747 4381 4777 4355 4777 4329 4768 4255 3459 4255 3455 4255 3351 4277 2921 4259 2917 4259 2622 4281 2033 4264 2028 4264 1868 4285 1257 4268 1252 4268 1248 4268 1244 4268 1244 4272 1231 4281 1235 4350"/>
+                        </Shape>
+                        <String CONTENT="fins. These small oars are 41 cm. in length. They are tied to the rim of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l28" HPOS="1231" VPOS="4389" WIDTH="3542" HEIGHT="113" BASELINE="1235 4472 4773 4450" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 4472 1235 4502 4768 4480 4773 4450 4764 4389 1270 4389 1265 4389 1261 4389 1257 4389 1231 4402 1235 4472"/>
+                        </Shape>
+                        <String CONTENT="the manhole with a thong one metre in length, so that they can be dropped"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l29" HPOS="1231" VPOS="4485" WIDTH="3537" HEIGHT="138" BASELINE="1235 4593 4768 4567" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 4593 1235 4623 4764 4602 4768 4567 4760 4511 4656 4485 4651 4485 4647 4485 4565 4511 4053 4511 4005 4489 4001 4489 3997 4489 3992 4489 3910 4511 3854 4489 3849 4489 3845 4489 3715 4511 3641 4489 3637 4489 3632 4489 3628 4489 3563 4515 3277 4493 3273 4493 3160 4515 3104 4493 3099 4493 3095 4493 2865 4519 2471 4498 2466 4498 2462 4498 2393 4524 2362 4502 2358 4502 2354 4502 2349 4502 2210 4524 2167 4502 2163 4502 2158 4502 2154 4502 2067 4524 1231 4524 1235 4593"/>
+                        </Shape>
+                        <String CONTENT="into the water or placed within the kayak while casting the harpoon or while"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l30" HPOS="1231" VPOS="4615" WIDTH="3542" HEIGHT="143" BASELINE="1235 4710 4773 4693" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 4710 1235 4736 1617 4758 1621 4758 4768 4723 4773 4693 4764 4632 3004 4615 3000 4615 2995 4615 2934 4636 1287 4623 1283 4623 1278 4623 1231 4641 1235 4710"/>
+                        </Shape>
+                        <String CONTENT="shooting. With these short paddles they row alternately with right and left"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l31" HPOS="1235" VPOS="4732" WIDTH="3039" HEIGHT="125" BASELINE="1239 4827 4274 4814" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 4827 1239 4857 4270 4844 4274 4814 4265 4758 3897 4758 3858 4732 3854 4732 3849 4732 3845 4732 3841 4732 3797 4753 3741 4732 3736 4732 3732 4732 3728 4732 3654 4753 3598 4732 3593 4732 3589 4732 3585 4732 3524 4753 3424 4732 3420 4732 3320 4753 3268 4732 3264 4732 3260 4732 3255 4732 3251 4732 3221 4758 2826 4736 2822 4736 2596 4758 2527 4736 2523 4736 2518 4736 2514 4736 2445 4758 2380 4736 2375 4736 2371 4736 2167 4762 2111 4740 2106 4740 2102 4740 2098 4740 2041 4762 2015 4740 2011 4740 2007 4740 2002 4740 1998 4740 1942 4762 1790 4740 1786 4740 1781 4740 1712 4762 1686 4740 1682 4740 1677 4740 1673 4740 1235 4758 1239 4827"/>
+                        </Shape>
+                        <String CONTENT="hand, bringing their hands down almost to the level of the water."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l32" HPOS="1447" VPOS="4849" WIDTH="3321" HEIGHT="130" BASELINE="1452 4948 4768 4927" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1452 4948 1452 4979 4764 4957 4768 4927 4760 4870 4192 4849 4187 4849 4083 4870 3567 4853 3563 4853 3342 4875 2817 4857 2813 4857 2809 4857 2765 4879 2345 4862 2341 4862 1447 4883 1452 4948"/>
+                        </Shape>
+                        <String CONTENT="Sitting in the manhole, the hunter can stretch his feet under the deck"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l33" HPOS="1231" VPOS="4979" WIDTH="3537" HEIGHT="121" BASELINE="1235 5070 4768 5052" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5070 1235 5100 4764 5091 4768 5052 4760 4992 2137 4979 2132 4979 2128 4979 2124 4979 2093 5000 1317 4983 1313 4983 1309 4983 1231 5005 1235 5070"/>
+                        </Shape>
+                        <String CONTENT="of the kayak. In the kayak he places the harpoon-heads, the throwing-board,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l34" HPOS="1231" VPOS="5096" WIDTH="3537" HEIGHT="121" BASELINE="1235 5182 4768 5169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5182 1235 5217 4764 5204 4768 5169 4760 5113 2436 5096 2432 5096 2427 5096 2423 5096 2397 5117 1283 5100 1278 5100 1274 5100 1231 5117 1235 5182"/>
+                        </Shape>
+                        <String CONTENT="the bag with the harpoon-line, and his arrows. In the hold of the kayak are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l35" HPOS="1231" VPOS="5213" WIDTH="3537" HEIGHT="121" BASELINE="1235 5304 4768 5291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5304 1235 5334 4764 5321 4768 5291 4760 5234 3619 5213 3615 5213 3611 5213 3606 5213 3567 5234 2809 5217 2804 5217 1231 5239 1235 5304"/>
+                        </Shape>
+                        <String CONTENT="kept the harpoon-shaft, spears, and gun. When making ready for an attack"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l36" HPOS="1231" VPOS="5338" WIDTH="3537" HEIGHT="122" BASELINE="1235 5425 4768 5408" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5425 1235 5460 4764 5442 4768 5408 4760 5343 2145 5338 2141 5338 2137 5338 2132 5338 2102 5360 1669 5343 1664 5343 1231 5364 1235 5425"/>
+                        </Shape>
+                        <String CONTENT="on sea-animals, the hunter places the harpoon on deck, first thrusting the end"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l37" HPOS="1231" VPOS="5455" WIDTH="3537" HEIGHT="122" BASELINE="1235 5542 4768 5529" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5542 1235 5577 4764 5564 4768 5529 4760 5473 2410 5455 2406 5455 2401 5455 2397 5455 2358 5477 1317 5460 1313 5460 1309 5460 1231 5481 1235 5542"/>
+                        </Shape>
+                        <String CONTENT="of the shaft into a skin loop which is sewed to the deck of the kayak near"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l38" HPOS="1231" VPOS="5598" WIDTH="477" HEIGHT="126" BASELINE="1235 5659 1708 5668" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5659 1231 5698 1261 5720 1265 5720 1270 5720 1274 5720 1400 5698 1465 5724 1469 5724 1473 5724 1703 5698 1708 5668 1703 5607 1235 5598 1235 5659"/>
+                        </Shape>
+                        <String CONTENT="the prow."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l39" HPOS="1452" VPOS="5689" WIDTH="3321" HEIGHT="130" BASELINE="1456 5789 4773 5767" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 5789 1456 5819 4768 5798 4773 5767 4764 5711 4109 5689 4105 5689 4101 5689 4027 5711 3446 5694 3442 5694 3437 5694 3342 5715 2813 5698 2809 5698 2804 5698 2800 5698 2765 5724 1452 5724 1456 5789"/>
+                        </Shape>
+                        <String CONTENT="The progress of the kayak in calm weather is extremely fast; but its"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l40" HPOS="1231" VPOS="5824" WIDTH="3542" HEIGHT="130" BASELINE="1235 5910 4773 5889" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5910 1235 5936 2475 5954 2479 5954 2648 5932 3290 5949 3294 5949 3429 5928 3940 5945 3945 5945 4768 5919 4773 5889 4764 5832 1942 5824 1937 5824 1231 5850 1235 5910"/>
+                        </Shape>
+                        <String CONTENT="use is not without danger, as it is easily upset by wind or waves, and it is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l41" HPOS="1231" VPOS="5928" WIDTH="3537" HEIGHT="143" BASELINE="1235 6032 4768 6010" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 6032 1235 6058 2765 6071 2770 6071 2774 6071 2852 6049 3060 6071 3065 6071 3069 6071 3073 6071 3099 6049 3190 6071 3195 6071 3199 6071 3528 6066 3533 6066 3537 6066 3567 6045 3754 6066 3758 6066 3763 6066 3823 6045 3936 6066 3940 6066 4157 6040 4513 6062 4517 6062 4521 6062 4595 6040 4725 6062 4729 6062 4734 6062 4738 6062 4768 6036 4768 6010 4764 5954 4673 5928 4669 5928 4664 5928 4660 5928 4599 5949 4395 5928 4391 5928 3992 5954 3355 5932 3351 5932 3199 5958 3030 5936 3026 5936 2419 5962 1994 5941 1989 5941 1855 5967 1751 5949 1747 5949 1231 5971 1235 6032"/>
+                        </Shape>
+                        <String CONTENT="necessary to balance it carefully while paddling. In stormy weather the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l42" HPOS="1235" VPOS="6066" WIDTH="2220" HEIGHT="113" BASELINE="1239 6149 3455 6136" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 6149 1239 6179 3450 6166 3455 6136 3446 6079 1252 6066 1248 6066 1244 6066 1239 6066 1239 6071 1235 6071 1239 6149"/>
+                        </Shape>
+                        <String CONTENT="Koryak do not venture upon the sea in kayaks."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l43" HPOS="1456" VPOS="6162" WIDTH="3312" HEIGHT="138" BASELINE="1460 6270 4768 6244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1460 6270 1460 6300 4764 6274 4768 6244 4760 6188 4517 6162 4513 6162 4326 6183 4274 6162 4270 6162 4265 6162 4261 6162 4196 6188 3880 6166 3875 6166 3871 6166 3867 6166 3836 6192 3554 6192 3502 6170 3498 6170 3494 6170 3273 6192 3112 6170 3108 6170 3104 6170 3021 6196 2679 6175 2674 6175 2531 6201 2171 6179 2167 6179 2002 6205 1500 6183 1495 6183 1491 6183 1486 6183 1456 6201 1460 6270"/>
+                        </Shape>
+                        <String CONTENT="Dug-Outs. — In the settlement of Kamenskoye and in northern Kam-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-188_l44" HPOS="1235" VPOS="6305" WIDTH="3533" HEIGHT="138" BASELINE="1239 6387 4768 6365" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 6387 1239 6443 1972 6422 4638 6426 4643 6426 4768 6400 4768 6365 4760 6309 1291 6305 1287 6305 1283 6305 1235 6322 1239 6387"/>
+                        </Shape>
+                        <String CONTENT="chatka dug-out canoes are also used, like those employed by the Yukaghir"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

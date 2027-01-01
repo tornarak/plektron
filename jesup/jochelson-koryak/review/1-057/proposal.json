@@ -1,0 +1,58 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "39",
+   "note": "printed page number is 139; the leading 1 lies outside this box as uncovered print just to its left",
+   "class": "layout"
+  },
+  "2": {
+   "text": "having only one hand (Fig. 6), possibly because representing the one-sided"
+  },
+  "3": {
+   "text": "spirits mentioned in some tales."
+  },
+  "4": {
+   "text": "Little Kalaks. — The little kalaks (Kalaˊkpilaˊqu) correspond to the",
+   "native": "Kalaks kalaks Kalaˊkpilaˊqu",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "Little Kalaks. — The little kalaks ({?Kala'kpila'qu}) correspond to the"
+  },
+  "5": {
+   "text": "Chukchee Taˊyñiqut¹ (“misfortune protectors”), and consist of a string or",
+   "native": "Taˊyñiqut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "note": "small speck below the a of Taˊyñiqut; a takes no dot, so not keyed",
+   "class": "artifact",
+   "as_typed": "Chukchee {?Ta'yn~iqut}¹ (“misfortune protectors”), and consist of a string or"
+  },
+  "6": {
+   "text": "bundle of small figures, which are considered as charms, and correspond some-"
+  },
+  "7": {
+   "text": "what to the rosary of the Catholic Church. Fig. 7, a, represents a string of"
+  },
+  "8": {
+   "text": "little kalaks made of willow-branches. The forked part is meant for the legs,",
+   "native": "kalaks"
+  },
+  "9": {
+   "text": "while the head and face are very crudely indicated. At times forked willow-"
+  },
+  "10": {
+   "text": "¹ Bogoras, Chukchee Materials, pp. ix, xxxv.",
+   "second": {
+    "94": {
+     "read": "xxxv.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

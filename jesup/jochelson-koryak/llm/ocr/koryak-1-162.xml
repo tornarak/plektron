@@ -1,0 +1,411 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-162.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-162.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-162" HPOS="1470" VPOS="1016" WIDTH="3546" HEIGHT="5288"><TextLine ID="mz_1-162_l2" HPOS="1491" VPOS="1016" WIDTH="200" HEIGHT="109" BASELINE="1491 1100 1691 1100" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1679 1033 1625 1016 1620 1016 1616 1016 1491 1037 1491 1100 1491 1125 1691 1125 1691 1100 1691 1045 1679 1033"/>
+                        </Shape>
+                        <String CONTENT="118"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l1" HPOS="2625" VPOS="1029" WIDTH="1233" HEIGHT="104" BASELINE="2625 1095 3858 1095" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3845 1029 2625 1029 2625 1095 2625 1133 3858 1129 3858 1095 3858 1045 3845 1029"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l3" HPOS="1483" VPOS="1229" WIDTH="3525" HEIGHT="121" BASELINE="1483 1312 5008 1312" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4983 1250 4941 1250 4900 1250 4862 1245 4850 1250 4795 1245 4775 1245 4733 1241 4691 1241 4650 1241 4608 1237 4566 1237 4545 1237 4508 1250 4287 1229 4283 1229 4175 1250 3962 1229 3958 1229 3795 1250 3716 1229 3712 1229 3708 1229 3704 1229 3641 1250 3587 1229 3583 1229 3579 1229 3425 1250 3354 1229 3350 1229 3345 1229 3200 1254 2708 1254 2662 1229 2658 1229 2654 1229 2650 1229 2587 1254 2325 1254 2295 1229 2291 1229 2287 1229 2283 1229 2083 1250 1483 1241 1483 1312 1483 1350 5008 1350 5008 1312 5008 1250 5000 1250 4983 1250"/>
+                        </Shape>
+                        <String CONTENT="Big-Raven carried on an incessant struggle with the kalau, and now he guards"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l4" HPOS="1479" VPOS="1350" WIDTH="1183" HEIGHT="116" BASELINE="1479 1433 2662 1433" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 1433 1479 1466 2662 1466 2662 1433 2662 1375 2500 1375 2479 1354 2479 1350 2475 1350 2470 1350 2466 1350 2462 1350 2400 1370 2237 1350 2233 1350 2104 1370 1866 1350 1862 1350 1479 1362 1479 1433"/>
+                        </Shape>
+                        <String CONTENT="his children against them."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l5" HPOS="1695" VPOS="1466" WIDTH="3313" HEIGHT="117" BASELINE="1695 1550 5008 1550" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1695 1550 1695 1583 5008 1583 5008 1550 5008 1491 4858 1466 4854 1466 4733 1487 4537 1466 4533 1466 4529 1466 4445 1491 3962 1491 3916 1466 3912 1466 3908 1466 3754 1487 3691 1466 3687 1466 3683 1466 3487 1487 3420 1466 3416 1466 3412 1466 3408 1466 3358 1487 3262 1466 3258 1466 3254 1466 3191 1487 3129 1466 3125 1466 3120 1466 2937 1487 2808 1466 2804 1466 2800 1466 2745 1487 1695 1479 1695 1550"/>
+                        </Shape>
+                        <String CONTENT="There are some cases in which the invisible living essence of an object"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l6" HPOS="1479" VPOS="1587" WIDTH="3529" HEIGHT="121" BASELINE="1479 1675 5008 1675" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 1675 1479 1708 5008 1708 5008 1675 5008 1612 4454 1587 4450 1587 4337 1608 4275 1587 4270 1587 4266 1587 4137 1608 4029 1587 4025 1587 4020 1587 3954 1608 3887 1587 3883 1587 3879 1587 3875 1587 3816 1608 3758 1587 3754 1587 3750 1587 3654 1608 3604 1587 3600 1587 3595 1587 3591 1587 3550 1608 3395 1587 3391 1587 3195 1608 3112 1587 3108 1587 3104 1587 2837 1608 2725 1587 2720 1587 2716 1587 2712 1587 2679 1612 2066 1612 1916 1587 1912 1587 1908 1587 1866 1608 1779 1587 1775 1587 1770 1587 1654 1608 1570 1587 1566 1587 1562 1587 1558 1587 1479 1608 1479 1675"/>
+                        </Shape>
+                        <String CONTENT="offers itself to a person as his guardian. Krasheninnikoff’s tale of the “Stone"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l7" HPOS="1483" VPOS="1704" WIDTH="3525" HEIGHT="133" BASELINE="1487 1787 5008 1795" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 1787 1483 1812 1525 1837 1529 1837 1533 1837 5004 1820 5008 1795 5004 1733 4870 1708 4866 1708 4862 1708 4795 1733 4500 1733 4462 1708 4458 1708 4454 1708 4450 1708 4329 1729 4254 1708 4250 1708 4245 1708 4054 1729 3920 1708 3916 1708 3912 1708 3862 1729 3812 1708 3808 1708 3804 1708 3800 1708 3733 1733 3304 1733 3233 1704 3229 1704 3225 1704 3220 1704 3150 1725 3075 1704 3070 1704 3066 1704 3062 1704 3000 1725 1487 1712 1487 1787"/>
+                        </Shape>
+                        <String CONTENT="Wife”¹ may be classed among such phenomena. It is told in this story, that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l8" HPOS="1479" VPOS="1833" WIDTH="3525" HEIGHT="112" BASELINE="1479 1916 5004 1916" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 1916 1479 1945 5004 1945 5004 1916 5004 1858 4883 1833 4879 1833 4758 1854 4508 1833 4504 1833 4375 1854 3562 1833 3558 1833 3379 1854 3258 1833 3254 1833 3250 1833 3204 1854 3133 1833 3129 1833 3125 1833 3120 1833 3116 1833 3083 1858 2579 1858 2550 1833 2545 1833 2541 1833 2312 1833 2308 1833 2304 1833 2254 1858 1958 1858 1925 1833 1920 1833 1916 1833 1612 1833 1608 1833 1479 1854 1479 1916"/>
+                        </Shape>
+                        <String CONTENT="a Koryak once picked up a stone in his pathway. The stone blew at him."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l9" HPOS="1479" VPOS="1950" WIDTH="3533" HEIGHT="116" BASELINE="1479 2033 5012 2033" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 2033 1479 2066 5012 2066 5012 2033 5012 1975 4908 1950 4904 1950 4900 1950 4845 1970 4704 1950 4700 1950 4575 1970 4483 1950 4479 1950 4475 1950 4275 1970 4245 1950 4241 1950 4237 1950 4233 1950 4229 1950 4170 1970 3775 1950 3770 1950 3600 1970 3391 1950 3387 1950 3383 1950 3295 1970 3250 1950 3245 1950 3241 1950 3129 1975 2754 1975 2720 1950 2716 1950 2712 1950 2708 1950 2704 1950 2645 1970 2454 1950 2450 1950 2445 1950 2383 1970 2316 1950 2312 1950 2308 1950 2304 1950 2216 1970 2058 1950 2054 1950 1862 1970 1479 1962 1479 2033"/>
+                        </Shape>
+                        <String CONTENT="He was frightened, threw it away, and afterward began to feel ill. Then he"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l10" HPOS="1475" VPOS="2070" WIDTH="3533" HEIGHT="113" BASELINE="1475 2154 5008 2154" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 2154 1475 2183 5008 2183 5008 2154 5008 2091 4920 2070 4916 2070 4912 2070 4908 2070 4841 2091 3570 2070 3566 2070 3458 2091 3404 2070 3400 2070 3395 2070 3079 2091 3008 2070 3004 2070 3000 2070 2995 2070 2916 2091 2850 2070 2845 2070 2841 2070 2837 2070 2833 2070 2800 2091 2737 2070 2733 2070 2729 2070 2725 2070 2720 2070 2683 2095 2250 2095 2145 2070 2141 2070 2137 2070 2050 2091 1945 2070 1941 2070 1937 2070 1891 2091 1708 2070 1704 2070 1475 2091 1475 2154"/>
+                        </Shape>
+                        <String CONTENT="searched for the stone, took it along, and called it his wife. Thereupon he"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l11" HPOS="1470" VPOS="2183" WIDTH="3538" HEIGHT="137" BASELINE="1475 2279 5008 2266" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 2279 1475 2308 3825 2320 3829 2320 5004 2295 5008 2266 5000 2208 4825 2183 4820 2183 4816 2183 4812 2183 4783 2208 4612 2208 4562 2183 4558 2183 4554 2183 4412 2204 4345 2183 4341 2183 4337 2183 4333 2183 4329 2183 4295 2204 4216 2183 4212 2183 4208 2183 3970 2204 3854 2183 3850 2183 3845 2183 3841 2183 3808 2208 3762 2187 3758 2187 3754 2187 3750 2187 3670 2208 3566 2187 3562 2187 3558 2187 3491 2208 3062 2187 3058 2187 3054 2187 2983 2208 2875 2187 2870 2187 2775 2208 2704 2187 2700 2187 2695 2187 2558 2212 2516 2191 2512 2191 2508 2191 2170 2212 1870 2191 1866 2191 1470 2216 1475 2279"/>
+                        </Shape>
+                        <String CONTENT="recovered from his illness.² Another example of objects offering themselves"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l12" HPOS="1470" VPOS="2308" WIDTH="3538" HEIGHT="117" BASELINE="1475 2400 5008 2387" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 2400 1475 2425 5004 2416 5008 2387 5000 2329 3829 2308 3825 2308 3820 2308 3816 2308 3787 2329 2675 2312 2670 2312 1470 2337 1475 2400"/>
+                        </Shape>
+                        <String CONTENT="as guardians may be found in the worm amulet.³ In this case an incantation"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l13" HPOS="1475" VPOS="2433" WIDTH="3533" HEIGHT="112" BASELINE="1479 2516 5008 2508" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 2516 1479 2545 5004 2537 5008 2508 5000 2450 1754 2433 1750 2433 1475 2454 1479 2516"/>
+                        </Shape>
+                        <String CONTENT="cannot be dispensed with, since it increases the power of the guardian who"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l14" HPOS="1475" VPOS="2545" WIDTH="3533" HEIGHT="121" BASELINE="1479 2633 5008 2625" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 2633 1479 2666 5004 2658 5008 2625 5000 2570 4883 2545 4879 2545 4875 2545 4816 2566 4541 2545 4537 2545 4533 2545 4487 2570 4254 2570 4220 2545 4216 2545 4212 2545 4208 2545 4204 2545 4158 2570 3800 2570 3770 2545 3766 2545 3762 2545 3758 2545 3754 2545 3708 2566 3658 2545 3654 2545 3650 2545 3237 2570 3125 2550 3120 2550 2912 2570 2845 2550 2841 2550 2837 2550 2833 2550 2775 2570 2700 2550 2695 2550 2691 2550 2687 2550 2608 2570 2395 2550 2391 2550 2191 2570 2116 2550 2112 2550 2108 2550 1475 2562 1479 2633"/>
+                        </Shape>
+                        <String CONTENT="has offered his services. It should be remarked, however, that an incantation"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l15" HPOS="1470" VPOS="2666" WIDTH="3542" HEIGHT="117" BASELINE="1475 2745 5012 2754" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 2745 1470 2775 5004 2783 5012 2754 5012 2691 4975 2670 4970 2670 4966 2670 4962 2670 4779 2691 4712 2670 4708 2670 4400 2670 4395 2670 4391 2670 4387 2670 4362 2691 4295 2670 4291 2670 4287 2670 4283 2670 4204 2691 4045 2670 4041 2670 4037 2670 3970 2691 3675 2670 3670 2670 3666 2670 3595 2691 3412 2670 3408 2670 2762 2687 2729 2666 2725 2666 2720 2666 2716 2666 1475 2683 1475 2745"/>
+                        </Shape>
+                        <String CONTENT="does not possess unlimited power; and from time to time the Koryak must"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l16" HPOS="1470" VPOS="2787" WIDTH="3488" HEIGHT="121" BASELINE="1475 2879 4958 2870" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 2879 1475 2908 4954 2900 4958 2870 4950 2812 4550 2787 4545 2787 4541 2787 4500 2808 4458 2787 4454 2787 4450 2787 4445 2787 4370 2808 4304 2787 4300 2787 4295 2787 4291 2787 4245 2812 3879 2812 3720 2787 3716 2787 3712 2787 3645 2808 3508 2787 3504 2787 3308 2808 3220 2787 3216 2787 3212 2787 2995 2812 2916 2791 2912 2791 2908 2791 2391 2812 2358 2791 2354 2791 2350 2791 1975 2791 1970 2791 1966 2791 1962 2791 1933 2812 1829 2791 1825 2791 1820 2791 1816 2791 1783 2812 1745 2795 1741 2795 1737 2795 1470 2816 1475 2879"/>
+                        </Shape>
+                        <String CONTENT="repeat the incantations over their guardians, that they may retain their power."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l17" HPOS="1691" VPOS="2904" WIDTH="3321" HEIGHT="121" BASELINE="1695 2995 5012 2987" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1695 2995 1695 3025 5008 3016 5012 2987 5008 2929 4916 2904 4912 2904 4908 2904 4904 2904 4829 2925 4645 2904 4641 2904 4637 2904 4633 2904 4604 2929 4412 2929 4379 2904 4375 2904 4370 2904 4366 2904 4362 2904 4295 2929 4104 2929 4075 2904 4070 2904 4066 2904 4062 2904 4058 2904 3979 2925 3795 2904 3791 2904 3787 2904 3729 2925 3575 2904 3570 2904 3345 2929 3183 2908 3179 2908 3175 2908 3116 2929 3091 2908 3087 2908 3083 2908 3079 2908 3075 2908 3029 2929 2983 2908 2979 2908 2975 2908 1691 2920 1695 2995"/>
+                        </Shape>
+                        <String CONTENT="The shaman spirits (eˊñeñ⁴) belong to the class of guardians who offer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l18" HPOS="1475" VPOS="3054" WIDTH="3537" HEIGHT="96" BASELINE="1475 3116 5012 3116" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 3116 1475 3150 5012 3150 5012 3116 5012 3054 1475 3054 1475 3116"/>
+                        </Shape>
+                        <String CONTENT="their services to certain persons who afterwards become shamans; but they are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l19" HPOS="1475" VPOS="3166" WIDTH="1666" HEIGHT="113" BASELINE="1479 3225 3141 3233" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 3225 1475 3262 1487 3275 1487 3279 1491 3279 1495 3279 1500 3279 3137 3262 3141 3233 3137 3175 1479 3166 1479 3225"/>
+                        </Shape>
+                        <String CONTENT="more powerful than other guardians."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l20" HPOS="1691" VPOS="3270" WIDTH="3325" HEIGHT="117" BASELINE="1691 3354 5016 3354" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1691 3354 1691 3387 5016 3387 5016 3354 5016 3295 4833 3270 4829 3270 4700 3291 4658 3270 4654 3270 4650 3270 4645 3270 4562 3295 4150 3295 4112 3270 4108 3270 4104 3270 4100 3270 3929 3291 3579 3270 3575 3270 3466 3291 3366 3270 3362 3270 3258 3291 2945 3270 2941 3270 2937 3270 2858 3291 2683 3270 2679 3270 2675 3270 2600 3291 2525 3270 2520 3270 2516 3270 1691 3287 1691 3354"/>
+                        </Shape>
+                        <String CONTENT="Side by side with the animate and anthropomorphic essence of objects"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l21" HPOS="1475" VPOS="3395" WIDTH="3537" HEIGHT="117" BASELINE="1479 3479 5012 3470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 3479 1479 3508 5004 3512 5012 3470 5004 3412 1608 3395 1604 3395 1475 3416 1479 3479"/>
+                        </Shape>
+                        <String CONTENT="and phenomena of nature in general, are also the owners or masters (eˊtɪns)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l22" HPOS="1475" VPOS="3508" WIDTH="3537" HEIGHT="133" BASELINE="1479 3600 5012 3587" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 3600 1479 3625 2508 3641 2512 3641 2912 3620 3204 3641 3208 3641 3212 3641 3262 3620 3295 3641 3300 3641 3304 3641 3308 3641 3425 3620 3604 3641 3608 3641 3612 3641 3679 3620 3825 3641 3829 3641 3833 3641 3929 3616 4033 3637 4037 3637 4300 3616 4850 3637 4854 3637 5008 3612 5012 3587 5004 3533 4391 3508 4387 3508 4383 3508 4379 3508 4350 3533 4145 3533 4012 3508 4008 3508 3770 3533 3737 3512 3733 3512 3729 3512 3725 3512 3720 3512 3654 3537 3191 3537 2945 3512 2941 3512 2937 3512 2933 3512 2904 3533 2833 3512 2829 3512 2825 3512 2820 3512 2762 3533 2454 3516 2450 3516 2354 3537 2266 3516 2262 3516 2258 3516 1762 3537 1566 3516 1562 3516 1558 3516 1475 3541 1479 3600"/>
+                        </Shape>
+                        <String CONTENT="ruling over certain classes of things, or over large objects. The Supreme"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l23" HPOS="1479" VPOS="3637" WIDTH="3529" HEIGHT="125" BASELINE="1483 3708 5008 3716" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 3708 1479 3737 3970 3762 3975 3762 5004 3741 5008 3716 5004 3654 1483 3637 1483 3708"/>
+                        </Shape>
+                        <String CONTENT="Being is also an owner, since he is the master of the upper world, of heaven."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l24" HPOS="1483" VPOS="3762" WIDTH="3525" HEIGHT="104" BASELINE="1487 3833 5008 3825" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 3833 1487 3866 5004 3858 5008 3825 5000 3770 1483 3762 1487 3833"/>
+                        </Shape>
+                        <String CONTENT="The master of the sea, and the master of the forest or river, are also called eˊtɪns."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l25" HPOS="1479" VPOS="3883" WIDTH="3529" HEIGHT="108" BASELINE="1483 3954 5008 3945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 3954 1483 3991 5004 3983 5008 3945 5000 3883 1479 3883 1483 3954"/>
+                        </Shape>
+                        <String CONTENT="Pičvuˊčin, the god of hunting, who is common to the Koryak, the Kamchadal,⁵ and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l26" HPOS="1479" VPOS="3991" WIDTH="3212" HEIGHT="117" BASELINE="1479 4075 4691 4075" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 4075 1479 4108 4691 4108 4691 4075 4691 4012 4608 3991 4604 3991 4600 3991 4595 3991 4525 4012 4454 3991 4450 3991 4445 3991 4441 3991 4370 4012 4266 3991 4262 3991 3475 4012 3408 3991 3404 3991 3400 3991 3395 3991 3391 3991 3366 4012 3308 3991 3304 3991 3300 3991 3191 4012 3062 3991 3058 3991 3054 3991 2987 4012 2925 3991 2920 3991 2916 3991 2912 3991 2858 4016 2466 4016 2366 3991 2362 3991 2358 3991 2283 4012 2141 3991 2137 3991 2133 3991 2045 4012 1950 3991 1945 3991 1941 3991 1937 3991 1916 4012 1891 3991 1887 3991 1883 3991 1700 3991 1695 3991 1587 4012 1533 3991 1529 3991 1525 3991 1520 3991 1479 4012 1479 4075"/>
+                        </Shape>
+                        <String CONTENT="the Chukchee,⁶ is the master of wild reindeer and other wild animals."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l27" HPOS="1687" VPOS="4108" WIDTH="3325" HEIGHT="117" BASELINE="1691 4200 5012 4191" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1691 4200 1691 4225 5008 4216 5012 4191 5004 4133 4875 4108 4870 4108 3954 4129 3895 4108 3891 4108 3887 4108 3712 4129 3550 4108 3545 4108 3308 4133 3220 4112 3216 4112 3212 4112 3208 4112 3162 4133 3133 4112 3129 4112 3125 4112 3120 4112 3116 4112 3025 4133 2604 4112 2600 4112 2479 4133 2270 4112 2266 4112 2262 4112 2195 4133 2170 4112 2166 4112 2162 4112 1958 4112 1954 4112 1841 4133 1733 4112 1729 4112 1725 4112 1720 4112 1687 4129 1691 4200"/>
+                        </Shape>
+                        <String CONTENT="As stated above, the idea of “masters” is to be regarded as a higher"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l28" HPOS="1479" VPOS="4233" WIDTH="3533" HEIGHT="117" BASELINE="1479 4316 5012 4316" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 4316 1479 4350 5012 4350 5012 4316 5012 4258 4237 4233 4233 4233 4120 4254 4050 4233 4045 4233 4041 4233 4037 4233 4033 4233 4000 4254 3854 4233 3850 4233 3845 4233 3775 4254 3662 4233 3658 4233 3654 4233 3579 4254 3512 4233 3508 4233 3504 4233 3400 4258 2666 4258 2595 4233 2591 4233 2587 4233 2583 4233 2579 4233 2545 4258 2208 4258 2020 4233 2016 4233 2012 4233 1925 4254 1858 4233 1854 4233 1850 4233 1845 4233 1791 4258 1479 4258 1479 4316"/>
+                        </Shape>
+                        <String CONTENT="stage of religious consciousness as compared with that in which the animate"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l29" HPOS="1475" VPOS="4345" WIDTH="3537" HEIGHT="121" BASELINE="1479 4433 5012 4425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 4433 1479 4466 5008 4458 5012 4425 5004 4370 4612 4345 4608 4345 4512 4366 4420 4345 4416 4345 4412 4345 4408 4345 4329 4366 4287 4345 4283 4345 4279 4345 4145 4366 4029 4345 4025 4345 3883 4366 3825 4345 3820 4345 3816 4345 3812 4345 3737 4366 3629 4345 3625 4345 3620 4345 3533 4366 3483 4345 3479 4345 3475 4345 3187 4370 2987 4350 2983 4350 2362 4370 2225 4350 2220 4350 2216 4350 2129 4370 1920 4350 1916 4350 1912 4350 1858 4375 1475 4375 1479 4433"/>
+                        </Shape>
+                        <String CONTENT="essence of the object is identified or merged with the object itself. The idea"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l30" HPOS="1479" VPOS="4470" WIDTH="3533" HEIGHT="134" BASELINE="1483 4554 5012 4545" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 4554 1483 4583 2695 4583 2866 4604 2870 4604 2875 4604 2879 4604 2908 4583 3983 4600 3987 4600 3991 4600 4041 4579 4170 4600 4175 4600 4179 4600 4237 4579 4262 4600 4266 4600 4270 4600 4275 4604 4579 4604 4579 4600 4695 4579 4770 4600 4775 4600 4779 4600 4783 4600 4829 4579 4941 4600 4945 4600 4950 4600 5012 4575 5012 4545 5004 4491 3245 4470 3241 4470 3237 4470 3179 4491 1554 4475 1550 4475 1545 4475 1479 4495 1483 4554"/>
+                        </Shape>
+                        <String CONTENT="of masters or owners is very little developed among the Koryak. It has"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l31" HPOS="1479" VPOS="4587" WIDTH="3533" HEIGHT="121" BASELINE="1483 4679 5012 4670" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 4679 1483 4708 5008 4700 5012 4670 5000 4600 4358 4608 4316 4587 4312 4587 4308 4587 4304 4587 4262 4608 4220 4587 4216 4587 4212 4587 4208 4587 4162 4608 4054 4587 4050 4587 3941 4608 3879 4587 3875 4587 3870 4587 3866 4587 3862 4587 3833 4612 3154 4612 3075 4591 3070 4591 3066 4591 3062 4591 3058 4591 3029 4612 2900 4591 2895 4591 2891 4591 2887 4591 2854 4612 2791 4591 2787 4591 2783 4591 2470 4612 2400 4591 2395 4591 2391 4591 2387 4591 2308 4612 2025 4591 2020 4591 1879 4612 1850 4591 1845 4591 1841 4591 1654 4591 1650 4591 1479 4616 1483 4679"/>
+                        </Shape>
+                        <String CONTENT="attained a higher degree of development among the Chukchee, and a still"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l32" HPOS="1479" VPOS="4704" WIDTH="3525" HEIGHT="133" BASELINE="1483 4800 5004 4787" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 4800 1483 4829 4995 4837 5004 4787 4995 4729 4800 4704 4795 4704 4700 4725 4637 4704 4633 4704 4629 4704 4625 4704 4579 4729 4333 4729 4300 4704 4295 4704 4291 4704 4287 4704 4283 4704 4229 4725 4112 4704 4108 4704 3825 4729 3658 4708 3654 4708 3650 4708 3595 4729 3400 4708 3395 4708 3391 4708 3320 4729 3287 4708 3283 4708 3279 4708 3275 4708 3270 4708 3220 4729 3120 4708 3116 4708 3112 4708 3020 4729 2920 4708 2916 4708 2783 4729 2545 4712 2541 4712 2537 4712 2533 4712 2504 4733 2425 4712 2420 4712 2416 4712 2412 4712 2345 4733 1479 4725 1483 4800"/>
+                        </Shape>
+                        <String CONTENT="higher one among the Yukaghir, who believe that not only classes of objects,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l33" HPOS="1487" VPOS="4829" WIDTH="3471" HEIGHT="121" BASELINE="1487 4916 4958 4916" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 4916 1487 4950 4954 4950 4958 4916 4958 4854 4891 4829 4887 4829 4883 4829 4879 4829 4875 4829 4841 4850 4779 4829 4775 4829 4770 4829 4662 4850 4595 4829 4591 4829 4587 4829 4129 4845 3979 4829 3975 4829 3970 4829 3966 4829 3941 4850 3912 4829 3908 4829 3904 4829 3900 4829 3895 4829 3808 4854 3495 4854 3466 4829 3462 4829 3458 4829 3454 4829 3450 4829 3400 4850 1487 4841 1487 4916"/>
+                        </Shape>
+                        <String CONTENT="but also individual objects, have masters, who are called Poˊgil (pl. Pogiˊlpe)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l34" HPOS="1695" VPOS="4966" WIDTH="3317" HEIGHT="100" BASELINE="1695 5033 5012 5033" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1695 5033 1695 5066 5012 5066 5012 5033 5012 4975 1695 4966 1695 5033"/>
+                        </Shape>
+                        <String CONTENT="The identification of an object with its living essence is common to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l35" HPOS="1483" VPOS="5079" WIDTH="3525" HEIGHT="108" BASELINE="1487 5145 5008 5158" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 5145 1483 5179 5000 5187 5008 5158 5004 5079 1487 5079 1487 5145"/>
+                        </Shape>
+                        <String CONTENT="Koryak and to the Indians of North America. The idea of “owners” is found"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l36" HPOS="1700" VPOS="5254" WIDTH="954" HEIGHT="91" BASELINE="1704 5308 2654 5316" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1704 5308 1700 5337 2645 5345 2654 5316 2650 5262 1704 5254 1704 5308"/>
+                        </Shape>
+                        <String CONTENT="¹ Krasheninnikoff, II, p. 222."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l37" HPOS="1691" VPOS="5333" WIDTH="3325" HEIGHT="96" BASELINE="1695 5391 5016 5400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1695 5391 1691 5420 5008 5429 5016 5400 5016 5345 1695 5333 1695 5391"/>
+                        </Shape>
+                        <String CONTENT="² The tornaq of the Eskimo are very much like this kind of guardian. They live in stones which roll"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l38" HPOS="1483" VPOS="5425" WIDTH="3521" HEIGHT="91" BASELINE="1487 5479 5004 5487" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 5479 1483 5508 4995 5516 5004 5487 5000 5433 1487 5425 1487 5479"/>
+                        </Shape>
+                        <String CONTENT="down the hills during the thawing of the snow. These tornaq ask the Eskimo they meet with, whether they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l39" HPOS="1487" VPOS="5512" WIDTH="3521" HEIGHT="92" BASELINE="1491 5570 5008 5562" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 5570 1491 5604 5004 5595 5008 5562 4995 5512 1487 5516 1491 5570"/>
+                        </Shape>
+                        <String CONTENT="wish to take them as their guardians. In case of an affirmative reply, the stone rolls over, accompanying the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l40" HPOS="1487" VPOS="5604" WIDTH="3521" HEIGHT="87" BASELINE="1487 5654 5008 5654" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 5654 1487 5691 5008 5691 5008 5654 5008 5604 1487 5604 1487 5654"/>
+                        </Shape>
+                        <String CONTENT="man (Boas, Central Eskimo, p. 591); but the tornaq is regarded as an owner (inua) residing in the stone. It"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l41" HPOS="1483" VPOS="5679" WIDTH="3521" HEIGHT="96" BASELINE="1487 5737 5004 5729" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 5737 1487 5775 5000 5775 5004 5729 4991 5679 1483 5683 1487 5737"/>
+                        </Shape>
+                        <String CONTENT="is worthy of note here, that stones play the rôle of guardians also among the Indians. The Teton, a division"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l42" HPOS="1483" VPOS="5766" WIDTH="3525" HEIGHT="88" BASELINE="1487 5820 5008 5825" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 5820 1483 5850 5000 5854 5008 5825 5004 5770 1487 5766 1487 5820"/>
+                        </Shape>
+                        <String CONTENT="of the Dakota, regard certain small stones as mysterious, and it is said that in former days a man had one as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l43" HPOS="1483" VPOS="5845" WIDTH="3192" HEIGHT="105" BASELINE="1487 5900 4675 5916" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 5900 1483 5933 4666 5950 4675 5916 4670 5862 1487 5845 1487 5900"/>
+                        </Shape>
+                        <String CONTENT="his helper or servant (Dorsey, Teton Folk-Lore, in American Anthropologist, Vol. II, 1889, p. 153)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l44" HPOS="1700" VPOS="5933" WIDTH="404" HEIGHT="108" BASELINE="1704 5987 2104 5995" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1704 5987 1700 6012 1904 6041 1908 6041 2100 6020 2104 5995 2100 5941 1704 5933 1704 5987"/>
+                        </Shape>
+                        <String CONTENT="³ See p. 43."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l45" HPOS="1704" VPOS="6012" WIDTH="2316" HEIGHT="96" BASELINE="1708 6066 4020 6079" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1708 6066 1704 6095 4012 6108 4020 6079 4016 6025 1708 6012 1708 6066"/>
+                        </Shape>
+                        <String CONTENT="⁴ At present the Koryak also call the Christian God by the name eˊñeñ."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l46" HPOS="1700" VPOS="6095" WIDTH="2858" HEIGHT="105" BASELINE="1704 6150 4558 6158" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1704 6150 1700 6191 4550 6200 4558 6158 4554 6104 1704 6095 1704 6150"/>
+                        </Shape>
+                        <String CONTENT="⁵ Krasheninnikoff (II, p. 102) calls it Pilaˊhčuč; and Steller (p. 266), Billukai or Billučet."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-162_l47" HPOS="1704" VPOS="6179" WIDTH="1091" HEIGHT="125" BASELINE="1708 6233 2795 6245" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1708 6233 1704 6270 2433 6304 2437 6304 2791 6283 2795 6245 2791 6191 1708 6179 1708 6233"/>
+                        </Shape>
+                        <String CONTENT="⁶ Bogoras, Anthropologist, p. 628."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

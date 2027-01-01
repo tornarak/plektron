@@ -1,0 +1,163 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "200"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "Magpie-Woman went to Raven-Woman, who asked her, “Have you come?” —"
+  },
+  "3": {
+   "text": "“I have,” answered the former, and laughed, “Me, khi, khi, khi!” Raven-"
+  },
+  "4": {
+   "text": "Woman said further, “It must have been you who told Gull-Man that we stay"
+  },
+  "5": {
+   "text": "here through the winter, and live on dog-meat and excrement. Now he taunts"
+  },
+  "6": {
+   "text": "my son with it.” Magpie-Woman answered, “I did not mention it. Why"
+  },
+  "7": {
+   "text": "should I, since we use the same kind of food?” Magpie-Woman went home."
+  },
+  "8": {
+   "text": "Raven-Woman said to her son, “Go and tell Gull-Man that we stay here"
+  },
+  "9": {
+   "text": "all winter, and do not eat dog-meat, but live on the meat of mountain-sheep.”"
+  },
+  "10": {
+   "text": "Raven-Man went to Gull-Man, and said, “We do not eat dog-meat during the"
+  },
+  "11": {
+   "text": "winter: we eat mountain-sheep meat.” Gull-Man laughed, and said, “What"
+  },
+  "12": {
+   "text": "kind of sheep-meat would you eat? Your meat is dog-meat and excrement.”"
+  },
+  "13": {
+   "text": "Raven-Man began to cry again, and went to his mother. Raven-Woman asked"
+  },
+  "14": {
+   "text": "him, “What are you crying about?” He answered, “Gull-Man said that our"
+  },
+  "15": {
+   "text": "meat is just dog-meat and excrement.” Raven-Woman called Magpie-Woman"
+  },
+  "16": {
+   "text": "again, and said to her, “It must have been you who told Gull-Man that we"
+  },
+  "17": {
+   "text": "eat dog-meat and excrement during the winter.” — “Why, no!” insisted Magpie-"
+  },
+  "18": {
+   "text": "Woman, “how could I say that! Don’t we eat the same kind of food?”"
+  },
+  "19": {
+   "text": "Raven-Woman let Magpie-Woman go, and said to her son, “Go and tell"
+  },
+  "20": {
+   "text": "Gull-Man that he leaves this place in autumn because he is afraid of frosts."
+  },
+  "21": {
+   "text": "He would freeze to death here; but we stay here over winter, and feel so"
+  },
+  "22": {
+   "text": "warm that we perspire.” Raven-Man flew over to Gull-Man, and said to him,"
+  },
+  "23": {
+   "text": "“You leave this place every autumn, and you used to do so in times of yore,"
+  },
+  "24": {
+   "text": "because you are afraid of frosts, and would freeze to death; but we remain"
+  },
+  "25": {
+   "text": "here, and feel so warm that we perspire.”"
+  },
+  "26": {
+   "text": "That had an effect upon Gull-Man. They stopped quarrelling, and hence-"
+  },
+  "27": {
+   "text": "forth lived in peace. That’s all."
+  },
+  "28": {
+   "text": "Told by Kiˊuña (Awakening-Woman), a Maritime Koryak",
+   "native": "Kiˊuña",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Kiˊuña": "Awakening-Woman"
+   }
+  },
+  "29": {
+   "text": "woman, in the village of Big Itkana, Feb. 14, 1901."
+  },
+  "30": {
+   "text": "48. The Stone-Hammer-Men."
+  },
+  "31": {
+   "text": "It was at the time when Emeˊmqut lived. He lay all the time in his",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "32": {
+   "text": "underground house, so that at last his side stuck to the bed. Once his brother"
+  },
+  "33": {
+   "text": "Big-Light (Qeskɪn˙aˊqu) returned from hunting. Yiñeˊa-ñeˊut wished to give",
+   "native": "Qeskɪn˙aˊqu Yiñeˊa-ñeˊut",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Qeskɪn˙aˊqu": "Big-Light"
+   }
+  },
+  "34": {
+   "text": "him something to eat. She took the food from the fireplace, stumbled over"
+  },
+  "35": {
+   "text": "Emeˊmqut’s outstretched legs, and fell down. Mitiˊ said to her daughter,",
+   "native": "Emeˊmqut’s Mitiˊ",
+   "resolved": "ˊ = U+02CA | ’ = U+2019"
+  },
+  "36": {
+   "text": "“Why don’t you look where you are going when you carry food?” Yiñeˊa-",
+   "native": "Yiñeˊa-",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_printed": {
+    "Yiñeˊa-": "scan shows Yiñeˊa- at line end, hyphen printed",
+    "Yiñeˊañeˊut": "scan shows Yiñeˊa- at end of line 36 with its hyphen, and ñeˊut at head of line 37; the printed hyphen belongs to the name"
+   },
+   "second": {
+    "94": {
+     "read": "Yiñeˊa-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "ñeˊut answered, “I stumbled over Emeˊmqut’s legs. He always stays in bed.”",
+   "native": "ñeˊut Emeˊmqut’s",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ’ = U+2019"
+  },
+  "38": {
+   "text": "Mitiˊ said to her older son, “Why do you always stay in bed, and not go",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "39": {
+   "text": "anywhere?”"
+  },
+  "40": {
+   "text": "Then Emeˊmqut sat up. “Give me my clothes,” he said. He was given",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  }
+ }
+}

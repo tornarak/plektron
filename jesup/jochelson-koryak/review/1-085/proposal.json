@@ -1,0 +1,382 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK. 61"
+  },
+  "1": {
+   "text": "the wilderness, is actually turned by the Creator into excrement, just as, in"
+  },
+  "2": {
+   "text": "the Koryak¹ and Kamchadal² tales, Big-Raven’s excrement assumes the form"
+  },
+  "3": {
+   "text": "of a woman. Something like the same trend of thought, though deviating"
+  },
+  "4": {
+   "text": "somewhat from it, is found in connection with similar measures taken in other"
+  },
+  "5": {
+   "text": "parts of Siberia for guarding against evil spirits. Among the natives of the Altai,"
+  },
+  "6": {
+   "text": "if a person loses all his children, one after another, his new-born child is given"
+  },
+  "7": {
+   "text": "as ill-sounding a name as possible: for instance, It-koden (“dog’s buttocks”),",
+   "native": "It-koden",
+   "meaning": {
+    "It-koden": "dog’s buttocks"
+   },
+   "second": {
+    "69": {
+     "read": "It-koden",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "thus trying to deceive the spirits which kidnap the soul, making them believe"
+  },
+  "9": {
+   "text": "that it is really a dog’s buttocks.³ In a similar manner, wishing to convince"
+  },
+  "10": {
+   "text": "the spirits that the new-born child is a puppy, the Yakut call the child ɪˊt-ohotoˊ:",
+   "native": "ɪˊt-ohotoˊ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "meaning": {
+    "ɪˊt-ohotoˊ": "dog’s child"
+   },
+   "language": {
+    "ɪˊt-ohotoˊ": "sah"
+   },
+   "second": {
+    "93": {
+     "read": "ɪˊt-ohotoˊ:",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "11": {
+   "text": "that is, “dog’s child.”⁴ The Gilyak, on their way home after hunting, call"
+  },
+  "12": {
+   "text": "their village Otx-mif (“excrement country”), in the belief that evil spirits will",
+   "native": "Otx-mif",
+   "meaning": {
+    "Otx-mif": "excrement country"
+   },
+   "language": {
+    "Otx-mif": "niv"
+   },
+   "second": {
+    "21": {
+     "read": "Otx-mif",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "not follow them to such a bad village.⁵",
+   "second": {
+    "88": {
+     "read": "village.⁵",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "14": {
+   "text": "2. INCANTATION FOR CHARMING AN AMULET FOR A WOMAN."
+  },
+  "15": {
+   "text": "Text."
+  },
+  "16": {
+   "text": "Tenantoˊmwᴀn alaiˊtivoñoi eˊvoñoi: “Ñavaˊkketɪ čiˊnna qoč tyeˊntyäᵋn?”",
+   "native": "Tenantoˊmwᴀn alaiˊtivoñoi eˊvoñoi Ñavaˊkketɪ čiˊnna qoč tyeˊntyäᵋn",
+   "resolved": "ˊ = U+02CA | ᴀ = U+1D00 | ñ = n+U+0303 | Ñ = N+U+0303 | ɪ = U+026A | č = c+U+030C | ä = a+U+0308 | ᵋ = U+1D4B",
+   "second": {
+    "42": {
+     "read": "alaiˊtivoñoi eˊvoñoi: “Ñavaˊkketɪ",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "83": {
+     "read": "čiˊnna qoč tyeˊntyäᵋn?”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "Creator think commenced say com- “(For) daughter what (I) shall bring?”",
+   "second": {
+    "5": {
+     "read": "Creator",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "menced:"
+  },
+  "19": {
+   "text": "Yeˊnnin čoˊnnin ñaˊanen čiˊllinin eˊlle kamaˊkata ayoˊka. Nenenkeˊvɪn yook.",
+   "native": "Yeˊnnin čoˊnnin ñaˊanen čiˊllinin eˊlle kamaˊkata ayoˊka Nenenkeˊvɪn yook",
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ñ = n+U+0303 | ɪ = U+026A",
+   "second": {
+    "84": {
+     "read": "Nenenkeˊvɪn",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "15": {
+     "read": "Yeˊnnin čoˊnnin ñaˊanen",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "49": {
+     "read": "čiˊllinin eˊlle kamaˊkata",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "71": {
+     "read": "ayoˊka.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "96": {
+     "read": "yook.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "20": {
+   "text": "Procured brought that hung not (by) spirits visited. Caused stop visit.",
+   "second": {
+    "33": {
+     "read": "hung",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "Free Translation."
+  },
+  "22": {
+   "text": "The Creator considered, and said, “What shall I bring for my sick daughter?” Then he"
+  },
+  "23": {
+   "text": "procured an amulet, brought it to his daughter, and placed it on her in order that the spirits should"
+  },
+  "24": {
+   "text": "not visit her. Thus the amulet⁶ prevented the visit of spirits."
+  },
+  "25": {
+   "text": "3. INCANTATION FOR THE TREATMENT OF HEADACHE."
+  },
+  "26": {
+   "text": "Text."
+  },
+  "27": {
+   "text": "Tenantoˊmwᴀnɪnak enaˊn činiˊn lautɪtaˊlg̣ɪn nenataiˊkɪñvoqen; neˊlqatqen",
+   "native": "Tenantoˊmwᴀnɪnak enaˊn činiˊn lautɪtaˊlg̣ɪn nenataiˊkɪñvoqen neˊlqatqen",
+   "resolved": "ˊ = U+02CA | ᴀ = U+1D00 | ɪ = U+026A | č = c+U+030C | g̣ = g+U+0323 | ñ = n+U+0303",
+   "second": {
+    "15": {
+     "read": "Tenantoˊmwᴀnɪnak enaˊn",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "71": {
+     "read": "lautɪtaˊlg̣ɪn nenataiˊkɪñvoqen; neˊlqatqen",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "(By the) Creator he himself headache commences to make; (he) goes",
+   "second": {
+    "19": {
+     "read": "Creator he",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "36": {
+     "read": "he himself",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "49": {
+     "read": "headache",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "notaiˊte nenayoˊqenat ñauˊg̣ɪsat. Qutiˊninak aaḷ čɪnčaˊtkɪnin qoliˊninak peˊkuḷ",
+   "native": "notaiˊte nenayoˊqenat ñauˊg̣ɪsat Qutiˊninak aaḷ čɪnčaˊtkɪnin qoliˊninak peˊkuḷ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | g̣ = g+U+0323 | ɪ = U+026A | č = c+U+030C | ḷ = l+U+0323",
+   "second": {
+    "58": {
+     "read": "aaḷ",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "96": {
+     "read": "peˊkuḷ",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "21": {
+     "read": "notaiˊte nenayoˊqenat ñauˊg̣ɪsat.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "49": {
+     "read": "Qutiˊninak",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "76": {
+     "read": "čɪnčaˊtkɪnin qoliˊninak",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "in the wilder- overtakes two (all alone One axe holds one woman’s",
+   "second": {
+    "30": {
+     "read": "overtakes",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "59": {
+     "read": "alone One",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "80": {
+     "read": "holds one",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "ness with wife). knife",
+   "second": {
+    "36": {
+     "read": "ness with wife).",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "88": {
+     "read": "knife",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "čɪnčaˊtkɪnin. ɪˊmɪñ ñaˊčit inalaˊxtathenat nenanyaiˊtatqenat. Ñavaˊkɪkin ḷeˊut",
+   "native": "čɪnčaˊtkɪnin ɪˊmɪñ ñaˊčit inalaˊxtathenat nenanyaiˊtatqenat Ñavaˊkɪkin ḷeˊut",
+   "resolved": "č = c+U+030C | ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | Ñ = N+U+0303 | ḷ = l+U+0323",
+   "second": {
+    "96": {
+     "read": "ḷeˊut",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "17": {
+     "read": "čɪnčaˊtkɪnin. ɪˊmɪñ ñaˊčit",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "63": {
+     "read": "inalaˊxtathenat nenanyaiˊtatqenat. Ñavaˊkɪkin",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "33": {
+   "text": "holds. All those (he) led away brought home. Daughter’s head",
+   "second": {
+    "46": {
+     "read": "led away",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "qutiˊninak aˊaḷa nenaaḷaˊtkoñvoqen qutiˊninak vaḷaˊta nenatiˊnpuqen. Mitiˊ",
+   "native": "qutiˊninak aˊaḷa nenaaḷaˊtkoñvoqen qutiˊninak vaḷaˊta nenatiˊnpuqen Mitiˊ",
+   "resolved": "ˊ = U+02CA | ḷ = l+U+0323 | ñ = n+U+0303",
+   "second": {
+    "67": {
+     "read": "vaḷaˊta",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "30": {
+     "read": "aˊaḷa nenaaḷaˊtkoñvoqen",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "11": {
+     "read": "qutiˊninak aˊaḷa",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "41": {
+     "read": "nenaaḷaˊtkoñvoqen qutiˊninak",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "82": {
+     "read": "nenatiˊnpuqen.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "one with axe knocks one (with)knife thrusts. Mitiˊ",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "21": {
+     "read": "axe",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "32": {
+     "read": "knocks",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "36": {
+     "read": "knocks one",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "59": {
+     "read": "(with)knife",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "80": {
+     "read": "thrusts.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "¹ Tale 121. ² Steller, p. 261.",
+   "second": {
+    "33": {
+     "read": "121. ²",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "³ Verbitsky, The Natives of the Altai, p. 86. ⁴ Trostchansky, p. 55.",
+   "second": {
+    "65": {
+     "read": "86. ⁴",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "38": {
+   "text": "⁵ L. J. Sternberg, Materials for the Study of the Gilyak Language and Folk-Lore (Publication of the"
+  },
+  "39": {
+   "text": "Imperial Academy of Sciences in St. Petersburg, p. 31). In press."
+  },
+  "40": {
+   "text": "⁶ Any object given to wear may serve as an amulet in this case, since it becomes a guardian warding"
+  },
+  "41": {
+   "text": "off the visits of the kalau by virtue of the incantation.",
+   "native": "kalau"
+  }
+ }
+}

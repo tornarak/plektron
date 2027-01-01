@@ -1,0 +1,158 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "339"
+  },
+  "2": {
+   "text": "skin was off, a nice young man came out and wooed the girl. It was Emeˊmqut.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "skin was off, a nice young man came out and wooed the girl. It was {Eme'mqut}."
+  },
+  "3": {
+   "text": "He married the girl."
+  },
+  "4": {
+   "text": "Now, the girl had a female cousin who was good for nothing. This"
+  },
+  "5": {
+   "text": "cousin envied the good fortune of the exile. She also had a brother who made"
+  },
+  "6": {
+   "text": "arrows, and forbade her to look at them. She looked on, notwithstanding;"
+  },
+  "7": {
+   "text": "but the arrows did not break. Then she took them, and broke them with"
+  },
+  "8": {
+   "text": "her hands. Still her brother did not push her, and she had to jump down"
+  },
+  "9": {
+   "text": "from their pile-house of her own free will."
+  },
+  "10": {
+   "text": "After long wandering through the forest, she also found the bear-den."
+  },
+  "11": {
+   "text": "Bear-Girl came out, and tugged at her coat. “Oho!” she said, “see how she"
+  },
+  "12": {
+   "text": "has torn my coat! See what damage she has done!” The old She-Bear"
+  },
+  "13": {
+   "text": "requested her to enter. She sat down to mend her coat. The old She-Bear"
+  },
+  "14": {
+   "text": "saw that she was very unskilful with her needle. The Bear-Men came, and"
+  },
+  "15": {
+   "text": "the She-Bear told the guest to hide herself. At first she refused to obey;"
+  },
+  "16": {
+   "text": "but Bear-Woman finally persuaded her to accept her advice. At last the"
+  },
+  "17": {
+   "text": "Bear-Men went to sleep. The old She-Bear said, “Now begone!” The girl"
+  },
+  "18": {
+   "text": "went out, but slammed the door, crying aloud, “I am going away!” Then"
+  },
+  "19": {
+   "text": "the She-Bear began to think, “This one is really too bad!” She did not"
+  },
+  "20": {
+   "text": "awaken any of her children. A big shaggy dog lay on the flat roof of the"
+  },
+  "21": {
+   "text": "house, and the She-Bear told him to follow the girl. The dog followed. The"
+  },
+  "22": {
+   "text": "girl came to the village, shouting, “A bridegroom is following me!” They"
+  },
+  "23": {
+   "text": "came out and killed the dog. On skinning his body, nothing happened, and"
+  },
+  "24": {
+   "text": "the dog’s carcass remained a simple carcass. That’s all."
+  },
+  "25": {
+   "text": "Told in the village of Sedaˊnka.",
+   "native": "Sedaˊnka",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "Told in the village of {Seda'nka}."
+  },
+  "26": {
+   "text": "139. How Kutq jumped into a Whale.*",
+   "native": "Kutq",
+   "as_typed": "139. How {Kutq} jumped into a Whale.*",
+   "second": {
+    "90": {
+     "read": "a Whale.*",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "Raven (Kutq) walked along the sand-spit, and found a small seal. He",
+   "native": "Kutq",
+   "meaning": {
+    "Kutq": "Raven"
+   },
+   "as_typed": "Raven ({Kutq}) walked along the sand-spit, and found a small seal. He"
+  },
+  "28": {
+   "text": "said, “If you were a good find, you would not be so far from the water;”"
+  },
+  "29": {
+   "text": "and he pushed it back into the sea with his toe. Then he walked on, and"
+  },
+  "30": {
+   "text": "found a spotted-seal. “If you were a good catch, you would not lie so far"
+  },
+  "31": {
+   "text": "from the water.” After that he found a big ground-seal, and treated it in"
+  },
+  "32": {
+   "text": "the same manner. Then he did the same with a white-whale, and with an old"
+  },
+  "33": {
+   "text": "bowhead-whale. At last he found a finback-whale, and then he said, “This"
+  },
+  "34": {
+   "text": "is a good thing.” He shouted to the people of the village, “I have found a"
+  },
+  "35": {
+   "text": "whale!” Then the Koryak reindeer-breeders were seen hurrying to the whale"
+  },
+  "36": {
+   "text": "from various directions. They had large knives. Raven was so frightened",
+   "note": "small speck below 'had'",
+   "class": "artifact"
+  },
+  "37": {
+   "text": "that he jumped into the mouth of the whale-carcass. He found there plenty"
+  },
+  "38": {
+   "text": "of oil, and, filling his mouth with it, he jumped out and flew away. A Fox"
+  },
+  "39": {
+   "text": "woman saw him, and asked, “From where are you?” — “Yum, yum,”¹ replied"
+  },
+  "40": {
+   "text": "¹ Yuˊñyuñ — the whale. Raven tried to say, “From the whale,” without opening his mouth.",
+   "native": "Yuˊñyuñ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Yuˊñyuñ": "the whale"
+   },
+   "as_typed": "¹ {?Yu'n~yun~} — the whale. Raven tried to say, “From the whale,” without opening his mouth."
+  }
+ }
+}

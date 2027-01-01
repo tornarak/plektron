@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-106.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-106.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-106" HPOS="1395" VPOS="1054" WIDTH="3550" HEIGHT="5341"><TextLine ID="mz_1-106_l2" HPOS="1425" VPOS="1054" WIDTH="129" HEIGHT="116" BASELINE="1429 1145 1554 1137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1425 1087 1429 1145 1429 1170 1554 1162 1554 1137 1541 1054 1441 1062 1425 1087"/>
+                        </Shape>
+                        <String CONTENT="78"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l1" HPOS="2554" VPOS="1054" WIDTH="1221" HEIGHT="108" BASELINE="2558 1133 3775 1120" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3762 1070 3720 1054 2554 1062 2558 1133 2558 1162 3775 1150 3775 1120 3766 1079 3762 1070"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l3" HPOS="1620" VPOS="1258" WIDTH="3321" HEIGHT="117" BASELINE="1620 1345 4941 1345" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4912 1279 4870 1279 4829 1275 4787 1275 4779 1270 4770 1279 4708 1270 4704 1270 4662 1266 4620 1266 4587 1262 4533 1279 3712 1258 3708 1258 3704 1258 3625 1279 3537 1258 3533 1258 3529 1258 3408 1279 3350 1258 3345 1258 3341 1258 3337 1258 3283 1279 3258 1258 3254 1258 3250 1258 3245 1258 3241 1258 3170 1279 3083 1258 3079 1258 3075 1258 3070 1258 3000 1279 2825 1258 2820 1258 2816 1258 2754 1279 2658 1258 2654 1258 2650 1258 2645 1258 2620 1279 2570 1258 2566 1258 2562 1258 2558 1258 2554 1258 2525 1283 2150 1283 2029 1258 2025 1258 2020 1258 1975 1279 1887 1258 1883 1258 1879 1258 1875 1258 1812 1279 1658 1258 1654 1258 1650 1258 1645 1258 1620 1275 1620 1345 1620 1375 4941 1375 4941 1345 4941 1283 4920 1279 4912 1279"/>
+                        </Shape>
+                        <String CONTENT="The Putting-away of the Skin Boat for the Winter. — Soon after the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l4" HPOS="1400" VPOS="1370" WIDTH="3537" HEIGHT="130" BASELINE="1404 1466 4937 1454" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 1466 1404 1500 4933 1487 4937 1454 4929 1395 4825 1370 4820 1370 4816 1370 4770 1395 4162 1395 4116 1370 4112 1370 4108 1370 4104 1370 4025 1391 3983 1370 3979 1370 3975 1370 3970 1370 3895 1391 3862 1370 3858 1370 3854 1370 3850 1370 3687 1395 3570 1375 3566 1375 3562 1375 3520 1395 3183 1375 3179 1375 3033 1395 2979 1375 2975 1375 2970 1375 2833 1395 2712 1375 2708 1375 2704 1375 2700 1375 2666 1395 2445 1379 2441 1379 2437 1379 2433 1379 2408 1400 2379 1379 2375 1379 2370 1379 2366 1379 2054 1400 2025 1379 2020 1379 2016 1379 1720 1379 1716 1379 1712 1379 1666 1400 1479 1379 1475 1379 1470 1379 1400 1404 1404 1466"/>
+                        </Shape>
+                        <String CONTENT="whale festival, the Maritime Koryak celebrate the festival of putting away the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l5" HPOS="1400" VPOS="1500" WIDTH="3541" HEIGHT="116" BASELINE="1400 1583 4941 1583" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 1583 1400 1616 4937 1616 4941 1583 4933 1516 4479 1520 4379 1500 4375 1500 4370 1500 4366 1500 4333 1525 3958 1525 3854 1500 3850 1500 3725 1520 3637 1500 3633 1500 3629 1500 3625 1500 3579 1520 3404 1500 3400 1500 3158 1520 2850 1500 2845 1500 2750 1520 2716 1500 2712 1500 2708 1500 2408 1500 2404 1500 2266 1520 2204 1500 2200 1500 2195 1500 2191 1500 2141 1520 1966 1500 1962 1500 1745 1520 1645 1500 1641 1500 1637 1500 1583 1520 1458 1500 1454 1500 1450 1500 1400 1520 1400 1583"/>
+                        </Shape>
+                        <String CONTENT="skin boat. This is called Menaᵋtvaˊñtara, which literally means, “Let us pull"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l6" HPOS="1400" VPOS="1620" WIDTH="3541" HEIGHT="113" BASELINE="1400 1704 4941 1704" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 1704 1400 1733 4937 1733 4941 1704 4937 1645 4833 1620 4829 1620 4716 1641 4550 1620 4545 1620 4541 1620 4479 1641 4362 1620 4358 1620 3800 1641 3762 1620 3758 1620 3754 1620 3520 1620 3516 1620 3512 1620 3454 1641 3395 1620 3391 1620 3387 1620 3383 1620 3316 1641 3145 1620 3141 1620 2987 1641 2925 1620 2920 1620 2916 1620 2912 1620 2841 1641 2583 1620 2579 1620 2575 1620 2491 1641 2425 1620 2420 1620 2416 1620 2312 1641 2208 1620 2204 1620 2200 1620 2133 1641 2012 1620 2008 1620 1900 1641 1800 1620 1795 1620 1608 1641 1504 1620 1500 1620 1400 1641 1400 1704"/>
+                        </Shape>
+                        <String CONTENT="ashore the skin boat.” While the whale festival is celebrated by the entire"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l7" HPOS="1400" VPOS="1733" WIDTH="3541" HEIGHT="142" BASELINE="1404 1825 4941 1816" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 1825 1404 1854 2504 1875 2508 1875 2512 1875 2516 1875 2550 1854 3691 1870 3695 1870 3858 1850 4237 1870 4241 1870 4245 1870 4304 1850 4429 1870 4433 1870 4437 1870 4495 1850 4741 1870 4745 1870 4937 1845 4941 1816 4937 1762 4845 1733 4841 1733 4837 1733 4833 1733 4783 1758 4587 1733 4583 1733 4579 1733 4525 1762 4416 1762 4379 1733 4375 1733 4370 1733 4366 1733 4362 1733 4308 1758 4179 1733 4175 1733 4170 1733 4166 1733 4120 1762 3604 1762 3550 1733 3545 1733 3541 1733 3412 1754 3358 1733 3354 1733 3350 1733 3345 1733 3341 1733 3304 1762 3154 1762 3029 1737 3025 1737 3020 1737 3016 1737 2987 1762 2900 1737 2895 1737 2891 1737 2679 1758 2616 1737 2612 1737 2608 1737 2604 1737 2537 1762 2479 1737 2475 1737 2470 1737 2345 1758 2287 1737 2283 1737 2279 1737 2275 1737 2270 1737 2233 1766 2091 1766 2016 1737 2012 1737 2008 1737 2004 1737 1954 1762 1820 1737 1816 1737 1812 1737 1704 1762 1466 1737 1462 1737 1458 1737 1400 1762 1404 1825"/>
+                        </Shape>
+                        <String CONTENT="village, this is a family festival. Every family puts away for the winter its"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l8" HPOS="1400" VPOS="1858" WIDTH="3541" HEIGHT="117" BASELINE="1404 1945 4941 1937" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 1945 1404 1975 4937 1966 4941 1937 4933 1879 3170 1858 3166 1858 3162 1858 3087 1879 1675 1862 1670 1862 1400 1883 1404 1945"/>
+                        </Shape>
+                        <String CONTENT="own skin boat. Guests are not invited for that event, and no special food is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l9" HPOS="1395" VPOS="1975" WIDTH="3546" HEIGHT="133" BASELINE="1400 2070 4941 2058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 2070 1400 2108 4937 2087 4941 2058 4933 2000 4762 1975 4758 1975 4754 1975 4750 1975 4712 1995 4120 1975 4116 1975 4112 1975 4108 1975 4075 2000 3754 2000 2700 1979 2695 1979 2575 2004 2545 1983 2541 1983 2537 1983 2179 1983 2175 1983 2170 1983 2116 2004 1920 1983 1916 1983 1912 1983 1837 2004 1762 1983 1758 1983 1754 1983 1395 2008 1400 2070"/>
+                        </Shape>
+                        <String CONTENT="prepared. This festival is celebrated at the first new moon following the close"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l10" HPOS="1404" VPOS="2125" WIDTH="3537" HEIGHT="91" BASELINE="1404 2179 4941 2179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 2179 1404 2216 4941 2216 4941 2179 4941 2125 1404 2125 1404 2179"/>
+                        </Shape>
+                        <String CONTENT="of the hunting-season. First of all, the covering of seal-skins is taken off the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l11" HPOS="1404" VPOS="2245" WIDTH="3537" HEIGHT="92" BASELINE="1404 2304 4941 2304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 2304 1404 2337 4941 2337 4941 2304 4941 2245 1404 2245 1404 2304"/>
+                        </Shape>
+                        <String CONTENT="wooden frame of the boat, on the beach. Then the fire in the house is put"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l12" HPOS="1404" VPOS="2337" WIDTH="3533" HEIGHT="121" BASELINE="1408 2425 4937 2416" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 2425 1408 2458 4933 2450 4937 2416 4925 2354 4537 2358 4487 2337 4483 2337 4479 2337 4475 2337 4470 2337 4437 2358 4395 2337 4391 2337 4387 2337 4383 2337 4379 2337 4341 2362 4025 2362 3991 2337 3987 2337 3983 2337 3766 2337 3762 2337 3483 2358 3416 2337 3412 2337 3408 2337 3404 2337 3337 2358 3195 2337 3191 2337 3187 2337 3183 2337 3158 2362 3083 2341 3079 2341 3075 2341 3070 2341 2995 2362 2650 2341 2645 2341 2537 2362 2445 2341 2441 2341 2437 2341 2433 2341 2379 2362 2316 2341 2312 2341 2308 2341 2150 2362 1991 2341 1987 2341 1862 2362 1683 2341 1679 2341 1675 2341 1670 2341 1641 2362 1533 2345 1529 2345 1404 2366 1408 2425"/>
+                        </Shape>
+                        <String CONTENT="out. The ashes and all refuse on the hearth are picked up, carried out, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l13" HPOS="1395" VPOS="2454" WIDTH="3542" HEIGHT="125" BASELINE="1400 2550 4937 2537" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 2550 1400 2579 4933 2566 4937 2537 4929 2479 4829 2454 4825 2454 4820 2454 4779 2475 4216 2454 4212 2454 4208 2454 4204 2454 4175 2479 3925 2479 3866 2454 3862 2454 3858 2454 3625 2479 3595 2458 3591 2458 3587 2458 3583 2458 3579 2458 3529 2479 3462 2458 3458 2458 3454 2458 3162 2479 3054 2458 3050 2458 2804 2479 2612 2458 2608 2458 2604 2458 2600 2458 2554 2483 1441 2462 1437 2462 1433 2462 1429 2462 1395 2479 1400 2550"/>
+                        </Shape>
+                        <String CONTENT="thrown at the foot of one of the guardians of the habitation standing in the settle-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l14" HPOS="1404" VPOS="2604" WIDTH="3533" HEIGHT="96" BASELINE="1404 2662 4937 2662" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 2662 1404 2700 4937 2700 4937 2662 4937 2604 1404 2604 1404 2662"/>
+                        </Shape>
+                        <String CONTENT="ment, preferably near the one belonging to the family which puts away its boat."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l15" HPOS="1404" VPOS="2716" WIDTH="3537" HEIGHT="100" BASELINE="1404 2783 4941 2783" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 2783 1404 2816 4941 2816 4941 2783 4941 2716 1404 2716 1404 2783"/>
+                        </Shape>
+                        <String CONTENT="It is supposed that by putting out the old fire, and removing the ashes and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l16" HPOS="1400" VPOS="2816" WIDTH="3541" HEIGHT="121" BASELINE="1404 2908 4941 2895" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 2908 1404 2937 4937 2929 4941 2895 4933 2841 4825 2816 4820 2816 4816 2816 4766 2841 4308 2841 4179 2816 4175 2816 4170 2816 4166 2816 4137 2841 3862 2841 3808 2816 3804 2816 3800 2816 3795 2816 3791 2816 3750 2841 3679 2820 3675 2820 3670 2820 3666 2820 3600 2841 3283 2820 3279 2820 2895 2841 2766 2820 2762 2820 2537 2845 2416 2825 2412 2825 2187 2845 2154 2825 2150 2825 2145 2825 1791 2825 1787 2825 1670 2845 1504 2825 1500 2825 1495 2825 1400 2850 1404 2908"/>
+                        </Shape>
+                        <String CONTENT="refuse, all hostile spirits are also removed from the house. Then a new fire"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l17" HPOS="1400" VPOS="2937" WIDTH="3541" HEIGHT="121" BASELINE="1404 3029 4941 3020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 3029 1404 3058 4937 3050 4941 3020 4937 2962 4887 2937 4883 2937 4879 2937 4875 2937 4829 2958 4662 2937 4658 2937 4654 2937 4612 2958 4533 2937 4529 2937 4525 2937 4520 2937 4470 2958 4441 2937 4437 2937 4433 2937 4429 2937 4425 2937 4379 2962 4091 2962 4058 2937 4054 2937 4050 2937 4045 2937 4041 2937 3987 2958 3958 2937 3954 2937 3950 2937 3945 2937 3850 2958 3758 2937 3754 2937 3750 2937 3137 2962 2937 2941 2933 2941 2929 2941 2866 2962 2683 2941 2679 2941 2675 2941 2608 2962 2541 2941 2537 2941 2533 2941 2529 2941 2462 2966 2187 2966 2150 2941 2145 2941 2141 2941 2137 2941 1400 2954 1404 3029"/>
+                        </Shape>
+                        <String CONTENT="is started outside, near the boat, by means of a drill and the sacred fire-board."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l18" HPOS="1400" VPOS="3054" WIDTH="3541" HEIGHT="125" BASELINE="1404 3150 4941 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 3150 1404 3179 4937 3166 4941 3137 4933 3079 4729 3054 4725 3054 4720 3054 4716 3054 4683 3079 4287 3079 4241 3054 4237 3054 4233 3054 4050 3075 4008 3054 4004 3054 4000 3054 3995 3054 3925 3075 3816 3054 3812 3054 3808 3054 3754 3079 3725 3058 3720 3058 3716 3058 3712 3058 3708 3058 3641 3079 3270 3058 3266 3058 3262 3058 3179 3079 3095 3058 3091 3058 3087 3058 2929 3079 2870 3058 2866 3058 2862 3058 2858 3058 2783 3079 2583 3058 2579 3058 2575 3058 2570 3058 2529 3083 1445 3062 1441 3062 1437 3062 1433 3062 1400 3079 1404 3150"/>
+                        </Shape>
+                        <String CONTENT="After a flame has been obtained, a fire is built of alder-branches; and pieces"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l19" HPOS="1400" VPOS="3179" WIDTH="3541" HEIGHT="125" BASELINE="1404 3258 4941 3266" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 3258 1400 3295 4933 3304 4941 3266 4937 3208 4816 3183 4608 3183 4604 3183 4600 3183 4595 3183 4566 3204 4379 3183 4375 3183 2975 3200 2916 3179 2912 3179 2908 3179 2904 3179 2837 3200 2562 3179 2558 3179 2554 3179 2491 3200 2425 3179 2420 3179 2416 3179 2250 3200 2116 3179 2112 3179 2004 3200 1925 3179 1920 3179 1916 3179 1912 3179 1858 3200 1708 3179 1704 3179 1404 3195 1404 3258"/>
+                        </Shape>
+                        <String CONTENT="of seal and white-whale fat are thrown into it as a sacrificial offering. During"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l20" HPOS="1404" VPOS="3325" WIDTH="3537" HEIGHT="95" BASELINE="1404 3383 4941 3383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 3383 1404 3420 4941 3420 4941 3383 4941 3325 1404 3325 1404 3383"/>
+                        </Shape>
+                        <String CONTENT="the ceremony the mouth of the sacred fire-board is smeared with fat, its eyes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l21" HPOS="1400" VPOS="3416" WIDTH="3529" HEIGHT="121" BASELINE="1404 3508 4929 3500" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 3508 1404 3537 4925 3529 4929 3500 4916 3425 4070 3437 4016 3416 4012 3416 4008 3416 4004 3416 3950 3437 3800 3416 3795 3416 3791 3416 3750 3437 3550 3416 3545 3416 3541 3416 3454 3437 3400 3416 3395 3416 3391 3416 3387 3416 3383 3416 3350 3441 2920 3441 2866 3420 2862 3420 2858 3420 2854 3420 2804 3441 2754 3420 2750 3420 2745 3420 2537 3441 2437 3420 2433 3420 2429 3420 2387 3441 2341 3420 2337 3420 2333 3420 2191 3441 2062 3420 2058 3420 2054 3420 1979 3441 1908 3420 1904 3420 1900 3420 1783 3441 1662 3420 1658 3420 1400 3445 1404 3508"/>
+                        </Shape>
+                        <String CONTENT="are cleaned with a knife, and they say to it, “Behold! the sea now frozen!”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l22" HPOS="1400" VPOS="3529" WIDTH="1341" HEIGHT="154" BASELINE="1404 3633 2741 3620" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 3633 1404 3658 1516 3683 1520 3683 2741 3654 2741 3620 2733 3558 2558 3533 2554 3533 2550 3533 2500 3554 2425 3529 2420 3529 2416 3529 2412 3529 2408 3529 2366 3558 2095 3558 1987 3533 1983 3533 1979 3533 1975 3533 1920 3558 1725 3537 1720 3537 1716 3537 1712 3537 1675 3562 1645 3537 1641 3537 1637 3537 1437 3537 1433 3537 1429 3537 1425 3537 1425 3541 1400 3558 1404 3633"/>
+                        </Shape>
+                        <String CONTENT="(Qɪhiteˊhin aˊñqan g̣eqiˊtalin!)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l23" HPOS="1625" VPOS="3662" WIDTH="3316" HEIGHT="113" BASELINE="1625 3741 4941 3741" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1625 3741 1625 3775 4941 3775 4941 3741 4941 3687 4462 3687 4429 3662 4425 3662 4420 3662 4416 3662 4412 3662 4354 3683 4175 3662 4170 3662 4166 3662 4108 3683 4033 3662 4029 3662 4025 3662 3833 3683 3583 3662 3579 3662 3575 3662 3508 3683 3412 3662 3408 3662 3404 3662 3333 3683 1625 3666 1625 3741"/>
+                        </Shape>
+                        <String CONTENT="When the fire outside has gone out, the frame of the boat is put away"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l24" HPOS="1404" VPOS="3783" WIDTH="3541" HEIGHT="112" BASELINE="1404 3866 4945 3866" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 3866 1404 3895 4941 3895 4945 3866 4941 3808 4716 3808 4687 3783 4683 3783 4679 3783 4675 3783 4562 3804 4062 3783 4058 3783 4054 3783 4050 3783 4012 3808 3716 3808 3637 3783 3633 3783 3629 3783 3379 3804 3275 3783 3270 3783 3266 3783 3187 3804 2966 3783 2962 3783 2958 3783 2954 3783 2920 3808 2654 3808 2545 3783 2541 3783 2537 3783 2495 3804 2391 3783 2387 3783 2383 3783 2379 3783 2354 3804 2325 3783 2320 3783 2316 3783 2029 3783 2025 3783 2020 3783 2016 3783 1983 3808 1720 3808 1608 3783 1604 3783 1404 3804 1404 3866"/>
+                        </Shape>
+                        <String CONTENT="on the snow behind the houses. Then the people enter the house and start"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l25" HPOS="1404" VPOS="3904" WIDTH="3541" HEIGHT="112" BASELINE="1404 3987 4945 3987" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 3987 1404 4016 4941 4016 4945 3987 4941 3929 4425 3904 4420 3904 4112 3925 4004 3904 4000 3904 3995 3904 3954 3925 3858 3904 3854 3904 3850 3904 3800 3925 3608 3904 3604 3904 3600 3904 3595 3904 3566 3929 3345 3929 3220 3904 3216 3904 3212 3904 3150 3925 3041 3904 3037 3904 2879 3925 2770 3904 2766 3904 2762 3904 2683 3925 2504 3904 2500 3904 2404 3925 2316 3904 2312 3904 2308 3904 2179 3925 2150 3904 2145 3904 2141 3904 1937 3904 1933 3904 1929 3904 1887 3925 1766 3904 1762 3904 1758 3904 1754 3904 1725 3929 1404 3929 1404 3987"/>
+                        </Shape>
+                        <String CONTENT="a new fire inside. In olden times the fire was brought from outside; but at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l26" HPOS="1400" VPOS="4020" WIDTH="3545" HEIGHT="130" BASELINE="1404 4112 4945 4100" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 4112 1404 4150 4941 4125 4945 4100 4937 4045 4595 4020 4591 4020 4300 4041 4195 4020 4191 4020 4187 4020 4108 4041 4020 4020 4016 4020 4012 4020 3900 4041 3841 4020 3837 4020 3833 4020 3708 4045 2891 4025 2887 4025 2625 4045 2591 4025 2587 4025 2583 4025 2579 4025 2408 4050 2362 4029 2358 4029 2354 4029 2004 4050 1920 4029 1916 4029 1912 4029 1908 4029 1904 4029 1875 4050 1704 4029 1700 4029 1400 4054 1404 4112"/>
+                        </Shape>
+                        <String CONTENT="present it is started with a strike-a-light or a match. In those settlements"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l27" HPOS="1404" VPOS="4166" WIDTH="3537" HEIGHT="92" BASELINE="1404 4225 4941 4225" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 4225 1404 4258 4941 4258 4941 4225 4941 4166 1404 4166 1404 4225"/>
+                        </Shape>
+                        <String CONTENT="that are nearer to Kamchatka, and which have become more or less Rus-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l28" HPOS="1400" VPOS="4258" WIDTH="3545" HEIGHT="121" BASELINE="1404 4350 4945 4341" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 4350 1404 4379 4941 4370 4945 4341 4937 4283 4433 4283 4387 4258 4383 4258 4379 4258 4375 4258 4370 4258 4341 4283 4137 4283 4087 4258 4083 4258 4079 4258 3966 4279 3825 4258 3820 4258 3670 4279 3616 4258 3612 4258 3608 4258 3604 4258 3541 4279 3466 4258 3462 4258 3458 4258 3454 4258 3450 4258 3425 4279 3375 4258 3370 4258 3366 4258 3166 4283 3004 4262 3000 4262 2995 4262 2929 4283 2583 4262 2579 4262 2575 4262 2570 4262 2545 4283 2487 4262 2483 4262 2479 4262 2291 4283 2070 4262 2066 4262 2062 4262 1979 4283 1870 4262 1866 4262 1862 4262 1791 4283 1766 4262 1762 4262 1758 4262 1458 4262 1454 4262 1450 4262 1400 4283 1404 4350"/>
+                        </Shape>
+                        <String CONTENT="sianized, the drilling of fire on the sacred fire-board is observed as a mere"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l29" HPOS="1408" VPOS="4383" WIDTH="3537" HEIGHT="112" BASELINE="1408 4466 4945 4466" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 4466 1408 4495 4945 4495 4945 4466 4945 4408 4841 4383 4837 4383 4833 4383 4775 4404 3729 4383 3725 4383 3720 4383 3641 4404 3545 4383 3541 4383 3312 4404 3220 4383 3216 4383 3212 4383 3208 4383 3145 4404 3066 4383 3062 4383 3058 4383 2787 4404 2712 4383 2708 4383 2704 4383 2437 4404 2266 4383 2262 4383 2258 4383 2254 4383 2225 4408 2029 4408 1829 4383 1825 4383 1820 4383 1775 4408 1408 4408 1408 4466"/>
+                        </Shape>
+                        <String CONTENT="matter of form. The people merely insert the drill with the bow into the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l30" HPOS="1400" VPOS="4495" WIDTH="3487" HEIGHT="121" BASELINE="1404 4575 4887 4583" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 4575 1400 4608 4879 4616 4887 4583 4887 4525 4820 4500 4816 4500 4812 4500 4654 4525 4458 4525 4429 4500 4425 4500 4420 4500 4416 4500 4262 4520 4233 4500 4229 4500 4225 4500 4220 4500 4037 4520 3783 4500 3779 4500 3608 4520 3550 4500 3545 4500 3541 4500 3537 4500 3458 4520 3379 4500 3375 4500 3370 4500 3270 4520 3216 4500 3212 4500 3208 4500 3204 4500 3145 4520 3029 4495 3025 4495 3020 4495 2970 4516 2916 4495 2912 4495 2908 4495 2904 4495 2820 4516 2691 4495 2687 4495 2683 4495 2633 4516 2562 4495 2558 4495 2554 4495 2550 4495 2491 4516 2466 4495 2462 4495 2458 4495 2454 4495 2320 4520 2108 4520 2079 4495 2075 4495 2070 4495 2066 4495 1908 4516 1795 4495 1791 4495 1787 4495 1733 4516 1683 4495 1679 4495 1675 4495 1670 4495 1666 4495 1637 4516 1562 4495 1558 4495 1554 4495 1404 4508 1404 4575"/>
+                        </Shape>
+                        <String CONTENT="little hole of the sacred fire-board; but the fire is really started with a match."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l31" HPOS="1616" VPOS="4620" WIDTH="3325" HEIGHT="117" BASELINE="1620 4708 4941 4700" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1620 4708 1620 4737 4937 4729 4941 4700 4933 4645 4779 4620 4775 4620 4770 4620 4720 4645 4033 4645 3920 4620 3916 4620 3912 4620 3829 4641 3804 4620 3800 4620 3795 4620 3541 4620 3537 4620 3533 4620 3491 4641 3387 4620 3383 4620 3204 4645 3129 4625 3125 4625 3120 4625 2058 4645 1929 4625 1925 4625 1920 4625 1875 4645 1658 4625 1654 4625 1650 4625 1645 4625 1616 4641 1620 4708"/>
+                        </Shape>
+                        <String CONTENT="After the new fire has been built on the hearth, the outer entrance-door"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l32" HPOS="1400" VPOS="4737" WIDTH="3541" HEIGHT="121" BASELINE="1404 4829 4941 4820" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 4829 1404 4858 4937 4854 4941 4820 4933 4762 4470 4737 4466 4737 4462 4737 4416 4758 4366 4737 4362 4737 4358 4737 4250 4758 4204 4737 4200 4737 4195 4737 4191 4737 4187 4737 4154 4762 3775 4762 3712 4737 3708 4737 3704 4737 3545 4758 3487 4737 3483 4737 3479 4737 3291 4758 3170 4737 3166 4737 3162 4737 3091 4762 3062 4741 3058 4741 3054 4741 3050 4741 2525 4762 2366 4741 2362 4741 2358 4741 2295 4762 2141 4741 2137 4741 2133 4741 2129 4741 2100 4762 1916 4741 1912 4741 1691 4762 1479 4741 1475 4741 1470 4741 1400 4762 1404 4829"/>
+                        </Shape>
+                        <String CONTENT="of the porch is boarded up, covered with earth and snow, and a ladder is put"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l33" HPOS="1404" VPOS="4862" WIDTH="3537" HEIGHT="113" BASELINE="1404 4950 4941 4950" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 4950 1404 4975 4941 4975 4941 4950 4941 4879 4912 4862 4908 4862 4904 4862 4900 4862 4895 4862 4816 4883 4595 4862 4591 4862 4587 4862 4529 4883 4166 4862 4162 4862 4158 4862 4104 4883 4045 4862 4041 4862 4037 4862 4033 4862 3987 4883 3862 4862 3683 4862 3679 4862 3675 4862 3670 4862 3645 4883 3575 4862 3570 4862 3566 4862 3450 4887 2987 4887 2920 4862 2916 4862 2912 4862 2908 4862 2841 4883 2675 4862 2670 4862 2450 4883 2287 4862 2283 4862 2087 4883 2058 4862 2054 4862 2050 4862 2045 4862 2041 4862 1975 4883 1712 4862 1708 4862 1704 4862 1641 4883 1404 4879 1404 4950"/>
+                        </Shape>
+                        <String CONTENT="into the smoke-hole. During the summer this ladder is kept on the roof."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l34" HPOS="1400" VPOS="4995" WIDTH="3541" HEIGHT="100" BASELINE="1404 5066 4941 5058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 5066 1404 5095 4937 5091 4941 5058 4929 4995 1400 4995 1404 5066"/>
+                        </Shape>
+                        <String CONTENT="Its top, which has a carved face, and its foot, are smeared with fat, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l35" HPOS="1400" VPOS="5116" WIDTH="3541" HEIGHT="100" BASELINE="1404 5179 4941 5187" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 5179 1400 5208 4933 5216 4941 5187 4937 5125 1404 5116 1404 5179"/>
+                        </Shape>
+                        <String CONTENT="charmed by means of an incantation, in order that the ladder may not admit"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l36" HPOS="1400" VPOS="5216" WIDTH="3537" HEIGHT="142" BASELINE="1404 5312 4937 5300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 5312 1404 5337 1550 5358 1554 5358 1558 5358 1562 5358 1595 5337 3229 5354 3233 5354 3375 5333 4933 5333 4937 5300 4929 5241 4725 5216 4720 5216 4520 5237 4487 5216 4483 5216 4479 5216 4475 5216 4470 5216 4412 5237 4362 5216 4358 5216 4354 5216 4216 5237 4158 5216 4154 5216 4150 5216 4145 5216 4100 5237 4050 5216 4045 5216 4041 5216 4037 5216 4033 5216 4004 5241 3816 5241 3762 5216 3758 5216 3754 5216 3750 5216 3658 5241 3625 5220 3620 5220 3616 5220 3612 5220 3608 5220 3554 5241 3341 5220 3337 5220 3162 5241 3091 5220 3087 5220 3083 5220 3079 5220 3075 5220 3041 5241 2966 5220 2962 5220 2958 5220 2858 5241 2691 5220 2687 5220 2570 5245 1629 5225 1625 5225 1400 5250 1404 5312"/>
+                        </Shape>
+                        <String CONTENT="any kalau into the house. The placing of the ladder and the closing of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l37" HPOS="1400" VPOS="5337" WIDTH="3537" HEIGHT="138" BASELINE="1404 5433 4937 5425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 5433 1404 5475 4933 5475 4937 5425 4933 5362 4883 5337 4879 5337 4875 5337 4870 5337 4866 5337 4829 5358 3712 5337 3708 5337 3495 5358 3345 5337 3341 5337 3145 5362 2983 5341 2979 5341 2275 5362 2195 5341 2191 5341 2187 5341 2183 5341 2108 5362 2000 5341 1995 5341 1887 5362 1604 5341 1600 5341 1400 5366 1404 5433"/>
+                        </Shape>
+                        <String CONTENT="porch-door take place in those settlements that are inhabited all the year round,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l38" HPOS="1400" VPOS="5462" WIDTH="3541" HEIGHT="113" BASELINE="1404 5550 4941 5541" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 5550 1404 5575 4937 5566 4941 5541 4933 5483 3170 5462 3166 5462 2937 5483 1608 5466 1604 5466 1400 5487 1404 5550"/>
+                        </Shape>
+                        <String CONTENT="as, for instance, in the village of Kuel. In settlements that serve only as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l39" HPOS="1408" VPOS="5583" WIDTH="3533" HEIGHT="117" BASELINE="1408 5666 4941 5666" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 5666 1408 5700 4941 5700 4941 5666 4937 5595 4320 5604 4216 5583 4212 5583 4208 5583 4154 5604 4037 5583 4033 5583 4029 5583 4025 5583 3995 5608 3804 5608 3650 5583 3645 5583 3341 5604 3283 5583 3279 5583 3275 5583 3270 5583 3229 5604 2954 5583 2950 5583 2945 5583 2904 5604 2800 5583 2795 5583 2791 5583 2787 5583 2758 5608 2554 5608 2441 5583 2437 5583 2433 5583 2391 5604 2237 5583 2233 5583 2037 5604 1858 5583 1854 5583 1691 5604 1495 5583 1491 5583 1487 5583 1408 5604 1408 5666"/>
+                        </Shape>
+                        <String CONTENT="winter residences, like Paren, the ladder is not taken out for the summer, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l40" HPOS="1404" VPOS="5729" WIDTH="1479" HEIGHT="87" BASELINE="1404 5783 2883 5783" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 5783 1404 5816 2883 5816 2883 5783 2883 5729 1404 5729 1404 5783"/>
+                        </Shape>
+                        <String CONTENT="the outer door is never opened:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l41" HPOS="1620" VPOS="5845" WIDTH="3325" HEIGHT="92" BASELINE="1620 5904 4945 5904" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1620 5904 1620 5937 4945 5937 4945 5904 4945 5845 1620 5845 1620 5904"/>
+                        </Shape>
+                        <String CONTENT="After the dwelling has been arranged for the winter, a ceremony is per-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l42" HPOS="1400" VPOS="5945" WIDTH="3541" HEIGHT="113" BASELINE="1404 6029 4941 6020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 6029 1404 6058 4937 6050 4941 6020 4933 5954 1429 5945 1425 5945 1420 5945 1416 5945 1400 5954 1404 6029"/>
+                        </Shape>
+                        <String CONTENT="formed symbolizing the departure of the boat on a journey out to sea. Forked"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l43" HPOS="1400" VPOS="6066" WIDTH="3545" HEIGHT="121" BASELINE="1404 6150 4945 6141" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 6150 1404 6170 4912 6187 4916 6187 4920 6187 4925 6187 4945 6166 4945 6141 4937 6083 1462 6066 1458 6066 1454 6066 1400 6087 1404 6150"/>
+                        </Shape>
+                        <String CONTENT="alder-branches are put on the frame of the boat at the places where the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-106_l44" HPOS="1404" VPOS="6179" WIDTH="3533" HEIGHT="216" BASELINE="1408 6266 4937 6258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 6266 1408 6395 1733 6391 1737 6391 1741 6391 1850 6312 1941 6329 1945 6329 1950 6329 1954 6329 1995 6295 2187 6291 2316 6316 2320 6316 2325 6316 2404 6287 2437 6312 2441 6312 2445 6312 2450 6312 2745 6295 2991 6333 2995 6333 3000 6333 3004 6333 3058 6300 3704 6312 3708 6312 3712 6312 3716 6312 3754 6287 3791 6312 3795 6312 3800 6312 3804 6312 4295 6312 4333 6337 4337 6337 4341 6337 4345 6337 4575 6300 4870 6337 4875 6337 4879 6337 4937 6316 4937 6258 4929 6204 4070 6179 4066 6179 4062 6179 3979 6200 3841 6179 3837 6179 3725 6200 3620 6179 3616 6179 3612 6179 3537 6200 3437 6179 3433 6179 3283 6200 3183 6179 3179 6179 3058 6204 2620 6183 2616 6183 2612 6183 2608 6183 2575 6208 2379 6208 2254 6183 2250 6183 2245 6183 2204 6204 2129 6183 2125 6183 2120 6183 1941 6204 1866 6183 1862 6183 1858 6183 1854 6183 1850 6183 1816 6208 1404 6208 1408 6266"/>
+                        </Shape>
+                        <String CONTENT="oarsmen sit, and also on the stern, while a bundle of sacrificial grass is hung"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

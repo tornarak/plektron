@@ -1,0 +1,307 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-019.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-019.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-019" HPOS="1066" VPOS="1983" WIDTH="3571" HEIGHT="4571"><TextLine ID="mz_1-019_l1" HPOS="2266" VPOS="1983" WIDTH="1204" HEIGHT="192" BASELINE="2266 2145 3470 2145" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2266 2145 2266 2175 3470 2175 3470 2145 3470 2050 2975 2050 2879 1983 2875 1983 2870 1983 2700 1983 2695 1983 2691 1983 2687 1983 2687 1987 2625 2045 2483 2045 2425 1987 2425 1983 2420 1983 2416 1983 2266 1983 2266 2145"/>
+                        </Shape>
+                        <String CONTENT="THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l2" HPOS="2366" VPOS="2454" WIDTH="959" HEIGHT="121" BASELINE="2370 2541 3325 2533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2370 2541 2370 2575 3320 2566 3325 2533 3312 2454 2366 2458 2370 2541"/>
+                        </Shape>
+                        <String CONTENT="INTRODUCTORY."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l3" HPOS="1275" VPOS="2679" WIDTH="3341" HEIGHT="116" BASELINE="1279 2766 4616 2758" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4608 2712 4566 2708 4525 2708 4483 2704 4441 2700 4433 2700 4400 2700 4387 2695 3575 2679 3570 2679 3566 2679 3520 2700 3441 2679 3437 2679 3433 2679 3429 2679 3425 2679 3391 2700 3279 2679 3275 2679 3020 2700 2958 2679 2954 2679 2950 2679 2779 2704 2629 2683 2625 2683 2620 2683 2541 2704 2062 2683 2058 2683 1954 2704 1733 2683 1729 2683 1612 2704 1491 2683 1487 2683 1483 2683 1412 2704 1300 2683 1295 2683 1291 2683 1287 2683 1287 2687 1275 2695 1279 2766 1279 2795 4612 2787 4616 2758 4608 2712 4608 2712"/>
+                        </Shape>
+                        <String CONTENT="IN the winter of 1900-01 I carried on ethnological studies among the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l4" HPOS="1070" VPOS="2795" WIDTH="3542" HEIGHT="142" BASELINE="1075 2887 4612 2875" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1075 2887 1075 2916 2229 2937 2233 2937 2487 2912 2866 2933 2870 2937 3116 2937 3116 2933 3120 2933 3125 2933 3158 2912 4608 2912 4612 2875 4604 2816 3504 2795 3500 2795 3345 2820 1070 2820 1075 2887"/>
+                        </Shape>
+                        <String CONTENT="Koryak, my work being part of the Jesup North Pacific Expedition. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l5" HPOS="1066" VPOS="2916" WIDTH="3546" HEIGHT="134" BASELINE="1070 3016 4612 3000" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1070 3016 1070 3050 4612 3029 4612 3000 4604 2941 4062 2916 4058 2916 4054 2916 4050 2916 4020 2941 3845 2941 3770 2916 3766 2916 3762 2916 3758 2916 3754 2916 3712 2941 3270 2920 3266 2920 3083 2941 3016 2920 3012 2920 3008 2920 3004 2920 2950 2941 2441 2925 2437 2925 2433 2925 2354 2945 2229 2925 2225 2925 1420 2950 1387 2929 1383 2929 1379 2929 1375 2929 1066 2954 1070 3016"/>
+                        </Shape>
+                        <String CONTENT="present publication contains the results of my inquiries. In working up my"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l6" HPOS="1075" VPOS="3037" WIDTH="3533" HEIGHT="125" BASELINE="1079 3129 4608 3120" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1079 3129 1079 3162 4604 3154 4608 3120 4600 3062 3850 3037 3845 3037 3841 3037 3754 3058 3695 3037 3691 3037 3687 3037 3583 3058 3525 3037 3520 3037 3516 3037 3512 3037 3466 3058 3320 3037 3316 3037 3312 3037 3258 3058 3170 3037 3166 3037 3162 3037 2925 3058 2866 3037 2862 3037 2858 3037 2854 3037 2850 3037 2820 3062 2791 3041 2787 3041 2783 3041 2779 3041 2675 3062 2204 3041 2200 3041 1891 3062 1595 3041 1591 3041 1487 3062 1354 3041 1350 3041 1345 3041 1287 3062 1183 3041 1179 3041 1175 3041 1075 3066 1079 3129"/>
+                        </Shape>
+                        <String CONTENT="collections, I have treated religion and the myths first for the following reasons."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l7" HPOS="1083" VPOS="3158" WIDTH="3529" HEIGHT="117" BASELINE="1087 3250 4612 3241" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1087 3250 1087 3275 4608 3270 4612 3241 4608 3183 4533 3158 4529 3158 4525 3158 4412 3179 4358 3158 4354 3158 4350 3158 4345 3158 4295 3179 4154 3158 4150 3158 4145 3158 4095 3183 3916 3183 3887 3158 3883 3158 3879 3158 3875 3158 3870 3158 3820 3179 3691 3158 3687 3158 3520 3179 3445 3158 3441 3158 3437 3158 3433 3158 3379 3179 3345 3158 3341 3158 3337 3158 3333 3158 3204 3179 3008 3158 3004 3158 2841 3183 2783 3162 2779 3162 2775 3162 2770 3162 2708 3183 2566 3162 2562 3162 2370 3183 2004 3162 2000 3162 1995 3162 1933 3183 1904 3162 1900 3162 1895 3162 1891 3162 1083 3170 1087 3250"/>
+                        </Shape>
+                        <String CONTENT="When I returned from my field-work to New York, I found my friend, Mr."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l8" HPOS="1083" VPOS="3279" WIDTH="3533" HEIGHT="121" BASELINE="1087 3366 4616 3358" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1087 3366 1087 3400 4612 3391 4616 3358 4608 3304 4404 3279 4400 3279 4395 3279 4345 3304 3954 3304 3908 3279 3904 3279 3900 3279 3766 3300 3629 3279 3625 3279 3516 3300 3404 3279 3400 3279 2916 3300 2854 3279 2850 3279 2845 3279 2841 3279 2837 3279 2795 3308 2475 3308 2441 3283 2437 3283 2433 3283 2429 3283 2316 3304 2275 3283 2270 3283 2266 3283 2262 3283 2191 3304 2145 3283 2141 3283 2137 3283 2133 3283 2070 3304 1983 3283 1979 3283 1975 3283 1870 3304 1083 3295 1087 3366"/>
+                        </Shape>
+                        <String CONTENT="W. G. Bogoras, who had taken part in the Siberian Expedition, at work on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l9" HPOS="1075" VPOS="3404" WIDTH="3487" HEIGHT="116" BASELINE="1079 3487 4562 3479" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1079 3487 1079 3520 4558 3512 4562 3479 4554 3420 1120 3404 1116 3404 1112 3404 1075 3420 1079 3487"/>
+                        </Shape>
+                        <String CONTENT="the material culture of the Chukchee, whom he had studied for several years."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l10" HPOS="1291" VPOS="3516" WIDTH="3321" HEIGHT="129" BASELINE="1295 3608 4612 3600" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 3608 1295 3637 4604 3645 4612 3600 4604 3541 4279 3541 4250 3516 4245 3516 4241 3516 4237 3516 4083 3541 3895 3541 3866 3516 3862 3516 3858 3516 3854 3516 3725 3541 3500 3541 3470 3516 3466 3516 3462 3516 3458 3516 3454 3516 3400 3537 3370 3516 3366 3516 3362 3516 3358 3516 2941 3541 2891 3520 2887 3520 2883 3520 2775 3541 2691 3520 2687 3520 2683 3520 2679 3520 2625 3541 2450 3520 2445 3520 2316 3541 2283 3520 2279 3520 2275 3520 2270 3520 2162 3541 1825 3520 1820 3520 1291 3533 1295 3608"/>
+                        </Shape>
+                        <String CONTENT="The Chukchee are related to the Koryak, and the conditions of life among"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l11" HPOS="1070" VPOS="3637" WIDTH="3546" HEIGHT="138" BASELINE="1075 3729 4616 3716" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1075 3729 1075 3754 2100 3754 2250 3775 2254 3775 2258 3775 2312 3750 2850 3770 2854 3770 2858 3770 2904 3750 3029 3770 3033 3770 3145 3750 3425 3766 3429 3766 3433 3766 3437 3766 3458 3745 3520 3766 3525 3766 3529 3766 4612 3750 4616 3716 4612 3662 4562 3637 4558 3637 4554 3637 4550 3637 4504 3658 4279 3637 4275 3637 4270 3637 4200 3658 3354 3641 3350 3641 3120 3662 3004 3641 3000 3641 2845 3662 2691 3641 2687 3641 2683 3641 2595 3662 2525 3641 2520 3641 2516 3641 2091 3666 1116 3645 1112 3645 1108 3645 1104 3645 1070 3662 1075 3729"/>
+                        </Shape>
+                        <String CONTENT="these two tribes are very much alike. To avoid unnecessary repetition, it"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l12" HPOS="1070" VPOS="3762" WIDTH="3555" HEIGHT="117" BASELINE="1075 3850 4625 3833" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1075 3850 1075 3879 4620 3866 4625 3833 4616 3762 2104 3762 2100 3762 1916 3783 1370 3766 1366 3766 1070 3787 1075 3850"/>
+                        </Shape>
+                        <String CONTENT="seemed desirable to defer the detailed description of the material culture of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l13" HPOS="1079" VPOS="3883" WIDTH="3550" HEIGHT="117" BASELINE="1079 3966 4629 3966" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1079 3966 1079 4000 4629 4000 4629 3966 4629 3904 4537 3883 4533 3883 4529 3883 4308 3904 4125 3883 4120 3883 4008 3904 3820 3883 3816 3883 3616 3904 3554 3883 3550 3883 3545 3883 3541 3883 3537 3883 3508 3908 3320 3908 3200 3883 3195 3883 3191 3883 3133 3904 2925 3883 2920 3883 2745 3904 2566 3883 2562 3883 2291 3904 2187 3883 2183 3883 2179 3883 2108 3904 1975 3883 1970 3883 1966 3883 1895 3904 1808 3883 1804 3883 1800 3883 1629 3904 1566 3883 1562 3883 1558 3883 1425 3904 1300 3883 1295 3883 1187 3904 1133 3883 1129 3883 1125 3883 1120 3883 1079 3904 1079 3966"/>
+                        </Shape>
+                        <String CONTENT="the Koryak until after the completion of Mr. Bogoras’s work, and to restrict"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l14" HPOS="1079" VPOS="3995" WIDTH="3546" HEIGHT="142" BASELINE="1083 4087 4625 4075" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1083 4087 1083 4116 1579 4137 1583 4137 1770 4116 2258 4133 2262 4133 2516 4112 2683 4133 2687 4133 2833 4112 4620 4112 4625 4075 4616 4020 4516 3995 4512 3995 4508 3995 4462 4016 3975 3995 3970 3995 3966 3995 3887 4016 3837 3995 3833 3995 3829 3995 3687 4016 3562 3995 3558 3995 3350 4020 3112 4000 3108 4000 2854 4020 2787 4000 2783 4000 2779 4000 2462 4020 2391 4000 2387 4000 2383 4000 2379 4000 2375 4000 2341 4020 1320 4004 1316 4004 1079 4029 1083 4087"/>
+                        </Shape>
+                        <String CONTENT="my description to features in regard to which the Koryak differ from the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l15" HPOS="1079" VPOS="4116" WIDTH="3546" HEIGHT="121" BASELINE="1083 4208 4625 4200" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1083 4208 1083 4237 4620 4229 4625 4200 4620 4141 4575 4116 4570 4116 4566 4116 4562 4116 4512 4137 4462 4116 4458 4116 4454 4116 4450 4116 4400 4137 3808 4116 3804 4116 3637 4137 3583 4116 3579 4116 3575 4116 3570 4116 3491 4137 3425 4116 3420 4116 3416 4116 3412 4116 3362 4137 3262 4116 3258 4116 3254 4116 3208 4137 3020 4116 3016 4116 2916 4137 2858 4116 2854 4116 2850 4116 2712 4141 2658 4120 2654 4120 2650 4120 2541 4141 1650 4120 1645 4120 1466 4141 1116 4120 1112 4120 1108 4120 1104 4120 1079 4137 1083 4208"/>
+                        </Shape>
+                        <String CONTENT="Chukchee. There is also a considerable similarity in the religion and mythol-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l16" HPOS="1079" VPOS="4241" WIDTH="3550" HEIGHT="138" BASELINE="1083 4333 4629 4316" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1083 4333 1083 4358 1229 4379 1233 4379 1237 4379 1241 4379 1275 4358 1987 4375 1991 4375 1995 4375 2000 4375 2029 4354 2695 4354 2850 4375 2854 4375 2858 4375 2908 4350 3300 4370 3304 4370 3491 4350 3520 4370 3525 4370 3529 4370 3533 4375 3733 4375 3733 4370 3737 4370 3741 4370 3770 4345 3808 4366 3812 4366 3816 4366 3820 4366 3895 4345 3937 4366 3941 4366 3945 4366 4625 4345 4629 4316 4616 4245 3204 4262 3091 4241 3087 4241 3083 4241 3012 4262 2937 4241 2933 4241 2929 4241 2241 4266 2116 4245 2112 4245 2108 4245 2041 4266 1750 4250 1745 4250 1741 4250 1737 4250 1708 4270 1379 4250 1375 4250 1079 4275 1083 4333"/>
+                        </Shape>
+                        <String CONTENT="ogy of both tribes, who are not only in the same stage of development of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l17" HPOS="1075" VPOS="4366" WIDTH="3554" HEIGHT="113" BASELINE="1079 4450 4629 4437" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1079 4450 1079 4479 4625 4466 4629 4437 4620 4375 1175 4366 1170 4366 1075 4387 1079 4450"/>
+                        </Shape>
+                        <String CONTENT="religious thought, but, with few exceptions, believe in the same supernatural"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l18" HPOS="1079" VPOS="4479" WIDTH="3541" HEIGHT="133" BASELINE="1083 4570 4620 4562" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1083 4570 1083 4612 4616 4604 4620 4562 4612 4504 4441 4479 4437 4479 4333 4500 4125 4479 4120 4479 3870 4500 3812 4479 3808 4479 3804 4479 3800 4479 3750 4504 3304 4504 3120 4479 3116 4479 2958 4500 2891 4479 2887 4479 2883 4479 2879 4479 2875 4479 2837 4504 2795 4483 2791 4483 2787 4483 2783 4483 2716 4504 2666 4483 2662 4483 2658 4483 2433 4504 2208 4483 2204 4483 2200 4483 2195 4483 2166 4508 1891 4508 1770 4483 1766 4483 1762 4483 1695 4504 1491 4483 1487 4483 1483 4483 1479 4483 1445 4508 1079 4508 1083 4570"/>
+                        </Shape>
+                        <String CONTENT="powers, have the same kinds of festivals, religious ceremonies, and sacrifices,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l19" HPOS="1079" VPOS="4600" WIDTH="3550" HEIGHT="116" BASELINE="1083 4687 4629 4679" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1083 4687 1083 4716 4625 4708 4629 4679 4620 4620 2975 4600 2970 4600 2841 4620 1225 4604 1220 4604 1079 4625 1083 4687"/>
+                        </Shape>
+                        <String CONTENT="and possess similar myths. Since a considerable number of myths and some"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l20" HPOS="1087" VPOS="4712" WIDTH="3538" HEIGHT="125" BASELINE="1091 4808 4625 4795" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1091 4808 1091 4837 4620 4833 4625 4795 4616 4737 4195 4712 4191 4712 3812 4733 3770 4712 3766 4712 3762 4712 3541 4733 3500 4712 3495 4712 3491 4712 3487 4712 3437 4737 3291 4716 3287 4716 3283 4716 3241 4737 3195 4716 3191 4716 3187 4716 3183 4716 3141 4737 2820 4716 2816 4716 2812 4716 2762 4737 2708 4716 2704 4716 2700 4716 2575 4737 2400 4716 2395 4716 2391 4716 2387 4716 2358 4737 2308 4716 2304 4716 2300 4716 2295 4716 2291 4716 2258 4741 2158 4720 2154 4720 2150 4720 2087 4741 1716 4720 1712 4720 1708 4720 1704 4720 1675 4741 1608 4720 1604 4720 1600 4720 1487 4741 1345 4720 1341 4720 1087 4745 1091 4808"/>
+                        </Shape>
+                        <String CONTENT="material relating to the beliefs of the Chukchee have been published by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l21" HPOS="1087" VPOS="4837" WIDTH="3538" HEIGHT="133" BASELINE="1091 4925 4625 4916" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1091 4925 1091 4954 4212 4970 4216 4970 4220 4970 4262 4950 4341 4970 4345 4970 4350 4970 4354 4970 4404 4950 4575 4970 4579 4970 4583 4970 4587 4970 4625 4945 4625 4916 4616 4862 4483 4837 4479 4837 4475 4837 4433 4858 4370 4837 4366 4837 4362 4837 4358 4837 4283 4858 4137 4837 4133 4837 4129 4837 4079 4858 3858 4837 3854 4837 3850 4837 3795 4862 3204 4862 3137 4837 3133 4837 3129 4837 2820 4862 2591 4841 2587 4841 2454 4862 2216 4841 2212 4841 2208 4841 2145 4862 1950 4841 1945 4841 1087 4850 1091 4925"/>
+                        </Shape>
+                        <String CONTENT="Mr. Bogoras,¹ I have been able to treat from a comparative point of view"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l22" HPOS="1083" VPOS="4962" WIDTH="1725" HEIGHT="113" BASELINE="1083 5045 2808 5045" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1083 5045 1083 5075 2808 5075 2808 5045 2808 4983 2745 4962 2741 4962 2737 4962 2579 4983 2533 4962 2529 4962 2525 4962 2416 4983 2187 4962 2183 4962 2033 4983 1983 4962 1979 4962 1975 4962 1791 4983 1741 4962 1737 4962 1733 4962 1729 4962 1725 4962 1725 4966 1704 4987 1562 4987 1541 4966 1541 4962 1537 4962 1533 4962 1387 4962 1383 4962 1379 4962 1337 4983 1295 4962 1291 4962 1287 4962 1187 4983 1145 4962 1141 4962 1137 4962 1133 4962 1083 4983 1083 5045"/>
+                        </Shape>
+                        <String CONTENT="the beliefs and myths of the Koryak."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l23" HPOS="1300" VPOS="5095" WIDTH="3333" HEIGHT="100" BASELINE="1300 5162 4633 5162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 5162 1300 5195 4633 5195 4633 5162 4633 5104 1300 5095 1300 5162"/>
+                        </Shape>
+                        <String CONTENT="It may be in place to point out here that the material relating to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l24" HPOS="1087" VPOS="5208" WIDTH="3550" HEIGHT="108" BASELINE="1091 5287 4637 5279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1091 5287 1091 5316 4633 5308 4637 5279 4625 5208 1087 5212 1091 5287"/>
+                        </Shape>
+                        <String CONTENT="Koryak was gathered by me among the Maritime Koryak along the bays of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l25" HPOS="1083" VPOS="5316" WIDTH="3546" HEIGHT="121" BASELINE="1087 5404 4629 5395" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1087 5404 1087 5437 4625 5433 4629 5395 4620 5337 2858 5316 2854 5316 2658 5341 1083 5341 1087 5404"/>
+                        </Shape>
+                        <String CONTENT="Penshina and Gishiga on the Sea of Okhotsk, and among the Reindeer Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l26" HPOS="1087" VPOS="5437" WIDTH="3542" HEIGHT="117" BASELINE="1091 5529 4629 5520" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1091 5529 1091 5554 4625 5550 4629 5520 4620 5450 4304 5437 4300 5437 4170 5458 4120 5437 4116 5437 4112 5437 4108 5437 4054 5458 4000 5437 3995 5437 3991 5437 3816 5458 3754 5437 3750 5437 3745 5437 3741 5437 3737 5437 3704 5458 3562 5437 3558 5437 3554 5437 3479 5458 3383 5437 3379 5437 3195 5458 3091 5437 3087 5437 2979 5458 2858 5437 2854 5437 2850 5437 2795 5462 2712 5441 2708 5441 2704 5441 2341 5462 2000 5441 1995 5441 1858 5462 1616 5441 1612 5441 1395 5462 1291 5441 1287 5441 1283 5441 1241 5462 1170 5441 1166 5441 1162 5441 1158 5441 1087 5466 1091 5529"/>
+                        </Shape>
+                        <String CONTENT="of the peninsula of Taigonos, and throughout the interior of the Gishiga"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l27" HPOS="1087" VPOS="5554" WIDTH="3550" HEIGHT="116" BASELINE="1091 5645 4637 5637" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1091 5645 1091 5670 4637 5662 4637 5637 4629 5579 3591 5554 3587 5554 3466 5575 3341 5554 3337 5554 3195 5575 3095 5554 3091 5554 2916 5575 2866 5554 2862 5554 2858 5554 2854 5554 2795 5579 2708 5558 2704 5558 2700 5558 1787 5579 1641 5558 1637 5558 1633 5558 1629 5558 1600 5579 1533 5558 1529 5558 1525 5558 1400 5579 1133 5558 1129 5558 1125 5558 1120 5558 1087 5575 1091 5645"/>
+                        </Shape>
+                        <String CONTENT="district. I did not visit the Koryak of northern Kamchatka and of the coast"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l28" HPOS="1091" VPOS="5704" WIDTH="3538" HEIGHT="91" BASELINE="1091 5766 4629 5766" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1091 5766 1091 5795 4629 5795 4629 5766 4629 5704 1091 5704 1091 5766"/>
+                        </Shape>
+                        <String CONTENT="of the Pacific Ocean, since I had only one winter at my disposal to make a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l29" HPOS="1095" VPOS="5800" WIDTH="3484" HEIGHT="120" BASELINE="1095 5883 4579 5883" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1095 5883 1095 5920 4579 5920 4579 5883 4579 5825 4425 5800 4420 5800 4241 5820 3804 5800 3800 5800 3795 5800 3791 5800 3758 5820 3670 5800 3666 5800 3662 5800 3658 5800 3654 5800 3616 5825 3104 5825 3037 5800 3033 5800 3029 5800 3025 5800 3020 5800 2991 5825 2729 5825 2475 5800 2470 5800 2466 5800 2462 5800 2433 5820 2254 5800 2250 5800 2150 5820 2033 5800 2029 5800 1895 5820 1766 5800 1762 5800 1654 5820 1441 5800 1437 5800 1341 5820 1266 5800 1262 5800 1258 5800 1095 5820 1095 5883"/>
+                        </Shape>
+                        <String CONTENT="study of this tribe, with which I first came in contact on the Jesup Expedition."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l30" HPOS="1304" VPOS="5912" WIDTH="3329" HEIGHT="125" BASELINE="1308 6004 4633 5991" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1308 6004 1308 6037 4629 6025 4633 5991 4625 5937 4187 5937 4141 5912 4137 5912 4133 5912 4129 5912 4125 5912 4095 5933 4050 5912 4045 5912 4041 5912 4037 5912 3975 5933 3879 5912 3875 5912 3870 5912 3829 5933 3783 5912 3779 5912 3775 5912 3575 5933 3529 5912 3525 5912 3520 5912 3516 5912 3512 5912 3470 5937 3391 5916 3387 5916 3383 5916 3379 5916 3320 5937 3212 5916 3208 5916 3204 5916 3200 5916 3170 5941 2808 5941 2754 5916 2750 5916 2745 5916 2604 5937 2483 5916 2479 5916 2475 5916 2395 5941 2366 5920 2362 5920 2358 5920 2354 5920 2350 5920 2291 5941 1600 5920 1595 5920 1462 5941 1329 5920 1325 5920 1320 5920 1316 5920 1316 5925 1304 5933 1308 6004"/>
+                        </Shape>
+                        <String CONTENT="Since I had to leave the Koryak country in the latter half of the summer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l31" HPOS="1087" VPOS="6033" WIDTH="3533" HEIGHT="146" BASELINE="1091 6129 4620 6116" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1091 6129 1091 6154 2258 6179 2262 6179 2420 6154 3100 6175 3104 6175 3512 6150 4587 6170 4591 6170 4595 6170 4600 6170 4620 6150 4620 6116 4612 6058 4262 6058 4216 6033 4212 6033 4208 6033 4204 6033 4200 6033 4170 6058 3975 6058 3912 6033 3908 6033 3904 6033 3750 6054 3695 6033 3691 6033 3687 6033 3683 6033 3608 6054 3541 6033 3537 6033 3533 6033 3529 6033 3425 6058 3350 6037 3345 6037 3341 6037 3337 6037 3291 6058 3250 6037 3245 6037 3241 6037 2933 6058 2754 6037 2750 6037 2745 6037 2687 6058 2450 6037 2445 6037 2441 6037 2437 6037 2408 6058 1904 6041 1900 6041 1895 6041 1833 6062 1704 6041 1700 6041 1695 6041 1641 6066 1304 6066 1166 6041 1162 6041 1158 6041 1087 6062 1091 6129"/>
+                        </Shape>
+                        <String CONTENT="of 1901 to visit the Kolyma River, I thought it best in the winter of 1900-01"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l32" HPOS="2258" VPOS="6245" WIDTH="1217" HEIGHT="105" BASELINE="2262 6300 3475 6312" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2262 6300 2258 6337 3466 6350 3475 6312 3470 6258 2262 6245 2262 6300"/>
+                        </Shape>
+                        <String CONTENT="¹ See list of authorities quoted, p. 3."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l33" HPOS="2795" VPOS="6354" WIDTH="135" HEIGHT="121" BASELINE="2795 6437 2930 6437" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2795 6354 2930 6354 2930 6475 2795 6475"/>
+                        </Shape>
+                        <String CONTENT="[1]"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-019_l34" HPOS="1091" VPOS="6454" WIDTH="1329" HEIGHT="100" BASELINE="1095 6516 2420 6508" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1095 6516 1095 6554 2416 6545 2420 6508 2408 6454 1091 6458 1095 6516"/>
+                        </Shape>
+                        <String CONTENT="1—JESUP NORTH PACIFIC EXPED., VOL. VI."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

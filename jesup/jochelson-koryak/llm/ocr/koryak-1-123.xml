@@ -1,0 +1,411 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-123.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-123.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-123" HPOS="1325" VPOS="1054" WIDTH="3541" HEIGHT="5275"><TextLine ID="mz_1-123_l1" HPOS="2479" VPOS="1054" WIDTH="1275" HEIGHT="112" BASELINE="2479 1129 3754 1129" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3729 1054 2512 1058 2479 1095 2479 1129 2479 1166 3754 1166 3754 1129 3750 1066 3729 1054"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_1-123-1104" HPOS="4722" VPOS="1104" WIDTH="110" HEIGHT="66" BASELINE="4722 1170 4832 1170"><Shape><Polygon POINTS="4722 1104 4832 1104 4832 1170 4722 1170"/></Shape><String HPOS="4722" VPOS="1104" WIDTH="110" HEIGHT="66" CONTENT="91"/></TextLine><TextLine ID="mz_1-123_l2" HPOS="1325" VPOS="1258" WIDTH="3520" HEIGHT="121" BASELINE="1329 1350 4845 1341" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1329 1350 1329 1379 4841 1370 4845 1341 4841 1283 4745 1258 4741 1258 4737 1258 4733 1258 4679 1279 4387 1258 4383 1258 4379 1258 4375 1258 4345 1283 4141 1283 4075 1258 4070 1258 4066 1258 4062 1258 4058 1258 4033 1279 3983 1258 3979 1258 3975 1258 3766 1279 3562 1258 3558 1258 3445 1279 3370 1258 3366 1258 3362 1258 3175 1279 3116 1258 3112 1258 3108 1258 2975 1283 2933 1262 2929 1262 2925 1262 2812 1283 2720 1262 2716 1262 2712 1262 2708 1262 2641 1283 2495 1262 2491 1262 2262 1283 2229 1262 2225 1262 2220 1262 2216 1262 2062 1283 1866 1262 1862 1262 1325 1279 1329 1350"/>
+                        </Shape>
+                        <String CONTENT="it is difficult to tell whether the Koryak made offerings of dogs prior to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l3" HPOS="1333" VPOS="1387" WIDTH="3508" HEIGHT="129" BASELINE="1333 1470 4841 1470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1333 1470 1333 1495 1954 1495 1983 1516 1987 1516 1991 1516 1995 1516 2204 1495 2766 1516 2770 1516 2962 1495 3275 1516 3279 1516 3379 1495 4837 1508 4841 1470 4841 1412 4716 1387 4712 1387 4537 1408 4416 1387 4412 1387 4408 1387 4337 1408 4237 1387 4233 1387 3662 1408 3483 1387 3479 1387 3345 1408 3145 1387 3141 1387 2941 1408 2675 1387 2670 1387 2666 1387 2612 1408 2425 1387 2420 1387 2416 1387 2412 1387 2387 1408 2316 1387 2312 1387 2308 1387 2304 1387 2250 1412 1820 1412 1670 1387 1666 1387 1487 1408 1379 1387 1375 1387 1370 1387 1333 1404 1333 1470"/>
+                        </Shape>
+                        <String CONTENT="time when a part of them began to keep reindeer-herds. The dog-raising"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l4" HPOS="1329" VPOS="1520" WIDTH="3516" HEIGHT="96" BASELINE="1333 1587 4845 1579" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1333 1587 1333 1616 4841 1608 4845 1579 4837 1520 1329 1520 1333 1587"/>
+                        </Shape>
+                        <String CONTENT="Eskimo do not slaughter dogs as a sacrifice to the spirits.¹ Neither Steller"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l5" HPOS="1325" VPOS="1616" WIDTH="3516" HEIGHT="125" BASELINE="1329 1712 4841 1700" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1329 1712 1329 1741 4837 1737 4841 1700 4833 1641 4400 1616 4395 1616 4204 1637 4137 1616 4133 1616 4129 1616 4125 1616 4054 1637 3929 1616 3925 1616 3920 1616 3833 1637 3775 1616 3770 1616 3766 1616 3762 1616 3758 1616 3725 1637 3191 1620 3187 1620 3183 1620 3104 1641 3004 1620 3000 1620 2995 1620 2916 1641 2770 1620 2766 1620 2583 1641 2508 1620 2504 1620 2500 1620 2379 1645 1558 1625 1554 1625 1325 1650 1329 1712"/>
+                        </Shape>
+                        <String CONTENT="nor Krasheninnikoff mentions that the Kamchadal dog-breeders offered any"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l6" HPOS="1329" VPOS="1745" WIDTH="821" HEIGHT="113" BASELINE="1329 1829 2150 1829" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1329 1829 1329 1858 2150 1858 2150 1829 2150 1770 1516 1745 1512 1745 1329 1766 1329 1829"/>
+                        </Shape>
+                        <String CONTENT="sacrifices of dogs."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l7" HPOS="1529" VPOS="1858" WIDTH="3316" HEIGHT="117" BASELINE="1533 1950 4845 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1533 1950 1533 1975 4841 1970 4845 1941 4841 1883 4745 1858 4741 1858 4737 1858 4733 1858 4679 1879 4608 1858 4604 1858 4600 1858 4595 1858 4520 1879 4258 1858 4254 1858 4250 1858 4200 1883 3858 1883 3745 1858 3741 1858 3737 1858 3658 1879 3529 1858 3525 1858 3520 1858 3437 1879 3375 1858 3370 1858 3366 1858 3362 1858 3300 1879 3187 1858 3183 1858 3179 1858 3175 1858 3141 1883 3062 1862 3058 1862 3054 1862 3050 1862 2987 1883 2050 1862 2045 1862 1908 1883 1787 1862 1783 1862 1779 1862 1695 1883 1570 1862 1566 1862 1562 1862 1558 1862 1529 1879 1533 1950"/>
+                        </Shape>
+                        <String CONTENT="On the other hand, however, in North America, east of the Rocky"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l8" HPOS="1337" VPOS="1983" WIDTH="3513" HEIGHT="117" BASELINE="1337 2066 4850 2066" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1337 2066 1337 2100 4850 2100 4850 2066 4850 2008 4679 1983 4675 1983 4562 2004 4470 1983 4466 1983 4462 1983 4458 1983 4391 2004 4170 1983 4166 1983 3983 2004 3783 1983 3779 1983 3570 2004 3525 1983 3520 1983 3516 1983 3220 2004 3004 1983 3000 1983 2995 1983 2925 2004 2654 1983 2650 1983 2445 2004 2400 1983 2395 1983 2391 1983 2387 1983 2320 2004 2125 1983 2120 1983 2116 1983 2045 2004 1950 1983 1945 1983 1941 1983 1875 2004 1704 1983 1700 1983 1337 1991 1337 2066"/>
+                        </Shape>
+                        <String CONTENT="Mountains, the Iroquois Indians make sacrificial offerings of dogs; the Sioux"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l9" HPOS="1325" VPOS="2104" WIDTH="3520" HEIGHT="112" BASELINE="1329 2187 4845 2179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1329 2187 1329 2216 4841 2208 4845 2179 4837 2120 1391 2104 1387 2104 1383 2104 1325 2120 1329 2187"/>
+                        </Shape>
+                        <String CONTENT="also used to sacrifice dogs as well as make bloodless offerings;² and the dog-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l10" HPOS="1325" VPOS="2212" WIDTH="3520" HEIGHT="146" BASELINE="1329 2312 4845 2300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1329 2312 1329 2337 1991 2358 1995 2358 2112 2337 4841 2337 4845 2300 4837 2233 4195 2212 4191 2212 4095 2233 4062 2212 4058 2212 4054 2212 4050 2212 4045 2212 4041 2212 4016 2233 3975 2212 3970 2212 3966 2212 3962 2212 3891 2233 3762 2212 3758 2212 3754 2212 3666 2237 3608 2216 3604 2216 3600 2216 3595 2216 3545 2237 3479 2216 3475 2216 3470 2216 3466 2216 3462 2216 3429 2241 3241 2241 3208 2216 3204 2216 3200 2216 3195 2216 3191 2216 3108 2237 2983 2216 2979 2216 2975 2216 2970 2216 2937 2241 2612 2241 2558 2216 2554 2216 2550 2216 2545 2216 2483 2241 1695 2220 1691 2220 1566 2241 1441 2220 1437 2220 1325 2245 1329 2312"/>
+                        </Shape>
+                        <String CONTENT="raising Yukaghir³ of northeastern Siberia, and the Gilyak⁴ of Saghalin and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l11" HPOS="1329" VPOS="2337" WIDTH="3516" HEIGHT="121" BASELINE="1333 2433 4845 2425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1333 2433 1333 2458 4841 2450 4845 2425 4841 2362 4791 2337 4787 2337 4783 2337 4779 2337 4737 2358 4650 2337 4645 2337 4641 2337 4637 2337 4587 2358 4400 2337 4395 2337 4391 2337 4387 2337 4350 2362 3995 2362 3804 2337 3800 2337 3795 2337 3729 2358 3666 2337 3662 2337 3658 2337 3654 2337 3650 2337 3616 2358 3562 2337 3558 2337 3554 2337 3550 2337 3545 2337 3512 2362 3300 2362 3129 2337 3125 2337 3120 2337 3054 2362 1695 2341 1691 2341 1687 2341 1608 2362 1416 2341 1412 2341 1408 2341 1329 2366 1333 2433"/>
+                        </Shape>
+                        <String CONTENT="of the Amur River, killed dogs as sacrifices to their deities or to their dead."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l12" HPOS="1333" VPOS="2458" WIDTH="3521" HEIGHT="137" BASELINE="1337 2550 4854 2541" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1337 2550 1337 2575 2408 2595 2412 2595 2416 2595 2420 2595 2454 2575 3208 2591 3212 2591 3216 2591 3308 2570 3933 2570 4175 2591 4179 2591 4183 2591 4225 2570 4254 2591 4258 2591 4262 2591 4266 2595 4762 2595 4762 2591 4766 2591 4854 2566 4854 2541 4850 2483 4754 2458 4750 2458 4745 2458 4741 2458 4679 2479 4412 2458 4408 2458 4404 2458 4345 2483 4041 2483 4012 2458 4008 2458 4004 2458 4000 2458 3995 2458 3941 2479 3829 2458 3825 2458 3641 2479 3470 2458 3466 2458 3337 2479 2979 2462 2975 2462 2970 2462 2966 2462 2933 2487 2679 2487 2645 2462 2641 2462 2637 2462 2633 2462 2483 2483 2279 2462 2275 2462 2158 2483 2029 2462 2025 2462 2020 2462 1954 2483 1845 2462 1841 2462 1333 2475 1337 2550"/>
+                        </Shape>
+                        <String CONTENT="The Gilyak, the Ainu, and some Tungus tribes of the Amur region, make"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l13" HPOS="1329" VPOS="2579" WIDTH="3137" HEIGHT="121" BASELINE="1333 2666 4466 2658" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1333 2666 1333 2700 4462 2691 4466 2658 4454 2579 1329 2600 1333 2666"/>
+                        </Shape>
+                        <String CONTENT="bloody sacrifices, killing bears during their well-known bear festivals.⁵"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l14" HPOS="1541" VPOS="2720" WIDTH="3313" HEIGHT="96" BASELINE="1541 2783 4854 2783" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1541 2783 1541 2816 4854 2816 4854 2783 4854 2725 1541 2720 1541 2783"/>
+                        </Shape>
+                        <String CONTENT="If we now proceed to compare the nature of the bloody sacrifices of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l15" HPOS="1329" VPOS="2812" WIDTH="3525" HEIGHT="129" BASELINE="1333 2908 4854 2895" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1333 2908 1333 2941 4850 2929 4854 2895 4850 2837 4783 2812 4779 2812 4775 2812 4770 2812 4725 2833 4675 2812 4670 2812 4666 2812 4662 2812 4658 2812 4629 2833 4400 2812 4395 2812 4391 2812 4337 2833 4254 2812 4250 2812 4245 2812 4241 2812 4187 2833 4050 2812 4045 2812 3925 2833 3883 2812 3879 2812 3875 2812 3870 2812 3866 2812 3837 2833 3637 2816 3633 2816 3629 2816 3625 2816 3595 2837 3308 2816 3304 2816 3087 2837 3008 2816 3004 2816 3000 2816 2833 2837 2775 2816 2770 2816 2766 2816 2762 2816 2683 2837 2558 2816 2554 2816 2550 2816 2495 2841 2420 2820 2416 2820 2412 2820 2237 2845 2045 2845 2016 2820 2012 2820 2008 2820 2004 2820 2000 2820 1945 2841 1883 2820 1879 2820 1875 2820 1329 2837 1333 2908"/>
+                        </Shape>
+                        <String CONTENT="Koryak with those of the Siberian tribes, whose culture is of decidedly Asiatic"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l16" HPOS="1329" VPOS="2937" WIDTH="3525" HEIGHT="133" BASELINE="1333 3033 4854 3020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1333 3033 1333 3070 4850 3050 4854 3020 4850 2962 4787 2937 4783 2937 4779 2937 4775 2937 4733 2958 4437 2937 4433 2937 4429 2937 4425 2937 4391 2958 4354 2937 4350 2937 4345 2937 4250 2958 4187 2937 4183 2937 4179 2937 4175 2937 4120 2962 3662 2962 3591 2941 3587 2941 3583 2941 3487 2962 3437 2941 3433 2941 3429 2941 3137 2962 3108 2941 3104 2941 3100 2941 2858 2941 2854 2941 2725 2962 2558 2941 2554 2941 2550 2941 2479 2966 2379 2945 2375 2945 2079 2966 1850 2945 1845 2945 1841 2945 1791 2966 1716 2945 1712 2945 1708 2945 1587 2966 1362 2950 1358 2950 1354 2950 1350 2950 1329 2962 1333 3033"/>
+                        </Shape>
+                        <String CONTENT="type and shows no American affiliation, and whose source of subsistence is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l17" HPOS="1325" VPOS="3058" WIDTH="2466" HEIGHT="121" BASELINE="1329 3150 3791 3141" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1329 3150 1329 3179 3787 3170 3791 3141 3783 3083 3333 3058 3329 3058 3325 3058 3270 3079 3229 3058 3225 3058 3220 3058 3216 3058 3154 3079 3095 3058 3091 3058 3087 3058 3083 3058 3079 3058 3050 3083 2870 3083 2800 3058 2795 3058 2791 3058 2675 3079 2512 3062 2508 3062 2504 3062 2500 3062 2500 3066 2483 3083 2437 3062 2433 3062 2429 3062 2425 3062 2366 3083 2170 3062 2166 3062 2162 3062 2158 3062 2129 3087 1825 3087 1683 3062 1679 3062 1579 3083 1500 3062 1495 3062 1491 3062 1325 3087 1329 3150"/>
+                        </Shape>
+                        <String CONTENT="cattle-raising, we shall find certain marked differences."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l18" HPOS="1541" VPOS="3183" WIDTH="3313" HEIGHT="117" BASELINE="1541 3266 4854 3266" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1541 3266 1541 3300 4854 3300 4854 3266 4854 3208 4670 3183 4666 3183 4566 3204 4370 3183 4366 3183 4362 3183 4300 3204 4204 3183 4200 3183 4000 3204 3950 3183 3945 3183 3604 3183 3600 3183 3595 3183 3525 3204 3316 3183 3312 3183 3200 3204 3133 3183 3129 3183 3125 3183 2870 3204 2766 3183 2762 3183 2758 3183 2700 3204 2641 3183 2637 3183 2633 3183 2445 3204 2158 3183 2154 3183 2045 3204 1987 3183 1983 3183 1979 3183 1975 3183 1970 3183 1941 3208 1650 3208 1591 3183 1587 3183 1583 3183 1579 3183 1541 3200 1541 3266"/>
+                        </Shape>
+                        <String CONTENT="Among the Buryat and the people of the Altai Mountains in southern"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l19" HPOS="1333" VPOS="3295" WIDTH="3525" HEIGHT="125" BASELINE="1337 3387 4858 3379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1337 3387 1337 3420 4854 3412 4858 3379 4854 3320 4779 3295 4775 3295 4770 3295 4766 3295 4725 3316 4512 3295 4508 3295 4300 3316 4250 3295 4245 3295 4241 3295 4237 3295 4233 3295 4204 3320 3883 3320 3766 3295 3762 3295 3554 3316 3500 3295 3495 3295 3491 3295 3487 3295 3483 3295 3450 3316 3354 3295 3350 3295 3237 3316 3183 3295 3179 3295 3175 3295 2975 3320 2704 3300 2700 3300 2329 3320 2212 3300 2208 3300 2004 3320 1920 3300 1916 3300 1912 3300 1908 3300 1837 3320 1712 3300 1708 3300 1704 3300 1637 3320 1570 3300 1566 3300 1562 3300 1558 3300 1487 3320 1362 3300 1358 3300 1354 3300 1350 3300 1333 3308 1337 3387"/>
+                        </Shape>
+                        <String CONTENT="Siberia, bloody sacrifices are still practised. Such sacrifices were formerly made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l20" HPOS="1329" VPOS="3416" WIDTH="3525" HEIGHT="129" BASELINE="1333 3512 4854 3504" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1333 3512 1333 3537 4845 3545 4854 3504 4845 3441 4191 3416 4187 3416 4183 3416 4125 3437 4083 3416 4079 3416 4075 3416 4070 3416 4029 3437 3983 3416 3979 3416 3975 3416 3845 3437 3779 3416 3775 3416 3770 3416 3766 3416 3762 3416 3729 3441 3516 3441 3425 3416 3420 3416 3416 3416 3412 3416 3350 3437 3295 3416 3291 3416 3287 3416 3129 3437 3100 3416 3095 3416 3091 3416 3087 3416 3083 3416 3000 3441 2895 3420 2891 3420 2787 3441 2762 3420 2758 3420 2754 3420 2575 3420 2570 3420 2566 3420 2508 3441 2358 3420 2354 3420 2254 3441 2095 3420 2091 3420 2087 3420 2033 3445 1612 3445 1508 3420 1504 3420 1500 3420 1425 3441 1362 3420 1358 3420 1354 3420 1350 3420 1345 3420 1329 3429 1333 3512"/>
+                        </Shape>
+                        <String CONTENT="in the country of the Urankhai (Soyot) and all over lamaistic Mongolia; but,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l21" HPOS="1329" VPOS="3537" WIDTH="3525" HEIGHT="125" BASELINE="1333 3629 4854 3620" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1333 3629 1333 3662 4850 3654 4854 3620 4845 3558 3112 3537 3108 3537 3104 3537 3100 3537 3062 3558 1591 3541 1587 3541 1329 3562 1333 3629"/>
+                        </Shape>
+                        <String CONTENT="according to Potanin,⁶ they have been abolished through the efforts of the lamas."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l22" HPOS="1545" VPOS="3658" WIDTH="3313" HEIGHT="125" BASELINE="1550 3750 4858 3741" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1550 3750 1550 3775 4850 3783 4858 3741 4850 3683 4287 3683 4254 3658 4250 3658 4245 3658 4241 3658 4237 3658 4170 3679 4037 3658 4033 3658 4029 3658 3966 3683 3483 3683 3450 3658 3445 3658 3441 3658 3437 3658 3075 3683 2887 3662 2883 3662 2783 3683 2737 3662 2733 3662 2729 3662 2612 3683 2491 3662 2487 3662 2275 3683 2245 3662 2241 3662 2237 3662 2233 3662 2133 3683 1545 3679 1550 3750"/>
+                        </Shape>
+                        <String CONTENT="The custom of offering bloody sacrifices is even now in existence among"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l23" HPOS="1337" VPOS="3804" WIDTH="3521" HEIGHT="91" BASELINE="1337 3866 4858 3866" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1337 3866 1337 3895 4858 3895 4858 3866 4858 3804 1337 3804 1337 3866"/>
+                        </Shape>
+                        <String CONTENT="the Yakut, in spite of the fact that they were converted to Christianity from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l24" HPOS="1337" VPOS="3895" WIDTH="3517" HEIGHT="130" BASELINE="1341 3991 4854 3983" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1341 3991 1341 4016 4845 4025 4854 3983 4850 3920 4762 3895 4758 3895 4754 3895 4750 3895 4704 3916 3862 3895 3858 3895 3750 3916 3595 3895 3591 3895 3587 3895 3583 3895 3550 3920 3087 3920 2966 3900 2962 3900 2958 3900 2875 3920 2841 3900 2837 3900 2833 3900 2829 3900 2825 3900 2770 3920 2625 3900 2620 3900 2616 3900 2612 3900 2579 3925 2229 3925 1979 3900 1975 3900 1841 3920 1812 3900 1808 3900 1804 3900 1458 3900 1454 3900 1337 3925 1341 3991"/>
+                        </Shape>
+                        <String CONTENT="a hundred and fifty to two hundred years ago. But while the Altai⁷ people,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l25" HPOS="1333" VPOS="4016" WIDTH="3525" HEIGHT="129" BASELINE="1337 4112 4858 4104" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1337 4112 1337 4137 4850 4145 4858 4104 4850 4041 4720 4016 4716 4016 4541 4037 4370 4016 4366 4016 4362 4016 4312 4037 4200 4016 4195 4016 4191 4016 4137 4041 3787 4041 3758 4016 3754 4016 3750 4016 3745 4016 3645 4041 3316 4041 3270 4016 3266 4016 3262 4016 3091 4041 2966 4020 2962 4020 2958 4020 2904 4041 2633 4020 2629 4020 2525 4045 2308 4045 2279 4020 2275 4020 2270 4020 2266 4020 2154 4041 2045 4020 2041 4020 1875 4041 1833 4020 1829 4020 1825 4020 1712 4041 1620 4020 1616 4020 1612 4020 1608 4020 1545 4041 1333 4037 1337 4112"/>
+                        </Shape>
+                        <String CONTENT="like the Koryak, offer sacrifices to benevolent as well as to malevolent deities,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l26" HPOS="1333" VPOS="4129" WIDTH="3525" HEIGHT="133" BASELINE="1337 4233 4858 4216" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1337 4233 1337 4262 4854 4245 4858 4216 4850 4158 4691 4133 4687 4133 4683 4133 4679 4133 4650 4158 4400 4158 4345 4129 4341 4129 4337 4129 4166 4154 4125 4129 4120 4129 4116 4129 4112 4129 4108 4129 4104 4129 4070 4158 3950 4158 3862 4133 3858 4133 3854 4133 3737 4162 3437 4162 3341 4133 3337 4133 3333 4133 3329 4133 3245 4158 3125 4133 3120 4133 3116 4133 3112 4133 3070 4162 2970 4137 2966 4137 2962 4137 2958 4137 2858 4162 2591 4137 2587 4137 2583 4137 2579 4137 2545 4162 2445 4137 2441 4137 2437 4137 2433 4137 2350 4162 2233 4137 2229 4137 1970 4141 1966 4141 1891 4166 1487 4141 1483 4141 1333 4170 1337 4233"/>
+                        </Shape>
+                        <String CONTENT="to Uˊlgen˙ and Yeˊrlik, the Yakut slaughter horses and horned cattle to malev-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l27" HPOS="1333" VPOS="4254" WIDTH="3529" HEIGHT="125" BASELINE="1337 4350 4862 4337" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1337 4350 1337 4379 4858 4370 4862 4337 4854 4279 3879 4254 3875 4254 3675 4279 3262 4258 3258 4258 3154 4279 3066 4258 3062 4258 3058 4258 2841 4279 2712 4258 2708 4258 2704 4258 2625 4279 2558 4258 2554 4258 2550 4258 2395 4283 2258 4262 2254 4262 1579 4283 1400 4262 1395 4262 1391 4262 1333 4283 1337 4350"/>
+                        </Shape>
+                        <String CONTENT="olent spirits (abasyˊ) only.⁸ They offer bloodless sacrifices exclusively, not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l28" HPOS="1333" VPOS="4383" WIDTH="3525" HEIGHT="117" BASELINE="1337 4466 4858 4458" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1337 4466 1337 4500 4854 4500 4858 4458 4850 4400 1454 4383 1450 4383 1333 4404 1337 4466"/>
+                        </Shape>
+                        <String CONTENT="only to the creative forces (ayiˊ), but to the “masters” (iččiˊ) as well. They"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l29" HPOS="1337" VPOS="4495" WIDTH="3521" HEIGHT="121" BASELINE="1341 4587 4858 4575" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1341 4587 1341 4616 4854 4604 4858 4575 4850 4516 3783 4495 3779 4495 3670 4516 1483 4504 1479 4504 1337 4525 1341 4587"/>
+                        </Shape>
+                        <String CONTENT="make libations of kumiss to the head of the creative deities, Lord-Bright-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l30" HPOS="1333" VPOS="4616" WIDTH="3529" HEIGHT="121" BASELINE="1337 4708 4862 4700" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1337 4708 1337 4737 4858 4729 4862 4700 4854 4641 4720 4616 4716 4616 4712 4616 4670 4637 4487 4616 4483 4616 4337 4637 4291 4616 4287 4616 4283 4616 4279 4616 4275 4616 4241 4641 3787 4641 3704 4616 3700 4616 3695 4616 3275 4637 3208 4616 3204 4616 3200 4616 3004 4641 2858 4620 2854 4620 2600 4641 2483 4620 2479 4620 2475 4620 2425 4641 2325 4620 1750 4620 1745 4620 1741 4620 1691 4641 1370 4620 1366 4620 1362 4620 1358 4620 1333 4637 1337 4708"/>
+                        </Shape>
+                        <String CONTENT="Creator (Ayiˊ-Uruˊñ-Toyoˊn); while animals are merely consecrated to him, but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l31" HPOS="1333" VPOS="4758" WIDTH="3525" HEIGHT="104" BASELINE="1337 4820 4858 4829" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1337 4820 1333 4845 4850 4862 4858 4829 4854 4766 1337 4758 1337 4820"/>
+                        </Shape>
+                        <String CONTENT="not slaughtered. Consecrated animals are not made use of. In olden times,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l32" HPOS="1337" VPOS="4862" WIDTH="3525" HEIGHT="113" BASELINE="1337 4945 4862 4945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1337 4945 1337 4975 4862 4975 4862 4945 4862 4887 4695 4862 4691 4862 4562 4883 3604 4862 3600 4862 3325 4883 3216 4862 3212 4862 3112 4883 3008 4862 3004 4862 2800 4883 2645 4862 2641 4862 2450 4883 2395 4862 2391 4862 2387 4862 1862 4883 1583 4862 1579 4862 1575 4862 1520 4883 1400 4862 1395 4862 1391 4862 1337 4883 1337 4945"/>
+                        </Shape>
+                        <String CONTENT="rich Yakut consecrated to him entire droves of horses, which were driven"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l33" HPOS="1554" VPOS="5054" WIDTH="3312" HEIGHT="83" BASELINE="1554 5104 4866 5104" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1554 5104 1554 5137 4866 5137 4866 5104 4866 5054 1554 5054 1554 5104"/>
+                        </Shape>
+                        <String CONTENT="¹ It is worthy of note here, that Turner (p. 196) says, “The tail of a living dog is often cut from its"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l34" HPOS="1341" VPOS="5137" WIDTH="3525" HEIGHT="88" BASELINE="1341 5187 4866 5187" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1341 5187 1341 5225 4866 5225 4866 5187 4866 5137 1341 5137 1341 5187"/>
+                        </Shape>
+                        <String CONTENT="body in order that the fresh blood may be cast upon the ground to be seen by the spirit who has caused the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l35" HPOS="1337" VPOS="5220" WIDTH="2408" HEIGHT="92" BASELINE="1341 5279 3745 5270" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1341 5279 1341 5312 3741 5312 3745 5270 3733 5220 1337 5225 1341 5279"/>
+                        </Shape>
+                        <String CONTENT="harm, and thus he may be appeased.” This seems to be a bloody offering."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l36" HPOS="1558" VPOS="5300" WIDTH="3308" HEIGHT="91" BASELINE="1562 5358 4866 5350" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1562 5358 1562 5391 4862 5383 4866 5350 4854 5300 1558 5304 1562 5358"/>
+                        </Shape>
+                        <String CONTENT="² Dorsey, pp. 426, 459, 522. “Mr. W. Hamilton,” says Dorsey (p. 426), “who was a missionary to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l37" HPOS="1341" VPOS="5391" WIDTH="3525" HEIGHT="92" BASELINE="1341 5445 4866 5445" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1341 5445 1341 5479 4862 5483 4866 5445 4866 5391 1341 5391 1341 5445"/>
+                        </Shape>
+                        <String CONTENT="Iowa and Sac Indians of Nebraska, saw dogs hung by their necks to trees, or to sticks planted in the ground,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l38" HPOS="1345" VPOS="5466" WIDTH="1525" HEIGHT="100" BASELINE="1345 5533 2870 5533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1345 5533 1345 5566 2870 5566 2870 5533 2866 5466 1345 5475 1345 5533"/>
+                        </Shape>
+                        <String CONTENT="and he was told that these dogs were offerings.”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l39" HPOS="1562" VPOS="5550" WIDTH="1763" HEIGHT="100" BASELINE="1566 5604 3325 5616" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1566 5604 1562 5637 3316 5650 3325 5616 3320 5562 1566 5550 1566 5604"/>
+                        </Shape>
+                        <String CONTENT="³ See Jochelson, Yukaghir Materials, pp. 98, 110, 122."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l40" HPOS="1562" VPOS="5633" WIDTH="1100" HEIGHT="100" BASELINE="1566 5687 2662 5700" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1566 5687 1562 5720 2654 5733 2662 5700 2658 5645 1566 5633 1566 5687"/>
+                        </Shape>
+                        <String CONTENT="⁴ See Schrenck, III, pp. 765, 766."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l41" HPOS="1566" VPOS="5716" WIDTH="675" HEIGHT="117" BASELINE="1570 5775 2241 5787" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1570 5775 1566 5804 1791 5833 1795 5833 2237 5816 2241 5787 2237 5729 1570 5716 1570 5775"/>
+                        </Shape>
+                        <String CONTENT="⁵ Ibid., pp. 696-737."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l42" HPOS="1566" VPOS="5804" WIDTH="684" HEIGHT="91" BASELINE="1570 5858 2250 5866" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1570 5858 1566 5887 2241 5895 2250 5866 2245 5812 1570 5804 1570 5858"/>
+                        </Shape>
+                        <String CONTENT="⁶ Potanin, IV, p. 78."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l43" HPOS="1570" VPOS="5900" WIDTH="605" HEIGHT="87" BASELINE="1570 5950 2175 5950" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1570 5950 1570 5987 2175 5987 2175 5950 2175 5900 1570 5900 1570 5950"/>
+                        </Shape>
+                        <String CONTENT="⁷ Ibid., IV, p. 91."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l44" HPOS="1566" VPOS="5979" WIDTH="3300" HEIGHT="91" BASELINE="1566 6029 4866 6029" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1566 6029 1566 6070 4866 6070 4866 6029 4866 5979 1566 5979 1566 6029"/>
+                        </Shape>
+                        <String CONTENT="⁸ Trostchansky (p. 105) gives the following reason why the Yakut offer bloody sacrifices exclusively to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l45" HPOS="1350" VPOS="6062" WIDTH="3516" HEIGHT="92" BASELINE="1350 6120 4866 6120" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1350 6120 1350 6154 4866 6154 4866 6120 4866 6066 1350 6062 1350 6120"/>
+                        </Shape>
+                        <String CONTENT="malevolent spirits (abasyˊ). The latter kill human beings in order to eat their souls (kut), which serve them"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l46" HPOS="1345" VPOS="6145" WIDTH="3521" HEIGHT="92" BASELINE="1350 6204 4866 6195" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1350 6204 1350 6237 4866 6229 4866 6195 4854 6145 1345 6150 1350 6204"/>
+                        </Shape>
+                        <String CONTENT="as food; and the sacrifice serves as a substitute. The abasyˊ gets the kut of the animal instead of that of a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-123_l47" HPOS="1345" VPOS="6237" WIDTH="450" HEIGHT="92" BASELINE="1350 6291 1795 6287" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1350 6291 1350 6329 1795 6329 1795 6287 1783 6237 1345 6237 1350 6291"/>
+                        </Shape>
+                        <String CONTENT="human being."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

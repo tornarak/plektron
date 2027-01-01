@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-156.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-156.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-156" HPOS="1218" VPOS="1174" WIDTH="3563" HEIGHT="5230"><TextLine ID="mz_2-156_l1" HPOS="1239" VPOS="1174" WIDTH="200" HEIGHT="100" BASELINE="1244 1243 1439 1235" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 1243 1244 1274 1434 1261 1439 1235 1426 1174 1239 1178 1244 1243"/>
+                        </Shape>
+                        <String CONTENT="512"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l2" HPOS="2401" VPOS="1174" WIDTH="1205" HEIGHT="108" BASELINE="2401 1243 3606 1243" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3572 1174 2427 1174 2401 1196 2401 1243 2401 1282 3606 1278 3606 1243 3598 1217 3572 1174"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l3" HPOS="1231" VPOS="1373" WIDTH="3537" HEIGHT="122" BASELINE="1231 1460 4768 1460" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4526 1378 4495 1378 4447 1395 4317 1373 4313 1373 4066 1395 3988 1373 3984 1373 3979 1373 3975 1373 3884 1399 3481 1399 3446 1373 3442 1373 3437 1373 3433 1373 3216 1395 2995 1373 2991 1373 2986 1373 2930 1395 2813 1373 2809 1373 2804 1373 2739 1395 1231 1386 1231 1460 1231 1486 4760 1495 4768 1460 4764 1399 4556 1378 4526 1378"/>
+                        </Shape>
+                        <String CONTENT="back of the sledge, to prevent the dogs, which are not directed by shouts,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l4" HPOS="1222" VPOS="1508" WIDTH="3542" HEIGHT="117" BASELINE="1226 1573 4764 1581" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 1573 1222 1607 1248 1625 1252 1625 1257 1625 1261 1625 4760 1607 4764 1581 4760 1516 1226 1508 1226 1573"/>
+                        </Shape>
+                        <String CONTENT="from losing the trail, and to stop them whenever they might try to run away."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l5" HPOS="1456" VPOS="1612" WIDTH="3308" HEIGHT="129" BASELINE="1456 1698 4764 1698" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 1698 1456 1728 4760 1741 4764 1698 4764 1638 4617 1612 4612 1612 4452 1633 4404 1612 4400 1612 4395 1612 4283 1633 4235 1612 4231 1612 4226 1612 4222 1612 4166 1633 4079 1612 4075 1612 4070 1612 4066 1612 4005 1633 3962 1612 3958 1612 3953 1612 3949 1612 3858 1633 3589 1612 3585 1612 3580 1612 3528 1633 3329 1612 3325 1612 3320 1612 3268 1633 3125 1612 3121 1612 3117 1612 3056 1633 2986 1612 2982 1612 2978 1612 2973 1612 2904 1633 2770 1612 2765 1612 2635 1633 1456 1620 1456 1698"/>
+                        </Shape>
+                        <String CONTENT="The Russian immigrants, although they have improved the local sledge,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l6" HPOS="1222" VPOS="1728" WIDTH="3551" HEIGHT="139" BASELINE="1226 1819 4773 1806" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 1819 1226 1845 1950 1867 1955 1867 2761 1841 3000 1863 3004 1863 3008 1863 3069 1841 3329 1863 3333 1863 3472 1841 3515 1863 3520 1863 3524 1863 3528 1863 3593 1837 3715 1858 3719 1863 4148 1863 4148 1858 4153 1858 4157 1858 4183 1837 4222 1858 4226 1858 4231 1858 4235 1858 4326 1837 4495 1858 4500 1858 4504 1858 4552 1837 4725 1858 4729 1858 4734 1858 4738 1858 4773 1832 4773 1806 4764 1750 3589 1728 3585 1728 3580 1728 3498 1750 2436 1733 2432 1733 2427 1733 2358 1754 1361 1737 1356 1737 1222 1759 1226 1819"/>
+                        </Shape>
+                        <String CONTENT="and have adapted it and the whole method of dog-driving to the new"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l7" HPOS="1222" VPOS="1867" WIDTH="3555" HEIGHT="130" BASELINE="1226 1941 4777 1928" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 1941 1226 1997 1504 1971 2241 1993 2245 1993 2614 1988 2618 1988 2622 1988 2653 1967 3654 1984 3658 1984 3663 1984 3750 1962 3971 1984 3975 1984 3979 1984 4027 1962 4218 1984 4222 1984 4365 1962 4669 1984 4673 1984 4677 1984 4777 1958 4777 1928 4764 1867 1222 1876 1226 1941"/>
+                        </Shape>
+                        <String CONTENT="requirements of transportation, have nevertheless kept every feature required"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l8" HPOS="1231" VPOS="1971" WIDTH="3542" HEIGHT="122" BASELINE="1231 2058 4773 2058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2058 1231 2084 4768 2093 4773 2058 4773 1993 4721 1971 4716 1971 4712 1971 4482 1993 4079 1971 4075 1971 4070 1971 4010 1993 3884 1971 3880 1971 3875 1971 3815 1993 3706 1971 3702 1971 3537 1993 3411 1971 3407 1971 3212 1997 2635 1997 2566 1971 2562 1971 2557 1971 2553 1971 2484 1993 2332 1971 2328 1971 2197 1993 1955 1971 1950 1971 1721 1993 1612 1971 1608 1971 1495 1993 1447 1971 1443 1971 1439 1971 1434 1971 1378 1993 1231 1984 1231 2058"/>
+                        </Shape>
+                        <String CONTENT="by local conditions. Thus the narrowness of the sledge has been preserved,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l9" HPOS="1231" VPOS="2093" WIDTH="3537" HEIGHT="117" BASELINE="1235 2179 4768 2171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 2179 1235 2210 4764 2205 4768 2171 4760 2110 1309 2093 1304 2093 1300 2093 1231 2114 1235 2179"/>
+                        </Shape>
+                        <String CONTENT="which is necessary on account of the absence of roads, and the lashings by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l10" HPOS="1226" VPOS="2205" WIDTH="3542" HEIGHT="122" BASELINE="1231 2296 4768 2288" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2296 1231 2327 4764 2322 4768 2288 4764 2231 4695 2205 4690 2205 4686 2205 4682 2205 4617 2231 4265 2231 4213 2205 4209 2205 4205 2205 4200 2205 4196 2205 4166 2227 4114 2205 4109 2205 4105 2205 3966 2227 3919 2205 3914 2205 3910 2205 3906 2205 3819 2227 3693 2205 3689 2205 3459 2227 3329 2205 3325 2205 3199 2227 3052 2205 3047 2205 2917 2231 2783 2210 2778 2210 2145 2231 2037 2210 2033 2210 2028 2210 1955 2231 1929 2210 1924 2210 1920 2210 1625 2210 1621 2210 1226 2236 1231 2296"/>
+                        </Shape>
+                        <String CONTENT="means of which all parts are held together. These give the sledge not only"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l11" HPOS="1222" VPOS="2331" WIDTH="3551" HEIGHT="117" BASELINE="1226 2418 4773 2409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 2418 1226 2448 4768 2439 4773 2409 4764 2340 1534 2331 1530 2331 1222 2353 1226 2418"/>
+                        </Shape>
+                        <String CONTENT="strength, but also elasticity, which enable it to resist the jolts that would"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l12" HPOS="1222" VPOS="2448" WIDTH="2406" HEIGHT="117" BASELINE="1226 2535 3628 2526" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 2535 1226 2565 3624 2561 3628 2526 3619 2470 2601 2448 2596 2448 2397 2474 1222 2474 1226 2535"/>
+                        </Shape>
+                        <String CONTENT="break a sled joined with wooden pegs or iron nails."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l13" HPOS="1439" VPOS="2565" WIDTH="3338" HEIGHT="121" BASELINE="1439 2652 4777 2652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1439 2652 1439 2686 4773 2686 4777 2652 4773 2591 4621 2565 4617 2565 4612 2565 4560 2587 4447 2565 4443 2565 4270 2591 3741 2591 3689 2565 3684 2565 3680 2565 3676 2565 3671 2565 3645 2587 3572 2565 3567 2565 3563 2565 3372 2587 3268 2565 3264 2565 3260 2565 3255 2565 3229 2587 3143 2565 3138 2565 3134 2565 3130 2565 3125 2565 3091 2587 2978 2565 2973 2565 2969 2565 2900 2587 2830 2565 2826 2565 2822 2565 2817 2565 2761 2587 2705 2565 2700 2565 2696 2565 2588 2587 2414 2565 2410 2565 2406 2565 2362 2587 2315 2565 2310 2565 2306 2565 2302 2565 2210 2587 2158 2565 2154 2565 2150 2565 2145 2565 2093 2587 2041 2565 2037 2565 2033 2565 1890 2587 1608 2565 1604 2565 1599 2565 1530 2587 1473 2565 1469 2565 1465 2565 1460 2565 1456 2565 1439 2578 1439 2652"/>
+                        </Shape>
+                        <String CONTENT="I. Whymper’s book “Travels in Alaska,”¹ we find an account of Russian-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l14" HPOS="1226" VPOS="2682" WIDTH="3551" HEIGHT="126" BASELINE="1231 2773 4777 2764" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2773 1231 2808 4773 2799 4777 2764 4768 2708 4638 2682 4634 2682 4630 2682 4625 2682 4591 2708 4361 2708 4313 2682 4309 2682 4304 2682 4179 2704 4135 2682 4131 2682 4127 2682 4122 2682 4079 2704 4031 2682 4027 2682 4023 2682 4018 2682 4014 2682 3984 2708 3572 2708 3520 2682 3515 2682 3511 2682 3342 2704 3286 2682 3281 2682 3277 2682 3273 2682 3229 2704 3169 2682 3164 2682 3160 2682 3156 2682 3151 2682 3117 2708 1226 2708 1231 2773"/>
+                        </Shape>
+                        <String CONTENT="Indian dog-driving on the Yukon River. It is to be regretted that it contains"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l15" HPOS="1222" VPOS="2821" WIDTH="3555" HEIGHT="117" BASELINE="1226 2886 4777 2894" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 2886 1222 2920 1244 2938 1248 2938 1252 2938 1257 2938 4773 2920 4777 2894 4773 2829 1226 2821 1226 2886"/>
+                        </Shape>
+                        <String CONTENT="no detailed description of the sledge and harness; but it states that five dogs"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l16" HPOS="1222" VPOS="2925" WIDTH="3559" HEIGHT="121" BASELINE="1226 3016 4781 3007" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 3016 1226 3046 4777 3037 4781 3007 4773 2946 3138 2925 3134 2925 2908 2946 1500 2929 1495 2929 1222 2951 1226 3016"/>
+                        </Shape>
+                        <String CONTENT="were harnessed to each sledge, that the sledges carried freight only, and that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l17" HPOS="1218" VPOS="3063" WIDTH="3555" HEIGHT="104" BASELINE="1222 3137 4773 3124" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3137 1222 3167 4768 3159 4773 3124 4760 3063 1218 3072 1222 3137"/>
+                        </Shape>
+                        <String CONTENT="the men went on snowshoes. To judge from the illustrations, as far as they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l18" HPOS="1222" VPOS="3172" WIDTH="3555" HEIGHT="108" BASELINE="1226 3258 4777 3250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 3258 1226 3280 4773 3276 4777 3250 4768 3189 1469 3172 1465 3172 1222 3193 1226 3258"/>
+                        </Shape>
+                        <String CONTENT="can be made out, the sledges were constructed somewhat like the East"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l19" HPOS="1226" VPOS="3310" WIDTH="3547" HEIGHT="100" BASELINE="1226 3375 4773 3375" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 3375 1226 3397 4768 3410 4773 3375 4773 3310 1226 3310 1226 3375"/>
+                        </Shape>
+                        <String CONTENT="Siberian type. They had neither vertical nor front bow. The dog-harness,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l20" HPOS="1226" VPOS="3431" WIDTH="3551" HEIGHT="96" BASELINE="1226 3496 4777 3496" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 3496 1226 3522 4773 3527 4777 3496 4777 3431 1226 3431 1226 3496"/>
+                        </Shape>
+                        <String CONTENT="too, is apparently like that of eastern Siberia. The dogs are placed abreast,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l21" HPOS="1222" VPOS="3527" WIDTH="1539" HEIGHT="112" BASELINE="1226 3609 2761 3600" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 3609 1226 3639 2757 3631 2761 3600 2752 3527 1304 3527 1300 3527 1296 3527 1222 3548 1226 3609"/>
+                        </Shape>
+                        <String CONTENT="after the manner of the Eskimo.²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l22" HPOS="1452" VPOS="3657" WIDTH="3325" HEIGHT="104" BASELINE="1456 3730 4777 3722" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 3730 1456 3761 4773 3752 4777 3722 4768 3665 1452 3657 1456 3730"/>
+                        </Shape>
+                        <String CONTENT="We have already seen that where there are few dogs in a team, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l23" HPOS="1226" VPOS="3791" WIDTH="3551" HEIGHT="91" BASELINE="1226 3847 4777 3847" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 3847 1226 3882 4777 3882 4777 3847 4777 3791 1226 3791 1226 3847"/>
+                        </Shape>
+                        <String CONTENT="men usually walk, or even help draw the sledge. The manner in which the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l24" HPOS="1226" VPOS="3886" WIDTH="3547" HEIGHT="126" BASELINE="1226 3969 4773 3969" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 3969 1226 3995 4768 4012 4773 3969 4773 3912 4647 3886 4643 3886 4517 3908 4343 3886 4339 3886 4209 3908 4096 3886 4092 3886 4088 3886 4018 3908 3992 3886 3988 3886 3984 3886 3979 3886 3333 3908 3000 3886 2995 3886 2991 3886 2904 3908 2826 3886 2822 3886 2817 3886 2813 3886 2752 3908 2635 3886 2631 3886 2427 3908 2193 3886 2189 3886 2085 3908 1981 3886 1976 3886 1972 3886 1968 3886 1937 3912 1708 3912 1617 3886 1612 3886 1608 3886 1604 3886 1508 3908 1278 3886 1274 3886 1270 3886 1226 3908 1226 3969"/>
+                        </Shape>
+                        <String CONTENT="driver sits on the sledge varies in different regions. All the tribes using"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l25" HPOS="1231" VPOS="4003" WIDTH="3546" HEIGHT="122" BASELINE="1231 4090 4777 4090" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 4090 1231 4125 4777 4125 4777 4090 4777 4025 4703 4003 4699 4003 4695 4003 4586 4025 4539 4003 4534 4003 4530 4003 4426 4025 4352 4003 4348 4003 4343 4003 3606 4025 3368 4003 3364 4003 3359 4003 3281 4025 3221 4003 3216 4003 3212 4003 3021 4025 2752 4003 2748 4003 2640 4025 2575 4003 2570 4003 2566 4003 2562 4003 2557 4003 2527 4025 2362 4003 2358 4003 2223 4025 2111 4003 2106 4003 2102 4003 2011 4025 1855 4003 1851 4003 1673 4025 1495 4003 1491 4003 1335 4025 1287 4003 1283 4003 1278 4003 1274 4003 1231 4025 1231 4090"/>
+                        </Shape>
+                        <String CONTENT="the sledge of the East Siberian Russians sit sideways on the right-hand side"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l26" HPOS="1226" VPOS="4125" WIDTH="3555" HEIGHT="113" BASELINE="1231 4212 4781 4203" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 4212 1231 4238 4777 4229 4781 4203 4773 4129 1526 4125 1521 4125 1226 4147 1231 4212"/>
+                        </Shape>
+                        <String CONTENT="near the vertical bow, which is held with the left hand, while the shaft of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l27" HPOS="1222" VPOS="4238" WIDTH="3559" HEIGHT="121" BASELINE="1226 4333 4781 4324" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4333 1226 4359 4777 4350 4781 4324 4773 4264 4669 4238 4664 4238 4526 4259 4153 4238 4148 4238 4144 4238 4075 4259 4014 4238 4010 4238 4005 4238 3819 4259 3706 4238 3702 4238 3515 4259 3329 4238 3325 4238 3203 4259 3151 4238 3147 4238 3143 4238 3138 4238 3134 4238 3099 4259 2540 4242 2536 4242 2406 4264 2349 4242 2345 4242 2341 4242 2336 4242 2258 4264 2154 4242 2150 4242 2145 4242 2059 4264 1842 4242 1838 4242 1833 4242 1829 4242 1794 4264 1734 4242 1729 4242 1725 4242 1721 4242 1673 4264 1434 4242 1430 4242 1426 4242 1339 4264 1278 4242 1274 4242 1270 4242 1265 4242 1261 4242 1222 4259 1226 4333"/>
+                        </Shape>
+                        <String CONTENT="the brake is held with the right. Thus the driver, without letting go of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l28" HPOS="1222" VPOS="4385" WIDTH="3555" HEIGHT="95" BASELINE="1226 4454 4777 4446" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4454 1226 4480 4773 4472 4777 4446 4768 4385 1222 4385 1226 4454"/>
+                        </Shape>
+                        <String CONTENT="bow, often jumps off the sledge and runs along, urging the dogs on with a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l29" HPOS="1222" VPOS="4489" WIDTH="3551" HEIGHT="117" BASELINE="1226 4576 4773 4567" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4576 1226 4602 4764 4606 4773 4567 4764 4506 1274 4489 1270 4489 1265 4489 1222 4506 1226 4576"/>
+                        </Shape>
+                        <String CONTENT="shout, supporting the sledge on slopes, or pulling it aside from stumps,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l30" HPOS="1226" VPOS="4593" WIDTH="3547" HEIGHT="130" BASELINE="1231 4693 4773 4675" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 4693 1231 4723 4768 4706 4773 4675 4764 4619 4473 4619 4443 4593 4439 4593 4434 4593 4430 4593 4426 4593 4421 4593 4391 4619 4010 4619 3958 4593 3953 4593 3949 4593 3945 4593 3875 4619 3810 4597 3806 4597 3802 4597 3797 4597 3754 4619 3221 4597 3216 4597 3112 4619 3034 4597 3030 4597 3026 4597 2895 4623 2783 4602 2778 4602 2774 4602 2713 4623 2427 4602 2423 4602 2419 4602 2354 4623 2215 4602 2210 4602 2206 4602 2106 4628 1972 4606 1968 4606 1864 4628 1812 4606 1807 4606 1803 4606 1690 4628 1508 4606 1504 4606 1226 4619 1231 4693"/>
+                        </Shape>
+                        <String CONTENT="hillocks, and other obstacles on the trail. This sledge is also convenient for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l31" HPOS="1226" VPOS="4719" WIDTH="3547" HEIGHT="125" BASELINE="1231 4814 4773 4801" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 4814 1231 4844 4768 4831 4773 4801 4764 4740 3589 4719 3585 4719 3580 4719 3533 4740 2484 4723 2479 4723 2475 4723 2401 4745 1460 4727 1456 4727 1226 4749 1231 4814"/>
+                        </Shape>
+                        <String CONTENT="carrying passengers who sit in the back part of the sledge, their feet stret-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l32" HPOS="1226" VPOS="4836" WIDTH="3547" HEIGHT="134" BASELINE="1231 4918 4773 4927" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 4918 1226 4953 1252 4970 1257 4970 1261 4970 1265 4970 4768 4953 4773 4927 4773 4862 4734 4840 4729 4840 4725 4840 4721 4840 3589 4862 3524 4840 3520 4840 3515 4840 3329 4862 3281 4840 3277 4840 3273 4840 3134 4862 3000 4836 2995 4836 2848 4857 2817 4836 2813 4836 2809 4836 2804 4836 2800 4836 2722 4857 2687 4836 2683 4836 2679 4836 2674 4836 2540 4857 2328 4836 2323 4836 2319 4836 2241 4857 2137 4836 2132 4836 2128 4836 2080 4862 1851 4862 1820 4836 1816 4836 1812 4836 1807 4836 1803 4836 1799 4836 1764 4862 1573 4862 1543 4836 1539 4836 1534 4836 1530 4836 1526 4836 1482 4857 1304 4836 1300 4836 1296 4836 1231 4853 1231 4918"/>
+                        </Shape>
+                        <String CONTENT="ched forward, or who lie stretched full length under a blanket. The Gilyak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l33" HPOS="1222" VPOS="4961" WIDTH="3555" HEIGHT="122" BASELINE="1226 5048 4777 5035" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5048 1226 5083 4773 5070 4777 5035 4768 4979 2410 4961 2406 4961 2401 4961 2358 4983 1278 4966 1274 4966 1270 4966 1222 4983 1226 5048"/>
+                        </Shape>
+                        <String CONTENT="sit astride of their light sledges, which have no bow, and are peculiar in that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l34" HPOS="1231" VPOS="5100" WIDTH="3546" HEIGHT="100" BASELINE="1231 5165 4777 5165" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 5165 1231 5200 4777 5200 4777 5165 4773 5100 1231 5100 1231 5165"/>
+                        </Shape>
+                        <String CONTENT="their runners turn upward both front and rear.³ The dogs’ labor is lightened"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l35" HPOS="1231" VPOS="5217" WIDTH="3546" HEIGHT="104" BASELINE="1235 5286 4777 5278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5286 1235 5321 4773 5312 4777 5278 4768 5217 1231 5217 1235 5286"/>
+                        </Shape>
+                        <String CONTENT="by decreasing the surface of friction; but, on the other hand, the sledge sinks"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l36" HPOS="1231" VPOS="5321" WIDTH="3550" HEIGHT="113" BASELINE="1235 5408 4781 5399" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5408 1235 5434 4777 5425 4781 5399 4773 5343 3351 5321 3346 5321 1231 5347 1235 5408"/>
+                        </Shape>
+                        <String CONTENT="more easily into soft snow. Bogoras says that the driver of the ancient"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l37" HPOS="1235" VPOS="5438" WIDTH="3546" HEIGHT="121" BASELINE="1235 5525 4781 5525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5525 1235 5559 4781 5559 4781 5525 4781 5464 4673 5438 4669 5438 4664 5438 4608 5460 4460 5438 4456 5438 4452 5438 4404 5460 4196 5438 4192 5438 4092 5460 3988 5438 3984 5438 3979 5438 3936 5460 3893 5438 3888 5438 3884 5438 3776 5460 3750 5438 3745 5438 3741 5438 3736 5438 3632 5460 3585 5438 3580 5438 3576 5438 3572 5438 3502 5460 3429 5438 3424 5438 3420 5438 3416 5438 3364 5460 3290 5438 3286 5438 3281 5438 3173 5460 3086 5438 3082 5438 3078 5438 2913 5460 2839 5438 2835 5438 2830 5438 2826 5438 2778 5460 2713 5438 2709 5438 2705 5438 2700 5438 2653 5460 2566 5438 2562 5438 2557 5438 2375 5464 2033 5464 1972 5438 1968 5438 1963 5438 1807 5460 1729 5438 1725 5438 1721 5438 1235 5451 1235 5525"/>
+                        </Shape>
+                        <String CONTENT="Kamchadal sledge sat astride it;⁴ while Krasheninnikoff, in whose day the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l38" HPOS="1231" VPOS="5555" WIDTH="3550" HEIGHT="139" BASELINE="1235 5650 4781 5642" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5650 1235 5676 4729 5694 4734 5694 4738 5694 4781 5668 4781 5642 4773 5581 4664 5555 4660 5555 4656 5555 4612 5577 4005 5555 4001 5555 3997 5555 3992 5555 3962 5581 3663 5581 3433 5555 3429 5555 3424 5555 3420 5555 3385 5577 3329 5555 3325 5555 3320 5555 3000 5581 2835 5559 2830 5559 2826 5559 2774 5585 2579 5585 2549 5559 2544 5559 2540 5559 2536 5559 2531 5559 2475 5581 2423 5559 2419 5559 2414 5559 2263 5581 2219 5559 2215 5559 2210 5559 2206 5559 2132 5581 1942 5559 1937 5559 1231 5577 1235 5650"/>
+                        </Shape>
+                        <String CONTENT="Kamchadal still employed the ancient type of sledge, says, “They sit on the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l39" HPOS="1226" VPOS="5676" WIDTH="3551" HEIGHT="122" BASELINE="1231 5767 4777 5759" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 5767 1231 5798 4773 5789 4777 5759 4773 5702 4673 5676 4669 5676 4664 5676 4660 5676 4608 5698 4508 5676 4504 5676 3667 5698 3537 5676 3533 5676 3429 5698 3255 5676 3251 5676 3151 5698 3060 5676 3056 5676 3052 5676 3047 5676 2991 5702 2800 5681 2796 5681 2791 5681 2739 5702 1868 5681 1864 5681 1859 5681 1777 5702 1656 5681 1651 5681 1517 5702 1283 5681 1278 5681 1274 5681 1226 5702 1231 5767"/>
+                        </Shape>
+                        <String CONTENT="sledge with their feet hanging down its right side; and to sit astride the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l40" HPOS="1430" VPOS="5906" WIDTH="2736" HEIGHT="95" BASELINE="1434 5962 4166 5971" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 5962 1430 5993 4157 6001 4166 5971 4161 5915 1434 5906 1434 5962"/>
+                        </Shape>
+                        <String CONTENT="¹ See Whymper, Alaska, Reisen und Erlebnisse; illustrations on p. 188 and on titlepage."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l41" HPOS="1439" VPOS="5984" WIDTH="3334" HEIGHT="100" BASELINE="1443 6040 4773 6053" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1443 6040 1439 6071 4764 6084 4773 6053 4768 5997 1443 5984 1443 6040"/>
+                        </Shape>
+                        <String CONTENT="² The photograph of a sledge of the Alaskan Eskimo from St. Michael in Nelson’s work (Plate LXXV) strongly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l42" HPOS="1222" VPOS="6071" WIDTH="1921" HEIGHT="95" BASELINE="1226 6131 3143 6123" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 6131 1226 6166 3138 6162 3143 6123 3130 6071 1222 6075 1226 6131"/>
+                        </Shape>
+                        <String CONTENT="resembles the illustration on the titlepage of Whymper’s book."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l43" HPOS="1430" VPOS="6144" WIDTH="3347" HEIGHT="104" BASELINE="1434 6205 4777 6214" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4773 6170 4764 6149 1434 6144 1434 6205 1430 6235 4768 6248 4777 6214 4773 6183 4773 6170"/>
+                        </Shape>
+                        <String CONTENT="³ See Schrenck, II, Plate XXXVI, Fig. 1; Sternberg, The Gilyak (Ethnographical Survey [Moscou, 1904],"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l44" HPOS="1226" VPOS="6231" WIDTH="460" HEIGHT="95" BASELINE="1231 6287 1686 6296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 6287 1226 6318 1677 6326 1686 6296 1686 6240 1231 6231 1231 6287"/>
+                        </Shape>
+                        <String CONTENT="Part I, p. 19)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-156_l45" HPOS="1430" VPOS="6305" WIDTH="1769" HEIGHT="99" BASELINE="1434 6361 3199 6370" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 6361 1430 6396 3190 6404 3199 6370 3195 6313 1434 6305 1434 6361"/>
+                        </Shape>
+                        <String CONTENT="⁴ Bogoras, The Chukchee, Vol. VII of this series, p. 100."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

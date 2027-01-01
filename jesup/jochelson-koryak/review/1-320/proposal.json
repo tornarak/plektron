@@ -1,0 +1,194 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "276"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "and berries. He went with all his people. When Strong-One was paddling"
+  },
+  "3": {
+   "text": "toward the shore, Fog-Man noticed some people on the shore some distance"
+  },
+  "4": {
+   "text": "away, and said, “It seems to me that our people are also here picking berries.”"
+  },
+  "5": {
+   "text": "Then Driftwood-Woman said to her brother, “Do not land at the same place,"
+  },
+  "6": {
+   "text": "land somewhere farther off.” Strong-One turned the boat, and landed far"
+  },
+  "7": {
+   "text": "away from the other people."
+  },
+  "8": {
+   "text": "As soon as they got ashore, Fog-Man took his bow and arrows, and"
+  },
+  "9": {
+   "text": "went off until he found his own people. He sat down by the side of Yiñeˊa-",
+   "native": "Yiñeˊa-",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "went off until he found his own people. He sat down by the side of {?Yin~e'a-}",
+   "as_printed": {
+    "Yiñeˊa-": "printed Yiñeˊa- with hyphen at line break; word continues as ñeˊut on line 10",
+    "Yiñeˊañeˊut": "hyphen printed at line end, word continues ñeˊut on line 10"
+   },
+   "second": {
+    "95": {
+     "read": "Yiñeˊa-",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "94": {
+     "read": "Yiñeˊa-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "ñeˊut. His sister was also there. But he did not sit there long. As soon",
+   "native": "ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "{?n~e'ut}. His sister was also there. But he did not sit there long. As soon"
+  },
+  "11": {
+   "text": "as he had left Strong-One, Driftwood-Woman said to her brothers, “Where"
+  },
+  "12": {
+   "text": "did your brother-in-law go? Bring him back.” Then her brothers went to"
+  },
+  "13": {
+   "text": "look for him, found him with his relatives, and took him back to the boat."
+  },
+  "14": {
+   "text": "Strong-One was an athlete, all his brothers were powerful warriors, and the"
+  },
+  "15": {
+   "text": "people were afraid of them."
+  },
+  "16": {
+   "text": "Soon after that, Yiñeˊa-ñeˊut’s supplies of provisions became exhausted.",
+   "native": "Yiñeˊa-ñeˊut’s",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "Soon after that, {Yin~e'a-n~e'ut}’s supplies of provisions became exhausted."
+  },
+  "17": {
+   "text": "She said to Fog-Man’s sister, “Go to Strong-One’s, and ask for some food."
+  },
+  "18": {
+   "text": "They may give some to you, although they would refuse it to me.” But"
+  },
+  "19": {
+   "text": "Fog-Woman refused to go. Then she sent her little daughter. Ice-Hole-"
+  },
+  "20": {
+   "text": "Woman arrived at Strong-One’s skin boat. The people asked her, “Whose"
+  },
+  "21": {
+   "text": "daughter are you?” She answered, “I am Yiñeˊa-ñeˊut’s daughter.” Fog-Man",
+   "native": "Yiñeˊa-ñeˊut’s",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "daughter are you?” She answered, “I am {Yin~e'a-n~e'ut}’s daughter.” Fog-Man"
+  },
+  "22": {
+   "text": "was not at home, he was away hunting. The brothers said to Driftwood-"
+  },
+  "23": {
+   "text": "Woman, “Look, your husband’s daughter has come!” She ordered the girl"
+  },
+  "24": {
+   "text": "to be brought to her, and asked her, “Who sent you here?” — “Mother sent"
+  },
+  "25": {
+   "text": "me,” answered Ice-Hole-Woman. “We have no more food.” Driftwood-Woman"
+  },
+  "26": {
+   "text": "took the little girl, strangled her, and thrust her into a crevice in the ground."
+  },
+  "27": {
+   "text": "Fog-Man soon came back from hunting, and brought a wild reindeer"
+  },
+  "28": {
+   "text": "which he had killed. The people said to him, “Your daughter has been here"
+  },
+  "29": {
+   "text": "to ask for food: they have nothing to eat.” And Driftwood-Woman added,"
+  },
+  "30": {
+   "text": "“Yes, yes! she has been here. I gave her some seal-meat, and she took it"
+  },
+  "31": {
+   "text": "home.” Fog-Man was grieved to know that Yiñeˊa-ñeˊut was without food,",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "home.” Fog-Man was grieved to know that {Yin~e'a-n~e'ut} was without food,"
+  },
+  "32": {
+   "text": "and said to Strong-One, “I have staid with you long enough. I am going",
+   "as_printed": {
+    "staid": "printed staid, old spelling of stayed"
+   },
+   "second": {
+    "49": {
+     "read": "staid",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "33": {
+   "text": "home now.” Then he left; but Driftwood-Woman said to her brothers, “Bring"
+  },
+  "34": {
+   "text": "back your brother-in-law, otherwise I shall get sick.” Her brothers ran after"
+  },
+  "35": {
+   "text": "Fog-Man, overtook him, and carried him back in their skin boat to the other"
+  },
+  "36": {
+   "text": "side of the sea."
+  },
+  "37": {
+   "text": "Yiñeˊa-ñeˊut waited and waited for her daughter to return. Finally she",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "{Yin~e'a-n~e'ut} waited and waited for her daughter to return. Finally she"
+  },
+  "38": {
+   "text": "said, “How long she is staying away! I will go and look for her.” But Fog-"
+  },
+  "39": {
+   "text": "Woman said, “No doubt her father has taken her along with him.”"
+  },
+  "40": {
+   "text": "Yiñeˊa-ñeˊut’s father-in-law did not let her go in search of her daughter.",
+   "native": "Yiñeˊa-ñeˊut’s",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "{Yin~e'a-n~e'ut}’s father-in-law did not let her go in search of her daughter."
+  },
+  "41": {
+   "text": "After a short time he said to the women, “You have picked enough berries"
+  },
+  "42": {
+   "text": "and roots: let us go home.” They went to their village in the skin boat.",
+   "second": {
+    "32": {
+     "read": "home.”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "33": {
+     "read": "home.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "43": {
+   "text": "Fog-Man was longing to go home. Once he said to Strong-One, “I want"
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{"ref": "1-193",
+ "reviewed": {"file": "mz/zones/koryak-1-193.xml",
+              "bands_sha256": "ce844cdb2b1adedabacb33547a8c528a52a483adeca2b9e85fd32fef7e1c9acb",
+              "lines_sha256": "310b441aca6605c25abdbdef95c2bd63062fba8d3e0f0a3d12cf18ee143ee1b8"},
+ "bands": 9,
+ "edits": [
+   {"op": "split", "line": 17, "label": "MainZone-P",
+    "why": "line 17 ('Emeˊmqut took his wife to Sun-Man’s house') starts at x 1516 against the flush margin of line 16 at x 1304 (~200 px inset, confirmed in zoom): a new paragraph opening inside the band, so MainZone-P starts there (MainZone-P description: first line indented)"}
+ ],
+ "notes": [],
+ "questions": []}

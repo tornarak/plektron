@@ -1,0 +1,10 @@
+{"ref": "1-359",
+ "reviewed": {"file": "mz/zones/koryak-1-359.xml", "bands_sha256": "db2b1a13d277ac1ef28687b03ba660afc6149b8dbbdeebbfa73a571303e259ed",
+              "lines_sha256": "0ccec3cc7bf4920176eaee2aba6871fbb818443199aab4a39b49063c483b21aa"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 6, "label": "MainZone-Other",
+    "why": "line 42 'Told in the village of Tɪˊḷḷɪran.' is the tale's attribution under its last paragraph, not a QuireMarksZone publisher mark: the book's conventions make 'Told by …' under a tale a MainZone-Other band of its own (the machine took it for the signature)"}
+ ],
+ "notes": [],
+ "questions": []}

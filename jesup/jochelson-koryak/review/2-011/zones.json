@@ -1,0 +1,13 @@
+{"ref": "2-011",
+ "reviewed": {"file": "mz/zones/koryak-2-011.xml",
+              "bands_sha256": "303c204a53219ace9ad798e5ec8c9880d54de1882ae926ce46fcc1449d9d0768",
+              "lines_sha256": "2ccd748e27250a73b97c400832aadb8f079f3c8d2d9a748630d2ccdedac9d1e9"},
+ "bands": 6,
+ "edits": [
+   {"op": "box-line", "line": 17, "x0": 4070, "y0": 1750, "x1": 4400, "y1": 1860, "why": "line 17's box covers only '17'; the '.7' of the printed value 17.7 and the ditto mark after it are the unlined ink at 4204-4381,1781-1842. Box round the whole of the value, edges on bare paper."},
+   {"op": "split-line", "line": 28, "at": 3960, "why": "line 28 carries both column totals, '218.2 mm.' and '282.9 mm.', under one number, while every other row has its 1901 and 1902 values as separate lines: one number over two columns is two lines misread as one. Cut on bare paper at x 3960."},
+   {"op": "box-line", "line": 32, "x0": 1235, "y0": 2738, "x1": 4780, "y1": 2873, "why": "line 32's box ends at x 4669 but the printed row ends with the pronoun 'I' (line 33, x 4699-4751) on the same row; two boxes over one printed line, so one box round the whole line."},
+   {"op": "drop-line", "line": 33, "why": "line 33 is a second number on the printed line now boxed whole as line 32."}
+ ],
+ "notes": [],
+ "questions": []}

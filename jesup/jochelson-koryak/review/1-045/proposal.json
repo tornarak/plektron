@@ -1,0 +1,200 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "27",
+   "second": {
+    "50": {
+     "read": "27",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "2": {
+   "text": "by the fire. On awakening, Universe is no longer able to produce rain by beating"
+  },
+  "3": {
+   "text": "the drum, and thus it clears up on earth. It is interesting to note that this tale"
+  },
+  "4": {
+   "text": "is told in order to put an end to rain or to a snow-storm. On the other hand,"
+  },
+  "5": {
+   "text": "it must not be told in fine weather, lest it bring on rain or a storm. The tale"
+  },
+  "6": {
+   "text": "was told to me during fine weather, and therefore a sacrifice to Universe had"
+  },
+  "7": {
+   "text": "to be offered first. This was done by burning some fat, the idea being that"
+  },
+  "8": {
+   "text": "the fire acts as an intermediary between the supplicant and Universe. However,"
+  },
+  "9": {
+   "text": "I had to take upon myself the responsibility for the consequences."
+  },
+  "10": {
+   "text": "MALEVOLENT BEINGS. — The first place among beings that are ill-disposed"
+  },
+  "11": {
+   "text": "to mankind is occupied by the so-called kalau (sing. kala¹), which correspond",
+   "native": "kalau kala"
+  },
+  "12": {
+   "text": "to the Chukchee kelet. The people of Paren call them also kalak or kamak;",
+   "native": "kelet Paren kalak kamak",
+   "language": {
+    "kelet": "ckt"
+   },
+   "as_printed": {
+    "kelet": "kelet (t printed)"
+   },
+   "second": {
+    "25": {
+     "read": "kelet.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "and among the Reindeer Koryak they are frequently called ñeˊnvetɪčñɪn or",
+   "native": "ñeˊnvetɪčñɪn",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ɪ = U+026A | č = c+U+030C",
+   "language": {
+    "ñeˊnvetɪčñɪn": "kpy"
+   }
+  },
+  "14": {
+   "text": "ñiˊnvit. However, the above-mentioned names for evil spirits are known among",
+   "native": "ñiˊnvit",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "language": {
+    "ñiˊnvit": "kpy"
+   }
+  },
+  "15": {
+   "text": "all the Koryak. The Koryak conception of their dual nature finds expression"
+  },
+  "16": {
+   "text": "in their myths, and appeared clearly in conversation. The kala appears some-"
+  },
+  "17": {
+   "text": "times as an invisible being that kills people by supernatural or rather invisible"
+  },
+  "18": {
+   "text": "means; and sometimes he appears as a common cannibal. His material and"
+  },
+  "19": {
+   "text": "spiritual features are often intermingled."
+  },
+  "20": {
+   "text": "The relations between the kalau and the Supreme Being were described",
+   "native": "kalau"
+  },
+  "21": {
+   "text": "to me by an old man named Yulta, from the village of Kamenskoye. At",
+   "native": "Yulta Kamenskoye"
+  },
+  "22": {
+   "text": "one time the kalau lived with The-Master-on-High in the upper world; but he",
+   "native": "kalau"
+  },
+  "23": {
+   "text": "quarrelled with them, and sent them down to our world. This resembles",
+   "note": "comma-shaped ink speck above the line between 'world.' and 'This'",
+   "class": "artifact"
+  },
+  "24": {
+   "text": "somewhat the biblical conception of the fallen angels. The official chief of"
+  },
+  "25": {
+   "text": "the Reindeer Koryak on the Taigonos Peninsula used to tell me that The-",
+   "native": "Taigonos"
+  },
+  "26": {
+   "text": "Master-on-High sends the kalau to people when they do wrong, just as the",
+   "native": "kalau"
+  },
+  "27": {
+   "text": "Czar sends his Cossacks against those that are disobedient, Others told me",
+   "misprint": {
+    "disobedient,": "disobedient."
+   }
+  },
+  "28": {
+   "text": "that The-Master-on-High sends the kalau to the people that they may die,",
+   "native": "kalau"
+  },
+  "29": {
+   "text": "and that he may create other people. A similar story was told to me about"
+  },
+  "30": {
+   "text": "Big-Raven. He sends the kalau down to the people to give them a chance",
+   "native": "kalau"
+  },
+  "31": {
+   "text": "to test the power of their incantations against diseases and death, which",
+   "note": "stray ink speck before 'test'",
+   "class": "artifact"
+  },
+  "32": {
+   "text": "he had bequeathed to them. In one tale² the dead ancestors send the kalau",
+   "native": "kalau"
+  },
+  "33": {
+   "text": "from the underground world into the village of their descendants to punish"
+  },
+  "34": {
+   "text": "the young people for playing games at night, and thus disturbing the rest of"
+  },
+  "35": {
+   "text": "the old people."
+  },
+  "36": {
+   "text": "According to Koryak ideas, the kalau constitute families, just like human",
+   "native": "kalau"
+  },
+  "37": {
+   "text": "beings, with an old man as the head of the family, his children, their wives,"
+  },
+  "38": {
+   "text": "etc. I heard various accounts concerning the abode of the kalau, from which",
+   "native": "kalau"
+  },
+  "39": {
+   "text": "it may be concluded that several groups are distinguished, according to their"
+  },
+  "40": {
+   "text": "place of residence.³ Some live in the world under us. They have daytime"
+  },
+  "41": {
+   "text": "¹ See p. 21, Footnote 4."
+  },
+  "42": {
+   "text": "² Tale 43."
+  },
+  "43": {
+   "text": "³ It is interesting to note, that, while the idea of evil spirits dwelling in the upper world is foreign to",
+   "note": "small ink speck after footnote mark ³ before 'It'",
+   "class": "artifact"
+  },
+  "44": {
+   "text": "the Koryak mind, the Yakut subdivide their evil spirits (Abasylaˊr), which correspond to the kalau, into upper",
+   "native": "Abasylaˊr kalau",
+   "resolved": "ˊ = U+02CA",
+   "language": {
+    "Abasylaˊr": "sah"
+   }
+  },
+  "45": {
+   "text": "(that is, heavenly), middle (earthly), and lower (or those of the underground world)."
+  }
+ }
+}

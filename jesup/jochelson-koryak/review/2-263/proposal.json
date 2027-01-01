@@ -1,0 +1,177 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK.",
+   "note": "small raised ink spot after the title; not keyed",
+   "class": "artifact",
+   "second": {
+    "84": {
+     "read": "KORYAK.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "1": {
+   "text": "603"
+  },
+  "2": {
+   "text": "front and behind the rounded ends of the coat dangle like an apron and a"
+  },
+  "3": {
+   "text": "tail. The flap behind is longer than the one in front. Among most Eskimo,"
+  },
+  "4": {
+   "text": "only the men wear short coats cut evenly all round. But Nelson states that"
+  },
+  "5": {
+   "text": "“from the Yukon mouth northward to Point Barrow, the frocks of the men"
+  },
+  "6": {
+   "text": "are cut a trifle longer behind than in front.”¹ This calls to mind the tail of"
+  },
+  "7": {
+   "text": "the coat of the tribes of northeastern Siberia. In describing the dress of the"
+  },
+  "8": {
+   "text": "Iglulimiut, Parry² says that “the men have also a tail in the hind part of",
+   "second": {
+    "8": {
+     "read": "Iglulimiut,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "their jacket,” but smaller than with women. According to Boas,³ coats with"
+  },
+  "10": {
+   "text": "short tails behind are also worn by the Cumberland Sound Eskimo. The"
+  },
+  "11": {
+   "text": "reindeer-skin coat of men of the Hudson Bay Eskimo has a tail behind.⁴ It"
+  },
+  "12": {
+   "text": "is quite possible that this cut of the back of the coat of the tribes mentioned has"
+  },
+  "13": {
+   "text": "a common origin. So far as is known to me, however, the Chukchee have"
+  },
+  "14": {
+   "text": "no tails on their coats, and the illustrations given by Bogoras show no such tails."
+  },
+  "15": {
+   "text": "Excepting the funeral coats, the Koryak nowadays cut all their coats"
+  },
+  "16": {
+   "text": "evenly all round, even those used in dancing and those worn by shamans."
+  },
+  "17": {
+   "text": "ORNAMENTS, HAIR-DRESSING, AND TATTOOING. — I shall speak later on of"
+  },
+  "18": {
+   "text": "the ornamentation of dress.⁵ Here I shall only say a few words on personal"
+  },
+  "19": {
+   "text": "adornment. In Part I (pp. 45, 46) I have already spoken of charm bracelets,"
+  },
+  "20": {
+   "text": "necklaces, pendants for the hair, and the tattooing of the face and other"
+  },
+  "21": {
+   "text": "parts of the body, all of which play the part of “protectors.” These charmed"
+  },
+  "22": {
+   "text": "objects differ nearly always"
+  },
+  "23": {
+   "text": "from ordinary ornaments,"
+  },
+  "24": {
+   "text": "which have no connection"
+  },
+  "25": {
+   "text": "with magic in their lack of"
+  },
+  "26": {
+   "text": "beauty or symmetry. Thus"
+  },
+  "27": {
+   "text": "straps made of skin and"
+  },
+  "28": {
+   "text": "hair serve as amulets, which"
+  },
+  "29": {
+   "text": "are worn on the arms, feet,"
+  },
+  "30": {
+   "text": "and neck. The brass and"
+  },
+  "31": {
+   "text": "beaded bracelets and ear-"
+  },
+  "32": {
+   "text": "rings⁶ are much better"
+  },
+  "33": {
+   "text": "executed than the corre-"
+  },
+  "34": {
+   "text": "sponding charms. Hair-"
+  },
+  "35": {
+   "text": "ornaments worn by women (Fig. 129) may be readily distinguished by their"
+  },
+  "36": {
+   "text": "beauty, from the beads, straps, or tufts of reindeer, hare, or wolf hair, which"
+  },
+  "37": {
+   "text": "are braided in with the hair of the head as charms against headache. Nearly"
+  },
+  "38": {
+   "text": "all Koryak women wear the head-dress shown in Fig. 129 (see also Plate XXXVI),"
+  },
+  "39": {
+   "text": "which consists of a beaded string with two large metal buttons at the ends,"
+  },
+  "40": {
+   "text": "and a leather strap with pendants behind. Sometimes the back part of the"
+  },
+  "41": {
+   "text": "string consists of a metal chain without leather foundation."
+  },
+  "42": {
+   "text": "¹ Nelson, p. 34."
+  },
+  "43": {
+   "text": "² Parry, II, p. 495."
+  },
+  "44": {
+   "text": "³ Boas, Baffin-Land Eskimo, p. 50."
+  },
+  "45": {
+   "text": "⁴ Turner, Fig. 51, p. 211. ⁵ See Chapter XI.",
+   "second": {
+    "11": {
+     "read": "4 Turner,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "12": {
+     "read": "4 Turner,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "62": {
+     "read": "5 See",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "46": {
+   "text": "⁶ See Chapter X."
+  }
+ }
+}

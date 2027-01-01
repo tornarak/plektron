@@ -1,0 +1,10 @@
+{"ref": "1-218",
+ "reviewed": {"file": "mz/zones/koryak-1-218.xml", "bands_sha256": "a0a037090bf37af6d6403ab23b442f73ae64a5075ec226b69af5f93bdd5e5722",
+              "lines_sha256": "ac01e424d4aa896509e634e0106126be9b72257c3c0c32980e26a9988ac9a533"},
+ "bands": 5,
+ "edits": [
+   {"op": "split", "line": 40, "label": "MainZone-P",
+    "why": "line 40 ('On the next morning…') has hpos 1716 against ~1495-1516 for the flush lines above: an opening indent, so a paragraph begins here (MainZone-P) and band 5 must split; lines 21, 28 and 34 are flush (hpos 1495/1504) and stay in the paragraph above."}
+ ],
+ "notes": [],
+ "questions": []}

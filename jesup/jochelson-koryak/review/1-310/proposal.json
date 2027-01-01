@@ -1,0 +1,164 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "266"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "given whale blubber, skin, and meat. The guests loaded their sledges and"
+  },
+  "3": {
+   "text": "drove away."
+  },
+  "4": {
+   "text": "Emeˊmqut remained, and continued to kill whales. That’s all.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "{Eme'mqut} remained, and continued to kill whales. That’s all."
+  },
+  "5": {
+   "text": "Told by Aˊqan, a Maritime Koryak woman, in the village",
+   "native": "Aˊqan",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "Told by {?A'qan}, a Maritime Koryak woman, in the village"
+  },
+  "6": {
+   "text": "of Kamenskoye, December, 1900."
+  },
+  "7": {
+   "text": "90. Hare and Fox."
+  },
+  "8": {
+   "text": "Once upon a time there was a Hare (Miˊlut) and a Fox (Yāˊyol). One",
+   "native": "Miˊlut Yāˊyol",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+   "meaning": {
+    "Miˊlut": "Hare",
+    "Yāˊyol": "Fox"
+   },
+   "as_typed": "Once upon a time there was a Hare ({Mi'lut}) and a Fox ({?Ya='yol}). One"
+  },
+  "9": {
+   "text": "day Fox said to Hare, “Let us go down to the sea and play floating on the"
+  },
+  "10": {
+   "text": "ice.” Hare agreed, and they went down to the sea, jumped upon a cake of"
+  },
+  "11": {
+   "text": "ice, and started off. Hare said, “Well, nobody will catch up with me now,"
+  },
+  "12": {
+   "text": "nobody will eat me now.” Fox also said, “And nobody will catch up with"
+  },
+  "13": {
+   "text": "me now, either. No one will eat me.”"
+  },
+  "14": {
+   "text": "They floated for a time, until they wished to return to the shore. The"
+  },
+  "15": {
+   "text": "ice drifted near the land, and they jumped ashore. Hare made a good jump;"
+  },
+  "16": {
+   "text": "but Fox fell into the water, and came ashore quite wet. She took off her"
+  },
+  "17": {
+   "text": "skin, took out her eyes, pulled out her intestines, and hung them up in the"
+  },
+  "18": {
+   "text": "sun to dry."
+  },
+  "19": {
+   "text": "Suddenly she saw Big-Raven (Quikɪnn˙aˊqu) walking along, and took flight.",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "Quikɪnn˙aˊqu": "Big-Raven"
+   },
+   "as_typed": "Suddenly she saw Big-Raven ({Quiki_nn*a'qu}) walking along, and took flight."
+  },
+  "20": {
+   "text": "She had time to carry away only her skin and intestines, while she left her",
+   "note": "small ink speck between “away” and “only”",
+   "class": "artifact"
+  },
+  "21": {
+   "text": "eyes behind. She could not see anything. On her way she felt blea-berries"
+  },
+  "22": {
+   "text": "under her feet. Then she took two berries and put them into her head in"
+  },
+  "23": {
+   "text": "place of eyes. She resumed running, and the berries fell out of her eye-sockets,"
+  },
+  "24": {
+   "text": "as they were too small. Than she ran on gravel, and she felt white pebbles",
+   "misprint": {
+    "Than": "Then"
+   }
+  },
+  "25": {
+   "text": "under her feet. She picked up two pebbles and put them in place of her"
+  },
+  "26": {
+   "text": "eyes; but they, too, fell out again. Then she took some ice and made a pair"
+  },
+  "27": {
+   "text": "of ice eyes. Thus she ran home and said, “Big-Raven probably thinks that"
+  },
+  "28": {
+   "text": "he has killed Fox, and here I am alive. Some trick ought to be tried on him.”"
+  },
+  "29": {
+   "text": "On the following day Big-Raven went to his summer place to get some"
+  },
+  "30": {
+   "text": "dried fish. He put some fish on his sledge and drove back. Fox watched"
+  },
+  "31": {
+   "text": "him, ran after the sledge, and threw the fish upon the ground. Then she"
+  },
+  "32": {
+   "text": "gathered them up and took them home. Big-Raven reached home with an"
+  },
+  "33": {
+   "text": "empty sledge. He looked at it, and said, “It is Fox who has done it. I",
+   "second": {
+    "96": {
+     "read": "it. I",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "shall put an end to her life now.” Big-Raven went to the summer place and"
+  },
+  "35": {
+   "text": "left some poison there. On the following day he went there and found Fox"
+  },
+  "36": {
+   "text": "lying dead. He took her home, and said to Mitiˊ, “Now I have killed her.”",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "lying dead. He took her home, and said to {Miti'}, “Now I have killed her.”"
+  },
+  "37": {
+   "text": "That’s all."
+  },
+  "38": {
+   "text": "Told by Aˊqan, a Maritime Koryak woman, in the village",
+   "native": "Aˊqan",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "Told by {?A'qan}, a Maritime Koryak woman, in the village"
+  },
+  "39": {
+   "text": "of Kamenskoye, December, 1900."
+  }
+ }
+}

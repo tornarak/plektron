@@ -1,0 +1,159 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "420"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "of family relations, the sexual relations of the Koryak, compared with those"
+  },
+  "3": {
+   "text": "of their neighbors, are remarkably pure for a primitive tribe. This should"
+  },
+  "4": {
+   "text": "make the possibility of infection through sexual intercourse rare. It is likely"
+  },
+  "5": {
+   "text": "that the contagion spread simply through contact, in consequence of their"
+  },
+  "6": {
+   "text": "lack of aversion to things eaten by others and of the excessive filth obtaining"
+  },
+  "7": {
+   "text": "among them."
+  },
+  "8": {
+   "text": "Leprosy, so widely spread among the Yakut, is not found at all among"
+  },
+  "9": {
+   "text": "the Koryak. Slunin says that the Kamchadal also are exempt from it.¹ The"
+  },
+  "10": {
+   "text": "Yakut, also Russian immigrants, half-blood descendants of Kamchadal and"
+  },
+  "11": {
+   "text": "Russians or Yakut, and to some extent the Tungus, are subject to this"
+  },
+  "12": {
+   "text": "disease. Personally I did not meet with a single instance of a Tungus"
+  },
+  "13": {
+   "text": "affected by leprosy."
+  },
+  "14": {
+   "text": "From time to time a contagious disease similar to grippe in its prolonged"
+  },
+  "15": {
+   "text": "and severe form, accompanied with many complications, spreads among the"
+  },
+  "16": {
+   "text": "Koryak, and each time it claims a few score victims. This disease was"
+  },
+  "17": {
+   "text": "introduced by the Russians. At the time of my arrival at the Russian town"
+  },
+  "18": {
+   "text": "of Gishiginsk (August, 1900), almost its entire Russian population, the cossacks"
+  },
+  "19": {
+   "text": "included, were down with the grippe."
+  },
+  "20": {
+   "text": "The remedies used by the Kamchadal are not used by the Koryak. In"
+  },
+  "21": {
+   "text": "case of sickness they have recourse to shamanism, family charms, and incan-"
+  },
+  "22": {
+   "text": "tations. They readily apply for help to a Russian physician or to travellers,"
+  },
+  "23": {
+   "text": "whom they regard as shamans, and take their medicine gladly. Wounds heal"
+  },
+  "24": {
+   "text": "with remarkable rapidity after they have been dressed, and antiseptics have"
+  },
+  "25": {
+   "text": "been applied to them. The Koryak usually leave their wounds open, for"
+  },
+  "26": {
+   "text": "they have not the necessary material with which to dress them. Hare’s hair"
+  },
+  "27": {
+   "text": "is frequently applied by them to a wound; but the hairs stick to it, and dirt"
+  },
+  "28": {
+   "text": "accumulates, and it is surprising how the wounds heal at all under such"
+  },
+  "29": {
+   "text": "conditions. By applying the proper dressing, we often succeeded in healing"
+  },
+  "30": {
+   "text": "in a few days ulcers, cuts, and wounds from which they had been suffering"
+  },
+  "31": {
+   "text": "for months."
+  },
+  "32": {
+   "text": "MENTAL TRAITS. — There is quite a disparity of opinion among travellers"
+  },
+  "33": {
+   "text": "in reference to the psychological and moral traits of the Koryak."
+  },
+  "34": {
+   "text": "Krasheninnikoff says, “They are all exceedingly rude, irascible, ill-disposed,"
+  },
+  "35": {
+   "text": "spiteful, and unmerciful;”² but in another place he says, “The Koryak are"
+  },
+  "36": {
+   "text": "truthful, diligent, and endowed with a sense of shame.”³ On the same page"
+  },
+  "37": {
+   "text": "he says that the Maritime Koryak are more courageous than their Rein-"
+  },
+  "38": {
+   "text": "deer brothers."
+  },
+  "39": {
+   "text": "Dittmar says that the Koryak are “good-natured, honest, strictly truthful,"
+  },
+  "40": {
+   "text": "and do not know deceit. But should any one offend their sense of honor,"
+  },
+  "41": {
+   "text": "or insult them, their anger is lasting, and they seek to avenge themselves.”⁴"
+  },
+  "42": {
+   "text": "¹ Slunin, I, p. 529."
+  },
+  "43": {
+   "text": "² Krasheninnikoff, II, p. 202."
+  },
+  "44": {
+   "text": "³ Ibid., II, p. 203."
+  },
+  "45": {
+   "text": "⁴ Dittmar, Die Koräken, pp. 26, 27.",
+   "native": "Koräken",
+   "resolved": "ä = a+U+0308",
+   "as_typed": "⁴ Dittmar, Die {Kora:ken}, pp. 26, 27.",
+   "second": {
+    "15": {
+     "read": "Dittmar,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "17": {
+     "read": "Dittmar,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

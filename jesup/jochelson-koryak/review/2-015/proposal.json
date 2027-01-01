@@ -1,0 +1,150 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "footnotes": {
+  "note": "the note at the foot has no mark printed before it; its reference on line 26 is ¹"
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "397"
+  },
+  "2": {
+   "text": "cossack. On mornings after a strong wind had been blowing at night, the"
+  },
+  "3": {
+   "text": "hut would be found covered up to the roof with snow, so that we were"
+  },
+  "4": {
+   "text": "unable to get out, and the Koryak would come to shovel off the snow and"
+  },
+  "5": {
+   "text": "dig us out."
+  },
+  "6": {
+   "text": "The bays of Okhotsk Sea, as well as those of Bering Sea near the"
+  },
+  "7": {
+   "text": "Koryak shores, remain open in winter. Only the northern part of Gishiga"
+  },
+  "8": {
+   "text": "Bay freezes up for a distance of from ten to fifteen miles from the shore."
+  },
+  "9": {
+   "text": "As late as May 10, 1901, I succeeded in driving on dog-sledges across the"
+  },
+  "10": {
+   "text": "sea-ice from the mouth of the Chaibuga River to the small Russian settlement"
+  },
+  "11": {
+   "text": "Kushka, at the mouth of the Gishiga, since, owing to the rising of the moun-"
+  },
+  "12": {
+   "text": "tain-streams and the melting of the snow, it was impossible to go to that place"
+  },
+  "13": {
+   "text": "direct by land. However, in Penshina Bay and on Bering Sea, only small"
+  },
+  "14": {
+   "text": "narrow bays and a narrow strip along the shore freeze up; and in the course"
+  },
+  "15": {
+   "text": "of the winter, even this strip of ice often gives way to the attacks of stormy"
+  },
+  "16": {
+   "text": "tides and violent winds, and the ice is carried off into the open sea."
+  },
+  "17": {
+   "text": "The mouth of the Penshina remained clear during my entire stay at"
+  },
+  "18": {
+   "text": "Kamenskoye. Each incoming tide brought in the ice-floes, which, breaking"
+  },
+  "19": {
+   "text": "against the rocky shore, were turned into a mass of ice, or left upon the"
+  },
+  "20": {
+   "text": "rocks. All these circumstances — the open sea, the instability of the ice"
+  },
+  "21": {
+   "text": "along the coast, and the floating ice in the open — affect unfavorably the sea-"
+  },
+  "22": {
+   "text": "hunting of the Koryak. During the winter, when the Chukchee and Eskimo"
+  },
+  "23": {
+   "text": "hunt seals under the ice, the Maritime Koryak cannot have fresh provisions"
+  },
+  "24": {
+   "text": "from the sea, but are dependent upon their summer and fall supplies."
+  },
+  "25": {
+   "text": "On the other hand, since the sea is not ice-bound, navigation in the"
+  },
+  "26": {
+   "text": "Okhotsk Sea begins early in spring. According to Slunin,¹ American whaling-"
+  },
+  "27": {
+   "text": "schooners appear in Penshina Bay as early as April, casting anchor near the"
+  },
+  "28": {
+   "text": "Itkana settlement on the Taigonos Peninsula and in Maˊmeč Bay in Kam-",
+   "native": "Maˊmeč",
+   "resolved": "ˊ = U+02CA | č = c+U+030C"
+  },
+  "29": {
+   "text": "chatka, where they find shelter from the strong winds. The first Russian"
+  },
+  "30": {
+   "text": "steamers, however, do not sail from Vladivostok for the ports of the far"
+  },
+  "31": {
+   "text": "north before the end of May, since, even as late as June, drifting ice is to"
+  },
+  "32": {
+   "text": "be found in Baron Korff’s Bay, near Okhotsk, and even near the Shantar"
+  },
+  "33": {
+   "text": "Islands, situated to the north of the mouth of the Amur River, whither they"
+  },
+  "34": {
+   "text": "are carried by the cold currents. The cold current from Bering Sea hugs"
+  },
+  "35": {
+   "text": "the eastern shores of Kamchatka, while two cold currents are observed in"
+  },
+  "36": {
+   "text": "Okhotsk Sea, — one, from Gishiga Bay toward the southeastern shores of"
+  },
+  "37": {
+   "text": "Okhotsk Sea; another, in the northern part of Penshina Bay, passing along"
+  },
+  "38": {
+   "text": "the western shore of Kamchatka toward the Kurile Islands."
+  },
+  "39": {
+   "text": "The presence of ice far into summer, which absorbs most of the heat"
+  },
+  "40": {
+   "text": "of the long summer days prevailing in that latitude, does not give the sea-"
+  },
+  "41": {
+   "text": "water a chance to get warm, and to moderate the night temperature of the"
+  },
+  "42": {
+   "text": "Slunin, I, p. 259.",
+   "note": "the note's own raised ¹ is not printed (worn away); supplied from the reference after \"Slunin,\" on line 26",
+   "class": "print",
+   "second": {
+    "22": {
+     "read": "Slunin, I, p. 259.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

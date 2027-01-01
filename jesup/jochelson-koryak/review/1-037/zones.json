@@ -1,0 +1,10 @@
+{"ref": "1-037",
+ "reviewed": {"file": "mz/zones/koryak-1-037.xml", "bands_sha256": "e1c9a28b15b51aa184a531ab26a82c3dd22a6d31ee1f4e0940b85441a7d94e71",
+              "lines_sha256": "fb223531063d3ac2615f02960fc9e6202b7dbff39946ac2ed87bc66e5fc128af"},
+ "bands": 7,
+ "edits": [
+   {"op": "box-line", "line": 1, "x0": 4400, "y0": 1100, "x1": 4580, "y1": 1240,
+    "why": "the printed folio is '119' but line 1's box (hpos 4437, width 54, OCR '19') cuts off the leading '1', which is then in no line at all; the book convention puts a page number whose box cuts it right, so box the whole folio"}
+ ],
+ "notes": [],
+ "questions": []}

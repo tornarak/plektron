@@ -1,0 +1,251 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-219.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-2-219.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-219" HPOS="1118" VPOS="1183" WIDTH="3577" HEIGHT="5256"><TextLine ID="mz_2-219_l1" HPOS="2302" VPOS="1191" WIDTH="1218" HEIGHT="109" BASELINE="2302 1265 3520 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3485 1191 2328 1191 2302 1243 2302 1265 2302 1300 3515 1291 3520 1256 3507 1200 3485 1191"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-219_l2" HPOS="4495" VPOS="1183" WIDTH="191" HEIGHT="134" BASELINE="4500 1269 4686 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4669 1191 4625 1183 4582 1187 4539 1191 4521 1191 4495 1200 4500 1269 4500 1304 4651 1317 4656 1317 4660 1317 4664 1317 4686 1295 4686 1261 4682 1252 4669 1191"/>
+                        </Shape>
+                        <String CONTENT="569"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-219_l3" HPOS="1365" VPOS="1404" WIDTH="3325" HEIGHT="95" BASELINE="1365 1464 4690 1464" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 1464 1365 1495 4686 1499 4690 1464 4690 1404 1365 1404 1365 1464"/>
+                        </Shape>
+                        <String CONTENT="A stone bone-breaking set is one of the indispensable belongings of every"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-219_l4" HPOS="1144" VPOS="1508" WIDTH="3551" HEIGHT="108" BASELINE="1148 1573 4695 1586" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 1573 1144 1603 4686 1616 4695 1586 4690 1525 1148 1508 1148 1573"/>
+                        </Shape>
+                        <String CONTENT="household. It consists of a large stone slab or anvil, called ɪḷñoˊñɪn (“board-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-219_l5" HPOS="1140" VPOS="1638" WIDTH="3555" HEIGHT="116" BASELINE="1144 1698 4695 1707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 1698 1140 1724 1218 1750 1222 1750 1226 1750 2917 1733 2973 1754 2978 1754 2982 1754 4690 1733 4695 1707 4690 1646 1144 1638 1144 1698"/>
+                        </Shape>
+                        <String CONTENT="stone”) and a stone pestle (cipēˊiñɪn) or hammer. Both are selected from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-219_l6" HPOS="1140" VPOS="1737" WIDTH="3555" HEIGHT="117" BASELINE="1144 1819 4695 1828" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 1819 1140 1845 4686 1854 4695 1828 4690 1767 4491 1741 4486 1741 4482 1741 4413 1763 4352 1741 4348 1741 4053 1741 4049 1741 4044 1741 4001 1763 3828 1741 3823 1741 3611 1763 3385 1741 3381 1741 3273 1763 3177 1741 3173 1741 3169 1741 3164 1741 3112 1763 3021 1741 3017 1741 3013 1741 3008 1741 2965 1763 2904 1737 2900 1737 2895 1737 2891 1737 2817 1759 2510 1737 2505 1737 2254 1763 1656 1763 1582 1737 1578 1737 1573 1737 1569 1737 1504 1759 1144 1759 1144 1819"/>
+                        </Shape>
+                        <String CONTENT="among the water-worn pebbles on the banks of rivers. The Koryak them-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-219_l7" HPOS="1140" VPOS="1876" WIDTH="3550" HEIGHT="104" BASELINE="1144 1936 4690 1949" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 1936 1140 1962 4682 1980 4690 1949 4686 1889 1144 1876 1144 1936"/>
+                        </Shape>
+                        <String CONTENT="selves do not work them into shape. The board-stone must have one smooth,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-219_l8" HPOS="1140" VPOS="1997" WIDTH="3550" HEIGHT="117" BASELINE="1144 2054 4690 2062" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2054 1140 2084 1317 2110 1322 2110 2848 2093 3073 2114 3078 2114 4686 2093 4690 2062 4686 2006 1144 1997 1144 2054"/>
+                        </Shape>
+                        <String CONTENT="even surface; and the hammer, an oblong shape, round at the ends. Two"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-219_l9" HPOS="1148" VPOS="2110" WIDTH="3538" HEIGHT="113" BASELINE="1148 2184 4686 2184" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 2184 1148 2218 4677 2223 4686 2184 4682 2127 1148 2110 1148 2184"/>
+                        </Shape>
+                        <String CONTENT="hammers are shown in Fig. 102. On the board-stone, bones are crushed with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-219_l10" HPOS="1131" VPOS="4242" WIDTH="3538" HEIGHT="143" BASELINE="1135 4329 4669 4350" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4473 4277 4430 4277 4387 4272 4343 4272 4300 4272 4257 4272 4213 4272 4170 4272 4127 4272 4083 4268 4053 4281 3992 4268 3953 4268 3910 4268 3867 4268 3832 4268 3767 4277 3403 4259 3390 4259 3346 4259 3303 4259 3260 4259 3216 4255 3199 4255 3147 4272 2419 4272 2349 4246 2345 4246 2341 4246 2336 4246 2267 4268 1413 4268 1382 4242 1378 4242 1374 4242 1369 4242 1135 4259 1135 4329 1131 4350 4660 4385 4669 4350 4664 4285 4478 4277 4473 4277"/>
+                        </Shape>
+                        <String CONTENT="the hammer to extract the marrow or to boil out the tallow for lighting;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-219_l11" HPOS="1127" VPOS="4376" WIDTH="3550" HEIGHT="117" BASELINE="1131 4450 4677 4463" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4450 1127 4476 4669 4493 4677 4463 4673 4398 1131 4376 1131 4450"/>
+                        </Shape>
+                        <String CONTENT="hard dried fish is softened on it or pounded with berries; roots are pounded"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-219_l12" HPOS="1127" VPOS="4506" WIDTH="3550" HEIGHT="126" BASELINE="1131 4571 4677 4580" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4571 1127 4597 1599 4628 1604 4628 2427 4606 3086 4632 3091 4632 3273 4610 4634 4632 4638 4632 4643 4632 4647 4632 4673 4606 4677 4580 4673 4515 1131 4506 1131 4571"/>
+                        </Shape>
+                        <String CONTENT="for cooking gruel and for making puddings; and meat with fat is pounded"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-219_l13" HPOS="1122" VPOS="4602" WIDTH="512" HEIGHT="138" BASELINE="1127 4693 1634 4684" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 4693 1127 4719 1343 4740 1348 4740 1634 4714 1634 4684 1612 4602 1586 4623 1439 4602 1434 4602 1430 4602 1317 4628 1153 4606 1148 4606 1144 4606 1140 4606 1122 4615 1127 4693"/>
+                        </Shape>
+                        <String CONTENT="for cutlets.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-219_l14" HPOS="1335" VPOS="4740" WIDTH="3342" HEIGHT="130" BASELINE="1339 4810 4677 4823" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 4810 1335 4836 3684 4870 3689 4870 4673 4849 4677 4823 4673 4753 1339 4740 1339 4810"/>
+                        </Shape>
+                        <String CONTENT="Edible herbs, chiefly willow-herb (Epilobium angustifolium), are chopped"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-219_l15" HPOS="1122" VPOS="4870" WIDTH="3547" HEIGHT="96" BASELINE="1127 4931 4669 4940" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 4931 1122 4957 4660 4966 4669 4940 4664 4879 1127 4870 1127 4931"/>
+                        </Shape>
+                        <String CONTENT="on the stone anvil by means of stone hatchets. Two of these are shown in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-219_l16" HPOS="1131" VPOS="4974" WIDTH="3546" HEIGHT="139" BASELINE="1135 5061 4677 5052" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5061 1135 5087 1239 5113 1244 5113 1248 5113 1322 5087 1500 5113 1504 5113 1508 5113 1565 5087 2362 5113 2367 5113 2583 5087 2804 5113 2809 5113 3043 5083 3121 5109 3125 5109 3130 5109 3134 5109 3203 5083 3346 5109 3351 5113 3823 5113 3823 5109 3828 5109 3832 5109 3862 5083 3888 5104 3893 5104 3897 5104 4027 5109 4031 5109 4036 5109 4040 5109 4079 5083 4135 5109 4140 5109 4144 5109 4257 5087 4283 5109 4287 5109 4291 5109 4296 5113 4508 5113 4508 5109 4513 5109 4517 5109 4543 5087 4630 5109 4634 5109 4638 5109 4643 5109 4647 5109 4677 5083 4677 5052 4664 4974 1131 4974 1135 5061"/>
+                        </Shape>
+                        <String CONTENT="Fig. 103. The cutting-edge is sharpened by chipping, just like the edges of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-219_l17" HPOS="1118" VPOS="5100" WIDTH="3551" HEIGHT="108" BASELINE="1122 5165 4669 5182" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5165 1118 5191 4660 5208 4669 5182 4664 5117 1122 5100 1122 5165"/>
+                        </Shape>
+                        <String CONTENT="stone arrows and knives.² The handle of the hatchet a is made of a willow"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-219_l18" HPOS="1118" VPOS="5221" WIDTH="3555" HEIGHT="109" BASELINE="1122 5286 4673 5304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5286 1118 5312 4664 5330 4673 5304 4669 5239 1122 5221 1122 5286"/>
+                        </Shape>
+                        <String CONTENT="rod split in two and bent double, the hatchet being set between the two bent"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-219_l19" HPOS="1122" VPOS="5325" WIDTH="3551" HEIGHT="139" BASELINE="1127 5408 4673 5416" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 5408 1122 5434 1205 5460 1209 5460 1213 5460 2887 5442 2952 5464 2956 5464 2960 5464 4669 5442 4673 5416 4673 5351 4643 5330 4638 5330 4634 5330 4630 5330 4625 5330 4582 5351 4508 5330 4504 5330 4500 5330 4495 5330 4413 5356 4213 5356 4183 5330 4179 5330 4174 5330 4170 5330 4166 5330 4075 5351 3997 5330 3992 5330 3988 5330 3984 5330 3927 5356 3615 5356 3585 5330 3580 5330 3576 5330 3572 5330 3567 5330 3507 5351 3446 5330 3442 5330 3437 5330 3286 5351 3134 5330 3130 5330 2891 5347 2861 5325 2856 5325 2852 5325 2848 5325 2674 5347 2440 5325 2436 5325 2098 5347 2028 5325 2024 5325 2020 5325 1864 5347 1708 5325 1703 5325 1699 5325 1634 5347 1543 5325 1539 5325 1534 5325 1530 5325 1469 5347 1127 5334 1127 5408"/>
+                        </Shape>
+                        <String CONTENT="halves, the free ends of which are tied together with thongs. Another method"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-219_l20" HPOS="1118" VPOS="5460" WIDTH="3555" HEIGHT="108" BASELINE="1122 5525 4673 5542" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5525 1118 5551 4664 5568 4673 5542 4669 5477 1122 5460 1122 5525"/>
+                        </Shape>
+                        <String CONTENT="of hafting is shown in b. The wooden handle is placed on one side of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-219_l21" HPOS="1118" VPOS="5577" WIDTH="3551" HEIGHT="121" BASELINE="1122 5646 4669 5655" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5646 1118 5672 1196 5698 1200 5698 1205 5698 4664 5685 4669 5655 4664 5594 1122 5577 1122 5646"/>
+                        </Shape>
+                        <String CONTENT="hatchet, while on the other a short stick is applied, the ends of which are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-219_l22" HPOS="1118" VPOS="5694" WIDTH="3555" HEIGHT="117" BASELINE="1122 5763 4673 5780" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5763 1118 5793 4664 5811 4673 5780 4669 5720 3784 5694 3780 5694 1122 5698 1122 5763"/>
+                        </Shape>
+                        <String CONTENT="tied firmly to the handle. The grooved stone axe is held firmly between the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-219_l23" HPOS="1122" VPOS="5832" WIDTH="499" HEIGHT="91" BASELINE="1122 5893 1621 5893" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5893 1122 5923 1621 5923 1621 5893 1621 5832 1122 5832 1122 5893"/>
+                        </Shape>
+                        <String CONTENT="two sticks."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-219_l24" HPOS="1348" VPOS="5928" WIDTH="3321" HEIGHT="138" BASELINE="1348 6014 4669 6014" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1348 6014 1348 6040 1738 6066 1742 6066 1920 6045 2887 6045 3047 6066 3052 6066 3056 6066 3130 6045 3416 6066 3420 6066 3585 6045 3641 6066 3645 6066 3650 6066 3862 6045 4270 6066 4274 6066 4278 6066 4283 6066 4313 6045 4391 6066 4395 6066 4400 6066 4404 6066 4408 6066 4439 6045 4630 6066 4634 6066 4638 6066 4643 6066 4669 6045 4669 6014 4669 5954 4552 5928 4547 5928 4543 5928 4539 5928 4504 5949 4218 5928 4213 5928 4075 5949 3940 5928 3936 5928 3932 5928 3875 5949 3793 5928 3789 5928 3784 5928 3780 5928 3732 5954 3320 5954 3264 5928 3260 5928 3255 5928 3251 5928 3169 5949 2991 5928 2986 5928 2852 5949 1348 5932 1348 6014"/>
+                        </Shape>
+                        <String CONTENT="The Koryak drink much water. They often get up in the night to take"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-219_l25" HPOS="1118" VPOS="6062" WIDTH="3542" HEIGHT="126" BASELINE="1122 6123 4660 6131" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 6123 1118 6157 2184 6183 2189 6183 2739 6166 2895 6188 2900 6188 4656 6166 4660 6131 4656 6071 1122 6062 1122 6123"/>
+                        </Shape>
+                        <String CONTENT="a drink of cold water, of which they always have a supply in wooden or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-219_l26" HPOS="1317" VPOS="6331" WIDTH="460" HEIGHT="108" BASELINE="1317 6383 1777 6383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1768 6331 1317 6331 1317 6383 1317 6413 1517 6439 1521 6439 1777 6413 1777 6383 1777 6378 1768 6331"/>
+                        </Shape>
+                        <String CONTENT="¹ See p. 578."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-219_l27" HPOS="2839" VPOS="6331" WIDTH="581" HEIGHT="91" BASELINE="2839 6383 3420 6383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2839 6383 2839 6422 3420 6422 3420 6383 3420 6331 2839 6331 2839 6383"/>
+                        </Shape>
+                        <String CONTENT="² See Chapter X."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

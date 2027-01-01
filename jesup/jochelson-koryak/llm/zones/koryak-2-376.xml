@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-376.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness zones accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/koryak-2-376.xml; in.bands_sha256: 74e8bceaf0464183873a85a1708c4e8fd87917b9617cb89bb5f83884e881b757; in.bands_by: harness zones predict --decode dp; in.verdict: review/2-376/zones.json; in.verdict_sha256: 0e11b6e33a95a2116b1dc66901e4b6bc523b347f13bb7d34084f99339dfccc09; in.verdict_by: model:deepseek-v4p1-flash-1214</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="RunningTitleZone" DESCRIPTION="block type RunningTitleZone"/>
+    <OtherTag ID="BT2" LABEL="MainZone-Continued" DESCRIPTION="block type MainZone-Continued"/>
+    <OtherTag ID="BT3" LABEL="MainZone-P" DESCRIPTION="block type MainZone-P"/>
+    <OtherTag ID="BT4" LABEL="MarginTextZone-Notes" DESCRIPTION="block type MarginTextZone-Notes"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1256" VPOS="1161" WIDTH="3534" HEIGHT="174" ID="dp_2-376_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1256 1161 4790 1161 4790 1335 1256 1335"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1256" VPOS="1387" WIDTH="3534" HEIGHT="606" ID="dp_2-376_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1256 1387 4790 1387 4790 1993 1256 1993"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1256" VPOS="1993" WIDTH="3534" HEIGHT="1094" ID="dp_2-376_003" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="1256 1993 4790 1993 4790 3087 1256 3087"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1256" VPOS="3087" WIDTH="3534" HEIGHT="600" ID="dp_2-376_004" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="1256 3087 4790 3087 4790 3687 1256 3687"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1256" VPOS="3687" WIDTH="3534" HEIGHT="595" ID="dp_2-376_005" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="1256 3687 4790 3687 4790 4282 1256 4282"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1256" VPOS="4282" WIDTH="3534" HEIGHT="337" ID="dp_2-376_006" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="1256 4282 4790 4282 4790 4619 1256 4619"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1256" VPOS="4619" WIDTH="3534" HEIGHT="1344" ID="llm2-376_008" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="1256 4619 4790 4619 4790 5963 1256 5963"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1256" VPOS="6067" WIDTH="3534" HEIGHT="381" ID="dp_2-376_007" TAGREFS="BT4">
+          <Shape>
+            <Polygon POINTS="1256 6067 4790 6067 4790 6448 1256 6448"/>
+          </Shape>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

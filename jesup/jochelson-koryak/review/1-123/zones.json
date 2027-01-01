@@ -1,0 +1,11 @@
+{"ref": "1-123",
+ "reviewed": {"file": "mz/zones/koryak-1-123.xml",
+              "bands_sha256": "83df792d6605daf48d37b6ac1567b8b821fe5fd854608d7f218b58107c66949a",
+              "lines_sha256": "1bfafe6e91efa67777e624902f5f74ae1640f984c19875c99149f2a578e3e1d9"},
+ "bands": 7,
+ "edits": [
+   {"op": "add-line", "x0": 4722, "y0": 1104, "x1": 4832, "y1": 1170,
+    "why": "the running head's page number 91, right-aligned at the measure's edge on the title row, is printed but in no line (unlined row 4722,1104,4832,1170); the convention puts a page number in no line right, as a second line beside the title in RunningTitleZone"}
+ ],
+ "notes": [],
+ "questions": []}

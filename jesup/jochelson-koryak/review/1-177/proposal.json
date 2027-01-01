@@ -1,0 +1,188 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "133"
+  },
+  "2": {
+   "text": "she is Creator’s daughter.” Her mother said to her, “Don’t tell your brothers"
+  },
+  "3": {
+   "text": "about it.” — “No, I won’t,” the girl replied."
+  },
+  "4": {
+   "text": "Soon her brothers came. The girl said to her mother, “Cover me up"
+  },
+  "5": {
+   "text": "with something. I have a very strong desire to tell my brothers about Yiñeˊa-",
+   "native": "Yiñeˊa-",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_printed": {
+    "Yiñeˊa-": "printed with hyphen at line end",
+    "Yiñeˊañeˊut": "word printed broken across lines 5-6 as Yiñeˊa- and ñeˊut"
+   },
+   "second": {
+    "95": {
+     "read": "Yiñeˊa-",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "94": {
+     "read": "Yiñeˊa-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "ñeˊut.” Her mother covered her over; but soon the girl came out from her",
+   "native": "ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "7": {
+   "text": "hiding-place, and said, “Mother, I will tell them.” Her brothers heard it, and"
+  },
+  "8": {
+   "text": "questioned her. Then she told them what she had seen. She said, “Creator’s"
+  },
+  "9": {
+   "text": "daughter is stopping with our elder sister, but she asked me not to let you"
+  },
+  "10": {
+   "text": "know about it.”"
+  },
+  "11": {
+   "text": "When all had gone to bed, the oldest of the brothers, Cloud-Man (Yaˊhalaᵋn),",
+   "native": "Yaˊhalaᵋn",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B"
+  },
+  "12": {
+   "text": "descended into his elder sister’s house, awakened Yiñeˊa-ñeˊut, and inquired",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "13": {
+   "text": "where she had come from. Cloud-Woman awoke, and asked him what he"
+  },
+  "14": {
+   "text": "had come for. He replied, “I want to marry your friend, and take her up to"
+  },
+  "15": {
+   "text": "our settlement, together with you, so that you may not be left alone any"
+  },
+  "16": {
+   "text": "more.” Cloud-Man took the two girls and carried them up."
+  },
+  "17": {
+   "text": "Down on earth Emeˊmqut had visited all the villages and camps, and",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "18": {
+   "text": "could not find his sister anywhere. Finally he ascended to the village of the"
+  },
+  "19": {
+   "text": "Cloud people, to the place whence clouds descend to the earth. When he"
+  },
+  "20": {
+   "text": "arrived, he was invited to a ball-game. They played a football-match, and no one"
+  },
+  "21": {
+   "text": "was able to match him in power, or skill in handling the ball. “Stop playing,”"
+  },
+  "22": {
+   "text": "said old Cloud-Man to his sons, “you are unable to overcome the visitor.”"
+  },
+  "23": {
+   "text": "Emeˊmqut stopped outside to look at the reindeer-herd. Suddenly he",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "24": {
+   "text": "noticed that the herd began to decrease in size, then it increased again,"
+  },
+  "25": {
+   "text": "contracting and expanding like clouds. He looked at the tent, and it also"
+  },
+  "26": {
+   "text": "contracted and expanded. He went inside, and saw that the kettles over the"
+  },
+  "27": {
+   "text": "fireplace also contracted and expanded continually, like clouds. He asked his"
+  },
+  "28": {
+   "text": "sister whether she liked the country. She answered, “At first everything"
+  },
+  "29": {
+   "text": "appeared to me as it does to you now; but soon I became accustomed to the"
+  },
+  "30": {
+   "text": "country, and things don’t appear to be now increasing in size, now decreasing.”"
+  },
+  "31": {
+   "text": "On the following morning, Emeˊmqut went down from the Cloud settle-",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "32": {
+   "text": "ment and returned home. His father and mother asked him, “Well, have"
+  },
+  "33": {
+   "text": "you found your sister?” — “Yes, I have,” he replied. “Is she getting along"
+  },
+  "34": {
+   "text": "well there?” asked Creator. “She says that she is getting along well; but"
+  },
+  "35": {
+   "text": "everything in her country is continually changing its size,” said Emeˊmqut.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "36": {
+   "text": "“That is the way of the Walking-Cloud-Men (Ilyuyiñeˊmtilaᵋnu),” said Creator.",
+   "native": "Ilyuyiñeˊmtilaᵋnu",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ᵋ = U+1D4B"
+  },
+  "37": {
+   "text": "“No, she will not like it there. I will cause her to come down to the earth.”"
+  },
+  "38": {
+   "text": "Creator took an old bear-skin, and beat it with a stick. At once a violent"
+  },
+  "39": {
+   "text": "wind-storm broke out, with a heavy fall of snow. It drove the moving clouds,"
+  },
+  "40": {
+   "text": "and tore out Yiñeˊa-ñeˊut from among them. She fell down to earth, and",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "41": {
+   "text": "happened to strike the house of two kalat,¹ two cousins. One of them hunted",
+   "native": "kalat",
+   "as_printed": {
+    "kalat": "printed k-a-l-a-t, followed by comma and footnote mark 1"
+   },
+   "second": {
+    "51": {
+     "read": "kalat,¹",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "42": {
+   "text": "human beings; the other one, wild reindeer. The latter said to his cannibal"
+  },
+  "43": {
+   "text": "¹ Kalat is the dual form of kala (pl. kalau).",
+   "native": "Kalat kala kalau",
+   "breakdown": {
+    "Kalat": "dual form of kala (pl. kalau)"
+   }
+  }
+ }
+}

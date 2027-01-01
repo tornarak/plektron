@@ -1,0 +1,212 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "380"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "Coast of Southern British Columbia. — A she-bear sees in a pool the reflection of a deer"
+  },
+  "3": {
+   "text": "and a fawn who have escaped from her and are sitting in a tree. She throws herself into"
+  },
+  "4": {
+   "text": "the water, which freezes (BOAS, Indianische Sagen, p. 168)."
+  },
+  "5": {
+   "text": "For similar episodes see Ibid., pp. 66, 114."
+  },
+  "6": {
+   "text": "Coast of Northern British Columbia. — A Cannibal-Woman sees in water the reflection"
+  },
+  "7": {
+   "text": "of men who have escaped from her and are sitting in a tree. She throws herself into the"
+  },
+  "8": {
+   "text": "water, which freezes (Ibid., p. 253)."
+  },
+  "9": {
+   "text": "Coast of Washington. — Hōhōkōs sees in the river the reflection of a girl who has escaped",
+   "native": "Hōhōkōs",
+   "resolved": "ō = o+U+0304",
+   "note": "small round dot in the space between the dash and the name, at mid-height, not keyed",
+   "class": "artifact",
+   "second": {
+    "29": {
+     "read": "Hōhōkōs",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "from him and is sitting on a tree. He takes off his clothes and jumps in to get her (FAR-"
+  },
+  "11": {
+   "text": "RAND, Quinault Indians, p. 123)."
+  },
+  "12": {
+   "text": "62. The idea of heroes being able to exercise influence mentally at a distance, thus causing others"
+  },
+  "13": {
+   "text": "to do what they wish them to (in many tales)."
+  },
+  "14": {
+   "text": "Pacific Coast. — The same in the myths of the Indians of the Pacific coast (in many tales)."
+  },
+  "15": {
+   "text": "63. Big-Raven’s son, driven away by his father, becomes a powerful man, and does not get recon-"
+  },
+  "16": {
+   "text": "ciled to his father (p. 240)."
+  },
+  "17": {
+   "text": "The deserted daughter of Big-Raven, raised to heaven, takes vengeance on her father (pp. 305-307)."
+  },
+  "18": {
+   "text": "Coasts of Northern and Southern British Columbia. — The deserted boy becomes a powerful"
+  },
+  "19": {
+   "text": "man, and takes vengeance on those who deserted him (BOAS, Indianische Sagen, p. 51)."
+  },
+  "20": {
+   "text": "The punished or insulted boy takes to the woods, and acquires supernatural powers (Ibid.,"
+  },
+  "21": {
+   "text": "pp. 151, 162, 253, 266)."
+  },
+  "22": {
+   "text": "Athapascan. — The same episode (PETITOT, p. 324)."
+  },
+  "23": {
+   "text": "64. By putting on the skins of animals, the wearer transforms himself into an animal (pp. 131,"
+  },
+  "24": {
+   "text": "135, 156)."
+  },
+  "25": {
+   "text": "Big-Raven and Emeˊmqut put on their raven coats and fly up (p. 142).",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "26": {
+   "text": "Creator puts on his raven coat, turns into raven, and flies away (p. 149)."
+  },
+  "27": {
+   "text": "Coast of Southern British Columbia. — A man puts on a seal-skin, and turns into a seal"
+  },
+  "28": {
+   "text": "(BOAS, Indianische Sagen, p. 121)."
+  },
+  "29": {
+   "text": "Mountain-sheep say that they are men dressed in sheep-skins (Ibid., p. 169)."
+  },
+  "30": {
+   "text": "Two boys put on the skins taken from killed birds, and fly off (Ibid., p. 170)."
+  },
+  "31": {
+   "text": "Ōˊmeatl puts on a raven’s coat and flies away (Ibid., p. 175).",
+   "native": "Ōˊmeatl",
+   "resolved": "Ō = O+U+0304 | ˊ = U+02CA",
+   "second": {
+    "6": {
+     "read": "Ōˊmeatl",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "Coast of Northern British Columbia. — A boy catches a bird, skins it, puts the skin on,"
+  },
+  "33": {
+   "text": "and flies (BOAS, Tsimshian Texts, p. 10)."
+  },
+  "34": {
+   "text": "Ts’ak˙ puts on skins taken from killed birds, and flies off (Ibid., pp. 126, 127).",
+   "native": "Ts’ak˙",
+   "resolved": "˙ = U+02D9",
+   "doubt": {
+    "Ts’ak˙": "Ts’ak (the raised dot after k may be a speck, not ˙)"
+   },
+   "second": {
+    "4": {
+     "read": "Ts’ak˙",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "Chief’s son puts on a gull-skin and flies off (Ibid., p. 179)."
+  },
+  "36": {
+   "text": "Athapascan. — A woman puts on a bear-skin and becomes a bear (FARRAND, Chilcotin"
+  },
+  "37": {
+   "text": "Indians, p. 21)."
+  },
+  "38": {
+   "text": "A man puts on a cloak of marmot-skins and is transformed into a marmot (BOAS, Traditions"
+  },
+  "39": {
+   "text": "of the Ts’ets’āˊut, p. 464).",
+   "native": "Ts’ets’āˊut",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA"
+  },
+  "40": {
+   "text": "65. Big-Raven destroys the kamaks by placing them upon red-hot stones, and they turn to ashes",
+   "native": "kamaks"
+  },
+  "41": {
+   "text": "(p. 235)."
+  },
+  "42": {
+   "text": "Coast of Southern British Columbia. — A monster is killed by red-hot stones (BOAS,"
+  },
+  "43": {
+   "text": "Indianische Sagen, p. 64)."
+  },
+  "44": {
+   "text": "Cannibals are thrown into a hole filled with red-hot stones, and their ashes are turned into"
+  },
+  "45": {
+   "text": "mosquitoes (Ibid., p. 165)."
+  },
+  "46": {
+   "text": "66. Big-Raven goes to gather wood, ties it in a bundle, and carries it home. When he reaches"
+  },
+  "47": {
+   "text": "home, he notices that what he has carried is dried fish. Then he goes to fetch ice. He"
+  },
+  "48": {
+   "text": "reaches the river, puts some ice into his bag, and goes home. When he comes home, he"
+  },
+  "49": {
+   "text": "finds that the ice has turned into seal-blubber (p. 231)."
+  },
+  "50": {
+   "text": "Big-Raven loads his sledge full of thin slabs of ice, and drags it home. When he reaches his"
+  },
+  "51": {
+   "text": "house, his sledge is full of the choicest whale-meat (p. 315)."
+  },
+  "52": {
+   "text": "Algonquin. — Pauppukkeewiss fills his sack with ice and snow, and he finds it filled with"
+  },
+  "53": {
+   "text": "fish (SCHOOLCRAFT, p. 53)."
+  },
+  "54": {
+   "text": "67. The Fox and the Triton become pregnant from Emeˊmqut’s arrow, and they regard him as the",
+   "native": "Emeˊmqut’s",
+   "resolved": "ˊ = U+02CA"
+  },
+  "55": {
+   "text": "father of their children (p. 214)."
+  }
+ }
+}

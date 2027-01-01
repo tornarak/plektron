@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-164.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-164.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-164" HPOS="1512" VPOS="1029" WIDTH="3554" HEIGHT="5275"><TextLine ID="mz_1-164_l2" HPOS="1529" VPOS="1041" WIDTH="208" HEIGHT="88" BASELINE="1529 1100 1737 1100" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1529 1100 1529 1129 1737 1129 1737 1100 1704 1041 1529 1041 1529 1100"/>
+                        </Shape>
+                        <String CONTENT="120"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l1" HPOS="2666" VPOS="1029" WIDTH="1221" HEIGHT="104" BASELINE="2666 1095 3887 1095" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3875 1066 3841 1029 2666 1029 2666 1095 2666 1133 3887 1133 3887 1095 3879 1066 3875 1066"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l3" HPOS="1512" VPOS="1220" WIDTH="3533" HEIGHT="142" BASELINE="1516 1316 5045 1304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="5012 1250 4970 1250 4929 1245 4887 1245 4845 1241 4804 1241 4762 1237 4720 1237 4683 1237 4650 1241 4629 1233 4595 1233 4554 1229 4516 1229 4400 1241 4341 1220 4337 1220 4333 1220 4329 1220 4325 1220 4300 1241 4220 1220 4216 1220 4212 1220 4208 1220 4162 1245 3833 1245 3729 1225 3725 1225 3720 1225 3670 1245 3520 1225 3516 1225 3512 1225 3450 1245 3404 1225 3400 1225 3133 1225 3129 1225 3125 1225 3120 1225 3095 1245 3054 1225 3050 1225 3045 1225 2650 1250 2579 1229 2575 1229 2570 1229 2379 1250 2241 1229 2237 1229 1512 1241 1516 1316 1516 1345 2675 1362 2679 1362 3133 1341 3633 1362 3637 1362 3641 1362 3645 1362 3675 1341 5041 1341 5045 1304 5037 1250 5012 1250"/>
+                        </Shape>
+                        <String CONTENT="before the Yakut had embraced Christianity, it was applied to household"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l4" HPOS="1516" VPOS="1350" WIDTH="1034" HEIGHT="125" BASELINE="1520 1437 2550 1429" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1520 1437 1520 1475 2545 1458 2550 1429 2541 1370 2120 1350 2116 1350 1516 1375 1520 1437"/>
+                        </Shape>
+                        <String CONTENT="guardians and charms."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l5" HPOS="1729" VPOS="1462" WIDTH="3321" HEIGHT="121" BASELINE="1733 1554 5050 1545" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1733 1554 1733 1583 5045 1575 5050 1545 5045 1487 4991 1462 4987 1462 4983 1462 4979 1462 4895 1483 4800 1462 4795 1462 4791 1462 4745 1483 4591 1462 4587 1462 4583 1462 4512 1487 4312 1487 4283 1462 4279 1462 4275 1462 4270 1462 4266 1462 4200 1483 4137 1462 4133 1462 4129 1462 4125 1462 4075 1483 4050 1462 4045 1462 4041 1462 4037 1462 4033 1462 4029 1462 3995 1483 3754 1462 3750 1462 3745 1462 3695 1483 3650 1462 3645 1462 3641 1462 3637 1462 3583 1483 3550 1462 3545 1462 3541 1462 3537 1462 3425 1483 1729 1483 1733 1554"/>
+                        </Shape>
+                        <String CONTENT="The Yakut shamans are divided into kind shamans (ayiˊ-oyunaˊ) and evil-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l6" HPOS="1516" VPOS="1591" WIDTH="3534" HEIGHT="117" BASELINE="1520 1675 5050 1666" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1520 1675 1520 1708 5045 1700 5050 1666 5041 1608 1608 1591 1604 1591 1600 1591 1516 1612 1520 1675"/>
+                        </Shape>
+                        <String CONTENT="minded ones (abasyˊ-oyunaˊ); and their guardian spirits are accordingly either"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l7" HPOS="1512" VPOS="1700" WIDTH="3538" HEIGHT="125" BASELINE="1516 1795 5050 1783" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1516 1795 1516 1825 5045 1816 5050 1783 5041 1725 4895 1700 4891 1700 4887 1700 4883 1700 4854 1725 4545 1725 4508 1700 4504 1700 4500 1700 4495 1700 4379 1720 4325 1700 4320 1700 4316 1700 4312 1700 4229 1720 4183 1700 4179 1700 4175 1700 4020 1720 3962 1700 3958 1700 3954 1700 3950 1700 3862 1725 3750 1704 3745 1704 3741 1704 3662 1725 3412 1704 3408 1704 3404 1704 3400 1704 3362 1729 3145 1729 2941 1704 2937 1704 2795 1725 2704 1704 2700 1704 2695 1704 2545 1729 2512 1708 2508 1708 2504 1708 2500 1708 2133 1729 1929 1708 1925 1708 1920 1708 1866 1729 1733 1708 1729 1708 1512 1733 1516 1795"/>
+                        </Shape>
+                        <String CONTENT="creative deities or evil spirits. Owing to the decline of professional shamanism"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l8" HPOS="1512" VPOS="1825" WIDTH="3542" HEIGHT="120" BASELINE="1516 1916 5054 1908" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1516 1916 1516 1945 5050 1937 5054 1908 5050 1850 4958 1825 4954 1825 4950 1825 4945 1825 4883 1850 4462 1850 4416 1825 4412 1825 4408 1825 4404 1825 4400 1825 4366 1850 4162 1850 4091 1825 4087 1825 4083 1825 4079 1825 4016 1845 3954 1825 3950 1825 3945 1825 3941 1825 3854 1845 3766 1825 3762 1825 3758 1825 3754 1825 3712 1845 3525 1825 3520 1825 3516 1825 3512 1825 3483 1845 2075 1829 2070 1829 2066 1829 2025 1850 1916 1829 1912 1829 1908 1829 1904 1829 1866 1854 1512 1854 1516 1916"/>
+                        </Shape>
+                        <String CONTENT="among the Koryak, this division is not marked, but it does exist among the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l9" HPOS="1520" VPOS="1945" WIDTH="480" HEIGHT="121" BASELINE="1520 2033 2000 2033" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1520 2033 1520 2066 2000 2066 2000 2033 2000 1970 1558 1945 1554 1945 1550 1945 1545 1945 1520 1962 1520 2033"/>
+                        </Shape>
+                        <String CONTENT="Chukchee."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l10" HPOS="1733" VPOS="2062" WIDTH="3325" HEIGHT="121" BASELINE="1737 2150 5058 2141" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1737 2150 1737 2183 5054 2175 5058 2141 5050 2083 3395 2062 3391 2062 3387 2062 3308 2083 1775 2066 1770 2066 1766 2066 1762 2066 1733 2079 1737 2150"/>
+                        </Shape>
+                        <String CONTENT="Among the objects believed by the Koryak to be endowed with particular"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l11" HPOS="1516" VPOS="2191" WIDTH="3538" HEIGHT="129" BASELINE="1520 2275 5054 2266" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1520 2275 1520 2320 5050 2300 5054 2266 5045 2200 1825 2191 1820 2191 1516 2212 1520 2275"/>
+                        </Shape>
+                        <String CONTENT="power is fly-agaric (wāˊpaq, Agaricus muscarius). The method of gathering and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l12" HPOS="1516" VPOS="2312" WIDTH="3538" HEIGHT="113" BASELINE="1520 2395 5054 2383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1520 2395 1520 2425 5050 2412 5054 2383 5045 2325 1554 2312 1550 2312 1545 2312 1541 2312 1516 2325 1520 2395"/>
+                        </Shape>
+                        <String CONTENT="the use made of this poisonous fungus will be described later on. It may suffice"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l13" HPOS="1516" VPOS="2425" WIDTH="3534" HEIGHT="120" BASELINE="1520 2516 5050 2508" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1520 2516 1520 2545 5045 2537 5050 2508 5045 2450 4958 2425 4954 2425 4950 2425 4945 2425 4900 2450 4708 2450 4675 2425 4670 2425 4666 2425 4662 2425 4658 2425 4600 2445 4450 2425 4445 2425 4441 2425 4370 2450 4112 2450 4083 2425 4079 2425 4075 2425 4070 2425 4066 2425 4008 2445 3854 2425 3850 2425 3270 2454 3029 2454 2991 2429 2987 2429 2983 2429 2979 2429 2975 2429 2908 2450 2858 2429 2854 2429 2850 2429 2670 2450 2437 2429 2433 2429 2429 2429 2350 2450 2050 2429 2045 2429 1516 2441 1520 2516"/>
+                        </Shape>
+                        <String CONTENT="here to point out the mythologic concept of the Koryak regarding fly-agaric."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l14" HPOS="1520" VPOS="2550" WIDTH="3538" HEIGHT="112" BASELINE="1520 2633 5058 2633" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1520 2633 1520 2662 5058 2662 5058 2633 5058 2575 4837 2550 4833 2550 4658 2570 4150 2550 4145 2550 3937 2570 3837 2550 3833 2550 3625 2570 3429 2550 3425 2550 3316 2570 2929 2550 2925 2550 2920 2550 2845 2570 2687 2550 2683 2550 2554 2570 2525 2550 2520 2550 2516 2550 2220 2550 2216 2550 2212 2550 2145 2570 2037 2550 2033 2550 2029 2550 2025 2550 1995 2575 1670 2575 1554 2550 1550 2550 1545 2550 1541 2550 1520 2562 1520 2633"/>
+                        </Shape>
+                        <String CONTENT="Once, so the Koryak relate, Big-Raven had caught a whale, and could not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l15" HPOS="1512" VPOS="2683" WIDTH="3542" HEIGHT="104" BASELINE="1516 2745 5054 2754" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1516 2745 1512 2770 5045 2787 5054 2754 5050 2691 1516 2683 1516 2745"/>
+                        </Shape>
+                        <String CONTENT="send it to its home in the sea. He was unable to lift the grass bag containing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l16" HPOS="1516" VPOS="2779" WIDTH="3534" HEIGHT="137" BASELINE="1520 2866 5050 2875" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1520 2866 1516 2895 1550 2916 1554 2916 1558 2916 1562 2916 5045 2908 5050 2875 5050 2804 5020 2783 5016 2783 5012 2783 5008 2783 3458 2804 3354 2783 3350 2783 3345 2783 3300 2804 3266 2779 3262 2779 3258 2779 3254 2779 3141 2800 3062 2779 3058 2779 3054 2779 2895 2800 2862 2779 2858 2779 2854 2779 2850 2779 2845 2779 2791 2800 2650 2779 2645 2779 2641 2779 2579 2800 2470 2779 2466 2779 2462 2779 2408 2800 2237 2779 2233 2779 2133 2804 1875 2804 1829 2779 1825 2779 1820 2779 1520 2795 1520 2866"/>
+                        </Shape>
+                        <String CONTENT="travelling-provisions for the whale.¹ Big-Raven applied to Existence (Vahɪˊyñɪn)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l17" HPOS="1516" VPOS="2900" WIDTH="3538" HEIGHT="125" BASELINE="1520 3000 5054 2987" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1520 3000 1520 3025 5050 3016 5054 2987 5045 2929 4854 2904 4850 2904 4845 2904 4841 2904 4808 2929 4504 2929 4462 2900 4458 2900 4454 2900 4450 2900 4445 2900 4441 2900 4404 2929 4045 2929 3987 2900 3983 2900 3979 2900 3975 2900 3916 2925 3883 2900 3879 2900 3875 2900 3870 2900 3866 2900 3812 2925 3683 2904 3679 2904 3675 2904 3670 2904 3633 2933 3404 2933 3350 2904 3345 2904 3341 2904 3204 2929 3079 2904 3075 2904 2858 2925 2737 2904 2733 2904 2729 2904 2645 2933 2541 2908 2537 2908 2533 2908 2362 2933 2191 2908 2187 2908 2066 2933 1983 2908 1979 2908 1975 2908 1850 2929 1666 2908 1662 2908 1516 2937 1520 3000"/>
+                        </Shape>
+                        <String CONTENT="to help him. The deity said to him, “Go to a level place near the sea: there"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l18" HPOS="1520" VPOS="3029" WIDTH="3530" HEIGHT="116" BASELINE="1520 3116 5050 3116" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1520 3116 1520 3141 5045 3145 5050 3116 5050 3054 4854 3029 4850 3029 4733 3050 4512 3029 4508 3029 4337 3050 4283 3029 4279 3029 4275 3029 4270 3029 4266 3029 4229 3054 3900 3054 3770 3029 3766 3029 3633 3050 3395 3029 3391 3029 3083 3050 2958 3029 2954 3029 2850 3050 2729 3029 2725 3029 2595 3050 2529 3029 2525 3029 2520 3029 2379 3050 2225 3029 2220 3029 2216 3029 2166 3050 1979 3029 1975 3029 1970 3029 1925 3050 1841 3029 1837 3029 1833 3029 1687 3050 1566 3029 1562 3029 1558 3029 1520 3045 1520 3116"/>
+                        </Shape>
+                        <String CONTENT="thou wilt find white soft stalks with spotted hats. These are the spirits wāˊpaq."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l19" HPOS="1520" VPOS="3141" WIDTH="3534" HEIGHT="121" BASELINE="1525 3233 5054 3225" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1525 3233 1525 3262 5050 3258 5054 3225 5050 3170 4945 3141 4941 3141 4937 3141 4933 3141 4929 3141 4891 3166 4645 3141 4641 3141 4637 3141 4583 3170 4079 3170 4016 3141 4012 3141 3787 3141 3783 3141 3779 3141 3775 3141 3745 3166 3683 3141 3679 3141 3675 3141 3529 3162 3470 3141 3466 3141 3462 3141 3458 3141 3454 3141 3420 3166 3333 3141 3329 3141 3325 3141 3320 3141 3262 3166 3054 3145 3050 3145 3045 3145 2979 3170 2787 3145 2783 3145 2779 3145 2716 3170 2658 3145 2654 3145 2650 3145 2495 3170 2258 3145 2254 3145 2045 3170 1520 3162 1525 3233"/>
+                        </Shape>
+                        <String CONTENT="Eat some of them, and they will help thee.” Big-Raven went. Then the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l20" HPOS="1525" VPOS="3270" WIDTH="3525" HEIGHT="117" BASELINE="1525 3354 5050 3354" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1525 3354 1525 3387 5050 3387 5050 3354 5050 3291 5004 3270 5000 3270 4995 3270 4862 3295 4575 3295 4537 3270 4533 3270 4529 3270 4525 3270 4520 3270 4462 3291 4195 3270 4191 3270 4187 3270 4129 3291 3995 3270 3991 3270 3854 3291 3779 3270 3775 3270 3770 3270 3570 3295 3379 3295 3345 3270 3341 3270 3337 3270 3333 3270 3229 3291 3091 3270 3087 3270 2895 3291 2779 3270 2775 3270 2770 3270 2700 3291 1525 3287 1525 3354"/>
+                        </Shape>
+                        <String CONTENT="Supreme Being spat upon the earth, and out of his saliva the agaric appeared."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l21" HPOS="1520" VPOS="3400" WIDTH="3534" HEIGHT="104" BASELINE="1520 3475 5054 3475" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1520 3475 1520 3504 5054 3504 5054 3475 5054 3412 1520 3400 1520 3475"/>
+                        </Shape>
+                        <String CONTENT="Big-Raven found the fungus, ate of it, and began to feel gay. He started to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l22" HPOS="1525" VPOS="3508" WIDTH="3529" HEIGHT="129" BASELINE="1525 3591 5054 3591" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1525 3591 1525 3620 5050 3637 5054 3591 5054 3533 4670 3533 4620 3508 4616 3508 4612 3508 4608 3508 4604 3508 4575 3533 4375 3533 4316 3508 4312 3508 4308 3508 4304 3508 4258 3529 4208 3508 4204 3508 4200 3508 4033 3529 3979 3508 3975 3508 3970 3508 3858 3529 3758 3508 3754 3508 3750 3508 3691 3529 3637 3508 3633 3508 3629 3508 3625 3508 3579 3529 3525 3508 3520 3508 3516 3508 3395 3529 3233 3508 3229 3508 3129 3529 2983 3508 2979 3508 2841 3529 2733 3508 2729 3508 2604 3529 2537 3508 2533 3508 2529 3508 2400 3529 2337 3508 2333 3508 2329 3508 2325 3508 2283 3529 2141 3508 2137 3508 2133 3508 2079 3529 1916 3508 1912 3508 1908 3508 1904 3508 1875 3533 1633 3533 1575 3508 1570 3508 1566 3508 1562 3508 1525 3525 1525 3591"/>
+                        </Shape>
+                        <String CONTENT="dance. The Fly-Agaric said to him, “How is it that thou, being such a strong"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l23" HPOS="1520" VPOS="3629" WIDTH="3534" HEIGHT="112" BASELINE="1520 3716 5054 3716" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1520 3716 1520 3741 5054 3741 5054 3716 5054 3654 3575 3629 3570 3629 3566 3629 3479 3650 3425 3629 3420 3629 3416 3629 3412 3629 3408 3629 3375 3650 3125 3629 3120 3629 2933 3650 2825 3629 2820 3629 2816 3629 2750 3650 2654 3629 2650 3629 2645 3629 2604 3650 2495 3629 2491 3629 2487 3629 2433 3650 2300 3629 2295 3629 2291 3629 2287 3629 2258 3654 1520 3654 1520 3716"/>
+                        </Shape>
+                        <String CONTENT="man, canst not lift the bag?” — “That is right,” said Big-Raven. “I am a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l24" HPOS="1516" VPOS="3741" WIDTH="3538" HEIGHT="134" BASELINE="1520 3825 5054 3837" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1520 3825 1516 3858 1541 3875 1545 3875 1550 3875 1554 3875 5050 3870 5054 3837 5050 3775 4445 3750 4441 3750 4437 3750 4433 3750 4400 3775 4120 3775 3991 3750 3987 3750 3983 3750 3920 3770 3883 3745 3879 3745 3875 3745 3870 3745 3766 3766 3700 3745 3695 3745 3691 3745 3587 3766 3537 3745 3533 3745 3529 3745 3220 3766 3104 3745 3100 3745 3095 3745 3037 3766 2979 3745 2975 3745 2970 3745 2500 3762 2470 3741 2466 3741 2462 3741 2458 3741 1520 3758 1520 3825"/>
+                        </Shape>
+                        <String CONTENT="strong man. I shall go and lift the travelling-bag.” He went, lifted the bag"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l25" HPOS="1520" VPOS="3866" WIDTH="3534" HEIGHT="113" BASELINE="1525 3945 5054 3954" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1525 3945 1520 3970 5045 3979 5054 3954 5054 3895 4966 3870 4962 3870 4958 3870 4858 3891 4670 3870 4666 3870 4662 3870 4616 3891 4554 3870 4550 3870 4133 3870 4129 3870 4125 3870 4045 3891 3979 3870 3975 3870 3970 3870 3841 3891 3791 3870 3787 3870 3783 3870 3658 3891 3604 3870 3600 3870 3595 3870 3591 3870 3508 3891 3287 3866 3283 3866 3279 3866 3275 3866 3241 3887 2954 3866 2950 3866 2945 3866 2883 3887 2837 3866 2833 3866 2829 3866 2616 3887 2504 3866 2500 3866 2495 3866 2425 3891 2179 3891 2150 3866 2145 3866 2141 3866 2137 3866 2029 3887 1525 3887 1525 3945"/>
+                        </Shape>
+                        <String CONTENT="at once, and sent the whale home. Then the Agaric showed him how the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l26" HPOS="1529" VPOS="3991" WIDTH="3525" HEIGHT="113" BASELINE="1529 4075 5054 4075" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1529 4075 1529 4104 5054 4104 5054 4075 5054 4016 4912 3991 4908 3991 4770 4012 4595 3991 4591 3991 4450 4012 4116 3991 4112 3991 4108 3991 4104 3991 4075 4016 3683 4016 3558 3991 3554 3991 3350 4012 2954 3991 2950 3991 2291 4012 2137 3991 2133 3991 1791 4012 1604 3991 1600 3991 1595 3991 1529 4012 1529 4075"/>
+                        </Shape>
+                        <String CONTENT="whale was going out to sea, and how he would return to his comrades. Then"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l27" HPOS="1525" VPOS="4108" WIDTH="3537" HEIGHT="117" BASELINE="1525 4191 5062 4191" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1525 4191 1525 4225 5062 4225 5062 4191 5062 4133 4762 4133 4716 4108 4712 4108 4708 4108 4520 4133 4245 4133 4208 4108 4204 4108 4200 4108 4195 4108 4058 4129 3858 4108 3854 4108 3850 4108 3758 4133 3450 4133 3412 4108 3408 4108 3404 4108 3400 4108 3395 4108 3320 4133 3095 4133 3058 4108 3054 4108 3050 4108 3045 4108 3041 4108 2979 4129 2854 4108 2850 4108 2845 4108 2787 4129 2654 4108 2650 4108 2645 4108 2575 4129 2420 4108 2416 4108 2300 4129 2233 4108 2229 4108 2225 4108 2054 4129 1525 4125 1525 4191"/>
+                        </Shape>
+                        <String CONTENT="Big-Raven said, “Let the Agaric remain on earth, and let my children see"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l28" HPOS="1520" VPOS="4220" WIDTH="1130" HEIGHT="117" BASELINE="1525 4308 2650 4300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1525 4308 1525 4337 2645 4329 2650 4300 2633 4220 2587 4241 2408 4220 2404 4220 2195 4241 2150 4220 2145 4220 2141 4220 2137 4220 2079 4245 2062 4229 2062 4225 2058 4225 2054 4225 2050 4225 1662 4245 1612 4225 1608 4225 1604 4225 1600 4225 1520 4250 1525 4308"/>
+                        </Shape>
+                        <String CONTENT="what it will show them.”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l29" HPOS="1741" VPOS="4341" WIDTH="3321" HEIGHT="142" BASELINE="1745 4433 5062 4425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1745 4433 1745 4462 2725 4483 2729 4483 2883 4462 2983 4483 2987 4483 2991 4483 2995 4483 3025 4462 3233 4462 3379 4483 3383 4483 3629 4458 3791 4479 3795 4479 4037 4458 5016 4479 5020 4479 5025 4479 5029 4479 5062 4454 5062 4425 5054 4366 4883 4341 4879 4341 4875 4341 4870 4341 4837 4362 4612 4341 4608 4341 4604 4341 4600 4341 4570 4366 4245 4366 4216 4341 4212 4341 4208 4341 4204 4341 4066 4362 4020 4341 4016 4341 4012 4341 4008 4341 3925 4362 3695 4341 3691 4341 3687 4341 3683 4341 3654 4366 3395 4366 3095 4345 3091 4345 3087 4345 3025 4366 2929 4345 2925 4345 2920 4345 2866 4366 2833 4345 2829 4345 2825 4345 2820 4345 2720 4366 2608 4345 2604 4345 2487 4366 2408 4345 2404 4345 2400 4345 2204 4366 2066 4345 2062 4345 1741 4354 1745 4433"/>
+                        </Shape>
+                        <String CONTENT="The idea of the Koryak is, that a person drugged with agaric fungi does"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l30" HPOS="1525" VPOS="4466" WIDTH="3537" HEIGHT="117" BASELINE="1525 4550 5062 4550" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1525 4550 1525 4583 5062 4583 5062 4550 5062 4491 4870 4466 4866 4466 4862 4466 4820 4487 4712 4466 4708 4466 4583 4487 4100 4466 4095 4466 3933 4487 3866 4466 3862 4466 3858 4466 3687 4487 3462 4466 3458 4466 3454 4466 3375 4487 3329 4466 3325 4466 3320 4466 3212 4487 3008 4466 3004 4466 2850 4487 2787 4466 2783 4466 2779 4466 2775 4466 2708 4487 2641 4466 2637 4466 2633 4466 2525 4487 2379 4466 2375 4466 2216 4487 2054 4466 2050 4466 1925 4487 1816 4466 1812 4466 1808 4466 1754 4487 1612 4466 1608 4466 1604 4466 1525 4487 1525 4550"/>
+                        </Shape>
+                        <String CONTENT="what the spirits residing in them (wāˊpaq) tell him to do. “Here I am, lying here"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l31" HPOS="1520" VPOS="4583" WIDTH="3542" HEIGHT="117" BASELINE="1525 4666 5062 4675" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1525 4666 1520 4691 5054 4700 5062 4675 5058 4612 4262 4587 4258 4587 4254 4587 4250 4587 4220 4612 3700 4612 3600 4587 3595 4587 3462 4608 3358 4587 3354 4587 3350 4587 3300 4608 3108 4583 3104 4583 1525 4600 1525 4666"/>
+                        </Shape>
+                        <String CONTENT="and feeling so sad,” said old Euwinpet from Paren to me; “but, should I eat"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l32" HPOS="1520" VPOS="4708" WIDTH="3538" HEIGHT="112" BASELINE="1525 4787 5058 4795" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1525 4766 1525 4787 1520 4812 5050 4820 5058 4795 5054 4733 3300 4733 3079 4708 3075 4708 1537 4725 1525 4766"/>
+                        </Shape>
+                        <String CONTENT="some agaric, I should get up and commence to talk and dance. There is an"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l33" HPOS="1520" VPOS="4825" WIDTH="3538" HEIGHT="129" BASELINE="1525 4904 5058 4912" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1525 4904 1520 4933 1554 4954 1558 4954 1562 4954 1566 4954 5054 4937 5058 4912 5054 4854 4283 4829 4279 4829 4083 4850 4016 4829 4012 4829 4008 4829 4004 4829 4000 4829 3970 4854 3354 4854 3291 4825 3287 4825 3283 4825 3279 4825 3200 4845 3116 4825 3112 4825 3108 4825 3104 4825 3037 4845 2916 4825 2912 4825 2725 4845 2595 4825 2591 4825 2425 4845 2345 4825 2341 4825 2337 4825 2183 4845 2116 4825 2112 4825 2108 4825 1525 4841 1525 4904"/>
+                        </Shape>
+                        <String CONTENT="old man with white hair. If he should eat some agaric, and if he were then"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l34" HPOS="1520" VPOS="4945" WIDTH="3538" HEIGHT="117" BASELINE="1525 5033 5058 5025" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1525 5033 1525 5062 5054 5054 5058 5025 5050 4970 4833 4945 4829 4945 4720 4966 4687 4945 4683 4945 4679 4945 4675 4945 4670 4945 4666 4945 4637 4970 4262 4970 4158 4945 4154 4945 4150 4945 4100 4970 3733 4970 3616 4945 3612 4945 3508 4966 3404 4945 3400 4945 3395 4945 3391 4945 3358 4966 3300 4945 3295 4945 3291 4945 3287 4945 3283 4945 3258 4966 3079 4950 3075 4950 3070 4950 3066 4950 3037 4970 2854 4950 2850 4950 2845 4950 2787 4970 2108 4950 2104 4950 2100 4950 2025 4970 1945 4950 1941 4950 1937 4950 1933 4950 1891 4970 1558 4950 1554 4950 1550 4950 1545 4950 1520 4962 1525 5033"/>
+                        </Shape>
+                        <String CONTENT="told by it, ‘You have just been born,’ the old man would at once begin to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l35" HPOS="1520" VPOS="5075" WIDTH="3538" HEIGHT="116" BASELINE="1525 5141 5058 5154" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1525 5141 1520 5170 1554 5191 1558 5191 1562 5191 1566 5191 5054 5179 5058 5154 5050 5075 1525 5079 1525 5141"/>
+                        </Shape>
+                        <String CONTENT="cry like a new-born baby. Or, if the Agaric should say to a man, ‘You will"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l36" HPOS="1520" VPOS="5183" WIDTH="3538" HEIGHT="129" BASELINE="1525 5262 5058 5275" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1525 5262 1520 5291 5050 5312 5058 5275 5054 5216 4250 5191 4245 5191 3895 5212 3645 5187 3641 5187 2704 5208 2637 5183 2633 5183 2629 5183 2625 5183 2554 5204 2404 5183 2400 5183 1525 5200 1525 5262"/>
+                        </Shape>
+                        <String CONTENT="melt away soon,’ then the man would see his legs, arms, and body melt away,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l37" HPOS="1520" VPOS="5308" WIDTH="3530" HEIGHT="129" BASELINE="1525 5383 5050 5391" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1525 5383 1520 5416 1545 5433 1550 5433 1554 5433 1558 5433 3245 5416 3304 5437 3308 5437 3312 5437 5045 5416 5050 5391 5041 5308 1525 5316 1525 5383"/>
+                        </Shape>
+                        <String CONTENT="and he would say, ‘Oh! why have I eaten of the agaric? Now I am gone!’"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l38" HPOS="1525" VPOS="5420" WIDTH="3537" HEIGHT="134" BASELINE="1529 5504 5062 5512" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1529 5475 1529 5504 1525 5529 1654 5554 1658 5554 5058 5537 5062 5512 5058 5450 4662 5425 4658 5425 4654 5425 4650 5425 4620 5450 4158 5450 4108 5425 4104 5425 4100 5425 4095 5425 4050 5445 4004 5425 4000 5425 3995 5425 3991 5425 3987 5425 3962 5445 3937 5425 3933 5425 3929 5425 3750 5425 3745 5425 3741 5425 3737 5425 3708 5450 3533 5450 3429 5425 3425 5425 3420 5425 3337 5445 3300 5420 3295 5420 3291 5420 3287 5420 3170 5441 2958 5420 2954 5420 2833 5445 2587 5445 2554 5420 2550 5420 2545 5420 2541 5420 2537 5420 2470 5441 2345 5420 2341 5420 2337 5420 2287 5441 2162 5420 2158 5420 2154 5420 2100 5441 2029 5420 2025 5420 2020 5420 1541 5437 1529 5475"/>
+                        </Shape>
+                        <String CONTENT="Or, should the Agaric say, ‘Go to The-One-on-High,’ the man would go to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l39" HPOS="1529" VPOS="5537" WIDTH="3533" HEIGHT="125" BASELINE="1533 5633 5062 5625" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1533 5633 1533 5662 5058 5662 5062 5625 5054 5562 4375 5541 4370 5541 4200 5562 4162 5537 4158 5537 4154 5537 4150 5537 4145 5537 4087 5562 3887 5541 3883 5541 3633 5562 3554 5537 3550 5537 3545 5537 3287 5566 3229 5541 3225 5541 3220 5541 3091 5566 2766 5566 2729 5541 2725 5541 2720 5541 2716 5541 2712 5541 2658 5566 2554 5541 2550 5541 2545 5541 2412 5566 2279 5541 2275 5541 1945 5566 1816 5541 1812 5541 1529 5554 1533 5633"/>
+                        </Shape>
+                        <String CONTENT="The-One-on-High. The latter would put him on the palm of his hand, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l40" HPOS="1520" VPOS="5679" WIDTH="3542" HEIGHT="100" BASELINE="1525 5745 5062 5754" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1525 5745 1520 5770 5054 5779 5062 5754 5054 5679 1525 5679 1525 5745"/>
+                        </Shape>
+                        <String CONTENT="twist him like a thread, so that his bones would crack, and the entire world"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l41" HPOS="1525" VPOS="5795" WIDTH="3533" HEIGHT="113" BASELINE="1529 5858 5058 5870" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1529 5858 1525 5883 1566 5908 1570 5908 1575 5908 5054 5900 5058 5870 5050 5795 1529 5795 1529 5858"/>
+                        </Shape>
+                        <String CONTENT="would twirl around. ‘Oh, I am dead!’ that man would say. ‘Why have I"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l42" HPOS="1525" VPOS="5920" WIDTH="3541" HEIGHT="109" BASELINE="1529 5979 5066 5995" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1529 5979 1525 6012 1550 6029 1554 6029 1558 6029 1562 6029 5062 6020 5066 5995 5066 5937 1529 5920 1529 5979"/>
+                        </Shape>
+                        <String CONTENT="eaten the agaric?’ But when he came to, he would eat it again, because"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l43" HPOS="1525" VPOS="6020" WIDTH="3533" HEIGHT="125" BASELINE="1529 6100 5058 6112" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1529 6100 1525 6133 5050 6145 5058 6112 5054 6054 4491 6029 4487 6029 4266 6050 4208 6029 4204 6029 4200 6029 4066 6050 4012 6029 4008 6029 4004 6029 4000 6029 3925 6050 3858 6025 3854 6025 3850 6025 3845 6025 3775 6045 3633 6025 3391 6025 3387 6025 3383 6025 3379 6025 3350 6045 3270 6025 3266 6025 3262 6025 3120 6045 2995 6025 2991 6025 2987 6025 2933 6045 2875 6025 2870 6025 2866 6025 2491 6041 2408 6020 2404 6020 2400 6020 2395 6020 2316 6041 2220 6020 2216 6020 2212 6020 2150 6041 2087 6020 2083 6020 2079 6020 2075 6020 2020 6041 1820 6020 1816 6020 1529 6037 1529 6100"/>
+                        </Shape>
+                        <String CONTENT="sometimes it is pleasant and cheerful. Besides, the Agaric would tell every"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-164_l44" HPOS="3012" VPOS="6183" WIDTH="575" HEIGHT="121" BASELINE="3016 6237 3587 6250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3016 6225 3016 6237 3012 6270 3395 6304 3400 6304 3583 6283 3587 6250 3587 6195 3029 6183 3016 6225"/>
+                        </Shape>
+                        <String CONTENT="¹ See pp. 75, 76."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

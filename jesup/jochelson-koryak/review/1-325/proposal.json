@@ -1,0 +1,272 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "281"
+  },
+  "2": {
+   "text": "companions.” Emeˊmqut and the two reindeer fell down, and struck the ground",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "3": {
+   "text": "near Big-Raven’s house. As soon as they reached the earth, the reindeer"
+  },
+  "4": {
+   "text": "turned into human beings. One of them became a man; the other, a woman."
+  },
+  "5": {
+   "text": "The man was called Reindeer-Big-Raven (Qoyaˊ-Quikɪnn˙aˊqu); and the woman,",
+   "native": "Qoyaˊ-Quikɪnn˙aˊqu",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ˙ = U+02D9",
+   "meaning": {
+    "Qoyaˊ-Quikɪnn˙aˊqu": "Reindeer-Big-Raven"
+   },
+   "second": {
+    "65": {
+     "read": "(Qoyaˊ-Quikɪnn˙aˊqu);",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "Reindeer-Mitiˊ (Qoyaˊ-Mitiˊ). They raised Emeˊmqut as if he were their own son.",
+   "native": "Reindeer-Mitiˊ Qoyaˊ-Mitiˊ Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Qoyaˊ-Mitiˊ": "Reindeer-Mitiˊ"
+   },
+   "second": {
+    "18": {
+     "read": "Reindeer-Mitiˊ (Qoyaˊ-Mitiˊ).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "When Emeˊmqut was grown up, his parents said, “Let us go and make",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "8": {
+   "text": "a match for our son. Let us get Root-Man’s (Tatqaˊhɪčñɪn) sister’s daughter",
+   "native": "Tatqaˊhɪčñɪn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | č = c+U+030C | ñ = n+U+0303",
+   "meaning": {
+    "Tatqaˊhɪčñɪn": "Root-Man’s"
+   }
+  },
+  "9": {
+   "text": "for him.” They went. When they came to Root-Man, they said, “We have"
+  },
+  "10": {
+   "text": "come to make a match for our son.” Root-Man answered, “My niece is very"
+  },
+  "11": {
+   "text": "young: wait until I have consulted with my sister.” Suddenly some one shouted"
+  },
+  "12": {
+   "text": "from outside, “Another old man and another old woman have arrived!” When"
+  },
+  "13": {
+   "text": "they entered the house, Root-Man asked them, “Who are you?” They an-"
+  },
+  "14": {
+   "text": "swered, “We are the parents of Frost (Qeliˊva). We have come to arrange",
+   "native": "Qeliˊva",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Qeliˊva": "Frost"
+   },
+   "second": {
+    "59": {
+     "read": "(Qeliˊva).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "a match for our son Frost.”"
+  },
+  "16": {
+   "text": "Root-Man’s sister, Root-Woman (Tatqaˊ-ñaˊut), said, “I will not give my",
+   "native": "Tatqaˊ-ñaˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Tatqaˊ-ñaˊut": "Root-Woman"
+   },
+   "second": {
+    "53": {
+     "read": "(Tatqaˊ-ñaˊut),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "daughter, Wild-Rye-Woman (Tuwaˊña¹), in marriage to Raven-Big-Raven’s²",
+   "native": "Tuwaˊña",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Tuwaˊña": "Wild-Rye-Woman"
+   },
+   "second": {
+    "43": {
+     "read": "(Tuwaˊña ¹),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "(Vaˊlvam-Quikɪnn˙aˊquts) son.” Thus Wild-Rye-Woman was married to Frost.",
+   "native": "Vaˊlvam-Quikɪnn˙aˊquts",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ˙ = U+02D9",
+   "meaning": {
+    "Vaˊlvam-Quikɪnn˙aˊquts": "Raven-Big-Raven’s"
+   },
+   "second": {
+    "17": {
+     "read": "(Vaˊlvam-Quikɪnn˙aˊquts)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "Frost’s parents took her home."
+  },
+  "20": {
+   "text": "Thereupon Root-Man said to his wife, River-Woman (Vayaˊm-ñaˊut), “Let",
+   "native": "Vayaˊm-ñaˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Vayaˊm-ñaˊut": "River-Woman"
+   },
+   "second": {
+    "82": {
+     "read": "(Vayaˊm-ñaˊut),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "us give our own daughter, Grass-Woman (Veᵋˊai), to Big-Raven’s son. The",
+   "native": "Veᵋˊai",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA",
+   "meaning": {
+    "Veᵋˊai": "Grass-Woman"
+   }
+  },
+  "22": {
+   "text": "poor old people came walking over here.” Root-Man then made his daughter"
+  },
+  "23": {
+   "text": "ready for the journey. She was given clothes and sinew thread, but no rein-"
+  },
+  "24": {
+   "text": "deer. Root-Man himself had only a few reindeer. The old couple went back"
+  },
+  "25": {
+   "text": "on foot with the girl. They brought her home and married her to Emeˊmqut.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "26": {
+   "text": "Big-Raven, with his family, lived in the sky for quite a long time. There"
+  },
+  "27": {
+   "text": "he married his daughter Yiñeˊa-ñeˊut to Cloud-Man (Yaˊhalaᵋn), and his son",
+   "native": "Yiñeˊa-ñeˊut Yaˊhalaᵋn",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ᵋ = U+1D4B",
+   "meaning": {
+    "Yaˊhalaᵋn": "Cloud-Man"
+   }
+  },
+  "28": {
+   "text": "Big-Light (Qeskɪn˙aˊqu) to Cloud-Man’s sister, Cloud-Woman (Yaˊhal-ñaˊut).",
+   "native": "Qeskɪn˙aˊqu Yaˊhal-ñaˊut",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Qeskɪn˙aˊqu": "Big-Light",
+    "Yaˊhal-ñaˊut": "Cloud-Woman"
+   }
+  },
+  "29": {
+   "text": "Both he and Mitiˊ had entirely forgotten their son Emeˊmqut. Once Big-Raven",
+   "native": "Mitiˊ Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "30": {
+   "text": "said to his people, “It is time to go home: let us go down to the earth.”"
+  },
+  "31": {
+   "text": "They left the sky, taking along their herds of reindeer with iron antlers."
+  },
+  "32": {
+   "text": "Cloud-Man accompanied them."
+  },
+  "33": {
+   "text": "At that time Emeˊmqut was out gathering wood. He met Big-Raven’s",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "34": {
+   "text": "reindeer-train. Mitiˊ asked Big-Raven, “Who is that dirty and ragged man?”",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "35": {
+   "text": "Big-Raven called him, and asked, “Who are you?” He answered, “I am"
+  },
+  "36": {
+   "text": "Emeˊmqut.” Big-Raven continued, “And who is your father?” — “My father,”",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "37": {
+   "text": "answered Emeˊmqut, “is Big-Raven.” — “And who is your mother?” — “My",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "38": {
+   "text": "mother is Mitiˊ.” — “And where are your parents?” — “My parents are at",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "39": {
+   "text": "home.” — “Have you any reindeer?” — “We have no reindeer: we go afoot.”"
+  },
+  "40": {
+   "text": "Then everything came back to Big-Raven’s mind, and he said, “Well, this is"
+  },
+  "41": {
+   "text": "our son Emeˊmqut: he was torn away from us when we were ascending to",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "42": {
+   "text": "¹ Tuˊwai or wild rye (Elymus mollis) is one of the materials from which the Koryak plait bags and baskets.",
+   "native": "Tuˊwai",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Tuˊwai": "wild rye"
+   },
+   "second": {
+    "4": {
+     "read": "¹ Tuˊwai",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "43": {
+   "text": "² See p. 17."
+  },
+  "44": {
+   "text": "36—JESUP NORTH PACIFIC EXPED., VOL. VI."
+  }
+ }
+}

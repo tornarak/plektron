@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-370.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-2-370.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-370" HPOS="1205" VPOS="1161" WIDTH="3555" HEIGHT="5248"><TextLine ID="mz_2-370_l1" HPOS="1231" VPOS="1165" WIDTH="190" HEIGHT="113" BASELINE="1235 1235 1421 1226" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 1178 1361 1165 1257 1165 1231 1196 1235 1235 1235 1278 1421 1261 1421 1226 1408 1178 1404 1178"/>
+                        </Shape>
+                        <String CONTENT="704"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-370_l2" HPOS="2375" VPOS="1161" WIDTH="1205" HEIGHT="117" BASELINE="2380 1235 3580 1226" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3546 1161 2375 1165 2380 1235 2380 1278 3576 1265 3580 1226 3576 1222 3546 1161"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-370_l3" HPOS="1205" VPOS="1347" WIDTH="3542" HEIGHT="143" BASELINE="1209 1438 4747 1425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 1438 1209 1464 1322 1490 1326 1490 1573 1469 2583 1486 2588 1486 2592 1486 2596 1486 2627 1464 3546 1482 3550 1482 3671 1460 4105 1460 4183 1482 4187 1482 4192 1482 4400 1460 4517 1482 4521 1482 4526 1482 4569 1460 4699 1482 4703 1482 4708 1482 4712 1482 4747 1456 4747 1425 4738 1369 3567 1347 3563 1347 3559 1347 3511 1369 1248 1356 1244 1356 1239 1356 1235 1356 1205 1369 1209 1438"/>
+                        </Shape>
+                        <String CONTENT="dog-fur. The flap of shaggy fur sewed on at the neck is raised in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-370_l4" HPOS="1213" VPOS="1469" WIDTH="3534" HEIGHT="112" BASELINE="1218 1560 4747 1551" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 1560 1218 1581 4742 1581 4747 1551 4738 1495 4573 1469 4569 1469 4565 1469 4500 1490 4408 1469 4404 1469 4400 1469 4395 1469 4335 1495 3264 1495 3199 1469 3195 1469 3190 1469 2965 1499 2687 1499 2648 1473 2644 1473 2640 1473 2635 1473 2631 1473 2579 1499 2297 1499 2267 1473 2263 1473 2258 1473 2254 1473 2250 1473 2189 1495 2115 1473 2111 1473 2106 1473 2102 1473 2046 1495 2002 1473 1998 1473 1994 1473 1807 1495 1747 1473 1742 1473 1738 1473 1213 1486 1218 1560"/>
+                        </Shape>
+                        <String CONTENT="illustration.¹ This is the way it rests on the corpse, so as to cover the face."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-370_l5" HPOS="1222" VPOS="1603" WIDTH="3516" HEIGHT="104" BASELINE="1226 1676 4738 1664" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 1676 1226 1707 4734 1707 4738 1664 4729 1607 1222 1603 1226 1676"/>
+                        </Shape>
+                        <String CONTENT="The ornamentation is of the same character as in the case of the specimens"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-370_l6" HPOS="1218" VPOS="5780" WIDTH="3542" HEIGHT="139" BASELINE="1222 5876 4760 5858" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4296 5785 4252 5785 4209 5785 4166 5785 4122 5785 4079 5785 4036 5785 3992 5785 3971 5785 3858 5798 3065 5780 3060 5780 3056 5780 2978 5806 1239 5806 1218 5832 1222 5876 1222 5902 2982 5919 2986 5919 2991 5919 2995 5919 3034 5897 4725 5910 4729 5910 4734 5910 4738 5910 4760 5889 4760 5858 4751 5798 4330 5785 4296 5785"/>
+                        </Shape>
+                        <String CONTENT="in Figs. 205-208, only the embroidery in front is made mostly with colored"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-370_l7" HPOS="1218" VPOS="5893" WIDTH="3537" HEIGHT="139" BASELINE="1222 5997 4755 5975" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 5997 1222 6032 4751 6010 4755 5975 4747 5919 4391 5919 4335 5893 4330 5893 4326 5893 4322 5893 4317 5893 4287 5915 3806 5897 3802 5897 3797 5897 3719 5919 3658 5897 3654 5897 3650 5897 3446 5919 3385 5897 3381 5897 3377 5897 3372 5897 3260 5923 3004 5902 3000 5902 2995 5902 2917 5923 2653 5902 2648 5902 2414 5928 1868 5910 1864 5910 1859 5910 1812 5932 1777 5910 1773 5910 1768 5910 1274 5910 1270 5910 1265 5910 1218 5932 1222 5997"/>
+                        </Shape>
+                        <String CONTENT="silks instead of with the material formerly used for embroidery; namely, sinew-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-370_l8" HPOS="1473" VPOS="6144" WIDTH="3282" HEIGHT="96" BASELINE="1473 6201 4755 6201" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1473 6201 1473 6240 4755 6240 4755 6201 4755 6149 1473 6144 1473 6201"/>
+                        </Shape>
+                        <String CONTENT="¹ In the illustration of the funeral coat shown in Part I, Fig. 43, p. 106, this flap is concealed inside so as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-370_l9" HPOS="1222" VPOS="6222" WIDTH="3533" HEIGHT="100" BASELINE="1226 6287 4755 6274" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 6287 1226 6322 4755 6309 4755 6274 4742 6222 1222 6231 1226 6287"/>
+                        </Shape>
+                        <String CONTENT="not to cover up the ornamentation on the chest. I call attention to this to prevent the erroneous conclusion that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-370_l10" HPOS="1226" VPOS="6313" WIDTH="2190" HEIGHT="96" BASELINE="1226 6365 3416 6365" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 6365 1226 6409 3416 6409 3416 6365 3416 6313 1226 6313 1226 6365"/>
+                        </Shape>
+                        <String CONTENT="there are funeral coats without flaps, as is the case with ordinary coats."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

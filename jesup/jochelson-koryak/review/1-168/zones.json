@@ -1,0 +1,18 @@
+{"ref": "1-168",
+ "reviewed": {"file": "mz/zones/koryak-1-168.xml",
+              "bands_sha256": "ddd6e7b4c5faee0c74d4402b9d75273273aa584aa78b3ce7c9488ea7c7062851",
+              "lines_sha256": "825912716b7c5c9c1b958e3e011927ae35cc5300cff39c36b042085a8974f86e"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 5, "label": "MainZone-Continued", "why": "line 51 is flush at x1441 (no opening indent), continuing the paragraph opened at indented line 31 above the table, so it is MainZone-Continued, not MainZone-P."},
+   {"op": "split-line", "line": 34, "at": 3988, "why": "line 34's box holds the two table column heads 'Christians.' and 'Pagans.' side by side; one number over two columns is two lines misread as one."},
+   {"op": "drop-line", "line": 44, "why": "line 44's box holds a single dot of the dotted leader in the Anadyr row, not a printed line."},
+   {"op": "drop-line", "line": 45, "why": "line 45's box holds a single dot of the dotted leader in the Anadyr row, not a printed line."},
+   {"op": "drop-line", "line": 46, "why": "line 46's box holds a single dot of the dotted leader in the Anadyr row, not a printed line."},
+   {"op": "drop-line", "line": 47, "why": "line 47's box holds a single dot of the dotted leader in the Anadyr row, not a printed line."},
+   {"op": "drop-line", "line": 48, "why": "line 48's box holds a single dot of the dotted leader in the Anadyr row, not a printed line."},
+   {"op": "drop-line", "line": 49, "why": "line 49's box holds a single dot of the dotted leader in the Anadyr row, not a printed line; its OCR '2' is spurious."},
+   {"op": "omit", "x0": 2904, "y0": 5491, "x1": 3437, "y1": 5579, "why": "the six dots are the dotted leader after Anadyr in the table, printed decoration rather than text."}
+ ],
+ "notes": [],
+ "questions": []}

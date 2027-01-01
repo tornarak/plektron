@@ -1,0 +1,19 @@
+{
+  "text": "koryak",
+  "name": "text-rec",
+  "model": "models/text-rec/text-rec.safetensors",
+  "installed_from": "train/text-rec/model/run-1/best_0.9983.safetensors",
+  "sha256": "b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b",
+  "base": "The Chukchee's recognizer of 2026-12-30 (sha256 bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e)",
+  "trained_on": "362 pages, 14924 lines of three books: The Chukchee 10407, The Koryak 3349, The Eskimo of Siberia 1168 without its rows of gloss; the last two read by models and not by a person. Pass 4 of 10",
+  "unreviewed": true,
+  "kraken": "7.0.3",
+  "score": {
+    "eval": {"pages": 21, "characters": 47000, "errors": 82, "accuracy": 99.83},
+    "eval, the model before it": {"pages": 21, "characters": 47000, "errors": 194, "accuracy": 99.59},
+    "The Chukchee's 72 held-out pages": {"characters": 197779, "errors": 117, "accuracy": 99.94},
+    "The Chukchee's, the model before it": {"characters": 197779, "errors": 77, "accuracy": 99.96},
+    "The Eskimo of Siberia's 3 held-out pages": {"characters": 7786, "errors": 11, "accuracy": 99.86},
+    "The Eskimo of Siberia's, the model before it": {"characters": 7786, "errors": 163, "accuracy": 97.91}
+  }
+}

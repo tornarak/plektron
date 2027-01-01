@@ -1,0 +1,9 @@
+{"ref": "2-075",
+ "reviewed": {"file": "mz/zones/koryak-2-075.xml", "bands_sha256": "e7a70d562d8970fb6095624ca3d9c506356e9e091ca3cb82f2fab5fd0c953a6a",
+              "lines_sha256": "8b0764eed4e27452ff93552d6c47d929d8ad7b1efa7e78efd542c1089d9774e3"},
+ "bands": 8,
+ "edits": [
+   {"op": "split", "line": 41, "label": "QuireMarksZone", "why": "Band 8 holds both foot marks, line 40 '[447]' and line 41 '57—JESUP NORTH PACIFIC EXPED., VOL. VI, PART 2.'; the convention and the QuireMarksZone description require two zones on a page carrying both, one per mark."}
+ ],
+ "notes": [],
+ "questions": []}

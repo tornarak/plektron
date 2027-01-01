@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-063.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness zones accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/koryak-1-063.xml; in.bands_sha256: 8187a942effa1de2cd78fd36b649ba312d407ab853cd0ca0c537cb9d77aaa53c; in.bands_by: harness zones predict --decode dp; in.verdict: review/1-063/zones.json; in.verdict_sha256: 400d8cb256a25b66257dd221c2f8660babc4e0c914194f5c40e16edd96afc78b; in.verdict_by: model:deepseek-v4p1-flash-1214</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="RunningTitleZone" DESCRIPTION="block type RunningTitleZone"/>
+    <OtherTag ID="BT2" LABEL="MainZone-Continued" DESCRIPTION="block type MainZone-Continued"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="1372" VPOS="1000" WIDTH="3534" HEIGHT="183" ID="dp_1-063_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1372 1000 4906 1000 4906 1183 1372 1183"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1372" VPOS="1233" WIDTH="3534" HEIGHT="750" ID="dp_1-063_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1372 1233 4906 1233 4906 1983 1372 1983"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1372" VPOS="6017" WIDTH="3534" HEIGHT="283" ID="dp_1-063_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1372 6017 4906 6017 4906 6300 1372 6300"/>
+          </Shape>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

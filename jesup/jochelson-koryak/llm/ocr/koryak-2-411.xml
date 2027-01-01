@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-411.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-411.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-411" HPOS="1213" VPOS="1183" WIDTH="3551" HEIGHT="5217"><TextLine ID="mz_2-411_l1" HPOS="2406" VPOS="1183" WIDTH="1205" HEIGHT="108" BASELINE="2406 1252 3611 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2406 1187 2406 1252 2406 1291 3611 1287 3611 1252 3611 1183 2427 1183 2406 1187"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l2" HPOS="4565" VPOS="1183" WIDTH="190" HEIGHT="104" BASELINE="4569 1265 4755 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4738 1187 4721 1183 4565 1187 4569 1265 4569 1287 4755 1287 4755 1256 4742 1187 4738 1187"/>
+                        </Shape>
+                        <String CONTENT="745"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l3" HPOS="1235" VPOS="1386" WIDTH="3525" HEIGHT="104" BASELINE="1239 1451 4760 1460" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 1451 1235 1477 4751 1490 4760 1460 4755 1395 1239 1386 1239 1451"/>
+                        </Shape>
+                        <String CONTENT="expected of the bridegroom is that he should be a good hunter or herdsman,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l4" HPOS="1235" VPOS="1486" WIDTH="3529" HEIGHT="121" BASELINE="1239 1577 4764 1568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 1577 1239 1607 4760 1599 4764 1568 4755 1512 3472 1486 3468 1486 3463 1486 3416 1508 3368 1486 3364 1486 3359 1486 3355 1486 3351 1486 3320 1512 2965 1512 2913 1490 2908 1490 2904 1490 2726 1512 2596 1490 2592 1490 2280 1512 2184 1490 2180 1490 2176 1490 2171 1490 2167 1490 2137 1516 1881 1516 1643 1490 1638 1490 1634 1490 1630 1490 1604 1512 1491 1490 1486 1490 1482 1490 1478 1490 1447 1512 1391 1490 1387 1490 1382 1490 1235 1516 1239 1577"/>
+                        </Shape>
+                        <String CONTENT="and the bride must be a good housekeeper and skilled in handiwork. Never-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l5" HPOS="1235" VPOS="1612" WIDTH="3529" HEIGHT="116" BASELINE="1239 1698 4764 1689" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 1698 1239 1728 4760 1720 4764 1689 4755 1633 3017 1612 3013 1612 2891 1633 1274 1616 1270 1616 1265 1616 1261 1616 1235 1629 1239 1698"/>
+                        </Shape>
+                        <String CONTENT="theless, sexual attraction based on æsthetic sense, or physical attraction, un-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l6" HPOS="1235" VPOS="1746" WIDTH="3525" HEIGHT="108" BASELINE="1239 1811 4760 1819" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 1811 1235 1837 4751 1854 4760 1819 4755 1754 1239 1746 1239 1811"/>
+                        </Shape>
+                        <String CONTENT="doubtedly plays an important rôle in the mutual inclination between young"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l7" HPOS="1239" VPOS="1850" WIDTH="3521" HEIGHT="117" BASELINE="1239 1936 4760 1936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 1936 1239 1967 4760 1967 4760 1936 4760 1871 4686 1850 4682 1850 4677 1850 4539 1871 4486 1850 4482 1850 4478 1850 4473 1850 4378 1871 4278 1850 4274 1850 3736 1871 3533 1850 3528 1850 3524 1850 3468 1871 3238 1850 3234 1850 3060 1871 3008 1850 3004 1850 3000 1850 2995 1850 2913 1871 2726 1850 2722 1850 2718 1850 2674 1871 2596 1850 2592 1850 2588 1850 2380 1871 2328 1850 2323 1850 2319 1850 2315 1850 2232 1871 2046 1850 2041 1850 1911 1871 1781 1850 1777 1850 1773 1850 1695 1871 1643 1850 1638 1850 1634 1850 1239 1871 1239 1936"/>
+                        </Shape>
+                        <String CONTENT="men and girls. This shows itself in the relation between husband and wife."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l8" HPOS="1452" VPOS="1971" WIDTH="3308" HEIGHT="113" BASELINE="1456 2054 4760 2045" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 2054 1456 2084 4755 2075 4760 2045 4751 1988 1495 1971 1491 1971 1486 1971 1482 1971 1452 1984 1456 2054"/>
+                        </Shape>
+                        <String CONTENT="As in the relations of the members of the family the principle of senior-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l9" HPOS="1231" VPOS="2084" WIDTH="3533" HEIGHT="126" BASELINE="1235 2179 4764 2166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 2179 1235 2210 4760 2197 4764 2166 4755 2110 4569 2084 4565 2084 4560 2084 4556 2084 4526 2110 4287 2110 4231 2084 4226 2084 4222 2084 4105 2106 4044 2084 4040 2084 4036 2084 4031 2084 4027 2084 4001 2106 3949 2084 3945 2084 3940 2084 3763 2106 3697 2084 3693 2084 3689 2084 3563 2110 3442 2088 3437 2088 3186 2110 2973 2088 2969 2088 2965 2088 2960 2088 2926 2110 2683 2088 2679 2088 2557 2110 2445 2088 2440 2088 2436 2088 2432 2088 2401 2114 2328 2093 2323 2093 2319 2093 2315 2093 2250 2119 1833 2119 1781 2093 1777 2093 1773 2093 1768 2093 1682 2114 1534 2093 1530 2093 1231 2110 1235 2179"/>
+                        </Shape>
+                        <String CONTENT="ity plays its part, so in the relation between the male and female members"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l10" HPOS="1239" VPOS="2231" WIDTH="3525" HEIGHT="96" BASELINE="1239 2292 4764 2292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 2292 1239 2327 4764 2327 4764 2292 4764 2231 1239 2231 1239 2292"/>
+                        </Shape>
+                        <String CONTENT="of a family the principle of the supremacy of men’s authority undoubtedly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l11" HPOS="1235" VPOS="2322" WIDTH="3529" HEIGHT="122" BASELINE="1239 2405 4764 2413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 2405 1235 2435 4755 2444 4764 2413 4760 2353 4625 2327 4621 2327 4010 2348 3741 2327 3736 2327 3732 2327 3637 2348 3515 2327 3511 2327 3507 2327 3420 2348 3264 2327 3260 2327 3255 2327 3177 2348 3117 2327 3112 2327 3108 2327 3104 2327 3017 2348 2986 2322 2982 2322 2978 2322 2973 2322 2800 2344 2640 2322 2436 2322 2432 2322 2427 2322 2423 2322 2397 2344 2306 2322 2302 2322 2297 2322 2293 2322 2236 2348 1950 2348 1920 2322 1916 2322 1911 2322 1907 2322 1786 2348 1500 2348 1469 2322 1465 2322 1460 2322 1456 2322 1239 2340 1239 2405"/>
+                        </Shape>
+                        <String CONTENT="dominates. Thus, at the bidding of the family’s elder (father, uncle, or eldest"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l12" HPOS="1244" VPOS="2461" WIDTH="3516" HEIGHT="104" BASELINE="1244 2535 4760 2535" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 2535 1244 2565 4760 2565 4760 2535 4760 2474 1244 2461 1244 2535"/>
+                        </Shape>
+                        <String CONTENT="brother), the Reindeer camp is removed to another locality, or, among the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l13" HPOS="1244" VPOS="2582" WIDTH="3520" HEIGHT="104" BASELINE="1244 2652 4764 2652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 2652 1244 2686 4764 2686 4764 2652 4764 2591 1244 2582 1244 2652"/>
+                        </Shape>
+                        <String CONTENT="Maritime Koryak, the place of hunting or fishing is changed. The men get"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l14" HPOS="1235" VPOS="2704" WIDTH="3520" HEIGHT="108" BASELINE="1239 2769 4755 2777" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 2769 1235 2795 4747 2812 4755 2777 4751 2712 1239 2704 1239 2769"/>
+                        </Shape>
+                        <String CONTENT="the best pieces of food, the women receive what is left over. Thus, among"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l15" HPOS="1235" VPOS="2808" WIDTH="3525" HEIGHT="117" BASELINE="1235 2894 4760 2894" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 2894 1235 2925 4760 2925 4760 2894 4760 2829 4686 2808 4682 2808 4677 2808 4408 2829 3984 2808 3979 2808 3975 2808 3888 2829 3832 2808 3828 2808 3823 2808 3819 2808 3754 2829 3693 2808 3689 2808 3684 2808 3680 2808 3615 2829 3524 2808 3520 2808 3515 2808 3511 2808 3463 2829 3411 2808 3407 2808 3403 2808 3095 2829 3034 2808 3030 2808 3026 2808 3021 2808 3017 2808 2982 2834 2709 2834 2601 2808 2596 2808 2592 2808 2514 2829 2436 2808 2432 2808 2427 2808 2236 2829 2184 2808 2180 2808 2176 2808 2171 2808 2111 2829 1920 2808 1916 2808 1760 2829 1725 2808 1721 2808 1716 2808 1469 2808 1465 2808 1352 2829 1291 2808 1287 2808 1283 2808 1278 2808 1235 2829 1235 2894"/>
+                        </Shape>
+                        <String CONTENT="the Reindeer Koryak, only the men sit around the food which is served in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l16" HPOS="1231" VPOS="2929" WIDTH="3529" HEIGHT="117" BASELINE="1235 3016 4760 3007" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3016 1235 3046 4755 3037 4760 3007 4751 2946 1274 2929 1270 2929 1265 2929 1261 2929 1231 2942 1235 3016"/>
+                        </Shape>
+                        <String CONTENT="the inner tent; and, besides the children, only the mother or the eldest wife"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l17" HPOS="1231" VPOS="3059" WIDTH="3529" HEIGHT="104" BASELINE="1235 3137 4760 3124" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3137 1235 3163 4755 3154 4760 3124 4751 3085 4296 3085 4248 3059 4066 3085 3940 3059 3906 3085 3541 3089 3407 3063 3351 3089 2908 3089 2874 3063 2661 3089 2562 3063 2484 3089 1231 3085 1235 3137"/>
+                        </Shape>
+                        <String CONTENT="is present, who distributes the food or treats the guests. The other women"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l18" HPOS="1231" VPOS="3193" WIDTH="3529" HEIGHT="91" BASELINE="1231 3254 4760 3254" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 3254 1231 3284 4760 3284 4760 3254 4760 3193 1252 3193 1231 3254"/>
+                        </Shape>
+                        <String CONTENT="and girls receive the leavings, which they eat in the outer tent. Among the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l19" HPOS="1231" VPOS="3297" WIDTH="3520" HEIGHT="121" BASELINE="1235 3366 4751 3375" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3366 1231 3401 1257 3418 1261 3418 1265 3418 1270 3418 4747 3405 4751 3375 4747 3310 1235 3297 1235 3366"/>
+                        </Shape>
+                        <String CONTENT="Maritime Koryak, too, the women and girls eat separately, by the hearth,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l20" HPOS="1231" VPOS="3431" WIDTH="3524" HEIGHT="91" BASELINE="1231 3492 4755 3492" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 3492 1231 3522 4755 3522 4755 3492 4755 3431 1252 3431 1231 3492"/>
+                        </Shape>
+                        <String CONTENT="after the men have eaten. Nevertheless the attitude of men towards women"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l21" HPOS="1231" VPOS="3522" WIDTH="3520" HEIGHT="117" BASELINE="1235 3613 4751 3605" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3613 1235 3639 4747 3635 4751 3605 4747 3548 4669 3522 4664 3522 4660 3522 4656 3522 4582 3548 3763 3548 3723 3522 3719 3522 3715 3522 3710 3522 3307 3544 3277 3522 3273 3522 3268 3522 3264 3522 3260 3522 3169 3544 2891 3527 2887 3527 2882 3527 2878 3527 2848 3548 2267 3527 2263 3527 2258 3527 2184 3548 2037 3527 2033 3527 1868 3548 1716 3527 1712 3527 1231 3540 1235 3613"/>
+                        </Shape>
+                        <String CONTENT="is protective rather than severe. Cases of wife-beating are very rare. On"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l22" HPOS="1231" VPOS="3648" WIDTH="3524" HEIGHT="113" BASELINE="1231 3730 4755 3722" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 3730 1231 3761 4751 3752 4755 3722 4747 3665 1270 3648 1265 3648 1261 3648 1257 3648 1231 3730"/>
+                        </Shape>
+                        <String CONTENT="the other hand, it happens that the wife not only returns in kind to her"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l23" HPOS="1231" VPOS="3769" WIDTH="3524" HEIGHT="135" BASELINE="1231 3852 4755 3843" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 3852 1231 3882 1612 3904 1617 3904 1621 3904 1625 3904 1656 3882 2115 3882 2271 3904 2276 3904 2635 3882 2731 3904 2735 3904 2739 3904 2744 3904 2748 3904 2778 3882 3680 3899 3684 3899 3823 3878 4565 3899 4569 3899 4751 3873 4755 3843 4747 3787 1257 3769 1231 3852"/>
+                        </Shape>
+                        <String CONTENT="husband, but often appears to be the aggressive party. In general, complete"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l24" HPOS="1226" VPOS="3908" WIDTH="3529" HEIGHT="91" BASELINE="1226 3969 4755 3969" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 3969 1226 3999 4755 3999 4755 3969 4755 3908 1226 3908 1226 3969"/>
+                        </Shape>
+                        <String CONTENT="accord reigns in families. I even had occasion to witness touching displays"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l25" HPOS="1226" VPOS="4003" WIDTH="3521" HEIGHT="126" BASELINE="1226 4090 4747 4090" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4090 1226 4116 4742 4129 4747 4090 4747 4025 4703 4003 4699 4003 4695 4003 4690 4003 4634 4025 4578 4003 4573 4003 4569 4003 4460 4025 4083 4003 4079 4003 4075 4003 4001 4029 3606 4029 3541 4003 3537 4003 3533 4003 3398 4025 3225 4003 3221 4003 3078 4025 2973 4003 2969 4003 2861 4025 2800 4003 2796 4003 2791 4003 2644 4025 2614 4003 2609 4003 2605 4003 2250 4003 2245 4003 2241 4003 2236 4003 2206 4029 1894 4029 1838 4003 1833 4003 1829 4003 1708 4025 1430 4003 1426 4003 1421 4003 1378 4025 1317 4003 1313 4003 1309 4003 1304 4003 1226 4025 1226 4090"/>
+                        </Shape>
+                        <String CONTENT="of devotion between husband and wife. Thus, I saw a smith from Kuel,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l26" HPOS="1222" VPOS="4121" WIDTH="3520" HEIGHT="130" BASELINE="1226 4212 4742 4199" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4212 1226 4242 4734 4251 4742 4199 4734 4138 2397 4121 2393 4121 2254 4142 1526 4125 1521 4125 1222 4147 1226 4212"/>
+                        </Shape>
+                        <String CONTENT="somewhat tipsy with whiskey, leaning his head on the shoulder of his wife,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l27" HPOS="1231" VPOS="4268" WIDTH="3520" HEIGHT="91" BASELINE="1231 4329 4751 4329" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 4329 1231 4359 4751 4359 4751 4329 4751 4268 1252 4268 1231 4329"/>
+                        </Shape>
+                        <String CONTENT="who supported him by the waist. When my attention was attracted to this"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l28" HPOS="1222" VPOS="4359" WIDTH="3525" HEIGHT="117" BASELINE="1226 4450 4747 4441" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4450 1226 4476 4742 4472 4747 4441 4738 4385 4218 4359 4213 4359 4114 4381 4070 4359 4066 4359 4062 4359 4057 4359 4053 4359 4027 4381 3906 4359 3901 4359 3897 4359 3893 4359 3862 4385 3658 4385 3606 4359 3602 4359 3598 4359 3593 4359 3546 4381 3325 4359 3320 4359 3316 4359 3238 4381 3147 4359 3143 4359 3138 4359 2973 4385 2726 4363 2722 4363 2718 4363 2648 4389 2276 4389 2158 4363 2154 4363 2020 4385 1881 4363 1877 4363 1712 4385 1595 4363 1591 4363 1586 4363 1582 4363 1547 4389 1222 4389 1226 4450"/>
+                        </Shape>
+                        <String CONTENT="scene, the smith said to me with a smile, “This is my kind wife.” I was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l29" HPOS="1222" VPOS="4476" WIDTH="3529" HEIGHT="126" BASELINE="1226 4571 4751 4563" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4571 1226 4602 4747 4593 4751 4563 4742 4502 4114 4476 4109 4476 3897 4498 3828 4476 3823 4476 3819 4476 3815 4476 3763 4498 3715 4476 3710 4476 3706 4476 3567 4498 3446 4476 3442 4476 3437 4476 3368 4498 3316 4476 3312 4476 3307 4476 3303 4476 3242 4498 3069 4476 3065 4476 3060 4476 2978 4502 1703 4480 1699 4480 1695 4480 1690 4480 1656 4506 1439 4506 1313 4480 1309 4480 1304 4480 1222 4506 1226 4571"/>
+                        </Shape>
+                        <String CONTENT="still more impressed with the treatment which the Koryak Qomyaˊ from Kamen-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l30" HPOS="1222" VPOS="4597" WIDTH="3529" HEIGHT="143" BASELINE="1226 4693 4751 4680" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4693 1226 4719 1421 4740 1426 4740 1430 4740 1500 4719 2067 4736 2072 4736 2887 4714 3065 4736 3069 4736 3073 4736 3169 4714 3511 4736 3515 4736 3520 4736 3632 4710 3732 4732 3736 4732 3741 4732 3836 4710 4434 4732 4439 4732 4443 4732 4447 4732 4482 4710 4708 4732 4712 4732 4716 4732 4721 4732 4751 4706 4751 4680 4742 4623 4604 4597 4599 4597 4595 4597 4547 4619 4356 4597 4352 4597 4348 4597 4343 4597 4313 4623 4140 4623 4092 4597 4088 4597 4083 4597 3806 4619 3736 4597 3732 4597 3728 4597 3554 4623 2878 4602 2874 4602 2757 4623 2640 4602 2635 4602 2631 4602 2553 4623 2401 4602 2397 4602 2267 4628 2223 4606 2219 4606 2215 4606 1495 4628 1274 4606 1270 4606 1265 4606 1261 4606 1222 4623 1226 4693"/>
+                        </Shape>
+                        <String CONTENT="skoye accorded to his blind wife. When making a trip anywhere, he takes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l31" HPOS="1226" VPOS="4736" WIDTH="3525" HEIGHT="104" BASELINE="1226 4805 4751 4805" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4805 1226 4840 4751 4840 4751 4805 4751 4745 1226 4736 1226 4805"/>
+                        </Shape>
+                        <String CONTENT="her along, and even takes care of her most tenderly; he takes her down into"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l32" HPOS="1222" VPOS="4857" WIDTH="3525" HEIGHT="100" BASELINE="1226 4922 4747 4914" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4922 1226 4957 4742 4948 4747 4914 4734 4857 1222 4862 1226 4922"/>
+                        </Shape>
+                        <String CONTENT="the underground house, takes her out, hands her the food, and sits by her"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l33" HPOS="1226" VPOS="4983" WIDTH="3521" HEIGHT="95" BASELINE="1226 5044 4747 5044" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5044 1226 5078 4747 5078 4747 5044 4747 4983 1226 4983 1226 5044"/>
+                        </Shape>
+                        <String CONTENT="side all the time. Such relations are possible only in cases of deep attachment."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l34" HPOS="1439" VPOS="5096" WIDTH="3312" HEIGHT="108" BASELINE="1439 5165 4751 5165" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1439 5165 1439 5204 4747 5195 4751 5165 4747 5104 1439 5096 1439 5165"/>
+                        </Shape>
+                        <String CONTENT="In former times, men not infrequently killed themselves upon the death"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l35" HPOS="1213" VPOS="5191" WIDTH="3534" HEIGHT="121" BASELINE="1218 5286 4747 5278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5286 1218 5312 4742 5308 4747 5278 4738 5213 4417 5191 4413 5191 4257 5213 4209 5191 4205 5191 4200 5191 4057 5213 3984 5191 3979 5191 3975 5191 3971 5191 3966 5191 3936 5217 3637 5217 3576 5191 3572 5191 3567 5191 3563 5191 3498 5213 3437 5191 3433 5191 3429 5191 3424 5191 3338 5213 3268 5191 3264 5191 3260 5191 3255 5191 3199 5213 3112 5191 3108 5191 3104 5191 2943 5217 2783 5195 2778 5195 2093 5217 1981 5195 1976 5195 1877 5217 1846 5195 1842 5195 1838 5195 1508 5195 1504 5195 1374 5217 1309 5195 1304 5195 1300 5195 1296 5195 1213 5217 1218 5286"/>
+                        </Shape>
+                        <String CONTENT="of a beloved wife. On the Taigonos Peninsula I saw a Reindeer Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l36" HPOS="1222" VPOS="5317" WIDTH="3529" HEIGHT="134" BASELINE="1222 5408 4751 5399" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 5408 1222 5429 2696 5451 2700 5451 2986 5429 4751 5429 4751 5399 4742 5338 3052 5317 3047 5317 3043 5317 2973 5338 1304 5321 1300 5321 1296 5321 1244 5334 1222 5408"/>
+                        </Shape>
+                        <String CONTENT="who had attempted suicide after the death of his wife. Entering the tent"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l37" HPOS="1213" VPOS="5429" WIDTH="3534" HEIGHT="130" BASELINE="1218 5529 4747 5516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5529 1218 5559 4742 5546 4747 5516 4738 5455 4486 5429 4482 5429 4478 5429 4473 5429 4443 5455 4170 5455 4131 5429 4127 5429 4122 5429 4118 5429 4114 5429 4109 5429 4083 5451 4031 5429 4027 5429 4023 5429 4018 5429 3979 5451 3945 5429 3940 5429 3936 5429 3932 5429 3927 5429 3867 5451 3763 5429 3758 5429 3754 5429 3750 5429 3723 5451 3684 5429 3680 5429 3676 5429 3554 5455 3316 5434 3312 5434 3177 5455 3134 5434 3130 5434 3125 5434 3121 5434 3034 5455 2943 5434 2939 5434 2934 5434 2930 5434 2852 5455 2791 5434 2787 5434 2783 5434 2544 5455 2475 5434 2471 5434 2466 5434 2462 5434 2388 5460 2354 5438 2349 5438 2345 5438 2341 5438 1621 5460 1513 5438 1508 5438 1504 5438 1443 5460 1300 5438 1296 5438 1291 5438 1213 5464 1218 5529"/>
+                        </Shape>
+                        <String CONTENT="after the cremation of his deceased wife, he sharpened his belt-knife, told his"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l38" HPOS="1222" VPOS="5559" WIDTH="3525" HEIGHT="117" BASELINE="1222 5646 4747 5637" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 5646 1222 5676 4742 5668 4747 5637 4738 5581 3056 5559 3052 5559 2921 5581 1309 5564 1304 5564 1300 5564 1244 5577 1222 5646"/>
+                        </Shape>
+                        <String CONTENT="relatives to divide his property among them, and went out of doors. There"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l39" HPOS="1222" VPOS="5672" WIDTH="3525" HEIGHT="121" BASELINE="1222 5763 4747 5754" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 5763 1222 5793 4742 5789 4747 5754 4742 5698 4643 5672 4638 5672 4634 5672 4630 5672 4582 5694 4382 5672 4378 5672 4374 5672 4369 5672 4339 5698 4040 5698 3927 5672 3923 5672 3919 5672 3914 5672 3884 5698 3624 5698 3576 5672 3572 5672 3567 5672 3563 5672 3472 5694 3416 5672 3411 5672 3407 5672 3403 5672 3355 5694 3303 5672 3299 5672 3294 5672 3290 5672 3225 5694 3134 5672 3130 5672 3125 5672 3121 5672 3043 5694 2861 5676 2856 5676 2852 5676 2848 5676 2817 5698 1408 5676 1404 5676 1400 5676 1339 5698 1257 5676 1252 5676 1248 5676 1222 5763"/>
+                        </Shape>
+                        <String CONTENT="he buried the knife in his breast, but missed the heart. He came into the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l40" HPOS="1222" VPOS="5815" WIDTH="3516" HEIGHT="104" BASELINE="1226 5884 4738 5871" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5884 1226 5919 4734 5906 4738 5871 4729 5815 1222 5815 1226 5884"/>
+                        </Shape>
+                        <String CONTENT="house groaning, and then the people learned that he had attempted to stab"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l41" HPOS="1222" VPOS="5941" WIDTH="3525" HEIGHT="95" BASELINE="1222 6001 4747 6001" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 6001 1222 6036 4747 6036 4747 6001 4747 5941 1244 5941 1222 6001"/>
+                        </Shape>
+                        <String CONTENT="himself. He recovered, and did not attempt suicide again; but his relatives."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l42" HPOS="1222" VPOS="6032" WIDTH="3516" HEIGHT="125" BASELINE="1222 6123 4738 6114" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 6123 1222 6157 4734 6153 4738 6114 4729 6053 2978 6032 2973 6032 2969 6032 2921 6053 1296 6036 1291 6036 1287 6036 1244 6049 1222 6123"/>
+                        </Shape>
+                        <String CONTENT="afterwards railed him, saying that he had not seriously meant to kill himself."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l43" HPOS="1443" VPOS="6170" WIDTH="3299" HEIGHT="104" BASELINE="1443 6240 4742 6240" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1443 6240 1443 6274 4742 6274 4742 6240 4742 6179 1443 6170 1443 6240"/>
+                        </Shape>
+                        <String CONTENT="Though in following her husband the young woman becomes a member"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-411_l44" HPOS="1213" VPOS="6270" WIDTH="3529" HEIGHT="130" BASELINE="1218 6361 4742 6348" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 6361 1218 6400 4742 6387 4742 6348 4734 6292 3624 6270 3619 6270 3494 6292 1291 6279 1287 6279 1283 6279 1213 6300 1218 6361"/>
+                        </Shape>
+                        <String CONTENT="of his family, and subject to the authority of her father-in-law or other senior"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

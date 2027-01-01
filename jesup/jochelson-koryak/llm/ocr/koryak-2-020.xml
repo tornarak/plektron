@@ -1,0 +1,403 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-020.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-020.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-020" HPOS="1157" VPOS="1161" WIDTH="3551" HEIGHT="5243"><TextLine ID="mz_2-020_l1" HPOS="1170" VPOS="1174" WIDTH="208" HEIGHT="108" BASELINE="1170 1230 1378 1230" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 1230 1170 1265 1192 1282 1196 1282 1200 1282 1205 1282 1378 1256 1378 1230 1378 1174 1170 1174 1170 1230"/>
+                        </Shape>
+                        <String CONTENT="402"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l2" HPOS="2332" VPOS="1161" WIDTH="1205" HEIGHT="108" BASELINE="2336 1230 3537 1239" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3520 1165 2375 1161 2336 1187 2336 1230 2332 1269 3533 1269 3537 1239 3533 1174 3520 1165"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l3" HPOS="1166" VPOS="1356" WIDTH="3529" HEIGHT="121" BASELINE="1166 1443 4695 1443" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4677 1382 4634 1382 4591 1378 4547 1378 4526 1373 4517 1378 3312 1356 3307 1356 3303 1356 3242 1378 3138 1356 3134 1356 3130 1356 3034 1378 2882 1356 2878 1356 2874 1356 2804 1382 2124 1382 1916 1356 1911 1356 1907 1356 1855 1378 1790 1356 1786 1356 1781 1356 1660 1378 1486 1356 1482 1356 1478 1356 1473 1356 1443 1378 1391 1356 1387 1356 1382 1356 1378 1356 1313 1378 1222 1356 1218 1356 1213 1356 1209 1356 1166 1378 1166 1443 1166 1469 4690 1477 4695 1443 4695 1382 4677 1382"/>
+                        </Shape>
+                        <String CONTENT="the height of about 540 metres; while the larch reaches as high as 585"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l4" HPOS="1166" VPOS="1473" WIDTH="3537" HEIGHT="121" BASELINE="1170 1564 4703 1555" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 1564 1170 1594 4699 1586 4703 1555 4695 1495 3073 1473 3069 1473 2904 1495 1482 1477 1478 1477 1166 1499 1170 1564"/>
+                        </Shape>
+                        <String CONTENT="metres.¹ Travellers who have visited northeastern Siberia usually describe the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l5" HPOS="1166" VPOS="1620" WIDTH="3542" HEIGHT="91" BASELINE="1166 1676 4708 1676" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 1676 1166 1711 4708 1711 4708 1676 4708 1620 1166 1620 1166 1676"/>
+                        </Shape>
+                        <String CONTENT="stone-pine as a low, creeping shrub. Slunin says² that the stone-pine does"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l6" HPOS="1161" VPOS="1715" WIDTH="3542" HEIGHT="117" BASELINE="1166 1802 4703 1793" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 1802 1166 1832 4699 1832 4703 1793 4695 1737 2934 1715 2930 1715 2926 1715 2861 1737 1300 1720 1296 1720 1161 1741 1166 1802"/>
+                        </Shape>
+                        <String CONTENT="not reach more than three feet in height. In most cases this is perfectly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l7" HPOS="1161" VPOS="1832" WIDTH="3547" HEIGHT="117" BASELINE="1166 1923 4708 1915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 1923 1166 1949 4703 1941 4708 1915 4699 1854 2973 1832 2969 1832 2965 1832 2891 1854 1460 1837 1456 1837 1161 1858 1166 1923"/>
+                        </Shape>
+                        <String CONTENT="true; but on the Taigonos Ridge and on the elevated right bank of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l8" HPOS="1161" VPOS="1971" WIDTH="3542" HEIGHT="100" BASELINE="1166 2040 4703 2027" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 2040 1166 2071 4699 2058 4703 2027 4695 1971 1161 1971 1166 2040"/>
+                        </Shape>
+                        <String CONTENT="Paren River we saw stone-pines six and seven metres high with a trunk-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l9" HPOS="1161" VPOS="2080" WIDTH="3542" HEIGHT="112" BASELINE="1166 2162 4703 2149" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 2162 1166 2192 4699 2188 4703 2149 4695 2093 1200 2080 1196 2080 1192 2080 1187 2080 1161 2093 1166 2162"/>
+                        </Shape>
+                        <String CONTENT="diameter of forty centimetres, and over. In some places these trees actually"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l10" HPOS="1161" VPOS="2188" WIDTH="3538" HEIGHT="126" BASELINE="1166 2283 4699 2266" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 2283 1166 2314 4695 2301 4699 2266 4690 2210 4005 2188 4001 2188 3806 2210 3030 2192 3026 2192 2887 2214 2189 2197 2184 2197 1161 2218 1166 2283"/>
+                        </Shape>
+                        <String CONTENT="formed a dense forest. Sitting on our horses, we could reach out with our"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l11" HPOS="1170" VPOS="2322" WIDTH="3538" HEIGHT="109" BASELINE="1170 2396 4708 2396" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 2396 1170 2431 4703 2431 4708 2396 4703 2335 1170 2322 1170 2396"/>
+                        </Shape>
+                        <String CONTENT="hands and pull down the cones filled with nuts, but from the lower branches"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l12" HPOS="1166" VPOS="2431" WIDTH="3542" HEIGHT="143" BASELINE="1166 2517 4708 2517" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 2517 1166 2543 1296 2569 1300 2569 1404 2548 2354 2548 2518 2569 2523 2574 2726 2574 2726 2569 2731 2569 2735 2569 2770 2548 3875 2548 4092 2569 4096 2569 4348 2548 4517 2569 4521 2569 4708 2543 4708 2517 4708 2452 3754 2431 3750 2431 3511 2452 3450 2431 3446 2431 3442 2431 3312 2452 3229 2431 3225 2431 3221 2431 3216 2431 3160 2452 2969 2431 2965 2431 2791 2452 2726 2431 2722 2431 2718 2431 2713 2431 2666 2452 2596 2431 2592 2431 2588 2431 2410 2452 2341 2431 2336 2431 2332 2431 2328 2431 2323 2431 2293 2457 1955 2457 1898 2431 1894 2431 1890 2431 1885 2431 1881 2431 1846 2457 1647 2457 1526 2431 1521 2431 1348 2452 1291 2431 1287 2431 1283 2431 1166 2452 1166 2517"/>
+                        </Shape>
+                        <String CONTENT="only. Hence the term “creeping” or “dwarf” cedar could hardly be applied"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l13" HPOS="1161" VPOS="2569" WIDTH="2151" HEIGHT="113" BASELINE="1166 2630 3312 2639" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 2630 1161 2669 1179 2682 1183 2682 1187 2682 1192 2682 3307 2669 3312 2639 3307 2578 1166 2569 1166 2630"/>
+                        </Shape>
+                        <String CONTENT="to those particular specimens of the stone-pine."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l14" HPOS="1369" VPOS="2669" WIDTH="3334" HEIGHT="121" BASELINE="1374 2760 4703 2751" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1374 2760 1374 2790 4699 2782 4703 2751 4695 2691 3299 2669 3294 2669 1369 2691 1374 2760"/>
+                        </Shape>
+                        <String CONTENT="It may be said, in general, that the territory of the Koryak, especially"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l15" HPOS="1157" VPOS="2803" WIDTH="3546" HEIGHT="117" BASELINE="1161 2868 4703 2877" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 2868 1157 2903 1183 2920 1187 2920 1192 2920 1196 2920 4699 2903 4703 2877 4695 2803 1161 2803 1161 2868"/>
+                        </Shape>
+                        <String CONTENT="the inhabited places near the seashore or the tundra, are scantily supplied"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l16" HPOS="1161" VPOS="2916" WIDTH="3547" HEIGHT="126" BASELINE="1166 2998 4708 2985" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 2998 1166 3024 2297 3042 2302 3042 2566 3020 3026 3042 3030 3042 3034 3042 3078 3020 3151 3042 3156 3042 3160 3042 3164 3042 3216 3020 3472 3042 3476 3042 3684 3016 3754 3037 3758 3037 3763 3037 4703 3016 4708 2985 4699 2929 1244 2916 1239 2916 1235 2916 1161 2938 1166 2998"/>
+                        </Shape>
+                        <String CONTENT="with trees. Vast forests — deciduous, or coniferous mixed with deciduous"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l17" HPOS="1161" VPOS="3037" WIDTH="3547" HEIGHT="109" BASELINE="1166 3120 4708 3107" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 3120 1166 3146 4703 3141 4708 3107 4699 3046 1309 3037 1304 3037 1161 3059 1166 3120"/>
+                        </Shape>
+                        <String CONTENT="varieties — are to be found, as we have seen, on the eastern slopes and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l18" HPOS="1161" VPOS="3167" WIDTH="3542" HEIGHT="100" BASELINE="1166 3237 4703 3224" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 3237 1166 3267 4699 3254 4703 3224 4695 3167 1161 3167 1166 3237"/>
+                        </Shape>
+                        <String CONTENT="branches of the Stanovoi Ridge. Farther east, the forests are confined to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l19" HPOS="1161" VPOS="3271" WIDTH="3538" HEIGHT="117" BASELINE="1166 3358 4699 3349" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 3358 1166 3388 4695 3379 4699 3349 4690 3293 2930 3271 2926 3271 2921 3271 2874 3293 1213 3276 1209 3276 1205 3276 1161 3293 1166 3358"/>
+                        </Shape>
+                        <String CONTENT="river-valleys, and some groves may be found on mountain-slopes and hills."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l20" HPOS="1161" VPOS="3405" WIDTH="3547" HEIGHT="100" BASELINE="1166 3479 4708 3470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 3479 1166 3505 4703 3496 4708 3470 4699 3410 1161 3405 1166 3479"/>
+                        </Shape>
+                        <String CONTENT="But the forests become still scarcer as we approach Bering Sea. East of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l21" HPOS="1166" VPOS="3535" WIDTH="3537" HEIGHT="91" BASELINE="1166 3592 4703 3592" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 3592 1166 3626 4699 3626 4703 3592 4699 3535 1166 3535 1166 3592"/>
+                        </Shape>
+                        <String CONTENT="Gishiga, the spaces between the river-valleys are either treeless tundras with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l22" HPOS="1161" VPOS="3622" WIDTH="3542" HEIGHT="126" BASELINE="1166 3704 4703 3717" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 3704 1161 3730 4695 3748 4703 3717 4699 3657 4192 3631 4187 3631 4183 3631 4131 3652 4075 3631 4070 3631 4066 3631 3958 3652 3880 3631 3875 3631 3871 3631 3528 3652 3459 3626 3455 3626 3450 3626 2453 3648 2345 3622 2341 3622 2336 3622 2332 3622 2250 3644 2197 3622 2193 3622 2189 3622 2184 3622 2102 3644 1959 3622 1955 3622 1166 3639 1166 3704"/>
+                        </Shape>
+                        <String CONTENT="a few thin shrubs of willow, alder, Erman birch, mountain-ash, blackberry,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l23" HPOS="1161" VPOS="3765" WIDTH="3542" HEIGHT="113" BASELINE="1166 3826 4703 3834" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 3826 1161 3860 1183 3878 1187 3878 1192 3878 1196 3878 4699 3860 4703 3834 4699 3774 1166 3765 1166 3826"/>
+                        </Shape>
+                        <String CONTENT="and hard carices scattered here and there, or mountains whose slopes are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l24" HPOS="1170" VPOS="3891" WIDTH="1322" HEIGHT="95" BASELINE="1170 3951 2492 3951" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 3951 1170 3986 2492 3986 2492 3951 2492 3891 1170 3891 1170 3951"/>
+                        </Shape>
+                        <String CONTENT="overgrown with dwarf cedar."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l25" HPOS="1387" VPOS="3999" WIDTH="3321" HEIGHT="109" BASELINE="1387 4068 4708 4068" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 4068 1387 4108 4708 4108 4708 4068 4708 4008 1387 3999 1387 4068"/>
+                        </Shape>
+                        <String CONTENT="Thus the western slope of the Taigonos Ridge, the Parapol Valley (which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l26" HPOS="1161" VPOS="4129" WIDTH="3547" HEIGHT="109" BASELINE="1161 4194 4708 4194" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 4194 1161 4238 4708 4225 4708 4194 4703 4129 1161 4129 1161 4194"/>
+                        </Shape>
+                        <String CONTENT="passes in the north into a tundra plain), and the elevated tundra of the Palpal"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l27" HPOS="1157" VPOS="4246" WIDTH="3551" HEIGHT="109" BASELINE="1161 4311 4708 4303" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 4311 1161 4355 4703 4337 4708 4303 4695 4246 1157 4251 1161 4311"/>
+                        </Shape>
+                        <String CONTENT="plateau-land, constitute more or less vast tundras covered with moss, and are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l28" HPOS="1166" VPOS="4342" WIDTH="3537" HEIGHT="121" BASELINE="1170 4433 4703 4424" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4433 1170 4459 4695 4463 4703 4424 4695 4368 4591 4342 4586 4342 4582 4342 4578 4342 4543 4363 4278 4342 4274 4342 4270 4342 4196 4363 4153 4342 4148 4342 4144 4342 4140 4342 4135 4342 4105 4368 3823 4368 3745 4342 3741 4342 3736 4342 3602 4363 3546 4342 3541 4342 3537 4342 3533 4342 3476 4363 3416 4342 3411 4342 3407 4342 3273 4363 3182 4342 3177 4342 3173 4342 2930 4368 2800 4346 2796 4346 2674 4368 1877 4346 1872 4346 1725 4368 1604 4346 1599 4346 1595 4346 1513 4368 1274 4346 1270 4346 1265 4346 1166 4372 1170 4433"/>
+                        </Shape>
+                        <String CONTENT="suitable for reindeer-breeding. The mouths of the rivers and the rocky"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l29" HPOS="1170" VPOS="4493" WIDTH="3538" HEIGHT="100" BASELINE="1170 4554 4708 4554" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4554 1170 4580 4699 4593 4708 4554 4703 4493 1170 4493 1170 4554"/>
+                        </Shape>
+                        <String CONTENT="seashore, where the Maritime Koryak live, are covered with grass, among"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l30" HPOS="1174" VPOS="4610" WIDTH="3534" HEIGHT="96" BASELINE="1174 4667 4708 4667" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 4667 1174 4706 4708 4706 4708 4667 4708 4610 1174 4610 1174 4667"/>
+                        </Shape>
+                        <String CONTENT="which there are some gramineous varieties, particularly the Elymus mollis"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l31" HPOS="1179" VPOS="4706" WIDTH="3524" HEIGHT="130" BASELINE="1183 4784 4703 4792" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4784 1179 4814 1209 4836 1213 4836 1218 4836 1222 4836 4699 4818 4703 4792 4703 4727 4664 4706 4660 4706 4656 4706 4651 4706 3780 4727 3732 4706 3728 4706 3723 4706 3719 4706 3671 4727 3619 4706 3615 4706 3611 4706 3476 4727 3351 4706 3346 4706 3342 4706 3251 4727 3199 4706 3195 4706 3190 4706 3086 4727 3021 4706 3017 4706 3013 4706 3008 4706 2943 4727 1183 4706 1183 4784"/>
+                        </Shape>
+                        <String CONTENT="Trin., which plays an important part in the Koryak household, and which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l32" HPOS="1166" VPOS="4840" WIDTH="3542" HEIGHT="100" BASELINE="1170 4901 4708 4909" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4901 1166 4931 4699 4940 4708 4909 4703 4849 1170 4840 1170 4901"/>
+                        </Shape>
+                        <String CONTENT="sometimes reaches the height of a man. Here on the littoral strip we observe"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l33" HPOS="1166" VPOS="4961" WIDTH="3542" HEIGHT="100" BASELINE="1170 5022 4708 5031" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5022 1166 5052 4699 5061 4708 5031 4703 4970 1170 4961 1170 5022"/>
+                        </Shape>
+                        <String CONTENT="a few varieties of sedge-grass, which is used in sacrificial ceremonies, the edible"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l34" HPOS="1174" VPOS="5087" WIDTH="3534" HEIGHT="95" BASELINE="1174 5148 4708 5148" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5148 1174 5182 4708 5182 4708 5148 4708 5087 1174 5087 1174 5148"/>
+                        </Shape>
+                        <String CONTENT="willow-herb (Epilobium angustifolium), two varieties of nettle (Urtica dioica"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l35" HPOS="1170" VPOS="5182" WIDTH="3538" HEIGHT="117" BASELINE="1170 5269 4708 5269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5269 1170 5299 4703 5299 4708 5269 4708 5208 4608 5182 4604 5182 4599 5182 4595 5182 4547 5204 4513 5182 4508 5182 4504 5182 4500 5182 4495 5182 4447 5204 4291 5182 4287 5182 4283 5182 4231 5204 4075 5182 4070 5182 3953 5204 3745 5182 3741 5182 3736 5182 3684 5204 3637 5182 3632 5182 3628 5182 3624 5182 3546 5208 3182 5208 3151 5182 3147 5182 3143 5182 3138 5182 2930 5204 2813 5182 2809 5182 2631 5204 2596 5182 2592 5182 2588 5182 2583 5182 2579 5182 2518 5204 2445 5182 2440 5182 2436 5182 1170 5200 1170 5269"/>
+                        </Shape>
+                        <String CONTENT="L. and Urtica angustifolia Lebd.), which are used for making thread for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l36" HPOS="1161" VPOS="5312" WIDTH="3547" HEIGHT="117" BASELINE="1166 5386 4708 5377" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 5386 1166 5429 4703 5416 4708 5377 4695 5312 1161 5321 1166 5386"/>
+                        </Shape>
+                        <String CONTENT="plaiting sacks, bags, and nets. For other useful plants the reader is referred"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l37" HPOS="1166" VPOS="5412" WIDTH="1110" HEIGHT="130" BASELINE="1170 5507 2276 5499" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5507 1170 5533 2267 5542 2276 5499 2267 5434 1721 5412 1716 5412 1712 5412 1708 5412 1708 5416 1703 5416 1686 5438 1335 5416 1330 5416 1326 5416 1322 5416 1322 5421 1300 5442 1166 5442 1170 5507"/>
+                        </Shape>
+                        <String CONTENT="to Chapter VIII and X."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l38" HPOS="1391" VPOS="5542" WIDTH="3312" HEIGHT="134" BASELINE="1395 5620 4703 5629" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 5620 1391 5646 1513 5672 1517 5672 2648 5655 3125 5676 3130 5676 4699 5655 4703 5629 4703 5568 4651 5542 4647 5542 4643 5542 4469 5564 4361 5542 4356 5542 4352 5542 4283 5564 4170 5542 4166 5542 4161 5542 4101 5564 4027 5542 4023 5542 4018 5542 3776 5564 1395 5546 1395 5620"/>
+                        </Shape>
+                        <String CONTENT="The lack of woods at the river-mouths is compensated for by the drift-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l39" HPOS="1166" VPOS="5681" WIDTH="3542" HEIGHT="112" BASELINE="1170 5741 4708 5750" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5741 1166 5767 1283 5793 1287 5793 4703 5785 4708 5750 4703 5689 1170 5681 1170 5741"/>
+                        </Shape>
+                        <String CONTENT="wood carried down from the upper and middle course of the rivers during"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l40" HPOS="1374" VPOS="5819" WIDTH="3329" HEIGHT="100" BASELINE="1378 5876 4703 5884" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 5876 1374 5910 4695 5919 4703 5884 4699 5828 1378 5819 1378 5876"/>
+                        </Shape>
+                        <String CONTENT="¹ It is of interest to add, in connection with this, Slunin’s description (I, p. 194) of the eastern slope of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l41" HPOS="1170" VPOS="5902" WIDTH="3538" HEIGHT="95" BASELINE="1174 5958 4708 5967" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5958 1170 5988 4699 5997 4708 5967 4703 5910 1174 5902 1174 5958"/>
+                        </Shape>
+                        <String CONTENT="Kamchatka Ridge, between the Karagha and Dranka Rivers, from the coast-line to the summits. He says, “First"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l42" HPOS="1170" VPOS="5984" WIDTH="3533" HEIGHT="95" BASELINE="1174 6040 4703 6049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 6040 1170 6071 4695 6079 4703 6049 4699 5993 1174 5984 1174 6040"/>
+                        </Shape>
+                        <String CONTENT="there is the rolling, wet, treeless tundra, the tundra of the reindeer; a little higher follows a wide strip of stone-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l43" HPOS="1179" VPOS="6071" WIDTH="3520" HEIGHT="99" BASELINE="1179 6123 4699 6123" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 6123 1179 6170 4699 6162 4699 6123 4699 6071 1179 6071 1179 6123"/>
+                        </Shape>
+                        <String CONTENT="pine tundra; still higher up, the mountain-slopes are thinly overgrown with Erman birch, the mountain-summits are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l44" HPOS="1174" VPOS="6153" WIDTH="3525" HEIGHT="95" BASELINE="1174 6205 4699 6205" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 6205 1174 6248 4699 6248 4699 6205 4699 6153 1174 6153 1174 6205"/>
+                        </Shape>
+                        <String CONTENT="sloping and treeless”. From this description we draw the conclusion that in that region Betula Ermanii forms the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l45" HPOS="1170" VPOS="6222" WIDTH="1444" HEIGHT="109" BASELINE="1174 6287 2614 6279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 6287 1174 6326 2605 6331 2614 6279 2601 6222 1170 6227 1174 6287"/>
+                        </Shape>
+                        <String CONTENT="vertical limit of arboreal growth on mountains."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-020_l46" HPOS="1369" VPOS="6296" WIDTH="737" HEIGHT="108" BASELINE="1374 6352 2106 6365" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1374 6352 1369 6391 2098 6404 2106 6365 2102 6309 1374 6296 1374 6352"/>
+                        </Shape>
+                        <String CONTENT="² See Slunin, I, p. 306."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

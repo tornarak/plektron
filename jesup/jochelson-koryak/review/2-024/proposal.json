@@ -1,0 +1,254 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "II. — THE KORYAK TRIBE."
+  },
+  "1": {
+   "text": "THE NAME “KORYAK”. — The Koryak do not call themselves by this"
+  },
+  "2": {
+   "text": "name, and the exact origin of the word is unknown. Some travellers are"
+  },
+  "3": {
+   "text": "inclined to connect the name with the Koryak word qoyaˊñɪ or qoraˊñi,",
+   "native": "qoyaˊñɪ qoraˊñi",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "qoyaˊñɪ": "domesticated reindeer",
+    "qoraˊñi": "domesticated reindeer"
+   },
+   "language": {
+    "qoyaˊñɪ": "ckt",
+    "qoraˊñi": "ckt"
+   },
+   "second": {
+    "77": {
+     "read": "qoyaˊñɪ",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "94": {
+     "read": "or qoraˊñi,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "meaning “domesticated reindeer.” Mr. Bogoras thinks that the Cossack con-"
+  },
+  "5": {
+   "text": "querors created it from the word qoraˊkɪ, taken from the southeastern Koryak",
+   "native": "qoraˊkɪ",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "qoraˊkɪ": "(being) with reindeer"
+   },
+   "language": {
+    "qoraˊkɪ": "ckt"
+   },
+   "second": {
+    "48": {
+     "read": "qoraˊkɪ,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "dialect, and meaning “(being) with reindeer.”¹ On the other hand, the",
+   "note": "draft read ’ after the closing quote where a raised footnote figure ¹ is printed",
+   "class": "draft",
+   "second": {
+    "58": {
+     "read": "reindeer.”¹",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "Yukaghir call the Koryak Kereˊki or Kereˊke (pl., Kereˊkepul). It is difficult,",
+   "native": "Kereˊki Kereˊke Kereˊkepul",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Kereˊki": "the Koryak",
+    "Kereˊke": "the Koryak",
+    "Kereˊkepul": "the Koryak"
+   },
+   "language": {
+    "Kereˊki": "ypk",
+    "Kereˊke": "ypk",
+    "Kereˊkepul": "ypk"
+   },
+   "second": {
+    "36": {
+     "read": "Kereˊki",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "48": {
+     "read": "or Kereˊke",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "71": {
+     "read": "Kereˊkepul).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "therefore, to tell who first gave the name “Koryak” to this tribe. It only"
+  },
+  "9": {
+   "text": "remains to be said that there is no other word in the Yukaghir language to"
+  },
+  "10": {
+   "text": "indicate the Koryak. Similarly, the origin of the name “Keˊrek” is unknown.",
+   "native": "Keˊrek",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "78": {
+     "read": "“Keˊrek” is",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "11": {
+   "text": "The Keˊrek constitute the eastern branch of the Maritime Koryak, occupying",
+   "native": "Keˊrek",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "9": {
+     "read": "Keˊrek",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "the country between Cape Anannon and Cape Barykoff, and the name has"
+  },
+  "13": {
+   "text": "been borrowed by the Russians from the Chukchee."
+  },
+  "14": {
+   "text": "The following considerations seem to favor the supposition that the name"
+  },
+  "15": {
+   "text": "“Koryak” was not invented by the Russians, but was borrowed from the tribes"
+  },
+  "16": {
+   "text": "contiguous to the Koryak. In former times the Maritime people constituted"
+  },
+  "17": {
+   "text": "the majority of the Koryak tribe; while the Chukchee, particularly those with"
+  },
+  "18": {
+   "text": "whom the Russians came in contact, belonged mainly to the Reindeer branch,"
+  },
+  "19": {
+   "text": "which at present constitutes seventy-five per cent of the entire tribe.² The",
+   "note": "no comma printed after The at line end (draft had one)",
+   "class": "draft"
+  },
+  "20": {
+   "text": "Russians would therefore have more reason to call the Chukchee a “Reindeer"
+  },
+  "21": {
+   "text": "people” than the Koryak. At the same time, the nearest neighbors of the"
+  },
+  "22": {
+   "text": "nomad Reindeer Koryak were, besides the Chukchee, on one side the"
+  },
+  "23": {
+   "text": "Yukaghir living near the sources of the Kolyma River, and on the other side"
+  },
+  "24": {
+   "text": "the Kamchadal, who had no nomad members among themselves. If the name"
+  },
+  "25": {
+   "text": "“Koryak” is connected with the word qoraˊkɪ (“being with reindeer”), this name",
+   "native": "qoraˊkɪ",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "qoraˊkɪ": "being with reindeer"
+   },
+   "second": {
+    "51": {
+     "read": "qoraˊkɪ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "may have been given to the Koryak by the Kamchadal or the Yukaghir."
+  },
+  "27": {
+   "text": "It may be noted here that the Yukaghir word Kereˊke, or Kereˊki, is evidently",
+   "native": "Kereˊke Kereˊki",
+   "resolved": "ˊ = U+02CA",
+   "language": {
+    "Kereˊke": "ypk",
+    "Kereˊki": "ypk"
+   },
+   "second": {
+    "62": {
+     "read": "Kereˊke, or",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "78": {
+     "read": "or Kereˊki, is",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "the Koryak word qoraˊkɪ, in which the vowels a and o are changed into e,",
+   "native": "qoraˊkɪ",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "language": {
+    "qoraˊkɪ": "ckt"
+   },
+   "second": {
+    "28": {
+     "read": "qoraˊkɪ, in",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "according to the Yukaghir rules of harmony of sounds.³"
+  },
+  "30": {
+   "text": "From a comparison of the words which have apparently some connection"
+  },
+  "31": {
+   "text": "with the formation of the name, it may be concluded that “Koˊrak” would be",
+   "native": "Koˊrak",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "82": {
+     "read": "“Koˊrak”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "the more correct spelling of it; but I retain its modified transcription “Koryak”"
+  },
+  "33": {
+   "text": "¹ Bogoras, The Chukchee, Vol. VII of this series, p. 19."
+  },
+  "34": {
+   "text": "² See Patkanov, p. 66."
+  },
+  "35": {
+   "text": "³ See W. Jochelson, Essay on the Grammar of the Yukaghir Language (Supplement to American Anthropolo-"
+  },
+  "36": {
+   "text": "gist, N. S., 1905, Vol. VII, p. 373)."
+  },
+  "37": {
+   "text": "[406]"
+  }
+ }
+}

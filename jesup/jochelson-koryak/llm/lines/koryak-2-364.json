@@ -1,0 +1,4 @@
+{"page": [6000, 7800], "fixes": [
+  {"op": "drop", "line": [4101, 4363, 4729, 4493], "note": "number 28 is a second number on the same printed row 'in Kamenskoye.' already numbered 27; each printed row is one line, however wide its gaps", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [3845, 4376, 3979, 4480], "to": [3845, 4363, 4729, 4493], "note": "lines 27 'in' and 28 'Kamenskoye.' are one printed row 'in Kamenskoye.' (vpos 4376/4363, justified space of ~122 px); line 27's box holds only 'in', so box the whole row", "by": "model:deepseek-v4p1-flash-1214"}
+]}

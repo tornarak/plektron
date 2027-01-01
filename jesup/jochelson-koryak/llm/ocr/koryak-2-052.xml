@@ -1,0 +1,379 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-052.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-052.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-052" HPOS="1192" VPOS="1187" WIDTH="3555" HEIGHT="5248"><TextLine ID="mz_2-052_l1" HPOS="1209" VPOS="1196" WIDTH="208" HEIGHT="112" BASELINE="1209 1256 1417 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 1256 1209 1287 1369 1308 1374 1308 1378 1308 1382 1308 1417 1287 1417 1256 1417 1196 1209 1196 1209 1256"/>
+                        </Shape>
+                        <String CONTENT="424"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l2" HPOS="2358" VPOS="1187" WIDTH="1205" HEIGHT="108" BASELINE="2358 1256 3563 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3533 1187 2358 1187 2358 1256 2358 1295 3563 1287 3563 1256 3559 1222 3533 1187"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l3" HPOS="1200" VPOS="1365" WIDTH="3525" HEIGHT="147" BASELINE="1205 1469 4725 1451" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4582 1382 4539 1378 4495 1378 4452 1378 4408 1378 4400 1373 4387 1391 4144 1391 4101 1365 4075 1365 4014 1386 3966 1365 3962 1365 3958 1365 3953 1365 3949 1365 3923 1386 3849 1365 3845 1365 3841 1365 3836 1365 3732 1391 3654 1369 3650 1369 3645 1369 3515 1391 3199 1369 3195 1369 2952 1395 2566 1373 2562 1373 2557 1373 2497 1395 2427 1373 2423 1373 2419 1373 2072 1399 1552 1378 1547 1378 1543 1378 1473 1399 1391 1378 1387 1378 1382 1378 1200 1404 1205 1469 1205 1512 1408 1490 4721 1490 4725 1451 4716 1391 4621 1382 4582 1382"/>
+                        </Shape>
+                        <String CONTENT="pay.” I had not expected that my question would offend them. In my"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l4" HPOS="1196" VPOS="1495" WIDTH="3529" HEIGHT="117" BASELINE="1200 1581 4725 1573" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1581 1200 1612 4721 1603 4725 1573 4716 1516 2960 1495 2956 1495 2839 1521 1196 1521 1200 1581"/>
+                        </Shape>
+                        <String CONTENT="intercourse for a number of years with other Siberian tribes, I had not only"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l5" HPOS="1200" VPOS="1638" WIDTH="3525" HEIGHT="95" BASELINE="1200 1698 4725 1698" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1698 1200 1728 4721 1733 4725 1698 4725 1638 1200 1638 1200 1698"/>
+                        </Shape>
+                        <String CONTENT="always come to an understanding with them about the pay for their services,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l6" HPOS="1205" VPOS="1750" WIDTH="3524" HEIGHT="100" BASELINE="1205 1819 4729 1819" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 1819 1205 1850 4729 1850 4729 1819 4729 1759 1205 1750 1205 1819"/>
+                        </Shape>
+                        <String CONTENT="but in most cases had set it myself. In cases where I offered less than was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l7" HPOS="1192" VPOS="1871" WIDTH="1625" HEIGHT="100" BASELINE="1196 1941 2817 1932" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 1941 1196 1971 2813 1962 2817 1932 2804 1871 1192 1876 1196 1941"/>
+                        </Shape>
+                        <String CONTENT="asked for, they never took offence."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l8" HPOS="1408" VPOS="1975" WIDTH="3321" HEIGHT="118" BASELINE="1413 2062 4729 2045" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1413 2062 1413 2093 4725 2080 4729 2045 4721 1988 2241 1975 2236 1975 2098 1997 1452 1980 1447 1980 1443 1980 1439 1980 1408 1993 1413 2062"/>
+                        </Shape>
+                        <String CONTENT="Among those tribes there is no definite scale of prices for services in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l9" HPOS="1196" VPOS="2084" WIDTH="3529" HEIGHT="147" BASELINE="1200 2188 4725 2171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2188 1200 2231 4721 2201 4725 2171 4716 2110 4508 2084 4504 2084 4296 2106 4239 2084 4235 2084 4231 2084 4226 2084 4179 2106 3789 2088 3784 2088 3680 2110 3624 2088 3619 2088 3615 2088 3611 2088 3606 2088 3576 2114 3372 2114 3312 2088 3307 2088 3303 2088 3299 2088 3294 2088 3264 2110 3086 2088 3082 2088 3078 2088 3013 2110 2440 2093 2436 2093 2432 2093 2427 2093 2397 2119 2215 2119 2128 2093 2124 2093 2119 2093 1196 2123 1200 2188"/>
+                        </Shape>
+                        <String CONTENT="general, and obviously not for those for which I was the first to apply to them."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l10" HPOS="1200" VPOS="2205" WIDTH="3529" HEIGHT="126" BASELINE="1205 2301 4729 2283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 2301 1205 2331 4725 2314 4729 2283 4721 2227 3936 2205 3932 2205 3815 2227 3290 2210 3286 2210 1200 2236 1205 2301"/>
+                        </Shape>
+                        <String CONTENT="Sometimes a native would ask of me at random the first thing that he saw"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l11" HPOS="1200" VPOS="2353" WIDTH="3534" HEIGHT="95" BASELINE="1205 2422 4734 2409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 2422 1205 2448 4729 2435 4734 2409 4725 2353 1200 2353 1205 2422"/>
+                        </Shape>
+                        <String CONTENT="in my tent, or in the house where I stopped, without taking its value into"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l12" HPOS="1200" VPOS="2448" WIDTH="3529" HEIGHT="121" BASELINE="1205 2539 4729 2530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 2539 1205 2569 4725 2561 4729 2530 4725 2474 4625 2448 4621 2448 4617 2448 4612 2448 4565 2470 3758 2448 3754 2448 3507 2470 3138 2448 3134 2448 3130 2448 3125 2448 3086 2470 2709 2452 2705 2452 2700 2452 2657 2474 1400 2452 1395 2452 1200 2478 1205 2539"/>
+                        </Shape>
+                        <String CONTENT="consideration. For instance, a girl from the Itkana settlement asked me, by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l13" HPOS="1200" VPOS="2574" WIDTH="3525" HEIGHT="121" BASELINE="1200 2660 4725 2660" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2660 1200 2686 4721 2695 4725 2660 4725 2600 4565 2574 4560 2574 4556 2574 4482 2595 4365 2574 4361 2574 4196 2595 3182 2574 3177 2574 2926 2595 2809 2574 2804 2574 2800 2574 2796 2574 2765 2600 2432 2600 2358 2574 2354 2574 2349 2574 2345 2574 2271 2595 2202 2574 2197 2574 2193 2574 2002 2595 1786 2574 1781 2574 1669 2595 1482 2574 1478 2574 1352 2595 1257 2574 1252 2574 1248 2574 1244 2574 1200 2595 1200 2660"/>
+                        </Shape>
+                        <String CONTENT="the advice of her uncle, in return for permission to make a cast of her face,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l14" HPOS="1200" VPOS="2691" WIDTH="3313" HEIGHT="117" BASELINE="1200 2773 4513 2773" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2773 1200 2808 4508 2808 4513 2773 4508 2717 3424 2691 3420 2691 3247 2712 3151 2691 3147 2691 3143 2691 2965 2712 2874 2691 2869 2691 2865 2691 2596 2712 2501 2691 2497 2691 2492 2691 2384 2712 2323 2691 2319 2691 2315 2691 2310 2691 2267 2712 2093 2691 2089 2691 2085 2691 2011 2717 1296 2717 1239 2691 1235 2691 1231 2691 1226 2691 1222 2691 1200 2704 1200 2773"/>
+                        </Shape>
+                        <String CONTENT="for a copper pot which I subsequently exchanged for a small skin boat."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l15" HPOS="1417" VPOS="2812" WIDTH="3317" HEIGHT="117" BASELINE="1421 2899 4734 2890" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1421 2899 1421 2929 4729 2920 4734 2890 4725 2829 1465 2812 1460 2812 1456 2812 1417 2829 1421 2899"/>
+                        </Shape>
+                        <String CONTENT="After my experience with Euvɪˊnpet, I did not haggle with the Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l16" HPOS="1196" VPOS="2929" WIDTH="3512" HEIGHT="126" BASELINE="1200 3020 4708 3007" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 3020 1200 3046 4699 3055 4708 3007 4695 2929 2362 2955 1365 2938 1361 2938 1196 2959 1200 3020"/>
+                        </Shape>
+                        <String CONTENT="again when I had not come to a previous understanding with them. I"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l17" HPOS="1200" VPOS="3050" WIDTH="3525" HEIGHT="126" BASELINE="1205 3137 4725 3128" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3137 1205 3167 4716 3176 4725 3128 4716 3072 2965 3050 2960 3050 2956 3050 2891 3072 1278 3055 1274 3055 1270 3055 1200 3076 1205 3137"/>
+                        </Shape>
+                        <String CONTENT="often gave them more than they asked for, since they would ask for a trifle,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l18" HPOS="1205" VPOS="3189" WIDTH="3524" HEIGHT="100" BASELINE="1209 3258 4729 3250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3258 1209 3289 4725 3280 4729 3250 4716 3189 1205 3193 1209 3258"/>
+                        </Shape>
+                        <String CONTENT="when it happened to strike their fancy, in payment for quite laborious work."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l19" HPOS="1200" VPOS="3289" WIDTH="2974" HEIGHT="116" BASELINE="1205 3379 4174 3371" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3379 1205 3405 4170 3397 4174 3371 4166 3310 2856 3289 2852 3289 2679 3315 1200 3315 1205 3379"/>
+                        </Shape>
+                        <String CONTENT="In the end, the Koryak left the settlement of the reward to me."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l20" HPOS="1417" VPOS="3405" WIDTH="3321" HEIGHT="126" BASELINE="1421 3496 4738 3488" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1421 3496 1421 3527 4729 3531 4738 3488 4729 3427 3485 3405 3481 3405 1417 3427 1421 3496"/>
+                        </Shape>
+                        <String CONTENT="I had another unpleasant experience among the Reindeer Koryak during"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l21" HPOS="1196" VPOS="3522" WIDTH="3546" HEIGHT="143" BASELINE="1200 3618 4742 3605" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 3618 1200 3644 2002 3644 2197 3665 2202 3665 2206 3665 2302 3644 3273 3661 3277 3661 3281 3661 3325 3639 3433 3661 3437 3661 3589 3635 3715 3657 3719 3657 4738 3635 4742 3605 4738 3548 4664 3522 4660 3522 4656 3522 4651 3522 4647 3522 4612 3544 4452 3522 4447 3522 4239 3544 4196 3522 4192 3522 4187 3522 4183 3522 4179 3522 4144 3548 3901 3548 3697 3522 3693 3522 3550 3548 2380 3527 2375 3527 2210 3553 2158 3531 2154 3531 2150 3531 1578 3553 1434 3531 1430 3531 1426 3531 1356 3553 1248 3531 1244 3531 1239 3531 1235 3531 1196 3548 1200 3618"/>
+                        </Shape>
+                        <String CONTENT="the fair on the Palpal Mountains in March, 1901. Owing to the epidemic"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l22" HPOS="1196" VPOS="3648" WIDTH="3546" HEIGHT="117" BASELINE="1200 3739 4742 3726" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 3739 1200 3765 4738 3752 4742 3726 4734 3670 3559 3648 3554 3648 3550 3648 3472 3670 1278 3657 1274 3657 1270 3657 1196 3678 1200 3739"/>
+                        </Shape>
+                        <String CONTENT="of measles that had been raging a short time before my arrival, I was not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l23" HPOS="1205" VPOS="3787" WIDTH="3533" HEIGHT="95" BASELINE="1209 3852 4738 3843" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3852 1209 3882 4734 3873 4738 3843 4725 3787 1205 3791 1209 3852"/>
+                        </Shape>
+                        <String CONTENT="welcomed very cordially. By order of the old men, no one wished to be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l24" HPOS="1200" VPOS="3886" WIDTH="3542" HEIGHT="117" BASELINE="1205 3973 4742 3964" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3973 1205 4003 4738 3995 4742 3964 4734 3908 3052 3886 3047 3886 2908 3908 1595 3891 1591 3891 1200 3912 1205 3973"/>
+                        </Shape>
+                        <String CONTENT="measured. A few men only, who acted independently and did not care for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l25" HPOS="1200" VPOS="4008" WIDTH="3538" HEIGHT="134" BASELINE="1205 4094 4738 4086" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4094 1205 4142 4734 4116 4738 4086 4725 4025 3060 4008 3056 4008 2856 4029 1326 4012 1322 4012 1200 4034 1205 4094"/>
+                        </Shape>
+                        <String CONTENT="public opinion, consented to be measured two or three days after my arrival."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l26" HPOS="1430" VPOS="4129" WIDTH="3304" HEIGHT="135" BASELINE="1430 4212 4734 4212" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 4212 1430 4238 1591 4264 1595 4264 1599 4264 1604 4264 1634 4242 1907 4264 1911 4264 1916 4264 2002 4242 2410 4264 2414 4264 2596 4242 4356 4264 4361 4264 4495 4242 4695 4264 4699 4264 4703 4264 4708 4264 4734 4242 4734 4212 4734 4155 4595 4129 4591 4129 4452 4151 4248 4129 4244 4129 3984 4151 3862 4129 3858 4129 3854 4129 3793 4151 3606 4129 3602 4129 3598 4129 3533 4151 3359 4129 3355 4129 3047 4151 2978 4129 2973 4129 2969 4129 2965 4129 2904 4151 2739 4129 2735 4129 2731 4129 2640 4151 1430 4142 1430 4212"/>
+                        </Shape>
+                        <String CONTENT="The women were angry when I applied to them for anything. They"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l27" HPOS="1205" VPOS="4264" WIDTH="3529" HEIGHT="99" BASELINE="1209 4333 4734 4320" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4333 1209 4363 4729 4355 4734 4320 4721 4264 1205 4272 1209 4333"/>
+                        </Shape>
+                        <String CONTENT="wished to get our presents, but they were afraid to disobey the old men."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l28" HPOS="1205" VPOS="4389" WIDTH="3533" HEIGHT="96" BASELINE="1209 4454 4738 4446" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4454 1209 4485 4734 4476 4738 4446 4725 4389 1205 4394 1209 4454"/>
+                        </Shape>
+                        <String CONTENT="One young woman, tempted by the presents, began to dictate a tale to me."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l29" HPOS="1209" VPOS="4480" WIDTH="3533" HEIGHT="143" BASELINE="1213 4576 4742 4563" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 4576 1213 4602 2384 4623 2388 4623 2622 4619 2627 4619 2631 4619 2661 4597 2965 4597 3004 4619 3008 4619 3013 4619 3017 4619 3117 4597 3177 4619 3182 4619 3186 4619 3190 4619 3238 4597 3377 4619 3381 4623 3524 4623 3524 4619 3528 4619 3533 4619 3576 4593 3689 4615 3693 4615 4738 4593 4742 4563 4734 4506 4465 4506 4434 4480 4430 4480 4426 4480 4421 4480 4417 4480 4374 4502 4252 4480 4248 4480 3559 4506 3446 4485 3442 4485 3286 4511 2770 4511 2739 4485 2735 4485 2731 4485 2726 4485 2722 4485 2661 4506 1209 4502 1213 4576"/>
+                        </Shape>
+                        <String CONTENT="With her and my interpreter, I sat on a sledge outside. While she was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l30" HPOS="1200" VPOS="4615" WIDTH="3547" HEIGHT="121" BASELINE="1205 4697 4747 4684" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4697 1205 4723 4703 4736 4708 4736 4712 4736 4716 4736 4747 4714 4747 4684 4729 4623 1244 4615 1239 4615 1235 4615 1231 4615 1200 4628 1205 4697"/>
+                        </Shape>
+                        <String CONTENT="dictating, an old woman came up to her and said something. Thereupon the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l31" HPOS="1205" VPOS="4732" WIDTH="3529" HEIGHT="125" BASELINE="1209 4818 4734 4805" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4779 1209 4818 1209 4857 4729 4836 4734 4805 4721 4732 1213 4753 1205 4779"/>
+                        </Shape>
+                        <String CONTENT="young woman showed signs of impatience, and talked reluctantly. When I"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l32" HPOS="1205" VPOS="4840" WIDTH="3533" HEIGHT="143" BASELINE="1209 4935 4738 4922" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4935 1209 4961 1890 4961 2041 4983 2046 4983 2440 4957 2475 4979 2479 4979 2484 4979 2488 4979 2735 4957 2995 4979 3000 4979 3004 4979 3060 4957 4729 4957 4738 4922 4725 4862 4656 4840 4651 4840 4647 4840 4643 4840 4591 4862 4465 4840 4460 4840 4456 4840 4452 4840 4421 4866 4101 4866 4044 4840 4040 4840 4036 4840 3806 4862 3741 4840 3736 4840 3732 4840 3546 4866 2856 4844 2852 4844 2627 4866 2557 4844 2553 4844 2549 4844 2328 4870 2167 4849 2163 4849 1690 4870 1309 4849 1304 4849 1300 4849 1205 4875 1209 4935"/>
+                        </Shape>
+                        <String CONTENT="asked her to explain one place which I did not understand, she suddenly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l33" HPOS="1205" VPOS="4970" WIDTH="3407" HEIGHT="113" BASELINE="1209 5052 4612 5044" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5052 1209 5083 4608 5074 4612 5044 4599 4970 1205 4992 1209 5052"/>
+                        </Shape>
+                        <String CONTENT="flung the presents at the interpreter and ran away into the common tent.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l34" HPOS="1421" VPOS="5078" WIDTH="3321" HEIGHT="126" BASELINE="1426 5174 4742 5156" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1426 5174 1426 5204 4738 5187 4742 5156 4734 5100 3910 5078 3906 5078 3901 5078 3897 5078 3867 5100 1465 5091 1460 5091 1456 5091 1452 5091 1421 5104 1426 5174"/>
+                        </Shape>
+                        <String CONTENT="Another woman, whom I asked to sell me the embroidered trousers for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l35" HPOS="1209" VPOS="5204" WIDTH="3533" HEIGHT="117" BASELINE="1209 5286 4742 5286" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5286 1209 5321 4742 5321 4742 5286 4742 5226 4005 5204 4001 5204 3815 5226 3710 5204 3706 5204 3702 5204 3654 5226 3537 5204 3533 5204 3528 5204 3450 5226 3390 5204 3385 5204 3381 5204 3199 5226 3112 5204 3108 5204 3104 5204 2891 5226 2709 5204 2705 5204 2432 5226 2245 5204 2241 5204 2236 5204 2232 5204 2197 5230 1933 5230 1842 5204 1838 5204 1833 5204 1725 5226 1547 5204 1543 5204 1209 5226 1209 5286"/>
+                        </Shape>
+                        <String CONTENT="men which she was drying, replied angrily and with irony, “Go, go farther!"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l36" HPOS="1209" VPOS="5317" WIDTH="3529" HEIGHT="125" BASELINE="1213 5412 4738 5399" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 5412 1213 5442 4734 5434 4738 5399 4725 5338 4664 5317 4660 5317 4656 5317 4651 5317 4604 5338 4482 5317 4478 5317 4473 5317 4469 5317 4439 5343 4252 5343 4213 5317 4209 5317 4205 5317 4200 5317 4196 5317 4148 5338 3984 5317 3979 5317 3849 5338 3797 5317 3793 5317 3789 5317 3637 5338 3576 5317 3572 5317 3567 5317 3563 5317 3559 5317 3528 5343 3424 5321 3420 5321 3416 5321 3355 5343 3073 5321 2882 5321 2878 5321 2874 5321 2869 5321 2839 5343 2549 5321 2544 5321 2436 5343 1209 5343 1213 5412"/>
+                        </Shape>
+                        <String CONTENT="Look for cutting-boards!” She was hinting at the fact that I had previously"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l37" HPOS="1209" VPOS="5464" WIDTH="3533" HEIGHT="100" BASELINE="1213 5529 4742 5520" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 5529 1213 5564 4738 5555 4742 5520 4729 5464 1209 5468 1213 5529"/>
+                        </Shape>
+                        <String CONTENT="made an unsuccessful attempt to buy, from some women, cutting-boards with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l38" HPOS="1209" VPOS="5568" WIDTH="3538" HEIGHT="113" BASELINE="1213 5650 4747 5642" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 5650 1213 5681 4742 5672 4747 5642 4734 5581 1244 5568 1239 5568 1235 5568 1231 5568 1209 5581 1213 5650"/>
+                        </Shape>
+                        <String CONTENT="figures engraved upon them. However, the husband of the woman brought"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l39" HPOS="1200" VPOS="5702" WIDTH="2229" HEIGHT="117" BASELINE="1205 5772 3429 5763" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5772 1205 5793 2280 5819 2284 5819 2289 5819 2293 5819 2319 5793 2388 5815 2393 5815 2397 5815 2401 5815 2497 5793 3368 5815 3372 5815 3377 5815 3429 5785 3429 5763 3416 5702 1200 5707 1205 5772"/>
+                        </Shape>
+                        <String CONTENT="to me on the following day those very trousers."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l40" HPOS="1417" VPOS="5806" WIDTH="3330" HEIGHT="117" BASELINE="1421 5893 4747 5880" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1421 5893 1421 5923 4742 5910 4747 5880 4734 5815 1443 5806 1439 5806 1434 5806 1430 5806 1430 5811 1417 5819 1421 5893"/>
+                        </Shape>
+                        <String CONTENT="It should be kept in mind, in connection with these remarks, that the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l41" HPOS="1209" VPOS="5932" WIDTH="3533" HEIGHT="108" BASELINE="1213 6010 4742 5997" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 6010 1213 6040 4738 6032 4742 5997 4729 5932 1209 5936 1213 6010"/>
+                        </Shape>
+                        <String CONTENT="Koryak look upon every traveller as an official of high rank. If I could"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l42" HPOS="1209" VPOS="6053" WIDTH="3529" HEIGHT="113" BASELINE="1213 6131 4738 6118" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 6131 1213 6166 4734 6153 4738 6118 4729 6079 4447 6079 4395 6053 4287 6079 4205 6053 4148 6079 4070 6053 4036 6079 3693 6079 3602 6053 3459 6084 3325 6058 3242 6084 3052 6084 3017 6058 2761 6058 2722 6084 2618 6058 2488 6084 2384 6058 2341 6088 1994 6062 1209 6075 1213 6131"/>
+                        </Shape>
+                        <String CONTENT="have remained longer with the Palpal people, I have no doubt that our"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-052_l43" HPOS="2653" VPOS="6313" WIDTH="633" HEIGHT="122" BASELINE="2657 6374 3286 6383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3264 6322 3260 6318 2657 6313 2657 6374 2653 6404 3030 6435 3034 6435 3281 6413 3286 6383 3286 6339 3264 6322"/>
+                        </Shape>
+                        <String CONTENT="¹ See Part I, p. 77."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

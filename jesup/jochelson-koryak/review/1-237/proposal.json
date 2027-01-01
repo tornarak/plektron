@@ -1,0 +1,253 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "193"
+  },
+  "2": {
+   "text": "to broil fish: are you not going to broil some dog-salmon?” — “Where should"
+  },
+  "3": {
+   "text": "I get fish around here? I simply wish to beat my fur coat.” When Dog-"
+  },
+  "4": {
+   "text": "Salmon-Man had gone to sleep, Sculpin-Man killed, broiled, and ate him. On"
+  },
+  "5": {
+   "text": "the next day he arose and went back home. When he came to his village,"
+  },
+  "6": {
+   "text": "the inhabitants asked him, “Where are your comrades?” He replied, “I wrestled"
+  },
+  "7": {
+   "text": "with them and overcame them, — Tom-Cod-Man at our first halting-place,"
+  },
+  "8": {
+   "text": "Salveline-Man at the second, and Dog-Salmon-Man at the third.” The inhabitants"
+  },
+  "9": {
+   "text": "of the village understood that Sculpin-Man had eaten his comrades. That’s all."
+  },
+  "10": {
+   "text": "Told by Tyˊkken, a Reindeer Koryak woman, in camp",
+   "native": "Tyˊkken",
+   "resolved": "ˊ = U+02CA"
+  },
+  "11": {
+   "text": "on Topolovka River, April 18, 1901."
+  },
+  "12": {
+   "text": "45. Yiñeˊa-ñeˊut’s Adventures and Creator’s Tricks.",
+   "native": "Yiñeˊa-ñeˊut’s",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "13": {
+   "text": "A daughter, Yiñeˊa-ñeˊut, was born to Creator (Tenantoˊmwᴀn). Mitiˊ,",
+   "native": "Yiñeˊa-ñeˊut Tenantoˊmwᴀn Mitiˊ",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ᴀ = U+1D00",
+   "meaning": {
+    "Tenantoˊmwᴀn": "Creator"
+   }
+  },
+  "14": {
+   "text": "his wife, kept her separate from her birth up. She put her into a little hut"
+  },
+  "15": {
+   "text": "placed upon a tall tree near the river. There Mitiˊ used to carry food to her.",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "16": {
+   "text": "She did not nurse her herself, but she would let her suck a nipple cut off"
+  },
+  "17": {
+   "text": "from a reindeer-doe. Thus Yiñeˊa-ñeˊut grew up in her little house.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "18": {
+   "text": "Every year the spring overflow of the river would little by little under-"
+  },
+  "19": {
+   "text": "mine the bank, so that the ground near the tree upon which Yiñeˊa-ñeˊut’s",
+   "native": "Yiñeˊa-ñeˊut’s",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "20": {
+   "text": "little hut stood gradually crumbled away, and the tree finally fell into the"
+  },
+  "21": {
+   "text": "water. The little hut broke to pieces; and Yiñeˊa-ñeˊut fell into the water,",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "22": {
+   "text": "and was carried down the river by the current. At that time the Fish-Men"
+  },
+  "23": {
+   "text": "(ᴇneˊmtɪlaᵋnu)¹ were going down to the sea on a raft, and they beheld Yiñeˊa-",
+   "native": "ᴇneˊmtɪlaᵋnu Yiñeˊa-",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B | ñ = n+U+0303",
+   "meaning": {
+    "ᴇneˊmtɪlaᵋnu": "Fish-Men"
+   },
+   "as_printed": {
+    "ᴇneˊmtɪlaᵋnu": "scan prints final u, ᴇneˊmtɪlaᵋnu",
+    "Yiñeˊa-": "hyphen is printed at line end; word continues ñeˊut on line 24",
+    "Yiñeˊañeˊut": "hyphen is printed at line end: Yiñeˊa- / ñeˊut"
+   },
+   "second": {
+    "9": {
+     "read": "(ᴇneˊmtɪlaᵋnu)¹",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "95": {
+     "read": "Yiñeˊa-",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "94": {
+     "read": "Yiñeˊa-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "24": {
+   "text": "ñeˊut. The old Fish-Man said to his sons, “Quick! catch that girl! One of",
+   "native": "ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "25": {
+   "text": "you will marry her.” They dragged Yiñeˊa-ñeˊut out of the water, put her",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "26": {
+   "text": "on the raft, and went on. Fish-Man’s oldest son, whose name was Qetaˊ",
+   "native": "Qetaˊ",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Qetaˊ": "dog-salmon, Oncorhynchus Keta"
+   },
+   "second": {
+    "96": {
+     "read": "Qetaˊ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "(i. e., dog-salmon, Oncorhynchus Keta), married Yiñeˊa-ñeˊut. Soon the Fish-",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "28": {
+   "text": "Men went ashore. Reindeer people lived not far from the shore, and the"
+  },
+  "29": {
+   "text": "Fish-Men went to their camp. Only the old Fish-Woman (ᴇneˊm-ñeˊut) and",
+   "native": "ᴇneˊm-ñeˊut",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "ᴇneˊm-ñeˊut": "Fish-Woman"
+   },
+   "second": {
+    "85": {
+     "read": "(ᴇneˊm-ñeˊut)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "Yiñeˊa-ñeˊut remained on the raft. The old woman said to her daughter-in-law,",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "31": {
+   "text": "“We have nothing to go for, they will bring our food over here.”"
+  },
+  "32": {
+   "text": "At the camp one of the Reindeer people, Twilight-Man (G̣iˊthilɪlaᵋn),",
+   "native": "G̣iˊthilɪlaᵋn",
+   "resolved": "G̣ = G+U+0323 | ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B",
+   "meaning": {
+    "G̣iˊthilɪlaᵋn": "Twilight-Man"
+   }
+  },
+  "33": {
+   "text": "asked the Fish-Men, “Whom have you left on your raft?” Qetaˊ replied,",
+   "native": "Qetaˊ",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "83": {
+     "read": "Qetaˊ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "“My wife and mother are left there. My mother is very old: she is unable"
+  },
+  "35": {
+   "text": "to walk far.”"
+  },
+  "36": {
+   "text": "As soon as he heard this, Twilight-Man stopped eating, jumped out of"
+  },
+  "37": {
+   "text": "the tent, and ran to the raft. He came running to the women, grabbed Yiñeˊa-",
+   "native": "Yiñeˊa-",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "38": {
+   "text": "ñeˊut, carried her to his house, and hid her. The old Fish-Woman cried to",
+   "native": "ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "39": {
+   "text": "¹ ᴇˊnēm means “fish” and also “dog-salmon,” for the latter is regarded as the genuine fish. Other Koryak",
+   "native": "ᴇˊnēm",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ē = e+U+0304",
+   "meaning": {
+    "ᴇˊnēm": "“fish” and also “dog-salmon”"
+   },
+   "second": {
+    "4": {
+     "read": "¹ ᴇˊnēm",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "names for dog-salmon are qetāˊqet and ḷɪg̣iˊ-anāˊn (“genuine fish”).",
+   "native": "qetāˊqet ḷɪg̣iˊ-anāˊn",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA | ḷ = l+U+0323 | ɪ = U+026A | g̣ = g+U+0323",
+   "meaning": {
+    "qetāˊqet": "dog-salmon",
+    "ḷɪg̣iˊ-anāˊn": "“genuine fish”"
+   },
+   "language": {
+    "qetāˊqet": "ckt",
+    "ḷɪg̣iˊ-anāˊn": "ckt"
+   },
+   "second": {
+    "43": {
+     "read": "qetāˊqet",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "65": {
+     "read": "ḷɪgiˊ-anāˊn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "25—JESUP NORTH PACIFIC EXPED., VOL. VI."
+  }
+ }
+}

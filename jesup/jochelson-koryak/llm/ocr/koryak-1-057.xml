@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-057.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-057.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-057" HPOS="1000" VPOS="1079" WIDTH="3516" HEIGHT="5246"><TextLine ID="mz_1-057_l1" HPOS="2141" VPOS="1079" WIDTH="1225" HEIGHT="104" BASELINE="2141 1150 3366 1150" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3350 1079 2183 1079 2145 1120 2141 1150 2141 1183 3366 1183 3366 1150 3366 1087 3350 1079"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_1-057-1118" HPOS="4394" VPOS="1118" WIDTH="94" HEIGHT="70" BASELINE="4394 1188 4488 1188"><Shape><Polygon POINTS="4394 1118 4488 1118 4488 1188 4394 1188"/></Shape><String HPOS="4394" VPOS="1118" WIDTH="94" HEIGHT="70" CONTENT="39"/></TextLine><TextLine ID="mz_1-057_l2" HPOS="1008" VPOS="1270" WIDTH="3508" HEIGHT="146" BASELINE="1008 1366 4516 1354" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3962 1275 3920 1279 3887 1279 3795 1291 3758 1279 3754 1279 3712 1275 3683 1295 3058 1295 2970 1275 2966 1275 2962 1275 2958 1275 2900 1295 2737 1275 2733 1275 2487 1295 2408 1275 2404 1275 2400 1275 2395 1275 2308 1295 2179 1275 2175 1275 2170 1275 2095 1300 2062 1279 2058 1279 2054 1279 2050 1279 1570 1300 1470 1279 1466 1279 1320 1300 1041 1279 1037 1279 1008 1366 1008 1395 2162 1416 2166 1416 2170 1416 2175 1416 2204 1395 4483 1408 4487 1408 4491 1408 4495 1408 4516 1387 4516 1354 4508 1291 4325 1270 4320 1270 4316 1270 4312 1270 4279 1295 4004 1295 3962 1275 3962 1275"/>
+                        </Shape>
+                        <String CONTENT="having only one hand (Fig. 6), possibly because representing the one-sided"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-057_l3" HPOS="1012" VPOS="1400" WIDTH="1433" HEIGHT="116" BASELINE="1012 1483 2445 1483" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1012 1483 1012 1516 2445 1516 2445 1483 2445 1425 2325 1400 2320 1400 2195 1420 1816 1400 1812 1400 1808 1400 1804 1400 1783 1420 1737 1400 1733 1400 1729 1400 1608 1420 1537 1400 1533 1400 1529 1400 1279 1420 1129 1400 1125 1400 1012 1420 1012 1483"/>
+                        </Shape>
+                        <String CONTENT="spirits mentioned in some tales."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-057_l4" HPOS="1220" VPOS="1508" WIDTH="3292" HEIGHT="125" BASELINE="1225 1600 4512 1591" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1225 1600 1225 1633 4508 1633 4512 1591 4504 1537 4400 1512 4395 1512 4391 1512 4345 1537 4166 1537 4125 1508 4120 1508 4116 1508 4112 1508 4108 1508 4104 1508 4070 1537 3620 1537 3587 1508 3583 1508 3579 1508 3575 1508 3570 1508 3566 1508 3537 1529 3345 1508 3341 1508 3337 1508 3283 1529 3258 1508 3254 1508 3250 1508 2987 1508 2983 1508 2979 1508 2975 1508 2941 1533 2625 1512 2620 1512 2616 1512 2554 1537 2520 1512 2516 1512 2512 1512 2370 1512 2366 1512 2362 1512 2295 1537 2129 1512 2125 1512 2120 1512 2116 1512 2083 1541 1862 1541 1816 1512 1812 1512 1808 1512 1575 1512 1570 1512 1566 1512 1500 1537 1466 1512 1462 1512 1458 1512 1266 1512 1262 1512 1258 1512 1254 1512 1220 1533 1225 1600"/>
+                        </Shape>
+                        <String CONTENT="Little Kalaks. — The little kalaks (Kalaˊkpilaˊqu) correspond to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-057_l5" HPOS="1008" VPOS="1633" WIDTH="3492" HEIGHT="142" BASELINE="1012 1720 4500 1716" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1012 1720 1012 1754 1525 1754 1595 1775 1600 1775 1604 1775 1941 1754 2058 1775 2062 1775 4500 1754 4500 1716 4491 1658 4266 1658 4229 1633 4225 1633 4220 1633 4216 1633 4212 1633 4166 1658 3945 1658 3916 1633 3912 1633 3908 1633 3904 1633 3900 1633 3850 1654 3662 1633 3658 1633 3654 1633 3650 1633 3620 1658 3429 1658 3383 1633 3379 1633 3375 1633 3162 1654 3091 1633 3087 1633 3083 1633 3079 1633 3075 1633 3045 1658 2533 1658 2075 1633 2070 1633 2066 1633 2020 1654 1950 1633 1945 1633 1941 1633 1841 1654 1800 1633 1795 1633 1529 1633 1525 1633 1395 1654 1295 1633 1291 1633 1287 1633 1283 1633 1254 1654 1054 1633 1050 1633 1045 1633 1041 1633 1008 1650 1012 1720"/>
+                        </Shape>
+                        <String CONTENT="Chukchee Taˊyñiqut¹ (“misfortune protectors”), and consist of a string or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-057_l6" HPOS="1000" VPOS="5675" WIDTH="3512" HEIGHT="133" BASELINE="1004 5762 4512 5754" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4500 5716 4458 5700 4237 5700 4208 5679 4208 5679 4179 5679 4137 5700 3737 5700 3712 5679 3708 5679 3679 5679 3637 5695 3250 5675 3245 5675 3041 5695 3012 5675 3008 5675 3004 5675 3000 5675 2958 5675 2916 5675 2875 5675 2833 5675 2791 5675 2758 5675 2754 5675 2750 5675 2695 5704 2358 5704 2329 5679 2325 5679 2320 5679 2316 5679 2087 5700 1816 5679 1812 5679 1000 5687 1004 5762 1004 5791 4450 5808 4454 5808 4458 5808 4512 5783 4512 5754 4504 5716 4500 5716"/>
+                        </Shape>
+                        <String CONTENT="bundle of small figures, which are considered as charms, and correspond some-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-057_l7" HPOS="1004" VPOS="5795" WIDTH="3508" HEIGHT="138" BASELINE="1008 5883 4512 5875" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1008 5883 1008 5908 1829 5933 1833 5933 1837 5933 1841 5933 1870 5912 3958 5929 3962 5929 3966 5929 4004 5908 4033 5929 4037 5929 4041 5929 4045 5933 4437 5933 4437 5929 4441 5929 4512 5900 4512 5875 4500 5804 3216 5816 3058 5795 3054 5795 2933 5816 2875 5795 2870 5795 2866 5795 2575 5820 2541 5800 2537 5800 2533 5800 2233 5800 2229 5800 2225 5800 2158 5820 1966 5800 1962 5800 1958 5800 1904 5825 1545 5825 1429 5800 1425 5800 1420 5800 1358 5820 1291 5800 1287 5800 1283 5800 1279 5800 1237 5820 1079 5800 1075 5800 1070 5800 1004 5825 1008 5883"/>
+                        </Shape>
+                        <String CONTENT="what to the rosary of the Catholic Church. Fig. 7, a, represents a string of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-057_l8" HPOS="1004" VPOS="5912" WIDTH="3504" HEIGHT="133" BASELINE="1008 5995 4508 6008" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1008 5995 1004 6020 1112 6045 1116 6045 4504 6041 4508 6008 4504 5945 4325 5920 4320 5920 4316 5920 4250 5941 3962 5920 3958 5920 3954 5920 3950 5920 3912 5945 3612 5945 3545 5920 3541 5920 3537 5920 3375 5941 3275 5916 3270 5916 3266 5916 3262 5916 3183 5937 3154 5916 3150 5916 3145 5916 3141 5916 3137 5916 3083 5937 3054 5916 3050 5916 3045 5916 3041 5916 3037 5916 2979 5937 2883 5916 2879 5916 2745 5937 2533 5916 2529 5916 2525 5916 2470 5937 2279 5916 2275 5916 2179 5937 2141 5912 2137 5912 2133 5912 2129 5912 2025 5933 1954 5912 1950 5912 1945 5912 1941 5912 1866 5933 1758 5912 1754 5912 1750 5912 1695 5933 1008 5920 1008 5995"/>
+                        </Shape>
+                        <String CONTENT="little kalaks made of willow-branches. The forked part is meant for the legs,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-057_l9" HPOS="1012" VPOS="6033" WIDTH="3492" HEIGHT="137" BASELINE="1016 6120 4504 6112" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1016 6120 1016 6154 4437 6170 4441 6170 4445 6170 4504 6145 4504 6112 4495 6058 4275 6033 4270 6033 4266 6033 4262 6033 4233 6058 4054 6058 4016 6033 4012 6033 4008 6033 4004 6033 4000 6033 3950 6054 3908 6033 3904 6033 3900 6033 3895 6033 3891 6033 3862 6058 3700 6058 3662 6033 3658 6033 3654 6033 3650 6033 3645 6033 3562 6054 3479 6033 3475 6033 3470 6033 3333 6054 3287 6033 3283 6033 3279 6033 3125 6054 3041 6033 3037 6033 3033 6033 3029 6033 3025 6033 2995 6054 2937 6033 2933 6033 2929 6033 2925 6033 2879 6054 2812 6033 2808 6033 2804 6033 2675 6058 1470 6037 1466 6037 1462 6037 1420 6058 1312 6037 1308 6037 1304 6037 1237 6058 1087 6037 1083 6037 1079 6037 1012 6062 1016 6120"/>
+                        </Shape>
+                        <String CONTENT="while the head and face are very crudely indicated. At times forked willow-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-057_l10" HPOS="2037" VPOS="6229" WIDTH="1433" HEIGHT="96" BASELINE="2037 6279 3470 6279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3462 6229 2037 6229 2037 6279 2037 6325 3470 6325 3470 6279 3470 6270 3462 6229"/>
+                        </Shape>
+                        <String CONTENT="¹ Bogoras, Chukchee Materials, pp. ix, xxxv."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,251 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-392.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-392.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-392" HPOS="1257" VPOS="1204" WIDTH="3581" HEIGHT="5270"><TextLine ID="mz_2-392_l1" HPOS="1283" VPOS="1204" WIDTH="208" HEIGHT="109" BASELINE="1287 1282 1491 1274" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1283 1222 1287 1282 1287 1313 1491 1291 1491 1274 1478 1204 1287 1209 1283 1222"/>
+                        </Shape>
+                        <String CONTENT="726"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-392_l2" HPOS="2427" VPOS="1213" WIDTH="1201" HEIGHT="108" BASELINE="2427 1282 3628 1282" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3606 1213 2453 1213 2427 1222 2427 1282 2427 1321 3628 1313 3628 1282 3628 1222 3606 1213"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-392_l3" HPOS="1265" VPOS="1395" WIDTH="3573" HEIGHT="121" BASELINE="1270 1486 4838 1477" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 1486 1270 1516 4833 1512 4838 1477 4829 1417 3099 1395 3095 1395 3091 1395 3043 1417 1452 1399 1447 1399 1265 1421 1270 1486"/>
+                        </Shape>
+                        <String CONTENT="on the water, disturbing its surface. In b we have a fisherman with a hand-net,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-392_l4" HPOS="1270" VPOS="1525" WIDTH="1045" HEIGHT="113" BASELINE="1274 1607 2315 1599" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 1607 1274 1638 2310 1629 2315 1599 2302 1525 1270 1542 1274 1607"/>
+                        </Shape>
+                        <String CONTENT="standing in the water.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-392_l5" HPOS="1482" VPOS="1629" WIDTH="3308" HEIGHT="130" BASELINE="1486 1733 4790 1715" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1486 1733 1486 1759 4786 1746 4790 1715 4786 1655 4721 1629 4716 1629 4712 1629 4708 1629 4703 1629 4677 1651 4309 1629 4304 1629 4200 1651 4144 1629 4140 1629 4135 1629 4131 1629 4053 1651 3971 1629 3966 1629 3962 1629 3958 1629 3953 1629 3953 1633 3927 1655 3138 1633 3134 1633 3130 1633 3052 1659 2809 1638 2804 1638 2800 1638 2722 1659 2518 1638 2514 1638 2510 1638 2440 1659 1482 1659 1486 1733"/>
+                        </Shape>
+                        <String CONTENT="Fig. 247 represents three phases of the whale-hunt. In the first attack"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-392_l6" HPOS="1265" VPOS="1754" WIDTH="3521" HEIGHT="130" BASELINE="1270 1850 4786 1841" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 1806 1270 1850 1270 1876 4777 1884 4786 1841 4777 1780 4651 1754 4647 1754 4534 1776 4244 1754 4239 1754 4235 1754 4231 1754 4196 1780 3602 1780 3420 1754 3416 1754 3281 1776 3104 1754 3099 1754 2904 1780 2813 1759 2809 1759 2804 1759 2648 1780 2453 1759 2449 1759 2445 1759 2440 1759 2410 1785 1608 1785 1491 1759 1486 1759 1482 1759 1421 1780 1304 1759 1300 1759 1296 1759 1291 1759 1270 1772 1265 1806"/>
+                        </Shape>
+                        <String CONTENT="(a) the oarsmen are rowing with all their might to get near the spouting"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-392_l7" HPOS="1274" VPOS="1880" WIDTH="3520" HEIGHT="117" BASELINE="1278 1962 4794 1949" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1278 1962 1278 1997 4790 1988 4794 1949 4786 1880 1352 1880 1348 1880 1343 1880 1274 1902 1278 1962"/>
+                        </Shape>
+                        <String CONTENT="whale; the harpooneer, in the bow of the skin boat, being shown in the act of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-392_l8" HPOS="1270" VPOS="1988" WIDTH="3516" HEIGHT="144" BASELINE="1274 2084 4786 2071" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 2084 1274 2119 4751 2132 4755 2132 4760 2132 4764 2132 4786 2110 4786 2071 4777 2014 4031 1988 4027 1988 3867 2010 3810 1988 3806 1988 3802 1988 3797 1988 3793 1988 3758 2010 3338 1993 3333 1993 3212 2014 3143 1993 3138 1993 3134 1993 3130 1993 3056 2014 2952 1993 2947 1993 2943 1993 2900 2014 2852 1993 2848 1993 2843 1993 2497 2014 2449 1993 2445 1993 2440 1993 2436 1993 2336 2019 1313 1997 1309 1997 1304 1997 1300 1997 1270 2014 1274 2084"/>
+                        </Shape>
+                        <String CONTENT="thrusting his harpoon. The second drawing (b) shows the whale struck by a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-392_l9" HPOS="1261" VPOS="3111" WIDTH="3529" HEIGHT="117" BASELINE="1265 3198 4790 3176" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4773 3111 1261 3124 1265 3198 1265 3228 4786 3206 4790 3176 4777 3111 4773 3111"/>
+                        </Shape>
+                        <String CONTENT="harpoon and by a spear; but it is still dragging the boat and the hunters"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-392_l10" HPOS="1270" VPOS="3224" WIDTH="3520" HEIGHT="121" BASELINE="1274 3315 4790 3302" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 3315 1274 3345 4786 3345 4790 3302 4781 3245 3680 3224 3676 3224 3671 3224 3606 3245 1348 3232 1343 3232 1339 3232 1270 3254 1274 3315"/>
+                        </Shape>
+                        <String CONTENT="with great force, creating a current in the water. In the final situation (c)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-392_l11" HPOS="1265" VPOS="3349" WIDTH="3521" HEIGHT="126" BASELINE="1270 3436 4786 3423" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 3436 1270 3475 4786 3475 4786 3423 4777 3362 1317 3349 1313 3349 1309 3349 1265 3366 1270 3436"/>
+                        </Shape>
+                        <String CONTENT="three skin boats, tied to one another by thong lines, are towing the captured whale."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-392_l12" HPOS="1270" VPOS="4411" WIDTH="3516" HEIGHT="113" BASELINE="1274 4493 4786 4476" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4738 4420 4695 4420 4651 4420 4608 4420 4565 4420 4521 4420 4478 4420 4434 4420 4391 4415 4348 4415 4304 4415 4261 4415 4218 4415 4174 4415 4131 4415 4088 4415 4044 4415 4001 4411 3958 4411 3919 4411 3897 4420 1270 4420 1274 4493 1274 4524 4781 4506 4786 4476 4777 4420 4738 4420"/>
+                        </Shape>
+                        <String CONTENT="It is interesting to note that the last boat is going stern forward, evidently"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-392_l13" HPOS="1261" VPOS="4519" WIDTH="3520" HEIGHT="126" BASELINE="1265 4610 4781 4597" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 4610 1265 4645 4777 4632 4781 4597 4773 4541 3754 4519 3750 4519 3567 4541 2497 4524 2492 4524 2488 4524 2427 4550 1261 4550 1265 4610"/>
+                        </Shape>
+                        <String CONTENT="in order to give the bow, by which the whale is towed, the proper direction."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-392_l14" HPOS="1473" VPOS="4649" WIDTH="3308" HEIGHT="113" BASELINE="1478 4732 4781 4714" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1478 4732 1478 4762 4777 4745 4781 4714 4768 4649 1473 4667 1478 4732"/>
+                        </Shape>
+                        <String CONTENT="I gave to an artist in Kamenskoye three pencils — black, red, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-392_l15" HPOS="1261" VPOS="4758" WIDTH="3525" HEIGHT="121" BASELINE="1265 4853 4786 4836" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 4853 1265 4879 4781 4862 4786 4836 4777 4779 4161 4758 4157 4758 3776 4779 3138 4762 3134 4762 3013 4788 1261 4788 1265 4853"/>
+                        </Shape>
+                        <String CONTENT="blue — to see how he would use the colors in his drawings. In most cases"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-392_l16" HPOS="1261" VPOS="4875" WIDTH="3520" HEIGHT="125" BASELINE="1265 4974 4781 4957" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 4974 1265 5000 4777 4983 4781 4957 4773 4896 4062 4875 4057 4875 3815 4896 3173 4879 3169 4879 1261 4901 1265 4974"/>
+                        </Shape>
+                        <String CONTENT="he used the colors correctly, following the colors of the objects which he"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-392_l17" HPOS="1257" VPOS="4996" WIDTH="3524" HEIGHT="130" BASELINE="1261 5096 4781 5074" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 5096 1261 5122 4070 5126 4075 5126 4777 5100 4781 5074 4773 5009 3364 4996 3359 4996 3173 5018 2666 5000 2661 5000 2657 5000 2596 5022 1959 5005 1955 5005 1950 5005 1885 5031 1257 5031 1261 5096"/>
+                        </Shape>
+                        <String CONTENT="represented. In illustrating the interior of the house, for instance, he drew"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-392_l18" HPOS="1261" VPOS="5117" WIDTH="3525" HEIGHT="126" BASELINE="1265 5213 4786 5195" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 5213 1265 5243 4781 5226 4786 5195 4777 5135 3026 5117 3021 5117 3017 5117 2939 5139 1304 5126 1300 5126 1296 5126 1291 5126 1261 5139 1265 5213"/>
+                        </Shape>
+                        <String CONTENT="the enamelled teakettle on the fire with the blue pencil, the flame with the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-392_l19" HPOS="1257" VPOS="5239" WIDTH="3533" HEIGHT="138" BASELINE="1261 5334 4790 5312" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 5334 1261 5356 1851 5377 1855 5377 4786 5338 4790 5312 4781 5239 2843 5239 2839 5239 2544 5260 2102 5243 2098 5243 1937 5265 1382 5247 1378 5247 1257 5269 1261 5334"/>
+                        </Shape>
+                        <String CONTENT="red, and the smoke rising from the fire with the black pencil. Another of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-392_l20" HPOS="1261" VPOS="5369" WIDTH="3525" HEIGHT="108" BASELINE="1265 5447 4786 5434" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 5447 1265 5477 4781 5464 4786 5434 4773 5369 1261 5377 1265 5447"/>
+                        </Shape>
+                        <String CONTENT="his drawings represented the carcass of a skinned sacrificial dog that had"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-392_l21" HPOS="1261" VPOS="5473" WIDTH="3520" HEIGHT="125" BASELINE="1265 5568 4781 5551" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 5568 1265 5598 4777 5594 4781 5551 4773 5494 4322 5473 4317 5473 3893 5494 3450 5477 3446 5477 1261 5499 1265 5568"/>
+                        </Shape>
+                        <String CONTENT="been left in the tundra, being torn by crows. The carcass was colored red,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-392_l22" HPOS="1257" VPOS="5590" WIDTH="3529" HEIGHT="130" BASELINE="1261 5689 4786 5672" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 5689 1261 5720 4781 5702 4786 5672 4777 5611 3958 5590 3953 5590 3819 5611 2202 5598 2197 5598 2193 5598 2132 5620 1408 5603 1404 5603 1257 5624 1261 5689"/>
+                        </Shape>
+                        <String CONTENT="and with such fine shadings that the rounded muscles of the skinned animal"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-392_l23" HPOS="1261" VPOS="5715" WIDTH="3525" HEIGHT="122" BASELINE="1265 5806 4786 5793" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 5806 1265 5837 4781 5824 4786 5793 4777 5737 3611 5715 3606 5715 3602 5715 3598 5715 3567 5737 1421 5724 1417 5724 1261 5746 1265 5806"/>
+                        </Shape>
+                        <String CONTENT="could be seen. The crows were entirely black. In the figures of dogs he"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-392_l24" HPOS="1261" VPOS="5854" WIDTH="3520" HEIGHT="104" BASELINE="1265 5923 4781 5910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 5923 1265 5958 4777 5945 4781 5910 4768 5854 1261 5863 1265 5923"/>
+                        </Shape>
+                        <String CONTENT="made their protruding tongues red, and in those of seals he made the eyes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-392_l25" HPOS="1257" VPOS="5954" WIDTH="3520" HEIGHT="151" BASELINE="1261 6049 4777 6032" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 6049 1261 6105 1456 6079 1959 6101 1963 6101 1968 6101 1972 6101 2007 6079 2735 6097 2739 6097 2744 6097 2791 6075 3741 6092 3745 6092 4773 6066 4777 6032 4768 5971 3125 5954 3121 5954 2128 5980 1391 5962 1387 5962 1257 5984 1261 6049"/>
+                        </Shape>
+                        <String CONTENT="red. However, in some drawings he used the colors in a most fanciful manner."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-392_l26" HPOS="1478" VPOS="6084" WIDTH="3303" HEIGHT="138" BASELINE="1482 6166 4781 6149" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1482 6166 1482 6196 2271 6222 2276 6222 2280 6222 2354 6196 4777 6196 4781 6149 4773 6084 1521 6084 1517 6084 1513 6084 1508 6084 1478 6097 1482 6166"/>
+                        </Shape>
+                        <String CONTENT="A few words may be said as to drawings of religious and mythological"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-392_l27" HPOS="2796" VPOS="6361" WIDTH="442" HEIGHT="113" BASELINE="2796 6413 3238 6413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3190 6361 2813 6361 2796 6383 2796 6413 2796 6448 3000 6474 3004 6474 3238 6448 3238 6413 3229 6413 3190 6361"/>
+                        </Shape>
+                        <String CONTENT="¹ See p. 530."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

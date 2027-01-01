@@ -1,0 +1,155 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "144"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "He flew away to his sisters. They asked him, “What did you come for?”"
+  },
+  "3": {
+   "text": "He answered, “I am serving at Creator’s for his niece, and he has sent me"
+  },
+  "4": {
+   "text": "to stop the snowstorm.” Then his older sister knocked him over the head,"
+  },
+  "5": {
+   "text": "and stunned him. Little-Bird-Man broke in two, and the real Little-Bird-Man"
+  },
+  "6": {
+   "text": "came out from within. His sisters brought him a kettle of lard and some shovels,"
+  },
+  "7": {
+   "text": "and went with him to the land of the sunrise. There they covered up all the"
+  },
+  "8": {
+   "text": "openings with snow, caulked the cracks with fat, and it stopped blowing. It"
+  },
+  "9": {
+   "text": "cleared up. Little-Bird-Man went home with his sisters, caught some reindeer,"
+  },
+  "10": {
+   "text": "and drove to Creator’s. On his way he ate some fly-agaric which his sisters"
+  },
+  "11": {
+   "text": "had gathered, and became intoxicated. He arrived at Creator’s, and noticed"
+  },
+  "12": {
+   "text": "that his entire house was covered with snow. He shovelled off the snow, and"
+  },
+  "13": {
+   "text": "shouted to his bride, “Kĭluˊ, come out! untie my fur cap.” The people came",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "shouted to his bride, “{Ki)lu'}, come out! untie my fur cap.” The people came",
+   "second": {
+    "34": {
+     "read": "“Kĭluˊ,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "14": {
+   "text": "out of the house to meet him, and saw that it had cleared up."
+  },
+  "15": {
+   "text": "Soon after that, Raven-Man and Little-Bird-Man married, and on that"
+  },
+  "16": {
+   "text": "occasion ate some fly-agaric. Raven-Man said, “Give me more. I am strong,"
+  },
+  "17": {
+   "text": "I can eat more.” He ate much agaric, became intoxicated, and fell down"
+  },
+  "18": {
+   "text": "on the ground. At the same time, Creator said, “Let us leave our under-"
+  },
+  "19": {
+   "text": "ground house, and move away from here. The reindeer have eaten all the"
+  },
+  "20": {
+   "text": "moss around here.”"
+  },
+  "21": {
+   "text": "They called Raven-Man, but were unable to wake him. They struck his"
+  },
+  "22": {
+   "text": "head against a stone, and it split, so that his brain fell out. Creator left him"
+  },
+  "23": {
+   "text": "in that condition, saying to a post in the house, “When he recovers his senses, and"
+  },
+  "24": {
+   "text": "calls his wife, you answer in her place.” Thereupon Creator wandered off."
+  },
+  "25": {
+   "text": "When Raven-Man came to, he cried, “Yiñeˊa-ñeˊut!” The Post replied,",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "When Raven-Man came to, he cried, “{Yin~e'a-n~e'ut}!” The Post replied,"
+  },
+  "26": {
+   "text": "“Here I am.” — “Have I become intoxicated with fly-agaric?” — “Yes, with"
+  },
+  "27": {
+   "text": "fly-agaric,” the Post replied. Then he noticed his brain, and asked, “Have"
+  },
+  "28": {
+   "text": "you made a pudding for me?” — “Yes, I have,” the Post replied again."
+  },
+  "29": {
+   "text": "Raven-Man took his brain and ate it. Then he came to his senses. He felt"
+  },
+  "30": {
+   "text": "of his head, and discovered that his skull was split, and that there was no"
+  },
+  "31": {
+   "text": "brain in it. “Whither shall I fly now?” he thought. He flew up to a mound"
+  },
+  "32": {
+   "text": "and sat down. “My sister Mound,” he said, “I have come to you. Give me"
+  },
+  "33": {
+   "text": "something to eat.” She replied, “I have nothing. All the birds sit here upon"
+  },
+  "34": {
+   "text": "me, and they have eaten all the berries.” — “You are always stingy!” said"
+  },
+  "35": {
+   "text": "Raven-Man. “I will fly to a place from which the snow has thawed off.”"
+  },
+  "36": {
+   "text": "He arrived at another place, and said, “Sister, give me some berries to eat.” —"
+  },
+  "37": {
+   "text": "“I have nothing,” that place replied. “Every bird sits here, and they have"
+  },
+  "38": {
+   "text": "eaten everything.” — “You, too, are stingy,” said Raven-Man. “I will go to"
+  },
+  "39": {
+   "text": "the beach.” He flew down there, and said, “Sister, give me something to eat.” —"
+  },
+  "40": {
+   "text": "“Eat as much as you please,” said the Beach. “I have plenty of seaweed.”"
+  },
+  "41": {
+   "text": "And Raven-Man remained on the seashore. That’s all."
+  },
+  "42": {
+   "text": "Told by Kučāˊñin, a Reindeer Koryak woman, in camp",
+   "native": "Kučāˊñin",
+   "resolved": "č = c+U+030C | ā = a+U+0304 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "Told by {?Kuc^a='n~in}, a Reindeer Koryak woman, in camp"
+  },
+  "43": {
+   "text": "on Chaibuga River, April, 1901."
+  }
+ }
+}

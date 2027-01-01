@@ -1,0 +1,167 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "footnotes": {
+  "note": "Line 11 ends with a printed asterisk (*) after 'Wolf.' whose note is not on this page. The only note on the page is the ¹ at line 40 (Alaria esculenta), matching the ¹ after 'seaweed' on line 18."
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "317"
+  },
+  "2": {
+   "text": "The face was melting, and dirty mucus ran down her chin. Mitiˊ grew angry,",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "3": {
+   "text": "and spread some dog’s excrement around Big-Raven and the woman, pretending"
+  },
+  "4": {
+   "text": "that it was a gray bear-skin. By the next morning the woman was completely"
+  },
+  "5": {
+   "text": "melted away. Big-Raven got up, and saw only a heap of dirt. “How bad"
+  },
+  "6": {
+   "text": "it smells! — White-Whale-Man (Sisiˊsan), clean it away with a shovel!”",
+   "native": "Sisiˊsan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "7": {
+   "text": "White-Whale-Man cleaned away the dirt, and nothing was left. He put the"
+  },
+  "8": {
+   "text": "dirt on his sledge, and carried it away to the seashore. Thus the excrement-"
+  },
+  "9": {
+   "text": "woman met her end."
+  },
+  "10": {
+   "text": "Told in the village of Tɪˊḷḷɪran.",
+   "native": "Tɪˊḷḷɪran",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ḷ = l+U+0323"
+  },
+  "11": {
+   "text": "122. Big-Raven, Fox, and Wolf.*",
+   "second": {
+    "90": {
+     "read": "Wolf.*",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "Fox-Woman (Yayoˊča-ñaˊut), Fox-Man (Tatoˊlalaᵋn), and Fox-Boy lived in",
+   "native": "Yayoˊča-ñaˊut Tatoˊlalaᵋn",
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ñ = n+U+0303 | ᵋ = U+1D4B",
+   "doubt": {
+    "Tatoˊlalaᵋn": "raised vowel may be ᵉ U+1D49 rather than ᵋ U+1D4B"
+   },
+   "second": {
+    "59": {
+     "read": "(Tatoˊlalaᵋn),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "a certain place. Fox-Woman went angling, and caught a flounder. “There,",
+   "second": {
+    "30": {
+     "read": "Fox-Woman",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "14": {
+   "text": "there! I have some food. We shall have this to eat.” Big-Raven (Qutkɪn-",
+   "native": "Qutkɪn-",
+   "resolved": "ɪ = U+026A"
+  },
+  "15": {
+   "text": "n˙aˊqu) asked her, “What have you caught?” — “A flounder.” — “Let me",
+   "native": "n˙aˊqu",
+   "resolved": "˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "16": {
+   "text": "look at it.” — “It is yonder in the bag.” He took the flounder out of the"
+  },
+  "17": {
+   "text": "bag, thrust it into his bosom, and in its place in the bag put a large elongated"
+  },
+  "18": {
+   "text": "stone. Fox-Man came home, and said, “Cook some seaweed.¹ I have caught"
+  },
+  "19": {
+   "text": "a flounder.” They put the seaweed into the kettle, and looked for the flounder,"
+  },
+  "20": {
+   "text": "but found only the stone in the bag. They said, “There is only a stone!” —"
+  },
+  "21": {
+   "text": "“Then Big-Raven must have stolen the flounder. Why does he steal from"
+  },
+  "22": {
+   "text": "Fox-Man? He has plenty for his own children.”"
+  },
+  "23": {
+   "text": "Next morning Fox-Man went to the sea, and caught a red salmon (On-"
+  },
+  "24": {
+   "text": "corhynchus nerka). “There, there, there! I have some food. We shall eat"
+  },
+  "25": {
+   "text": "this time.” Big-Raven said, “What have you got?” — “A red salmon.” —"
+  },
+  "26": {
+   "text": "“Where is it?” — “In the bag.” He stole it again, and substituted a stone."
+  },
+  "27": {
+   "text": "Fox-Man went home, and shouted, “Cook some seaweed. I have caught a"
+  },
+  "28": {
+   "text": "red salmon.” But only a stone was found in the bag."
+  },
+  "29": {
+   "text": "The next morning Fox-Man went again to the sea. He found a flounder"
+  },
+  "30": {
+   "text": "on the shore, half hidden in the damp sand. He took it home quietly, and"
+  },
+  "31": {
+   "text": "Big-Raven suspected nothing. Then they had a fish-meal. The next morning"
+  },
+  "32": {
+   "text": "he went again to the seashore, and found a red salmon. He took it quietly"
+  },
+  "33": {
+   "text": "home, and they ate it up. After that he found a king-salmon. On the fourth"
+  },
+  "34": {
+   "text": "day he found a ringed-seal. On the fifth day he found a ground-seal."
+  },
+  "35": {
+   "text": "“Now,” said Fox-Man, “let us be off! We have plenty of food. Let us"
+  },
+  "36": {
+   "text": "settle by ourselves.” They settled in a new place, and took with them their"
+  },
+  "37": {
+   "text": "old tree-ladder and their stone lamp."
+  },
+  "38": {
+   "text": "Big-Raven was flying around. When he saw these things, he felt so"
+  },
+  "39": {
+   "text": "hungry that he ate the grease part of the ladder, and swallowed the lamp."
+  },
+  "40": {
+   "text": "¹ Alaria esculenta."
+  }
+ }
+}

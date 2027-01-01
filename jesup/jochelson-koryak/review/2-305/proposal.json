@@ -1,0 +1,192 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "footnotes": {
+  "note": "Line 44 (note ¹, See Steller...) has no reference mark on this page; its anchor falls on the next page, where the sentence 'Let us consider... kindred to' continues."
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "639"
+  },
+  "2": {
+   "text": "discovering the location of the fireside. I really did find charred logs, coals,"
+  },
+  "3": {
+   "text": "stones forming the hearth, potsherds, and remains of tools. Let us now"
+  },
+  "4": {
+   "text": "consider the potsherds."
+  },
+  "5": {
+   "text": "All the potsherds found by me are made of coarse clay, containing fine"
+  },
+  "6": {
+   "text": "gravel and pieces of quartz. They are quite thin (4-12 mm.), so that their"
+  },
+  "7": {
+   "text": "manufacture has little in common with that of the thick and clumsy clay"
+  },
+  "8": {
+   "text": "lamps and unbaked quadrangular kettles of the modern Chukchee and Asiatic"
+  },
+  "9": {
+   "text": "Eskimo described by Bogoras.¹ The potsherds found in the excavations are"
+  },
+  "10": {
+   "text": "black with soot and fat, and were evidently well baked, as they remained"
+  },
+  "11": {
+   "text": "strong and hard, although they had been lying in the wet soil."
+  },
+  "12": {
+   "text": "The Koryak themselves well know that the potsherds now found are"
+  },
+  "13": {
+   "text": "remnants of the clay vessels in which their near ancestors used to cook their"
+  },
+  "14": {
+   "text": "food. The Koryak call a clay pot sᴇkuˊkeña, i. e., “clay kettle” (from sā, “earth",
+   "native": "sᴇkuˊkeña sā",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ñ = n+U+0303 | ā = a+U+0304",
+   "meaning": {
+    "sᴇkuˊkeña": "clay kettle",
+    "sā": "earth and clay"
+   },
+   "language": {
+    "sᴇkuˊkeña": "kpy",
+    "sā": "kpy"
+   },
+   "breakdown": {
+    "sᴇkuˊkeña": "from sā, “earth and clay;” and kukeña, “kettle or pot”"
+   }
+  },
+  "15": {
+   "text": "and clay;” and kukeña, “kettle or pot”). Iron kettles are called by them",
+   "native": "kukeña",
+   "resolved": "ñ = n+U+0303",
+   "meaning": {
+    "kukeña": "kettle or pot"
+   },
+   "language": {
+    "kukeña": "kpy"
+   }
+  },
+  "16": {
+   "text": "poḷounto-kukeña.",
+   "native": "poḷounto-kukeña",
+   "resolved": "ḷ = l+U+0323 | ñ = n+U+0303",
+   "language": {
+    "poḷounto-kukeña": "kpy"
+   },
+   "second": {
+    "50": {
+     "read": "poḷounto-kukeña.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "In a myth² it is related how Yiñea-ñeut, when a child, was deserted by",
+   "native": "Yiñea-ñeut",
+   "resolved": "ñ = n+U+0303",
+   "as_printed": {
+    "Yiñea-ñeut": "scan prints two tildes over n and no acutes (Yiñea-ñeut); the book's usual form is Yiñeˊa-ñeˊut"
+   },
+   "second": {
+    "48": {
+     "read": "Yiñea-ñeut,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "her father Big-Raven in an underground house. There she grew up alone,"
+  },
+  "19": {
+   "text": "caught birds, and cooked them in the clay pot she found behind the fireplace."
+  },
+  "20": {
+   "text": "The mentioning of pottery in mythology shows that the Koryak themselves"
+  },
+  "21": {
+   "text": "assign to pottery an ancient origin."
+  },
+  "22": {
+   "text": "A fairly accurate idea of the size and form of the whole pots may be"
+  },
+  "23": {
+   "text": "gained from the fragments. The restoration of a pot is shown in Fig. 165, a."
+  },
+  "24": {
+   "text": "Its mouth has a diameter of about 21 cm., and its height must have been"
+  },
+  "25": {
+   "text": "approximately 24 cm., while the walls are 4-8 mm. thick. The pot is"
+  },
+  "26": {
+   "text": "moulded with the hand, and the outside bears all over it the impressions of"
+  },
+  "27": {
+   "text": "close-woven twined basketry, such as is shown in Fig. 161. Evidently this"
+  },
+  "28": {
+   "text": "impression was made by taking a piece of twined fabric in one hand, and"
+  },
+  "29": {
+   "text": "pressing it against the moist pot, the twined woof being placed so that the"
+  },
+  "30": {
+   "text": "lines run at right angles to the rim. In some fragments of pots the impress"
+  },
+  "31": {
+   "text": "of this woven fabric is very distinct. Another fragment in the collection"
+  },
+  "32": {
+   "text": "indicates that the pot of which it once formed a part must have had a still"
+  },
+  "33": {
+   "text": "larger diameter. The piece is too small to reconstruct the exact form of the"
+  },
+  "34": {
+   "text": "pot, but it would seem that the pot was not less than 30 cm. wide at the"
+  },
+  "35": {
+   "text": "mouth. All the pots are covered with a heavy layer of soot. A thick pot-"
+  },
+  "36": {
+   "text": "sherd showing a decorated rim is shown in Fig. 165, b."
+  },
+  "37": {
+   "text": "The unquestionable existence of pottery among the Koryak in the recent"
+  },
+  "38": {
+   "text": "past presents great interest, in view of the fact that the former existence of"
+  },
+  "39": {
+   "text": "pottery among other so-called palæ-Asiatic peoples has been disputed by"
+  },
+  "40": {
+   "text": "many writers."
+  },
+  "41": {
+   "text": "Let us consider, first of all, the Kamchadal, a neighboring tribe kindred to"
+  },
+  "42": {
+   "text": "¹ See Bogoras, The Chukchee, Vol. VII of this series, Figs. 102-104, pp. 185, 186."
+  },
+  "43": {
+   "text": "² See Part I, p. 306, No. 114."
+  },
+  "44": {
+   "text": "¹ See Steller, p. 322; Krasheninnikoff, II, p. 45."
+  },
+  "45": {
+   "text": "81—JESUP NORTH PACIFIC EXPED., VOL. VI, PART 2."
+  }
+ }
+}

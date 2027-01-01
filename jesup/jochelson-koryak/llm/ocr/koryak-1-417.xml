@@ -1,0 +1,483 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-417.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-1-417.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-417" HPOS="1225" VPOS="1041" WIDTH="3525" HEIGHT="5254"><TextLine ID="mz_1-417_l1" HPOS="2375" VPOS="1041" WIDTH="1220" HEIGHT="113" BASELINE="2379 1112 3595 1120" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3545 1050 3504 1050 3495 1045 2650 1041 2629 1045 2587 1045 2545 1045 2504 1050 2462 1050 2420 1050 2379 1058 2379 1112 2375 1145 3587 1154 3595 1120 3587 1112 3545 1050"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l2" HPOS="4550" VPOS="1062" WIDTH="187" HEIGHT="104" BASELINE="4558 1150 4737 1141" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4720 1075 4679 1070 4650 1062 4550 1066 4558 1150 4558 1166 4737 1162 4737 1141 4725 1075 4720 1075"/>
+                        </Shape>
+                        <String CONTENT="373"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l3" HPOS="1562" VPOS="1262" WIDTH="3188" HEIGHT="92" BASELINE="1562 1320 4750 1320" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1562 1320 1562 1354 4750 1354 4750 1320 4750 1262 1562 1262 1562 1320"/>
+                        </Shape>
+                        <String CONTENT="Coast of Northern British Columbia. — An old man has a pail of fresh water while there"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l4" HPOS="1483" VPOS="1350" WIDTH="3262" HEIGHT="95" BASELINE="1483 1412 4745 1412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 1412 1483 1445 4745 1445 4745 1412 4745 1358 1483 1350 1483 1412"/>
+                        </Shape>
+                        <String CONTENT="is no water on earth as yet. It is hidden in the ground, beneath the roots of the trees."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l5" HPOS="1483" VPOS="1441" WIDTH="3262" HEIGHT="104" BASELINE="1483 1504 4745 1504" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 1504 1483 1545 4745 1545 4745 1504 4745 1450 1483 1441 1483 1504"/>
+                        </Shape>
+                        <String CONTENT="Raven drinks the water, and then lets it fall by drops, wherefrom lakes and rivers are formed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l6" HPOS="1475" VPOS="1537" WIDTH="525" HEIGHT="96" BASELINE="1479 1595 2000 1604" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 1595 1475 1625 1991 1633 2000 1604 1995 1545 1479 1537 1479 1595"/>
+                        </Shape>
+                        <String CONTENT="(Ibid., p. 209)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l7" HPOS="1554" VPOS="1637" WIDTH="1683" HEIGHT="88" BASELINE="1554 1691 3237 1691" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1554 1691 1554 1725 3237 1725 3237 1691 3237 1637 1554 1637 1554 1691"/>
+                        </Shape>
+                        <String CONTENT="Raven steals water from a chief (Ibid., p. 232)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l8" HPOS="1550" VPOS="1725" WIDTH="3200" HEIGHT="91" BASELINE="1554 1783 4750 1775" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1554 1783 1554 1816 4745 1808 4750 1775 4737 1725 1550 1725 1554 1783"/>
+                        </Shape>
+                        <String CONTENT="Txäˊmsem, by strategy, takes all the water from a chief, and flies away. The water runs"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l9" HPOS="1475" VPOS="1825" WIDTH="2408" HEIGHT="87" BASELINE="1475 1879 3883 1879" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 1879 1475 1912 3883 1912 3883 1879 3883 1825 1475 1825 1475 1879"/>
+                        </Shape>
+                        <String CONTENT="out of his blanket, and forms rivers (BOAS, Tsimshian Texts, p. 26)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l10" HPOS="1558" VPOS="1916" WIDTH="3192" HEIGHT="92" BASELINE="1558 1970 4750 1970" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4741 1916 1558 1916 1558 1970 1558 2008 4750 2008 4750 1970 4750 1945 4741 1916"/>
+                        </Shape>
+                        <String CONTENT="Coast of Alaska. — Raven steals the fresh water from the eagle Kanūk (BOAS, Indianische"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l11" HPOS="1475" VPOS="2012" WIDTH="1158" HEIGHT="92" BASELINE="1475 2066 2633 2066" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 2066 1475 2104 2633 2104 2633 2066 2633 2012 1475 2012 1475 2066"/>
+                        </Shape>
+                        <String CONTENT="Sagen, p. 313; KRAUSE, p. 259)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l12" HPOS="1241" VPOS="2091" WIDTH="2100" HEIGHT="109" BASELINE="1245 2150 3341 2162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 2104 1245 2141 1245 2150 1241 2183 1254 2195 1254 2200 1258 2200 1262 2200 1266 2200 3337 2187 3341 2162 3337 2104 1308 2091 1287 2104"/>
+                        </Shape>
+                        <String CONTENT="12. Big-Raven makes a man out of his wiping-rag (p. 218)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l13" HPOS="1379" VPOS="2187" WIDTH="1858" HEIGHT="92" BASELINE="1383 2250 3237 2241" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1383 2250 1383 2279 3237 2275 3237 2241 3229 2191 1379 2187 1383 2250"/>
+                        </Shape>
+                        <String CONTENT="Big-Raven’s excrement turns into a woman (p. 316)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l14" HPOS="1550" VPOS="2287" WIDTH="3195" HEIGHT="92" BASELINE="1550 2345 4745 2345" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1550 2345 1550 2375 4741 2379 4745 2345 4745 2287 1550 2287 1550 2345"/>
+                        </Shape>
+                        <String CONTENT="Coast of Southern British Columbia. — Mink makes a man out of his excrement (BOAS,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l15" HPOS="1470" VPOS="2370" WIDTH="959" HEIGHT="105" BASELINE="1475 2429 2429 2441" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 2429 1470 2462 2420 2475 2429 2441 2425 2383 1475 2370 1475 2429"/>
+                        </Shape>
+                        <String CONTENT="Indianische Sagen, p. 159)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l16" HPOS="1545" VPOS="2466" WIDTH="1913" HEIGHT="96" BASELINE="1550 2529 3458 2520" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1550 2529 1550 2562 3454 2554 3458 2520 3445 2466 1545 2470 1550 2529"/>
+                        </Shape>
+                        <String CONTENT="A girls turns her excrement into a bird (Ibid., p. 38)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l17" HPOS="1550" VPOS="2566" WIDTH="3195" HEIGHT="92" BASELINE="1550 2620 4745 2620" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1550 2620 1550 2654 4741 2658 4745 2620 4745 2566 1550 2566 1550 2620"/>
+                        </Shape>
+                        <String CONTENT="Athapascan. — Raven turns excrement into canoes and men (FARRAND, Chilcotin Indians,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l18" HPOS="1470" VPOS="2654" WIDTH="425" HEIGHT="96" BASELINE="1475 2712 1895 2720" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 2712 1470 2750 1891 2745 1895 2720 1891 2662 1475 2654 1475 2712"/>
+                        </Shape>
+                        <String CONTENT="pp. 16, 17)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l19" HPOS="1237" VPOS="2745" WIDTH="3504" HEIGHT="96" BASELINE="1241 2808 4741 2800" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1241 2808 1241 2841 4737 2833 4741 2800 4729 2745 1237 2750 1241 2808"/>
+                        </Shape>
+                        <String CONTENT="13. A shaman is given the daughter of a sick man whom he cured, or a girl whom he cured or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l20" HPOS="1462" VPOS="2837" WIDTH="1446" HEIGHT="100" BASELINE="1466 2895 2908 2908" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1466 2895 1462 2925 2900 2937 2908 2908 2904 2850 1466 2837 1466 2895"/>
+                        </Shape>
+                        <String CONTENT="revived, for his wife (pp. 239, 248, 277)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l21" HPOS="1370" VPOS="2933" WIDTH="2334" HEIGHT="92" BASELINE="1375 2991 3704 3000" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1375 2954 1375 2991 1370 3020 3695 3025 3704 3000 3700 2941 1379 2933 1375 2954"/>
+                        </Shape>
+                        <String CONTENT="A woman shaman is married to a man whom she cured (p. 223)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l22" HPOS="1537" VPOS="3025" WIDTH="3204" HEIGHT="95" BASELINE="1541 3083 4741 3095" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1541 3083 1537 3108 4733 3120 4741 3095 4737 3037 1541 3025 1541 3083"/>
+                        </Shape>
+                        <String CONTENT="Coast of Northern and Southern British Columbia. — A shaman, for curing a woman, is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l23" HPOS="1458" VPOS="3120" WIDTH="2921" HEIGHT="96" BASELINE="1462 3179 4379 3187" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 3179 1458 3212 4370 3216 4379 3187 4375 3129 1462 3120 1462 3179"/>
+                        </Shape>
+                        <String CONTENT="given her daughter in marriage (BOAS, Indianische Sagen, pp. 149, 190, 238, 255)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l24" HPOS="1537" VPOS="3216" WIDTH="3204" HEIGHT="96" BASELINE="1541 3279 4741 3270" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1541 3279 1541 3312 4737 3304 4741 3270 4729 3216 1537 3220 1541 3279"/>
+                        </Shape>
+                        <String CONTENT="Ts’ak˙ cures a chief’s daughter, and she gives herself to him in marriage (BOAS, Tsimshian"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l25" HPOS="1470" VPOS="3304" WIDTH="530" HEIGHT="100" BASELINE="1475 3362 2000 3375" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 3362 1470 3391 1991 3404 2000 3375 2000 3316 1475 3304 1475 3362"/>
+                        </Shape>
+                        <String CONTENT="Texts, p. 125)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l26" HPOS="1225" VPOS="3395" WIDTH="3516" HEIGHT="96" BASELINE="1229 3462 4741 3450" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1229 3462 1229 3491 4741 3479 4741 3450 4729 3395 1225 3404 1229 3462"/>
+                        </Shape>
+                        <String CONTENT="14. In order to get Emeˊmqut’s wives, Illaˊ tries to kill him. He calls him into the forest to take"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l27" HPOS="1466" VPOS="3500" WIDTH="3275" HEIGHT="91" BASELINE="1466 3554 4741 3554" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1466 3554 1466 3591 4737 3591 4741 3554 4737 3500 1466 3500 1466 3554"/>
+                        </Shape>
+                        <String CONTENT="the gum out of a larch-tree, causes the tree to fall upon him, and thus kills him. When he"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l28" HPOS="1458" VPOS="3587" WIDTH="2271" HEIGHT="92" BASELINE="1462 3645 3729 3654" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 3645 1458 3670 3720 3679 3729 3654 3725 3595 1462 3587 1462 3645"/>
+                        </Shape>
+                        <String CONTENT="comes home, he finds Emeˊmqut sitting with his wives (p. 147)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l29" HPOS="1533" VPOS="3679" WIDTH="3204" HEIGHT="96" BASELINE="1537 3741 4737 3733" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1537 3741 1537 3775 4733 3775 4737 3733 4725 3679 1533 3683 1537 3741"/>
+                        </Shape>
+                        <String CONTENT="Coasts of Northern and Southern British Columbia. — Gyīˊi’s father-in-law, who kills all"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l30" HPOS="1462" VPOS="3766" WIDTH="3275" HEIGHT="100" BASELINE="1466 3825 4737 3837" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1466 3825 1462 3854 4729 3866 4737 3837 4733 3779 1466 3766 1466 3825"/>
+                        </Shape>
+                        <String CONTENT="of his daughter’s suitors, tries to kill him also. He asks his assistance in splitting a cedar-log,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l31" HPOS="1462" VPOS="3862" WIDTH="3279" HEIGHT="96" BASELINE="1466 3920 4741 3929" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1466 3920 1462 3950 4733 3958 4741 3929 4737 3870 1466 3862 1466 3920"/>
+                        </Shape>
+                        <String CONTENT="drives his wedge into the tree, lets his hammer fall into the crack, and asks Gyīˊi to get it."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l32" HPOS="1462" VPOS="3954" WIDTH="3275" HEIGHT="96" BASELINE="1466 4012 4737 4020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1466 4012 1462 4041 4729 4050 4737 4020 4733 3962 1466 3954 1466 4012"/>
+                        </Shape>
+                        <String CONTENT="When he obeys, his father-in-law pulls out the wedge, and Gyīˊi is apparently crushed, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l33" HPOS="1458" VPOS="4050" WIDTH="3279" HEIGHT="104" BASELINE="1462 4116 4737 4104" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 4116 1462 4154 4733 4141 4737 4104 4725 4050 1458 4054 1462 4116"/>
+                        </Shape>
+                        <String CONTENT="his blood flows out; but when his father-in-law reaches the canoe, he finds Gyīˊi in the prow"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l34" HPOS="1458" VPOS="4133" WIDTH="1217" HEIGHT="112" BASELINE="1462 4212 2675 4208" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 4212 1462 4245 2670 4241 2675 4208 2666 4154 1487 4133 1483 4133 1479 4133 1475 4133 1458 4145 1462 4212"/>
+                        </Shape>
+                        <String CONTENT="(BOAS, Indianische Sagen, p. 137)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l35" HPOS="1533" VPOS="4241" WIDTH="2037" HEIGHT="92" BASELINE="1537 4295 3570 4304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1537 4295 1533 4325 3562 4333 3570 4304 3566 4250 1537 4241 1537 4295"/>
+                        </Shape>
+                        <String CONTENT="For the same episode see Ibid., pp. 39, 67, 70, 118, 198."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l36" HPOS="1537" VPOS="4320" WIDTH="2263" HEIGHT="109" BASELINE="1541 4400 3800 4387" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1541 4400 1541 4429 3795 4429 3800 4387 3791 4333 2287 4320 2283 4320 1537 4341 1541 4400"/>
+                        </Shape>
+                        <String CONTENT="Coast of Alaska. — For the same episode see KRAUSE, p. 256."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l37" HPOS="1537" VPOS="4425" WIDTH="2854" HEIGHT="91" BASELINE="1541 4483 4391 4491" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1541 4483 1537 4508 4383 4516 4391 4491 4387 4433 1541 4425 1541 4483"/>
+                        </Shape>
+                        <String CONTENT="Coast of Washington. — For a similar episode see BOAS, Chinook Texts, p. 34."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l38" HPOS="1229" VPOS="4516" WIDTH="3512" HEIGHT="117" BASELINE="1233 4583 4741 4570" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1229 4550 1233 4583 1233 4633 4737 4604 4741 4570 4729 4516 1262 4525 1229 4550"/>
+                        </Shape>
+                        <String CONTENT="15. Emeˊmqut wishes to marry the daughter of the Sun, who kills all her suitors. His father dis-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l39" HPOS="1454" VPOS="4612" WIDTH="3283" HEIGHT="96" BASELINE="1458 4670 4737 4679" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1458 4670 1454 4695 4729 4708 4737 4679 4733 4620 1458 4612 1458 4670"/>
+                        </Shape>
+                        <String CONTENT="suades him at first, but finally advises him to stop, on his way, at the house of his sisters,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l40" HPOS="1454" VPOS="4704" WIDTH="1321" HEIGHT="108" BASELINE="1458 4762 2775 4770" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1458 4762 1454 4787 1529 4812 1533 4812 1537 4812 2770 4795 2775 4770 2770 4712 1458 4704 1458 4762"/>
+                        </Shape>
+                        <String CONTENT="who advise him what to do (p. 162)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l41" HPOS="1533" VPOS="4783" WIDTH="3208" HEIGHT="112" BASELINE="1537 4866 4741 4854" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1537 4866 1537 4895 4737 4883 4741 4854 4733 4800 2620 4783 2616 4783 2508 4804 1579 4787 1575 4787 1570 4787 1533 4804 1537 4866"/>
+                        </Shape>
+                        <String CONTENT="Coast of Southern British Columbia. — Gyīˊi wishes to marry the daughter of one of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l42" HPOS="1458" VPOS="4891" WIDTH="3279" HEIGHT="100" BASELINE="1462 4954 4737 4945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 4954 1462 4991 4733 4991 4737 4945 4725 4891 1458 4895 1462 4954"/>
+                        </Shape>
+                        <String CONTENT="ancestors of the Nimkish tribe, who kills all her suitors. His father dissuades him at first,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l43" HPOS="1458" VPOS="4983" WIDTH="3279" HEIGHT="100" BASELINE="1462 5050 4737 5037" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 5050 1462 5083 4733 5070 4737 5037 4725 4983 1458 4987 1462 5050"/>
+                        </Shape>
+                        <String CONTENT="but finally advises him to stop, on his way, at the camp of his aunts, who tell him how to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l44" HPOS="1458" VPOS="5083" WIDTH="1354" HEIGHT="96" BASELINE="1462 5145 2812 5137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 5145 1462 5179 2808 5179 2812 5137 2800 5083 1458 5087 1462 5145"/>
+                        </Shape>
+                        <String CONTENT="act (BOAS, Indianische Sagen, p. 135)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l45" HPOS="1229" VPOS="5179" WIDTH="3512" HEIGHT="91" BASELINE="1229 5233 4741 5233" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1229 5233 1229 5270 4741 5270 4741 5233 4741 5179 1229 5179 1229 5233"/>
+                        </Shape>
+                        <String CONTENT="16. A magpie comes flying to the kamaks with news from their daughter, and sits on the chimney."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l46" HPOS="1462" VPOS="5250" WIDTH="3263" HEIGHT="116" BASELINE="1466 5333 4725 5312" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1466 5333 1466 5366 4720 5345 4725 5312 4712 5250 1462 5266 1466 5333"/>
+                        </Shape>
+                        <String CONTENT="They wish to throw something at it; but it says, “I have come with news from your daughter”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l47" HPOS="1470" VPOS="5345" WIDTH="309" HEIGHT="130" BASELINE="1475 5433 1779 5425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 5433 1475 5462 1737 5475 1741 5475 1745 5475 1750 5475 1779 5454 1779 5425 1775 5366 1720 5345 1716 5345 1712 5345 1470 5366 1475 5433"/>
+                        </Shape>
+                        <String CONTENT="(p. 173)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l48" HPOS="1366" VPOS="5445" WIDTH="3375" HEIGHT="130" BASELINE="1370 5516 4741 5500" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1366 5479 1370 5516 1370 5575 2208 5541 2700 5566 2704 5566 2862 5541 3029 5566 3033 5566 3037 5566 3100 5537 3658 5537 3862 5562 3866 5562 3870 5562 3875 5562 3904 5541 4137 5558 4141 5558 4145 5558 4150 5558 4183 5533 4416 5558 4420 5558 4737 5537 4741 5500 4729 5445 1370 5458 1366 5479"/>
+                        </Shape>
+                        <String CONTENT="A ground-spider crawls over Emeˊmqut’s body. He throws it down, saying, “Can’t you find"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l49" HPOS="1458" VPOS="5545" WIDTH="3279" HEIGHT="92" BASELINE="1462 5608 4737 5600" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 5608 1462 5637 4733 5629 4737 5600 4725 5545 1458 5550 1462 5608"/>
+                        </Shape>
+                        <String CONTENT="another place?” But the spider, turning into an old woman, replies, “Thou art wrong in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l50" HPOS="1475" VPOS="5637" WIDTH="1912" HEIGHT="96" BASELINE="1479 5700 3387 5704" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 5700 1475 5733 3383 5733 3387 5704 3383 5645 1479 5637 1479 5700"/>
+                        </Shape>
+                        <String CONTENT="throwing me: I have brought news for thee” (p. 145)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l51" HPOS="1366" VPOS="5725" WIDTH="3371" HEIGHT="100" BASELINE="1370 5800 4737 5779" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1366 5779 1370 5800 1370 5825 4737 5808 4737 5779 4725 5725 1375 5741 1366 5779"/>
+                        </Shape>
+                        <String CONTENT="A ground-spider crawls over Yiñeˊa-ñeˊut. She throws it on the ground, and says, “Have you"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l52" HPOS="1458" VPOS="5820" WIDTH="3279" HEIGHT="105" BASELINE="1462 5891 4737 5875" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 5891 1462 5925 4733 5908 4737 5875 4725 5820 1458 5833 1462 5891"/>
+                        </Shape>
+                        <String CONTENT="no other place to crawl about!” But the spider, turning into an old woman, says, “I have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l53" HPOS="1458" VPOS="5929" WIDTH="1250" HEIGHT="87" BASELINE="1458 5983 2708 5983" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1458 5983 1458 6016 2708 6016 2708 5983 2708 5929 1458 5929 1458 5983"/>
+                        </Shape>
+                        <String CONTENT="come with news for you” (p. 125)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l54" HPOS="1533" VPOS="6008" WIDTH="3208" HEIGHT="100" BASELINE="1537 6079 4741 6062" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1537 6079 1537 6108 4737 6091 4741 6062 4729 6008 1533 6020 1537 6079"/>
+                        </Shape>
+                        <String CONTENT="Coast of Southern British Columbia. — A deserted woman sends Raven with some food"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l55" HPOS="1458" VPOS="6104" WIDTH="3275" HEIGHT="91" BASELINE="1462 6166 4733 6154" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 6166 1462 6195 4733 6183 4733 6154 4720 6104 1458 6112 1462 6166"/>
+                        </Shape>
+                        <String CONTENT="to her grandmother. The grandmother takes a stone to throw at the raven; but the latter"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-417_l56" HPOS="1458" VPOS="6179" WIDTH="3079" HEIGHT="116" BASELINE="1462 6266 4537 6258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 6266 1462 6295 4537 6287 4537 6258 4529 6200 3066 6179 3062 6179 3058 6179 2970 6200 1687 6183 1683 6183 1458 6204 1462 6266"/>
+                        </Shape>
+                        <String CONTENT="says, “Don’t do that! thy grand-daughter sends me” (BOAS, Indianische Sagen, p. 133)."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

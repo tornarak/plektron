@@ -1,0 +1,175 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "92"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "away eastward in the direction of the rising sun.¹ The Buryat also offer"
+  },
+  "3": {
+   "text": "bloody sacrifices to eastern Teñrii (evil deities) only.² On the contrary, the",
+   "native": "Teñrii",
+   "resolved": "ñ = n+U+0303",
+   "meaning": {
+    "Teñrii": "evil deities"
+   },
+   "second": {
+    "41": {
+     "read": "Teñrii",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "Samoyed, like the Koryak, sacrifice reindeer to the benevolent as well as to"
+  },
+  "5": {
+   "text": "the malevolent deities.³"
+  },
+  "6": {
+   "text": "The Koryak, as we shall further see, offer bloody sacrifices mainly to the"
+  },
+  "7": {
+   "text": "Supreme Deity, to the sun, the “masters,” the spirits of killed animals, to"
+  },
+  "8": {
+   "text": "sacred rocks, in some cases to figures of kalak, and to the kalau (evil spirits).",
+   "native": "kalak kalau",
+   "meaning": {
+    "kalau": "evil spirits"
+   }
+  },
+  "9": {
+   "text": "Formerly the Reindeer Koryak used to kill reindeer in honor of their dead also."
+  },
+  "10": {
+   "text": "The conclusion may be drawn from the above, that, while among the"
+  },
+  "11": {
+   "text": "Yakut and Buryat the cult of the evil principle has gained the upper hand"
+  },
+  "12": {
+   "text": "over that of the creative forces, among the Koryak the cult of the benevolent"
+  },
+  "13": {
+   "text": "spirit is more conspicuous."
+  },
+  "14": {
+   "text": "Sacrifices are preventive, to avert a possible calamity or malady; propitia-"
+  },
+  "15": {
+   "text": "tory, to remove a disaster which has already befallen; and for giving thanks,"
+  },
+  "16": {
+   "text": "in gratitude for benefits received. Thus sacrifices are offered not only at certain"
+  },
+  "17": {
+   "text": "set times, but also on any and all occasions which may call for them. For"
+  },
+  "18": {
+   "text": "instance, sacrifices are offered to secure a happy journey, that the hunt may"
+  },
+  "19": {
+   "text": "prove successful, that a patient may be cured, that a storm may abate, that"
+  },
+  "20": {
+   "text": "a famine may come to an end, or in gratitude for a happy consummation of"
+  },
+  "21": {
+   "text": "a journey, for a recovery from disease, or for a successful hunt."
+  },
+  "22": {
+   "text": "Not unfrequently a sacrifice is promised to the Supreme Deity conditionally,"
+  },
+  "23": {
+   "text": "to be offered during a certain festival. As proof of such a promise, some"
+  },
+  "24": {
+   "text": "kind of a bright-colored rag is sewed with sinew-thread to the ear of the"
+  },
+  "25": {
+   "text": "promised animal; and the promised reindeer or dog is called inaˊtɪplɪn (“sewed",
+   "native": "inaˊtɪplɪn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "inaˊtɪplɪn": "sewed or basted to"
+   },
+   "second": {
+    "83": {
+     "read": "inaˊtɪplɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "or basted to”)."
+  },
+  "27": {
+   "text": "Almost all sacrifices are made by the family or the individual. Only the"
+  },
+  "28": {
+   "text": "sacrifice offered to the guardian of the settlement may be considered as a"
+  },
+  "29": {
+   "text": "sacrifice for the inhabitants of the entire village."
+  },
+  "30": {
+   "text": "BLOODY SACRIFICES. — While the Maritime Koryak kill only dogs as a"
+  },
+  "31": {
+   "text": "sacrifice, the Reindeer Koryak slaughter reindeer as well. Dogs are killed by"
+  },
+  "32": {
+   "text": "the Reindeer Koryak mainly as a sacrifice to the kalau. A reindeer offering",
+   "native": "kalau"
+  },
+  "33": {
+   "text": "is regarded as a more appropriate sacrifice. A white reindeer is looked upon"
+  },
+  "34": {
+   "text": "as an offering particularly gratifying to the Supreme Being."
+  },
+  "35": {
+   "text": "As a rule, when the Koryak offer sacrifices to the kalau, they do so with",
+   "native": "kalau"
+  },
+  "36": {
+   "text": "unconcealed reluctance. The sacrifice to the kalau is the price paid for",
+   "native": "kalau"
+  },
+  "37": {
+   "text": "preventing their attacks upon human beings. Some blood from the wounds"
+  },
+  "38": {
+   "text": "of dogs or reindeer sacrificed to the Supreme Being is sprinkled on the ground"
+  },
+  "39": {
+   "text": "¹ Among both the Kamchadal and the Thompson Indians we find the custom of consecrating to an idol"
+  },
+  "40": {
+   "text": "or to a spirit a certain portion of land, in which they abide. The Kamchadal did not hunt, or gather berries,"
+  },
+  "41": {
+   "text": "around the place where the sacred posts (see p. 38, Footnote 1) were standing (Krasheninnikoff, II, p. 103);"
+  },
+  "42": {
+   "text": "also, among the Thompson Indians, “roots, etc., growing near a haunted or mysterious lake should not be dug"
+  },
+  "43": {
+   "text": "or gathered” (Teit, p. 345)."
+  },
+  "44": {
+   "text": "² Mikhailovsky, Shamanism, p. 89."
+  },
+  "45": {
+   "text": "³ Potanin, IV, p. 697."
+  }
+ }
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="2-012" first="mz_2-012_l9" last="mz_2-012_l101" seen="b7ee9c462e" status="proposed" by="model:claude-opus-5-6" note="ruled table of barometric pressure, a row per month and the year; 1901 and 1902 each head three columns; the blank stub head runs down both heading rows">
+  <table>
+    <row role="label"><cell rows="2"/><cell cols="3">1901.</cell><cell cols="3">1902.</cell></row>
+    <row role="label"><cell>Average</cell><cell>Max.</cell><cell>Min.</cell><cell>Average</cell><cell>Max.</cell><cell>Min.</cell></row>
+    <row><cell>January</cell><cell>759.5</cell><cell>769.0</cell><cell>742.3</cell><cell>754.1</cell><cell>764.3</cell><cell>741.9</cell></row>
+    <row><cell>February</cell><cell>62.9</cell><cell>84.2</cell><cell>39.2</cell><cell>56.3</cell><cell>65.0</cell><cell>37.6</cell></row>
+    <row><cell>March</cell><cell>62.3</cell><cell>72.3</cell><cell>52.7</cell><cell>57.7</cell><cell>67.2</cell><cell>40.8</cell></row>
+    <row><cell>April</cell><cell>62.4</cell><cell>76.9</cell><cell>43.7</cell><cell>56.5</cell><cell>76.2</cell><cell>31.3</cell></row>
+    <row><cell>May</cell><cell>61.6</cell><cell>73.5</cell><cell>51.5</cell><cell>55.8</cell><cell>63.8</cell><cell>39.6</cell></row>
+    <row><cell>June</cell><cell>57.4</cell><cell>67.8</cell><cell>49.4</cell><cell>56.7</cell><cell>61.2</cell><cell>51.0</cell></row>
+    <row><cell>July</cell><cell>54.5</cell><cell>66.0</cell><cell>45.9</cell><cell>54.4</cell><cell>59.1</cell><cell>48.0</cell></row>
+    <row><cell>August</cell><cell>55.0</cell><cell>62.2</cell><cell>49.5</cell><cell>54.8</cell><cell>64.6</cell><cell>49.0</cell></row>
+    <row><cell>September</cell><cell>54.5</cell><cell>62.5</cell><cell>28.0</cell><cell>53.0</cell><cell>61.7</cell><cell>37.2</cell></row>
+    <row><cell>October</cell><cell>56.5</cell><cell>71.2</cell><cell>35.0</cell><cell>52.7</cell><cell>62.8</cell><cell>35.6</cell></row>
+    <row><cell>November</cell><cell>53.5</cell><cell>67.0</cell><cell>30.2</cell><cell>52.6</cell><cell>66.7</cell><cell>37.4</cell></row>
+    <row><cell>December</cell><cell>54.5</cell><cell>74.5</cell><cell>27.3</cell><cell>57.7</cell><cell>77.0</cell><cell>25.8</cell></row>
+    <row><cell>Entire year</cell><cell>757.9</cell><cell>784.2</cell><cell>727.3</cell><cell>755.2</cell><cell>777.0</cell><cell>725.8</cell></row>
+  </table>
+</patch>

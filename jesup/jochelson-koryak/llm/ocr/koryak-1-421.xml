@@ -1,0 +1,491 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-421.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-1-421.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-421" HPOS="1208" VPOS="1025" WIDTH="3546" HEIGHT="5400"><TextLine ID="mz_1-421_l1" HPOS="2341" VPOS="1025" WIDTH="1229" HEIGHT="108" BASELINE="2345 1100 3570 1091" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3550 1033 3529 1025 2362 1029 2341 1050 2345 1100 2345 1133 3566 1125 3570 1091 3566 1087 3550 1033"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l2" HPOS="4529" VPOS="1033" WIDTH="179" HEIGHT="112" BASELINE="4533 1125 4708 1116" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4695 1041 4662 1033 4529 1041 4533 1125 4533 1145 4708 1141 4708 1116 4695 1041 4695 1041"/>
+                        </Shape>
+                        <String CONTENT="377"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l3" HPOS="1520" VPOS="1233" WIDTH="3209" HEIGHT="92" BASELINE="1525 1291 4729 1300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1525 1291 1520 1316 4720 1325 4729 1300 4725 1241 1525 1233 1525 1291"/>
+                        </Shape>
+                        <String CONTENT="Bear holds his hands over a bowl, and he treats Raven to it. Raven is unable to do the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l4" HPOS="1441" VPOS="1329" WIDTH="746" HEIGHT="112" BASELINE="1445 1391 2187 1383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1441 1370 1445 1391 1445 1420 1704 1441 1708 1441 2187 1416 2187 1383 2175 1329 1450 1333 1441 1370"/>
+                        </Shape>
+                        <String CONTENT="same (Ibid., p. 106)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l5" HPOS="1512" VPOS="1416" WIDTH="2596" HEIGHT="100" BASELINE="1516 1479 4108 1491" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1516 1479 1512 1504 4100 1516 4108 1491 4104 1429 1516 1416 1516 1479"/>
+                        </Shape>
+                        <String CONTENT="Seal lets fat run off his fingers, and treats his guests to it (Ibid., p. 177)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l6" HPOS="1520" VPOS="1512" WIDTH="3213" HEIGHT="96" BASELINE="1525 1570 4733 1579" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1525 1570 1520 1600 4725 1608 4733 1579 4729 1520 1525 1512 1525 1570"/>
+                        </Shape>
+                        <String CONTENT="Coast of Northern British Columbia. — Seal holds his hands over the fire, lets the fat run"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l7" HPOS="1441" VPOS="1604" WIDTH="2604" HEIGHT="100" BASELINE="1445 1662 4045 1675" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1445 1662 1441 1691 4037 1704 4045 1675 4041 1616 1445 1604 1445 1662"/>
+                        </Shape>
+                        <String CONTENT="off his fingers, and gives it to Raven and his sister (BOAS, Ibid., p. 245)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l8" HPOS="1533" VPOS="1695" WIDTH="3200" HEIGHT="100" BASELINE="1533 1762 4733 1762" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1533 1762 1533 1795 4733 1795 4733 1762 4733 1708 1533 1695 1533 1762"/>
+                        </Shape>
+                        <String CONTENT="Young-Seal invites the Raven to a feast. She holds her hands over a dish, and grease"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l9" HPOS="1437" VPOS="1787" WIDTH="2867" HEIGHT="104" BASELINE="1441 1845 4304 1866" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1441 1845 1437 1870 4295 1891 4304 1866 4300 1808 1441 1787 1441 1845"/>
+                        </Shape>
+                        <String CONTENT="drops into the dish (BOAS: Bella Coola Indians, p. 93; Tsimshian Texts, p. 47)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l10" HPOS="1212" VPOS="1895" WIDTH="2971" HEIGHT="88" BASELINE="1212 1954 4183 1954" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1212 1937 1212 1954 1212 1983 4183 1983 4183 1954 4183 1895 1245 1895 1212 1937"/>
+                        </Shape>
+                        <String CONTENT="44. Big-Raven enters Mitiˊ’s anus as though it were an underground house (p. 169)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l11" HPOS="1345" VPOS="1979" WIDTH="3392" HEIGHT="100" BASELINE="1345 2041 4737 2041" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1345 2041 1345 2079 4737 2079 4737 2041 4733 1983 1345 1979 1345 2041"/>
+                        </Shape>
+                        <String CONTENT="Big-Raven, his wife, and his daughters put their heads into their anuses, imagining that they are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l12" HPOS="1437" VPOS="2070" WIDTH="679" HEIGHT="96" BASELINE="1441 2129 2116 2137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1441 2129 1437 2158 2108 2166 2116 2137 2112 2079 1441 2070 1441 2129"/>
+                        </Shape>
+                        <String CONTENT="travelling (p. 190)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l13" HPOS="1350" VPOS="2170" WIDTH="3387" HEIGHT="96" BASELINE="1350 2229 4737 2229" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1350 2229 1350 2266 4737 2266 4737 2229 4733 2170 1350 2170 1350 2229"/>
+                        </Shape>
+                        <String CONTENT="A little mouse is sent by his sister, the Mouse-Woman, into the anus of Annamayat in order to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l14" HPOS="1445" VPOS="2266" WIDTH="800" HEIGHT="92" BASELINE="1445 2320 2245 2320" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1445 2320 1445 2350 2241 2358 2245 2320 2245 2266 1445 2266 1445 2320"/>
+                        </Shape>
+                        <String CONTENT="make him ill (p. 223)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l15" HPOS="1341" VPOS="2350" WIDTH="2167" HEIGHT="100" BASELINE="1345 2408 3508 2420" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1345 2408 1341 2437 3500 2450 3508 2420 3504 2362 1345 2350 1345 2408"/>
+                        </Shape>
+                        <String CONTENT="Kutq enters the vulva of his wife (p. 341; STELLER, p. 263)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l16" HPOS="1345" VPOS="2437" WIDTH="2909" HEIGHT="108" BASELINE="1350 2495 4254 2516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1350 2495 1345 2529 4245 2545 4254 2516 4250 2458 1350 2437 1350 2495"/>
+                        </Shape>
+                        <String CONTENT="Kamak takes his wife on his shoulders, and his head slips into her anus (p. 293)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l17" HPOS="1529" VPOS="2545" WIDTH="3208" HEIGHT="92" BASELINE="1529 2600 4737 2600" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1529 2600 1529 2637 4733 2637 4737 2600 4729 2545 1529 2545 1529 2600"/>
+                        </Shape>
+                        <String CONTENT="Coast of Southern British Columbia. — The old man Pēˊtx˙el becomes a snake, and enters"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l18" HPOS="1450" VPOS="2637" WIDTH="1570" HEIGHT="92" BASELINE="1450 2695 3020 2695" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1450 2695 1450 2729 3020 2729 3020 2695 3020 2641 1450 2637 1450 2695"/>
+                        </Shape>
+                        <String CONTENT="Xäls’ anus (BOAS, Indianische Sagen, p. 22)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l19" HPOS="1529" VPOS="2720" WIDTH="3208" HEIGHT="100" BASELINE="1533 2783 4737 2795" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1533 2783 1529 2808 4729 2820 4737 2795 4725 2729 1533 2720 1533 2783"/>
+                        </Shape>
+                        <String CONTENT="Coast of Northern British Columbia. — Ts’ak˙ comes out at Grisly Bear’s anus (BOAS,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l20" HPOS="1458" VPOS="2816" WIDTH="933" HEIGHT="96" BASELINE="1462 2879 2391 2887" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 2879 1458 2904 2383 2912 2391 2887 2387 2825 1462 2816 1462 2879"/>
+                        </Shape>
+                        <String CONTENT="Tsimshian Texts, p. 117)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l21" HPOS="1525" VPOS="2916" WIDTH="3212" HEIGHT="92" BASELINE="1525 2975 4737 2975" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1525 2975 1525 3008 4737 3008 4737 2975 4733 2916 1525 2916 1525 2975"/>
+                        </Shape>
+                        <String CONTENT="Athapascan. — The Mink and the Weasel are sent by the Mouse into Sensible’s anus in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l22" HPOS="1441" VPOS="3004" WIDTH="1421" HEIGHT="96" BASELINE="1445 3062 2862 3070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1445 3062 1441 3091 2854 3100 2862 3070 2858 3012 1445 3004 1445 3062"/>
+                        </Shape>
+                        <String CONTENT="order to destroy him (PETITOT, p. 142)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l23" HPOS="1525" VPOS="3100" WIDTH="3216" HEIGHT="91" BASELINE="1529 3158 4741 3166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4737 3158 4725 3104 1529 3100 1529 3158 1525 3183 4733 3191 4741 3166 4737 3108 4737 3158"/>
+                        </Shape>
+                        <String CONTENT="A man cuts off the penis of a giant and enters the giant’s body through the opening"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l24" HPOS="1450" VPOS="3187" WIDTH="529" HEIGHT="125" BASELINE="1454 3245 1979 3262" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1454 3245 1450 3279 1716 3308 1720 3308 1800 3291 1841 3312 1845 3312 1850 3312 1975 3291 1979 3262 1975 3204 1454 3187 1454 3245"/>
+                        </Shape>
+                        <String CONTENT="(Ibid., p. 137)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l25" HPOS="1208" VPOS="3287" WIDTH="3529" HEIGHT="96" BASELINE="1212 3354 4737 3345" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1208 3341 1212 3354 1212 3383 4733 3379 4737 3345 4725 3287 1241 3291 1208 3341"/>
+                        </Shape>
+                        <String CONTENT="45. Mitiˊ interchanges the position of her vulva and her anus, and puts her breasts on her back (p. 169)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l26" HPOS="1525" VPOS="3375" WIDTH="3208" HEIGHT="95" BASELINE="1529 3433 4733 3441" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1529 3433 1525 3462 4725 3470 4733 3441 4729 3383 1529 3375 1529 3433"/>
+                        </Shape>
+                        <String CONTENT="Coast of Southern British Columbia. — Xäls meets a woman with her sexual organs on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l27" HPOS="1445" VPOS="3475" WIDTH="3292" HEIGHT="95" BASELINE="1445 3533 4737 3533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1445 3533 1445 3570 4737 3570 4737 3533 4712 3475 1445 3475 1445 3533"/>
+                        </Shape>
+                        <String CONTENT="her breast, and puts them in their proper place. Xäls meets a man and a woman with their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l28" HPOS="1450" VPOS="3570" WIDTH="3287" HEIGHT="96" BASELINE="1450 3625 4737 3625" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1450 3625 1450 3666 4737 3666 4737 3625 4712 3570 1450 3570 1450 3625"/>
+                        </Shape>
+                        <String CONTENT="sexual organs on their foreheads, and puts them in their proper place (BOAS, Indianische"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l29" HPOS="1450" VPOS="3658" WIDTH="508" HEIGHT="96" BASELINE="1454 3712 1958 3720" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1454 3712 1450 3745 1950 3754 1958 3720 1954 3666 1454 3658 1454 3712"/>
+                        </Shape>
+                        <String CONTENT="Sagen, p. 23)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l30" HPOS="1208" VPOS="3750" WIDTH="1954" HEIGHT="95" BASELINE="1212 3812 3162 3804" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1208 3791 1212 3812 1212 3845 3158 3837 3162 3804 3150 3750 1229 3754 1208 3791"/>
+                        </Shape>
+                        <String CONTENT="46. A woman-kala’s anus is armed with teeth (p. 166)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l31" HPOS="1525" VPOS="3841" WIDTH="3216" HEIGHT="96" BASELINE="1529 3900 4741 3908" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4737 3900 4729 3845 1529 3841 1529 3900 1525 3929 4733 3937 4741 3908 4737 3850 4737 3900"/>
+                        </Shape>
+                        <String CONTENT="Coast of Southern British Columbia. — A woman’s vagina is armed with teeth (BOAS,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l32" HPOS="1450" VPOS="3937" WIDTH="1375" HEIGHT="96" BASELINE="1454 3995 2825 4004" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1454 3995 1450 4025 2816 4033 2825 4004 2820 3945 1454 3937 1454 3995"/>
+                        </Shape>
+                        <String CONTENT="Indianische Sagen, pp. 24, 30, 66, 69)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l33" HPOS="1525" VPOS="4029" WIDTH="3216" HEIGHT="91" BASELINE="1529 4087 4741 4095" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4737 4087 4725 4033 1529 4029 1529 4087 1525 4112 4733 4120 4741 4095 4737 4037 4737 4087"/>
+                        </Shape>
+                        <String CONTENT="Athapascan. — The hero has intercourse with woman, after first breaking out teeth in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l34" HPOS="1450" VPOS="4120" WIDTH="2162" HEIGHT="96" BASELINE="1454 4179 3612 4187" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1454 4179 1450 4208 3604 4216 3612 4187 3608 4129 1454 4120 1454 4179"/>
+                        </Shape>
+                        <String CONTENT="vagina with magic staff (FARRAND, Chilcotin Indians, p. 13)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l35" HPOS="1208" VPOS="4220" WIDTH="2383" HEIGHT="92" BASELINE="1212 4283 3591 4275" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1208 4258 1212 4283 1212 4312 3591 4304 3591 4275 3579 4220 1229 4225 1208 4258"/>
+                        </Shape>
+                        <String CONTENT="47. An arrow, being shot, makes a path to the sky (pp. 293, 304)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l36" HPOS="1537" VPOS="4316" WIDTH="3204" HEIGHT="88" BASELINE="1537 4370 4741 4370" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1537 4370 1537 4404 4741 4404 4741 4370 4741 4316 1537 4316 1537 4370"/>
+                        </Shape>
+                        <String CONTENT="Coasts of Northern and Southern British Columbia. — A chain of arrows makes a path"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l37" HPOS="1454" VPOS="4400" WIDTH="3283" HEIGHT="104" BASELINE="1458 4458 4737 4475" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1458 4458 1454 4487 4729 4504 4737 4475 4716 4412 1458 4400 1458 4458"/>
+                        </Shape>
+                        <String CONTENT="to the sky (BOAS: Indianische Sagen, pp. 17, 31, 64, 65, 68, 117, 157, 173, 215, 234, 246,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l38" HPOS="1458" VPOS="4504" WIDTH="1096" HEIGHT="87" BASELINE="1458 4562 2554 4562" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1458 4562 1458 4587 2550 4591 2554 4562 2554 4504 1458 4504 1458 4562"/>
+                        </Shape>
+                        <String CONTENT="278; Tsimshian Texts, p. 88)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l39" HPOS="1533" VPOS="4587" WIDTH="3204" HEIGHT="100" BASELINE="1537 4645 4737 4654" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1537 4645 1533 4670 4729 4687 4737 4654 4725 4591 1537 4587 1537 4645"/>
+                        </Shape>
+                        <String CONTENT="Coast of Washington. — People climb arrow-chain and arrive in sky-country (FARRAND,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l40" HPOS="1454" VPOS="4662" WIDTH="2079" HEIGHT="117" BASELINE="1458 4750 3533 4737" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1458 4750 1458 4779 3529 4775 3533 4737 3525 4683 2854 4662 2850 4662 2845 4662 2762 4683 2320 4666 2316 4666 2125 4687 1487 4670 1483 4670 1479 4670 1475 4670 1454 4683 1458 4750"/>
+                        </Shape>
+                        <String CONTENT="Quinault Indians, p. 108; BOAS, Kathlamet Texts, p. 11)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l41" HPOS="1529" VPOS="4775" WIDTH="3212" HEIGHT="95" BASELINE="1533 4837 4741 4829" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1533 4837 1533 4870 4737 4862 4741 4829 4729 4775 1529 4779 1533 4837"/>
+                        </Shape>
+                        <String CONTENT="Athapascan. — Salmon-Boy makes pile of feathers, lies down, and his sister blows on the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l42" HPOS="1454" VPOS="4866" WIDTH="3241" HEIGHT="100" BASELINE="1458 4925 4695 4937" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1458 4925 1454 4954 4687 4966 4695 4937 4691 4879 1458 4866 1458 4925"/>
+                        </Shape>
+                        <String CONTENT="feathers, and the young man is carried up to the sky (FARRAND, Chilcotin Indians, p. 24)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l43" HPOS="1533" VPOS="4962" WIDTH="2542" HEIGHT="92" BASELINE="1537 5016 4075 5025" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1537 5016 1533 5045 4066 5054 4075 5025 4070 4970 1537 4962 1537 5016"/>
+                        </Shape>
+                        <String CONTENT="Two brothers are carried up to the sky by an arrow (PETITOT, p. 128)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l44" HPOS="1216" VPOS="5066" WIDTH="1796" HEIGHT="88" BASELINE="1216 5120 3012 5120" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1216 5091 1216 5120 1216 5154 3012 5154 3012 5120 3012 5066 1241 5066 1216 5091"/>
+                        </Shape>
+                        <String CONTENT="48. Arrows of kalau are invisible to men (p. 121)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l45" HPOS="1533" VPOS="5145" WIDTH="3212" HEIGHT="92" BASELINE="1537 5204 4745 5212" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4737 5150 1537 5145 1537 5204 1533 5229 4737 5237 4745 5212 4741 5187 4737 5150"/>
+                        </Shape>
+                        <String CONTENT="Coasts of Northern and Southern British Columbia. — Arrows of men are invisible to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l46" HPOS="1450" VPOS="5241" WIDTH="2495" HEIGHT="117" BASELINE="1454 5295 3945 5308" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1454 5295 1450 5333 1479 5350 1483 5350 1487 5350 1491 5350 3045 5337 3108 5358 3112 5358 3116 5358 3941 5337 3945 5308 3941 5254 1454 5241 1454 5295"/>
+                        </Shape>
+                        <String CONTENT="spirits (BOAS, Indianische Sagen, pp. 94, 99, 149, 190, 238, 254, 289)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l47" HPOS="1533" VPOS="5345" WIDTH="2521" HEIGHT="84" BASELINE="1533 5400 4054 5400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1533 5400 1533 5429 4054 5429 4054 5400 4054 5345 1533 5345 1533 5400"/>
+                        </Shape>
+                        <String CONTENT="Micmac. — The same episode (RAND, Legends of the Micmacs, p. 87)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l48" HPOS="1216" VPOS="5429" WIDTH="3529" HEIGHT="96" BASELINE="1220 5495 4745 5487" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1216 5466 1220 5495 1220 5525 4741 5520 4745 5487 4733 5429 1245 5433 1216 5466"/>
+                        </Shape>
+                        <String CONTENT="49. Emeˊmqut, in search of his brother who has been killed by the kalau, overcomes them, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l49" HPOS="1458" VPOS="5529" WIDTH="3287" HEIGHT="91" BASELINE="1458 5583 4745 5583" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1458 5583 1458 5620 4745 5620 4745 5583 4720 5529 1458 5529 1458 5583"/>
+                        </Shape>
+                        <String CONTENT="finds in their possession the skin of his brother, which is spread over a bed, like a reindeer-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l50" HPOS="1462" VPOS="5625" WIDTH="496" HEIGHT="87" BASELINE="1462 5679 1958 5679" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 5679 1462 5712 1958 5712 1958 5679 1958 5625 1462 5625 1462 5679"/>
+                        </Shape>
+                        <String CONTENT="skin (p. 130)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l51" HPOS="1370" VPOS="5704" WIDTH="2767" HEIGHT="96" BASELINE="1375 5766 4137 5770" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1375 5766 1370 5795 4129 5800 4137 5770 4133 5708 1375 5704 1375 5766"/>
+                        </Shape>
+                        <String CONTENT="Creator finds the skin of his son Big-Light in the house of the kalau (p. 176)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l52" HPOS="1541" VPOS="5804" WIDTH="3213" HEIGHT="91" BASELINE="1541 5858 4754 5858" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1541 5858 1541 5895 4754 5895 4754 5858 4754 5804 1541 5804 1541 5858"/>
+                        </Shape>
+                        <String CONTENT="Coast of Southern British Columbia. — The hero discovers the skin of his murdered friend"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l53" HPOS="1458" VPOS="5895" WIDTH="2142" HEIGHT="92" BASELINE="1462 5950 3600 5958" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 5950 1458 5979 3591 5987 3600 5958 3595 5904 1462 5895 1462 5950"/>
+                        </Shape>
+                        <String CONTENT="in the house of his enemy (BOAS, Indianische Sagen, p. 75)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l54" HPOS="1225" VPOS="5991" WIDTH="3525" HEIGHT="100" BASELINE="1225 6050 4750 6050" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1225 5995 1225 6050 1225 6091 4750 6083 4750 6050 4750 5991 1233 5991 1225 5995"/>
+                        </Shape>
+                        <String CONTENT="50. Two girls are married to two invisible kalau, who visit them at night and lie down with them,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l55" HPOS="1450" VPOS="6083" WIDTH="3291" HEIGHT="96" BASELINE="1454 6145 4741 6137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1454 6145 1454 6179 4741 6170 4741 6137 4729 6083 1450 6087 1454 6145"/>
+                        </Shape>
+                        <String CONTENT="assuming the shape of young men. Later on they become visible, and live with them openly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l56" HPOS="1458" VPOS="6166" WIDTH="317" HEIGHT="129" BASELINE="1462 6245 1775 6237" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 6245 1462 6279 1487 6295 1491 6295 1495 6295 1500 6295 1775 6270 1775 6237 1766 6183 1483 6166 1479 6166 1475 6166 1470 6166 1470 6170 1458 6179 1462 6245"/>
+                        </Shape>
+                        <String CONTENT="(p. 151)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-421_l57" HPOS="1212" VPOS="6329" WIDTH="1363" HEIGHT="96" BASELINE="1216 6391 2575 6383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1216 6391 1216 6425 2575 6416 2575 6383 2562 6329 1212 6333 1216 6391"/>
+                        </Shape>
+                        <String CONTENT="48—JESUP NORTH PACIFIC EXPED., VOL. VI."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

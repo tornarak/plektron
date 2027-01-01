@@ -1,0 +1,10 @@
+{"ref": "1-117",
+ "reviewed": {"file": "mz/zones/koryak-1-117.xml", "bands_sha256": "7ca00b2c564e921f940ea9da3166aa0286579c056521d1eb582c5ec72ad92084",
+              "lines_sha256": "ef13b50620d363d8b17736bff858560f3da8aef28162ce6e7100810eaaa7e6d6"},
+ "bands": 4,
+ "edits": [
+   {"op": "add-line", "x0": 4700, "y0": 1058, "x1": 4794, "y1": 1148,
+    "why": "the page number '85' at the right of the running head is in no line (line 0's box ends at x 3675); the convention puts a page number that is in no line right by giving it a line, and it sits on the running-head band's row"}
+ ],
+ "notes": [],
+ "questions": []}

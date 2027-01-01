@@ -1,0 +1,165 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "259"
+  },
+  "2": {
+   "text": "“Let us go home.” They walked away and came to the woods. Magpie-"
+  },
+  "3": {
+   "text": "Man had no tent. Only a few reindeer which Big-Raven had given him were"
+  },
+  "4": {
+   "text": "grazing near by. So they lived in the woods until they had eaten up all the"
+  },
+  "5": {
+   "text": "reindeer. Then they were starving."
+  },
+  "6": {
+   "text": "Finally Magpie-Man sent his wife to Big-Raven to ask for food. She"
+  },
+  "7": {
+   "text": "went, and came to her father, who asked her, “What did you come for?” —"
+  },
+  "8": {
+   "text": "“My husband sent me to ask for food. We are starving.” — “You had"
+  },
+  "9": {
+   "text": "many reindeer: how quickly you ate them up!” said Big-Raven. “We ate"
+  },
+  "10": {
+   "text": "nothing but reindeer: my husband does not procure anything else.” Her"
+  },
+  "11": {
+   "text": "father gave her nothing, saying, “You ate your share of reindeer. I have"
+  },
+  "12": {
+   "text": "nothing else to give you.”"
+  },
+  "13": {
+   "text": "Yiñeˊa-ñeˊut went home. Magpie-Man asked her, “What did you bring?”",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "14": {
+   "text": "She replied, “I brought nothing. Father said, ‘You ate up your share. I"
+  },
+  "15": {
+   "text": "have nothing else to give you.’”",
+   "second": {
+    "90": {
+     "read": "you.’”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "They went to bed. In the morning they got up very hungry. Magpie-"
+  },
+  "17": {
+   "text": "Man said to his wife, “Go and look for food.” She went. In the wilderness"
+  },
+  "18": {
+   "text": "she saw a man walking about, — a well-dressed man, who looked like a"
+  },
+  "19": {
+   "text": "trader. She went up to him. “Who are you?” he asked. “I am Yiñeˊa-ñeˊut,”",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "20": {
+   "text": "she answered. “We have nothing to eat. Magpie-Man sent me to look for"
+  },
+  "21": {
+   "text": "food.” The man said, “Come to my house.” She went to his house, and he"
+  },
+  "22": {
+   "text": "gave her a team of reindeer, sledges, and skins and poles for a tent, which"
+  },
+  "23": {
+   "text": "she took home. That man was Magpie-Man himself. He flew off ahead of"
+  },
+  "24": {
+   "text": "her, and turned into a man to meet her."
+  },
+  "25": {
+   "text": "Yiñeˊa-ñeˊut arrived home, and called out to her husband, “Magpie-Man,",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "26": {
+   "text": "see what I have brought!” He was glad to see his wife, and hopped about."
+  },
+  "27": {
+   "text": "They lived there for a short time, and then moved to Big-Raven’s. They put"
+  },
+  "28": {
+   "text": "up their tent near his house, and they lived together, killing whales. That’s all."
+  },
+  "29": {
+   "text": "Told by ᴇlwaˊaña, a Maritime Koryak woman, in the",
+   "native": "ᴇlwaˊaña",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "30": {
+   "text": "village of Kamenskoye, November, 1900."
+  },
+  "31": {
+   "text": "87. Emeˊmqut’s Marriage with the Daughter of Mountain-Sheep-Man.",
+   "native": "Emeˊmqut’s",
+   "resolved": "ˊ = U+02CA"
+  },
+  "32": {
+   "text": "Emeˊmqut went to Mountain-Sheep-Man (Kɪteˊpɪmtɪlaᵋn) to serve for his",
+   "native": "Emeˊmqut Kɪteˊpɪmtɪlaᵋn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B",
+   "meaning": {
+    "Kɪteˊpɪmtɪlaᵋn": "Mountain-Sheep-Man"
+   }
+  },
+  "33": {
+   "text": "daughter. Mountain-Sheep-Man’s tent was pitched on a rock. Emeˊmqut",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "34": {
+   "text": "married Mountain-Sheep-Man’s daughter. Her name was Immovable-Woman"
+  },
+  "35": {
+   "text": "(Naviˊli-ñeˊut). Emeˊmqut kept asking his wife and father-in-law to go to his",
+   "native": "Naviˊli-ñeˊut Emeˊmqut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Naviˊli-ñeˊut": "Immovable-Woman"
+   }
+  },
+  "36": {
+   "text": "father’s house. They did not want to go, and therefore he went away alone."
+  },
+  "37": {
+   "text": "When he returned to his wife, he took his cousin Illaˊ along, carrying him",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "38": {
+   "text": "on his back. Illaˊ was a feeble-minded, ugly, and ill-dressed man. Emeˊmqut",
+   "native": "Illaˊ Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "39": {
+   "text": "took him into the tent, and put him down near his wife’s sleeping-room. He"
+  },
+  "40": {
+   "text": "himself hid in the tent. Illaˊ went to sleep as soon as he lay down.",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  }
+ }
+}

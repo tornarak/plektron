@@ -1,0 +1,22 @@
+{
+  "ref": "2-138",
+  "reviewed": {
+    "file": "mz/zones/koryak-2-138.xml",
+    "bands_sha256": "c736ec787f5d4a746c8b1d0139315943ba8fff41258c990c27208b420004a914",
+    "lines_sha256": "fa62966cd94e64ca8966a19e683ee37b21d3810993bd16fa2f3e33dbe0ecf213"
+  },
+  "bands": 7,
+  "edits": [
+    {
+      "op": "box-line",
+      "line": 0,
+      "x0": 1220,
+      "y0": 1150,
+      "x1": 1420,
+      "y1": 1285,
+      "why": "The page number 496 at the head is one printed line, but line 0's box holds only the digit 4 while 96 stands unlined beside it; box the whole 496 on bare paper."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

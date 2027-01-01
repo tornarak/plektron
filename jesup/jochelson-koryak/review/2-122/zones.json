@@ -1,0 +1,19 @@
+{
+  "ref": "2-122",
+  "reviewed": {
+    "file": "mz/zones/koryak-2-122.xml",
+    "bands_sha256": "ef2ff6804b0e9948f76aed242b992c0e916b396af2a5ab8a99b60c02bf66d60c",
+    "lines_sha256": "017c28f6646ab7909a43c8171e3356ab95c1548ad9051c032b38ff7ebab6aef7"
+  },
+  "bands": 6,
+  "edits": [
+    {
+      "op": "split",
+      "line": 35,
+      "label": "MainZone-P",
+      "why": "line 35 opens a new paragraph: zoom at 35@0 shows its head set in ~300 px from the margin, level with the indents of lines 4, 20 and 28, while continuation lines start flush; band 5 now holds two paragraphs (28-34 ends with 'after delivery.' and 35-38 begins 'Plate xxv, Fig. 1')."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

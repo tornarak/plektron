@@ -1,0 +1,339 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-024.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-2-024.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-024" HPOS="1205" VPOS="1845" WIDTH="3546" HEIGHT="4681"><TextLine ID="mz_2-024_l1" HPOS="2228" VPOS="1845" WIDTH="1500" HEIGHT="126" BASELINE="2228 1941 3728 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3710 1858 3684 1850 3658 1850 3615 1850 3572 1850 3528 1850 3485 1850 3442 1850 3398 1850 2341 1867 2276 1845 2271 1845 2267 1845 2263 1845 2228 1919 2228 1941 2228 1971 3728 1971 3728 1941 3728 1880 3710 1858"/>
+                        </Shape>
+                        <String CONTENT="II. — THE KORYAK TRIBE."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l2" HPOS="1430" VPOS="2084" WIDTH="3317" HEIGHT="143" BASELINE="1434 2179 4747 2166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4725 2110 4682 2110 4638 2106 4595 2106 4569 2106 4552 2106 4508 2101 4465 2101 4421 2097 4378 2097 4339 2093 4244 2106 4205 2088 4205 2088 4161 2088 4153 2084 3984 2106 3932 2084 3927 2084 3923 2084 3919 2084 3862 2106 3789 2084 3784 2084 3780 2084 3632 2110 2674 2088 2670 2088 2527 2114 2401 2093 2397 2093 2393 2093 2310 2114 2111 2093 2106 2093 1430 2110 1434 2179 1434 2210 2362 2227 2367 2227 2895 2205 3151 2227 3156 2227 3455 2205 3489 2227 3494 2227 3498 2227 3502 2227 3641 2201 3710 2223 3715 2223 3719 2223 3858 2201 3901 2223 3906 2223 3910 2227 4348 2227 4348 2223 4352 2223 4356 2223 4382 2201 4508 2223 4513 2223 4517 2223 4521 2223 4556 2201 4708 2223 4712 2223 4716 2223 4721 2223 4747 2197 4747 2166 4742 2110 4725 2110"/>
+                        </Shape>
+                        <String CONTENT="THE NAME “KORYAK”. — The Koryak do not call themselves by this"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l3" HPOS="1213" VPOS="2231" WIDTH="3534" HEIGHT="100" BASELINE="1218 2301 4747 2288" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 2301 1218 2331 4742 2322 4747 2288 4734 2231 1213 2240 1218 2301"/>
+                        </Shape>
+                        <String CONTENT="name, and the exact origin of the word is unknown. Some travellers are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l4" HPOS="1209" VPOS="2331" WIDTH="3538" HEIGHT="121" BASELINE="1213 2422 4747 2413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2422 1213 2448 4738 2452 4747 2413 4742 2353 4703 2331 4699 2331 4695 2331 4690 2331 4500 2353 4075 2331 4070 2331 3823 2353 3763 2331 3758 2331 3754 2331 3520 2353 3489 2331 3485 2331 3481 2331 3190 2331 3186 2331 3182 2331 3117 2353 3013 2331 3008 2331 3004 2331 3000 2331 2969 2357 2882 2335 2878 2335 2874 2335 2739 2361 2336 2361 2271 2335 2267 2335 2263 2335 2258 2335 2193 2361 1608 2361 1573 2335 1569 2335 1565 2335 1560 2335 1209 2353 1213 2422"/>
+                        </Shape>
+                        <String CONTENT="inclined to connect the name with the Koryak word qoyaˊñɪ or qoraˊñi,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l5" HPOS="1213" VPOS="2452" WIDTH="3534" HEIGHT="122" BASELINE="1218 2543 4747 2530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 2543 1218 2574 4742 2561 4747 2530 4738 2470 2393 2452 2388 2452 2384 2452 2306 2474 1452 2457 1447 2457 1213 2478 1218 2543"/>
+                        </Shape>
+                        <String CONTENT="meaning “domesticated reindeer.” Mr. Bogoras thinks that the Cossack con-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l6" HPOS="1209" VPOS="2574" WIDTH="3538" HEIGHT="138" BASELINE="1213 2665 4747 2647" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2665 1213 2712 4742 2682 4747 2647 4738 2591 2978 2574 2973 2574 2865 2595 2098 2578 2093 2578 2089 2578 2037 2600 1790 2582 1786 2582 1209 2604 1213 2665"/>
+                        </Shape>
+                        <String CONTENT="querors created it from the word qoraˊkɪ, taken from the southeastern Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l7" HPOS="1209" VPOS="2708" WIDTH="3533" HEIGHT="121" BASELINE="1213 2769 4742 2777" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2769 1209 2803 1235 2825 1239 2825 1244 2825 1248 2829 1543 2829 1543 2825 1547 2825 1552 2825 1582 2799 1630 2825 1634 2825 1638 2829 1768 2829 1768 2825 1773 2825 1777 2825 1812 2799 1955 2825 1959 2829 2232 2829 2232 2825 2236 2825 2241 2825 2271 2799 2341 2825 2345 2825 2349 2829 2640 2829 2640 2825 2644 2825 2648 2825 2683 2799 2852 2821 2856 2821 2861 2821 2947 2799 3026 2825 3030 2825 3034 2829 3333 2829 3333 2825 3338 2825 3342 2825 3372 2803 4495 2825 4500 2825 4504 2825 4508 2825 4539 2803 4738 2803 4742 2777 4738 2717 1213 2708 1213 2769"/>
+                        </Shape>
+                        <String CONTENT="dialect, and meaning “(being) with reindeer.”¹ On the other hand, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l8" HPOS="1218" VPOS="2803" WIDTH="3524" HEIGHT="135" BASELINE="1222 2899 4742 2890" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 2899 1222 2933 4734 2938 4742 2890 4738 2829 4660 2803 4656 2803 4651 2803 4647 2803 4643 2803 4608 2825 4530 2803 4526 2803 4521 2803 4378 2825 4192 2803 4187 2803 4183 2803 4131 2825 3979 2803 3975 2803 3971 2803 3966 2803 3936 2825 3776 2803 3771 2803 3767 2803 3693 2825 3602 2803 3598 2803 3593 2803 3589 2803 3498 2825 3437 2803 3433 2803 3429 2803 3424 2803 3355 2825 3329 2803 3325 2803 3320 2803 3316 2803 3312 2803 3307 2803 3277 2825 3138 2803 3134 2803 3034 2825 2986 2803 2982 2803 2978 2803 2973 2803 2891 2829 2735 2808 2731 2808 2605 2829 2510 2808 2505 2808 2501 2808 2497 2808 2406 2829 2354 2808 2349 2808 2345 2808 2341 2808 2293 2829 2137 2808 2132 2808 2128 2808 2037 2829 1942 2808 1937 2808 1933 2808 1929 2808 1872 2829 1829 2808 1825 2808 1820 2808 1816 2808 1729 2829 1591 2808 1586 2808 1218 2821 1222 2899"/>
+                        </Shape>
+                        <String CONTENT="Yukaghir call the Koryak Kereˊki or Kereˊke (pl., Kereˊkepul). It is difficult,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l9" HPOS="1205" VPOS="2938" WIDTH="3537" HEIGHT="112" BASELINE="1209 3020 4742 3011" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3020 1209 3050 4738 3050 4742 3011 4734 2955 1248 2938 1244 2938 1239 2938 1235 2938 1205 2951 1209 3020"/>
+                        </Shape>
+                        <String CONTENT="therefore, to tell who first gave the name “Koryak” to this tribe. It only"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l10" HPOS="1209" VPOS="3076" WIDTH="3538" HEIGHT="91" BASELINE="1209 3137 4747 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3137 1209 3167 4742 3167 4747 3137 4742 3076 1209 3076 1209 3137"/>
+                        </Shape>
+                        <String CONTENT="remains to be said that there is no other word in the Yukaghir language to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l11" HPOS="1209" VPOS="3189" WIDTH="3533" HEIGHT="100" BASELINE="1213 3258 4742 3250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 3258 1213 3289 4738 3280 4742 3250 4734 3189 1209 3189 1213 3258"/>
+                        </Shape>
+                        <String CONTENT="indicate the Koryak. Similarly, the origin of the name “Keˊrek” is unknown."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l12" HPOS="1218" VPOS="3306" WIDTH="3524" HEIGHT="112" BASELINE="1218 3379 4742 3379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 3379 1218 3405 4738 3418 4742 3379 4742 3315 1218 3306 1218 3379"/>
+                        </Shape>
+                        <String CONTENT="The Keˊrek constitute the eastern branch of the Maritime Koryak, occupying"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l13" HPOS="1205" VPOS="3410" WIDTH="3542" HEIGHT="121" BASELINE="1209 3501 4747 3488" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3501 1209 3531 4742 3518 4747 3488 4738 3431 3589 3410 3585 3410 3429 3431 1244 3418 1239 3418 1235 3418 1231 3418 1205 3431 1209 3501"/>
+                        </Shape>
+                        <String CONTENT="the country between Cape Anannon and Cape Barykoff, and the name has"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l14" HPOS="1209" VPOS="3531" WIDTH="2397" HEIGHT="117" BASELINE="1209 3618 3606 3618" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3618 1209 3648 3606 3648 3606 3618 3606 3557 3463 3557 3442 3535 3442 3531 3437 3531 3433 3531 3429 3531 3424 3531 3372 3553 3342 3531 3338 3531 3333 3531 3329 3531 3325 3531 3260 3553 3238 3535 3238 3531 3234 3531 3229 3531 3225 3531 3121 3553 3004 3531 3000 3531 2995 3531 2939 3553 2744 3531 2739 3531 2735 3531 2679 3553 2505 3531 2501 3531 2497 3531 2440 3553 2336 3531 2332 3531 2328 3531 2250 3553 2150 3531 2145 3531 2141 3531 2080 3553 1959 3531 1955 3531 1950 3531 1907 3553 1890 3535 1890 3531 1885 3531 1881 3531 1877 3531 1872 3531 1825 3557 1539 3557 1517 3535 1517 3531 1513 3531 1508 3531 1504 3531 1500 3531 1452 3557 1287 3557 1265 3535 1265 3531 1261 3531 1257 3531 1252 3531 1248 3531 1209 3548 1209 3618"/>
+                        </Shape>
+                        <String CONTENT="been borrowed by the Russians from the Chukchee."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l15" HPOS="1430" VPOS="3657" WIDTH="3321" HEIGHT="108" BASELINE="1434 3739 4751 3730" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 3739 1434 3765 4747 3761 4751 3730 4742 3670 1430 3657 1434 3739"/>
+                        </Shape>
+                        <String CONTENT="The following considerations seem to favor the supposition that the name"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l16" HPOS="1213" VPOS="3787" WIDTH="3534" HEIGHT="104" BASELINE="1218 3856 4747 3843" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 3856 1218 3891 4742 3878 4747 3843 4738 3787 1213 3787 1218 3856"/>
+                        </Shape>
+                        <String CONTENT="“Koryak” was not invented by the Russians, but was borrowed from the tribes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l17" HPOS="1209" VPOS="3895" WIDTH="3538" HEIGHT="113" BASELINE="1213 3977 4747 3969" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 3977 1213 4008 4742 3999 4747 3969 4738 3904 1395 3895 1391 3895 1209 3917 1213 3977"/>
+                        </Shape>
+                        <String CONTENT="contiguous to the Koryak. In former times the Maritime people constituted"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l18" HPOS="1209" VPOS="4008" WIDTH="3533" HEIGHT="121" BASELINE="1213 4094 4742 4086" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 4094 1213 4129 4738 4121 4742 4086 4734 4029 2978 4008 2973 4008 2813 4029 1252 4012 1248 4012 1244 4012 1239 4012 1209 4025 1213 4094"/>
+                        </Shape>
+                        <String CONTENT="the majority of the Koryak tribe; while the Chukchee, particularly those with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l19" HPOS="1209" VPOS="4147" WIDTH="3533" HEIGHT="104" BASELINE="1213 4207 4742 4216" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 4207 1209 4238 4734 4251 4742 4216 4738 4155 1213 4147 1213 4207"/>
+                        </Shape>
+                        <String CONTENT="whom the Russians came in contact, belonged mainly to the Reindeer branch,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l20" HPOS="1213" VPOS="4255" WIDTH="3529" HEIGHT="113" BASELINE="1218 4337 4742 4324" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 4337 1218 4368 4738 4359 4742 4324 4734 4268 1287 4255 1283 4255 1278 4255 1213 4277 1218 4337"/>
+                        </Shape>
+                        <String CONTENT="which at present constitutes seventy-five per cent of the entire tribe.² The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l21" HPOS="1213" VPOS="4385" WIDTH="3534" HEIGHT="104" BASELINE="1218 4454 4747 4446" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 4454 1218 4489 4742 4480 4747 4446 4738 4389 1213 4385 1218 4454"/>
+                        </Shape>
+                        <String CONTENT="Russians would therefore have more reason to call the Chukchee a “Reindeer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l22" HPOS="1209" VPOS="4515" WIDTH="3538" HEIGHT="108" BASELINE="1209 4576 4747 4576" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4576 1209 4623 4742 4602 4747 4576 4742 4515 1209 4515 1209 4576"/>
+                        </Shape>
+                        <String CONTENT="people” than the Koryak. At the same time, the nearest neighbors of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l23" HPOS="1213" VPOS="4610" WIDTH="3534" HEIGHT="113" BASELINE="1213 4693 4747 4693" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 4693 1213 4723 4747 4719 4747 4693 4747 4636 4643 4610 4638 4610 4634 4610 4569 4632 4460 4610 4456 4610 4335 4632 2791 4610 2787 4610 2783 4610 2778 4610 2744 4636 2401 4636 2367 4610 2362 4610 2358 4610 2072 4610 2067 4610 1898 4632 1864 4610 1859 4610 1855 4610 1599 4610 1595 4610 1591 4610 1543 4632 1491 4610 1486 4610 1482 4610 1478 4610 1473 4610 1443 4636 1213 4636 1213 4693"/>
+                        </Shape>
+                        <String CONTENT="nomad Reindeer Koryak were, besides the Chukchee, on one side the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l24" HPOS="1213" VPOS="4740" WIDTH="3534" HEIGHT="122" BASELINE="1218 4818 4747 4805" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 4818 1218 4844 3537 4862 3541 4862 3936 4840 4703 4857 4708 4857 4712 4857 4716 4857 4747 4836 4747 4805 4738 4745 1213 4740 1218 4818"/>
+                        </Shape>
+                        <String CONTENT="Yukaghir living near the sources of the Kolyma River, and on the other side"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l25" HPOS="1205" VPOS="4853" WIDTH="3537" HEIGHT="117" BASELINE="1209 4940 4742 4922" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4940 1209 4970 4738 4953 4742 4922 4734 4866 2093 4853 2089 4853 1946 4875 1239 4857 1235 4857 1231 4857 1226 4857 1205 4870 1209 4940"/>
+                        </Shape>
+                        <String CONTENT="the Kamchadal, who had no nomad members among themselves. If the name"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l26" HPOS="1218" VPOS="4979" WIDTH="3524" HEIGHT="108" BASELINE="1218 5052 4742 5052" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5052 1218 5087 4742 5087 4742 5052 4742 4992 1218 4979 1218 5052"/>
+                        </Shape>
+                        <String CONTENT="“Koryak” is connected with the word qoraˊkɪ (“being with reindeer”), this name"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l27" HPOS="1205" VPOS="5087" WIDTH="3529" HEIGHT="117" BASELINE="1209 5174 4734 5165" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5174 1209 5204 4729 5195 4734 5165 4725 5109 2969 5087 2965 5087 2800 5109 1473 5091 1469 5091 1205 5113 1209 5174"/>
+                        </Shape>
+                        <String CONTENT="may have been given to the Koryak by the Kamchadal or the Yukaghir."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l28" HPOS="1205" VPOS="5200" WIDTH="3533" HEIGHT="130" BASELINE="1209 5295 4738 5282" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5295 1209 5330 4734 5321 4738 5282 4729 5221 3836 5200 3832 5200 3481 5221 2449 5204 2445 5204 2440 5204 2375 5230 1205 5230 1209 5295"/>
+                        </Shape>
+                        <String CONTENT="It may be noted here that the Yukaghir word Kereˊke, or Kereˊki, is evidently"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l29" HPOS="1209" VPOS="5330" WIDTH="3525" HEIGHT="121" BASELINE="1209 5412 4734 5412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5412 1209 5442 4729 5451 4734 5412 4734 5356 4066 5330 4062 5330 4057 5330 4053 5330 4023 5356 3728 5356 3667 5330 3663 5330 3658 5330 3385 5351 3316 5330 3312 5330 3307 5330 3039 5351 2930 5330 2926 5330 2921 5330 2852 5351 2670 5330 2666 5330 2557 5351 2475 5330 2471 5330 2466 5330 2462 5330 2401 5351 2293 5330 2289 5330 2063 5351 2002 5330 1998 5330 1994 5330 1760 5351 1699 5330 1695 5330 1690 5330 1686 5330 1604 5351 1434 5330 1430 5330 1426 5330 1356 5351 1252 5330 1248 5330 1244 5330 1239 5330 1209 5347 1209 5412"/>
+                        </Shape>
+                        <String CONTENT="the Koryak word qoraˊkɪ, in which the vowels a and o are changed into e,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l30" HPOS="1205" VPOS="5447" WIDTH="2549" HEIGHT="117" BASELINE="1209 5533 3754 5525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5533 1209 5564 3750 5555 3754 5525 3745 5447 2540 5447 2536 5447 2531 5447 2449 5468 1465 5451 1460 5451 1205 5473 1209 5533"/>
+                        </Shape>
+                        <String CONTENT="according to the Yukaghir rules of harmony of sounds.³"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l31" HPOS="1417" VPOS="5585" WIDTH="3325" HEIGHT="100" BASELINE="1421 5650 4742 5642" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1421 5650 1421 5685 4738 5676 4742 5642 4729 5585 1417 5585 1421 5650"/>
+                        </Shape>
+                        <String CONTENT="From a comparison of the words which have apparently some connection"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l32" HPOS="1209" VPOS="5711" WIDTH="3538" HEIGHT="95" BASELINE="1209 5772 4747 5772" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5772 1209 5806 4742 5806 4747 5772 4742 5711 1209 5711 1209 5772"/>
+                        </Shape>
+                        <String CONTENT="with the formation of the name, it may be concluded that “Koˊrak” would be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l33" HPOS="1205" VPOS="5806" WIDTH="3529" HEIGHT="122" BASELINE="1209 5893 4734 5884" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5893 1209 5928 4729 5919 4734 5884 4725 5806 1257 5806 1252 5806 1248 5806 1205 5824 1209 5893"/>
+                        </Shape>
+                        <String CONTENT="the more correct spelling of it; but I retain its modified transcription “Koryak”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l34" HPOS="1408" VPOS="6088" WIDTH="1739" HEIGHT="91" BASELINE="1413 6144 3147 6153" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1413 6144 1408 6170 3138 6179 3147 6153 3143 6097 1413 6088 1413 6144"/>
+                        </Shape>
+                        <String CONTENT="¹ Bogoras, The Chukchee, Vol. VII of this series, p. 19."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l35" HPOS="1408" VPOS="6175" WIDTH="720" HEIGHT="86" BASELINE="1408 6227 2128 6227" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 6227 1408 6261 2128 6261 2128 6227 2128 6175 1408 6175 1408 6227"/>
+                        </Shape>
+                        <String CONTENT="² See Patkanov, p. 66."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l36" HPOS="1421" VPOS="6253" WIDTH="3321" HEIGHT="95" BASELINE="1421 6305 4742 6305" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1421 6305 1421 6348 4742 6348 4742 6305 4742 6253 1421 6253 1421 6305"/>
+                        </Shape>
+                        <String CONTENT="³ See W. Jochelson, Essay on the Grammar of the Yukaghir Language (Supplement to American Anthropolo-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l37" HPOS="1209" VPOS="6339" WIDTH="1110" HEIGHT="96" BASELINE="1209 6396 2319 6396" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 6396 1209 6435 2319 6435 2319 6396 2319 6339 1209 6339 1209 6396"/>
+                        </Shape>
+                        <String CONTENT="gist, N. S., 1905, Vol. VII, p. 373)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-024_l38" HPOS="2865" VPOS="6409" WIDTH="234" HEIGHT="117" BASELINE="2874 6491 3099 6478" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2874 6491 2874 6526 3095 6517 3099 6478 3086 6409 2865 6417 2874 6491"/>
+                        </Shape>
+                        <String CONTENT="[406]"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

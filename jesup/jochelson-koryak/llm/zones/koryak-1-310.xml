@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-310.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness zones accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/koryak-1-310.xml; in.bands_sha256: 7379f7a8d57e6bac011a62d16be3b2c7a85e7ae2f559b7e2da8114c28cf1ee30; in.bands_by: harness zones predict --decode dp; in.verdict: review/1-310/zones.json; in.verdict_sha256: 78799cfb9a3010265925ae56dace2ea6a9e226e06eb8b3c896661cbab9f469c1; in.verdict_by: model:deepseek-v4p1-flash-1214</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="RunningTitleZone" DESCRIPTION="block type RunningTitleZone"/>
+    <OtherTag ID="BT2" LABEL="MainZone-Continued" DESCRIPTION="block type MainZone-Continued"/>
+    <OtherTag ID="BT3" LABEL="MainZone-P" DESCRIPTION="block type MainZone-P"/>
+    <OtherTag ID="BT4" LABEL="MainZone-Other" DESCRIPTION="block type MainZone-Other"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="1356" VPOS="1017" WIDTH="3534" HEIGHT="200" ID="dp_1-310_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1356 1017 4890 1017 4890 1217 1356 1217"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1356" VPOS="1267" WIDTH="3534" HEIGHT="233" ID="dp_1-310_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1356 1267 4890 1267 4890 1500 1356 1500"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1356" VPOS="1500" WIDTH="3534" HEIGHT="150" ID="dp_1-310_003" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="1356 1500 4890 1500 4890 1650 1356 1650"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1356" VPOS="1717" WIDTH="3534" HEIGHT="250" ID="dp_1-310_004" TAGREFS="BT4">
+          <Shape>
+            <Polygon POINTS="1356 1717 4890 1717 4890 1967 1356 1967"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1356" VPOS="2100" WIDTH="3534" HEIGHT="167" ID="dp_1-310_005" TAGREFS="BT4">
+          <Shape>
+            <Polygon POINTS="1356 2100 4890 2100 4890 2267 1356 2267"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1356" VPOS="2383" WIDTH="3534" HEIGHT="755" ID="dp_1-310_006" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="1356 2383 4890 2383 4890 3138 1356 3138"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1356" VPOS="3138" WIDTH="3534" HEIGHT="598" ID="dp_1-310_007" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="1356 3138 4890 3138 4890 3736 1356 3736"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1356" VPOS="3736" WIDTH="3534" HEIGHT="1200" ID="dp_1-310_008" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="1356 3736 4890 3736 4890 4936 1356 4936"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1356" VPOS="4936" WIDTH="3534" HEIGHT="1081" ID="dp_1-310_009" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="1356 4936 4890 4936 4890 6017 1356 6017"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1356" VPOS="6150" WIDTH="3534" HEIGHT="158" ID="dp_1-310_010" TAGREFS="BT4">
+          <Shape>
+            <Polygon POINTS="1356 6150 4890 6150 4890 6308 1356 6308"/>
+          </Shape>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

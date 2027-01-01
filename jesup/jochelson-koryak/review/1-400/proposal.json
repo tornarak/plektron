@@ -1,0 +1,172 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "356"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "Some of the Athapascan traditions recorded by Chapman¹ and Boas² show"
+  },
+  "3": {
+   "text": "the same characteristic traits. Some of the tales of Dr. Boas’s collection"
+  },
+  "4": {
+   "text": "particularly recall the Koryak myths; for example, the traditions of Cloud-"
+  },
+  "5": {
+   "text": "Woman and of the cannibals (xūdēlᴇˊ).³",
+   "native": "xūdēlᴇˊ",
+   "resolved": "ū = u+U+0304 | ē = e+U+0304 | ᴇ = U+1D07 | ˊ = U+02CA",
+   "meaning": {
+    "xūdēlᴇˊ": "cannibals"
+   },
+   "as_typed": "Woman and of the cannibals ({?xu=de=le_'}).³",
+   "second": {
+    "85": {
+     "read": "(xūdēlᴇˊ).³",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "Judging from the contents of their myths, the Koryak world is quite"
+  },
+  "7": {
+   "text": "narrow: the wanderings of the heroes are limited in space and time, and their"
+  },
+  "8": {
+   "text": "adventures are simple. It goes without saying that they cannot be compared"
+  },
+  "9": {
+   "text": "with the heroes of the Mongol-Turk tales, who fly over a number of worlds"
+  },
+  "10": {
+   "text": "on their iron steeds,⁴ and whose wanderings and battles last for several gener-"
+  },
+  "11": {
+   "text": "ations. They are inferior even to the wanderers of the myths of the American"
+  },
+  "12": {
+   "text": "coast of the Pacific, who usually visit various places, have many encounters"
+  },
+  "13": {
+   "text": "and adventures, and travel for a considerable time. The wanderings of Big-"
+  },
+  "14": {
+   "text": "Raven and his children take place within the limits of a narrow horizon. From"
+  },
+  "15": {
+   "text": "the seashore he goes to the Reindeer people, into the open tundra, up the"
+  },
+  "16": {
+   "text": "river, or to some island. The hero seldom goes to the other side of the sea."
+  },
+  "17": {
+   "text": "The journey to the heavenly village, or the descent into the lower world, takes"
+  },
+  "18": {
+   "text": "place very quickly, as if the sky were not far from the earth. The sojourn"
+  },
+  "19": {
+   "text": "there of the travellers is not permanent. Only in one tale⁵ we find that"
+  },
+  "20": {
+   "text": "Emeˊmqut, who became separated from the reindeer-train which was lifting",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "{Eme'mqut}, who became separated from the reindeer-train which was lifting"
+  },
+  "21": {
+   "text": "Big-Raven up to heaven, had time to grow up on earth from a boy to a"
+  },
+  "22": {
+   "text": "young man, and to marry, before Big-Raven came down to earth again."
+  },
+  "23": {
+   "text": "The social organization of the Koryak also exercises a certain influence"
+  },
+  "24": {
+   "text": "on the contents of their myths; and we find in them many of the American"
+  },
+  "25": {
+   "text": "episodes changed, and adapted to the Koryak understanding of family and"
+  },
+  "26": {
+   "text": "social relations. True, Big-Raven, like the totem representatives of the Indians,"
+  },
+  "27": {
+   "text": "appears as the common ancestor of the Koryak as a tribe, and in the whale"
+  },
+  "28": {
+   "text": "festival we have the germ of a communal organization; but the ideas connected"
+  },
+  "29": {
+   "text": "with the secret societies of tribes, such as the Kwakiutl, with chieftaincy, like"
+  },
+  "30": {
+   "text": "that of most Indian tribes, and clans, are foreign to the Koryak. The highest"
+  },
+  "31": {
+   "text": "social unit of the Koryak is a large family, whose members are connected by"
+  },
+  "32": {
+   "text": "ties of consanguinity and by hereditary guardians and amulets. The guardians"
+  },
+  "33": {
+   "text": "rotecting one family are dangerous to families hostile to it. Thus the guardians",
+   "misprint": {
+    "rotecting": "protecting"
+   }
+  },
+  "34": {
+   "text": "prevent one family from entering into too close relations with other families."
+  },
+  "35": {
+   "text": "Marriages between the families, however, destroy this exclusiveness, make friends"
+  },
+  "36": {
+   "text": "of their guardians, and, such a union once established, it is endeavored to"
+  },
+  "37": {
+   "text": "strengthen it by new marriages. Such relations between families find their"
+  },
+  "38": {
+   "text": "¹ Chapman, Athapascan Traditions from the Lower Yukon (Journal of American Folk-Lore, Vol. XIV,"
+  },
+  "39": {
+   "text": "pp. 180-185), 1903."
+  },
+  "40": {
+   "text": "² F. Boas, Traditions of the Tsets’āˊut (Journal of American Folk-Lore, Vol. IX, pp. 257-268; Vol. X,",
+   "native": "Tsets’āˊut",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+   "second": {
+    "33": {
+     "read": "Tsets’āˊut",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "pp. 35-48), 1896, 1897."
+  },
+  "42": {
+   "text": "³ Ibid., Vol. IX, p. 265; Vol. X, p. 44."
+  },
+  "43": {
+   "text": "⁴ In one Yakut tale the hero flies over thirty heavens; and that of an Altai tale, over three hundred"
+  },
+  "44": {
+   "text": "heavens (Potanin, IV, p. 564)."
+  },
+  "45": {
+   "text": "⁵ Tale 95, p. 280."
+  }
+ }
+}

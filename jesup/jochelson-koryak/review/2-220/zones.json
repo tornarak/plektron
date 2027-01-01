@@ -1,0 +1,10 @@
+{"ref": "2-220",
+ "reviewed": {"file": "mz/zones/koryak-2-220.xml", "bands_sha256": "806c56fe2e50dd72b39f4b3f3b4059a4e9a4bbf3d17c4dba6b809ee44e18ee17",
+              "lines_sha256": "535c7e7b2253e8bec756eb3eb8f8bb4f1fb1f77f5588c6bc7b53bcacc447331e"},
+ "bands": 9,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "line 17 'Koryak bucket has two loops sewed on near the mouth.' is in the narrow column at hpos 2154, flush with line 16 (hpos 2145) and mid-sentence after 'while the'; it continues the paragraph of band 2 (MainZone-Continued), so the band boundary cuts a paragraph and merges into the band above."},
+   {"op": "merge", "band": 4, "why": "lines 18-21 also sit at hpos 2154-2158, flush with the narrow column above and running straight on ('To these loops...' to '...Indian tribes.'); the whole is one MainZone-Continued paragraph that began on the page before, so band 4 merges with the band above."}
+ ],
+ "notes": [],
+ "questions": []}

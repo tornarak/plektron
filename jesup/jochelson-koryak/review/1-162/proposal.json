@@ -1,0 +1,236 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "118"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "Big-Raven carried on an incessant struggle with the kalau, and now he guards",
+   "native": "kalau"
+  },
+  "3": {
+   "text": "his children against them."
+  },
+  "4": {
+   "text": "There are some cases in which the invisible living essence of an object"
+  },
+  "5": {
+   "text": "offers itself to a person as his guardian. Krasheninnikoff’s tale of the “Stone"
+  },
+  "6": {
+   "text": "Wife”¹ may be classed among such phenomena. It is told in this story, that"
+  },
+  "7": {
+   "text": "a Koryak once picked up a stone in his pathway. The stone blew at him."
+  },
+  "8": {
+   "text": "He was frightened, threw it away, and afterward began to feel ill. Then he"
+  },
+  "9": {
+   "text": "searched for the stone, took it along, and called it his wife. Thereupon he"
+  },
+  "10": {
+   "text": "recovered from his illness.² Another example of objects offering themselves"
+  },
+  "11": {
+   "text": "as guardians may be found in the worm amulet.³ In this case an incantation"
+  },
+  "12": {
+   "text": "cannot be dispensed with, since it increases the power of the guardian who"
+  },
+  "13": {
+   "text": "has offered his services. It should be remarked, however, that an incantation"
+  },
+  "14": {
+   "text": "does not possess unlimited power; and from time to time the Koryak must"
+  },
+  "15": {
+   "text": "repeat the incantations over their guardians, that they may retain their power."
+  },
+  "16": {
+   "text": "The shaman spirits (eˊñeñ⁴) belong to the class of guardians who offer",
+   "native": "eˊñeñ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "eˊñeñ": "shaman spirits"
+   },
+   "as_typed": "The shaman spirits ({e'n~en~}⁴) belong to the class of guardians who offer"
+  },
+  "17": {
+   "text": "their services to certain persons who afterwards become shamans; but they are"
+  },
+  "18": {
+   "text": "more powerful than other guardians."
+  },
+  "19": {
+   "text": "Side by side with the animate and anthropomorphic essence of objects"
+  },
+  "20": {
+   "text": "and phenomena of nature in general, are also the owners or masters (eˊtɪns)",
+   "native": "eˊtɪns",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "eˊtɪns": "owners or masters"
+   },
+   "as_typed": "and phenomena of nature in general, are also the owners or masters ({?e'ti_ns})"
+  },
+  "21": {
+   "text": "ruling over certain classes of things, or over large objects. The Supreme"
+  },
+  "22": {
+   "text": "Being is also an owner, since he is the master of the upper world, of heaven."
+  },
+  "23": {
+   "text": "The master of the sea, and the master of the forest or river, are also called eˊtɪns.",
+   "native": "eˊtɪns",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "eˊtɪns": "master"
+   },
+   "as_typed": "The master of the sea, and the master of the forest or river, are also called {?e'ti_ns}."
+  },
+  "24": {
+   "text": "Pičvuˊčin, the god of hunting, who is common to the Koryak, the Kamchadal,⁵ and",
+   "native": "Pičvuˊčin",
+   "resolved": "č = c+U+030C | ˊ = U+02CA",
+   "meaning": {
+    "Pičvuˊčin": "the god of hunting"
+   },
+   "as_typed": "{?Pic^vu'c^in}, the god of hunting, who is common to the Koryak, the Kamchadal,⁵ and"
+  },
+  "25": {
+   "text": "the Chukchee,⁶ is the master of wild reindeer and other wild animals.",
+   "second": {
+    "13": {
+     "read": "Chukchee,⁶",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "As stated above, the idea of “masters” is to be regarded as a higher"
+  },
+  "27": {
+   "text": "stage of religious consciousness as compared with that in which the animate"
+  },
+  "28": {
+   "text": "essence of the object is identified or merged with the object itself. The idea"
+  },
+  "29": {
+   "text": "of masters or owners is very little developed among the Koryak. It has"
+  },
+  "30": {
+   "text": "attained a higher degree of development among the Chukchee, and a still"
+  },
+  "31": {
+   "text": "higher one among the Yukaghir, who believe that not only classes of objects,"
+  },
+  "32": {
+   "text": "but also individual objects, have masters, who are called Poˊgil (pl. Pogiˊlpe).",
+   "native": "Poˊgil Pogiˊlpe",
+   "resolved": "ˊ = U+02CA",
+   "doubt": {
+    "Poˊgil": "g may be g̣",
+    "Pogiˊlpe": "g may be g̣"
+   },
+   "language": {
+    "Poˊgil": "yux",
+    "Pogiˊlpe": "yux"
+   },
+   "meaning": {
+    "Poˊgil": "masters",
+    "Pogiˊlpe": "masters (pl.)"
+   },
+   "as_typed": "but also individual objects, have masters, who are called {?Po'gil} (pl. {?Pogi'lpe}).",
+   "second": {
+    "76": {
+     "read": "Poˊgil",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "92": {
+     "read": "Pogiˊlpe).",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "93": {
+     "read": "Pogiˊlpe).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "33": {
+   "text": "The identification of an object with its living essence is common to the"
+  },
+  "34": {
+   "text": "Koryak and to the Indians of North America. The idea of “owners” is found"
+  },
+  "35": {
+   "text": "¹ Krasheninnikoff, II, p. 222."
+  },
+  "36": {
+   "text": "² The tornaq of the Eskimo are very much like this kind of guardian. They live in stones which roll",
+   "native": "tornaq",
+   "language": {
+    "tornaq": "ypk"
+   }
+  },
+  "37": {
+   "text": "down the hills during the thawing of the snow. These tornaq ask the Eskimo they meet with, whether they",
+   "native": "tornaq",
+   "language": {
+    "tornaq": "ypk"
+   }
+  },
+  "38": {
+   "text": "wish to take them as their guardians. In case of an affirmative reply, the stone rolls over, accompanying the"
+  },
+  "39": {
+   "text": "man (Boas, Central Eskimo, p. 591); but the tornaq is regarded as an owner (inua) residing in the stone. It",
+   "native": "tornaq inua",
+   "meaning": {
+    "inua": "owner"
+   },
+   "language": {
+    "tornaq": "ypk",
+    "inua": "ypk"
+   }
+  },
+  "40": {
+   "text": "is worthy of note here, that stones play the rôle of guardians also among the Indians. The Teton, a division",
+   "resolved": "ô = o+U+0302",
+   "as_typed": "is worthy of note here, that stones play the {ro+le} of guardians also among the Indians. The Teton, a division"
+  },
+  "41": {
+   "text": "of the Dakota, regard certain small stones as mysterious, and it is said that in former days a man had one as"
+  },
+  "42": {
+   "text": "his helper or servant (Dorsey, Teton Folk-Lore, in American Anthropologist, Vol. II, 1889, p. 153)."
+  },
+  "43": {
+   "text": "³ See p. 43."
+  },
+  "44": {
+   "text": "⁴ At present the Koryak also call the Christian God by the name eˊñeñ.",
+   "native": "eˊñeñ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "language": {
+    "eˊñeñ": "kpy"
+   },
+   "as_typed": "⁴ At present the Koryak also call the Christian God by the name {e'n~en~}."
+  },
+  "45": {
+   "text": "⁵ Krasheninnikoff (II, p. 102) calls it Pilaˊhčuč; and Steller (p. 266), Billukai or Billučet.",
+   "native": "Pilaˊhčuč Billukai Billučet",
+   "resolved": "č = c+U+030C | ˊ = U+02CA",
+   "as_typed": "⁵ Krasheninnikoff (II, p. 102) calls it {?Pila'hc^uc^}; and Steller (p. 266), Billukai or {?Billuc^et}."
+  },
+  "46": {
+   "text": "⁶ Bogoras, Anthropologist, p. 628."
+  }
+ }
+}

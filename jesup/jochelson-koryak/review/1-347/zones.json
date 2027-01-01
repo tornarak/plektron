@@ -1,0 +1,11 @@
+{"ref": "1-347",
+ "reviewed": {"file": "mz/zones/koryak-1-347.xml",
+              "bands_sha256": "3080e132a2083c8d50d2d96febd096cbc7c0152354374d92675f082860723ebe",
+              "lines_sha256": "7bfff0d7aa6e5775d0c7548f47e0a345c2c11812dc27600e07be823c058ef085"},
+ "bands": 8,
+ "edits": [
+   {"op": "absorb", "line": 43, "into": "above",
+    "why": "line 43 'of Talovka, Dec. 30, 1900.' is the second line of the 'Told by …' attribution begun at line 42 (band 8); the convention puts the attribution's second line with its band, and it is left in no band"}
+ ],
+ "notes": [],
+ "questions": []}

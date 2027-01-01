@@ -1,0 +1,533 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "760"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "ᴇllaᵋˊ (vaˊva, aˊmma, terms of endear-",
+   "native": "ᴇllaᵋˊ vaˊva aˊmma",
+   "resolved": "ᴇ = U+1D07 | ᵋ = U+1D4B | ˊ = U+02CA",
+   "meaning": {
+    "ᴇllaᵋˊ": "Mother.",
+    "vaˊva": "terms of endear-",
+    "aˊmma": "terms of endear-"
+   },
+   "note": "tall right brace } spans lines 2-3",
+   "class": "layout",
+   "second": {
+    "90": {
+     "read": "endear-",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "28": {
+     "read": "ᴇllaᵋˊ (vaˊva, aˊmma,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "ment used by Reindeer Koryak)"
+  },
+  "4": {
+   "text": "Mother."
+  },
+  "5": {
+   "text": "ᴇˊnpɪčɪket (dual of ᴇˊnpɪč, “the fathers”)",
+   "native": "ᴇˊnpɪčɪket ᴇˊnpɪč",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ɪ = U+026A | č = c+U+030C",
+   "breakdown": {
+    "ᴇˊnpɪčɪket": "dual of ᴇˊnpɪč"
+   },
+   "meaning": {
+    "ᴇˊnpɪčɪket": "Parents.",
+    "ᴇˊnpɪč": "“the fathers”"
+   },
+   "second": {
+    "19": {
+     "read": "ᴇˊnpɪčɪket (dual of",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "56": {
+     "read": "“the fathers”)",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "89": {
+     "read": "",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "Parents."
+  },
+  "7": {
+   "text": "Qaitakaˊḷñɪn",
+   "native": "Qaitakaˊḷñɪn",
+   "resolved": "ˊ = U+02CA | ḷ = l+U+0323 | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "Qaitakaˊḷñɪn": "Brother."
+   },
+   "second": {
+    "50": {
+     "read": "Qaitakaˊḷñɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "Brother."
+  },
+  "9": {
+   "text": "ᴇniˊnelaᵋn",
+   "native": "ᴇniˊnelaᵋn",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ᵋ = U+1D4B",
+   "meaning": {
+    "ᴇniˊnelaᵋn": "Eldest brother."
+   },
+   "second": {
+    "50": {
+     "read": "ᴇniˊnelaᵋn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "Eldest brother."
+  },
+  "11": {
+   "text": "ᴇtčaˊñɪ",
+   "native": "ᴇtčaˊñɪ",
+   "resolved": "ᴇ = U+1D07 | č = c+U+030C | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "ᴇtčaˊñɪ": "Younger brother."
+   },
+   "second": {
+    "50": {
+     "read": "ᴇtčaˊñɪ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "Younger brother."
+  },
+  "13": {
+   "text": "Čāˊkɪt",
+   "native": "Čāˊkɪt",
+   "resolved": "Č = C+U+030C | ā = a+U+0304 | ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "Čāˊkɪt": "Sister."
+   },
+   "doubt": {
+    "Čāˊkɪt": "Čäˊkɪt (bar over a could be a joined diaeresis)"
+   },
+   "second": {
+    "50": {
+     "read": "Čāˊkɪt",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "14": {
+   "text": "Sister."
+  },
+  "15": {
+   "text": "Enpɪˊčɪ-čāˊkɪt",
+   "native": "Enpɪˊčɪ-čāˊkɪt",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ā = a+U+0304",
+   "meaning": {
+    "Enpɪˊčɪ-čāˊkɪt": "Eldest sister."
+   },
+   "doubt": {
+    "Enpɪˊčɪ-čāˊkɪt": "Enpɪˊčɪ-čäˊkɪt (bar over a could be a joined diaeresis)"
+   },
+   "second": {
+    "50": {
+     "read": "Enpɪˊčɪ-čāˊkɪt",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "Eldest sister."
+  },
+  "17": {
+   "text": "Ñenča-čāˊkɪt",
+   "native": "Ñenča-čāˊkɪt",
+   "resolved": "Ñ = N+U+0303 | č = c+U+030C | ā = a+U+0304 | ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "Ñenča-čāˊkɪt": "Younger sister."
+   },
+   "doubt": {
+    "Ñenča-čāˊkɪt": "Ñenča-čäˊkɪt (bar over a could be a joined diaeresis)"
+   },
+   "second": {
+    "50": {
+     "read": "Ñenča-čāˊkɪt",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "Younger sister."
+  },
+  "19": {
+   "text": "Yɪḷaˊḷñɪ-tuˊmg̣ɪn (female cousin, ñaˊu-yɪḷaˊlñɪ-tuˊmg̣ɪn)",
+   "native": "Yɪḷaˊḷñɪ-tuˊmg̣ɪn ñaˊu-yɪḷaˊlñɪ-tuˊmg̣ɪn",
+   "resolved": "ɪ = U+026A | ḷ = l+U+0323 | ˊ = U+02CA | ñ = n+U+0303 | g̣ = g+U+0323",
+   "meaning": {
+    "Yɪḷaˊḷñɪ-tuˊmg̣ɪn": "Cousin, paternal and maternal.",
+    "ñaˊu-yɪḷaˊlñɪ-tuˊmg̣ɪn": "female cousin"
+   },
+   "second": {
+    "22": {
+     "read": "Yɪḷaˊḷñɪ-tuˊmg̣ɪn (female",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "80": {
+     "read": "u-yɪḷaˊlñɪ-tuˊmg̣ɪn)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "20": {
+   "text": "Cousin, paternal and maternal."
+  },
+  "21": {
+   "text": "Kmiñɪn¹ or akɪk",
+   "native": "Kmiñɪn akɪk",
+   "resolved": "ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "Kmiñɪn": "Son.",
+    "akɪk": "Son."
+   },
+   "second": {
+    "23": {
+     "read": "Kmiñɪn¹ or akɪk",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "86": {
+     "read": "",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "Son."
+  },
+  "23": {
+   "text": "Yiˊḷñɪ-kmiˊñɪn (“linked son”)",
+   "native": "Yiˊḷñɪ-kmiˊñɪn",
+   "resolved": "ˊ = U+02CA | ḷ = l+U+0323 | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "Yiˊḷñɪ-kmiˊñɪn": "Grandson. (“linked son”)"
+   },
+   "second": {
+    "24": {
+     "read": "Yiˊḷñɪ-kmiˊñɪn (“linked son”)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "24": {
+   "text": "Grandson."
+  },
+  "25": {
+   "text": "Ñavaˊkɪk",
+   "native": "Ñavaˊkɪk",
+   "resolved": "Ñ = N+U+0303 | ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "Ñavaˊkɪk": "Daughter."
+   },
+   "second": {
+    "50": {
+     "read": "Ñavaˊkɪk",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "Daughter."
+  },
+  "27": {
+   "text": "Yiˊḷñɪ-ñavakɪk (“linked daughter”)",
+   "native": "Yiˊḷñɪ-ñavakɪk",
+   "resolved": "ˊ = U+02CA | ḷ = l+U+0323 | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "Yiˊḷñɪ-ñavakɪk": "Grand-daughter. (“linked daughter”)"
+   },
+   "second": {
+    "21": {
+     "read": "Yiˊḷñɪ-ñavakɪk (“linked",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "Grand-daughter."
+  },
+  "29": {
+   "text": "Illawaˊ (niece, ñaˊu-illawaˊ)²",
+   "native": "Illawaˊ ñaˊu-illawaˊ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Illawaˊ": "Brother’s or sister’s child. (niece)",
+    "ñaˊu-illawaˊ": "niece"
+   },
+   "second": {
+    "50": {
+     "read": "Illawaˊ (niece, ñaˊu-illawaˊ)²",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "Brother’s or sister’s child."
+  },
+  "31": {
+   "text": "AFFINITY."
+  },
+  "32": {
+   "text": "Mataˊlaᵋn",
+   "native": "Mataˊlaᵋn",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B",
+   "meaning": {
+    "Mataˊlaᵋn": "Father-in-law and brother-in-law."
+   },
+   "second": {
+    "50": {
+     "read": "Mataˊlaᵋn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "33": {
+   "text": "Father-in-law and brother-in-law."
+  },
+  "34": {
+   "text": "Ñaˊu-nataˊlaᵋn",
+   "native": "Ñaˊu-nataˊlaᵋn",
+   "resolved": "Ñ = N+U+0303 | ˊ = U+02CA | ᵋ = U+1D4B",
+   "meaning": {
+    "Ñaˊu-nataˊlaᵋn": "Mother-in-law and sister-in-law."
+   },
+   "second": {
+    "50": {
+     "read": "Ñaˊu-nataˊlaᵋn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "Mother-in-law and sister-in-law."
+  },
+  "36": {
+   "text": "Intɪˊwulpi",
+   "native": "Intɪˊwulpi",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "meaning": {
+    "Intɪˊwulpi": "Son-in-law."
+   },
+   "second": {
+    "50": {
+     "read": "Intɪˊwulpi",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "Son-in-law."
+  },
+  "38": {
+   "text": "Inteˊ",
+   "native": "Inteˊ",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Inteˊ": "Daughter-in-law."
+   },
+   "second": {
+    "50": {
+     "read": "Inteˊ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "Daughter-in-law."
+  },
+  "40": {
+   "text": "Takaˊḷñɪn",
+   "native": "Takaˊḷñɪn",
+   "resolved": "ˊ = U+02CA | ḷ = l+U+0323 | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "Takaˊḷñɪn": "Husband of wife’s sister."
+   },
+   "second": {
+    "50": {
+     "read": "Takaˊḷñɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "Husband of wife’s sister."
+  },
+  "42": {
+   "text": "Ñaˊu-takaˊḷñɪn",
+   "native": "Ñaˊu-takaˊḷñɪn",
+   "resolved": "Ñ = N+U+0303 | ˊ = U+02CA | ḷ = l+U+0323 | ɪ = U+026A",
+   "meaning": {
+    "Ñaˊu-takaˊḷñɪn": "Wife’s sister."
+   },
+   "second": {
+    "50": {
+     "read": "Ñaˊu-takaˊḷñɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "43": {
+   "text": "Wife’s sister."
+  },
+  "44": {
+   "text": "Ñaˊul (“female friend”)",
+   "native": "Ñaˊul",
+   "resolved": "Ñ = N+U+0303 | ˊ = U+02CA",
+   "meaning": {
+    "Ñaˊul": "Term of address used by one wife to another wife. (“female friend”)"
+   },
+   "second": {
+    "50": {
+     "read": "Ñaˊul (“female friend”)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "45": {
+   "text": "Term of address used by one"
+  },
+  "46": {
+   "text": "wife to another wife."
+  },
+  "47": {
+   "text": "We see from the preceding list that the nomenclature of the Koryak"
+  },
+  "48": {
+   "text": "relationship is nearer to our own system, called by Morgan the descriptive,"
+  },
+  "49": {
+   "text": "than to the classificatory one. Father and uncle, mother and aunt, son and"
+  },
+  "50": {
+   "text": "nephew, daughter and niece, brother or sister and cousins, have different names."
+  },
+  "51": {
+   "text": "Only the brothers and sisters of grandparents are termed “grandparents.”"
+  },
+  "52": {
+   "text": "It is also of interest that the Koryak terms for grandson, grand-daughter,"
+  },
+  "53": {
+   "text": "great-grandfather, and great-grandmother, are formed by a combination of the"
+  },
+  "54": {
+   "text": "word “linked” with primary terms for son, daughter, etc., just as ours."
+  },
+  "55": {
+   "text": "The distinct denomination of the elder brother and sister shows their"
+  },
+  "56": {
+   "text": "position in the family."
+  },
+  "57": {
+   "text": "The name mataˊlaᵋn, which embraces a whole group of relatives by",
+   "native": "mataˊlaᵋn",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B",
+   "meaning": {
+    "mataˊlaᵋn": "a whole group of relatives by affinity"
+   },
+   "second": {
+    "22": {
+     "read": "mataˊlaᵋn,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "58": {
+   "text": "affinity (with the prefix ñaˊu for females), must be regarded as a classifying",
+   "native": "ñaˊu",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "meaning": {
+    "ñaˊu": "prefix for females"
+   },
+   "second": {
+    "36": {
+     "read": "ñaˊu",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "59": {
+   "text": "term. The word mataˊlaᵋn is derived from the verb mataˊikin, meaning “to",
+   "native": "mataˊlaᵋn mataˊikin",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B",
+   "breakdown": {
+    "mataˊlaᵋn": "derived from the verb mataˊikin"
+   },
+   "meaning": {
+    "mataˊikin": "“to take” and also “to marry”"
+   },
+   "second": {
+    "27": {
+     "read": "mataˊlaᵋn is",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "76": {
+     "read": "mataˊikin,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "60": {
+   "text": "take” and also “to marry,” and therefore designates a certain group of relatives"
+  },
+  "61": {
+   "text": "by marriage."
+  },
+  "62": {
+   "text": "¹ Qaikmiˊñɪn signifies “boy.”",
+   "native": "Qaikmiˊñɪn",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "Qaikmiˊñɪn": "“boy.”"
+   },
+   "second": {
+    "41": {
+     "read": "Qaikmiˊñɪn signifies",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "63": {
+   "text": "² Illaˊ, the name of Big-Raven’s nephew, is evidently illawaˊ abridged.",
+   "native": "Illaˊ illawaˊ",
+   "resolved": "ˊ = U+02CA",
+   "breakdown": {
+    "Illaˊ": "illawaˊ abridged"
+   },
+   "second": {
+    "81": {
+     "read": "illawaˊ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{"ref": "2-395",
+ "reviewed": {"file": "mz/zones/koryak-2-395.xml", "bands_sha256": "1cfb7d35499d023602848e227ee7421a823254afe7ef7b977c9624b4f5675ce0",
+              "lines_sha256": "fdc3a9f8d8b2d6521b9ac8b44ae40d566d91c82a732385d3043c55909650ae64"},
+ "bands": 5,
+ "edits": [
+   {"op": "merge", "band": 5, "why": "line 46 (hpos 1521) continues the paragraph of line 45 (hpos 1326, hanging number '5.') of the same numbered list; band 5 is not a paragraph start but the tail of line 45's entry."},
+   {"op": "merge", "band": 4, "why": "lines 45-46 ('5. Five bear-skins...') are the next numbered entry of the list that band 3 holds (entries 1-4 under 'Copy of a Letter (Fig. 249).'); the numbers hang out to the left as in band 3, so this is one MainZone-Other list band, not a MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,12 @@
+{"ref": "1-124",
+ "reviewed": {"file": "mz/zones/koryak-1-124.xml",
+              "bands_sha256": "d4a4c3084d541200c123b805b54a6a07ad5a8ddd7aaf2589189cfd1a44412152",
+              "lines_sha256": "a09a81ff598a14cd44089f7138533940d9edc90f553e0a640e67ec27b3f527dd"},
+ "bands": 10,
+ "edits": [
+   {"op": "merge", "band": 5, "why": "line 12 'spirit is more conspicuous.' is flush (hpos 1370) and closes the paragraph begun at line 9, whose band 4 is MainZone-P; band 5 is one continuation line mislabelled MainZone-P"},
+   {"op": "split", "line": 21, "label": "MainZone-P", "why": "line 21 'Not unfrequently a sacrifice...' is indented to hpos 1575 against the 1366-1375 margin: a new paragraph opens inside band 6"},
+   {"op": "add-line", "x0": 1410, "y0": 1106, "x1": 1506, "y1": 1172, "why": "the page number '92' at the left of the running head is uncovered ink in no line; it lies inside band 1 (RunningTitleZone 1033-1217) with line 0"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,5 +1,5 @@
 {
-  "_about": "The lexicon key of this book: the workspace's table whole (jesup/config/handle.json has what each part means), with a token for the letters its own key adds: ʻ.",
+  "_about": "The lexicon key of this book: the workspace's table whole (jesup/config/handle.json has what each part means), with a token for the letters its own key adds, ʻ, and for the capital of ɵ, Ɵ.",
   "injective": true,
   "_injective": "One token per codepoint, proved at load (marks._check_injective), so no two forms share a key and marks.form_from_key decodes one exactly. The ASCII letters stand for themselves; an atomic letter is its ASCII base and `_` (the small caps) or `_` and a digit (the superscripts); a mark is one character of marks.MARK_TOKENS.",
   "passthrough": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-!",
@@ -12,6 +12,7 @@
     "ᴀ": "a_",
     "ʟ": "l_",
     "ɵ": "o_",
+    "Ɵ": "O_",
     "ᵋ": "e_1",
     "ᵉ": "e_2",
     "̣": ".",

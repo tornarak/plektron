@@ -1,0 +1,198 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "577"
+  },
+  "2": {
+   "text": "Mollusks are gathered on the seashore and eaten by both the Maritime"
+  },
+  "3": {
+   "text": "and the Reindeer Koryak, but are not considered a particularly delicate food."
+  },
+  "4": {
+   "text": "They are gathered mainly when there is not enough fish and other sea-food."
+  },
+  "5": {
+   "text": "Evidently mollusks were formerly eaten to a much greater extent. In"
+  },
+  "6": {
+   "text": "excavating ancient underground houses of the Maritime Koryak at the mouth"
+  },
+  "7": {
+   "text": "of the river Nayakhan, on a rocky coast rising about sixty metres above the"
+  },
+  "8": {
+   "text": "sea, I found piles of shells of the following species:¹ Purpura saxicola,",
+   "resolved": "¹ = U+00B9"
+  },
+  "9": {
+   "text": "Mytilus edulis, Mya arenaria, and Littorina grandis. The same species",
+   "as_printed": {
+    "edulis": "edulis — italic u, not w"
+   },
+   "second": {
+    "16": {
+     "read": "edulis,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "are in use at present. Fig. 110"
+  },
+  "11": {
+   "text": "shows a pick made of bone of"
+  },
+  "12": {
+   "text": "whale, with which to pick mollusks"
+  },
+  "13": {
+   "text": "out of the shell. It is called kɪḷkāˊ-",
+   "native": "kɪḷkāˊ-",
+   "resolved": "ɪ = U+026A | ḷ = l+U+0323 | ā = a+U+0304 | ˊ = U+02CA",
+   "second": {
+    "90": {
+     "read": "kɪḷkāˊ-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "14": {
+   "text": "kuna (from kɪḷkāk, the Koryak name for Littorina grandis).",
+   "native": "kuna kɪḷkāk",
+   "resolved": "ɪ = U+026A | ḷ = l+U+0323 | ā = a+U+0304",
+   "meaning": {
+    "kɪḷkāk": "the Koryak name for Littorina grandis"
+   },
+   "language": {
+    "kɪḷkāk": "krk"
+   },
+   "as_printed": {
+    "kɪḷkāk": "kɪḷkāk — small-capital ɪ, l with dot below, a with macron"
+   },
+   "second": {
+    "24": {
+     "read": "kɪḷkāk,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "25": {
+     "read": "kɪḷkāk,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "The Reindeer Koryak eat the larva of the reindeer-fly (Œstrus tarandi",
+   "as_printed": {
+    "Œstrus": "Œ ligature O+E"
+   },
+   "second": {
+    "83": {
+     "read": "(Œstrus",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "94": {
+     "read": "tarandi",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "88": {
+     "read": "(Œstrus tarandi",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "Nordenskiöld, or Tabanus tarandinus Slunin), which develops under the skin",
+   "resolved": "ö = o+U+0308"
+  },
+  "17": {
+   "text": "of the reindeer. In spring, when the larvæ creep out from beneath the skin",
+   "resolved": "æ = U+00E6"
+  },
+  "18": {
+   "text": "and settle on the hair, the Koryak gather and eat them. Herdsmen gather"
+  },
+  "19": {
+   "text": "larvæ in their caps and bring them home as a treat for the children.",
+   "resolved": "æ = U+00E6"
+  },
+  "20": {
+   "text": "VEGETABLE FOOD. — Vegetable food plays a lesser rôle among the",
+   "resolved": "ô = o+U+0302"
+  },
+  "21": {
+   "text": "Koryak than among the Kamchadal, but a greater one than among the"
+  },
+  "22": {
+   "text": "Chukchee. We have already learned from the myths that the ancestor of the"
+  },
+  "23": {
+   "text": "Koryak, Big-Raven, was fond of berries, edible roots and herbs, and pudding"
+  },
+  "24": {
+   "text": "prepared from them."
+  },
+  "25": {
+   "text": "Koryak women gather edible roots from the burrows of red-backed mice,"
+  },
+  "26": {
+   "text": "of which two species (Evotomys latastei and Ev. Wosnessenskii) are found"
+  },
+  "27": {
+   "text": "in the Gishiga region and in the northern part of Kamchatka. In autumn,"
+  },
+  "28": {
+   "text": "when the mice have laid in their winter supplies of roots, their burrows are"
+  },
+  "29": {
+   "text": "dug up by means of picks, specimens of which are represented in Fig. 111;"
+  },
+  "30": {
+   "text": "a representing an ancient form of root-digger, with a bone point tied to a"
+  },
+  "31": {
+   "text": "wooden bow-shaped handle; while b shows the recent type, with an iron"
+  },
+  "32": {
+   "text": "point, but preserving its former shape and the manner of attaching the point"
+  },
+  "33": {
+   "text": "to the handle."
+  },
+  "34": {
+   "text": "In locating the burrows of mice, aid is given by dogs which the women"
+  },
+  "35": {
+   "text": "take along. The mice are in the habit of cleaning the roots of adhering"
+  },
+  "36": {
+   "text": "particles of soil, and of placing them in rows in underground passages. It"
+  },
+  "37": {
+   "text": "is deemed a sin to take away all the stores of a mouse. A small part of"
+  },
+  "38": {
+   "text": "the supplies should be left. Besides, the burrows are not dug up late in the"
+  },
+  "39": {
+   "text": "fall, that the mice may have ample opportunity to replenish their ravaged"
+  },
+  "40": {
+   "text": "storerooms. I also found a belief current among the Koryak, widespread among"
+  },
+  "41": {
+   "text": "other tribes of northeastern Siberia, that, on finding their storerooms emptied,"
+  },
+  "42": {
+   "text": "¹ Identified by Dr. Louis P. Gratacap.",
+   "resolved": "¹ = U+00B9"
+  }
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "97",
+   "second": {
+    "50": {
+     "read": "97",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "2": {
+   "text": "along the bank of the Paren River were stakes driven into the snow, with",
+   "native": "Paren"
+  },
+  "3": {
+   "text": "dogs hanging on them, their muzzles pointing upward and the ventral side of"
+  },
+  "4": {
+   "text": "the body facing east. In the light of the spring sun, this long row of dog-"
+  },
+  "5": {
+   "text": "sacrifices offered a queer and sad sight. Part of this row is represented on"
+  },
+  "6": {
+   "text": "Plate VIII, Fig. 2. I found out that the greater part of the dogs had been"
+  },
+  "7": {
+   "text": "killed by the drivers of the sledges which I had hired, in gratitude for their"
+  },
+  "8": {
+   "text": "safe return from the Russian settlement Gishiginsk, and to guard their village"
+  },
+  "9": {
+   "text": "against the spirit of measles, which a year previous had come to them from"
+  },
+  "10": {
+   "text": "that little town. Since every driver charged me but six rubles¹ for the drive"
+  },
+  "11": {
+   "text": "to Gishiga, the sacrifice cost him more than he had earned."
+  },
+  "12": {
+   "text": "Of course, from their own point of view, the Koryak have just as much"
+  },
+  "13": {
+   "text": "right to sacrifice their dogs for the sake of their own welfare as we have to"
+  },
+  "14": {
+   "text": "kill cattle to support our existence; but I never felt so sad on account of human"
+  },
+  "15": {
+   "text": "delusions as when, approaching the settlement, I suddenly saw several dozen"
+  },
+  "16": {
+   "text": "stakes with needlessly killed animals hung to them."
+  },
+  "17": {
+   "text": "Only in the village of Big Itkana had I an opportunity to witness the"
+  },
+  "18": {
+   "text": "offering of bloody sacrifices to the kalaks representing guardians of the settle-",
+   "native": "kalaks"
+  },
+  "19": {
+   "text": "ment (see Fig. 4 p. 37; also Plate IX, Fig. 1)."
+  },
+  "20": {
+   "text": "Sacrifices offered to the sacred hills and rocks (apaˊpel, “grandfathers”)",
+   "native": "apaˊpel",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "apaˊpel": "grandfathers"
+   }
+  },
+  "21": {
+   "text": "— which are regarded as guardians of roads, and protectors"
+  },
+  "22": {
+   "text": "of hunting — are placed on their summits or slopes. These"
+  },
+  "23": {
+   "text": "may be dogs, or antlers of sacrificed reindeer. Plate XI, Fig. 2,"
+  },
+  "24": {
+   "text": "(opp. p. 96), represents the sacred hill, situated on the seashore,"
+  },
+  "25": {
+   "text": "close to the settlement of Mikino, in the direction of Kamen-"
+  },
+  "26": {
+   "text": "skoye. One of my drivers told me that this “grandfather” was"
+  },
+  "27": {
+   "text": "very favorable to him. Once, when passing by, he had thrown"
+  },
+  "28": {
+   "text": "a puppy to him, and on his way back he was met by a gray"
+  },
+  "29": {
+   "text": "fox which was running to him, and which he killed with a stick."
+  },
+  "30": {
+   "text": "BLOODLESS SACRIFICES. — Bloodless sacrifices in the form"
+  },
+  "31": {
+   "text": "of sacrificial grass, berries, blubber, meat, tobacco, tea, sugar,"
+  },
+  "32": {
+   "text": "and other edibles, also of ornaments, are made to the fire, to"
+  },
+  "33": {
+   "text": "the “owners,” to the dead, and to the kalak-idols. Only the",
+   "native": "kalak",
+   "as_printed": {
+    "kalak": "kalak-idols"
+   },
+   "second": {
+    "68": {
+     "read": "kálak-idols.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "guardian of the settlement sometimes receives a dog-sacrifice."
+  },
+  "35": {
+   "text": "Besides this, the antlers of wild reindeer are piled up in front"
+  },
+  "36": {
+   "text": "of it, since they are also regarded as sacrificial offerings (see"
+  },
+  "37": {
+   "text": "Plate XII, Fig. 1).²",
+   "second": {
+    "90": {
+     "read": "ɪ).²",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "38": {
+   "text": "Sacrificial sedge-grass is in use only among the Maritime"
+  },
+  "39": {
+   "text": "Koryak. They comb it with a bidentate bone comb (see Fig. 42), which ren-"
+  },
+  "40": {
+   "text": "ders it as soft as flax, and make wreaths and necklaces out of it. According"
+  },
+  "41": {
+   "text": "to Kraheninnikoff, the Kamchadal used sacrificial grass for the same purpose."
+  },
+  "42": {
+   "text": "¹ The distance between Paren and Gishiginsk is a hundred and fifty verst, or ninety-nine English miles.",
+   "native": "Paren"
+  },
+  "43": {
+   "text": "² See also p. 37."
+  },
+  "44": {
+   "text": "13—JESUP NORTH PACIFIC EXPED., VOL. VI."
+  }
+ }
+}

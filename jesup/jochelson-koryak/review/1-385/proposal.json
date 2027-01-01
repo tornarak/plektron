@@ -1,0 +1,203 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "XV. — CHARACTERISTICS OF KORYAK MYTHS."
+  },
+  "1": {
+   "text": "The general features of Koryak mythology have been discussed in Chapter"
+  },
+  "2": {
+   "text": "VII (pp. 115 et seq.). In general character the mythology of the Koryak,"
+  },
+  "3": {
+   "text": "Kamchadal, and Chukchee shows many similarities."
+  },
+  "4": {
+   "text": "COMPARISON WITH KAMCHADAL MYTHOLOGY. — All that we know of the"
+  },
+  "5": {
+   "text": "Kamchadal mythology from Steller,¹ and from the Kamchadal myths given in"
+  },
+  "6": {
+   "text": "Chapter XIV, leads to the conclusion that the Koryak and the Kamchadal"
+  },
+  "7": {
+   "text": "had one and the same folk-lore. Steller relates only two complex myths, —"
+  },
+  "8": {
+   "text": "one containing the story of Kutq’s adventures with the mice, and the other",
+   "native": "Kutq’s",
+   "second": {
+    "41": {
+     "read": "Kutq’s",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "telling of his love-affair with Excrement-Woman. The former myth will also"
+  },
+  "10": {
+   "text": "be found among the Kamchadal tales in this book,² and both tales occur"
+  },
+  "11": {
+   "text": "among the Koryak myths.³ Besides, when summing up the general character-"
+  },
+  "12": {
+   "text": "istics of Kamchadal mythology, Steller says that the entire folk-lore of the"
+  },
+  "13": {
+   "text": "Kamchadal consisted of indecent tales about their god Kutq (Raven), as Steller",
+   "native": "Kutq",
+   "meaning": {
+    "Kutq": "Raven"
+   }
+  },
+  "14": {
+   "text": "calls the founder of the Kamchadal world. In this respect Kamchadal mythol-"
+  },
+  "15": {
+   "text": "ogy corresponds closely to that of the Koryak, and forms a clearly defined"
+  },
+  "16": {
+   "text": "cycle, consisting exclusively of raven myths. It may therefore be stated without"
+  },
+  "17": {
+   "text": "hesitation that whatever is true of Koryak folk-lore is just as true of that of"
+  },
+  "18": {
+   "text": "the Kamchadal."
+  },
+  "19": {
+   "text": "Steller also mentions three separate episodes from tales about Kutq which",
+   "native": "Kutq"
+  },
+  "20": {
+   "text": "he had heard told. In the first of these episodes, Kutq’s gluttony is described.",
+   "native": "Kutq’s",
+   "second": {
+    "67": {
+     "read": "Kutq’s",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "He reaches a river, and sees the ground on the opposite bank covered with"
+  },
+  "22": {
+   "text": "berries. Being unable to cross the river, he cuts off his own head, and throws"
+  },
+  "23": {
+   "text": "it across, so that it may eat the berries.⁴ The second episode, which is illustra-"
+  },
+  "24": {
+   "text": "tive of the concupiscence of Kutq (who tried to have sexual intercourse with",
+   "native": "Kutq"
+  },
+  "25": {
+   "text": "all objects that he met), relates that he once found a valved shell on the"
+  },
+  "26": {
+   "text": "seashore, with which he had intercourse. The valves closed, and cut off his"
+  },
+  "27": {
+   "text": "penis.⁵ This calls to mind the tales about the vagina armed with teeth. The"
+  },
+  "28": {
+   "text": "third episode, which reflects the coarse tendency of the Koryak imagination in"
+  },
+  "29": {
+   "text": "general, tells how Kutq once took Chāchy̆ (thus Steller calls Raven’s wife)",
+   "native": "Kutq Chāchy̆",
+   "resolved": "ā = a+U+0304 | y̆ = y+U+0306",
+   "meaning": {
+    "Chāchy̆": "Raven’s wife"
+   },
+   "second": {
+    "50": {
+     "read": "Chāchy̆",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Chāchy̆": "no stress mark after the a; the mark on the y a round cup with thick ends"
+   }
+  },
+  "30": {
+   "text": "for an underground house, her vulva for the entrance-opening, and her anus for"
+  },
+  "31": {
+   "text": "the underground passage of the ancient Kamchadal house, which was used"
+  },
+  "32": {
+   "text": "for a draught.⁶ He entered the house through the vulva, found the liver, and"
+  },
+  "33": {
+   "text": "was about to take it, when it began to move. Then he became frightened,"
+  },
+  "34": {
+   "text": "and ran out of the underground house.⁷ In the Koryak tale, Big-Raven entered",
+   "second": {
+    "45": {
+     "read": "house.⁷",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "Mitiˊ’s anus as though it were the entrance to an underground house.⁸",
+   "native": "Mitiˊ’s",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "94": {
+     "read": "house.⁸",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "¹ Steller, pp. 253-284."
+  },
+  "37": {
+   "text": "² Tale 131 (p. 329)."
+  },
+  "38": {
+   "text": "³ Tales 88, 121, 130 (pp. 260, 316, 324)."
+  },
+  "39": {
+   "text": "⁴ Steller, p. 262."
+  },
+  "40": {
+   "text": "⁵ Ibid., p. 263."
+  },
+  "41": {
+   "text": "⁶ See pp. 14, 53; Steller, p. 212."
+  },
+  "42": {
+   "text": "⁷ Steller, p. 263.",
+   "second": {
+    "3": {
+     "read": "⁷",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "43": {
+   "text": "⁸ Tale 25 (p. 169).",
+   "second": {
+    "3": {
+     "read": "⁸",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "44": {
+   "text": "[341]"
+  }
+ }
+}

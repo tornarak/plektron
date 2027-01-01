@@ -1,0 +1,15 @@
+{"ref": "2-364",
+ "reviewed": {"file": "mz/zones/koryak-2-364.xml",
+              "bands_sha256": "7a23e3becb066ac71a3e238cd89220ec45d2eb646664ea50b6023237c505c615",
+              "lines_sha256": "f918a600db8cd3fa7d789ee26d5a640ca7cb8474de3741218ec82cf0a76db0d9"},
+ "bands": 5,
+ "edits": [
+   {"op": "merge", "band": 4,
+    "why": "lines 10-24 are the narrow column beside the figure and continue the paragraph opened at line 5 mid-sentence ('The lower row has three / such squares with...'); line 10 is flush (hpos 3832 against the column margin 3828), so the machine's MainZone-P at band 4 contradicts MainZone-P's 'first line is indented' and the convention that text beside a figure is one band, not several; band 4 belongs with band 3"},
+   {"op": "box-line", "line": 27, "x0": 3845, "y0": 4363, "x1": 4729, "y1": 4493,
+    "why": "lines 27 'in' and 28 'Kamenskoye.' are one printed row 'in Kamenskoye.' (vpos 4376/4363, justified space of ~122 px); line 27's box holds only 'in', so box the whole row"},
+   {"op": "drop-line", "line": 28,
+    "why": "number 28 is a second number on the same printed row 'in Kamenskoye.' already numbered 27; each printed row is one line, however wide its gaps"}
+ ],
+ "notes": [],
+ "questions": []}

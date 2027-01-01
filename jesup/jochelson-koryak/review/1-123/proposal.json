@@ -1,0 +1,229 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "91"
+  },
+  "2": {
+   "text": "it is difficult to tell whether the Koryak made offerings of dogs prior to the"
+  },
+  "3": {
+   "text": "time when a part of them began to keep reindeer-herds. The dog-raising"
+  },
+  "4": {
+   "text": "Eskimo do not slaughter dogs as a sacrifice to the spirits.¹ Neither Steller"
+  },
+  "5": {
+   "text": "nor Krasheninnikoff mentions that the Kamchadal dog-breeders offered any"
+  },
+  "6": {
+   "text": "sacrifices of dogs."
+  },
+  "7": {
+   "text": "On the other hand, however, in North America, east of the Rocky"
+  },
+  "8": {
+   "text": "Mountains, the Iroquois Indians make sacrificial offerings of dogs; the Sioux"
+  },
+  "9": {
+   "text": "also used to sacrifice dogs as well as make bloodless offerings;² and the dog-"
+  },
+  "10": {
+   "text": "raising Yukaghir³ of northeastern Siberia, and the Gilyak⁴ of Saghalin and"
+  },
+  "11": {
+   "text": "of the Amur River, killed dogs as sacrifices to their deities or to their dead."
+  },
+  "12": {
+   "text": "The Gilyak, the Ainu, and some Tungus tribes of the Amur region, make"
+  },
+  "13": {
+   "text": "bloody sacrifices, killing bears during their well-known bear festivals.⁵"
+  },
+  "14": {
+   "text": "If we now proceed to compare the nature of the bloody sacrifices of the"
+  },
+  "15": {
+   "text": "Koryak with those of the Siberian tribes, whose culture is of decidedly Asiatic"
+  },
+  "16": {
+   "text": "type and shows no American affiliation, and whose source of subsistence is"
+  },
+  "17": {
+   "text": "cattle-raising, we shall find certain marked differences."
+  },
+  "18": {
+   "text": "Among the Buryat and the people of the Altai Mountains in southern"
+  },
+  "19": {
+   "text": "Siberia, bloody sacrifices are still practised. Such sacrifices were formerly made"
+  },
+  "20": {
+   "text": "in the country of the Urankhai (Soyot) and all over lamaistic Mongolia; but,"
+  },
+  "21": {
+   "text": "according to Potanin,⁶ they have been abolished through the efforts of the lamas.",
+   "second": {
+    "22": {
+     "read": "to Potanin,⁶",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "The custom of offering bloody sacrifices is even now in existence among"
+  },
+  "23": {
+   "text": "the Yakut, in spite of the fact that they were converted to Christianity from"
+  },
+  "24": {
+   "text": "a hundred and fifty to two hundred years ago. But while the Altai⁷ people,",
+   "second": {
+    "85": {
+     "read": "Altai⁷",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "like the Koryak, offer sacrifices to benevolent as well as to malevolent deities,"
+  },
+  "26": {
+   "text": "to Uˊlgen˙ and Yeˊrlik, the Yakut slaughter horses and horned cattle to malev-",
+   "native": "Uˊlgen˙ Yeˊrlik",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+   "doubt": {
+    "Uˊlgen˙": "Uˊlg̣en? dot under g instead of raised dot after n"
+   },
+   "second": {
+    "8": {
+     "read": "Uˊlgen˙",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "24": {
+     "read": "Yeˊrlik,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "olent spirits (abasyˊ) only.⁸ They offer bloodless sacrifices exclusively, not",
+   "native": "abasyˊ",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "abasyˊ": "malevolent spirits"
+   },
+   "note": "ink blob above the word sacrifices",
+   "class": "artifact",
+   "second": {
+    "33": {
+     "read": "only.⁸",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "only to the creative forces (ayiˊ), but to the “masters” (iččiˊ) as well. They",
+   "native": "ayiˊ iččiˊ",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "meaning": {
+    "ayiˊ": "creative forces",
+    "iččiˊ": "masters"
+   },
+   "second": {
+    "78": {
+     "read": "(iččiˊ)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "make libations of kumiss to the head of the creative deities, Lord-Bright-"
+  },
+  "30": {
+   "text": "Creator (Ayiˊ-Uruˊñ-Toyoˊn); while animals are merely consecrated to him, but",
+   "native": "Ayiˊ-Uruˊñ-Toyoˊn",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Ayiˊ-Uruˊñ-Toyoˊn": "Lord-Bright-Creator"
+   },
+   "second": {
+    "23": {
+     "read": "(Ayiˊ-Uruˊñ-Toyoˊn);",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "not slaughtered. Consecrated animals are not made use of. In olden times,"
+  },
+  "32": {
+   "text": "rich Yakut consecrated to him entire droves of horses, which were driven"
+  },
+  "33": {
+   "text": "¹ It is worthy of note here, that Turner (p. 196) says, “The tail of a living dog is often cut from its"
+  },
+  "34": {
+   "text": "body in order that the fresh blood may be cast upon the ground to be seen by the spirit who has caused the"
+  },
+  "35": {
+   "text": "harm, and thus he may be appeased.” This seems to be a bloody offering."
+  },
+  "36": {
+   "text": "² Dorsey, pp. 426, 459, 522. “Mr. W. Hamilton,” says Dorsey (p. 426), “who was a missionary to the"
+  },
+  "37": {
+   "text": "Iowa and Sac Indians of Nebraska, saw dogs hung by their necks to trees, or to sticks planted in the ground,"
+  },
+  "38": {
+   "text": "and he was told that these dogs were offerings.”"
+  },
+  "39": {
+   "text": "³ See Jochelson, Yukaghir Materials, pp. 98, 110, 122."
+  },
+  "40": {
+   "text": "⁴ See Schrenck, III, pp. 765, 766."
+  },
+  "41": {
+   "text": "⁵ Ibid., pp. 696-737."
+  },
+  "42": {
+   "text": "⁶ Potanin, IV, p. 78."
+  },
+  "43": {
+   "text": "⁷ Ibid., IV, p. 91."
+  },
+  "44": {
+   "text": "⁸ Trostchansky (p. 105) gives the following reason why the Yakut offer bloody sacrifices exclusively to",
+   "second": {
+    "0": {
+     "read": "⁸",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "45": {
+   "text": "malevolent spirits (abasyˊ). The latter kill human beings in order to eat their souls (kut), which serve them",
+   "native": "abasyˊ kut",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "abasyˊ": "malevolent spirits",
+    "kut": "souls"
+   }
+  },
+  "46": {
+   "text": "as food; and the sacrifice serves as a substitute. The abasyˊ gets the kut of the animal instead of that of a",
+   "native": "abasyˊ kut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "47": {
+   "text": "human being."
+  }
+ }
+}

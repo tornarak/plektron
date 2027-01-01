@@ -1,0 +1,3 @@
+{"page": [6000, 7500], "fixes": [
+  {"op": "box", "line": [4720, 1058, 4758, 1183], "to": [4700, 1045, 4830, 1195], "note": "the printed folio is two digits, 75 (zoom shows 75; no leading 1), but line 1's box (hpos 4720, width 38) holds only the 7 and leaves the 5 in no line; the runninghead/page-number convention says a page number its box cuts is put right, so the box is drawn round the whole folio.", "by": "model:deepseek-v4p1-flash-1214"}
+]}

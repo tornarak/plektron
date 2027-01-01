@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-205.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-205.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-205" HPOS="1118" VPOS="1204" WIDTH="3559" HEIGHT="5244"><TextLine ID="mz_2-205_l1" HPOS="2297" VPOS="1204" WIDTH="1210" HEIGHT="109" BASELINE="2297 1278 3507 1278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2297 1222 2297 1278 2297 1313 3507 1313 3507 1278 3507 1204 2332 1204 2297 1222"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l2" HPOS="4465" VPOS="1204" WIDTH="182" HEIGHT="109" BASELINE="4465 1282 4647 1282" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4638 1204 4495 1204 4465 1230 4465 1282 4465 1313 4647 1313 4647 1282 4647 1204 4638 1204"/>
+                        </Shape>
+                        <String CONTENT="557"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l3" HPOS="1122" VPOS="1386" WIDTH="3538" HEIGHT="126" BASELINE="1127 1486 4660 1473" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1469 1404 1426 1404 1382 1408 1339 1408 1296 1408 1252 1412 1209 1412 1166 1417 1140 1417 1122 1421 1127 1486 1127 1512 4656 1503 4660 1473 4656 1412 4565 1386 4560 1386 4556 1386 4552 1386 4495 1408 4010 1386 4005 1386 3854 1408 3645 1386 3641 1386 3476 1412 3381 1391 3377 1391 3372 1391 3368 1391 3312 1412 3286 1391 3281 1391 3277 1391 3273 1391 2817 1412 2709 1391 2705 1391 2700 1391 2614 1412 2445 1391 2440 1391 2436 1391 2432 1391 2401 1412 2158 1395 2154 1395 2150 1395 2072 1417 1486 1399 1469 1404"/>
+                        </Shape>
+                        <String CONTENT="sables is of larger caliber than the one used for squirrels. Oftentimes the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l4" HPOS="1127" VPOS="1508" WIDTH="3533" HEIGHT="125" BASELINE="1131 1603 4660 1590" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 1603 1131 1633 4656 1620 4660 1590 4651 1529 3641 1508 3637 1508 3472 1534 1127 1534 1131 1603"/>
+                        </Shape>
+                        <String CONTENT="Kamchadal shoot sables with shot. If the animal runs into a hole, the hunter"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l5" HPOS="1122" VPOS="1629" WIDTH="3538" HEIGHT="121" BASELINE="1127 1720 4660 1707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 1720 1127 1750 4656 1741 4660 1707 4651 1651 3481 1629 3476 1629 3355 1651 2562 1633 2557 1633 1122 1659 1127 1720"/>
+                        </Shape>
+                        <String CONTENT="sets a nettle-thread net near the entrance, and drives it out either with the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l6" HPOS="1122" VPOS="1750" WIDTH="3538" HEIGHT="139" BASELINE="1127 1841 4660 1832" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 1841 1127 1867 1846 1889 1851 1889 1855 1889 1859 1889 1890 1867 2228 1867 2380 1889 2384 1889 2388 1889 2432 1867 3147 1884 3151 1884 3329 1863 3424 1884 3429 1884 3433 1884 3437 1884 3442 1884 3472 1863 3797 1863 3880 1884 3884 1884 3888 1884 3893 1884 3897 1884 3923 1863 3949 1884 3953 1884 3958 1884 3962 1889 4209 1889 4209 1884 4330 1863 4417 1884 4421 1884 4426 1884 4430 1884 4482 1863 4573 1884 4578 1884 4582 1884 4586 1884 4660 1858 4660 1832 4651 1776 4382 1750 4378 1750 4374 1750 4317 1772 4140 1750 4135 1750 4131 1750 4070 1772 3910 1750 3906 1750 3901 1750 3819 1772 3368 1750 3364 1750 3359 1750 3299 1776 2887 1776 2826 1754 2822 1754 2817 1754 2653 1776 2544 1754 2540 1754 2536 1754 2471 1776 2323 1754 2319 1754 2315 1754 2232 1776 2150 1754 2145 1754 2141 1754 1916 1776 1721 1754 1716 1754 1712 1754 1647 1776 1495 1754 1491 1754 1122 1767 1127 1841"/>
+                        </Shape>
+                        <String CONTENT="help of a dog, which digs the hole open, or by means of smoke. In our"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l7" HPOS="1127" VPOS="1867" WIDTH="3537" HEIGHT="126" BASELINE="1131 1962 4664 1949" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 1962 1131 1993 4660 1984 4664 1949 4656 1893 4374 1867 4369 1867 4252 1889 4209 1867 4205 1867 4200 1867 4036 1889 3932 1867 3927 1867 3793 1889 3719 1867 3715 1867 3710 1867 3706 1867 3702 1867 3667 1893 3403 1893 3351 1871 3346 1871 3342 1871 3338 1871 3277 1893 3186 1871 3182 1871 3177 1871 3017 1897 2765 1897 2718 1871 2713 1871 2709 1871 2367 1893 2310 1871 2306 1871 2302 1871 2297 1871 2293 1871 2250 1897 2067 1876 2063 1876 2059 1876 1994 1897 1829 1876 1825 1876 1820 1876 1729 1897 1703 1876 1699 1876 1695 1876 1690 1876 1127 1889 1131 1962"/>
+                        </Shape>
+                        <String CONTENT="Koryak collection there is a sable-trap with sinew spring from the Opuka"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l8" HPOS="1127" VPOS="1988" WIDTH="3537" HEIGHT="122" BASELINE="1131 2080 4664 2071" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 2080 1131 2110 4660 2101 4664 2071 4660 2014 4586 1988 4582 1988 4578 1988 4573 1988 4517 2010 4274 1988 4270 1988 4265 1988 4200 2010 3962 1988 3958 1988 3854 2010 3602 1988 3598 1988 3325 2014 2960 2014 2913 1988 2908 1988 2904 1988 2900 1988 2813 2014 2783 1993 2778 1993 2774 1993 2770 1993 2765 1993 2709 2014 2683 1993 2679 1993 2674 1993 2670 1993 2666 1993 2579 2014 2436 1993 2432 1993 2427 1993 2375 2014 2250 1993 2245 1993 2241 1993 2180 2014 2145 1993 2141 1993 2137 1993 2132 1993 1920 2014 1664 1993 1660 1993 1656 1993 1604 2014 1569 1993 1565 1993 1560 1993 1556 1993 1552 1993 1473 2014 1127 2010 1131 2080"/>
+                        </Shape>
+                        <String CONTENT="River. It is one-third the size of similar traps used for catching wolves. In"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l9" HPOS="1127" VPOS="2106" WIDTH="3542" HEIGHT="121" BASELINE="1131 2201 4669 2192" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 2201 1131 2227 4664 2218 4669 2192 4664 2132 4608 2106 4604 2106 4599 2106 4595 2106 4547 2127 4478 2106 4473 2106 4469 2106 3689 2127 3624 2106 3619 2106 3615 2106 3611 2106 3524 2127 3182 2106 3177 2106 2978 2127 2908 2106 2904 2106 2900 2106 2895 2106 2800 2132 2622 2110 2618 2110 2614 2110 2553 2136 2319 2136 2284 2110 2280 2110 2276 2110 2271 2110 2267 2110 2228 2132 2184 2110 2180 2110 2176 2110 1127 2127 1131 2201"/>
+                        </Shape>
+                        <String CONTENT="Kamchatka a dead-fall is set for sables. Sable-hunting is a most difficult"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l10" HPOS="1122" VPOS="2231" WIDTH="3542" HEIGHT="139" BASELINE="1127 2322 4664 2314" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 2322 1127 2370 4660 2344 4664 2314 4656 2253 2973 2231 2969 2231 2965 2231 2874 2253 1378 2236 1374 2236 1122 2257 1127 2322"/>
+                        </Shape>
+                        <String CONTENT="pursuit, because the animal is very quick and cleverly escapes its pursuers."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l11" HPOS="1127" VPOS="2357" WIDTH="3546" HEIGHT="126" BASELINE="1131 2444 4673 2426" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 2444 1131 2470 3771 2483 3776 2483 3780 2483 3858 2461 4634 2478 4638 2478 4643 2478 4647 2478 4673 2457 4673 2426 4660 2357 1127 2366 1131 2444"/>
+                        </Shape>
+                        <String CONTENT="It vanishes in the snow, and makes passages under it; it conceals itself"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l12" HPOS="1127" VPOS="2474" WIDTH="3537" HEIGHT="121" BASELINE="1131 2561 4664 2552" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 2561 1131 2591 4656 2595 4664 2552 4656 2496 2991 2474 2986 2474 2982 2474 2887 2496 1265 2478 1261 2478 1127 2500 1131 2561"/>
+                        </Shape>
+                        <String CONTENT="under stones, dry boughs, and roots of trees, and leaps from tree to tree,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l13" HPOS="1127" VPOS="2591" WIDTH="1933" HEIGHT="121" BASELINE="1131 2682 3060 2673" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 2682 1131 2712 3056 2708 3060 2673 3052 2613 2206 2591 2202 2591 2080 2613 1265 2595 1261 2595 1127 2617 1131 2682"/>
+                        </Shape>
+                        <String CONTENT="making it difficult to take good aim at it."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l14" HPOS="1343" VPOS="2704" WIDTH="3326" HEIGHT="147" BASELINE="1348 2799 4669 2786" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1348 2799 1348 2829 1768 2851 1773 2851 1777 2851 1781 2851 1807 2829 2089 2829 2154 2851 2158 2851 2163 2851 2696 2825 2956 2847 2960 2847 2965 2847 3034 2825 4664 2825 4669 2786 4664 2721 4634 2704 4630 2704 4625 2704 4621 2704 4617 2704 4612 2704 4582 2730 4400 2730 4365 2704 4361 2704 4356 2704 4352 2704 4348 2704 4270 2725 4244 2704 4239 2704 4235 2704 4231 2704 4226 2704 4153 2725 4092 2704 4088 2704 4083 2704 3910 2725 3849 2704 3845 2704 3841 2704 3836 2704 3832 2704 3802 2730 3559 2730 3528 2708 3524 2708 3520 2708 3515 2708 3511 2708 3463 2730 3329 2708 3325 2708 3208 2730 3182 2708 3177 2708 3173 2708 3169 2708 3047 2730 2995 2708 2991 2708 2986 2708 2982 2708 2891 2730 2843 2708 2839 2708 2835 2708 2657 2730 2475 2708 2471 2708 2466 2708 2462 2708 2462 2712 2436 2734 2375 2712 2371 2712 2367 2712 1343 2725 1348 2799"/>
+                        </Shape>
+                        <String CONTENT="The gray wolf (Canis lupus Linn.) inhabits the tundra. It is hunted"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l15" HPOS="1122" VPOS="2829" WIDTH="3547" HEIGHT="122" BASELINE="1127 2916 4669 2907" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 2916 1127 2951 4664 2942 4669 2907 4660 2851 2926 2829 2921 2829 2917 2829 2913 2829 2882 2851 1270 2834 1265 2834 1122 2855 1127 2916"/>
+                        </Shape>
+                        <String CONTENT="mainly by the Reindeer Koryak, who have to protect their herds against its"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l16" HPOS="1127" VPOS="2951" WIDTH="3542" HEIGHT="121" BASELINE="1131 3042 4669 3033" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3042 1131 3072 4664 3063 4669 3033 4660 2972 2900 2951 2895 2951 2783 2972 1604 2955 1599 2955 1127 2977 1131 3042"/>
+                        </Shape>
+                        <String CONTENT="ravages. Besides, wolf’s fur is considered handsome, and is used for manu-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l17" HPOS="1127" VPOS="3076" WIDTH="3533" HEIGHT="113" BASELINE="1131 3159 4660 3150" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3159 1131 3189 4656 3185 4660 3150 4651 3094 1153 3076 1148 3076 1144 3076 1140 3076 1140 3081 1127 3089 1131 3159"/>
+                        </Shape>
+                        <String CONTENT="facturing caps, mittens, collars, and trimmings of clothing and foot-wear."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l18" HPOS="1131" VPOS="3206" WIDTH="3542" HEIGHT="104" BASELINE="1131 3276 4673 3276" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3276 1131 3310 4673 3310 4673 3276 4673 3215 1131 3206 1131 3276"/>
+                        </Shape>
+                        <String CONTENT="Part ot the wolf-skins are exported. In 1899 one hundred and twenty were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l19" HPOS="1131" VPOS="3310" WIDTH="3542" HEIGHT="121" BASELINE="1131 3397 4673 3397" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3397 1131 3431 4673 3431 4673 3397 4673 3336 4335 3336 4278 3310 4274 3310 4270 3310 4265 3310 4192 3332 4127 3310 4122 3310 4118 3310 4114 3310 4018 3332 3897 3310 3893 3310 3732 3332 3619 3310 3615 3310 3611 3310 3559 3332 3359 3310 3355 3310 3351 3310 3307 3332 3260 3310 3255 3310 3251 3310 3112 3332 2995 3310 2991 3310 2986 3310 2891 3332 2770 3310 2765 3310 2661 3332 2367 3310 2362 3310 2358 3310 2276 3332 1985 3310 1981 3310 1864 3332 1695 3310 1690 3310 1686 3310 1595 3332 1504 3310 1500 3310 1495 3310 1287 3332 1235 3310 1231 3310 1226 3310 1222 3310 1131 3332 1131 3397"/>
+                        </Shape>
+                        <String CONTENT="taken out of the Gishiga district. The Koryak hunt for wolves in the same"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l20" HPOS="1127" VPOS="3431" WIDTH="1357" HEIGHT="117" BASELINE="1131 3518 2484 3509" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3518 1131 3548 2479 3540 2484 3509 2471 3431 1127 3457 1131 3518"/>
+                        </Shape>
+                        <String CONTENT="manner as do the Chukchee.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l21" HPOS="1335" VPOS="3553" WIDTH="3334" HEIGHT="117" BASELINE="1335 3639 4669 3639" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1335 3639 1335 3665 4664 3670 4669 3639 4669 3574 4625 3553 4621 3553 4617 3553 4395 3574 3736 3553 3732 3553 3728 3553 3723 3553 3697 3579 3537 3579 3463 3553 3459 3553 3455 3553 3164 3574 3130 3553 3125 3553 3121 3553 2796 3553 2791 3553 2787 3553 2713 3574 2583 3553 2579 3553 2406 3574 2332 3553 2328 3553 2323 3553 2202 3574 2020 3553 2015 3553 2011 3553 1916 3574 1777 3553 1773 3553 1578 3574 1378 3553 1374 3553 1369 3553 1365 3553 1335 3570 1335 3639"/>
+                        </Shape>
+                        <String CONTENT="Only a few skins of ermine (Putorius ermineus Linn.) are exported,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l22" HPOS="1118" VPOS="3670" WIDTH="3555" HEIGHT="112" BASELINE="1122 3761 4673 3752" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3761 1122 3782 4673 3778 4673 3752 4664 3691 2895 3670 2891 3670 2739 3691 1270 3674 1265 3674 1118 3696 1122 3761"/>
+                        </Shape>
+                        <String CONTENT="and it seems probable that the Koryak do not hunt it much. It would also"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l23" HPOS="1131" VPOS="3817" WIDTH="3538" HEIGHT="91" BASELINE="1131 3878 4669 3878" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3878 1131 3908 4664 3908 4669 3878 4664 3817 1131 3817 1131 3878"/>
+                        </Shape>
+                        <String CONTENT="seem that this animal is not common in the Koryak territory.² Ermine is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l24" HPOS="1131" VPOS="3925" WIDTH="3538" HEIGHT="100" BASELINE="1135 3999 4669 3990" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3999 1135 4025 4664 4016 4669 3990 4660 3930 1131 3925 1135 3999"/>
+                        </Shape>
+                        <String CONTENT="hunted by the Russians and by the Maritime Koryak, who set near their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l25" HPOS="1127" VPOS="4029" WIDTH="3546" HEIGHT="122" BASELINE="1131 4121 4673 4112" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4121 1131 4151 4669 4142 4673 4112 4664 4051 2900 4029 2895 4029 2783 4051 1200 4034 1196 4034 1192 4034 1127 4055 1131 4121"/>
+                        </Shape>
+                        <String CONTENT="store-houses traps based on the principle of the self-acting bow, in which the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l26" HPOS="1131" VPOS="4173" WIDTH="3542" HEIGHT="95" BASELINE="1131 4238 4673 4238" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4238 1131 4268 4673 4268 4673 4238 4673 4173 1131 4173 1131 4238"/>
+                        </Shape>
+                        <String CONTENT="animals are strangled.³ The Koryak have undoubtedly borrowed this device"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l27" HPOS="1127" VPOS="4285" WIDTH="3542" HEIGHT="113" BASELINE="1131 4350 4669 4359" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4350 1127 4381 1148 4398 1153 4398 1157 4398 1161 4398 4664 4381 4669 4359 4664 4294 1131 4285 1131 4350"/>
+                        </Shape>
+                        <String CONTENT="from the Russians. In Siberia it is specially favored by the Yakut, who"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l28" HPOS="1131" VPOS="4385" WIDTH="3156" HEIGHT="121" BASELINE="1135 4467 4287 4476" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4467 1131 4498 4278 4506 4287 4476 4283 4415 4140 4389 4135 4389 3971 4411 3880 4389 3875 4389 3871 4389 3867 4389 3815 4411 3528 4389 3524 4389 3377 4411 3325 4389 3320 4389 3316 4389 3312 4389 3264 4411 3212 4389 3208 4389 3203 4389 3199 4389 3143 4411 2960 4389 2956 4389 2952 4389 2900 4411 2843 4389 2839 4389 2835 4389 2830 4389 2826 4389 2804 4411 2761 4389 2757 4389 2752 4389 2748 4389 2744 4389 2718 4411 2510 4385 2505 4385 2501 4385 2432 4407 2362 4385 2358 4385 2354 4385 2349 4385 2276 4407 2184 4385 2180 4385 2176 4385 2067 4407 1898 4385 1894 4385 1890 4385 1807 4407 1669 4385 1664 4385 1660 4385 1612 4407 1543 4385 1539 4385 1534 4385 1530 4385 1486 4407 1361 4385 1356 4385 1135 4402 1135 4467"/>
+                        </Shape>
+                        <String CONTENT="employ it for all small animals, and I think it is a Yakut invention."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l29" HPOS="1348" VPOS="4519" WIDTH="3316" HEIGHT="126" BASELINE="1352 4589 4664 4597" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1352 4589 1348 4615 1508 4641 1513 4641 2939 4623 3073 4645 3078 4645 4660 4623 4664 4597 4660 4537 1352 4519 1352 4589"/>
+                        </Shape>
+                        <String CONTENT="The otter (Lutra vulgaris) and wolverene (Gulo borealis) are rarely"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l30" HPOS="1131" VPOS="4632" WIDTH="3546" HEIGHT="117" BASELINE="1131 4714 4677 4714" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4714 1131 4749 4677 4749 4677 4714 4673 4641 4209 4654 4153 4632 4148 4632 4144 4632 4140 4632 4066 4654 3988 4632 3984 4632 3979 4632 3784 4654 3671 4632 3667 4632 3563 4654 3537 4632 3533 4632 3528 4632 3247 4632 3242 4632 3238 4632 3186 4654 3073 4632 3069 4632 2796 4654 2713 4632 2709 4632 2705 4632 2436 4654 2085 4632 2080 4632 2076 4632 2072 4632 2041 4658 1838 4658 1777 4632 1773 4632 1768 4632 1565 4654 1443 4632 1439 4632 1131 4654 1131 4714"/>
+                        </Shape>
+                        <String CONTENT="met with, and are therefore merely casually hunted. Formerly the skins of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l31" HPOS="1135" VPOS="4762" WIDTH="3538" HEIGHT="108" BASELINE="1135 4836 4673 4836" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4836 1135 4870 4669 4870 4673 4836 4669 4775 1135 4762 1135 4836"/>
+                        </Shape>
+                        <String CONTENT="both of these animals were used for trimming festive garments. That of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l32" HPOS="1135" VPOS="4892" WIDTH="3538" HEIGHT="95" BASELINE="1135 4953 4673 4953" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4953 1135 4987 4669 4987 4673 4953 4664 4892 1135 4892 1135 4953"/>
+                        </Shape>
+                        <String CONTENT="wolverene served for adorning the finest clothes among the Koryak as well"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l33" HPOS="1135" VPOS="5009" WIDTH="3538" HEIGHT="100" BASELINE="1135 5074 4673 5074" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5074 1135 5109 4669 5109 4673 5074 4664 5009 1135 5009 1135 5074"/>
+                        </Shape>
+                        <String CONTENT="as among the Kamchadal and Chukchee. Even now wolverene-skins obtained"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l34" HPOS="1135" VPOS="5135" WIDTH="3542" HEIGHT="95" BASELINE="1135 5195 4677 5195" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5182 1135 5195 1135 5230 4677 5230 4677 5195 4677 5135 1153 5135 1135 5182"/>
+                        </Shape>
+                        <String CONTENT="by local hunters are not exported from the extreme northeast of Siberia, but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l35" HPOS="1135" VPOS="5239" WIDTH="3542" HEIGHT="108" BASELINE="1135 5312 4677 5312" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5312 1135 5347 4677 5347 4677 5312 4673 5239 1135 5252 1135 5312"/>
+                        </Shape>
+                        <String CONTENT="they are imported by merchants as one of the most attractive articles of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l36" HPOS="1135" VPOS="5360" WIDTH="3538" HEIGHT="108" BASELINE="1135 5434 4673 5434" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5434 1135 5468 4669 5468 4673 5434 4669 5377 1135 5360 1135 5434"/>
+                        </Shape>
+                        <String CONTENT="barter. At present the Chukchee are the principal consumers of wolverene-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l37" HPOS="1131" VPOS="5486" WIDTH="3533" HEIGHT="112" BASELINE="1135 5546 4664 5555" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5546 1131 5581 1153 5598 1157 5598 1161 5598 1166 5598 4660 5581 4664 5555 4660 5494 1135 5486 1135 5546"/>
+                        </Shape>
+                        <String CONTENT="skins, and the wolverenes killed by the Kamchadal are also exported by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l38" HPOS="1131" VPOS="5590" WIDTH="1279" HEIGHT="121" BASELINE="1135 5672 2410 5668" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5672 1135 5702 2401 5711 2410 5668 2401 5611 1348 5590 1343 5590 1131 5611 1135 5672"/>
+                        </Shape>
+                        <String CONTENT="merchants to the Chukchee."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l39" HPOS="1343" VPOS="5724" WIDTH="3330" HEIGHT="126" BASELINE="1348 5785 4673 5798" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1348 5785 1343 5815 3585 5850 3589 5850 4669 5828 4673 5798 4669 5737 1348 5724 1348 5785"/>
+                        </Shape>
+                        <String CONTENT="Bird-Hunting. — Birds of passage, like ducks, geese, and swans, were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l40" HPOS="1127" VPOS="5841" WIDTH="3542" HEIGHT="108" BASELINE="1131 5902 4669 5919" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 5845 1131 5902 1127 5932 4660 5949 4669 5919 4664 5858 1131 5841 1131 5845"/>
+                        </Shape>
+                        <String CONTENT="formerly shot with bow and arrows, but are now shot with rifles. However,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l41" HPOS="1330" VPOS="6023" WIDTH="3339" HEIGHT="100" BASELINE="1335 6079 4669 6088" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1335 6079 1330 6114 4660 6123 4669 6088 4664 6032 1335 6023 1335 6079"/>
+                        </Shape>
+                        <String CONTENT="¹ Compare Bogoras, The Chukchee, Vol. VII of this series, pp. 137, 139. On the wolf festival see Part I, p. 89."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l42" HPOS="1330" VPOS="6097" WIDTH="3334" HEIGHT="108" BASELINE="1335 6153 4664 6175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1335 6153 1330 6183 4656 6205 4664 6175 4660 6118 1335 6097 1335 6153"/>
+                        </Shape>
+                        <String CONTENT="² In 1899, 124 skins were exported via Gishiga, while from the Kolyma district 6000 ermine-skins were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l43" HPOS="1135" VPOS="6188" WIDTH="690" HEIGHT="91" BASELINE="1135 6244 1825 6244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 6244 1135 6274 1820 6279 1825 6244 1825 6188 1135 6188 1135 6244"/>
+                        </Shape>
+                        <String CONTENT="exported via Yakutsk."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l44" HPOS="1348" VPOS="6257" WIDTH="3321" HEIGHT="113" BASELINE="1352 6313 4669 6331" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1352 6313 1348 6352 4660 6370 4669 6331 4664 6274 1352 6257 1352 6313"/>
+                        </Shape>
+                        <String CONTENT="³ See Jochelson, Sketch of the Hunting, etc., Fig. 8, a, b, p. 17; Bogoras, The Chukchee, Vol. VII of this"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-205_l45" HPOS="1131" VPOS="6339" WIDTH="715" HEIGHT="109" BASELINE="1135 6396 1846 6409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 6396 1131 6435 1838 6448 1846 6409 1842 6352 1135 6339 1135 6396"/>
+                        </Shape>
+                        <String CONTENT="series, Fig. 52, p. 143."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

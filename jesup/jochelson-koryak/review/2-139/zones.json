@@ -1,0 +1,10 @@
+{"ref": "2-139",
+ "reviewed": {"file": "mz/zones/koryak-2-139.xml", "bands_sha256": "790bc06f0a14a893129929314c5a08dd47f38f5a4e1072b52a58d26b76ee5ff6",
+              "lines_sha256": "644b6d1be3e7aefc8c857cb4df4313540447267bac59d7e1fab1245c073fe8ee"},
+ "bands": 6,
+ "edits": [
+   {"op": "split", "line": 13, "label": "MainZone-P",
+    "why": "line 13 'One driver is supposed…' starts at hpos 1404 against the body margin 1196: a paragraph indent, so band 3 holds two paragraphs (MainZone-P: paragraph start) and splits here."}
+ ],
+ "notes": [],
+ "questions": []}

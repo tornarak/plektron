@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-064.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-064.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-064" HPOS="1200" VPOS="1165" WIDTH="3542" HEIGHT="5270"><TextLine ID="mz_2-064_l2" HPOS="1226" VPOS="1165" WIDTH="200" HEIGHT="139" BASELINE="1226 1261 1426 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 1261 1226 1287 1248 1304 1252 1304 1257 1304 1261 1304 1426 1278 1426 1261 1426 1187 1369 1165 1365 1165 1361 1165 1226 1187 1226 1261"/>
+                        </Shape>
+                        <String CONTENT="436"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l1" HPOS="2380" VPOS="1187" WIDTH="1200" HEIGHT="108" BASELINE="2380 1256 3580 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2380 1256 2380 1295 3580 1295 3580 1256 3580 1187 2380 1187 2380 1256"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l3" HPOS="1421" VPOS="1365" WIDTH="3321" HEIGHT="125" BASELINE="1426 1460 4742 1447" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4716 1404 4673 1404 4630 1399 4586 1399 4543 1395 4500 1395 4456 1391 4413 1391 4369 1391 4018 1391 3979 1373 3979 1373 3936 1369 3932 1369 3849 1386 3806 1365 3802 1365 3797 1365 3793 1365 3789 1365 3754 1386 3420 1369 3416 1369 3225 1391 3177 1369 3173 1369 3169 1369 3164 1369 3160 1369 3130 1395 2917 1395 2878 1369 2874 1369 2869 1369 2536 1369 2531 1369 2527 1369 2523 1369 2497 1395 2458 1373 2453 1373 2449 1373 1812 1395 1508 1373 1504 1373 1500 1373 1421 1399 1426 1460 1426 1490 4738 1477 4742 1447 4734 1404 4716 1404"/>
+                        </Shape>
+                        <String CONTENT="Anadyr and Okhotsk Districts. — According to the last census, there"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l4" HPOS="1213" VPOS="1495" WIDTH="3529" HEIGHT="117" BASELINE="1218 1577 4742 1568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 1577 1218 1612 4738 1603 4742 1568 4734 1512 1486 1495 1482 1495 1213 1516 1218 1577"/>
+                        </Shape>
+                        <String CONTENT="were found in the Anadyr district five tents of Reindeer Koryak, or 75 persons"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l5" HPOS="1213" VPOS="1629" WIDTH="3529" HEIGHT="108" BASELINE="1218 1715 1673 1698 4742 1689" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 1715 1218 1737 4738 1724 4742 1689 4729 1629 1213 1638 1218 1715"/>
+                        </Shape>
+                        <String CONTENT="(33 men, 42 women), wandering, together with the Chukchee, in the southern"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l6" HPOS="1213" VPOS="1728" WIDTH="3525" HEIGHT="139" BASELINE="1218 1819 4738 1811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 1819 1218 1867 4734 1841 4738 1811 4729 1750 3091 1728 3086 1728 2965 1750 1534 1733 1530 1733 1213 1754 1218 1819"/>
+                        </Shape>
+                        <String CONTENT="part of the Anadyr district, on the northern slope of the Palpal Ridge. In"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l7" HPOS="1209" VPOS="1858" WIDTH="3529" HEIGHT="135" BASELINE="1213 1941 4738 1928" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 1941 1213 1971 2215 1971 2310 1993 2315 1993 2319 1993 2323 1993 2328 1993 2362 1971 3320 1988 3325 1988 3329 1988 3333 1988 3368 1967 3554 1988 3559 1988 3823 1984 3828 1984 3832 1984 3862 1962 4131 1984 4135 1984 4244 1962 4274 1984 4278 1984 4283 1984 4287 1984 4291 1984 4365 1962 4391 1984 4395 1984 4400 1984 4404 1984 4734 1962 4738 1928 4729 1871 1248 1858 1244 1858 1239 1858 1235 1858 1209 1871 1213 1941"/>
+                        </Shape>
+                        <String CONTENT="the Okhotsk district 13 persons were found, apparently a camp of Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l8" HPOS="1213" VPOS="1971" WIDTH="1700" HEIGHT="139" BASELINE="1218 2058 2913 2049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 2058 1218 2088 1859 2110 1864 2110 2076 2084 2544 2084 2566 2101 2566 2106 2570 2106 2575 2106 2579 2106 2908 2084 2913 2049 2904 1993 2197 1971 2193 1971 1213 1997 1218 2058"/>
+                        </Shape>
+                        <String CONTENT="wandering together with the Tungus."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l9" HPOS="1426" VPOS="2093" WIDTH="3316" HEIGHT="130" BASELINE="1430 2179 4742 2171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 2179 1430 2201 3060 2223 3065 2223 3290 2201 4708 2218 4712 2218 4716 2218 4721 2218 4742 2197 4742 2171 4734 2110 1452 2093 1447 2093 1443 2093 1439 2093 1439 2097 1426 2106 1430 2179"/>
+                        </Shape>
+                        <String CONTENT="SETTLEMENTS OF THE MARITIME KORYAK. Okhotsk District. — In the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l10" HPOS="1209" VPOS="2227" WIDTH="3520" HEIGHT="100" BASELINE="1213 2288 4729 2296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2288 1209 2318 4721 2327 4729 2296 4725 2236 1213 2227 1213 2288"/>
+                        </Shape>
+                        <String CONTENT="Okhotsk district, Maritime Koryak are found in two settlements only, — in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l11" HPOS="1213" VPOS="2327" WIDTH="3525" HEIGHT="121" BASELINE="1218 2418 4738 2409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 2418 1218 2448 4734 2439 4738 2409 4729 2353 3476 2327 3472 2327 3468 2327 3463 2327 3433 2353 3134 2353 3013 2327 3008 2327 3004 2327 3000 2327 2965 2353 2843 2331 2839 2331 2722 2353 1851 2331 1846 2331 1599 2353 1469 2331 1465 2331 1460 2331 1365 2353 1257 2331 1252 2331 1248 2331 1244 2331 1213 2348 1218 2418"/>
+                        </Shape>
+                        <String CONTENT="the villages of Yamsk and Tumansk. They are Christians, and have become"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l12" HPOS="1218" VPOS="2465" WIDTH="3516" HEIGHT="104" BASELINE="1218 2535 4734 2535" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 2535 1218 2569 4734 2569 4734 2535 4734 2474 1218 2465 1218 2535"/>
+                        </Shape>
+                        <String CONTENT="Russianized. They have forgotten the Koryak language, and speak Russian"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l13" HPOS="1209" VPOS="2574" WIDTH="3520" HEIGHT="125" BASELINE="1213 2660 4729 2652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2660 1213 2686 4721 2699 4729 2652 4721 2591 1495 2574 1491 2574 1209 2595 1213 2660"/>
+                        </Shape>
+                        <String CONTENT="as well as Tungus. Physically they represent a blood mixture of Russians,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l14" HPOS="1218" VPOS="2686" WIDTH="3520" HEIGHT="126" BASELINE="1222 2777 4738 2769" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 2777 1222 2812 4734 2803 4738 2769 4734 2712 4634 2686 4630 2686 4625 2686 4621 2686 4569 2708 4478 2686 4473 2686 4469 2686 4465 2686 4421 2708 4374 2686 4369 2686 4365 2686 4361 2686 4304 2708 4157 2686 4153 2686 4148 2686 4053 2712 3511 2712 3481 2686 3476 2686 3472 2686 3468 2686 3277 2708 3212 2686 3208 2686 3203 2686 3199 2686 3156 2708 2978 2686 2973 2686 2969 2686 2865 2712 2557 2691 2553 2691 2449 2712 2280 2691 2276 2691 2271 2691 2223 2712 1989 2691 1985 2691 1218 2699 1222 2777"/>
+                        </Shape>
+                        <String CONTENT="Tungus, and Yakut. According to official data there are 205 Koryak in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l15" HPOS="1213" VPOS="2812" WIDTH="3525" HEIGHT="134" BASELINE="1213 2894 4738 2894" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2894 1213 2920 1391 2946 1395 2946 1534 2925 2024 2946 2028 2946 2033 2946 2093 2925 2666 2946 2670 2946 2856 2925 3420 2946 3424 2946 3563 2925 4161 2946 4166 2946 4404 2925 4621 2946 4625 2946 4738 2920 4738 2894 4738 2838 4552 2838 4521 2812 4517 2812 4513 2812 4508 2812 4404 2834 3680 2812 3676 2812 3437 2834 3320 2812 3316 2812 3151 2834 3091 2812 3086 2812 3082 2812 3078 2812 2986 2834 2913 2812 2908 2812 2904 2812 2900 2812 2843 2834 2817 2812 2813 2812 2809 2812 2523 2812 2518 2812 2514 2812 2471 2834 2427 2812 2423 2812 2419 2812 2297 2834 2250 2812 2245 2812 2241 2812 2033 2834 1981 2812 1976 2812 1972 2812 1846 2834 1647 2812 1643 2812 1404 2834 1287 2812 1283 2812 1278 2812 1213 2834 1213 2894"/>
+                        </Shape>
+                        <String CONTENT="village of Yamsk, and 26 Koryak in the village of Tumansk, or 66 per"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l16" HPOS="1209" VPOS="2955" WIDTH="3525" HEIGHT="100" BASELINE="1209 3016 4734 3016" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3016 1209 3046 4729 3055 4734 3016 4734 2955 1209 2955 1209 3016"/>
+                        </Shape>
+                        <String CONTENT="cent of the total number of inhabitants of those two villages. All together,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l17" HPOS="1205" VPOS="3050" WIDTH="2562" HEIGHT="122" BASELINE="1205 3137 3767 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3137 1205 3172 3767 3172 3767 3137 3767 3076 3645 3050 3641 3050 3212 3072 3190 3055 3190 3050 3186 3050 3182 3050 3039 3050 3034 3050 2921 3072 2874 3050 2869 3050 2865 3050 2861 3050 2778 3072 2713 3050 2709 3050 2705 3050 2700 3050 2653 3072 2601 3050 2596 3050 2592 3050 2458 3072 2336 3050 2332 3050 2223 3072 2076 3050 2072 3050 2067 3050 2020 3072 1903 3050 1898 3050 1894 3050 1890 3050 1890 3055 1868 3076 1313 3076 1265 3050 1261 3050 1257 3050 1252 3050 1205 3072 1205 3137"/>
+                        </Shape>
+                        <String CONTENT="there are 231 Maritime Koryak in the Okhotsk district."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l18" HPOS="1417" VPOS="3163" WIDTH="3325" HEIGHT="143" BASELINE="1421 3258 4742 3245" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1421 3258 1421 3280 1729 3306 1734 3306 1738 3306 1799 3284 3182 3302 3186 3302 3190 3302 3251 3280 3294 3302 3299 3302 3303 3302 3307 3302 3403 3280 3537 3302 3541 3302 3546 3302 3550 3302 3580 3280 4391 3297 4395 3297 4400 3297 4404 3297 4426 3276 4513 3297 4517 3297 4521 3297 4526 3297 4530 3297 4560 3276 4703 3297 4708 3297 4712 3297 4716 3297 4742 3271 4742 3245 4734 3189 4630 3163 4625 3163 4621 3163 4573 3185 4547 3163 4543 3163 4539 3163 4534 3163 4530 3163 4482 3185 4343 3163 4339 3163 4187 3185 4079 3163 4075 3163 3945 3185 3802 3163 3797 3163 3793 3163 3745 3185 3632 3163 3628 3163 3624 3163 3619 3163 3589 3189 3472 3167 3468 3167 3463 3167 3411 3189 3368 3167 3364 3167 3359 3167 3030 3189 2869 3167 2865 3167 2653 3189 2527 3167 2523 3167 2518 3167 2453 3193 1469 3172 1465 3172 1460 3172 1456 3172 1417 3189 1421 3258"/>
+                        </Shape>
+                        <String CONTENT="Gishiga District. — The settlements of the Maritime Koryak of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l19" HPOS="1200" VPOS="3293" WIDTH="3538" HEIGHT="121" BASELINE="1205 3379 4738 3366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3379 1205 3414 4734 3401 4738 3366 4729 3306 1239 3293 1235 3293 1231 3293 1226 3293 1200 3306 1205 3379"/>
+                        </Shape>
+                        <String CONTENT="Gishiga district are situated along the shores of the Okhotsk and Bering Seas."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l20" HPOS="1209" VPOS="3405" WIDTH="2142" HEIGHT="122" BASELINE="1213 3501 3351 3492" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 3501 1213 3527 3346 3518 3351 3492 3342 3431 2752 3405 2748 3405 2640 3427 2588 3405 2583 3405 2579 3405 2575 3405 2570 3405 2540 3431 2210 3431 2163 3410 2158 3410 2154 3410 1552 3431 1478 3410 1473 3410 1469 3410 1465 3410 1369 3431 1226 3410 1222 3410 1218 3410 1213 3410 1213 3414 1209 3414 1213 3501"/>
+                        </Shape>
+                        <String CONTENT="I begin with the villages on the Okhotsk Sea."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l21" HPOS="1434" VPOS="3518" WIDTH="3304" HEIGHT="130" BASELINE="1439 3622 4738 3609" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1439 3622 1439 3648 4734 3635 4738 3609 4734 3548 4677 3518 4673 3518 4669 3518 4664 3518 4660 3518 4612 3548 4343 3548 4313 3518 4309 3518 4304 3518 4300 3518 4296 3518 4291 3518 4248 3548 4075 3548 4027 3518 4023 3518 4018 3518 4014 3518 4010 3518 4005 3518 3966 3544 3901 3518 3897 3518 3893 3518 3888 3518 3819 3544 3654 3518 3650 3518 3645 3518 3641 3518 3641 3522 3611 3548 3563 3522 3559 3522 3554 3522 3390 3544 3247 3522 3242 3522 3238 3522 3182 3548 3151 3522 3147 3522 3143 3522 3138 3522 2986 3544 2852 3522 2848 3522 2843 3522 2778 3548 2575 3522 2570 3522 2566 3522 2466 3548 2358 3527 2354 3527 2349 3527 2345 3527 2310 3553 2015 3527 2011 3527 1799 3553 1625 3527 1621 3527 1617 3527 1612 3527 1578 3557 1434 3557 1439 3622"/>
+                        </Shape>
+                        <String CONTENT="1. The settlement Nayakhan (Koryak Eˊig̣ɪval, “West”) is at the mouth"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l22" HPOS="1205" VPOS="3639" WIDTH="3533" HEIGHT="148" BASELINE="1209 3739 4738 3726" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3739 1209 3765 2336 3787 2341 3787 2345 3787 2349 3787 2393 3761 2770 3782 2774 3782 2900 3761 2991 3782 2995 3782 3000 3782 3164 3761 3307 3782 3312 3782 3641 3778 3645 3778 3650 3778 3680 3756 3832 3778 3836 3778 3841 3778 3845 3778 3875 3756 4131 3756 4161 3778 4166 3778 4170 3778 4174 3778 4179 3778 4248 3756 4291 3778 4296 3778 4300 3778 4734 3756 4738 3726 4729 3665 4378 3639 4374 3639 4369 3639 4365 3639 4335 3665 4027 3665 3975 3639 3971 3639 3966 3639 3806 3661 3758 3639 3754 3639 3750 3639 3624 3661 3563 3639 3559 3639 3554 3639 3550 3639 3546 3639 3511 3661 3294 3644 3290 3644 3286 3644 3281 3644 3251 3665 2583 3644 2579 3644 2575 3644 2497 3665 2423 3644 2419 3644 2414 3644 2410 3644 2406 3644 2371 3670 1586 3648 1582 3648 1578 3648 1508 3670 1408 3648 1404 3648 1400 3648 1356 3670 1296 3648 1291 3648 1287 3648 1283 3648 1205 3674 1209 3739"/>
+                        </Shape>
+                        <String CONTENT="of the Nayakhan River, in Gishiga Bay. Officially the clan is called the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l23" HPOS="1213" VPOS="3782" WIDTH="3521" HEIGHT="104" BASELINE="1218 3852 4734 3843" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 3852 1218 3886 4729 3878 4734 3843 4725 3787 1213 3782 1218 3852"/>
+                        </Shape>
+                        <String CONTENT="“Germanda Clan” (Термандейскій родъ), from the Germanda River (Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l24" HPOS="1209" VPOS="3882" WIDTH="3525" HEIGHT="130" BASELINE="1213 3977 4734 3969" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 3977 1213 4012 4729 4012 4734 3969 4729 3908 4656 3882 4651 3882 4647 3882 4643 3882 4599 3904 4075 3882 4070 3882 4066 3882 4062 3882 4031 3908 3858 3908 3780 3882 3776 3882 3771 3882 3641 3904 3589 3882 3585 3882 3580 3882 3372 3904 3325 3882 3320 3882 3316 3882 3177 3904 3056 3882 3052 3882 3047 3882 2965 3908 2939 3886 2934 3886 2930 3886 2926 3886 2921 3886 2869 3908 2809 3886 2804 3886 2800 3886 1209 3904 1213 3977"/>
+                        </Shape>
+                        <String CONTENT="Lɪg̣ɪˊčmanā¹), on the banks of which the Koryak used to live. These Koryak,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l25" HPOS="1205" VPOS="4008" WIDTH="3537" HEIGHT="126" BASELINE="1209 4094 4742 4081" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4094 1209 4125 4708 4134 4712 4134 4716 4134 4721 4134 4742 4112 4742 4081 4729 4008 1205 4025 1209 4094"/>
+                        </Shape>
+                        <String CONTENT="like those of the Okhotsk district, have become Russianized. They are of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l26" HPOS="1205" VPOS="4129" WIDTH="3533" HEIGHT="117" BASELINE="1209 4212 4738 4203" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4212 1209 4246 4734 4238 4738 4203 4729 4147 1257 4129 1252 4129 1248 4129 1205 4147 1209 4212"/>
+                        </Shape>
+                        <String CONTENT="the Orthodox faith, and some of them are related to Russians. Although the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l27" HPOS="1209" VPOS="4268" WIDTH="3520" HEIGHT="117" BASELINE="1209 4333 4729 4333" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4333 1209 4368 1231 4385 1235 4385 1239 4385 1244 4385 1560 4363 1725 4385 1729 4385 2015 4363 2722 4385 2726 4385 2731 4385 2778 4363 3060 4363 3095 4385 3099 4385 3104 4385 3108 4385 4404 4363 4500 4385 4504 4385 4508 4385 4729 4359 4729 4333 4729 4272 1209 4268 1209 4333"/>
+                        </Shape>
+                        <String CONTENT="Koryak language is still in use, it is spoken imperfectly, and not by all."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l28" HPOS="1205" VPOS="4359" WIDTH="3533" HEIGHT="130" BASELINE="1209 4459 4738 4446" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4459 1209 4489 4734 4476 4738 4446 4729 4385 4473 4359 4469 4359 4326 4381 4270 4359 4265 4359 4261 4359 4257 4359 4252 4359 4218 4385 3936 4385 3897 4359 3893 4359 3888 4359 3884 4359 3689 4381 3637 4359 3632 4359 3628 4359 3624 4359 3550 4385 2783 4363 2778 4363 2774 4363 2709 4385 2653 4363 2648 4363 2644 4363 2531 4385 2384 4363 2380 4363 2375 4363 2371 4363 2328 4389 2219 4368 2215 4368 1985 4389 1950 4368 1946 4368 1942 4368 1660 4368 1656 4368 1651 4368 1604 4389 1504 4368 1500 4368 1374 4389 1231 4368 1226 4368 1222 4368 1218 4368 1218 4372 1205 4381 1209 4459"/>
+                        </Shape>
+                        <String CONTENT="Like the Koryak of the Okhotsk district, they have formed a peculiar dialect"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l29" HPOS="1200" VPOS="4485" WIDTH="3529" HEIGHT="147" BASELINE="1205 4576 4729 4567" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4576 1205 4602 1963 4602 2089 4628 2093 4632 2319 4632 2319 4628 2323 4628 2401 4602 2674 4628 2679 4628 2683 4628 2761 4602 2943 4619 2947 4619 2952 4619 2956 4619 2982 4597 3052 4623 3056 4623 3060 4623 3294 4597 3710 4623 3715 4623 3888 4597 4036 4623 4040 4623 4725 4602 4729 4567 4721 4511 4582 4485 4578 4485 4573 4485 4513 4511 3988 4511 3927 4485 3923 4485 3919 4485 3723 4506 3546 4485 3541 4485 3537 4485 3472 4506 3372 4485 3368 4485 3364 4485 3277 4506 3216 4485 3212 4485 3208 4485 3203 4485 3121 4506 2848 4489 2843 4489 2839 4489 2835 4489 2804 4511 2614 4489 2609 4489 2111 4511 1972 4489 1968 4489 1963 4489 1911 4511 1582 4489 1578 4489 1573 4489 1513 4511 1404 4489 1400 4489 1395 4489 1352 4511 1296 4489 1291 4489 1287 4489 1283 4489 1200 4515 1205 4576"/>
+                        </Shape>
+                        <String CONTENT="of the Russian language. They also speak the Tungus language, as they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l30" HPOS="1205" VPOS="4610" WIDTH="3529" HEIGHT="122" BASELINE="1209 4697 4734 4684" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4697 1209 4732 4729 4719 4734 4684 4725 4628 2453 4610 2449 4610 2202 4632 1283 4615 1278 4615 1274 4615 1205 4636 1209 4697"/>
+                        </Shape>
+                        <String CONTENT="often come in contact with the Tungus, who in summer come to the Nayakhan"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l31" HPOS="1200" VPOS="4723" WIDTH="3538" HEIGHT="121" BASELINE="1205 4818 4738 4805" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4818 1205 4844 4734 4831 4738 4805 4734 4749 4634 4723 4630 4723 4625 4723 4621 4723 4569 4745 4500 4723 4495 4723 4491 4723 4218 4745 4170 4723 4166 4723 4161 4723 4018 4745 3906 4723 3901 4723 3897 4723 3815 4745 3758 4723 3754 4723 3750 4723 3619 4745 3563 4723 3559 4723 3554 4723 3550 4723 3455 4749 2748 4727 2744 4727 2605 4749 2471 4727 2466 4727 2236 4753 2167 4732 2163 4732 2158 4732 1530 4753 1369 4732 1365 4732 1200 4758 1205 4818"/>
+                        </Shape>
+                        <String CONTENT="settlement to attend the fair. The Nayakhan Koryak, like those of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l32" HPOS="1200" VPOS="4836" WIDTH="3534" HEIGHT="138" BASELINE="1205 4940 4734 4922" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4940 1205 4966 3845 4974 3849 4974 3979 4953 4729 4953 4734 4922 4725 4862 4144 4836 4140 4836 4135 4836 4092 4857 4049 4836 4044 4836 4040 4836 3802 4862 3637 4840 3632 4840 3511 4862 3468 4840 3463 4840 3459 4840 3316 4862 3234 4840 3229 4840 3225 4840 3099 4862 3021 4840 3017 4840 3013 4840 2865 4866 2410 4844 2406 4844 2401 4844 2336 4866 2267 4844 2263 4844 2258 4844 2254 4844 2189 4866 2085 4844 2080 4844 2076 4844 1998 4870 1244 4849 1239 4849 1235 4849 1231 4849 1200 4866 1205 4940"/>
+                        </Shape>
+                        <String CONTENT="Okhotsk district, live in log-cabins built after the Russian fashion. Their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l33" HPOS="1200" VPOS="4970" WIDTH="3534" HEIGHT="117" BASELINE="1205 5061 4734 5048" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5061 1205 5087 4729 5074 4734 5048 4725 4987 2440 4970 2436 4970 2432 4970 2371 4992 1729 4974 1725 4974 1200 4996 1205 5061"/>
+                        </Shape>
+                        <String CONTENT="summer settlement is at the very mouth of the river; in winter they locate"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l34" HPOS="1200" VPOS="5087" WIDTH="1392" HEIGHT="117" BASELINE="1205 5178 2592 5169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5178 1205 5204 2588 5200 2592 5169 2583 5113 2388 5087 2384 5087 2250 5109 2193 5087 2189 5087 2184 5087 2180 5087 2176 5087 2145 5109 1812 5091 1807 5091 1591 5113 1526 5091 1521 5091 1517 5091 1513 5091 1508 5091 1508 5096 1486 5117 1326 5117 1270 5091 1265 5091 1261 5091 1257 5091 1200 5113 1205 5178"/>
+                        </Shape>
+                        <String CONTENT="about four miles up the river."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l35" HPOS="1426" VPOS="5221" WIDTH="3312" HEIGHT="117" BASELINE="1430 5295 4738 5282" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 5295 1430 5321 3606 5338 3611 5338 3615 5338 3619 5338 3658 5317 4699 5334 4703 5334 4708 5334 4712 5334 4738 5312 4738 5282 4729 5221 1426 5221 1430 5295"/>
+                        </Shape>
+                        <String CONTENT="The statistics of 1850 show that in the Germanda Clan there were twenty"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l36" HPOS="1200" VPOS="5347" WIDTH="3534" HEIGHT="104" BASELINE="1205 5421 4734 5412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5421 1205 5451 4729 5451 4734 5412 4721 5347 1200 5351 1205 5421"/>
+                        </Shape>
+                        <String CONTENT="families, or 125 persons (65 men, 60 women); according to Patkanov (1897),"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l37" HPOS="1200" VPOS="5455" WIDTH="3534" HEIGHT="117" BASELINE="1205 5538 4734 5525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5538 1205 5572 4729 5572 4734 5525 4725 5468 1244 5455 1239 5455 1235 5455 1231 5455 1200 5468 1205 5538"/>
+                        </Shape>
+                        <String CONTENT="there were only 42 persons (27 men, 15 women); while my figures (1901)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l38" HPOS="1205" VPOS="5577" WIDTH="3520" HEIGHT="112" BASELINE="1209 5659 4725 5642" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5659 1209 5689 4721 5676 4725 5642 4716 5585 1248 5577 1244 5577 1239 5577 1235 5577 1205 5590 1209 5659"/>
+                        </Shape>
+                        <String CONTENT="show that there were eight families, or 35 persons (21 men, 14 women)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l39" HPOS="1205" VPOS="5685" WIDTH="3529" HEIGHT="147" BASELINE="1209 5780 4734 5763" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5780 1209 5811 1690 5832 1695 5832 1699 5832 1703 5832 1734 5811 2757 5828 2761 5828 2765 5828 2770 5828 2800 5806 3446 5824 3450 5824 4729 5798 4734 5763 4725 5702 2969 5685 2965 5685 2960 5685 2865 5707 1248 5694 1244 5694 1239 5694 1235 5694 1205 5707 1209 5780"/>
+                        </Shape>
+                        <String CONTENT="Apparently the clan is becoming extinct. Nayakhan is at present the only"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l40" HPOS="1209" VPOS="5806" WIDTH="1621" HEIGHT="122" BASELINE="1209 5893 2830 5893" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5893 1209 5928 2830 5928 2830 5893 2830 5819 2236 5806 2232 5806 2228 5806 2163 5828 2098 5806 2093 5806 2089 5806 2085 5806 2080 5806 2080 5811 2059 5832 1825 5832 1755 5806 1751 5806 1747 5806 1326 5828 1239 5806 1235 5806 1231 5806 1226 5806 1222 5806 1222 5811 1209 5824 1209 5893"/>
+                        </Shape>
+                        <String CONTENT="Koryak settlement in Gishiga Bay.²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l41" HPOS="1417" VPOS="6101" WIDTH="2887" HEIGHT="87" BASELINE="1417 6153 4304 6153" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1417 6153 1417 6188 4300 6188 4304 6153 4300 6101 1417 6101 1417 6153"/>
+                        </Shape>
+                        <String CONTENT="¹ From Lɪˊg̣un, “stone-birch.” Birch-trees, apparently, are found along the banks of this river."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l42" HPOS="1417" VPOS="6170" WIDTH="3317" HEIGHT="91" BASELINE="1421 6227 4734 6231" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1421 6227 1417 6257 4725 6261 4734 6231 4729 6175 1421 6170 1421 6227"/>
+                        </Shape>
+                        <String CONTENT="² Until recently there was another small settlement of Maritime Koryak near the mouth of the Avekova"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l43" HPOS="1205" VPOS="6253" WIDTH="3529" HEIGHT="95" BASELINE="1209 6313 4734 6305" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 6313 1209 6348 4734 6339 4734 6305 4721 6253 1205 6257 1209 6313"/>
+                        </Shape>
+                        <String CONTENT="River, but no permanent houses are to be found there any longer. In summer some families of Reindeer Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-064_l44" HPOS="1209" VPOS="6335" WIDTH="3403" HEIGHT="100" BASELINE="1213 6400 4612 6387" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 6400 1213 6435 4612 6422 4612 6387 4599 6335 1209 6344 1213 6400"/>
+                        </Shape>
+                        <String CONTENT="and Tungus fish there. In the town of Gishiginsk proper there were, according to the 1897 census, 17 Koryak."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

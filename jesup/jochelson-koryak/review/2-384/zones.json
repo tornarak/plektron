@@ -1,0 +1,12 @@
+{"ref": "2-384",
+ "reviewed": {"file": "mz/zones/koryak-2-384.xml", "bands_sha256": "4b15586509a92d6bf9735ac74e2bc0bfbb79e1bfc57fa37a3e646037d26b2249",
+              "lines_sha256": "75f424334831ac77ffd4e02b7b6edaac0b237cb08386741a0bfaaa1510dc2bd8"},
+ "bands": 7,
+ "edits": [
+   {"op": "merge", "band": 4,
+    "why": "line 12 ('bird in the form of a cross') continues the paragraph opened at line 10 (hpos 1486, indented ~220 px vs 1265 for line 11); the machine cut the paragraph where the text narrows beside the figure. Beside a figure the text is one band, so band 4 joins band 3."},
+   {"op": "merge", "band": 5,
+    "why": "line 30 ('rhombi, on which black seals are') is still beside the figure and line 31 ('resting. Near the lower...') only resumes the full measure; it returns to the same paragraph from line 10 (line 32 ends 'Penshina Bay.1', line 33 is the next indented start at hpos 1495). One band beside a figure, so band 5 joins the band above."}
+ ],
+ "notes": [],
+ "questions": []}

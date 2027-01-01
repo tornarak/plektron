@@ -1,0 +1,155 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "779"
+  },
+  "2": {
+   "text": "Talovka one route leads by way of Rekɪnnok to Kamchatka, another by way",
+   "native": "Rekɪnnok",
+   "resolved": "ɪ = U+026A"
+  },
+  "3": {
+   "text": "of Vetvey to Qayɪlɪn. From Qayɪlɪn one route leads to the Opuka River, and",
+   "native": "Qayɪlɪn Qayɪlɪn",
+   "resolved": "ɪ = U+026A"
+  },
+  "4": {
+   "text": "another by way of Vɪvnɪk to Kamchatka. Along the most of these courses",
+   "native": "Vɪvnɪk",
+   "resolved": "ɪ = U+026A",
+   "as_printed": {
+    "Vɪvnɪk": "scan prints Vɪvnɪk: both vowels are small-capital ɪ with bars at head and foot, no dots"
+   },
+   "second": {
+    "30": {
+     "read": "Vɪvnɪk",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "lies the official route over which the mail is transported. From Gishiga the"
+  },
+  "6": {
+   "text": "mails are sent to three places and back again, — to Yakutsk by way of Okhotsk,"
+  },
+  "7": {
+   "text": "to Petropavlovsk by way of Kamenskoye, and to Markova on the Anadyr by"
+  },
+  "8": {
+   "text": "way of Shestakovo and the Russian settlement Penshinsk. Three mails are"
+  },
+  "9": {
+   "text": "sent during the year from Gishiginsk to each of these three points, and as many"
+  },
+  "10": {
+   "text": "return mails are received in Gishiginsk. The mails are sent in November,"
+  },
+  "11": {
+   "text": "January, and April respectively. They are despatched on two or three sledges,"
+  },
+  "12": {
+   "text": "one of which is occupied by the Cossack letter-carrier. As a rule, the mail is"
+  },
+  "13": {
+   "text": "carried by dog-sledge; but over the Parapol Dol to North Kamchatka it is"
+  },
+  "14": {
+   "text": "often carried by the reindeer of the local Koryak. In each settlement, Rus-"
+  },
+  "15": {
+   "text": "sian or Koryak, lying on the route, the dog-teams are changed. Some time"
+  },
+  "16": {
+   "text": "ago the inhabitants of villages had to transport the mails free of charge; but"
+  },
+  "17": {
+   "text": "of late the Government has fixed a fee of three kopeks per verst¹ for each"
+  },
+  "18": {
+   "text": "sledge. The elder of each village gathers the dogs contributed by the vil-"
+  },
+  "19": {
+   "text": "lagers, receives the official fees and distributes them among the inhabitants."
+  },
+  "20": {
+   "text": "The elders come for their pay to Gishiginsk, or receive it from the district chief"
+  },
+  "21": {
+   "text": "or his assistant when one of them makes the round of the district. The dis-"
+  },
+  "22": {
+   "text": "tance from Gishiginsk to Yakutsk is equal to 2975 versts; from Gishiginsk to"
+  },
+  "23": {
+   "text": "Petropavlovsk, 2061 versts; and from Gishiginsk to Markova on the Anadyr,"
+  },
+  "24": {
+   "text": "700 versts."
+  },
+  "25": {
+   "text": "In summer, communication between Gishiginsk and the interior ceases"
+  },
+  "26": {
+   "text": "almost completely. Neighboring settlements or camps are reached by walking."
+  },
+  "27": {
+   "text": "The Maritime Koryak use skin boats, in addition. Until the year 1900, there"
+  },
+  "28": {
+   "text": "arrived at the mouth of the Gishiga River during the summer one Govern-"
+  },
+  "29": {
+   "text": "ment steamer from Vladivostok, not counting two trading-steamers. The"
+  },
+  "30": {
+   "text": "Government hired a steamer of the voluntary fleet. In 1900 the Government"
+  },
+  "31": {
+   "text": "entered into an agreement with the steamship company of the East Chinese"
+  },
+  "32": {
+   "text": "Railway, calling for four cruisers to northern waters up to the mouth of the"
+  },
+  "33": {
+   "text": "Anadyr. All the steamers had to stop at the mouth of the Gishiga River;"
+  },
+  "34": {
+   "text": "and the steamer of the second cruise, at Baron Korff’s Bay in addition. During"
+  },
+  "35": {
+   "text": "the period 1900-02 these cruises were made regularly; but with the opening"
+  },
+  "36": {
+   "text": "of the Japanese war, they were stopped entirely, and I do not know in what"
+  },
+  "37": {
+   "text": "form they were renewed after the conclusion of peace."
+  },
+  "38": {
+   "text": "There is no direct winter route from Okhotsk south to the Amur River"
+  },
+  "39": {
+   "text": "and to Vladivostok. This almost precludes all winter communication between"
+  },
+  "40": {
+   "text": "Gishiginsk, Markova, and Petropavlovsk, with Vladivostok, the last-named place"
+  },
+  "41": {
+   "text": "being the seat of the Governor, to whom the Gishiga, Anadyr, and Kamchatka"
+  },
+  "42": {
+   "text": "districts are subject. The only practical winter route between these places"
+  },
+  "43": {
+   "text": "¹ A verst is equivalent to 0.663 of an English mile."
+  }
+ }
+}

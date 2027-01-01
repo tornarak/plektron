@@ -1,0 +1,13 @@
+{"ref": "2-472",
+ "reviewed": {"file": "mz/zones/koryak-2-472.xml",
+              "bands_sha256": "6325581b11fbc56709bb83558b83ca977818e793ea75dd8c66cda79ae68a6579",
+              "lines_sha256": "d3207f664fc4aa64a07562e7e12006d9b60b10818855dcc3d5d5c933f284c3f0"},
+ "bands": 5,
+ "edits": [
+   {"op": "merge", "band": 4,
+    "why": "lines 15-35 continue the paragraph opened at indented line 13 ('These principles...' runs through '...ages of eighteen and fifty.'); line 15 is flush, so band 4 is not a new paragraph start"},
+   {"op": "split", "line": 36, "label": "MainZone-P",
+    "why": "line 36 'According to the official report for 1897...' is indented ~70 px: a new paragraph start, MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

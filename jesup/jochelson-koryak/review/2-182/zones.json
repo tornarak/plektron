@@ -1,0 +1,15 @@
+{"ref": "2-182",
+ "reviewed": {"file": "mz/zones/koryak-2-182.xml",
+              "bands_sha256": "e199ba232ef8cd26d98b862e4ceeac367dd51f9631619b3ba99965bac4c9c736",
+              "lines_sha256": "ab62e2381df83a71b40547075d691eb9537f87c2410e3f6a8e99011dbf8df2e7"},
+ "bands": 10,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "lines 5-12 are one paragraph beside the figure ('BOATS. — Before entering ... in sea-hunting.'); line 6 continues line 5 in the same narrow measure (hpos 3676 vs 3776), no indent, so the paragraph is not split there"},
+   {"op": "merge", "band": 4, "why": "lines 7-8 continue the same paragraph beside the figure; line 7 hpos 3676, flush, no paragraph start"},
+   {"op": "merge", "band": 5, "why": "lines 9-10 continue the same paragraph beside the figure; line 9 hpos 3684, flush, no paragraph start"},
+   {"op": "merge", "band": 6, "why": "lines 11-12 continue the same paragraph beside the figure; line 11 hpos 3676, flush, no paragraph start"},
+   {"op": "split", "line": 5, "label": "MainZone-P", "why": "line 5 'BOATS. — Before enter-' is indented (hpos 3776 against 3676 for the lines under it, ~100 px): a paragraph start whose heading runs into it, so MainZone-P, while lines 2-4 above stay MainZone-Continued from the page before"},
+   {"op": "merge", "band": 8, "why": "lines 27-29 continue the paragraph begun at line 13 ('Skin Boats. — The ... at both ends'); line 28 is flush at the full measure (hpos 1261), not a paragraph start, and the cut only follows the measure change under the figure"}
+ ],
+ "notes": [],
+ "questions": []}

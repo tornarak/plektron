@@ -1,0 +1,24 @@
+{
+  "ref": "2-374",
+  "reviewed": {
+    "file": "mz/zones/koryak-2-374.xml",
+    "bands_sha256": "82e9e5740d52bb06aa4cba30670b82e4e52ebfcbed87e513f240772de98d16e9",
+    "lines_sha256": "86d5e3188dfa2c155138ce3758bfb164901db98c8e5d50853f5b3aebec5333df"
+  },
+  "bands": 3,
+  "edits": [
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "Line 34 ('so many of the coats.') continues line 33 ('checker-work found on') in the same right-column sentence and starts flush (hpos 3641, no opening indent); the boundary at line 34 cuts one paragraph beside the figure, so band 3's MainZone-P label is wrong."
+    },
+    {
+      "op": "split",
+      "line": 41,
+      "label": "MainZone-P",
+      "why": "Line 41 is indented about 229 px from the body margin (hpos 1460 against 1231 on lines 42-43): it opens a new paragraph."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

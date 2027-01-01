@@ -1,0 +1,53 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "45",
+   "second": {
+    "50": {
+     "read": "45",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "2": {
+   "text": "are ewyaˊnwičō. I shall discuss here only those amulets that",
+   "native": "ewyaˊnwičō",
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ō = o+U+0304",
+   "as_typed": "are {?ewya'nwic^o=}. I shall discuss here only those amulets that"
+  },
+  "3": {
+   "text": "serve as individual charms against diseases. To guard against"
+  },
+  "4": {
+   "text": "headaches, sometimes a strap and hare’s hair are braided in"
+  },
+  "5": {
+   "text": "with the hair of the head (Fig. 16, a). Ordinarily a bead"
+  },
+  "6": {
+   "text": "is attached to it, and a spell is pronounced over it. Fig. 16, b,",
+   "second": {
+    "98": {
+     "read": "6,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "represents a charmed bracelet braided of sinew-thread, hare’s"
+  },
+  "8": {
+   "text": "and wolf’s hair, with a bead attached to it. It was worn as a protection"
+  },
+  "9": {
+   "text": "against rheumatism in the arm. A similar amulet is represented in Fig. 17, a."
+  }
+ }
+}

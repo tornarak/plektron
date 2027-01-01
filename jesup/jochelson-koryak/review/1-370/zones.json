@@ -1,0 +1,10 @@
+{"ref": "1-370",
+ "reviewed": {"file": "mz/zones/koryak-1-370.xml",
+              "bands_sha256": "bd99b29bd98949b615806bdd04501373fc2f4851f6d59c84c826fb4e4b8ba7f8",
+              "lines_sha256": "608f5e60b27cb644b82b301dfaa7e54812ceffde7cc9e0d2dda3d6391f713141"},
+ "bands": 3,
+ "edits": [
+   {"op": "relabel", "band": 3, "label": "MainZone-Other", "why": "line 13 ('Told by a Reindeer Koryak on the River Opu'ka.', hpos 3191) is the attribution under a tale, a MainZone-Other band of its own; the machine took it for the printer's sheet signature"}
+ ],
+ "notes": [],
+ "questions": []}

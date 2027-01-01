@@ -1,7 +1,8 @@
 {
   "_about": "This book's own keying rules, laid over the workspace's by harness/keying.py: the letters its key adds, as the editor ruled them (`harness apparatus accept alphabet`).",
   "inventory": {
-    "ʻ": "MODIFIER LETTER TURNED COMMA"
+    "ʻ": "MODIFIER LETTER TURNED COMMA",
+    "Ɵ": "LATIN CAPITAL LETTER O WITH MIDDLE TILDE"
   },
   "lookalikes": {
     "ʻ": {
@@ -12,7 +13,8 @@
     "ʻ": {
       "_delete": "a letter of this notation"
     },
-    "‘": "ʻ"
+    "‘": "ʻ",
+    "Θ": "Ɵ"
   },
   "lookalike_chars": {
     "ʻ": {
@@ -23,15 +25,27 @@
     "ʻ": {
       "_delete": "a letter of this notation"
     },
-    "‘": "U+2018 traps U+02BB"
+    "‘": "U+2018 traps U+02BB",
+    "Θ": "U+0398 traps U+019F"
+  },
+  "mark_license": {
+    "\u0306": {
+      "a": "ă, in Steller's spelling of a name",
+      "y": "y̆, in Steller's spelling of a name"
+    }
   },
   "_why": {
+    "inventory.Ɵ": "1-285 L6 and 2-487 L36 Ɵˊmkɪnaˊlqatat: the capital of ɵ, a ring as tall as a capital with a serifed bar inside (read at 600 dpi on 2-487). Added by the editor, 2026-12-31.",
+    "tier1_traps.Θ": "a second reader's reading of Ɵ on 1-285, which the editor ruled",
+    "lookalike_greps.Θ": "a second reader's reading of Ɵ on 1-285, which the editor ruled",
     "inventory.ʻ": "1-030: \"have a spirant added (gehauchter Absatz of Sievers).\", ruled by the editor",
     "lookalikes.ʻ": "1-030: \"have a spirant added (gehauchter Absatz of Sievers).\", ruled by the editor",
     "tier1_traps.ʻ": "1-030: \"have a spirant added (gehauchter Absatz of Sievers).\", ruled by the editor",
     "lookalike_chars.ʻ": "1-030: \"have a spirant added (gehauchter Absatz of Sievers).\", ruled by the editor",
     "lookalike_greps.ʻ": "1-030: \"have a spirant added (gehauchter Absatz of Sievers).\", ruled by the editor",
     "tier1_traps.‘": "read by one reader for ʻ, which the editor ruled",
-    "lookalike_greps.‘": "read by one reader for ʻ, which the editor ruled"
+    "lookalike_greps.‘": "read by one reader for ʻ, which the editor ruled",
+    "mark_license.\u0306.a": "2-025 L16 Nāmălăn, L18 nāmălăn (read at 600 dpi). Licensed by the editor for this text, 2026-12-31.",
+    "mark_license.\u0306.y": "2-485 L47 Chāˊchy\u0306 (read at 600 dpi). Licensed by the editor for this text, 2026-12-31."
   }
 }

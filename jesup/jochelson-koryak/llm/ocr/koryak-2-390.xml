@@ -1,0 +1,267 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-390.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-2-390.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-390" HPOS="1248" VPOS="1191" WIDTH="3538" HEIGHT="5278"><TextLine ID="mz_2-390_l1" HPOS="1270" VPOS="1191" WIDTH="212" HEIGHT="130" BASELINE="1274 1278 1482 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 1204 1274 1278 1274 1308 1439 1321 1443 1321 1447 1321 1452 1321 1482 1300 1482 1269 1473 1209 1300 1191 1270 1204"/>
+                        </Shape>
+                        <String CONTENT="724"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l2" HPOS="2410" VPOS="1204" WIDTH="1214" HEIGHT="113" BASELINE="2414 1282 3624 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3580 1204 2410 1213 2414 1282 2414 1317 3624 1300 3624 1269 3619 1265 3580 1204"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l3" HPOS="1257" VPOS="1391" WIDTH="3529" HEIGHT="138" BASELINE="1261 1486 4786 1477" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4682 1404 4638 1399 4595 1399 4552 1399 4526 1395 4460 1412 4400 1391 4378 1391 4300 1417 3862 1417 3663 1391 3658 1391 3485 1412 3329 1391 3325 1391 3186 1412 3117 1391 3112 1391 3108 1391 2982 1417 2934 1395 2930 1395 2718 1395 2713 1395 2709 1395 2705 1395 2679 1417 2648 1395 2644 1395 2640 1395 2635 1395 2631 1395 2544 1417 2210 1395 2206 1395 2072 1417 1864 1395 1859 1395 1257 1412 1261 1486 1261 1508 3013 1529 3017 1529 3021 1529 3073 1508 4781 1508 4786 1477 4777 1412 4690 1404 4682 1404"/>
+                        </Shape>
+                        <String CONTENT="in this chapter. The art of drawing in colors realistic or conventionalized"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l4" HPOS="1261" VPOS="1529" WIDTH="3520" HEIGHT="113" BASELINE="1265 1590 4781 1603" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 1590 1261 1625 1287 1642 1291 1642 1296 1642 1300 1642 4777 1633 4781 1603 4777 1542 1265 1529 1265 1590"/>
+                        </Shape>
+                        <String CONTENT="objects on leather or some other smooth surface, is unknown to the Koryak;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l5" HPOS="1265" VPOS="1646" WIDTH="3508" HEIGHT="126" BASELINE="1265 1720 4773 1720" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 1720 1265 1746 1790 1772 1794 1772 1799 1772 1846 1750 4768 1767 4773 1720 4773 1659 1265 1646 1265 1720"/>
+                        </Shape>
+                        <String CONTENT="but I have numerous collections of Koryak pencil drawings representing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l6" HPOS="1261" VPOS="1767" WIDTH="3516" HEIGHT="113" BASELINE="1261 1841 4777 1841" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 1841 1261 1871 4773 1880 4777 1841 4777 1780 1261 1767 1261 1841"/>
+                        </Shape>
+                        <String CONTENT="household or hunting scenes, and revealing the same power of observation,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l7" HPOS="1257" VPOS="1889" WIDTH="3516" HEIGHT="108" BASELINE="1261 1954 4773 1962" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 1954 1257 1984 4764 1997 4773 1962 4768 1897 1261 1889 1261 1954"/>
+                        </Shape>
+                        <String CONTENT="and ability to represent what they have seen, both on plain and round surfaces,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l8" HPOS="1257" VPOS="2010" WIDTH="3520" HEIGHT="100" BASELINE="1261 2080 4777 2071" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 2080 1261 2110 4773 2106 4777 2071 4768 2014 1257 2010 1261 2080"/>
+                        </Shape>
+                        <String CONTENT="but with the same faults of composition and the same lack of perspective as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l9" HPOS="1257" VPOS="2140" WIDTH="3524" HEIGHT="87" BASELINE="1257 2197 4781 2197" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2197 1257 2227 4781 2227 4781 2197 4781 2140 1257 2140 1257 2197"/>
+                        </Shape>
+                        <String CONTENT="occur in engravings of men and in the decorative work of the women. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l10" HPOS="1257" VPOS="2257" WIDTH="3524" HEIGHT="96" BASELINE="1257 2318 4781 2318" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2318 1257 2353 4781 2353 4781 2318 4781 2257 1257 2257 1257 2318"/>
+                        </Shape>
+                        <String CONTENT="collections of drawings were made on paper with pencil by different Maritime"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l11" HPOS="1257" VPOS="2348" WIDTH="3520" HEIGHT="126" BASELINE="1261 2439 4777 2431" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 2439 1261 2474 4773 2465 4777 2431 4768 2374 4643 2348 4638 2348 4634 2348 4586 2370 4330 2348 4326 2348 4322 2348 4274 2374 3962 2374 3927 2348 3923 2348 3919 2348 3914 2348 3780 2370 3732 2348 3728 2348 3723 2348 3611 2370 1257 2370 1261 2439"/>
+                        </Shape>
+                        <String CONTENT="Koryak of Penshina Bay, who drew at my request, and without any instruction"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l12" HPOS="1257" VPOS="2474" WIDTH="3520" HEIGHT="126" BASELINE="1257 2561 4777 2561" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2561 1257 2587 4773 2600 4777 2561 4777 2500 4647 2474 4643 2474 4291 2496 4261 2474 4257 2474 4252 2474 3966 2474 3962 2474 3958 2474 3910 2496 3806 2474 3802 2474 3797 2474 3732 2496 3550 2474 3546 2474 3433 2496 3320 2474 3316 2474 3169 2496 3008 2474 3004 2474 2774 2496 2644 2474 2640 2474 2635 2474 2631 2474 2601 2500 1872 2500 1799 2474 1794 2474 1790 2474 1660 2496 1595 2474 1591 2474 1586 2474 1257 2496 1257 2561"/>
+                        </Shape>
+                        <String CONTENT="or explanation on my part. The rapidity with which the Koryak, including"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l13" HPOS="1252" VPOS="2587" WIDTH="3521" HEIGHT="125" BASELINE="1257 2682 4773 2669" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2682 1257 2712 4768 2708 4773 2669 4764 2613 4647 2587 4643 2587 4638 2587 4552 2613 3789 2613 3663 2587 3658 2587 3654 2587 3589 2613 3476 2591 3472 2591 3468 2591 3403 2613 3073 2591 3069 2591 3065 2591 3060 2591 3030 2617 2843 2617 2579 2591 2575 2591 2341 2617 2293 2595 2289 2595 2284 2595 1825 2617 1513 2595 1508 2595 1504 2595 1417 2617 1296 2595 1291 2595 1287 2595 1283 2595 1252 2613 1257 2682"/>
+                        </Shape>
+                        <String CONTENT="the children, executed the drawings, showed that this was an art to which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l14" HPOS="1257" VPOS="2738" WIDTH="3524" HEIGHT="96" BASELINE="1257 2799 4781 2799" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2799 1257 2829 4777 2834 4781 2799 4781 2738 1257 2738 1257 2799"/>
+                        </Shape>
+                        <String CONTENT="they were accustomed. In the method of reproduction of men and animals,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l15" HPOS="1257" VPOS="2838" WIDTH="3524" HEIGHT="113" BASELINE="1257 2916 4781 2916" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2916 1257 2951 4781 2951 4781 2916 4777 2838 1257 2851 1257 2916"/>
+                        </Shape>
+                        <String CONTENT="they closely resemble the Indian pictographs and the engravings on bone of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l16" HPOS="1257" VPOS="2968" WIDTH="3520" HEIGHT="100" BASELINE="1257 3037 4777 3037" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 3037 1257 3068 4777 3068 4777 3037 4773 2968 1257 2972 1257 3037"/>
+                        </Shape>
+                        <String CONTENT="the Alaskan Eskimo. Some of these drawings, of a religious or mythical"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l17" HPOS="1257" VPOS="3076" WIDTH="2861" HEIGHT="113" BASELINE="1257 3154 4118 3154" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 3154 1257 3189 4118 3189 4118 3154 4114 3076 1257 3094 1257 3154"/>
+                        </Shape>
+                        <String CONTENT="nature, have been reproduced in the first part of this volume.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l18" HPOS="1469" VPOS="3185" WIDTH="3308" HEIGHT="130" BASELINE="1473 3284 4777 3267" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1473 3284 1473 3315 4773 3306 4777 3267 4768 3211 4278 3185 4274 3185 4270 3185 4205 3206 4140 3185 4135 3185 4131 3185 4127 3185 4122 3185 4096 3206 3919 3189 3914 3189 3910 3189 3906 3189 3880 3211 3849 3189 3845 3189 3841 3189 3836 3189 3832 3189 3776 3211 3645 3189 3641 3189 3416 3211 3351 3189 3346 3189 3342 3189 3338 3189 3333 3189 3307 3211 3195 3189 3190 3189 3186 3189 3112 3219 2774 3219 2735 3193 2731 3193 2726 3193 2722 3193 2497 3215 1469 3211 1473 3284"/>
+                        </Shape>
+                        <String CONTENT="Fig. 243 represents a reindeer-race. Each of the sledges is drawn by a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l19" HPOS="1248" VPOS="3306" WIDTH="3525" HEIGHT="138" BASELINE="1252 3397 4773 3384" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 3397 1252 3444 4773 3423 4773 3384 4764 3328 3632 3306 3628 3306 3624 3306 3528 3328 1369 3315 1365 3315 1248 3336 1252 3397"/>
+                        </Shape>
+                        <String CONTENT="pair of reindeer, and the participants in the race sit astride the race-sledges. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l20" HPOS="1252" VPOS="4298" WIDTH="3525" HEIGHT="122" BASELINE="1257 4385 4777 4372" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4764 4324 4747 4311 2427 4298 2423 4298 2250 4320 1343 4303 1339 4303 1335 4303 1252 4324 1257 4385 1257 4420 4773 4407 4777 4372 4773 4346 4764 4324"/>
+                        </Shape>
+                        <String CONTENT="reindeer are represented from one point of view. Of course, there is neither"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l21" HPOS="1257" VPOS="4428" WIDTH="3524" HEIGHT="109" BASELINE="1257 4502 4781 4502" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 4433 1257 4502 1257 4537 4781 4537 4781 4502 4781 4446 1257 4428 1257 4433"/>
+                        </Shape>
+                        <String CONTENT="linear nor space perspective: however, in order to overcome this fault, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l22" HPOS="1248" VPOS="4532" WIDTH="3529" HEIGHT="130" BASELINE="1252 4628 4777 4615" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 4628 1252 4662 4773 4654 4777 4615 4768 4554 3867 4532 3862 4532 3589 4558 1248 4558 1252 4628"/>
+                        </Shape>
+                        <String CONTENT="left-hand reindeer is represented, not behind (i. e., covered by) the right one,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l23" HPOS="1252" VPOS="4675" WIDTH="3525" HEIGHT="100" BASELINE="1257 4749 4777 4736" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 4749 1257 4775 4777 4771 4777 4736 4768 4680 1252 4675 1257 4749"/>
+                        </Shape>
+                        <String CONTENT="but above it, — a device known not only to the Indians and Australians,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l24" HPOS="1248" VPOS="4797" WIDTH="3520" HEIGHT="104" BASELINE="1252 4866 4768 4857" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 4866 1252 4901 4764 4896 4768 4857 4760 4797 1248 4797 1252 4866"/>
+                        </Shape>
+                        <String CONTENT="but also to the ancient Egyptians. None of the artists drew the reindeer from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l25" HPOS="1252" VPOS="4905" WIDTH="1930" HEIGHT="117" BASELINE="1257 4987 3182 4979" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 4987 1257 5022 3177 5013 3182 4979 3173 4922 1283 4905 1278 4905 1274 4905 1270 4905 1252 4918 1257 4987"/>
+                        </Shape>
+                        <String CONTENT="two points of view, as they did the dogs."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l26" HPOS="1465" VPOS="5819" WIDTH="3312" HEIGHT="152" BASELINE="1469 5923 4777 5906" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4760 5845 4742 5837 4148 5824 4109 5824 4066 5824 4031 5819 3997 5819 3992 5819 3988 5819 3940 5845 1465 5845 1469 5923 1469 5949 2020 5971 2024 5971 2336 5949 4777 5949 4777 5906 4768 5845 4760 5845"/>
+                        </Shape>
+                        <String CONTENT="Fig. 244 represents dog-driving. The interesting point about this drawing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l27" HPOS="1248" VPOS="5945" WIDTH="3520" HEIGHT="143" BASELINE="1252 6032 4768 6023" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 6032 1252 6062 2011 6062 2093 6084 2098 6084 2102 6088 2432 6088 2432 6084 2436 6084 2440 6084 2471 6062 2804 6084 2809 6084 3203 6058 3637 6079 3641 6079 3763 6058 3884 6079 3888 6079 3893 6079 3975 6058 4131 6079 4135 6079 4768 6058 4768 6023 4760 5967 3026 5945 3021 5945 3017 5945 2930 5971 1248 5971 1252 6032"/>
+                        </Shape>
+                        <String CONTENT="is the lack of regularity in composition. The dogs are drawn not only"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l28" HPOS="1257" VPOS="6062" WIDTH="3516" HEIGHT="126" BASELINE="1261 6153 4773 6140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 6153 1261 6188 4768 6175 4773 6140 4764 6084 3606 6062 3602 6062 3598 6062 3593 6062 3559 6084 1335 6071 1330 6071 1326 6071 1257 6092 1261 6153"/>
+                        </Shape>
+                        <String CONTENT="without reference to perspective, but from two points of view. The driver"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-390_l29" HPOS="1447" VPOS="6339" WIDTH="3013" HEIGHT="130" BASELINE="1452 6396 4460 6409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1452 6396 1447 6435 2557 6465 2562 6465 3429 6448 3494 6469 3498 6469 3502 6469 4456 6448 4460 6409 4456 6352 1452 6339 1452 6396"/>
+                        </Shape>
+                        <String CONTENT="¹ See Part I, Fig. 1, p. 28; Fig. 28, p. 69; Figs. 40, 41, p. 93; Fig. 57, p. 116; Fig. 58, p. 123."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

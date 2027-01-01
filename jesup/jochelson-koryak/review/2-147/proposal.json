@@ -1,0 +1,149 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "505"
+  },
+  "2": {
+   "text": "prevent the harness from slipping back upon the legs.¹ From Middendorf’s",
+   "note": "speck after Middendorf’s (not a comma)",
+   "class": "artifact"
+  },
+  "3": {
+   "text": "description it does not appear whether he personally handled a West Siberian"
+  },
+  "4": {
+   "text": "harness on the Yenisei River or a harness in use to the east of the Lena."
+  },
+  "5": {
+   "text": "I may add here that",
+   "second": {
+    "13": {
+     "read": "I may",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "during my sojourn at the"
+  },
+  "7": {
+   "text": "mouth of the Lena in"
+  },
+  "8": {
+   "text": "1897 I had occasion to"
+  },
+  "9": {
+   "text": "see dog-breeders that",
+   "note": "speck between see and dog-breeders (not a period)",
+   "class": "artifact"
+  },
+  "10": {
+   "text": "came there from the"
+  },
+  "11": {
+   "text": "Khatanga and Anabar"
+  },
+  "12": {
+   "text": "Rivers, both west of the"
+  },
+  "13": {
+   "text": "Lena, who had the same"
+  },
+  "14": {
+   "text": "harness as is now found"
+  },
+  "15": {
+   "text": "everywhere east of the"
+  },
+  "16": {
+   "text": "Lena.²"
+  },
+  "17": {
+   "text": "2. The East Siberian"
+  },
+  "18": {
+   "text": "Harness, also employed"
+  },
+  "19": {
+   "text": "by the modern Koryak, consists of a long loop of skin (Fig. 66), the ends"
+  },
+  "20": {
+   "text": "of which are united by a little strap terminating in a toggle, which is inserted"
+  },
+  "21": {
+   "text": "in one of the rings of the main line. The loop is made of a piece of skin two"
+  },
+  "22": {
+   "text": "or three fingers wide. The sides of the loop are united by means of one or"
+  },
+  "23": {
+   "text": "two cross-strips of leather which go over the back of the dog. The dog is put"
+  },
+  "24": {
+   "text": "into harness by passing its head through the opening between the top of the"
+  },
+  "25": {
+   "text": "loop and the first cross-strip, At one side of the harness a small strap is sewed",
+   "misprint": {
+    "cross-strip,": "cross-strip."
+   }
+  },
+  "26": {
+   "text": "on, which serves as a belly-band. It passes under the dog’s belly, and is fastened"
+  },
+  "27": {
+   "text": "with a wooden or bone toggle to the loop on the other side of the harness.³"
+  },
+  "28": {
+   "text": "Thus this type of harness resembles the Russian horse-harness. The top or"
+  },
+  "29": {
+   "text": "the breast-piece of the harness, by which the dog pulls, rests on the chest;"
+  },
+  "30": {
+   "text": "¹ Middendorf, II, p. 521."
+  },
+  "31": {
+   "text": "² From the statement made by Middendorf (Footnote 3, p. 521), it may be inferred that in his time both"
+  },
+  "32": {
+   "text": "kinds of harness were known on the Yenisei. He says that the Yenisei Yakut used to call the back-harness “Russian"
+  },
+  "33": {
+   "text": "harness” (nučaˊ-alyggaˊ), and the chest-harness “Yakut harness” (saxaˊ-alyggaˊ). Judging from the name, Middendorf",
+   "native": "nučaˊ-alyggaˊ saxaˊ-alyggaˊ",
+   "resolved": "č = c+U+030C | ˊ = a+U+02CA",
+   "meaning": {
+    "nučaˊ-alyggaˊ": "Russian harness",
+    "saxaˊ-alyggaˊ": "Yakut harness"
+   },
+   "language": {
+    "nučaˊ-alyggaˊ": "sah",
+    "saxaˊ-alyggaˊ": "sah"
+   },
+   "second": {
+    "14": {
+     "read": "(nučaˊ-alyggaˊ),",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "63": {
+     "read": "(saxaˊ-alyggaˊ).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "conjectures that the back-harness came to Asia from Europe."
+  },
+  "35": {
+   "text": "³ See Bogoras, The Chukchee, Vol. VII of this series, Fig. 25, a, d, p. 108."
+  }
+ }
+}

@@ -1,0 +1,209 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "161"
+  },
+  "2": {
+   "text": "It was Yiñeˊa-ñeˊut. He said to her, “It is well that I have found you. I",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | eˊ = e+U+02CA"
+  },
+  "3": {
+   "text": "shall marry you now.” She replied, “You must not marry me. I am your"
+  },
+  "4": {
+   "text": "sister.” But Emeˊmqut said, “I have no sister. My parents never told me",
+   "native": "Emeˊmqut",
+   "resolved": "eˊ = e+U+02CA"
+  },
+  "5": {
+   "text": "that I had a sister. Who is your father?” — “My father is Creator, and my"
+  },
+  "6": {
+   "text": "mother is Mitiˊ.” — “And my father is also Creator, and my mother is Mitiˊ,”",
+   "native": "Mitiˊ Mitiˊ",
+   "resolved": "iˊ = i+U+02CA"
+  },
+  "7": {
+   "text": "said Emeˊmqut. “But you are telling an untruth. My parents would have",
+   "native": "Emeˊmqut",
+   "resolved": "eˊ = e+U+02CA"
+  },
+  "8": {
+   "text": "told me if I had had a sister. I will take you.”"
+  },
+  "9": {
+   "text": "Emeˊmqut married Yiñeˊa-ñeˊut, and took her home. His father and mother",
+   "native": "Emeˊmqut Yiñeˊa-ñeˊut",
+   "resolved": "eˊ = e+U+02CA | ñ = n+U+0303"
+  },
+  "10": {
+   "text": "said to him, “Why did you marry your sister?” — “If she were my sister, you would"
+  },
+  "11": {
+   "text": "have warned me long ago not to touch my sister if I should find her while hunting.”"
+  },
+  "12": {
+   "text": "Emeˊmqut did not mind his parents, and continued to live with his sister.",
+   "native": "Emeˊmqut",
+   "resolved": "eˊ = e+U+02CA"
+  },
+  "13": {
+   "text": "When summer came, the Reindeer people from down the river came up in"
+  },
+  "14": {
+   "text": "their skin boats, and landed not far from Creator’s house. They also had a woman,"
+  },
+  "15": {
+   "text": "Yiñeˊa-ñeˊut by name. Her husband’s name was Big-Kamak (Kamakn˙aˊqu).",
+   "native": "Yiñeˊa-ñeˊut Kamakn˙aˊqu",
+   "resolved": "ñ = n+U+0303 | eˊ = e+U+02CA | n˙ = n+U+02D9 | aˊ = a+U+02CA"
+  },
+  "16": {
+   "text": "The newly-arrived Yiñeˊa-ñeˊut went to pick berries. She met with Creator’s",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | eˊ = e+U+02CA"
+  },
+  "17": {
+   "text": "daughter, who was also picking berries. Creator’s daughter asked the new-"
+  },
+  "18": {
+   "text": "comer, “Who are you?” She replied, “I am Yiñeˊa-ñeˊut.” — “I am also Yiñeˊa-",
+   "native": "Yiñeˊa-ñeˊut Yiñeˊa-",
+   "resolved": "ñ = n+U+0303 | eˊ = e+U+02CA",
+   "second": {
+    "94": {
+     "read": "Yiñeˊa-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Yiñeˊañeˊut": "scan shows Yiñeˊa- at end of line 18 and ñeˊut at start of line 19, hyphen printed"
+   }
+  },
+  "19": {
+   "text": "ñeˊut,” said Creator’s daughter. “My brother Emeˊmqut took me for his wife.",
+   "native": "ñeˊut Emeˊmqut",
+   "resolved": "ñ = n+U+0303 | eˊ = e+U+02CA"
+  },
+  "20": {
+   "text": "There are no other people here. He saw me and took me.” — “And my hus-"
+  },
+  "21": {
+   "text": "band’s name is Big-Kamak,” said the newly-arrived Yiñeˊa-ñeˊut. Then Creator’s",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | eˊ = e+U+02CA"
+  },
+  "22": {
+   "text": "daughter said to the new-comer, “Let us exchange husbands. You go to my"
+  },
+  "23": {
+   "text": "house, and I will go to yours. I am ashamed to live with my brother, and"
+  },
+  "24": {
+   "text": "Emeˊmqut is ashamed to live with me.” — “I am sorry to leave my husband,”",
+   "native": "Emeˊmqut",
+   "resolved": "eˊ = e+U+02CA"
+  },
+  "25": {
+   "text": "said the other. “Why should you be sorry?” rejoined Creator’s Yiñeˊa-ñeˊut.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | eˊ = e+U+02CA"
+  },
+  "26": {
+   "text": "“I also have a husband: he will take you, and you will have a husband.”"
+  },
+  "27": {
+   "text": "Thus the two Yiñeˊa-ñeˊuts exchanged husbands. The new-comer went",
+   "native": "Yiñeˊa-ñeˊuts",
+   "resolved": "ñ = n+U+0303 | eˊ = e+U+02CA",
+   "as_printed": {
+    "Yiñeˊa-ñeˊuts": "plural -s printed"
+   },
+   "second": {
+    "30": {
+     "read": "Yiñeˊa-ñeˊuts",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "to Creator, and said, “Your Yiñeˊa-ñeˊut has met me and said to me, Go and",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | eˊ = e+U+02CA"
+  },
+  "29": {
+   "text": "take my place: my brother has married me.” Emeˊmqut took the newly-arrived",
+   "native": "Emeˊmqut",
+   "resolved": "eˊ = e+U+02CA"
+  },
+  "30": {
+   "text": "Yiñeˊa-ñeˊut for his wife.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | eˊ = e+U+02CA"
+  },
+  "31": {
+   "text": "Creator’s Yiñeˊa-ñeˊut came to Big-Kamak, and said to him, “I have sent",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | eˊ = e+U+02CA"
+  },
+  "32": {
+   "text": "your Yiñeˊa-ñeˊut to Emeˊmqut, and I will be your wife in her place.” Big-",
+   "native": "Yiñeˊa-ñeˊut Emeˊmqut",
+   "resolved": "ñ = n+U+0303 | eˊ = e+U+02CA"
+  },
+  "33": {
+   "text": "Kamak said, “Your parents may not wish to let you go.” — “Yes,” said"
+  },
+  "34": {
+   "text": "Yiñeˊa-ñeˊut, “they will be very glad.”",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | eˊ = e+U+02CA",
+   "note": "comma-shaped speck above the comma after Yiñeˊa-ñeˊut",
+   "class": "artifact"
+  },
+  "35": {
+   "text": "Big-Kamak took her for his wife, and Emeˊmqut lived with Big-Kamak’s",
+   "native": "Emeˊmqut",
+   "resolved": "eˊ = e+U+02CA"
+  },
+  "36": {
+   "text": "wife. The people from downstream remained with Creator during the summer."
+  },
+  "37": {
+   "text": "When fall came, they paddled away home. Emeˊmqut lived very nicely now.",
+   "native": "Emeˊmqut",
+   "resolved": "eˊ = e+U+02CA"
+  },
+  "38": {
+   "text": "Before that, his parents would reproach him for living with his own sister, and"
+  },
+  "39": {
+   "text": "he would feel ashamed."
+  },
+  "40": {
+   "text": "Thus they lived. In the summer the lowland people would come to"
+  },
+  "41": {
+   "text": "Creator’s, and in the fall they would return home. That’s all."
+  },
+  "42": {
+   "text": "Told by Aˊvvač, a Reindeer Koryak woman, in camp on",
+   "native": "Aˊvvač",
+   "resolved": "Aˊ = A+U+02CA | č = c+U+030C"
+  },
+  "43": {
+   "text": "Kilimadja River, April 20, 1901."
+  },
+  "44": {
+   "text": "21—JESUP NORTH PACIFIC EXPED., VOL. VI."
+  }
+ }
+}

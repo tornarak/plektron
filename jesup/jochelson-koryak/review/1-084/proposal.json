@@ -1,0 +1,216 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "60 JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "them to mankind to help them in their struggle with the kalau. He and his",
+   "native": "kalau"
+  },
+  "2": {
+   "text": "wife Mitiˊ appear as acting personages in the dramatical narrative which con-",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "3": {
+   "text": "stitutes the contents of the magic formulas. The incantations are passed from"
+  },
+  "4": {
+   "text": "generation to generation; but every woman versed in this art regards her"
+  },
+  "5": {
+   "text": "formulas as a secret, which, if divulged, would lose its power. A magic formula"
+  },
+  "6": {
+   "text": "cannot serve as an object of common use. These women, when performing"
+  },
+  "7": {
+   "text": "an incantation, pronounce the formula, and at the same time perform the"
+  },
+  "8": {
+   "text": "actions described in it. This is done for a consideration. I know of a woman"
+  },
+  "9": {
+   "text": "on the Taigonos Peninsula, whose husband was poor and a good-for-nothing,"
+  },
+  "10": {
+   "text": "and who made a living by incantations. “The magic formulas are my reindeer,"
+  },
+  "11": {
+   "text": "they feed me,” she said to me. A good incantation is worth several cakes"
+  },
+  "12": {
+   "text": "of pressed tea, or several packages of tobacco, or a reindeer. When a woman"
+  },
+  "13": {
+   "text": "sells an incantation, she must promise that she gives it up entirely, and that"
+  },
+  "14": {
+   "text": "the buyer will become the only possessor of its mysterious power."
+  },
+  "15": {
+   "text": "At first, during my stay among the Koryak, I was unable to record any"
+  },
+  "16": {
+   "text": "formulas of incantations. To sell an incantation to a foreigner is considered"
+  },
+  "17": {
+   "text": "a sin. It was only after I had lived with them for several months that I was"
+  },
+  "18": {
+   "text": "able to record the incantations given below. Formulas 1-3 were told me by"
+  },
+  "19": {
+   "text": "Navaquˊt, a Maritime woman from the village of Kuel; and 4 and 5, by",
+   "native": "Navaquˊt Kuel",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "94": {
+     "read": "5,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "20": {
+   "text": "Tyˊkken, a Reindeer Koryak woman from a camp on the Topolovka River.",
+   "native": "Tyˊkken",
+   "resolved": "ˊ = U+02CA"
+  },
+  "21": {
+   "text": "Before dictating them to me, the women sent out of the house all the Koryak"
+  },
+  "22": {
+   "text": "except my interpreter, lest they should make use of the formulas without"
+  },
+  "23": {
+   "text": "paying for them."
+  },
+  "24": {
+   "text": "I. INCANTATION FOR THE PROTECTION OF A LONELY TRAVELLER",
+   "second": {
+    "2": {
+     "read": "ɪ.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "AGAINST EVIL SPIRITS."
+  },
+  "26": {
+   "text": "Text."
+  },
+  "27": {
+   "text": "Tenantoˊmwalan alaˊitɪvoñoˊi: “Kɪˊmiyñin,” eˊwan “iˊčuča kalaˊiña načaˊ-",
+   "native": "Tenantoˊmwalan alaˊitɪvoñoˊi Kɪˊmiyñin eˊwan iˊčuča kalaˊiña načaˊ-",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | č = c+U+030C",
+   "as_printed": {
+    "alaˊitɪvoñoˊi": "accent after a, ɪ after t, accent after o",
+    "Kɪˊmiyñin": "accent after Kɪ, final in with dotted i",
+    "Tenantoˊmwalan": "mwalan with clear l",
+    "kalaˊiña": "plain l, no dot below"
+   },
+   "second": {
+    "29": {
+     "read": "alaˊitɪvoñoˊi:",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "49": {
+     "read": "“Kɪˊmiyñin,”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "10": {
+     "read": "Tenantoˊmwalan",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "85": {
+     "read": "kalaˊiña",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "(The) Creator began to worry: “Son,” says, “likely by the kala carried",
+   "native": "kala"
+  },
+  "29": {
+   "text": "ičɪñɪn, enaˊnneña yɪˊlqalan kalaˊiña načaˊičɪñɪn.” Eleˊenu teiˊkenin eˊlle aiñoˊka.",
+   "native": "ičɪñɪn enaˊnneña yɪˊlqalan kalaˊiña načaˊičɪñɪn Eleˊenu teiˊkenin eˊlle aiñoˊka",
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ɪ = U+026A | ñ = n+U+0303",
+   "as_printed": {
+    "teiˊkenin": "e after k, dotted i before final n",
+    "kalaˊiña": "plain l, no dot below"
+   },
+   "second": {
+    "76": {
+     "read": "teiˊkenin",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "38": {
+     "read": "kalaˊiña",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "away will solitary sleeping-man by the kala carried away In excre- transformed not susceptible",
+   "native": "kala"
+  },
+  "31": {
+   "text": "be, will be.” ment (him) to smell(by"
+  },
+  "32": {
+   "text": "the kala).",
+   "native": "kala"
+  },
+  "33": {
+   "text": "tañ-iˊlqañoi, teñ-ɪkyeˊvi.",
+   "native": "tañ-iˊlqañoi teñ-ɪkyeˊvi",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ɪ = U+026A"
+  },
+  "34": {
+   "text": "Well to sleep well woke up."
+  },
+  "35": {
+   "text": "began (son),"
+  },
+  "36": {
+   "text": "Free Translation."
+  },
+  "37": {
+   "text": "The Creator began to worry, saying, “My son will probably be carried away by a kala; he",
+   "native": "kala"
+  },
+  "38": {
+   "text": "will be carried away by a kala while he is sleeping alone in the wilderness.” Therefore the Creator",
+   "native": "kala"
+  },
+  "39": {
+   "text": "transformed his son into excrement, for the kala does not like the smell of it. Thus the son of the",
+   "native": "kala"
+  },
+  "40": {
+   "text": "Creator fell asleep well, and woke up without harm."
+  },
+  "41": {
+   "text": "In this incantation the belief is characteristic that the son of the Creator"
+  },
+  "42": {
+   "text": "(that is, the traveller), charmed in this way, when preparing for the night in",
+   "second": {
+    "23": {
+     "read": "traveller),",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "25": {
+     "read": "traveller),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

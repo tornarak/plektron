@@ -1,0 +1,204 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "253"
+  },
+  "2": {
+   "text": "with his wife to his father’s. She bore him a daughter, who was called"
+  },
+  "3": {
+   "text": "Ice-Hole-Woman (Aiˊme-ñeˊut). Thus they lived together with Big-Raven.",
+   "native": "Aiˊme-ñeˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Aiˊme-ñeˊut": "Ice-Hole-Woman"
+   }
+  },
+  "4": {
+   "text": "That’s all."
+  },
+  "5": {
+   "text": "Told by Paˊqa, a Maritime Koryak girl, in the village of",
+   "native": "Paˊqa",
+   "resolved": "ˊ = U+02CA"
+  },
+  "6": {
+   "text": "Kamenskoye, Jan. 11, 1900."
+  },
+  "7": {
+   "text": "83. Cloud-Man and Kĭluˊ.",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA"
+  },
+  "8": {
+   "text": "It was in the time when Big-Raven (Quikɪnn˙aˊqu) lived. He had a son,",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "Quikɪnn˙aˊqu": "Big-Raven"
+   }
+  },
+  "9": {
+   "text": "Emeˊmqut. Emeˊmqut had a wife, whose name was Kĭluˊ. Once upon a time",
+   "native": "Emeˊmqut Emeˊmqut Kĭluˊ",
+   "resolved": "ˊ = U+02CA | ĭ = i+U+0306"
+  },
+  "10": {
+   "text": "Kĭluˊ went to pick berries. All of a sudden she saw a man coming down from",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA"
+  },
+  "11": {
+   "text": "the clouds. When he reached the ground, she stealthily approached him, and"
+  },
+  "12": {
+   "text": "stole his knife. The man’s name was Cloud-Man (Yaˊhalaᵋn). She carried the",
+   "native": "Yaˊhalaᵋn",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B",
+   "meaning": {
+    "Yaˊhalaᵋn": "Cloud-Man"
+   }
+  },
+  "13": {
+   "text": "knife home and hid it away. She said nothing about it to her husband. Once"
+  },
+  "14": {
+   "text": "Emeˊmqut said to the women-folk, “Make some nice new clothes. We will",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "15": {
+   "text": "go up to the clouds to engage in some games and fights in the settlement"
+  },
+  "16": {
+   "text": "beyond the clouds.” The women began to sew skins and make them into"
+  },
+  "17": {
+   "text": "clothing. Kĭluˊ and Mitiˊ went outdoors to sew there. Later Emeˊmqut said",
+   "native": "Kĭluˊ Mitiˊ Emeˊmqut",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA"
+  },
+  "18": {
+   "text": "to his wife, “Go and get the grindstone, I want to sharpen my knife.” Mitiˊ,",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "19": {
+   "text": "his mother, remarked, “Why don’t you go yourself? I am in a hurry, and"
+  },
+  "20": {
+   "text": "we must go on sewing quickly.” Emeˊmqut went himself.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "21": {
+   "text": "While looking for the grindstone, he found the knife stolen by his wife,"
+  },
+  "22": {
+   "text": "took it outdoors, and said to her, “Where did you get this knife? You surely"
+  },
+  "23": {
+   "text": "have another husband.” He beat her until he had killed her, and then he"
+  },
+  "24": {
+   "text": "threw her body away. After that, all went into the house."
+  },
+  "25": {
+   "text": "Cloud-Man from the clouds saw Kĭluˊ lying dead, came down, revived",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA"
+  },
+  "26": {
+   "text": "her, and took her up with him. There he took her as his wife. Emeˊmqut’s",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "27": {
+   "text": "mother finished sewing the clothes, and Emeˊmqut went up to the clouds.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "28": {
+   "text": "He arrived, and entered Cloud-Man’s house. Suddenly he saw Kĭluˊ, and said",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA"
+  },
+  "29": {
+   "text": "to Cloud-Man, “How did you get Kĭluˊ? Have I not killed her?” Cloud-Man",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "second": {
+    "48": {
+     "read": "Kĭluˊ?",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "answered, “I purposely put it into her mind to steal my knife and to make"
+  },
+  "31": {
+   "text": "you kill her. Then I revived her and took her along with me.”"
+  },
+  "32": {
+   "text": "Kĭluˊ’s father, Great-Cold (Čaičan˙aˊqu), her mother, Haˊna, and her brother",
+   "native": "Kĭluˊ Čaičan˙aˊqu Haˊna",
+   "resolved": "ĭ = i+U+0306 | Č = C+U+030C | č = c+U+030C | ˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "Čaičan˙aˊqu": "Great-Cold"
+   }
+  },
+  "33": {
+   "text": "Illaˊ, went over to Cloud-Man’s house. Now games were played in the cloud",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "34": {
+   "text": "village. Emeˊmqut and the dwellers of the village kicked the ball. Nobody",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "35": {
+   "text": "equalled Emeˊmqut in kicking the ball. Then they wrestled, and he beat them",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "36": {
+   "text": "all. Cloud-Man gave him his sister, Cloud-Woman (Yaˊhal-ñaˊut), in marriage.",
+   "native": "Yaˊhal-ñaˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Yaˊhal-ñaˊut": "Cloud-Woman"
+   }
+  },
+  "37": {
+   "text": "In the mean time down below, Big-Raven, outdoors, took some dog-food,"
+  },
+  "38": {
+   "text": "and called to Kĭluˊ’s relatives in the sky as though they were dogs. They",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA"
+  },
+  "39": {
+   "text": "fell down on the ground, and ate from a trough, like dogs. Kĭluˊ also fell",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA"
+  },
+  "40": {
+   "text": "down with them. And thus they remained, to live with Big-Raven as laborers.",
+   "second": {
+    "36": {
+     "read": "thus they",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

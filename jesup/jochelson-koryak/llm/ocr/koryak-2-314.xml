@@ -1,0 +1,419 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-314.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-314.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-314" HPOS="1248" VPOS="1196" WIDTH="3555" HEIGHT="5243"><TextLine ID="mz_2-314_l1" HPOS="1278" VPOS="1196" WIDTH="200" HEIGHT="117" BASELINE="1278 1256 1478 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1278 1200 1278 1256 1278 1282 1352 1313 1356 1313 1361 1313 1365 1313 1478 1282 1478 1256 1478 1196 1283 1196 1278 1200"/>
+                        </Shape>
+                        <String CONTENT="648"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l2" HPOS="2432" VPOS="1204" WIDTH="1205" HEIGHT="104" BASELINE="2432 1269 3637 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2432 1269 2432 1308 3637 1308 3637 1269 3602 1204 2432 1204 2432 1269"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l3" HPOS="1274" VPOS="1386" WIDTH="3529" HEIGHT="122" BASELINE="1274 1473 4803 1473" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4742 1404 4699 1399 4656 1399 4638 1408 4621 1399 4612 1399 4569 1395 4547 1395 4495 1408 4465 1391 4439 1391 4426 1391 4356 1412 4170 1412 4140 1386 4135 1386 4131 1386 4127 1386 3971 1408 3927 1386 3923 1386 3919 1386 3806 1408 3719 1386 3715 1386 3710 1386 3706 1386 3645 1408 3494 1386 3489 1386 3485 1386 3424 1408 3277 1386 3273 1386 3268 1386 3208 1408 3108 1386 3104 1386 3099 1386 3039 1408 2913 1386 2908 1386 2904 1386 2852 1408 2826 1386 2822 1386 2817 1386 2813 1386 2809 1386 2726 1408 2670 1386 2666 1386 2661 1386 2414 1408 2267 1386 2263 1386 2258 1386 2197 1408 2128 1386 2124 1386 2119 1386 1842 1408 1274 1399 1274 1473 1274 1508 4803 1508 4803 1473 4803 1412 4768 1404 4742 1404"/>
+                        </Shape>
+                        <String CONTENT="This may probably be explained by the fact that the Koryak practised the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l4" HPOS="1265" VPOS="1534" WIDTH="3538" HEIGHT="91" BASELINE="1265 1590 4803 1590" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 1590 1265 1625 4799 1625 4803 1590 4799 1534 1265 1534 1265 1590"/>
+                        </Shape>
+                        <String CONTENT="art of polishing stone very little. As is well known, but few traces of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l5" HPOS="1265" VPOS="1625" WIDTH="3538" HEIGHT="121" BASELINE="1270 1715 4803 1707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 1715 1270 1746 4799 1737 4803 1707 4794 1646 3034 1625 3030 1625 3026 1625 2982 1646 1434 1629 1430 1629 1265 1651 1270 1715"/>
+                        </Shape>
+                        <String CONTENT="working of stone for artistic purposes have been found in palæolithic stations"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l6" HPOS="1261" VPOS="1746" WIDTH="3538" HEIGHT="121" BASELINE="1265 1837 4799 1824" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 1837 1265 1867 4794 1854 4799 1824 4790 1763 2440 1746 2436 1746 2432 1746 2354 1767 1339 1750 1335 1750 1330 1750 1261 1772 1265 1837"/>
+                        </Shape>
+                        <String CONTENT="of Europe. Among the Eskimo carvings in the National Museum at Washing-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l7" HPOS="1265" VPOS="1867" WIDTH="3525" HEIGHT="121" BASELINE="1270 1954 4790 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 1954 1270 1988 4786 1975 4790 1941 4781 1867 2679 1867 2674 1867 2432 1889 1300 1871 1296 1871 1291 1871 1287 1871 1265 1884 1270 1954"/>
+                        </Shape>
+                        <String CONTENT="ton, we find some specimens of animal figures made from soapstone and flint.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l8" HPOS="1486" VPOS="1988" WIDTH="3313" HEIGHT="118" BASELINE="1486 2071 4799 2071" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1486 2071 1486 2106 4794 2106 4799 2071 4794 2014 4578 1988 4573 1988 4569 1988 4513 2010 4261 1988 4257 1988 4252 1988 4200 2014 4023 2014 3992 1988 3988 1988 3984 1988 3979 1988 3828 2010 3520 1988 3515 1988 3511 1988 3446 2010 3312 1988 3307 1988 3104 2010 2895 1988 2891 1988 2887 1988 2822 2010 2700 1988 2696 1988 2692 1988 2622 2014 2388 2014 2358 1988 2354 1988 2349 1988 2345 1988 1486 1997 1486 2071"/>
+                        </Shape>
+                        <String CONTENT="Nor do the Koryak use clay for moulding figures, and we do not know"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l9" HPOS="1265" VPOS="2127" WIDTH="3538" HEIGHT="96" BASELINE="1265 2192 4803 2192" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 2192 1265 2223 4799 2223 4803 2192 4799 2132 1265 2127 1265 2192"/>
+                        </Shape>
+                        <String CONTENT="if they ever used it for that purpose. In the excavations of ancient dwellings"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l10" HPOS="1265" VPOS="2240" WIDTH="3534" HEIGHT="100" BASELINE="1270 2305 4799 2314" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 2305 1265 2331 4790 2340 4799 2314 4794 2249 1270 2240 1270 2305"/>
+                        </Shape>
+                        <String CONTENT="of the Maritime Koryak, mentioned before, I found traces of their former art"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l11" HPOS="1261" VPOS="2366" WIDTH="3538" HEIGHT="99" BASELINE="1265 2431 4799 2422" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 2431 1265 2465 4794 2461 4799 2422 4790 2366 1261 2366 1265 2431"/>
+                        </Shape>
+                        <String CONTENT="in pottery which disappeared with the introduction of metallic utensils; but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l12" HPOS="1261" VPOS="2470" WIDTH="1960" HEIGHT="130" BASELINE="1265 2548 3221 2539" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 2548 1265 2578 1942 2578 2102 2600 2106 2600 2111 2600 2115 2600 2115 2595 2137 2578 2843 2595 2848 2595 2852 2595 2856 2595 2891 2574 3164 2595 3169 2595 3173 2595 3221 2569 3221 2539 3208 2470 1261 2487 1265 2548"/>
+                        </Shape>
+                        <String CONTENT="no remains of clay toys have been found.²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l13" HPOS="1482" VPOS="2595" WIDTH="3321" HEIGHT="104" BASELINE="1486 2665 4803 2673" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1486 2665 1482 2691 4794 2699 4803 2673 4799 2608 1486 2595 1486 2665"/>
+                        </Shape>
+                        <String CONTENT="There is no doubt that among the works of art of North America, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l14" HPOS="1270" VPOS="2721" WIDTH="3529" HEIGHT="104" BASELINE="1270 2790 4799 2790" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 2790 1270 2825 4799 2825 4799 2790 4799 2730 1270 2721 1270 2790"/>
+                        </Shape>
+                        <String CONTENT="Eskimo carvings of animals resemble those of the Koryak most closely. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l15" HPOS="1265" VPOS="2825" WIDTH="3534" HEIGHT="121" BASELINE="1265 2907 4799 2907" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 2907 1265 2946 4799 2946 4799 2907 4799 2851 4660 2825 4656 2825 4651 2825 4560 2847 4513 2825 4508 2825 4504 2825 4500 2825 4452 2847 4283 2825 4278 2825 4274 2825 4205 2847 4031 2825 4027 2825 4023 2825 3962 2847 3611 2825 3606 2825 3602 2825 3550 2847 3520 2825 3515 2825 3511 2825 3329 2825 3325 2825 3320 2825 3316 2825 3290 2847 3173 2825 3169 2825 3164 2825 3099 2847 3039 2825 3034 2825 3030 2825 2926 2847 2752 2825 2748 2825 2648 2847 2614 2825 2609 2825 2605 2825 2601 2825 2488 2847 2375 2825 2371 2825 2367 2825 2302 2847 2193 2825 2189 2825 2028 2847 1985 2825 1981 2825 1976 2825 1864 2847 1751 2825 1747 2825 1742 2825 1690 2847 1265 2842 1265 2907"/>
+                        </Shape>
+                        <String CONTENT="Eskimo, the Koryak, the Kerek, and the Chukchee are the only primitive"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l16" HPOS="1257" VPOS="2946" WIDTH="3347" HEIGHT="139" BASELINE="1261 3033 4604 3020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 3033 1261 3063 1851 3085 1855 3085 1859 3085 1864 3085 1890 3059 2657 3059 2869 3081 2874 3081 3671 3055 4031 3076 4036 3076 4040 3076 4088 3055 4547 3076 4552 3076 4556 3076 4604 3050 4604 3020 4591 2946 1257 2968 1261 3033"/>
+                        </Shape>
+                        <String CONTENT="tribes among whom miniature sculpture has been so strongly developed.³"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l17" HPOS="1473" VPOS="3068" WIDTH="3313" HEIGHT="125" BASELINE="1478 3154 4786 3146" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1478 3154 1478 3185 4777 3193 4786 3146 4777 3085 1517 3068 1513 3068 1508 3068 1504 3068 1473 3081 1478 3154"/>
+                        </Shape>
+                        <String CONTENT="All the tribes mentioned here use the same technical processes in carving."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l18" HPOS="1270" VPOS="3198" WIDTH="3524" HEIGHT="112" BASELINE="1270 3271 4794 3271" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 3271 1270 3297 4790 3310 4794 3271 4794 3211 1270 3198 1270 3271"/>
+                        </Shape>
+                        <String CONTENT="Their carvings are realistic in character, are of small or even miniature size,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l19" HPOS="1257" VPOS="3306" WIDTH="3542" HEIGHT="117" BASELINE="1261 3392 4799 3384" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 3392 1261 3423 4794 3414 4799 3384 4790 3328 3108 3306 3104 3306 2934 3328 1391 3310 1387 3310 1257 3332 1261 3392"/>
+                        </Shape>
+                        <String CONTENT="and to a great extent are made as much for the pleasure which the carvers"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l20" HPOS="1257" VPOS="3427" WIDTH="3542" HEIGHT="113" BASELINE="1261 3509 4799 3501" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 3509 1261 3540 4794 3535 4799 3501 4790 3444 1296 3427 1291 3427 1287 3427 1283 3427 1257 3440 1261 3509"/>
+                        </Shape>
+                        <String CONTENT="derive from their work as for the satisfaction of the æsthetic tastes of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l21" HPOS="1257" VPOS="3535" WIDTH="3542" HEIGHT="139" BASELINE="1261 3635 4799 3622" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 3635 1261 3674 4794 3657 4799 3622 4790 3561 3971 3561 3936 3535 3932 3535 3927 3535 3923 3535 3771 3557 3658 3535 3654 3535 3650 3535 3645 3535 3611 3561 3580 3540 3576 3540 3572 3540 3567 3540 3563 3540 3520 3561 3043 3540 3039 3540 3034 3540 2960 3561 2869 3540 2865 3540 2861 3540 2661 3561 2440 3540 2436 3540 2432 3540 2371 3566 1690 3544 1686 3544 1569 3566 1482 3544 1478 3544 1473 3544 1257 3570 1261 3635"/>
+                        </Shape>
+                        <String CONTENT="people. The difference between the Eskimo and Koryak carvings is, that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l22" HPOS="1261" VPOS="3687" WIDTH="3542" HEIGHT="95" BASELINE="1261 3748 4803 3748" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 3748 1261 3782 4803 3782 4803 3748 4803 3687 1261 3687 1261 3748"/>
+                        </Shape>
+                        <String CONTENT="the latter are less available for practical application than the former, and are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l23" HPOS="1257" VPOS="3787" WIDTH="3542" HEIGHT="112" BASELINE="1261 3869 4799 3860" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 3869 1261 3899 4794 3899 4799 3860 4790 3804 1339 3787 1335 3787 1330 3787 1257 3808 1261 3869"/>
+                        </Shape>
+                        <String CONTENT="of greater artistic worth. In that regard the Chukchee carvings resemble"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l24" HPOS="1265" VPOS="3925" WIDTH="3534" HEIGHT="96" BASELINE="1265 3986 4799 3986" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 3986 1265 4021 4799 4021 4799 3986 4799 3925 1265 3925 1265 3986"/>
+                        </Shape>
+                        <String CONTENT="more closely those of the Eskimo, judging from the collection furnished by our"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l25" HPOS="1265" VPOS="4034" WIDTH="3534" HEIGHT="104" BASELINE="1265 4103 4799 4103" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 4103 1265 4138 4799 4138 4799 4103 4799 4042 1265 4034 1265 4103"/>
+                        </Shape>
+                        <String CONTENT="Expedition and from the collection of the Ethnographical Museum of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l26" HPOS="1257" VPOS="4138" WIDTH="3542" HEIGHT="121" BASELINE="1261 4229 4799 4220" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 4229 1261 4259 4794 4251 4799 4220 4790 4160 3030 4138 3026 4138 3021 4138 3017 4138 2986 4164 1257 4164 1261 4229"/>
+                        </Shape>
+                        <String CONTENT="Imperial Academy of Sciences in St. Petersburg.⁴ Even the Kerek carvings"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l27" HPOS="1252" VPOS="4272" WIDTH="3547" HEIGHT="109" BASELINE="1257 4350 4799 4337" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 4350 1257 4381 4794 4372 4799 4337 4786 4272 1252 4281 1257 4350"/>
+                        </Shape>
+                        <String CONTENT="are inferior to those of the Koryak in their finishing touches. The Chukchee"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l28" HPOS="1261" VPOS="4381" WIDTH="3542" HEIGHT="117" BASELINE="1261 4467 4803 4467" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 4467 1261 4498 4803 4498 4803 4467 4803 4407 4664 4381 4660 4381 4656 4381 4604 4402 4495 4381 4491 4381 4486 4381 4443 4402 3819 4381 3815 4381 3572 4402 3520 4381 3515 4381 3511 4381 3507 4381 3420 4402 3303 4381 3299 4381 2900 4402 2843 4381 2839 4381 2835 4381 2830 4381 2770 4402 2709 4381 2705 4381 2700 4381 2696 4381 2653 4402 2544 4381 2540 4381 2306 4402 2232 4381 2228 4381 2223 4381 1989 4402 1959 4381 1955 4381 1950 4381 1712 4381 1708 4381 1595 4402 1539 4381 1534 4381 1530 4381 1526 4381 1465 4402 1413 4381 1408 4381 1404 4381 1261 4402 1261 4467"/>
+                        </Shape>
+                        <String CONTENT="and the Kerek carvings still further resemble those of the Eskimo, in that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l29" HPOS="1261" VPOS="4524" WIDTH="3538" HEIGHT="99" BASELINE="1261 4589 4799 4589" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 4589 1261 4623 4794 4623 4799 4589 4794 4524 1261 4524 1261 4589"/>
+                        </Shape>
+                        <String CONTENT="they are more frequently decorated with engravings, consisting chiefly of dots"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l30" HPOS="1257" VPOS="4615" WIDTH="1695" HEIGHT="121" BASELINE="1261 4710 2952 4701" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 4710 1261 4736 2947 4732 2952 4701 2947 4641 2878 4615 2874 4615 2869 4615 2865 4615 2813 4636 2596 4615 2592 4615 2488 4636 2436 4615 2432 4615 2427 4615 2423 4615 2419 4615 2388 4636 2336 4615 2332 4615 2328 4615 2089 4641 2063 4619 2059 4619 2054 4619 2050 4619 2046 4619 1985 4641 1786 4619 1781 4619 1591 4641 1400 4619 1395 4619 1257 4645 1261 4710"/>
+                        </Shape>
+                        <String CONTENT="and lines, than those of the Koryak."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l31" HPOS="1486" VPOS="4736" WIDTH="3313" HEIGHT="121" BASELINE="1486 4823 4799 4823" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1486 4823 1486 4857 4794 4857 4799 4823 4799 4762 4738 4736 4734 4736 4729 4736 4725 4736 4721 4736 4682 4762 4486 4762 4456 4736 4452 4736 4447 4736 4443 4736 4439 4736 4391 4758 4157 4736 4153 4736 4148 4736 4144 4736 4105 4762 3789 4762 3750 4736 3745 4736 3741 4736 3736 4736 3637 4758 3576 4736 3572 4736 3567 4736 3563 4736 3494 4758 3437 4736 3433 4736 3429 4736 3424 4736 3346 4758 3294 4736 3290 4736 3286 4736 3281 4736 3186 4758 3086 4736 3082 4736 2900 4758 2700 4736 2696 4736 2692 4736 2622 4758 2570 4736 2566 4736 2562 4736 2557 4736 2501 4758 2410 4736 2406 4736 2401 4736 2215 4758 1486 4749 1486 4823"/>
+                        </Shape>
+                        <String CONTENT="The plastic art of the Indians of the North Pacific coast, in so far as it"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l32" HPOS="1248" VPOS="4875" WIDTH="3546" HEIGHT="117" BASELINE="1252 4935 4794 4944" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 4935 1248 4974 1274 4992 1278 4992 1283 4992 1287 4992 4790 4974 4794 4944 4794 4875 1252 4875 1252 4935"/>
+                        </Shape>
+                        <String CONTENT="is expressed in carving, is entirely different from that of the Koryak and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l33" HPOS="1452" VPOS="5130" WIDTH="928" HEIGHT="104" BASELINE="1456 5187 2380 5204" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 5187 1452 5217 2371 5234 2380 5204 2380 5148 1456 5130 1456 5187"/>
+                        </Shape>
+                        <String CONTENT="¹ See Murdoch, pp. 398, 399."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l34" HPOS="1443" VPOS="5213" WIDTH="3351" HEIGHT="95" BASELINE="1447 5269 4794 5278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 5269 1443 5299 4786 5308 4794 5278 4790 5221 1447 5213 1447 5269"/>
+                        </Shape>
+                        <String CONTENT="² Nelson obtained on the Lower Yukon, where the art of pottery was formerly developed, a pair of rudely"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l35" HPOS="1257" VPOS="5295" WIDTH="3537" HEIGHT="91" BASELINE="1261 5351 4794 5360" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 5351 1257 5377 4786 5386 4794 5360 4790 5304 1261 5295 1261 5351"/>
+                        </Shape>
+                        <String CONTENT="modelled clay dolls (see Nelson, Fig. 126 on p. 342, and p. 343). In the excavations of the ancient Ainu under-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l36" HPOS="1265" VPOS="5386" WIDTH="3525" HEIGHT="91" BASELINE="1265 5438 4790 5438" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 5438 1265 5477 4790 5468 4790 5438 4790 5386 1265 5386 1265 5438"/>
+                        </Shape>
+                        <String CONTENT="ground dwellings were found, among the remnants of pottery, clay figures of men. Some figures collected by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l37" HPOS="1261" VPOS="5464" WIDTH="3529" HEIGHT="91" BASELINE="1261 5516 4790 5516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 5516 1261 5555 4790 5555 4790 5516 4790 5464 1261 5464 1261 5516"/>
+                        </Shape>
+                        <String CONTENT="Professor E. Baelz are now in the Museum für Völkerkunde of Berlin (see p. 645). It is possible that the Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l38" HPOS="1261" VPOS="5533" WIDTH="3533" HEIGHT="100" BASELINE="1265 5590 4794 5603" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 5590 1261 5624 4786 5633 4794 5603 4790 5546 1265 5533 1265 5590"/>
+                        </Shape>
+                        <String CONTENT="made figures of unbaked clay, and that therefore no trace is left of them, as articles made of unbaked clay crumble"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l39" HPOS="1261" VPOS="5616" WIDTH="3533" HEIGHT="91" BASELINE="1265 5672 4794 5676" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 5672 1261 5702 4786 5707 4794 5676 4790 5620 1265 5616 1265 5672"/>
+                        </Shape>
+                        <String CONTENT="in the moist ground. The avidity with which the Koryak seize upon every material fit for sculpture may be judged"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l40" HPOS="1265" VPOS="5702" WIDTH="3525" HEIGHT="91" BASELINE="1265 5754 4790 5754" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 5754 1265 5793 4790 5793 4790 5754 4790 5702 1265 5702 1265 5754"/>
+                        </Shape>
+                        <String CONTENT="from the fact that their children, as soon as they convinced themselves that the plaster I used could be cut with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l41" HPOS="1265" VPOS="5776" WIDTH="3529" HEIGHT="91" BASELINE="1270 5832 4794 5837" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 5832 1265 5863 4786 5867 4794 5837 4790 5780 1270 5776 1270 5832"/>
+                        </Shape>
+                        <String CONTENT="the knife, started to make toy dishes and animal figures from the pieces which fell on the ground while I was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l42" HPOS="1261" VPOS="5858" WIDTH="3533" HEIGHT="91" BASELINE="1265 5915 4794 5919" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 5915 1261 5945 4786 5949 4794 5919 4790 5863 1265 5858 1265 5915"/>
+                        </Shape>
+                        <String CONTENT="making my masks. Before trying the use of the knife, however, they touched the plaster with their tongues, to see"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l43" HPOS="1257" VPOS="5936" WIDTH="1361" HEIGHT="96" BASELINE="1261 5993 2618 6001" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 5993 1257 6019 2609 6032 2618 6001 2614 5945 1261 5936 1261 5993"/>
+                        </Shape>
+                        <String CONTENT="if they could make more palatable use of it."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l44" HPOS="1469" VPOS="6014" WIDTH="3325" HEIGHT="100" BASELINE="1469 6071 4794 6071" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1469 6071 1469 6114 4794 6114 4794 6071 4794 6019 1469 6014 1469 6071"/>
+                        </Shape>
+                        <String CONTENT="³ Among European nations, the Swiss are known for their miniature sculpture from wood and ivory. Really"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l45" HPOS="1261" VPOS="6092" WIDTH="3529" HEIGHT="104" BASELINE="1265 6149 4790 6162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 6149 1261 6179 4781 6196 4790 6162 4786 6105 1265 6092 1265 6149"/>
+                        </Shape>
+                        <String CONTENT="artistic articles may be found quite frequently among the Swiss products; but as a rule, their figures of animals,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l46" HPOS="1261" VPOS="6175" WIDTH="3529" HEIGHT="99" BASELINE="1265 6231 4790 6240" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 6231 1261 6266 4781 6274 4790 6240 4786 6175 1265 6175 1265 6231"/>
+                        </Shape>
+                        <String CONTENT="notwithstanding the careful and detailed finish, produce a less vivid impression than some of the crude figures of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l47" HPOS="1265" VPOS="6261" WIDTH="2537" HEIGHT="96" BASELINE="1265 6313 3802 6313" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 6313 1265 6357 3802 6357 3802 6313 3802 6261 1265 6261 1265 6313"/>
+                        </Shape>
+                        <String CONTENT="the Koryak, in which the most characteristic posture of the animal is brought out."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-314_l48" HPOS="1456" VPOS="6326" WIDTH="1691" HEIGHT="113" BASELINE="1460 6383 3147 6400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1460 6383 1456 6422 3138 6439 3147 6400 3143 6344 1460 6326 1460 6383"/>
+                        </Shape>
+                        <String CONTENT="⁴ See Bogoras, Chukchee Material Life, Plates XX, XXI."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

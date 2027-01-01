@@ -1,0 +1,22 @@
+{
+  "ref": "1-069",
+  "reviewed": {
+    "file": "mz/zones/koryak-1-069.xml",
+    "bands_sha256": "788d96ab7ec77d559c10af0aced76bffdd0c82bfc38cc2c203a67df42eaebd09",
+    "lines_sha256": "e7f4812c2480343f20a080f45a4cfdc187714446038e7062a33dfa557066940f"
+  },
+  "bands": 7,
+  "edits": [
+    {
+      "op": "box-line",
+      "line": 1,
+      "x0": 4460,
+      "y0": 1110,
+      "x1": 4660,
+      "y1": 1240,
+      "why": "line 1 is the printed folio '49'; its box is 41 px wide (4525-4566) and holds only the '4', leaving the '9' in no line. The conventions put right a page number whose box cuts it, so box it whole with edges on bare paper."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

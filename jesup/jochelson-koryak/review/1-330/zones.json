@@ -1,0 +1,10 @@
+{"ref": "1-330",
+ "reviewed": {"file": "mz/zones/koryak-1-330.xml", "bands_sha256": "694a6af05ab294e8a6c2cc23086c378f071c97f2b14cbd9a5d274d8911395cde",
+              "lines_sha256": "bafd16c47ee53dd06f839d31a278a86fb625c030ee0760d43206f61d46aff286"},
+ "bands": 6,
+ "edits": [
+   {"op": "split", "line": 42, "label": "MainZone-Other",
+    "why": "Line 42, right-aligned \"Told in the maritime village Kamenskoye.\", is the tale's attribution below the closing paragraph (line 41), which the convention makes a MainZone-Other band of its own."}
+ ],
+ "notes": [],
+ "questions": []}

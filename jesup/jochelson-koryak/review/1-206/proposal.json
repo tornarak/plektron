@@ -1,0 +1,207 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "162"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "21. How Emeˊmqut married Sun-Man’s Daughter.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "3": {
+   "text": "It was at the time when Creator (Tenantoˊmwᴀn) lived. A son by the",
+   "native": "Tenantoˊmwᴀn",
+   "resolved": "ˊ = U+02CA | ᴀ = U+1D00"
+  },
+  "4": {
+   "text": "name of Emeˊmqut was born to him. Creator caused him to look ugly, and",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "5": {
+   "text": "to be lean, wretched, and dirty. He used to dress him, not in clothes of"
+  },
+  "6": {
+   "text": "reindeer-skins, but in those of seal-skin, as poor people do. He did it purposely"
+  },
+  "7": {
+   "text": "to make people laugh at his son."
+  },
+  "8": {
+   "text": "Once in the summer the Reindeer people wandered over to the sea."
+  },
+  "9": {
+   "text": "They met Emeˊmqut; and a Reindeer man, Envious-One (Nɪpaiˊvatɪčñɪn),",
+   "native": "Emeˊmqut Nɪpaiˊvatɪčñɪn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | č = c+U+030C | ñ = n+U+0303"
+  },
+  "10": {
+   "text": "laughed at him. “I am afraid you won’t be able to get Sun-Man’s (Teikeˊm-",
+   "native": "Teikeˊm-",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "9": {
+     "read": "laughed at him",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Teikeˊmtɪlaᵋn": "scan prints Teikeˊm- at line end and tɪlaᵋn on line 11; hyphen printed"
+   }
+  },
+  "11": {
+   "text": "tɪlaᵋn) daughter,” he said mockingly. “You are better than I, and you cannot",
+   "native": "tɪlaᵋn",
+   "resolved": "ɪ = U+026A | ᵋ = U+1D4B"
+  },
+  "12": {
+   "text": "get her, either,” replied Emeˊmqut. But Envious-One said, “No one, not even",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "13": {
+   "text": "people better looking than you and I, can get her. You can see their tracks"
+  },
+  "14": {
+   "text": "leading to her, but nobody has ever seen tracks leading back. All perish"
+  },
+  "15": {
+   "text": "there. How can you expect to get her?”"
+  },
+  "16": {
+   "text": "Emeˊmqut ran home, and, skipping down the steps of the ladder, he fairly",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "17": {
+   "text": "rolled into the house. Creator asked him, “Why did you come into the house"
+  },
+  "18": {
+   "text": "rolling down the ladder?” Emeˊmqut replied, “If you were of my age, and",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "19": {
+   "text": "your comrades laughed at you, you would feel as sad as I do. Envious-One"
+  },
+  "20": {
+   "text": "told me that I could not get Sun-Man’s daughter, that people leave their"
+  },
+  "21": {
+   "text": "tracks going to her, but never get back.”"
+  },
+  "22": {
+   "text": "Creator said, “If you want to go, do so, but first call on Yiñeˊa-ñeˊut.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "23": {
+   "text": "She will tell you what to do.” Yiñeˊa-ñeˊut and Čan˙aˊi-ñaˊut lived by them-",
+   "native": "Yiñeˊa-ñeˊut Čan˙aˊi-ñaˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | Č = C+U+030C | ˙ = U+02D9"
+  },
+  "24": {
+   "text": "selves. Their hut was built on a tall tree. Emeˊmqut set out on his journey.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "25": {
+   "text": "He arrived at the tree where his sisters lived, and climbed up. Yiñeˊa-ñeˊut",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "26": {
+   "text": "said to her sister, “Go and see if somebody is not climbing up our tree. It"
+  },
+  "27": {
+   "text": "is shaking."
+  },
+  "28": {
+   "text": "Čan˙aˊi-ñaˊut went out and looked around. She did not recognize her",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303",
+   "second": {
+    "10": {
+     "read": "Čan˙aˊi-ñaˊut",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "brother, came back to her sister, and said, “Some kind of a monster is coming"
+  },
+  "30": {
+   "text": "up.” But Yiñeˊa-ñeˊut was a shaman, and knew who was coming to them.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "31": {
+   "text": "She took the cutting-board, went out to meet her brother, and struck him on"
+  },
+  "32": {
+   "text": "the forehead with the board. Emeˊmqut was stunned, and fell to the ground.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "33": {
+   "text": "Yiñeˊa-ñeˊut returned into the house, and said to her sister, “Go and see if I",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "34": {
+   "text": "struck him dead.” Čan˙aˊi-ñaˊut went to look at him, and then told her sister",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "35": {
+   "text": "that Emeˊmqut was split in two, and that from out of his skin appeared the",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "36": {
+   "text": "real Emeˊmqut, handsome, clever, and in fine clothes. Then his sisters took",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "37": {
+   "text": "Emeˊmqut into their house. Yiñeˊa-ñeˊut asked him, “What brought you",
+   "native": "Emeˊmqut Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "38": {
+   "text": "here? You must be planning to go somewhere.” Emˊmqut replied, “Envious-",
+   "native": "Emˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "doubt": {
+    "Emˊmqut": "Emeˊmqut"
+   },
+   "as_printed": {
+    "Emˊmqut": "scan prints Emˊmqut, no e between m and ˊ"
+   },
+   "second": {
+    "68": {
+     "read": "Emˊmqut",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "One told me that I would not be able to get Sun-Man’s daughter, and I"
+  },
+  "40": {
+   "text": "want to get her.”"
+  },
+  "41": {
+   "text": "Yiñeˊa-ñeˊut gave her brother two iron mice, iron sledges, and an iron",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  }
+ }
+}

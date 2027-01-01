@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-086_l2…mz_1-086_l16 on 1-086. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-086` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-086" first="mz_1-086_l2" last="mz_1-086_l16" seen="ab133f45d9" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">ᴇnɪˊk</seg> <seg xml:id="w2">čākᴇˊtte</seg> <seg xml:id="w3">neleˊqin</seg> <seg xml:id="w4">niˊuqin:</seg> <seg xml:id="w5">“qawyaˊnvat</seg> <seg xml:id="w6">ñavaˊkɪk.”</seg> <seg xml:id="w7">Niˊuqin:</seg> <seg xml:id="w8">“ᴇnaˊn</seg> <seg xml:id="w9">činiˊn</seg></l>
+    <l><seg corresp="#w1">to his</seg> <seg corresp="#w2">sister</seg> <seg corresp="#w3">goes</seg> <seg corresp="#w4">says:</seg> <seg corresp="#w5">“Charm</seg> <seg corresp="#w6">(my) daughter.”</seg> <seg corresp="#w7">Says:</seg> <seg corresp="#w8">“He</seg> <seg corresp="#w9">himself</seg></l>
+    <l><seg xml:id="w10">tasheˊñɪn</seg> <seg xml:id="w11">teiˊkɪnin</seg> <seg xml:id="w12">ᴇnaˊn</seg> <seg xml:id="w13">činiˊn</seg> <seg xml:id="w14">nenmeleveˊnnin.”</seg></l>
+    <l><seg corresp="#w10">pain</seg> <seg corresp="#w11">made</seg> <seg corresp="#w12">he</seg> <seg corresp="#w13">himself</seg> <seg corresp="#w14">let cure.”</seg></l>
+    <l><seg xml:id="w15">Nɪyaitɪˊqen,</seg> <seg xml:id="w16">niˊuqin:</seg> <seg xml:id="w17">“g̣ɪnaˊn</seg> <seg xml:id="w18">činiˊn</seg> <seg xml:id="w19">tasheˊñin</seg> <seg xml:id="w20">g̣eteiˊkɪli.”</seg></l>
+    <l><seg corresp="#w15">Comes home,</seg> <seg corresp="#w16">says:</seg> <seg corresp="#w17">“Thou</seg> <seg corresp="#w18">thyself</seg> <seg corresp="#w19">pain</seg> <seg corresp="#w20">madest.”</seg></l>
+    <l><seg xml:id="w21">Ñaˊčit</seg> <seg xml:id="w22">aḷaˊtkuḷat</seg> <seg xml:id="w23">paneˊnak</seg> <seg xml:id="w24">g̣aḷḷaˊlenat.</seg> <seg xml:id="w25">G̣ɪčhathɪčñeˊti</seg> <seg xml:id="w26">neḷḷeˊqin.</seg> <seg xml:id="w27">G̣ɪčhaˊ-thɪčñɪk</seg></l>
+    <l><seg corresp="#w21">Those</seg> <seg corresp="#w22">with axe</seg> <seg corresp="#w23">to the old</seg> <seg corresp="#w24">carried off.</seg> <seg corresp="#w25">To country of</seg> <seg corresp="#w26">goes.</seg> <seg corresp="#w27">In country</seg></l>
+    <l><seg corresp="#w22">cutting</seg> <seg corresp="#w23">place</seg> <seg corresp="#w25">dawn</seg></l>
+    <l><seg xml:id="w28">yayaˊpel</seg> <seg xml:id="w29">nenayoˊqen.</seg> <seg xml:id="w30">Ñaˊvɪsqat</seg> <seg xml:id="w31">ñaˊnko</seg> <seg xml:id="w32">vaˊtkɪn.</seg> <seg xml:id="w33">Miˊlut</seg> <seg xml:id="w34">g̣eˊyiḷḷin.</seg></l>
+    <l><seg corresp="#w27">of dawn</seg> <seg corresp="#w28">little house</seg> <seg corresp="#w29">reaches.</seg> <seg corresp="#w30">(A) woman</seg> <seg corresp="#w31">there</seg> <seg corresp="#w32">lives.</seg> <seg corresp="#w33">Hare</seg> <seg corresp="#w34">gave (him).</seg></l>
+    <l><seg xml:id="w35">G̣anyaiˊtilin</seg> <seg xml:id="w36">lawtɪkaˊḷtɪčñɪn.</seg> <seg xml:id="w37">Kaiˊñan</seg> <seg xml:id="w38">miˊlut,</seg> <seg xml:id="w39">leˊvut</seg> <seg xml:id="w40">kunmeˊlevenin</seg> <seg xml:id="w41">tethɪˊyñu</seg></l>
+    <l><seg corresp="#w35">Brought home</seg> <seg corresp="#w36">for head-band.</seg> <seg corresp="#w37">Cries</seg> <seg corresp="#w38">hare,</seg> <seg corresp="#w39">head</seg> <seg corresp="#w40">cures</seg> <seg corresp="#w41">(with) seam</seg></l>
+    <l><seg xml:id="w42">konnomañaˊnen</seg> <seg xml:id="w43">aˊyikvan</seg> <seg xml:id="w44">neˊlyi</seg> <seg xml:id="w45">hekyeˊlin</seg> <seg xml:id="w46">nɪmeˊleu.</seg> <seg xml:id="w47">G̣emeˊḷeuḷin.</seg></l>
+    <l><seg corresp="#w42">joins closer</seg> <seg corresp="#w43">better</seg> <seg corresp="#w44">became</seg> <seg corresp="#w45">woke up</seg> <seg corresp="#w46">better.</seg> <seg corresp="#w47">Cured.</seg></l>
+  </lg>
+</patch>

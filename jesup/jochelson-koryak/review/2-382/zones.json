@@ -1,0 +1,15 @@
+{"ref": "2-382",
+ "reviewed": {"file": "mz/zones/koryak-2-382.xml",
+              "bands_sha256": "b74322af25c28555325f7fbf79f9b2aff15ecba5b56cd3cc2eab585324d09c96",
+              "lines_sha256": "8e9e911057f5a737797eab05398f77027263abd4e347e2ba8534e65bfc026511"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 3, "label": "MainZone-Continued",
+    "why": "lines 12-33 are the narrow column beside the blotched figure (hpos 3676, width 1123) and carry on the paragraph opened at line 2 without any indent ('reindeer can be distin-' continues 'The reindeer can be distin-'), so beside a figure it is one band, MainZone-Continued, not a paragraph start"},
+   {"op": "merge", "band": 4,
+    "why": "its first line 33 ('tails. Dogs, when pur-') is still in the narrow column beside the figure (hpos 3676, width 1123) and belongs to the beside-figure band with lines 12-32; the full-width text starts only at line 34, so the band is merged above and cut again at line 34"},
+   {"op": "split", "line": 34, "label": "MainZone-Continued",
+    "why": "line 34 ('suing wild animals...') is at full measure below the figure (hpos 1265, width 3529) and continues the same paragraph from line 33 with no indent: a band of its own, MainZone-Continued"}
+ ],
+ "notes": [],
+ "questions": []}

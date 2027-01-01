@@ -1,0 +1,13 @@
+{"ref": "1-349",
+ "reviewed": {"file": "mz/zones/koryak-1-349.xml",
+              "bands_sha256": "18b595469409677e2e21ea45cb8290ef0b7900faffc22e90f0601646cbb6d740",
+              "lines_sha256": "0800d31f57d17afbcc269a31b7f0a7dd7aca9abfd832a436b97f39e1da02b552"},
+ "bands": 11,
+ "edits": [
+   {"op": "merge", "band": 4,
+    "why": "line 13 'of the skin boat, covered it with reindeer-skins' is flush (hpos 1212, same as lines 10-12) and completes the sentence begun at line 9 ('While Illa´ was absent...'); band 4 is not a paragraph start and joins band 3's MainZone-P paragraph"},
+   {"op": "split", "line": 39, "label": "MainZone-Other",
+    "why": "line 39 '114. Yiñe'a-ñe'ut and Cloud-Man.' is the next tale's title, centred, and by the convention a tale's title is a MainZone-Other band of its own; it must not share a band with the 'Told by Yutaw...' attribution at lines 37-38"}
+ ],
+ "notes": [],
+ "questions": []}

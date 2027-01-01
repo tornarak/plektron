@@ -1,0 +1,25 @@
+{
+ "ref": "2-306",
+ "reviewed": {
+  "file": "mz/zones/koryak-2-306.xml",
+  "bands_sha256": "900c0fe60bece3caa37ca07bf1b7e3ef4a50e752b5e9fd97273083783f7b8980",
+  "lines_sha256": "1e2b1f5ef64e19f5fa220cf90411b78f0ebdfef7c51daca2ef9ece80837ca917"
+ },
+ "bands": 6,
+ "edits": [
+  {
+   "op": "relabel",
+   "band": 4,
+   "label": "MainZone-Continued",
+   "why": "line 12 ('of red-hot stones; but, even after the') is the tail of the sentence opened at line 8 ('I have found accounts ... than boiling by means'), so the band starts mid-paragraph with no indent (hpos 3004 = margin beside the figure); a paragraph start does occur at line 15 ('But as iron kettles were acquired', indented to hpos 3160, ~156 px in), but per the convention text beside a figure is one band, and a band is labelled by its first line; MainZone-P contradicts both"
+  },
+  {
+   "op": "split",
+   "line": 15,
+   "label": "MainZone-P",
+   "why": "the coordinator, off the scan: line 15 is set in 165 px beside the figure"
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

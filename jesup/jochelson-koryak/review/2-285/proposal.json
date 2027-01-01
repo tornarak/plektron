@@ -1,0 +1,83 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "621"
+  },
+  "2": {
+   "text": "right hip, under the coat, so as to be drawn easily with the right hand."
+  },
+  "3": {
+   "text": "With this knife animals are skinned and grass is cut, and with its back the"
+  },
+  "4": {
+   "text": "foot-bones of animals are broken to extract the leg-marrow."
+  },
+  "5": {
+   "text": "Fig. 142 represents a large knife with case, called “large knife” (maˊiñɪ-",
+   "native": "maˊiñɪ-",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "maˊiñɪ-": "large knife"
+   }
+  },
+  "6": {
+   "text": "wal), “breast-collar, or strap knife” (waˊg̣iḷ-wal), or “knife carried on one’s self”",
+   "native": "waˊg̣iḷ-wal",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ḷ = l+U+0323",
+   "meaning": {
+    "waˊg̣iḷ-wal": "breast-collar, or strap knife"
+   },
+   "second": {
+    "16": {
+     "read": "“breast-collar,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "(aˊmta-wal). It is carried like a sabre, across the shoulder, in a leather sheath",
+   "native": "aˊmta-wal",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "aˊmta-wal": "knife carried on one’s self"
+   }
+  },
+  "8": {
+   "text": "(b) attached to a breast-collar. This knife was used even recently as a battle-"
+  },
+  "9": {
+   "text": "weapon, like a short sabre, having supplanted the bone battle-knives made"
+  },
+  "10": {
+   "text": "of the ribs of elks and wild reindeer. The sheath is of thong-seal skin sewed"
+  },
+  "11": {
+   "text": "very roughly with sinew-thread. The short haft of the “large knife” is made"
+  },
+  "12": {
+   "text": "of bone of whale. The style of ornamentation on this kind of iron-work"
+  },
+  "13": {
+   "text": "will be discussed later on.¹ The major of “large knives” are made with-"
+  },
+  "14": {
+   "text": "out ornament. They are made chiefly for the Reindeer Koryak. At present"
+  },
+  "15": {
+   "text": "wood is split, and frozen meat and bones are chopped, with this kind of knife."
+  },
+  "16": {
+   "text": "Fig. 143 represents a spear made by a Kuel smith. It is double-edged,"
+  },
+  "17": {
+   "text": "¹ See Chapter XI."
+  }
+ }
+}

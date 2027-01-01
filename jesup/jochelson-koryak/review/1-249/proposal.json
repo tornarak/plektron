@@ -1,0 +1,190 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "205"
+  },
+  "2": {
+   "text": "very curious and funny, and liked to look at people. Whenever he saw people,"
+  },
+  "3": {
+   "text": "he would hide himself and watch them; but as soon as they saw him, they"
+  },
+  "4": {
+   "text": "would tell him funny stories to make him laugh, so that his mouth would turn"
+  },
+  "5": {
+   "text": "inside out."
+  },
+  "6": {
+   "text": "Emeˊmqut took his fish home. Two days later Big-Raven (Quikɪnn˙aˊqu)",
+   "native": "Emeˊmqut Quikɪnn˙aˊqu",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ˙ = U+02D9",
+   "meaning": {
+    "Quikɪnn˙aˊqu": "Big-Raven"
+   }
+  },
+  "7": {
+   "text": "said to his sons, “Go and gather some wood.” They started in their skin"
+  },
+  "8": {
+   "text": "boat from the seashore where Big-Raven lived, and paddled for the mouth of"
+  },
+  "9": {
+   "text": "the river to gather the driftwood which had been carried out by it. They"
+  },
+  "10": {
+   "text": "gathered the wood, loaded their boat, and were about to go back, when"
+  },
+  "11": {
+   "text": "suddenly they noticed Big-Kamak hiding behind a pile of driftwood, from"
+  },
+  "12": {
+   "text": "which he was peeping out. Emeˊmqut and his brothers went over to him to",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "which he was peeping out. {Eme'mqut} and his brothers went over to him to"
+  },
+  "13": {
+   "text": "make fun of him. Emeˊmqut said, “Would you like to marry my cousin Kĭluˊ?”",
+   "native": "Emeˊmqut Kĭluˊ",
+   "resolved": "ˊ = U+02CA | ĭ = i+U+0306",
+   "as_typed": "make fun of him. {Eme'mqut} said, “Would you like to marry my cousin {Ki)lu'}?”"
+  },
+  "14": {
+   "text": "Big-Kamak kept silent. Then Emeˊmqut said to his brothers, “Let us give",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "Big-Kamak kept silent. Then {Eme'mqut} said to his brothers, “Let us give"
+  },
+  "15": {
+   "text": "him Kĭluˊ’s younger sister, White-Whale-Woman (Yiˊyi-ñeˊut). Then Big-Kamak",
+   "native": "Kĭluˊ’s Yiˊyi-ñeˊut",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Yiˊyi-ñeˊut": "White-Whale-Woman"
+   },
+   "as_typed": "him {Ki)lu'}’s younger sister, White-Whale-Woman ({?Yi'yi-n~e'ut}). Then Big-Kamak"
+  },
+  "16": {
+   "text": "could not suppress his laughter. This time he laughed so heartily that his lips"
+  },
+  "17": {
+   "text": "protruded until they turned over his head and reached down to his shoulders."
+  },
+  "18": {
+   "text": "Emeˊmqut and his brothers left him in that condition, and paddled home.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "{Eme'mqut} and his brothers left him in that condition, and paddled home."
+  },
+  "19": {
+   "text": "In the evening Big-Kamak’s wife said, “Why doesn’t my husband come"
+  },
+  "20": {
+   "text": "home? Something must have happened to him again.” She went to look"
+  },
+  "21": {
+   "text": "for him, found him, and with difficulty restored his mouth to its normal position.",
+   "second": {
+    "41": {
+     "read": "diffiċulty",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "She conducted him home, and said, “Do not go any more to look at people,"
+  },
+  "23": {
+   "text": "lest your lips protrude so far that you will die.”"
+  },
+  "24": {
+   "text": "However, on the following morning, when he again saw Emeˊmqut’s skin",
+   "native": "Emeˊmqut’s",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "However, on the following morning, when he again saw {Eme'mqut}’s skin"
+  },
+  "25": {
+   "text": "boat approaching, he said to his wife, “I am going to look at them.” —"
+  },
+  "26": {
+   "text": "“Don’t go! or at least let me sew up your mouth, so that you cannot laugh,”"
+  },
+  "27": {
+   "text": "answered his wife. Big-Kamak said, “I shall not laugh;” but his wife sewed"
+  },
+  "28": {
+   "text": "up his mouth, just the same. He went down to the shore and hid behind a"
+  },
+  "29": {
+   "text": "hillock. Emeˊmqut soon noticed him, went up to him with his brothers, and",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "hillock. {Eme'mqut} soon noticed him, went up to him with his brothers, and"
+  },
+  "30": {
+   "text": "said, “Big-Kamak, do you not wish to marry Yiñeˊa-ñeˊut?” Big-Kamak kept",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "said, “Big-Kamak, do you not wish to marry {Yin~e'a-n~e'ut}?” Big-Kamak kept"
+  },
+  "31": {
+   "text": "silent. “Or perhaps you would rather have Čan˙aˊi-ñaˊut,” continued Emeˊmqut.",
+   "native": "Čan˙aˊi-ñaˊut Emeˊmqut",
+   "resolved": "č = c+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "silent. “Or perhaps you would rather have {C^an*a'i-n~a'ut},” continued {Eme'mqut}."
+  },
+  "32": {
+   "text": "Big-Kamak could not suppress his laughter, and laughed just a little, but"
+  },
+  "33": {
+   "text": "enough to make the stitches give way. Emeˊmqut said, further, “Perhaps you",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "enough to make the stitches give way. {Eme'mqut} said, further, “Perhaps you"
+  },
+  "34": {
+   "text": "would like to have Ičiˊme-ñeˊut?” Then Big-Kamak burst out laughing, and",
+   "native": "Ičiˊme-ñeˊut",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "would like to have {?Ic^i'me-n~e'ut}?” Then Big-Kamak burst out laughing, and"
+  },
+  "35": {
+   "text": "his mouth turned inside out, so that his lips reached down to his feet."
+  },
+  "36": {
+   "text": "Emeˊmqut went away with his brothers. In the evening Big-Kamak’s",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "{Eme'mqut} went away with his brothers. In the evening Big-Kamak’s"
+  },
+  "37": {
+   "text": "wife came to look for her husband, and found him with his mouth turned"
+  },
+  "38": {
+   "text": "inside out, his lips reaching down to his feet. With a great effort she set his"
+  },
+  "39": {
+   "text": "mouth right, and she never let him go to look at people any more. Thus"
+  },
+  "40": {
+   "text": "they lived. That’s all."
+  },
+  "41": {
+   "text": "Told by Kiˊuña, a Maritime Koryak woman, in the village",
+   "native": "Kiˊuña",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "Told by {?Ki'un~a}, a Maritime Koryak woman, in the village"
+  },
+  "42": {
+   "text": "of Big Itkana, Feb. 14, 1901."
+  }
+ }
+}

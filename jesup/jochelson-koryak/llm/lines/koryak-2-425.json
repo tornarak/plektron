@@ -2,5 +2,7 @@
   {"op": "drop", "line": [3294, 5399, 3338, 5494], "note": "a second number on one leader dot of the row of line 39", "by": "model:claude-sonnet-5-6"},
   {"op": "drop", "line": [2609, 5884, 2657, 5971], "note": "a second number on one leader dot of the run of line 52", "by": "model:claude-sonnet-5-6"},
   {"op": "box", "line": [1170, 5386, 3268, 5499], "to": [1170, 5386, 3400, 5499], "note": "the last leader dot of this row has a number of its own (line 40); one box for the run", "by": "model:claude-sonnet-5-6"},
-  {"op": "box", "line": [2700, 5893, 3381, 5962], "to": [2600, 5884, 3400, 5971], "note": "the first leader dot of this run has a number of its own (line 51)", "by": "model:claude-sonnet-5-6"}
+  {"op": "box", "line": [2700, 5893, 3381, 5962], "to": [2600, 5884, 3400, 5971], "note": "the first leader dot of this run has a number of its own (line 51)", "by": "model:claude-sonnet-5-6"},
+  {"op": "move", "line": [1408, 5148, 2397, 5243], "before": [3472, 5048, 4565, 5187], "note": "scan: the braced entry's own second line comes before its English", "by": "model:claude-opus-5-6"},
+  {"op": "move", "line": [1404, 5923, 2406, 6023], "before": [3507, 5876, 3810, 5967], "note": "scan: the term's second line comes before its English", "by": "model:claude-opus-5-6"}
 ]}

@@ -1,0 +1,70 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "610"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "Nowhere among the Koryak did I find polished axes for wood-chopping."
+  },
+  "3": {
+   "text": "The chipped hatchets mentioned above could not have served this purpose."
+  },
+  "4": {
+   "text": "I found a polished stone axe among the Yukaghir on the Kolyma tundra."
+  },
+  "5": {
+   "text": "Steller¹ says that the Kamchadal used to polish stone implements by grinding"
+  },
+  "6": {
+   "text": "them on stones. Dittmar² speaks of Kamchadal stone axes with polished"
+  },
+  "7": {
+   "text": "blades. It is hard to believe that the Koryak never had any polished stone",
+   "note": "small irregular ink speck between 'never' and 'had'; not type",
+   "class": "artifact"
+  },
+  "8": {
+   "text": "axes. However, for wood-working, they made more use of bone wedges and"
+  },
+  "9": {
+   "text": "of the bone adze."
+  },
+  "10": {
+   "text": "Among the stone objects for household use should also be mentioned"
+  },
+  "11": {
+   "text": "the stone lamps spoken of before³ and the head-piece of the fire-drill.⁴ Stone"
+  },
+  "12": {
+   "text": "lamps are made; for the most part, of sandstone bowlders, in the upper side",
+   "second": {
+    "16": {
+     "read": "made;",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "of which a cavity for the oil is made by means of an adze or chisel. For"
+  },
+  "14": {
+   "text": "¹ Steller, p. 319."
+  },
+  "15": {
+   "text": "² Dittmar, p. 214."
+  },
+  "16": {
+   "text": "³ See Fig. 99, p. 566."
+  },
+  "17": {
+   "text": "⁴ See Part I, Fig. 2, e, p. 33."
+  }
+ }
+}

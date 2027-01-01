@@ -1,0 +1,16 @@
+{"ref": "1-404",
+ "reviewed": {"file": "mz/zones/koryak-1-404.xml", "bands_sha256": "db0d1775703e659aa27e83bda86d38d8b48f5f04c94e0316d14fb8927a97f821",
+              "lines_sha256": "b73128c638518c5672caf1a5181eae57daee12e71d832c851f585c241039b1ec"},
+ "bands": 8,
+ "edits": [
+   {"op": "add-line", "x0": 1352, "y0": 3014, "x1": 1424, "y1": 3090,
+    "why": "printed count 65 in the table's left number column, left of line 16, held by no line; line 21 shows the same column taken as a line of its own"},
+   {"op": "add-line", "x0": 1352, "y0": 3122, "x1": 1424, "y1": 3182,
+    "why": "printed count 35 in the table's left number column, same row as lines 17-18, held by no line"},
+   {"op": "add-line", "x0": 1354, "y0": 3216, "x1": 1426, "y1": 3263,
+    "why": "printed count 27 in the table's left number column, same row as lines 19-20, held by no line"},
+   {"op": "add-line", "x0": 1358, "y0": 3404, "x1": 1426, "y1": 3460,
+    "why": "printed count 13 in the table's left number column, same row as lines 23-24, held by no line"}
+ ],
+ "notes": [],
+ "questions": []}

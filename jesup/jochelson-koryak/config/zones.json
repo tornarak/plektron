@@ -1,6 +1,13 @@
 {
   "_about": "Page-zone segmentation, *The Koryak*'s tier: this book's column and tolerances, laid key by key over the workspace's ../config/zones.json (types, keys, actions, figure track). The book is at 600 dpi, Part I shown there from scans at 300. The values measured here say so in _provenance; the rest are The Chukchee's for 300 dpi, doubled, as The Eskimo of Siberia's are.",
 
+  "generate": {
+    "folio": {
+      "running_title": "edge",
+      "_running_title": "The title and the number are one line on 14 pages (`62 JOCHELSON, THE KORYAK.`, `JOCHELSON, THE KORYAK. 61`), the number at one edge; on the rest each has its own (2026-12-31)."
+    }
+  },
+
   "_provenance": {
     "measure": "3534 px: the ink's own width, 3490 px, with the pads below. Median of 194 pages of text with no picture, every third of them (2026-12-31): 3488 in Part I and 3494 in Part II, and nine pages in ten between 3384 and 3504. The narrow ones are the List of Episodes, 1-407 to 1-426, which hangs its entries: 3330 to 3380.",
     "fallback_x0": "The median left edge of the ink, 1333 px in Part I and 1221 in Part II, less the pad. The edge itself runs 1106 to 1590 and 1090 to 1308, so every page is measured.",

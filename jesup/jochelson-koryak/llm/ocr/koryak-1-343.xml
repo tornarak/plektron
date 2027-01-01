@@ -1,0 +1,363 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-343.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-343.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-343" HPOS="1241" VPOS="1041" WIDTH="3563" HEIGHT="5254"><TextLine ID="mz_1-343_l1" HPOS="2391" VPOS="1041" WIDTH="1234" HEIGHT="104" BASELINE="2391 1112 3625 1112" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3604 1041 2391 1041 2391 1112 2391 1145 3625 1145 3625 1112 3625 1070 3604 1041"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l2" HPOS="4587" VPOS="1054" WIDTH="171" HEIGHT="116" BASELINE="4591 1125 4758 1116" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4712 1058 4670 1058 4637 1054 4587 1054 4591 1125 4591 1154 4670 1170 4675 1170 4679 1170 4758 1145 4758 1116 4745 1058 4712 1058"/>
+                        </Shape>
+                        <String CONTENT="299"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l3" HPOS="1241" VPOS="1237" WIDTH="3538" HEIGHT="138" BASELINE="1245 1333 4779 1320" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1741 1250 1700 1250 1691 1250 1670 1266 1645 1250 1616 1254 1575 1254 1533 1254 1491 1254 1450 1258 1408 1258 1366 1258 1325 1262 1295 1262 1241 1270 1245 1333 1245 1358 2800 1354 2975 1375 2979 1375 2983 1375 2987 1375 3020 1354 3283 1354 3395 1375 3400 1375 3404 1375 3408 1375 3437 1354 3575 1375 3579 1375 3712 1350 3737 1370 3741 1370 3745 1370 3750 1370 3754 1370 3833 1350 4016 1370 4020 1370 4025 1370 4029 1370 4058 1350 4145 1370 4150 1370 4154 1370 4775 1350 4779 1320 4775 1258 4729 1237 4725 1237 4720 1237 4716 1237 4712 1237 4683 1262 4337 1262 4258 1237 4254 1237 4250 1237 4245 1237 4204 1258 4079 1237 4075 1237 4070 1237 4066 1237 4037 1258 3912 1237 3908 1237 3683 1258 3616 1237 3612 1237 3608 1237 3604 1237 3508 1262 2833 1241 2829 1241 2825 1241 2762 1262 2533 1241 2529 1241 2412 1266 1766 1245 1741 1250"/>
+                        </Shape>
+                        <String CONTENT="and sent the whale home. Then they went up again to visit Big-Raven, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l4" HPOS="1241" VPOS="1362" WIDTH="971" HEIGHT="117" BASELINE="1245 1450 2212 1441" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 1450 1245 1479 2208 1470 2212 1441 2204 1383 1725 1362 1720 1362 1716 1362 1658 1383 1279 1366 1275 1366 1270 1366 1266 1366 1241 1379 1245 1450"/>
+                        </Shape>
+                        <String CONTENT="they remained there."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l5" HPOS="1454" VPOS="1479" WIDTH="3325" HEIGHT="116" BASELINE="1454 1566 4779 1566" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1454 1566 1454 1595 4779 1595 4779 1566 4779 1500 4112 1479 4108 1479 3962 1500 3825 1479 3820 1479 3816 1479 3762 1500 3716 1479 3712 1479 3708 1479 3704 1479 3700 1479 3670 1500 3508 1479 3504 1479 3341 1500 3237 1479 3233 1479 2966 1500 2770 1479 2766 1479 2762 1479 2758 1479 2729 1504 2500 1504 2345 1479 2341 1479 2054 1500 1983 1479 1979 1479 1975 1479 1875 1500 1783 1479 1779 1479 1775 1479 1579 1500 1504 1479 1500 1479 1495 1479 1491 1479 1454 1495 1454 1566"/>
+                        </Shape>
+                        <String CONTENT="Once Emeˊmqut of Lower Village said to Yiñeˊa-ñeˊut, “You practised"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l6" HPOS="1241" VPOS="1620" WIDTH="3534" HEIGHT="109" BASELINE="1245 1679 4775 1687" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 1633 1245 1679 1241 1712 1262 1729 1266 1729 1270 1729 1275 1729 4770 1720 4775 1687 4770 1629 1245 1620 1245 1633"/>
+                        </Shape>
+                        <String CONTENT="shamanism in my absence, let us stop that now.” Later on he went home,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l7" HPOS="1241" VPOS="1716" WIDTH="1850" HEIGHT="142" BASELINE="1245 1804 3091 1800" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 1804 1245 1833 2191 1833 2341 1854 2345 1858 2504 1858 2504 1854 2508 1854 2512 1854 2537 1833 2879 1854 2883 1854 2887 1854 2933 1833 3062 1854 3066 1854 3070 1854 3075 1854 3075 1850 3079 1850 3091 1833 3091 1800 3087 1737 3054 1716 3050 1716 3045 1716 3041 1716 3037 1716 2970 1737 2850 1716 2845 1716 2841 1716 2787 1737 2625 1716 2620 1716 2616 1716 2612 1716 2612 1720 2591 1741 2362 1741 2341 1720 2341 1716 2337 1716 2333 1716 2183 1716 2179 1716 2175 1716 2170 1716 2170 1720 2150 1741 1920 1741 1866 1716 1862 1716 1858 1716 1854 1716 1795 1737 1737 1716 1733 1716 1729 1716 1725 1716 1720 1716 1695 1737 1654 1716 1650 1716 1645 1716 1641 1716 1637 1716 1612 1737 1475 1716 1470 1716 1466 1716 1462 1716 1441 1737 1400 1716 1395 1716 1391 1716 1241 1741 1245 1804"/>
+                        </Shape>
+                        <String CONTENT="and lived in Lower Village. That’s all."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l8" HPOS="2812" VPOS="1970" WIDTH="1967" HEIGHT="92" BASELINE="2812 2029 4779 2029" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2812 2029 2812 2062 4779 2062 4779 2029 4779 1970 2812 1970 2812 2029"/>
+                        </Shape>
+                        <String CONTENT="Told by Yuˊtaw, a Maritime Koryak woman, in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l9" HPOS="2895" VPOS="2058" WIDTH="1238" HEIGHT="96" BASELINE="2900 2116 4133 2125" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2900 2116 2895 2145 4125 2154 4133 2125 4129 2066 2900 2058 2900 2116"/>
+                        </Shape>
+                        <String CONTENT="village of Talovka, Dec. 29, 1900."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l10" HPOS="2212" VPOS="2316" WIDTH="1625" HEIGHT="109" BASELINE="2212 2391 3837 2391" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2212 2391 2212 2425 3837 2425 3837 2391 3837 2345 3704 2345 3670 2316 3512 2316 3479 2345 3429 2316 3350 2345 3241 2316 3212 2345 3162 2316 3133 2345 2979 2345 2879 2316 2733 2345 2695 2316 2629 2341 2470 2316 2441 2345 2212 2345 2212 2391"/>
+                        </Shape>
+                        <String CONTENT="111. Yiñeˊa-ñeˊut and Earth-Maker."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l11" HPOS="1450" VPOS="2545" WIDTH="3333" HEIGHT="134" BASELINE="1454 2645 4783 2633" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4741 2575 4700 2575 4658 2570 4616 2566 4595 2566 4575 2566 4554 2562 4170 2545 4166 2545 4162 2545 4158 2545 4120 2570 3895 2570 3766 2545 3762 2545 3758 2545 3662 2570 3566 2550 3562 2550 3183 2570 3154 2550 3150 2550 3145 2550 2933 2550 2929 2550 2925 2550 2862 2570 2583 2550 2579 2550 2575 2550 2525 2575 2404 2554 2400 2554 2016 2575 1983 2554 1979 2554 1975 2554 1745 2554 1741 2554 1608 2575 1495 2554 1491 2554 1487 2554 1483 2554 1450 2570 1454 2645 1454 2679 4779 2675 4783 2633 4775 2575 4741 2575"/>
+                        </Shape>
+                        <String CONTENT="Once Yiñeˊa-ñeˊut, Čan˙aˊi-ñaˊut, Kĭluˊ, and Kidney-Woman (Kɪčiˊme-ñeˊut)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l12" HPOS="1245" VPOS="2679" WIDTH="3538" HEIGHT="129" BASELINE="1250 2766 4783 2754" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 2766 1250 2795 3600 2808 3604 2808 3704 2787 4779 2787 4783 2754 4775 2695 2587 2679 2583 2679 2412 2700 1450 2683 1445 2683 1245 2704 1250 2766"/>
+                        </Shape>
+                        <String CONTENT="went to pick berries and to dig roots. They put up a tent and lived in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l13" HPOS="1250" VPOS="2791" WIDTH="3537" HEIGHT="142" BASELINE="1254 2883 4787 2870" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 2883 1254 2912 2425 2933 2429 2933 2433 2933 2487 2908 3420 2929 3425 2929 3641 2904 3962 2925 3966 2925 3970 2925 4037 2904 4745 2925 4750 2925 4754 2925 4758 2925 4787 2900 4787 2870 4779 2816 4679 2791 4675 2791 4420 2812 4175 2791 4170 2791 3929 2812 3866 2791 3862 2791 3858 2791 3745 2812 3691 2791 3687 2791 3683 2791 3679 2791 3595 2816 3525 2795 3520 2795 3516 2795 3512 2795 3450 2816 2783 2795 2779 2795 2654 2816 2550 2795 2545 2795 2395 2820 2354 2800 2350 2800 2345 2800 1708 2820 1337 2800 1333 2800 1329 2800 1250 2825 1254 2883"/>
+                        </Shape>
+                        <String CONTENT="wilderness. One morning the girls went to gather berries, and Yiñeˊa-ñeˊut"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l14" HPOS="1250" VPOS="2916" WIDTH="3533" HEIGHT="134" BASELINE="1254 3008 4783 2991" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 3008 1254 3050 4779 3025 4783 2991 4775 2933 3029 2916 3025 2916 3020 2916 3016 2916 2991 2937 2237 2920 2233 2920 1250 2945 1254 3008"/>
+                        </Shape>
+                        <String CONTENT="parted from her friends. She left her bag on the ground, walked away from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l15" HPOS="1250" VPOS="3029" WIDTH="3533" HEIGHT="133" BASELINE="1254 3129 4783 3108" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 3129 1254 3158 4070 3162 4075 3162 4779 3137 4783 3108 4775 3054 4579 3054 4545 3029 4541 3029 4537 3029 4533 3029 4375 3050 4329 3029 4325 3029 4320 3029 4066 3054 3987 3033 3983 3033 3979 3033 3975 3033 3933 3054 3708 3033 3704 3033 3595 3054 3487 3033 3483 3033 3362 3058 3187 3037 3183 3037 3179 3037 3133 3058 2995 3037 2991 3037 2770 3058 2704 3037 2700 3037 2695 3037 2691 3037 2633 3066 2350 3066 2320 3041 2316 3041 2312 3041 2308 3041 2141 3062 1975 3041 1970 3041 1250 3054 1254 3129"/>
+                        </Shape>
+                        <String CONTENT="it, picked berries, and returned to her bag. She looked around and saw"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l16" HPOS="1250" VPOS="3162" WIDTH="3529" HEIGHT="113" BASELINE="1254 3245 4779 3233" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 3245 1254 3275 4775 3266 4779 3233 4770 3179 2429 3162 2425 3162 2420 3162 2341 3183 1654 3166 1650 3166 1250 3187 1254 3245"/>
+                        </Shape>
+                        <String CONTENT="marrow from the bone of a reindeer-leg on her bag. She took the marrow."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l17" HPOS="1466" VPOS="3270" WIDTH="3321" HEIGHT="121" BASELINE="1470 3366 4787 3354" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1470 3366 1470 3391 4783 3379 4787 3354 4783 3295 4737 3270 4733 3270 4729 3270 4616 3291 4504 3270 4500 3270 4495 3270 4450 3291 4337 3270 4333 3270 4329 3270 4266 3295 3733 3295 3704 3270 3700 3270 3695 3270 3691 3270 3687 3270 3637 3295 3487 3275 3483 3275 3479 3275 3429 3300 3170 3300 3141 3275 3137 3275 3133 3275 3129 3275 3125 3275 3066 3295 3041 3275 3037 3275 3033 3275 3029 3275 2791 3295 2670 3275 2666 3275 2662 3275 2566 3300 2479 3279 2475 3279 2470 3279 2466 3279 2412 3300 1466 3291 1470 3366"/>
+                        </Shape>
+                        <String CONTENT="Yiñeˊa-ñeˊut came to be with child from eating the marrow. On the fol-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l18" HPOS="1250" VPOS="3412" WIDTH="3533" HEIGHT="100" BASELINE="1254 3483 4783 3475" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 3483 1254 3512 4779 3508 4783 3475 4775 3416 1250 3412 1254 3483"/>
+                        </Shape>
+                        <String CONTENT="lowing day she said to her sisters, “Go alone after berries and roots: I am"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l19" HPOS="1258" VPOS="3516" WIDTH="3546" HEIGHT="134" BASELINE="1262 3604 4804 3595" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1262 3604 1262 3650 3150 3629 4762 3645 4766 3645 4770 3645 4775 3645 4804 3625 4804 3595 4795 3537 3033 3516 3029 3516 3025 3516 2958 3537 1375 3520 1370 3520 1258 3541 1262 3604"/>
+                        </Shape>
+                        <String CONTENT="going to stay at home.” The sisters left without her. During their absence,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l20" HPOS="1262" VPOS="3645" WIDTH="3529" HEIGHT="125" BASELINE="1266 3720 4791 3708" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1266 3720 1266 3750 1800 3750 1912 3770 1916 3770 2662 3745 2816 3766 2820 3766 2954 3745 3233 3766 3237 3766 3350 3745 3412 3766 3416 3766 3420 3766 3562 3745 3720 3762 3725 3762 3729 3762 3733 3762 3770 3741 4408 3762 4412 3762 4416 3762 4454 3741 4483 3762 4487 3762 4491 3762 4495 3766 4754 3766 4754 3762 4758 3762 4762 3762 4791 3737 4791 3708 4783 3650 1262 3645 1266 3720"/>
+                        </Shape>
+                        <String CONTENT="Yiñeˊa-ñeˊut gave birth to a boy. She put him into a trough, and carried"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l21" HPOS="1250" VPOS="3775" WIDTH="3541" HEIGHT="100" BASELINE="1254 3845 4791 3833" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 3845 1254 3875 4787 3862 4791 3833 4783 3775 1250 3775 1254 3845"/>
+                        </Shape>
+                        <String CONTENT="him into the storehouse. Toward evening her sisters came home. Yiñeˊa-ñeˊut"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l22" HPOS="1245" VPOS="3870" WIDTH="2809" HEIGHT="142" BASELINE="1250 3966 4054 3954" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 3966 1250 3991 1858 4012 1862 4012 1866 4012 1870 4012 1895 3987 2412 3987 2637 4008 2641 4008 2645 4008 2650 4008 2679 3987 2933 4008 2937 4008 3041 3987 3108 4008 3112 4008 3116 4008 3304 3983 4000 4004 4004 4004 4008 4004 4054 3979 4054 3954 4037 3870 3962 3895 3862 3875 3858 3875 3545 3895 3520 3875 3516 3875 3512 3875 3337 3875 3333 3875 3329 3875 3325 3875 3300 3900 3087 3900 2816 3879 2812 3879 2808 3879 2733 3904 2045 3904 1933 3883 1929 3883 1829 3904 1637 3883 1633 3883 1629 3883 1570 3904 1504 3883 1500 3883 1495 3883 1491 3883 1487 3883 1487 3887 1466 3904 1350 3883 1345 3883 1245 3904 1250 3966"/>
+                        </Shape>
+                        <String CONTENT="said to them, “I saw no man, and yet gave birth to a boy.”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l23" HPOS="1462" VPOS="3991" WIDTH="3329" HEIGHT="121" BASELINE="1466 4083 4791 4075" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1466 4083 1466 4112 4787 4104 4791 4075 4783 4016 4637 3991 4633 3991 4629 3991 4558 4012 4291 3991 4287 3991 4283 3991 4279 3991 4250 4016 3854 4016 3637 3991 3633 3991 3629 3991 3550 4012 3487 3991 3483 3991 3479 3991 3475 3991 3400 4012 3279 3991 3275 3991 3050 4016 2912 3995 2908 3995 2787 4016 2495 3995 2491 3995 2358 4016 2300 3995 2295 3995 2291 3995 2162 4016 2095 3995 2091 3995 2087 3995 2083 3995 2008 4016 1854 3995 1850 3995 1754 4016 1695 3995 1691 3995 1687 3995 1683 3995 1612 4016 1504 3995 1500 3995 1495 3995 1491 3995 1462 4012 1466 4083"/>
+                        </Shape>
+                        <String CONTENT="On the following day, Kĭluˊ said to her friends, “You may go after berries:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l24" HPOS="1250" VPOS="4112" WIDTH="3537" HEIGHT="125" BASELINE="1254 4204 4787 4195" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 4204 1254 4233 4779 4237 4787 4195 4783 4137 4708 4112 4704 4112 4700 4112 4695 4112 4637 4137 4270 4137 4204 4112 4200 4112 4195 4112 4091 4133 4037 4112 4033 4112 4029 4112 4025 4112 4020 4112 3983 4137 3733 4137 3700 4112 3695 4112 3691 4112 3475 4112 3470 4112 3466 4112 3462 4112 3429 4137 2945 4137 2783 4116 2779 4116 2775 4116 2708 4137 2420 4116 2416 4116 2412 4116 2408 4116 2375 4141 2112 4141 2054 4116 2050 4116 2045 4116 1879 4137 1812 4116 1808 4116 1804 4116 1587 4137 1395 4116 1391 4116 1387 4116 1345 4137 1283 4116 1279 4116 1275 4116 1270 4116 1266 4116 1250 4125 1254 4204"/>
+                        </Shape>
+                        <String CONTENT="I shall remain at home. When they were gone, Kĭluˊ put a dog into a trough,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l25" HPOS="1250" VPOS="4233" WIDTH="3537" HEIGHT="125" BASELINE="1254 4325 4787 4316" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 4325 1254 4354 4779 4358 4787 4316 4783 4258 4737 4233 4733 4233 4729 4233 3795 4254 3737 4233 3733 4233 3729 4233 3725 4233 3645 4254 3525 4233 3520 4233 3420 4254 3320 4233 3316 4233 3212 4254 3020 4233 3016 4233 3012 4233 3008 4233 2966 4258 1658 4237 1654 4237 1466 4258 1404 4237 1400 4237 1395 4237 1250 4262 1254 4325"/>
+                        </Shape>
+                        <String CONTENT="and carried it into the storehouse. When her friends returned at nightfall,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l26" HPOS="1250" VPOS="4350" WIDTH="2679" HEIGHT="133" BASELINE="1254 4445 3929 4429" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 4445 1254 4475 3254 4483 3258 4483 3262 4483 3266 4483 3266 4479 3287 4462 3925 4462 3929 4429 3908 4350 3875 4370 3833 4350 3829 4350 3825 4350 3387 4370 3325 4350 3320 4350 3316 4350 3312 4350 3308 4350 3287 4366 3266 4350 3262 4350 3258 4350 3254 4350 3250 4350 3245 4350 3204 4379 2525 4379 2125 4358 2120 4358 2116 4358 2112 4358 2112 4362 2091 4383 1916 4383 1887 4362 1883 4362 1879 4362 1875 4362 1870 4362 1808 4383 1545 4362 1541 4362 1420 4383 1308 4362 1304 4362 1300 4362 1250 4383 1254 4445"/>
+                        </Shape>
+                        <String CONTENT="she said to them, “I also saw no man, and I gave birth.”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l27" HPOS="1466" VPOS="4475" WIDTH="3325" HEIGHT="116" BASELINE="1470 4562 4791 4554" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1470 4562 1470 4591 4787 4583 4791 4554 4783 4500 4220 4475 4216 4475 4212 4475 4137 4495 4075 4475 4070 4475 4066 4475 4062 4475 4058 4475 4029 4495 3975 4475 3970 4475 3966 4475 3962 4475 3887 4495 3808 4475 3804 4475 3800 4475 3795 4475 3791 4475 3762 4495 3591 4475 3587 4475 3583 4475 3504 4495 3395 4475 3391 4475 3387 4475 3383 4475 3350 4495 2533 4479 2529 4479 2525 4479 2483 4500 2312 4479 2308 4479 2179 4500 2100 4479 2095 4479 2091 4479 2087 4479 2083 4479 2054 4504 1841 4504 1512 4479 1508 4479 1504 4479 1500 4479 1466 4495 1470 4562"/>
+                        </Shape>
+                        <String CONTENT="Autumn set in. The brothers came up the river in their skin boats to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l28" HPOS="1250" VPOS="4591" WIDTH="3537" HEIGHT="134" BASELINE="1254 4687 4787 4679" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 4687 1254 4725 4783 4720 4787 4679 4779 4616 4408 4616 4350 4591 4345 4591 4341 4591 4229 4612 4179 4591 4175 4591 4170 4591 4075 4612 4020 4591 4016 4591 4012 4591 4008 4591 3933 4612 3820 4591 3816 4591 3533 4612 3479 4591 3475 4591 3470 4591 3466 4591 3412 4612 3291 4591 3287 4591 3283 4591 3191 4612 3091 4591 3087 4591 3083 4591 3079 4591 3050 4612 2879 4595 2875 4595 2870 4595 2808 4616 2758 4595 2754 4595 2750 4595 2745 4595 2691 4616 1750 4595 1745 4595 1741 4595 1658 4616 1600 4595 1595 4595 1591 4595 1587 4595 1583 4595 1550 4616 1491 4595 1487 4595 1483 4595 1250 4620 1254 4687"/>
+                        </Shape>
+                        <String CONTENT="get their sisters. The brothers loaded the skin boats with the berries, roots,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l29" HPOS="1254" VPOS="4712" WIDTH="1666" HEIGHT="142" BASELINE="1258 4795 2920 4804" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1258 4795 1254 4825 1329 4850 1333 4850 1337 4850 1441 4829 1512 4850 1516 4850 1520 4850 2345 4833 2387 4854 2391 4854 2395 4854 2400 4854 2458 4833 2658 4833 2679 4850 2679 4854 2683 4854 2687 4854 2691 4854 2916 4829 2920 4804 2920 4745 2845 4716 2841 4716 2837 4716 2645 4741 2529 4716 2525 4716 2520 4716 2462 4741 2275 4716 2270 4716 2120 4741 2100 4716 2095 4716 2095 4712 2091 4712 2087 4712 2083 4712 2079 4712 2016 4741 1879 4741 1833 4712 1829 4712 1825 4712 1820 4712 1816 4712 1758 4741 1566 4741 1541 4716 1541 4712 1537 4712 1533 4712 1529 4712 1525 4712 1470 4737 1433 4712 1429 4712 1425 4712 1420 4712 1416 4712 1412 4712 1370 4737 1258 4737 1258 4795"/>
+                        </Shape>
+                        <String CONTENT="and fly-agaric gathered by the girls."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l30" HPOS="1479" VPOS="4829" WIDTH="3321" HEIGHT="121" BASELINE="1483 4920 4800 4912" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 4920 1483 4950 4795 4941 4800 4912 4795 4854 4700 4829 4695 4829 4691 4829 4687 4829 4633 4850 4491 4829 4487 4829 4483 4829 4437 4850 4387 4829 4383 4829 4379 4829 4233 4850 4087 4829 3854 4829 3850 4829 3845 4829 3841 4829 3812 4850 3683 4829 3679 4829 3675 4829 3616 4850 3541 4829 3537 4829 3533 4829 3325 4850 3091 4833 3087 4833 3083 4833 3037 4858 2670 4858 2641 4833 2637 4833 2633 4833 2629 4833 2625 4833 2554 4854 2487 4833 2483 4833 2479 4833 2366 4854 2325 4833 2320 4833 2316 4833 2312 4833 2266 4854 2220 4833 2216 4833 2212 4833 2208 4833 2145 4854 1479 4845 1483 4920"/>
+                        </Shape>
+                        <String CONTENT="When they took hold of the trough in which the child lay, Yiñeˊa-ñeˊut"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l31" HPOS="1250" VPOS="4950" WIDTH="3541" HEIGHT="129" BASELINE="1254 5045 4791 5037" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 5045 1254 5070 4783 5079 4791 5037 4783 4975 4654 4950 4650 4950 4645 4950 4600 4970 4554 4950 4550 4950 4545 4950 4541 4950 4487 4970 4195 4950 4191 4950 4058 4970 4016 4950 4012 4950 4008 4950 3908 4970 3841 4950 3837 4950 3833 4950 3708 4970 3583 4950 3579 4950 3575 4950 3512 4970 3462 4950 3458 4950 3454 4950 3270 4970 3208 4950 3204 4950 3200 4950 3195 4950 3150 4970 3020 4950 3016 4950 2862 4975 2791 4954 2787 4954 2783 4954 2625 4975 1908 4954 1904 4954 1670 4975 1529 4954 1525 4954 1520 4954 1466 4975 1366 4954 1362 4954 1250 4979 1254 5045"/>
+                        </Shape>
+                        <String CONTENT="said, “Be careful with the trough.” Kĭluˊ also asked her brother Illaˊ, pointing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l32" HPOS="1250" VPOS="5070" WIDTH="3541" HEIGHT="117" BASELINE="1254 5162 4791 5154" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 5162 1254 5187 4787 5183 4791 5154 4787 5095 4737 5070 4733 5070 4729 5070 3304 5091 3250 5070 3245 5070 3241 5070 3237 5070 3233 5070 3204 5095 2991 5095 2245 5075 2241 5075 2112 5095 2054 5075 2050 5075 2045 5075 2041 5075 1979 5095 1925 5075 1920 5075 1916 5075 1912 5075 1862 5100 1579 5100 1525 5075 1520 5075 1516 5075 1250 5100 1254 5162"/>
+                        </Shape>
+                        <String CONTENT="out the trough in which the dog was, to be careful with it. Illaˊ carried it"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l33" HPOS="1254" VPOS="5191" WIDTH="3537" HEIGHT="125" BASELINE="1258 5283 4791 5275" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1258 5283 1258 5312 4783 5316 4791 5275 4783 5216 4662 5191 4658 5191 4654 5191 4600 5212 4491 5191 4487 5191 4362 5212 4095 5191 4091 5191 4087 5191 4083 5191 4045 5216 3670 5216 3500 5191 3495 5191 3491 5191 3437 5216 3016 5216 2341 5195 2337 5195 2066 5216 1912 5195 1908 5195 1904 5195 1854 5216 1800 5195 1795 5195 1791 5195 1675 5216 1608 5195 1604 5195 1600 5195 1495 5216 1304 5195 1300 5195 1295 5195 1291 5195 1254 5212 1258 5283"/>
+                        </Shape>
+                        <String CONTENT="down; but it fell out of his hands, on account of its great weight. The dog"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l34" HPOS="1254" VPOS="5312" WIDTH="3537" HEIGHT="117" BASELINE="1258 5400 4791 5391" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1258 5400 1258 5429 4787 5420 4791 5391 4783 5333 3208 5312 3204 5312 2920 5337 1254 5337 1258 5400"/>
+                        </Shape>
+                        <String CONTENT="howled, but Illaˊ picked up the trough and carried it to the skin boat. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l35" HPOS="1254" VPOS="5429" WIDTH="3541" HEIGHT="129" BASELINE="1258 5525 4795 5512" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1258 5525 1258 5558 4791 5558 4795 5512 4791 5454 4741 5429 4737 5429 4733 5429 4729 5429 4687 5450 4645 5429 4641 5429 4637 5429 4633 5429 4583 5450 4275 5429 4270 5429 4087 5450 3945 5429 3941 5429 3816 5450 3762 5429 3758 5429 3754 5429 3545 5454 3420 5433 3416 5433 3412 5433 3362 5454 2879 5433 2875 5433 2695 5454 2612 5433 2608 5433 2604 5433 2600 5433 2595 5433 2566 5454 2437 5433 2433 5433 2250 5458 1954 5437 1950 5437 1945 5437 1895 5458 1845 5437 1841 5437 1837 5437 1254 5454 1258 5525"/>
+                        </Shape>
+                        <String CONTENT="brothers and sisters paddled down the river to its mouth. There they landed,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l36" HPOS="1254" VPOS="5554" WIDTH="3550" HEIGHT="121" BASELINE="1258 5645 4804 5629" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1258 5645 1258 5675 4800 5658 4804 5629 4795 5554 3262 5554 3258 5554 3004 5575 2233 5558 2229 5558 2045 5579 1395 5562 1391 5562 1254 5583 1258 5645"/>
+                        </Shape>
+                        <String CONTENT="and stored their load in the storehouses. Then they celebrated the feast of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l37" HPOS="1254" VPOS="5675" WIDTH="1166" HEIGHT="120" BASELINE="1258 5766 2420 5758" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1258 5766 1258 5795 2416 5787 2420 5758 2412 5700 2008 5675 2004 5675 2000 5675 1958 5695 1912 5675 1908 5675 1904 5675 1900 5675 1825 5700 1437 5679 1433 5679 1254 5704 1258 5766"/>
+                        </Shape>
+                        <String CONTENT="sending the whale home."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l38" HPOS="1475" VPOS="5783" WIDTH="3325" HEIGHT="146" BASELINE="1479 5879 4800 5870" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 5879 1479 5908 2429 5929 2433 5929 2437 5929 2529 5908 3325 5925 3329 5925 3679 5904 3750 5925 3754 5925 3758 5925 3862 5904 4241 5925 4245 5925 4250 5925 4254 5925 4283 5904 4795 5904 4800 5870 4791 5812 4666 5783 4662 5783 4433 5808 4337 5783 4333 5783 4329 5783 4325 5783 4233 5808 4204 5783 4200 5783 4195 5783 4191 5783 4083 5804 4058 5783 4054 5783 4050 5783 3729 5783 3725 5783 3720 5783 3716 5783 3683 5812 3575 5812 3533 5783 3529 5783 3525 5783 3520 5783 3295 5804 3208 5783 3204 5783 3200 5783 3195 5783 3191 5783 3166 5804 3066 5787 3062 5787 3058 5787 3054 5787 3020 5812 2883 5787 2879 5787 2875 5787 2870 5787 2837 5812 2733 5787 2729 5787 2725 5787 2720 5787 2716 5787 2675 5816 2512 5816 2458 5787 2454 5787 2450 5787 2445 5787 2391 5816 2058 5816 2004 5787 2000 5787 1995 5787 1991 5787 1987 5787 1954 5812 1779 5787 1775 5787 1629 5812 1504 5787 1500 5787 1495 5787 1491 5787 1491 5791 1475 5804 1479 5879"/>
+                        </Shape>
+                        <String CONTENT="The Reindeer people arrived. Twilight-Man (G̣iˊthilɪlaᵋn), Frost-Man"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l39" HPOS="1258" VPOS="5916" WIDTH="3546" HEIGHT="117" BASELINE="1262 6004 4804 5991" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1262 6004 1262 6033 4804 6020 4804 5991 4795 5929 1295 5916 1291 5916 1287 5916 1283 5916 1258 5929 1262 6004"/>
+                        </Shape>
+                        <String CONTENT="(Annaˊmayat), Envious-One (Nipaiˊvatɪčñɪn), Fog-Man (Yɪñaˊmtɪlaᵋn), and others"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l40" HPOS="1258" VPOS="6033" WIDTH="3542" HEIGHT="121" BASELINE="1262 6120 4800 6108" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1262 6120 1262 6154 4795 6141 4800 6108 4791 6050 2458 6033 2454 6033 2450 6033 2445 6033 2420 6054 1325 6037 1320 6037 1316 6037 1258 6058 1262 6120"/>
+                        </Shape>
+                        <String CONTENT="also arrived. Big-Raven (Quikɪnn˙aˊqu) ordered the child in the trough to be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-343_l41" HPOS="1262" VPOS="6145" WIDTH="3538" HEIGHT="150" BASELINE="1266 6245 4800 6229" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1266 6245 1266 6275 1537 6295 1541 6295 1545 6295 1637 6275 1733 6291 1737 6291 2495 6270 2608 6291 2612 6291 2616 6291 2620 6291 2654 6270 3020 6287 3025 6287 3295 6266 3904 6287 3908 6287 4075 6262 4758 6283 4762 6283 4766 6283 4770 6283 4800 6262 4800 6229 4791 6170 4554 6145 4550 6145 4545 6145 4541 6145 4508 6170 4241 6170 4166 6145 4162 6145 4158 6145 4020 6166 3962 6145 3958 6145 3954 6145 3950 6145 3900 6170 3316 6150 3312 6150 3308 6150 3254 6170 3158 6150 3154 6150 2991 6175 2908 6154 2904 6154 2900 6154 2895 6154 2833 6175 2750 6154 2745 6154 2741 6154 2645 6175 2554 6154 2550 6154 2545 6154 2541 6154 2479 6175 2291 6154 2287 6154 2125 6179 2012 6158 2008 6158 1879 6179 1712 6158 1708 6158 1704 6158 1650 6179 1570 6158 1566 6158 1562 6158 1262 6170 1266 6245"/>
+                        </Shape>
+                        <String CONTENT="brought in. He said to it, “Look at the Reindeer people. Is your father"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,182 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "139"
+  },
+  "2": {
+   "text": "Emeˊmqut, Illaˊ, and Big-Light (Qeskɪn˙aˊqu) started off to the Chukchee",
+   "native": "Emeˊmqut Illaˊ Qeskɪn˙aˊqu",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ˙ = U+02D9"
+  },
+  "3": {
+   "text": "camp, and with their clubs killed all the women and children. They gave"
+  },
+  "4": {
+   "text": "the reindeer of the Chukchee to Illaˊ, for he was a poor man and had no",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "5": {
+   "text": "reindeer of his own. They drove the herd home."
+  },
+  "6": {
+   "text": "After that Big-Raven lived comfortably, and no longer feared the Chuk-"
+  },
+  "7": {
+   "text": "chee. That’s all."
+  },
+  "8": {
+   "text": "Told by Tyˊkken, a Reindeer Koryak woman, in camp",
+   "native": "Tyˊkken",
+   "resolved": "ˊ = U+02CA",
+   "language": {
+    "Tyˊkken": "kpy"
+   },
+   "second": {
+    "24": {
+     "read": "Tyˊkken,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "on Avekova River, June, 1901."
+  },
+  "10": {
+   "text": "7. Creator, Mitiˊ, and their Dogs.",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "11": {
+   "text": "Creator (Tenantoˊmwᴀn) and his family lived by themselves. His son",
+   "native": "Tenantoˊmwᴀn",
+   "resolved": "ˊ = U+02CA | ᴀ = U+1D00"
+  },
+  "12": {
+   "text": "Emeˊmqut, his daughter Yiñeˊa-ñeˊut, his nephew Illaˊ, and his niece Kĭluˊ",
+   "native": "Emeˊmqut Yiñeˊa-ñeˊut Illaˊ Kĭluˊ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ĭ = i+U+0306",
+   "second": {
+    "88": {
+     "read": "niece",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "were grown up."
+  },
+  "14": {
+   "text": "Once Creator said, “Let the children marry among themselves, since there"
+  },
+  "15": {
+   "text": "are no other people in the neighborhood. Let Emeˊmqut take Kĭluˊ, and let",
+   "native": "Emeˊmqut Kĭluˊ",
+   "resolved": "ˊ = U+02CA | ĭ = i+U+0306"
+  },
+  "16": {
+   "text": "Yiñeˊa-ñeˊut marry Illaˊ.” Thereupon Emeˊmqut and Illaˊ married their cousins.",
+   "native": "Yiñeˊa-ñeˊut Illaˊ Emeˊmqut Illaˊ",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "second": {
+    "94": {
+     "read": "cousins.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "Then Creator said to Emeˊmqut and Illaˊ, “Go into the wilderness, hunt, and",
+   "native": "Emeˊmqut Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "18": {
+   "text": "live for yourselves there; and Mitiˊ and I will remain here.”",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "19": {
+   "text": "The young people moved away, and Creator staid far from the sea. He"
+  },
+  "20": {
+   "text": "used to go hunting every morning. Once upon a time he said to his wife,"
+  },
+  "21": {
+   "text": "“I am too lazy to go to the shore every day to hunt. I will move over to"
+  },
+  "22": {
+   "text": "the sea, and you may stay at home. Cut off your vulva and make a little"
+  },
+  "23": {
+   "text": "dog of it, so that it may be your comrade; and I will cut off my penis and"
+  },
+  "24": {
+   "text": "also turn it into a little dog to run errands for me.”"
+  },
+  "25": {
+   "text": "Creator went to the sea. After he had left, Mitiˊ cut off her vulva and",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "26": {
+   "text": "turned it into a little bitch. Creator came to the shore, and cut off his penis"
+  },
+  "27": {
+   "text": "and turned it into a dog. He said to the dog, “I forgot to bring my harpoon-"
+  },
+  "28": {
+   "text": "shaft. Go to Mitiˊ, and tell her to give it to you.” The little dog started,",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "29": {
+   "text": "and ran to Mitiˊ, but could not say anything. It only tried to creep under",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "30": {
+   "text": "her fur coat. At once she guessed that it was Creator’s little dog. She went"
+  },
+  "31": {
+   "text": "to her husband to find out what he wanted. She asked him, “Was it not"
+  },
+  "32": {
+   "text": "your little dog that came running to me?” — “Yes, it was,” replied Creator."
+  },
+  "33": {
+   "text": "“I sent him for my harpoon-shaft.” — “I could not make out what he wanted."
+  },
+  "34": {
+   "text": "He simply tried to creep under my coat. You should have made a talking"
+  },
+  "35": {
+   "text": "dog of him, the way I did with my little dog. Then he would have been"
+  },
+  "36": {
+   "text": "able to carry out your orders.”"
+  },
+  "37": {
+   "text": "Then Creator endowed his dog with the faculty of speech. From now"
+  },
+  "38": {
+   "text": "on he used to send him often to Mitiˊ on errands, and he was able to carry",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "39": {
+   "text": "out all his orders."
+  },
+  "40": {
+   "text": "Once Emeˊmqut said to his wife, “Let us go and see how the old people",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  }
+ }
+}

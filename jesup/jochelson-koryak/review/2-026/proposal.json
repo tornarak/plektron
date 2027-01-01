@@ -1,0 +1,259 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "408"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "that, in the Nishne-Kolymsk dialect of the Yukaghir, the Chukchee are called"
+  },
+  "3": {
+   "text": "Kudeˊje, which also means “warrior.”¹",
+   "native": "Kudeˊje",
+   "resolved": "ˊ = U+02CA",
+   "language": {
+    "Kudeˊje": "yux"
+   },
+   "meaning": {
+    "Kudeˊje": "warrior"
+   },
+   "second": {
+    "85": {
+     "read": "“warrior.”¹",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "Separate branches of Reindeer and of Maritime Koryak give to each"
+  },
+  "5": {
+   "text": "other territorial names, according to their place of wandering, the point of"
+  },
+  "6": {
+   "text": "the horizon or the rivers where their settlements are situated. For instance,"
+  },
+  "7": {
+   "text": "the Reindeer Koryak of the Taigonos Peninsula call themselves Taigonotolu",
+   "native": "Taigonotolu",
+   "language": {
+    "Taigonotolu": "krk"
+   },
+   "meaning": {
+    "Taigonotolu": "Taigonos people"
+   }
+  },
+  "8": {
+   "text": "(“Taigonos people”), from the Russian word Taigonos (Тайгоносъ);² the",
+   "resolved": "й = и+U+0306",
+   "as_printed": {
+    "Тайгоносъ": "printed in Cyrillic with Cyrillic а and й"
+   },
+   "second": {
+    "83": {
+     "read": "(Тайгоносъ);²",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "85": {
+     "read": "(Тайгоносъ);²",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "inhabitants of the village of Kamenskoye are called Vaˊikenalu (“Kamenskoye",
+   "native": "Vaˊikenalu",
+   "resolved": "ˊ = U+02CA",
+   "language": {
+    "Vaˊikenalu": "krk"
+   },
+   "meaning": {
+    "Vaˊikenalu": "Kamenskoye people"
+   }
+  },
+  "10": {
+   "text": "people”), from Vaˊikenan, which is the Koryak name of that village; the",
+   "native": "Vaˊikenan",
+   "resolved": "ˊ = U+02CA",
+   "language": {
+    "Vaˊikenan": "krk"
+   }
+  },
+  "11": {
+   "text": "inhabitants of the village of Nayakhan are called Eˊig̣ɪvalu (“people from the",
+   "native": "Eˊig̣ɪvalu",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A",
+   "language": {
+    "Eˊig̣ɪvalu": "krk"
+   },
+   "meaning": {
+    "Eˊig̣ɪvalu": "people from the west"
+   }
+  },
+  "12": {
+   "text": "west”), from Eˊig̣ɪval (“sunset,” “west”), the Koryak name of that settlement.",
+   "native": "Eˊig̣ɪval",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A",
+   "language": {
+    "Eˊig̣ɪval": "krk"
+   },
+   "meaning": {
+    "Eˊig̣ɪval": "sunset, west"
+   }
+  },
+  "13": {
+   "text": "The Koryak of Gishiga call the Koryak of Kamchatka, as well as the Kam-"
+  },
+  "14": {
+   "text": "chadal, Iˊvtāḷaᵋḷu (sing., Iˊvtalaᵋn or Ivtaḷalaᵋn), “the lower ones,” “those living",
+   "native": "Iˊvtāḷaᵋḷu Iˊvtalaᵋn Ivtaḷalaᵋn",
+   "resolved": "ˊ = U+02CA | ā = a+U+0304 | ḷ = l+U+0323 | ᵋ = U+1D4B",
+   "language": {
+    "Iˊvtāḷaᵋḷu": "krk",
+    "Iˊvtalaᵋn": "krk",
+    "Ivtaḷalaᵋn": "krk"
+   },
+   "meaning": {
+    "Iˊvtāḷaᵋḷu": "the lower ones, those living below"
+   }
+  },
+  "15": {
+   "text": "below.” According to an oral statement by Mr. Bogoras, the Kerek call the"
+  },
+  "16": {
+   "text": "Maritime Koryak living south of them by the same name."
+  },
+  "17": {
+   "text": "PHYSICAL TYPE. — As yet but very little of the anthropological material"
+  },
+  "18": {
+   "text": "collected by the Jesup Expedition in reference to the Koryak has been worked"
+  },
+  "19": {
+   "text": "up; but I shall make use here of some data from the essential measurements"
+  },
+  "20": {
+   "text": "of the Koryak worked out by Mrs. Jochelson,³ as well as of observations"
+  },
+  "21": {
+   "text": "from the anthropometrical notes of the Expedition."
+  },
+  "22": {
+   "text": "The Koryak are below the average height, and indeed may be said to"
+  },
+  "23": {
+   "text": "be of rather short stature. From the measurements of 173 men and 133"
+  },
+  "24": {
+   "text": "women, we found that the average height for men is 1596 mm. (the maximum,"
+  },
+  "25": {
+   "text": "1700 mm.; the minimum, 1490 mm.), and that the average height for women"
+  },
+  "26": {
+   "text": "is 1491 mm. (the maximum, 1610 mm.; the minimum, 1380 mm.). The"
+  },
+  "27": {
+   "text": "average height of the Koryak of northern Kamchatka (based on measure-"
+  },
+  "28": {
+   "text": "ments of 24 men and 19 women) is 1620 mm. for men (the maximum,"
+  },
+  "29": {
+   "text": "1710 mm.; the minimum, 1530 mm.) and 1530 mm. for women (the maximum,"
+  },
+  "30": {
+   "text": "¹ Kudeˊje is the co-operative voice (“to kill together”) of the verb kudeˊde (“to kill”). Kudeˊlepul",
+   "native": "Kudeˊje kudeˊde Kudeˊlepul",
+   "resolved": "ˊ = U+02CA",
+   "breakdown": {
+    "Kudeˊje": "co-operative voice (“to kill together”) of the verb kudeˊde (“to kill”)"
+   },
+   "meaning": {
+    "Kudeˊje": "to kill together",
+    "kudeˊde": "to kill",
+    "Kudeˊlepul": "“fellow-killers,” “fellow-fighters;” that is, the men who kill or fight together, — warriors"
+   }
+  },
+  "31": {
+   "text": "means “fellow-killers,” “fellow-fighters;” that is, the men who kill or fight together, — warriors. In primitive"
+  },
+  "32": {
+   "text": "times it was but natural for a people to call by this name a tribe with whom they were constantly at war"
+  },
+  "33": {
+   "text": "(see W. Jochelson, Essay on the Grammar of the Yukaghir Language, in American Anthropologist, N. S., 1905,"
+  },
+  "34": {
+   "text": "Vol. VII, p. 403)."
+  },
+  "35": {
+   "text": "² The Russian word taigaˊ (тайга) means “a vast marshy Siberian forest;” and nos (носъ) means “nose”",
+   "resolved": "ˊ = U+02CA | й = и+U+0306",
+   "second": {
+    "29": {
+     "read": "(тайга)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "and also “cape.” Probably the peninsula between Gishiga and Penshina Bays is called by the Russians Taigonos"
+  },
+  "37": {
+   "text": "(“the forest cape”) from the forests in its river-valleys, especially the poplar forests in the valley of the Topolovka"
+  },
+  "38": {
+   "text": "River, which means “Poplar River” (from toˊpol [тополь], “poplar”)",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "78": {
+     "read": "[тополь],",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "³ I wish to state here that the anthropometrical work of my party in the field was carried out by Mrs."
+  },
+  "40": {
+   "text": "Jochelson. With the permission of Professor Boas, she worked out a part of the anthropometrical material of the"
+  },
+  "41": {
+   "text": "Jesup Expedition in Siberia for her thesis for the degree of M.D. of the University of Zürich, Switzerland.",
+   "resolved": "ü = u+U+0308"
+  },
+  "42": {
+   "text": "This work was also published in the Archiv für Anthropologie, Jahrgang V, Neue Reihe, Heft 1, 2, 1906, pp. 1—63,",
+   "resolved": "ü = u+U+0308",
+   "second": {
+    "97": {
+     "read": "1—63,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "43": {
+   "text": "under the title “Zur Topographie des weiblichen Körpers nordostsibirischer Völker,” and a Russian translation was",
+   "resolved": "ö = o+U+0308"
+  },
+  "44": {
+   "text": "printed in the Russian Anthropological Journal in Moscow. For the Koryak men and women Mrs. Jochelson"
+  },
+  "45": {
+   "text": "worked out the following measurements and indices: standing height, height of the ear, length of the head, breadth"
+  },
+  "46": {
+   "text": "of the head, bizygomatic breadth, anatomical index of the face, and the length-height index of the head. For"
+  },
+  "47": {
+   "text": "comparative data and special measurements of women, see the above-mentioned work."
+  }
+ }
+}

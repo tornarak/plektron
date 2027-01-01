@@ -1,0 +1,419 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-095.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-095.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-095" HPOS="1161" VPOS="1135" WIDTH="3560" HEIGHT="5391"><TextLine ID="mz_2-095_l1" HPOS="2332" VPOS="1152" WIDTH="1218" HEIGHT="113" BASELINE="2336 1230 3550 1217" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3507 1152 2345 1161 2332 1174 2336 1230 2336 1265 3546 1252 3550 1217 3537 1183 3507 1152"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l2" HPOS="4526" VPOS="1135" WIDTH="182" HEIGHT="121" BASELINE="4526 1226 4708 1226" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4699 1165 4656 1152 4612 1144 4586 1135 4526 1152 4526 1226 4526 1256 4708 1256 4708 1226 4708 1165 4699 1165"/>
+                        </Shape>
+                        <String CONTENT="463"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l3" HPOS="1166" VPOS="1330" WIDTH="3550" HEIGHT="152" BASELINE="1170 1430 4716 1412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 1352 1209 1352 1187 1352 1166 1365 1170 1430 1170 1460 1547 1482 1552 1482 1556 1482 1599 1460 1998 1477 2002 1477 2007 1477 2089 1456 4712 1456 4716 1412 4712 1356 4630 1330 4625 1330 4621 1330 4617 1330 4612 1330 4586 1352 4547 1330 4543 1330 4539 1330 4534 1330 4530 1330 4500 1352 4200 1330 4196 1330 4070 1352 4027 1330 4023 1330 4018 1330 4014 1330 4010 1330 3979 1352 3888 1330 3884 1330 3880 1330 3875 1330 3819 1356 3372 1334 3368 1334 3364 1334 3320 1356 3273 1334 3268 1334 3264 1334 3260 1334 3182 1356 2770 1339 2765 1339 2761 1339 2709 1360 2176 1339 2171 1339 2020 1365 1898 1343 1894 1343 1595 1365 1291 1347 1252 1352"/>
+                        </Shape>
+                        <String CONTENT="dwellings found on the islands of Yezo and Saghalin will be discussed in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l4" HPOS="1170" VPOS="1486" WIDTH="2788" HEIGHT="95" BASELINE="1170 1542 3958 1542" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 1542 1170 1581 3958 1581 3958 1542 3958 1486 1170 1486 1170 1542"/>
+                        </Shape>
+                        <String CONTENT="Chapter X, in the section on ancient pottery of the Koryak."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l5" HPOS="1391" VPOS="1594" WIDTH="3325" HEIGHT="108" BASELINE="1395 1668 4716 1659" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 1668 1395 1698 4708 1702 4716 1659 4708 1603 1391 1594 1395 1668"/>
+                        </Shape>
+                        <String CONTENT="I stated before that Koryak underground houses no longer exist in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l6" HPOS="1166" VPOS="1707" WIDTH="3555" HEIGHT="112" BASELINE="1170 1789 4721 1776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 1789 1170 1819 4716 1815 4721 1776 4712 1720 1200 1707 1196 1707 1192 1707 1187 1707 1166 1720 1170 1789"/>
+                        </Shape>
+                        <String CONTENT="Gishiga Bay; but remains of such ancient dwellings may be seen on the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l7" HPOS="1170" VPOS="1819" WIDTH="3546" HEIGHT="122" BASELINE="1170 1906 4716 1906" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 1906 1170 1941 4716 1941 4716 1906 4716 1845 4543 1819 4539 1819 4408 1841 4287 1819 4283 1819 4278 1819 4218 1841 3953 1819 3949 1819 3945 1819 3940 1819 3906 1845 3693 1845 3606 1819 3602 1819 3598 1819 3593 1819 3537 1841 3489 1819 3485 1819 3481 1819 3355 1841 3195 1819 3190 1819 3078 1841 3030 1819 3026 1819 3021 1819 3017 1819 2965 1841 2917 1819 2913 1819 2908 1819 2904 1819 2900 1819 2869 1845 2670 1845 2562 1819 2557 1819 2553 1819 2501 1841 2119 1819 2115 1819 1994 1841 1942 1819 1937 1819 1933 1819 1929 1819 1842 1841 1725 1819 1721 1819 1716 1819 1712 1819 1682 1841 1651 1819 1647 1819 1643 1819 1638 1819 1634 1819 1630 1819 1595 1845 1283 1845 1235 1819 1231 1819 1226 1819 1222 1819 1170 1841 1170 1906"/>
+                        </Shape>
+                        <String CONTENT="shores and islands of Gishiga Bay and the Okhotsk Sea as far as the village"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l8" HPOS="1174" VPOS="1941" WIDTH="1934" HEIGHT="121" BASELINE="1174 2027 3108 2027" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 2027 1174 2062 3108 2062 3108 2027 3108 1962 3052 1941 3047 1941 3043 1941 2926 1962 2089 1941 2085 1941 1877 1962 1833 1941 1829 1941 1825 1941 1820 1941 1816 1941 1816 1945 1794 1967 1621 1967 1569 1941 1565 1941 1560 1941 1434 1962 1257 1941 1252 1941 1248 1941 1174 1962 1174 2027"/>
+                        </Shape>
+                        <String CONTENT="of Yamsk, and possibly still farther south."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l9" HPOS="1382" VPOS="2058" WIDTH="3334" HEIGHT="117" BASELINE="1387 2149 4716 2140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 2149 1387 2175 4712 2171 4716 2140 4708 2080 3052 2058 3047 2058 2939 2080 1426 2062 1421 2062 1417 2062 1413 2062 1382 2075 1387 2149"/>
+                        </Shape>
+                        <String CONTENT="A link between these remains and those of former Gilyak-Ainu earth"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l10" HPOS="1161" VPOS="2184" WIDTH="3560" HEIGHT="112" BASELINE="1166 2270 4721 2262" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 2270 1166 2296 4716 2292 4721 2262 4712 2201 1205 2184 1200 2184 1196 2184 1192 2184 1161 2197 1166 2270"/>
+                        </Shape>
+                        <String CONTENT="dwellings and their present underground houses seems to be found in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l11" HPOS="1166" VPOS="2296" WIDTH="3555" HEIGHT="122" BASELINE="1170 2387 4721 2379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 2387 1170 2418 4716 2409 4721 2379 4712 2322 4543 2296 4539 2296 4426 2318 4200 2296 4196 2296 4075 2318 4027 2296 4023 2296 4018 2296 4014 2296 4010 2296 3975 2318 3927 2296 3923 2296 3919 2296 3914 2296 3858 2322 3333 2322 3247 2296 3242 2296 3238 2296 3234 2296 3182 2318 2986 2296 2982 2296 2978 2296 2921 2322 2796 2301 2791 2301 2787 2301 2713 2322 2466 2301 2462 2301 2458 2301 2453 2301 2414 2327 2132 2327 1851 2301 1846 2301 1842 2301 1786 2322 1760 2301 1755 2301 1751 2301 1513 2301 1508 2301 1400 2322 1274 2301 1270 2301 1265 2301 1166 2327 1170 2387"/>
+                        </Shape>
+                        <String CONTENT="ruins of such dwellings on the banks of the lower course of the Amur River"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l12" HPOS="1170" VPOS="2444" WIDTH="3199" HEIGHT="95" BASELINE="1170 2509 4369 2509" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 2509 1170 2539 4369 2539 4369 2509 4369 2444 1170 2444 1170 2509"/>
+                        </Shape>
+                        <String CONTENT="and at its mouth,¹ which may also be ascribed to the ancient Gilyak."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l13" HPOS="1387" VPOS="2535" WIDTH="3334" HEIGHT="147" BASELINE="1391 2630 4721 2621" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 2630 1391 2682 3117 2656 4669 2673 4673 2673 4677 2673 4721 2647 4721 2621 4716 2561 4651 2535 4647 2535 4643 2535 4638 2535 4547 2556 4296 2535 4291 2535 4144 2556 4092 2535 4088 2535 4083 2535 4079 2535 4075 2535 4040 2561 3845 2561 3784 2535 3780 2535 3776 2535 3771 2535 3702 2556 3559 2535 3554 2535 3550 2535 3502 2556 3459 2535 3455 2535 3450 2535 3446 2535 3442 2535 3416 2556 3338 2535 3333 2535 3329 2535 3325 2535 3320 2535 3290 2561 1387 2561 1391 2630"/>
+                        </Shape>
+                        <String CONTENT="Returning to the Arctic palæ-Asiatics, we find that the ancient Yukaghir"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l14" HPOS="1170" VPOS="2678" WIDTH="3546" HEIGHT="99" BASELINE="1170 2747 4716 2747" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 2747 1170 2777 4716 2777 4716 2747 4716 2678 1170 2678 1170 2747"/>
+                        </Shape>
+                        <String CONTENT="had underground houses.² We shall discuss these dwellings in greater detail"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l15" HPOS="1170" VPOS="2777" WIDTH="1760" HEIGHT="117" BASELINE="1170 2860 2930 2860" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 2860 1170 2894 2930 2894 2930 2860 2930 2803 2488 2777 2484 2777 2479 2777 2388 2799 2336 2777 2332 2777 2328 2777 2137 2799 2089 2777 2085 2777 2080 2777 2076 2777 2072 2777 2072 2782 2050 2803 1872 2803 1807 2777 1803 2777 1799 2777 1794 2777 1721 2799 1695 2777 1690 2777 1686 2777 1682 2777 1404 2799 1361 2777 1356 2777 1352 2777 1348 2777 1261 2799 1200 2777 1196 2777 1192 2777 1187 2777 1183 2777 1183 2782 1170 2795 1170 2860"/>
+                        </Shape>
+                        <String CONTENT="in the work devoted to the Yukaghir."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l16" HPOS="1387" VPOS="2916" WIDTH="3329" HEIGHT="100" BASELINE="1387 2981 4716 2981" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 2981 1387 3016 4716 3016 4716 2981 4716 2920 1387 2916 1387 2981"/>
+                        </Shape>
+                        <String CONTENT="The Chukchee, even the Maritime branch of the tribe, now make their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l17" HPOS="1166" VPOS="3037" WIDTH="3550" HEIGHT="117" BASELINE="1170 3107 4716 3098" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 3107 1170 3133 2315 3154 2319 3154 2323 3154 2328 3154 2358 3133 2618 3133 2869 3154 2874 3154 3095 3128 3697 3150 3702 3150 3706 3150 3767 3128 3836 3150 3841 3150 3845 3150 4023 3128 4274 3150 4278 3150 4283 3150 4287 3150 4317 3128 4348 3150 4352 3150 4356 3150 4361 3154 4673 3154 4673 3150 4677 3150 4682 3150 4716 3124 4716 3098 4708 3037 1166 3037 1170 3107"/>
+                        </Shape>
+                        <String CONTENT="houses of reindeer-skins;³ but along the Arctic shore, from Cape Erri (or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l18" HPOS="1166" VPOS="3150" WIDTH="3546" HEIGHT="113" BASELINE="1170 3215 4712 3228" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 3215 1166 3245 4703 3263 4712 3228 4708 3163 1170 3150 1170 3215"/>
+                        </Shape>
+                        <String CONTENT="Shelagski) to Bering Strait,⁴ and along the Chukchee shore of Bering Sea,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l19" HPOS="1166" VPOS="3280" WIDTH="3550" HEIGHT="95" BASELINE="1166 3340 4716 3340" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 3340 1166 3375 4716 3375 4716 3340 4716 3280 1166 3280 1166 3340"/>
+                        </Shape>
+                        <String CONTENT="south of East Cape (or Chukotsky),⁵ remains of underground dwellings are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l20" HPOS="1161" VPOS="3379" WIDTH="3555" HEIGHT="117" BASELINE="1166 3466 4716 3457" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 3466 1166 3496 4712 3488 4716 3457 4708 3397 1187 3379 1183 3379 1179 3379 1174 3379 1174 3384 1161 3392 1166 3466"/>
+                        </Shape>
+                        <String CONTENT="found. The frames of these houses were mainly of bone of whale, because"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l21" HPOS="1166" VPOS="3522" WIDTH="1170" HEIGHT="91" BASELINE="1166 3583 2336 3583" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 3583 1166 3613 2336 3613 2336 3583 2336 3522 1166 3522 1166 3583"/>
+                        </Shape>
+                        <String CONTENT="timber was not available."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l22" HPOS="1382" VPOS="3609" WIDTH="3330" HEIGHT="126" BASELINE="1387 3704 4712 3696" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 3704 1387 3735 4708 3730 4712 3696 4708 3635 4625 3609 4621 3609 4617 3609 4612 3609 4608 3609 4573 3635 4400 3635 4369 3609 4365 3609 4361 3609 4356 3609 4352 3609 4348 3609 4313 3631 4131 3609 4127 3609 4023 3631 3936 3609 3932 3609 3927 3609 3923 3609 3880 3631 3680 3609 3676 3609 3671 3609 3611 3631 3468 3609 3463 3609 3459 3609 3398 3631 2965 3613 2960 3613 2956 3613 2952 3613 2926 3635 2822 3613 2817 3613 2813 3613 2752 3635 2553 3613 2549 3613 2544 3613 2492 3635 2462 3613 2458 3613 2453 3613 2449 3613 2445 3613 2362 3635 2245 3613 2241 3613 2236 3613 2180 3635 2063 3613 1881 3613 1877 3613 1872 3613 1868 3613 1842 3635 1812 3613 1807 3613 1803 3613 1799 3613 1382 3622 1387 3704"/>
+                        </Shape>
+                        <String CONTENT="Wrangell, having heard from the Chukchee that these dwellings formerly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l23" HPOS="1161" VPOS="3756" WIDTH="3555" HEIGHT="96" BASELINE="1166 3826 4716 3817" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 3826 1166 3852 4712 3843 4716 3817 4708 3756 1161 3756 1166 3826"/>
+                        </Shape>
+                        <String CONTENT="belonged to the Onkilon, assumed that they were left by the Eskimo who"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l24" HPOS="1161" VPOS="3852" WIDTH="3551" HEIGHT="121" BASELINE="1166 3947 4712 3938" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 3947 1166 3973 4708 3969 4712 3938 4703 3873 4486 3852 4482 3852 4478 3852 4473 3852 4443 3878 4213 3878 4166 3852 4161 3852 4157 3852 4153 3852 4148 3852 4118 3878 3841 3878 3780 3852 3776 3852 3771 3852 3641 3873 3537 3852 3533 3852 3429 3873 3281 3852 3277 3852 3273 3852 3208 3873 2973 3852 2969 3852 2965 3852 2960 3852 2926 3878 2822 3856 2817 3856 2627 3878 2414 3856 2410 3856 2406 3856 2345 3878 2245 3856 2241 3856 1161 3873 1166 3947"/>
+                        </Shape>
+                        <String CONTENT="had lived on the Asiatic shore of the Arctic, but who subsequently wandered"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l25" HPOS="1170" VPOS="3977" WIDTH="3538" HEIGHT="117" BASELINE="1170 4064 4708 4064" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4064 1170 4090 4699 4094 4708 4064 4708 4003 4638 3977 4634 3977 4630 3977 4625 3977 4560 3999 3767 3977 3763 3977 3758 3977 3715 3999 3572 3977 3567 3977 3563 3977 3559 3977 3524 3999 3476 3977 3472 3977 3468 3977 3238 3999 3173 3977 3169 3977 3164 3977 3160 3977 3117 3999 2848 3977 2843 3977 2839 3977 2835 3977 2800 3999 2579 3977 2575 3977 2388 3999 2293 3977 2289 3977 2284 3977 2280 3977 2189 3999 2098 3977 2093 3977 2089 3977 2085 3977 2080 3977 2046 3999 1981 3977 1976 3977 1972 3977 1833 3999 1729 3977 1725 3977 1721 3977 1634 3999 1508 3977 1504 3977 1500 3977 1421 3999 1252 3977 1248 3977 1244 3977 1170 3999 1170 4064"/>
+                        </Shape>
+                        <String CONTENT="off to America. It has been shown before (p. 407) that Onkilon is a wrongly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l26" HPOS="1161" VPOS="4090" WIDTH="3551" HEIGHT="126" BASELINE="1166 4186 4712 4177" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 4186 1166 4216 4708 4207 4712 4177 4703 4116 4239 4090 4235 4090 4109 4112 4049 4090 4044 4090 4040 4090 4036 4090 3975 4112 3906 4090 3901 4090 3897 4090 3893 4090 3828 4112 3763 4090 3758 4090 3754 4090 3602 4112 3446 4090 3442 4090 3437 4090 3355 4112 3238 4090 3234 4090 3229 4090 3147 4112 2995 4090 2991 4090 2761 4116 2666 4094 2661 4094 2657 4094 2193 4116 2150 4094 2145 4094 1638 4094 1634 4094 1630 4094 1586 4116 1417 4094 1413 4094 1161 4121 1166 4186"/>
+                        </Shape>
+                        <String CONTENT="recorded Chukchee-Koryak word, Añqalaᵋn (“maritime dweller”). Even now"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l27" HPOS="1166" VPOS="4212" WIDTH="3542" HEIGHT="134" BASELINE="1170 4294 4708 4303" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4294 1166 4329 1187 4346 1192 4346 1196 4346 1200 4346 4703 4329 4708 4303 4703 4242 3966 4216 3962 4216 3047 4238 2939 4212 2934 4212 2930 4212 2926 4212 2921 4212 2887 4233 2800 4212 2796 4212 2791 4212 2787 4212 2709 4233 2436 4212 2432 4212 2427 4212 2371 4233 2345 4212 2341 4212 2336 4212 2332 4212 2115 4233 2007 4212 2002 4212 1998 4212 1946 4233 1898 4212 1894 4212 1890 4212 1885 4212 1833 4233 1656 4212 1651 4212 1647 4212 1595 4233 1443 4212 1439 4212 1170 4229 1170 4294"/>
+                        </Shape>
+                        <String CONTENT="the Koryak and the Chukchee apply this name to every maritime inhabitant."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l28" HPOS="1174" VPOS="4337" WIDTH="3538" HEIGHT="117" BASELINE="1174 4420 4712 4420" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 4420 1174 4450 4703 4454 4712 4420 4712 4363 4638 4337 4634 4337 4630 4337 4521 4359 4408 4337 4404 4337 4192 4359 4131 4337 4127 4337 4122 4337 3888 4359 3763 4337 3758 4337 3754 4337 3680 4359 3394 4337 3390 4337 3208 4359 2774 4337 2770 4337 2765 4337 2700 4359 1174 4346 1174 4420"/>
+                        </Shape>
+                        <String CONTENT="This name, however, does not throw any light on the tribal relationship"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l29" HPOS="1161" VPOS="4450" WIDTH="750" HEIGHT="134" BASELINE="1166 4541 1911 4532" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 4541 1166 4567 1881 4584 1885 4584 1890 4584 1894 4584 1894 4580 1911 4563 1911 4532 1903 4476 1543 4450 1539 4450 1534 4450 1530 4450 1530 4454 1526 4454 1508 4476 1244 4454 1239 4454 1235 4454 1161 4476 1166 4541"/>
+                        </Shape>
+                        <String CONTENT="of the dwellers."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l30" HPOS="1378" VPOS="4593" WIDTH="3338" HEIGHT="100" BASELINE="1378 4662 4716 4662" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 4662 1378 4693 4712 4693 4716 4662 4712 4597 1378 4593 1378 4662"/>
+                        </Shape>
+                        <String CONTENT="From the resemblance between the remains of subterranean dwellings on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l31" HPOS="1161" VPOS="4719" WIDTH="3555" HEIGHT="95" BASELINE="1161 4779 4716 4779" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 4779 1161 4814 4716 4814 4716 4779 4716 4719 1170 4719 1161 4779"/>
+                        </Shape>
+                        <String CONTENT="the Asiatic shores of the Polar Sea and those found on the islands and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l32" HPOS="1161" VPOS="4810" WIDTH="3555" HEIGHT="125" BASELINE="1166 4905 4716 4896" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 4905 1166 4935 4712 4927 4716 4896 4708 4831 2969 4810 2965 4810 2861 4831 1356 4814 1352 4814 1161 4836 1166 4905"/>
+                        </Shape>
+                        <String CONTENT="northern shores of America, Markham⁶ has formed the theory that the Eskimo"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l33" HPOS="1166" VPOS="4931" WIDTH="3550" HEIGHT="121" BASELINE="1170 5022 4716 5013" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5022 1170 5052 4712 5044 4716 5013 4708 4953 2956 4931 2952 4931 2947 4931 2943 4931 2908 4953 1313 4935 1309 4935 1166 4957 1170 5022"/>
+                        </Shape>
+                        <String CONTENT="emigrated into Greenland from Asia, the groundlessness of which theory has"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l34" HPOS="1166" VPOS="5048" WIDTH="1482" HEIGHT="139" BASELINE="1170 5135 2648 5126" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5135 1170 5165 1877 5187 1881 5187 1885 5187 1890 5187 1916 5165 2605 5182 2609 5182 2614 5182 2618 5182 2648 5161 2648 5126 2640 5048 1950 5048 1946 5048 1942 5048 1894 5070 1183 5052 1179 5052 1174 5052 1170 5052 1170 5057 1166 5057 1170 5135"/>
+                        </Shape>
+                        <String CONTENT="been proved by Professor Boas.⁷"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l35" HPOS="1378" VPOS="5187" WIDTH="3334" HEIGHT="117" BASELINE="1382 5252 4712 5260" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 5252 1378 5278 1434 5304 1439 5304 1443 5304 4708 5295 4712 5260 4708 5195 1382 5187 1382 5252"/>
+                        </Shape>
+                        <String CONTENT="Schrenck⁸ has suggested that the remains of underground houses along"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l36" HPOS="1361" VPOS="5408" WIDTH="3360" HEIGHT="99" BASELINE="1365 5464 4721 5477" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 5464 1361 5494 4712 5507 4721 5477 4721 5421 1365 5408 1365 5464"/>
+                        </Shape>
+                        <String CONTENT="¹ For the pits of ancient dwellings on the Amur River see B. Laufer, Die angeblichen Urvölker von Yezo"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l37" HPOS="1161" VPOS="5499" WIDTH="3187" HEIGHT="95" BASELINE="1166 5559 4348 5555" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 5559 1166 5594 4343 5594 4348 5555 4335 5499 1161 5499 1166 5559"/>
+                        </Shape>
+                        <String CONTENT="und Sachalin (Centralblatt für Anthropologie, Ethnologie und Urgeschichte, Jena, Vol. V, pp. 321-330)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l38" HPOS="1369" VPOS="5572" WIDTH="3347" HEIGHT="100" BASELINE="1374 5629 4716 5642" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1374 5629 1369 5659 4708 5672 4716 5642 4712 5585 1374 5572 1374 5629"/>
+                        </Shape>
+                        <String CONTENT="² See Hedenstrom in the Siberian Messenger, p. 105, and in Fragments about Siberia, p. 97; Wrangell, I,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l39" HPOS="1170" VPOS="5663" WIDTH="3169" HEIGHT="104" BASELINE="1174 5728 4339 5720" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5728 1174 5767 4335 5767 4339 5720 4326 5663 1170 5668 1174 5728"/>
+                        </Shape>
+                        <String CONTENT="p. 7, II, p. 57; Müller, Sammlung, Russ. Gesch., III, p. 46; Pallas, Neue Nord. Beitr., I, pp. 234, 235."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l40" HPOS="1374" VPOS="5728" WIDTH="1773" HEIGHT="96" BASELINE="1378 5785 3147 5793" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 5785 1374 5815 3138 5824 3147 5793 3143 5737 1378 5728 1378 5785"/>
+                        </Shape>
+                        <String CONTENT="³ Bogoras, The Chukchee, Vol. VII, of this series, p. 178."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l41" HPOS="1369" VPOS="5802" WIDTH="2021" HEIGHT="117" BASELINE="1374 5858 3390 5880" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1374 5858 1369 5889 1786 5919 1790 5919 3385 5910 3390 5880 3385 5824 1374 5802 1374 5858"/>
+                        </Shape>
+                        <String CONTENT="⁴ Wrangell, II, pp. 220, 221; Nordenskiöld, I, pp. 403-406, 456."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l42" HPOS="1369" VPOS="5897" WIDTH="1769" HEIGHT="91" BASELINE="1369 5949 3138 5949" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 5949 1369 5984 3134 5988 3138 5949 3138 5897 1369 5897 1369 5949"/>
+                        </Shape>
+                        <String CONTENT="⁵ Bogoras, The Chukchee, Vol. VII, of this series, p. 180."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l43" HPOS="1369" VPOS="5967" WIDTH="3343" HEIGHT="99" BASELINE="1374 6023 4712 6036" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1374 6023 1369 6053 4703 6066 4712 6036 4708 5980 1374 5967 1374 6023"/>
+                        </Shape>
+                        <String CONTENT="⁶ R. Markham, On the Origin and Migrations of the Greenland Esquimaux (The Journal of the Royal Geo-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l44" HPOS="1161" VPOS="6053" WIDTH="1674" HEIGHT="104" BASELINE="1166 6123 2835 6110" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 6123 1166 6153 2826 6157 2835 6110 2822 6053 1161 6062 1166 6123"/>
+                        </Shape>
+                        <String CONTENT="graphical Society [London, 1865], Vol. XXXV, p. 87)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l45" HPOS="1378" VPOS="6136" WIDTH="3330" HEIGHT="95" BASELINE="1378 6188 4708 6188" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 6188 1378 6227 4703 6231 4708 6188 4708 6136 1378 6136 1378 6188"/>
+                        </Shape>
+                        <String CONTENT="⁷ See Boas, Ueber die ehemalige Verbreitung der Eskimos im arktisch-amerikanischen Archipel (Zeitschrift"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l46" HPOS="1166" VPOS="6209" WIDTH="2076" HEIGHT="100" BASELINE="1170 6266 3242 6274" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 6266 1166 6300 3234 6309 3242 6274 3238 6218 1170 6209 1170 6266"/>
+                        </Shape>
+                        <String CONTENT="der Gesellschaft für Erdkunde zu Berlin, 1883, Vol. XVIII, p. 118)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l47" HPOS="1365" VPOS="6287" WIDTH="685" HEIGHT="96" BASELINE="1369 6344 2050 6352" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 6344 1365 6374 2041 6383 2050 6352 2046 6296 1369 6287 1369 6344"/>
+                        </Shape>
+                        <String CONTENT="⁸ Schrenck, II, p. 28."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-095_l48" HPOS="1166" VPOS="6430" WIDTH="1582" HEIGHT="96" BASELINE="1170 6491 2748 6482" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 6491 1170 6526 2748 6517 2748 6482 2735 6430 1166 6435 1170 6491"/>
+                        </Shape>
+                        <String CONTENT="59—JESUP NORTH PACIFIC EXPED., VOL. VI, PART 2."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,795 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-441.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-2-441.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-441" HPOS="1179" VPOS="1200" WIDTH="3559" HEIGHT="5365"><TextLine ID="mz_2-441_l1" HPOS="2397" VPOS="1200" WIDTH="1201" HEIGHT="108" BASELINE="2397 1269 3598 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3563 1200 3520 1200 3476 1200 3433 1200 3390 1200 3346 1200 3303 1200 3260 1200 3216 1200 3173 1200 3130 1200 3086 1200 3043 1200 3000 1200 2956 1200 2913 1200 2869 1200 2826 1200 2783 1200 2739 1200 2696 1200 2653 1200 2609 1200 2566 1200 2523 1200 2479 1200 2436 1200 2401 1235 2397 1269 2397 1308 3593 1300 3598 1261 3589 1239 3563 1200"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l2" HPOS="4560" VPOS="1204" WIDTH="178" HEIGHT="113" BASELINE="4560 1278 4738 1278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4734 1261 4703 1204 4591 1204 4560 1261 4560 1278 4560 1317 4738 1317 4738 1278 4738 1230 4734 1261"/>
+                        </Shape>
+                        <String CONTENT="775"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l3" HPOS="2037" VPOS="1417" WIDTH="1912" HEIGHT="104" BASELINE="2041 1482 3949 1473" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3906 1417 2037 1417 2041 1482 2041 1521 3945 1512 3949 1473 3940 1451 3906 1417"/>
+                        </Shape>
+                        <String CONTENT="EXPORTS FROM GISHIGINSK AND BARON KORFF’S BAY."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l5" HPOS="3789" VPOS="1694" WIDTH="273" HEIGHT="91" BASELINE="3789 1754 4062 1754" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4053 1694 3884 1694 3875 1698 3832 1707 3789 1720 3789 1754 3789 1785 4062 1785 4062 1754 4062 1702 4053 1694"/>
+                        </Shape>
+                        <String CONTENT="TOTAL"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l6" HPOS="3789" VPOS="1802" WIDTH="234" HEIGHT="91" BASELINE="3793 1863 4023 1854" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3793 1863 3793 1893 4023 1889 4023 1854 4010 1802 3789 1806 3793 1863"/>
+                        </Shape>
+                        <String CONTENT="Cost."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l4" HPOS="4231" VPOS="1694" WIDTH="364" HEIGHT="95" BASELINE="4235 1759 4595 1750" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4578 1707 4534 1702 4500 1694 4252 1698 4231 1741 4235 1759 4235 1789 4595 1785 4595 1750 4582 1707 4578 1707"/>
+                        </Shape>
+                        <String CONTENT="AVERAGE"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l7" HPOS="4291" VPOS="1789" WIDTH="226" HEIGHT="108" BASELINE="4296 1867 4517 1858" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4296 1867 4296 1897 4517 1893 4517 1858 4508 1806 4313 1789 4309 1789 4304 1789 4300 1789 4300 1793 4296 1793 4291 1793 4296 1867"/>
+                        </Shape>
+                        <String CONTENT="Cost."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l9" HPOS="3763" VPOS="2036" WIDTH="290" HEIGHT="100" BASELINE="3767 2097 4053 2106" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3767 2097 3763 2132 4044 2136 4053 2106 4049 2045 3767 2036 3767 2097"/>
+                        </Shape>
+                        <String CONTENT="Rubles."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l8" HPOS="4096" VPOS="2036" WIDTH="289" HEIGHT="100" BASELINE="4096 2106 4385 2106" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4096 2036 4385 2036 4385 2136 4096 2136"/>
+                        </Shape>
+                        <String CONTENT="Rubles."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-2036-4385" HPOS="4385" VPOS="2036" WIDTH="349" HEIGHT="100" BASELINE="4385 2106 4734 2106"><Shape><Polygon POINTS="4385 2036 4734 2036 4734 2136 4385 2136"/></Shape><String HPOS="4385" VPOS="2036" WIDTH="349" HEIGHT="100" CONTENT="Kopeks.¹"/></TextLine><TextLine ID="mz_2-441_l10" HPOS="1261" VPOS="2175" WIDTH="2428" HEIGHT="104" BASELINE="1265 2231 3689 2240" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1742 2179 1699 2179 1656 2179 1612 2179 1569 2179 1526 2179 1482 2184 1439 2184 1395 2184 1352 2184 1309 2184 1265 2184 1265 2231 1261 2266 1265 2270 1270 2270 1270 2275 1274 2275 1278 2275 1283 2275 1287 2275 1361 2249 1404 2275 1408 2275 1413 2275 1417 2279 2046 2279 2046 2275 2050 2275 2102 2249 2137 2275 2141 2275 2145 2275 2150 2275 2154 2275 2206 2249 2236 2275 2241 2275 2245 2275 2250 2275 2254 2275 2302 2249 2336 2275 2341 2275 2345 2275 2349 2275 2354 2275 2401 2249 2423 2270 2423 2275 2427 2275 2432 2275 2436 2275 2440 2275 2501 2253 2527 2275 2527 2279 2531 2279 2536 2279 2540 2279 2544 2279 2549 2279 2583 2253 2631 2279 2635 2279 2640 2279 2644 2279 2648 2279 2683 2253 2731 2279 2735 2279 2739 2279 2744 2279 2748 2279 2783 2253 2830 2279 2835 2279 2839 2279 2843 2279 2848 2279 2882 2253 2934 2279 2939 2279 2943 2279 2947 2279 2952 2279 2986 2253 3034 2279 3039 2279 3043 2279 3047 2279 3052 2279 3086 2253 3143 2279 3147 2279 3151 2279 3156 2279 3160 2279 3160 2275 3182 2253 3238 2279 3242 2279 3247 2279 3251 2279 3255 2279 3286 2253 3338 2279 3342 2279 3346 2279 3351 2279 3355 2279 3385 2253 3442 2279 3446 2279 3450 2279 3455 2279 3459 2279 3485 2253 3541 2279 3546 2279 3550 2279 3554 2279 3559 2279 3585 2253 3641 2275 3645 2275 3650 2275 3654 2275 3658 2275 3684 2253 3689 2240 3684 2184 1764 2175 1742 2179"/>
+                        </Shape>
+                        <String CONTENT="1. Sables (85 skins)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l12" HPOS="3810" VPOS="2179" WIDTH="200" HEIGHT="91" BASELINE="3810 2236 4010 2236" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3810 2236 3810 2270 4010 2270 4010 2236 4010 2179 3810 2179 3810 2236"/>
+                        </Shape>
+                        <String CONTENT="1825"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l11" HPOS="4196" VPOS="2171" WIDTH="95" HEIGHT="104" BASELINE="4209 2244 4287 2231" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4209 2244 4213 2275 4291 2270 4287 2231 4270 2171 4196 2179 4209 2244"/>
+                        </Shape>
+                        <String CONTENT="21"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-2175" HPOS="4470" VPOS="2175" WIDTH="190" HEIGHT="97" BASELINE="4470 2272 4660 2272"><Shape><Polygon POINTS="4470 2175 4660 2175 4660 2272 4470 2272"/></Shape><String HPOS="4470" VPOS="2175" WIDTH="190" HEIGHT="97" CONTENT="47"/></TextLine><TextLine ID="mz_2-441_l14" HPOS="1261" VPOS="2283" WIDTH="2423" HEIGHT="104" BASELINE="1265 2344 3684 2335" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 2344 1265 2366 2245 2387 2250 2387 2254 2387 2306 2361 2336 2387 2341 2387 2345 2387 2349 2387 2354 2387 2406 2361 2436 2387 2440 2387 2445 2387 2449 2387 2453 2387 2458 2387 2458 2383 2462 2383 2479 2357 2531 2383 2536 2383 2540 2383 2544 2383 2549 2383 2583 2357 2635 2383 2640 2383 2644 2383 2648 2383 2653 2383 2683 2357 2735 2383 2739 2383 2744 2383 2748 2383 2752 2383 2783 2357 2835 2383 2839 2383 2843 2383 2848 2383 2852 2383 2887 2357 2939 2383 2943 2383 2947 2383 2952 2383 2956 2383 2986 2357 3039 2383 3043 2383 3047 2383 3052 2383 3056 2383 3086 2357 3134 2383 3138 2383 3143 2383 3147 2383 3151 2383 3190 2357 3229 2383 3234 2383 3238 2383 3242 2383 3247 2383 3251 2383 3294 2357 3333 2383 3338 2383 3342 2383 3346 2383 3351 2383 3355 2383 3394 2357 3433 2383 3437 2383 3442 2383 3446 2383 3450 2383 3455 2383 3494 2357 3533 2383 3537 2383 3541 2383 3546 2387 3546 2383 3550 2383 3554 2383 3593 2357 3641 2383 3645 2383 3650 2383 3654 2383 3658 2383 3684 2366 3684 2335 3671 2283 1261 2288 1265 2344"/>
+                        </Shape>
+                        <String CONTENT="2. Red foxes (1743 skins)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l13" HPOS="3806" VPOS="2275" WIDTH="204" HEIGHT="117" BASELINE="3810 2340 4010 2331" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3810 2340 3810 2370 3901 2392 3906 2392 3910 2392 4010 2361 4010 2331 3997 2275 3806 2279 3810 2340"/>
+                        </Shape>
+                        <String CONTENT="8460"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-2285" HPOS="4150" VPOS="2285" WIDTH="185" HEIGHT="100" BASELINE="4150 2385 4335 2385"><Shape><Polygon POINTS="4150 2285 4335 2285 4335 2385 4150 2385"/></Shape><String HPOS="4150" VPOS="2285" WIDTH="185" HEIGHT="100" CONTENT="4"/></TextLine><TextLine ID="mz_2-441_l15" HPOS="4500" VPOS="2270" WIDTH="125" HEIGHT="122" BASELINE="4508 2344 4625 2335" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4508 2344 4508 2374 4547 2392 4552 2392 4556 2392 4560 2392 4625 2366 4625 2335 4612 2270 4500 2275 4508 2344"/>
+                        </Shape>
+                        <String CONTENT="86"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l19" HPOS="1265" VPOS="2370" WIDTH="2425" HEIGHT="126" BASELINE="1265 2452 3690 2452" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 2370 3690 2370 3690 2496 1265 2496"/>
+                        </Shape>
+                        <String CONTENT="3. Gray foxes (122 skins)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l25" HPOS="3810" VPOS="2387" WIDTH="195" HEIGHT="96" BASELINE="3819 2457 4005 2448" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3819 2457 3819 2483 4005 2478 4005 2448 3992 2387 3810 2392 3819 2457"/>
+                        </Shape>
+                        <String CONTENT="1524"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l18" HPOS="4150" VPOS="2395" WIDTH="185" HEIGHT="100" BASELINE="4150 2426 4335 2426" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4150 2395 4335 2395 4335 2495 4150 2495"/>
+                        </Shape>
+                        <String CONTENT="12"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-2395" HPOS="4470" VPOS="2395" WIDTH="190" HEIGHT="100" BASELINE="4470 2495 4660 2495"><Shape><Polygon POINTS="4470 2395 4660 2395 4660 2495 4470 2495"/></Shape><String HPOS="4470" VPOS="2395" WIDTH="190" HEIGHT="100" CONTENT="49"/></TextLine><TextLine ID="mz_2-441_l28" HPOS="1278" VPOS="2500" WIDTH="2412" HEIGHT="95" BASELINE="1278 2556 3690 2556" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1278 2500 3690 2500 3690 2595 1278 2595"/>
+                        </Shape>
+                        <String CONTENT="4. White Arctic foxes, adults (525 skins)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l31" HPOS="3828" VPOS="2500" WIDTH="164" HEIGHT="104" BASELINE="3828 2569 3992 2569" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3828 2569 3828 2604 3992 2604 3992 2569 3992 2500 3828 2500 3828 2569"/>
+                        </Shape>
+                        <String CONTENT="1535"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-2500" HPOS="4150" VPOS="2500" WIDTH="185" HEIGHT="98" BASELINE="4150 2598 4335 2598"><Shape><Polygon POINTS="4150 2500 4335 2500 4335 2598 4150 2598"/></Shape><String HPOS="4150" VPOS="2500" WIDTH="185" HEIGHT="98" CONTENT="2"/></TextLine><TextLine ID="corr_2-441-2500-4470" HPOS="4470" VPOS="2500" WIDTH="190" HEIGHT="98" BASELINE="4470 2598 4660 2598"><Shape><Polygon POINTS="4470 2500 4660 2500 4660 2598 4470 2598"/></Shape><String HPOS="4470" VPOS="2500" WIDTH="190" HEIGHT="98" CONTENT="92"/></TextLine><TextLine ID="mz_2-441_l32" HPOS="1235" VPOS="2587" WIDTH="2455" HEIGHT="121" BASELINE="1235 2656 3690 2656" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 2587 3690 2587 3690 2708 1235 2708"/>
+                        </Shape>
+                        <String CONTENT="5. White Arctic foxes, cubs (332 skins)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l35" HPOS="3854" VPOS="2600" WIDTH="130" HEIGHT="112" BASELINE="3862 2678 3984 2665" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3862 2678 3862 2712 3984 2699 3984 2665 3971 2600 3854 2608 3862 2678"/>
+                        </Shape>
+                        <String CONTENT="347"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-2606" HPOS="4150" VPOS="2606" WIDTH="185" HEIGHT="99" BASELINE="4150 2705 4335 2705"><Shape><Polygon POINTS="4150 2606 4335 2606 4335 2705 4150 2705"/></Shape><String HPOS="4150" VPOS="2606" WIDTH="185" HEIGHT="99" CONTENT="1"/></TextLine><TextLine ID="corr_2-441-2606-4470" HPOS="4470" VPOS="2606" WIDTH="190" HEIGHT="99" BASELINE="4470 2705 4660 2705"><Shape><Polygon POINTS="4470 2606 4660 2606 4660 2705 4470 2705"/></Shape><String HPOS="4470" VPOS="2606" WIDTH="190" HEIGHT="99" CONTENT="4"/></TextLine><TextLine ID="mz_2-441_l39" HPOS="1261" VPOS="2708" WIDTH="2429" HEIGHT="96" BASELINE="1261 2769 3690 2769" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 2708 3690 2708 3690 2804 1261 2804"/>
+                        </Shape>
+                        <String CONTENT="6. Blue Arctic foxes (4 skins)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l38" HPOS="3897" VPOS="2691" WIDTH="95" HEIGHT="121" BASELINE="3910 2777 3988 2764" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3910 2777 3914 2812 3992 2803 3988 2764 3962 2691 3897 2712 3910 2777"/>
+                        </Shape>
+                        <String CONTENT="48"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-2712" HPOS="4150" VPOS="2712" WIDTH="185" HEIGHT="96" BASELINE="4150 2808 4335 2808"><Shape><Polygon POINTS="4150 2712 4335 2712 4335 2808 4150 2808"/></Shape><String HPOS="4150" VPOS="2712" WIDTH="185" HEIGHT="96" CONTENT="12"/></TextLine><TextLine ID="corr_2-441-2712-4470" HPOS="4470" VPOS="2712" WIDTH="190" HEIGHT="96" BASELINE="4470 2808 4660 2808"><Shape><Polygon POINTS="4470 2712 4660 2712 4660 2808 4470 2808"/></Shape><String HPOS="4470" VPOS="2712" WIDTH="190" HEIGHT="96" CONTENT="—"/></TextLine><TextLine ID="mz_2-441_l45" HPOS="1261" VPOS="2799" WIDTH="2429" HEIGHT="117" BASELINE="1261 2877 3690 2877" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 2799 3690 2799 3690 2916 1261 2916"/>
+                        </Shape>
+                        <String CONTENT="7. Fox-paws (1350 pieces)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l56" HPOS="3845" VPOS="2799" WIDTH="143" HEIGHT="121" BASELINE="3854 2890 3988 2877" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3854 2890 3854 2920 3988 2912 3988 2877 3975 2799 3845 2821 3854 2890"/>
+                        </Shape>
+                        <String CONTENT="338"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-2818" HPOS="4150" VPOS="2818" WIDTH="185" HEIGHT="97" BASELINE="4150 2915 4335 2915"><Shape><Polygon POINTS="4150 2818 4335 2818 4335 2915 4150 2915"/></Shape><String HPOS="4150" VPOS="2818" WIDTH="185" HEIGHT="97" CONTENT="—"/></TextLine><TextLine ID="corr_2-441-2818-4470" HPOS="4470" VPOS="2818" WIDTH="190" HEIGHT="97" BASELINE="4470 2915 4660 2915"><Shape><Polygon POINTS="4470 2818 4660 2818 4660 2915 4470 2915"/></Shape><String HPOS="4470" VPOS="2818" WIDTH="190" HEIGHT="97" CONTENT="21"/></TextLine><TextLine ID="mz_2-441_l57" HPOS="1257" VPOS="2916" WIDTH="2433" HEIGHT="99" BASELINE="1257 2981 3690 2981" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2916 3690 2916 3690 3015 1257 3015"/>
+                        </Shape>
+                        <String CONTENT="8. Squirrels (28,230 skins)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l61" HPOS="3810" VPOS="2925" WIDTH="187" HEIGHT="108" BASELINE="3810 2990 3997 2990" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3810 2990 3810 3033 3997 3033 3997 2990 3997 2925 3810 2925 3810 2990"/>
+                        </Shape>
+                        <String CONTENT="5635"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-2925" HPOS="4150" VPOS="2925" WIDTH="185" HEIGHT="97" BASELINE="4150 3022 4335 3022"><Shape><Polygon POINTS="4150 2925 4335 2925 4335 3022 4150 3022"/></Shape><String HPOS="4150" VPOS="2925" WIDTH="185" HEIGHT="97" CONTENT="—"/></TextLine><TextLine ID="mz_2-441_l60" HPOS="4470" VPOS="2925" WIDTH="190" HEIGHT="100" BASELINE="4470 2985 4660 2985" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4470 2925 4660 2925 4660 3025 4470 3025"/>
+                        </Shape>
+                        <String CONTENT="20"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l62" HPOS="1257" VPOS="3011" WIDTH="2433" HEIGHT="119" BASELINE="1257 3089 3690 3089" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 3011 3690 3011 3690 3130 1257 3130"/>
+                        </Shape>
+                        <String CONTENT="9. Squirrel-tails (6 pounds)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l64" HPOS="3893" VPOS="3011" WIDTH="99" HEIGHT="113" BASELINE="3906 3094 3992 3081" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3906 3094 3910 3124 3992 3111 3992 3081 3975 3011 3893 3024 3906 3094"/>
+                        </Shape>
+                        <String CONTENT="18"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-3030" HPOS="4150" VPOS="3030" WIDTH="185" HEIGHT="92" BASELINE="4150 3122 4335 3122"><Shape><Polygon POINTS="4150 3030 4335 3030 4335 3122 4150 3122"/></Shape><String HPOS="4150" VPOS="3030" WIDTH="185" HEIGHT="92" CONTENT="3"/></TextLine><TextLine ID="corr_2-441-3030-4470" HPOS="4470" VPOS="3030" WIDTH="190" HEIGHT="92" BASELINE="4470 3122 4660 3122"><Shape><Polygon POINTS="4470 3030 4660 3030 4660 3122 4470 3122"/></Shape><String HPOS="4470" VPOS="3030" WIDTH="190" HEIGHT="92" CONTENT="—"/></TextLine><TextLine ID="mz_2-441_l72" HPOS="1218" VPOS="3124" WIDTH="2472" HEIGHT="117" BASELINE="1218 3185 3690 3185" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 3124 3690 3124 3690 3241 1218 3241"/>
+                        </Shape>
+                        <String CONTENT="10. Black bears (380 skins)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l84" HPOS="3802" VPOS="3111" WIDTH="195" HEIGHT="121" BASELINE="3806 3202 3997 3193" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3806 3202 3806 3232 3992 3228 3997 3193 3988 3128 3871 3111 3867 3111 3862 3111 3802 3128 3806 3202"/>
+                        </Shape>
+                        <String CONTENT="4848"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l70" HPOS="4183" VPOS="3124" WIDTH="121" HEIGHT="87" BASELINE="4226 3202 4252 3193 4252 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4252 3137 4196 3124 4183 3150 4226 3202 4304 3211 4296 3146 4252 3137"/>
+                        </Shape>
+                        <String CONTENT="12"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l71" HPOS="4491" VPOS="3146" WIDTH="134" HEIGHT="82" BASELINE="4560 3228 4565 3154" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4565 3154 4495 3146 4491 3215 4560 3228 4612 3228 4625 3154 4565 3154"/>
+                        </Shape>
+                        <String CONTENT="76"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l87" HPOS="1205" VPOS="3245" WIDTH="2485" HEIGHT="100" BASELINE="1205 3302 3690 3302" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3245 3690 3245 3690 3345 1205 3345"/>
+                        </Shape>
+                        <String CONTENT="11. White bears (4 skins)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l86" HPOS="3832" VPOS="3241" WIDTH="165" HEIGHT="87" BASELINE="3841 3306 3997 3297" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3841 3306 3841 3328 3997 3323 3997 3297 3984 3241 3832 3245 3841 3306"/>
+                        </Shape>
+                        <String CONTENT="200"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l85" HPOS="4150" VPOS="3248" WIDTH="185" HEIGHT="97" BASELINE="4150 3345 4335 3345" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4150 3248 4335 3248 4335 3345 4150 3345"/>
+                        </Shape>
+                        <String CONTENT="50"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-3248" HPOS="4470" VPOS="3248" WIDTH="190" HEIGHT="97" BASELINE="4470 3345 4660 3345"><Shape><Polygon POINTS="4470 3248 4660 3248 4660 3345 4470 3345"/></Shape><String HPOS="4470" VPOS="3248" WIDTH="190" HEIGHT="97" CONTENT="—"/></TextLine><TextLine ID="mz_2-441_l97" HPOS="1213" VPOS="3328" WIDTH="2477" HEIGHT="112" BASELINE="1213 3410 3690 3410" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 3328 3690 3328 3690 3440 1213 3440"/>
+                        </Shape>
+                        <String CONTENT="12. Wolves (120 skins)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l96" HPOS="3854" VPOS="3328" WIDTH="130" HEIGHT="134" BASELINE="3871 3418 3979 3401" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3871 3418 3875 3462 3984 3440 3979 3401 3958 3328 3854 3345 3871 3418"/>
+                        </Shape>
+                        <String CONTENT="576"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-3352" HPOS="4150" VPOS="3352" WIDTH="185" HEIGHT="98" BASELINE="4150 3450 4335 3450"><Shape><Polygon POINTS="4150 3352 4335 3352 4335 3450 4150 3450"/></Shape><String HPOS="4150" VPOS="3352" WIDTH="185" HEIGHT="98" CONTENT="4"/></TextLine><TextLine ID="mz_2-441_l94" HPOS="4470" VPOS="3352" WIDTH="190" HEIGHT="98" BASELINE="4470 3418 4660 3418" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4470 3352 4660 3352 4660 3450 4470 3450"/>
+                        </Shape>
+                        <String CONTENT="60"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l101" HPOS="1218" VPOS="3436" WIDTH="2472" HEIGHT="112" BASELINE="1218 3518 3690 3518" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 3436 3690 3436 3690 3548 1218 3548"/>
+                        </Shape>
+                        <String CONTENT="13. Otters (14 skins)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l102" HPOS="3849" VPOS="3449" WIDTH="143" HEIGHT="104" BASELINE="3858 3522 3992 3509" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3858 3522 3858 3553 3992 3544 3992 3509 3979 3449 3849 3457 3858 3522"/>
+                        </Shape>
+                        <String CONTENT="150"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-3458" HPOS="4150" VPOS="3458" WIDTH="185" HEIGHT="97" BASELINE="4150 3555 4335 3555"><Shape><Polygon POINTS="4150 3458 4335 3458 4335 3555 4150 3555"/></Shape><String HPOS="4150" VPOS="3458" WIDTH="185" HEIGHT="97" CONTENT="10"/></TextLine><TextLine ID="corr_2-441-3458-4470" HPOS="4470" VPOS="3458" WIDTH="190" HEIGHT="97" BASELINE="4470 3555 4660 3555"><Shape><Polygon POINTS="4470 3458 4660 3458 4660 3555 4470 3555"/></Shape><String HPOS="4470" VPOS="3458" WIDTH="190" HEIGHT="97" CONTENT="71"/></TextLine><TextLine ID="mz_2-441_l104" HPOS="1209" VPOS="3544" WIDTH="2481" HEIGHT="121" BASELINE="1209 3622 3690 3622" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3544 3690 3544 3690 3665 1209 3665"/>
+                        </Shape>
+                        <String CONTENT="14. Beavers (69 skins)²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l108" HPOS="3841" VPOS="3557" WIDTH="138" HEIGHT="108" BASELINE="3849 3639 3979 3631" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3849 3639 3849 3665 3979 3661 3979 3631 3966 3557 3841 3561 3849 3639"/>
+                        </Shape>
+                        <String CONTENT="957"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-3560" HPOS="4150" VPOS="3560" WIDTH="185" HEIGHT="100" BASELINE="4150 3660 4335 3660"><Shape><Polygon POINTS="4150 3560 4335 3560 4335 3660 4150 3660"/></Shape><String HPOS="4150" VPOS="3560" WIDTH="185" HEIGHT="100" CONTENT="13"/></TextLine><TextLine ID="corr_2-441-3560-4470" HPOS="4470" VPOS="3560" WIDTH="190" HEIGHT="100" BASELINE="4470 3660 4660 3660"><Shape><Polygon POINTS="4470 3560 4660 3560 4660 3660 4470 3660"/></Shape><String HPOS="4470" VPOS="3560" WIDTH="190" HEIGHT="100" CONTENT="90"/></TextLine><TextLine ID="mz_2-441_l110" HPOS="1209" VPOS="3648" WIDTH="2481" HEIGHT="121" BASELINE="1209 3726 3690 3726" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3648 3690 3648 3690 3769 1209 3769"/>
+                        </Shape>
+                        <String CONTENT="15. Ermines (124 skins)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l118" HPOS="3893" VPOS="3670" WIDTH="91" HEIGHT="99" BASELINE="3901 3739 3984 3730" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3901 3739 3901 3769 3984 3769 3984 3730 3971 3670 3893 3674 3901 3739"/>
+                        </Shape>
+                        <String CONTENT="24"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-3668" HPOS="4150" VPOS="3668" WIDTH="185" HEIGHT="97" BASELINE="4150 3765 4335 3765"><Shape><Polygon POINTS="4150 3668 4335 3668 4335 3765 4150 3765"/></Shape><String HPOS="4150" VPOS="3668" WIDTH="185" HEIGHT="97" CONTENT="—"/></TextLine><TextLine ID="corr_2-441-3668-4470" HPOS="4470" VPOS="3668" WIDTH="190" HEIGHT="97" BASELINE="4470 3765 4660 3765"><Shape><Polygon POINTS="4470 3668 4660 3668 4660 3765 4470 3765"/></Shape><String HPOS="4470" VPOS="3668" WIDTH="190" HEIGHT="97" CONTENT="19"/></TextLine><TextLine ID="mz_2-441_l119" HPOS="1205" VPOS="3769" WIDTH="2485" HEIGHT="96" BASELINE="1205 3830 3690 3830" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3769 3690 3769 3690 3865 1205 3865"/>
+                        </Shape>
+                        <String CONTENT="16. Marmots (105 skins)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l128" HPOS="3888" VPOS="3752" WIDTH="87" HEIGHT="134" BASELINE="3901 3839 3971 3830" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3901 3839 3910 3886 3975 3869 3971 3830 3953 3752 3888 3769 3901 3839"/>
+                        </Shape>
+                        <String CONTENT="78"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-3775" HPOS="4150" VPOS="3775" WIDTH="185" HEIGHT="97" BASELINE="4150 3872 4335 3872"><Shape><Polygon POINTS="4150 3775 4335 3775 4335 3872 4150 3872"/></Shape><String HPOS="4150" VPOS="3775" WIDTH="185" HEIGHT="97" CONTENT="—"/></TextLine><TextLine ID="corr_2-441-3775-4470" HPOS="4470" VPOS="3775" WIDTH="190" HEIGHT="97" BASELINE="4470 3872 4660 3872"><Shape><Polygon POINTS="4470 3775 4660 3775 4660 3872 4470 3872"/></Shape><String HPOS="4470" VPOS="3775" WIDTH="190" HEIGHT="97" CONTENT="74"/></TextLine><TextLine ID="mz_2-441_l130" HPOS="1213" VPOS="3878" WIDTH="2477" HEIGHT="108" BASELINE="1213 3938 3690 3938" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 3878 3690 3878 3690 3986 1213 3986"/>
+                        </Shape>
+                        <String CONTENT="17. Spring fawn-skins (1810)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l134" HPOS="3793" VPOS="3865" WIDTH="204" HEIGHT="112" BASELINE="3797 3947 3997 3938" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3797 3947 3797 3977 3997 3973 3997 3938 3988 3882 3862 3865 3858 3865 3854 3865 3793 3882 3797 3947"/>
+                        </Shape>
+                        <String CONTENT="7694"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-3885" HPOS="4150" VPOS="3885" WIDTH="185" HEIGHT="95" BASELINE="4150 3980 4335 3980"><Shape><Polygon POINTS="4150 3885 4335 3885 4335 3980 4150 3980"/></Shape><String HPOS="4150" VPOS="3885" WIDTH="185" HEIGHT="95" CONTENT="—"/></TextLine><TextLine ID="corr_2-441-3885-4470" HPOS="4470" VPOS="3885" WIDTH="190" HEIGHT="95" BASELINE="4470 3980 4660 3980"><Shape><Polygon POINTS="4470 3885 4660 3885 4660 3980 4470 3980"/></Shape><String HPOS="4470" VPOS="3885" WIDTH="190" HEIGHT="95" CONTENT="42"/></TextLine><TextLine ID="mz_2-441_l137" HPOS="1209" VPOS="3990" WIDTH="2481" HEIGHT="100" BASELINE="1209 4047 3690 4047" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3990 3690 3990 3690 4090 1209 4090"/>
+                        </Shape>
+                        <String CONTENT="18. Fall fawn-skins (10,520)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l142" HPOS="3767" VPOS="3990" WIDTH="225" HEIGHT="122" BASELINE="3767 4055 3992 4055" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3767 4055 3767 4090 3806 4112 3810 4112 3815 4112 3992 4086 3992 4055 3992 3990 3767 3990 3767 4055"/>
+                        </Shape>
+                        <String CONTENT="15370"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l136" HPOS="4150" VPOS="3995" WIDTH="185" HEIGHT="95" BASELINE="4150 4064 4335 4064" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4150 3995 4335 3995 4335 4090 4150 4090"/>
+                        </Shape>
+                        <String CONTENT="1"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-3995" HPOS="4470" VPOS="3995" WIDTH="190" HEIGHT="95" BASELINE="4470 4090 4660 4090"><Shape><Polygon POINTS="4470 3995 4660 3995 4660 4090 4470 4090"/></Shape><String HPOS="4470" VPOS="3995" WIDTH="190" HEIGHT="95" CONTENT="46"/></TextLine><TextLine ID="mz_2-441_l145" HPOS="1209" VPOS="4094" WIDTH="2481" HEIGHT="96" BASELINE="1209 4160 3690 4160" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4094 3690 4094 3690 4190 1209 4190"/>
+                        </Shape>
+                        <String CONTENT="19. Summer skins (1350)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l146" HPOS="3823" VPOS="4094" WIDTH="165" HEIGHT="122" BASELINE="3832 4164 3988 4155" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3832 4164 3832 4194 3897 4216 3901 4216 3906 4216 3910 4216 3988 4186 3988 4155 3975 4094 3823 4099 3832 4164"/>
+                        </Shape>
+                        <String CONTENT="930"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-4100" HPOS="4150" VPOS="4100" WIDTH="185" HEIGHT="95" BASELINE="4150 4195 4335 4195"><Shape><Polygon POINTS="4150 4100 4335 4100 4335 4195 4150 4195"/></Shape><String HPOS="4150" VPOS="4100" WIDTH="185" HEIGHT="95" CONTENT="—"/></TextLine><TextLine ID="corr_2-441-4100-4470" HPOS="4470" VPOS="4100" WIDTH="190" HEIGHT="95" BASELINE="4470 4195 4660 4195"><Shape><Polygon POINTS="4470 4100 4660 4100 4660 4195 4470 4195"/></Shape><String HPOS="4470" VPOS="4100" WIDTH="190" HEIGHT="95" CONTENT="69"/></TextLine><TextLine ID="mz_2-441_l149" HPOS="1213" VPOS="4181" WIDTH="2477" HEIGHT="117" BASELINE="1213 4264 3690 4264" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 4181 3690 4181 3690 4298 1213 4298"/>
+                        </Shape>
+                        <String CONTENT="20. Winter skins of adult reindeer (650)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l152" HPOS="3828" VPOS="4194" WIDTH="156" HEIGHT="126" BASELINE="3836 4272 3984 4264" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3836 4272 3836 4303 3906 4320 3910 4320 3914 4320 3984 4294 3984 4264 3971 4194 3828 4203 3836 4272"/>
+                        </Shape>
+                        <String CONTENT="456"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-4202" HPOS="4150" VPOS="4202" WIDTH="185" HEIGHT="96" BASELINE="4150 4298 4335 4298"><Shape><Polygon POINTS="4150 4202 4335 4202 4335 4298 4150 4298"/></Shape><String HPOS="4150" VPOS="4202" WIDTH="185" HEIGHT="96" CONTENT="—"/></TextLine><TextLine ID="corr_2-441-4202-4470" HPOS="4470" VPOS="4202" WIDTH="190" HEIGHT="96" BASELINE="4470 4298 4660 4298"><Shape><Polygon POINTS="4470 4202 4660 4202 4660 4298 4470 4298"/></Shape><String HPOS="4470" VPOS="4202" WIDTH="190" HEIGHT="96" CONTENT="70"/></TextLine><TextLine ID="mz_2-441_l153" HPOS="1196" VPOS="4303" WIDTH="2494" HEIGHT="104" BASELINE="1196 4363 3690 4363" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4303 3690 4303 3690 4407 1196 4407"/>
+                        </Shape>
+                        <String CONTENT="21. Dressed reindeer-skins (1555)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l157" HPOS="3806" VPOS="4303" WIDTH="182" HEIGHT="134" BASELINE="3810 4381 3988 4372" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3810 4381 3810 4415 3893 4437 3897 4437 3901 4437 3988 4411 3988 4372 3975 4303 3806 4307 3810 4381"/>
+                        </Shape>
+                        <String CONTENT="1555"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-4312" HPOS="4150" VPOS="4312" WIDTH="185" HEIGHT="93" BASELINE="4150 4405 4335 4405"><Shape><Polygon POINTS="4150 4312 4335 4312 4335 4405 4150 4405"/></Shape><String HPOS="4150" VPOS="4312" WIDTH="185" HEIGHT="93" CONTENT="1"/></TextLine><TextLine ID="corr_2-441-4312-4470" HPOS="4470" VPOS="4312" WIDTH="190" HEIGHT="93" BASELINE="4470 4405 4660 4405"><Shape><Polygon POINTS="4470 4312 4660 4312 4660 4405 4470 4405"/></Shape><String HPOS="4470" VPOS="4312" WIDTH="190" HEIGHT="93" CONTENT="—"/></TextLine><TextLine ID="mz_2-441_l158" HPOS="1200" VPOS="4420" WIDTH="2490" HEIGHT="99" BASELINE="1200 4472 3690 4472" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 4420 3690 4420 3690 4519 1200 4519"/>
+                        </Shape>
+                        <String CONTENT="22. Reindeer-feet skins (3000 pieces)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l161" HPOS="3854" VPOS="4420" WIDTH="130" HEIGHT="95" BASELINE="3854 4476 3984 4476" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3854 4476 3854 4515 3984 4511 3984 4476 3984 4420 3854 4420 3854 4476"/>
+                        </Shape>
+                        <String CONTENT="150"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-4420" HPOS="4150" VPOS="4420" WIDTH="185" HEIGHT="92" BASELINE="4150 4512 4335 4512"><Shape><Polygon POINTS="4150 4420 4335 4420 4335 4512 4150 4512"/></Shape><String HPOS="4150" VPOS="4420" WIDTH="185" HEIGHT="92" CONTENT="—"/></TextLine><TextLine ID="corr_2-441-4420-4470" HPOS="4470" VPOS="4420" WIDTH="190" HEIGHT="92" BASELINE="4470 4512 4660 4512"><Shape><Polygon POINTS="4470 4420 4660 4420 4660 4512 4470 4512"/></Shape><String HPOS="4470" VPOS="4420" WIDTH="190" HEIGHT="92" CONTENT="5"/></TextLine><TextLine ID="mz_2-441_l165" HPOS="1218" VPOS="4502" WIDTH="2472" HEIGHT="121" BASELINE="1218 4584 3690 4584" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 4502 3690 4502 3690 4623 1218 4623"/>
+                        </Shape>
+                        <String CONTENT="23. Rugs of Reindeer-fur (10 pieces)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l167" HPOS="3841" VPOS="4519" WIDTH="143" HEIGHT="96" BASELINE="3845 4589 3984 4580" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3845 4589 3845 4615 3979 4610 3984 4580 3971 4519 3841 4524 3845 4589"/>
+                        </Shape>
+                        <String CONTENT="140"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l162" HPOS="4150" VPOS="4520" WIDTH="185" HEIGHT="95" BASELINE="4150 4589 4335 4589" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4150 4520 4335 4520 4335 4615 4150 4615"/>
+                        </Shape>
+                        <String CONTENT="14"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-4520" HPOS="4470" VPOS="4520" WIDTH="190" HEIGHT="95" BASELINE="4470 4615 4660 4615"><Shape><Polygon POINTS="4470 4520 4660 4520 4660 4615 4470 4615"/></Shape><String HPOS="4470" VPOS="4520" WIDTH="190" HEIGHT="95" CONTENT="—"/></TextLine><TextLine ID="mz_2-441_l169" HPOS="1196" VPOS="4623" WIDTH="2494" HEIGHT="96" BASELINE="1196 4688 3690 4688" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4623 3690 4623 3690 4719 1196 4719"/>
+                        </Shape>
+                        <String CONTENT="24. Coats of reindeer-fur (76)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l168" HPOS="3832" VPOS="4623" WIDTH="156" HEIGHT="122" BASELINE="3836 4680 3988 4688" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3836 4680 3832 4714 3906 4745 3910 4745 3914 4745 3919 4745 3984 4719 3988 4688 3984 4632 3836 4623 3836 4680"/>
+                        </Shape>
+                        <String CONTENT="650"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-4625" HPOS="4150" VPOS="4625" WIDTH="185" HEIGHT="95" BASELINE="4150 4720 4335 4720"><Shape><Polygon POINTS="4150 4625 4335 4625 4335 4720 4150 4720"/></Shape><String HPOS="4150" VPOS="4625" WIDTH="185" HEIGHT="95" CONTENT="8"/></TextLine><TextLine ID="corr_2-441-4625-4470" HPOS="4470" VPOS="4625" WIDTH="190" HEIGHT="95" BASELINE="4470 4720 4660 4720"><Shape><Polygon POINTS="4470 4625 4660 4625 4660 4720 4470 4720"/></Shape><String HPOS="4470" VPOS="4625" WIDTH="190" HEIGHT="95" CONTENT="55"/></TextLine><TextLine ID="mz_2-441_l171" HPOS="1196" VPOS="4714" WIDTH="2494" HEIGHT="113" BASELINE="1196 4797 3690 4797" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4714 3690 4714 3690 4827 1196 4827"/>
+                        </Shape>
+                        <String CONTENT="25. Coats of reindeer-leather (41)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l174" HPOS="3841" VPOS="4732" WIDTH="138" HEIGHT="108" BASELINE="3849 4801 3979 4792" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3849 4801 3849 4836 3975 4840 3979 4792 3966 4732 3841 4736 3849 4801"/>
+                        </Shape>
+                        <String CONTENT="123"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-4730" HPOS="4150" VPOS="4730" WIDTH="185" HEIGHT="95" BASELINE="4150 4825 4335 4825"><Shape><Polygon POINTS="4150 4730 4335 4730 4335 4825 4150 4825"/></Shape><String HPOS="4150" VPOS="4730" WIDTH="185" HEIGHT="95" CONTENT="3"/></TextLine><TextLine ID="corr_2-441-4730-4470" HPOS="4470" VPOS="4730" WIDTH="190" HEIGHT="95" BASELINE="4470 4825 4660 4825"><Shape><Polygon POINTS="4470 4730 4660 4730 4660 4825 4470 4825"/></Shape><String HPOS="4470" VPOS="4730" WIDTH="190" HEIGHT="95" CONTENT="—"/></TextLine><TextLine ID="mz_2-441_l175" HPOS="1196" VPOS="4831" WIDTH="2494" HEIGHT="117" BASELINE="1196 4888 3690 4888" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4831 3690 4831 3690 4948 1196 4948"/>
+                        </Shape>
+                        <String CONTENT="26. Gloves of reindeer-leather (22 pairs)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l177" HPOS="3897" VPOS="4844" WIDTH="82" HEIGHT="100" BASELINE="3897 4901 3979 4901" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3897 4901 3897 4944 3979 4935 3979 4901 3979 4844 3897 4844 3897 4901"/>
+                        </Shape>
+                        <String CONTENT="22"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-4838" HPOS="4150" VPOS="4838" WIDTH="185" HEIGHT="97" BASELINE="4150 4935 4335 4935"><Shape><Polygon POINTS="4150 4838 4335 4838 4335 4935 4150 4935"/></Shape><String HPOS="4150" VPOS="4838" WIDTH="185" HEIGHT="97" CONTENT="1"/></TextLine><TextLine ID="corr_2-441-4838-4470" HPOS="4470" VPOS="4838" WIDTH="190" HEIGHT="97" BASELINE="4470 4935 4660 4935"><Shape><Polygon POINTS="4470 4838 4660 4838 4660 4935 4470 4935"/></Shape><String HPOS="4470" VPOS="4838" WIDTH="190" HEIGHT="97" CONTENT="—"/></TextLine><TextLine ID="mz_2-441_l179" HPOS="1196" VPOS="4927" WIDTH="2467" HEIGHT="108" BASELINE="1200 5009 3663 5000" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 5009 1200 5026 3658 5035 3663 5000 3654 4948 2531 4927 2527 4927 2319 4948 1378 4931 1374 4931 1196 4953 1200 5009"/>
+                        </Shape>
+                        <String CONTENT="27. Boots of reindeer-fur (254 pieces)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l178" HPOS="3828" VPOS="4935" WIDTH="160" HEIGHT="109" BASELINE="3836 5013 3988 4996" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3836 5013 3841 5044 3988 5026 3988 4996 3975 4935 3828 4948 3836 5013"/>
+                        </Shape>
+                        <String CONTENT="708"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-4945" HPOS="4150" VPOS="4945" WIDTH="185" HEIGHT="95" BASELINE="4150 5040 4335 5040"><Shape><Polygon POINTS="4150 4945 4335 4945 4335 5040 4150 5040"/></Shape><String HPOS="4150" VPOS="4945" WIDTH="185" HEIGHT="95" CONTENT="2"/></TextLine><TextLine ID="corr_2-441-4945-4470" HPOS="4470" VPOS="4945" WIDTH="190" HEIGHT="95" BASELINE="4470 5040 4660 5040"><Shape><Polygon POINTS="4470 4945 4660 4945 4660 5040 4470 5040"/></Shape><String HPOS="4470" VPOS="4945" WIDTH="190" HEIGHT="95" CONTENT="9"/></TextLine><TextLine ID="mz_2-441_l180" HPOS="1213" VPOS="5052" WIDTH="2477" HEIGHT="109" BASELINE="1213 5109 3690 5109" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 5052 3690 5052 3690 5161 1213 5161"/>
+                        </Shape>
+                        <String CONTENT="28. Spotted-seal skins (98 pieces)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l182" HPOS="3854" VPOS="5057" WIDTH="125" HEIGHT="99" BASELINE="3854 5126 3979 5126" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3854 5126 3854 5156 3979 5152 3979 5126 3979 5061 3854 5057 3854 5126"/>
+                        </Shape>
+                        <String CONTENT="147"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-5052" HPOS="4150" VPOS="5052" WIDTH="185" HEIGHT="93" BASELINE="4150 5145 4335 5145"><Shape><Polygon POINTS="4150 5052 4335 5052 4335 5145 4150 5145"/></Shape><String HPOS="4150" VPOS="5052" WIDTH="185" HEIGHT="93" CONTENT="1"/></TextLine><TextLine ID="corr_2-441-5052-4470" HPOS="4470" VPOS="5052" WIDTH="190" HEIGHT="93" BASELINE="4470 5145 4660 5145"><Shape><Polygon POINTS="4470 5052 4660 5052 4660 5145 4470 5145"/></Shape><String HPOS="4470" VPOS="5052" WIDTH="190" HEIGHT="93" CONTENT="50"/></TextLine><TextLine ID="mz_2-441_l185" HPOS="1213" VPOS="5152" WIDTH="2441" HEIGHT="113" BASELINE="1218 5217 3654 5221" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5217 1213 5252 1322 5239 1400 5260 1404 5260 1408 5265 1755 5265 1755 5260 1760 5260 1764 5260 1764 5256 1781 5243 1799 5260 1803 5260 1807 5260 1812 5265 2566 5265 2566 5260 2570 5260 2575 5260 2575 5256 2596 5239 3645 5256 3654 5221 3650 5165 1218 5152 1218 5217"/>
+                        </Shape>
+                        <String CONTENT="29. Thong-seal thongs (1450 sashen³)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l186" HPOS="3841" VPOS="5169" WIDTH="143" HEIGHT="91" BASELINE="3841 5230 3984 5230" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3841 5230 3841 5260 3984 5260 3984 5230 3984 5169 3841 5169 3841 5230"/>
+                        </Shape>
+                        <String CONTENT="145"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-5160" HPOS="4150" VPOS="5160" WIDTH="185" HEIGHT="95" BASELINE="4150 5255 4335 5255"><Shape><Polygon POINTS="4150 5160 4335 5160 4335 5255 4150 5255"/></Shape><String HPOS="4150" VPOS="5160" WIDTH="185" HEIGHT="95" CONTENT="—"/></TextLine><TextLine ID="mz_2-441_l183" HPOS="4517" VPOS="5152" WIDTH="78" HEIGHT="104" BASELINE="4521 5217 4595 5208" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4560 5204 4517 5204 4521 5217 4526 5256 4595 5247 4595 5208 4586 5152 4556 5152 4560 5204"/>
+                        </Shape>
+                        <String CONTENT="10"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l187" HPOS="1209" VPOS="5243" WIDTH="2481" HEIGHT="130" BASELINE="1209 5325 3690 5325" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5243 3690 5243 3690 5373 1209 5373"/>
+                        </Shape>
+                        <String CONTENT="30. Whalebone (82 puds⁴)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l189" HPOS="3845" VPOS="5256" WIDTH="134" HEIGHT="117" BASELINE="3854 5334 3979 5325" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3854 5334 3854 5373 3979 5351 3979 5325 3966 5256 3845 5265 3854 5334"/>
+                        </Shape>
+                        <String CONTENT="328"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-5265" HPOS="4150" VPOS="5265" WIDTH="185" HEIGHT="95" BASELINE="4150 5360 4335 5360"><Shape><Polygon POINTS="4150 5265 4335 5265 4335 5360 4150 5360"/></Shape><String HPOS="4150" VPOS="5265" WIDTH="185" HEIGHT="95" CONTENT="4"/></TextLine><TextLine ID="corr_2-441-5265-4470" HPOS="4470" VPOS="5265" WIDTH="190" HEIGHT="95" BASELINE="4470 5360 4660 5360"><Shape><Polygon POINTS="4470 5265 4660 5265 4660 5360 4470 5360"/></Shape><String HPOS="4470" VPOS="5265" WIDTH="190" HEIGHT="95" CONTENT="—"/></TextLine><TextLine ID="mz_2-441_l192" HPOS="1196" VPOS="5369" WIDTH="2462" HEIGHT="91" BASELINE="1200 5425 3658 5434" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 5425 1196 5460 3654 5460 3658 5434 3654 5377 1200 5369 1200 5425"/>
+                        </Shape>
+                        <String CONTENT="31. Walrus-tusks (25 puds⁴)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l193" HPOS="3828" VPOS="5377" WIDTH="160" HEIGHT="87" BASELINE="3828 5434 3988 5434" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3828 5434 3828 5464 3988 5464 3988 5434 3988 5377 3828 5377 3828 5434"/>
+                        </Shape>
+                        <String CONTENT="620"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l194" HPOS="4179" VPOS="5382" WIDTH="104" HEIGHT="91" BASELINE="4179 5438 4283 5438" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4179 5438 4179 5473 4283 5473 4283 5438 4283 5382 4179 5382 4179 5438"/>
+                        </Shape>
+                        <String CONTENT="24"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l190" HPOS="4470" VPOS="5375" WIDTH="190" HEIGHT="95" BASELINE="4470 5434 4660 5434" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4470 5375 4660 5375 4660 5470 4470 5470"/>
+                        </Shape>
+                        <String CONTENT="80"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l196" HPOS="1200" VPOS="5490" WIDTH="2458" HEIGHT="91" BASELINE="1200 5542 3658 5542" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 5542 1200 5581 3658 5572 3658 5542 3658 5490 1200 5490 1200 5542"/>
+                        </Shape>
+                        <String CONTENT="32. Mammoth-bone (25 puds)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l197" HPOS="3828" VPOS="5481" WIDTH="160" HEIGHT="96" BASELINE="3828 5542 3988 5542" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3828 5542 3828 5577 3988 5572 3988 5542 3988 5486 3828 5481 3828 5542"/>
+                        </Shape>
+                        <String CONTENT="500"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l195" HPOS="4170" VPOS="5473" WIDTH="113" HEIGHT="95" BASELINE="4179 5546 4283 5533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4179 5546 4179 5568 4283 5564 4283 5533 4270 5473 4170 5481 4179 5546"/>
+                        </Shape>
+                        <String CONTENT="20"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-441-5485" HPOS="4470" VPOS="5485" WIDTH="190" HEIGHT="95" BASELINE="4470 5580 4660 5580"><Shape><Polygon POINTS="4470 5485 4660 5485 4660 5580 4470 5580"/></Shape><String HPOS="4470" VPOS="5485" WIDTH="190" HEIGHT="95" CONTENT="—"/></TextLine><TextLine ID="mz_2-441_l198" HPOS="2067" VPOS="5650" WIDTH="2185" HEIGHT="130" BASELINE="2067 5720 4252 5720" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2067 5720 2067 5737 2137 5767 2141 5767 2145 5767 2276 5746 2362 5780 2367 5780 2371 5780 2527 5767 2531 5767 2536 5767 2536 5763 2557 5741 2609 5767 2614 5767 2618 5767 2622 5767 2627 5767 2657 5741 2709 5763 2713 5763 2718 5763 2722 5763 2783 5741 2809 5763 2809 5767 2813 5767 2817 5767 2822 5767 2826 5767 2830 5767 2861 5741 2913 5767 2917 5767 2921 5767 2926 5767 2930 5767 2960 5741 3013 5767 3017 5767 3021 5767 3026 5767 3030 5767 3065 5741 3117 5767 3121 5767 3125 5767 3130 5767 3134 5767 3164 5741 3216 5767 3221 5767 3225 5767 3229 5767 3290 5741 3316 5767 3316 5772 3320 5772 3325 5772 3329 5772 3333 5772 3338 5772 3338 5767 3368 5741 3420 5772 3424 5772 3429 5772 3433 5772 3437 5772 3437 5767 3468 5741 3520 5772 3524 5772 3528 5772 3533 5772 3589 5741 3632 5780 3637 5780 3641 5780 3645 5780 4252 5759 4252 5720 4252 5668 2067 5650 2067 5720"/>
+                        </Shape>
+                        <String CONTENT="Total exports 56,831 rubles."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l199" HPOS="1387" VPOS="5923" WIDTH="1430" HEIGHT="96" BASELINE="1391 5980 2817 5988" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 5980 1387 6010 2809 6019 2817 5988 2817 5932 1391 5923 1391 5980"/>
+                        </Shape>
+                        <String CONTENT="¹ A kopek is equivalent to about half a cent."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l200" HPOS="1382" VPOS="6001" WIDTH="3352" HEIGHT="100" BASELINE="1387 6058 4734 6071" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4725 6062 4690 6010 1387 6001 1387 6058 1382 6088 4725 6101 4734 6071 4729 6014 4725 6010 4725 6062"/>
+                        </Shape>
+                        <String CONTENT="² Beavers are not found in northeastern Siberia. Those exported were skins of Castor canadensis, and of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l201" HPOS="1187" VPOS="6084" WIDTH="3538" HEIGHT="104" BASELINE="1192 6140 4725 6153" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4716 6092 1200 6084 1192 6105 1192 6140 1187 6175 4716 6188 4725 6153 4721 6101 4716 6092"/>
+                        </Shape>
+                        <String CONTENT="American origin. The Chukchee near Bering Strait acquire them from the American Eskimo through barter, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l202" HPOS="1192" VPOS="6175" WIDTH="2414" HEIGHT="91" BASELINE="1192 6227 3606 6227" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 6227 1192 6261 3602 6266 3606 6227 3606 6175 1192 6175 1192 6227"/>
+                        </Shape>
+                        <String CONTENT="sell them to the Russian traders of the Kolyma, Anadyr, and Gishiga districts."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l203" HPOS="1387" VPOS="6240" WIDTH="1292" HEIGHT="99" BASELINE="1391 6296 2679 6309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 6296 1387 6326 2670 6339 2679 6309 2674 6253 1391 6240 1391 6296"/>
+                        </Shape>
+                        <String CONTENT="³ Sashen (сажень) is equivalent to 7 feet."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l204" HPOS="1395" VPOS="6331" WIDTH="1826" HEIGHT="95" BASELINE="1395 6383 3221 6383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 6383 1395 6426 3221 6426 3221 6383 3221 6331 1395 6331 1395 6383"/>
+                        </Shape>
+                        <String CONTENT="⁴ A pud is equivalent to 40 Russian or 36 English pounds."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-441_l205" HPOS="1179" VPOS="6465" WIDTH="1591" HEIGHT="100" BASELINE="1179 6521 2770 6521" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 6521 1179 6565 2770 6565 2770 6521 2770 6465 1179 6465 1179 6521"/>
+                        </Shape>
+                        <String CONTENT="98—JESUP NORTH PACIFIC EXPED., VOL. VI, PART 2."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

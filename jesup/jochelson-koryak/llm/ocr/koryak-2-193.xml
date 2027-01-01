@@ -1,0 +1,283 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-193.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-193.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-193" HPOS="1183" VPOS="1148" WIDTH="3568" HEIGHT="5256"><TextLine ID="mz_2-193_l1" HPOS="2362" VPOS="1152" WIDTH="1227" HEIGHT="113" BASELINE="2367 1230 3589 1222" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3576 1183 3537 1152 2388 1157 2362 1183 2367 1230 2367 1265 3585 1256 3589 1222 3576 1187 3576 1183"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l2" HPOS="4547" VPOS="1148" WIDTH="195" HEIGHT="108" BASELINE="4556 1239 4742 1230" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4725 1152 4703 1148 4547 1152 4556 1239 4556 1256 4742 1252 4742 1230 4729 1152 4725 1152"/>
+                        </Shape>
+                        <String CONTENT="545"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l3" HPOS="1200" VPOS="1334" WIDTH="3551" HEIGHT="135" BASELINE="1205 1434 4751 1421" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1673 1343 1565 1365 1513 1347 1504 1347 1473 1347 1452 1365 1374 1347 1374 1352 1330 1352 1287 1352 1283 1352 1200 1369 1205 1434 1205 1469 4747 1451 4751 1421 4742 1360 3710 1334 3706 1334 3702 1334 3697 1334 3667 1356 2700 1339 2696 1339 2692 1339 2622 1360 2557 1339 2553 1339 2549 1339 2544 1339 2453 1360 2388 1339 2384 1339 2380 1339 2375 1339 2297 1365 2223 1343 2219 1343 2215 1343 2210 1343 2141 1365 1677 1343 1673 1343"/>
+                        </Shape>
+                        <String CONTENT="point is attached to the line is tied firmly to the foreshaft. In all specimens"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l4" HPOS="1205" VPOS="1486" WIDTH="3542" HEIGHT="91" BASELINE="1205 1547 4747 1547" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 1547 1205 1577 4747 1577 4747 1547 4747 1486 1205 1486 1205 1547"/>
+                        </Shape>
+                        <String CONTENT="the barb of the harpoon-point is held to the foreshaft by a loop which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l5" HPOS="1205" VPOS="1581" WIDTH="3542" HEIGHT="134" BASELINE="1209 1668 4747 1659" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 1668 1209 1715 4742 1694 4747 1659 4738 1603 3047 1581 3043 1581 2939 1603 1799 1586 1794 1586 1205 1607 1209 1668"/>
+                        </Shape>
+                        <String CONTENT="passes over the harpoon-head and over the thong loop by means of which the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l6" HPOS="1205" VPOS="1720" WIDTH="3542" HEIGHT="104" BASELINE="1209 1789 4747 1780" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 1789 1209 1824 4747 1815 4747 1780 4738 1720 1205 1720 1209 1789"/>
+                        </Shape>
+                        <String CONTENT="harpoon-head is attached to the harpoon-line. The latter loop is also attached to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l7" HPOS="1200" VPOS="1815" WIDTH="1206" HEIGHT="121" BASELINE="1205 1910 2406 1902" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 1910 1205 1936 2406 1928 2406 1902 2397 1841 1924 1815 1920 1815 1794 1841 1764 1819 1760 1819 1755 1819 1751 1819 1486 1841 1426 1819 1421 1819 1417 1819 1304 1841 1257 1819 1252 1819 1248 1819 1244 1819 1239 1819 1200 1837 1205 1910"/>
+                        </Shape>
+                        <String CONTENT="the foreshaft, which has a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l8" HPOS="1200" VPOS="1941" WIDTH="1201" HEIGHT="130" BASELINE="1205 2032 2401 2014" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 2032 1205 2071 2397 2045 2401 2014 2393 1958 1799 1941 1794 1941 1790 1941 1786 1941 1760 1962 1539 1945 1534 1945 1200 1971 1205 2032"/>
+                        </Shape>
+                        <String CONTENT="perforation for this pur-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l9" HPOS="1205" VPOS="2084" WIDTH="1196" HEIGHT="113" BASELINE="1209 2149 2401 2140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 2149 1209 2197 2397 2171 2401 2140 2388 2084 1205 2088 1209 2149"/>
+                        </Shape>
+                        <String CONTENT="pose near its lower end."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l10" HPOS="1205" VPOS="2201" WIDTH="1205" HEIGHT="100" BASELINE="1209 2266 2410 2257" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 2266 1209 2301 2406 2292 2410 2257 2401 2201 1205 2201 1209 2266"/>
+                        </Shape>
+                        <String CONTENT="When the harpoon strikes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l11" HPOS="1196" VPOS="2301" WIDTH="1214" HEIGHT="121" BASELINE="1200 2392 2410 2383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2392 1200 2422 2406 2413 2410 2383 2401 2322 1803 2301 1799 2301 1794 2301 1742 2322 1244 2305 1239 2305 1235 2305 1196 2322 1200 2392"/>
+                        </Shape>
+                        <String CONTENT="the animal, the small loop"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l12" HPOS="1200" VPOS="2418" WIDTH="1206" HEIGHT="117" BASELINE="1205 2509 2406 2500" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 2509 1205 2535 2401 2526 2406 2500 2397 2444 2176 2418 2171 2418 2167 2418 2089 2439 2041 2418 2037 2418 2033 2418 1920 2439 1868 2418 1864 2418 1859 2418 1855 2418 1790 2444 1729 2422 1725 2422 1721 2422 1473 2444 1452 2426 1452 2422 1447 2422 1443 2422 1287 2422 1283 2422 1278 2422 1200 2448 1205 2509"/>
+                        </Shape>
+                        <String CONTENT="which holds the barb to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l13" HPOS="1196" VPOS="2535" WIDTH="1214" HEIGHT="125" BASELINE="1200 2630 2410 2621" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2630 1200 2660 2406 2652 2410 2621 2406 2561 2384 2539 2384 2535 2380 2535 2375 2535 2371 2535 2367 2535 2362 2535 2332 2556 2158 2535 2154 2535 2150 2535 2145 2535 2145 2539 2124 2561 1942 2561 1846 2535 1842 2535 1838 2535 1833 2535 1829 2535 1790 2561 1747 2539 1742 2539 1738 2539 1734 2539 1686 2561 1408 2539 1404 2539 1304 2561 1252 2539 1248 2539 1244 2539 1239 2539 1235 2539 1196 2556 1200 2630"/>
+                        </Shape>
+                        <String CONTENT="the foreshaft slipps off and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l14" HPOS="1200" VPOS="2665" WIDTH="1210" HEIGHT="117" BASELINE="1200 2751 2410 2751" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2751 1200 2782 2410 2782 2410 2751 2410 2686 2362 2665 2358 2665 2354 2665 2232 2691 1924 2691 1872 2665 1868 2665 1864 2665 1747 2686 1699 2665 1695 2665 1690 2665 1686 2665 1682 2665 1682 2669 1660 2686 1595 2665 1591 2665 1586 2665 1309 2686 1257 2665 1252 2665 1248 2665 1244 2665 1200 2686 1200 2751"/>
+                        </Shape>
+                        <String CONTENT="the toggle-head comes off;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l15" HPOS="1205" VPOS="2799" WIDTH="1192" HEIGHT="121" BASELINE="1209 2860 2397 2868" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 2860 1205 2886 1296 2916 1300 2916 1304 2920 1565 2920 1565 2916 1569 2916 1573 2916 1573 2912 1595 2894 2388 2907 2397 2868 2393 2808 1209 2799 1209 2860"/>
+                        </Shape>
+                        <String CONTENT="without, however, being"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l16" HPOS="1196" VPOS="2890" WIDTH="3546" HEIGHT="134" BASELINE="1200 2990 4742 2972" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4677 2890 4673 2890 4300 2912 4122 2890 4118 2890 4114 2890 4109 2890 4070 2912 3476 2894 3472 2894 3468 2894 3463 2894 3433 2916 3377 2894 3372 2894 3368 2894 3364 2894 3320 2916 3264 2894 3260 2894 3255 2894 3251 2894 3208 2916 3160 2894 3156 2894 3151 2894 3147 2894 3091 2916 2969 2894 2965 2894 2843 2920 2250 2899 2245 2899 2128 2920 2093 2899 2089 2899 2085 2899 2080 2899 2076 2899 2015 2925 1239 2903 1235 2903 1231 2903 1226 2903 1196 2920 1200 2990 1200 3024 4738 3007 4742 2972 4738 2916 4682 2890 4677 2890"/>
+                        </Shape>
+                        <String CONTENT="disengaged from the foreshaft, to which it is held by the small loop which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l17" HPOS="1200" VPOS="3020" WIDTH="3547" HEIGHT="134" BASELINE="1205 3107 4747 3098" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3107 1205 3154 4742 3128 4747 3098 4729 3037 2982 3020 2978 3020 2973 3020 2969 3020 2939 3042 1578 3024 1573 3024 1200 3046 1205 3107"/>
+                        </Shape>
+                        <String CONTENT="passes through the perforation near the base. Two of the small harpoons"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l18" HPOS="1200" VPOS="3159" WIDTH="3542" HEIGHT="104" BASELINE="1205 3224 4742 3215" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3224 1205 3263 4738 3258 4742 3215 4734 3159 1200 3159 1205 3224"/>
+                        </Shape>
+                        <String CONTENT="here described have a screw cut into the base, evidently to give to the point"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l19" HPOS="1192" VPOS="4814" WIDTH="3542" HEIGHT="121" BASELINE="1196 4909 4734 4892" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4660 4814 4634 4814 4599 4831 4183 4814 4183 4814 4140 4814 4096 4814 4066 4814 4023 4836 3424 4836 3290 4814 3286 4814 3281 4814 3277 4814 3242 4840 2904 4840 2843 4818 2839 4818 2835 4818 2830 4818 2765 4840 2380 4818 2375 4818 2202 4840 2085 4818 2080 4818 2076 4818 2072 4818 2041 4844 1950 4823 1946 4823 1651 4823 1647 4823 1643 4823 1599 4844 1317 4823 1313 4823 1192 4849 1196 4909 1196 4935 4729 4927 4734 4892 4729 4836 4664 4814 4660 4814"/>
+                        </Shape>
+                        <String CONTENT="a better hold in the end of the harpoon. The occurrence of the screw in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l20" HPOS="1187" VPOS="4944" WIDTH="3551" HEIGHT="117" BASELINE="1192 5026 4738 5013" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5026 1192 5061 4734 5048 4738 5013 4729 4957 1231 4944 1226 4944 1222 4944 1218 4944 1187 4957 1192 5026"/>
+                        </Shape>
+                        <String CONTENT="this position is interesting when compared to the screw devices used by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l21" HPOS="1192" VPOS="5057" WIDTH="1292" HEIGHT="134" BASELINE="1196 5148 2484 5135" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5148 1196 5174 2046 5191 2050 5191 2445 5187 2449 5187 2453 5187 2484 5165 2484 5135 2471 5057 1192 5078 1196 5148"/>
+                        </Shape>
+                        <String CONTENT="Eskimo in similar positions.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l22" HPOS="1417" VPOS="5187" WIDTH="3321" HEIGHT="108" BASELINE="1417 5265 4738 5265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1417 5265 1417 5295 4738 5295 4738 5265 4738 5200 1417 5187 1417 5265"/>
+                        </Shape>
+                        <String CONTENT="The bone harpoon shown in Fig. 87, a, is evidently related to this type,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l23" HPOS="1187" VPOS="5299" WIDTH="3542" HEIGHT="117" BASELINE="1192 5386 4729 5373" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5386 1192 5416 4725 5403 4729 5373 4721 5312 1222 5299 1218 5299 1213 5299 1209 5299 1187 5312 1192 5386"/>
+                        </Shape>
+                        <String CONTENT="from which it differs in not having a separate harpoon-head and foreshaft."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l24" HPOS="1196" VPOS="5408" WIDTH="3529" HEIGHT="134" BASELINE="1200 5512 4725 5490" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 5512 1200 5542 4721 5525 4725 5490 4716 5429 4166 5408 4161 5408 4010 5434 1196 5434 1200 5512"/>
+                        </Shape>
+                        <String CONTENT="It is evident, however, that the perforation at the base, through which the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l25" HPOS="1183" VPOS="5533" WIDTH="3546" HEIGHT="130" BASELINE="1187 5629 4729 5611" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5629 1187 5663 4725 5646 4729 5611 4721 5555 3845 5533 3841 5533 3836 5533 3784 5555 3030 5538 3026 5538 2913 5564 1183 5564 1187 5629"/>
+                        </Shape>
+                        <String CONTENT="line loop passes, corresponds to the small perforation in the type of harpoon"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l26" HPOS="1187" VPOS="5659" WIDTH="3538" HEIGHT="117" BASELINE="1192 5741 4725 5733" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5741 1192 5776 4721 5767 4725 5733 4716 5676 1239 5659 1235 5659 1231 5659 1187 5676 1192 5741"/>
+                        </Shape>
+                        <String CONTENT="described before. The modern iron harpoon shown in Fig. 88, c, is closely"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l27" HPOS="1183" VPOS="5772" WIDTH="3546" HEIGHT="125" BASELINE="1187 5867 4729 5854" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5867 1187 5897 4725 5884 4729 5854 4721 5793 3546 5772 3541 5772 3537 5772 3533 5772 3498 5793 1287 5780 1283 5780 1183 5802 1187 5867"/>
+                        </Shape>
+                        <String CONTENT="related to the bone harpoon just described, from which it differs only in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l28" HPOS="1187" VPOS="5893" WIDTH="3542" HEIGHT="139" BASELINE="1192 5993 4729 5975" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5993 1192 6019 2952 6032 2956 6032 3212 6010 3403 6032 3407 6032 3411 6032 3485 6010 3793 6032 3797 6032 3802 6032 3806 6032 3849 6006 4278 6006 4313 6027 4317 6027 4322 6027 4326 6032 4695 6032 4695 6027 4699 6027 4703 6027 4729 6001 4729 5975 4721 5915 3893 5893 3888 5893 3884 5893 3832 5915 2150 5902 2145 5902 1187 5928 1192 5993"/>
+                        </Shape>
+                        <String CONTENT="arrangement of its barbs. To the same type belong the iron harpoons"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l29" HPOS="1187" VPOS="6019" WIDTH="950" HEIGHT="143" BASELINE="1192 6105 2137 6097" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 6105 1192 6136 1248 6162 1252 6162 1257 6162 1408 6140 1643 6162 1647 6162 1651 6162 1656 6162 1656 6157 1660 6157 1677 6136 1885 6157 1890 6157 2137 6127 2137 6097 2128 6027 1222 6019 1218 6019 1213 6019 1209 6019 1187 6032 1192 6105"/>
+                        </Shape>
+                        <String CONTENT="figured by Bogoras.²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l30" HPOS="1395" VPOS="6227" WIDTH="2892" HEIGHT="95" BASELINE="1395 6279 4287 6279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 6279 1395 6322 4287 6322 4287 6279 4287 6227 1395 6227 1395 6279"/>
+                        </Shape>
+                        <String CONTENT="¹ See Globus, Vol. 79, p. 8; Bulletin American Museum of Natural History, Vol. XV, p. 397."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-193_l31" HPOS="1395" VPOS="6309" WIDTH="2181" HEIGHT="95" BASELINE="1395 6361 3576 6361" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 6361 1395 6400 3572 6404 3576 6361 3576 6309 1395 6309 1395 6361"/>
+                        </Shape>
+                        <String CONTENT="² Bogoras, The Chukchee, Vol. VII of this series, Fig. 32, f, g, p. 116."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

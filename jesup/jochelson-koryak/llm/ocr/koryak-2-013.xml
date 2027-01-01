@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-013.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-013.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-013" HPOS="1118" VPOS="1161" WIDTH="3559" HEIGHT="5226"><TextLine ID="mz_2-013_l1" HPOS="2280" VPOS="1161" WIDTH="1222" HEIGHT="108" BASELINE="2284 1230 3502 1222" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3494 1217 3450 1161 3407 1161 3364 1161 3320 1161 3277 1161 3234 1161 3190 1161 3147 1161 3104 1161 3060 1161 3017 1161 2973 1161 2930 1161 2887 1161 2869 1161 2280 1161 2284 1230 2284 1269 3498 1261 3502 1222 3494 1209 3494 1217"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l2" HPOS="4456" VPOS="1161" WIDTH="178" HEIGHT="113" BASELINE="4460 1243 4634 1235" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4586 1174 4552 1161 4460 1165 4456 1174 4460 1243 4460 1274 4634 1269 4634 1235 4625 1183 4586 1174"/>
+                        </Shape>
+                        <String CONTENT="395"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l3" HPOS="1118" VPOS="1347" WIDTH="3529" HEIGHT="122" BASELINE="1122 1430 4647 1438" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1725 1356 1682 1356 1638 1360 1595 1360 1552 1365 1508 1365 1465 1369 1421 1369 1378 1369 1335 1373 1291 1373 1248 1378 1205 1378 1161 1382 1122 1382 1122 1430 1118 1451 4638 1469 4647 1438 4647 1378 4573 1352 4569 1352 4565 1352 4560 1352 4491 1373 3910 1352 3906 1352 3281 1373 3208 1352 3203 1352 3199 1352 3017 1373 2848 1347 2843 1347 2635 1369 2492 1347 2488 1347 2484 1347 2414 1369 2210 1347 2206 1347 2202 1347 2128 1369 2050 1347 2046 1347 2041 1347 1738 1352 1725 1356"/>
+                        </Shape>
+                        <String CONTENT="quarter. The winds from the northern and western quarters — that is,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l4" HPOS="1122" VPOS="1490" WIDTH="3525" HEIGHT="109" BASELINE="1122 1551 4647 1551" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1551 1122 1581 4643 1599 4647 1551 4647 1490 1122 1490 1122 1551"/>
+                        </Shape>
+                        <String CONTENT="those blowing from the Arctic Ocean and the Stanovoi Ridge — bring cold,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l5" HPOS="1118" VPOS="1603" WIDTH="3538" HEIGHT="112" BASELINE="1122 1664 4656 1672" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1664 1118 1698 1144 1715 1148 1715 1153 1715 1157 1715 4651 1698 4656 1672 4651 1612 1122 1603 1122 1664"/>
+                        </Shape>
+                        <String CONTENT="and those from the east and south bring warmth. A sudden change in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l6" HPOS="1127" VPOS="1733" WIDTH="3529" HEIGHT="91" BASELINE="1127 1789 4656 1789" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 1789 1127 1824 4656 1824 4656 1789 4656 1733 1127 1733 1127 1789"/>
+                        </Shape>
+                        <String CONTENT="winter, in the winds from one of these two directions, may cause a very low"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l7" HPOS="1122" VPOS="1845" WIDTH="3534" HEIGHT="96" BASELINE="1127 1906 4656 1915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 1906 1122 1932 4647 1941 4656 1915 4651 1854 1127 1845 1127 1906"/>
+                        </Shape>
+                        <String CONTENT="temperature, followed by thawing weather, and vice versâ. A sudden rise"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l8" HPOS="1118" VPOS="1958" WIDTH="3533" HEIGHT="117" BASELINE="1122 2023 4651 2040" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2023 1118 2049 1200 2075 1205 2075 1209 2075 4647 2071 4651 2040 4647 1975 1122 1958 1122 2023"/>
+                        </Shape>
+                        <String CONTENT="in temperature is accompanied by a strong wind, a penetrating damp fog,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l9" HPOS="1122" VPOS="2093" WIDTH="3534" HEIGHT="112" BASELINE="1122 2149 4656 2149" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2149 1122 2175 1391 2201 1395 2201 1504 2179 1651 2201 1656 2201 1660 2201 1708 2179 1950 2201 1955 2201 1959 2201 2046 2179 2718 2201 2722 2201 2835 2179 4296 2201 4300 2201 4304 2201 4348 2179 4374 2201 4378 2201 4382 2201 4387 2205 4599 2205 4599 2201 4604 2201 4656 2175 4656 2149 4656 2093 1122 2093 1122 2149"/>
+                        </Shape>
+                        <String CONTENT="melting ice, or by a fine drizzling rain. The dampness penetrates every-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l10" HPOS="1131" VPOS="2210" WIDTH="3520" HEIGHT="112" BASELINE="1131 2270 4651 2270" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 2270 1131 2296 1417 2322 1421 2322 1426 2322 1469 2301 2007 2322 2011 2322 2115 2301 2722 2322 2726 2322 2865 2301 3355 2322 3359 2322 3541 2301 4374 2301 4534 2322 4539 2322 4651 2301 4651 2270 4651 2210 1131 2210 1131 2270"/>
+                        </Shape>
+                        <String CONTENT="where; the clothing is wet through and through, and sticks to the body."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l11" HPOS="1127" VPOS="2318" WIDTH="3533" HEIGHT="104" BASELINE="1127 2392 4660 2392" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 2392 1127 2422 4660 2422 4660 2392 4660 2331 1127 2318 1127 2392"/>
+                        </Shape>
+                        <String CONTENT="But instantaneously a cold wind rises, and the wet straightway changes to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l12" HPOS="1118" VPOS="2439" WIDTH="3538" HEIGHT="122" BASELINE="1122 2504 4656 2513" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2504 1118 2530 3052 2561 3056 2561 4651 2539 4656 2513 4651 2448 1122 2439 1122 2504"/>
+                        </Shape>
+                        <String CONTENT="frost. The clothing, heavy with moisture, quickly stiffens, turning to an icy"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l13" HPOS="1122" VPOS="2569" WIDTH="3534" HEIGHT="96" BASELINE="1122 2630 4656 2630" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2630 1122 2665 4656 2665 4656 2630 4656 2569 1122 2569 1122 2630"/>
+                        </Shape>
+                        <String CONTENT="coating, which cuts the body mercilessly. Woe to the traveller overtaken by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l14" HPOS="1122" VPOS="2691" WIDTH="3542" HEIGHT="91" BASELINE="1122 2751 4664 2751" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2751 1122 2782 4664 2782 4664 2751 4664 2691 1122 2691 1122 2751"/>
+                        </Shape>
+                        <String CONTENT="such weather away from human habitation, or in an open tundra without"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l15" HPOS="1127" VPOS="2782" WIDTH="3537" HEIGHT="117" BASELINE="1131 2864 4664 2873" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 2864 1127 2890 4656 2899 4664 2873 4660 2812 3849 2786 3845 2786 3537 2808 3463 2786 3459 2786 3455 2786 3121 2808 2874 2782 2869 2782 2865 2782 2774 2803 2614 2782 2609 2782 2605 2782 2540 2803 2510 2782 2505 2782 2501 2782 2497 2782 2319 2808 2111 2808 2080 2782 2076 2782 2072 2782 2067 2782 2063 2782 1994 2803 1794 2782 1790 2782 1786 2782 1725 2803 1486 2782 1482 2782 1478 2782 1417 2803 1369 2782 1365 2782 1361 2782 1131 2799 1131 2864"/>
+                        </Shape>
+                        <String CONTENT="wood for a fire! I was told that oftentimes people overtaken in the desert"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l16" HPOS="1122" VPOS="2912" WIDTH="3538" HEIGHT="121" BASELINE="1127 2985 4660 2994" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 2985 1122 3016 1144 3033 1148 3033 1153 3033 1157 3033 4656 3024 4660 2994 4656 2929 1127 2912 1127 2985"/>
+                        </Shape>
+                        <String CONTENT="by such sudden changes of wind had been frozen to death. We ourselves,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l17" HPOS="1122" VPOS="3033" WIDTH="3538" HEIGHT="108" BASELINE="1127 3098 4660 3107" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 3098 1122 3133 4651 3141 4660 3107 4656 3046 1127 3033 1127 3098"/>
+                        </Shape>
+                        <String CONTENT="in our travels, were twice overtaken by sudden thaws, but fortunately in each"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l18" HPOS="1118" VPOS="3150" WIDTH="1725" HEIGHT="126" BASELINE="1122 3215 2843 3232" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3215 1118 3250 1140 3267 1144 3267 1148 3267 1153 3267 1534 3250 1547 3267 1552 3267 1552 3271 1556 3271 1560 3271 1565 3271 1963 3254 1976 3271 1981 3271 1981 3276 1985 3276 1989 3276 1994 3276 2839 3258 2843 3232 2839 3176 2666 3150 2661 3150 1122 3154 1122 3215"/>
+                        </Shape>
+                        <String CONTENT="case we were not far from dwellings."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l19" HPOS="1343" VPOS="3276" WIDTH="3326" HEIGHT="103" BASELINE="1343 3349 4669 3349" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 3349 1343 3379 4669 3379 4669 3349 4669 3289 1343 3276 1343 3349"/>
+                        </Shape>
+                        <String CONTENT="My own observations, covering a period of about three months (from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l20" HPOS="1131" VPOS="3397" WIDTH="3533" HEIGHT="108" BASELINE="1131 3470 4664 3470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3470 1131 3505 4664 3505 4664 3470 4664 3410 1131 3397 1131 3470"/>
+                        </Shape>
+                        <String CONTENT="November to January, 1900-01) in Kamenskoye, at the mouth of Penshina"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l21" HPOS="1127" VPOS="3518" WIDTH="3537" HEIGHT="104" BASELINE="1131 3587 4664 3579" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3587 1131 3622 4660 3613 4664 3579 4656 3518 1127 3518 1131 3587"/>
+                        </Shape>
+                        <String CONTENT="River, show prevailing northeasterly winds, and thirty, out of a hundred"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l22" HPOS="1127" VPOS="3626" WIDTH="3542" HEIGHT="113" BASELINE="1127 3709 4669 3709" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 3709 1127 3739 4669 3739 4669 3709 4669 3652 4369 3652 4317 3626 4313 3626 4309 3626 4304 3626 4257 3648 4153 3626 4148 3626 3949 3648 3559 3626 3554 3626 3550 3626 3546 3626 3511 3652 2843 3652 2765 3626 2761 3626 2757 3626 2752 3626 2683 3648 2570 3626 2566 3626 2336 3648 2215 3626 2210 3626 2206 3626 2202 3626 2176 3648 2150 3626 2145 3626 2141 3626 1790 3626 1786 3626 1673 3648 1187 3626 1183 3626 1179 3626 1127 3648 1127 3709"/>
+                        </Shape>
+                        <String CONTENT="observations, followed by a rise in temperature. Eastern winds, in most"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l23" HPOS="1122" VPOS="3739" WIDTH="3551" HEIGHT="121" BASELINE="1127 3830 4673 3821" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 3830 1127 3860 4669 3852 4673 3821 4660 3752 3663 3761 3372 3739 3368 3739 3364 3739 3316 3765 2700 3765 2510 3743 2505 3743 2380 3765 2319 3743 2315 3743 2310 3743 2007 3765 1651 3743 1647 3743 1643 3743 1638 3743 1608 3765 1473 3743 1469 3743 1465 3743 1460 3743 1426 3769 1122 3769 1127 3830"/>
+                        </Shape>
+                        <String CONTENT="cases, also brought warmth. This was accompanied by a considerable fall of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l24" HPOS="1122" VPOS="3873" WIDTH="3547" HEIGHT="122" BASELINE="1127 3943 4669 3951" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 3943 1122 3969 1304 3995 1309 3995 4664 3977 4669 3951 4664 3891 1127 3873 1127 3943"/>
+                        </Shape>
+                        <String CONTENT="barometric pressure and by snow-storms. For instance, Nov. 7, 1900, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l25" HPOS="1122" VPOS="3999" WIDTH="3542" HEIGHT="113" BASELINE="1127 4064 4664 4077" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 4064 1122 4090 1153 4112 1157 4112 1161 4112 1166 4112 4660 4108 4664 4077 4660 4012 1127 3999 1127 4064"/>
+                        </Shape>
+                        <String CONTENT="temperature in the morning was 21.5° C. (mimimum for the night, —24° C.),"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l26" HPOS="1127" VPOS="4103" WIDTH="3542" HEIGHT="117" BASELINE="1131 4190 4669 4181" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4190 1131 4220 4664 4212 4669 4181 4660 4125 2917 4103 2913 4103 2804 4125 1161 4108 1157 4108 1153 4108 1148 4108 1127 4121 1131 4190"/>
+                        </Shape>
+                        <String CONTENT="the wind was southwest, the barometric pressure, 766 mm. In the daytime"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l27" HPOS="1127" VPOS="4238" WIDTH="3546" HEIGHT="99" BASELINE="1131 4298 4673 4307" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4298 1127 4329 4664 4337 4673 4307 4669 4246 1131 4238 1131 4298"/>
+                        </Shape>
+                        <String CONTENT="of the 8th the temperature was 1.6°, the wind northeast, barometric pressure"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l28" HPOS="1135" VPOS="4342" WIDTH="3538" HEIGHT="121" BASELINE="1140 4437 4673 4424" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 4437 1140 4463 4669 4450 4673 4424 4664 4368 4083 4368 3979 4342 3975 4342 3971 4342 3923 4368 3684 4368 3494 4342 3489 4342 3485 4342 3390 4368 3234 4346 3229 4346 2505 4368 2345 4346 2341 4346 2176 4372 1777 4350 1773 4350 1339 4372 1174 4350 1170 4350 1166 4350 1161 4350 1135 4368 1140 4437"/>
+                        </Shape>
+                        <String CONTENT="745 mm., and it was raining. On the morning of Nov. 12 the temperature"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l29" HPOS="1135" VPOS="4476" WIDTH="3534" HEIGHT="126" BASELINE="1140 4537 4669 4550" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 4537 1135 4567 1439 4593 1443 4593 2315 4576 2488 4597 2492 4597 2930 4580 3654 4602 3658 4602 4664 4580 4669 4550 4664 4489 1140 4476 1140 4537"/>
+                        </Shape>
+                        <String CONTENT="was —16.5° (minimum for the night, —23.5°), pressure 749 mm., wind north-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l30" HPOS="1131" VPOS="4597" WIDTH="3538" HEIGHT="117" BASELINE="1135 4658 4669 4671" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4658 1131 4684 1174 4710 1179 4710 1183 4710 2258 4693 2328 4714 2332 4714 2336 4714 4664 4697 4669 4671 4664 4610 1135 4597 1135 4658"/>
+                        </Shape>
+                        <String CONTENT="east with a velocity of 8.1 metres per second. In the evening of the same"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l31" HPOS="1131" VPOS="4719" WIDTH="3538" HEIGHT="121" BASELINE="1135 4779 4669 4788" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4779 1131 4810 1244 4836 1248 4836 2622 4818 2982 4840 2986 4840 4664 4818 4669 4788 4664 4719 1135 4719 1135 4779"/>
+                        </Shape>
+                        <String CONTENT="day the temperature was —7.6°, barometric pressure 739 mm., wind east, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l32" HPOS="1131" VPOS="4840" WIDTH="3538" HEIGHT="113" BASELINE="1135 4901 4669 4909" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4901 1131 4931 1157 4948 1161 4948 1166 4948 1170 4948 2791 4931 2917 4953 2921 4953 4664 4931 4669 4909 4664 4849 1135 4840 1135 4901"/>
+                        </Shape>
+                        <String CONTENT="a storm with a wind-velocity of 18.6 metres per second; while on the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l33" HPOS="1135" VPOS="4966" WIDTH="3538" HEIGHT="95" BASELINE="1135 5026 4673 5026" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5026 1135 5061 4669 5061 4673 5026 4664 4966 1135 4966 1135 5026"/>
+                        </Shape>
+                        <String CONTENT="morning of the 13th the temperature was 3.8°, the pressure 735 mm., wind"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l34" HPOS="1131" VPOS="5078" WIDTH="3542" HEIGHT="113" BASELINE="1135 5139 4673 5148" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5139 1131 5165 1465 5191 1469 5191 4669 5174 4673 5148 4669 5087 1135 5078 1135 5139"/>
+                        </Shape>
+                        <String CONTENT="east with a velocity of 10.8 metres per second, and it was raining. On the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l35" HPOS="1140" VPOS="5195" WIDTH="3524" HEIGHT="113" BASELINE="1144 5260 4664 5278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 5260 1140 5282 1257 5308 1261 5308 4660 5304 4664 5278 4660 5213 1144 5195 1144 5260"/>
+                        </Shape>
+                        <String CONTENT="morning of Nov. 18 the temperature was —5.2° (minimum of the night, —11.5°),"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l36" HPOS="1135" VPOS="5308" WIDTH="3529" HEIGHT="117" BASELINE="1140 5390 4664 5377" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 5390 1140 5425 4660 5412 4664 5377 4656 5321 1192 5308 1187 5308 1183 5308 1135 5325 1140 5390"/>
+                        </Shape>
+                        <String CONTENT="pressure 755 mm., wind northeast with a velocity of 5.8 metres per second."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l37" HPOS="1144" VPOS="5434" WIDTH="3533" HEIGHT="104" BASELINE="1144 5503 4677 5503" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 5503 1144 5538 4677 5538 4677 5503 4677 5447 1144 5434 1144 5503"/>
+                        </Shape>
+                        <String CONTENT="In the evening of the same day the temperature was 0.5°, the pressure"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l38" HPOS="1140" VPOS="5538" WIDTH="3533" HEIGHT="130" BASELINE="1144 5637 4673 5620" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 5637 1144 5663 4664 5668 4673 5620 4664 5559 3789 5538 3784 5538 3780 5538 3728 5559 2908 5542 2904 5542 2900 5542 2852 5564 1174 5551 1170 5551 1166 5551 1161 5551 1140 5564 1144 5637"/>
+                        </Shape>
+                        <String CONTENT="745 mm., wind northeast with a velocity of 18 metres; while on the morning"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l39" HPOS="1135" VPOS="5676" WIDTH="3538" HEIGHT="100" BASELINE="1140 5737 4673 5746" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 5737 1135 5767 4664 5776 4673 5746 4669 5685 1140 5676 1140 5737"/>
+                        </Shape>
+                        <String CONTENT="of the 19th the temperature was 0.2° (night minimum, 0.2° as well), barometric"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l40" HPOS="1144" VPOS="5806" WIDTH="3525" HEIGHT="104" BASELINE="1144 5867 4669 5867" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 5867 1144 5910 4669 5906 4669 5867 4669 5806 1144 5806 1144 5867"/>
+                        </Shape>
+                        <String CONTENT="pressure 737 mm., wind northeast with a velocity of 21.3 metres per second,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l41" HPOS="1140" VPOS="5928" WIDTH="1322" HEIGHT="91" BASELINE="1140 5980 2462 5980" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 5980 1140 6019 2462 6019 2462 5980 2462 5928 1140 5928 1140 5980"/>
+                        </Shape>
+                        <String CONTENT="that is, 47.5 miles per hour."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l42" HPOS="1356" VPOS="6023" WIDTH="3313" HEIGHT="113" BASELINE="1356 6105 4669 6105" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1356 6105 1356 6136 4664 6136 4669 6105 4664 6049 3502 6023 3498 6023 3494 6023 3489 6023 3455 6049 2735 6049 2622 6023 2618 6023 2323 6045 2297 6023 2293 6023 2289 6023 2072 6023 2067 6023 2063 6023 2011 6045 1864 6023 1859 6023 1721 6045 1599 6023 1595 6023 1591 6023 1508 6045 1387 6023 1382 6023 1378 6023 1374 6023 1356 6036 1356 6105"/>
+                        </Shape>
+                        <String CONTENT="On the other hand, according to my own observations, on the very"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l43" HPOS="1131" VPOS="6140" WIDTH="3538" HEIGHT="117" BASELINE="1135 6222 4669 6214" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 6222 1135 6257 4664 6248 4669 6214 4660 6153 1239 6140 1235 6140 1131 6162 1135 6222"/>
+                        </Shape>
+                        <String CONTENT="coldest days of the winter of 1900-01, which I spent in the villages of Kuel"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-013_l44" HPOS="1135" VPOS="6283" WIDTH="3534" HEIGHT="104" BASELINE="1135 6344 4669 6344" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 6344 1135 6387 4669 6387 4669 6344 4669 6283 1135 6283 1135 6344"/>
+                        </Shape>
+                        <String CONTENT="(the 24th) and Paren (the 25th and 26th), on the shores of Penshina Bay the"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

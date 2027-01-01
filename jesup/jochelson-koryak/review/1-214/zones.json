@@ -1,0 +1,9 @@
+{"ref": "1-214",
+ "reviewed": {"file": "mz/zones/koryak-1-214.xml", "bands_sha256": "8de05c0d31647aca3cb247eafa8040065c8e786e65964091eecbb76a95f97c94",
+              "lines_sha256": "24d8c06165e5328e24e32df31c2b0dce0a7507ef8b4128d563b4b7477a781b36"},
+ "bands": 8,
+ "edits": [
+   {"op": "merge", "band": 2, "why": "band 2 holds no line (y0 1358-1417 is an empty sliver above the tale title at line 2), and MainZone-P requires a first line indented; merging it into the band above removes the empty band while line 2 stays the tale's title in band 3 MainZone-Other."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,555 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "64 JOCHELSON, THE KORYAK.",
+   "second": {
+    "26": {
+     "read": "64",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "1": {
+   "text": "recedes on account of the screaming of the gull and of the hare; and in the"
+  },
+  "2": {
+   "text": "same manner the swelling is made to decrease by their screams. Of course,"
+  },
+  "3": {
+   "text": "on the bandage or amulet, only parts of the hare or gull are used, such as"
+  },
+  "4": {
+   "text": "the hare’s hair or the beak of the gull; but these parts are substituted for"
+  },
+  "5": {
+   "text": "the whole animal."
+  },
+  "6": {
+   "text": "5. INCANTATION FOR RHEUMATISM IN THE LEGS."
+  },
+  "7": {
+   "text": "Text."
+  },
+  "8": {
+   "text": "Mitiˊin kɪmiˊyñɪn nag̣ɪˊtkataḷetqeñ. Vāˊyuk Tenantoˊmwᴀnen kɪmiˊyñɪn",
+   "native": "Mitiˊin kɪmiˊyñɪn nag̣ɪˊtkataḷetqeñ Vāˊyuk Tenantoˊmwᴀnen kɪmiˊyñɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | g̣ = g+U+0323 | ā = a+U+0304 | ᴀ = U+1D00 | ḷ = l+U+0323",
+   "second": {
+    "58": {
+     "read": "Vāˊyuk",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "26": {
+     "read": "Mitiˊin kɪmiˊyñɪn nag̣ɪˊtkataḷetqeñ.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "82": {
+     "read": "Tenantoˊmwᴀnen kɪmiˊyñɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "Mitiˊ’s son (with) legs ill. Then Creator’s son",
+   "native": "Mitiˊ’s",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "7": {
+     "read": "Mitiˊ’s",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "12": {
+     "read": "Mitiˊ’s son",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "55": {
+     "read": "ill.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "82": {
+     "read": "Creator’s",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "nag̣ɪtkaˊyan. “Ñaˊvɪsqat, qreˊtg̣ɪn welv-iˊsan, walva-očaˊmñin.” Vāˊyuk",
+   "native": "nag̣ɪtkaˊyan Ñaˊvɪsqat qreˊtg̣ɪn welv-iˊsan walva-očaˊmñin Vāˊyuk",
+   "resolved": "g̣ = g+U+0323 | ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | č = c+U+030C | ā = a+U+0304",
+   "second": {
+    "95": {
+     "read": "Vāˊyuk",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "24": {
+     "read": "nag̣ɪtkaˊyan. “Ñaˊvɪsqat, qreˊtg̣ɪn",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "69": {
+     "read": "welv-iˊsan, walva-očaˊmñin.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "11": {
+   "text": "legs (ill). “Wife, fetch raven’s coat, raven’s staff.” Then",
+   "second": {
+    "25": {
+     "read": "“Wife,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "36": {
+     "read": "fetch",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "60": {
+     "read": "coat,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "g̣antoˊlen, eiˊyen oˊmiñ ninenčičeˊtqin. Vāˊyuk čiˊñei es˙g̣atg̣ɪsñeˊte, vāˊyuk",
+   "native": "g̣antoˊlen eiˊyen oˊmiñ ninenčičeˊtqin Vāˊyuk čiˊñei es˙g̣atg̣ɪsñeˊte vāˊyuk",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA | ñ = n+U+0303 | č = c+U+030C | ˙ = U+02D9 | g̣ = g+U+0323 | ɪ = U+026A",
+   "second": {
+    "7": {
+     "read": "g̣antoˊlen,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "46": {
+     "read": "ninenčičeˊtqin. Vāˊyuk",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "85": {
+     "read": "es˙g̣atg̣ɪsñeˊte, vāˊyuk",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "22": {
+     "read": "eiˊyen oˊmiñ",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "65": {
+     "read": "čiˊñei",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "went out, sky always looked. Then flew to sunrise, then",
+   "second": {
+    "13": {
+     "read": "out,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "31": {
+     "read": "always",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "83": {
+     "read": "sunrise,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "14": {
+   "text": "tĭn˙uˊpnäqu venviyeˊun. Es˙g̣aˊtg̣ɪsñɪk vāˊyuk g̣ayoˊlen tĭn˙uˊpnäqum, g̣añvoˊlen",
+   "native": "tĭn˙uˊpnäqu venviyeˊun Es˙g̣aˊtg̣ɪsñɪk vāˊyuk g̣ayoˊlen tĭn˙uˊpnäqum g̣añvoˊlen",
+   "resolved": "ĭ = i+U+0306 | ˙ = U+02D9 | ˊ = U+02CA | ä = a+U+0308 | g̣ = g+U+0323 | ɪ = U+026A | ñ = n+U+0303 | ā = a+U+0304",
+   "second": {
+    "53": {
+     "read": "vāˊyuk",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "24": {
+     "read": "tĭn˙uˊpnäqu venviyeˊun. Es˙g̣aˊtg̣ɪsñɪk",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "79": {
+     "read": "g̣ayoˊlen tĭn˙uˊpnäqum, g̣añvoˊlen",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "big mountain clearly saw. On the sunrise side then reached big mountain, started"
+  },
+  "16": {
+   "text": "čatapog̣eˊng̣ɪk tɪn˙uˊpnäquk, vāˊyuk g̣ataˊpyalen g̣ɪsg̣oˊḷalqak. Ennēˊn väᵋayeˊmkɪn",
+   "native": "čatapog̣eˊng̣ɪk tɪn˙uˊpnäquk vāˊyuk g̣ataˊpyalen g̣ɪsg̣oˊḷalqak Ennēˊn väᵋayeˊmkɪn",
+   "resolved": "č = c+U+030C | g̣ = g+U+0323 | ˊ = U+02CA | ɪ = U+026A | ˙ = U+02D9 | ä = a+U+0308 | ā = a+U+0304 | ḷ = l+U+0323 | ē = e+U+0304 | ᵋ = U+1D4B",
+   "doubt": {
+    "väᵋayeˊmkɪn": "superscript may be ᵉ"
+   },
+   "second": {
+    "93": {
+     "read": "väᵋayeˊmkɪn",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "39": {
+     "read": "vāˊyuk",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "81": {
+     "read": "Ennēˊn",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "17": {
+     "read": "čatapog̣eˊng̣ɪk tɪn˙uˊpnäquk,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "60": {
+     "read": "g̣ataˊpyalen g̣ɪsg̣oˊḷalqak.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "(to) ascend big mountain, then came up to (the) very top. One assembly of",
+   "second": {
+    "11": {
+     "read": "ascend",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "grasses"
+  },
+  "19": {
+   "text": "nappaˊtqen. Väᵋaˊykinin oˊmiñ yalñaˊg̣ɪsnɵ g̣ayɪkɪˊsñɪlanɵ, oˊmɪñ čačopatkalaˊtke.",
+   "native": "nappaˊtqen Väᵋaˊykinin oˊmɪñ yalñaˊg̣ɪsnɵ g̣ayɪkɪˊsñɪlanɵ oˊmɪñ čačopatkalaˊtke",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | ñ = n+U+0303 | g̣ = g+U+0323 | ɪ = U+026A | ɵ = U+0275 | č = c+U+030C",
+   "doubt": {
+    "Väᵋaˊykinin": "superscript may be ᵉ"
+   },
+   "second": {
+    "22": {
+     "read": "Väᵋaˊykinin",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "65": {
+     "read": "g̣ayɪkɪˊsñɪlanɵ, oˊmɪñ",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "7": {
+     "read": "nappaˊtqen.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "41": {
+     "read": "oˊmiñ yalñaˊg̣ɪsnɵ",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "90": {
+     "read": "čačopatkalaˊtke.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "20": {
+   "text": "standing. Of grass all joints with mouths, all chewing.",
+   "second": {
+    "31": {
+     "read": "grass all",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "47": {
+     "read": "joints",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "70": {
+     "read": "with mouths,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "73": {
+     "read": "mouths, all",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "“Tuˊyu čeˊqäk nayavañvolaˊknatɪk?” “Muˊyu g̣ɪtkataloˊ. Mosg̣ɪnan kaˊlau",
+   "native": "Tuˊyu čeˊqäk nayavañvolaˊknatɪk Muˊyu g̣ɪtkataloˊ Mosg̣ɪnan kaˊlau",
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ä = a+U+0308 | ñ = n+U+0303 | ɪ = U+026A | g̣ = g+U+0323",
+   "as_printed": {
+    "Tuˊyu": "final u printed",
+    "Muˊyu": "final u printed",
+    "kaˊlau": "stress and final u printed"
+   },
+   "second": {
+    "5": {
+     "read": "“Tuˊyu",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "56": {
+     "read": "“Muˊyu",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "95": {
+     "read": "kaˊlau",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "84": {
+     "read": "Mosg̣ɪnan",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "30": {
+     "read": "čeˊqäk nayavañvolaˊknatɪk?”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "68": {
+     "read": "g̣ɪtkataloˊ.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "“You what for used are?” “We with leg-pain. We kalau",
+   "native": "kalau",
+   "second": {
+    "22": {
+     "read": "for",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "45": {
+     "read": "are?” “We",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "77": {
+     "read": "leg-pain. We",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "mɪtkonoˊmvonnan.” Ñaˊnen väᵋaˊyemkɪn ninepyiˊqin, nenanyaˊitatqen, meˊno",
+   "native": "mɪtkonoˊmvonnan Ñaˊnen väᵋaˊyemkɪn ninepyiˊqin nenanyaˊitatqen meˊno",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | ɪ = U+026A | Ñ = N+U+0303",
+   "doubt": {
+    "mɪtkonoˊmvonnan": "first i may be ɪ",
+    "väᵋaˊyemkɪn": "superscript may be ᵉ"
+   },
+   "second": {
+    "10": {
+     "read": "mɪtkonoˊmvonnan.”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "42": {
+     "read": "väᵋaˊyemkɪn",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "12": {
+     "read": "mɪtkonoˊmvonnan.”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "29": {
+     "read": "Ñaˊnen",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "75": {
+     "read": "ninepyiˊqin, nenanyaˊitatqen, meˊno",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "24": {
+   "text": "eat.” That assembly of grasses pulled out, carried home, where",
+   "second": {
+    "86": {
+     "read": "home,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "kɪ˙miˊyñɪnin g̣ɪtkaˊlg̣ɪn nanenaˊta nenapɪn˙aˊn˙aqen. Oˊmɪñ kaˊlau väᵋaˊya",
+   "native": "kɪ˙miˊyñɪnin g̣ɪtkaˊlg̣ɪn nanenaˊta nenapɪn˙aˊn˙aqen Oˊmɪñ kaˊlau väᵋaˊya",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | g̣ = g+U+0323 | ˙ = U+02D9 | ä = a+U+0308 | ᵋ = U+1D4B",
+   "doubt": {
+    "nenapɪn˙aˊn˙aqen": "i may be ɪ",
+    "Oˊmɪñ": "i may be ɪ",
+    "väᵋaˊya": "superscript may be ᵉ"
+   },
+   "second": {
+    "58": {
+     "read": "nenapɪn˙aˊn˙aqen.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "76": {
+     "read": "Oˊmɪñ",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "95": {
+     "read": "väᵋaˊya",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "63": {
+     "read": "nenapɪn˙aˊn˙aqen. Oˊmɪñ",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "23": {
+     "read": "kɪ˙miˊyñɪnin g̣ɪtkaˊlg̣ɪn nanenaˊta",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "84": {
+     "read": "kaˊlau",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "son’s leg therewith bound. All kalau (by the)",
+   "native": "kalau",
+   "second": {
+    "16": {
+     "read": "leg",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "63": {
+     "read": "und.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "grass"
+  },
+  "28": {
+   "text": "kuˊnñunenau, oˊmɪñ g̣ɪtkalqaˊtɪḷau kaˊlau kuˊnñunenau. Vāˊyuk g̣emeˊḷeuḷin,",
+   "native": "kuˊnñunenau oˊmɪñ g̣ɪtkalqaˊtɪḷau kaˊlau kuˊnñunenau Vāˊyuk g̣emeˊḷeuḷin",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | g̣ = g+U+0323 | ɪ = U+026A | ḷ = l+U+0323 | ā = a+U+0304",
+   "second": {
+    "21": {
+     "read": "oˊmɪñ",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "86": {
+     "read": "Vāˊyuk g̣emeˊḷeuḷin,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "8": {
+     "read": "kuˊnñunenau,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "49": {
+     "read": "g̣ɪtkalqaˊtɪḷau kaˊlau kuˊnñunenau.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "eaten, all upon legs coming kalau eaten. Then recovered,",
+   "native": "kalau",
+   "second": {
+    "5": {
+     "read": "eaten,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "54": {
+     "read": "kalau",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "77": {
+     "read": "Then",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "gaᴇnqäᴇuˊlin g̣ɪtkataˊlɪk g̣eˊmg̣e-kyeˊvik ayiˊkvan. G̣emeˊḷeuḷin.",
+   "native": "gaᴇnqäᴇuˊlin g̣ɪtkataˊlɪk g̣eˊmg̣e-kyeˊvik ayiˊkvan G̣emeˊḷeuḷin",
+   "resolved": "g̣ = g+U+0323 | ᴇ = U+1D07 | ä = a+U+0308 | ˊ = U+02CA | ɪ = U+026A | ḷ = l+U+0323 | G̣ = G+U+0323",
+   "second": {
+    "90": {
+     "read": "G̣emeˊḷeuḷin.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "31": {
+     "read": "gaᴇnqäᴇuˊlin g̣ɪtkataˊlɪk g̣eˊmg̣e-kyeˊvik",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "72": {
+     "read": "ayiˊkvan.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "ceased leg suffer at every awakening anew. Recovered.",
+   "second": {
+    "6": {
+     "read": "ceased",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "90": {
+     "read": "Recovered.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "Free Translation."
+  },
+  "33": {
+   "text": "Mitiˊ’s and Creator’s son had pains in his legs. Then Creator said to Mitiˊ, “Wife, fetch my",
+   "native": "Mitiˊ’s Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "4": {
+     "read": "Mitiˊ’s",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "raven coat and raven staff.” Then Creator went out and always looked up at the sky. Then"
+  },
+  "35": {
+   "text": "he flew in the direction of the dawn. Soon he caught sight of a big mountain on the side of"
+  },
+  "36": {
+   "text": "sunrise. He reached that mountain, started to ascend it, and finally went to the very top of it."
+  },
+  "37": {
+   "text": "There he found an assembly of Grasses. All their joints had mouths that were always chewing."
+  },
+  "38": {
+   "text": "“For what are you used?” asked, then, Creator. “Our legs pain us,” answered the Grasses; “and"
+  },
+  "39": {
+   "text": "we eat the kalau that cause the pain.”",
+   "native": "kalau",
+   "second": {
+    "92": {
+     "read": "pain.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "Creator drew that assembly of Grasses out, carried them home, and bound his son’s legs with"
+  },
+  "41": {
+   "text": "them. The Grasses ate all kalau that came upon the legs and caused the pain. Then Creator’s",
+   "native": "kalau"
+  },
+  "42": {
+   "text": "son ceased to suffer with his legs, at every awakening he felt better, and finally recovered."
+  },
+  "43": {
+   "text": "It may be remarked, in connection with this formula, that the grass"
+  },
+  "44": {
+   "text": "mentioned is a species of Equisetaceæ, the joints of which are regarded as mouths",
+   "resolved": "æ = U+00E6"
+  },
+  "45": {
+   "text": "that eat kalau. Grass charmed in this manner is tied around the affected part.",
+   "native": "kalau"
+  }
+ }
+}

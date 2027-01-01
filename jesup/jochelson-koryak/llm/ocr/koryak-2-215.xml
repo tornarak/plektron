@@ -1,0 +1,339 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-215.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-2-215.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-215" HPOS="1114" VPOS="1845" WIDTH="3555" HEIGHT="4702"><TextLine ID="mz_2-215_l1" HPOS="1682" VPOS="1845" WIDTH="2393" HEIGHT="130" BASELINE="1686 1945 4075 1932" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1686 1945 1686 1975 4070 1971 4075 1932 4066 1863 2475 1845 2471 1845 2128 1867 1708 1850 1703 1850 1699 1850 1695 1850 1695 1854 1682 1863 1686 1945"/>
+                        </Shape>
+                        <String CONTENT="VIII. — HOUSEHOLD UTENSILS AND FOOD."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l2" HPOS="1326" VPOS="2093" WIDTH="3325" HEIGHT="121" BASELINE="1330 2184 4651 2175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4621 2127 4578 2123 4534 2119 4278 2119 4226 2093 4222 2093 4218 2093 4213 2093 4170 2114 4031 2093 4027 2093 4023 2093 3971 2114 3819 2093 3815 2093 3697 2114 3580 2093 3576 2093 3572 2093 3489 2114 3437 2093 3433 2093 3429 2093 3424 2093 3333 2114 3307 2093 3303 2093 3299 2093 3294 2093 3190 2114 2908 2097 2904 2097 2900 2097 2895 2097 2861 2123 2674 2123 2644 2097 2640 2097 2635 2097 2631 2097 2276 2119 1894 2097 1890 2097 1885 2097 1842 2119 1356 2097 1352 2097 1348 2097 1343 2097 1343 2101 1326 2114 1330 2184 1330 2214 4647 2205 4651 2175 4643 2127 4621 2127"/>
+                        </Shape>
+                        <String CONTENT="HOUSEHOLD UTENSILS. — The ancient method of making fire, by means"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l3" HPOS="1118" VPOS="2244" WIDTH="3533" HEIGHT="91" BASELINE="1118 2305 4651 2305" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2305 1118 2335 4651 2335 4651 2305 4651 2244 1118 2244 1118 2305"/>
+                        </Shape>
+                        <String CONTENT="of a drill, is at present employed only in religious ceremonies. Since the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l4" HPOS="1114" VPOS="2344" WIDTH="3533" HEIGHT="113" BASELINE="1118 2426 4647 2413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2426 1118 2457 4643 2452 4647 2413 4638 2357 1140 2344 1135 2344 1131 2344 1127 2344 1127 2348 1114 2357 1118 2426"/>
+                        </Shape>
+                        <String CONTENT="fire-drill is esteemed as the most important protector of the family,¹ it may"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l5" HPOS="1114" VPOS="2452" WIDTH="3542" HEIGHT="126" BASELINE="1118 2548 4656 2535" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2548 1118 2578 4651 2565 4656 2535 4647 2478 4382 2452 4378 2452 4374 2452 4369 2452 4339 2478 3828 2478 3758 2452 3754 2452 3750 2452 3593 2474 3546 2452 3541 2452 3537 2452 3533 2452 3442 2478 3182 2457 3177 2457 3173 2457 3112 2483 2865 2483 2835 2457 2830 2457 2826 2457 2540 2457 2536 2457 2531 2457 2527 2457 2501 2478 2475 2457 2471 2457 2466 2457 2462 2457 2163 2461 2158 2461 2154 2461 2128 2483 2054 2461 2050 2461 2046 2461 2041 2461 1972 2483 1829 2461 1825 2461 1820 2461 1755 2483 1729 2461 1725 2461 1721 2461 1716 2461 1114 2474 1118 2548"/>
+                        </Shape>
+                        <String CONTENT="be concluded that the Koryak looked upon fire as a beneficent agent. There"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l6" HPOS="1114" VPOS="2587" WIDTH="3537" HEIGHT="112" BASELINE="1118 2669 4651 2652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2669 1118 2699 4647 2686 4651 2652 4643 2591 1486 2587 1482 2587 1114 2608 1118 2669"/>
+                        </Shape>
+                        <String CONTENT="are sacrifices in honor of the fire; fire is also a mediator between man and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l7" HPOS="1114" VPOS="2695" WIDTH="3542" HEIGHT="117" BASELINE="1118 2786 4656 2777" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2786 1118 2812 4651 2803 4656 2777 4647 2721 4335 2695 4330 2695 4170 2717 4105 2695 4101 2695 4096 2695 4092 2695 4023 2717 3997 2695 3992 2695 3988 2695 3984 2695 3654 2717 3546 2695 3541 2695 3537 2695 3472 2717 3390 2695 3385 2695 3381 2695 3377 2695 3290 2717 3138 2695 3134 2695 3130 2695 3069 2717 3004 2695 3000 2695 2995 2695 2991 2695 2986 2695 2960 2717 2904 2695 2900 2695 2895 2695 2891 2695 2822 2721 2657 2699 2653 2699 2648 2699 2588 2721 1742 2699 1738 2699 1612 2721 1365 2699 1361 2699 1356 2699 1274 2721 1166 2699 1161 2699 1157 2699 1153 2699 1114 2717 1118 2786"/>
+                        </Shape>
+                        <String CONTENT="the deities, since offerings are burned in it.² At the present time the use"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l8" HPOS="1122" VPOS="2842" WIDTH="3534" HEIGHT="100" BASELINE="1122 2907 4656 2907" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2907 1122 2933 4651 2942 4656 2907 4656 2842 1122 2842 1122 2907"/>
+                        </Shape>
+                        <String CONTENT="of sulphur or Swedish matches is quite widespread. Even when obtaining"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l9" HPOS="1118" VPOS="2938" WIDTH="3529" HEIGHT="121" BASELINE="1122 3024 4647 3016" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3024 1122 3059 4643 3059 4647 3016 4638 2959 2882 2938 2878 2938 2874 2938 2813 2959 1157 2942 1153 2942 1148 2942 1144 2942 1118 2955 1122 3024"/>
+                        </Shape>
+                        <String CONTENT="the sacred fire, some Koryak turn the drill for a short time as a formality"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l10" HPOS="1118" VPOS="3059" WIDTH="3533" HEIGHT="117" BASELINE="1122 3146 4651 3133" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3146 1122 3176 4647 3167 4651 3133 4643 3076 2323 3059 2319 3059 2193 3081 1235 3063 1231 3063 1118 3085 1122 3146"/>
+                        </Shape>
+                        <String CONTENT="only, and the fire is really kindled with a match; but they cannot always"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l11" HPOS="1122" VPOS="3180" WIDTH="3534" HEIGHT="113" BASELINE="1122 3263 4656 3263" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3263 1122 3293 4656 3293 4656 3263 4656 3202 4565 3180 4560 3180 4556 3180 4552 3180 4482 3202 4404 3180 4400 3180 4395 3180 4391 3180 4330 3202 4218 3180 4213 3180 4209 3180 4135 3202 3745 3180 3741 3180 3736 3180 3676 3202 3611 3180 3606 3180 3602 3180 3598 3180 3541 3206 2449 3206 2332 3180 2328 3180 2323 3180 2254 3202 2102 3180 2098 3180 2093 3180 2089 3180 2054 3206 1820 3206 1669 3180 1664 3180 1404 3202 1183 3180 1179 3180 1174 3180 1122 3202 1122 3263"/>
+                        </Shape>
+                        <String CONTENT="obtain matches, so that the most common means of obtaining fire is the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l12" HPOS="1118" VPOS="3293" WIDTH="3538" HEIGHT="125" BASELINE="1122 3384 4656 3375" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3384 1122 3418 4651 3410 4656 3375 4647 3319 3524 3293 3520 3293 3381 3315 3303 3293 3299 3293 3294 3293 3143 3315 3034 3293 3030 3293 3026 3293 2965 3315 2904 3293 2900 3293 2895 3293 2765 3319 2653 3297 2648 3297 2228 3319 2197 3297 2193 3297 2189 3297 1833 3297 1829 3297 1682 3319 1469 3297 1465 3297 1460 3297 1378 3319 1244 3297 1239 3297 1118 3323 1122 3384"/>
+                        </Shape>
+                        <String CONTENT="strike-a-light. Although not much used, the strike-a-light seems to have been"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l13" HPOS="1122" VPOS="3436" WIDTH="3534" HEIGHT="99" BASELINE="1122 3501 4656 3501" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3501 1122 3535 4656 3535 4656 3501 4656 3440 1122 3436 1122 3501"/>
+                        </Shape>
+                        <String CONTENT="known to the Koryak prior to their encounter with the Russians, having been"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l14" HPOS="1122" VPOS="3535" WIDTH="3534" HEIGHT="122" BASELINE="1122 3622 4656 3622" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3622 1122 3657 4656 3657 4656 3622 4656 3561 4469 3535 4465 3535 4460 3535 4374 3557 4157 3535 4153 3535 4031 3557 3802 3535 3797 3535 3793 3535 3741 3557 3628 3535 3624 3535 3619 3535 3567 3557 3377 3535 3372 3535 3368 3535 3312 3557 3255 3535 3251 3535 3004 3535 3000 3535 2995 3535 2991 3535 2960 3557 2774 3535 2770 3535 2592 3557 2501 3535 2497 3535 2492 3535 2488 3535 2393 3561 2124 3561 2085 3535 2080 3535 2076 3535 2072 3535 1963 3557 1855 3535 1851 3535 1846 3535 1794 3557 1669 3535 1664 3535 1122 3548 1122 3622"/>
+                        </Shape>
+                        <String CONTENT="introduced by the Tungus, who had received it from the Amur tribes. Even"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l15" HPOS="1122" VPOS="3652" WIDTH="3534" HEIGHT="122" BASELINE="1127 3743 4656 3735" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 3743 1127 3774 4651 3765 4656 3735 4647 3674 2891 3652 2887 3652 2882 3652 2817 3674 1625 3657 1621 3657 1122 3678 1127 3743"/>
+                        </Shape>
+                        <String CONTENT="now, merchants often import from Vladivostok steel and flint of Chinese"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l16" HPOS="1118" VPOS="3774" WIDTH="3546" HEIGHT="138" BASELINE="1122 3865 4664 3856" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3865 1122 3886 1248 3912 1252 3912 1430 3891 2228 3912 2232 3912 2445 3891 3078 3908 3082 3908 3086 3908 3182 3886 3390 3908 3394 3908 3398 3908 3489 3886 3524 3908 3528 3908 3533 3908 3537 3912 3784 3912 3784 3908 3789 3908 3793 3908 3819 3886 3871 3908 3875 3908 3880 3908 3979 3886 4023 3908 4027 3908 4031 3908 4166 3886 4196 3908 4200 3908 4205 3908 4209 3912 4486 3912 4486 3908 4491 3908 4534 3886 4578 3908 4582 3908 4586 3908 4591 3908 4664 3878 4664 3856 4651 3782 3485 3795 3299 3774 3294 3774 3017 3795 2891 3774 2887 3774 2882 3774 2878 3774 2848 3800 2501 3778 2497 3778 2492 3778 2488 3778 2458 3800 2397 3778 2393 3778 2388 3778 1985 3800 1907 3778 1903 3778 1898 3778 1894 3778 1851 3800 1543 3778 1539 3778 1395 3800 1222 3778 1218 3778 1213 3778 1118 3804 1122 3865"/>
+                        </Shape>
+                        <String CONTENT="origin. Tinder is prepared from a fungus which grows on the stumps of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l17" HPOS="1122" VPOS="3912" WIDTH="3538" HEIGHT="100" BASELINE="1127 3982 4660 3973" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 3982 1127 4012 4656 4003 4660 3973 4651 3917 1122 3912 1127 3982"/>
+                        </Shape>
+                        <String CONTENT="birch-trees. The fungus is stripped of its hard outer layer, and the inner"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l18" HPOS="1122" VPOS="4021" WIDTH="3534" HEIGHT="134" BASELINE="1127 4108 4656 4094" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 4108 1127 4134 1421 4155 1426 4155 1430 4155 1434 4155 1465 4134 4651 4134 4656 4094 4647 4029 1794 4021 1790 4021 1122 4042 1127 4108"/>
+                        </Shape>
+                        <String CONTENT="spongy mass is boiled in water. Then it is dried; and a light, brittle, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l19" HPOS="1131" VPOS="4134" WIDTH="1929" HEIGHT="121" BASELINE="1131 4220 3060 4220" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4220 1131 4255 3060 4255 3060 4220 3060 4155 3017 4134 3013 4134 3008 4134 3004 4134 2960 4155 2861 4134 2856 4134 2852 4134 2796 4155 2735 4134 2731 4134 2726 4134 2722 4134 2657 4160 2510 4160 2488 4138 2488 4134 2484 4134 2479 4134 2475 4134 2471 4134 2414 4155 2336 4134 2332 4134 2328 4134 2323 4134 2280 4155 2228 4134 2223 4134 2219 4134 2085 4155 1933 4134 1929 4134 1807 4155 1604 4134 1599 4134 1131 4147 1131 4220"/>
+                        </Shape>
+                        <String CONTENT="highly inflammable punk is thus obtained."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l20" HPOS="1343" VPOS="4272" WIDTH="3317" HEIGHT="104" BASELINE="1343 4337 4660 4337" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 4337 1343 4376 4660 4376 4660 4337 4660 4277 1343 4272 1343 4337"/>
+                        </Shape>
+                        <String CONTENT="Fire-making tools are more often needed by the nomadic Reindeer Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l21" HPOS="1122" VPOS="4394" WIDTH="3534" HEIGHT="117" BASELINE="1127 4454 4656 4463" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 4454 1122 4480 1205 4506 1209 4506 1213 4506 2189 4489 2895 4511 2900 4511 4651 4489 4656 4463 4651 4402 1127 4394 1127 4454"/>
+                        </Shape>
+                        <String CONTENT="than by the sedentary Maritime people. A new fire need rarely be made in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l22" HPOS="1131" VPOS="4519" WIDTH="3516" HEIGHT="113" BASELINE="1131 4576 4647 4576" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4576 1131 4606 1586 4632 1591 4632 1924 4610 3134 4610 3260 4632 3264 4632 3520 4610 3771 4632 3776 4632 3780 4632 3784 4632 3819 4610 3962 4632 3966 4632 4647 4615 4647 4576 4647 4519 1131 4519 1131 4576"/>
+                        </Shape>
+                        <String CONTENT="the underground houses of the Maritime Koryak. The women are very"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l23" HPOS="1127" VPOS="4641" WIDTH="3529" HEIGHT="91" BASELINE="1127 4701 4656 4701" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 4701 1127 4727 4651 4732 4656 4701 4656 4641 1127 4641 1127 4701"/>
+                        </Shape>
+                        <String CONTENT="skilful in keeping up the fire of the hearth. They cover the embers with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l24" HPOS="1122" VPOS="4749" WIDTH="3534" HEIGHT="121" BASELINE="1127 4810 4656 4818" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 4810 1122 4849 1148 4866 1153 4866 1157 4866 1161 4866 2757 4849 2895 4870 2900 4870 4651 4849 4656 4818 4651 4749 1127 4749 1127 4810"/>
+                        </Shape>
+                        <String CONTENT="ashes; and when reviving the fire, they rake it up, put small chips of wood"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l25" HPOS="1131" VPOS="4857" WIDTH="3525" HEIGHT="113" BASELINE="1131 4940 4656 4940" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4940 1131 4966 4651 4970 4656 4940 4656 4879 4565 4857 4560 4857 4556 4857 4430 4879 3849 4857 3845 4857 3667 4879 3559 4857 3554 4857 3398 4879 3342 4857 3338 4857 3333 4857 3329 4857 3268 4879 3190 4857 3186 4857 3182 4857 2973 4879 2791 4857 2787 4857 2783 4857 2687 4879 2575 4857 2570 4857 2566 4857 2523 4879 2466 4857 2462 4857 2458 4857 2245 4879 2059 4857 2054 4857 1877 4879 1573 4857 1569 4857 1460 4879 1348 4857 1343 4857 1339 4857 1335 4857 1304 4883 1131 4883 1131 4940"/>
+                        </Shape>
+                        <String CONTENT="on the glowing embers, and fan them until they burst into flame. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l26" HPOS="1127" VPOS="4970" WIDTH="3529" HEIGHT="121" BASELINE="1131 5061 4656 5052" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 5061 1131 5091 4651 5083 4656 5052 4647 4996 3632 4996 3585 4970 3580 4970 3576 4970 3463 4996 3078 4996 3030 4970 3026 4970 3021 4970 2865 4996 2770 4974 2765 4974 2761 4974 2757 4974 2679 4996 2540 4974 2536 4974 2531 4974 2458 4996 2271 4974 2267 4974 1127 4987 1131 5061"/>
+                        </Shape>
+                        <String CONTENT="Maritime Koryak need fire-tools only on journeys. However, when in posses-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l27" HPOS="1127" VPOS="5122" WIDTH="3533" HEIGHT="91" BASELINE="1127 5182 4660 5182" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 5182 1127 5213 4660 5213 4660 5182 4660 5122 1127 5122 1127 5182"/>
+                        </Shape>
+                        <String CONTENT="sion of matches, they are very fond of striking them to light their lamps or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l28" HPOS="1127" VPOS="5217" WIDTH="3537" HEIGHT="126" BASELINE="1131 5304 4664 5295" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 5304 1131 5343 4660 5321 4664 5295 4656 5221 1196 5217 1192 5217 1187 5217 1127 5239 1131 5304"/>
+                        </Shape>
+                        <String CONTENT="pipes, even when the fire is burning on the hearth. On the other hand, if"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l29" HPOS="1127" VPOS="5338" WIDTH="3537" HEIGHT="117" BASELINE="1131 5421 4664 5412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 5421 1131 5455 4660 5447 4664 5412 4656 5356 1161 5338 1157 5338 1153 5338 1148 5338 1127 5351 1131 5421"/>
+                        </Shape>
+                        <String CONTENT="the fire goes out entirely, and neither match nor tinder is on hand, the ancient"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l30" HPOS="1131" VPOS="5447" WIDTH="3525" HEIGHT="138" BASELINE="1135 5529 4656 5542" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5529 1131 5564 1153 5581 1157 5581 1161 5581 1166 5585 4651 5585 4656 5542 4651 5481 4417 5455 4413 5455 4408 5455 4404 5455 4374 5481 4183 5481 4122 5455 4118 5455 4114 5455 4109 5455 4057 5481 3736 5481 3684 5455 3680 5455 3676 5455 3489 5477 3459 5451 3455 5451 3450 5451 3255 5451 3251 5451 3247 5451 3242 5451 3212 5473 2939 5451 2934 5451 2930 5451 2882 5477 2449 5477 2375 5451 2371 5451 2367 5451 2362 5451 2306 5473 2206 5447 2202 5447 2197 5447 2193 5447 2137 5468 1976 5447 1972 5447 1135 5464 1135 5529"/>
+                        </Shape>
+                        <String CONTENT="method of obtaining fire by means of the drill-bow is resorted to. This,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l31" HPOS="1135" VPOS="5585" WIDTH="1383" HEIGHT="126" BASELINE="1135 5655 2518 5655" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5655 1135 5685 1513 5711 1517 5711 1521 5711 1526 5711 1560 5689 1686 5711 1690 5711 2518 5689 2518 5655 2518 5598 1135 5585 1135 5655"/>
+                        </Shape>
+                        <String CONTENT="however, happens very rarely."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l32" HPOS="1348" VPOS="5707" WIDTH="3321" HEIGHT="130" BASELINE="1348 5776 4669 5776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1348 5776 1348 5811 1547 5811 1578 5832 1582 5832 1586 5832 1591 5832 1972 5811 2232 5832 2236 5837 2540 5837 2540 5832 2544 5832 2549 5832 2579 5811 3156 5832 3160 5832 3164 5832 3251 5811 3294 5832 3299 5832 3303 5832 4252 5811 4486 5832 4491 5832 4495 5832 4539 5811 4569 5832 4573 5832 4578 5832 4582 5832 4586 5832 4669 5806 4669 5776 4669 5707 1348 5707 1348 5776"/>
+                        </Shape>
+                        <String CONTENT="For purposes of lighting, a stone lamp (ᴇˊek) is used. It is made of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l33" HPOS="1127" VPOS="5828" WIDTH="3533" HEIGHT="121" BASELINE="1131 5889 4660 5897" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 5889 1127 5919 1439 5945 1443 5945 2822 5928 2891 5949 2895 5949 2900 5949 4656 5928 4660 5897 4656 5837 1131 5828 1131 5889"/>
+                        </Shape>
+                        <String CONTENT="sandstone, in the shape of a shallow basin. The lamp is placed on a wooden"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l34" HPOS="1131" VPOS="5936" WIDTH="3529" HEIGHT="126" BASELINE="1135 6014 4660 6023" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 6014 1131 6036 1213 6062 1218 6062 1222 6062 4656 6045 4660 6023 4656 5962 1135 5936 1135 6014"/>
+                        </Shape>
+                        <String CONTENT="block or stand from 50 cm. to 60 cm. in height. Fig. 99 represents two"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l35" HPOS="1131" VPOS="6066" WIDTH="3525" HEIGHT="117" BASELINE="1135 6131 4656 6144" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 6131 1131 6166 1157 6183 1161 6183 1166 6183 1170 6183 4651 6170 4656 6144 4651 6079 1135 6066 1135 6131"/>
+                        </Shape>
+                        <String CONTENT="of these lamps and stands, which I obtained from the Maritime Koryak."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l36" HPOS="1326" VPOS="6322" WIDTH="1834" HEIGHT="121" BASELINE="1330 6378 3160 6396" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1330 6378 1326 6413 1786 6443 1790 6443 3156 6430 3160 6396 3156 6339 1330 6322 1330 6378"/>
+                        </Shape>
+                        <String CONTENT="¹ See Part I, pp. 33-36; Figs. 2, 3; Plate VI, opp. p. 79."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l37" HPOS="3632" VPOS="6331" WIDTH="460" HEIGHT="121" BASELINE="3637 6391 4092 6400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4070 6365 4062 6335 3637 6331 3637 6391 3632 6422 3862 6452 3867 6452 4088 6430 4092 6400 4092 6391 4070 6365"/>
+                        </Shape>
+                        <String CONTENT="² Ibid., p. 98."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-215_l38" HPOS="2787" VPOS="6439" WIDTH="226" HEIGHT="108" BASELINE="2787 6504 3013 6504" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2787 6504 2787 6547 3013 6547 3013 6504 3013 6439 2787 6439 2787 6504"/>
+                        </Shape>
+                        <String CONTENT="[565]"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

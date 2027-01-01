@@ -1,0 +1,17 @@
+{"ref": "1-084",
+ "reviewed": {"file": "mz/zones/koryak-1-084.xml",
+              "bands_sha256": "a52e7f45884fd1f1156d28ed784b9bb384cc8cf8709c2c77ad6c0afe1e4678fe",
+              "lines_sha256": "77f65602668c8980c1c2283493df16db2a5bb4200fce6d086d65829bb45dfc8c"},
+ "bands": 5,
+ "edits": [
+   {"op": "split", "line": 26, "label": "MainZone-Other",
+    "why": "the incantation's two-line title (lines 24-25) is a band of its own, and 'Text.' at line 26 is a heading of its own band, not part of the title band"},
+   {"op": "split", "line": 27, "label": "MainZone-Other",
+    "why": "the glossed passage runs as one MainZone-Other band from the first Koryak line (27) through the last row of gloss (35); 'Text.' (line 26) is its own heading band"},
+   {"op": "split", "line": 36, "label": "MainZone-Other",
+    "why": "'Free Translation.' (line 36) is a heading band of its own, separate from the glossed passage above and the translation below"},
+   {"op": "split", "line": 37, "label": "MainZone-P",
+    "why": "line 37 is set in ~200 px (hpos 1600 vs 1404 at line 38): the free translation is a paragraph, MainZone-P, though in small type"}
+ ],
+ "notes": [],
+ "questions": []}

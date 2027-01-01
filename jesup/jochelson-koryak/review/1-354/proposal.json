@@ -1,0 +1,223 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "footnotes": {
+  "note": "Line 2 carries a raised asterisk footnote mark after 'Woman.'; its note is not printed on this page."
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "310"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "116. Emeˊmqut and White-Whale-Woman.*",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "74": {
+     "read": "White-Whale-Woman.*",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "It was at the time when Big-Raven (Quikɪnn˙aˊqu) lived. A small spider",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "4": {
+   "text": "(kuˊthukut) was his sister, and her name was Amɪˊḷḷu. Pičvuˊčin¹ wished to",
+   "native": "kuˊthukut Amɪˊḷḷu Pičvuˊčin",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ḷ = l+U+0323 | č = c+U+030C",
+   "as_printed": {
+    "Amɪˊḷḷu": "small-capital ɪ, as on line 30; the list of names, 2-485, prints i"
+   }
+  },
+  "5": {
+   "text": "marry her. At that time Big-Raven became very ill, and was unable to leave"
+  },
+  "6": {
+   "text": "his bed. “Pičvuˊčin,” he said, “you are my brother-in-law-to-be. Do something",
+   "native": "Pičvuˊčin",
+   "resolved": "č = c+U+030C | ˊ = U+02CA"
+  },
+  "7": {
+   "text": "for me, go in search of my illness.” Pičvuˊčin beat his drum, found the illness,",
+   "native": "Pičvuˊčin",
+   "resolved": "č = c+U+030C | ˊ = U+02CA"
+  },
+  "8": {
+   "text": "and said to Big-Raven, “Take your team to-morrow and go to the seashore.”"
+  },
+  "9": {
+   "text": "In the morning Big-Raven started with his team of dogs. After a while he"
+  },
+  "10": {
+   "text": "was able to sit erect upon the sledge; then he tried to stand up; and soon"
+  },
+  "11": {
+   "text": "he was able to run along, and direct his dogs. At the mouth of the river"
+  },
+  "12": {
+   "text": "he saw a water-hole, and in that hole he found a White-Whale woman, Mitiˊ",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "13": {
+   "text": "by name, whom he took for his wife. He carried her home. In due time"
+  },
+  "14": {
+   "text": "she gave birth to Emeˊmqut, who soon grew to be a man, and also took a",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "15": {
+   "text": "White-Whale woman for his wife. Then Emeˊmqut went for a walk, and",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "16": {
+   "text": "found there Withered-Grass-Woman (Iˊrir-veᵋˊay-ñeˊwut²), whom he also took",
+   "native": "Iˊrir-veᵋˊay-ñeˊwut",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | ñ = n+U+0303",
+   "doubt": {
+    "Iˊrir-veᵋˊay-ñeˊwut": "ᵋ after ve may be ᵉ (e_2)"
+   },
+   "second": {
+    "58": {
+     "read": "(Iˊrir-veᵋˊay-ñeˊwut ²),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "for his wife. After that he brought home Fire-Woman (Yɪntaˊro-ñaˊwut²), and",
+   "native": "Yɪntaˊro-ñaˊwut",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "18": {
+   "text": "then Kɪnčesaˊtɪ-ñaˊwut.",
+   "native": "Kɪnčesaˊtɪ-ñaˊwut",
+   "resolved": "ɪ = U+026A | č = c+U+030C | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "19": {
+   "text": "These four women lived together without quarrelling, until finally Emeˊm-",
+   "native": "Emeˊm-",
+   "resolved": "ˊ = U+02CA"
+  },
+  "20": {
+   "text": "qut found Dawn-Woman (Tñe-ñeˊwut). She began to quarrel with all the",
+   "native": "qut Tñe-ñeˊwut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "21": {
+   "text": "others. The White-Whale woman said, “I am his first wife. I am the oldest"
+  },
+  "22": {
+   "text": "woman. I will go away.” Big-Raven’s people sat up for several nights watch-"
+  },
+  "23": {
+   "text": "ing, to prevent her leaving the house. At last Big-Raven’s lids dropped, and"
+  },
+  "24": {
+   "text": "he said, “I want to sleep.”"
+  },
+  "25": {
+   "text": "Then she ran away. She reached a lake, and there her heart was swal-"
+  },
+  "26": {
+   "text": "lowed by a seal. She transformed herself into a man, and married a woman"
+  },
+  "27": {
+   "text": "of the Fly-Agaric people. Emeˊmqut went in search of her. While on his",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "28": {
+   "text": "way, he found a brook from which he wanted to take a drink of water. He"
+  },
+  "29": {
+   "text": "smelled smoke coming up from beneath. He looked down, and saw a house"
+  },
+  "30": {
+   "text": "on the bottom. His aunt Amɪˊḷḷu, and her servant Kɪhɪˊḷḷu, were sitting side",
+   "native": "Amɪˊḷḷu Kɪhɪˊḷḷu",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ḷ = l+U+0323",
+   "as_printed": {
+    "Kɪhɪˊḷḷu": "small-capital ɪ twice; the list of names, 2-486, prints i"
+   }
+  },
+  "31": {
+   "text": "by side in the house. While he was drinking from the brook, his tears fell"
+  },
+  "32": {
+   "text": "into the water, and dropped right through into his aunt’s house, moistening"
+  },
+  "33": {
+   "text": "the people below."
+  },
+  "34": {
+   "text": "“Oh!” they said, “it is raining.” They looked upward, and saw the man"
+  },
+  "35": {
+   "text": "drinking. “Oh!” they said, “there is a guest.” Then Kɪhɪˊḷḷu said, “Shut",
+   "native": "Kɪhɪˊḷḷu",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ḷ = l+U+0323",
+   "second": {
+    "78": {
+     "read": "Kɪhɪˊḷḷu",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "your eyes, and come down.” He closed his eyes, and immediately found a"
+  },
+  "37": {
+   "text": "ladder by which he could descend. “Give him food,” said Amɪˊḷḷu. The",
+   "native": "Amɪˊḷḷu",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ḷ = l+U+0323"
+  },
+  "38": {
+   "text": "servant picked up a tiny minnow from the floor, in the corner, all split and"
+  },
+  "39": {
+   "text": "¹ The hunting-deity (see p. 118)."
+  },
+  "40": {
+   "text": "² The ending -ñeˊwut or -ñaˊwut means “woman.” It is the dialectis form, corresponding to -ñeˊut or",
+   "native": "-ñeˊwut -ñaˊwut -ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "meaning": {
+    "-ñeˊwut": "woman",
+    "-ñaˊwut": "woman"
+   },
+   "as_printed": {
+    "-ñeˊwut": "scan shows the w printed: -ñeˊwut",
+    "-ñaˊwut": "scan shows the w printed: -ñaˊwut"
+   },
+   "second": {
+    "17": {
+     "read": "-ñeˊwut",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "28": {
+     "read": "-ñaˊwut",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "misprint": {
+    "dialectis": "dialectic"
+   }
+  },
+  "41": {
+   "text": "-ñaˊut of other localities (see p. 21, Footnote 3).",
+   "native": "-ñaˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  }
+ }
+}

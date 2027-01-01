@@ -1,0 +1,219 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "358"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "appearance, are in the Koryak tales divided into two separate episodes, —"
+  },
+  "3": {
+   "text": "into tales about Big-Raven’s daughter marrying a dog;¹ and those about dogs,"
+  },
+  "4": {
+   "text": "which, in the absence of their masters (Big-Raven’s family), put on embroidered"
+  },
+  "5": {
+   "text": "coats, and beat the drum.²"
+  },
+  "6": {
+   "text": "In a common episode from the Indian cycle of tales about the Mink, it"
+  },
+  "7": {
+   "text": "is told that a hero ascends to heaven by means of a chain of arrows. In the"
+  },
+  "8": {
+   "text": "Koryak tales, this chain is reduced to one arrow sent up to heaven, which"
+  },
+  "9": {
+   "text": "thus makes a road leading upward. The place of the American mink, which"
+  },
+  "10": {
+   "text": "does not occur in northeastern Asia, is apparently filled in the Koryak tales"
+  },
+  "11": {
+   "text": "by the ermine."
+  },
+  "12": {
+   "text": "In place of the Eskimo and Indian tales about the lover who goes at"
+  },
+  "13": {
+   "text": "night to a certain girl, who makes a mark on the visitor, and thus discovers"
+  },
+  "14": {
+   "text": "in the morning that he is her brother, we have tales about Emeˊmqut marrying",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "in the morning that he is her brother, we have tales about {Eme'mqut} marrying"
+  },
+  "15": {
+   "text": "his sister. It should be remarked that in the former as well as in the latter"
+  },
+  "16": {
+   "text": "tales, the brother figures as the cause of the incest, and the sister considers"
+  },
+  "17": {
+   "text": "it a disgrace. But in one Chukchee tale³ it is the sister who induces her"
+  },
+  "18": {
+   "text": "brother, in a fraudulent manner, to enter into a culpable union with her, just"
+  },
+  "19": {
+   "text": "as in the Greek myth about Hippolytus and his step-mother Phædra."
+  },
+  "20": {
+   "text": "The episode about the daughter hidden in a bead, who remains upon the"
+  },
+  "21": {
+   "text": "body of her dead mother,⁴ recalls the Indian tale about a dead woman giving"
+  },
+  "22": {
+   "text": "birth to a live child.⁵"
+  },
+  "23": {
+   "text": "SUMMARY OF COMPARISONS. — A concordance of episodes of Koryak myths"
+  },
+  "24": {
+   "text": "is given on pp. 363-382. From this it appears, that, out of 122 episodes,"
+  },
+  "25": {
+   "text": "there occur in"
+  },
+  "26": {
+   "text": "(1) Old-World mythology 8",
+   "second": {
+    "78": {
+     "read": "8",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "(2) Eskimo “ 12",
+   "second": {
+    "63": {
+     "read": "“ 12",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "(3) Indian “ 75",
+   "second": {
+    "63": {
+     "read": "“ 75",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "(4) Indian and Eskimo mythology 10"
+  },
+  "30": {
+   "text": "(5) Indian and Old-World mythology 9",
+   "second": {
+    "84": {
+     "read": "9",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "(6) Indian, Eskimo, and Old-World mythology 8",
+   "second": {
+    "87": {
+     "read": "8",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "(7) Eskimo and Old-World mythology 0",
+   "second": {
+    "84": {
+     "read": "o",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "33": {
+   "text": "122"
+  },
+  "34": {
+   "text": "In summing up the elements of the Indian, Eskimo, and Old-World myths,"
+  },
+  "35": {
+   "text": "we have"
+  },
+  "36": {
+   "text": "102 Indian episodes, or 84 per cent."
+  },
+  "37": {
+   "text": "30 Eskimo “ “ 24 “",
+   "second": {
+    "44": {
+     "read": "Eskimo “ “",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "88": {
+     "read": "24 “",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "38": {
+   "text": "25 Old-World “ “ 20 “",
+   "second": {
+    "45": {
+     "read": "Old-World “ “",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "90": {
+     "read": "20 “",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "It is very interesting to note that we have no episodes common to the"
+  },
+  "40": {
+   "text": "Old-World and the Eskimo only, and we conclude that the elements of Old-"
+  },
+  "41": {
+   "text": "World myths found in the Eskimo mythology reached the Eskimo through"
+  },
+  "42": {
+   "text": "the medium of the Indian or Chukchee."
+  },
+  "43": {
+   "text": "¹ Tale 33, p. 183."
+  },
+  "44": {
+   "text": "² Tale 2, p. 127."
+  },
+  "45": {
+   "text": "³ Bogoras, Chukchee Materials, p. 172."
+  },
+  "46": {
+   "text": "⁴ Tale 81, p. 248."
+  },
+  "47": {
+   "text": "⁵ Boas, Indianische Sagen, pp. 65, 170, 272, 290.",
+   "note": "footnote mark ⁵ at the head of the note is heavily inked and worn; supplied from its place as the fifth note",
+   "class": "print",
+   "second": {
+    "1": {
+     "read": "□",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

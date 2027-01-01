@@ -1,0 +1,202 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "216"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "is living with her son.” His father said, “Go and bring them over here.”"
+  },
+  "3": {
+   "text": "They were brought, and from that time on they lived together with Emeˊmqut.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "They were brought, and from that time on they lived together with {Eme'mqut}."
+  },
+  "4": {
+   "text": "That’s all."
+  },
+  "5": {
+   "text": "Told by Kĭluˊ, a Maritime Koryak woman, in the village",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "Told by {Ki)lu'}, a Maritime Koryak woman, in the village",
+   "second": {
+    "20": {
+     "read": "Kĭluˊ,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "of Paren, October 28, 1900.",
+   "native": "Paren"
+  },
+  "7": {
+   "text": "57. The Old Woman and the Kamaks.",
+   "native": "Kamaks"
+  },
+  "8": {
+   "text": "Once upon a time there lived an old woman by name Wuoˊnem-ñeˊut.",
+   "native": "Wuoˊnem-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "Once upon a time there lived an old woman by name {?Wuo'nem-n~e'ut}."
+  },
+  "9": {
+   "text": "She had two little grand-daughters. One evening she said to her grand-children,"
+  },
+  "10": {
+   "text": "“I am going out, do not follow me.” She drew her fish-spear with double"
+  },
+  "11": {
+   "text": "bone point from under the cross-beam of the house, and went out. She listened,"
+  },
+  "12": {
+   "text": "and heard the voice of a kamak up the stream saying, “We shall soon eat",
+   "native": "kamak"
+  },
+  "13": {
+   "text": "them up.”"
+  },
+  "14": {
+   "text": "The old woman ran down to the river and lay down on the bank. Then"
+  },
+  "15": {
+   "text": "she saw the kamaks sailing upstream in a skin boat, and heard them saying",
+   "native": "kamaks"
+  },
+  "16": {
+   "text": "to each other, “The women are asleep now, we can easily devour them, we"
+  },
+  "17": {
+   "text": "must hurry and reach the bank quickly.”"
+  },
+  "18": {
+   "text": "The kamaks landed. Then the woman arose, and cried, “You want to",
+   "native": "kamaks"
+  },
+  "19": {
+   "text": "eat me, but you will not be able to. I am a woman shaman.” When the"
+  },
+  "20": {
+   "text": "kamaks heard this, they ran back quickly to their skin boat and sailed away.",
+   "native": "kamaks"
+  },
+  "21": {
+   "text": "The old woman waited until the talk of the kamaks had ceased, and then",
+   "native": "kamaks"
+  },
+  "22": {
+   "text": "went home. That’s all."
+  },
+  "23": {
+   "text": "Told by Yoˊkowaaña, a Maritime Koryak girl, in the",
+   "native": "Yoˊkowaaña",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "Told by {Yo'kowaan~a}, a Maritime Koryak girl, in the"
+  },
+  "24": {
+   "text": "village of Kuel, October 10, 1900.",
+   "native": "Kuel"
+  },
+  "25": {
+   "text": "58. Yiñeˊa-ñeˊut’s Marriage with a Monster.",
+   "native": "Yiñeˊa-ñeˊut’s",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "58. {Yin~e'a-n~e'ut}’s Marriage with a Monster."
+  },
+  "26": {
+   "text": "Yiñeˊa-ñeˊut and Kĭluˊ went to pick berries. Yiñeˊa-ñeˊut noticed some",
+   "native": "Yiñeˊa-ñeˊut Kĭluˊ Yiñeˊa-ñeˊut",
+   "resolved": "ĭ = i+U+0306 | ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "{Yin~e'a-n~e'ut} and {Ki)lu'} went to pick berries. {Yin~e'a-n~e'ut} noticed some"
+  },
+  "27": {
+   "text": "one, and shouted, “Who is standing there?” Kĭluˊ glanced up, and saw",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "one, and shouted, “Who is standing there?” {Ki)lu'} glanced up, and saw"
+  },
+  "28": {
+   "text": "nothing; for as soon as she looked, the man let himself fall to the ground."
+  },
+  "29": {
+   "text": "Yiñeˊa-ñeˊut saw him, but Kĭluˊ could not see him. They went on. Yiñeˊa-",
+   "native": "Yiñeˊa-ñeˊut Kĭluˊ Yiñeˊa-",
+   "resolved": "ĭ = i+U+0306 | ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "{Yin~e'a-n~e'ut} saw him, but {Ki)lu'} could not see him. They went on. {Yin~e'a}-",
+   "second": {
+    "94": {
+     "read": "Yiñeˊa-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Yiñeˊañeˊut": "Yiñeˊa- at the end of this line, hyphen printed; ñeˊut begins the next line"
+   }
+  },
+  "30": {
+   "text": "ñeˊut shouted again, “Who goes there?” Kĭluˊ looked up and saw nothing.",
+   "native": "ñeˊut Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "{?n~e'ut} shouted again, “Who goes there?” {Ki)lu'} looked up and saw nothing."
+  },
+  "31": {
+   "text": "She said, “Why do you deceive me? Nobody is there.” Yiñeˊa-ñeˊut said,",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "She said, “Why do you deceive me? Nobody is there.” {Yin~e'a-n~e'ut} said,"
+  },
+  "32": {
+   "text": "“I see him; but as soon as you look up, he lets himself fall to the ground.”"
+  },
+  "33": {
+   "text": "Yiñeˊa-ñeˊut said, “Let us go back home.” They arrived home and made a",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "{Yin~e'a-n~e'ut} said, “Let us go back home.” They arrived home and made a"
+  },
+  "34": {
+   "text": "fire. Then they heard a noise. Right after that the monster Causing-to-"
+  },
+  "35": {
+   "text": "Shudder (Čeñtiˊñitalaᵋn) entered, and sat down at Kĭluˊ’s side. Kĭluˊ pushed",
+   "native": "Čeñtiˊñitalaᵋn Kĭluˊ’s Kĭluˊ",
+   "resolved": "Č = C+U+030C | ĭ = i+U+0306 | ñ = n+U+0303 | ˊ = U+02CA | ᵋ = U+1D4B",
+   "meaning": {
+    "Čeñtiˊñitalaᵋn": "Causing-to-Shudder"
+   },
+   "doubt": {
+    "Čeñtiˊñitalaᵋn": "the raised letter may be ᵉ, not ᵋ"
+   },
+   "as_typed": "Shudder ({?C^en~ti'n~italae_1n}) entered, and sat down at {Ki)lu'}’s side. {Ki)lu'} pushed",
+   "second": {
+    "21": {
+     "read": "(Čeñtiˊñitalaᵋn)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "him to her cousin, and said, “You saw him before, now let him sit near you.”"
+  },
+  "37": {
+   "text": "The monster lay down to sleep with Yiñeˊa-ñeˊut. When they fell asleep,",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "The monster lay down to sleep with {Yin~e'a-n~e'ut}. When they fell asleep,"
+  },
+  "38": {
+   "text": "Kĭluˊ slunk away. She ran through woods and bushes, which tore her clothing.",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "{Ki)lu'} slunk away. She ran through woods and bushes, which tore her clothing."
+  }
+ }
+}

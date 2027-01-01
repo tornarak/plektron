@@ -1,0 +1,9 @@
+{"ref": "1-343",
+ "reviewed": {"file": "mz/zones/koryak-1-343.xml", "bands_sha256": "a217b5f8ed1eb30c8a919b76545889d32743d3b22ee52e7e57c2671e54c646e3",
+              "lines_sha256": "0164c51861e26d1493b3ccee7394af2d4e8d223ff0ee9cfd23ff19a7617d2a8e"},
+ "bands": 10,
+ "edits": [
+   {"op": "split", "line": 16, "label": "MainZone-P", "why": "line 16 opens a new paragraph: zoom shows 'Yñe'a-ñe'ut' set in from the margin (~170 px), so the band splits here and the new part is MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

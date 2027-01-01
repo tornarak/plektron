@@ -1,0 +1,10 @@
+{"ref": "1-310",
+ "reviewed": {"file": "mz/zones/koryak-1-310.xml", "bands_sha256": "7379f7a8d57e6bac011a62d16be3b2c7a85e7ae2f559b7e2da8114c28cf1ee30",
+              "lines_sha256": "d5f57d5238400b20bb9528ae1037eef05cde47500817e04d8250dbdf1ff463ec"},
+ "bands": 10,
+ "edits": [
+   {"op": "absorb", "line": 39, "into": "above",
+    "why": "line 39 ('of Kamenskoye, December, 1900.') is the second line of the 'Told by …' attribution the convention makes one MainZone-Other band of its own with its second line; the machine left it in no band, while band 10 holds only line 38"}
+ ],
+ "notes": [],
+ "questions": []}

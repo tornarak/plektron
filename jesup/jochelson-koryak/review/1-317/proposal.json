@@ -1,0 +1,189 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "273"
+  },
+  "2": {
+   "text": "Fog-Man, and said, “Here are my beads. My daughter is concealed in one"
+  },
+  "3": {
+   "text": "of them. Let her grow up at your house. When she is grown up, you may"
+  },
+  "4": {
+   "text": "marry her.”"
+  },
+  "5": {
+   "text": "Twilight-Man asked her, “What have you there?” And she replied, “You"
+  },
+  "6": {
+   "text": "left me with child, and in your absence I was delivered of a daughter, and"
+  },
+  "7": {
+   "text": "hid her in one of my beads.” Then Twilight-Man and Čan˙aˊi-ñaˊut went home",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "8": {
+   "text": "and lived as before, and his mother again cared for her daughter-in-law."
+  },
+  "9": {
+   "text": "Emeˊmqut and Fog-Man went to Lower Village. Emeˊmqut courted Fog-",
+   "native": "Emeˊmqut Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "10": {
+   "text": "Man’s sister, Fog-Woman. He married her there, and took her to his home."
+  },
+  "11": {
+   "text": "One day Čan˙aˊi-ñaˊut said to her husband, “Go and get your second wife.”",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "12": {
+   "text": "Her husband, answered, “What for? I am not going to do so, she has lost"
+  },
+  "13": {
+   "text": "her nose.” So they lived. That’s all."
+  },
+  "14": {
+   "text": "Told by Anne Qačiˊlqut, a Maritime Koryak woman of",
+   "native": "Qačiˊlqut",
+   "resolved": "č = c+U+030C | ˊ = U+02CA"
+  },
+  "15": {
+   "text": "the village of Kamenskoye, Dec. 27, 1900."
+  },
+  "16": {
+   "text": "94. Fog-Man and Driftwood-Woman."
+  },
+  "17": {
+   "text": "Big-Raven (Quikɪnn˙aˊqu) lived with his wife Mitiˊ. A daughter, Yiñeˊa-",
+   "native": "Quikɪnn˙aˊqu Mitiˊ Yiñeˊa-",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_printed": {
+    "Yiñeˊañeˊut": "scan prints Yiñeˊa- at line 17 end and ñeˊut at line 18 start, hyphen at line break"
+   },
+   "second": {
+    "94": {
+     "read": "Yiñeˊa-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "ñeˊut, was born to them; then a son, Emeˊmqut; then a son, Big-Light",
+   "native": "ñeˊut Emeˊmqut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "19": {
+   "text": "(Qeskɪn˙aˊqu); then other children were born. Their son Emeˊmqut grew up.",
+   "native": "Qeskɪn˙aˊqu Emeˊmqut",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "20": {
+   "text": "He began to kill wild reindeer. He would bring reindeer every day from the"
+  },
+  "21": {
+   "text": "chase. His mother, Mitiˊ, used to put the fattest parts of the reindeer into",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "22": {
+   "text": "bags, and hide them in the storehouse. The children would always ask their"
+  },
+  "23": {
+   "text": "mother, “For whom do you save those bags of meat?” but she would say"
+  },
+  "24": {
+   "text": "nothing in reply."
+  },
+  "25": {
+   "text": "Once Big-Raven went outdoors, looked at the sea, and saw that a light"
+  },
+  "26": {
+   "text": "fog was coming up from it. Soon he beheld through the fog a skin boat"
+  },
+  "27": {
+   "text": "with people in it. They were paddling. When the boat came nearer, he"
+  },
+  "28": {
+   "text": "shouted into the house, “Somebody is coming to us!” Everybody left the"
+  },
+  "29": {
+   "text": "house to meet the guests. The boat landed; and it turned out that, with the"
+  },
+  "30": {
+   "text": "exception of one old woman, all the new-comers were men. Big-Raven saw"
+  },
+  "31": {
+   "text": "that it was Fog-Man (Yɪñaˊmtɪlaᵋn) who had come. All the visitors were",
+   "native": "Yɪñaˊmtɪlaᵋn",
+   "resolved": "ɪ = U+026A | ñ = n+U+0303 | ˊ = U+02CA | ᵋ = U+1D4B",
+   "second": {
+    "38": {
+     "read": "(Yɪñaˊmtɪlaᵋn)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "asked into the house. Among them was also Fog-Man’s father, Attaˊgʻen.",
+   "native": "Attaˊgʻen",
+   "resolved": "ˊ = U+02CA | ʻ = U+02BB",
+   "second": {
+    "92": {
+     "read": "Attaˊgen.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "doubt": {
+    "Attaˊgʻen.": "a raised mark after the g, broken: ʻ, or a speck?"
+   }
+  },
+  "33": {
+   "text": "He said to Big-Raven, “I have brought my son to you to serve for your daughter."
+  },
+  "34": {
+   "text": "Would you rather have me leave my son with you, or shall I take your"
+  },
+  "35": {
+   "text": "daughter along?” To this Big-Raven replied, “You may take my daughter"
+  },
+  "36": {
+   "text": "along with you.” Then they got Yiñeˊa-ñeˊut ready for the voyage. Mitiˊ",
+   "native": "Yiñeˊa-ñeˊut Mitiˊ",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "37": {
+   "text": "took the bags with pieces of fat reindeer-meat from the storehouse. At last"
+  },
+  "38": {
+   "text": "Mitiˊ had finished her preparations; and she said to her daughter, “There are",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "39": {
+   "text": "clothing and fat meat in these bags and sacks. Take them to your bride-"
+  },
+  "40": {
+   "text": "groom’s house.” Thus Fog-Man got Yiñeˊa-ñeˊut, and carried her away in",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "41": {
+   "text": "his skin boat. Yiñeˊa-ñeˊut was still almost a little girl.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "42": {
+   "text": "35—JESUP NORTH PACIFIC EXPED., VOL. VI."
+  }
+ }
+}

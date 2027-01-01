@@ -1,0 +1,97 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "664"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "them resemble the heads of seals. The carvings do not show any oars, either"
+  },
+  "3": {
+   "text": "in the large skin boat or in the small boat. The middle of the high-relief",
+   "note": "ink blot covers the first l of 'small'; the second l is intact and the blot's ink is an artifact, not a letter",
+   "class": "artifact",
+   "as_printed": {
+    "small": "sma[ink blot]l — a blot covers the first l, the second l is intact"
+   },
+   "second": {
+    "48": {
+     "read": "sma□l",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "carving represents a bear approaching a ringed-seal (Phoca hispida), which"
+  },
+  "5": {
+   "text": "was evidently left on the ground by the receding tide."
+  },
+  "6": {
+   "text": "Fig. 180, a, represents a large skin boat with oarsmen, and is carved"
+  },
+  "7": {
+   "text": "from walrus-tusk. It was obtained in the settlement of Big Itkana (Penshina"
+  },
+  "8": {
+   "text": "Bay). According to the Koryak, it was made in that settlement; but it is"
+  },
+  "9": {
+   "text": "very strange that the shape of the boat, the prow being wider than the stern,"
+  },
+  "10": {
+   "text": "should resemble the Koryak skin boat of Bering Sea. This is shown by the"
+  },
+  "11": {
+   "text": "position of the man at the stern and the four oarsmen sitting with their faces"
+  },
+  "12": {
+   "text": "toward the stern. A child is shown sitting in the bottom of the boat, near"
+  },
+  "13": {
+   "text": "the stern. Fig. 180, b, is a carving made at Opuka (Bering Sea), from"
+  },
+  "14": {
+   "text": "walrus-tusk, and represents an ice-floe with six walrus on it, and two hunters"
+  },
+  "15": {
+   "text": "close by, their guns resting on supports and levelled. The seal-skin boat of"
+  },
+  "16": {
+   "text": "the hunters, with the broad prow of the Bering Sea type, is also on the ice-floe."
+  },
+  "17": {
+   "text": "Fig. 181 shows a carving of walrus-tusk from Paren (Penshina Bay), and"
+  },
+  "18": {
+   "text": "represents a sledge drawn by six dogs, with the driver and his whip, the"
+  },
+  "19": {
+   "text": "latter serving as a brake. The sledge, dog, harness, and base are all carved"
+  },
+  "20": {
+   "text": "from one piece, while the driver and his whip are carved separately. It is"
+  },
+  "21": {
+   "text": "interesting to compare the driver of this sledge with an Eskimo figure (made"
+  },
+  "22": {
+   "text": "of ivory)¹ from Point Barrow, representing a man in sitting position. Both"
+  },
+  "23": {
+   "text": "carvings are very much alike."
+  },
+  "24": {
+   "text": "Fig. 182, carved from walrus-tusk at Paren (Penshina Bay), is a specimen"
+  },
+  "25": {
+   "text": "¹ See Murdoch, The Point Barrow Eskimo, Fig. 394, p. 396."
+  }
+ }
+}

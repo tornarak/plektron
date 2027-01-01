@@ -1,0 +1,11 @@
+{"ref": "2-072",
+ "reviewed": {"file": "mz/zones/koryak-2-072.xml",
+              "bands_sha256": "371b6013667a703ac96ff5846b09cef74e3ffd075a6d7eab19a9d1cfc33f1221",
+              "lines_sha256": "171dd09d2deeba81f910e9860e32ff9012dfbf0480935294f32d683a5b2d7f1e"},
+ "bands": 13,
+ "edits": [
+   {"op": "split", "line": 24, "label": "MainZone-P",
+    "why": "line 24 starts with '51. Kakhtana.' and its box begins at x=1382, ~220 px in from the 1157-1170 px left margin of the flush lines 25-27: it opens a new paragraph, so band 9 holds two paragraphs and splits here (MainZone-P)."}
+ ],
+ "notes": [],
+ "questions": []}

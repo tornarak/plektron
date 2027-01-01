@@ -1,0 +1,275 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-207.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-207.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-207" HPOS="1140" VPOS="1187" WIDTH="3563" HEIGHT="5378"><TextLine ID="mz_2-207_l1" HPOS="2315" VPOS="1187" WIDTH="1209" HEIGHT="108" BASELINE="2315 1256 3524 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3489 1187 2315 1187 2315 1256 2315 1295 3524 1295 3524 1256 3515 1217 3489 1187"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l2" HPOS="4495" VPOS="1191" WIDTH="195" HEIGHT="104" BASELINE="4495 1265 4690 1265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4677 1191 4495 1191 4495 1265 4495 1295 4690 1295 4690 1265 4690 1196 4677 1191"/>
+                        </Shape>
+                        <String CONTENT="559"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l3" HPOS="1157" VPOS="1386" WIDTH="3542" HEIGHT="109" BASELINE="1161 1469 4699 1451" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 1469 1161 1495 4695 1482 4699 1451 4690 1386 1157 1386 1161 1469"/>
+                        </Shape>
+                        <String CONTENT="Fig. 135. They were inserted in the arrow-shaft, to which they were tied"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l4" HPOS="1157" VPOS="1508" WIDTH="3538" HEIGHT="104" BASELINE="1157 1577 4695 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 1577 1157 1612 4690 1612 4695 1577 4686 1508 1157 1512 1157 1577"/>
+                        </Shape>
+                        <String CONTENT="with sinew-thread. Bone arrows made of bone of the whale, reindeer, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l5" HPOS="1153" VPOS="1629" WIDTH="3537" HEIGHT="104" BASELINE="1157 1694 4690 1685" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 1694 1157 1733 4686 1724 4690 1685 4677 1629 1153 1633 1157 1694"/>
+                        </Shape>
+                        <String CONTENT="walrus and mammoth ivory have been preserved by many Koryak, but they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l6" HPOS="1148" VPOS="1750" WIDTH="3551" HEIGHT="100" BASELINE="1153 1819 4699 1811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 1819 1153 1850 4695 1841 4699 1811 4686 1750 1148 1754 1153 1819"/>
+                        </Shape>
+                        <String CONTENT="are not often used in hunting. Bone of whale was employed principally for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l7" HPOS="1148" VPOS="1845" WIDTH="3547" HEIGHT="126" BASELINE="1153 1941 4695 1928" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 1941 1153 1971 4690 1962 4695 1928 4690 1871 4638 1845 4634 1845 4630 1845 4625 1845 4582 1867 4343 1845 4339 1845 4335 1845 4283 1867 4239 1845 4235 1845 4231 1845 4092 1867 4036 1845 4031 1845 4027 1845 4023 1845 3949 1867 3880 1845 3875 1845 3871 1845 3867 1845 3823 1867 3736 1845 3732 1845 3728 1845 3507 1871 3429 1850 3424 1850 3420 1850 3255 1871 3034 1850 3030 1850 3026 1850 2978 1876 2804 1876 2774 1850 2770 1850 2765 1850 2761 1850 2284 1876 2054 1854 2050 1854 2046 1854 1985 1876 1885 1854 1881 1854 1742 1876 1148 1871 1153 1941"/>
+                        </Shape>
+                        <String CONTENT="bird-arrows. The bone arrow-head was inserted in a split in the shaft, or it"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l8" HPOS="1153" VPOS="1967" WIDTH="2887" HEIGHT="121" BASELINE="1157 2058 4040 2049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2058 1157 2088 4036 2080 4040 2049 4036 1993 3984 1967 3979 1967 3975 1967 3971 1967 3893 1988 3862 1967 3858 1967 3854 1967 3849 1967 3550 1988 3489 1967 3485 1967 3481 1967 3476 1967 3472 1967 3446 1993 2973 1993 2596 1967 2592 1967 2588 1967 2527 1993 1391 1971 1387 1971 1382 1971 1378 1971 1352 1997 1153 1997 1157 2058"/>
+                        </Shape>
+                        <String CONTENT="was fitted on like a head, or fitted into a groove in the shaft."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l9" HPOS="1374" VPOS="2101" WIDTH="3325" HEIGHT="104" BASELINE="1378 2171 4699 2162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 2171 1378 2205 4695 2197 4699 2162 4690 2110 1374 2101 1378 2171"/>
+                        </Shape>
+                        <String CONTENT="Wooden arrows were made of one piece. Iron arrow-points were either"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l10" HPOS="1148" VPOS="2214" WIDTH="3547" HEIGHT="117" BASELINE="1153 2296 4695 2288" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 2296 1153 2331 4690 2322 4695 2288 4686 2231 1174 2214 1170 2214 1166 2214 1161 2214 1161 2218 1148 2227 1153 2296"/>
+                        </Shape>
+                        <String CONTENT="fastened directly to the wooden shaft, or were inserted into a bone foreshaft."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l11" HPOS="1153" VPOS="2322" WIDTH="3550" HEIGHT="126" BASELINE="1157 2418 4703 2405" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2418 1157 2448 4699 2435 4703 2405 4682 2348 4465 2348 4430 2322 4426 2322 4421 2322 4417 2322 4413 2322 4365 2348 4144 2348 4114 2322 4109 2322 4105 2322 4101 2322 4096 2322 4040 2344 3823 2322 3819 2322 3815 2322 3810 2322 3780 2348 3459 2348 3364 2327 3359 2327 3355 2327 3351 2327 3299 2348 2744 2327 2739 2327 2523 2348 2332 2327 2328 2327 2323 2327 2319 2327 2280 2353 2067 2331 2063 2331 2059 2331 1989 2353 1929 2331 1924 2331 1920 2331 1153 2340 1157 2418"/>
+                        </Shape>
+                        <String CONTENT="I have collected about thirty different types of arrows. The shape of most"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l12" HPOS="1153" VPOS="2448" WIDTH="3533" HEIGHT="121" BASELINE="1157 2535 4686 2522" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2535 1157 2569 4682 2556 4686 2522 4677 2448 2497 2448 2492 2448 2215 2470 1226 2452 1222 2452 1218 2452 1153 2474 1157 2535"/>
+                        </Shape>
+                        <String CONTENT="of them is the same as that of the Chukchee arrows described by Mr. Bogoras.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l13" HPOS="1153" VPOS="2582" WIDTH="3546" HEIGHT="130" BASELINE="1157 2652 4699 2643" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2652 1157 2691 2345 2691 2531 2712 2536 2712 2739 2691 2917 2712 2921 2712 2926 2712 3021 2686 3849 2708 3854 2708 4695 2682 4699 2643 4690 2587 1153 2582 1157 2652"/>
+                        </Shape>
+                        <String CONTENT="Five arrows of somewhat different shape are illustrated here (Fig. 96). That"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l14" HPOS="1153" VPOS="4498" WIDTH="3537" HEIGHT="95" BASELINE="1153 4558 4690 4558" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 4558 1153 4593 4686 4593 4690 4558 4686 4498 1153 4498 1153 4558"/>
+                        </Shape>
+                        <String CONTENT="marked e represents a long arrow with a three-edged head of mammoth-tusk."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l15" HPOS="1144" VPOS="4615" WIDTH="3546" HEIGHT="95" BASELINE="1148 4680 4690 4671" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4669 4615 1144 4615 1148 4680 1148 4710 4686 4701 4690 4671 4686 4667 4669 4615"/>
+                        </Shape>
+                        <String CONTENT="Like the lancet-shaped bone arrows, it was employed both in war and in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l16" HPOS="1144" VPOS="4727" WIDTH="3551" HEIGHT="104" BASELINE="1148 4797 4695 4788" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4797 1148 4831 4690 4823 4695 4788 4686 4732 1144 4727 1148 4797"/>
+                        </Shape>
+                        <String CONTENT="hunting big land-game, such as reindeer and elk. These arrows are distin-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l17" HPOS="1144" VPOS="4823" WIDTH="3546" HEIGHT="138" BASELINE="1148 4922 4690 4905" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4922 1148 4961 4686 4944 4690 4905 4677 4840 4382 4844 4343 4823 4339 4823 4335 4823 4330 4823 4326 4823 4248 4844 4192 4823 4187 4823 4183 4823 4179 4823 4109 4844 4057 4823 4053 4823 4049 4823 3936 4844 3884 4823 3880 4823 3875 4823 3871 4823 3793 4849 3611 4827 3606 4827 3407 4849 3238 4827 3234 4827 3030 4849 2965 4827 2960 4827 2956 4827 2796 4853 2566 4831 2562 4831 2557 4831 2505 4853 2479 4831 2475 4831 2471 4831 2271 4831 2267 4831 2145 4853 2033 4831 2028 4831 2024 4831 1968 4857 1768 4836 1764 4836 1760 4836 1682 4857 1265 4836 1261 4836 1144 4862 1148 4922"/>
+                        </Shape>
+                        <String CONTENT="guished by their long head thin and long shaft, and by the feathering and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l18" HPOS="1153" VPOS="4979" WIDTH="3537" HEIGHT="86" BASELINE="1153 5035 4690 5035" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5035 1153 5065 4686 5065 4690 5035 4686 4979 1153 4979 1153 5035"/>
+                        </Shape>
+                        <String CONTENT="were used at long range. At d is shown a bird-arrow of bone of whale."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l19" HPOS="1153" VPOS="5065" WIDTH="3537" HEIGHT="143" BASELINE="1157 5161 4690 5148" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5161 1157 5187 2145 5187 2293 5208 2297 5208 2614 5182 3247 5204 3251 5204 3255 5204 3260 5204 3290 5182 3893 5200 3897 5200 3901 5200 3906 5200 3936 5178 4183 5178 4300 5200 4304 5200 4309 5200 4369 5178 4395 5200 4400 5200 4404 5200 4408 5204 4686 5204 4690 5148 4682 5091 4556 5065 4552 5065 4365 5087 4248 5065 4244 5065 4239 5065 4183 5087 3754 5065 3750 5065 3745 5065 3671 5087 3546 5065 3541 5065 3537 5065 3533 5065 3498 5096 3238 5096 3208 5070 3203 5070 3199 5070 3195 5070 3190 5070 3130 5091 1153 5083 1157 5161"/>
+                        </Shape>
+                        <String CONTENT="The one marked b represents an arrow for a self-acting bow for killing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l20" HPOS="1153" VPOS="5213" WIDTH="3533" HEIGHT="108" BASELINE="1153 5273 4686 5273" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5273 1153 5304 4682 5321 4686 5273 4686 5213 1153 5213 1153 5273"/>
+                        </Shape>
+                        <String CONTENT="otters, with a barbed detachable iron point. Like all arrows for self-acting"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l21" HPOS="1148" VPOS="5325" WIDTH="3542" HEIGHT="104" BASELINE="1153 5395 4690 5386" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5395 1153 5429 4686 5421 4690 5386 4682 5330 1148 5325 1153 5395"/>
+                        </Shape>
+                        <String CONTENT="bows, which strike at short range, this harpoon-arrow (ukeˊlwe-maˊxem) pos-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l22" HPOS="1144" VPOS="5455" WIDTH="3551" HEIGHT="91" BASELINE="1144 5512 4695 5512" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 5512 1144 5546 4695 5546 4695 5512 4695 5455 1144 5455 1144 5512"/>
+                        </Shape>
+                        <String CONTENT="sesses a short, thick and unfeathered shaft. Its cross-section is oval. At c is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l23" HPOS="1144" VPOS="5568" WIDTH="3546" HEIGHT="104" BASELINE="1148 5637 4690 5624" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5637 1148 5672 4686 5659 4690 5624 4677 5568 1144 5577 1148 5637"/>
+                        </Shape>
+                        <String CONTENT="represented an arrow with a head of antler; and at a, an arrow with an iron"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l24" HPOS="1148" VPOS="5685" WIDTH="3542" HEIGHT="104" BASELINE="1153 5754 4690 5746" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5754 1153 5789 4686 5780 4690 5746 4682 5689 1148 5685 1153 5754"/>
+                        </Shape>
+                        <String CONTENT="head resembling the head of a bird-dart. Both are used for shooting birds."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l25" HPOS="1153" VPOS="5798" WIDTH="3307" HEIGHT="112" BASELINE="1157 5876 4460 5867" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5876 1157 5910 4456 5902 4460 5867 4447 5798 1153 5802 1157 5876"/>
+                        </Shape>
+                        <String CONTENT="They are interesting on account of the imitation of feathering in wood.²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l26" HPOS="1343" VPOS="6088" WIDTH="2190" HEIGHT="95" BASELINE="1348 6149 3533 6140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1348 6149 1348 6183 3528 6175 3533 6140 3520 6088 1343 6092 1348 6149"/>
+                        </Shape>
+                        <String CONTENT="¹ See Bogoras, The Chukchee. Vol. VII of this series, Fig. 74, p. 156."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l27" HPOS="1343" VPOS="6175" WIDTH="3352" HEIGHT="91" BASELINE="1343 6227 4695 6227" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 6227 1343 6266 4695 6266 4695 6227 4695 6175 1343 6175 1343 6227"/>
+                        </Shape>
+                        <String CONTENT="² Such arrows have been found also among the Ainu and Gold (See Adler, Plate II, Figs. 1-4). I have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l28" HPOS="1148" VPOS="6257" WIDTH="3542" HEIGHT="91" BASELINE="1148 6309 4690 6309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 6309 1148 6348 4690 6348 4690 6309 4690 6257 1148 6257 1148 6309"/>
+                        </Shape>
+                        <String CONTENT="collected several iron arrows with pseudo-feathering of the type Fig. 96, a, made entirely of one piece of iron."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l29" HPOS="1148" VPOS="6339" WIDTH="2940" HEIGHT="91" BASELINE="1148 6391 4088 6391" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 6391 1148 6430 4083 6430 4088 6391 4083 6339 1148 6339 1148 6391"/>
+                        </Shape>
+                        <String CONTENT="They are too heavy for shooting and were probably used as offerings. (See Part I, pp. 43, 89)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-207_l30" HPOS="1140" VPOS="6461" WIDTH="1586" HEIGHT="104" BASELINE="1144 6534 2726 6521" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 6534 1144 6565 2722 6556 2726 6521 2713 6461 1140 6469 1144 6534"/>
+                        </Shape>
+                        <String CONTENT="71—JESUP NORTH PACIFIC EXPED., VOL. VI, PART 2."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

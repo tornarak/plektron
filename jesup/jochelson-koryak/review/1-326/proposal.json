@@ -1,0 +1,197 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "282"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "the sky. We detached two reindeer and let them down. They turned into"
+  },
+  "3": {
+   "text": "human beings, and brought up Emeˊmqut.” Then he hit Emeˊmqut, who",
+   "native": "Emeˊmqut Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "human beings, and brought up {Eme'mqut}.” Then he hit {Eme'mqut}, who"
+  },
+  "4": {
+   "text": "broke in two; and the real, nice-looking, and well-clad Emeˊmqut came forth.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "broke in two; and the real, nice-looking, and well-clad {Eme'mqut} came forth."
+  },
+  "5": {
+   "text": "When Big-Raven arrived at his house, the old people inside began to feel"
+  },
+  "6": {
+   "text": "uneasy. They said to their daughter-in-law, “Go and see what the noise outside"
+  },
+  "7": {
+   "text": "means. Somebody must have arrived.” She went out and looked, and, coming"
+  },
+  "8": {
+   "text": "back to the old people, said, “Somebody has come here with a large herd of"
+  },
+  "9": {
+   "text": "reindeer. The noise we hear is the thundering clatter of their iron antlers.”"
+  },
+  "10": {
+   "text": "Grass-Woman looked at the old people, and noticed that their heads were"
+  },
+  "11": {
+   "text": "turned into reindeer-heads, and their feet into hoofs. She asked them, “Why"
+  },
+  "12": {
+   "text": "are you changing thus?” They only said, “Do not look at us: look up.”"
+  },
+  "13": {
+   "text": "Outside Big-Raven said to Emeˊmqut, “Take the reindeer that you have",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "Outside Big-Raven said to {Eme'mqut}, “Take the reindeer that you have"
+  },
+  "14": {
+   "text": "had: we will offer them to The-One-on-High (G̣ɪˊčholaᵋn) as a sacrifice.” Emeˊmqut",
+   "native": "G̣ɪˊčholaᵋn Emeˊmqut",
+   "resolved": "G̣ = G+U+0323 | ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ᵋ = U+1D4B",
+   "meaning": {
+    "G̣ɪˊčholaᵋn": "The-One-on-High"
+   },
+   "as_typed": "had: we will offer them to The-One-on-High ({G.i_'c^holae_1n}) as a sacrifice.” {Eme'mqut}",
+   "second": {
+    "60": {
+     "read": "(G̣ɪˊčholaᵋn)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "went up to the roof of the underground house and shouted through the entrance-"
+  },
+  "16": {
+   "text": "hole, “Wife, where are you?” Wild-Rye-Woman answered, “I am not your"
+  },
+  "17": {
+   "text": "wife. My parents-in-law have turned into reindeer, and I do not know where"
+  },
+  "18": {
+   "text": "my husband is.” She did not recognize Emeˊmqut because he was so clean",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "my husband is.” She did not recognize {Eme'mqut} because he was so clean"
+  },
+  "19": {
+   "text": "and nice looking. Emeˊmqut answered, “I am Emeˊmqut, your husband. My",
+   "native": "Emeˊmqut Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "and nice looking. {Eme'mqut} answered, “I am {Eme'mqut}, your husband. My"
+  },
+  "20": {
+   "text": "real father and mother have come, and you may bring out the reindeer. We"
+  },
+  "21": {
+   "text": "will kill them as a sacrifice to The-One-on-High.” Then Wild-Rye-Woman"
+  },
+  "22": {
+   "text": "came out and brought the reindeer along. Big-Raven sacrificed them, and"
+  },
+  "23": {
+   "text": "he lived again in his former home."
+  },
+  "24": {
+   "text": "Soon after Big-Raven’s return, Root-Woman said to River-Woman, “Let"
+  },
+  "25": {
+   "text": "us call upon our daughters. You go to your daughter, and I will go to mine.”"
+  },
+  "26": {
+   "text": "They started off on foot. On the way, Root-Woman teased River-Woman,"
+  },
+  "27": {
+   "text": "saying, “I shall drive back on reindeer, eheˊi, eheˊi! and you will have to",
+   "native": "eheˊi eheˊi",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "saying, “I shall drive back on reindeer, {?ehe'i}, {?ehe'i}! and you will have to",
+   "second": {
+    "63": {
+     "read": "eheˊi, eheˊi!",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "drag yourself back on foot, huč, huč!” Soon they arrived at the pasture-land",
+   "native": "huč huč",
+   "resolved": "č = c+U+030C",
+   "as_typed": "drag yourself back on foot, {?huc^}, {?huc^}!” Soon they arrived at the pasture-land",
+   "second": {
+    "43": {
+     "read": "huč, huč!”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "where Big-Raven’s reindeer were grazing. The women looked, and noticed"
+  },
+  "30": {
+   "text": "that the reindeer had iron antlers. Root-Woman said to River-Woman, “It"
+  },
+  "31": {
+   "text": "seems that somebody has come down here from the sky.” Then she saw the"
+  },
+  "32": {
+   "text": "herdsmen. Root-Woman called to them, “Who are you? Whose herd is"
+  },
+  "33": {
+   "text": "this?” Big-Light, who was watching the herd, said, “It is our herd, Big-Raven’s"
+  },
+  "34": {
+   "text": "herd.” — “And where is Frost’s underground house?” asked Root-Woman,"
+  },
+  "35": {
+   "text": "surprised. “It is far off,” answered Big-Light. “I will leave you here,” said"
+  },
+  "36": {
+   "text": "Root-Woman to River-Woman."
+  },
+  "37": {
+   "text": "Root-Woman reached Frost’s underground house, and, seeing him outside,"
+  },
+  "38": {
+   "text": "she asked him, “Why didn’t my daughter come out to meet me?” — “Your"
+  },
+  "39": {
+   "text": "daughter is not with me,” answered Frost. “I lived with her only two days,"
+  },
+  "40": {
+   "text": "and then I gave her away to my laborer, One-who-jumps-over-the-Snow (Elpiˊnku).",
+   "native": "Elpiˊnku",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Elpiˊnku": "One-who-jumps-over-the-Snow"
+   },
+   "as_typed": "and then I gave her away to my laborer, One-who-jumps-over-the-Snow ({?Elpi'nku}).",
+   "second": {
+    "93": {
+     "read": "(Elpiˊnku).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "He lives in the next house.” Then Root-Woman went to One-who-jumps-over-"
+  },
+  "42": {
+   "text": "the-Snow. Her daughter Wild-Rye-Woman, and her daughter’s husband, were"
+  },
+  "43": {
+   "text": "still asleep. She took her daughter by her braids, pulled her out of the house,"
+  }
+ }
+}

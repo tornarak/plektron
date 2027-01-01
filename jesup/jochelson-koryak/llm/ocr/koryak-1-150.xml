@@ -1,0 +1,203 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-150.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-150.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-150" HPOS="1366" VPOS="1054" WIDTH="3546" HEIGHT="5246"><TextLine ID="mz_1-150_l1" HPOS="1387" VPOS="1054" WIDTH="242" HEIGHT="133" BASELINE="1391 1133 1629 1141" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1516 1058 1491 1054 1408 1070 1391 1083 1391 1133 1387 1158 1516 1187 1520 1187 1525 1187 1625 1158 1629 1141 1625 1083 1525 1058 1516 1058"/>
+                        </Shape>
+                        <String CONTENT="108"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-150_l2" HPOS="2529" VPOS="1070" WIDTH="1225" HEIGHT="105" BASELINE="2529 1137 3754 1137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2529 1129 2529 1137 2529 1175 3754 1170 3754 1137 3754 1070 2558 1070 2529 1129"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-150_l3" HPOS="1375" VPOS="1291" WIDTH="3529" HEIGHT="100" BASELINE="1375 1354 4904 1354" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4883 1291 1379 1291 1375 1329 1375 1354 1375 1383 4900 1391 4904 1354 4895 1316 4883 1291"/>
+                        </Shape>
+                        <String CONTENT="may have no cause for being displeased with his relatives for not providing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-150_l4" HPOS="1370" VPOS="1379" WIDTH="3534" HEIGHT="146" BASELINE="1375 1479 4904 1462" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1370 1441 1375 1479 1375 1504 2250 1525 2254 1525 2591 1500 3091 1520 3095 1520 3291 1495 3579 1516 3583 1516 3725 1495 3800 1516 3804 1516 3808 1516 4091 1512 4095 1512 4100 1512 4125 1491 4162 1512 4166 1512 4170 1512 4900 1500 4904 1462 4895 1408 4595 1408 4558 1379 4554 1379 4550 1379 4545 1379 4541 1379 4537 1379 4500 1408 3950 1408 3833 1383 3829 1383 3825 1383 3770 1412 3475 1412 3400 1383 3395 1383 3391 1383 3275 1408 3212 1383 3208 1383 3204 1383 3070 1408 2950 1387 2945 1387 2941 1387 2937 1387 2904 1412 2800 1387 2795 1387 2791 1387 2658 1412 2266 1387 2262 1387 2258 1387 2191 1416 2133 1391 2129 1391 2125 1391 2004 1416 1912 1391 1908 1391 1904 1391 1900 1391 1833 1412 1808 1391 1804 1391 1800 1391 1795 1391 1604 1416 1512 1391 1508 1391 1504 1391 1387 1404 1370 1441"/>
+                        </Shape>
+                        <String CONTENT="him well for his journey. The Koryak of some villages expressed to me"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-150_l5" HPOS="1366" VPOS="1512" WIDTH="3542" HEIGHT="108" BASELINE="1370 1595 4908 1587" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1370 1595 1370 1620 4904 1616 4908 1587 4900 1520 1404 1512 1400 1512 1395 1512 1391 1512 1366 1525 1370 1595"/>
+                        </Shape>
+                        <String CONTENT="their sorrow at having been unable to dress properly their dead who died"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-150_l6" HPOS="1366" VPOS="1625" WIDTH="3546" HEIGHT="120" BASELINE="1370 1716 4912 1708" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1370 1716 1370 1745 4908 1737 4912 1708 4904 1650 4575 1625 4570 1625 4566 1625 4500 1645 4454 1625 4450 1625 4445 1625 4441 1625 4437 1625 4408 1650 3995 1650 3937 1625 3933 1625 3929 1625 3925 1625 3875 1645 3825 1625 3820 1625 3816 1625 3708 1645 3633 1625 3629 1625 3625 1625 3620 1625 3575 1650 3200 1650 3145 1625 3141 1625 3137 1625 2941 1650 2770 1629 2766 1629 2762 1629 2695 1650 2025 1629 2020 1629 1870 1650 1758 1629 1754 1629 1604 1650 1412 1629 1408 1629 1404 1629 1400 1629 1366 1645 1370 1716"/>
+                        </Shape>
+                        <String CONTENT="during the epidemic of measles, which was raging before my arrival, since"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-150_l7" HPOS="1370" VPOS="1745" WIDTH="3538" HEIGHT="121" BASELINE="1375 1837 4908 1825" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1375 1837 1375 1866 4904 1858 4908 1825 4900 1766 3737 1745 3733 1745 3729 1745 3725 1745 3687 1766 2916 1750 2912 1750 2529 1770 1404 1754 1400 1754 1395 1754 1391 1754 1370 1766 1375 1837"/>
+                        </Shape>
+                        <String CONTENT="they had had no time to prepare the required funeral garments. One Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-150_l8" HPOS="1375" VPOS="1866" WIDTH="3529" HEIGHT="117" BASELINE="1375 1954 4904 1954" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1375 1954 1375 1983 4904 1983 4904 1954 4904 1895 4750 1866 4745 1866 4133 1891 4012 1866 4008 1866 3850 1891 3812 1866 3808 1866 3804 1866 3800 1866 3691 1887 3579 1866 3575 1866 3570 1866 3566 1866 3529 1895 3408 1895 3341 1866 3337 1866 3333 1866 3329 1866 3325 1866 3295 1891 3262 1866 3258 1866 3254 1866 3108 1866 3104 1866 3100 1866 3045 1891 2987 1866 2983 1866 2979 1866 2704 1891 2570 1866 2566 1866 2562 1866 2558 1866 2525 1891 2283 1891 2137 1866 2133 1866 2129 1866 2033 1891 1929 1866 1925 1866 1920 1866 1916 1866 1845 1891 1704 1866 1700 1866 1375 1891 1375 1954"/>
+                        </Shape>
+                        <String CONTENT="was taken ill while travelling, and died in a Russian village near Gishiga."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-150_l9" HPOS="1375" VPOS="1979" WIDTH="3537" HEIGHT="137" BASELINE="1379 2079 4912 2066" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1379 2079 1379 2104 3729 2116 3733 2116 4908 2091 4912 2066 4904 2008 4729 1983 4725 1983 4720 1983 4675 2004 4637 1979 4633 1979 4629 1979 4625 1979 4620 1979 4616 1979 4579 2004 4404 1979 4400 1979 4395 1979 4300 2008 4116 2008 4079 1979 4075 1979 4070 1979 4066 1979 4062 1979 4016 2004 3966 1979 3962 1979 3958 1979 3816 2004 3737 1979 3733 1979 3729 1979 3583 2012 3425 2012 3383 1983 3379 1983 3375 1983 3370 1983 3366 1983 3262 2008 3191 1983 3187 1983 3183 1983 3179 1983 3175 1983 3129 2012 2708 2012 2654 1983 2650 1983 2645 1983 2641 1983 2587 2008 2479 1987 2475 1987 2375 2008 2341 1987 2337 1987 2333 1987 2329 1987 2175 2008 2066 1987 2062 1987 2058 1987 2054 1987 2020 2012 1866 1987 1862 1987 1375 2000 1379 2079"/>
+                        </Shape>
+                        <String CONTENT="The Russians buried him in a grave in his travelling-clothes. His relatives"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-150_l10" HPOS="1370" VPOS="2104" WIDTH="3538" HEIGHT="116" BASELINE="1375 2195 4908 2187" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1375 2195 1375 2220 4904 2216 4908 2187 4900 2120 4354 2104 4350 2104 4345 2104 4341 2104 4312 2129 3850 2129 3791 2104 3787 2104 3783 2104 3608 2125 3541 2104 3537 2104 3533 2104 3529 2104 3470 2125 3358 2104 3354 2104 3350 2104 3300 2125 3187 2104 3183 2104 3179 2104 3112 2129 2633 2108 2629 2108 2516 2129 2450 2108 2445 2108 2441 2108 2437 2108 2379 2129 2133 2108 2129 2108 1912 2129 1800 2108 1795 2108 1791 2108 1787 2108 1754 2133 1558 2133 1416 2108 1412 2108 1408 2108 1404 2108 1370 2125 1375 2195"/>
+                        </Shape>
+                        <String CONTENT="did not know afterwards what to do with his funeral costume. Being afraid"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-150_l11" HPOS="1366" VPOS="2225" WIDTH="3546" HEIGHT="120" BASELINE="1370 2316 4912 2308" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1366 2262 1370 2316 1370 2345 4908 2337 4912 2308 4904 2250 4804 2225 4800 2225 4658 2245 4220 2225 4216 2225 4212 2225 4125 2245 4079 2225 4075 2225 4070 2225 3854 2245 3700 2225 3695 2225 3391 2245 3362 2225 3358 2225 3354 2225 3170 2225 3166 2225 3162 2225 3158 2225 3129 2250 3087 2229 3083 2229 3079 2229 3075 2229 3020 2250 2858 2229 2854 2229 2850 2229 2783 2250 2658 2229 2654 2229 2650 2229 2645 2229 2612 2254 2020 2254 1837 2229 1833 2229 1708 2250 1416 2229 1412 2229 1408 2229 1404 2229 1375 2241 1366 2262"/>
+                        </Shape>
+                        <String CONTENT="that he might come to get it, they decided to send it to the Russians of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-150_l12" HPOS="1370" VPOS="2366" WIDTH="3538" HEIGHT="100" BASELINE="1375 2433 4908 2425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1375 2433 1375 2466 4904 2466 4908 2425 4900 2366 1370 2366 1375 2433"/>
+                        </Shape>
+                        <String CONTENT="house in which the man died, and thus relieve themselves of their responsibility"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-150_l13" HPOS="1370" VPOS="5225" WIDTH="3530" HEIGHT="129" BASELINE="1375 5291 4900 5304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4891 5237 1375 5225 1375 5291 1370 5320 1541 5345 1545 5345 3716 5333 3887 5354 3891 5354 4895 5333 4900 5304 4895 5241 4891 5237"/>
+                        </Shape>
+                        <String CONTENT="before the deceased. The Russians did not wish to accept it; but the Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-150_l14" HPOS="1370" VPOS="5333" WIDTH="3534" HEIGHT="142" BASELINE="1375 5412 4904 5425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1375 5412 1370 5441 1470 5466 1475 5466 2487 5450 3741 5475 3745 5475 4900 5454 4904 5425 4904 5366 4829 5341 4825 5341 4820 5341 4154 5362 3979 5341 3975 5341 3766 5362 3550 5337 3545 5337 3541 5337 3487 5358 3270 5337 3266 5337 3054 5358 2983 5337 2979 5337 2975 5337 2866 5358 2812 5337 2808 5337 2804 5337 2800 5337 2795 5337 2762 5362 2575 5362 2545 5333 2541 5333 2537 5333 2533 5333 2529 5333 2470 5354 2445 5333 2441 5333 2437 5333 2433 5333 2283 5354 2250 5333 2245 5333 2241 5333 2237 5333 2233 5333 2175 5354 2104 5333 2100 5333 2095 5333 2091 5333 2016 5354 1850 5333 1845 5333 1375 5350 1375 5412"/>
+                        </Shape>
+                        <String CONTENT="who had brought it left it on the floor of the house, and drove away. Sub-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-150_l15" HPOS="1375" VPOS="5470" WIDTH="2300" HEIGHT="117" BASELINE="1379 5529 3675 5545" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1379 5529 1375 5562 1391 5579 1391 5583 1395 5583 1400 5583 1404 5583 1912 5562 1941 5587 1945 5587 1950 5587 1954 5587 2241 5566 2537 5587 2541 5587 3670 5570 3675 5545 3670 5487 1379 5470 1379 5529"/>
+                        </Shape>
+                        <String CONTENT="sequently I bought this costume for our collection."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-150_l16" HPOS="1591" VPOS="5579" WIDTH="3309" HEIGHT="129" BASELINE="1591 5666 4900 5666" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1591 5666 1591 5691 4895 5708 4900 5666 4900 5604 4766 5579 4762 5579 4758 5579 4716 5600 4666 5579 4662 5579 4658 5579 4562 5600 4470 5579 4466 5579 4462 5579 4458 5579 4412 5600 4220 5579 3950 5579 3945 5579 3941 5579 3937 5579 3908 5600 3733 5579 3729 5579 3725 5579 3675 5604 3495 5604 3466 5579 3462 5579 3458 5579 3454 5579 3450 5579 3383 5600 3250 5579 3245 5579 3129 5600 2983 5579 2725 5579 2720 5579 2716 5579 2712 5579 2687 5600 2612 5579 2608 5579 2604 5579 2416 5600 1591 5595 1591 5666"/>
+                        </Shape>
+                        <String CONTENT="Since the women of the Reindeer Koryak are less skilful in embroidering"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-150_l17" HPOS="1370" VPOS="5691" WIDTH="3530" HEIGHT="134" BASELINE="1375 5775 4900 5787" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1375 5762 1375 5775 1370 5804 1408 5825 1412 5825 1416 5825 4895 5812 4900 5787 4900 5725 4808 5700 4804 5700 4800 5700 4795 5700 4729 5720 4575 5700 4570 5700 4566 5700 4504 5720 4462 5700 4458 5700 4454 5700 4304 5720 4250 5700 4245 5700 4241 5700 4129 5720 3979 5700 3975 5700 3970 5700 3920 5720 3879 5700 3875 5700 3870 5700 3637 5716 3608 5695 3604 5695 3600 5695 3595 5695 3591 5695 3533 5716 3491 5695 3487 5695 3483 5695 3025 5716 2958 5695 2954 5695 2950 5695 2945 5695 2900 5720 2625 5720 2550 5691 2545 5691 2541 5691 2429 5712 2395 5691 2391 5691 2387 5691 2383 5691 2258 5712 2145 5691 2141 5691 2137 5691 2079 5712 2045 5691 2041 5691 2037 5691 2033 5691 2029 5691 1950 5716 1745 5716 1716 5691 1712 5691 1708 5691 1704 5691 1700 5691 1645 5712 1454 5691 1450 5691 1445 5691 1383 5704 1375 5762"/>
+                        </Shape>
+                        <String CONTENT="than those of the Maritime people, most of the Reindeer Koryak buy the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-150_l18" HPOS="1379" VPOS="5833" WIDTH="3525" HEIGHT="100" BASELINE="1383 5895 4904 5904" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1383 5895 1379 5925 4895 5933 4904 5904 4900 5837 1383 5833 1383 5895"/>
+                        </Shape>
+                        <String CONTENT="ornamented parts of funeral garments of the Maritime Koryak. It is considered"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-150_l19" HPOS="1375" VPOS="5954" WIDTH="3529" HEIGHT="112" BASELINE="1379 6012 4904 6029" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1379 6012 1375 6045 1395 6062 1400 6062 1404 6062 1408 6062 2083 6045 2258 6066 2262 6066 4900 6054 4904 6029 4900 5970 1379 5954 1379 6012"/>
+                        </Shape>
+                        <String CONTENT="a sin to give away or to sell ready-made funeral clothes. They must not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-150_l20" HPOS="1379" VPOS="6075" WIDTH="3525" HEIGHT="112" BASELINE="1383 6133 4904 6145" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1383 6133 1379 6162 1416 6183 1420 6183 1425 6183 2429 6166 2566 6187 2570 6187 4900 6170 4904 6145 4900 6087 1383 6075 1383 6133"/>
+                        </Shape>
+                        <String CONTENT="even be carried into a strange house. Only in case a person dies in a neigh-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-150_l21" HPOS="1391" VPOS="6170" WIDTH="3513" HEIGHT="130" BASELINE="1395 6250 4904 6262" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 6287 4895 6300 4904 6262 4900 6204 3754 6204 3729 6179 3725 6179 3720 6179 3716 6179 2600 6195 2525 6175 2520 6175 2516 6175 1462 6191 1400 6170 1395 6250 1391 6287"/>
+                        </Shape>
+                        <String CONTENT="boring house, and his funeral clothes are not ready, is it admissible to give"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

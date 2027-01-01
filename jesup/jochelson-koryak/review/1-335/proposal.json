@@ -1,0 +1,176 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "footnotes": {
+  "note": "Line 2 ends with an asterisk footnote mark after 'Kamak.'; its note is not on this page (it is on another page). The ¹ on line 34 has its note on line 41."
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "291"
+  },
+  "2": {
+   "text": "103. How Yiñeˊa-ñeˊut is swallowed by a Kamak.*",
+   "native": "Yiñeˊa-ñeˊut Kamak",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "103. How {Yin~e'a-n~e'ut} is swallowed by a Kamak.*",
+   "second": {
+    "92": {
+     "read": "a Kamak.*",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "It was at the time when Big-Raven (Quikɪnn˙aˊqu) and his people lived.",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "as_typed": "It was at the time when Big-Raven ({Quiki_nn*a'qu}) and his people lived."
+  },
+  "4": {
+   "text": "A girl of his family was quite lousy. They shook her garments, and one"
+  },
+  "5": {
+   "text": "small louse dropped down. Then Big-Raven, the girl’s father, asked his wife,"
+  },
+  "6": {
+   "text": "“What shall we do with it?” The women answered, “What shall we do?"
+  },
+  "7": {
+   "text": "You will kill it.” — “No!” said he. “I shall use it to make a drum.” So"
+  },
+  "8": {
+   "text": "he made a drum of the louse; and the whole family saw that the small louse"
+  },
+  "9": {
+   "text": "was turned into a very nice drum indeed. From that time on, Big-Raven acted"
+  },
+  "10": {
+   "text": "as a shaman, and the news of his inspiration was carried to every village in"
+  },
+  "11": {
+   "text": "the neighborhood. The people said to each other, “How is it that Big-Raven"
+  },
+  "12": {
+   "text": "has become a shaman? He has grown old without having any spirits. Has"
+  },
+  "13": {
+   "text": "he become a shaman only by making a new kind of a drum?”"
+  },
+  "14": {
+   "text": "Big-Raven let his daughter live in seclusion, and she was not to be seen"
+  },
+  "15": {
+   "text": "by the people. Suitors came for her from every village in the neighborhood."
+  },
+  "16": {
+   "text": "Then Big-Raven said, “Whoever guesses correctly of what my new drum is"
+  },
+  "17": {
+   "text": "made shall have my daughter.” The suitors guessed all kinds of sea-game."
+  },
+  "18": {
+   "text": "One said, “Of whale;” but Big-Raven said, “Not of that!” Another said,"
+  },
+  "19": {
+   "text": "“Of white whale.” A third guessed a wolf. They mentioned all kinds of"
+  },
+  "20": {
+   "text": "animals; but their guesses were all wrong. Then a kamak jumped out of the",
+   "native": "kamak",
+   "as_typed": "animals; but their guesses were all wrong. Then a {kamak} jumped out of the"
+  },
+  "21": {
+   "text": "fire on to the hearth. He was quite naked, but for a cap on his head. He said,"
+  },
+  "22": {
+   "text": "“I will guess what your drum is made of. Of a chamber-vessel.” — “Not of"
+  },
+  "23": {
+   "text": "that,” said Big-Raven. “Of a kettle.” — “Not of that,” answered Big-Raven."
+  },
+  "24": {
+   "text": "“Then of a small louse.” Mitiˊ said sorrowfully, “Now we must give our",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "“Then of a small louse.” {Miti'} said sorrowfully, “Now we must give our"
+  },
+  "25": {
+   "text": "daughter to the kamak.” She brought the girl out, and arranged her dress",
+   "native": "kamak",
+   "as_typed": "daughter to the {kamak}.” She brought the girl out, and arranged her dress"
+  },
+  "26": {
+   "text": "properly. Then the people saw her for the first time. The girl cried. Mean-"
+  },
+  "27": {
+   "text": "while her parents arranged three lines of sledges. One was hauled by whales;"
+  },
+  "28": {
+   "text": "another, by white-whales; and the third one, by reindeer. All kinds of living"
+  },
+  "29": {
+   "text": "things were used by them. At last they brought a small doe. The girl"
+  },
+  "30": {
+   "text": "mounted it, and at the same time she put on a shoulder-band from which a"
+  },
+  "31": {
+   "text": "small knife hung. Besides this, she put a comb into her pocket. Then the"
+  },
+  "32": {
+   "text": "train of sledges started on its way, and the girl cried still harder than before."
+  },
+  "33": {
+   "text": "After a while they came to the kamak’s people, who went out to meet them,",
+   "native": "kamak",
+   "as_typed": "After a while they came to the {kamak}’s people, who went out to meet them,"
+  },
+  "34": {
+   "text": "and immediately ate all the reindeer. “N˙am, n˙am, n˙am!”¹ Before they",
+   "native": "N˙am n˙am n˙am",
+   "resolved": "˙ = U+02D9",
+   "as_typed": "and immediately ate all the reindeer. “{?N*am}, {?n*am}, {?n*am}!”¹ Before they"
+  },
+  "35": {
+   "text": "killed the doe, the girl began to strike with her knife at the kamak-people,",
+   "native": "kamak",
+   "as_typed": "killed the doe, the girl began to strike with her knife at the {kamak}-people,",
+   "as_printed": {
+    "kamak": "first element of the printed compound kamak-people"
+   },
+   "second": {
+    "86": {
+     "read": "kamak-people,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "and killed them all. Finally only one was left, — the naked one. She could"
+  },
+  "37": {
+   "text": "not kill him. Then she threw her comb down, which grew quite large. She"
+  },
+  "38": {
+   "text": "climbed to the top of it; but, as the kamak was unable to follow, he could",
+   "native": "kamak",
+   "as_typed": "climbed to the top of it; but, as the {kamak} was unable to follow, he could"
+  },
+  "39": {
+   "text": "not eat her. Then he said, “When, in the future, a man marries you, and"
+  },
+  "40": {
+   "text": "you have two children, then I will come and eat you all.” The kamak went away.",
+   "native": "kamak",
+   "as_typed": "you have two children, then I will come and eat you all.” The {kamak} went away."
+  },
+  "41": {
+   "text": "¹ The narrator illustrated by these sounds how the reindeer were eaten."
+  }
+ }
+}

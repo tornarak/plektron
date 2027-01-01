@@ -1,0 +1,3 @@
+{"page": [6000, 7800], "fixes": [
+  {"op": "drop", "line": [3398, 6261, 3476, 6331], "note": "number 44 sits on that speck in the blank between footnotes 2 and 3, not on any printed line", "by": "model:deepseek-v4p1-flash-1214"}
+]}

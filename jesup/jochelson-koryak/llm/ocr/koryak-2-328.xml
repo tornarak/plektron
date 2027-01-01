@@ -1,0 +1,227 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-328.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-328.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-328" HPOS="1170" VPOS="1200" WIDTH="3559" HEIGHT="5252"><TextLine ID="mz_2-328_l1" HPOS="1200" VPOS="1200" WIDTH="221" HEIGHT="134" BASELINE="1200 1282 1421 1282" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1417 1226 1413 1222 1244 1200 1239 1200 1235 1200 1231 1200 1200 1217 1200 1282 1200 1313 1231 1334 1235 1334 1239 1334 1244 1334 1421 1304 1421 1282 1421 1226 1417 1226"/>
+                        </Shape>
+                        <String CONTENT="662"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-328_l2" HPOS="2354" VPOS="1217" WIDTH="1213" HEIGHT="117" BASELINE="2358 1300 3567 1287" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3528 1217 2354 1226 2358 1300 2358 1334 3563 1321 3567 1287 3554 1239 3528 1217"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-328_l3" HPOS="1196" VPOS="1399" WIDTH="3533" HEIGHT="143" BASELINE="1200 1499 4729 1482" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4361 1408 4317 1408 4274 1404 4231 1404 4187 1404 4174 1399 4153 1421 4079 1399 4075 1399 4070 1399 4066 1399 3975 1421 3927 1399 3923 1399 3919 1399 3914 1399 3823 1430 3537 1430 3498 1404 3494 1404 3489 1404 3485 1404 3346 1425 3273 1404 3268 1404 3264 1404 3260 1404 3195 1425 3104 1404 3099 1404 3095 1404 3091 1404 3030 1425 2973 1404 2969 1404 2965 1404 2770 1430 2306 1408 2302 1408 2297 1408 2202 1430 2098 1408 2093 1408 2089 1408 2085 1408 2085 1412 2063 1430 1395 1412 1391 1412 1196 1438 1200 1499 1200 1534 3841 1542 3845 1542 4725 1516 4729 1482 4721 1425 4365 1408 4361 1408"/>
+                        </Shape>
+                        <String CONTENT="ventionalization of the plastic art, which developed among the Indians of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-328_l4" HPOS="1200" VPOS="1551" WIDTH="3512" HEIGHT="117" BASELINE="1205 1620 4712 1612" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 1620 1205 1646 2670 1668 2674 1668 2679 1668 2683 1668 2713 1646 3442 1664 3446 1664 3450 1664 3455 1664 3485 1642 3736 1642 3940 1664 3945 1664 4140 1642 4313 1664 4317 1664 4322 1664 4378 1642 4404 1664 4408 1664 4413 1664 4417 1668 4708 1668 4712 1612 4703 1551 1200 1551 1205 1620"/>
+                        </Shape>
+                        <String CONTENT="North Pacific coast. Moreover, the tail, wings, and body in Fig. 177, b,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-328_l5" HPOS="1192" VPOS="1655" WIDTH="3537" HEIGHT="117" BASELINE="1196 1741 4729 1728" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 1741 1196 1772 4725 1759 4729 1728 4721 1672 2384 1655 2380 1655 2375 1655 2315 1676 1582 1659 1578 1659 1192 1681 1196 1741"/>
+                        </Shape>
+                        <String CONTENT="representing a mouse-hawk, are much inferior in their realism and artistic"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-328_l6" HPOS="1192" VPOS="1776" WIDTH="3533" HEIGHT="117" BASELINE="1196 1858 4725 1845" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 1858 1196 1893 4721 1880 4725 1845 4716 1789 1226 1776 1222 1776 1218 1776 1213 1776 1192 1789 1196 1858"/>
+                        </Shape>
+                        <String CONTENT="finish to most of the Koryak carvings. Fig. 177, c, represents an eagle with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-328_l7" HPOS="1192" VPOS="1889" WIDTH="3533" HEIGHT="121" BASELINE="1196 1980 4725 1971" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 1980 1196 2010 4721 2001 4725 1971 4716 1910 3000 1889 2995 1889 2991 1889 2947 1910 1330 1893 1326 1893 1192 1915 1196 1980"/>
+                        </Shape>
+                        <String CONTENT="a fish in its talons, and in the beak a little animal, the hind part of which is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-328_l8" HPOS="1196" VPOS="2006" WIDTH="3525" HEIGHT="130" BASELINE="1200 2101 4721 2093" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2101 1200 2127 4712 2136 4721 2093 4712 2032 4521 2006 4517 2006 4513 2006 4452 2027 4261 2006 4257 2006 4252 2006 4209 2027 4166 2006 4161 2006 4157 2006 4027 2027 3975 2006 3971 2006 3966 2006 3845 2027 3758 2006 3754 2006 3750 2006 3745 2006 3741 2006 3710 2027 3658 2006 3654 2006 3650 2006 3645 2006 3554 2027 3229 2006 3225 2006 3221 2006 3169 2027 3082 2006 3078 2006 3073 2006 2904 2036 2653 2036 2622 2010 2618 2010 2614 2010 2609 2010 2423 2032 2093 2010 2089 2010 2085 2010 2020 2032 1955 2010 1950 2010 1946 2010 1196 2027 1200 2101"/>
+                        </Shape>
+                        <String CONTENT="broken off. This figure served as a mechanical toy; it has detachable wings,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-328_l9" HPOS="1192" VPOS="2127" WIDTH="3529" HEIGHT="122" BASELINE="1196 2218 4721 2205" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2218 1196 2249 4716 2236 4721 2205 4712 2149 3580 2127 3576 2127 3572 2127 3567 2127 3528 2149 1278 2136 1274 2136 1270 2136 1192 2158 1196 2218"/>
+                        </Shape>
+                        <String CONTENT="which are made to move by means of a thread. This made it difficult for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-328_l10" HPOS="1183" VPOS="2244" WIDTH="3546" HEIGHT="139" BASELINE="1187 2340 4729 2327" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2340 1187 2366 2362 2383 2367 2383 2744 2361 3082 2383 3086 2383 3281 2361 3416 2383 3420 2383 3593 2357 3893 2357 3940 2379 3945 2379 3949 2379 4170 2357 4500 2379 4504 2379 4508 2379 4513 2379 4543 2357 4686 2379 4690 2379 4695 2379 4699 2379 4729 2353 4729 2327 4721 2270 4617 2244 4612 2244 4608 2244 4556 2266 4530 2244 4526 2244 4521 2244 4517 2244 4369 2266 4257 2244 4252 2244 4248 2244 4244 2244 4213 2270 3815 2270 3684 2244 3680 2244 3463 2270 3355 2249 3351 2249 3346 2249 3277 2270 2887 2249 2882 2249 2705 2270 2627 2249 2622 2249 2618 2249 2614 2249 2544 2270 2380 2249 2375 2249 2245 2275 1521 2253 1517 2253 1352 2275 1235 2253 1231 2253 1226 2253 1222 2253 1183 2270 1187 2340"/>
+                        </Shape>
+                        <String CONTENT="the artist to observe realism in making his figure. The upper side of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-328_l11" HPOS="1187" VPOS="2387" WIDTH="3538" HEIGHT="109" BASELINE="1192 2461 4725 2452" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 2461 1192 2496 4721 2496 4725 2452 4712 2387 1187 2392 1192 2461"/>
+                        </Shape>
+                        <String CONTENT="figure is ornamented by etched designs; the wings, by lines indicating feathers;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-328_l12" HPOS="1183" VPOS="2491" WIDTH="3546" HEIGHT="117" BASELINE="1187 2582 4729 2569" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2582 1187 2608 4725 2595 4729 2569 4716 2491 2982 2513 2908 2491 2904 2491 2900 2491 2722 2513 2562 2491 2557 2491 2553 2491 2475 2513 2367 2491 2362 2491 2358 2491 2354 2491 2323 2517 2271 2496 2267 2496 2263 2496 1851 2517 1820 2496 1816 2496 1812 2496 1630 2496 1625 2496 1621 2496 1573 2517 1456 2496 1452 2496 1447 2496 1400 2517 1335 2496 1330 2496 1326 2496 1183 2522 1187 2582"/>
+                        </Shape>
+                        <String CONTENT="and the back and tail, by dots and squares, — the conventional way of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-328_l13" HPOS="1187" VPOS="2613" WIDTH="1886" HEIGHT="138" BASELINE="1187 2699 3073 2699" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2699 1187 2725 1278 2751 1283 2751 1287 2751 3073 2725 3073 2699 3073 2630 3043 2613 3039 2613 3034 2613 3030 2613 2193 2634 2111 2613 2106 2613 2102 2613 2098 2613 2024 2634 1976 2613 1972 2613 1968 2613 1963 2613 1877 2634 1825 2613 1820 2613 1816 2613 1682 2634 1612 2613 1608 2613 1604 2613 1187 2634 1187 2699"/>
+                        </Shape>
+                        <String CONTENT="representing the body and tail of a bird."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-328_l14" HPOS="1408" VPOS="2725" WIDTH="3321" HEIGHT="139" BASELINE="1413 2825 4729 2808" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1413 2825 1413 2851 3888 2864 3893 2864 3897 2864 3949 2842 4690 2860 4695 2860 4699 2860 4703 2860 4729 2838 4729 2808 4725 2751 4651 2725 4647 2725 4643 2725 4638 2725 4591 2751 4179 2751 4153 2725 4148 2725 4144 2725 4140 2725 4031 2747 3789 2730 3784 2730 3780 2730 3776 2730 3741 2756 3481 2756 3433 2730 3429 2730 3424 2730 3420 2730 3342 2751 3138 2730 3134 2730 3130 2730 3065 2756 3030 2734 3026 2734 3021 2734 3017 2734 2796 2756 2588 2734 2583 2734 2371 2756 1408 2747 1413 2825"/>
+                        </Shape>
+                        <String CONTENT="Fig. 178 represents carvings which differ in material, and were made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-328_l15" HPOS="1187" VPOS="2847" WIDTH="3538" HEIGHT="130" BASELINE="1192 2942 4725 2925" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 2942 1192 2977 4721 2964 4725 2925 4716 2868 4148 2847 4144 2847 3832 2873 1187 2873 1192 2942"/>
+                        </Shape>
+                        <String CONTENT="in different places. The one in a was made in the settlement of Shestakovo"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-328_l16" HPOS="1170" VPOS="5364" WIDTH="3559" HEIGHT="152" BASELINE="1174 5460 4729 5447" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4690 5386 4005 5386 3927 5369 3901 5369 3862 5369 3845 5386 3637 5386 3593 5369 3554 5369 3550 5364 3533 5386 3481 5364 3476 5364 3472 5364 3468 5364 3390 5386 2774 5364 2770 5364 2765 5364 2722 5386 2670 5364 2666 5364 2661 5364 2497 5386 2440 5364 2436 5364 2432 5364 2228 5390 1213 5369 1209 5369 1205 5369 1200 5369 1170 5386 1174 5460 1174 5516 1621 5486 1781 5512 1786 5512 1929 5486 2475 5507 2479 5507 2484 5507 2488 5507 2527 5481 3021 5503 3026 5503 3160 5486 3229 5507 3234 5507 3238 5507 3242 5507 3247 5507 3290 5481 4031 5499 4036 5499 4040 5499 4092 5477 4157 5503 4161 5503 4166 5507 4682 5507 4682 5503 4686 5503 4690 5503 4729 5473 4729 5447 4725 5429 4690 5386"/>
+                        </Shape>
+                        <String CONTENT="(Penshina Bay), from wood, and the work is well done. The tense posture"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-328_l17" HPOS="1183" VPOS="5494" WIDTH="3538" HEIGHT="117" BASELINE="1187 5581 4721 5572" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5581 1187 5611 4716 5611 4721 5572 4712 5512 1257 5494 1252 5494 1248 5494 1183 5516 1187 5581"/>
+                        </Shape>
+                        <String CONTENT="of the dog in harness, with tail curved upward in expectation of the start,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-328_l18" HPOS="1183" VPOS="5620" WIDTH="3538" HEIGHT="130" BASELINE="1187 5702 4721 5685" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5702 1187 5728 1820 5750 1825 5750 1829 5750 1833 5750 1868 5724 2215 5724 2306 5746 2310 5746 2315 5746 2471 5724 4716 5724 4721 5685 4708 5620 1183 5629 1187 5702"/>
+                        </Shape>
+                        <String CONTENT="is quite vivid, but the rigid feet are not well executed. The dog is painted"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-328_l19" HPOS="1187" VPOS="5746" WIDTH="3534" HEIGHT="104" BASELINE="1187 5815 4721 5815" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5815 1187 5850 4721 5850 4721 5815 4721 5754 1187 5746 1187 5815"/>
+                        </Shape>
+                        <String CONTENT="black. The carving marked b, a pair of wrestling bears, was made in Paren"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-328_l20" HPOS="1183" VPOS="5871" WIDTH="3538" HEIGHT="96" BASELINE="1183 5932 4721 5932" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5932 1183 5967 4716 5962 4721 5932 4716 5871 1183 5871 1183 5932"/>
+                        </Shape>
+                        <String CONTENT="(Penshina Bay), from reindeer-antler. Wrestling bears are a favorite subject"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-328_l21" HPOS="1183" VPOS="5988" WIDTH="3538" HEIGHT="100" BASELINE="1187 6058 4721 6049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 6058 1187 6088 4716 6079 4721 6049 4708 5988 1183 5993 1187 6058"/>
+                        </Shape>
+                        <String CONTENT="among Koryak artists, but near Bering Sea they are carved from walrus-tusk"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-328_l22" HPOS="1187" VPOS="6114" WIDTH="3529" HEIGHT="100" BASELINE="1187 6175 4716 6175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 6175 1187 6205 4712 6214 4716 6175 4716 6114 1187 6114 1187 6175"/>
+                        </Shape>
+                        <String CONTENT="with greater skill. In our collection there are two bears in the act of coition,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-328_l23" HPOS="1183" VPOS="6205" WIDTH="3529" HEIGHT="121" BASELINE="1187 6296 4712 6283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 6296 1187 6326 4708 6318 4712 6283 4703 6227 3541 6205 3537 6205 3533 6205 3528 6205 3502 6227 2501 6209 2497 6209 2258 6231 1343 6214 1339 6214 1183 6235 1187 6296"/>
+                        </Shape>
+                        <String CONTENT="made from wood, and carved with great realism. The specimen shown in c"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-328_l24" HPOS="1187" VPOS="6348" WIDTH="3525" HEIGHT="104" BASELINE="1192 6413 4712 6404" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 6413 1192 6452 4712 6452 4712 6404 4699 6348 1187 6352 1192 6413"/>
+                        </Shape>
+                        <String CONTENT="was made from mountain-sheep horn, in Kamenskoye (Penshina Bay). On a"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

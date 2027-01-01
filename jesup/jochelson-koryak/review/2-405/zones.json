@@ -1,0 +1,19 @@
+{
+  "ref": "2-405",
+  "reviewed": {
+    "file": "mz/zones/koryak-2-405.xml",
+    "bands_sha256": "dd8ce4b07a1488192f15d084f31ad0a4b53283491b7814381858e34b947b099d",
+    "lines_sha256": "40fe3a6981203144d4edc610be980f87f95679f554b56ad743c2627e8fbb59cf"
+  },
+  "bands": 7,
+  "edits": [
+    {
+      "op": "split",
+      "line": 26,
+      "label": "MainZone-P",
+      "why": "Line 26 'It is curious to note' is indented ~10% of the measure (checked at 2x zoom of its head), opening a new paragraph inside band 4; MainZone-P requires a paragraph start to begin its own band, so lines 26-30 split from the paragraph at line 13."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

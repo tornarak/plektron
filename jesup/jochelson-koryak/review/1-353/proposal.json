@@ -1,0 +1,133 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "footnotes": {
+  "note": "Line 3 carries a raised asterisk footnote mark after 'Wolf.'; its note is not printed on this page."
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "XII. — TALES OF THE MARITIME KORYAK OF THE",
+   "second": {
+    "84": {
+     "read": "KORYAK OF THE",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "1": {
+   "text": "EAST COAST OF PENSHINA BAY."
+  },
+  "2": {
+   "text": "Villages of Pallan and Vayampolka."
+  },
+  "3": {
+   "text": "115. Big-Raven and Wolf.*",
+   "second": {
+    "88": {
+     "read": "Wolf.*",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "Big-Raven (Quikɪnn˙aˊqu) said, “Let me go and take a walk along the",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "as_typed": "Big-Raven ({Quiki_nn*a'qu}) said, “Let me go and take a walk along the"
+  },
+  "5": {
+   "text": "seashore.” He went along a sandy spit, and said, “I will try to walk without"
+  },
+  "6": {
+   "text": "legs.” One of his legs dropped to the ground. “Nay, I will walk without"
+  },
+  "7": {
+   "text": "any legs.” Then the other leg also dropped off. “Now I want to walk with-"
+  },
+  "8": {
+   "text": "out arms.” One of his arms dropped off. “I will walk with no arms at all.”"
+  },
+  "9": {
+   "text": "Then the other arm also dropped off. “Now,” he said, “I will walk without"
+  },
+  "10": {
+   "text": "my kidneys.” His kidneys fell down. “Now I will be without lungs;” and it"
+  },
+  "11": {
+   "text": "happened accordingly. “Now my liver shall drop down;” and his liver dropped,"
+  },
+  "12": {
+   "text": "then his heart, and his spleen. Now he was without any of his vital organs."
+  },
+  "13": {
+   "text": "Wolf, who walked behind him, swallowed everything; and Big-Raven was"
+  },
+  "14": {
+   "text": "now inside of Wolf’s belly. He said to him, “Carry me to my house.” —"
+  },
+  "15": {
+   "text": "“Where is your house?” — “Close to yours.” Wolf started to run; but Big-"
+  },
+  "16": {
+   "text": "Raven pulled at his heart, and, on reaching the houses, Wolf fell down dead."
+  },
+  "17": {
+   "text": "Big-Raven called Mitiˊ. “Come out! I have killed a wolf.” She came out",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "18": {
+   "text": "with a butcher’s knife, ripped open the wolf’s belly, and Big-Raven came out."
+  },
+  "19": {
+   "text": "Then they dried its skin. Wolf’s people heard the noise, and came to see"
+  },
+  "20": {
+   "text": "what was going on. “It seems that you have killed our man,” they said."
+  },
+  "21": {
+   "text": "Big-Raven did not reply, but just said, “Come in!” They entered."
+  },
+  "22": {
+   "text": "“Make a good fire,” he cried to his women. They made a fire with"
+  },
+  "23": {
+   "text": "damp wood. The house filled with smoke. He cried to his daughters, “Why"
+  },
+  "24": {
+   "text": "don’t you open the smoke-hole?” They went out, and cried from the outside,"
+  },
+  "25": {
+   "text": "“We cannot open the smoke-hole properly.” Then he said to his other house-"
+  },
+  "26": {
+   "text": "mates, “Why do you not go and look after the smoke-hole?” They all went"
+  },
+  "27": {
+   "text": "out, and shouted that they did not know how to open it. Then he said, “I"
+  },
+  "28": {
+   "text": "will go out myself.” He went outside, stopped the smoke-hole completely,"
+  },
+  "29": {
+   "text": "and killed all of his guests; but one Wolf escaped. After the Wolf people"
+  },
+  "30": {
+   "text": "were dead, many foxes came to Big-Raven, gnawed holes through the inside"
+  },
+  "31": {
+   "text": "of his house, and poked their tails through them. He caught the tails and"
+  },
+  "32": {
+   "text": "tied them together. Thus he killed the foxes. Thus he vanquished them."
+  },
+  "33": {
+   "text": "Told in the village of Pallan."
+  },
+  "34": {
+   "text": "[309]"
+  }
+ }
+}

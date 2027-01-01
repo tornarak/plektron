@@ -1,0 +1,10 @@
+{"ref": "2-432",
+ "reviewed": {"file": "mz/zones/koryak-2-432.xml", "bands_sha256": "f1bce5cc1c3cd5a5466678f5bab4841720bd68ee534ee0516080ed87b45ccc78",
+              "lines_sha256": "d7284b0f76f5cd4f3403359eac0d19ea795e52e99df46885f28638027769e47d"},
+ "bands": 7,
+ "edits": [
+   {"op": "split", "line": 25, "label": "MainZone-P",
+    "why": "line 25 'In this connection…' starts 217 px in from the margin (hpos 1465 vs 1248, confirmed in zoom 25@0): a new paragraph opens inside band 4, so the band splits there; the part above stays MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

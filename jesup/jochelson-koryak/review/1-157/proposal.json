@@ -1,0 +1,193 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "113",
+   "note": "a thin vertical stroke printed left of the folio, between running title and page number; no line box covers it",
+   "class": "artifact"
+  },
+  "2": {
+   "text": "be found among both North American and Siberian tribes, and in many other"
+  },
+  "3": {
+   "text": "parts of the world. The Tupilaq¹ of the Eskimo, and the ghosts of the",
+   "native": "Tupilaq",
+   "language": {
+    "Tupilaq": "ypk"
+   }
+  },
+  "4": {
+   "text": "Indians, are equally pernicious to men. The Yakut,² Buryat,³ Altaians,⁴ and"
+  },
+  "5": {
+   "text": "Mongol⁵ hold similar ideas. They believe that souls of certain dead ones"
+  },
+  "6": {
+   "text": "turn into evil spirits, which are particularly dangerous to the relatives of the"
+  },
+  "7": {
+   "text": "deceased. Such souls are called yör by the Yakut, dakhuˊl by the Buryat,",
+   "native": "yör dakhuˊl",
+   "resolved": "ö = o+U+0308 | ˊ = U+02CA",
+   "meaning": {
+    "yör": "souls",
+    "dakhuˊl": "souls"
+   },
+   "language": {
+    "yör": "sah"
+   }
+  },
+  "8": {
+   "text": "usyuˊt by the Altaians, and evil oñon by the Mongol.",
+   "native": "usyuˊt oñon",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "usyuˊt": "souls",
+    "oñon": "evil"
+   }
+  },
+  "9": {
+   "text": "The Reindeer Koryak of the Palpal Ridge dissect bodies before burning"
+  },
+  "10": {
+   "text": "them, in order to find out what ailed them. Apparently this custom was in"
+  },
+  "11": {
+   "text": "vogue among other Koryak as well. The Chukchee proceed in the same"
+  },
+  "12": {
+   "text": "manner. The usage prevailing in some places, — for instance, among the"
+  },
+  "13": {
+   "text": "Reindeer Koryak of the Taigonos Peninsula and the Maritime Koryak of"
+  },
+  "14": {
+   "text": "Penshina Bay, — of piercing the abdomen of the corpse with a knife when"
+  },
+  "15": {
+   "text": "it is lying on the pyre, and of stuffing the wound with some rags, in cases"
+  },
+  "16": {
+   "text": "where death was caused by some internal disease, is to be regarded as a"
+  },
+  "17": {
+   "text": "survival of this custom. According to the explanation of the Koryak, this is"
+  },
+  "18": {
+   "text": "done for the purpose of guarding the child, which later on receives the soul"
+  },
+  "19": {
+   "text": "and the name of the deceased, against the disease of which the departed died."
+  },
+  "20": {
+   "text": "Immediately after the body has been taken out of the house, the bedding"
+  },
+  "21": {
+   "text": "of the deceased is removed, and the place of the dead one is taken by some"
+  },
+  "22": {
+   "text": "other inhabitant of the house. For ten days his place in the house must"
+  },
+  "23": {
+   "text": "never remain empty, that the kalau may believe they were not successful in",
+   "native": "kalau"
+  },
+  "24": {
+   "text": "their “hunt” among the inmates of the house. The person who occupies the"
+  },
+  "25": {
+   "text": "place of the deceased is called by the name of the family guardians, Ineˊnǰulaᵋn.",
+   "native": "Ineˊnǰulaᵋn",
+   "resolved": "ˊ = U+02CA | ǰ = j+U+030C | ᵋ = U+1D4B",
+   "meaning": {
+    "Ineˊnǰulaᵋn": "the name of the family guardians"
+   },
+   "doubt": {
+    "Ineˊnǰulaᵋn": "the raised vowel may be ᵉ (small e) rather than ᵋ (open e)"
+   },
+   "second": {
+    "92": {
+     "read": "Ineˊnǰulaᵋn.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "If he leaves the house, somebody else takes his place. In some villages a"
+  },
+  "27": {
+   "text": "bundle of grass which has been formed into the shape of a human body, and"
+  },
+  "28": {
+   "text": "represents Ineˊnǰulaᵋn, is put in the place of the deceased.",
+   "native": "Ineˊnǰulaᵋn",
+   "resolved": "ˊ = U+02CA | ǰ = j+U+030C | ᵋ = U+1D4B",
+   "doubt": {
+    "Ineˊnǰulaᵋn": "the raised vowel may be ᵉ (small e) rather than ᵋ (open e)"
+   },
+   "second": {
+    "27": {
+     "read": "Ineˊnǰulaᵋn,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "Ten days after a death, the Maritime Koryak beat the drum, thus expressing"
+  },
+  "30": {
+   "text": "their grief for the deceased. The Reindeer Koryak beat the drum immediately"
+  },
+  "31": {
+   "text": "after the funeral. I was told in Kamenskoye that all the inmates of the"
+  },
+  "32": {
+   "text": "house where a death occurred, and brothers of the deceased, although living"
+  },
+  "33": {
+   "text": "in other houses, wear for ten days after the burning charm bracelets or neck-"
+  },
+  "34": {
+   "text": "laces braided of sinew-thread and hare’s hair as guardians against the spirit"
+  },
+  "35": {
+   "text": "of the dead."
+  },
+  "36": {
+   "text": "Annual obits for the dead are still observed by the Reindeer Koryak of"
+  },
+  "37": {
+   "text": "the Palpal Mountains. They consist in the slaughtering of reindeer in honor"
+  },
+  "38": {
+   "text": "of the dead, and the piling-up of the antlers on their “graves;” that is, on"
+  },
+  "39": {
+   "text": "the burning-places of their relatives. The antlers represent the reindeer-herds"
+  },
+  "40": {
+   "text": "¹ Boas, Central Eskimo, p. 591; and Baffin-Land Eskimo, p. 131."
+  },
+  "41": {
+   "text": "² Trostchansky, pp. 82-87; Sieroszevsky, p. 622; Jochelson, Wandering Tribes, p. 34."
+  },
+  "42": {
+   "text": "³ Agapitoff and Khangaloff, p. 24."
+  },
+  "43": {
+   "text": "⁴ Potanin, IV, p. 130."
+  },
+  "44": {
+   "text": "⁵ Mikhailovsky, Shamanism, p. 17."
+  },
+  "45": {
+   "text": "15—JESUP NORTH PACIFIC EXPED., VOL. VI."
+  }
+ }
+}

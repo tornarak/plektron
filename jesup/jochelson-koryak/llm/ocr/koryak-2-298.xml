@@ -1,0 +1,267 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-298.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-2-298.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-298" HPOS="1200" VPOS="1196" WIDTH="3551" HEIGHT="5256"><TextLine ID="mz_2-298_l2" HPOS="1218" VPOS="1204" WIDTH="177" HEIGHT="100" BASELINE="1218 1269 1395 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 1269 1218 1304 1395 1304 1395 1269 1395 1204 1218 1204 1218 1269"/>
+                        </Shape>
+                        <String CONTENT="632"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l1" HPOS="2367" VPOS="1196" WIDTH="1209" HEIGHT="117" BASELINE="2371 1274 3576 1265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3546 1196 2367 1200 2367 1204 2371 1274 2371 1313 3572 1300 3576 1265 3563 1200 3546 1196"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l3" HPOS="1205" VPOS="1378" WIDTH="3529" HEIGHT="134" BASELINE="1209 1482 4734 1464" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4716 1404 4673 1404 4630 1404 4586 1399 4543 1399 4500 1399 4456 1395 4413 1395 4369 1391 4326 1391 4283 1391 4239 1386 4196 1386 4153 1386 4109 1382 4066 1382 4040 1382 3936 1399 3867 1378 3862 1378 3858 1378 3854 1378 3806 1404 3771 1382 3767 1382 3763 1382 3758 1382 3481 1404 3346 1382 3342 1382 3047 1404 2982 1382 2978 1382 2973 1382 2969 1382 2965 1382 2934 1408 2150 1386 2145 1386 1907 1412 1330 1391 1326 1391 1209 1417 1205 1456 1209 1482 1209 1512 4729 1495 4734 1464 4725 1404 4716 1404"/>
+                        </Shape>
+                        <String CONTENT="quite roughly, and differs in no way, in material and device, from the same"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l4" HPOS="1200" VPOS="1508" WIDTH="3529" HEIGHT="121" BASELINE="1205 1599 4729 1581" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1586 1205 1599 1205 1629 4725 1616 4729 1581 4721 1521 2085 1508 2080 1508 2076 1508 2072 1508 2041 1529 1235 1512 1231 1512 1200 1586"/>
+                        </Shape>
+                        <String CONTENT="kind of basket-work of the Alaskan Eskimo, which has been described by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l5" HPOS="1205" VPOS="1620" WIDTH="3520" HEIGHT="134" BASELINE="1209 1720 4725 1707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 1720 1209 1746 4716 1754 4725 1707 4716 1646 4591 1620 4586 1620 4582 1620 4539 1642 4179 1620 4174 1620 4066 1642 3992 1620 3988 1620 3984 1620 3793 1642 3632 1620 3628 1620 3624 1620 3541 1646 3468 1625 3463 1625 3459 1625 3455 1625 3372 1646 3338 1625 3333 1625 3329 1625 3325 1625 3320 1625 3273 1646 3182 1625 3177 1625 3173 1625 3169 1625 3112 1646 2995 1625 2991 1625 2986 1625 2939 1646 2908 1625 2904 1625 2900 1625 2895 1625 2891 1625 2804 1646 1205 1646 1209 1720"/>
+                        </Shape>
+                        <String CONTENT="Mason.¹ Bunches of straw are used for the body of the coil. In whipping"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l6" HPOS="1209" VPOS="1772" WIDTH="3520" HEIGHT="99" BASELINE="1209 1832 4729 1832" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 1832 1209 1863 4725 1871 4729 1832 4729 1772 1209 1772 1209 1832"/>
+                        </Shape>
+                        <String CONTENT="each coil with a straw thread, the upper part of the lower coil is caught in,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l7" HPOS="2484" VPOS="1867" WIDTH="2241" HEIGHT="134" BASELINE="2488 1954 4725 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2488 1954 2488 1980 3156 2001 3160 2001 3164 2001 3169 2001 3169 1997 3190 1975 3697 1975 3858 1997 3862 1997 4109 1971 4387 1993 4391 1993 4395 1993 4452 1971 4473 1988 4473 1993 4478 1993 4482 1993 4486 1997 4686 1997 4686 1993 4690 1993 4695 1993 4725 1967 4725 1941 4716 1884 3251 1867 3247 1867 3242 1867 3238 1867 3238 1871 3216 1889 2518 1871 2514 1871 2510 1871 2505 1871 2484 1884 2488 1954"/>
+                        </Shape>
+                        <String CONTENT="thus fastening the coils together. The straw"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l8" HPOS="2488" VPOS="1980" WIDTH="2250" HEIGHT="126" BASELINE="2492 2075 4738 2062" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2492 2075 2492 2106 4734 2093 4738 2062 4716 1997 3984 1980 3979 1980 3975 1980 3914 2001 3247 1984 3242 1984 3238 1984 3234 1984 3234 1988 3229 1988 3216 2006 2570 1988 2566 1988 2562 1988 2488 2010 2492 2075"/>
+                        </Shape>
+                        <String CONTENT="whipping-thread is passed through the bunches of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l9" HPOS="2484" VPOS="2114" WIDTH="2254" HEIGHT="122" BASELINE="2488 2197 4738 2179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2488 2197 2488 2223 4170 2236 4174 2236 4179 2236 4257 2214 4708 2231 4712 2231 4716 2231 4721 2231 4721 2227 4738 2205 4738 2179 4712 2114 2557 2114 2553 2114 2549 2114 2484 2136 2488 2197"/>
+                        </Shape>
+                        <String CONTENT="straw that serve as the foundation by means of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l10" HPOS="2497" VPOS="2231" WIDTH="2237" HEIGHT="113" BASELINE="2501 2318 4734 2301" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2501 2318 2501 2344 4729 2327 4734 2301 4725 2244 3052 2231 3047 2231 3043 2231 3000 2253 2609 2236 2605 2236 2497 2257 2501 2318"/>
+                        </Shape>
+                        <String CONTENT="a bone or iron awl. As may be seen from the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l11" HPOS="2488" VPOS="2344" WIDTH="2246" HEIGHT="139" BASELINE="2492 2435 4734 2422" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2492 2435 2492 2461 2982 2483 2986 2483 2991 2483 2995 2483 2995 2478 3017 2461 3953 2474 3958 2474 4274 2452 4426 2474 4430 2474 4434 2474 4439 2474 4465 2457 4486 2474 4491 2474 4495 2474 4500 2478 4673 2478 4673 2474 4677 2474 4734 2448 4734 2422 4725 2366 3979 2344 3975 2344 3971 2344 3923 2366 3593 2348 3589 2348 2488 2370 2492 2435"/>
+                        </Shape>
+                        <String CONTENT="illustration, the women do not observe any regu-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l12" HPOS="2484" VPOS="2457" WIDTH="2250" HEIGHT="147" BASELINE="2488 2552 4734 2539" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2488 2552 2488 2582 3225 2604 3229 2604 3234 2604 3290 2578 3845 2600 3849 2600 3854 2600 3858 2600 3858 2595 3880 2578 4656 2595 4660 2595 4664 2595 4734 2569 4734 2539 4725 2483 4478 2457 4473 2457 4369 2478 4322 2457 4317 2457 4313 2457 4309 2457 4231 2478 4187 2457 4183 2457 4179 2457 4174 2457 4127 2478 3932 2461 3927 2461 3923 2461 3919 2461 3888 2483 3524 2461 3520 2461 3420 2483 3368 2461 3364 2461 3359 2461 3212 2487 3160 2465 3156 2465 3151 2465 2874 2487 2804 2465 2800 2465 2796 2465 2791 2465 2735 2487 2618 2465 2614 2465 2609 2465 2605 2465 2575 2487 2510 2465 2505 2465 2501 2465 2497 2465 2492 2465 2492 2470 2488 2470 2484 2470 2488 2552"/>
+                        </Shape>
+                        <String CONTENT="larity in passing the binding through the lower"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l13" HPOS="2488" VPOS="2587" WIDTH="2246" HEIGHT="134" BASELINE="2492 2673 4734 2656" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2492 2673 2492 2699 3359 2721 3364 2721 3368 2721 3424 2695 3598 2721 3602 2721 3606 2721 3611 2721 3611 2717 3615 2717 3637 2691 3723 2717 3728 2717 3732 2717 3880 2691 3945 2712 3949 2712 3953 2712 4083 2691 4135 2712 4140 2712 4144 2712 4395 2708 4400 2708 4404 2708 4404 2704 4421 2686 4469 2712 4473 2712 4478 2717 4695 2717 4695 2712 4699 2712 4703 2712 4734 2682 4734 2656 4725 2600 3047 2587 3043 2587 3039 2587 3034 2587 3004 2608 2592 2591 2588 2591 2488 2613 2492 2673"/>
+                        </Shape>
+                        <String CONTENT="coil. In whipping they pass the thread either"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l14" HPOS="2488" VPOS="2704" WIDTH="2246" HEIGHT="121" BASELINE="2492 2790 4734 2782" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2492 2790 2492 2825 4729 2816 4734 2782 4725 2725 3645 2704 3641 2704 3637 2704 3563 2725 2531 2708 2527 2708 2523 2708 2518 2708 2488 2721 2492 2790"/>
+                        </Shape>
+                        <String CONTENT="through the lower coil or into the interval between"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l15" HPOS="2484" VPOS="2816" WIDTH="1989" HEIGHT="126" BASELINE="2488 2912 4473 2899" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2488 2912 2488 2942 4469 2929 4473 2899 4469 2842 4378 2816 4374 2816 4369 2816 4140 2838 3910 2816 3906 2816 3901 2816 3797 2842 3541 2821 3537 2821 3407 2842 3355 2821 3351 2821 3346 2821 3342 2821 3338 2821 3307 2842 2982 2825 2978 2825 2973 2825 2895 2847 2809 2825 2804 2825 2800 2825 2484 2851 2488 2912"/>
+                        </Shape>
+                        <String CONTENT="two coils, just as the Alaskan Eskimo² do."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l16" HPOS="2601" VPOS="2938" WIDTH="2137" HEIGHT="134" BASELINE="2605 3033 4738 3020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2605 3033 2605 3055 4018 3072 4023 3072 4027 3072 4109 3050 4708 3068 4712 3068 4716 3068 4721 3068 4721 3063 4738 3046 4738 3020 4729 2959 4066 2938 4062 2938 3880 2959 3338 2942 3333 2942 3329 2942 3325 2942 3290 2968 2601 2968 2605 3033"/>
+                        </Shape>
+                        <String CONTENT="The ornamentation of this kind of baskets is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l17" HPOS="2484" VPOS="3055" WIDTH="2245" HEIGHT="125" BASELINE="2488 3154 4729 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2488 3154 2488 3180 4725 3172 4729 3137 4725 3081 4660 3055 4656 3055 4651 3055 4647 3055 4643 3055 4617 3076 4395 3055 4391 3055 4244 3076 4209 3055 4205 3055 4200 3055 4196 3055 4192 3055 4127 3081 3632 3059 3628 3059 3624 3059 3619 3059 3593 3081 3567 3063 3563 3063 3559 3063 3554 3063 3550 3063 3502 3085 3381 3063 3377 3063 3372 3063 3368 3063 3368 3068 3346 3085 3108 3068 3104 3068 3099 3068 3034 3089 2653 3068 2648 3068 2484 3094 2488 3154"/>
+                        </Shape>
+                        <String CONTENT="made with straw dyed black or red, which is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l18" HPOS="1200" VPOS="3185" WIDTH="3534" HEIGHT="143" BASELINE="1205 3276 4734 3258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2371 3189 2328 3189 2284 3189 2241 3189 2197 3189 2154 3189 2141 3189 2076 3206 1382 3189 1378 3189 1209 3211 1200 3219 1205 3276 1205 3306 2063 3328 2067 3328 2072 3328 2076 3328 2106 3302 2549 3323 2553 3323 2557 3323 2562 3323 2592 3302 3815 3319 3819 3319 3823 3319 3828 3319 3858 3293 4261 3315 4265 3315 4452 3293 4677 3315 4682 3315 4686 3315 4734 3289 4734 3258 4725 3198 2371 3185 2371 3189"/>
+                        </Shape>
+                        <String CONTENT="used for whipping the coils, and alternates rhythmically with undyed straw"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l19" HPOS="1205" VPOS="3306" WIDTH="1123" HEIGHT="143" BASELINE="1209 3392 2328 3401" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3392 1205 3423 1231 3444 1235 3444 1239 3444 1244 3444 1504 3423 1547 3444 1552 3444 1556 3444 1807 3427 1833 3449 1838 3449 1842 3449 1846 3449 2323 3427 2328 3401 2328 3336 2306 3315 2306 3310 2302 3310 2297 3310 2293 3310 1920 3332 1768 3306 1764 3306 1760 3306 1755 3306 1725 3328 1582 3306 1578 3306 1573 3306 1534 3328 1500 3306 1495 3306 1491 3306 1486 3306 1482 3306 1439 3328 1278 3306 1274 3306 1270 3306 1209 3323 1209 3392"/>
+                        </Shape>
+                        <String CONTENT="thread (see Fig. 155, b)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l20" HPOS="1430" VPOS="3440" WIDTH="3312" HEIGHT="100" BASELINE="1434 3514 4742 3501" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 3514 1434 3540 4742 3527 4742 3501 4734 3440 1430 3440 1434 3514"/>
+                        </Shape>
+                        <String CONTENT="These baskets are circular in section, and the diameters of the circles"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l21" HPOS="1200" VPOS="3535" WIDTH="3529" HEIGHT="143" BASELINE="1205 3639 4729 3618" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3639 1205 3678 4729 3670 4729 3618 4721 3561 4452 3561 4404 3535 4400 3535 4395 3535 4391 3535 4348 3557 3932 3540 3927 3540 3693 3561 3576 3540 3572 3540 2510 3570 2050 3548 2046 3548 2041 3548 1972 3570 1911 3548 1907 3548 1903 3548 1898 3548 1846 3574 1669 3553 1664 3553 1200 3579 1205 3639"/>
+                        </Shape>
+                        <String CONTENT="grow smaller in size going upward. The rim usually consists, not of straw,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l22" HPOS="1218" VPOS="5568" WIDTH="3529" HEIGHT="139" BASELINE="1222 5668 4747 5646" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4729 5577 4400 5568 4382 5568 4339 5568 4296 5568 4252 5568 4209 5568 4166 5568 4122 5568 4114 5568 4010 5585 3459 5568 3429 5568 3385 5568 3342 5568 3299 5568 3234 5590 3112 5568 3108 5568 3104 5568 3052 5590 2830 5568 2826 5568 2536 5594 2479 5572 2475 5572 2471 5572 2289 5594 2180 5572 2176 5572 2037 5594 1218 5590 1222 5668 1222 5694 2627 5707 2631 5707 2739 5685 3316 5702 3320 5702 3325 5702 3329 5702 3355 5681 4010 5698 4014 5698 4018 5698 4096 5676 4742 5676 4747 5646 4738 5585 4729 5577"/>
+                        </Shape>
+                        <String CONTENT="but of a willow rod coiled with sinew thread instead of straw thread. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l23" HPOS="1213" VPOS="5681" WIDTH="3534" HEIGHT="160" BASELINE="1218 5789 4747 5763" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5789 1218 5841 1352 5819 1677 5837 1682 5837 1959 5815 2973 5828 2978 5828 3082 5806 3351 5824 3355 5824 4742 5793 4747 5763 4738 5702 4421 5681 4417 5681 4413 5681 4408 5681 4378 5707 4062 5707 4014 5685 4010 5685 4005 5685 3641 5707 3580 5685 3576 5685 3572 5685 3442 5711 3130 5689 3125 5689 3021 5711 2978 5689 2973 5689 2969 5689 2965 5689 2960 5689 2913 5720 2744 5720 2713 5694 2709 5694 2705 5694 2700 5694 2696 5694 2601 5715 2384 5694 2380 5694 2375 5694 2371 5694 2332 5720 2254 5698 2250 5698 2245 5698 2241 5698 2189 5720 2158 5698 2154 5698 2150 5698 2145 5698 1989 5720 1213 5715 1218 5789"/>
+                        </Shape>
+                        <String CONTENT="lid is separate, and is fastened to the basket with a small strap. On the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l24" HPOS="1218" VPOS="5815" WIDTH="2575" HEIGHT="143" BASELINE="1222 5910 3793 5893" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 5910 1222 5936 1829 5958 1833 5958 1838 5958 1842 5958 1868 5936 2076 5954 2080 5954 3793 5919 3793 5893 3784 5832 2518 5815 2514 5815 2510 5815 2505 5815 2475 5837 1478 5824 1473 5824 1218 5845 1222 5910"/>
+                        </Shape>
+                        <String CONTENT="opposite side, straps for closing the basket are fastened."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l25" HPOS="1421" VPOS="6036" WIDTH="1752" HEIGHT="91" BASELINE="1421 6088 3173 6088" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1421 6088 1421 6127 3173 6127 3173 6088 3173 6036 1421 6036 1421 6088"/>
+                        </Shape>
+                        <String CONTENT="¹ See Mason, Aboriginal Basket-Work, Figs. 5, 6, p. 293."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l26" HPOS="1417" VPOS="6092" WIDTH="3334" HEIGHT="109" BASELINE="1421 6166 4751 6144" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1421 6166 1421 6201 4747 6183 4751 6144 4738 6092 1417 6110 1421 6166"/>
+                        </Shape>
+                        <String CONTENT="² For a sample of cleaner work and regularity of stitches, see the Zuñi coiled basket-jar in Mason’s Aboriginal"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l27" HPOS="1218" VPOS="6170" WIDTH="3529" HEIGHT="113" BASELINE="1222 6248 4747 6227" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 6248 1222 6283 4747 6261 4747 6227 4734 6170 1218 6192 1222 6248"/>
+                        </Shape>
+                        <String CONTENT="Basket-Work, Plate XLIX, Fig. 81) and the fabrics from a cave in Kentucky (Holmes, Prehistoric Textile Fabrics of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l28" HPOS="1222" VPOS="6257" WIDTH="3516" HEIGHT="108" BASELINE="1226 6331 4738 6309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 6331 1226 6365 4738 6348 4738 6309 4725 6257 1222 6274 1226 6331"/>
+                        </Shape>
+                        <String CONTENT="the United States derived from Impressions on Pottery, in the Third Annual Report of the Bureau of Ethnology"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-298_l29" HPOS="1222" VPOS="6348" WIDTH="832" HEIGHT="104" BASELINE="1226 6404 2054 6413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 6404 1222 6443 2046 6452 2054 6413 2050 6357 1226 6348 1226 6404"/>
+                        </Shape>
+                        <String CONTENT="1881-82, Fig. 67, p. 403)."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

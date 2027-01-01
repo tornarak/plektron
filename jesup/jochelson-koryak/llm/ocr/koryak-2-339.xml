@@ -1,0 +1,379 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-339.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-339.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-339" HPOS="1231" VPOS="1187" WIDTH="3563" HEIGHT="5248"><TextLine ID="mz_2-339_l1" HPOS="2419" VPOS="1196" WIDTH="1218" HEIGHT="104" BASELINE="2419 1265 3637 1265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3632 1213 3598 1196 2419 1196 2419 1265 2419 1300 3637 1295 3637 1265 3637 1213 3632 1213"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l2" HPOS="4608" VPOS="1187" WIDTH="156" HEIGHT="117" BASELINE="4608 1269 4764 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4738 1200 4695 1196 4656 1187 4608 1187 4608 1269 4608 1295 4760 1304 4764 1269 4764 1204 4738 1200"/>
+                        </Shape>
+                        <String CONTENT="673"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l3" HPOS="1248" VPOS="1382" WIDTH="3542" HEIGHT="117" BASELINE="1248 1469 4790 1469" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1898 1382 1885 1382 1881 1382 1877 1382 1872 1382 1838 1408 1248 1408 1248 1469 1248 1499 4790 1499 4790 1469 4781 1404 4634 1382 4630 1382 4482 1404 4430 1382 4426 1382 4421 1382 3880 1404 3819 1382 3815 1382 3810 1382 3806 1382 3745 1404 3520 1382 3515 1382 3511 1382 3442 1404 3281 1382 3277 1382 3130 1404 3021 1382 3017 1382 2839 1404 2809 1382 2804 1382 2800 1382 2414 1382 2410 1382 2297 1404 2271 1382 2267 1382 2263 1382 1942 1382 1898 1382"/>
+                        </Shape>
+                        <String CONTENT="represents a belt-knife of Koryak make. The blade is ornamented with a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l4" HPOS="1244" VPOS="1499" WIDTH="3537" HEIGHT="117" BASELINE="1248 1590 4781 1581" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 1590 1248 1616 4777 1612 4781 1581 4773 1521 3013 1499 3008 1499 3004 1499 2960 1521 1300 1503 1296 1503 1291 1503 1244 1521 1248 1590"/>
+                        </Shape>
+                        <String CONTENT="zigzag design. The wooden handle is entirely covered with brass, which is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l5" HPOS="1248" VPOS="1620" WIDTH="3538" HEIGHT="130" BASELINE="1252 1694 4786 1707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 1694 1248 1728 1274 1746 1278 1746 1283 1746 1287 1746 2310 1728 2445 1750 2449 1750 4781 1733 4786 1707 4781 1646 3706 1646 3611 1620 3606 1620 3602 1620 1252 1629 1252 1694"/>
+                        </Shape>
+                        <String CONTENT="decorated by grooves and lines which enclose fields of hachure. We meet"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l6" HPOS="1252" VPOS="1767" WIDTH="3534" HEIGHT="91" BASELINE="1252 1824 4786 1824" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 1824 1252 1858 4786 1858 4786 1824 4786 1767 1252 1767 1252 1824"/>
+                        </Shape>
+                        <String CONTENT="the zigzag ornamentation with acute or obtuse angles also in the ornamen-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l7" HPOS="1244" VPOS="1871" WIDTH="2449" HEIGHT="130" BASELINE="1248 1932 3693 1949" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 1932 1244 1971 1270 1988 1274 1988 1278 1988 1283 1988 3026 1980 3078 2001 3082 2001 3086 2001 3689 1980 3693 1949 3689 1889 1248 1871 1248 1932"/>
+                        </Shape>
+                        <String CONTENT="tation of garments (see, for instance, Figs. 209, 216)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l8" HPOS="1460" VPOS="1984" WIDTH="3334" HEIGHT="126" BASELINE="1465 2067 4794 2054" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1465 2067 1465 2101 4755 2110 4760 2110 4764 2110 4768 2110 4794 2088 4794 2054 4781 1984 1460 1997 1465 2067"/>
+                        </Shape>
+                        <String CONTENT="Fig. 190 represents a woman’s implement used in the ornamentation of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l9" HPOS="1244" VPOS="2114" WIDTH="3542" HEIGHT="100" BASELINE="1248 2175 4786 2184" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 2175 1244 2205 4777 2214 4786 2184 4781 2123 1248 2114 1248 2175"/>
+                        </Shape>
+                        <String CONTENT="funeral dress. It consists of a common handle made from walrus-tusk, with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l10" HPOS="1244" VPOS="2218" WIDTH="3537" HEIGHT="117" BASELINE="1244 2305 4781 2305" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 2305 1244 2331 4773 2335 4781 2305 4777 2244 4630 2218 4625 2218 4469 2240 3507 2218 3502 2218 3377 2240 3182 2218 3177 2218 2947 2240 2713 2218 2709 2218 2705 2218 2657 2240 2601 2218 2596 2218 2592 2218 2466 2240 2406 2218 2401 2218 2397 2218 2241 2240 2033 2218 2028 2218 2024 2218 1968 2240 1907 2218 1903 2218 1898 2218 1894 2218 1890 2218 1855 2240 1738 2218 1734 2218 1729 2218 1634 2240 1508 2218 1504 2218 1500 2218 1495 2218 1465 2244 1244 2244 1244 2305"/>
+                        </Shape>
+                        <String CONTENT="two flat chisel-edged awls of different widths which turn on pivots. When"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l11" HPOS="1231" VPOS="2335" WIDTH="2740" HEIGHT="130" BASELINE="1231 2426 3971 2418" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2426 1231 2452 3962 2465 3971 2418 3962 2361 3810 2335 3806 2335 3689 2357 3645 2335 3641 2335 3637 2335 3632 2335 3628 2335 3602 2361 3329 2361 3273 2335 3268 2335 3264 2335 3260 2335 3255 2335 3255 2340 3234 2361 2830 2361 2761 2335 2757 2335 2752 2335 2748 2335 2661 2357 2609 2335 2605 2335 2601 2335 2596 2335 2592 2335 2557 2361 2497 2340 2492 2340 2488 2340 2484 2340 2436 2361 2367 2340 2362 2340 2358 2340 1786 2361 1617 2340 1612 2340 1408 2361 1291 2340 1287 2340 1283 2340 1252 2348 1231 2426"/>
+                        </Shape>
+                        <String CONTENT="the smaller awl is required, the larger one is turned aside,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l12" HPOS="1239" VPOS="2461" WIDTH="2740" HEIGHT="117" BASELINE="1244 2548 3979 2539" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 2548 1244 2578 3975 2569 3979 2539 3971 2478 1387 2461 1382 2461 1239 2483 1244 2548"/>
+                        </Shape>
+                        <String CONTENT="and the smaller one is given a vertical position as required in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l13" HPOS="1248" VPOS="2604" WIDTH="2731" HEIGHT="91" BASELINE="1248 2665 3979 2665" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 2665 1248 2695 3979 2695 3979 2665 3979 2604 1248 2604 1248 2665"/>
+                        </Shape>
+                        <String CONTENT="use, and vice versâ. The ends of the awls are of iron, but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l14" HPOS="1244" VPOS="2695" WIDTH="2735" HEIGHT="117" BASELINE="1248 2786 3979 2777" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 2786 1248 2812 3975 2803 3979 2777 3971 2721 3281 2695 3277 2695 3273 2695 3268 2695 3268 2699 3247 2721 2995 2721 2939 2695 2934 2695 2930 2695 2926 2695 2921 2695 2921 2699 2900 2717 2475 2699 2471 2699 2466 2699 2414 2721 1443 2699 1439 2699 1434 2699 1352 2721 1270 2699 1265 2699 1261 2699 1257 2699 1252 2699 1252 2704 1248 2704 1244 2704 1248 2786"/>
+                        </Shape>
+                        <String CONTENT="in olden times they were of stone or bone. These tools are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l15" HPOS="1244" VPOS="2834" WIDTH="2731" HEIGHT="99" BASELINE="1248 2894 3975 2903" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 2894 1244 2925 3966 2933 3975 2903 3971 2834 1248 2834 1248 2894"/>
+                        </Shape>
+                        <String CONTENT="used in making slits at uniform intervals in seal-skins painted"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l16" HPOS="1248" VPOS="2955" WIDTH="2731" HEIGHT="117" BASELINE="1248 3020 3979 3020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 3020 1248 3046 1807 3072 1812 3072 2059 3050 3264 3050 3286 3068 3286 3072 3290 3072 3294 3072 3299 3072 3979 3046 3979 3020 3979 2964 1248 2955 1248 3020"/>
+                        </Shape>
+                        <String CONTENT="black.¹ Through the slits thus made are passed narrow"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l17" HPOS="1239" VPOS="3050" WIDTH="2736" HEIGHT="139" BASELINE="1244 3141 3975 3133" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 3141 1244 3167 1950 3189 1955 3189 1959 3189 2015 3167 2041 3189 2046 3189 2050 3189 2054 3189 2193 3167 2302 3189 2306 3189 2453 3167 2575 3189 2579 3189 2583 3189 2588 3189 2588 3185 2614 3163 3099 3163 3190 3185 3195 3185 3199 3185 3750 3163 3771 3180 3771 3185 3776 3185 3780 3185 3784 3189 3945 3189 3945 3185 3949 3185 3953 3185 3953 3180 3975 3159 3975 3133 3971 3076 3914 3050 3910 3050 3906 3050 3459 3072 3416 3050 3411 3050 3407 3050 3403 3050 3325 3072 3277 3050 3273 3050 3268 3050 3264 3050 3203 3072 3138 3050 3134 3050 3130 3050 3000 3072 2943 3050 2939 3050 2934 3050 2817 3072 2687 3050 2683 3050 2679 3050 2596 3076 2527 3055 2523 3055 2518 3055 2514 3055 2458 3076 1617 3055 1612 3055 1495 3076 1374 3055 1369 3055 1239 3081 1244 3141"/>
+                        </Shape>
+                        <String CONTENT="strips of leather cut from the skin of a dog’s throat. This"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l18" HPOS="1239" VPOS="3176" WIDTH="2740" HEIGHT="130" BASELINE="1244 3258 3979 3250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 3258 1244 3284 2193 3306 2197 3306 2202 3306 2258 3284 2319 3306 2323 3306 2328 3306 2332 3306 2423 3284 2596 3306 2601 3306 2605 3306 2696 3280 2774 3302 2778 3302 2783 3302 2943 3280 3004 3302 3008 3302 3013 3302 3229 3280 3273 3302 3277 3302 3281 3306 3446 3306 3446 3302 3450 3302 3455 3302 3476 3280 3524 3302 3528 3302 3533 3302 3684 3280 3945 3302 3949 3302 3953 3302 3958 3302 3958 3297 3979 3276 3979 3250 3971 3193 1296 3176 1291 3176 1287 3176 1239 3193 1244 3258"/>
+                        </Shape>
+                        <String CONTENT="skin, when finished, is whiter and finer than the finest"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l19" HPOS="1235" VPOS="3289" WIDTH="2736" HEIGHT="134" BASELINE="1239 3375 3971 3384" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 3375 1235 3401 1265 3423 1270 3423 1274 3423 1278 3423 3966 3405 3971 3384 3971 3319 3923 3293 3919 3293 3914 3293 3763 3315 3697 3293 3693 3293 3689 3293 3684 3293 3628 3315 3580 3293 3576 3293 3572 3293 3403 3315 3260 3293 3255 3293 3130 3315 2934 3293 2930 3293 2752 3315 2705 3293 2700 3293 2696 3293 2692 3293 2605 3315 2566 3289 2562 3289 2557 3289 2553 3289 2549 3289 2501 3315 2232 3315 2197 3289 2193 3289 2189 3289 2184 3289 2076 3310 1981 3289 1976 3289 1972 3289 1968 3289 1907 3315 1768 3315 1747 3293 1747 3289 1742 3289 1738 3289 1734 3289 1729 3289 1643 3310 1560 3289 1556 3289 1552 3289 1547 3289 1543 3289 1508 3310 1447 3289 1443 3289 1439 3289 1239 3306 1239 3375"/>
+                        </Shape>
+                        <String CONTENT="chamois-skin. In this way, in the middle of the black strip"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l20" HPOS="1244" VPOS="3440" WIDTH="2735" HEIGHT="91" BASELINE="1244 3496 3979 3496" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 3496 1244 3531 3979 3531 3979 3496 3979 3440 1244 3440 1244 3496"/>
+                        </Shape>
+                        <String CONTENT="of seal-skin, an ornamental ribbon is formed, in which the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l21" HPOS="1235" VPOS="3535" WIDTH="2744" HEIGHT="135" BASELINE="1239 3618 3979 3609" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 3618 1239 3648 2787 3665 2791 3665 3026 3644 3060 3665 3065 3665 3069 3665 3073 3670 3329 3670 3329 3665 3333 3665 3403 3644 3424 3661 3424 3665 3429 3665 3433 3665 3437 3670 3684 3670 3684 3665 3789 3644 3936 3665 3940 3665 3945 3665 3949 3665 3979 3639 3979 3609 3971 3557 2718 3535 2713 3535 2596 3561 1235 3561 1239 3618"/>
+                        </Shape>
+                        <String CONTENT="black and the white narrow strips or squares succeed one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l22" HPOS="1235" VPOS="3652" WIDTH="2744" HEIGHT="122" BASELINE="1239 3743 3979 3735" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 3743 1239 3774 3975 3774 3979 3735 3971 3678 3845 3652 3841 3652 3836 3652 3741 3674 3433 3652 3429 3652 3424 3652 3420 3652 3398 3674 3355 3652 3351 3652 3346 3652 3342 3652 3338 3652 3338 3657 3316 3678 2908 3678 2830 3652 2826 3652 2822 3652 2549 3678 2518 3657 2514 3657 2510 3657 2505 3657 2020 3678 1855 3657 1851 3657 1846 3657 1842 3657 1807 3678 1647 3657 1643 3657 1638 3657 1595 3678 1439 3657 1434 3657 1235 3683 1239 3743"/>
+                        </Shape>
+                        <String CONTENT="another (see Fig. 197). These strips are used in trimming"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l23" HPOS="1235" VPOS="3778" WIDTH="2736" HEIGHT="130" BASELINE="1239 3860 3971 3852" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 3860 1239 3886 2219 3886 2297 3908 2302 3908 2306 3908 2531 3886 2557 3908 2562 3908 2566 3908 2570 3908 2575 3908 2640 3882 2852 3904 2856 3904 3013 3882 3286 3904 3290 3904 3294 3904 3299 3904 3299 3899 3320 3882 3433 3904 3437 3904 3966 3882 3971 3852 3962 3787 1278 3778 1274 3778 1270 3778 1265 3778 1235 3791 1239 3860"/>
+                        </Shape>
+                        <String CONTENT="the coats and other parts of funeral dress. The parallel"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l24" HPOS="1239" VPOS="3912" WIDTH="3547" HEIGHT="117" BASELINE="1239 3977 4786 3977" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 3977 1239 4003 1634 4029 1638 4029 1963 4008 2627 4008 2757 4029 2761 4029 3112 4008 3693 4029 3697 4029 4287 4008 4456 4029 4460 4029 4786 4003 4786 3977 4786 3917 1239 3912 1239 3977"/>
+                        </Shape>
+                        <String CONTENT="lines engraved and etched lengthwise on the handle of the implement"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l25" HPOS="1235" VPOS="4008" WIDTH="3546" HEIGHT="126" BASELINE="1239 4103 4781 4090" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 4103 1239 4134 4777 4121 4781 4090 4773 4034 4213 4034 4118 4008 4114 4008 4109 4008 3867 4029 3693 4008 3689 4008 3567 4034 2852 4012 2848 4012 2709 4034 2471 4012 2466 4012 2462 4012 2384 4034 2028 4016 2024 4016 1859 4038 1742 4016 1738 4016 1734 4016 1677 4038 1643 4016 1638 4016 1634 4016 1630 4016 1235 4042 1239 4103"/>
+                        </Shape>
+                        <String CONTENT="represent the strips of seal-skin, while the short parallel cross-lines represent"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l26" HPOS="1239" VPOS="4134" WIDTH="3538" HEIGHT="117" BASELINE="1244 4220 4777 4207" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 4220 1244 4251 4773 4242 4777 4207 4768 4151 2445 4134 2440 4134 2328 4155 1278 4138 1274 4138 1270 4138 1265 4138 1239 4151 1244 4220"/>
+                        </Shape>
+                        <String CONTENT="the slits made by the awl. The line ornament on the implement may thus"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l27" HPOS="1239" VPOS="4268" WIDTH="3538" HEIGHT="100" BASELINE="1239 4333 4777 4333" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 4333 1239 4368 4773 4368 4777 4333 4773 4268 1239 4268 1239 4333"/>
+                        </Shape>
+                        <String CONTENT="be called a textile ornament. The middle of the obverse of the handle, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l28" HPOS="1235" VPOS="4376" WIDTH="3538" HEIGHT="113" BASELINE="1239 4459 4773 4450" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 4459 1239 4489 4768 4485 4773 4450 4764 4394 1274 4376 1270 4376 1265 4376 1261 4376 1235 4389 1239 4459"/>
+                        </Shape>
+                        <String CONTENT="the whole reverse, are decorated with a herring-bone pattern, with the apex"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l29" HPOS="1235" VPOS="4493" WIDTH="3546" HEIGHT="113" BASELINE="1239 4580 4781 4571" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 4580 1239 4606 4777 4597 4781 4571 4773 4498 1517 4493 1513 4493 1235 4515 1239 4580"/>
+                        </Shape>
+                        <String CONTENT="towards the cutting-end. On the reverse of the handle the lateral lines of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l30" HPOS="1231" VPOS="4610" WIDTH="3546" HEIGHT="117" BASELINE="1235 4697 4777 4688" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 4697 1235 4727 4773 4719 4777 4688 4768 4632 3017 4610 3013 4610 3008 4610 2943 4632 1283 4615 1278 4615 1274 4615 1231 4632 1235 4697"/>
+                        </Shape>
+                        <String CONTENT="the herring-bone pattern cover the whole surface. The haft of the wider"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l31" HPOS="1235" VPOS="4753" WIDTH="3542" HEIGHT="100" BASELINE="1235 4814 4777 4814" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 4814 1235 4853 4777 4853 4777 4814 4777 4753 1235 4753 1235 4814"/>
+                        </Shape>
+                        <String CONTENT="awl has the ribbon-ornament shown in the illustration, and consisting of alter-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l32" HPOS="1235" VPOS="4879" WIDTH="3542" HEIGHT="91" BASELINE="1235 4935 4777 4935" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 4935 1235 4970 4777 4970 4777 4935 4777 4879 1235 4879 1235 4935"/>
+                        </Shape>
+                        <String CONTENT="nate squares on three sides; while the design on the reverse face consists"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l33" HPOS="1231" VPOS="4961" WIDTH="3542" HEIGHT="130" BASELINE="1235 5061 4773 5044" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5061 1235 5091 4768 5074 4773 5044 4764 4987 4066 4961 4062 4961 4057 4961 4053 4961 4023 4983 3862 4966 3858 4966 3854 4966 3810 4987 3767 4966 3763 4966 3758 4966 3754 4966 3750 4966 3723 4987 3684 4966 3680 4966 3676 4966 3481 4987 3424 4966 3420 4966 3416 4966 3312 4987 3203 4966 3199 4966 3082 4987 3013 4966 3008 4966 3004 4966 3000 4966 2995 4966 2947 4992 2354 4970 2349 4970 2345 4970 2263 4992 2158 4970 2154 4970 1963 4996 1933 4974 1929 4974 1924 4974 1920 4974 1552 4996 1313 4974 1309 4974 1304 4974 1231 5000 1235 5061"/>
+                        </Shape>
+                        <String CONTENT="of the two diagonals, the four triangles thus formed being filled in by two"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l34" HPOS="1231" VPOS="5083" WIDTH="3542" HEIGHT="143" BASELINE="1235 5182 4773 5169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5182 1235 5204 1959 5226 1963 5226 2080 5204 4768 5204 4773 5169 4764 5109 4591 5083 4586 5083 4417 5104 4369 5083 4365 5083 4361 5083 4148 5104 4062 5083 4057 5083 4053 5083 3910 5104 3862 5083 3858 5083 3854 5083 3632 5104 3602 5083 3598 5083 3593 5083 3589 5083 3424 5109 2830 5087 2826 5087 2822 5087 2744 5109 2679 5087 2674 5087 2670 5087 2544 5109 2427 5087 2423 5087 2419 5087 2332 5113 2197 5091 2193 5091 2189 5091 2119 5113 1764 5091 1760 5091 1638 5113 1439 5091 1434 5091 1231 5117 1235 5182"/>
+                        </Shape>
+                        <String CONTENT="or three triangles the sides of which are parallel to the diagonals. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l35" HPOS="1231" VPOS="5208" WIDTH="3542" HEIGHT="126" BASELINE="1231 5299 4773 5291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 5299 1231 5325 4764 5334 4773 5291 4764 5230 3099 5208 3095 5208 2991 5230 1686 5213 1682 5213 1248 5234 1231 5299"/>
+                        </Shape>
+                        <String CONTENT="reverse of the haft of the narrower awl is decorated with two intercrossing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l36" HPOS="1231" VPOS="5325" WIDTH="3542" HEIGHT="126" BASELINE="1235 5421 4773 5403" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5421 1235 5451 4768 5438 4773 5403 4764 5347 3910 5325 3906 5325 3901 5325 3823 5351 1231 5351 1235 5421"/>
+                        </Shape>
+                        <String CONTENT="herring-bone designs covering the whole surface, — one with the apex towards"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l37" HPOS="1231" VPOS="5447" WIDTH="3546" HEIGHT="117" BASELINE="1235 5538 4777 5529" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5538 1235 5564 4777 5555 4777 5529 4764 5451 3697 5468 3589 5447 3585 5447 3580 5447 3502 5468 3416 5447 3411 5447 3407 5447 3403 5447 3355 5468 3255 5447 3251 5447 3247 5447 3169 5468 3108 5447 3104 5447 3099 5447 3095 5447 3039 5473 2540 5473 2445 5451 2440 5451 2436 5451 2432 5451 2358 5473 2236 5451 2232 5451 2128 5473 1968 5451 1963 5451 1842 5473 1725 5451 1721 5451 1716 5451 1643 5473 1569 5451 1565 5451 1560 5451 1395 5473 1274 5451 1270 5451 1265 5451 1261 5451 1231 5468 1235 5538"/>
+                        </Shape>
+                        <String CONTENT="the awl, the other with the apex towards the handle, — the middle line of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l38" HPOS="1231" VPOS="5568" WIDTH="3542" HEIGHT="117" BASELINE="1235 5659 4773 5650" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5659 1235 5685 4768 5676 4773 5650 4764 5594 4070 5568 4066 5568 4062 5568 4018 5590 3962 5568 3958 5568 3953 5568 3823 5590 3650 5568 3645 5568 3459 5590 3229 5568 3225 5568 2813 5594 2666 5572 2661 5572 2132 5594 2011 5572 2007 5572 2002 5572 1933 5594 1669 5572 1664 5572 1660 5572 1612 5594 1478 5572 1473 5572 1469 5572 1391 5594 1274 5572 1270 5572 1265 5572 1261 5572 1231 5590 1235 5659"/>
+                        </Shape>
+                        <String CONTENT="the two being the same. The outer and inner sides of this handle are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l39" HPOS="1231" VPOS="5707" WIDTH="3537" HEIGHT="99" BASELINE="1235 5772 4768 5763" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5772 1235 5806 4764 5802 4768 5763 4755 5707 1231 5711 1235 5772"/>
+                        </Shape>
+                        <String CONTENT="decorated with a peculiar irregular design, which apparently consists of a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l40" HPOS="1235" VPOS="5832" WIDTH="3533" HEIGHT="96" BASELINE="1235 5893 4768 5893" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5893 1235 5928 4768 5928 4768 5893 4768 5832 1235 5832 1235 5893"/>
+                        </Shape>
+                        <String CONTENT="chain of rhombi, their obtuse angles adjoining, extending along the haft. In"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l41" HPOS="1235" VPOS="5954" WIDTH="3538" HEIGHT="95" BASELINE="1235 6010 4773 6010" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 6010 1235 6049 4768 6049 4773 6010 4768 5954 1235 5954 1235 6010"/>
+                        </Shape>
+                        <String CONTENT="each rhombus an attempt seems to have been made to place another rhom-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l42" HPOS="1231" VPOS="6066" WIDTH="3537" HEIGHT="117" BASELINE="1235 6136 4768 6123" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 6136 1235 6170 3585 6183 3589 6183 4764 6157 4768 6123 4760 6066 1231 6066 1235 6136"/>
+                        </Shape>
+                        <String CONTENT="bus parallel to the outer one, while some of the intervening outer triangles"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-339_l43" HPOS="1898" VPOS="6335" WIDTH="2194" HEIGHT="100" BASELINE="1898 6387 4092 6387" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4066 6344 4023 6344 3979 6339 3936 6339 3893 6335 3849 6335 3806 6335 1903 6335 1898 6374 1898 6387 1898 6435 4092 6435 4092 6387 4092 6344 4066 6344"/>
+                        </Shape>
+                        <String CONTENT="¹ This method of ornamentation will be described later on (see p. 679)."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

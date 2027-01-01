@@ -1,0 +1,172 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "448"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "The height of these poles, upon which depends the height of the dwelling,"
+  },
+  "3": {
+   "text": "varies from 3.5 metres to 5 metres, according to its size. Around this tripod"
+  },
+  "4": {
+   "text": "are placed, at a distance apart of from one to two metres, strong stakes (b),"
+  },
+  "5": {
+   "text": "in sets of two or three, from 1.3 to 1.5 metres in height.¹ The upper ends of"
+  },
+  "6": {
+   "text": "these stakes are tied together with thongs passing through holes. To the"
+  },
+  "7": {
+   "text": "tops of these poles are tied the ends of horizontal wooden bars, or wāˊye-",
+   "native": "wāˊye-",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+   "second": {
+    "95": {
+     "read": "wāˊye-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "yeˊḷxalu (c). These cross-bars with their supports constitute the lower, circular",
+   "native": "yeˊḷxalu",
+   "resolved": "ˊ = U+02CA | ḷ = l+U+0323"
+  },
+  "9": {
+   "text": "part of the frame. However, as I pointed out above, the lower part of the"
+  },
+  "10": {
+   "text": "frame does not form a regular circle, as the cross-bars are too heavy and"
+  },
+  "11": {
+   "text": "long. When uncovered, they look more like beams forming the sides of a"
+  },
+  "12": {
+   "text": "polygon; but the heavy reindeer-skin cover of the frame conceals to a great"
+  },
+  "13": {
+   "text": "extent the angles formed by these cross-bars.²"
+  },
+  "14": {
+   "text": "The conical part of the frame is composed of slanting poles, or yeviˊne",
+   "native": "yeviˊne",
+   "resolved": "ˊ = U+02CA"
+  },
+  "15": {
+   "text": "(d), extending from the middle of the cross-bars (c) and from the tops of the"
+  },
+  "16": {
+   "text": "tripods (b) towards the top of the foundation-posts. By means of thongs both"
+  },
+  "17": {
+   "text": "ends of these poles are securely fastened to the corresponding parts of the"
+  },
+  "18": {
+   "text": "frame. The following parts also belong to the frame."
+  },
+  "19": {
+   "text": "Poles (e), the lower ends of which are driven into the ground, and to"
+  },
+  "20": {
+   "text": "whose upper ends are fastened curved pieces (f) which serve to prop up the"
+  },
+  "21": {
+   "text": "cover. The ends of these curved pieces are tied to the roof-poles by means"
+  },
+  "22": {
+   "text": "of thongs. The number of these stretchers (e, f) depends upon the size of"
+  },
+  "23": {
+   "text": "the tent. In a medium-sized tent there are from three to four."
+  },
+  "24": {
+   "text": "Poles (g) with their cross-bar (h), which serve for suspending the kettle"
+  },
+  "25": {
+   "text": "over the hearth.¹"
+  },
+  "26": {
+   "text": "Stakes (i and k), which are usually placed before the entrance of the"
+  },
+  "27": {
+   "text": "winter tent to protect it from snow-drifts. These stakes serve as the frame"
+  },
+  "28": {
+   "text": "of a small entrance-room, which is covered with reindeer-skins; but such"
+  },
+  "29": {
+   "text": "entrance-rooms do not occur often."
+  },
+  "30": {
+   "text": "The frame of the Koryak tent is very substantial, and capable of with-"
+  },
+  "31": {
+   "text": "standing the strongest wind. The thongs which connect the wooden parts"
+  },
+  "32": {
+   "text": "make the tent flexible and elastic. During a heavy snow-storm the tent creaks"
+  },
+  "33": {
+   "text": "and shakes like a ship at sea; but when the storm is over, it settles back as firm"
+  },
+  "34": {
+   "text": "as ever, unless the wind should have broken the lashings. In a frost following"
+  },
+  "35": {
+   "text": "thaws, the thongs become hard, and are liable to break. The tent-cover"
+  },
+  "36": {
+   "text": "(xečeˊgetōḷ), if it is well secured to the frame, in its turn keeps the frame",
+   "native": "xečeˊgetōḷ",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ō = o+U+0304 | ḷ = l+U+0323",
+   "second": {
+    "8": {
+     "read": "(xečeˊgetōḷ),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "firm, and protects the poles and stakes from the wind."
+  },
+  "38": {
+   "text": "¹ Fig. 59 represents a model of a small tent, with a single inner tent. In place of the central tripod, we"
+  },
+  "39": {
+   "text": "find here a separate kettle-stand (g). All large tents have the central tripod described above. It serves at the",
+   "second": {
+    "14": {
+     "read": "separa□□",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "same time as a kettle-stand."
+  },
+  "41": {
+   "text": "² The lower part of the tent of the Tungus and of the Kirghiz is, on the contrary, of a more regular cylin-",
+   "second": {
+    "8": {
+     "read": "l□wer",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "42": {
+   "text": "drical form. In the Tungus tent the cross-bars consist of round thin and short sticks, and in the Kirghiz tent the"
+  },
+  "43": {
+   "text": "crossbars are curved."
+  }
+ }
+}

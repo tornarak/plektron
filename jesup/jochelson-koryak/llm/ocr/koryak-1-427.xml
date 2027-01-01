@@ -1,0 +1,715 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-427.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-427.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-427" HPOS="1329" VPOS="1441" WIDTH="3554" HEIGHT="4279"><TextLine ID="mz_1-427_l1" HPOS="2595" VPOS="1441" WIDTH="988" HEIGHT="113" BASELINE="2600 1516 3583 1508" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3554 1450 3512 1450 3470 1450 3429 1450 3387 1445 3345 1445 3304 1445 3262 1445 3220 1445 3191 1441 2595 1441 2600 1516 2600 1554 3579 1545 3583 1508 3570 1466 3554 1450"/>
+                        </Shape>
+                        <String CONTENT="EXPLANATORY NOTE."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l2" HPOS="1558" VPOS="1645" WIDTH="3283" HEIGHT="109" BASELINE="1562 1708 4841 1704" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4808 1650 4766 1650 4725 1650 4683 1645 1558 1645 1562 1708 1562 1754 4837 1737 4841 1704 4829 1650 4808 1650"/>
+                        </Shape>
+                        <String CONTENT="⁂ Names of native villages and other localities are given in aboriginal form with phonetic"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l3" HPOS="1333" VPOS="1737" WIDTH="3521" HEIGHT="92" BASELINE="1337 1800 4854 1791" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1337 1800 1337 1829 4854 1820 4854 1791 4841 1737 1333 1741 1337 1800"/>
+                        </Shape>
+                        <String CONTENT="spelling. Names of Russian and Russianized villages are printed in the English transcription of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l4" HPOS="1337" VPOS="1833" WIDTH="3513" HEIGHT="96" BASELINE="1337 1887 4850 1887" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4841 1833 1337 1833 1337 1887 1337 1929 4850 1929 4850 1887 4850 1866 4841 1833"/>
+                        </Shape>
+                        <String CONTENT="Russian form. In a few cases a literal translation of the Russian name is given. Russian equivalents"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l5" HPOS="1329" VPOS="1920" WIDTH="2637" HEIGHT="96" BASELINE="1333 1979 3966 1987" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1333 1979 1329 2008 3958 2016 3966 1987 3962 1929 1333 1920 1333 1979"/>
+                        </Shape>
+                        <String CONTENT="of native names or of English translations are given in the following lists."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l6" HPOS="1333" VPOS="2116" WIDTH="1787" HEIGHT="96" BASELINE="1333 2170 3120 2170" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1333 2170 1333 2212 3120 2212 3120 2170 3120 2116 1333 2116 1333 2170"/>
+                        </Shape>
+                        <String CONTENT="Northern Kamchatka and Adjacent Pacific Shore."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l8" HPOS="1337" VPOS="2250" WIDTH="304" HEIGHT="116" BASELINE="1341 2333 1641 2329" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1341 2333 1341 2366 1637 2362 1641 2329 1633 2270 1354 2250 1350 2250 1345 2250 1341 2250 1341 2254 1337 2254 1341 2333"/>
+                        </Shape>
+                        <String CONTENT="Kiˊčhɪn"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l9" HPOS="2091" VPOS="2275" WIDTH="275" HEIGHT="95" BASELINE="2091 2333 2366 2333" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2091 2333 2091 2370 2366 2370 2366 2333 2366 2279 2091 2275 2091 2333"/>
+                        </Shape>
+                        <String CONTENT="Кичиги"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l12" HPOS="1337" VPOS="2350" WIDTH="329" HEIGHT="108" BASELINE="1341 2429 1666 2416" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1341 2429 1341 2458 1666 2445 1666 2416 1658 2362 1358 2350 1354 2350 1350 2350 1345 2350 1345 2354 1341 2354 1337 2354 1341 2429"/>
+                        </Shape>
+                        <String CONTENT="Qareˊñɪn"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l13" HPOS="2095" VPOS="2366" WIDTH="246" HEIGHT="96" BASELINE="2095 2425 2341 2425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2095 2425 2095 2462 2341 2462 2341 2425 2341 2370 2095 2366 2095 2425"/>
+                        </Shape>
+                        <String CONTENT="Карага"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l17" HPOS="1341" VPOS="2458" WIDTH="359" HEIGHT="96" BASELINE="1341 2516 1700 2516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1341 2516 1341 2554 1700 2554 1700 2516 1700 2458 1341 2458 1341 2516"/>
+                        </Shape>
+                        <String CONTENT="Ewleˊwun"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l16" HPOS="2091" VPOS="2458" WIDTH="425" HEIGHT="92" BASELINE="2095 2520 2516 2512" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2095 2520 2095 2550 2516 2545 2516 2512 2504 2458 2091 2458 2095 2520"/>
+                        </Shape>
+                        <String CONTENT="Пусторѣцкъ"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l20" HPOS="1337" VPOS="2541" WIDTH="350" HEIGHT="109" BASELINE="1341 2604 1687 2612" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1341 2604 1337 2641 1679 2650 1687 2612 1683 2550 1341 2541 1341 2604"/>
+                        </Shape>
+                        <String CONTENT="Pitkaˊheñ"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l21" HPOS="2095" VPOS="2558" WIDTH="409" HEIGHT="92" BASELINE="2095 2612 2504 2612" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2095 2612 2095 2650 2504 2650 2504 2612 2504 2558 2095 2558 2095 2612"/>
+                        </Shape>
+                        <String CONTENT="Подкагерно"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l23" HPOS="1345" VPOS="2645" WIDTH="309" HEIGHT="96" BASELINE="1345 2704 1654 2704" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1345 2704 1345 2741 1654 2741 1654 2704 1654 2645 1345 2645 1345 2704"/>
+                        </Shape>
+                        <String CONTENT="Tɪˊḷḷɪran"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l24" HPOS="2100" VPOS="2650" WIDTH="341" HEIGHT="87" BASELINE="2100 2704 2441 2704" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2100 2704 2100 2737 2441 2737 2441 2704 2441 2650 2100 2650 2100 2704"/>
+                        </Shape>
+                        <String CONTENT="Тилечики"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l27" HPOS="1341" VPOS="2737" WIDTH="159" HEIGHT="92" BASELINE="1341 2800 1500 2800" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1341 2800 1341 2829 1500 2829 1500 2800 1500 2737 1341 2737 1341 2800"/>
+                        </Shape>
+                        <String CONTENT="Iˊlir"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l28" HPOS="2100" VPOS="2737" WIDTH="320" HEIGHT="96" BASELINE="2100 2800 2420 2800" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2100 2800 2100 2833 2420 2833 2420 2800 2420 2745 2100 2737 2100 2800"/>
+                        </Shape>
+                        <String CONTENT="Култусно"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l29" HPOS="1345" VPOS="2833" WIDTH="205" HEIGHT="92" BASELINE="1345 2891 1550 2891" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1345 2891 1345 2925 1550 2925 1550 2891 1550 2833 1345 2833 1345 2891"/>
+                        </Shape>
+                        <String CONTENT="Aˊlut"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l30" HPOS="2100" VPOS="2837" WIDTH="387" HEIGHT="92" BASELINE="2100 2891 2487 2891" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2100 2891 2100 2929 2487 2929 2487 2891 2487 2837 2100 2837 2100 2891"/>
+                        </Shape>
+                        <String CONTENT="Олюторскъ"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l33" HPOS="1350" VPOS="2920" WIDTH="170" HEIGHT="100" BASELINE="1350 2991 1520 2991" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1350 2991 1350 3020 1520 3020 1520 2991 1520 2925 1350 2920 1350 2991"/>
+                        </Shape>
+                        <String CONTENT="Iˊlpi"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l32" HPOS="2100" VPOS="2916" WIDTH="354" HEIGHT="117" BASELINE="2104 2983 2454 2975" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2104 2983 2104 3012 2270 3033 2275 3033 2454 3004 2454 2975 2445 2925 2100 2916 2104 2983"/>
+                        </Shape>
+                        <String CONTENT="Хатырка¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l35" HPOS="1341" VPOS="3016" WIDTH="309" HEIGHT="113" BASELINE="1345 3083 1650 3075" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1345 3083 1345 3108 1487 3129 1491 3129 1650 3100 1650 3075 1637 3016 1341 3020 1345 3083"/>
+                        </Shape>
+                        <String CONTENT="Qaˊyɪlɪn"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l34" HPOS="2091" VPOS="3016" WIDTH="313" HEIGHT="92" BASELINE="2095 3079 2404 3070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2095 3079 2095 3108 2404 3100 2404 3070 2391 3016 2091 3020 2095 3079"/>
+                        </Shape>
+                        <String CONTENT="Хаилино"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l38" HPOS="1337" VPOS="3095" WIDTH="1188" HEIGHT="117" BASELINE="1341 3170 2525 3158" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1341 3170 1341 3212 2520 3200 2525 3158 2512 3095 1337 3112 1341 3170"/>
+                        </Shape>
+                        <String CONTENT="Cape Alutorsky, Cape Anannon²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l41" HPOS="1975" VPOS="3295" WIDTH="508" HEIGHT="96" BASELINE="1979 3354 2483 3362" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1979 3354 1975 3383 2475 3391 2483 3362 2483 3304 1979 3295 1979 3354"/>
+                        </Shape>
+                        <String CONTENT="Gishiga Bay."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l44" HPOS="1341" VPOS="3450" WIDTH="271" HEIGHT="100" BASELINE="1345 3512 1612 3520" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1345 3495 1345 3512 1341 3541 1604 3550 1612 3520 1608 3458 1350 3450 1345 3495"/>
+                        </Shape>
+                        <String CONTENT="Poiˊtɪn"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l45" HPOS="2095" VPOS="3466" WIDTH="280" HEIGHT="84" BASELINE="2095 3520 2375 3520" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2095 3520 2095 3550 2375 3550 2375 3520 2375 3466 2095 3466 2095 3520"/>
+                        </Shape>
+                        <String CONTENT="Парень"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l48" HPOS="1345" VPOS="3550" WIDTH="380" HEIGHT="95" BASELINE="1350 3612 1725 3604" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1350 3612 1350 3645 1720 3637 1725 3604 1712 3550 1345 3550 1350 3612"/>
+                        </Shape>
+                        <String CONTENT="Vaiˊkenan"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l46" HPOS="2091" VPOS="3550" WIDTH="379" HEIGHT="91" BASELINE="2095 3612 2470 3600" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2095 3612 2095 3641 2470 3629 2470 3600 2458 3550 2091 3558 2095 3612"/>
+                        </Shape>
+                        <String CONTENT="Каменское"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l53" HPOS="1350" VPOS="3645" WIDTH="337" HEIGHT="96" BASELINE="1350 3708 1687 3708" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1350 3708 1350 3741 1687 3741 1687 3708 1687 3650 1350 3645 1350 3708"/>
+                        </Shape>
+                        <String CONTENT="Egaˊč R."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l51" HPOS="2091" VPOS="3645" WIDTH="434" HEIGHT="96" BASELINE="2095 3716 2525 3700" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2095 3716 2095 3741 2525 3729 2525 3700 2512 3645 2091 3658 2095 3716"/>
+                        </Shape>
+                        <String CONTENT="Шестаковка"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l54" HPOS="1929" VPOS="3833" WIDTH="608" HEIGHT="92" BASELINE="1929 3891 2537 3891" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1929 3891 1929 3925 2537 3920 2537 3891 2537 3833 1929 3833 1929 3891"/>
+                        </Shape>
+                        <String CONTENT="Anadyr Country."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l57" HPOS="1362" VPOS="3966" WIDTH="638" HEIGHT="109" BASELINE="1366 4050 2000 4054" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1362 4070 1991 4075 2000 4054 2000 3991 1908 3966 1904 3966 1900 3966 1545 3987 1504 3966 1500 3966 1495 3966 1491 3966 1487 3966 1458 3987 1370 3966 1366 4050 1362 4070"/>
+                        </Shape>
+                        <String CONTENT="Under the Cliffs"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l56" HPOS="2095" VPOS="3987" WIDTH="380" HEIGHT="92" BASELINE="2100 4054 2475 4041" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2100 4054 2100 4079 2475 4066 2475 4041 2462 3987 2095 3995 2100 4054"/>
+                        </Shape>
+                        <String CONTENT="У Утесика"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l60" HPOS="1350" VPOS="4083" WIDTH="595" HEIGHT="96" BASELINE="1354 4145 1945 4137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1354 4145 1354 4179 1945 4170 1945 4137 1933 4083 1350 4087 1354 4145"/>
+                        </Shape>
+                        <String CONTENT="Hare Mountains"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l61" HPOS="2100" VPOS="4083" WIDTH="600" HEIGHT="92" BASELINE="2104 4145 2700 4137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2104 4145 2104 4175 2700 4166 2700 4137 2687 4083 2100 4087 2104 4145"/>
+                        </Shape>
+                        <String CONTENT="Ушканій хребетъ"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l62" HPOS="1358" VPOS="4170" WIDTH="458" HEIGHT="100" BASELINE="1358 4233 1816 4233" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1358 4233 1358 4270 1816 4270 1816 4233 1816 4175 1358 4170 1358 4233"/>
+                        </Shape>
+                        <String CONTENT="White River"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l63" HPOS="2112" VPOS="4179" WIDTH="379" HEIGHT="96" BASELINE="2112 4237 2491 4237" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2112 4237 2112 4275 2491 4275 2491 4237 2491 4183 2112 4179 2112 4237"/>
+                        </Shape>
+                        <String CONTENT="Бѣла рѣка"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l66" HPOS="1354" VPOS="4270" WIDTH="404" HEIGHT="96" BASELINE="1354 4329 1758 4329" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1354 4329 1354 4366 1758 4366 1758 4329 1758 4270 1354 4270 1354 4329"/>
+                        </Shape>
+                        <String CONTENT="Red River"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l65" HPOS="2104" VPOS="4266" WIDTH="741" HEIGHT="96" BASELINE="2108 4329 2845 4320" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2108 4329 2108 4362 2845 4354 2845 4320 2833 4266 2104 4266 2108 4329"/>
+                        </Shape>
+                        <String CONTENT="Краснина or Красная"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l67" HPOS="1354" VPOS="4341" WIDTH="412" HEIGHT="117" BASELINE="1358 4425 1766 4416" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1358 4425 1358 4458 1762 4450 1766 4416 1758 4362 1620 4341 1616 4341 1354 4362 1358 4425"/>
+                        </Shape>
+                        <String CONTENT="Pike River"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l68" HPOS="2108" VPOS="4358" WIDTH="437" HEIGHT="100" BASELINE="2112 4416 2545 4425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2112 4416 2108 4450 2537 4458 2545 4425 2541 4366 2112 4358 2112 4416"/>
+                        </Shape>
+                        <String CONTENT="Щучья рѣка"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l71" HPOS="1354" VPOS="4450" WIDTH="387" HEIGHT="95" BASELINE="1358 4512 1741 4520" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1358 4512 1354 4541 1733 4545 1741 4520 1737 4458 1358 4450 1358 4512"/>
+                        </Shape>
+                        <String CONTENT="Big River"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l72" HPOS="2108" VPOS="4462" WIDTH="504" HEIGHT="92" BASELINE="2108 4516 2612 4516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2108 4516 2108 4554 2612 4554 2612 4516 2612 4462 2108 4462 2108 4516"/>
+                        </Shape>
+                        <String CONTENT="Большая рѣка"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l7" HPOS="3595" VPOS="2116" WIDTH="775" HEIGHT="92" BASELINE="3595 2170 4370 2170" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3595 2170 3595 2208 4370 2208 4370 2170 4370 2116 3595 2116 3595 2170"/>
+                        </Shape>
+                        <String CONTENT="Chukchee Peninsula."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l11" HPOS="3112" VPOS="2304" WIDTH="492" HEIGHT="104" BASELINE="3112 2370 3604 2370" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3112 2370 3112 2408 3604 2408 3604 2370 3604 2308 3112 2304 3112 2370"/>
+                        </Shape>
+                        <String CONTENT="Indian Point"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l10" HPOS="3858" VPOS="2312" WIDTH="537" HEIGHT="92" BASELINE="3862 2370 4395 2362" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3862 2370 3862 2404 4391 2395 4395 2362 4383 2312 3858 2316 3862 2370"/>
+                        </Shape>
+                        <String CONTENT="Мысъ Чаплинъ"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l14" HPOS="3108" VPOS="2408" WIDTH="392" HEIGHT="87" BASELINE="3108 2466 3500 2466" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3108 2466 3108 2495 3500 2495 3500 2466 3500 2408 3108 2408 3108 2466"/>
+                        </Shape>
+                        <String CONTENT="East Cape"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l15" HPOS="3862" VPOS="2412" WIDTH="533" HEIGHT="92" BASELINE="3862 2466 4395 2466" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3862 2466 3862 2504 4395 2504 4395 2466 4395 2412 3862 2412 3862 2466"/>
+                        </Shape>
+                        <String CONTENT="Мысъ Дежневъ"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l19" HPOS="3104" VPOS="2520" WIDTH="412" HEIGHT="130" BASELINE="3108 2608 3516 2600" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3108 2608 3108 2633 3487 2650 3491 2650 3495 2650 3500 2650 3500 2645 3516 2625 3516 2600 3508 2541 3125 2520 3120 2520 3116 2520 3112 2520 3112 2525 3108 2525 3104 2525 3108 2608"/>
+                        </Shape>
+                        <String CONTENT="Čeˊčin Bay"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l18" HPOS="3850" VPOS="2500" WIDTH="654" HEIGHT="104" BASELINE="3850 2554 4504 2554" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3850 2554 3850 2604 4504 2587 4504 2554 4504 2504 3850 2500 3850 2554"/>
+                        </Shape>
+                        <String CONTENT="Чечинская губа or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l22" HPOS="3833" VPOS="2562" WIDTH="954" HEIGHT="133" BASELINE="3837 2650 4787 2641" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4770 2587 3954 2591 3920 2566 3920 2562 3916 2562 3912 2562 3833 2562 3837 2650 3837 2695 4783 2683 4787 2641 4775 2591 4770 2587"/>
+                        </Shape>
+                        <String CONTENT="Заливъ Адмирала Бутакова"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l25" HPOS="3108" VPOS="2675" WIDTH="292" HEIGHT="100" BASELINE="3112 2745 3400 2737" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3112 2745 3112 2775 3400 2770 3400 2737 3387 2675 3108 2679 3112 2745"/>
+                        </Shape>
+                        <String CONTENT="Kuluˊči"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l26" HPOS="3858" VPOS="2691" WIDTH="367" HEIGHT="92" BASELINE="3858 2745 4225 2745" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3858 2745 3858 2783 4225 2783 4225 2745 4225 2691 3858 2691 3858 2745"/>
+                        </Shape>
+                        <String CONTENT="Колючинъ"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l31" HPOS="3637" VPOS="2900" WIDTH="721" HEIGHT="91" BASELINE="3637 2958 4358 2958" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3637 2958 3637 2991 4358 2991 4358 2958 4358 2900 3637 2900 3637 2958"/>
+                        </Shape>
+                        <String CONTENT="The Lower Kolyma."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l36" HPOS="3112" VPOS="3079" WIDTH="538" HEIGHT="96" BASELINE="3116 3145 3650 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3116 3145 3116 3175 3645 3166 3650 3137 3637 3079 3112 3079 3116 3145"/>
+                        </Shape>
+                        <String CONTENT="Forest Border"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l37" HPOS="3850" VPOS="3083" WIDTH="479" HEIGHT="96" BASELINE="3854 3145 4329 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3854 3145 3854 3179 4325 3170 4329 3137 4316 3083 3850 3087 3854 3145"/>
+                        </Shape>
+                        <String CONTENT="Край Лѣсовъ"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l39" HPOS="3116" VPOS="3170" WIDTH="714" HEIGHT="100" BASELINE="3116 3233 3830 3233" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3116 3170 3830 3170 3830 3270 3116 3270"/>
+                        </Shape>
+                        <String CONTENT="Keiˊñu-weˊem³ (R.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_1-427-3170-3830" HPOS="3830" VPOS="3170" WIDTH="1032" HEIGHT="100" BASELINE="3830 3233 4862 3233"><Shape><Polygon POINTS="3830 3170 4862 3170 4862 3270 3830 3270"/></Shape><String HPOS="3830" VPOS="3170" WIDTH="1032" HEIGHT="100" CONTENT="Медвѣжья рѣка (Bear River)"/></TextLine><TextLine ID="mz_1-427_l40" HPOS="3120" VPOS="3258" WIDTH="690" HEIGHT="117" BASELINE="3120 3325 3810 3325" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3120 3258 3810 3258 3810 3375 3120 3375"/>
+                        </Shape>
+                        <String CONTENT="With the Mosquito"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_1-427-3258-3810" HPOS="3810" VPOS="3258" WIDTH="431" HEIGHT="117" BASELINE="3810 3325 4241 3325"><Shape><Polygon POINTS="3810 3258 4241 3258 4241 3375 3810 3375"/></Shape><String HPOS="3810" VPOS="3258" WIDTH="431" HEIGHT="117" CONTENT="У Комарка"/></TextLine><TextLine ID="mz_1-427_l42" HPOS="3116" VPOS="3366" WIDTH="759" HEIGHT="92" BASELINE="3116 3425 3875 3425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3116 3366 3875 3366 3875 3458 3116 3458"/>
+                        </Shape>
+                        <String CONTENT="Large Chukchee River"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_1-427-3366-3875" HPOS="3875" VPOS="3366" WIDTH="783" HEIGHT="92" BASELINE="3875 3425 4658 3425"><Shape><Polygon POINTS="3875 3366 4658 3366 4658 3458 3875 3458"/></Shape><String HPOS="3875" VPOS="3366" WIDTH="783" HEIGHT="92" CONTENT="Большая Чукочья рѣка"/></TextLine><TextLine ID="mz_1-427_l43" HPOS="3116" VPOS="3441" WIDTH="759" HEIGHT="109" BASELINE="3116 3516 3875 3516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3116 3441 3875 3441 3875 3550 3116 3550"/>
+                        </Shape>
+                        <String CONTENT="Small Chukchee River"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_1-427-3441-3875" HPOS="3875" VPOS="3441" WIDTH="700" HEIGHT="109" BASELINE="3875 3516 4575 3516"><Shape><Polygon POINTS="3875 3441 4575 3441 4575 3550 3875 3550"/></Shape><String HPOS="3875" VPOS="3441" WIDTH="700" HEIGHT="109" CONTENT="Малая Чукочья рѣка"/></TextLine><TextLine ID="mz_1-427_l47" HPOS="3116" VPOS="3550" WIDTH="459" HEIGHT="91" BASELINE="3120 3608 3575 3600" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3120 3608 3120 3641 3570 3633 3575 3600 3562 3550 3116 3550 3120 3608"/>
+                        </Shape>
+                        <String CONTENT="Two Brooks"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l49" HPOS="3870" VPOS="3533" WIDTH="584" HEIGHT="112" BASELINE="3875 3612 4454 3604" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3875 3612 3875 3645 4450 3637 4454 3604 4445 3554 4200 3533 4195 3533 3870 3554 3875 3612"/>
+                        </Shape>
+                        <String CONTENT="У Двухъ Високъ"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l52" HPOS="3125" VPOS="3637" WIDTH="625" HEIGHT="100" BASELINE="3125 3700 3750 3700" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3125 3700 3125 3737 3750 3737 3750 3700 3750 3645 3125 3637 3125 3700"/>
+                        </Shape>
+                        <String CONTENT="Wolverine River"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l50" HPOS="3850" VPOS="3645" WIDTH="616" HEIGHT="88" BASELINE="3854 3704 4466 3695" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3854 3704 3854 3733 4466 3725 4466 3695 4454 3645 3850 3650 3854 3704"/>
+                        </Shape>
+                        <String CONTENT="Россомашья рѣка"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l55" HPOS="3637" VPOS="3858" WIDTH="733" HEIGHT="96" BASELINE="3637 3916 4370 3916" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4345 3862 4325 3858 3637 3858 3637 3916 3637 3954 4370 3954 4370 3916 4370 3866 4345 3862"/>
+                        </Shape>
+                        <String CONTENT="The Middle Omolon."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l59" HPOS="3125" VPOS="4037" WIDTH="487" HEIGHT="100" BASELINE="3125 4095 3612 4095" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3125 4095 3125 4137 3612 4133 3612 4095 3612 4041 3125 4037 3125 4095"/>
+                        </Shape>
+                        <String CONTENT="Karbaschan⁴"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l58" HPOS="3854" VPOS="4037" WIDTH="441" HEIGHT="96" BASELINE="3858 4100 4295 4091" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3858 4100 3858 4133 4295 4125 4295 4091 4283 4037 3854 4041 3858 4100"/>
+                        </Shape>
+                        <String CONTENT="Small Boat"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l64" HPOS="3650" VPOS="4258" WIDTH="712" HEIGHT="112" BASELINE="3650 4316 4362 4316" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4358 4262 4354 4258 3650 4258 3650 4316 3650 4350 4195 4370 4200 4370 4362 4345 4362 4316 4362 4266 4358 4262"/>
+                        </Shape>
+                        <String CONTENT="The Upper Kolyma."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l69" HPOS="3116" VPOS="4450" WIDTH="617" HEIGHT="108" BASELINE="3120 4508 3733 4516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3120 4508 3116 4550 3120 4554 3125 4554 3125 4558 3129 4558 3133 4558 3137 4558 3729 4541 3733 4516 3733 4458 3120 4450 3120 4508"/>
+                        </Shape>
+                        <String CONTENT="Shoudon⁵ River"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l70" HPOS="3850" VPOS="4458" WIDTH="662" HEIGHT="87" BASELINE="3854 4516 4512 4508" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4491 4458 3850 4462 3854 4516 3854 4545 4508 4537 4512 4508 4500 4462 4491 4458"/>
+                        </Shape>
+                        <String CONTENT="Лаудонъ or Сухая"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l73" HPOS="1570" VPOS="4604" WIDTH="3305" HEIGHT="91" BASELINE="1575 4658 4875 4666" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1575 4658 1570 4687 4866 4695 4875 4666 4870 4612 1575 4604 1575 4658"/>
+                        </Shape>
+                        <String CONTENT="¹ The Russians call by this name the village and the river Iˊlpi, and also the whole country occupied"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l74" HPOS="1345" VPOS="4695" WIDTH="3525" HEIGHT="88" BASELINE="1350 4754 4870 4745" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1350 4754 1350 4783 4866 4779 4870 4745 4858 4695 1345 4700 1350 4754"/>
+                        </Shape>
+                        <String CONTENT="by that division of the Kerek. The proper river Хатырка, however, lies farther to the east. Its Kerek name is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l75" HPOS="1345" VPOS="4775" WIDTH="2959" HEIGHT="91" BASELINE="1350 4829 4304 4837" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1350 4829 1345 4858 4295 4866 4304 4837 4300 4783 1350 4775 1350 4829"/>
+                        </Shape>
+                        <String CONTENT="Hatɪˊykan or Hatɪˊrkan. On the map the Chukchee variety of the name (Vatɪˊrkan) is given."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l76" HPOS="1570" VPOS="4866" WIDTH="3305" HEIGHT="92" BASELINE="1570 4916 4875 4916" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1570 4916 1570 4958 4870 4958 4875 4916 4870 4866 1570 4866 1570 4916"/>
+                        </Shape>
+                        <String CONTENT="² On Russian and English maps, Cape Anannon, through a general misunderstanding, has been called"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l77" HPOS="1354" VPOS="4954" WIDTH="2004" HEIGHT="87" BASELINE="1354 5004 3358 5004" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1354 5004 1354 5041 3358 5041 3358 5004 3358 4954 1354 4954 1354 5004"/>
+                        </Shape>
+                        <String CONTENT="Cape Alutorsky; and the real Cape Alutorsky, Cape Govensky."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l78" HPOS="1566" VPOS="5025" WIDTH="1746" HEIGHT="91" BASELINE="1570 5079 3312 5087" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1570 5079 1566 5108 3304 5116 3312 5087 3308 5033 1570 5025 1570 5079"/>
+                        </Shape>
+                        <String CONTENT="³ Chukchee. The meaning is the same as in Russian."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l79" HPOS="1570" VPOS="5108" WIDTH="3313" HEIGHT="100" BASELINE="1575 5162 4883 5179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1575 5162 1570 5191 4875 5208 4883 5179 4879 5125 1575 5108 1575 5162"/>
+                        </Shape>
+                        <String CONTENT="⁴ This name, although belonging to a Yukaghir village, is Lamut. It comes from a mountain near by,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l80" HPOS="1354" VPOS="5195" WIDTH="1004" HEIGHT="92" BASELINE="1358 5250 2358 5258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1358 5250 1354 5279 2350 5287 2358 5258 2354 5204 1358 5195 1358 5250"/>
+                        </Shape>
+                        <String CONTENT="which has the shape of a boat."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l81" HPOS="1566" VPOS="5279" WIDTH="3317" HEIGHT="108" BASELINE="1570 5333 4883 5345" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1570 5333 1566 5358 1654 5383 1658 5383 1662 5387 4879 5387 4883 5345 4879 5291 1570 5279 1570 5333"/>
+                        </Shape>
+                        <String CONTENT="⁵ Yukaghir, meaning “stony.” The first Russian name is probably a corruption of it. It is, however,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l82" HPOS="1362" VPOS="5370" WIDTH="3517" HEIGHT="92" BASELINE="1362 5420 4879 5420" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1362 5420 1362 5462 4879 5462 4879 5420 4879 5370 1362 5370 1362 5420"/>
+                        </Shape>
+                        <String CONTENT="unknown even to the Russian inhabitants of the country, though it appears on most of the maps. The second"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l83" HPOS="1358" VPOS="5450" WIDTH="3517" HEIGHT="91" BASELINE="1362 5512 4875 5500" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1362 5512 1362 5541 4870 5537 4875 5500 4862 5450 1358 5454 1362 5512"/>
+                        </Shape>
+                        <String CONTENT="Russian name means “dry river.” The Lamut name of the river is Buks˙unda, which means “icy river.” Of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l84" HPOS="1362" VPOS="5541" WIDTH="3521" HEIGHT="96" BASELINE="1362 5591 4883 5591" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1362 5591 1362 5637 4883 5637 4883 5591 4883 5541 1362 5541 1362 5591"/>
+                        </Shape>
+                        <String CONTENT="this last some travellers have made, through mispronunciation, Buyunda, though the real river of this name lies"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-427_l85" HPOS="1362" VPOS="5629" WIDTH="854" HEIGHT="91" BASELINE="1362 5683 2216 5683" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1362 5683 1362 5720 2216 5716 2216 5683 2216 5629 1362 5629 1362 5683"/>
+                        </Shape>
+                        <String CONTENT="much farther to the south."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

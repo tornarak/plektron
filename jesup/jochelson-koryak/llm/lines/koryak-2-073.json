@@ -3,5 +3,6 @@
   {"op": "split", "line": [1335, 4810, 2358, 4953], "at": 2090, "id": "corr_2-073-4810-2090", "by": "model:claude-sonnet-5-6"},
   {"op": "add", "box": [2175, 4545, 2270, 4600], "id": "corr_2-073-4545", "by": "model:claude-sonnet-5-6"},
   {"op": "add", "box": [2530, 4545, 2630, 4600], "id": "corr_2-073-4545-2530", "by": "model:claude-sonnet-5-6"},
-  {"op": "add", "box": [2855, 4545, 2950, 4600], "id": "corr_2-073-4545-2855", "by": "model:claude-sonnet-5-6"}
+  {"op": "add", "box": [2855, 4545, 2950, 4600], "id": "corr_2-073-4545-2855", "by": "model:claude-sonnet-5-6"},
+  {"op": "move", "line": [1408, 3956, 1820, 4051], "before": [2215, 3834, 2956, 3934], "note": "scan: Districts heads the first column, centred down both heading rows", "by": "model:claude-opus-5-6"}
 ]}

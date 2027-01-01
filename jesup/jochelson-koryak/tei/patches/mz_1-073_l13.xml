@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-073_l13…mz_1-073_l16 on 1-073. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-073` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-073" first="mz_1-073_l13" last="mz_1-073_l16" seen="ee8a645eb7" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">“Nɪmeˊleu</seg> <seg xml:id="w2">neyeˊiten.</seg></l>
+    <l><seg corresp="#w1">“(It is) good that</seg> <seg corresp="#w2">(he) should arrive.</seg></l>
+    <l><seg xml:id="w3">Numeˊleñ</seg> <seg xml:id="w4">hoˊmma</seg> <seg xml:id="w5">nɪmeˊleu</seg> <seg xml:id="w6">oveˊka</seg> <seg xml:id="w7">oˊpta</seg> <seg xml:id="w8">neyeˊitek.”</seg></l>
+    <l><seg corresp="#w3">Also</seg> <seg corresp="#w4">I</seg> <seg corresp="#w5">should well</seg> <seg corresp="#w6">myself</seg> <seg corresp="#w7">also</seg> <seg corresp="#w8">reach home.”</seg></l>
+  </lg>
+</patch>

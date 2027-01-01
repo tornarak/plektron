@@ -1,0 +1,213 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "VII. — FISHING, HUNTING, AND WAR."
+  },
+  "1": {
+   "text": "FISHING. — As fish is the principal food of the Maritime Koryak, I"
+  },
+  "2": {
+   "text": "shall begin with a description of the fishing-industry. It is necessary to",
+   "note": "small comma-shaped ink mark in the space between the period and 'It'",
+   "class": "artifact"
+  },
+  "3": {
+   "text": "remark that my own observations apply in the main to the bays and rivers"
+  },
+  "4": {
+   "text": "of the Sea of Okhotsk; but through inquiry I have also gathered some inform-"
+  },
+  "5": {
+   "text": "ation concerning the fishing-pursuits of the people who live on Bering Sea."
+  },
+  "6": {
+   "text": "Species of Fish. — While the fishermen of arctic Siberia subsist mainly"
+  },
+  "7": {
+   "text": "on Coregonus, a genus of the family Salmonidæ, which ascend the rivers"
+  },
+  "8": {
+   "text": "from the Polar Sea, the principal food of the inhabitants of the northern"
+  },
+  "9": {
+   "text": "coasts of the Pacific Ocean consists of Oncorhynchus, another genus of the"
+  },
+  "10": {
+   "text": "same family.¹ The leading position as a means of sustenance belongs to the"
+  },
+  "11": {
+   "text": "dog-salmon (Oncorhynchus lagocephalus, or O. keta). For this reason the"
+  },
+  "12": {
+   "text": "dog-salmon, whose proper name is qetaˊ or qetāqet, is often called ḷɪg̣iˊ-anāˊn",
+   "native": "qetaˊ qetāqet ḷɪg̣iˊ-anāˊn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ḷ = l+U+0323 | g̣ = g+U+0323 | ā = a+U+0304",
+   "meaning": {
+    "ḷɪg̣iˊ-anāˊn": "genuine fish"
+   },
+   "as_printed": {
+    "qetāqet": "qetāqet: macron over a, no acute stroke"
+   },
+   "second": {
+    "58": {
+     "read": "or qetāqet, is",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "(“genuine fish”) or simply ᴇˊnēm (“fish”). Next in importance is the humpback",
+   "native": "ᴇˊnēm",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ē = e+U+0304",
+   "meaning": {
+    "ᴇˊnēm": "fish"
+   },
+   "second": {
+    "38": {
+     "read": "ᴇˊnēm",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "14": {
+   "text": "salmon (Oncorhynchus proteus Pall. or O. horbusha; Koryak, kalāˊḷɪn). The",
+   "native": "kalāˊḷɪn",
+   "language": {
+    "kalāˊḷɪn": "kpy"
+   },
+   "second": {
+    "73": {
+     "read": "Kóryak,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "75": {
+     "read": "horbusha; Kóryak, kalāˊḷɪn).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "doubt": {
+    "Koryak,": "a thin stroke over the o, as of an ó: type, or a speck?"
+   },
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA | ḷ = l+U+0323 | ɪ = U+026A"
+  },
+  "15": {
+   "text": "red salmon (O. lycaodon or O. niarka; Koryak, wiyuˊwi) is less important,",
+   "native": "wiyuˊwi",
+   "resolved": "ˊ = U+02CA",
+   "language": {
+    "wiyuˊwi": "kpy"
+   }
+  },
+  "16": {
+   "text": "for only few of these enter the Koryak rivers; greater numbers of them are"
+  },
+  "17": {
+   "text": "caught by the Kamchadal. The chawicha (Salmo orientalis; Koryak, aˊvač",
+   "native": "aˊvač",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "language": {
+    "aˊvač": "kpy"
+   },
+   "as_printed": {
+    "aˊvač": "aˊvač: single v, caron on c"
+   },
+   "second": {
+    "96": {
+     "read": "aˊvač",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "or eˊvič), too, belongs to the rare visitors of the Koryak rivers; but it enters",
+   "native": "eˊvič",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "language": {
+    "eˊvič": "kpy"
+   }
+  },
+  "19": {
+   "text": "the rivers of southern Kamchatka in great numbers. The kundscha (Salmo"
+  },
+  "20": {
+   "text": "leucomænis Pall.) is quite as rare, but it is met with near the village of Yamsk."
+  },
+  "21": {
+   "text": "Salmon of the genus Oncorhynchus enter the rivers in summer to spawn."
+  },
+  "22": {
+   "text": "They do not return to the sea, but continue to ascend the rivers until com-"
+  },
+  "23": {
+   "text": "pletely exhausted. Then they die. Not infrequently the river carries back to"
+  },
+  "24": {
+   "text": "the sea the half-dead fish, which are not able to withstand the current, and",
+   "note": "small slanted ink mark after 'and'",
+   "class": "artifact"
+  },
+  "25": {
+   "text": "they die before reaching the sea. In early spring, the fry hatched in the"
+  },
+  "26": {
+   "text": "rivers drift down to the sea, grow up there, and, having reached full maturity"
+  },
+  "27": {
+   "text": "after several years, again ascend the river to spawn, and perish there. The"
+  },
+  "28": {
+   "text": "migration of the salmon has been termed by Middendorf “migration of death”"
+  },
+  "29": {
+   "text": "(Totwandern)."
+  },
+  "30": {
+   "text": "Among the other Salmonidæ the most important in the household economy"
+  },
+  "31": {
+   "text": "of the Koryak is the small uyoˊk (уёкъ) of the Russians (Salmo socialis;",
+   "native": "uyoˊk уёкъ",
+   "resolved": "ˊ = U+02CA | ё = е+U+0308",
+   "second": {
+    "50": {
+     "read": "(уёкъ)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "¹ Some species of Coregonus — such as Coregonus leucichtys, Coregonus muksun, and Coregonus clupeoides —",
+   "as_printed": {
+    "leucichtys": "italic l (not d), then eucichtys"
+   },
+   "second": {
+    "51": {
+     "read": "˙leucichtys,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "33": {
+   "text": "enter the largest and longest river of Bering Sea on the Siberian side (the Anadyr), and the largest river of the"
+  },
+  "34": {
+   "text": "Okhotsk Sea (the Penshina), in great quantities. The inhabitants of the village Markova (about 530 miles from the"
+  },
+  "35": {
+   "text": "mouth of the river Anadyr) catch these fish every summer. I was also told of these fish by the inhabitants of the"
+  },
+  "36": {
+   "text": "Russian settlement Penshinsk, about 330 miles from the mouth of the Penshina. Coregonus leucichtys appears as"
+  },
+  "37": {
+   "text": "early as the middle of June; Coregonus clupeoides in September only."
+  },
+  "38": {
+   "text": "[525]"
+  }
+ }
+}

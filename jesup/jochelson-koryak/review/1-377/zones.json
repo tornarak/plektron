@@ -1,0 +1,9 @@
+{"ref": "1-377",
+ "reviewed": {"file": "mz/zones/koryak-1-377.xml", "bands_sha256": "29cdfecfd6b78bdd012745f300f755400733e1a38c95fc54c2931b60920df2e6",
+              "lines_sha256": "17740ddf7f7b9424144cc1e73e439f2e045ffef3c40a4b4e854f40748468eec7"},
+ "bands": 9,
+ "edits": [
+   {"op": "split", "line": 22, "label": "MainZone-P", "why": "line 22 'Sŭ'na-ñe'ut was pregnant' is indented ~70 px from the margin (zoom 22@0; a speck in the margin beside it, as at 1-377 in the conventions), so it opens a paragraph and the band splits there; lines 17-21 are the preceding MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

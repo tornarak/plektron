@@ -1,0 +1,287 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "392"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "same latitude, we see that in the severity of its climate, which justly may be"
+  },
+  "3": {
+   "text": "called arctic, it outranks them all. In no other place of a corresponding"
+  },
+  "4": {
+   "text": "latitude, except Labrador, do we find such a low mean annual temperature"
+  },
+  "5": {
+   "text": "on the seacoast. The climatic conditions on the east coast of America are"
+  },
+  "6": {
+   "text": "determined by similar geographical conditions, to which is added the influence"
+  },
+  "7": {
+   "text": "of the cold arctic current which skirts the coast of Labrador. Points lying"
+  },
+  "8": {
+   "text": "north even of Gishiginsk (situated in 61° 55′ north latitude) enjoy a higher",
+   "second": {
+    "57": {
+     "read": "55′",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "mean annual temperature than the latter. Reykjavik in Iceland, for instance"
+  },
+  "10": {
+   "text": "(64° 8′ north latitude), has a mean annual temperature of 4.1°. Archangel",
+   "second": {
+    "8": {
+     "read": "8′",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "11": {
+   "text": "(64° 32′ north latitude), situated 2° 37′ farther north than Gishiginsk, has a",
+   "second": {
+    "8": {
+     "read": "32′",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "50": {
+     "read": "37′",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "mean annual temperature of 0.4°. This is explained by the influence of",
+   "second": {
+    "42": {
+     "read": "of 0.4°.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "other unfavorable climatological factors, such as cold currents, the presence"
+  },
+  "14": {
+   "text": "of ice in the sea late in the summer, the influence of cold northern winds,"
+  },
+  "15": {
+   "text": "and air-currents from the western quarter; that is, from the Yakutsk-Kolyma"
+  },
+  "16": {
+   "text": "side. However, as compared with the cold continental climate of the latter,"
+  },
+  "17": {
+   "text": "the climate of the Gishiga region is considerably less severe. This is due to",
+   "note": "comma-like speck after 'to' at line end; no comma printed",
+   "class": "artifact"
+  },
+  "18": {
+   "text": "its position near the sea, as well as to the protection from cold winds afforded"
+  },
+  "19": {
+   "text": "to some extent by the Stanovoi Ridge, west of which are observed the lowest"
+  },
+  "20": {
+   "text": "mean annual temperatures on the surface of the globe. The mean annual"
+  },
+  "21": {
+   "text": "temperature, calculated for a number of years, was found to be —11.0° C. at"
+  },
+  "22": {
+   "text": "Yakutsk, —12.4° C. at Sredne-Kolymsk, and —16.9° C. at Verkhoyansk.¹"
+  },
+  "23": {
+   "text": "The maritime character of the climate of the Koryak country is to some"
+  },
+  "24": {
+   "text": "extent made still more manifest by the comparison of data showing the"
+  },
+  "25": {
+   "text": "difference between the highest summer and the lowest winter temperatures."
+  },
+  "26": {
+   "text": "The annual amplitude was, for Yakutsk (in 1901), 92.3° (summer maximum,"
+  },
+  "27": {
+   "text": "33.6°; winter minimum, —58.7°²); for Verkhoyansk (in 1899), 103.5° C. (summer",
+   "second": {
+    "35": {
+     "read": "−58.7°²);",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "maximum, 33.7°; winter minimum, —69.8°³); while for Gishiginsk it was (in 1901)",
+   "second": {
+    "46": {
+     "read": "−69.8°³);",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "67.1° (summer maximum, 25.1°; winter minimum, —42.0°)."
+  },
+  "30": {
+   "text": "Judging from data collected for Gishiginsk, the amount of rainfall is"
+  },
+  "31": {
+   "text": "insignificant for a country situated near the sea. The annual rainfall in 1901"
+  },
+  "32": {
+   "text": "amounted to 218.2 mm., and in 1902 to 283 mm. The amount of rainfall"
+  },
+  "33": {
+   "text": "is thus distributed by months: —"
+  },
+  "34": {
+   "text": "1901."
+  },
+  "35": {
+   "text": "1902."
+  },
+  "36": {
+   "text": "January"
+  },
+  "37": {
+   "text": ""
+  },
+  "38": {
+   "text": "2.2 mm."
+  },
+  "39": {
+   "text": "39.7 mm."
+  },
+  "40": {
+   "text": "February"
+  },
+  "41": {
+   "text": "19.0 “",
+   "second": {
+    "50": {
+     "read": "19.0 “",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "42": {
+   "text": "8.3 “",
+   "second": {
+    "50": {
+     "read": "8.3 “",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "43": {
+   "text": "March"
+  },
+  "44": {
+   "text": "4.1"
+  },
+  "45": {
+   "text": "“"
+  },
+  "46": {
+   "text": "26.2 “",
+   "second": {
+    "50": {
+     "read": "26.2 “",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "47": {
+   "text": "April"
+  },
+  "48": {
+   "text": "10.3 “",
+   "second": {
+    "50": {
+     "read": "10.3 “",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "49": {
+   "text": "11.1"
+  },
+  "50": {
+   "text": "“",
+   "second": {
+    "50": {
+     "read": "“",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "51": {
+   "text": "May"
+  },
+  "52": {
+   "text": "2.8 “"
+  },
+  "53": {
+   "text": "7.9 “"
+  },
+  "54": {
+   "text": "June"
+  },
+  "55": {
+   "text": ""
+  },
+  "56": {
+   "text": ""
+  },
+  "57": {
+   "text": "14.4 “",
+   "second": {
+    "50": {
+     "read": "14.4 “",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "58": {
+   "text": "11.4"
+  },
+  "59": {
+   "text": "“",
+   "second": {
+    "50": {
+     "read": "“",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "60": {
+   "text": "¹ Reports of the Department of Physical Geography of the University of St Petersburg (St. Petersburg,"
+  },
+  "61": {
+   "text": "1899), Vol. I, p. 20 (Russian)."
+  },
+  "62": {
+   "text": "² Annals of the Principal Physical Observatory in St. Petersburg, 1901."
+  },
+  "63": {
+   "text": "³ Voyeikov, The Coldest Places on the Globe (Meteorological Messenger, St. Petersburg, 1897, No 8, p. 2"
+  },
+  "64": {
+   "text": "[Russian])."
+  }
+ }
+}

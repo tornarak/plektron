@@ -1,0 +1,179 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-285.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-285.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-285" HPOS="1114" VPOS="1200" WIDTH="3563" HEIGHT="5256"><TextLine ID="mz_2-285_l2" HPOS="2284" VPOS="1213" WIDTH="1223" HEIGHT="113" BASELINE="2284 1291 3507 1278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2284 1261 2284 1291 2284 1326 3507 1308 3507 1278 3494 1213 2310 1217 2284 1261"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-285_l1" HPOS="4443" VPOS="1200" WIDTH="200" HEIGHT="100" BASELINE="4447 1282 4643 1274" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4617 1209 4543 1200 4530 1200 4486 1200 4443 1243 4447 1282 4447 1300 4643 1295 4643 1274 4638 1265 4617 1209"/>
+                        </Shape>
+                        <String CONTENT="621"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-285_l3" HPOS="1114" VPOS="1404" WIDTH="3529" HEIGHT="117" BASELINE="1118 1495 4643 1486" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4625 1434 4621 1421 2904 1404 2900 1404 2895 1404 2891 1404 2865 1425 1591 1412 1591 1412 1547 1412 1504 1412 1460 1417 1417 1417 1374 1417 1330 1417 1287 1417 1244 1417 1200 1417 1157 1417 1140 1417 1114 1430 1118 1495 1118 1521 4638 1516 4643 1486 4638 1456 4625 1434"/>
+                        </Shape>
+                        <String CONTENT="right hip, under the coat, so as to be drawn easily with the right hand."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-285_l4" HPOS="1127" VPOS="1516" WIDTH="3524" HEIGHT="130" BASELINE="1131 1612 4651 1599" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 1612 1131 1646 4647 1633 4651 1599 4647 1542 4547 1516 4543 1516 4539 1516 4534 1516 4486 1538 4408 1516 4404 1516 4400 1516 4395 1516 4352 1538 4265 1516 4261 1516 4257 1516 4252 1516 4248 1516 4213 1538 4109 1516 4105 1516 4101 1516 4096 1516 4066 1538 4014 1516 4010 1516 4005 1516 3455 1542 3346 1521 3342 1521 3338 1521 3333 1521 3294 1547 3043 1547 3013 1521 3008 1521 3004 1521 3000 1521 2995 1521 2943 1542 2796 1521 2791 1521 2293 1547 2202 1525 2197 1525 2193 1525 2189 1525 2124 1547 2050 1525 2046 1525 2041 1525 2037 1525 1959 1547 1825 1525 1820 1525 1612 1547 1547 1525 1543 1525 1539 1525 1417 1547 1335 1525 1330 1525 1326 1525 1127 1534 1131 1612"/>
+                        </Shape>
+                        <String CONTENT="With this knife animals are skinned and grass is cut, and with its back the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-285_l5" HPOS="1118" VPOS="1664" WIDTH="2740" HEIGHT="99" BASELINE="1122 1733 3858 1724" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1733 1122 1763 3854 1754 3858 1724 3845 1664 1118 1668 1122 1733"/>
+                        </Shape>
+                        <String CONTENT="foot-bones of animals are broken to extract the leg-marrow."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-285_l6" HPOS="1335" VPOS="1754" WIDTH="3321" HEIGHT="156" BASELINE="1339 1858 4656 1841" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 1858 1343 1910 1408 1884 1430 1906 1434 1906 1439 1906 1443 1906 1447 1906 1539 1884 1950 1906 1955 1906 2267 1880 2579 1902 2583 1902 2588 1902 2644 1880 2865 1897 2869 1897 3138 1876 3927 1893 3932 1893 3936 1893 3988 1871 4591 1893 4595 1893 4599 1893 4656 1867 4656 1841 4647 1780 4135 1754 4131 1754 4127 1754 4075 1776 4027 1754 4023 1754 4018 1754 3819 1780 3789 1759 3784 1759 3780 1759 3776 1759 3130 1780 3013 1759 3008 1759 3004 1759 2930 1785 2861 1763 2856 1763 2852 1763 2648 1785 2445 1763 2440 1763 2436 1763 2367 1785 1335 1785 1339 1858"/>
+                        </Shape>
+                        <String CONTENT="Fig. 142 represents a large knife with case, called “large knife” (maˊiñɪ-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-285_l7" HPOS="1114" VPOS="1876" WIDTH="3529" HEIGHT="125" BASELINE="1118 1975 4643 1962" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 1975 1118 2001 4638 1988 4643 1962 4630 1884 4005 1897 3958 1876 3953 1876 3949 1876 3945 1876 3940 1876 3914 1897 3858 1876 3854 1876 3849 1876 3632 1897 3541 1876 3537 1876 3533 1876 3190 1902 3125 1880 3121 1880 3117 1880 3017 1902 2973 1880 2969 1880 2406 1880 2401 1880 2397 1880 2393 1880 2358 1906 1898 1906 1807 1884 1803 1884 1799 1884 1690 1906 1395 1884 1391 1884 1387 1884 1330 1906 1261 1884 1257 1884 1252 1884 1114 1910 1118 1975"/>
+                        </Shape>
+                        <String CONTENT="wal), “breast-collar, or strap knife” (waˊg̣iḷ-wal), or “knife carried on one’s self”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-285_l8" HPOS="1114" VPOS="1997" WIDTH="3537" HEIGHT="130" BASELINE="1118 2097 4651 2084" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2097 1118 2127 4647 2114 4651 2084 4647 2023 4595 1997 4591 1997 4586 1997 4582 1997 4530 2019 4395 1997 4391 1997 4226 2019 4183 1997 4179 1997 4174 1997 4170 1997 4083 2019 4023 1997 4018 1997 4014 1997 3867 2019 3819 1997 3815 1997 3810 1997 3806 1997 3741 2019 3572 1997 3567 1997 3377 2023 3260 2001 3255 2001 3251 2001 3190 2023 2696 2001 2692 2001 2479 2023 2319 2001 2315 2001 2063 2027 1153 2006 1148 2006 1144 2006 1140 2006 1114 2023 1118 2097"/>
+                        </Shape>
+                        <String CONTENT="(aˊmta-wal). It is carried like a sabre, across the shoulder, in a leather sheath"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-285_l9" HPOS="1114" VPOS="2119" WIDTH="3537" HEIGHT="125" BASELINE="1118 2214 4651 2201" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2214 1118 2244 4647 2231 4651 2201 4647 2145 4560 2119 4556 2119 4552 2119 4547 2119 4456 2140 4391 2119 4387 2119 4382 2119 4378 2119 4326 2140 3450 2123 3446 2123 3442 2123 3372 2145 2596 2123 2592 2123 2423 2145 2319 2123 2315 2123 2310 2123 2228 2149 1486 2127 1482 2127 1270 2149 1153 2127 1148 2127 1144 2127 1140 2127 1114 2145 1118 2214"/>
+                        </Shape>
+                        <String CONTENT="(b) attached to a breast-collar. This knife was used even recently as a battle-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-285_l10" HPOS="1118" VPOS="2244" WIDTH="3538" HEIGHT="122" BASELINE="1122 2331 4656 2318" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2331 1122 2366 4651 2353 4656 2318 4647 2262 2297 2244 2293 2244 2289 2244 2193 2266 1552 2249 1547 2249 1118 2270 1122 2331"/>
+                        </Shape>
+                        <String CONTENT="weapon, like a short sabre, having supplanted the bone battle-knives made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-285_l11" HPOS="1118" VPOS="2353" WIDTH="3538" HEIGHT="143" BASELINE="1122 2457 4656 2439" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2457 1122 2483 3767 2496 3771 2496 4135 2474 4621 2491 4625 2491 4630 2491 4634 2491 4656 2470 4656 2439 4647 2374 4209 2353 4205 2353 4200 2353 4144 2374 4101 2353 4096 2353 4092 2353 4088 2353 4083 2353 4053 2374 3637 2357 3632 2357 3507 2379 3472 2357 3468 2357 3463 2357 3459 2357 3455 2357 3411 2379 3368 2357 3364 2357 3359 2357 3234 2379 3186 2357 3182 2357 3177 2357 3052 2379 2930 2357 2926 2357 2921 2357 2917 2357 2874 2383 2293 2361 2289 2361 2284 2361 2206 2383 2145 2361 2141 2361 2137 2361 1994 2387 1500 2366 1495 2366 1491 2366 1404 2387 1205 2366 1200 2366 1196 2366 1118 2392 1122 2457"/>
+                        </Shape>
+                        <String CONTENT="of the ribs of elks and wild reindeer. The sheath is of thong-seal skin sewed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-285_l12" HPOS="1127" VPOS="2483" WIDTH="3524" HEIGHT="134" BASELINE="1131 2574 4651 2561" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 2574 1131 2608 4617 2617 4621 2617 4625 2617 4630 2617 4651 2595 4651 2561 4643 2500 2302 2483 2297 2483 2293 2483 2289 2483 2258 2504 1582 2487 1578 2487 1127 2509 1131 2574"/>
+                        </Shape>
+                        <String CONTENT="very roughly with sinew-thread. The short haft of the “large knife” is made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-285_l13" HPOS="1140" VPOS="5720" WIDTH="3537" HEIGHT="117" BASELINE="1140 5806 4677 5806" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4656 5733 4625 5720 4621 5720 4617 5720 4434 5741 4270 5720 4265 5720 4114 5741 4062 5720 4057 5720 4053 5720 2787 5741 2722 5720 2718 5720 2713 5720 2583 5741 2510 5720 2505 5720 2501 5720 2319 5741 2141 5720 2137 5720 1981 5741 1812 5720 1807 5720 1803 5720 1716 5741 1647 5720 1643 5720 1638 5720 1369 5741 1222 5720 1218 5720 1213 5720 1140 5741 1140 5806 1140 5837 4673 5837 4677 5806 4677 5776 4656 5733"/>
+                        </Shape>
+                        <String CONTENT="of bone of whale. The style of ornamentation on this kind of iron-work"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-285_l14" HPOS="1140" VPOS="5832" WIDTH="3529" HEIGHT="139" BASELINE="1144 5928 4669 5915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 5928 1144 5954 2310 5971 2315 5971 2796 5949 3000 5971 3004 5971 3104 5949 3156 5971 3160 5971 3164 5971 3281 5949 3485 5971 3489 5971 3494 5971 3546 5945 3624 5967 3628 5967 3632 5967 3875 5945 3966 5967 3971 5967 3975 5967 4122 5945 4153 5967 4157 5967 4161 5967 4166 5971 4378 5971 4378 5967 4382 5967 4387 5967 4417 5945 4617 5967 4621 5967 4625 5967 4630 5967 4669 5941 4669 5915 4664 5858 4591 5832 4586 5832 4582 5832 4473 5854 4322 5832 4317 5832 4313 5832 4309 5832 4278 5858 3927 5858 3862 5832 3858 5832 3854 5832 3849 5832 3845 5832 3815 5854 3593 5832 3589 5832 3429 5858 3338 5837 3333 5837 3329 5837 2739 5858 2570 5837 2566 5837 2562 5837 2484 5858 2423 5837 2419 5837 2414 5837 2289 5863 1226 5841 1222 5841 1218 5841 1140 5867 1144 5928"/>
+                        </Shape>
+                        <String CONTENT="will be discussed later on.¹ The major of “large knives” are made with-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-285_l15" HPOS="1140" VPOS="5958" WIDTH="3533" HEIGHT="117" BASELINE="1144 6049 4673 6040" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 6049 1144 6075 4673 6066 4673 6040 4664 5980 2991 5958 2986 5958 2661 5980 1283 5962 1278 5962 1140 5984 1144 6049"/>
+                        </Shape>
+                        <String CONTENT="out ornament. They are made chiefly for the Reindeer Koryak. At present"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-285_l16" HPOS="1144" VPOS="6079" WIDTH="3529" HEIGHT="117" BASELINE="1148 6166 4673 6157" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 6166 1148 6196 4673 6188 4673 6157 4664 6097 1348 6079 1343 6079 1144 6101 1148 6166"/>
+                        </Shape>
+                        <String CONTENT="wood is split, and frozen meat and bones are chopped, with this kind of knife."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-285_l17" HPOS="1356" VPOS="6192" WIDTH="3313" HEIGHT="156" BASELINE="1361 6296 4669 6279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1361 6296 1365 6348 1417 6326 4660 6326 4669 6279 4664 6218 4617 6192 4612 6192 4608 6192 4604 6192 4560 6214 4456 6192 4452 6192 4447 6192 4404 6214 4088 6192 4083 6192 4079 6192 4018 6214 3953 6192 3949 6192 3945 6192 3940 6192 3936 6192 3914 6214 3845 6192 3841 6192 3836 6192 3832 6192 3828 6192 3797 6218 3676 6196 3671 6196 3515 6218 3433 6196 3429 6196 3225 6196 3221 6196 3216 6196 3212 6196 3182 6218 2969 6201 2965 6201 2960 6201 2956 6201 2930 6222 2874 6201 2869 6201 2865 6201 2683 6222 1356 6214 1361 6296"/>
+                        </Shape>
+                        <String CONTENT="Fig. 143 represents a spear made by a Kuel smith. It is double-edged,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-285_l18" HPOS="2627" VPOS="6361" WIDTH="568" HEIGHT="95" BASELINE="2627 6413 3195 6413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2627 6413 2627 6456 3195 6456 3195 6413 3195 6361 2627 6361 2627 6413"/>
+                        </Shape>
+                        <String CONTENT="¹ See Chapter XI."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

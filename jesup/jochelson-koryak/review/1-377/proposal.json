@@ -1,0 +1,190 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "333"
+  },
+  "2": {
+   "text": "132. The Thunder People and Raspberry.*",
+   "second": {
+    "85": {
+     "read": "Raspberry.*",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "Sŭˊna-ñeˊut had a daughter whose name was Raspberry¹ (Äyanuˊmlixčax).",
+   "native": "Sŭˊna-ñeˊut Äyanuˊmlixčax",
+   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA | ñ = n+U+0303 | Ä = A+U+0308 | č = c+U+030C",
+   "meaning": {
+    "Äyanuˊmlixčax": "Raspberry"
+   },
+   "note": "small vertical tick above the diaeresis of Ä in Äyanuˊmlixčax looks like a speck, not type",
+   "class": "artifact",
+   "as_typed": "{?Su)'na-n~e'ut} had a daughter whose name was Raspberry¹ ({?A:yanu'mlixc^ax}).",
+   "second": {
+    "88": {
+     "read": "¹ (Äyanuˊmlixčax).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "When she was full grown, the Thunder people came down and wanted to"
+  },
+  "5": {
+   "text": "marry her. She, however, rejected their suit. Then they came down from"
+  },
+  "6": {
+   "text": "the sky through the roof-entrance, and trampled on her. She became more"
+  },
+  "7": {
+   "text": "considerate, and treated them with all kinds of roots and berries, everything"
+  },
+  "8": {
+   "text": "that grows on the ground. That’s all."
+  },
+  "9": {
+   "text": "Told in the village of Uˊtkholoka.",
+   "native": "Uˊtkholoka",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "Told in the village of {U'tkholoka}."
+  },
+  "10": {
+   "text": "133. Kutq and his Sons-in-Law, the Winds.*",
+   "native": "Kutq",
+   "second": {
+    "91": {
+     "read": "Winds.*",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "11": {
+   "text": "Raven (Kutq) lived with his wife Mitiˊ. One of their daughters was Sŭˊna-",
+   "native": "Kutq Mitiˊ Sŭˊna-",
+   "resolved": "ˊ = U+02CA | ŭ = u+U+0306",
+   "meaning": {
+    "Kutq": "Raven"
+   },
+   "as_typed": "Raven ({Kutq}) lived with his wife {Miti'}. One of their daughters was {?Su)'na-}"
+  },
+  "12": {
+   "text": "ñeˊut; the other one, Añaˊrukla-ñaˊut. One of their sons was Emeˊmqut;",
+   "native": "ñeˊut Añaˊrukla-ñaˊut Emeˊmqut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "second": {
+    "27": {
+     "read": "one,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "and the other, Čijiˊl-kutq. North-Wind (Yemɪˊhɪn) courted the elder daughter,",
+   "native": "Čijiˊl-kutq Yemɪˊhɪn",
+   "resolved": "Č = C+U+030C | ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "Yemɪˊhɪn": "North-Wind"
+   },
+   "as_typed": "and the other, {?C^iji'l-kutq}. North-Wind ({?Yemi_'hi_n}) courted the elder daughter,"
+  },
+  "14": {
+   "text": "and married her. Then clear frosty weather set in. It was so cold, that,"
+  },
+  "15": {
+   "text": "when people walked about, blood would drip from the tips of their nails."
+  },
+  "16": {
+   "text": "Therefore Raven felt annoyed."
+  },
+  "17": {
+   "text": "At the same time came South-Wind (Ririˊun), who married Raven’s other",
+   "native": "Ririˊun",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Ririˊun": "South-Wind"
+   },
+   "as_typed": "At the same time came South-Wind ({?Riri'un}), who married Raven’s other"
+  },
+  "18": {
+   "text": "daughter. Then the weather grew milder. It began to rain, and it was damp"
+  },
+  "19": {
+   "text": "and warm. Raven was pleased with the change. He argued, that, though"
+  },
+  "20": {
+   "text": "his garments became damp, it was easy to dry them again; whereas the cold"
+  },
+  "21": {
+   "text": "hurt the body."
+  },
+  "22": {
+   "text": "Sŭˊna-ñeˊut was pregnant, and gave birth to a son. Her husband said to",
+   "native": "Sŭˊna-ñeˊut",
+   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "{?Su)'na-n~e'ut} was pregnant, and gave birth to a son. Her husband said to"
+  },
+  "23": {
+   "text": "her, “While I am with you, there will be some clear weather in this country:"
+  },
+  "24": {
+   "text": "when I am gone, you will live in constant dampness.” Then he left his wife"
+  },
+  "25": {
+   "text": "and went away. Immediately it began to rain in torrents. Dampness continued"
+  },
+  "26": {
+   "text": "without cessation. All living things were starving, — men, beasts, and herds."
+  },
+  "27": {
+   "text": "Raven lost his eyebrows, which fell off because of the damp; and Emeˊmqut,",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "Raven lost his eyebrows, which fell off because of the damp; and {Eme'mqut},"
+  },
+  "28": {
+   "text": "likewise, lost half the hair from his head. They had no food, and were starving."
+  },
+  "29": {
+   "text": "Sŭˊna-ñeˊut tried to sustain her mother with scraps of food that she gathered",
+   "native": "Sŭˊna-ñeˊut",
+   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "{?Su)'na-n~e'ut} tried to sustain her mother with scraps of food that she gathered"
+  },
+  "30": {
+   "text": "around their house."
+  },
+  "31": {
+   "text": "One day she took an old skin of a ground-seal from their storehouse to"
+  },
+  "32": {
+   "text": "cut a garment for her little son. When it was ready, she dressed her boy"
+  },
+  "33": {
+   "text": "in it, and said to him, “Go to the country where your father lives, and try"
+  },
+  "34": {
+   "text": "to find him. I shall stay with the other people, and we will wait for you:"
+  },
+  "35": {
+   "text": "but perhaps we shall starve to death before you get back.” The boy went"
+  },
+  "36": {
+   "text": "in search of his father. In the mountain-passes near his father’s house, he"
+  },
+  "37": {
+   "text": "fell down from exhaustion. North-Wind’s sister went out of the house, and"
+  },
+  "38": {
+   "text": "¹ Rubus arcticus."
+  }
+ }
+}

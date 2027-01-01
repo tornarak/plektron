@@ -1,0 +1,218 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "378"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "Athapascan. — A man lives with Cloud-Woman, who first appears only in the form of a"
+  },
+  "3": {
+   "text": "fog, but later becomes a woman (BOAS, Traditions of the Ts’ets’āˊut, p. 265).",
+   "native": "Ts’ets’āˊut",
+   "resolved": "āˊ = a+U+0304+U+02CA"
+  },
+  "4": {
+   "text": "A man marries an invisible woman (PETITOT, p. 121)."
+  },
+  "5": {
+   "text": "51. Big-Raven, or Fox, urges other persons to flee, under the pretext that enemies are coming, and"
+  },
+  "6": {
+   "text": "takes their provisions (pp. 164, 188, 189, 318)."
+  },
+  "7": {
+   "text": "Coasts of Northern and Southern British Columbia. — Raven (or other person), urges"
+  },
+  "8": {
+   "text": "people to flee, under the pretext that enemies are coming, and takes away their provisions"
+  },
+  "9": {
+   "text": "(BOAS, Indianische Sagen, pp. 107, 172, 233)."
+  },
+  "10": {
+   "text": "Coast of Alaska. — The same episode about the Raven (Ibid., p. 316)."
+  },
+  "11": {
+   "text": "Coast of Washington. — Rabbit makes people believe that a war-party is coming. They"
+  },
+  "12": {
+   "text": "run away, and he steals all their salmon (BOAS, Kathlamet Texts, p. 75)."
+  },
+  "13": {
+   "text": "52. Tomwoˊg̣et (Self-created), the grandson of Big-Raven, kills his father, thus avenging his mother’s",
+   "native": "Tomwoˊg̣et",
+   "resolved": "oˊ = o+U+02CA | g̣ = g+U+0323"
+  },
+  "14": {
+   "text": "death (p. 244)."
+  },
+  "15": {
+   "text": "Algonquin. — Manabozho learns from his grandmother, the Moon’s daughter, that his"
+  },
+  "16": {
+   "text": "mother was killed by his father, the West-Wind, and starts to kill him (SCHOOLCRAFT, p. 18)."
+  },
+  "17": {
+   "text": "53. Raven-Man swallows the sun because Big-Raven declines to give his daughter to him in marriage,"
+  },
+  "18": {
+   "text": "whereupon the earth is plunged into darkness. Yiñeˊa-ñeˊut, Big-Raven’s daughter, tickles the",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | eˊ = e+U+02CA"
+  },
+  "19": {
+   "text": "Raven-Man who swallowed the sun: he opens his mouth, and sets the sun free (p. 252)."
+  },
+  "20": {
+   "text": "Pacific Coast. — This corresponds to the episodes of the raven cycle of the Pacific coast,"
+  },
+  "21": {
+   "text": "in which the Raven liberates the sun (BOAS, Indianische Sagen, p. 360, No. 157)."
+  },
+  "22": {
+   "text": "54. Yiñeˊa-ñeˊut and Kĭluˊ marry Fish-Men, whereupon Big-Raven’s family begin to fish (p. 296).",
+   "native": "Yiñeˊa-ñeˊut Kĭluˊ",
+   "resolved": "ñ = n+U+0303 | eˊ = e+U+02CA | ĭ = i+U+0306 | uˊ = u+U+02CA",
+   "second": {
+    "25": {
+     "read": "and Kĭluˊ marry",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "Big-Raven’s people had nothing to eat. He finds and marries the Salmon-Woman. She spawns,"
+  },
+  "24": {
+   "text": "and the people eat the spawn. In his absence, Mitiˊ kills her, and cooks her flesh. Raven",
+   "native": "Mitiˊ",
+   "resolved": "iˊ = i+U+02CA"
+  },
+  "25": {
+   "text": "comes home, and dines on the cooked salmon; but Salmon-Woman suddenly steps out of the"
+  },
+  "26": {
+   "text": "dark store-room, denounces Mitiˊ, and departs for the sea, notwithstanding the entreaties of",
+   "native": "Mitiˊ",
+   "resolved": "iˊ = i+U+02CA"
+  },
+  "27": {
+   "text": "Big-Raven. Then Big-Raven’s family starve (p. 292)."
+  },
+  "28": {
+   "text": "Coast of Southern British Columbia. — Mink marries Salmon-Woman. Salmon-Woman"
+  },
+  "29": {
+   "text": "picks her teeth, and throws the pickings into a dish. They turn into a salmon, which is"
+  },
+  "30": {
+   "text": "cooked, and serves as food for the Mink. After a while, Salmon-Woman, angered by the"
+  },
+  "31": {
+   "text": "brutality of her husband, departs for the river, notwithstanding his entreaties, and Mink has"
+  },
+  "32": {
+   "text": "no more salmon (BOAS, Indianische Sagen, p. 159)."
+  },
+  "33": {
+   "text": "Coast of Northern British Columbia. — Raven catches a fish, which turns into a woman."
+  },
+  "34": {
+   "text": "Raven marries her, and then catches many salmon (Ibid., p. 246)."
+  },
+  "35": {
+   "text": "Txäˊmsem marries a Salmon-Woman, and thus obtains salmon. He scolds her, and all the",
+   "native": "Txäˊmsem",
+   "resolved": "äˊ = a+U+0308+U+02CA"
+  },
+  "36": {
+   "text": "salmon disappear (BOAS, Tsimshian Texts, p. 237)."
+  },
+  "37": {
+   "text": "Coast of Washington. — A man marries a Salmon-Girl, and the Quinault River gets plenty"
+  },
+  "38": {
+   "text": "of salmon (FARRAND, Quinault Indians, p. 112).",
+   "second": {
+    "52": {
+     "read": "Quinault",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "Athapascan. — A man marries a Marmot-Woman, and he kills many marmots (BOAS,"
+  },
+  "40": {
+   "text": "Traditions of the Ts’ets’āˊut, p. 263).",
+   "native": "Ts’ets’āˊut",
+   "resolved": "āˊ = a+U+0304+U+02CA"
+  },
+  "41": {
+   "text": "55. The Wolf kills Ptarmigan-Man’s reindeer; and Ptarmigan-Man, by magic, turns them into ptar-"
+  },
+  "42": {
+   "text": "migans, which fly away (p. 212)."
+  },
+  "43": {
+   "text": "Mitiˊ cooks a meal. Fox-Woman kicks the kettle, and turns it over. Then the meat of a",
+   "native": "Mitiˊ",
+   "resolved": "iˊ = i+U+02CA"
+  },
+  "44": {
+   "text": "mountain-sheep comes back to life, and walks out of the house (p. 321)."
+  },
+  "45": {
+   "text": "Athapascan. — “Moss-Child,” by means of incantation, revives the flesh of killed bulls."
+  },
+  "46": {
+   "text": "They run away, and the people starve (PETITOT, p. 192)."
+  },
+  "47": {
+   "text": "Efwa-eˊkeˊ revives killed birds, which fly away (Ibid., p. 223).",
+   "native": "Efwa-eˊkeˊ",
+   "resolved": "eˊ = e+U+02CA"
+  },
+  "48": {
+   "text": "A dried salmon hanging on the roof hits Raven’s head. He is angry, and throws it out-"
+  },
+  "49": {
+   "text": "doors, where it comes to life, and revives the other salmon, and they all escape to the water"
+  },
+  "50": {
+   "text": "(FARRAND, Chilcotin Indians, p. 19)."
+  },
+  "51": {
+   "text": "Marmot-Woman revives the dried meat of killed marmots. She throws on it the skins, and"
+  },
+  "52": {
+   "text": "all the marmots run up the hills (BOAS, Traditions of the Ts’ets’āˊut, p. 265).",
+   "native": "Ts’ets’āˊut",
+   "resolved": "āˊ = a+U+0304+U+02CA"
+  },
+  "53": {
+   "text": "56. Arrows supplied with eyes fly without a bow wherever they are sent (pp. 125, 186)."
+  },
+  "54": {
+   "text": "Coast of Alaska. — The Raven Yētl transforms a bird into an arrow, which flies to wherever",
+   "native": "Yētl",
+   "resolved": "ē = e+U+0304",
+   "second": {
+    "34": {
+     "read": "Yētl",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "55": {
+   "text": "Raven points (BOAS, Indianische Sagen, p. 318)."
+  }
+ }
+}

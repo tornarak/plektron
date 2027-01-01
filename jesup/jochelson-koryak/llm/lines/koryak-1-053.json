@@ -1,0 +1,3 @@
+{"page": [6000, 7500], "fixes": [
+  {"op": "box", "line": [4408, 1041, 4483, 1162], "to": [4360, 1030, 4520, 1175], "note": "line 1's box (hpos 4408, width 75) reads only '3', but the page prints '35' about 93 px wide (measured at 4x zoom); the '5' falls outside the box and is in no line. The running-head convention says a page number its box cuts is put right: one box round the whole '35', edges on bare paper.", "by": "model:deepseek-v4p1-flash-1214"}
+]}

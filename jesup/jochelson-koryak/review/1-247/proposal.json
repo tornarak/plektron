@@ -1,0 +1,172 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "203"
+  },
+  "2": {
+   "text": "did not succeed in finding the bed of Big-Light and his wife. In the morning,"
+  },
+  "3": {
+   "text": "when everybody arose, he said to Big-Light, “To-night I shall find you, though;”"
+  },
+  "4": {
+   "text": "but he did not succeed any better. Every time he tried to find them, he"
+  },
+  "5": {
+   "text": "would find either his mother or his sister. Then Illaˊ stopped seeking Big-",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "6": {
+   "text": "Light’s sleeping-place."
+  },
+  "7": {
+   "text": "One day Big-Grandfather (Ačičen˙aˊqu) said to his sons, “Take your wives",
+   "native": "Ačičen˙aˊqu",
+   "resolved": "č = c+U+030C | ˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "8": {
+   "text": "back to their parents.” Emeˊmqut, Big-Light, and their wives drove off to",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "9": {
+   "text": "the village of the Stone-Hammers. The father and mother of Big-Light’s"
+  },
+  "10": {
+   "text": "wife asked her, “Where did you leave the husband that took you from here?”"
+  },
+  "11": {
+   "text": "She replied, “Illaˊ deserted me on the trail; and Big-Light came afterward,",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "12": {
+   "text": "took me to his home, and married me.” Soon after, the brothers took their"
+  },
+  "13": {
+   "text": "wives back to their father, Big-Raven."
+  },
+  "14": {
+   "text": "They lived together comfortably. Illaˊ remained single, and did not marry",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "15": {
+   "text": "again. That’s all."
+  },
+  "16": {
+   "text": "Told by Kiˊuña, a Maritime Koryak woman, in the village",
+   "native": "Kiˊuña",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "17": {
+   "text": "of Big Itkana, Feb. 14, 1901."
+  },
+  "18": {
+   "text": "49. The Ermine People."
+  },
+  "19": {
+   "text": "There once lived a man named Ermine-Man (Imčaˊnamtɪlaᵋn). His daughter,",
+   "native": "Imčaˊnamtɪlaᵋn",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B"
+  },
+  "20": {
+   "text": "Ermine-Woman (Imčaˊnam-ñaˊut), said, “I am going to the Beetles (Keˊmličun)",
+   "native": "Imčaˊnam-ñaˊut Keˊmličun",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "21": {
+   "text": "to dance.” She went to the Beetles, and began to dance, and to sing, “Ah,"
+  },
+  "22": {
+   "text": "you dirty black things!” to which the Beetles sang, “Ah, you stinkers, you"
+  },
+  "23": {
+   "text": "breakers of wind!” Ermine-Woman began to cry, and said to the Beetles,"
+  },
+  "24": {
+   "text": "“Why do you abuse me?” To this the Beetles replied that she also had just"
+  },
+  "25": {
+   "text": "called them dirty black things."
+  },
+  "26": {
+   "text": "Soon somebody came to call Ermine-Woman back home, because her"
+  },
+  "27": {
+   "text": "sister was giving birth to a child. She went home. When she arrived, her"
+  },
+  "28": {
+   "text": "father said to her, “Go to Big-Grandfather’s (Ačičen˙aˊqu) and get some rein-",
+   "native": "Ačičen˙aˊqu",
+   "resolved": "č = c+U+030C | ˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "29": {
+   "text": "deer-excrement. We are going to cook soup for the birth feast.” She went"
+  },
+  "30": {
+   "text": "to Big-Raven’s (Quikɪnn.aˊqu), got some reindeer-excrement, and took it home.",
+   "native": "Quikɪnn.aˊqu",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "as_printed": {
+    "Quikɪnn.aˊqu": "dot after nn sits on the baseline, period-shaped; raised dot ˙ not printed"
+   },
+   "second": {
+    "28": {
+     "read": "(Quikɪnn.aˊqu),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "Hersister was delivered of a son.",
+   "misprint": {
+    "Hersister": "Her sister"
+   }
+  },
+  "32": {
+   "text": "They cooked some soup, and made pudding. They were going to name"
+  },
+  "33": {
+   "text": "the boy. The Ermines said, “Let us give him the name One-who-defecates-"
+  },
+  "34": {
+   "text": "with-Moss (Vataˊp-aᵋḷḷan).” But the boy did not like the name, and began to",
+   "native": "Vataˊp-aᵋḷḷan",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | ḷ = l+U+0323"
+  },
+  "35": {
+   "text": "cry. Then the Ermines said, “Let us give him the name One-who-defecates-"
+  },
+  "36": {
+   "text": "with-Black-Moss (Meñeˊvalaᵋn).” The boy did not want this name, either, and",
+   "native": "Meñeˊvalaᵋn",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ᵋ = U+1D4B"
+  },
+  "37": {
+   "text": "continued to cry. Then the Ermines said, “What name shall we give him?”"
+  },
+  "38": {
+   "text": "Old Ermine-Woman said, “He probably wants to have his grandfather’s name."
+  },
+  "39": {
+   "text": "Let us name him Yilñɪkataˊmɪsñin.”¹ The boy laughed, and this name was",
+   "native": "Yilñɪkataˊmɪsñin",
+   "resolved": "ñ = n+U+0303 | ɪ = U+026A | ˊ = U+02CA"
+  },
+  "40": {
+   "text": "given to him."
+  },
+  "41": {
+   "text": "¹ The meaning of this word is unknown to me."
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{"ref": "1-158",
+ "reviewed": {"file": "mz/zones/koryak-1-158.xml",
+              "bands_sha256": "0983501497bc50df9294a64b7895e3641dd3f2d3530d87d2fd49ac06f08c7baa",
+              "lines_sha256": "e80641fdcfd1a12f10c3b3fb09540d5a934eba5bd7b892dcb9947867a4d0cf8c"},
+ "bands": 5,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "Line 12 (\"ness. According to...\") is flush at the left margin (hpos 1479, same as line 2) and continues the same paragraph from line 11 \"sacred-\"; it is the last line above the figure, not a new paragraph or band, so MainZone-Continued line 12 joins the MainZone-Continued band above (merged band stays MainZone-Continued)."}
+ ],
+ "notes": [],
+ "questions": []}

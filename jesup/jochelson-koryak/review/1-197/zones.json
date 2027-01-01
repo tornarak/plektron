@@ -1,0 +1,9 @@
+{"ref": "1-197",
+ "reviewed": {"file": "mz/zones/koryak-1-197.xml", "bands_sha256": "a65e7a78e6c5f94d7430344cb1f9ef8441a74fb1d99f4cdefe7e32c615d51360",
+              "lines_sha256": "3ad21796c783219c67b14454ae04a3fcecd95860666f0590ecfe05e21264f2b3"},
+ "bands": 8,
+ "edits": [
+   {"op": "split", "line": 15, "label": "MainZone-P", "why": "line 15 opens 'When Creator arrived...' set in from the margin (hpos 1500 vs 1283 on line 14; confirmed in zoom 15.0): a paragraph start, but band 4 runs 8-19 as one MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

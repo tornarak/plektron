@@ -1,0 +1,11 @@
+{"ref": "2-264",
+ "reviewed": {"file": "mz/zones/koryak-2-264.xml",
+              "bands_sha256": "fe63e7ab48ce774795b2bc97765d1c6909fe71b2b14551f6a71b583944917d55",
+              "lines_sha256": "634fe74c04687fcef8b8d2956c672ac89f1b4c3580f3ad867a0f09e140c31998"},
+ "bands": 6,
+ "edits": [
+   {"op": "omit", "x0": 3430, "y0": 6220, "x1": 3630, "y1": 6325, "why": "a tiny isolated speck of printer's dirt between footnote 2 and footnote 3, with no letterform, no baseline and no OCR text: ink that is no type"},
+   {"op": "drop-line", "line": 44, "why": "number 44 sits on that speck in the blank between footnotes 2 and 3, not on any printed line"}
+ ],
+ "notes": [],
+ "questions": []}

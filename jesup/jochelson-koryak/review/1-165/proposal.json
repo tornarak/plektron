@@ -1,0 +1,208 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "121"
+  },
+  "2": {
+   "text": "man, even if he were not a shaman, what ailed him when he was sick, or"
+  },
+  "3": {
+   "text": "explain a dream to him, or show him the upper world or the underground"
+  },
+  "4": {
+   "text": "world, or foretell what would happen to him.”"
+  },
+  "5": {
+   "text": "The Koryak tales, as well as my other records of Koryak beliefs, offer"
+  },
+  "6": {
+   "text": "but scant material relating to their ideas of the creation of the world."
+  },
+  "7": {
+   "text": "According to the Kamchadal traditions,¹ Raven (Kutq) created the earth;",
+   "native": "Kutq",
+   "meaning": {
+    "Kutq": "Raven"
+   },
+   "as_typed": "According to the Kamchadal traditions,¹ Raven ({Kutq}) created the earth;"
+  },
+  "8": {
+   "text": "according to one of them, he made it out of his son Simskalin; while another",
+   "native": "Simskalin"
+  },
+  "9": {
+   "text": "states that he carried the earth down from the sky with the help of his sister,"
+  },
+  "10": {
+   "text": "and set it firmly in the sea. In the Koryak tales, only one name is met with"
+  },
+  "11": {
+   "text": "which has any relation to the creation of the earth: it is that of Earth-Maker"
+  },
+  "12": {
+   "text": "(Tanuˊta), who married Big-Raven’s daughter.² The Koryak ideas of the form",
+   "native": "Tanuˊta",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Tanuˊta": "Earth-Maker"
+   },
+   "as_typed": "({Tanu'ta}), who married Big-Raven’s daughter.² The Koryak ideas of the form"
+  },
+  "13": {
+   "text": "of the universe are also very vague. The Chukchee believe that there are"
+  },
+  "14": {
+   "text": "nine worlds, one above the other.³ The Koryak, like the Bella Coola Indians,"
+  },
+  "15": {
+   "text": "think that there are five worlds; namely, our earth (Nutaˊḷqen), two worlds",
+   "native": "Nutaˊḷqen",
+   "resolved": "ˊ = U+02CA | ḷ = l+U+0323",
+   "meaning": {
+    "Nutaˊḷqen": "our earth"
+   }
+  },
+  "16": {
+   "text": "above it, and two below. The lower of the two upper worlds is inhabited by"
+  },
+  "17": {
+   "text": "the Cloud people (Yaˊhalaᵋnu); while the upper one is the abode of the Supreme",
+   "native": "Yaˊhalaᵋnu",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B",
+   "meaning": {
+    "Yaˊhalaᵋnu": "the Cloud people"
+   },
+   "as_printed": {
+    "Yaˊhalaᵋnu": "u is printed before the close parenthesis"
+   },
+   "second": {
+    "29": {
+     "read": "(Yaˊhalaᵋnu);",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "Being. Of the underground worlds, the upper one is inhabited by the kalau;",
+   "native": "kalau",
+   "as_typed": "Being. Of the underground worlds, the upper one is inhabited by the {kalau};"
+  },
+  "19": {
+   "text": "and the lower, called Eñnaˊnenak or Ñeˊnenqal (“on the opposite side,” “yonder”),",
+   "native": "Eñnaˊnenak Ñeˊnenqal",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | Ñ = N+U+0303",
+   "meaning": {
+    "Eñnaˊnenak": "on the opposite side",
+    "Ñeˊnenqal": "yonder"
+   }
+  },
+  "20": {
+   "text": "is occupied by the shades of the dead, the Peniˊnelau (“ancient people”).",
+   "native": "Peniˊnelau",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Peniˊnelau": "ancient people"
+   }
+  },
+  "21": {
+   "text": "According to some informants, there is still another underground world,"
+  },
+  "22": {
+   "text": "the one nearest to the earth, inhabited by people like those living on earth.⁴"
+  },
+  "23": {
+   "text": "From other informants I was led to conclude that the two upper worlds are"
+  },
+  "24": {
+   "text": "merged into one, which is inhabited by the Supreme Being and the Cloud-"
+  },
+  "25": {
+   "text": "Dwellers (Iˊye-nɪmyɪˊsaᵋn, “inhabitants of the heaven village”). The lower worlds",
+   "native": "Iˊye-nɪmyɪˊsaᵋn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B",
+   "meaning": {
+    "Iˊye-nɪmyɪˊsaᵋn": "inhabitants of the heaven village"
+   }
+  },
+  "26": {
+   "text": "are also merged into one, lower village (taivɪvoˊlaken), in which there are",
+   "native": "taivɪvoˊlaken",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "meaning": {
+    "taivɪvoˊlaken": "lower village"
+   }
+  },
+  "27": {
+   "text": "separate sections for the kalau, the dead, and other inhabitants.",
+   "native": "kalau",
+   "as_typed": "separate sections for the {kalau}, the dead, and other inhabitants."
+  },
+  "28": {
+   "text": "The underground kalau ascend from their world to our earth, and reach",
+   "native": "kalau",
+   "as_typed": "The underground {kalau} ascend from their world to our earth, and reach"
+  },
+  "29": {
+   "text": "the lower world again, through the hearth-fire of human dwellings. The dead"
+  },
+  "30": {
+   "text": "descend to the world of shades through the fire of the burning-place."
+  },
+  "31": {
+   "text": "In the mythological age of Big-Raven, men could ascend to heaven, and"
+  },
+  "32": {
+   "text": "get down into the underground world, with great ease. Now only shamans"
+  },
+  "33": {
+   "text": "are capable of doing it. The kalau and other spirits have become invisible",
+   "native": "kalau"
+  },
+  "34": {
+   "text": "to common people, and their arrows can be discovered only by shamans. On"
+  },
+  "35": {
+   "text": "the other hand, there are tales according to which men who visit the under-"
+  },
+  "36": {
+   "text": "ground world are invisible to spirits. This calls to mind episodes in Indian"
+  },
+  "37": {
+   "text": "tales relating to the arrows of men, which are invisible to spirits.⁵ On the"
+  },
+  "38": {
+   "text": "Kolyma River, I recorded an interesting tale relating to this subject. It was"
+  },
+  "39": {
+   "text": "told by a Yakut; but I am inclined to think that the story was borrowed from"
+  },
+  "40": {
+   "text": "the Yukaghir. “In the winter a hunter fell into a crevice in the earth formed"
+  },
+  "41": {
+   "text": "¹ Krasheninnikoff, II, p. 100."
+  },
+  "42": {
+   "text": "² See Tale 111."
+  },
+  "43": {
+   "text": "³ Bogoras, Chukchee Materials, p. XII."
+  },
+  "44": {
+   "text": "⁴ See Tale 110."
+  },
+  "45": {
+   "text": "⁵ Boas, Indianische Sagen, pp. 87, 94, 99, 149, 190, 238, 254, 289."
+  },
+  "46": {
+   "text": "16—JESUP NORTH PACIFIC EXPED., VOL. VI."
+  }
+ }
+}

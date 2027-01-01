@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-283.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-283.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-283" HPOS="1153" VPOS="1178" WIDTH="3555" HEIGHT="5283"><TextLine ID="mz_2-283_l2" HPOS="2328" VPOS="1191" WIDTH="1213" HEIGHT="109" BASELINE="2332 1265 3541 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3511 1191 2332 1196 2328 1204 2332 1265 2332 1300 3537 1291 3541 1256 3528 1200 3511 1191"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-283_l1" HPOS="4500" VPOS="1178" WIDTH="177" HEIGHT="113" BASELINE="4504 1256 4677 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4586 1183 4543 1191 4500 1196 4504 1256 4504 1287 4669 1291 4677 1252 4669 1187 4621 1178 4586 1183"/>
+                        </Shape>
+                        <String CONTENT="619"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-283_l3" HPOS="1153" VPOS="1369" WIDTH="3542" HEIGHT="139" BASELINE="1157 1473 4695 1456" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4057 1386 4014 1386 4010 1382 4005 1391 3763 1373 3758 1373 3754 1373 3750 1373 3710 1395 3208 1373 3203 1373 3199 1373 3125 1395 3021 1373 3017 1373 3013 1373 2913 1399 2570 1378 2566 1378 2562 1378 2518 1399 2458 1378 2453 1378 2449 1378 2158 1399 2041 1378 2037 1378 2033 1378 2028 1378 1985 1404 1903 1382 1898 1382 1894 1382 1595 1404 1274 1382 1270 1382 1153 1408 1157 1473 1157 1503 4660 1508 4664 1508 4669 1508 4673 1508 4695 1486 4695 1456 4690 1395 4608 1369 4604 1369 4599 1369 4595 1369 4591 1369 4560 1395 4118 1395 4096 1386 4057 1386"/>
+                        </Shape>
+                        <String CONTENT="a lashing, and in this regard the iron adze differs from the ancient one made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-283_l4" HPOS="1161" VPOS="1516" WIDTH="3525" HEIGHT="122" BASELINE="1166 1577 4686 1586" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 1577 1161 1612 1179 1629 1179 1633 1183 1633 1187 1633 1192 1633 2791 1616 2934 1638 2939 1638 4682 1616 4686 1586 4682 1525 1166 1516 1166 1577"/>
+                        </Shape>
+                        <String CONTENT="of bone. This adze serves for the rough hewing of the outer side of wood."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-283_l5" HPOS="1170" VPOS="3830" WIDTH="3538" HEIGHT="134" BASELINE="1174 3908 4708 3895" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 3908 1179 3964 1274 3943 4660 3951 4664 3951 4669 3951 4673 3951 4708 3930 4708 3895 4699 3834 1170 3830 1174 3908"/>
+                        </Shape>
+                        <String CONTENT="With it are hewn the runners and stanchions of sledges, snow-shoes, the frames"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-283_l6" HPOS="1166" VPOS="3934" WIDTH="2796" HEIGHT="126" BASELINE="1170 4025 3962 4012" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4025 1170 4055 3958 4060 3962 4012 3953 3956 3030 3934 3026 3934 3021 3934 2969 3956 2145 3938 2141 3938 2137 3938 2089 3960 1244 3943 1239 3943 1235 3943 1166 3964 1170 4025"/>
+                        </Shape>
+                        <String CONTENT="of skin boats, etc., which are finished afterwards with knives."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-283_l7" HPOS="1387" VPOS="4051" WIDTH="3308" HEIGHT="156" BASELINE="1391 4155 4695 4134" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 4155 1391 4186 1825 4207 1829 4207 1833 4207 1898 4186 1963 4207 1968 4207 1972 4207 2202 4181 3368 4199 3372 4199 3593 4194 3598 4194 3602 4194 3624 4173 3693 4194 3697 4194 3702 4194 4695 4168 4695 4134 4690 4077 4638 4051 4634 4051 4630 4051 4127 4073 4036 4051 4031 4051 4027 4051 4023 4051 3962 4077 3117 4060 3112 4060 3108 4060 3104 4060 3078 4081 2744 4060 2739 4060 2488 4086 2076 4064 2072 4064 2067 4064 2063 4064 2037 4090 1972 4068 1968 4068 1963 4068 1959 4068 1885 4090 1387 4073 1391 4155"/>
+                        </Shape>
+                        <String CONTENT="Fig. 140, b, shows a curved adze (weḷōˊg̣aˊttɪ, “adze with ears”), with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-283_l8" HPOS="1174" VPOS="5845" WIDTH="3534" HEIGHT="104" BASELINE="1174 5910 4708 5910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5910 1174 5949 4708 5949 4708 5910 4708 5845 1174 5845 1174 5910"/>
+                        </Shape>
+                        <String CONTENT="which wooden buckets, troughs, dishes, and other wooden vessels,¹ are hollowed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-283_l9" HPOS="1170" VPOS="5967" WIDTH="3533" HEIGHT="99" BASELINE="1170 6032 4703 6032" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 6032 1170 6066 4703 6066 4703 6032 4703 5993 4517 5993 4482 5967 4369 5993 4261 5967 4161 5993 4014 5967 3910 5993 3247 5993 3021 5967 2930 5993 2787 5967 2557 5993 2436 5967 2315 5993 2080 5967 1976 5993 1929 5967 1682 5967 1638 5993 1460 5967 1426 5993 1170 5993 1170 6032"/>
+                        </Shape>
+                        <String CONTENT="out. The handle of this adze consists of two parts, — one of wood, and one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-283_l10" HPOS="1170" VPOS="6062" WIDTH="1825" HEIGHT="143" BASELINE="1174 6153 2995 6144" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 6153 1174 6179 1556 6205 1560 6205 1565 6205 1569 6205 1569 6201 1591 6183 1989 6201 1994 6201 2219 6179 2276 6201 2280 6201 2284 6201 2570 6179 2605 6201 2609 6201 2614 6201 2618 6205 2973 6205 2973 6201 2978 6201 2982 6201 2982 6196 2986 6196 2995 6183 2995 6144 2986 6088 2839 6062 2835 6062 2830 6062 2774 6084 2345 6062 2341 6062 2072 6088 1998 6066 1994 6066 1989 6066 1539 6088 1248 6066 1244 6066 1239 6066 1170 6092 1174 6153"/>
+                        </Shape>
+                        <String CONTENT="of bone, — which are spliced together."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-283_l11" HPOS="2627" VPOS="6335" WIDTH="633" HEIGHT="126" BASELINE="2631 6391 3260 6400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2631 6391 2627 6430 2952 6461 2956 6461 3255 6439 3260 6400 3255 6344 2631 6335 2631 6391"/>
+                        </Shape>
+                        <String CONTENT="¹ See pp. 570, 571."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

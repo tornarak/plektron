@@ -74,11 +74,102 @@ How far each page has got is `harness corpus state --all --tally --root jesup/jo
     and none came out different. 102 are in `llm/zones/`. 1-019 is held: the foot of its large title
     is outside the band, and only `zones edit` can stretch one.
   - **Zone training set**: `train assemble zones --also bogoras-chukchee=0.5 --unreviewed`, 362 pages (77
-    of this book) and 25 of this book held out. Not trained yet.
+    of this book) and 25 of this book held out. **Trained and installed for this book alone**,
+  2026-12-31, `models/zones-seg/`. On the 25 pages it finds 98.8% of the zones where *The Chukchee*'s model
+  finds 95.6, at a precision of 96.8 for 93.7; what it gained is `MainZone-Other`, 24 of 24 for 19. Those pages
+  were zoned by correcting the old model's bands, which favours the old. On *The Chukchee*'s 138 held-out pages it finds
+  98.4% for 98.5, at a precision of 95.8 for 97.0, so that book keeps its own.
+  It came out of kraken with its class names shuffled, and `train remap` put them back.
+  - **The other 699 pages are zoned by it**, 2026-12-31, drafted by this book's own recognizer, and reviewed by
+    DeepSeek (`deepseek-v4p1-flash-1214`), one page to a reviewer, in 25 minutes. Tried first on 30 pages Claude had reviewed, 18 of them
+    ones it had changed: 22 came out the same. It changed 185 of the 699; every one was looked at, and 15 put right.
+  - **What it says it saw is no evidence.** On 1-251, 2-456 and 2-483 it opened paragraphs at indents that are not
+    there, twice "confirmed in zoom". So every line of the 699 pages was tested by its `hpos`: none set in is left
+    unsplit, and no paragraph opens flush.
+  - **44 pages were zoned twice**, blind to each other: every zone the same, and one line's box different on two
+    (1-103, 2-121).
   - **`ʻ` is the one letter of this book that *The Chukchee*'s recognizer lacks.** In its drafts of the
     sample about a dozen native words have a mark after a consonant, and those looked at are stress.
+  - **Read by DeepSeek**, 102 pages, 4,160 lines, in `llm/ocr/` as `deepseek-v4p1-flash-1214`: 32 at a time,
+    97 pages in 33 minutes, none failed. Where it and the draft differ, or it had a doubt, a Claude reader
+    who saw only the word was asked (434 places), and two of the three decided: DeepSeek 292 times,
+    the draft 28. The rest were cut one word off in the wide rows of gloss, or are settled by a rule,
+    or were looked at on the scan.
+  - **Where the two agree they can share a mistake**, since DeepSeek starts from the draft: three native
+    words of 1-088 were wrong in both. So every native word not yet read blind was, but for forms on
+    four lines or more: 331 strips, 320 the same, and two corrections.
+  - **It reports a `ʻ` it was told of.** It gave one in four words: two have apostrophes (`Edzil’`,
+    `Ts’ets’āˊut`), one is Cyrillic (`Куˊтху`), and 1-317 is open (below).
+  - Six tables were set beside the scan, every figure (2-009, 2-010, 2-012, 2-073, 2-168, 2-441): none wrong.
+  - **Text training set**, for a model of every Jesup book: 15,000 lines, of which *The Chukchee* 10,407 (0.4
+    of its pages), this book 3,349, *The Eskimo of Siberia* 1,168 without its rows of gloss. 21 pages of this book are
+    held out (805 lines). `ʻ` stands in it 159 times, all in the *Eskimo*, and `ᴜ` 11.
+  - **Trained and installed for this book alone**, 2026-12-31, `models/text-rec/`, from *The Chukchee*'s, 3½
+    hours. Held-out characters right, the old model's in brackets: this book 99.83% (99.59), *The Eskimo of
+    Siberia* 99.86 (97.91), *The Chukchee* 99.94 (99.96), which therefore keeps its own. It writes `ʻ`, wrongly
+    in 2 of the *Eskimo*'s held-out ones, and puts none where none is printed. The held-out text of the first two is a
+    model's reading, of this book one made from the old model's draft, so the gain here is if anything understated.
+
+- **The rest, read by DeepSeek**, 2026-12-31, off the new recognizer's drafts, 48 at a time. The Fireworks account was
+  suspended after 517 of the 699 pages ("monthly spending limit, or failure to pay past invoices").
+  The other 185 were read the same evening, the account topped up (next).
+  - **A reading that is there is not a reading that was made.** 19 pages cut off by the suspension held every line, since a
+    reading starts from the draft; how each session ended told them apart. Three more held only the lines
+    their reader had changed, which `reading accept` would have refused. All 22 are among the 185.
+  - Where it and the draft differ, or it had a doubt, a Claude reader who saw only the word was asked (776
+    places). Of 525 differences: DeepSeek 396, the draft 72. The other 57 were looked at on the scan.
+  - **Specks and worn type are what it gets wrong**: it keys the mark (`diffičulty`, `intô`, `Ilad` for *Had*) or
+    calls it the printer's misprint. Of 33 of its misprints looked at, 12 were damage.
+  - **Page numbers** were set against the order of the leaves: five were wrong, and 2-161 read 513 for 515 in the draft and
+    the reading both. So the figures of 1-168, 1-404 and 2-011 were read against the scan, and none was wrong.
+  - **`lines.missing_print` does not see a lone `0` or a ditto mark.** 19 had no box on those three pages, and were
+    added. Look at any table for them.
+  - **Native words read by DeepSeek alone: 640 strips.** Of a sample of 184 read blind, spread over the book, 3 were
+    wrong (1.6%), so about ten of the 640 are.
+  - 2-485 to 2-488, the list of names, hold more pictures than one request to DeepSeek may; split them.
+
+- **Layout ruled**, 2026-12-31, on the 615 pages in the text (rounds `koryak-layout-1` to `-2`): 15 Sonnet agents,
+  every row read over beside its text. Nearly all are the "Told by ..." lines and the numbered heads of the tales.
+  - **Tables and lists** are patches, read off the scan by `structure-patcher`: 40 or so, the longest the list of episodes
+    (1-407 to 1-426). **Two agents called that list two things**, a list and plain paragraphs: for a run of pages
+    that is one thing, settle the shape on two of them first, and show the rest the result.
+  - **Agents who read for the layout find misreadings**, and were right in nearly all they reported: `Outkɪn-` for
+    `Qutkɪn-`, *Chier's* for *Chief's*, a tale numbered II for 11. **The small italic pages are the worst read**: look
+    at 1-407 to 1-426 again when proofreading. A raised dot after `k` (`Ts’ak˙`) was missed in five places of seven.
+  - A batch of whole pages prints more than an agent is shown: deal such pages out seven to a round.
+- **The words are not ruled yet** (1,305, and 400 line-end hyphens). The whole text is in, so they can be.
+
+- **The last 185 pages**, 2026-12-31: 181 by DeepSeek in 38 minutes, and by Claude 2-379, 1-019 and the list of names (2-485
+  to 2-488). **All 802 pages of text are in.** 195 places asked of nine blind readers; of 139 differences DeepSeek was
+  right in 71, the draft in 32, one was made up of both, and 35 were looked at on the scan, 24 of them museum numbers.
+  - **Again one page held only the lines its reader had changed**, 2-379, 4 of 44, and `reading check` passed it: count a
+    reading's lines against the page's boxes before taking it.
+  - **Cost**, by DeepSeek's own count and Fireworks' prices: zones 0.4 cents a page, reading 3, of pages nearly all
+    English 1.5. Some 1,000 million tokens and $30 for the whole book, trials and The Eskimo of Siberia's pages in it.
+  - **Museum numbers in the running text**, 27 in Part II, are plain at 600 dpi and are keyed as printed (the editor).
+  - **The list of names is a second printing of every name.** Of 351 with marks 242 are spelled so throughout. 79 places
+    where the text has another spelling once or twice, and the list's 36 found nowhere else, were set beside the
+    scan: 3 had lost a dot under a letter (1-255 twice, 1-265); the others the book does spell two ways.
+  - 2-305 prints a note `¹` twice; its second, *See Steller*, answers the `³` at the head of 2-306, which now leads to that
+    page's own third note.
+- **The glossed songs are set word by word** (12 blocks on nine pages), by the rule made for *The Eskimo of Siberia*:
+  `interlinear` in `project.json`, which names the nine: on the list of names the rule took an English line for the
+  gloss of the name above it. It also joined four words broken at a row's end that had run into their gloss.
+- **The layout is ruled for the whole book**, the last pages in `koryak-layout-3`. The list of names and the lists of 2-395
+  and 2-396 were cut into entries by rule, off each line's place in its column, and looked over.
+- **Fourteen pages had lost their number**: title and number one line (`62 JOCHELSON, THE KORYAK.`). `generate.folio` in
+  `config/zones.json` reads it there now. 1-427 prints none.
+- **A note with no mark at its foot has lost it to wear** (2-015, 2-352, 2-414: one mark in the text, one note): it is keyed
+  with its `¹` (the editor, 2026-12-31).
+- **`Ɵ` is a letter of this book**, the capital of `ɵ` (1-285, 2-487); the small capital N that ends `Kičhɪn` on 2-228 is the
+  printer's slip, keyed `n` (the editor, 2026-12-31).
 
 ## Waiting on the editor
+
+- **The list of names (2-485 on) is a second witness for every native name**, with its pages. (1-317 `Attaˊgen`: the
+  mark after the g is a speck, and `ă` is allowed in Steller's `Nāmălăn`, 2-025: the editor, 2026-12-31.)
+- **2-394, line 3**: a drawn sign for a hundred rubles, a circle with eight spokes, keyed `⊛` for now.
+- **Conventions marked "proposed"** in `config/zoning.md`.
 
 - The bibliography in `tei/corpus-header.xml` is a model's reading of 1-001, 1-003, 2-001 and 2-514.
 - `native_langs` in `project.json` is a guess from which peoples the book names, not yet from its

@@ -1,0 +1,180 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "34"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "A head-piece of stone or of bone, with a shallow socket, called čeñeˊyine",
+   "native": "čeñeˊyine",
+   "resolved": "č = c+U+030C | ñ = n+U+0303 | ˊ = U+02CA",
+   "meaning": {
+    "čeñeˊyine": "head-piece of stone or of bone, with a shallow socket"
+   }
+  },
+  "3": {
+   "text": "(Fig. 2, e), which is put upon the thin upper end of the drill; while the thick"
+  },
+  "4": {
+   "text": "lower end of the drill is set into one of the holes in the board. The head-"
+  },
+  "5": {
+   "text": "piece (e) is held by one person, the board by another, while the bow is turned"
+  },
+  "6": {
+   "text": "by a third person (see Plate VI). The thin end of the wooden drill, and one"
+  },
+  "7": {
+   "text": "end of stone head-piece, have holes bored in them, that they may be tied,",
+   "note": "handwritten 'the' with caret inserted above between 'of' and 'stone' (not print; text keyed as printed)",
+   "class": "artifact"
+  },
+  "8": {
+   "text": "when not in use, to the straps at the end of the bow (Fig. 2, c)."
+  },
+  "9": {
+   "text": "The fire-drill is not complete without a small leather bag filled with small"
+  },
+  "10": {
+   "text": "pieces of coal, in which the coal-dust produced by drilling is collected. It is"
+  },
+  "11": {
+   "text": "considered a sin to scatter the coal-dust."
+  },
+  "12": {
+   "text": "The Maritime as well as the Reindeer Koryak consider the sacred fire-"
+  },
+  "13": {
+   "text": "board, first of all, the deity of the household fire, the guardian of the family"
+  },
+  "14": {
+   "text": "hearth. During important festivals and ceremonies, which will be described"
+  },
+  "15": {
+   "text": "later on, fire is obtained by means of these sacred fire-boards."
+  },
+  "16": {
+   "text": "The other functions of this charm are different among the two groups"
+  },
+  "17": {
+   "text": "of Koryak. Among the Maritime Koryak the sacred fire-board is the master"
+  },
+  "18": {
+   "text": "of the underground house and the helper in the hunt of sea-mammals, while"
+  },
+  "19": {
+   "text": "among the Reindeer people it figures as the master of the herd. The Maritime"
+  },
+  "20": {
+   "text": "Koryak call it “father” (aˊpa); the Reindeer people, “master of the herd”",
+   "native": "aˊpa",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "aˊpa": "father"
+   },
+   "language": {
+    "aˊpa": "kpy"
+   }
+  },
+  "21": {
+   "text": "(qayaˊ-etɪˊnvɪlaᵋn) or “wooden kamak” (otkamak).",
+   "native": "qayaˊ-etɪˊnvɪlaᵋn kamak otkamak",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B",
+   "meaning": {
+    "qayaˊ-etɪˊnvɪlaᵋn": "master of the herd",
+    "otkamak": "wooden kamak"
+   },
+   "language": {
+    "qayaˊ-etɪˊnvɪlaᵋn": "kpy",
+    "kamak": "kpy",
+    "otkamak": "kpy"
+   },
+   "doubt": {
+    "qayaˊ-etɪˊnvɪlaᵋn": "superscript ᵋ may be ᵉ"
+   },
+   "second": {
+    "20": {
+     "read": "(qayaˊ-etɪˊnvɪlaᵋn)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "At the left side of the house of the Maritime Koryak, near the door"
+  },
+  "23": {
+   "text": "leading to the porch, a place is usually set aside for guardians and charms,"
+  },
+  "24": {
+   "text": "and it is called the “stake-house” (op-yan). There wooden charms are driven",
+   "native": "op-yan",
+   "meaning": {
+    "op-yan": "stake-house"
+   }
+  },
+  "25": {
+   "text": "into the ground or set against the wall. The sacred fire-board is the most"
+  },
+  "26": {
+   "text": "important among the images of this shrine. It is adorned with a collar made"
+  },
+  "27": {
+   "text": "of sedge-grass, which is used in all sacrifices. This collar serves the charm"
+  },
+  "28": {
+   "text": "in place of clothing. It is “fed” from time to time by smearing its mouth"
+  },
+  "29": {
+   "text": "with fat. This is done not only during festivals that have a direct bearing"
+  },
+  "30": {
+   "text": "on its cult, but also on the occasion of all other religious and family festivals."
+  },
+  "31": {
+   "text": "From the sacrificial fat, the soot of the hearth, and the indescribable filth"
+  },
+  "32": {
+   "text": "prevailing in the Koryak house, the charm becomes covered with a heavy"
+  },
+  "33": {
+   "text": "coat of shining black filth; and the more highly esteemed the charm is, the"
+  },
+  "34": {
+   "text": "dirtier and the blacker will it become. When, owing to frequent use, the"
+  },
+  "35": {
+   "text": "entire base of the charm is filled with holes, a new board is made. The old"
+  },
+  "36": {
+   "text": "one, however, is left, like a deserving veteran, in the place set aside for the"
+  },
+  "37": {
+   "text": "sacred objects. When moving from the winter house into the summer house,"
+  },
+  "38": {
+   "text": "nearer to the sea, the Maritime Koryak takes his charms along; but some-"
+  },
+  "39": {
+   "text": "times summer and winter house have each their own sacred fire-board. I"
+  },
+  "40": {
+   "text": "remember having seen the Koryak Yulta make a new sacred fire-board for",
+   "native": "Yulta"
+  },
+  "41": {
+   "text": "his winter house because he had forgotten his old one in the summer house;"
+  },
+  "42": {
+   "text": "and when the following summer came, he left the new sacred fire-board in"
+  },
+  "43": {
+   "text": "his winter house. In the summer of 1900, when visiting a deserted settlement"
+  }
+ }
+}

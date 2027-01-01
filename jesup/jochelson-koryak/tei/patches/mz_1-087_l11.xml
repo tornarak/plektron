@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-087_l11…mz_1-087_l32 on 1-087. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-087` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-087" first="mz_1-087_l11" last="mz_1-087_l32" seen="9a08553dfe" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">Tenantoˊmwᴀnen</seg> <seg xml:id="w2">Mitiˊin</seg> <seg xml:id="w3">kɪmiˊyñɪn</seg> <seg xml:id="w4">eˊwan:</seg> <seg xml:id="w5">“Meng̣annoˊtɪtkɪn.”</seg> <seg xml:id="w6">“Mitiˊ,</seg></l>
+    <l><seg corresp="#w1">Creator’s (and)</seg> <seg corresp="#w2">Mitiˊ’s</seg> <seg corresp="#w3">son</seg> <seg corresp="#w4">says:</seg> <seg corresp="#w5">“Arm swells.”</seg> <seg corresp="#w6">“Mitiˊ,</seg></l>
+    <l><seg xml:id="w7">qoˊyañ</seg> <seg xml:id="w8">welv-iˊsan,</seg> <seg xml:id="w9">walva-očaˊmñin!”</seg> <seg xml:id="w10">G̣antoˊlen</seg> <seg xml:id="w11">aˊñqan</seg> <seg xml:id="w12">g̣ag̣etačañaˊñvolen,</seg></l>
+    <l><seg corresp="#w7">fetch</seg> <seg corresp="#w8">raven’s coat,</seg> <seg corresp="#w9">raven’s staff!”</seg> <seg corresp="#w10">Went out</seg> <seg corresp="#w11">sea</seg> <seg corresp="#w12">to look upon began,</seg></l>
+    <l><seg xml:id="w13">g̣alqaˊḷḷen</seg> <seg xml:id="w14">anqataiˊnetɪñ,</seg> <seg xml:id="w15">vāˊyuk</seg> <seg xml:id="w16">g̣ayoˊlen.</seg> <seg xml:id="w17">Yaˊxyax</seg> <seg xml:id="w18">qoḷḷa</seg> <seg xml:id="w19">miluˊtpil</seg> <seg xml:id="w20">koaiˊñan.</seg></l>
+    <l><seg corresp="#w13">went</seg> <seg corresp="#w14">to sea-limit,</seg> <seg corresp="#w15">then</seg> <seg corresp="#w16">reached.</seg> <seg corresp="#w17">Gull</seg> <seg corresp="#w18">other</seg> <seg corresp="#w19">little hare</seg> <seg corresp="#w20">cry.</seg></l>
+    <l><seg xml:id="w21">Aˊñqan</seg> <seg xml:id="w22">yawaˊyte</seg> <seg xml:id="w23">g̣apaˊñvolen.</seg> <seg xml:id="w24">Esg̣inaˊn</seg> <seg xml:id="w25">aˊiñak</seg> <seg xml:id="w26">g̣anapaˊnñolen.</seg> <seg xml:id="w27">“Tuˊyi,</seg> <seg xml:id="w28">čeˊqäk</seg></l>
+    <l><seg corresp="#w21">Sea</seg> <seg corresp="#w22">great distance</seg> <seg corresp="#w23">(to) dry com-</seg> <seg corresp="#w24">They</seg> <seg corresp="#w25">(by)</seg> <seg corresp="#w26">(to) dry (the sea)</seg> <seg corresp="#w27">“You two,</seg> <seg corresp="#w28">what for</seg></l>
+    <l><seg corresp="#w23">menced.</seg> <seg corresp="#w25">crying</seg> <seg corresp="#w26">commenced.</seg></l>
+    <l><seg xml:id="w29">nayavaˊñvotkɪnetɪk?”</seg> <seg xml:id="w30">Eˊwan:</seg> <seg xml:id="w31">“Muˊyi</seg> <seg xml:id="w32">tnuˊtɪla</seg> <seg xml:id="w33">tnutkaˊltɪsño</seg> <seg xml:id="w34">nayavañˊvotkɪneˊmok.</seg></l>
+    <l><seg corresp="#w29">used are?”</seg> <seg corresp="#w30">Say:</seg> <seg corresp="#w31">“We</seg> <seg corresp="#w32">for swollen,</seg> <seg corresp="#w33">for bandage on</seg> <seg corresp="#w34">used are.</seg></l>
+    <l><seg corresp="#w33">swelling</seg></l>
+    <l><seg xml:id="w35">Muˊyi</seg> <seg xml:id="w36">mɪtaiñanvotkɪneˊmok,</seg> <seg xml:id="w37">uˊiña</seg> <seg xml:id="w38">annoˊtka!”</seg> <seg xml:id="w39">Eˊwan:</seg> <seg xml:id="w40">“Mɪnyaiˊtatɪk!”</seg> <seg xml:id="w41">Nenayaiˊ-tatqenat</seg></l>
+    <l><seg corresp="#w35">We two</seg> <seg corresp="#w36">together cry,</seg> <seg corresp="#w37">not</seg> <seg corresp="#w38">swells!”</seg> <seg corresp="#w39">Says:</seg> <seg corresp="#w40">“Shall take you two</seg> <seg corresp="#w41">Carried them</seg></l>
+    <l><seg corresp="#w40">home!”</seg></l>
+    <l><seg xml:id="w42">ñaˊčit</seg> <seg xml:id="w43">nenayaˊvaqenat</seg> <seg xml:id="w44">kɪmiˊyñik</seg> <seg xml:id="w45">tnutkaˊltisño.</seg> <seg xml:id="w46">Nᴇnqäˊuqin</seg> <seg xml:id="w47">tĭñuˊtɪk.</seg></l>
+    <l><seg corresp="#w41">two home</seg> <seg corresp="#w42">these</seg> <seg corresp="#w43">uses</seg> <seg corresp="#w44">(on) son</seg> <seg corresp="#w45">for bandage of</seg> <seg corresp="#w46">Stopped</seg> <seg corresp="#w47">swelling.</seg></l>
+    <l><seg corresp="#w42">two</seg> <seg corresp="#w45">swelling.</seg></l>
+    <l><seg xml:id="w48">Esg̣ɪnaˊn</seg> <seg xml:id="w49">aiˊñak,</seg> <seg xml:id="w50">tĭnoˊtg̣ɪsñɪn</seg> <seg xml:id="w51">uˊiña</seg> <seg xml:id="w52">amaiˊñatka.</seg> <seg xml:id="w53">Am-aiñaˊnva</seg> <seg xml:id="w54">tĭñoˊtg̣ɪsñɪn</seg></l>
+    <l><seg corresp="#w48">They</seg> <seg corresp="#w49">when cry,</seg> <seg corresp="#w50">swelling</seg> <seg corresp="#w51">not</seg> <seg corresp="#w52">increases.</seg> <seg corresp="#w53">All by means of crying</seg> <seg corresp="#w54">swelling</seg></l>
+    <l><seg xml:id="w55">nenmeleweˊtɪtkɪn.</seg> <seg xml:id="w56">G̣emeˊḷeuḷin.</seg></l>
+    <l><seg corresp="#w55">improves.</seg> <seg corresp="#w56">Recovered.</seg></l>
+  </lg>
+</patch>

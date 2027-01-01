@@ -1,0 +1,15 @@
+{"ref": "1-185",
+ "reviewed": {"file": "mz/zones/koryak-1-185.xml",
+              "bands_sha256": "d3e5ed45e08e949c3dfb35b07ccd81c20b9970c3f6c6a5c1a48b6060b688e2ea",
+              "lines_sha256": "03c161f46bbfb7ffe09fc4596b05df26197b51053c5f15bba948a7e146b53fbb"},
+ "bands": 8,
+ "edits": [
+   {"op": "split", "line": 5, "label": "MainZone-P",
+    "why": "line 5 'Once, while on his way home from the hunt' is indented ~70 px: it opens a new paragraph, so the band splits there and both parts are MainZone-P"},
+   {"op": "relabel", "band": 7, "label": "MainZone-P",
+    "why": "line 41 'Then they lived together quietly. That's all.' is indented ~70 px and closes the tale's last paragraph: a paragraph start, not MainZone-Other"},
+   {"op": "absorb", "line": 43, "into": "above",
+    "why": "line 43 'on Chaibuga River, April, 1901.' is the second line of the 'Told by ...' attribution begun in line 42; the convention puts the second line with it in its MainZone-Other band"}
+ ],
+ "notes": [],
+ "questions": []}

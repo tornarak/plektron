@@ -1,0 +1,267 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-360.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-2-360.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-360" HPOS="1200" VPOS="1183" WIDTH="3577" HEIGHT="5260"><TextLine ID="mz_2-360_l1" HPOS="1248" VPOS="1183" WIDTH="212" HEIGHT="143" BASELINE="1248 1265 1460 1265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 1265 1248 1295 1313 1326 1317 1326 1322 1326 1460 1295 1460 1265 1460 1209 1283 1183 1278 1183 1274 1183 1270 1183 1248 1196 1248 1265"/>
+                        </Shape>
+                        <String CONTENT="694"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-360_l2" HPOS="2397" VPOS="1200" WIDTH="1209" HEIGHT="113" BASELINE="2401 1278 3606 1265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2401 1278 2401 1313 3606 1295 3606 1265 3593 1200 2397 1209 2401 1278"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-360_l3" HPOS="1239" VPOS="1412" WIDTH="3534" HEIGHT="100" BASELINE="1239 1477 4773 1477" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 1477 1239 1512 4773 1512 4773 1477 4773 1412 1239 1412 1239 1477"/>
+                        </Shape>
+                        <String CONTENT="One end of the strip (shown in the illustration) shows three short blue bars"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-360_l4" HPOS="1235" VPOS="1512" WIDTH="3533" HEIGHT="117" BASELINE="1239 1599 4768 1586" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 1581 1239 1599 1239 1629 4764 1616 4768 1586 4760 1529 2414 1512 2410 1512 2306 1534 1651 1516 1647 1516 1252 1538 1235 1581"/>
+                        </Shape>
+                        <String CONTENT="on a red background (6). The peculiar cut at this end fits into a corre-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-360_l5" HPOS="1235" VPOS="1633" WIDTH="3542" HEIGHT="117" BASELINE="1239 1720 4777 1707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 1720 1239 1750 4777 1737 4777 1707 4768 1633 2631 1633 2627 1633 2236 1655 1469 1638 1465 1638 1235 1659 1239 1720"/>
+                        </Shape>
+                        <String CONTENT="sponding cut at the other end, and shows that the strip has been taken off"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-360_l6" HPOS="1235" VPOS="1776" WIDTH="3538" HEIGHT="95" BASELINE="1235 1837 4773 1837" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 1837 1235 1871 4768 1871 4773 1837 4768 1776 1235 1776 1235 1837"/>
+                        </Shape>
+                        <String CONTENT="as it is from a garment. The general impression of the design is that the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-360_l7" HPOS="1235" VPOS="1889" WIDTH="3529" HEIGHT="121" BASELINE="1239 1958 4764 1945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 1958 1239 1988 2362 2010 2367 2010 2371 2010 2375 2010 2423 1984 3472 1984 3511 2006 3515 2006 3520 2006 3524 2006 4760 1980 4764 1945 4751 1889 1235 1897 1239 1958"/>
+                        </Shape>
+                        <String CONTENT="symmetry of the crosses is subordinate to the symmetry of the rectangles."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-360_l8" HPOS="1231" VPOS="2010" WIDTH="3533" HEIGHT="104" BASELINE="1235 2075 4764 2067" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 2075 1235 2114 4760 2110 4764 2067 4755 2010 1231 2010 1235 2075"/>
+                        </Shape>
+                        <String CONTENT="For this reason I have placed the crosses in the arrangement of the symmetry"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-360_l9" HPOS="1235" VPOS="2110" WIDTH="837" HEIGHT="143" BASELINE="1239 2201 2072 2192" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 2201 1239 2231 1647 2253 1651 2253 2067 2223 2072 2192 2063 2136 1868 2110 1864 2110 1859 2110 1855 2110 1855 2114 1833 2136 1235 2136 1239 2201"/>
+                        </Shape>
+                        <String CONTENT="in the upper line."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-360-2262" HPOS="2070" VPOS="2262" WIDTH="1175" HEIGHT="84" BASELINE="2070 2346 3245 2346"><Shape><Polygon POINTS="2070 2262 3245 2262 3245 2346 2070 2346"/></Shape><String HPOS="2070" VPOS="2262" WIDTH="1175" HEIGHT="84" CONTENT="4 5 5 5 4 5 4 4"/></TextLine><TextLine ID="corr_2-360-2262-3520" HPOS="3520" VPOS="2262" WIDTH="315" HEIGHT="84" BASELINE="3520 2346 3835 2346"><Shape><Polygon POINTS="3520 2262 3835 2262 3835 2346 3520 2346"/></Shape><String HPOS="3520" VPOS="2262" WIDTH="315" HEIGHT="84" CONTENT="5 4 6"/></TextLine><TextLine ID="corr_2-360-2362" HPOS="2140" VPOS="2362" WIDTH="1035" HEIGHT="88" BASELINE="2140 2450 3175 2450"><Shape><Polygon POINTS="2140 2362 3175 2362 3175 2450 2140 2450"/></Shape><String HPOS="2140" VPOS="2362" WIDTH="1035" HEIGHT="88" CONTENT="2 1 1 2 1 1 2"/></TextLine><TextLine ID="corr_2-360-2362-3485" HPOS="3485" VPOS="2362" WIDTH="375" HEIGHT="88" BASELINE="3485 2450 3860 2450"><Shape><Polygon POINTS="3485 2362 3860 2362 3860 2450 3485 2450"/></Shape><String HPOS="3485" VPOS="2362" WIDTH="375" HEIGHT="88" CONTENT="1 3 1"/></TextLine><TextLine ID="mz_2-360_l11" HPOS="2531" VPOS="2470" WIDTH="299" HEIGHT="95" BASELINE="2531 2522 2830 2522" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2531 2522 2531 2543 2562 2565 2566 2565 2570 2565 2575 2565 2830 2539 2830 2522 2830 2470 2531 2470 2531 2522"/>
+                        </Shape>
+                        <String CONTENT="Front."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-360_l10" HPOS="3537" VPOS="2465" WIDTH="273" HEIGHT="100" BASELINE="3537 2517 3810 2517" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3537 2517 3537 2539 3576 2565 3580 2565 3585 2565 3589 2565 3810 2535 3810 2517 3810 2465 3537 2465 3537 2517"/>
+                        </Shape>
+                        <String CONTENT="Back."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-360_l12" HPOS="1452" VPOS="2587" WIDTH="3312" HEIGHT="121" BASELINE="1456 2678 4764 2669" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 2678 1456 2708 4760 2699 4764 2669 4755 2613 4101 2613 4062 2587 4057 2587 4053 2587 4049 2587 4044 2587 3975 2608 3797 2587 3793 2587 3606 2608 3078 2591 3073 2591 3069 2591 3021 2613 1452 2604 1456 2678"/>
+                        </Shape>
+                        <String CONTENT="The embroidery in Fig. 212 consists of four distinct elements, — one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-360_l13" HPOS="1226" VPOS="2712" WIDTH="3538" HEIGHT="117" BASELINE="1226 2795 4764 2795" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 2795 1226 2829 4760 2829 4764 2795 4755 2725 4148 2734 3997 2712 3992 2712 3689 2734 3572 2712 3567 2712 3455 2734 3398 2712 3394 2712 3390 2712 3385 2712 3290 2734 3164 2712 3160 2712 3156 2712 3151 2712 3121 2738 2891 2738 2783 2712 2778 2712 2774 2712 2705 2734 2588 2712 2583 2712 2579 2712 2497 2734 2445 2712 2440 2712 2436 2712 2432 2712 2427 2712 2397 2738 2098 2738 1833 2712 1829 2712 1825 2712 1768 2734 1647 2712 1643 2712 1521 2734 1261 2712 1257 2712 1252 2712 1248 2712 1226 2725 1226 2795"/>
+                        </Shape>
+                        <String CONTENT="flower with leaves on each side (1), one branch with curved leaves (2), and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-360_l14" HPOS="1226" VPOS="2847" WIDTH="3538" HEIGHT="108" BASELINE="1231 2903 4764 2912" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2903 1226 2946 4755 2955 4764 2912 4760 2855 1231 2847 1231 2903"/>
+                        </Shape>
+                        <String CONTENT="one branch with terminal flowers (3); besides these, there is one other element"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-360_l15" HPOS="1218" VPOS="4281" WIDTH="3537" HEIGHT="117" BASELINE="1222 4346 4755 4355" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4346 1218 4372 1261 4398 1265 4398 1270 4398 4751 4381 4755 4355 4751 4290 1222 4281 1222 4346"/>
+                        </Shape>
+                        <String CONTENT="which occurs only once on the back of the coat, which is marked (4). The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-360_l16" HPOS="1222" VPOS="4411" WIDTH="3529" HEIGHT="95" BASELINE="1222 4472 4751 4472" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4472 1222 4506 4751 4506 4751 4472 4751 4411 1222 4411 1222 4472"/>
+                        </Shape>
+                        <String CONTENT="embroidered strip is not sewed symmetrically to the coat, but it has evidently"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-360_l17" HPOS="1222" VPOS="4519" WIDTH="3525" HEIGHT="113" BASELINE="1222 4593 4747 4593" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4593 1222 4632 4747 4632 4747 4593 4747 4532 1222 4519 1222 4593"/>
+                        </Shape>
+                        <String CONTENT="been planned in such a way that the arrangement in front of the coat corre-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-360_l18" HPOS="1213" VPOS="4628" WIDTH="1726" HEIGHT="134" BASELINE="1218 4714 2939 4706" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 4714 1218 4745 2752 4762 2757 4762 2761 4762 2765 4762 2765 4758 2787 4740 2934 4740 2939 4706 2930 4649 2150 4628 2145 4628 1213 4654 1218 4714"/>
+                        </Shape>
+                        <String CONTENT="sponds to the following sequence: —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-360_l19" HPOS="2300" VPOS="4825" WIDTH="1390" HEIGHT="115" BASELINE="2300 4883 3690 4883" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2300 4825 3690 4825 3690 4940 2300 4940"/>
+                        </Shape>
+                        <String CONTENT="2 3 2 1 3 1 2 3 2;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-360_l24" HPOS="1213" VPOS="5000" WIDTH="3538" HEIGHT="122" BASELINE="1218 5061 4751 5070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4734 5005 1218 5000 1218 5061 1213 5091 1430 5117 1434 5117 2904 5100 3060 5122 3065 5122 4747 5100 4751 5070 4747 5052 4734 5005"/>
+                        </Shape>
+                        <String CONTENT="while the back is occupied by three designs of the pattern (3). On the back"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-360_l25" HPOS="1213" VPOS="5130" WIDTH="3534" HEIGHT="109" BASELINE="1213 5191 4747 5191" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 5191 1213 5221 4742 5239 4747 5191 4747 5130 1213 5130 1213 5191"/>
+                        </Shape>
+                        <String CONTENT="the small design (4) is found, the small designs on the whole back being"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-360_l26" HPOS="1213" VPOS="5252" WIDTH="1175" HEIGHT="108" BASELINE="1213 5308 2388 5308" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 5308 1213 5343 1235 5360 1239 5360 1244 5360 1248 5360 2388 5334 2388 5308 2388 5252 1213 5252 1213 5308"/>
+                        </Shape>
+                        <String CONTENT="arranged in the order —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-360-5415" HPOS="2620" VPOS="5415" WIDTH="745" HEIGHT="100" BASELINE="2620 5515 3365 5515"><Shape><Polygon POINTS="2620 5415 3365 5415 3365 5515 2620 5515"/></Shape><String HPOS="2620" VPOS="5415" WIDTH="745" HEIGHT="100" CONTENT="2 2 4 2."/></TextLine><TextLine ID="mz_2-360_l27" HPOS="1421" VPOS="5577" WIDTH="3326" HEIGHT="143" BASELINE="1426 5663 4747 5672" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1426 5663 1421 5694 2228 5720 2232 5720 4742 5702 4747 5672 4742 5607 4582 5581 4578 5581 4283 5603 4205 5581 4200 5581 4196 5581 4192 5581 4105 5603 4057 5581 4053 5581 3871 5581 3867 5581 3862 5581 3858 5581 3832 5603 3715 5581 3710 5581 3706 5581 3637 5603 3585 5581 3580 5581 3576 5581 3572 5581 3524 5607 3247 5607 3221 5581 3216 5581 3212 5581 3208 5581 3203 5581 3160 5603 3134 5581 3130 5581 3125 5581 3121 5581 2843 5598 2800 5577 2796 5577 2791 5577 2679 5603 2497 5603 2466 5577 2462 5577 2458 5577 2453 5577 1426 5594 1426 5663"/>
+                        </Shape>
+                        <String CONTENT="On another coat (70/5744) not illustrated here a similar kind of embroidery"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-360_l28" HPOS="1205" VPOS="5720" WIDTH="3533" HEIGHT="117" BASELINE="1209 5785 4738 5798" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5785 1205 5811 4729 5837 4738 5798 4734 5733 1209 5720 1209 5785"/>
+                        </Shape>
+                        <String CONTENT="is found. The pattern consists all round of alternating rectangles containing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-360_l29" HPOS="1209" VPOS="5850" WIDTH="3533" HEIGHT="95" BASELINE="1209 5910 4742 5910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5910 1209 5945 4742 5945 4742 5910 4742 5850 1209 5850 1209 5910"/>
+                        </Shape>
+                        <String CONTENT="a sinuous stem with triangular leaves and terminal flower (corresponding to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-360_l30" HPOS="1209" VPOS="5941" WIDTH="3529" HEIGHT="138" BASELINE="1213 6023 4738 6032" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 6023 1209 6049 1378 6075 1382 6075 2683 6058 3047 6079 3052 6079 4734 6058 4738 6032 4734 5971 4612 5945 4608 5945 4434 5967 4352 5945 4348 5945 4343 5945 3372 5967 3255 5945 3251 5945 3065 5967 2778 5941 2774 5941 2770 5941 2700 5962 2592 5941 2588 5941 2410 5962 2276 5941 2271 5941 2267 5941 2206 5962 1946 5941 1942 5941 1213 5958 1213 6023"/>
+                        </Shape>
+                        <String CONTENT="design 3 of Fig. 212). This alternates with a symmetrical double design"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-360_l31" HPOS="1209" VPOS="6079" WIDTH="3533" HEIGHT="122" BASELINE="1213 6144 4742 6153" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 6144 1209 6170 1573 6196 1578 6196 2908 6179 2978 6201 2982 6201 2986 6201 4738 6179 4742 6153 4738 6088 1213 6079 1213 6144"/>
+                        </Shape>
+                        <String CONTENT="consisting of central flower and two pairs of diverging branches, which join"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-360_l32" HPOS="1200" VPOS="6201" WIDTH="3538" HEIGHT="117" BASELINE="1205 6266 4738 6274" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 6266 1200 6292 1252 6318 1257 6318 1261 6318 4734 6305 4738 6274 4734 6209 1205 6201 1205 6266"/>
+                        </Shape>
+                        <String CONTENT="again near the end, enclosing a heart-shaped space, and then diverge again,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-360_l33" HPOS="1213" VPOS="6305" WIDTH="3525" HEIGHT="138" BASELINE="1218 6378 4738 6391" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 6378 1213 6413 2393 6443 2397 6443 4734 6426 4738 6391 4734 6331 1218 6305 1218 6378"/>
+                        </Shape>
+                        <String CONTENT="bearing at their recurving ends a single terminal flower. The only irregu-"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

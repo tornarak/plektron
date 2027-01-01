@@ -1,0 +1,15 @@
+{
+ "ref": "1-302",
+ "reviewed": {"file": "mz/zones/koryak-1-302.xml",
+              "bands_sha256": "2798a532318ebb9658073dbcbb53ad38dc5388455e0a3eb51e0cdc3886e47d70",
+              "lines_sha256": "d606b2a246d073b3e46c99b289b5436a19945cefa58fc3f49eb536a9def17e4f"},
+ "bands": 7,
+ "edits": [
+   {"op": "split", "line": 22, "label": "MainZone-Other",
+    "why": "line 22 is the tale title '85. Eme'mqut and Triton-Man.', which the convention makes a MainZone-Other band of its own, separate from the 'Told by ...' attribution on lines 20-21 above it (the attribution keeps its band, its second line with it)."},
+   {"op": "split", "line": 38, "label": "MainZone-Other",
+    "why": "line 38 is the tale title '86. Magpie-Man's Marriage with Yine'a-ñe'ut.', a MainZone-Other band of its own under the same convention, separate from the 'Told by ...' attribution on lines 36-37."}
+ ],
+ "notes": [],
+ "questions": []
+}

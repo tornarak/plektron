@@ -1,0 +1,189 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "IV. — HABITATIONS."
+  },
+  "1": {
+   "text": "The Reindeer as well as the Maritime Koryak call their dwellings yayaˊñɪ",
+   "native": "yayaˊñɪ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A"
+  },
+  "2": {
+   "text": "or ḷɪˊg̣e-yan¹ (“genuine house”). The Maritime Koryak call the tents of the",
+   "native": "ḷɪˊg̣e-yan",
+   "resolved": "ḷ = l+U+0323 | ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323",
+   "meaning": {
+    "ḷɪˊg̣e-yan": "genuine house"
+   }
+  },
+  "3": {
+   "text": "Reindeer Koryak čaˊučewyan (“Reindeer people’s house”), while the latter call",
+   "native": "čaˊučewyan",
+   "resolved": "č = c+U+030C | ˊ = U+02CA",
+   "meaning": {
+    "čaˊučewyan": "Reindeer people’s house"
+   }
+  },
+  "4": {
+   "text": "the dwellings of the Maritime Koryak waˊlxai (“jaw-bone [of a whale] house”).",
+   "native": "waˊlxai",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "waˊlxai": "jaw-bone [of a whale] house"
+   },
+   "second": {
+    "74": {
+     "read": "[of a",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "This name is of great interest. From it the conclusion may be drawn that"
+  },
+  "6": {
+   "text": "in olden times the Maritime Koryak used for the construction of their under-"
+  },
+  "7": {
+   "text": "ground houses bone of whale,² which is still used by the Eskimo."
+  },
+  "8": {
+   "text": "Remains of underground dwellings the framework of which was of bone"
+  },
+  "9": {
+   "text": "of whale were seen by Wrangell and Nordenskiöld along the shores of the"
+  },
+  "10": {
+   "text": "Arctic. Mr. Bogoras saw ruins of such houses in the villages of the Maritime"
+  },
+  "11": {
+   "text": "Chukchee and Asiatic Eskimo on Bering Sea. These houses are called by"
+  },
+  "12": {
+   "text": "the natives waˊlkar, which also means “jaw-bone house.”³",
+   "native": "waˊlkar",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "waˊlkar": "jaw-bone house"
+   },
+   "second": {
+    "92": {
+     "read": "house.”³",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "REINDEER KORYAK. — The dwelling of the Reindeer Koryak consists of"
+  },
+  "14": {
+   "text": "an outside tent and an inner sleeping-tent. The frame of the outer tent is"
+  },
+  "15": {
+   "text": "built after the type of the movable dwellings of the nomad Mongol and"
+  },
+  "16": {
+   "text": "Turkish tribes of Asia; such as the cattle-breeding Kirghiz and Kalmuk,⁴ who"
+  },
+  "17": {
+   "text": "cover the frame of their tent with a felt covering, and the reindeer-breeding"
+  },
+  "18": {
+   "text": "Tungus,⁵ who use birch-bark or reindeer-hide for the same purpose."
+  },
+  "19": {
+   "text": "The characteristic feature of this type of dwelling is its construction in"
+  },
+  "20": {
+   "text": "two parts; the lower part being cylindrical, and the upper part or roof conical,"
+  },
+  "21": {
+   "text": "in shape. The Koryak reindeer-skin tent, however, is clumsier and heavier"
+  },
+  "22": {
+   "text": "than the felt habitation (kibitka) of the Kirghiz, and the leather or birch-bark"
+  },
+  "23": {
+   "text": "dwelling of the Tungus. The lower part of the outer tent of the Reindeer"
+  },
+  "24": {
+   "text": "Koryak does not form as regular a circle as do the lower parts of the tents"
+  },
+  "25": {
+   "text": "of the above-mentioned tribes. Still it is more symmetrical than that of the"
+  },
+  "26": {
+   "text": "Reindeer Chukchee, which, on the whole, it resembles.⁶"
+  },
+  "27": {
+   "text": "The frame of the outer tent (yayaˊñɪ) of the Reindeer Koryak consists,",
+   "native": "yayaˊñɪ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A"
+  },
+  "28": {
+   "text": "first of all, of three foundation-posts (Fig. 59), or yeˊḷxel, arranged in the",
+   "native": "yeˊḷxel",
+   "resolved": "ˊ = U+02CA | ḷ = l+U+0323",
+   "meaning": {
+    "yeˊḷxel": "foundation-posts"
+   }
+  },
+  "29": {
+   "text": "form of a tripod, and tied together at the top by means of strong thongs."
+  },
+  "30": {
+   "text": "¹ In the Chukchee language ḷɪˊê-ran",
+   "native": "ḷɪˊê-ran",
+   "resolved": "ḷ = l+U+0323 | ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302",
+   "language": {
+    "ḷɪˊê-ran": "ckt"
+   }
+  },
+  "31": {
+   "text": "² I found no ribs or jaw-bones of whales in the framework of the excavated ancient underground housse of",
+   "misprint": {
+    "housse": "house"
+   }
+  },
+  "32": {
+   "text": "the Koryak in Gishiga Bay, while bones of whales were scattered all round the pits of the old dwellings."
+  },
+  "33": {
+   "text": "³ See Bogoras, The Chukchee, Vol. VII, of this series, p. 180."
+  },
+  "34": {
+   "text": "⁴ For a detailed description of the dwellings of the Turkish and Mongol tribes see the interesting paper of"
+  },
+  "35": {
+   "text": "N. Charusin, The History of the Development of the Dwellings of the Nomadic and Semi-Nomadic Turkish and"
+  },
+  "36": {
+   "text": "Mongol Tribes of Russia (Ethnographic Survey, Journal of the Ethnographic Section of the Imperial Society of the"
+  },
+  "37": {
+   "text": "Friends of Natural History, Anthropology, and Ethnography [Moscow, 1896], Vol. XXVIII, No. 1).",
+   "second": {
+    "94": {
+     "read": "No. 1).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "38": {
+   "text": "⁵ A detailed description of the different types of Tungus habitations will be given in my work on the Yukaghir."
+  },
+  "39": {
+   "text": "⁶ See Bogoras, The Chukchee, Vol. VII of this series, p. 169."
+  },
+  "40": {
+   "text": "[447]"
+  },
+  "41": {
+   "text": "57—JESUP NORTH PACIFIC EXPED., VOL. VI, PART 2."
+  }
+ }
+}

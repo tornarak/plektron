@@ -1,0 +1,355 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-142.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-142.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-142" HPOS="1366" VPOS="1604" WIDTH="3554" HEIGHT="4846"><TextLine ID="mz_1-142_l1" HPOS="2045" VPOS="1604" WIDTH="2200" HEIGHT="129" BASELINE="2045 1700 4245 1700" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2045 1700 2045 1733 4245 1733 4245 1700 4245 1629 4020 1604 4016 1604 4012 1604 4008 1604 4008 1608 3987 1629 2045 1629 2045 1700"/>
+                        </Shape>
+                        <String CONTENT="VI. — BIRTH, DEATH, AND FUNERALS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l2" HPOS="1583" VPOS="1833" WIDTH="3329" HEIGHT="125" BASELINE="1587 1929 4912 1916" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4833 1845 4791 1841 4779 1841 4741 1858 4545 1833 4541 1833 4537 1833 4462 1858 4404 1833 4400 1833 4395 1833 4391 1833 4387 1833 4358 1858 4104 1858 3920 1833 3916 1833 3912 1833 3791 1866 3583 1866 3525 1837 3520 1837 3516 1837 3512 1837 3437 1862 3320 1837 3316 1837 3312 1837 3250 1862 3037 1862 3008 1837 3004 1837 3000 1837 2995 1837 2991 1837 2933 1862 2870 1837 2866 1837 2862 1837 2858 1837 2804 1862 2775 1837 2770 1837 2766 1837 2762 1837 2608 1841 2604 1841 2600 1841 2562 1866 2262 1841 2095 1841 2091 1841 2087 1841 2083 1841 2050 1866 1675 1841 1670 1841 1583 1858 1587 1929 1587 1958 4908 1945 4912 1916 4908 1862 4862 1845 4833 1845"/>
+                        </Shape>
+                        <String CONTENT="BIRTH. — Before a child is born, the Supreme Being sends into the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l3" HPOS="1375" VPOS="1958" WIDTH="3537" HEIGHT="121" BASELINE="1379 2050 4912 2041" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1379 2050 1379 2079 4908 2070 4912 2041 4904 1983 4804 1958 4800 1958 4795 1958 4750 1979 4604 1958 4600 1958 3991 1979 3800 1958 3795 1958 3700 1979 3645 1958 3641 1958 3637 1958 3387 1979 3320 1958 3316 1958 3312 1958 3116 1983 2979 1962 2975 1962 2970 1962 2887 1983 2537 1962 2533 1962 2529 1962 2525 1962 2500 1983 2441 1962 2437 1962 2433 1962 2254 1983 2137 1962 2133 1962 2129 1962 2070 1983 2008 1962 2004 1962 2000 1962 1770 1983 1741 1962 1737 1962 1733 1962 1550 1962 1545 1962 1375 1987 1379 2050"/>
+                        </Shape>
+                        <String CONTENT="mother’s womb the soul (uyiˊčit) of some deceased relative of the child to be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l4" HPOS="1375" VPOS="2091" WIDTH="3537" HEIGHT="109" BASELINE="1379 2170 4912 2158" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1379 2170 1379 2200 4908 2191 4912 2158 4904 2116 4687 2116 4645 2091 4554 2116 4495 2091 4358 2116 4316 2091 4187 2116 4133 2091 4041 2116 3983 2091 3920 2116 3787 2091 3729 2120 3650 2095 3604 2120 3387 2095 3341 2120 3237 2095 3200 2120 3162 2095 3087 2120 2920 2095 2858 2120 2716 2095 2633 2120 1375 2116 1379 2170"/>
+                        </Shape>
+                        <String CONTENT="born. The length of life of each soul is determined beforehand. Souls are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l5" HPOS="1375" VPOS="2200" WIDTH="3533" HEIGHT="120" BASELINE="1379 2291 4908 2283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1379 2291 1379 2320 4904 2312 4908 2283 4900 2225 4779 2200 4775 2200 4770 2200 4716 2220 4583 2200 4579 2200 4575 2200 4529 2220 4408 2200 4404 2200 4287 2220 4150 2200 3966 2200 3962 2200 3958 2200 3954 2200 3925 2220 3695 2200 3691 2200 3687 2200 3608 2220 3529 2200 3525 2200 3520 2200 3108 2225 3029 2204 3025 2204 3020 2204 3016 2204 2966 2225 2866 2204 2862 2204 2858 2204 2808 2225 2779 2204 2775 2204 2770 2204 2766 2204 2762 2204 2687 2229 2425 2229 2391 2204 2387 2204 2383 2204 2379 2204 2375 2204 2291 2225 2008 2204 2004 2204 2000 2204 1920 2225 1375 2220 1379 2291"/>
+                        </Shape>
+                        <String CONTENT="hanging on the cross-beams of the house of The-One-on-High. The duration"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l6" HPOS="1375" VPOS="2320" WIDTH="3533" HEIGHT="121" BASELINE="1379 2412 4908 2404" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1379 2412 1379 2441 4904 2437 4908 2404 4900 2345 4254 2320 4250 2320 4245 2320 4179 2341 4137 2320 4133 2320 4129 2320 3908 2341 3762 2320 3758 2320 3562 2341 3366 2320 3362 2320 3079 2345 1862 2325 1858 2325 1662 2345 1454 2325 1450 2325 1445 2325 1375 2350 1379 2412"/>
+                        </Shape>
+                        <String CONTENT="of the earthly life of the future possessor of the soul is marked by the strap"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l7" HPOS="1375" VPOS="2441" WIDTH="3537" HEIGHT="117" BASELINE="1379 2533 4912 2525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1379 2533 1379 2558 4908 2550 4912 2525 4908 2466 4816 2441 4812 2441 4808 2441 4804 2441 4737 2462 3691 2441 3687 2441 3570 2462 3541 2441 3537 2441 3533 2441 3320 2441 3316 2441 3137 2466 3066 2445 3062 2445 3058 2445 3054 2445 3000 2466 2033 2445 2029 2445 1779 2466 1708 2445 1704 2445 1700 2445 1695 2445 1645 2466 1454 2445 1450 2445 1445 2445 1375 2470 1379 2533"/>
+                        </Shape>
+                        <String CONTENT="which is attached to the soul’s neck or thumb. The shorter the strap, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l8" HPOS="1379" VPOS="2566" WIDTH="3529" HEIGHT="113" BASELINE="1383 2650 4908 2641" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1383 2650 1383 2679 4904 2670 4908 2641 4900 2583 1425 2566 1420 2566 1416 2566 1379 2583 1383 2650"/>
+                        </Shape>
+                        <String CONTENT="shorter will be the life of the new-born. A drawing made by the Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l9" HPOS="1383" VPOS="2679" WIDTH="3533" HEIGHT="141" BASELINE="1387 2758 4916 2766" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 2758 1383 2787 1616 2816 1620 2816 1625 2816 1691 2795 1966 2816 1970 2816 1975 2816 2058 2795 2225 2816 2229 2816 2762 2795 2933 2816 2937 2816 2941 2816 2987 2795 3179 2820 3183 2820 3291 2800 3325 2820 3329 2820 3333 2820 3337 2820 3537 2800 4358 2820 4362 2820 4912 2795 4916 2766 4908 2687 3683 2704 3554 2683 3550 2683 3545 2683 3487 2704 3441 2683 3437 2683 3433 2683 3429 2683 3425 2683 3391 2708 3154 2708 2870 2679 2866 2679 2745 2700 2600 2679 2595 2679 2591 2679 2545 2700 2500 2679 2495 2679 2491 2679 2487 2679 2408 2700 2379 2679 2375 2679 2370 2679 2366 2679 2258 2700 2154 2679 2150 2679 2145 2679 2091 2700 1979 2679 1975 2679 1970 2679 1925 2700 1387 2683 1387 2758"/>
+                        </Shape>
+                        <String CONTENT="Yulta, already described (see Fig. 40, p. 93), illustrates the Koryak idea of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l10" HPOS="1375" VPOS="2816" WIDTH="2308" HEIGHT="125" BASELINE="1379 2879 3683 2891" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1379 2879 1375 2912 1391 2929 1391 2933 1395 2933 1400 2933 1404 2933 2137 2912 2175 2933 2179 2933 2183 2933 2187 2933 2783 2916 3637 2941 3641 2941 3645 2941 3650 2941 3679 2916 3683 2891 3679 2829 1379 2816 1379 2879"/>
+                        </Shape>
+                        <String CONTENT="souls hanging in the house of the Supreme Being."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l11" HPOS="1583" VPOS="2920" WIDTH="3329" HEIGHT="117" BASELINE="1587 3012 4912 3004" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1587 3012 1587 3037 4908 3029 4912 3004 4904 2945 4658 2920 4654 2920 4541 2941 4487 2920 4483 2920 4479 2920 4475 2920 4408 2941 4345 2920 4341 2920 4337 2920 4220 2941 4166 2920 4162 2920 4158 2920 4154 2920 4150 2920 4116 2941 4058 2920 4054 2920 4050 2920 4045 2920 3991 2945 3658 2945 3554 2920 3550 2920 3375 2941 3295 2920 3291 2920 3287 2920 3283 2920 3279 2920 3237 2945 3154 2925 3150 2925 3145 2925 3141 2925 3091 2945 3020 2925 3016 2925 3012 2925 3008 2925 3004 2925 2975 2950 2795 2950 2737 2925 2733 2925 2729 2925 2725 2925 2675 2945 2616 2925 2612 2925 2608 2925 2604 2925 2600 2925 2570 2945 2379 2925 2375 2925 2370 2925 2366 2925 2333 2950 1737 2950 1629 2925 1625 2925 1620 2925 1616 2925 1583 2941 1587 3012"/>
+                        </Shape>
+                        <String CONTENT="As soon as a child is born, it is given the name of the dead relative"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l12" HPOS="1375" VPOS="3045" WIDTH="3537" HEIGHT="117" BASELINE="1375 3129 4912 3129" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1375 3129 1375 3162 4912 3162 4912 3129 4912 3070 4750 3045 4745 3045 3725 3066 3529 3045 3525 3045 3520 3045 3433 3066 3195 3045 3191 3045 3187 3045 3133 3066 2966 3045 2962 3045 2841 3066 2775 3045 2770 3045 2766 3045 2762 3045 2720 3066 2658 3045 2654 3045 2650 3045 2645 3045 2600 3066 2416 3045 2412 3045 2295 3066 2087 3045 2083 3045 2079 3045 2000 3066 1825 3045 1820 3045 1608 3066 1454 3045 1450 3045 1445 3045 1375 3066 1375 3129"/>
+                        </Shape>
+                        <String CONTENT="whose soul has been reborn in it. The father of the new-born uses a divining-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l13" HPOS="1370" VPOS="3158" WIDTH="3542" HEIGHT="125" BASELINE="1375 3250 4912 3241" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1375 3250 1375 3283 4908 3275 4912 3241 4904 3179 4312 3158 4308 3158 4304 3158 4300 3158 4266 3183 3979 3183 3933 3158 3929 3158 3925 3158 3566 3179 3483 3158 3479 3158 3475 3158 3275 3179 3212 3158 3208 3158 3204 3158 3033 3183 2854 3162 2850 3162 2708 3183 2654 3162 2650 3162 2645 3162 2641 3162 2554 3183 2462 3162 2458 3162 2454 3162 2337 3183 2229 3162 2225 3162 2220 3162 2216 3162 2191 3183 2150 3162 2145 3162 1745 3162 1741 3162 1370 3187 1375 3250"/>
+                        </Shape>
+                        <String CONTENT="stone called Little-Grandmother (An˙aˊpel) to discover whose soul has entered"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l14" HPOS="1375" VPOS="3279" WIDTH="3537" HEIGHT="141" BASELINE="1379 3370 4912 3358" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1379 3370 1379 3400 2520 3420 2525 3420 2783 3395 3116 3416 3120 3416 3529 3395 3729 3416 3733 3416 3737 3416 3833 3391 4275 3412 4279 3412 4908 3387 4912 3358 4908 3304 4845 3279 4841 3279 4837 3279 4833 3279 4791 3300 4158 3279 4154 3279 4150 3279 4083 3300 3662 3283 3658 3283 3554 3304 2975 3283 2970 3283 2966 3283 2904 3304 2841 3283 2837 3283 2833 3283 2829 3283 2825 3283 2795 3308 2545 3308 2420 3287 2416 3287 2116 3308 1933 3287 1929 3287 1925 3287 1841 3308 1625 3287 1620 3287 1616 3287 1529 3308 1412 3287 1408 3287 1404 3287 1400 3287 1375 3304 1379 3370"/>
+                        </Shape>
+                        <String CONTENT="the child. The divining-stone is hung by a string to a stick, the latter is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l15" HPOS="1370" VPOS="3408" WIDTH="3542" HEIGHT="121" BASELINE="1375 3487 4912 3475" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1375 3487 1375 3520 4904 3529 4912 3475 4900 3408 1370 3416 1375 3487"/>
+                        </Shape>
+                        <String CONTENT="lifted, and the stone begins to swing; or it is hung from a tripod made of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l16" HPOS="1370" VPOS="3516" WIDTH="3538" HEIGHT="125" BASELINE="1375 3608 4908 3595" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1375 3608 1375 3641 4904 3629 4908 3595 4895 3533 4591 3537 4545 3516 4541 3516 4537 3516 4408 3537 4362 3516 4358 3516 4354 3516 4350 3516 4308 3537 4258 3516 4254 3516 4250 3516 4245 3516 4195 3537 3708 3520 3704 3520 3700 3520 3695 3520 3658 3545 3116 3545 2925 3520 2920 3520 2783 3541 2629 3520 2625 3520 2620 3520 2541 3545 2045 3525 2041 3525 1916 3545 1745 3525 1741 3525 1737 3525 1654 3545 1550 3525 1545 3525 1370 3550 1375 3608"/>
+                        </Shape>
+                        <String CONTENT="small sticks. The father of the child enumerates the names of the deceased"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l17" HPOS="1366" VPOS="3637" WIDTH="3546" HEIGHT="117" BASELINE="1370 3733 4912 3720" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1370 3733 1370 3754 4908 3745 4912 3720 4904 3658 4000 3637 3995 3637 3991 3637 3937 3662 3558 3662 3504 3641 3500 3641 3495 3641 3320 3662 3166 3641 3162 3641 3025 3662 2904 3641 2900 3641 2895 3641 2808 3662 2641 3641 2637 3641 2633 3641 2541 3666 2491 3645 2487 3645 2483 3645 1750 3666 1466 3645 1462 3645 1366 3666 1370 3733"/>
+                        </Shape>
+                        <String CONTENT="relatives on his and his wife’s side. When the name of the relative whose"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l18" HPOS="1379" VPOS="3787" WIDTH="3529" HEIGHT="100" BASELINE="1379 3850 4908 3850" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1379 3850 1379 3875 4904 3887 4908 3850 4908 3787 1379 3787 1379 3850"/>
+                        </Shape>
+                        <String CONTENT="soul has entered the child is mentioned, the divining-stone begins to swing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l19" HPOS="1375" VPOS="3879" WIDTH="3533" HEIGHT="125" BASELINE="1379 3970 4908 3958" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1379 3970 1379 4004 4904 3991 4908 3958 4900 3900 3733 3879 3729 3879 3725 3879 3666 3900 2595 3883 2591 3883 2458 3904 1495 3887 1491 3887 1375 3908 1379 3970"/>
+                        </Shape>
+                        <String CONTENT="quicker. Another way of determining the identity of the soul is by observation"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l20" HPOS="1375" VPOS="4000" WIDTH="3533" HEIGHT="116" BASELINE="1379 4087 4908 4079" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1379 4087 1379 4116 4904 4108 4908 4079 4895 4004 3725 4020 3666 4000 3662 4000 3658 4000 3508 4020 3408 4000 3404 4000 3004 4025 2895 4004 2891 4004 2887 4004 2883 4004 2850 4025 2550 4004 2545 4004 2412 4025 2354 4004 2350 4004 2345 4004 2341 4004 2337 4004 2308 4025 2245 4004 2241 4004 2237 4004 2120 4025 1741 4004 1737 4004 1733 4004 1679 4025 1570 4004 1566 4004 1562 4004 1558 4004 1529 4025 1458 4004 1454 4004 1450 4004 1445 4004 1375 4029 1379 4087"/>
+                        </Shape>
+                        <String CONTENT="of the behavior of the child itself. A number of names are mentioned. If"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l21" HPOS="1375" VPOS="4129" WIDTH="3537" HEIGHT="112" BASELINE="1379 4212 4912 4204" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1379 4212 1379 4241 4908 4233 4912 4204 4904 4145 1412 4129 1408 4129 1404 4129 1400 4129 1375 4141 1379 4212"/>
+                        </Shape>
+                        <String CONTENT="the child cries while a name is pronounced, it shows that it is not the name"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l22" HPOS="1375" VPOS="4241" WIDTH="3537" HEIGHT="117" BASELINE="1379 4333 4912 4325" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1379 4333 1379 4358 4908 4350 4912 4325 4908 4266 4820 4241 4816 4241 4812 4241 4808 4241 4741 4262 4675 4241 4670 4241 4666 4241 4662 4241 4579 4262 2950 4245 2945 4245 2941 4245 2937 4245 2912 4266 2816 4245 2812 4245 1683 4266 1454 4245 1450 4245 1445 4245 1375 4270 1379 4333"/>
+                        </Shape>
+                        <String CONTENT="of the soul reborn in the child. When the proper name is pronounced, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l23" HPOS="1379" VPOS="4366" WIDTH="3537" HEIGHT="113" BASELINE="1379 4445 4916 4445" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1379 4445 1379 4479 4916 4479 4916 4445 4916 4387 4825 4366 4820 4366 4816 4366 4812 4366 4733 4387 4183 4366 4179 4366 4175 4366 4091 4387 3987 4366 3983 4366 3979 4366 3975 4366 3945 4391 3658 4391 3545 4366 3541 4366 3537 4366 3479 4387 3270 4366 3266 4366 3112 4387 3004 4366 3000 4366 2658 4387 2591 4366 2587 4366 2583 4366 2487 4387 2429 4366 2425 4366 2420 4366 2416 4366 2412 4366 2383 4391 2150 4391 2075 4366 2070 4366 2066 4366 1629 4387 1437 4366 1433 4366 1429 4366 1379 4387 1379 4445"/>
+                        </Shape>
+                        <String CONTENT="child stops crying, or begins to smile. After the name has been given, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l24" HPOS="1375" VPOS="4487" WIDTH="3537" HEIGHT="113" BASELINE="1379 4570 4912 4562" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1379 4570 1379 4600 4908 4591 4912 4562 4904 4504 1404 4487 1400 4487 1395 4487 1391 4487 1375 4500 1379 4570"/>
+                        </Shape>
+                        <String CONTENT="father takes the child in his arms, carries it out from the sleeping-tent into"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l25" HPOS="1379" VPOS="4604" WIDTH="3525" HEIGHT="137" BASELINE="1383 4691 4904 4679" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1383 4691 1383 4720 1858 4741 1862 4741 1866 4741 1870 4741 1900 4720 2129 4720 2262 4741 2266 4741 2270 4741 2333 4720 2975 4737 2979 4737 2983 4737 2987 4737 3016 4716 4900 4716 4904 4679 4895 4620 2558 4604 2554 4604 2550 4604 2470 4625 1416 4608 1412 4608 1408 4608 1404 4608 1379 4620 1383 4691"/>
+                        </Shape>
+                        <String CONTENT="the house, and says to his people, “A relative has come” (Qaituˊmñin yeˊti)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l26" HPOS="1379" VPOS="4720" WIDTH="3537" HEIGHT="121" BASELINE="1383 4812 4916 4800" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1383 4812 1383 4841 4912 4829 4916 4800 4908 4745 4520 4720 4516 4720 4512 4720 4508 4720 4479 4745 4150 4745 4095 4720 4091 4720 4087 4720 3866 4741 3737 4720 3733 4720 3604 4745 3108 4725 3104 4725 3100 4725 3033 4745 2958 4725 2954 4725 2950 4725 2945 4725 2941 4725 2912 4745 2783 4729 2779 4729 2537 4750 2029 4729 2025 4729 1537 4750 1408 4729 1404 4729 1400 4729 1395 4729 1379 4741 1383 4812"/>
+                        </Shape>
+                        <String CONTENT="On one occasion during our stay in the village of Kamenskoye, a child was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l27" HPOS="1375" VPOS="4837" WIDTH="3537" HEIGHT="125" BASELINE="1379 4933 4912 4920" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1379 4933 1379 4962 4908 4950 4912 4920 4904 4862 4804 4837 4800 4837 4795 4837 4750 4858 4700 4837 4695 4837 4691 4837 4687 4837 4641 4858 4500 4837 4495 4837 4329 4858 4216 4837 4212 4837 4208 4837 4120 4858 4000 4837 3995 4837 3991 4837 3987 4837 3954 4862 3720 4862 3616 4841 3612 4841 3608 4841 3550 4862 3520 4841 3516 4841 3512 4841 3291 4841 3287 4841 3100 4862 3066 4841 3062 4841 3058 4841 2666 4841 2662 4841 2658 4841 2654 4841 2625 4862 2570 4841 2566 4841 2562 4841 2558 4841 2491 4866 1808 4845 1804 4845 1800 4845 1720 4866 1654 4845 1650 4845 1645 4845 1375 4870 1379 4933"/>
+                        </Shape>
+                        <String CONTENT="named after the deceased father-in-law of Yulta’s son. The latter lifted the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l28" HPOS="1379" VPOS="4958" WIDTH="2766" HEIGHT="121" BASELINE="1383 5050 4145 5037" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1383 5050 1383 5079 4141 5066 4145 5037 4129 4958 4058 4979 3187 4962 3183 4962 3179 4962 3175 4962 3141 4983 2270 4966 2266 4966 2262 4966 2258 4966 2220 4987 1437 4966 1433 4966 1429 4966 1379 4987 1383 5050"/>
+                        </Shape>
+                        <String CONTENT="child, and said to the mother, “Here, thy father has come!”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l29" HPOS="1591" VPOS="5079" WIDTH="3325" HEIGHT="121" BASELINE="1595 5170 4916 5162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1595 5170 1595 5200 4912 5191 4916 5162 4908 5095 4350 5079 4345 5079 4341 5079 4258 5100 4204 5079 4200 5079 4195 5079 4191 5079 4187 5079 4158 5104 3958 5104 3795 5079 3791 5079 3687 5100 3575 5079 3570 5079 3566 5079 3483 5100 3370 5079 3366 5079 3362 5079 3358 5079 3329 5100 2816 5083 2812 5083 2808 5083 2729 5104 2666 5083 2662 5083 2658 5083 2654 5083 2600 5104 2541 5083 2537 5083 2533 5083 2529 5083 2525 5083 2495 5108 2329 5108 2270 5083 2266 5083 2262 5083 2258 5083 2195 5104 1950 5083 1945 5083 1733 5104 1616 5083 1612 5083 1608 5083 1604 5083 1604 5087 1591 5095 1595 5170"/>
+                        </Shape>
+                        <String CONTENT="If a mistake is made in divining the identity of the soul which entered"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l30" HPOS="1379" VPOS="5195" WIDTH="3533" HEIGHT="130" BASELINE="1383 5295 4912 5279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1383 5295 1383 5325 4908 5308 4912 5279 4904 5220 4675 5195 4670 5195 4558 5216 4516 5195 4512 5195 4508 5195 4504 5195 4500 5195 4466 5220 4083 5220 4033 5195 4029 5195 4025 5195 4020 5195 3962 5220 3879 5200 3875 5200 3870 5200 3866 5200 3820 5220 3575 5200 3570 5200 3566 5200 3495 5220 3312 5200 3308 5200 3304 5200 3225 5220 3150 5200 3145 5200 3141 5200 3137 5200 3083 5225 3054 5204 3050 5204 3045 5204 3041 5204 2725 5225 2525 5204 2520 5204 2258 5229 2216 5208 2212 5208 2208 5208 1541 5229 1425 5208 1420 5208 1416 5208 1412 5208 1379 5225 1383 5295"/>
+                        </Shape>
+                        <String CONTENT="the new-born child, something will ail the child after it has been named. Then"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l31" HPOS="1379" VPOS="5316" WIDTH="3533" HEIGHT="129" BASELINE="1383 5416 4912 5395" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1383 5416 1383 5445 4908 5429 4912 5395 4900 5320 4445 5337 4266 5316 4262 5316 4258 5316 4191 5341 3470 5325 3466 5325 3462 5325 3458 5325 3429 5345 2945 5325 2941 5325 2787 5350 2762 5329 2758 5329 2754 5329 2750 5329 2325 5350 2200 5329 2195 5329 1966 5354 1416 5333 1412 5333 1408 5333 1404 5333 1379 5350 1383 5416"/>
+                        </Shape>
+                        <String CONTENT="this mistake may be corrected, and its name is usually changed by means of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l32" HPOS="1379" VPOS="5441" WIDTH="896" HEIGHT="121" BASELINE="1383 5533 2275 5525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1383 5533 1383 5562 2275 5554 2275 5525 2266 5466 1841 5441 1837 5441 1833 5441 1829 5441 1829 5445 1825 5445 1808 5466 1741 5445 1737 5445 1733 5445 1729 5445 1725 5445 1725 5450 1704 5470 1379 5470 1383 5533"/>
+                        </Shape>
+                        <String CONTENT="repeated divination."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l33" HPOS="1595" VPOS="5558" WIDTH="3321" HEIGHT="125" BASELINE="1600 5650 4916 5637" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1600 5650 1600 5683 4912 5670 4916 5637 4908 5583 4616 5558 4612 5558 4608 5558 4604 5558 4575 5583 4054 5583 3970 5558 3966 5558 3962 5558 3800 5587 2954 5587 2925 5562 2920 5562 2916 5562 2912 5562 2587 5587 2366 5566 2362 5566 1595 5579 1600 5650"/>
+                        </Shape>
+                        <String CONTENT="Neither I myself nor my wife was present at a confinement, nor did we"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l34" HPOS="1383" VPOS="5675" WIDTH="3533" HEIGHT="129" BASELINE="1387 5770 4916 5758" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 5770 1387 5804 4912 5791 4916 5758 4908 5700 4579 5675 4575 5675 4570 5675 4566 5675 4537 5700 4329 5700 4275 5675 4270 5675 4266 5675 4262 5675 4258 5675 4220 5700 3987 5700 3925 5675 3920 5675 3916 5675 3787 5695 3745 5675 3741 5675 3737 5675 3600 5700 3520 5679 3516 5679 3512 5679 2970 5700 2787 5679 2783 5679 2650 5700 2595 5679 2591 5679 2587 5679 2583 5679 2579 5679 2554 5704 2479 5683 2475 5683 2470 5683 1579 5704 1470 5683 1466 5683 1462 5683 1383 5708 1387 5770"/>
+                        </Shape>
+                        <String CONTENT="witness the divining while the child was named.¹ What I am going to describe"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l35" HPOS="1391" VPOS="5825" WIDTH="2488" HEIGHT="95" BASELINE="1391 5891 3879 5891" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 5891 1391 5920 3879 5920 3879 5891 3879 5829 1391 5825 1391 5891"/>
+                        </Shape>
+                        <String CONTENT="here is recorded from what the Koryak have told me."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l36" HPOS="1600" VPOS="5991" WIDTH="3320" HEIGHT="88" BASELINE="1604 6050 4920 6041" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1604 6050 1604 6079 4920 6070 4920 6041 4908 5991 1600 5995 1604 6050"/>
+                        </Shape>
+                        <String CONTENT="¹ In every village, I made inquiries about pregnant women, asking them to call my wife when the con-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l37" HPOS="1387" VPOS="6075" WIDTH="3525" HEIGHT="91" BASELINE="1391 6133 4912 6125" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 6133 1391 6166 4912 6158 4912 6125 4900 6075 1387 6079 1391 6133"/>
+                        </Shape>
+                        <String CONTENT="finement should take place, that she might become acquainted with the Koryak methods of midwifery; but the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l38" HPOS="1391" VPOS="6162" WIDTH="3525" HEIGHT="92" BASELINE="1395 6220 4916 6212" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 6220 1395 6254 4916 6245 4916 6212 4904 6162 1391 6166 1395 6220"/>
+                        </Shape>
+                        <String CONTENT="Koryak concealed all births from us. On two occasions women were confined in the villages where we were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l39" HPOS="1391" VPOS="6241" WIDTH="1504" HEIGHT="100" BASELINE="1395 6295 2895 6304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 6295 1391 6333 2887 6341 2895 6304 2891 6250 1395 6241 1395 6295"/>
+                        </Shape>
+                        <String CONTENT="staying, but we learned of it only post factum."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-142_l40" HPOS="3029" VPOS="6325" WIDTH="241" HEIGHT="125" BASELINE="3033 6412 3270 6404" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3033 6412 3033 6450 3270 6445 3270 6404 3262 6341 3058 6325 3054 6325 3050 6325 3045 6325 3029 6333 3033 6412"/>
+                        </Shape>
+                        <String CONTENT="[100]"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

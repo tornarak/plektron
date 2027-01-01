@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-283.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-283.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-283" HPOS="1204" VPOS="1041" WIDTH="3558" HEIGHT="5259"><TextLine ID="mz_1-283_l1" HPOS="2370" VPOS="1041" WIDTH="1225" HEIGHT="104" BASELINE="2370 1112 3595 1112" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3579 1041 2370 1041 2370 1112 2370 1145 3595 1145 3595 1112 3595 1066 3579 1041"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l2" HPOS="4554" VPOS="1058" WIDTH="183" HEIGHT="96" BASELINE="4554 1125 4737 1125" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4720 1066 4691 1058 4554 1058 4554 1125 4554 1154 4737 1154 4737 1125 4737 1070 4720 1066"/>
+                        </Shape>
+                        <String CONTENT="239"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l3" HPOS="1433" VPOS="1233" WIDTH="3325" HEIGHT="125" BASELINE="1437 1329 4758 1316" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1433 1262 1437 1329 1437 1358 4754 1350 4758 1316 4754 1254 4725 1233 4720 1233 4716 1233 4712 1233 4708 1233 4704 1233 4670 1254 4425 1233 4420 1233 4416 1233 4341 1254 4308 1233 4304 1233 4300 1233 4295 1233 4187 1254 4141 1233 4137 1233 4133 1233 3633 1262 2950 1262 2920 1237 2916 1237 2912 1237 2908 1237 2904 1237 2854 1258 2808 1237 2804 1237 2800 1237 2629 1258 2400 1241 2395 1241 2391 1241 2387 1241 2362 1262 2250 1241 2245 1241 2241 1241 2175 1262 2079 1241 2075 1241 2070 1241 2008 1262 1945 1241 1941 1241 1937 1241 1437 1254 1433 1262"/>
+                        </Shape>
+                        <String CONTENT="The people in the dead girl’s house sent a man to see who had killed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l4" HPOS="1216" VPOS="1358" WIDTH="3538" HEIGHT="117" BASELINE="1220 1450 4754 1441" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1216 1391 1220 1450 1220 1475 4750 1466 4754 1441 4750 1383 4658 1358 4654 1358 4650 1358 4645 1358 4595 1379 4325 1358 4320 1358 4316 1358 4266 1379 4216 1358 4212 1358 4208 1358 4075 1379 4020 1358 4016 1358 4012 1358 4008 1358 4004 1358 3979 1379 3929 1358 3925 1358 3920 1358 3916 1358 3912 1358 3879 1383 3458 1383 3329 1358 3325 1358 3208 1379 3000 1358 2995 1358 2816 1383 2675 1362 2670 1362 2491 1383 2379 1362 2375 1362 2229 1387 1691 1387 1658 1362 1654 1362 1650 1362 1645 1362 1229 1379 1216 1391"/>
+                        </Shape>
+                        <String CONTENT="her. His name was Distant-One (Raˊvač). He went, and found the tracks"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l5" HPOS="1216" VPOS="1475" WIDTH="3538" HEIGHT="125" BASELINE="1220 1566 4754 1558" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1220 1566 1220 1600 4750 1591 4754 1558 4745 1500 4300 1475 4295 1475 4291 1475 4287 1475 4258 1500 3975 1500 3929 1475 3925 1475 3920 1475 3916 1475 3866 1495 3816 1475 3812 1475 3808 1475 3645 1495 3529 1475 3525 1475 3520 1475 3479 1495 3354 1475 3350 1475 3183 1495 3012 1475 3008 1475 3004 1475 3000 1475 2954 1500 1591 1479 1587 1479 1483 1500 1308 1479 1304 1479 1300 1479 1216 1504 1220 1566"/>
+                        </Shape>
+                        <String CONTENT="of the sledges, which led him late at night to Big-Raven’s house. Emeˊmqut"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l6" HPOS="1220" VPOS="1595" WIDTH="3530" HEIGHT="138" BASELINE="1225 1687 4750 1675" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1225 1687 1225 1716 2629 1733 2633 1733 2741 1712 2816 1733 2820 1733 2825 1733 3250 1712 3333 1733 3337 1733 3341 1733 3345 1733 3395 1712 3558 1733 3562 1733 3566 1733 3633 1708 3900 1708 3929 1729 3933 1729 3937 1729 3941 1729 4079 1708 4129 1729 4133 1729 4137 1729 4745 1708 4750 1675 4741 1620 3887 1595 3883 1595 3687 1616 3595 1595 3591 1595 3587 1595 3583 1595 3529 1620 3420 1600 3416 1600 3412 1600 3408 1600 3379 1625 2729 1625 2400 1600 2395 1600 2391 1600 2341 1625 2200 1604 2195 1604 2191 1604 2129 1625 1816 1604 1812 1604 1708 1625 1325 1604 1320 1604 1316 1604 1220 1629 1225 1687"/>
+                        </Shape>
+                        <String CONTENT="asked him, “What has brought you to us so late?” — “An unknown man"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l7" HPOS="1216" VPOS="1716" WIDTH="3534" HEIGHT="142" BASELINE="1220 1812 4750 1795" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1220 1812 1220 1837 1979 1858 1983 1858 2225 1833 4741 1833 4750 1795 4741 1741 4512 1716 4508 1716 4275 1737 4212 1716 4208 1716 4204 1716 3845 1745 3579 1745 3545 1720 3541 1720 3537 1720 3533 1720 3529 1720 3475 1741 3104 1720 3100 1720 3095 1720 3025 1741 2991 1720 2987 1720 2983 1720 2979 1720 2975 1720 2916 1741 2804 1725 2800 1725 2795 1725 2791 1725 2762 1745 2679 1725 2675 1725 2670 1725 2666 1725 2600 1745 2495 1725 2491 1725 2487 1725 2483 1725 2458 1745 2341 1725 2337 1725 2045 1750 1812 1729 1808 1729 1804 1729 1729 1750 1216 1741 1220 1812"/>
+                        </Shape>
+                        <String CONTENT="killed my sister, and the tracks lead from our house to yours.” — “They"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l8" HPOS="1212" VPOS="1845" WIDTH="3529" HEIGHT="117" BASELINE="1216 1933 4741 1916" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1216 1933 1216 1962 4737 1945 4741 1916 4733 1858 2095 1845 2091 1845 2087 1845 2000 1866 1500 1850 1495 1850 1212 1870 1216 1933"/>
+                        </Shape>
+                        <String CONTENT="cannot be ours. Our youths left yesterday, and have not come back yet.” —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l9" HPOS="1241" VPOS="1975" WIDTH="3521" HEIGHT="104" BASELINE="1241 2041 4762 2041" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1241 2041 1241 2079 4762 2079 4762 2041 4762 1983 1241 1975 1241 2041"/>
+                        </Shape>
+                        <String CONTENT="“Yes, yes, they have done it! Not far from your house the tracks turn toward"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l10" HPOS="1216" VPOS="2079" WIDTH="3534" HEIGHT="137" BASELINE="1220 2170 4750 2162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1220 2170 1220 2216 4745 2204 4750 2162 4741 2104 4620 2079 4616 2079 4612 2079 4537 2100 4454 2079 4450 2079 4445 2079 4441 2079 4387 2100 3854 2079 3850 2079 3733 2100 3666 2079 3662 2079 3658 2079 3654 2079 3600 2100 3504 2079 3500 2079 3137 2100 2983 2079 2979 2079 2975 2079 2900 2104 1462 2083 1458 2083 1216 2108 1220 2170"/>
+                        </Shape>
+                        <String CONTENT="your herd.” Emeˊmqut sent out one of his men, who found the youths sleeping"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l11" HPOS="1212" VPOS="2195" WIDTH="3538" HEIGHT="146" BASELINE="1216 2291 4750 2275" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1216 2291 1216 2320 1345 2341 1350 2341 1354 2341 1445 2320 2858 2337 2862 2337 3141 2312 3525 2333 3529 2337 3845 2337 3845 2333 3850 2333 3912 2308 3954 2329 3958 2329 3962 2329 4745 2312 4750 2275 4737 2212 4408 2216 4366 2195 4362 2195 4358 2195 4354 2195 4308 2216 4258 2195 4254 2195 4250 2195 4245 2195 4241 2195 4212 2220 3408 2220 3237 2200 3233 2200 3137 2220 3075 2200 3070 2200 3066 2200 2412 2225 2200 2204 2195 2204 2191 2204 2091 2229 2062 2208 2058 2208 2054 2208 2050 2208 1758 2229 1633 2208 1629 2208 1625 2208 1575 2229 1533 2208 1529 2208 1262 2208 1258 2208 1254 2208 1250 2208 1212 2225 1216 2291"/>
+                        </Shape>
+                        <String CONTENT="right in the middle of the pasture-ground. The messenger aroused them and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l12" HPOS="1212" VPOS="2325" WIDTH="3550" HEIGHT="120" BASELINE="1216 2412 4762 2400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1216 2412 1216 2437 4720 2445 4725 2445 4729 2445 4733 2445 4762 2425 4762 2400 4750 2329 2829 2345 2629 2325 2625 2325 2620 2325 2554 2345 2483 2325 2479 2325 2475 2325 2358 2354 2050 2354 1970 2329 1966 2329 1962 2329 1783 2350 1504 2329 1500 2329 1495 2329 1450 2350 1312 2329 1308 2329 1304 2329 1212 2354 1216 2412"/>
+                        </Shape>
+                        <String CONTENT="said, “Arise and come on! You are summoned. A man accuses you of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l13" HPOS="1212" VPOS="2433" WIDTH="3542" HEIGHT="125" BASELINE="1216 2529 4754 2516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1216 2529 1216 2558 4750 2545 4754 2516 4745 2458 4362 2433 4358 2433 4354 2433 4270 2454 4229 2433 4225 2433 4220 2433 4216 2433 4212 2433 4179 2458 1212 2458 1216 2529"/>
+                        </Shape>
+                        <String CONTENT="having killed his sister.” Born-again said, “I do not want to go, I will rather"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l14" HPOS="1204" VPOS="2554" WIDTH="3546" HEIGHT="141" BASELINE="1208 2650 4750 2637" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1208 2650 1208 2675 2333 2695 2337 2695 2341 2695 2433 2670 2633 2691 2637 2691 2641 2691 2695 2670 3000 2691 3004 2691 3008 2691 3012 2691 3045 2670 3450 2691 3454 2691 3566 2666 3616 2687 3620 2687 3625 2687 3779 2666 3870 2687 3875 2687 3879 2687 4745 2670 4750 2637 4741 2579 4245 2554 4241 2554 4237 2554 4166 2575 4087 2554 4083 2554 4079 2554 4075 2554 4070 2554 4037 2579 3687 2579 3625 2554 3620 2554 3616 2554 3612 2554 3558 2579 3504 2558 3500 2558 3495 2558 3120 2579 3079 2558 3075 2558 3070 2558 3066 2558 3016 2579 2958 2558 2954 2558 2950 2558 2945 2558 2891 2579 2729 2558 2725 2558 2720 2558 2666 2579 2558 2558 2554 2558 2550 2558 2466 2579 1808 2562 1804 2562 1800 2562 1733 2583 1666 2562 1662 2562 1658 2562 1204 2587 1208 2650"/>
+                        </Shape>
+                        <String CONTENT="run away.” But Big-Light said, “Don’t be afraid! Let us go!” When they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l15" HPOS="1212" VPOS="2675" WIDTH="3538" HEIGHT="141" BASELINE="1216 2770 4750 2758" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1216 2770 1216 2812 1433 2795 1691 2816 1695 2816 1700 2816 1754 2795 2141 2816 2145 2816 2462 2791 3541 2812 3545 2812 3679 2787 4629 2808 4633 2808 4745 2783 4750 2758 4737 2691 3879 2695 3712 2675 3708 2675 3704 2675 3700 2675 3670 2695 3354 2679 3350 2679 3204 2700 3008 2679 3004 2679 2879 2700 2700 2679 2695 2679 2483 2700 2400 2679 2395 2679 2391 2679 2387 2679 2312 2704 1762 2683 1758 2683 1754 2683 1670 2704 1433 2683 1429 2683 1212 2708 1216 2770"/>
+                        </Shape>
+                        <String CONTENT="got home, Emeˊmqut said to them, “Why did you kill a stranger’s sister?"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l16" HPOS="1216" VPOS="2800" WIDTH="3521" HEIGHT="120" BASELINE="1220 2891 4737 2879" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1220 2891 1220 2920 4733 2908 4737 2879 4725 2800 1216 2812 1220 2891"/>
+                        </Shape>
+                        <String CONTENT="Now, go and revive her. We ought not to live in discord with the people.”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l17" HPOS="1212" VPOS="2916" WIDTH="2688" HEIGHT="121" BASELINE="1216 3012 3900 3004" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1216 3012 1216 3037 3895 3029 3900 3004 3891 2945 3741 2916 3737 2916 3733 2916 3666 2941 3341 2916 3337 2916 3333 2916 3283 2941 3183 2916 3179 2916 3175 2916 3170 2916 3095 2941 3016 2916 3012 2916 3008 2916 2887 2941 2679 2916 2675 2916 2670 2916 2666 2916 2637 2941 2466 2920 2462 2920 2458 2920 2454 2920 2454 2925 2429 2950 2100 2950 2070 2920 2066 2920 2062 2920 2058 2920 2054 2920 1995 2950 1650 2950 1579 2920 1575 2920 1233 2920 1229 2920 1225 2920 1220 2920 1220 2925 1216 2925 1212 2925 1216 3012"/>
+                        </Shape>
+                        <String CONTENT="Big-Light was a shaman. He drove off with Distant-One."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l18" HPOS="1429" VPOS="3054" WIDTH="3325" HEIGHT="104" BASELINE="1433 3125 4754 3116" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1433 3125 1433 3158 4750 3150 4754 3116 4745 3058 1429 3054 1433 3125"/>
+                        </Shape>
+                        <String CONTENT="When they arrived, the older brother of Distant-One asked, “Did you"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l19" HPOS="1204" VPOS="3154" WIDTH="3550" HEIGHT="141" BASELINE="1208 3245 4754 3237" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1208 3245 1208 3270 1470 3295 1475 3295 1479 3295 1562 3275 2162 3275 2262 3295 2266 3295 2866 3275 2975 3295 2979 3295 3325 3291 3329 3291 3333 3291 3366 3270 4708 3291 4712 3291 4716 3291 4720 3291 4754 3266 4754 3237 4745 3179 4625 3154 4620 3154 4616 3154 4570 3175 4166 3154 4162 3154 4158 3154 4104 3175 4075 3154 4070 3154 4066 3154 4062 3154 4058 3154 4004 3175 3950 3154 3945 3154 3941 3154 3825 3175 3766 3154 3762 3154 3758 3154 3754 3154 3679 3175 3554 3154 3550 3154 3545 3154 3495 3175 3400 3154 3395 3154 3295 3175 3070 3154 3066 3154 3062 3154 3012 3175 2808 3158 2804 3158 2800 3158 2795 3158 2766 3179 2158 3158 2154 3158 1925 3179 1833 3158 1829 3158 1825 3158 1691 3179 1641 3158 1637 3158 1633 3158 1629 3158 1625 3158 1595 3183 1391 3183 1233 3158 1229 3158 1225 3158 1220 3158 1204 3166 1208 3245"/>
+                        </Shape>
+                        <String CONTENT="kill my sister?” — “Yes,” answered Big-Light, “I did; but I shall also revive"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l20" HPOS="1208" VPOS="3291" WIDTH="3542" HEIGHT="109" BASELINE="1212 3370 4750 3354" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1212 3370 1212 3400 4745 3387 4750 3354 4737 3291 1208 3295 1212 3370"/>
+                        </Shape>
+                        <String CONTENT="her. Give me a drum, and spread a white reindeer-skin for me.” He covered"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l21" HPOS="1212" VPOS="3404" WIDTH="3533" HEIGHT="116" BASELINE="1212 3491 4745 3491" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1212 3491 1212 3516 4741 3520 4745 3491 4745 3429 4595 3404 4591 3404 4441 3425 4370 3404 4366 3404 4362 3404 4070 3425 3941 3404 3937 3404 3933 3404 3866 3425 3691 3404 3687 3404 3683 3404 3591 3425 3316 3404 3312 3404 3191 3425 2929 3404 2925 3404 2920 3404 2862 3425 2745 3404 2741 3404 2737 3404 2670 3425 2483 3404 2479 3404 2287 3425 2112 3404 2108 3404 1987 3425 1862 3404 1858 3404 1854 3404 1795 3425 1725 3404 1720 3404 1716 3404 1570 3425 1541 3404 1537 3404 1533 3404 1529 3404 1425 3425 1212 3416 1212 3491"/>
+                        </Shape>
+                        <String CONTENT="himself with the skin, and beat the drum. He turned to the ground, crying,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l22" HPOS="1225" VPOS="3516" WIDTH="3525" HEIGHT="138" BASELINE="1229 3604 4750 3595" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1229 3604 1229 3633 1820 3654 1825 3654 1829 3654 1879 3633 2020 3654 2025 3654 2029 3654 2033 3654 2062 3633 2958 3650 2962 3650 3270 3629 3370 3650 3375 3650 3904 3629 4129 3650 4133 3650 4325 3629 4545 3650 4550 3650 4554 3650 4558 3650 4583 3629 4708 3650 4712 3650 4716 3650 4720 3650 4750 3625 4750 3595 4745 3541 4683 3516 4679 3516 4675 3516 3633 3537 3566 3516 3562 3516 3558 3516 3554 3516 3470 3537 3408 3516 3404 3516 3400 3516 3395 3516 3350 3541 1225 3541 1229 3604"/>
+                        </Shape>
+                        <String CONTENT="“Ba, ba, ba, ba, ba!” The earth became quite loose. Then he lifted his"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l23" HPOS="1204" VPOS="3633" WIDTH="3546" HEIGHT="146" BASELINE="1208 3733 4750 3716" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1208 3733 1208 3758 1987 3779 1991 3779 1995 3779 2000 3779 2029 3758 2329 3775 2333 3775 2337 3775 2341 3775 2370 3754 2954 3775 2958 3775 2962 3775 2966 3775 2995 3750 3108 3770 3112 3770 3116 3770 3170 3750 3833 3770 3837 3770 3841 3770 3845 3770 3879 3745 3929 3766 3933 3766 3937 3766 4745 3745 4750 3716 4737 3650 4341 3654 4258 3633 4254 3633 4250 3633 4245 3633 4170 3654 4116 3633 4112 3633 4108 3633 4104 3633 4029 3654 3962 3633 3958 3633 3954 3633 3950 3633 3945 3633 3916 3654 3758 3637 3754 3637 3750 3637 3700 3658 3654 3637 3650 3637 3645 3637 3641 3637 3570 3658 3520 3637 3516 3637 3512 3637 3412 3658 3191 3637 3187 3637 3183 3637 3095 3658 3012 3637 3008 3637 3004 3637 3000 3637 2995 3637 2962 3662 2404 3641 2400 3641 2254 3662 2175 3641 2170 3641 2166 3641 2041 3666 1658 3645 1654 3645 1650 3645 1645 3645 1612 3666 1483 3650 1479 3650 1204 3670 1208 3733"/>
+                        </Shape>
+                        <String CONTENT="eyes to the sky, crying, “Ba, ba, ba, ba, ba!” And the clouds disappeared"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l24" HPOS="1204" VPOS="3758" WIDTH="3546" HEIGHT="121" BASELINE="1208 3850 4750 3837" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1208 3850 1208 3879 4745 3866 4750 3837 4741 3779 3662 3758 3658 3758 3525 3779 1341 3766 1337 3766 1204 3787 1208 3850"/>
+                        </Shape>
+                        <String CONTENT="and the sky became clear. Then he put his hand to his mouth, uttered some"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l25" HPOS="1204" VPOS="3887" WIDTH="3546" HEIGHT="129" BASELINE="1208 3966 4750 3954" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1208 3966 1208 3995 1829 4016 1833 4016 1837 4016 1841 4016 1870 3995 2291 4012 2295 4012 2929 3991 3120 4012 3125 4012 3266 3991 3479 4012 3483 4012 3487 4012 3570 3987 3708 4008 3712 4008 3716 4008 3808 3987 4516 4008 4520 4008 4525 4008 4570 3987 4679 4008 4683 4008 4687 4008 4750 3983 4750 3954 4741 3895 1395 3887 1391 3887 1204 3908 1208 3966"/>
+                        </Shape>
+                        <String CONTENT="magic words, and then touched the girl’s wound with it. The wound dis-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l26" HPOS="1204" VPOS="4004" WIDTH="2491" HEIGHT="116" BASELINE="1208 4095 3695 4083" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1208 4095 1208 4120 3691 4108 3695 4083 3687 4025 2937 4004 2933 4004 2929 4004 2841 4025 2191 4008 2187 4008 1204 4033 1208 4095"/>
+                        </Shape>
+                        <String CONTENT="appeared at once, and the girl arose hale and hearty."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l27" HPOS="1416" VPOS="4112" WIDTH="3334" HEIGHT="146" BASELINE="1420 4212 4750 4195" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 4212 1420 4237 1762 4258 1766 4258 1866 4237 2629 4254 2633 4254 2637 4254 2641 4254 2670 4233 2962 4250 2966 4250 3100 4229 3208 4250 3212 4250 3400 4229 3537 4250 3541 4250 3545 4250 3620 4229 3850 4250 3854 4250 3970 4225 4154 4245 4158 4245 4745 4225 4750 4195 4745 4141 4679 4112 4675 4112 4670 4112 4666 4112 4558 4137 4412 4112 4408 4112 4262 4137 4145 4112 4141 4112 4137 4112 4133 4112 4100 4137 4020 4120 4016 4120 3858 4145 3525 4145 3454 4116 3450 4116 3445 4116 3441 4116 3379 4145 3079 4145 3004 4120 3000 4120 2995 4120 2991 4120 2929 4145 2866 4120 2862 4120 2858 4120 2708 4145 2616 4120 2612 4120 2608 4120 2404 4145 2295 4120 2291 4120 2287 4120 2283 4120 2279 4120 2241 4150 2195 4125 2191 4125 2187 4125 1908 4150 1800 4125 1795 4125 1791 4125 1416 4137 1420 4212"/>
+                        </Shape>
+                        <String CONTENT="Big-Light wooed the girl, and she gave her consent to his suit. He"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l28" HPOS="1204" VPOS="4233" WIDTH="3546" HEIGHT="125" BASELINE="1204 4333 4750 4320" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1204 4333 1204 4358 4745 4345 4750 4320 4741 4258 4479 4233 4475 4233 4300 4254 4258 4233 4254 4233 4250 4233 4245 4233 4204 4254 4158 4233 4154 4233 4150 4233 4145 4233 4141 4233 4108 4258 3491 4258 3416 4237 3412 4237 3408 4237 3295 4258 3204 4237 3200 4237 3195 4237 2970 4258 2916 4237 2912 4237 2908 4237 2904 4237 2829 4258 2745 4237 2741 4237 2737 4237 2733 4237 2645 4258 2516 4237 2512 4237 2508 4237 2420 4258 2395 4237 2391 4237 2387 4237 2383 4237 2204 4258 2145 4241 2141 4241 2137 4241 2133 4241 2129 4241 2104 4262 1995 4241 1991 4241 1770 4262 1616 4241 1612 4241 1608 4241 1604 4241 1575 4262 1420 4241 1416 4241 1212 4262 1204 4333"/>
+                        </Shape>
+                        <String CONTENT="married her. The bride’s elder brother said, “Return to your fathers,¹ that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l29" HPOS="1204" VPOS="4362" WIDTH="3546" HEIGHT="133" BASELINE="1208 4450 4750 4437" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1208 4450 1208 4495 4745 4466 4750 4437 4741 4379 2387 4362 2383 4362 2379 4362 2375 4362 2337 4383 1787 4366 1783 4366 1204 4387 1208 4450"/>
+                        </Shape>
+                        <String CONTENT="you may not be devoured by my fathers.” They drove back to Emeˊmqut’s"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l30" HPOS="1204" VPOS="4479" WIDTH="3541" HEIGHT="121" BASELINE="1208 4566 4745 4558" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1208 4566 1208 4595 4737 4600 4745 4558 4741 4500 4708 4479 4704 4479 4700 4479 4695 4479 4570 4500 4037 4479 4033 4479 4029 4479 3987 4500 3941 4479 3937 4479 3933 4479 3929 4479 3850 4500 3787 4479 3783 4479 3779 4479 3570 4500 3454 4479 3450 4479 3345 4500 3087 4479 3083 4479 2966 4504 2783 4483 2779 4483 2775 4483 2712 4504 2633 4483 2629 4483 2625 4483 2466 4504 2020 4483 2016 4483 1204 4500 1208 4566"/>
+                        </Shape>
+                        <String CONTENT="house. Distant-One went with them. When they arrived, Emeˊmqut said,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l31" HPOS="1216" VPOS="4600" WIDTH="3534" HEIGHT="133" BASELINE="1220 4683 4750 4675" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1220 4683 1220 4712 2725 4733 2729 4733 2733 4733 2783 4712 2816 4733 2820 4733 2825 4733 2829 4733 2995 4708 3104 4729 3108 4729 3329 4708 4491 4729 4495 4729 4595 4708 4695 4729 4700 4729 4704 4729 4750 4704 4750 4675 4741 4620 3025 4600 3020 4600 3016 4600 2970 4625 1216 4625 1220 4683"/>
+                        </Shape>
+                        <String CONTENT="“Why did you not stay at your own house?” And Big-Raven added, “Go"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l32" HPOS="1204" VPOS="4716" WIDTH="3546" HEIGHT="121" BASELINE="1208 4812 4750 4800" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1208 4812 1208 4837 4745 4829 4750 4800 4741 4741 4383 4741 4350 4716 4345 4716 4341 4716 4337 4716 4333 4716 4250 4741 3891 4741 3854 4716 3850 4716 3845 4716 3841 4716 3562 4741 3470 4720 3466 4720 3462 4720 3458 4720 3391 4741 3233 4720 3229 4720 3225 4720 3175 4741 3087 4720 3083 4720 3079 4720 2908 4741 2854 4720 2850 4720 2845 4720 2554 4741 2283 4725 2279 4725 2275 4725 2270 4725 2241 4745 2187 4725 2183 4725 1929 4725 1925 4725 1920 4725 1916 4725 1883 4745 1762 4725 1758 4725 1204 4733 1208 4812"/>
+                        </Shape>
+                        <String CONTENT="back and live there.” They replied, “The kamaks will devour us if we stay"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l33" HPOS="1204" VPOS="4833" WIDTH="3546" HEIGHT="129" BASELINE="1204 4933 4750 4916" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1204 4933 1204 4962 4745 4945 4750 4916 4737 4850 4116 4854 4066 4833 4062 4833 4058 4833 4054 4833 4000 4854 3954 4833 3950 4833 3945 4833 3941 4833 3841 4862 3395 4862 3212 4837 3208 4837 3204 4837 3150 4858 2912 4841 2908 4841 2800 4862 2745 4841 2741 4841 2737 4841 2733 4841 2729 4841 2695 4866 2333 4866 2091 4841 2087 4841 1841 4866 1600 4845 1595 4845 1591 4845 1545 4866 1520 4845 1516 4845 1512 4845 1245 4845 1241 4845 1237 4845 1233 4845 1229 4845 1204 4933"/>
+                        </Shape>
+                        <String CONTENT="there.” Then Big-Raven swung the flaps of his coat toward the sea, and all"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l34" HPOS="1204" VPOS="4966" WIDTH="3541" HEIGHT="113" BASELINE="1204 5045 4745 5037" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1204 5045 1204 5079 4741 5070 4745 5037 4737 4983 1245 4966 1241 4966 1237 4966 1225 4970 1204 5045"/>
+                        </Shape>
+                        <String CONTENT="the large sea-animals — whales, white whales, walruses, sea-lions, and seals —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l35" HPOS="1204" VPOS="5079" WIDTH="3546" HEIGHT="121" BASELINE="1208 5166 4750 5154" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1208 5166 1208 5200 4745 5187 4750 5154 4741 5100 3650 5079 3645 5079 3641 5079 3558 5100 1508 5087 1504 5087 1204 5108 1208 5166"/>
+                        </Shape>
+                        <String CONTENT="came to him. The whales were the last to arrive. Big-Raven hitched them"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l36" HPOS="1204" VPOS="5208" WIDTH="3546" HEIGHT="112" BASELINE="1208 5287 4750 5275" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1208 5287 1208 5320 4745 5308 4750 5275 4741 5220 1237 5208 1233 5208 1229 5208 1225 5208 1204 5220 1208 5287"/>
+                        </Shape>
+                        <String CONTENT="to the sledges, like so many reindeer, and, after he had given his daughter"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l37" HPOS="1204" VPOS="5316" WIDTH="3546" HEIGHT="134" BASELINE="1204 5412 4750 5395" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1204 5412 1204 5441 3858 5450 3862 5450 4745 5425 4750 5395 4741 5337 3862 5316 3858 5316 3854 5316 3804 5337 2304 5325 2300 5325 1220 5350 1204 5412"/>
+                        </Shape>
+                        <String CONTENT="in marriage to Distant-One, he had a couple of sledges loaded with blubber"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l38" HPOS="1204" VPOS="5437" WIDTH="3541" HEIGHT="129" BASELINE="1204 5533 4745 5520" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1204 5533 1204 5566 4741 5566 4745 5520 4737 5458 3612 5437 3608 5437 3604 5437 3554 5458 2450 5441 2445 5441 1220 5462 1204 5533"/>
+                        </Shape>
+                        <String CONTENT="and meat, and ordered Big-Light to depart. When they arrived at the house,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l39" HPOS="1204" VPOS="5566" WIDTH="3546" HEIGHT="109" BASELINE="1204 5645 4750 5637" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1204 5645 1204 5675 4745 5666 4750 5637 4741 5583 1229 5566 1204 5645"/>
+                        </Shape>
+                        <String CONTENT="Emeˊmqut’s sister went up to the dwelling of the kamaks, and shouted to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l40" HPOS="1204" VPOS="5687" WIDTH="3546" HEIGHT="113" BASELINE="1204 5770 4750 5758" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1204 5770 1204 5800 4745 5787 4750 5758 4741 5700 1237 5687 1233 5687 1229 5687 1204 5770"/>
+                        </Shape>
+                        <String CONTENT="them, “Come out to meet us!” The kamaks came out, and the kamak-woman"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l41" HPOS="1204" VPOS="5800" WIDTH="3546" HEIGHT="141" BASELINE="1208 5891 4750 5870" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1208 5891 1208 5920 1745 5941 1750 5941 1754 5941 1758 5941 1787 5916 2245 5916 2375 5937 2379 5937 2383 5937 2433 5916 2616 5937 2620 5937 2829 5912 3008 5933 3012 5933 3016 5933 3104 5912 3462 5929 3466 5929 3470 5929 3475 5929 3504 5908 3945 5929 3950 5929 3954 5929 4045 5904 4679 5925 4683 5925 4687 5925 4750 5900 4750 5870 4741 5812 2650 5800 2645 5800 2641 5800 2595 5820 1958 5804 1954 5804 1950 5804 1883 5825 1304 5808 1300 5808 1204 5829 1208 5891"/>
+                        </Shape>
+                        <String CONTENT="said, “Now, I will eat my daughter-in-law and my son-in-law.” Her daughter-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l42" HPOS="1204" VPOS="5916" WIDTH="3541" HEIGHT="125" BASELINE="1204 6012 4745 6000" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1204 6012 1204 6037 4737 6041 4745 6000 4737 5941 4608 5916 4604 5916 4350 5937 4287 5916 4283 5916 4279 5916 4275 5916 4233 5937 4187 5916 4183 5916 4179 5916 4175 5916 4129 5937 4066 5916 4062 5916 4058 5916 3737 5937 3645 5916 3641 5916 3637 5916 3516 5941 3433 5920 3429 5920 3425 5920 3420 5920 3370 5941 2950 5920 2945 5920 2941 5920 2862 5945 2350 5945 1654 5925 1650 5925 1479 5945 1320 5925 1316 5925 1220 5945 1204 6012"/>
+                        </Shape>
+                        <String CONTENT="in-law replied, “Well, open your mouth.” The kamaks opened their mouths,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l43" HPOS="1204" VPOS="6033" WIDTH="3546" HEIGHT="129" BASELINE="1204 6133 4750 6116" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1204 6133 1204 6162 4745 6145 4750 6116 4741 6058 4004 6033 4000 6033 3858 6058 3812 6037 3808 6037 3804 6037 3362 6058 3125 6037 3120 6037 3116 6037 3066 6058 3016 6037 3012 6037 3008 6037 2870 6062 2479 6041 2475 6041 2316 6062 2237 6041 2233 6041 2229 6041 2225 6041 2220 6041 2187 6062 2091 6041 2087 6041 2083 6041 2033 6066 1487 6045 1483 6045 1479 6045 1416 6066 1350 6045 1345 6045 1341 6045 1220 6066 1204 6133"/>
+                        </Shape>
+                        <String CONTENT="and all the sea-animals and the loaded sledges rushed in. The whales tore"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-283_l44" HPOS="1416" VPOS="6200" WIDTH="3334" HEIGHT="100" BASELINE="1420 6262 4750 6250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 6262 1420 6300 4750 6287 4750 6250 4737 6200 1416 6208 1420 6262"/>
+                        </Shape>
+                        <String CONTENT="¹ In Koryak the dual of “father” (sing., ᴇˊnpič; dual, ᴇnpɪˊčiket; plu., ᴇnpɪˊčō) signifies “father and mother.’,"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

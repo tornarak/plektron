@@ -1,0 +1,219 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "365"
+  },
+  "2": {
+   "text": "West Coast of Hudson Bay. — The same episode. The cannibal’s wife makes a figure, filling",
+   "second": {
+    "48": {
+     "read": "same episode. ,T",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "her clothing with moss (Ibid., p. 312)."
+  },
+  "4": {
+   "text": "Greenland. — The same episode (RINK, p. 106)."
+  },
+  "5": {
+   "text": "8. Big-Grandfather, sliding down a slope, falls into a house of kamaks. They are about to eat him.",
+   "native": "kamaks",
+   "as_typed": "8. Big-Grandfather, sliding down a slope, falls into a house of {kamaks}. They are about to eat him."
+  },
+  "6": {
+   "text": "He asks to be allowed to go outside to urinate. The kamaks, after tying him to a long strap,",
+   "native": "kamaks",
+   "as_typed": "He asks to be allowed to go outside to urinate. The {kamaks}, after tying him to a long strap,"
+  },
+  "7": {
+   "text": "let him go out. Big-Grandfather places logs over the entrance-opening, unties the strap by"
+  },
+  "8": {
+   "text": "which the kamaks hold him, and fastens it to the logs, telling them, “I am going home.",
+   "native": "kamaks",
+   "as_typed": "which the {kamaks} hold him, and fastens it to the logs, telling them, “I am going home."
+  },
+  "9": {
+   "text": "Speak in my place. When I get home, tell them that I have finished urinating” (p. 206)."
+  },
+  "10": {
+   "text": "West Coast of Hudson Bay. — One of three girls carried away by a Whale becomes able"
+  },
+  "11": {
+   "text": "to live in water or on land. One day her father and brother come in their boat to an island."
+  },
+  "12": {
+   "text": "The girl, seeing them coming, tells her husband that she wishes to go to the island. The"
+  },
+  "13": {
+   "text": "Whale, afraid that he may lose her, does not let her go until he fastens a line around her,"
+  },
+  "14": {
+   "text": "one end of which he holds. After she reaches the island, she takes off the line and ties it"
+  },
+  "15": {
+   "text": "to one of her buckles, to which her father has given the power of speech, and it answers the"
+  },
+  "16": {
+   "text": "shoutings of the Whale (BOAS, Baffin-Land Eskimo, p. 317)."
+  },
+  "17": {
+   "text": "9. Emeˊmqut rescues his sister, who was married in a Seal settlement and was ill treated (p. 153).",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "9. {Eme'mqut} rescues his sister, who was married in a Seal settlement and was ill treated (p. 153)."
+  },
+  "18": {
+   "text": "Greenland. — Brothers rescue their sister, who was married to a Whale, and kept by him"
+  },
+  "19": {
+   "text": "at the bottom of the sea (RINK, p. 127)."
+  },
+  "20": {
+   "text": "10. Yɪˊtčum swallows two pieces of whale-meat, and feels that he is with child. He cannot be",
+   "native": "Yɪˊtčum",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C",
+   "as_typed": "10. {?Yi_'tc^um} swallows two pieces of whale-meat, and feels that he is with child. He cannot be"
+  },
+  "21": {
+   "text": "delivered of the child, so his sister Kĭluˊ cuts out his stomach, removes a pair of twins, and",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "delivered of the child, so his sister {Ki)lu'} cuts out his stomach, removes a pair of twins, and"
+  },
+  "22": {
+   "text": "puts his stomach back in place (p. 324)."
+  },
+  "23": {
+   "text": "Greenland. — A man swallows a fish and becomes pregnant. A skilful old woman discovers"
+  },
+  "24": {
+   "text": "a charm which helps to deliver him of a fine little daughter (RINK, p. 444. Rink, however,"
+  },
+  "25": {
+   "text": "is in doubt whether this episode is of genuine Eskimo origin)."
+  },
+  "26": {
+   "text": "11. A kamak-woman advises the kamak to kill Big-Raven by stabbing him in his ear (p. 236).",
+   "native": "kamak kamak",
+   "as_typed": "11. A {kamak}-woman advises the {kamak} to kill Big-Raven by stabbing him in his ear (p. 236)."
+  },
+  "27": {
+   "text": "Ikleˊmtɪlaᵋn kills a dog by thrusting a pointed stick into its ear (p. 220).",
+   "native": "Ikleˊmtɪlaᵋn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B",
+   "as_typed": "{Ikle'mti_lae_1n} kills a dog by thrusting a pointed stick into its ear (p. 220)."
+  },
+  "28": {
+   "text": "Cumberland Sound. — An old woman, pretending to louse her daughter, kills her by driving"
+  },
+  "29": {
+   "text": "a peg through her ear (BOAS, Baffin-Land Eskimo, p. 185)."
+  },
+  "30": {
+   "text": "12. Big-Raven defecates, and wipes himself with a rag, which he turns into a man (p. 218)."
+  },
+  "31": {
+   "text": "Big-Raven makes of his privates men who sing, “We are grandfather’s” (p. 178)."
+  },
+  "32": {
+   "text": "Mitiˊ cuts off her privates, breast, and buttocks, and tells them to become human beings (p. 168).",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "{Miti'} cuts off her privates, breast, and buttocks, and tells them to become human beings (p. 168)."
+  },
+  "33": {
+   "text": "Mitiˊ and creator cut off their privates, and make dogs of them (p. 139).",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "{Miti'} and creator cut off their privates, and make dogs of them (p. 139)."
+  },
+  "34": {
+   "text": "Creator cuts off his penis and sends it to get a harpoon (p. 165)."
+  },
+  "35": {
+   "text": "West Coast of Hudson Bay. — An old woman transforms her privates into a sledge. Then"
+  },
+  "36": {
+   "text": "she defecates, and wipes herself with snow. By throwing on the ground the pieces of snow"
+  },
+  "37": {
+   "text": "with which she wipes herself, she transforms them into dogs. The old woman transforms"
+  },
+  "38": {
+   "text": "herself into a man, and marries a girl. One day a man asks the girl who made the dog-"
+  },
+  "39": {
+   "text": "sledge. She answers, “Grandmother made it” (BOAS, Baffin-Land Eskimo, p. 324)."
+  },
+  "40": {
+   "text": "ESKIMO AND INDIAN ELEMENTS."
+  },
+  "41": {
+   "text": "1. Mitiˊ cuts off her vulva, roasts it, and gives it to Big-Raven to eat (p. 180).",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "1. {Miti'} cuts off her vulva, roasts it, and gives it to Big-Raven to eat (p. 180)."
+  },
+  "42": {
+   "text": "Big-Raven cuts off his penis, and boils it for Mitiˊ (p. 180).",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "Big-Raven cuts off his penis, and boils it for {Miti'} (p. 180)."
+  },
+  "43": {
+   "text": "Cumberland Sound. — Fox’s husband cuts off her lover’s penis, boils it, and gives it to his"
+  },
+  "44": {
+   "text": "wife (BOAS, Baffin-Land Eskimo, p. 223)."
+  },
+  "45": {
+   "text": "Athapascan. — Two brothers cut off the membrum virile of their wives’ lover, chop and"
+  },
+  "46": {
+   "text": "boil it, and give it to their wives to eat (BOAS, Traditions of the Ts’ets’āˊut, p. 260).",
+   "native": "Ts’ets’āˊut",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA"
+  },
+  "47": {
+   "text": "Coast of Northern British Columbia. — Ts’ak˙ finds his grandmother asleep, cuts out her",
+   "native": "Ts’ak",
+   "resolved": "˙ = U+02D9"
+  },
+  "48": {
+   "text": "vulva, roasts it, and gives it to her to eat (BOAS, Tsimshian Texts, p. 121)."
+  },
+  "49": {
+   "text": "Coast of Southern British Columbia. — Qāˊix, the mink, cuts off a piece of his grand-",
+   "native": "Qāˊix",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+   "as_typed": "Coast of Southern British Columbia. — {Qa='ix}, the mink, cuts off a piece of his grand-"
+  },
+  "50": {
+   "text": "mother’s vulva, and uses it as bait in catching fish (BOAS, Indianische Sagen, p. 74)."
+  },
+  "51": {
+   "text": "2. A kala comes to punish the young people of a village, who play constantly, and do not give",
+   "native": "kala",
+   "as_typed": "2. A {kala} comes to punish the young people of a village, who play constantly, and do not give"
+  },
+  "52": {
+   "text": "the old people any rest. Most of the inhabitants of the village are killed by the kala. Only",
+   "native": "kala",
+   "as_typed": "the old people any rest. Most of the inhabitants of the village are killed by the {kala}. Only"
+  },
+  "53": {
+   "text": "one old woman and her boy are left (p. 191)."
+  }
+ }
+}

@@ -1,0 +1,259 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-317.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-2-317.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-317" HPOS="1135" VPOS="1183" WIDTH="3577" HEIGHT="5265"><TextLine ID="mz_2-317_l2" HPOS="2297" VPOS="1200" WIDTH="1218" HEIGHT="113" BASELINE="2302 1282 3515 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2297 1217 2302 1282 2302 1313 3515 1300 3515 1269 3502 1200 2306 1209 2297 1217"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l1" HPOS="4473" VPOS="1183" WIDTH="178" HEIGHT="143" BASELINE="4478 1274 4651 1265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4473 1226 4478 1274 4478 1304 4560 1326 4565 1326 4569 1326 4651 1295 4651 1265 4643 1200 4504 1183 4473 1226"/>
+                        </Shape>
+                        <String CONTENT="651"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l3" HPOS="1135" VPOS="1391" WIDTH="3534" HEIGHT="125" BASELINE="1140 1490 4669 1477" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4651 1408 3593 1391 3589 1391 3247 1412 2575 1395 2570 1395 1135 1417 1140 1490 1140 1516 4664 1503 4669 1477 4660 1425 4651 1408"/>
+                        </Shape>
+                        <String CONTENT="Figs. 166 and 167 represent different forms of wrestling of two contestants."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l4" HPOS="1144" VPOS="1525" WIDTH="3525" HEIGHT="113" BASELINE="1144 1612 4669 1590" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 1612 1144 1638 4664 1625 4669 1590 4660 1529 1174 1525 1170 1525 1144 1612"/>
+                        </Shape>
+                        <String CONTENT="In Fig. 166 two wrestlers are trying to throw each other. In both of these"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l5" HPOS="1135" VPOS="1638" WIDTH="3538" HEIGHT="129" BASELINE="1140 1728 4673 1711" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 1728 1140 1767 4669 1746 4673 1711 4664 1638 2098 1638 2093 1638 1135 1664 1140 1728"/>
+                        </Shape>
+                        <String CONTENT="groups some care is bestowed upon the modelling of the back, the muscles of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l6" HPOS="1144" VPOS="1754" WIDTH="3516" HEIGHT="135" BASELINE="1144 1845 4660 1845" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 1845 1144 1871 4656 1889 4660 1845 4660 1772 4625 1754 4621 1754 4617 1754 4612 1754 4608 1754 4560 1776 4500 1754 4495 1754 4491 1754 4486 1754 4391 1776 4218 1754 4213 1754 3893 1776 3862 1754 3858 1754 3854 1754 3481 1754 3476 1754 3472 1754 3377 1776 3199 1754 3195 1754 3190 1754 3112 1776 3034 1754 3030 1754 3026 1754 2891 1776 2700 1754 2696 1754 2692 1754 2640 1780 2098 1780 2041 1754 2037 1754 2033 1754 2028 1754 1981 1776 1937 1754 1933 1754 1929 1754 1924 1754 1920 1754 1890 1780 1664 1780 1547 1754 1543 1754 1439 1776 1404 1754 1400 1754 1395 1754 1391 1754 1248 1776 1213 1754 1209 1754 1205 1754 1200 1754 1196 1754 1170 1763 1144 1845"/>
+                        </Shape>
+                        <String CONTENT="the shoulders and the curvature of the spine being indicated. In Fig. 166, b,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l7" HPOS="1135" VPOS="1871" WIDTH="3534" HEIGHT="143" BASELINE="1140 1967 4669 1954" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 1967 1140 1993 1608 2014 1612 2014 1617 2014 1673 1993 4664 1993 4669 1954 4664 1897 4565 1871 4560 1871 4556 1871 4552 1871 4547 1871 4508 1893 3867 1871 3862 1871 3645 1893 3489 1871 3485 1871 3481 1871 3407 1897 2696 1876 2692 1876 2540 1897 2245 1880 2241 1880 2033 1902 1911 1880 1907 1880 1799 1902 1729 1880 1725 1880 1721 1880 1716 1880 1712 1880 1682 1902 1391 1884 1387 1884 1135 1906 1140 1967"/>
+                        </Shape>
+                        <String CONTENT="an attempt is also made to model the chest. This specimen is not quite"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l8" HPOS="1144" VPOS="1997" WIDTH="3525" HEIGHT="117" BASELINE="1144 2084 4669 2071" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2084 1144 2114 4664 2101 4669 2071 4660 2014 2523 1997 2518 1997 1161 2023 1144 2084"/>
+                        </Shape>
+                        <String CONTENT="complete, the two arms on the farther side being carved out, but still con-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l9" HPOS="1144" VPOS="2114" WIDTH="3525" HEIGHT="122" BASELINE="1148 2205 4669 2197" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 2205 1148 2236 4664 2227 4669 2197 4660 2136 2921 2114 2917 2114 2913 2114 2908 2114 2882 2136 1404 2119 1400 2119 1144 2140 1148 2205"/>
+                        </Shape>
+                        <String CONTENT="nected by a piece of wood, which on the nearer side has been whittled away."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l10" HPOS="1144" VPOS="2257" WIDTH="3529" HEIGHT="96" BASELINE="1148 2322 4673 2314" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 2322 1148 2353 4669 2353 4673 2314 4664 2257 1144 2257 1148 2322"/>
+                        </Shape>
+                        <String CONTENT="The farther arms of the wrestlers are so placed that the man on the left"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l11" HPOS="1144" VPOS="2379" WIDTH="3533" HEIGHT="99" BASELINE="1144 2444 4677 2444" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2444 1144 2470 4673 2478 4677 2444 4677 2379 1166 2379 1144 2444"/>
+                        </Shape>
+                        <String CONTENT="rests his straight left arm against the right shoulder of the man on the right;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l12" HPOS="1144" VPOS="2474" WIDTH="3533" HEIGHT="117" BASELINE="1144 2565 4677 2556" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2565 1144 2591 4673 2582 4677 2556 4669 2496 2926 2474 2921 2474 2917 2474 2913 2474 2913 2478 2891 2496 1231 2478 1226 2478 1222 2478 1166 2491 1144 2565"/>
+                        </Shape>
+                        <String CONTENT="while the man on the right grasps the arm of the man on the left, from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l13" HPOS="1144" VPOS="2595" WIDTH="3533" HEIGHT="122" BASELINE="1144 2686 4677 2673" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2686 1144 2717 4673 2708 4677 2673 4669 2613 2384 2595 2380 2595 2375 2595 2310 2617 1209 2600 1205 2600 1200 2600 1166 2608 1144 2686"/>
+                        </Shape>
+                        <String CONTENT="above, on the inner side of the elbow. The chests of the wrestlers shown in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l14" HPOS="1144" VPOS="2708" WIDTH="1847" HEIGHT="126" BASELINE="1148 2808 2991 2795" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 2808 1148 2834 2986 2825 2991 2795 2986 2734 2939 2708 2934 2708 2930 2708 2653 2730 2588 2708 2583 2708 2579 2708 2575 2708 2570 2708 2544 2730 2501 2708 2497 2708 2492 2708 2488 2708 2484 2708 2484 2712 2462 2730 2375 2708 2371 2708 2367 2708 2362 2708 2267 2738 1751 2738 1166 2717 1161 2717 1157 2717 1153 2717 1153 2721 1148 2721 1144 2721 1148 2808"/>
+                        </Shape>
+                        <String CONTENT="Fig. 166, a, are not modelled in detail."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l15" HPOS="1365" VPOS="2829" WIDTH="3321" HEIGHT="135" BASELINE="1369 2929 4686 2916" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 2929 1369 2951 4643 2964 4647 2964 4651 2964 4656 2964 4686 2942 4686 2916 4677 2855 4534 2829 4530 2829 4421 2851 4083 2829 4079 2829 3728 2851 3645 2829 3641 2829 3637 2829 3632 2829 3567 2855 3403 2834 3398 2834 3299 2855 3229 2834 3225 2834 3221 2834 3216 2834 3156 2855 2917 2834 2913 2834 2718 2855 2566 2834 2562 2834 2293 2860 1365 2851 1369 2929"/>
+                        </Shape>
+                        <String CONTENT="Fig. 167 represents wrestlers pulling each other. In these figures neither"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l16" HPOS="1148" VPOS="2977" WIDTH="3534" HEIGHT="91" BASELINE="1153 3046 4682 3037" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3046 1153 3068 4682 3068 4682 3037 4673 2977 1148 2977 1153 3046"/>
+                        </Shape>
+                        <String CONTENT="back nor chest is modelled so as to bring out muscular details. In a the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l17" HPOS="1166" VPOS="5031" WIDTH="3533" HEIGHT="91" BASELINE="1166 5091 4699 5091" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1469 5031 1426 5031 1382 5035 1339 5035 1296 5039 1252 5039 1209 5044 1166 5044 1166 5091 1166 5122 4699 5122 4699 5091 4699 5031 1513 5031 1469 5031"/>
+                        </Shape>
+                        <String CONTENT="contestants, with a leather noose thrown around their heads, are pulling it"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l18" HPOS="1166" VPOS="5139" WIDTH="3529" HEIGHT="108" BASELINE="1166 5208 4695 5208" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 5208 1166 5234 4690 5247 4695 5208 4695 5148 1166 5139 1166 5208"/>
+                        </Shape>
+                        <String CONTENT="in opposite directions with the backs of their heads. In b the contestants,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l19" HPOS="1161" VPOS="5243" WIDTH="3534" HEIGHT="121" BASELINE="1166 5330 4695 5321" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 5330 1166 5364 4690 5356 4695 5321 4686 5265 2934 5243 2930 5243 2926 5243 2878 5265 1213 5247 1209 5247 1205 5247 1161 5265 1166 5330"/>
+                        </Shape>
+                        <String CONTENT="sitting on the ground with the soles of their feet firmly pressed against each"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l20" HPOS="1166" VPOS="5382" WIDTH="3533" HEIGHT="112" BASELINE="1170 5442 4699 5451" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5442 1166 5477 1187 5494 1192 5494 1196 5494 1200 5494 4695 5481 4699 5451 4695 5390 1170 5382 1170 5442"/>
+                        </Shape>
+                        <String CONTENT="other’s, pull with the hands. In c the contestants, also sitting on the ground,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l21" HPOS="1161" VPOS="5481" WIDTH="2909" HEIGHT="135" BASELINE="1166 5564 4070 5572" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 5564 1161 5594 1179 5611 1179 5616 1183 5616 1187 5616 1192 5616 4066 5598 4070 5572 4066 5512 3680 5486 3676 5486 3671 5486 3667 5486 3641 5512 3390 5512 3264 5486 3260 5486 3255 5486 3208 5507 3138 5486 3134 5486 3130 5486 3013 5507 2887 5486 2882 5486 2726 5507 2670 5486 2666 5486 2661 5486 2657 5486 2653 5486 2622 5507 2592 5481 2588 5481 2583 5481 2579 5481 2575 5481 2514 5507 2371 5507 2349 5486 2349 5481 2345 5481 2341 5481 2336 5481 2158 5503 2011 5481 2007 5481 1846 5503 1569 5481 1565 5481 1166 5499 1166 5564"/>
+                        </Shape>
+                        <String CONTENT="are holding a stick, which each is pulling in his own direction."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l22" HPOS="1378" VPOS="5598" WIDTH="3321" HEIGHT="148" BASELINE="1382 5694 4699 5676" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 5694 1382 5724 1985 5746 1989 5746 2687 5720 3013 5741 3017 5741 3021 5741 3026 5741 3026 5737 3052 5715 3776 5737 3780 5737 4083 5711 4630 5733 4634 5733 4638 5733 4699 5707 4699 5676 4690 5620 3867 5598 3862 5598 3858 5598 3854 5598 3828 5624 1378 5624 1382 5694"/>
+                        </Shape>
+                        <String CONTENT="Fig. 168 represents a man beating a drum. His position is very char-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l23" HPOS="1161" VPOS="5728" WIDTH="3538" HEIGHT="113" BASELINE="1166 5811 4699 5798" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 5811 1166 5841 4695 5837 4699 5798 4690 5737 1283 5728 1278 5728 1161 5750 1166 5811"/>
+                        </Shape>
+                        <String CONTENT="acteristic. The back and the left shoulder are well modelled, the head"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l24" HPOS="1170" VPOS="5858" WIDTH="3533" HEIGHT="100" BASELINE="1170 5928 4703 5928" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5928 1170 5958 4703 5958 4703 5928 4703 5867 1170 5858 1170 5928"/>
+                        </Shape>
+                        <String CONTENT="being forward and turned to the left. The modelling of the twist of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l25" HPOS="1170" VPOS="5988" WIDTH="3451" HEIGHT="96" BASELINE="1170 6049 4621 6049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 6049 1170 6084 4621 6084 4621 6049 4621 5988 1170 5988 1170 6049"/>
+                        </Shape>
+                        <String CONTENT="neck, brought about by this turn of the head, is particularly well executed."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l26" HPOS="1382" VPOS="6075" WIDTH="3330" HEIGHT="121" BASELINE="1387 6170 4712 6162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 6170 1387 6196 4708 6188 4712 6162 4699 6088 4066 6097 3953 6075 3949 6075 3736 6097 3645 6075 3641 6075 3637 6075 3632 6075 3546 6097 3485 6075 3481 6075 3476 6075 3472 6075 3468 6075 3437 6101 3117 6101 3060 6075 3056 6075 3052 6075 3047 6075 2939 6101 2765 6079 2761 6079 2570 6101 2393 6079 2388 6079 2384 6079 2310 6101 2254 6079 2250 6079 2245 6079 2072 6101 1998 6079 1994 6079 1989 6079 1703 6101 1647 6079 1643 6079 1638 6079 1634 6079 1569 6101 1430 6079 1426 6079 1421 6079 1417 6079 1382 6097 1387 6170"/>
+                        </Shape>
+                        <String CONTENT="All the carvings in Figs. 166-168 are made from different kinds of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l27" HPOS="1174" VPOS="6227" WIDTH="3538" HEIGHT="91" BASELINE="1174 6283 4712 6283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 6283 1174 6318 4708 6318 4712 6283 4708 6227 1174 6227 1174 6283"/>
+                        </Shape>
+                        <String CONTENT="wood. In spite of the crudeness of the work, the absence of detail, and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-317_l28" HPOS="1174" VPOS="6331" WIDTH="3534" HEIGHT="117" BASELINE="1174 6409 4708 6409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 6409 1174 6448 4708 6448 4708 6409 4708 6348 1174 6331 1174 6409"/>
+                        </Shape>
+                        <String CONTENT="lack of proportion in the parts of the bodies, the figures reveal the attempts"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,283 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-335.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-335.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-335" HPOS="1148" VPOS="1165" WIDTH="3555" HEIGHT="5257"><TextLine ID="mz_2-335_l2" HPOS="2315" VPOS="1183" WIDTH="1213" HEIGHT="112" BASELINE="2319 1265 3528 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3485 1183 2315 1191 2319 1265 2319 1295 3528 1278 3528 1252 3520 1222 3485 1183"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON. THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l1" HPOS="4482" VPOS="1165" WIDTH="208" HEIGHT="139" BASELINE="4482 1248 4690 1248" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4656 1200 4612 1187 4569 1178 4526 1165 4482 1191 4482 1248 4482 1278 4604 1304 4608 1304 4612 1304 4690 1278 4690 1248 4690 1235 4656 1200"/>
+                        </Shape>
+                        <String CONTENT="669"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l3" HPOS="1148" VPOS="1378" WIDTH="3538" HEIGHT="121" BASELINE="1153 1469 4686 1456" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 1408 1153 1469 1153 1499 4682 1486 4686 1456 4677 1395 2414 1378 2410 1378 2280 1399 1517 1382 1513 1382 1148 1404 1148 1408"/>
+                        </Shape>
+                        <String CONTENT="carry whole bunches of such toy carvings so strung. Probably for the same"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l4" HPOS="1148" VPOS="1503" WIDTH="3529" HEIGHT="126" BASELINE="1153 1594 4677 1573" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 1594 1153 1629 4673 1612 4677 1573 4669 1503 1898 1503 1894 1503 1890 1503 1842 1529 1148 1529 1153 1594"/>
+                        </Shape>
+                        <String CONTENT="purpose, many Eskimo carvings have holes in them. The workmanship of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l5" HPOS="1148" VPOS="1616" WIDTH="3529" HEIGHT="134" BASELINE="1153 1698 4677 1707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 1698 1148 1728 1179 1750 1183 1750 1187 1750 1192 1750 4673 1741 4677 1707 4677 1642 4647 1620 4643 1620 4638 1620 4634 1620 4426 1642 4257 1620 4252 1620 4075 1646 3533 1646 3485 1620 3481 1620 3476 1620 2622 1638 2566 1616 2562 1616 2557 1616 2436 1638 2354 1616 2349 1616 2345 1616 2341 1616 2293 1638 2154 1616 2150 1616 1998 1642 1734 1642 1703 1616 1699 1616 1695 1616 1690 1616 1686 1616 1608 1638 1526 1616 1521 1616 1517 1616 1513 1616 1452 1642 1270 1642 1239 1616 1235 1616 1231 1616 1226 1616 1222 1616 1153 1633 1153 1698"/>
+                        </Shape>
+                        <String CONTENT="the walrus-bone carving in Fig. 174, a, representing a woman with a child,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l6" HPOS="1157" VPOS="1763" WIDTH="2705" HEIGHT="91" BASELINE="1157 1824 3862 1824" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 1767 1157 1824 1157 1854 3862 1854 3862 1824 3862 1763 1157 1763 1157 1767"/>
+                        </Shape>
+                        <String CONTENT="may be explained by the fact that it was meant for a toy."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l7" HPOS="1374" VPOS="1884" WIDTH="3316" HEIGHT="87" BASELINE="1374 1941 4690 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1374 1941 1374 1971 4690 1971 4690 1941 4690 1884 1374 1884 1374 1941"/>
+                        </Shape>
+                        <String CONTENT="Dolls. — In connection with the carvings which serve as toys, and are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l8" HPOS="1153" VPOS="1971" WIDTH="3520" HEIGHT="126" BASELINE="1157 2067 4673 2058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2067 1157 2093 4664 2097 4673 2058 4664 1997 4231 1997 4196 1971 4192 1971 4187 1971 4183 1971 4179 1971 4109 1993 4062 1971 4057 1971 4053 1971 4049 1971 4044 1971 4014 1997 3663 1997 3481 1971 3476 1971 3338 1993 3164 1971 3160 1971 3156 1971 3086 1993 2913 1971 2908 1971 2904 1971 2822 1997 2713 1975 2709 1975 1591 1997 1473 1975 1469 1975 1465 1975 1404 1997 1330 1975 1326 1975 1322 1975 1153 2001 1157 2067"/>
+                        </Shape>
+                        <String CONTENT="made by men, I will speak briefly of the dolls, which are made by women."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l9" HPOS="1161" VPOS="2093" WIDTH="3525" HEIGHT="134" BASELINE="1166 2175 4686 2184" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 2175 1161 2205 1192 2227 1196 2227 1200 2227 1205 2227 4682 2210 4686 2184 4686 2123 4586 2097 4582 2097 4578 2097 4573 2097 4513 2119 4400 2097 4395 2097 4391 2097 4330 2119 4300 2097 4296 2097 4291 2097 4287 2097 4044 2119 3901 2097 3897 2097 3893 2097 3810 2119 3615 2097 3611 2097 3455 2119 3182 2097 3177 2097 3173 2097 3112 2119 2661 2119 2631 2093 2627 2093 2622 2093 2618 2093 2406 2114 2206 2093 2202 2093 2093 2119 1829 2119 1799 2093 1794 2093 1790 2093 1786 2093 1781 2093 1738 2114 1621 2093 1617 2093 1469 2114 1166 2106 1166 2175"/>
+                        </Shape>
+                        <String CONTENT="They differ from carvings which represent human beings, first of all, by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l10" HPOS="1157" VPOS="2218" WIDTH="3529" HEIGHT="117" BASELINE="1157 2305 4686 2305" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2305 1157 2335 4686 2335 4686 2305 4686 2240 4617 2218 4612 2218 4608 2218 4604 2218 4552 2240 4343 2218 4339 2218 4335 2218 4283 2240 4235 2218 4231 2218 4226 2218 4014 2240 3684 2218 3680 2218 3485 2240 3277 2218 3273 2218 3268 2218 3208 2240 3104 2218 3099 2218 3095 2218 3021 2240 2856 2218 2852 2218 2718 2240 2579 2218 2575 2218 2570 2218 2514 2240 2384 2218 2380 2218 2267 2240 1989 2218 1985 2218 1981 2218 1916 2244 1729 2244 1699 2218 1695 2218 1690 2218 1686 2218 1682 2218 1621 2240 1460 2218 1456 2218 1157 2236 1157 2305"/>
+                        </Shape>
+                        <String CONTENT="fact that the main attention is paid to the dress of the toy, which is made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l11" HPOS="1161" VPOS="2348" WIDTH="3529" HEIGHT="104" BASELINE="1161 2422 4690 2422" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 2422 1161 2452 4690 2452 4690 2422 4690 2361 1161 2348 1161 2422"/>
+                        </Shape>
+                        <String CONTENT="by the women and girls very carefully and tastefully. In this respect the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l12" HPOS="1161" VPOS="2465" WIDTH="3525" HEIGHT="104" BASELINE="1166 2535 4686 2543" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 2535 1161 2561 4677 2569 4686 2543 4682 2478 1166 2465 1166 2535"/>
+                        </Shape>
+                        <String CONTENT="Koryak dolls are much like those of the Eskimo. Dolls representing women"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l13" HPOS="1157" VPOS="2600" WIDTH="3533" HEIGHT="95" BASELINE="1157 2660 4690 2660" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2660 1157 2695 4690 2695 4690 2660 4690 2600 1157 2600 1157 2660"/>
+                        </Shape>
+                        <String CONTENT="show underneath the coat the wide trousers of the combination-suit tucked"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l14" HPOS="1153" VPOS="2708" WIDTH="3537" HEIGHT="104" BASELINE="1157 2773 4690 2782" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2773 1153 2803 4682 2812 4690 2782 4686 2712 1157 2708 1157 2773"/>
+                        </Shape>
+                        <String CONTENT="into the boots; while the head has braids of hair, wool, or beads, attached"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l15" HPOS="1153" VPOS="2829" WIDTH="3537" HEIGHT="109" BASELINE="1157 2890 4690 2903" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2890 1153 2925 4682 2938 4690 2903 4686 2842 1157 2829 1157 2890"/>
+                        </Shape>
+                        <String CONTENT="on the side or at the back. Fig. 186, a, shows a doll representing a woman"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l16" HPOS="3043" VPOS="2951" WIDTH="1647" HEIGHT="104" BASELINE="3047 3016 4690 3024" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3047 3016 3043 3046 4682 3055 4690 3024 4686 2959 3047 2951 3047 3016"/>
+                        </Shape>
+                        <String CONTENT="with braids, but the long coat conceals"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l17" HPOS="3034" VPOS="3072" WIDTH="1500" HEIGHT="95" BASELINE="3039 3133 4534 3141" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3039 3133 3034 3159 4526 3167 4534 3141 4530 3081 3039 3072 3039 3133"/>
+                        </Shape>
+                        <String CONTENT="the wide trousers of the woman."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l18" HPOS="3138" VPOS="3167" WIDTH="1557" HEIGHT="139" BASELINE="3143 3267 4695 3254" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3143 3267 3143 3293 4664 3306 4669 3306 4673 3306 4677 3306 4677 3302 4695 3280 4695 3254 4690 3198 4586 3167 4582 3167 4578 3167 4573 3167 4569 3167 4539 3189 4517 3172 4517 3167 4513 3167 4508 3167 4504 3167 4500 3167 4495 3167 4465 3198 4101 3198 4053 3172 4049 3172 4044 3172 4040 3172 4036 3172 4031 3172 3997 3202 3884 3202 3828 3172 3823 3172 3819 3172 3693 3198 3663 3172 3658 3172 3654 3172 3650 3172 3645 3172 3641 3172 3598 3202 3541 3176 3537 3176 3533 3176 3329 3202 3160 3176 3156 3176 3151 3176 3147 3176 3147 3180 3143 3180 3138 3180 3143 3267"/>
+                        </Shape>
+                        <String CONTENT="Fig. 186, b and c, shows two dolls"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l19" HPOS="3039" VPOS="3323" WIDTH="1651" HEIGHT="113" BASELINE="3039 3379 4690 3379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4686 3323 3039 3323 3039 3379 3039 3405 3125 3431 3130 3431 3134 3436 3589 3436 3589 3431 3593 3431 3598 3431 3598 3427 3619 3410 3815 3431 3819 3431 4504 3410 4608 3431 4612 3431 4617 3431 4690 3405 4690 3379 4690 3336 4686 3323"/>
+                        </Shape>
+                        <String CONTENT="representing Koryak men, — one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l20" HPOS="3039" VPOS="3414" WIDTH="1651" HEIGHT="117" BASELINE="3043 3501 4690 3492" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3043 3501 3043 3531 4686 3527 4690 3492 4682 3436 4153 3414 4148 3414 3039 3436 3043 3501"/>
+                        </Shape>
+                        <String CONTENT="in a travelling-coat, and the other"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l21" HPOS="1166" VPOS="5083" WIDTH="3529" HEIGHT="130" BASELINE="1170 5187 4695 5169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4677 5109 4664 5104 4187 5083 4183 5083 4049 5104 3923 5083 3919 5083 3793 5109 3684 5087 3680 5087 3676 5087 3632 5109 3268 5087 3264 5087 3056 5109 2939 5087 2934 5087 2930 5087 2926 5087 2882 5113 2050 5091 2046 5091 2041 5091 2037 5091 2007 5117 1500 5096 1495 5096 1166 5113 1170 5187 1170 5213 4690 5195 4695 5169 4686 5109 4677 5109"/>
+                        </Shape>
+                        <String CONTENT="in a house-coat. No attention is paid to the face in making dolls. In c"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l22" HPOS="1170" VPOS="5204" WIDTH="3529" HEIGHT="130" BASELINE="1174 5304 4699 5286" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5304 1174 5334 4695 5317 4699 5286 4690 5230 4040 5204 4036 5204 3858 5226 3828 5204 3823 5204 3819 5204 3815 5204 3810 5204 3754 5230 3208 5208 3203 5208 3047 5230 2986 5208 2982 5208 2978 5208 2973 5208 2904 5234 2388 5213 2384 5213 2219 5234 2054 5213 2050 5213 1170 5243 1174 5304"/>
+                        </Shape>
+                        <String CONTENT="we find a particularly well carved and typical wooden face; but in b there"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l23" HPOS="1166" VPOS="5330" WIDTH="3537" HEIGHT="121" BASELINE="1170 5425 4703 5408" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5425 1170 5451 4699 5438 4703 5408 4695 5347 2934 5330 2930 5330 2926 5330 2878 5351 1192 5338 1187 5338 1183 5338 1179 5338 1179 5343 1166 5351 1170 5425"/>
+                        </Shape>
+                        <String CONTENT="is, instead of a head, a leather cone in the form of a sugar-loaf, with beads"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l24" HPOS="1166" VPOS="5455" WIDTH="3533" HEIGHT="117" BASELINE="1170 5546 4699 5529" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5546 1170 5572 4695 5559 4699 5529 4690 5468 2050 5455 2046 5455 2041 5455 1963 5477 1382 5460 1378 5460 1166 5481 1170 5546"/>
+                        </Shape>
+                        <String CONTENT="attached in the place of eyes. It is interesting to note that dolls are often"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l25" HPOS="1166" VPOS="5564" WIDTH="3533" HEIGHT="130" BASELINE="1170 5668 4699 5650" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5668 1170 5694 4695 5681 4699 5650 4686 5581 4469 5585 4430 5564 4426 5564 4421 5564 4417 5564 4261 5585 4153 5564 4148 5564 4144 5564 4053 5585 4001 5564 3997 5564 3992 5564 3988 5564 3914 5585 3862 5564 3858 5564 3854 5564 3702 5590 3541 5568 3537 5568 3398 5590 3355 5568 3351 5568 3346 5568 3134 5590 2991 5568 2986 5568 2839 5598 2471 5598 2397 5572 2393 5572 2388 5572 2384 5572 2336 5594 2085 5572 2080 5572 1421 5598 1343 5577 1339 5577 1335 5577 1166 5603 1170 5668"/>
+                        </Shape>
+                        <String CONTENT="made with conical heads in a way similar to that in which the Koryak and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l26" HPOS="1170" VPOS="5681" WIDTH="3030" HEIGHT="138" BASELINE="1174 5785 4200 5763" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5785 1174 5815 3589 5819 3593 5819 3598 5819 3602 5819 3632 5798 4196 5798 4200 5763 4179 5681 4144 5707 3871 5707 3823 5681 3819 5681 3815 5681 3663 5702 3611 5681 3606 5681 3602 5681 3598 5681 3593 5681 3593 5685 3589 5685 3572 5707 3104 5685 3099 5685 2978 5711 2657 5689 2653 5689 2349 5715 1777 5694 1773 5694 1500 5720 1374 5698 1369 5698 1365 5698 1361 5698 1326 5720 1218 5698 1213 5698 1209 5698 1205 5698 1170 5715 1174 5785"/>
+                        </Shape>
+                        <String CONTENT="the Kamchadal represent a certain class of “guardians” and spirits.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l27" HPOS="1408" VPOS="5806" WIDTH="3291" HEIGHT="117" BASELINE="1413 5897 4699 5889" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1413 5897 1413 5923 4695 5919 4699 5889 4695 5832 4625 5806 4621 5806 4617 5806 4612 5806 4560 5832 4356 5832 4330 5806 4326 5806 4322 5806 4317 5806 4313 5806 4261 5828 4157 5806 4153 5806 4148 5806 4062 5828 3936 5806 3932 5806 3927 5806 3841 5828 3667 5806 3663 5806 3303 5828 3251 5806 3247 5806 3242 5806 3238 5806 3186 5828 3130 5806 3125 5806 3121 5806 3117 5806 3047 5832 3000 5811 2995 5811 2991 5811 2830 5832 2687 5811 2683 5811 2679 5811 2618 5832 2514 5811 2510 5811 2505 5811 2453 5832 2306 5811 2302 5811 1408 5824 1413 5897"/>
+                        </Shape>
+                        <String CONTENT="Even more primitive is the doll of the Reindeer Koryak shown in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l28" HPOS="1170" VPOS="5923" WIDTH="3529" HEIGHT="152" BASELINE="1174 6027 4699 6001" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 6027 1174 6053 1556 6075 1560 6075 1807 6045 4695 6040 4699 6001 4690 5945 4075 5923 4070 5923 4066 5923 4062 5923 4031 5949 3776 5949 3715 5923 3710 5923 3706 5923 3702 5923 3697 5923 3671 5945 3611 5923 3606 5923 3602 5923 3598 5923 3511 5949 3277 5928 3273 5928 3268 5928 3221 5954 2982 5954 2943 5928 2939 5928 2934 5928 2930 5928 2926 5928 2848 5954 2813 5932 2809 5932 2804 5932 2800 5932 2796 5932 2713 5954 2640 5932 2635 5932 2631 5932 2627 5932 2557 5954 2349 5932 2345 5932 2341 5932 2284 5958 2184 5936 2180 5936 1989 5958 1907 5936 1903 5936 1898 5936 1677 5962 1526 5941 1521 5941 1408 5962 1170 5954 1174 6027"/>
+                        </Shape>
+                        <String CONTENT="Fig. 187. It is made of the hoof of a new-born reindeer, and represents a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l29" HPOS="1174" VPOS="6040" WIDTH="3525" HEIGHT="152" BASELINE="1179 6144 4699 6127" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4686 6071 4682 6062 4209 6040 4205 6040 4023 6062 3936 6040 3932 6040 3927 6040 3923 6040 3880 6062 3758 6045 3754 6045 3750 6045 3702 6071 3351 6071 3260 6045 3255 6045 3251 6045 3247 6045 3186 6066 3095 6045 3091 6045 3086 6045 3082 6045 3021 6066 2943 6045 2939 6045 2934 6045 2930 6045 2826 6071 2726 6049 2722 6049 2466 6071 2436 6049 2432 6049 2427 6049 2141 6049 2137 6049 2132 6049 2050 6075 2015 6053 2011 6053 2007 6053 2002 6053 1812 6075 1664 6053 1660 6053 1656 6053 1604 6075 1478 6053 1473 6053 1469 6053 1374 6075 1248 6053 1244 6053 1239 6053 1174 6075 1179 6144 1179 6192 2059 6166 3017 6183 3021 6183 3026 6183 3030 6183 3056 6162 3108 6183 3112 6183 3117 6183 3121 6183 3216 6162 3806 6183 3810 6183 4131 6179 4135 6179 4140 6179 4166 6157 4235 6179 4239 6179 4244 6183 4643 6183 4643 6179 4647 6179 4699 6153 4699 6127 4690 6071 4686 6071"/>
+                        </Shape>
+                        <String CONTENT="girl with her hair dressed. This doll, by its conventionalism, fully corre-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l30" HPOS="1174" VPOS="6170" WIDTH="2428" HEIGHT="122" BASELINE="1179 6257 3602 6248" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 6257 1179 6292 3598 6283 3602 6248 3593 6170 2384 6170 2380 6170 2202 6192 1408 6175 1404 6175 1174 6196 1179 6257"/>
+                        </Shape>
+                        <String CONTENT="sponds to the wooden limbs representing “guardians.”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-335_l31" HPOS="2640" VPOS="6326" WIDTH="611" HEIGHT="96" BASELINE="2644 6383 3251 6387" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2644 6383 2640 6417 3242 6422 3251 6387 3247 6331 2644 6326 2644 6383"/>
+                        </Shape>
+                        <String CONTENT="¹ See Part I, p. 38."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

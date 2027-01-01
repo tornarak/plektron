@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-191.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-191.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-191" HPOS="1166" VPOS="1187" WIDTH="3563" HEIGHT="5373"><TextLine ID="mz_2-191_l1" HPOS="2349" VPOS="1187" WIDTH="1218" HEIGHT="108" BASELINE="2354 1261 3567 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3537 1187 2349 1191 2349 1196 2354 1261 2354 1295 3563 1287 3567 1252 3554 1196 3537 1187"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l2" HPOS="4530" VPOS="1196" WIDTH="195" HEIGHT="99" BASELINE="4530 1265 4725 1265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4721 1196 4530 1196 4530 1265 4530 1295 4725 1295 4725 1265 4725 1200 4721 1196"/>
+                        </Shape>
+                        <String CONTENT="543"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l3" HPOS="1187" VPOS="1373" WIDTH="3538" HEIGHT="117" BASELINE="1187 1460 4725 1460" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 1378 1421 1378 1335 1395 1300 1382 1274 1382 1235 1382 1187 1395 1187 1460 1187 1490 4721 1490 4725 1460 4725 1399 4634 1373 4630 1373 4625 1373 4621 1373 4560 1395 4421 1373 4417 1373 3901 1395 3697 1373 3693 1373 3689 1373 3632 1395 3554 1373 3550 1373 3546 1373 3541 1373 3537 1373 3502 1395 3446 1373 3442 1373 3437 1373 3251 1395 3026 1373 3021 1373 2917 1395 2830 1373 2826 1373 2822 1373 2817 1373 2761 1395 2705 1373 2700 1373 2696 1373 2575 1395 2518 1373 2514 1373 2510 1373 2223 1395 2128 1373 2124 1373 2119 1373 2115 1373 2111 1373 2072 1399 1734 1399 1673 1373 1669 1373 1664 1373 1660 1373 1595 1395 1478 1378 1447 1378"/>
+                        </Shape>
+                        <String CONTENT="who live between the mouth of the Amur and Saghalin, of watching for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l4" HPOS="1179" VPOS="1495" WIDTH="3542" HEIGHT="117" BASELINE="1183 1581 4721 1573" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1581 1183 1612 4716 1607 4721 1573 4712 1516 2952 1495 2947 1495 2735 1516 1322 1499 1317 1499 1179 1521 1183 1581"/>
+                        </Shape>
+                        <String CONTENT="seals on the ice near the breathing-holes, or of placing nets near these holes."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l5" HPOS="1183" VPOS="1625" WIDTH="3533" HEIGHT="103" BASELINE="1187 1694 4716 1702" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 1694 1183 1720 4708 1728 4716 1702 4712 1642 1187 1625 1187 1694"/>
+                        </Shape>
+                        <String CONTENT="The sea does not freeze over in winter to any extent, and the narrow strip"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l6" HPOS="1179" VPOS="1733" WIDTH="3546" HEIGHT="117" BASELINE="1183 1819 4725 1811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1819 1183 1850 4721 1841 4725 1811 4716 1754 2952 1733 2947 1733 2943 1733 2900 1754 1261 1737 1257 1737 1252 1737 1179 1759 1183 1819"/>
+                        </Shape>
+                        <String CONTENT="of coast ice is often torn away by the wind. The violent winds of winter"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l7" HPOS="1179" VPOS="1880" WIDTH="3542" HEIGHT="91" BASELINE="1179 1941 4721 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 1941 1179 1971 4721 1971 4721 1941 4721 1880 1200 1880 1179 1941"/>
+                        </Shape>
+                        <String CONTENT="and the floating ice make trips in boats in winter dangerous or impossible."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l8" HPOS="1179" VPOS="1997" WIDTH="3546" HEIGHT="96" BASELINE="1179 2058 4725 2058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 2058 1179 2093 4725 2093 4725 2058 4725 1997 1200 1997 1179 2058"/>
+                        </Shape>
+                        <String CONTENT="For this reason there is no seal-hunting in winter either in the open sea or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l9" HPOS="1179" VPOS="2101" WIDTH="3546" HEIGHT="130" BASELINE="1179 2184 4725 2171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 2184 1179 2210 2024 2210 2202 2231 2206 2231 2210 2231 2263 2210 2349 2231 2354 2231 2358 2231 2362 2231 2367 2231 2397 2205 2965 2205 3000 2227 3004 2227 3008 2227 3013 2227 3242 2205 3338 2227 3342 2227 3346 2227 3658 2201 3789 2223 3793 2223 3797 2223 3888 2201 4109 2223 4114 2223 4721 2205 4725 2171 4716 2106 1374 2101 1369 2101 1196 2123 1179 2184"/>
+                        </Shape>
+                        <String CONTENT="on the ice. It is only by chance that every now and then a thong or ringed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l10" HPOS="1179" VPOS="2210" WIDTH="3546" HEIGHT="134" BASELINE="1179 2305 4725 2292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 2305 1179 2327 3528 2344 3533 2344 3537 2344 3589 2322 4690 2340 4695 2340 4699 2340 4703 2340 4725 2318 4725 2292 4716 2236 4478 2210 4473 2210 4469 2210 4465 2210 4430 2231 4387 2214 4382 2214 4378 2214 3442 2236 3329 2214 3325 2214 3320 2214 3316 2214 3286 2240 3008 2240 2900 2214 2895 2214 2891 2214 2887 2214 2848 2236 1556 2218 1552 2218 1547 2218 1504 2240 1322 2218 1317 2218 1196 2240 1179 2305"/>
+                        </Shape>
+                        <String CONTENT="seal is killed that goes astray on the coast ice or crosses over an isthmus"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l11" HPOS="1179" VPOS="2335" WIDTH="3542" HEIGHT="113" BASELINE="1179 2418 4721 2409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 2418 1179 2448 4716 2448 4721 2409 4712 2353 1205 2335 1179 2418"/>
+                        </Shape>
+                        <String CONTENT="between two bays. In Gishiga Bay, where many coves freeze over to a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l12" HPOS="1179" VPOS="2457" WIDTH="3542" HEIGHT="112" BASELINE="1183 2543 4721 2535" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2543 1183 2569 4716 2565 4721 2535 4712 2474 1365 2457 1361 2457 1179 2478 1183 2543"/>
+                        </Shape>
+                        <String CONTENT="much greater extent than the open coasts of Penshina Bay, seal-hunting in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l13" HPOS="1179" VPOS="2574" WIDTH="3542" HEIGHT="134" BASELINE="1183 2656 4721 2647" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2656 1183 2686 2132 2708 2137 2708 2713 2686 2817 2708 2822 2708 3134 2704 3138 2704 3143 2704 3173 2682 3368 2704 3372 2704 4716 2682 4721 2647 4712 2582 1265 2574 1261 2574 1257 2574 1179 2595 1183 2656"/>
+                        </Shape>
+                        <String CONTENT="winter at breathing-holes would probably be possible. In excavating old"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l14" HPOS="1179" VPOS="2686" WIDTH="3542" HEIGHT="135" BASELINE="1183 2782 4721 2773" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2782 1183 2812 4712 2821 4721 2773 4712 2712 3593 2686 3589 2686 3481 2708 3433 2686 3429 2686 3424 2686 3216 2708 3160 2686 3156 2686 3151 2686 3017 2708 2956 2686 2952 2686 2947 2686 2943 2686 2852 2712 2709 2691 2705 2691 2076 2712 1330 2691 1326 2691 1179 2717 1183 2782"/>
+                        </Shape>
+                        <String CONTENT="underground houses of the Maritime Koryak south of Gishiga I found, among"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l15" HPOS="1179" VPOS="2838" WIDTH="3537" HEIGHT="108" BASELINE="1179 2894 4716 2894" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 2894 1179 2920 1539 2946 1543 2946 1937 2925 2505 2946 2510 2946 4712 2925 4716 2894 4712 2838 1200 2838 1179 2894"/>
+                        </Shape>
+                        <String CONTENT="other fragments of bone implements, a round piece of antler of a fawn."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l16" HPOS="1179" VPOS="2933" WIDTH="3542" HEIGHT="122" BASELINE="1183 3020 4721 3011" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3020 1183 3055 4716 3046 4721 3011 4712 2951 1222 2933 1218 2933 1213 2933 1209 2933 1179 2946 1183 3020"/>
+                        </Shape>
+                        <String CONTENT="According to my Russianized Koryak companions, it might have served as an"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l17" HPOS="1179" VPOS="3076" WIDTH="3542" HEIGHT="91" BASELINE="1179 3133 4721 3133" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 3133 1179 3167 4721 3167 4721 3133 4721 3076 1200 3076 1179 3133"/>
+                        </Shape>
+                        <String CONTENT="ice-scratcher, such as are employed by the Chukchee and Eskimo in seal-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l18" HPOS="1179" VPOS="3172" WIDTH="3550" HEIGHT="117" BASELINE="1179 3258 4729 3250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 3258 1179 3289 4725 3280 4729 3250 4721 3189 1209 3172 1205 3172 1179 3258"/>
+                        </Shape>
+                        <String CONTENT="hunting in winter.¹ At the present time, with the exception of the Russianized"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l19" HPOS="1179" VPOS="3293" WIDTH="3550" HEIGHT="112" BASELINE="1179 3379 4729 3371" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 3379 1179 3405 4725 3397 4729 3371 4721 3310 1209 3293 1205 3293 1179 3379"/>
+                        </Shape>
+                        <String CONTENT="Koryak of the settlement Nayakhan, there are no Koryak villages on the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l20" HPOS="1170" VPOS="3405" WIDTH="3559" HEIGHT="135" BASELINE="1174 3501 4729 3492" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 3501 1174 3522 4686 3540 4690 3540 4695 3540 4699 3540 4729 3518 4729 3492 4721 3431 4053 3405 4049 3405 4044 3405 3975 3427 3923 3405 3919 3405 3914 3405 3910 3405 3845 3427 3793 3405 3789 3405 3784 3405 3676 3427 3589 3405 3585 3405 3580 3405 3576 3405 3485 3427 3424 3405 3420 3405 3416 3405 3411 3405 3368 3427 3316 3405 3312 3405 3307 3405 3095 3427 2969 3405 2965 3405 2960 3405 2956 3405 2921 3431 2822 3410 2817 3410 2813 3410 2726 3431 2367 3410 2362 3410 2132 3431 2020 3410 2015 3410 2011 3410 1950 3431 1647 3410 1643 3410 1638 3410 1634 3410 1608 3431 1547 3410 1543 3410 1539 3410 1170 3436 1174 3501"/>
+                        </Shape>
+                        <String CONTENT="coast of Gishiga Bay; while the Russians and the Russianized Koryak hunt"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l21" HPOS="1170" VPOS="3531" WIDTH="2384" HEIGHT="117" BASELINE="1174 3618 3554 3609" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 3618 1174 3648 3550 3639 3554 3609 3546 3553 2358 3531 2354 3531 2349 3531 2297 3553 1196 3535 1192 3535 1187 3535 1183 3535 1183 3540 1170 3548 1174 3618"/>
+                        </Shape>
+                        <String CONTENT="for sea-mammals only incidentally, even in summer."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l22" HPOS="1387" VPOS="3670" WIDTH="3329" HEIGHT="104" BASELINE="1391 3739 4716 3730" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 3739 1391 3774 4712 3765 4716 3730 4703 3670 1387 3674 1391 3739"/>
+                        </Shape>
+                        <String CONTENT="At present, guns, nets, and harpoons are employed in hunting thong-seal."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l23" HPOS="1179" VPOS="3787" WIDTH="3537" HEIGHT="108" BASELINE="1183 3860 4716 3847" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3860 1183 3891 4708 3895 4716 3847 4708 3791 1179 3787 1183 3860"/>
+                        </Shape>
+                        <String CONTENT="Though guns, as will be seen later, are nowadays common enough among"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l24" HPOS="1174" VPOS="3891" WIDTH="3547" HEIGHT="117" BASELINE="1174 3973 4721 3973" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 3973 1174 4008 4721 4008 4721 3973 4716 3891 1174 3908 1174 3973"/>
+                        </Shape>
+                        <String CONTENT="the Koryak, they are used but little in seal-hunting. In deep water a seal, if"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l25" HPOS="1170" VPOS="4003" WIDTH="3542" HEIGHT="135" BASELINE="1174 4099 4712 4086" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 4099 1174 4138 4708 4138 4712 4086 4703 4025 3628 4003 3624 4003 3520 4025 2523 4008 2518 4008 1170 4029 1174 4099"/>
+                        </Shape>
+                        <String CONTENT="it is not very fat, sinks immediately when killed by a bullet; if only wounded,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l26" HPOS="1170" VPOS="4138" WIDTH="3546" HEIGHT="108" BASELINE="1174 4216 4716 4203" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 4216 1174 4246 4712 4242 4716 4203 4703 4138 1170 4151 1174 4216"/>
+                        </Shape>
+                        <String CONTENT="it escapes. In shallow water, when hunted with the gun, it must be killed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l27" HPOS="1170" VPOS="4251" WIDTH="3542" HEIGHT="117" BASELINE="1174 4337 4712 4324" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 4337 1174 4368 4708 4359 4712 4324 4703 4268 2458 4251 2453 4251 1170 4277 1174 4337"/>
+                        </Shape>
+                        <String CONTENT="on the spot, else the wounded seal will succeed in getting away to the sea."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l28" HPOS="1179" VPOS="4363" WIDTH="3546" HEIGHT="130" BASELINE="1179 4459 4725 4446" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 4459 1179 4493 4721 4480 4725 4446 4716 4385 3541 4363 3537 4363 3533 4363 3528 4363 3502 4385 1209 4372 1205 4372 1179 4459"/>
+                        </Shape>
+                        <String CONTENT="Not infrequently even a seal killed outright is carried out to sea by the current"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l29" HPOS="1170" VPOS="4506" WIDTH="3546" HEIGHT="100" BASELINE="1170 4571 4716 4563" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4571 1170 4606 4712 4597 4716 4563 4703 4506 1187 4511 1170 4571"/>
+                        </Shape>
+                        <String CONTENT="of the river or by the tide, and cannot be found after the water has receded."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l30" HPOS="1391" VPOS="4602" WIDTH="3334" HEIGHT="125" BASELINE="1395 4697 4725 4688" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 4697 1395 4727 4721 4719 4725 4688 4721 4623 4695 4602 4690 4602 4686 4602 4682 4602 4677 4602 4673 4602 4638 4623 4235 4602 4231 4602 4226 4602 4222 4602 4192 4628 3884 4628 3828 4602 3823 4602 3819 4602 3702 4623 3611 4602 3606 4602 3602 4602 3498 4623 3437 4602 3433 4602 3429 4602 3424 4602 3420 4602 3398 4623 3372 4602 3368 4602 3364 4602 3160 4602 3156 4602 3151 4602 3052 4628 2995 4606 2991 4606 2787 4606 2783 4606 2778 4606 2774 4606 2748 4628 2644 4606 2640 4606 2635 4606 2631 4606 2596 4628 2527 4606 2523 4606 2518 4606 2514 4606 2449 4628 2158 4606 2154 4606 1391 4623 1395 4697"/>
+                        </Shape>
+                        <String CONTENT="When detained by a gale in Atykino Bay² for five days, we hit spotted"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l31" HPOS="1170" VPOS="4727" WIDTH="3559" HEIGHT="139" BASELINE="1170 4818 4729 4805" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4818 1170 4844 1790 4866 1794 4866 4725 4836 4729 4805 4721 4732 3255 4727 3251 4727 3082 4749 2817 4727 2813 4727 2809 4727 2804 4727 2774 4749 2592 4727 2588 4727 2583 4727 2579 4727 2549 4749 2215 4732 2210 4732 2072 4753 1916 4732 1911 4732 1907 4732 1903 4732 1868 4758 1400 4758 1322 4732 1317 4732 1313 4732 1179 4758 1170 4818"/>
+                        </Shape>
+                        <String CONTENT="seals many a time with our Winchester and Berdan rifles, but only two of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l32" HPOS="1170" VPOS="4857" WIDTH="3546" HEIGHT="109" BASELINE="1170 4940 4716 4922" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4940 1170 4966 4712 4957 4716 4922 4708 4857 1200 4857 1196 4857 1170 4940"/>
+                        </Shape>
+                        <String CONTENT="them were found at low water. The gun is of service only when the seal"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l33" HPOS="1170" VPOS="4974" WIDTH="1643" HEIGHT="113" BASELINE="1170 5057 2813 5048" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5057 1170 5087 2809 5078 2813 5048 2804 4992 1196 4974 1170 5057"/>
+                        </Shape>
+                        <String CONTENT="is ashore and far away from water."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l34" HPOS="1387" VPOS="5109" WIDTH="3334" HEIGHT="99" BASELINE="1391 5178 4721 5169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 5178 1391 5208 4716 5208 4721 5169 4712 5109 1387 5109 1391 5178"/>
+                        </Shape>
+                        <String CONTENT="In summer and autumn, when seals enter the river-mouths and bays,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l35" HPOS="1170" VPOS="5208" WIDTH="3546" HEIGHT="117" BASELINE="1170 5299 4716 5286" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5299 1170 5325 4712 5317 4716 5286 4708 5226 2380 5208 2375 5208 2271 5230 1209 5213 1205 5213 1200 5213 1196 5213 1179 5217 1170 5299"/>
+                        </Shape>
+                        <String CONTENT="they are hunted with nets. In autumn, seal-nets are set up mainly to catch"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l36" HPOS="1170" VPOS="5330" WIDTH="3542" HEIGHT="112" BASELINE="1174 5412 4712 5403" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5412 1174 5442 4708 5438 4712 5403 4703 5347 1213 5330 1209 5330 1205 5330 1200 5330 1170 5343 1174 5412"/>
+                        </Shape>
+                        <String CONTENT="thong-seals. The net is netted of thongs made of the hide of thong-seals."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l37" HPOS="1170" VPOS="5442" WIDTH="3551" HEIGHT="135" BASELINE="1174 5542 4721 5525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5542 1174 5568 3828 5577 3832 5577 4716 5551 4721 5525 4712 5464 3845 5442 3841 5442 3836 5442 3776 5464 3424 5447 3420 5447 1170 5468 1174 5542"/>
+                        </Shape>
+                        <String CONTENT="Fig. 85, c shows three meshes of such a net and the method of making the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l38" HPOS="1174" VPOS="5568" WIDTH="3542" HEIGHT="121" BASELINE="1174 5655 4716 5655" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5655 1174 5685 4712 5689 4716 5655 4716 5594 4456 5568 4452 5568 4244 5590 4140 5568 4135 5568 3971 5590 3910 5568 3906 5568 3520 5568 3515 5568 3511 5568 3507 5568 3476 5594 3095 5594 3060 5568 3056 5568 3052 5568 3047 5568 3043 5568 2991 5590 2965 5568 2960 5568 2956 5568 2952 5568 2947 5568 2852 5590 2666 5568 2661 5568 2657 5568 2570 5590 2492 5568 2488 5568 2484 5568 2371 5590 2254 5568 2250 5568 2093 5590 2015 5568 2011 5568 2007 5568 1903 5590 1807 5568 1803 5568 1799 5568 1794 5568 1729 5590 1656 5568 1651 5568 1647 5568 1174 5581 1174 5655"/>
+                        </Shape>
+                        <String CONTENT="knots. The length of the side of a mesh is 23 cm.; the length of the whole net,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l39" HPOS="1179" VPOS="5681" WIDTH="3542" HEIGHT="130" BASELINE="1183 5785 4721 5763" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5785 1183 5811 4716 5789 4721 5763 4712 5707 4166 5681 4161 5681 4157 5681 4070 5702 4018 5681 4014 5681 4010 5681 3841 5707 3750 5685 3745 5685 3741 5685 3290 5711 2627 5689 2622 5689 2462 5715 1920 5694 1916 5694 1911 5694 1907 5694 1877 5720 1508 5698 1504 5698 1356 5720 1218 5702 1213 5702 1209 5702 1205 5702 1179 5715 1183 5785"/>
+                        </Shape>
+                        <String CONTENT="13 metres; its height, 14 meshes. These nets are placed in riverestuaries"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l40" HPOS="1170" VPOS="5802" WIDTH="3551" HEIGHT="143" BASELINE="1170 5897 4721 5884" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5897 1170 5923 2119 5923 2328 5945 2332 5945 2336 5945 2341 5945 2371 5919 2921 5919 2952 5941 2956 5941 2960 5941 2965 5941 3112 5919 3299 5941 3303 5941 3307 5941 3351 5919 3459 5941 3463 5941 3468 5941 3472 5941 3502 5919 4578 5936 4582 5936 4586 5936 4591 5936 4617 5915 4673 5936 4677 5936 4682 5936 4686 5936 4690 5936 4721 5910 4721 5884 4712 5828 4582 5802 4578 5802 4573 5802 4526 5824 3893 5802 3888 5802 3776 5824 3554 5802 3550 5802 3546 5802 3541 5802 3511 5828 3195 5806 3190 5806 3034 5828 2960 5806 2956 5806 2952 5806 2947 5806 2943 5806 2913 5828 2124 5811 2119 5811 1985 5832 1920 5811 1916 5811 1911 5811 1907 5811 1903 5811 1872 5832 1725 5811 1721 5811 1716 5811 1660 5832 1547 5811 1543 5811 1539 5811 1534 5811 1504 5837 1187 5837 1170 5897"/>
+                        </Shape>
+                        <String CONTENT="or on the beach. They are set at low tide by driving into the ground a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l41" HPOS="1170" VPOS="5923" WIDTH="3542" HEIGHT="148" BASELINE="1170 6014 4712 6006" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 6014 1170 6045 1812 6045 1842 6066 1846 6066 1851 6066 1855 6071 2375 6071 2375 6066 2380 6066 2384 6066 2414 6045 4708 6045 4712 6006 4703 5949 4473 5923 4469 5923 4465 5923 4413 5945 4304 5923 4300 5923 4166 5945 3975 5923 3971 5923 3966 5923 3897 5945 3806 5923 3802 5923 3797 5923 3667 5945 3572 5923 3567 5923 3563 5923 3390 5945 2869 5928 2865 5928 2861 5928 2856 5928 2822 5949 2765 5928 2761 5928 2757 5928 2037 5949 1855 5928 1851 5928 1846 5928 1799 5949 1465 5928 1460 5928 1187 5954 1170 6014"/>
+                        </Shape>
+                        <String CONTENT="row of stakes (Fig. 85, b), to which the nets are tied. The floats (Fig. 85, a,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l42" HPOS="1378" VPOS="6240" WIDTH="2332" HEIGHT="91" BASELINE="1378 6296 3710 6296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 6296 1378 6331 3710 6331 3710 6296 3710 6240 1378 6240 1378 6296"/>
+                        </Shape>
+                        <String CONTENT="¹ See Bogoras, The Chukchee, Vol. VII of this series, Fig. 36, b, c, p. 199."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l43" HPOS="1369" VPOS="6318" WIDTH="3291" HEIGHT="95" BASELINE="1374 6378 4660 6370" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1374 6378 1374 6413 4660 6404 4660 6370 4647 6318 1369 6322 1374 6378"/>
+                        </Shape>
+                        <String CONTENT="² Atykino Bay lies midway between the mouths of Gishiga and Nayakhan Rivers (See Plate XXIX, Fig. 2)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-191_l44" HPOS="1166" VPOS="6461" WIDTH="1582" HEIGHT="99" BASELINE="1166 6517 2748 6517" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 6517 1166 6560 2748 6560 2748 6517 2748 6461 1166 6461 1166 6517"/>
+                        </Shape>
+                        <String CONTENT="69—JESUP NORTH PACIFIC EXPED., VOL. VI, PART 2."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

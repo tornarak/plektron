@@ -1,0 +1,76 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "114"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "which are sent to the dead in the next world. At present the Reindeer Koryak"
+  },
+  "3": {
+   "text": "of Taigonos content themselves, on the whole, with sending presents to the"
+  },
+  "4": {
+   "text": "next world by those who have died recently, as is done by the Maritime"
+  },
+  "5": {
+   "text": "Koryak. I have not observed any other manifestations of an ancestral cult"
+  },
+  "6": {
+   "text": "among the Koryak. There are indications that other forms of disposing of"
+  },
+  "7": {
+   "text": "the dead once existed. Two small rough wooden carvings representing female"
+  },
+  "8": {
+   "text": "figures (Fig. 56) — one with a child on her back, and the other one with"
+  },
+  "9": {
+   "text": "two children (one on her back, and the other at her breast) — were obtained"
+  },
+  "10": {
+   "text": "by Mr. Bogoras of two Koryak women from Alutor, who laughed, when giving"
+  },
+  "11": {
+   "text": "them away to him, as one would laugh at a thing which has lost all its sacred-"
+  },
+  "12": {
+   "text": "ness. According to the statement of these women, however, the figures represent"
+  },
+  "13": {
+   "text": "their female ancestor, who was buried, or, to be more exact, who was left dead"
+  },
+  "14": {
+   "text": "in her house, together with her child. That such a form of disposing of the"
+  },
+  "15": {
+   "text": "dead was in existence in olden times, may also be observed from the myths¹",
+   "second": {
+    "95": {
+     "read": "myths¹",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "and from one tradition about Big-Raven (Quikɪnn˙aˊqu), according to which he",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "Quikɪnn˙aˊqu": "Big-Raven"
+   }
+  },
+  "17": {
+   "text": "requested his children to leave him alone in his house after his death."
+  },
+  "18": {
+   "text": "¹ Tale 65."
+  }
+ }
+}

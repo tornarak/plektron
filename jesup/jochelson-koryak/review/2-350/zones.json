@@ -1,0 +1,13 @@
+{"ref": "2-350",
+ "reviewed": {"file": "mz/zones/koryak-2-350.xml", "bands_sha256": "45ca653062d08fe0f3a8421efde935c7eb16a4d42ca26f999d210fe30917a8af",
+              "lines_sha256": "f07fae6ec8076ab3fb5ecec6285b5e92e22690aeecd3b83355dccb3d1854b2b4"},
+ "bands": 7,
+ "edits": [
+   {"op": "merge", "band": 4, "why": "lines 14-15 are the end of the sentence opened at line 7 ('These figures may be seen on the two funeral quivers before mentioned... Alaskan Eskimo.'), set in the narrow column beside the figure; beside a figure the paragraph is one band, so the machine's MainZone-P at the narrow-column continuation contradicts the convention"},
+   {"op": "absorb", "line": 10, "into": "above", "why": "narrow-column line beside the figure, in no band; it continues the paragraph of line 7 ('on the two / funeral quivers before men-')"},
+   {"op": "absorb", "line": 11, "into": "above", "why": "narrow-column line beside the figure, in no band; continues the paragraph of line 7 ('mentioned. Embroidered figures')"},
+   {"op": "absorb", "line": 12, "into": "above", "why": "narrow-column line beside the figure, in no band; continues the paragraph of line 7 ('of this kind are found on')"},
+   {"op": "absorb", "line": 13, "into": "above", "why": "narrow-column line beside the figure, in no band; continues the paragraph of line 7 ('ancient Chukchee quivers')"}
+ ],
+ "notes": [],
+ "questions": []}

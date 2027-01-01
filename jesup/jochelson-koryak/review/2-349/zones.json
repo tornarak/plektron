@@ -1,0 +1,9 @@
+{"ref": "2-349",
+ "reviewed": {"file": "mz/zones/koryak-2-349.xml", "bands_sha256": "cce0082668baaab3be2fcf0db5d14ad55ddabc5edf38512e530be070ba0a2033",
+              "lines_sha256": "e06387d2aa5ca0524ff44406eb8a63bd436ac74e4abfe62ea8b419de13f1d12f"},
+ "bands": 9,
+ "edits": [
+   {"op": "merge", "band": 9, "why": "line 29 is flush at the left margin (hpos 1278, like the continuations of every other paragraph) and continues the sentence opened by the indented line 28 (hpos 1513, 'The designs made in slit-embroidery have been described before, and / it has been stated…'); it is no paragraph start, so band 9 belongs to band 8"}
+ ],
+ "notes": [],
+ "questions": []}

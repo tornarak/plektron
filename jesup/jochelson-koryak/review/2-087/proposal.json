@@ -1,0 +1,181 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "455",
+   "note": "a tiny ink speck above the right of the last 5, which the draft read as a 7; the folio prints 455",
+   "class": "artifact",
+   "second": {
+    "50": {
+     "read": "455",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "2": {
+   "text": "are placed on the poles g (see Figs. 61, 62). This structure (see Plate"
+  },
+  "3": {
+   "text": "XXII, Fig. 2), consisting of three parts g, h, d (Fig. 61), has the appearance"
+  },
+  "4": {
+   "text": "of a funnel, or of an umbrella turned upside down, and placed over the"
+  },
+  "5": {
+   "text": "square frame on top of the roof. This funnel is called, in the Koryak"
+  },
+  "6": {
+   "text": "language, tiˊvotɪl, and is built for the purpose of protecting the upper entrance",
+   "native": "tiˊvotɪl",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "second": {
+    "18": {
+     "read": "tiˊvotɪl,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "to the underground"
+  },
+  "8": {
+   "text": "house from the"
+  },
+  "9": {
+   "text": "drifting snow piled"
+  },
+  "10": {
+   "text": "up by the raging"
+  },
+  "11": {
+   "text": "winter storms. The"
+  },
+  "12": {
+   "text": "snow driven by the"
+  },
+  "13": {
+   "text": "gale from any point"
+  },
+  "14": {
+   "text": "of the compass"
+  },
+  "15": {
+   "text": "whatsoever strikes"
+  },
+  "16": {
+   "text": "against the lower"
+  },
+  "17": {
+   "text": "part of the funnel,"
+  },
+  "18": {
+   "text": "and is scattered in"
+  },
+  "19": {
+   "text": "all directions."
+  },
+  "20": {
+   "text": "Inside of the fun-"
+  },
+  "21": {
+   "text": "nel is the square"
+  },
+  "22": {
+   "text": "upper roof with"
+  },
+  "23": {
+   "text": "the square winter"
+  },
+  "24": {
+   "text": "entrance in the mid-"
+  },
+  "25": {
+   "text": "dle (see Fig. 62)."
+  },
+  "26": {
+   "text": "The upper roof (Fig. 62, l) consists of logs covering the frame made of the"
+  },
+  "27": {
+   "text": "four top beams, and forms the bottom of the walls of the funnel. In the"
+  },
+  "28": {
+   "text": "middle of the roof a square well-shaped opening, each side of which is about"
+  },
+  "29": {
+   "text": "1 metre long, is made. This is the winter entrance (činaˊugičñɪn), through",
+   "native": "činaˊugičñɪn",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A",
+   "second": {
+    "79": {
+     "read": "(činaˊugičñɪn),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "which, by descending a ladder (yičig̣it), people enter the house (Figs. 61, 62, E).",
+   "native": "yičig̣it",
+   "resolved": "č = c+U+030C | g̣ = g+U+0323",
+   "second": {
+    "42": {
+     "read": "(yičig̣it),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "This opening serves at the same time as a smoke-hole. The poles of the"
+  },
+  "32": {
+   "text": "flat roof are double, like those of the slanting roof, and the open spaces and"
+  },
+  "33": {
+   "text": "crevices between them are filled with dry grass and earth."
+  },
+  "34": {
+   "text": "One side of the funnel, which is above the roof of the narrow passage"
+  },
+  "35": {
+   "text": "serving as an entrance-room (Fig. 62, V), is narrower and lower than the"
+  },
+  "36": {
+   "text": "others. A ladder is placed against it for the purpose of getting up from the"
+  },
+  "37": {
+   "text": "roof of the entrance-room to the upper roof of the house (see Part I, Plate"
+  },
+  "38": {
+   "text": "VIII, Fig. 1; see also Plate XXIII, Fig. 2). The entrance-room is a narrow"
+  },
+  "39": {
+   "text": "covered passage leading into the house. It is also excavated. Four short",
+   "second": {
+    "95": {
+     "read": "short",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "straight posts are driven into the ground, with stakes placed between them,"
+  },
+  "41": {
+   "text": "forming two side-walls. A low door is made in the front wall. The wall of"
+  },
+  "42": {
+   "text": "the house serves as the rear wall of the ante-room. A small door is placed"
+  },
+  "43": {
+   "text": "in that wall also. Both doors turn on wooden hinges. Cross-beams are"
+  },
+  "44": {
+   "text": "58—JESUP NORTH PACIFIC EXPED., VOL. VI. PART 2."
+  }
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "153"
+  },
+  "2": {
+   "text": "They gave Yiñeˊa-ñeˊut to Seal, who took her to his home, took off her",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "They gave {Yin~e'a-n~e'ut} to Seal, who took her to his home, took off her"
+  },
+  "3": {
+   "text": "reindeer-skin coat, and put a seal-skin on her. After some time Seal took a"
+  },
+  "4": {
+   "text": "dislike to Yiñeˊa-ñeˊut. When he was angry with her, he would take a knife,",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "dislike to {Yin~e'a-n~e'ut}. When he was angry with her, he would take a knife,"
+  },
+  "5": {
+   "text": "with which he would slash her.",
+   "note": "comma-shaped speck and a smaller dot after the final period",
+   "class": "artifact"
+  },
+  "6": {
+   "text": "Creator was singing Seal’s song day and night. Once he thought of Yiñeˊa-",
+   "native": "Yiñeˊa-",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "Creator was singing Seal’s song day and night. Once he thought of {Yin~e'a}-",
+   "second": {
+    "94": {
+     "read": "Yiñeˊa-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Yiñeˊañeˊut": "Yiñeˊa- at line end, ñeˊut on next line (hyphen printed)"
+   }
+  },
+  "7": {
+   "text": "ñeˊut, and said to Mitiˊ, “I am going to visit our daughter.” He went.",
+   "native": "ñeˊut Mitiˊ",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "{?n~e'ut}, and said to {Miti'}, “I am going to visit our daughter.” He went."
+  },
+  "8": {
+   "text": "Seeing that Creator was coming, Seal tied up Yiñeˊa-ñeˊut’s tongue at its",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "Seeing that Creator was coming, Seal tied up {Yin~e'a-n~e'ut}’s tongue at its"
+  },
+  "9": {
+   "text": "root with sinew, so that she should not be able to tell her father how she"
+  },
+  "10": {
+   "text": "was being maltreated. Seal’s sister, by rubbing her body against that of"
+  },
+  "11": {
+   "text": "Yiñeˊa-ñeˊut, assumed the shape of Yiñeˊa-ñeˊut as she had looked when she",
+   "native": "Yiñeˊa-ñeˊut Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "{Yin~e'a-n~e'ut}, assumed the shape of {Yin~e'a-n~e'ut} as she had looked when she"
+  },
+  "12": {
+   "text": "left her father. Then Seal said to his sister, “Come and sit down near me,"
+  },
+  "13": {
+   "text": "in Yiñeˊa-ñeˊut’s place.” It was hard to recognize the real Yiñeˊa-ñeˊut now,",
+   "native": "Yiñeˊa-ñeˊut Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "in {Yin~e'a-n~e'ut}’s place.” It was hard to recognize the real {Yin~e'a-n~e'ut} now,"
+  },
+  "14": {
+   "text": "clothed in a seal-skin, and scarred and wounded."
+  },
+  "15": {
+   "text": "When Creator arrived at the settlement of the Seals, they warned him,"
+  },
+  "16": {
+   "text": "pointing at Yiñeˊa-ñeˊut: “Look out for this Seal! Don’t go near her: she",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "pointing at {Yin~e'a-n~e'ut}: “Look out for this Seal! Don’t go near her: she"
+  },
+  "17": {
+   "text": "bites.” Yiñeˊa-ñeˊut wished to go to her father, to show him that her tongue",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "bites.” {Yin~e'a-n~e'ut} wished to go to her father, to show him that her tongue"
+  },
+  "18": {
+   "text": "had been tied; but he kept moving away from her. And the Seals would"
+  },
+  "19": {
+   "text": "strike her hands and feet with knives."
+  },
+  "20": {
+   "text": "When they got ready to go to bed, the Seals warned Creator again:"
+  },
+  "21": {
+   "text": "“If this Seal should try to crawl up to you at night, call us: she might bite"
+  },
+  "22": {
+   "text": "you all over.” At night, Yiñeˊa-ñeˊut approached her father, took his hand,",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "you all over.” At night, {Yin~e'a-n~e'ut} approached her father, took his hand,"
+  },
+  "23": {
+   "text": "and put it into her mouth, that he might untie her tongue; but he cried,"
+  },
+  "24": {
+   "text": "“Look here! she wants to bite off my hand.” The Seals woke up, and thrashed"
+  },
+  "25": {
+   "text": "Yiñeˊa-ñeˊut with sticks.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "{Yin~e'a-n~e'ut} with sticks."
+  },
+  "26": {
+   "text": "On the following morning, Creator got up and went home. Upon his"
+  },
+  "27": {
+   "text": "arrival, he said to his people, “In the Seal settlement lives some kind of a Seal"
+  },
+  "28": {
+   "text": "woman, whose hands and feet are all cut up, and they say that she bites."
+  },
+  "29": {
+   "text": "She nearly bit off my hand.” Emeˊmqut suspected that it was Yiñeˊa-ñeˊut,",
+   "native": "Emeˊmqut Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "She nearly bit off my hand.” {Eme'mqut} suspected that it was {Yin~e'a-n~e'ut},"
+  },
+  "30": {
+   "text": "and said, “I shall go to the Seal settlement to-morrow, and see who she is.”"
+  },
+  "31": {
+   "text": "On the next morning, Emeˊmqut got up, hitched the reindeer to his sledge,",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "On the next morning, {Eme'mqut} got up, hitched the reindeer to his sledge,"
+  },
+  "32": {
+   "text": "and drove off. He came to the Seals; and they said to him immediately,"
+  },
+  "33": {
+   "text": "“Look out for this woman! She eats human beings. We beat her, and do"
+  },
+  "34": {
+   "text": "not let her throw herself upon people.” They went to bed. At night, when"
+  },
+  "35": {
+   "text": "all had gone to sleep, Yiñeˊa-ñeˊut came up to her brother, took his hand, and",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "all had gone to sleep, {Yin~e'a-n~e'ut} came up to her brother, took his hand, and"
+  },
+  "36": {
+   "text": "put it into her mouth. He felt in her mouth, and noticed that the root of her"
+  },
+  "37": {
+   "text": "tongue was tied up with sinew. He untied her tongue. Then she told him,"
+  },
+  "38": {
+   "text": "“I am your sister Yiñeˊa-ñeˊut. As soon as I came here, the Seals took a",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "“I am your sister {Yin~e'a-n~e'ut}. As soon as I came here, the Seals took a"
+  },
+  "39": {
+   "text": "dislike to me. They took off my clothes, and pulled a raw seal-skin over me;"
+  },
+  "40": {
+   "text": "they beat me constantly, and cut my hands with knives. Now they have tied"
+  },
+  "41": {
+   "text": "up my tongue, that I should not be able to tell you and father how I have been"
+  },
+  "42": {
+   "text": "maltreated.” Then Emeˊmqut said to his sister, “To-morrow, when I get ready",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "maltreated.” Then {Eme'mqut} said to his sister, “To-morrow, when I get ready"
+  },
+  "43": {
+   "text": "to leave here, throw yourself upon my sledge, and I will drive you home.”"
+  },
+  "44": {
+   "text": "20—JESUP NORTH PACIFIC EXPED., VOL. VI."
+  }
+ }
+}

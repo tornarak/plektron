@@ -1,0 +1,4 @@
+{"page": [6000, 7800], "fixes": [
+  {"op": "drop", "line": [4643, 2418, 4699, 2552], "note": "line 12 is the final word 'I' of the same printed row as line 11, a second number over one printed line; its print is held by the reboxed line 11, so this number is dropped.", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [1205, 2431, 4599, 2548], "to": [1195, 2412, 4712, 2558], "note": "line 11's box ends after 'me.' (x=4599) while line 12's box holds 'I' (x=4643-4699) on the same printed row (vpos 2431/2418, same baseline); the row reads '...along with me. I', so one box round the whole printed row.", "by": "model:deepseek-v4p1-flash-1214"}
+]}

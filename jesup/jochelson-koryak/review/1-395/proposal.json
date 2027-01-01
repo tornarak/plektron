@@ -1,0 +1,208 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "351"
+  },
+  "2": {
+   "text": "It may be of interest to compare here the Indian tale¹ of a man whose body"
+  },
+  "3": {
+   "text": "is covered with mouths that laugh and cry at the same time, with the Buryat"
+  },
+  "4": {
+   "text": "tale of Khan-Guzhir,² in which a monster with fifty-eight heads comes out of"
+  },
+  "5": {
+   "text": "the sea. Some talk, others sing, still others smoke, and the rest propose"
+  },
+  "6": {
+   "text": "riddles to one another. This passage, with the same details, is found in the"
+  },
+  "7": {
+   "text": "Mongol variants of the poem about Gesser collected by Potanin. The monster"
+  },
+  "8": {
+   "text": "Abargo-Sesen-Mañaqtoi has fifteen heads. Some laugh, others talk, still others",
+   "native": "Abargo-Sesen-Mañaqtoi",
+   "resolved": "ñ = n+U+0303",
+   "as_typed": "{?Abargo-Sesen-Man~aqtoi} has fifteen heads. Some laugh, others talk, still others"
+  },
+  "9": {
+   "text": "sing, and the rest tell tales to one another.³"
+  },
+  "10": {
+   "text": "The episode⁴ in which Emeˊmqut is described as having lain on the same",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "The episode⁴ in which {Eme'mqut} is described as having lain on the same"
+  },
+  "11": {
+   "text": "spot ever since he was born, so that his side stuck fast to his bed, recalls an"
+  },
+  "12": {
+   "text": "episode of Asiatic-European legends about heroes. For instance, the giant"
+  },
+  "13": {
+   "text": "Sartactai, according to the Altaic tradition, left his trace on the banks of"
+  },
+  "14": {
+   "text": "Katooni River, on which he had been sitting.⁵ The most important hero of"
+  },
+  "15": {
+   "text": "the Russian epos, Ilya Murometz (Илья Муромецъ), — who had been sitting"
+  },
+  "16": {
+   "text": "motionless for thirty-three years, before he commenced his exploits, — left,"
+  },
+  "17": {
+   "text": "according to one version of the legend, an imprint on his clay stove, on"
+  },
+  "18": {
+   "text": "which he had been sitting."
+  },
+  "19": {
+   "text": "The tales in which a man turns into a monster⁶ and devours all the"
+  },
+  "20": {
+   "text": "inhabitants of the village — which corresponds to the tale about the child-"
+  },
+  "21": {
+   "text": "monster of the Yukaghir, Chukchee,⁷ and Eskimo⁸ — may also be found",
+   "second": {
+    "45": {
+     "read": "Chukchee,⁷",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "65": {
+     "read": "Eskimo ⁸",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "among the Kirghis tales. The following is quite like it: —"
+  },
+  "23": {
+   "text": "“There lived once an old man and an old woman. A child was born to them. Soon they"
+  },
+  "24": {
+   "text": "noticed that their cattle was disappearing during the night, but they were unable to discover the"
+  },
+  "25": {
+   "text": "cause. The child was a monster. It used to leave its cradle and eat up a horse every night. Having"
+  },
+  "26": {
+   "text": "destroyed all the live-stock, the child-monster commenced to devour people. Only his father and"
+  },
+  "27": {
+   "text": "mother were left. Finally he swallowed them also.”⁹",
+   "second": {
+    "93": {
+     "read": "also.” ⁹",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "We find in American tales some elements that occur in the myths of the"
+  },
+  "29": {
+   "text": "Old World, but they are absent in the Koryak tales recorded here. For"
+  },
+  "30": {
+   "text": "instance, “the water of life,” which a hero procures to restore dead bodies to"
+  },
+  "31": {
+   "text": "life, or to revive bones, figures frequently in Indian myths on both sides of the"
+  },
+  "32": {
+   "text": "Rocky Mountains, and is also one of the favorite episodes of the myths of"
+  },
+  "33": {
+   "text": "the Old World.¹⁰ Another case in point is the cosmogonic tale about the",
+   "second": {
+    "17": {
+     "read": "World.¹⁰",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "raven, or some other bird or other animal which dives into the water to obtain"
+  },
+  "35": {
+   "text": "some mud, out of which the earth is created. This tale is popular in many"
+  },
+  "36": {
+   "text": "parts of North America, and is found as well among the Chukchee and Yuka-"
+  },
+  "37": {
+   "text": "¹ Boas, Indianische Sagen, p. 202."
+  },
+  "38": {
+   "text": "² Khangaloff and Satoplaeff, p. 66."
+  },
+  "39": {
+   "text": "³ Potanin, Voyage of 1884-86, II, p. 94."
+  },
+  "40": {
+   "text": "⁴ Tale 48, p. 200."
+  },
+  "41": {
+   "text": "⁵ Potanin, II, p. 171."
+  },
+  "42": {
+   "text": "⁶ Tales 108, 112 (pp. 295, 302)."
+  },
+  "43": {
+   "text": "⁷ Bogoras, Chukchee Materials, p. 27. ⁸ Rink, p. 258.",
+   "second": {
+    "1": {
+     "read": "⁷",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "72": {
+     "read": "⁸",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "44": {
+   "text": "⁹ Potanin, II, Remarks, p. 32.",
+   "second": {
+    "2": {
+     "read": "⁹",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "45": {
+   "text": "¹⁰ It seems that in the Koryak tales the blood of the reindeer takes the place of “the water of life”",
+   "second": {
+    "1": {
+     "read": "¹⁰ It seems that",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "46": {
+   "text": "(see Tales 3, 67, pp. 130, 228). It must be noted here that in one Chukchee tale we find “bladder with living"
+  },
+  "47": {
+   "text": "water” (Bogoras, Chukchee Materials, p. xxiv); and in one Yakut tale (Khudyakoff, p. 127) “three bottles with"
+  },
+  "48": {
+   "text": "living water” are mentioned. As to the Chukchee, Mr. Bogoras considers the passage as borrowed from the"
+  },
+  "49": {
+   "text": "Russian."
+  }
+ }
+}

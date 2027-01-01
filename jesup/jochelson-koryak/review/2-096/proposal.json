@@ -1,0 +1,164 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "464"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "the shores of the Arctic Ocean were the ancient dwellings of the ancestors"
+  },
+  "3": {
+   "text": "of the present Chukchee, in which they lived before they adopted the tent"
+  },
+  "4": {
+   "text": "made of skins. On the shore of the Chukchee Peninsula in Bering Sea,"
+  },
+  "5": {
+   "text": "Mr. Bogoras¹ saw remains of underground dwellings in the settlements of the"
+  },
+  "6": {
+   "text": "Maritime Chukchee, as well as in those of the Asiatic Eskimo."
+  },
+  "7": {
+   "text": "According to the description of Mr. Bogoras,² this underground dwelling,"
+  },
+  "8": {
+   "text": "called by the Chukchee “jaw-bone house” (waˊlkar), had also two entrances;",
+   "native": "waˊlkar",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "called by the Chukchee “jaw-bone house” ({?wa'lkar}), had also two entrances;"
+  },
+  "9": {
+   "text": "but, contrary to the Koryak underground house, the upper entrance at the"
+  },
+  "10": {
+   "text": "upper part of the wall was used in summer, and in winter a long and"
+  },
+  "11": {
+   "text": "narrow underground passage which in summer was filled up with water."
+  },
+  "12": {
+   "text": "The level of the floor of the inner room was above that of the under-"
+  },
+  "13": {
+   "text": "ground passage, so that the water could not injure the living-room."
+  },
+  "14": {
+   "text": "In houses of the Koryak, Kamchadal, Gilyak, and Ainu, on the other"
+  },
+  "15": {
+   "text": "hand, the floor of the inner room, as mentioned before, is lower than that of"
+  },
+  "16": {
+   "text": "the ante-room or the draught-passage. The underground houses of the Kam-"
+  },
+  "17": {
+   "text": "chadal were full of water in summer; and this explains, according to Steller"
+  },
+  "18": {
+   "text": "and Krasheninnikoff,³ why they lived in summer in houses built on piles."
+  },
+  "19": {
+   "text": "Like the Eskimo snow-house, the “jaw-bone house” of the Chukchee was"
+  },
+  "20": {
+   "text": "heated and lighted by means of an oil-lamp. The opening in the roof,"
+  },
+  "21": {
+   "text": "which was covered with the shoulder-blade of a whale, served only to"
+  },
+  "22": {
+   "text": "admit light."
+  },
+  "23": {
+   "text": "Turning to the American side, we see from the descriptions of Russian"
+  },
+  "24": {
+   "text": "and other travellers, such as Sarytcheff,⁴ Sauer,⁵ Langsdorff,⁶ and Veniaminov,⁷",
+   "second": {
+    "92": {
+     "read": "Veniaminov,⁷",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "that an underground house similar to that of the Kamchadal served as the"
+  },
+  "26": {
+   "text": "ancient dwelling of the Aleut. The frame was built of driftwood or whale-"
+  },
+  "27": {
+   "text": "ribs. The opening in the roof served as smoke-hole, window, and entrance"
+  },
+  "28": {
+   "text": "to the house, which was heated by a hearth fire, and the people descended"
+  },
+  "29": {
+   "text": "to it by means of a notched log. Outside of the main living-room, or the"
+  },
+  "30": {
+   "text": "middle of the house, were other smaller side-rooms with narrow passages"
+  },
+  "31": {
+   "text": "leading outside, the latter being very much like the Kamchadal draught-channel."
+  },
+  "32": {
+   "text": "From the Kadyak Islands along the American shores of Bering Sea and"
+  },
+  "33": {
+   "text": "the Polar Ocean, as far as Greenland, we meet with remains of underground"
+  },
+  "34": {
+   "text": "dwellings. The type of these dwellings shows some variations."
+  },
+  "35": {
+   "text": "To judge from the descriptions of former travellers, underground houses"
+  },
+  "36": {
+   "text": "of the Aleut type were met among the Eskimo in the southern part of"
+  },
+  "37": {
+   "text": "Alaska; with this difference, however, that along with smaller underground"
+  },
+  "38": {
+   "text": "¹ Bogoras, The Chukchee, Vol. VII, of this series, p. 180.",
+   "second": {
+    "80": {
+     "read": "series,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "² Ibid., pp. 181, 182."
+  },
+  "40": {
+   "text": "³ Steller, p. 212; Krasheninnikoff, II, p. 40."
+  },
+  "41": {
+   "text": "⁴ Sarytcheff, Travels in the Northeastern Part of Siberia, St. Petersburg (Russian edition), II, pp. 14, 157."
+  },
+  "42": {
+   "text": "⁵ Billing’s Reise (Berlin, 1802), p. 294."
+  },
+  "43": {
+   "text": "⁶ Langsdorff, Bemerkungen auf einer Reise um die Welt in den Jahren 1803 - 07 (Frankfurt a. M.), II, pp. 30, 56.",
+   "second": {
+    "0": {
+     "read": "⁶ Langsdorff,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "44": {
+   "text": "⁷ Veniaminov, Notes on the Islands of the Unalashka District (Russian edition), II, pp. 204-211."
+  }
+ }
+}

@@ -1,0 +1,403 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-021.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-021.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-021" HPOS="1118" VPOS="1165" WIDTH="3572" HEIGHT="5248"><TextLine ID="mz_2-021_l1" HPOS="2280" VPOS="1165" WIDTH="1205" HEIGHT="113" BASELINE="2284 1239 3485 1230" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3455 1165 2280 1170 2284 1239 2284 1278 3481 1269 3485 1230 3472 1174 3455 1165"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l2" HPOS="4456" VPOS="1183" WIDTH="191" HEIGHT="91" BASELINE="4456 1243 4647 1243" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4630 1191 4586 1183 4456 1183 4456 1243 4456 1274 4647 1274 4647 1243 4647 1191 4630 1191"/>
+                        </Shape>
+                        <String CONTENT="403"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l3" HPOS="1118" VPOS="1365" WIDTH="3533" HEIGHT="130" BASELINE="1122 1434 4651 1443" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1434 1118 1460 1200 1490 1205 1490 1209 1490 1352 1469 1786 1469 1816 1490 1820 1490 1825 1490 1829 1490 2882 1469 2978 1495 2982 1495 2986 1495 3108 1473 3312 1495 3316 1495 3550 1473 3628 1495 3632 1495 3637 1495 3641 1495 3723 1473 4426 1495 4430 1495 4647 1469 4651 1443 4647 1378 1122 1365 1122 1434"/>
+                        </Shape>
+                        <String CONTENT="high water in spring. In some places logs are piled up several feet high on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l4" HPOS="1122" VPOS="1477" WIDTH="3516" HEIGHT="113" BASELINE="1122 1560 4638 1560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1560 1122 1590 4638 1590 4638 1560 4638 1503 3697 1477 3693 1477 3541 1499 3372 1477 3368 1477 3190 1499 3099 1477 3095 1477 3091 1477 2666 1499 2406 1477 2401 1477 2263 1499 2059 1477 2054 1477 1950 1499 1846 1477 1842 1477 1838 1477 1794 1499 1729 1477 1725 1477 1721 1477 1595 1499 1343 1477 1339 1477 1335 1477 1274 1499 1166 1477 1161 1477 1157 1477 1153 1477 1122 1495 1122 1560"/>
+                        </Shape>
+                        <String CONTENT="the banks of the rivers. These are mostly varieties of deciduous trees, —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l5" HPOS="1118" VPOS="1599" WIDTH="3533" HEIGHT="121" BASELINE="1122 1681 4651 1672" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1681 1122 1720 4647 1707 4651 1672 4643 1616 1287 1599 1283 1599 1118 1620 1122 1681"/>
+                        </Shape>
+                        <String CONTENT="poplars and aspens. This timber is not very durable for building-purposes."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l6" HPOS="1127" VPOS="1715" WIDTH="3529" HEIGHT="117" BASELINE="1127 1802 4656 1802" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 1802 1127 1832 4656 1832 4656 1802 4656 1741 4547 1715 4543 1715 4443 1737 4374 1715 4369 1715 4365 1715 4361 1715 4309 1737 3784 1715 3780 1715 3776 1715 3715 1737 3507 1715 3502 1715 3498 1715 3433 1737 3342 1715 3338 1715 3333 1715 3203 1737 3034 1715 3030 1715 2830 1737 2479 1715 2475 1715 2336 1737 2150 1715 2145 1715 2141 1715 2050 1741 1851 1741 1820 1715 1816 1715 1812 1715 1807 1715 1127 1724 1127 1802"/>
+                        </Shape>
+                        <String CONTENT="Boats hollowed out of a poplar-tree will last only about three years. In like"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l7" HPOS="1122" VPOS="1850" WIDTH="3534" HEIGHT="121" BASELINE="1127 1910 4656 1919" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 1910 1122 1936 1226 1962 1231 1962 2670 1945 2705 1967 2709 1967 2713 1967 2718 1967 3160 1949 3394 1971 3398 1971 4651 1945 4656 1919 4651 1858 1127 1850 1127 1910"/>
+                        </Shape>
+                        <String CONTENT="manner the poplar-logs used for poles in underground houses have to be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l8" HPOS="1127" VPOS="1980" WIDTH="3533" HEIGHT="91" BASELINE="1127 2040 4660 2040" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 2040 1127 2071 4660 2071 4660 2040 4660 1980 1127 1980 1127 2040"/>
+                        </Shape>
+                        <String CONTENT="replaced by new ones every few years; while among the Yukaghir on the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l9" HPOS="1127" VPOS="2080" WIDTH="3529" HEIGHT="112" BASELINE="1131 2149 4656 2162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 2149 1127 2179 4647 2192 4656 2162 4651 2097 1131 2080 1131 2149"/>
+                        </Shape>
+                        <String CONTENT="Kolyma River, who use larch (which grows there in profusion) for building,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l10" HPOS="1135" VPOS="2201" WIDTH="3555" HEIGHT="130" BASELINE="1135 2275 4690 2275" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 2275 1135 2305 1556 2331 1560 2331 1929 2309 3511 2309 3541 2331 3546 2331 3550 2331 3554 2331 4287 2309 4452 2331 4456 2331 4690 2305 4690 2275 4690 2218 1135 2201 1135 2275"/>
+                        </Shape>
+                        <String CONTENT="I saw log-cabins and storehouses built a hundred years ago, the logs of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l11" HPOS="1131" VPOS="2305" WIDTH="1439" HEIGHT="143" BASELINE="1135 2387 2570 2396" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 2387 1131 2418 1218 2444 1222 2444 1226 2444 1686 2426 1890 2448 1894 2448 2566 2426 2570 2396 2570 2331 2531 2309 2527 2309 2523 2309 2518 2309 2115 2331 2063 2309 2059 2309 2054 2309 1881 2331 1864 2309 1859 2309 1859 2305 1855 2305 1851 2305 1846 2305 1135 2322 1135 2387"/>
+                        </Shape>
+                        <String CONTENT="which were still perfectly solid."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l12" HPOS="1343" VPOS="2431" WIDTH="3317" HEIGHT="121" BASELINE="1343 2517 4660 2517" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 2517 1343 2552 4660 2552 4660 2517 4660 2452 4586 2431 4582 2431 4578 2431 4573 2431 4500 2452 4322 2431 4317 2431 4313 2431 4309 2431 4270 2452 3455 2431 3450 2431 3446 2431 3442 2431 3411 2457 3238 2457 2939 2431 2934 2431 2778 2452 2635 2431 2631 2431 2518 2452 2401 2431 2397 2431 2393 2431 2310 2452 2258 2431 2254 2431 2250 2431 2245 2431 2241 2431 2206 2452 2154 2431 2150 2431 2145 2431 2020 2452 1963 2431 1959 2431 1955 2431 1673 2452 1578 2431 1573 2431 1569 2431 1565 2431 1478 2452 1395 2431 1391 2431 1387 2431 1382 2431 1343 2448 1343 2517"/>
+                        </Shape>
+                        <String CONTENT="At the mouth of the Nayakhan, Gishiga, and Paren Rivers, and partly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l13" HPOS="1122" VPOS="2552" WIDTH="3538" HEIGHT="130" BASELINE="1127 2626 4660 2634" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 2626 1122 2665 1153 2682 1157 2682 1161 2682 1166 2682 4656 2665 4660 2634 4651 2552 1127 2561 1127 2626"/>
+                        </Shape>
+                        <String CONTENT="of the Penshina River, we found among the driftwood a small quantity of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l14" HPOS="1127" VPOS="2678" WIDTH="3529" HEIGHT="117" BASELINE="1131 2751 4656 2760" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 2751 1127 2777 4647 2795 4656 2760 4651 2695 1131 2678 1131 2751"/>
+                        </Shape>
+                        <String CONTENT="larch, but farther to the east it is no longer found. According to the natives,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l15" HPOS="1131" VPOS="2816" WIDTH="3529" HEIGHT="91" BASELINE="1131 2873 4660 2873" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 2873 1131 2907 4660 2907 4660 2873 4660 2816 1131 2816 1131 2873"/>
+                        </Shape>
+                        <String CONTENT="the larch may be found at the upper course of the Penshina River, which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l16" HPOS="1127" VPOS="2907" WIDTH="3533" HEIGHT="122" BASELINE="1131 2998 4660 2990" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 2998 1131 3029 4656 3024 4660 2990 4651 2933 4547 2907 4543 2907 4539 2907 4534 2907 4500 2933 4257 2933 4226 2907 4222 2907 4218 2907 4213 2907 4209 2907 4205 2907 4174 2929 4122 2907 4118 2907 4114 2907 4109 2907 4105 2907 4070 2933 3815 2933 3784 2907 3780 2907 3776 2907 3771 2907 3767 2907 3676 2929 3606 2907 3602 2907 3598 2907 3593 2907 3524 2929 3260 2907 3255 2907 2843 2933 2800 2912 2796 2912 2791 2912 2683 2933 2601 2912 2596 2912 2592 2912 2414 2933 2193 2912 2189 2912 2184 2912 2124 2933 2007 2912 2002 2912 1803 2933 1491 2912 1486 2912 1482 2912 1408 2933 1335 2912 1330 2912 1326 2912 1127 2925 1131 2998"/>
+                        </Shape>
+                        <String CONTENT="is the longest of the rivers of the Koryak territory. Larches carried away by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l17" HPOS="1127" VPOS="3046" WIDTH="3529" HEIGHT="117" BASELINE="1131 3111 4656 3124" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3111 1127 3141 1148 3159 1153 3159 1157 3159 1161 3163 4651 3163 4656 3124 4651 3059 1131 3046 1131 3111"/>
+                        </Shape>
+                        <String CONTENT="the rising of the water in spring are often thrown out on the banks long"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l18" HPOS="1135" VPOS="3167" WIDTH="1925" HEIGHT="100" BASELINE="1135 3237 3060 3237" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3237 1135 3267 3060 3267 3060 3237 3060 3176 1135 3167 1135 3237"/>
+                        </Shape>
+                        <String CONTENT="before they reach the mouth of the river."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l19" HPOS="1356" VPOS="3276" WIDTH="3313" HEIGHT="129" BASELINE="1356 3353 4669 3353" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1356 3353 1356 3379 1643 3405 1647 3405 1894 3384 3143 3384 3320 3405 3325 3405 4664 3379 4669 3353 4664 3293 1356 3276 1356 3353"/>
+                        </Shape>
+                        <String CONTENT="The agents of the Russian-American Company, which was to build a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l20" HPOS="1131" VPOS="3414" WIDTH="3533" HEIGHT="100" BASELINE="1131 3475 4664 3475" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3475 1131 3505 4660 3514 4664 3475 4664 3414 1131 3414 1131 3475"/>
+                        </Shape>
+                        <String CONTENT="telegraph-line,¹ used to cut down for telegraph-poles, along Penshina River,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l21" HPOS="1135" VPOS="3535" WIDTH="3525" HEIGHT="91" BASELINE="1135 3592 4660 3592" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3592 1135 3626 4660 3626 4660 3592 4660 3535 1135 3535 1135 3592"/>
+                        </Shape>
+                        <String CONTENT="near the place where the Oklan empties into it, only poplar and aspen trees."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l22" HPOS="1144" VPOS="3631" WIDTH="3525" HEIGHT="117" BASELINE="1144 3713 4669 3713" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 3713 1144 3748 4669 3748 4669 3713 4669 3657 4565 3631 4560 3631 4556 3631 4504 3657 4079 3657 4023 3631 4018 3631 4014 3631 3910 3652 3862 3631 3858 3631 3854 3631 3849 3631 3793 3652 3667 3631 3663 3631 3563 3652 3520 3631 3515 3631 3511 3631 3507 3631 3442 3652 3368 3631 3364 3631 3359 3631 3203 3652 1144 3635 1144 3713"/>
+                        </Shape>
+                        <String CONTENT="The Koryak of Alutor have to be content with slender deciduous trees for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l23" HPOS="1135" VPOS="3752" WIDTH="3534" HEIGHT="113" BASELINE="1135 3834 4669 3834" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3834 1135 3865 4669 3865 4669 3834 4669 3778 4465 3752 4460 3752 4456 3752 4395 3774 4183 3752 4179 3752 4174 3752 4114 3774 3979 3752 3975 3752 3971 3752 3901 3774 3767 3752 3763 3752 3507 3774 3255 3752 3251 3752 3247 3752 3242 3752 3203 3778 2878 3778 2774 3752 2770 3752 2765 3752 2718 3774 2692 3752 2687 3752 2683 3752 2445 3752 2440 3752 2436 3752 2371 3774 2271 3752 2267 3752 2158 3774 2007 3752 2002 3752 1816 3774 1426 3752 1421 3752 1417 3752 1356 3774 1174 3752 1170 3752 1166 3752 1161 3752 1135 3769 1135 3834"/>
+                        </Shape>
+                        <String CONTENT="their buildings; while the Kerek have no timber at all, the short rivers"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l24" HPOS="1131" VPOS="3882" WIDTH="3533" HEIGHT="117" BASELINE="1135 3943 4664 3951" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3943 1131 3977 1161 3999 1166 3999 1170 3999 1174 3999 4660 3982 4664 3951 4660 3891 1135 3882 1135 3943"/>
+                        </Shape>
+                        <String CONTENT="of their country flowing along absolutely treeless banks. Neither can they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l25" HPOS="1140" VPOS="3999" WIDTH="3529" HEIGHT="109" BASELINE="1140 4073 4669 4073" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 4073 1140 4108 4669 4108 4669 4073 4669 4016 1140 3999 1140 4073"/>
+                        </Shape>
+                        <String CONTENT="burn their dead (see Part I, p. 104); and their underground houses are made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l26" HPOS="1131" VPOS="4125" WIDTH="3529" HEIGHT="100" BASELINE="1135 4186 4660 4194" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4186 1131 4216 4651 4225 4660 4194 4656 4134 1135 4125 1135 4186"/>
+                        </Shape>
+                        <String CONTENT="of rods and fragments of wood covered with earth and snow (see Chapter IV)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l27" HPOS="1348" VPOS="4225" WIDTH="3321" HEIGHT="121" BASELINE="1352 4316 4669 4307" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1352 4316 1352 4346 4664 4337 4669 4307 4660 4246 4343 4225 4339 4225 4218 4246 4174 4225 4170 4225 4166 4225 4161 4225 4157 4225 4127 4251 3823 4251 3776 4225 3771 4225 3767 4225 3763 4225 3719 4246 3658 4225 3654 4225 3650 4225 3645 4225 3602 4246 3554 4225 3550 4225 3546 4225 3541 4225 3489 4246 3364 4225 3359 4225 3355 4225 3351 4225 3325 4246 3255 4225 3251 4225 3247 4225 3242 4225 3199 4246 3151 4225 3147 4225 3143 4225 3004 4246 2887 4229 2882 4229 2878 4229 2874 4229 2848 4251 2761 4229 2757 4229 2752 4229 2748 4229 2692 4251 2536 4229 2531 4229 2527 4229 2471 4251 2280 4229 2276 4229 1348 4246 1352 4316"/>
+                        </Shape>
+                        <String CONTENT="Mr. Kennan’s opinion, that the Koryak build their houses of driftwood"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l28" HPOS="1131" VPOS="4346" WIDTH="3538" HEIGHT="121" BASELINE="1135 4437 4669 4424" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4437 1135 4467 4664 4454 4669 4424 4660 4368 3489 4346 3485 4346 3481 4346 3429 4372 1131 4372 1135 4437"/>
+                        </Shape>
+                        <String CONTENT="brought in by the sea, is erroneous. The sea washes very little driftwood to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l29" HPOS="1135" VPOS="4467" WIDTH="3538" HEIGHT="135" BASELINE="1140 4554 4673 4545" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 4554 1140 4580 1651 4602 1656 4602 1660 4602 1664 4602 1695 4580 2046 4580 2124 4602 2128 4602 2132 4602 2462 4580 2700 4602 2705 4602 2709 4602 2757 4580 2900 4602 2904 4602 2908 4602 2913 4602 2956 4576 3008 4597 3013 4597 3017 4602 3268 4602 3268 4597 3273 4597 3277 4597 3307 4576 3494 4597 3498 4597 3702 4576 3754 4597 3758 4597 3763 4597 3767 4597 3854 4576 3901 4597 3906 4597 3910 4597 4053 4576 4109 4597 4114 4597 4118 4597 4669 4576 4673 4545 4664 4489 2904 4467 2900 4467 2895 4467 2891 4467 2891 4472 2869 4489 1174 4472 1170 4472 1166 4472 1161 4472 1135 4485 1140 4554"/>
+                        </Shape>
+                        <String CONTENT="the shores, which are too steep and rocky, at least in the bays of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l30" HPOS="1140" VPOS="4602" WIDTH="3524" HEIGHT="104" BASELINE="1140 4671 4664 4671" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 4671 1140 4706 4664 4706 4664 4671 4660 4602 1140 4610 1140 4671"/>
+                        </Shape>
+                        <String CONTENT="Okhotsk Sea, to permit any driftwood to accumulate upon them. When I"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l31" HPOS="1144" VPOS="4706" WIDTH="3529" HEIGHT="130" BASELINE="1148 4788 4673 4797" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4788 1144 4814 1174 4836 1179 4836 1183 4836 1187 4836 4669 4818 4673 4797 4669 4736 4486 4710 4482 4710 4478 4710 4417 4732 3741 4710 3736 4710 3732 4710 3663 4732 3442 4710 3437 4710 3316 4732 3173 4710 3169 4710 3164 4710 3160 4710 3130 4736 2921 4736 2826 4706 2822 4706 2614 4706 2609 4706 2605 4706 2601 4706 2575 4727 2449 4706 2445 4706 2440 4706 2384 4727 2341 4706 2336 4706 2332 4706 2328 4706 2245 4727 2154 4706 2150 4706 2145 4706 2024 4732 1794 4732 1764 4706 1760 4706 1755 4706 1751 4706 1747 4706 1686 4727 1482 4706 1478 4706 1473 4706 1413 4727 1148 4727 1148 4788"/>
+                        </Shape>
+                        <String CONTENT="went from the mouth of the Gishiga to that of the Nayakhan in a boat"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l32" HPOS="1135" VPOS="4831" WIDTH="3529" HEIGHT="117" BASELINE="1140 4918 4664 4909" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 4918 1140 4948 4660 4948 4664 4909 4656 4849 1161 4831 1157 4831 1153 4831 1148 4831 1148 4836 1135 4844 1140 4918"/>
+                        </Shape>
+                        <String CONTENT="(about one hundred miles), I saw very little driftwood on the shore. In"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l33" HPOS="1135" VPOS="4966" WIDTH="3534" HEIGHT="95" BASELINE="1140 5026 4669 5035" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 5026 1135 5052 4660 5061 4669 5035 4664 4974 1140 4966 1140 5026"/>
+                        </Shape>
+                        <String CONTENT="the little bays where we stopped to rest or to seek shelter from inclement"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l34" HPOS="1140" VPOS="5078" WIDTH="3533" HEIGHT="122" BASELINE="1144 5139 4673 5152" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 5139 1140 5169 1244 5195 1248 5195 2106 5178 2345 5200 2349 5200 4669 5182 4673 5152 4669 5091 1144 5078 1144 5139"/>
+                        </Shape>
+                        <String CONTENT="weather, we found a sufficient quantity for a wood-pile to make a fire, but not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l35" HPOS="1140" VPOS="5213" WIDTH="3533" HEIGHT="91" BASELINE="1140 5269 4673 5269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 5269 1140 5304 4673 5304 4673 5269 4673 5213 1140 5213 1140 5269"/>
+                        </Shape>
+                        <String CONTENT="enough for buildings. Besides, the logs were so broken and shattered, that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l36" HPOS="1135" VPOS="5299" WIDTH="1878" HEIGHT="143" BASELINE="1140 5386 3013 5395" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 5386 1135 5416 1166 5438 1170 5438 1174 5438 1179 5442 1330 5442 1330 5438 1335 5438 1339 5438 1339 5434 1356 5416 1413 5438 1417 5438 1421 5438 1634 5416 1881 5438 1885 5438 1890 5438 1955 5416 2076 5438 2080 5438 3008 5421 3013 5395 3008 5330 2631 5304 2627 5304 2466 5325 2397 5304 2393 5304 2388 5304 2384 5304 2380 5304 2358 5325 2328 5304 2323 5304 2319 5304 2315 5304 2310 5304 2306 5304 2306 5308 2284 5330 2093 5330 2024 5299 2020 5299 2015 5299 2011 5299 2007 5299 1972 5321 1898 5299 1894 5299 1890 5299 1777 5321 1703 5299 1699 5299 1695 5299 1690 5299 1651 5321 1630 5299 1625 5299 1621 5299 1617 5299 1140 5317 1140 5386"/>
+                        </Shape>
+                        <String CONTENT="they could hardly be used in a building."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l37" HPOS="1361" VPOS="5438" WIDTH="3312" HEIGHT="104" BASELINE="1365 5512 4673 5503" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 5512 1365 5542 4669 5533 4673 5503 4664 5442 1361 5438 1365 5512"/>
+                        </Shape>
+                        <String CONTENT="The driftwood which the Koryak use for building-purposes and for fuel"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l38" HPOS="1131" VPOS="5546" WIDTH="3542" HEIGHT="117" BASELINE="1135 5633 4673 5624" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5633 1135 5663 4669 5655 4673 5624 4664 5568 2926 5546 2921 5546 2917 5546 2913 5546 2887 5572 1131 5572 1135 5633"/>
+                        </Shape>
+                        <String CONTENT="is found by them on the river-banks. The timber thrown out by the currents"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l39" HPOS="1140" VPOS="5685" WIDTH="3533" HEIGHT="113" BASELINE="1140 5746 4673 5746" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 5746 1140 5780 4669 5798 4673 5746 4669 5685 1140 5685 1140 5746"/>
+                        </Shape>
+                        <String CONTENT="forms, in some places, piles a few metres in height. The driftwood is carried"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l40" HPOS="1335" VPOS="5824" WIDTH="3338" HEIGHT="95" BASELINE="1339 5880 4673 5884" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 5880 1335 5915 4664 5919 4673 5884 4669 5828 1339 5824 1339 5880"/>
+                        </Shape>
+                        <String CONTENT="¹ Kennan mentions that the larch is to be found on Penshina River at the place where the agents of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l41" HPOS="1144" VPOS="5910" WIDTH="3520" HEIGHT="96" BASELINE="1148 5967 4664 5962" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5967 1148 6006 4660 6001 4664 5962 4651 5910 1144 5910 1148 5967"/>
+                        </Shape>
+                        <String CONTENT="Company felled trees for telegraph-poles, but Maydell’s information (I, pp. 230, 575; II, pp. 245, 247) on this sub-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l42" HPOS="1144" VPOS="5988" WIDTH="3525" HEIGHT="100" BASELINE="1144 6045 4669 6053" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 6045 1144 6088 4664 6088 4669 6053 4664 5997 1144 5988 1144 6045"/>
+                        </Shape>
+                        <String CONTENT="ject is more reliable. On his way from Markova to Gishiginsk he saw a few sporadic, crooked larches along"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l43" HPOS="1144" VPOS="6071" WIDTH="3525" HEIGHT="91" BASELINE="1144 6123 4669 6123" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 6123 1144 6162 4669 6162 4669 6123 4669 6071 1144 6071 1144 6123"/>
+                        </Shape>
+                        <String CONTENT="Penshina River, only near the Penshinsk settlement; then along Gishiga River up to the point where the Black"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l44" HPOS="1140" VPOS="6144" WIDTH="3529" HEIGHT="100" BASELINE="1144 6201 4669 6209" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 6201 1140 6231 4660 6244 4669 6209 4664 6153 1144 6144 1144 6201"/>
+                        </Shape>
+                        <String CONTENT="(Черная) River empties into it, he met with no more larches. During my trip from Kamenskoye on the Palpal,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l45" HPOS="1153" VPOS="6231" WIDTH="3507" HEIGHT="95" BASELINE="1153 6283 4660 6283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 6283 1153 6326 4660 6326 4660 6283 4660 6231 1153 6231 1153 6283"/>
+                        </Shape>
+                        <String CONTENT="I turned off from Penshina River to the right, without reaching Penshinsk. On my way I noticed in the river-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-021_l46" HPOS="1148" VPOS="6313" WIDTH="3178" HEIGHT="100" BASELINE="1148 6365 4326 6365" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 6365 1148 6413 4326 6413 4326 6365 4326 6313 1148 6313 1148 6365"/>
+                        </Shape>
+                        <String CONTENT="valleys only poplar and aspen trees, which on the Penshina River can be found almost at its very mouth."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

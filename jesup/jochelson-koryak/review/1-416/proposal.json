@@ -1,0 +1,250 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "372"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "Coast of Northern British Columbia. — Txäˊmsên steals bait of the fishermen from their",
+   "native": "Txäˊmsên",
+   "resolved": "ä = a+U+0308 | ˊ = U+02CA | ê = e+U+0302"
+  },
+  "3": {
+   "text": "hooks. His jaw is caught and torn off (BOAS, Tsimshian Texts, p. 51)."
+  },
+  "4": {
+   "text": "Coast of Southern British Columbia. — The Raven, Ōˊmeatl, is caught on a hook baited",
+   "native": "Ōˊmeatl",
+   "resolved": "Ō = O+U+0304 | ˊ = U+02CA",
+   "second": {
+    "63": {
+     "read": "Ōˊmeatl,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "with meat. He holds on to the bottom of the boat until his nose is broken off (BOAS, In-"
+  },
+  "6": {
+   "text": "dianische Sagen, p. 172)."
+  },
+  "7": {
+   "text": "Coast of Alaska. — Yētl, the Raven, steals bait from the fish-hooks, and is caught. He",
+   "native": "Yētl",
+   "resolved": "ē = e+U+0304",
+   "second": {
+    "25": {
+     "read": "Yētl,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "holds on to the bottom of the sea until his nose is broken off, which is hauled to the surface"
+  },
+  "9": {
+   "text": "(Ibid., p. 314)."
+  },
+  "10": {
+   "text": "5. Raven-Man and Little-Bird-Man are competitors in a marriage-suit. Raven-Man acts basely and"
+  },
+  "11": {
+   "text": "foolishly, and is vanquished by Little-Bird-Man (pp. 143, 250)."
+  },
+  "12": {
+   "text": "Coasts of Northern and Southern British Columbia. — Raven and Small-Bird are neighbors."
+  },
+  "13": {
+   "text": "Raven acts foolishly in his encounter with a supernatural being; while Small-Bird is very wise,"
+  },
+  "14": {
+   "text": "and therefore successful (BOAS, Indianische Sagen, pp. 26, 106, 245)."
+  },
+  "15": {
+   "text": "6. Little-Bird-Man and Kala-Woman throw stones at each other. Bird-Man rises in the air, and",
+   "native": "Kala-Woman",
+   "second": {
+    "11": {
+     "read": "Little-Bird-Man",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "Kala-Woman’s stone passes under his feet. Little-Bird-Man throws a stone, strikes Kala-Woman,",
+   "native": "Kala-Woman"
+  },
+  "17": {
+   "text": "and breaks her leg (p. 172)."
+  },
+  "18": {
+   "text": "Coast of Alaska. — The wife of a one-eyed monster which had been killed by Yētl, the",
+   "native": "Yētl",
+   "resolved": "ē = e+U+0304",
+   "second": {
+    "92": {
+     "read": "Yētl,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "Raven, says to the latter, “Come on! let us throw knives at each other.” The woman throws"
+  },
+  "20": {
+   "text": "hers first, and Yētl turns into a raven, rises in the air, and the knife passes under his feet.",
+   "native": "Yētl",
+   "resolved": "ē = e+U+0304",
+   "second": {
+    "19": {
+     "read": "Yētl",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "Thereupon Yētl throws a knife, and cuts off the woman’s feet (BOAS, Indianische Sagen, p. 319).",
+   "native": "Yētl",
+   "resolved": "ē = e+U+0304",
+   "second": {
+    "12": {
+     "read": "Yētl",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "7. The Seals tie Yiñeˊa-ñeˊut’s tongue to prevent her telling how she was maltreated in the Seal",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "23": {
+   "text": "settlement (p. 153)."
+  },
+  "24": {
+   "text": "Coast of Northern British Columbia. — The Cormorant’s tongue is torn out, that he may not"
+  },
+  "25": {
+   "text": "tell of the things that he has seen (BOAS, Indianische Sagen, pp. 176, 244; Tsimshian Texts, p. 43)."
+  },
+  "26": {
+   "text": "Coast of Alaska. — The same episode (BOAS, Indianische Sagen, p. 317; KRAUSE, p. 266)."
+  },
+  "27": {
+   "text": "8. Yiñeˊa-ñeˊut, having reached heaven, wraps fish, sea-mammals, and other animals in a seal-skin;",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "28": {
+   "text": "and a famine occurs on earth, which lasts until she opens her bundle (p. 307)."
+  },
+  "29": {
+   "text": "Emeˊmqut catches mountain-sheep, puts them in his coat, and, coming to the house of a kamak,",
+   "native": "Emeˊmqut kamak",
+   "resolved": "ˊ = U+02CA",
+   "note": "speck between house and of",
+   "class": "artifact"
+  },
+  "30": {
+   "text": "empties his catch before the house (p. 323)."
+  },
+  "31": {
+   "text": "Coast of Northern British Columbia. — Transformer’s mother keeps salmon in a blanket."
+  },
+  "32": {
+   "text": "He stakes this blanket in a contest between himself and a young man whom he meets. The"
+  },
+  "33": {
+   "text": "latter wins, dips the hem of the blanket into the water, and the fish appear (BOAS, Indianische"
+  },
+  "34": {
+   "text": "Sagen, pp. 202, 262)."
+  },
+  "35": {
+   "text": "9. Big-Raven transforms a little kala into a line, which is stolen by neighbors and fastened to a",
+   "native": "kala"
+  },
+  "36": {
+   "text": "harpoon. Emeˊmqut enters a whale, induces the villagers to harpoon it, and then carries off",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "37": {
+   "text": "the line (p. 286)."
+  },
+  "38": {
+   "text": "Coasts of Northern and Southern British Columbia. — A man assumes the shape of a"
+  },
+  "39": {
+   "text": "salmon, induces a fisherman to harpoon him, and steals the harpoon (BOAS, Indianische Sagen,"
+  },
+  "40": {
+   "text": "pp. 13, 16, 23, 64, 66, 201, 248)."
+  },
+  "41": {
+   "text": "For the same episode see TEIT, Traditions of the Thompson River Indians of British Columbia,",
+   "second": {
+    "39": {
+     "read": "Traditions of",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "42": {
+   "text": "Boston, 1898, p. 43."
+  },
+  "43": {
+   "text": "Athapascan. — ʟendix˙tcux turns himself into a salmon, is speared by Sea-Gull, but cuts off",
+   "native": "ʟendix˙tcux",
+   "resolved": "ʟ = U+029F | ˙ = U+02D9"
+  },
+  "44": {
+   "text": "the head of the spear, and swims away (FARRAND, Chilcotin Indians, p. 11)."
+  },
+  "45": {
+   "text": "For a similar episode see PETITOT, p. 33."
+  },
+  "46": {
+   "text": "10. Big-Raven reproaches Mitiˊ because she has no relatives (p. 168).",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "47": {
+   "text": "Emeˊmqut reproaches his wife for having neither father nor mother (p. 208).",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "48": {
+   "text": "Coast of Southern British Columbia. — Copper-Maker’s mother reproaches her daughter-"
+  },
+  "49": {
+   "text": "in-law, the Brilliant-One, for having no relatives (BOAS, Indianische Sagen, p. 188)."
+  },
+  "50": {
+   "text": "People reproach the Mink for having neither father nor mother (Ibid., p. 157)."
+  },
+  "51": {
+   "text": "11. The Crab Avvi hides the fresh water. Big-Raven, by some device, drinks it all, then vomits it,",
+   "native": "Avvi"
+  },
+  "52": {
+   "text": "and thus forms the rivers on earth (p. 311)."
+  },
+  "53": {
+   "text": "Coast of Southern British Columbia. — Raven’s sisters keep guard over the fresh water."
+  },
+  "54": {
+   "text": "By a ruse, Raven gets access to the water, and drinks it all. He urinates, and thus rivers"
+  },
+  "55": {
+   "text": "and lakes are formed on earth (BOAS, Indianische Sagen, p. 174)."
+  }
+ }
+}

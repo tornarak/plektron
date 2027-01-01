@@ -1,0 +1,9 @@
+{"ref": "1-376",
+ "reviewed": {"file": "mz/zones/koryak-1-376.xml", "bands_sha256": "52a28962aa7e6fe7ec88dab6607476ba6c9bc44961842e7e281064ac3f9f795d",
+              "lines_sha256": "e488f98a713acdfdc0d150eea637d4c49ce1b3b66cde72403755d17ab2b06429"},
+ "bands": 7,
+ "edits": [
+   {"op": "relabel", "band": 7, "label": "MainZone-Other", "why": "line 42 \"Told in the village of Tigbi'l by a Russianized Kamchadal.\" is the tale's attribution line, not a publisher mark: the convention puts \"Told by …\" under a tale in a MainZone-Other band of its own; it is not at the very foot below footnotes and is not a signature."}
+ ],
+ "notes": [],
+ "questions": []}

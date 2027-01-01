@@ -1,0 +1,188 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "499"
+  },
+  "2": {
+   "text": "help of domesticated animals are known. The first is by means of specially"
+  },
+  "3": {
+   "text": "trained reindeer, called “hunting reindeer,” or man˙sčiˊk (маньщикъ, from manit’",
+   "native": "man˙sčiˊk",
+   "resolved": "˙ = U+02D9 | č = c+U+030C | ˊ = U+02CA",
+   "meaning": {
+    "man˙sčiˊk": "hunting reindeer"
+   },
+   "as_printed": {
+    "маньщикъ": "щ with descender, not ш"
+   },
+   "second": {
+    "78": {
+     "read": "(маньщикъ,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "[манить], “to entice”), by the Russians, and ondadaˊ by the Tungus. In my",
+   "native": "ondadaˊ",
+   "resolved": "ˊ = U+02CA",
+   "language": {
+    "ondadaˊ": "evn"
+   },
+   "second": {
+    "6": {
+     "read": "[манить],",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "66": {
+     "read": "ondadaˊ by",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "travels over northeastern Siberia I had occasion to meet Tungus hunters riding"
+  },
+  "6": {
+   "text": "reindeer, who led another reindeer (ondadaˊ) by a long line. Above everything",
+   "native": "ondadaˊ",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "51": {
+     "read": "(ondadaˊ) by",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "else, the ondadaˊ is a good guide: it leads its master through woods and",
+   "native": "ondadaˊ",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "18": {
+     "read": "ondadaˊ is",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "other impenetrable places by the surest paths; directed by its scent and"
+  },
+  "9": {
+   "text": "hearing, it brings him to the pasture of wild reindeer. Then the hunter pays"
+  },
+  "10": {
+   "text": "out the line, and lets the man˙sčiˊk go ahead, while he himself hides behind",
+   "native": "man˙sčiˊk",
+   "resolved": "˙ = U+02D9 | č = c+U+030C | ˊ = U+02CA"
+  },
+  "11": {
+   "text": "a bush or hill. The man˙sčiˊk begins to dig in the snow to get some lichen.",
+   "native": "man˙sčiˊk",
+   "resolved": "˙ = U+02D9 | č = c+U+030C | ˊ = U+02CA"
+  },
+  "12": {
+   "text": "When the wild reindeer, noticing the man˙sčiˊk, and impelled by love of",
+   "native": "man˙sčiˊk",
+   "resolved": "˙ = U+02D9 | č = c+U+030C | ˊ = U+02CA"
+  },
+  "13": {
+   "text": "gregariousness, approaches, the hunter begins gently to draw in the “enticer,”"
+  },
+  "14": {
+   "text": "until the wild reindeer, following step by step, gradually comes within easy"
+  },
+  "15": {
+   "text": "range of the hunter. The second method is employed by the Tungus in the"
+  },
+  "16": {
+   "text": "autumn during the rutting-season of wild reindeer. The hunter starts out on"
+  },
+  "17": {
+   "text": "his expedition with his best two stags, the strongest in the herd. Having"
+  },
+  "18": {
+   "text": "found the tracks of a herd of wild reindeer, the hunter lets one stag loose,"
+  },
+  "19": {
+   "text": "after having tied a thong in several loops around its antlers. Feeling itself"
+  },
+  "20": {
+   "text": "free, the rutting stag, taking the scent of the tracks of the wild dams, runs"
+  },
+  "21": {
+   "text": "to overtake them. The wild stag does not allow his adversary to approach"
+  },
+  "22": {
+   "text": "the females, but engages in single fight with him, and becomes entangled in"
+  },
+  "23": {
+   "text": "the thong. The hunter, mounted on the other stag, finds the combatants"
+  },
+  "24": {
+   "text": "with their antlers entangled, and slays the wild reindeer. Sometimes he"
+  },
+  "25": {
+   "text": "succeeds also in killing a female, which, according to the hunters, watches"
+  },
+  "26": {
+   "text": "from afar the struggles of the males, and takes flight only on the approach"
+  },
+  "27": {
+   "text": "of man. The third method consists in enticing wild stags in the autumn by"
+  },
+  "28": {
+   "text": "means of domesticated dams. This method is resorted to in wooded localities"
+  },
+  "29": {
+   "text": "that are free from wolves. Having found a pasture of wild reindeer, the"
+  },
+  "30": {
+   "text": "hunter leaves there, alone and unguarded, some dams from his herd, which"
+  },
+  "31": {
+   "text": "are then in their rutting-period. The dams attract the wild stags. A day"
+  },
+  "32": {
+   "text": "or two later the hunter stealthily approaches his dams, and endeavors to shoot"
+  },
+  "33": {
+   "text": "the wild reindeer that have imprudently gone too near them. The Koryak,"
+  },
+  "34": {
+   "text": "too, take advantage of the wild stags visiting the tame dams in their herds,"
+  },
+  "35": {
+   "text": "and slay them, while the Chukchee consider it an ill omen if in such cases"
+  },
+  "36": {
+   "text": "the wild stag escapes from the herd. It will thus be seen that the principle"
+  },
+  "37": {
+   "text": "in all three methods is to kill the wild reindeer; and in the last method it is"
+  },
+  "38": {
+   "text": "also desired to obtain a stronger and larger breed from the domesticated dams."
+  },
+  "39": {
+   "text": "Mr. W. D. Nemirovich-Danchenko, in two articles on “The Mezen"
+  },
+  "40": {
+   "text": "Tundra”, and “The Country of the Lapps”,¹ informs us that the Samoyed are"
+  },
+  "41": {
+   "text": "not able to tame the wild reindeer of the Mezen Tundra, but that the Lapps"
+  },
+  "42": {
+   "text": "¹ Picturesque Russia (Russian), St. Petersburg 1881; Vol. I, pp. 95, 178."
+  }
+ }
+}

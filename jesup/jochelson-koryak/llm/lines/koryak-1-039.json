@@ -1,0 +1,3 @@
+{"page": [6000, 7500], "fixes": [
+  {"op": "drop", "line": [966, 1695, 995, 1775], "note": "line 5 is a 29x80 px speck in the left margin at x=966, left of the text margin (1029); it is no printed character, so its number is on no printed line", "by": "model:deepseek-v4p1-flash-1214"}
+]}

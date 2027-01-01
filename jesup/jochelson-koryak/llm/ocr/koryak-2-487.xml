@@ -1,0 +1,867 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-487.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-487.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-487" HPOS="1144" VPOS="1213" WIDTH="3564" HEIGHT="5269"><TextLine ID="mz_2-487_l1" HPOS="2310" VPOS="1235" WIDTH="1240" HEIGHT="112" BASELINE="2310 1304 3550 1304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3524 1295 3485 1235 2328 1235 2310 1248 2310 1304 2310 1347 3550 1347 3550 1304 3550 1235 3524 1235 3524 1295"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l2" HPOS="4521" VPOS="1213" WIDTH="152" HEIGHT="156" BASELINE="4526 1313 4673 1321" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4530 1222 4526 1313 4521 1343 4664 1369 4673 1321 4673 1235 4552 1213 4530 1222"/>
+                        </Shape>
+                        <String CONTENT="815"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l3" HPOS="1153" VPOS="1438" WIDTH="975" HEIGHT="104" BASELINE="1157 1503 2128 1495" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2106 1438 2063 1438 2020 1438 1976 1438 1933 1438 1890 1438 1846 1438 1803 1438 1760 1438 1716 1438 1673 1438 1630 1438 1153 1438 1157 1503 1157 1542 2124 1534 2128 1495 2115 1438 2106 1438"/>
+                        </Shape>
+                        <String CONTENT="Leg̣uˊmtilaᵋn (Worm-Man)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l5" HPOS="1153" VPOS="1529" WIDTH="1170" HEIGHT="100" BASELINE="1157 1590 2323 1599" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 1590 1153 1620 2315 1629 2323 1599 2319 1538 1157 1529 1157 1590"/>
+                        </Shape>
+                        <String CONTENT="Leñleˊñčan (Shestakovo), village."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l7" HPOS="1153" VPOS="1612" WIDTH="1716" HEIGHT="116" BASELINE="1157 1694 2869 1685" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 1694 1157 1728 2869 1720 2869 1685 2861 1629 1170 1612 1166 1612 1161 1612 1157 1612 1157 1616 1153 1616 1157 1694"/>
+                        </Shape>
+                        <String CONTENT="Loˊčex (cannibal kala), mythical name, 29, 246."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l10" HPOS="1153" VPOS="1793" WIDTH="992" HEIGHT="104" BASELINE="1157 1863 2145 1854" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 1863 1157 1897 2145 1889 2145 1854 2132 1793 1153 1798 1157 1863"/>
+                        </Shape>
+                        <String CONTENT="Maiˊñi-čaˊičan (Great-Cold)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l11" HPOS="1153" VPOS="1889" WIDTH="988" HEIGHT="99" BASELINE="1157 1949 2141 1958" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 1949 1153 1980 2132 1988 2141 1958 2137 1897 1157 1889 1157 1949"/>
+                        </Shape>
+                        <String CONTENT="Malᴀn, Kerek village, 440."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l14" HPOS="1153" VPOS="1984" WIDTH="667" HEIGHT="100" BASELINE="1157 2045 1820 2054" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2045 1153 2075 1812 2084 1820 2054 1816 1993 1157 1984 1157 2045"/>
+                        </Shape>
+                        <String CONTENT="Maˊmeč Bay, 397."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l15" HPOS="1153" VPOS="2075" WIDTH="715" HEIGHT="100" BASELINE="1157 2136 1868 2145" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2136 1153 2166 1859 2175 1868 2145 1864 2084 1157 2075 1157 2136"/>
+                        </Shape>
+                        <String CONTENT="Maˊmeč Cape, 732."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l17" HPOS="1153" VPOS="2162" WIDTH="897" HEIGHT="108" BASELINE="1157 2227 2050 2240" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2227 1153 2257 2041 2270 2050 2240 2050 2175 1157 2162 1157 2227"/>
+                        </Shape>
+                        <String CONTENT="Maˊmeč Ridge, 385, 554"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l19" HPOS="1157" VPOS="2262" WIDTH="1006" HEIGHT="99" BASELINE="1161 2327 2163 2318" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 2327 1161 2361 2158 2357 2163 2318 2150 2262 1157 2266 1161 2327"/>
+                        </Shape>
+                        <String CONTENT="Maˊmeč (Mameche), village."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l21" HPOS="1153" VPOS="2353" WIDTH="1274" HEIGHT="99" BASELINE="1157 2413 2427 2422" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2413 1153 2444 2419 2452 2427 2422 2423 2361 1157 2353 1157 2413"/>
+                        </Shape>
+                        <String CONTENT="Mečivnen, Kerek village, 440, 441."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l23" HPOS="1148" VPOS="2444" WIDTH="1726" HEIGHT="99" BASELINE="1153 2513 2874 2504" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 2513 1153 2543 2869 2535 2874 2504 2861 2444 1148 2448 1153 2513"/>
+                        </Shape>
+                        <String CONTENT="Meñeˊvalaᵋn (One-who-defecates-with-Black-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l25" HPOS="1231" VPOS="2535" WIDTH="260" HEIGHT="104" BASELINE="1235 2600 1491 2608" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 2600 1231 2630 1482 2639 1491 2608 1486 2543 1235 2535 1235 2600"/>
+                        </Shape>
+                        <String CONTENT="Moss)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l27" HPOS="1157" VPOS="2639" WIDTH="1275" HEIGHT="95" BASELINE="1157 2699 2432 2699" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2699 1157 2734 2432 2734 2432 2699 2432 2639 1157 2639 1157 2699"/>
+                        </Shape>
+                        <String CONTENT="Mɪlpuˊtayan, son of Big-Raven, 21."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l29" HPOS="1153" VPOS="2721" WIDTH="533" HEIGHT="104" BASELINE="1157 2782 1686 2795" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2782 1153 2812 1677 2825 1686 2795 1682 2734 1157 2721 1157 2782"/>
+                        </Shape>
+                        <String CONTENT="Miˊlut (Hare)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l32" HPOS="1157" VPOS="2825" WIDTH="676" HEIGHT="91" BASELINE="1157 2886 1833 2886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2886 1157 2916 1833 2916 1833 2886 1833 2825 1157 2825 1157 2886"/>
+                        </Shape>
+                        <String CONTENT="Mitiˊ. See Index."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l33" HPOS="1148" VPOS="2912" WIDTH="1717" HEIGHT="99" BASELINE="1153 2981 2865 2972" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 2981 1153 3011 2865 3003 2865 2972 2852 2912 1148 2916 1153 2981"/>
+                        </Shape>
+                        <String CONTENT="(Miˊti-ñe, Chukchee name of Raven’s wife, 21.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l36" HPOS="1157" VPOS="3072" WIDTH="1435" HEIGHT="100" BASELINE="1161 3133 2592 3146" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3133 1157 3163 2583 3172 2592 3146 2588 3085 1161 3072 1161 3133"/>
+                        </Shape>
+                        <String CONTENT="N˙aˊa, daughter of Big-Raven, 334, 335."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l38" HPOS="1157" VPOS="3163" WIDTH="1457" HEIGHT="100" BASELINE="1161 3232 2614 3219" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3232 1161 3263 2614 3254 2614 3219 2601 3163 1157 3172 1161 3232"/>
+                        </Shape>
+                        <String CONTENT="Ñaˊiñɪnen (Outer-One, Universe, World)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l40" HPOS="1153" VPOS="3258" WIDTH="802" HEIGHT="104" BASELINE="1157 3323 1955 3315" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3323 1157 3362 1950 3353 1955 3315 1942 3258 1153 3263 1157 3323"/>
+                        </Shape>
+                        <String CONTENT="Nakaˊtvugen (athlete)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l42" HPOS="1157" VPOS="3353" WIDTH="1418" HEIGHT="100" BASELINE="1157 3414 2575 3414" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3414 1157 3453 2575 3453 2575 3414 2575 3353 1157 3353 1157 3414"/>
+                        </Shape>
+                        <String CONTENT="Naˊñqa-kaˊle (One-who-paints-his-Belly)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l44" HPOS="1153" VPOS="3440" WIDTH="1721" HEIGHT="108" BASELINE="1157 3514 2874 3501" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3514 1157 3548 2869 3535 2874 3501 2861 3440 1153 3449 1157 3514"/>
+                        </Shape>
+                        <String CONTENT="(Ñaˊrñɪnen [Outer-one, World, Universe], Chuk-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l46" HPOS="1239" VPOS="3540" WIDTH="226" HEIGHT="99" BASELINE="1244 3600 1465 3609" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 3600 1239 3631 1456 3639 1465 3609 1465 3544 1244 3540 1244 3600"/>
+                        </Shape>
+                        <String CONTENT="chee.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l48" HPOS="1157" VPOS="3639" WIDTH="1721" HEIGHT="96" BASELINE="1157 3700 2878 3700" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3700 1157 3735 2878 3735 2878 3700 2878 3639 1157 3639 1157 3700"/>
+                        </Shape>
+                        <String CONTENT="Navaquˊt, woman’s name, 60, 75, 217, 221, 222,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l50" HPOS="1252" VPOS="3739" WIDTH="161" HEIGHT="91" BASELINE="1252 3795 1413 3795" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 3795 1252 3830 1413 3830 1413 3795 1413 3739 1252 3739 1252 3795"/>
+                        </Shape>
+                        <String CONTENT="224."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l52" HPOS="1157" VPOS="3817" WIDTH="1236" HEIGHT="104" BASELINE="1161 3882 2393 3873" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3882 1161 3921 2388 3912 2393 3873 2380 3817 1157 3821 1161 3882"/>
+                        </Shape>
+                        <String CONTENT="Naviˊli-ñeˊut (Immovable-Woman)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l54" HPOS="1157" VPOS="3917" WIDTH="1253" HEIGHT="95" BASELINE="1157 3977 2410 3977" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3977 1157 4012 2410 4012 2410 3977 2410 3921 1157 3917 1157 3977"/>
+                        </Shape>
+                        <String CONTENT="Ñayaˊva, woman’s name, 232, 233."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l56" HPOS="1153" VPOS="4003" WIDTH="1344" HEIGHT="105" BASELINE="1157 4073 2497 4060" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4073 1157 4108 2492 4094 2497 4060 2484 4003 1153 4012 1157 4073"/>
+                        </Shape>
+                        <String CONTENT="Neˊnenqal (World of the Dead), 189."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l58" HPOS="1157" VPOS="4094" WIDTH="1478" HEIGHT="105" BASELINE="1161 4160 2635 4168" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 4160 1157 4199 2631 4199 2635 4168 2635 4103 1161 4094 1161 4160"/>
+                        </Shape>
+                        <String CONTENT="Neniˊyig̣ičun (Little Itkana), village, 437."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l60" HPOS="1157" VPOS="4194" WIDTH="1001" HEIGHT="100" BASELINE="1157 4255 2158 4255" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4255 1157 4294 2158 4294 2158 4255 2158 4199 1157 4194 1157 4255"/>
+                        </Shape>
+                        <String CONTENT="Ñeˊnvetɪčñɪn, evil spirit, 27."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l62" HPOS="1153" VPOS="4285" WIDTH="1452" HEIGHT="96" BASELINE="1157 4350 2605 4342" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4350 1157 4381 2605 4372 2605 4342 2592 4285 1153 4290 1157 4350"/>
+                        </Shape>
+                        <String CONTENT="Ñeˊuñuto, woman’s name, 184-187, 189."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l64" HPOS="1157" VPOS="4381" WIDTH="967" HEIGHT="104" BASELINE="1161 4446 2124 4437" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 4446 1161 4485 2119 4476 2124 4437 2111 4381 1157 4381 1161 4446"/>
+                        </Shape>
+                        <String CONTENT="Nɪmyoˊlhɪn, habitation, 36."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l66" HPOS="1157" VPOS="4476" WIDTH="815" HEIGHT="95" BASELINE="1157 4541 1972 4541" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4541 1157 4571 1972 4571 1972 4541 1972 4485 1157 4476 1157 4541"/>
+                        </Shape>
+                        <String CONTENT="Ñiˊnvit, evil spirit, 27."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l68" HPOS="1157" VPOS="4571" WIDTH="1071" HEIGHT="96" BASELINE="1157 4628 2228 4628" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4628 1157 4667 2228 4667 2228 4628 2228 4571 1157 4571 1157 4628"/>
+                        </Shape>
+                        <String CONTENT="Nɪpaiˊvatɪčñɪn (Envious-One)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l70" HPOS="1148" VPOS="4654" WIDTH="1656" HEIGHT="108" BASELINE="1153 4727 2804 4710" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 4727 1153 4762 2800 4745 2804 4710 2791 4654 1148 4667 1153 4727"/>
+                        </Shape>
+                        <String CONTENT="Noˊtakavya (One-who-walks-around-the-Earth)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l72" HPOS="1144" VPOS="4814" WIDTH="1734" HEIGHT="108" BASELINE="1148 4883 2878 4870" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4883 1148 4922 2874 4909 2878 4870 2865 4814 1144 4823 1148 4883"/>
+                        </Shape>
+                        <String CONTENT="Ɵˊmkɪnaˊlqatat (One-who-carries-Forests-Hither-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l74" HPOS="1226" VPOS="4918" WIDTH="499" HEIGHT="95" BASELINE="1226 4979 1725 4979" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4979 1226 5013 1725 5013 1725 4979 1725 4918 1226 4918 1226 4979"/>
+                        </Shape>
+                        <String CONTENT="and-Thither)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l76" HPOS="1157" VPOS="5013" WIDTH="910" HEIGHT="91" BASELINE="1157 5070 2067 5070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5070 1157 5104 2067 5104 2067 5070 2067 5013 1157 5013 1157 5070"/>
+                        </Shape>
+                        <String CONTENT="Opɪlli, man’s name, 751."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l78" HPOS="1153" VPOS="5104" WIDTH="1534" HEIGHT="91" BASELINE="1153 5165 2687 5165" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5165 1153 5195 2687 5195 2687 5165 2687 5104 1153 5104 1153 5165"/>
+                        </Shape>
+                        <String CONTENT="Osg̣iˊnčo (Middle Itkana), village, 23, 437."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l80" HPOS="1148" VPOS="5191" WIDTH="1721" HEIGHT="95" BASELINE="1153 5252 2869 5243" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5252 1153 5286 2869 5282 2869 5243 2856 5191 1148 5195 1153 5252"/>
+                        </Shape>
+                        <String CONTENT="Otkamak (wooden kamak), 34, 36, 37, 40. See"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l82" HPOS="1226" VPOS="5282" WIDTH="1561" HEIGHT="104" BASELINE="1231 5347 2787 5338" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 5347 1231 5386 2783 5377 2787 5338 2774 5282 1226 5286 1231 5347"/>
+                        </Shape>
+                        <String CONTENT="Index, under Kamak, Guardian, Protector."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l83" HPOS="1148" VPOS="5373" WIDTH="1019" HEIGHT="100" BASELINE="1153 5434 2167 5442" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5434 1148 5464 2158 5473 2167 5442 2163 5382 1153 5373 1153 5434"/>
+                        </Shape>
+                        <String CONTENT="Otkɪˊñin (Tree-Trunk-Man)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l86" HPOS="1148" VPOS="5520" WIDTH="1505" HEIGHT="122" BASELINE="1153 5607 2653 5590" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5607 1153 5642 2648 5624 2653 5590 2644 5529 1521 5520 1517 5520 1148 5542 1153 5607"/>
+                        </Shape>
+                        <String CONTENT="Pal-kamaˊka-ñaˊut (Good-Kamak-Woman)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l88" HPOS="1153" VPOS="5637" WIDTH="1517" HEIGHT="91" BASELINE="1157 5702 2670 5694" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2653 5637 1153 5642 1157 5702 1157 5728 2670 5720 2670 5694 2657 5646 2653 5637"/>
+                        </Shape>
+                        <String CONTENT="Paˊqa, woman’s name, 253, 255, 264, 267."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l90" HPOS="1153" VPOS="5724" WIDTH="802" HEIGHT="104" BASELINE="1157 5789 1955 5780" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5789 1157 5828 1950 5819 1955 5780 1942 5724 1153 5728 1157 5789"/>
+                        </Shape>
+                        <String CONTENT="Peniˊnelau (the dead)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l91" HPOS="1148" VPOS="5815" WIDTH="1049" HEIGHT="104" BASELINE="1153 5884 2197 5876" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5884 1153 5919 2193 5910 2197 5876 2184 5815 1148 5819 1153 5884"/>
+                        </Shape>
+                        <String CONTENT="Pɪčiˊqalaᵋn (Little-Bird-Man)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l94" HPOS="1148" VPOS="5910" WIDTH="1305" HEIGHT="100" BASELINE="1153 5980 2453 5967" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5980 1153 6010 2453 5997 2453 5967 2440 5910 1148 5919 1153 5980"/>
+                        </Shape>
+                        <String CONTENT="Pičvuˊčin, god of hunting, 118, 310."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l95" HPOS="1153" VPOS="6001" WIDTH="1118" HEIGHT="100" BASELINE="1157 6071 2271 6058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 6071 1157 6101 2271 6088 2271 6058 2258 6001 1153 6010 1157 6071"/>
+                        </Shape>
+                        <String CONTENT="Pipiˊqča-ñaˊut (Mouse-Woman)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l97" HPOS="1153" VPOS="6092" WIDTH="1101" HEIGHT="109" BASELINE="1157 6162 2254 6149" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 6162 1157 6201 2250 6188 2254 6149 2241 6092 1153 6101 1157 6162"/>
+                        </Shape>
+                        <String CONTENT="Pipɪqɪlg̣ɪˊmtɪlaᵋn (Mouse-Man)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l100" HPOS="1157" VPOS="6196" WIDTH="1569" HEIGHT="100" BASELINE="1157 6257 2726 6257" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2718 6244 2683 6196 1157 6196 1157 6257 1157 6296 2726 6296 2726 6257 2726 6244 2718 6244"/>
+                        </Shape>
+                        <String CONTENT="Pitkaˊheñ (Podkaghirnoye), village, 81, 439."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l101" HPOS="1153" VPOS="6283" WIDTH="1248" HEIGHT="104" BASELINE="1157 6344 2401 6335" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 6344 1157 6387 2397 6378 2401 6335 2388 6283 1153 6287 1157 6344"/>
+                        </Shape>
+                        <String CONTENT="Poinaˊqu (Running-over-the-Grass)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l104" HPOS="1157" VPOS="6383" WIDTH="845" HEIGHT="99" BASELINE="1157 6439 2002 6439" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 6439 1157 6482 2002 6482 2002 6439 2002 6383 1157 6383 1157 6439"/>
+                        </Shape>
+                        <String CONTENT="Poˊitɪn (Paren), village."/>
+                    </TextLine>
+
+                <TextLine ID="mz_2-487_l4" HPOS="2913" VPOS="1430" WIDTH="1062" HEIGHT="121" BASELINE="2917 1508 3975 1499" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3953 1434 2913 1430 2917 1508 2917 1551 3975 1529 3975 1499 3966 1447 3953 1434"/>
+                        </Shape>
+                        <String CONTENT="Poˊitu-veˊyem (Paren River)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l6" HPOS="2969" VPOS="1529" WIDTH="1574" HEIGHT="122" BASELINE="2973 1590 4543 1603" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2973 1590 2969 1620 3052 1646 3056 1646 3060 1646 3463 1629 3485 1646 3485 1651 3489 1651 3494 1651 3498 1651 4539 1633 4543 1603 4539 1542 2973 1529 2973 1590"/>
+                        </Shape>
+                        <String CONTENT="Poqač River, 467, 522, 529, 650, 663, 675."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l8" HPOS="2973" VPOS="1633" WIDTH="902" HEIGHT="91" BASELINE="2973 1689 3875 1689" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2973 1689 2973 1724 3875 1724 3875 1689 3875 1633 2973 1633 2973 1689"/>
+                        </Shape>
+                        <String CONTENT="Poqaˊč village, 440, 676."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l9" HPOS="2978" VPOS="1724" WIDTH="923" HEIGHT="100" BASELINE="2978 1785 3901 1785" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2978 1785 2978 1824 3901 1824 3901 1785 3901 1724 2978 1724 2978 1785"/>
+                        </Shape>
+                        <String CONTENT="Poqaˊko (Diarrhœa-Man)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l12" HPOS="2982" VPOS="1897" WIDTH="863" HEIGHT="96" BASELINE="2982 1958 3845 1958" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2982 1958 2982 1993 3845 1993 3845 1958 3845 1902 2982 1897 2982 1958"/>
+                        </Shape>
+                        <String CONTENT="Qačai, man’s name, 32."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l13" HPOS="2978" VPOS="1967" WIDTH="1730" HEIGHT="117" BASELINE="2982 2054 4708 2040" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4690 1980 3550 1967 3546 1967 3541 1967 3481 1988 2995 1971 2991 1971 2986 1971 2982 1971 2982 1975 2978 1975 2982 2054 2982 2084 4708 2071 4708 2040 4699 1988 4690 1980"/>
+                        </Shape>
+                        <String CONTENT="(Qaˊčɪkɪčheča [Chukchee], woman transformed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l16" HPOS="3039" VPOS="2071" WIDTH="541" HEIGHT="108" BASELINE="3043 2140 3580 2145" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3043 2140 3039 2166 3572 2179 3580 2145 3572 2071 3043 2075 3043 2140"/>
+                        </Shape>
+                        <String CONTENT="into man, 53.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l18" HPOS="2978" VPOS="2166" WIDTH="1721" HEIGHT="104" BASELINE="2982 2227 4699 2240" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2982 2227 2978 2257 4690 2270 4699 2240 4695 2179 2982 2166 2982 2227"/>
+                        </Shape>
+                        <String CONTENT="Qačiˊlqut, man’s name, 124, 727, 728, 730, 754."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l20" HPOS="2978" VPOS="2262" WIDTH="1721" HEIGHT="99" BASELINE="2982 2318 4699 2327" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2982 2318 2978 2353 4690 2361 4699 2327 4695 2270 2982 2262 2982 2318"/>
+                        </Shape>
+                        <String CONTENT="Qačiˊlqut, Anne, Koryak woman, 235-237, 240,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l22" HPOS="3056" VPOS="2366" WIDTH="884" HEIGHT="91" BASELINE="3056 2422 3940 2422" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3056 2422 3056 2457 3940 2457 3940 2422 3940 2366 3056 2366 3056 2422"/>
+                        </Shape>
+                        <String CONTENT="243, 268, 273, 280, 283."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l24" HPOS="2969" VPOS="2448" WIDTH="1422" HEIGHT="100" BASELINE="2973 2513 4391 2504" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2973 2513 2973 2548 4387 2539 4391 2504 4378 2448 2969 2452 2973 2513"/>
+                        </Shape>
+                        <String CONTENT="Qaičivaˊñten, woman’s name, 183, 188."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l26" HPOS="2982" VPOS="2543" WIDTH="854" HEIGHT="100" BASELINE="2982 2604 3836 2604" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2982 2604 2982 2643 3836 2643 3836 2604 3836 2543 2982 2543 2982 2604"/>
+                        </Shape>
+                        <String CONTENT="Qai-Kala (Young-Kala)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l28" HPOS="2978" VPOS="2639" WIDTH="1075" HEIGHT="99" BASELINE="2978 2699 4053 2699" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2978 2699 2978 2738 4053 2738 4053 2699 4053 2639 2978 2639 2978 2699"/>
+                        </Shape>
+                        <String CONTENT="Qai-pipɪˊqɪlñɪn (Little-Mouse)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l30" HPOS="2986" VPOS="2734" WIDTH="811" HEIGHT="95" BASELINE="2986 2795 3797 2795" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2986 2795 2986 2829 3797 2829 3797 2795 3797 2734 2986 2734 2986 2795"/>
+                        </Shape>
+                        <String CONTENT="Qaitakaˊlñɪn (Brother),"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l31" HPOS="2978" VPOS="2816" WIDTH="1374" HEIGHT="104" BASELINE="2982 2881 4352 2894" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4335 2825 2982 2816 2982 2881 2978 2907 4343 2920 4352 2894 4352 2873 4335 2825"/>
+                        </Shape>
+                        <String CONTENT="Qaiviˊlok, man’s name, 69-71, 74, 99."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l34" HPOS="2973" VPOS="2920" WIDTH="421" HEIGHT="91" BASELINE="2973 2977 3394 2977" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2973 2977 2973 3011 3394 3011 3394 2977 3394 2920 2973 2920 2973 2977"/>
+                        </Shape>
+                        <String CONTENT="Qāˊix, 365."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l35" HPOS="2982" VPOS="3011" WIDTH="1010" HEIGHT="96" BASELINE="2982 3068 3992 3068" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2982 3068 2982 3107 3992 3107 3992 3068 3992 3011 2982 3011 2982 3068"/>
+                        </Shape>
+                        <String CONTENT="Qareˊñɪn (Karagha), village."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l37" HPOS="2978" VPOS="3094" WIDTH="1040" HEIGHT="99" BASELINE="2982 3154 4018 3163" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2982 3154 2978 3185 4010 3193 4018 3163 4014 3102 2982 3094 2982 3154"/>
+                        </Shape>
+                        <String CONTENT="Qatčeˊpin, man’s name, 102."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l39" HPOS="2973" VPOS="3189" WIDTH="1735" HEIGHT="104" BASELINE="2978 3254 4708 3245" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2978 3254 2978 3293 4703 3289 4708 3245 4695 3189 2973 3193 2978 3254"/>
+                        </Shape>
+                        <String CONTENT="Qavaˊu, qeveˊu, man transformed into woman,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l41" HPOS="3065" VPOS="3293" WIDTH="632" HEIGHT="99" BASELINE="3069 3358 3697 3349" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3069 3358 3069 3392 3693 3379 3697 3349 3684 3293 3065 3297 3069 3358"/>
+                        </Shape>
+                        <String CONTENT="52, 53, 458, 754."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l43" HPOS="2982" VPOS="3379" WIDTH="715" HEIGHT="100" BASELINE="2986 3444 3697 3436" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2986 3444 2986 3479 3693 3470 3697 3436 3684 3379 2982 3384 2986 3444"/>
+                        </Shape>
+                        <String CONTENT="Qayɪlɪn River, 529."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l45" HPOS="2973" VPOS="3466" WIDTH="768" HEIGHT="117" BASELINE="2978 3527 3741 3535" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2978 3527 2973 3561 3013 3583 3017 3583 3021 3583 3736 3566 3741 3535 3741 3475 2978 3466 2978 3527"/>
+                        </Shape>
+                        <String CONTENT="Qayɪlɪn, village, 779."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l47" HPOS="2986" VPOS="3570" WIDTH="547" HEIGHT="95" BASELINE="2986 3626 3533 3626" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2986 3626 2986 3665 3533 3665 3533 3626 3533 3570 2986 3570 2986 3626"/>
+                        </Shape>
+                        <String CONTENT="Qeliˊva (Frost)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l49" HPOS="2978" VPOS="3661" WIDTH="1136" HEIGHT="95" BASELINE="2978 3722 4114 3722" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2978 3722 2978 3756 4114 3756 4114 3722 4114 3661 2978 3661 2978 3722"/>
+                        </Shape>
+                        <String CONTENT="Qepɪˊmtelaᵋn (Wolverene-Man)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l51" HPOS="2986" VPOS="3756" WIDTH="872" HEIGHT="96" BASELINE="2986 3817 3858 3817" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2986 3817 2986 3852 3858 3852 3858 3817 3858 3756 2986 3756 2986 3817"/>
+                        </Shape>
+                        <String CONTENT="Qeskɪn˙aˊqu (Big-Light)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l53" HPOS="2982" VPOS="3847" WIDTH="1110" HEIGHT="96" BASELINE="2982 3908 4092 3908" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2982 3908 2982 3943 4092 3943 4092 3908 4092 3847 2982 3847 2982 3908"/>
+                        </Shape>
+                        <String CONTENT="Qeˊvenik, brother of Illaˊ, 201."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l55" HPOS="2973" VPOS="3934" WIDTH="963" HEIGHT="95" BASELINE="2978 3995 3936 4003" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2978 3995 2973 4021 3927 4029 3936 4003 3932 3943 2978 3934 2978 3995"/>
+                        </Shape>
+                        <String CONTENT="Qomya, man’s name, 745."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l57" HPOS="2982" VPOS="4029" WIDTH="1023" HEIGHT="100" BASELINE="2982 4090 4005 4090" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2982 4090 2982 4129 4005 4129 4005 4090 4005 4029 2982 4029 2982 4090"/>
+                        </Shape>
+                        <String CONTENT="Qoyaˊ-Mitiˊ (Reindeer-Mitiˊ)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l59" HPOS="2973" VPOS="4116" WIDTH="1500" HEIGHT="104" BASELINE="2978 4186 4473 4173" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4447 4116 2973 4125 2978 4186 2978 4220 4473 4212 4473 4173 4469 4155 4447 4116"/>
+                        </Shape>
+                        <String CONTENT="Qoyaˊ-Quikɪnn˙aˊqu (Reindeer-Big-Raven)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l61" HPOS="2978" VPOS="4216" WIDTH="594" HEIGHT="100" BASELINE="2982 4281 3572 4272" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2982 4281 2982 4316 3567 4311 3572 4272 3559 4216 2978 4220 2982 4281"/>
+                        </Shape>
+                        <String CONTENT="Quiˊkɪl (Raven)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l63" HPOS="2982" VPOS="4311" WIDTH="950" HEIGHT="100" BASELINE="2982 4372 3932 4372" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2982 4372 2982 4411 3932 4411 3932 4372 3932 4311 2982 4311 2982 4372"/>
+                        </Shape>
+                        <String CONTENT="Quikɪnn˙aˊqu (Big-Raven)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l65" HPOS="2978" VPOS="4407" WIDTH="620" HEIGHT="95" BASELINE="2978 4467 3598 4467" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2978 4467 2978 4502 3598 4502 3598 4467 3598 4407 2978 4407 2978 4467"/>
+                        </Shape>
+                        <String CONTENT="Quiˊkɪy (Raven)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l67" HPOS="2978" VPOS="4554" WIDTH="793" HEIGHT="108" BASELINE="2982 4628 3771 4615" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2982 4628 2982 4662 3767 4649 3771 4615 3758 4554 2978 4563 2982 4628"/>
+                        </Shape>
+                        <String CONTENT="Raˊvač (Distant-One)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l69" HPOS="2978" VPOS="4649" WIDTH="1118" HEIGHT="104" BASELINE="2982 4719 4096 4706" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2982 4719 2982 4753 4096 4740 4096 4706 4083 4649 2978 4658 2982 4719"/>
+                        </Shape>
+                        <String CONTENT="Rekɪˊnnok (Rekinniki), village."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l71" HPOS="2978" VPOS="4745" WIDTH="772" HEIGHT="99" BASELINE="2982 4810 3750 4805" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2982 4810 2982 4844 3745 4840 3750 4805 3736 4745 2978 4745 2982 4810"/>
+                        </Shape>
+                        <String CONTENT="Reˊra (White-Whale)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l73" HPOS="2973" VPOS="4831" WIDTH="803" HEIGHT="104" BASELINE="2978 4892 3776 4901" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2978 4892 2973 4927 3767 4935 3776 4901 3771 4840 2978 4831 2978 4892"/>
+                        </Shape>
+                        <String CONTENT="Ririˊun (South-Wind)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l75" HPOS="2982" VPOS="4974" WIDTH="1635" HEIGHT="126" BASELINE="2986 5065 4617 5048" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4586 5009 4543 5005 4500 5000 4456 4996 4413 4987 3797 4974 3793 4974 3333 5000 3004 4983 3000 4983 2995 4983 2991 4983 2991 4987 2986 4987 2982 4987 2986 5065 2986 5100 4612 5091 4617 5048 4608 5009 4586 5009"/>
+                        </Shape>
+                        <String CONTENT="(Siˊduku, daughter of Kamchadal Raven, 22.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l77" HPOS="2973" VPOS="5087" WIDTH="1730" HEIGHT="104" BASELINE="2978 5156 4703 5143" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2978 5156 2978 5191 4703 5178 4703 5143 4690 5087 2973 5096 2978 5156"/>
+                        </Shape>
+                        <String CONTENT="(Sɪˊmskalin, son of Kamchadal Raven, 22, 121.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l79" HPOS="2973" VPOS="5178" WIDTH="1011" HEIGHT="108" BASELINE="2978 5252 3984 5239" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2978 5252 2978 5286 3979 5278 3984 5239 3971 5178 2973 5187 2978 5252"/>
+                        </Shape>
+                        <String CONTENT="Sisiˊsan (White-Whale-Man)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l81" HPOS="2973" VPOS="5278" WIDTH="1496" HEIGHT="99" BASELINE="2978 5343 4469 5334" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2978 5343 2978 5377 4465 5369 4469 5334 4456 5278 2973 5282 2978 5343"/>
+                        </Shape>
+                        <String CONTENT="Sŭˊna-ñeˊut, daughter of Raven, 333-336."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l84" HPOS="2982" VPOS="5434" WIDTH="1075" HEIGHT="108" BASELINE="2986 5507 4057 5494" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2986 5507 2986 5542 4053 5533 4057 5494 4044 5434 2982 5438 2986 5507"/>
+                        </Shape>
+                        <String CONTENT="Tag̣ayaˊmtilaᵋnu (Ant people)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l85" HPOS="2978" VPOS="5525" WIDTH="1725" HEIGHT="112" BASELINE="2982 5598 4703 5577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2982 5598 2982 5637 4699 5616 4703 5577 4686 5525 2978 5533 2982 5598"/>
+                        </Shape>
+                        <String CONTENT="Taigonoˊtalu, the people of the Taigonos Penin-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l87" HPOS="3047" VPOS="5637" WIDTH="364" HEIGHT="87" BASELINE="3047 5689 3411 5689" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3047 5689 3047 5720 3407 5724 3411 5689 3411 5637 3047 5637 3047 5689"/>
+                        </Shape>
+                        <String CONTENT="sula, 432."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l89" HPOS="2982" VPOS="5711" WIDTH="1067" HEIGHT="104" BASELINE="2986 5785 4049 5772" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2986 5785 2986 5815 4049 5802 4049 5772 4036 5711 2982 5715 2986 5785"/>
+                        </Shape>
+                        <String CONTENT="Taivɪvoˊlaken (Lower-World)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l92" HPOS="2991" VPOS="5806" WIDTH="824" HEIGHT="109" BASELINE="2991 5876 3815 5876" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2991 5876 2991 5915 3815 5915 3815 5876 3815 5815 2991 5806 2991 5876"/>
+                        </Shape>
+                        <String CONTENT="Tanuˊta (Earth-Maker)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l93" HPOS="2982" VPOS="5906" WIDTH="1153" HEIGHT="100" BASELINE="2986 5971 4135 5962" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2986 5971 2986 6006 4131 5997 4135 5962 4127 5906 2982 5906 2986 5971"/>
+                        </Shape>
+                        <String CONTENT="Tapan, Kerek village, 440, 441."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l96" HPOS="2986" VPOS="5997" WIDTH="1279" HEIGHT="104" BASELINE="2986 6062 4265 6062" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4257 6001 2986 5997 2986 6062 2986 6101 4265 6101 4265 6062 4265 6023 4257 6001"/>
+                        </Shape>
+                        <String CONTENT="Tapatahɪn, Kerek village, 440, 441."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l98" HPOS="2991" VPOS="6088" WIDTH="806" HEIGHT="104" BASELINE="2991 6153 3797 6153" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2991 6153 2991 6192 3797 6192 3797 6153 3797 6092 2991 6088 2991 6153"/>
+                        </Shape>
+                        <String CONTENT="Tatoˊlalaᵋn (Fox-Man)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l99" HPOS="2982" VPOS="6179" WIDTH="919" HEIGHT="104" BASELINE="2986 6248 3901 6240" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2986 6248 2986 6283 3897 6274 3901 6240 3888 6179 2982 6183 2986 6248"/>
+                        </Shape>
+                        <String CONTENT="Tatqaˊhɪčnɪn (Root-Man)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l102" HPOS="2986" VPOS="6279" WIDTH="1011" HEIGHT="99" BASELINE="2986 6339 3997 6339" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2986 6339 2986 6378 3997 6378 3997 6339 3997 6279 2986 6279 2986 6339"/>
+                        </Shape>
+                        <String CONTENT="Tatqaˊ-ñaˊut (Root-Woman)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-487_l103" HPOS="2969" VPOS="6361" WIDTH="859" HEIGHT="108" BASELINE="2973 6435 3828 6422" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2973 6435 2973 6469 3828 6461 3828 6422 3815 6361 2969 6370 2973 6435"/>
+                        </Shape>
+                        <String CONTENT="Taᵋˊyañ (Cloud-Maker)."/>
+                    </TextLine>
+
+                    
+                    </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

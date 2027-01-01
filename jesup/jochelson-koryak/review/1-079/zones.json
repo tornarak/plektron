@@ -1,0 +1,9 @@
+{"ref": "1-079",
+ "reviewed": {"file": "mz/zones/koryak-1-079.xml", "bands_sha256": "4d27b4cd3093dbaa2623206668c25d2f15f6022e530358bd45feba25490bfad6",
+              "lines_sha256": "4dfc802f310252c6cb73dcae9c7c2a0d55403faf37d81cbcaeb0baf810585d48"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 3, "label": "MainZone-P", "why": "This is the free translation of the incantation, and the convention sets a free translation as paragraphs in small type: MainZone-P where the first line is set in. Line 3 starts ~210 px in from line 4 (hpos 1412 vs 1200, confirmed in the zoom), so it is a paragraph start, not MainZone-Other. Line 4 is its second, flush line."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,9 @@
+{"ref": "2-356",
+ "reviewed": {"file": "mz/zones/koryak-2-356.xml", "bands_sha256": "716117aa429fd14be74c862f52868ab28a34bbdd400b43b513431674907e9a4b",
+              "lines_sha256": "0d44685b22b968229cff5c15e83cb33b02c7e8940d447c4a544d137709fb927f"},
+ "bands": 7,
+ "edits": [
+   {"op": "relabel", "band": 7, "label": "MainZone-Continued", "why": "line 20 is flush with the left margin (hpos 1226, vs 1231-1235 on lines 21-29; zoom shows 'At' aligned with 'this'), so it is no paragraph start: the paragraph indented at line 10 ('Fig. 207...') resumes after the table band and MainZone-Continued describes it."}
+ ],
+ "notes": [],
+ "questions": []}

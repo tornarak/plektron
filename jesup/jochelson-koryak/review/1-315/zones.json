@@ -1,0 +1,10 @@
+{"ref": "1-315",
+ "reviewed": {"file": "mz/zones/koryak-1-315.xml",
+              "bands_sha256": "fe89437d312baff62feef24aba31afd851850d674efd220790d9955db3dfb088",
+              "lines_sha256": "e39969cba4f34714e51097e02e46a2e8f1cdc77bc4abf75c3efe35ce95620621"},
+ "bands": 6,
+ "edits": [
+   {"op": "split", "line": 19, "label": "MainZone-P", "why": "line 19 starts at hpos 1504 (~215 px in from the 1283 body margin) after line 18 ends short ('a sharp pain in my stomach.'): a new paragraph 'Yine'a-ne'ut was all the time planning…' inside band 3, so it is a MainZone-P, not a continuation of the paragraph opened at line 10"}
+ ],
+ "notes": [],
+ "questions": []}

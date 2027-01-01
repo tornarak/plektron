@@ -1,0 +1,419 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-149.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-149.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-149" HPOS="1122" VPOS="1178" WIDTH="3555" HEIGHT="5265"><TextLine ID="mz_2-149_l2" HPOS="2289" VPOS="1187" WIDTH="1205" HEIGHT="108" BASELINE="2289 1256 3494 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2289 1256 2289 1295 3494 1295 3494 1256 3494 1187 2289 1187 2289 1256"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l1" HPOS="4456" VPOS="1178" WIDTH="169" HEIGHT="109" BASELINE="4460 1256 4625 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4591 1178 4456 1183 4460 1256 4460 1287 4621 1287 4625 1252 4612 1183 4591 1178"/>
+                        </Shape>
+                        <String CONTENT="507"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l3" HPOS="1127" VPOS="1365" WIDTH="3524" HEIGHT="130" BASELINE="1131 1469 4651 1451" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4239 1365 4235 1365 4231 1365 4226 1365 4179 1391 3901 1391 3828 1365 3823 1365 3819 1365 3815 1365 3736 1391 3026 1369 3021 1369 2683 1395 2427 1373 2423 1373 1127 1391 1131 1469 1131 1495 4647 1477 4651 1451 4643 1391 4417 1365 4413 1365 4274 1386 4244 1365 4239 1365"/>
+                        </Shape>
+                        <String CONTENT="Saghalin, the Gilyak, and the representatives of Tungus tribes on the Amur"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l4" HPOS="1131" VPOS="1490" WIDTH="2493" HEIGHT="122" BASELINE="1135 1577 3624 1568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 1577 1135 1612 3619 1603 3624 1568 3611 1490 1131 1508 1135 1577"/>
+                        </Shape>
+                        <String CONTENT="River, who have learned dog-driving from the Gilyak.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l5" HPOS="1356" VPOS="1603" WIDTH="3295" HEIGHT="147" BASELINE="1361 1707 4651 1694" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1361 1707 1361 1750 4647 1720 4651 1694 4643 1633 4521 1633 4491 1603 4486 1603 4482 1603 4478 1603 4473 1603 4469 1603 4439 1629 4378 1603 4374 1603 4369 1603 4365 1603 4361 1603 4335 1625 4296 1607 4291 1607 4287 1607 4283 1607 4213 1629 4174 1603 4170 1603 4166 1603 4161 1603 4036 1629 3923 1603 3919 1603 3914 1603 3910 1603 3906 1603 3875 1633 3767 1633 3706 1603 3702 1603 3697 1603 3537 1638 3446 1638 3416 1607 3411 1607 3407 1607 3403 1607 3281 1638 2965 1638 2817 1607 2553 1607 2549 1607 2544 1607 2540 1607 2518 1629 2462 1607 2458 1607 2453 1607 2449 1607 2380 1633 2180 1612 2176 1612 2171 1612 2167 1612 2141 1633 2115 1616 2111 1616 2106 1616 2102 1616 2020 1633 1968 1612 1963 1612 1959 1612 1955 1612 1950 1612 1911 1638 1825 1612 1820 1612 1816 1612 1812 1612 1699 1638 1547 1612 1543 1612 1539 1612 1534 1612 1500 1642 1356 1642 1361 1707"/>
+                        </Shape>
+                        <String CONTENT="5. The Ancient Kamchadal Harness. — The modern Kamchadal dog-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l6" HPOS="1127" VPOS="1741" WIDTH="3524" HEIGHT="126" BASELINE="1131 1824 4651 1811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 1824 1131 1858 4617 1867 4621 1867 4625 1867 4630 1867 4651 1845 4651 1811 4638 1741 1127 1746 1131 1824"/>
+                        </Shape>
+                        <String CONTENT="harness (Fig. 69), named “oblique harness” by Bogoras, differs from the usual"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l7" HPOS="1131" VPOS="1850" WIDTH="2501" HEIGHT="121" BASELINE="1135 1941 3632 1932" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 1941 1135 1971 3628 1962 3632 1932 3624 1876 3381 1876 3359 1854 3359 1850 3355 1850 3351 1850 3346 1850 3342 1850 3273 1876 3086 1876 3065 1854 3065 1850 3060 1850 3056 1850 3052 1850 3047 1850 3000 1876 2752 1876 2731 1854 2731 1850 2726 1850 2722 1850 2718 1850 2713 1850 2653 1871 2575 1850 2570 1850 2566 1850 2562 1850 2514 1871 2462 1850 2458 1850 2453 1850 2202 1876 2111 1854 2106 1854 2102 1854 2098 1854 2050 1876 1651 1854 1647 1854 1547 1876 1526 1858 1526 1854 1521 1854 1517 1854 1513 1854 1131 1867 1135 1941"/>
+                        </Shape>
+                        <String CONTENT="East Siberian type in that it is shorter, has only one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l8" HPOS="1135" VPOS="1988" WIDTH="2502" HEIGHT="100" BASELINE="1135 2058 3637 2058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 2058 1135 2084 3632 2088 3637 2058 3637 1997 1135 1988 1135 2058"/>
+                        </Shape>
+                        <String CONTENT="band across the back, and has no belly-band;² but,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l9" HPOS="1122" VPOS="2084" WIDTH="2519" HEIGHT="152" BASELINE="1127 2184 3641 2171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 2184 1127 2236 3637 2205 3641 2171 3632 2106 3156 2084 3151 2084 3004 2106 2973 2084 2969 2084 2965 2084 2960 2084 2956 2084 2952 2084 2917 2110 2566 2110 2536 2088 2531 2088 2527 2088 2523 2088 2518 2088 2462 2110 2371 2088 2367 2088 2362 2088 2358 2088 2302 2110 2228 2088 2223 2088 2219 2088 2215 2088 2163 2110 2098 2088 2093 2088 2089 2088 1989 2110 1963 2088 1959 2088 1955 2088 1950 2088 1946 2088 1942 2088 1898 2114 1820 2093 1816 2093 1812 2093 1413 2114 1148 2093 1144 2093 1140 2093 1135 2093 1122 2097 1127 2184"/>
+                        </Shape>
+                        <String CONTENT="judging from Krasheninnikoff’s (1733-43) and Dittmar’s"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l10" HPOS="1122" VPOS="2210" WIDTH="2519" HEIGHT="121" BASELINE="1127 2301 3641 2292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 2301 1127 2331 3637 2322 3641 2292 3632 2236 3446 2210 3442 2210 3437 2210 3381 2231 3303 2210 3299 2210 3294 2210 2965 2231 2839 2210 2835 2210 2830 2210 2765 2231 2713 2210 2709 2210 2705 2210 2588 2231 2466 2210 2462 2210 2458 2210 2354 2236 2328 2214 2323 2214 2319 2214 2315 2214 2310 2214 2254 2236 1924 2214 1920 2214 1803 2236 1734 2214 1729 2214 1725 2214 1721 2214 1647 2236 1604 2214 1599 2214 1595 2214 1382 2236 1157 2214 1153 2214 1148 2214 1144 2214 1122 2231 1127 2301"/>
+                        </Shape>
+                        <String CONTENT="(1851-55) description, the Kamchadal of their times"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l11" HPOS="1131" VPOS="2331" WIDTH="2510" HEIGHT="139" BASELINE="1135 2422 3641 2413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 2422 1135 2448 2050 2470 2054 2470 2059 2470 2115 2448 2280 2470 2284 2470 2289 2470 2332 2448 2570 2465 2575 2465 3030 2444 3104 2465 3108 2465 3112 2465 3117 2465 3169 2444 3355 2465 3359 2465 3637 2439 3641 2413 3637 2357 3541 2331 3537 2331 3533 2331 3429 2353 2809 2331 2804 2331 2661 2353 2583 2331 2579 2331 2575 2331 2570 2331 2523 2353 2423 2331 2419 2331 2414 2331 2410 2331 2371 2357 1591 2335 1586 2335 1582 2335 1534 2357 1417 2335 1413 2335 1408 2335 1361 2357 1309 2335 1304 2335 1300 2335 1131 2361 1135 2422"/>
+                        </Shape>
+                        <String CONTENT="used for harnessing dogs simple collars or loops like"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l12" HPOS="1131" VPOS="2457" WIDTH="2510" HEIGHT="134" BASELINE="1131 2539 3641 2539" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 2539 1131 2569 1148 2587 1153 2587 1157 2587 1161 2591 1365 2591 1365 2587 1369 2587 1374 2587 1374 2582 1395 2565 1465 2587 1469 2587 1473 2591 1473 2587 1478 2587 1556 2565 1695 2587 1699 2587 1703 2587 1777 2565 1877 2587 1881 2591 2167 2591 2167 2587 2171 2587 2176 2587 2176 2582 2197 2565 2328 2587 2332 2587 2592 2565 3177 2587 3182 2587 3186 2587 3255 2565 3338 2587 3342 2587 3346 2587 3472 2565 3598 2587 3602 2587 3606 2587 3611 2587 3641 2565 3641 2539 3641 2478 3554 2457 3550 2457 3546 2457 3541 2457 3472 2478 3264 2457 3260 2457 3255 2457 3251 2457 3251 2461 3229 2483 2432 2483 2319 2457 2315 2457 2145 2478 2119 2457 2115 2457 2111 2457 1864 2457 1859 2457 1712 2478 1660 2457 1656 2457 1651 2457 1647 2457 1582 2478 1526 2457 1521 2457 1517 2457 1235 2478 1183 2457 1179 2457 1174 2457 1170 2457 1131 2474 1131 2539"/>
+                        </Shape>
+                        <String CONTENT="those of the Gilyak, without cross-straps; but the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l13" HPOS="1131" VPOS="2578" WIDTH="2510" HEIGHT="117" BASELINE="1135 2665 3641 2647" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 2665 1135 2695 3637 2678 3641 2647 3632 2591 1768 2578 1764 2578 1131 2604 1135 2665"/>
+                        </Shape>
+                        <String CONTENT="manner of putting them on was like that of the Yakut"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l14" HPOS="1127" VPOS="2695" WIDTH="2518" HEIGHT="126" BASELINE="1131 2786 3645 2773" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 2786 1131 2808 3615 2821 3619 2821 3624 2821 3628 2821 3628 2816 3645 2799 3645 2773 3637 2712 1994 2695 1989 2695 1985 2695 1924 2717 1226 2699 1222 2699 1218 2699 1127 2721 1131 2786"/>
+                        </Shape>
+                        <String CONTENT="reindeer-collars,³ which on the right-hand animal are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l15" HPOS="1135" VPOS="2808" WIDTH="2510" HEIGHT="143" BASELINE="1140 2903 3645 2890" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 2903 1140 2951 1985 2929 2791 2946 2796 2946 2960 2925 3611 2942 3615 2942 3619 2942 3624 2942 3645 2920 3645 2890 3637 2834 3320 2808 3316 2808 3186 2829 3138 2808 3134 2808 3130 2808 3125 2808 3121 2808 3091 2829 2406 2812 2401 2812 2397 2812 2315 2834 2258 2812 2254 2812 2250 2812 2245 2812 2197 2834 2150 2812 2145 2812 2141 2812 2002 2834 1976 2812 1972 2812 1968 2812 1963 2812 1959 2812 1955 2812 1911 2838 1608 2816 1604 2816 1599 2816 1595 2816 1565 2838 1265 2821 1261 2821 1135 2842 1140 2903"/>
+                        </Shape>
+                        <String CONTENT="put over the head and the left fore-leg, so that it pulls"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l16" HPOS="1140" VPOS="2959" WIDTH="2501" HEIGHT="109" BASELINE="1140 3020 3641 3020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 3020 1140 3042 1231 3068 1235 3068 1239 3068 1348 3046 1417 3068 1421 3068 1426 3068 1552 3046 1612 3068 1617 3068 1621 3068 1829 3046 2007 3068 2011 3068 2254 3046 2328 3068 2332 3068 2336 3068 2488 3046 2549 3068 2553 3068 2557 3068 2562 3068 2635 3046 2670 3068 2674 3068 2679 3068 2683 3068 2882 3046 3637 3050 3641 3020 3641 2959 1140 2959 1140 3020"/>
+                        </Shape>
+                        <String CONTENT="with the right shoulder and in part with the chest,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l17" HPOS="1140" VPOS="3076" WIDTH="2501" HEIGHT="96" BASELINE="1140 3137 3641 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 3137 1140 3172 3641 3172 3641 3137 3641 3076 1140 3076 1140 3137"/>
+                        </Shape>
+                        <String CONTENT="while the left-hand animal has its head and right fore-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l18" HPOS="1131" VPOS="3167" WIDTH="2272" HEIGHT="126" BASELINE="1135 3258 3403 3250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3258 1135 3293 3398 3289 3403 3250 3394 3193 3199 3167 3195 3167 3086 3189 3052 3167 3047 3167 3043 3167 3039 3167 3034 3167 2956 3189 2908 3167 2904 3167 2900 3167 2895 3167 2891 3167 2861 3189 2817 3167 2813 3167 2809 3167 2804 3167 2757 3189 2674 3167 2670 3167 2666 3167 2661 3167 2605 3189 2501 3167 2497 3167 2380 3189 2289 3167 2284 3167 2280 3167 2276 3167 2223 3193 1747 3172 1742 3172 1552 3193 1500 3172 1495 3172 1491 3172 1486 3172 1413 3193 1339 3172 1335 3172 1330 3172 1226 3193 1153 3172 1148 3172 1144 3172 1140 3172 1135 3172 1135 3176 1131 3176 1135 3258"/>
+                        </Shape>
+                        <String CONTENT="leg in the collar, and pulls with its left shoulder."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l19" HPOS="1348" VPOS="3293" WIDTH="2297" HEIGHT="138" BASELINE="1352 3379 3645 3371" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1352 3379 1352 3405 2228 3431 2232 3431 2236 3431 2241 3431 2241 3427 2267 3405 2423 3423 2427 3423 2700 3401 2726 3423 2726 3427 2731 3427 2735 3427 2739 3431 2839 3431 2839 3427 3104 3401 3286 3427 3290 3427 3615 3423 3619 3423 3624 3423 3624 3418 3645 3397 3645 3371 3637 3315 2514 3293 2510 3293 2505 3293 2501 3293 2501 3297 2479 3319 1348 3319 1352 3379"/>
+                        </Shape>
+                        <String CONTENT="I find that among the five types of dog-harness"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l20" HPOS="1131" VPOS="3410" WIDTH="2514" HEIGHT="117" BASELINE="1135 3501 3645 3492" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3501 1135 3527 3641 3518 3645 3492 3637 3436 3489 3410 3485 3410 3481 3410 3429 3431 3368 3410 3364 3410 3359 3410 3255 3436 2947 3436 2913 3410 2908 3410 2904 3410 2900 3410 2895 3410 2848 3431 2696 3410 2510 3410 2505 3410 2501 3410 2497 3410 2497 3414 2475 3431 2349 3414 2345 3414 2341 3414 2336 3414 2315 3431 2293 3414 2289 3414 2284 3414 2280 3414 2276 3414 2189 3440 2041 3440 2020 3418 2020 3414 2015 3414 2011 3414 2007 3414 2002 3414 1942 3436 1855 3414 1851 3414 1846 3414 1131 3427 1135 3501"/>
+                        </Shape>
+                        <String CONTENT="here mentioned, that of the Eskimo is most effective."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l21" HPOS="1144" VPOS="3548" WIDTH="2506" HEIGHT="104" BASELINE="1144 3618 3650 3618" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 3618 1144 3652 3650 3652 3650 3618 3650 3557 1144 3548 1144 3618"/>
+                        </Shape>
+                        <String CONTENT="Next to it, the most practical is the ancient Kamchadal"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l22" HPOS="1135" VPOS="3657" WIDTH="2519" HEIGHT="134" BASELINE="1140 3743 3654 3735" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 3743 1140 3769 1842 3791 1846 3791 1851 3791 1855 3791 1855 3787 1877 3769 2063 3769 2258 3791 2263 3791 2505 3787 2510 3787 2514 3787 2514 3782 2536 3765 2956 3787 2960 3787 3528 3765 3602 3787 3606 3787 3611 3787 3615 3787 3619 3787 3654 3761 3654 3735 3641 3657 1135 3674 1140 3743"/>
+                        </Shape>
+                        <String CONTENT="harness, which, in simplicity, even surpasses that of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l23" HPOS="1140" VPOS="3774" WIDTH="2505" HEIGHT="117" BASELINE="1140 3860 3645 3860" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 3860 1140 3891 3645 3891 3645 3860 3645 3800 3385 3774 3381 3774 3377 3774 3303 3800 2809 3800 2761 3774 2757 3774 2752 3774 2627 3795 2562 3774 2557 3774 2553 3774 2549 3774 2466 3795 2345 3774 2341 3774 2193 3795 2085 3774 2080 3774 1959 3795 1838 3774 1833 3774 1829 3774 1825 3774 1825 3778 1803 3800 1630 3800 1365 3774 1361 3774 1244 3795 1192 3774 1187 3774 1183 3774 1179 3774 1140 3791 1140 3860"/>
+                        </Shape>
+                        <String CONTENT="the Eskimo. The East Siberian harness occupies an"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l24" HPOS="1140" VPOS="3917" WIDTH="2505" HEIGHT="95" BASELINE="1140 3977 3645 3977" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 3977 1140 4012 3645 4012 3645 3977 3645 3917 1140 3917 1140 3977"/>
+                        </Shape>
+                        <String CONTENT="intermediate place between the Eskimo and the Amur"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l25" HPOS="1140" VPOS="4008" WIDTH="2501" HEIGHT="126" BASELINE="1144 4103 3641 4090" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 4103 1144 4134 3637 4125 3641 4090 3637 4034 3589 4008 3585 4008 3580 4008 3026 4029 2952 4008 2947 4008 2943 4008 2835 4029 2813 4012 2813 4008 2809 4008 2804 4008 2800 4008 2796 4008 2739 4034 2011 4012 2007 4012 2002 4012 1950 4038 1166 4016 1161 4016 1157 4016 1153 4016 1153 4021 1148 4021 1140 4025 1144 4103"/>
+                        </Shape>
+                        <String CONTENT="types, the former of which requires the dog to pull with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l26" HPOS="1140" VPOS="4129" WIDTH="2501" HEIGHT="117" BASELINE="1144 4216 3641 4207" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 4216 1144 4242 3632 4246 3641 4207 3628 4142 3247 4151 3208 4129 3203 4129 3199 4129 3195 4129 3065 4151 2947 4129 2943 4129 2817 4151 2761 4129 2757 4129 2752 4129 2748 4129 2744 4129 2709 4155 2510 4155 2453 4129 2449 4129 2445 4129 2440 4129 2380 4155 2250 4134 2245 4134 2115 4155 1885 4134 1881 4134 1877 4134 1803 4155 1695 4134 1690 4134 1586 4155 1395 4134 1391 4134 1387 4134 1291 4155 1174 4134 1170 4134 1166 4134 1161 4134 1140 4151 1144 4216"/>
+                        </Shape>
+                        <String CONTENT="the chest, the latter with the neck. The Amur and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l27" HPOS="1140" VPOS="4251" WIDTH="2501" HEIGHT="125" BASELINE="1144 4329 3641 4342" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 4329 1140 4359 3632 4376 3641 4342 3637 4281 2913 4281 2783 4255 2778 4255 2020 4272 1985 4251 1981 4251 1976 4251 1972 4251 1144 4264 1144 4329"/>
+                        </Shape>
+                        <String CONTENT="the west Siberian harnesses are burdensome for the dog,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l28" HPOS="1135" VPOS="4385" WIDTH="2515" HEIGHT="121" BASELINE="1140 4446 3650 4459" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 4446 1135 4480 1157 4498 1161 4498 1166 4498 1170 4502 1348 4502 1348 4498 1352 4498 1356 4498 1356 4493 1374 4476 1426 4498 1430 4498 1434 4498 1439 4498 1526 4476 1898 4498 1903 4498 1907 4498 1976 4476 2059 4502 2063 4502 2067 4502 2202 4480 2315 4502 2319 4502 3017 4485 3039 4502 3039 4506 3043 4506 3047 4506 3052 4506 3645 4480 3650 4459 3645 4398 1140 4385 1140 4446"/>
+                        </Shape>
+                        <String CONTENT="each in its own way. The former also prevents fast"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l29" HPOS="1135" VPOS="4506" WIDTH="2506" HEIGHT="117" BASELINE="1140 4571 3641 4580" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 4571 1135 4606 1166 4623 1170 4623 1174 4623 1179 4623 3637 4619 3641 4580 3637 4515 1140 4506 1140 4571"/>
+                        </Shape>
+                        <String CONTENT="driving; the latter is a torture to the dog when drawing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l30" HPOS="1140" VPOS="4610" WIDTH="342" HEIGHT="113" BASELINE="1144 4697 1482 4688" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 4697 1144 4723 1478 4723 1482 4688 1478 4632 1413 4610 1408 4610 1404 4610 1140 4636 1144 4697"/>
+                        </Shape>
+                        <String CONTENT="a load."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l31" HPOS="1369" VPOS="4732" WIDTH="2281" HEIGHT="117" BASELINE="1369 4814 3650 4814" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 4814 1369 4849 3650 4849 3650 4814 3650 4753 3563 4732 3559 4732 3554 4732 3550 4732 3485 4753 3312 4732 3307 4732 3303 4732 3251 4753 3134 4732 3130 4732 3004 4753 2939 4732 2934 4732 2930 4732 2709 4758 2423 4758 2388 4732 2384 4732 2380 4732 2375 4732 2263 4753 1369 4740 1369 4814"/>
+                        </Shape>
+                        <String CONTENT="The question now arises, to which tribe does the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l32" HPOS="1343" VPOS="5044" WIDTH="720" HEIGHT="108" BASELINE="1348 5096 2063 5113" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1348 5096 1343 5126 1413 5152 1417 5152 1421 5152 2059 5143 2063 5113 2059 5057 1348 5044 1348 5096"/>
+                        </Shape>
+                        <String CONTENT="¹ Schrenck, II, p. 175."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l33" HPOS="1343" VPOS="5126" WIDTH="3334" HEIGHT="100" BASELINE="1348 5182 4677 5191" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4643 5148 4599 5148 4556 5148 4513 5148 4469 5143 4426 5143 4382 5143 4339 5143 4296 5143 4252 5139 4209 5139 4166 5139 4122 5139 4079 5135 4036 5135 3992 5135 3949 5135 3906 5135 3884 5130 1348 5126 1348 5182 1343 5217 4669 5226 4677 5191 4673 5148 4643 5148"/>
+                        </Shape>
+                        <String CONTENT="² See Bogoras, The Chukchee, Vol. VII of this series, Fig. 25, a, p. 108; also Tushov, “Along the Western"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l34" HPOS="1148" VPOS="5200" WIDTH="3529" HEIGHT="117" BASELINE="1153 5256 4677 5282" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5256 1148 5291 4669 5317 4677 5282 4677 5226 1153 5200 1153 5256"/>
+                        </Shape>
+                        <String CONTENT="Shore of Kamchatka” (Memoirs of the Imperial Russian Geographical Society, Vol. XXXVII, No. 2, St. Petersburg,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l35" HPOS="1148" VPOS="5291" WIDTH="967" HEIGHT="99" BASELINE="1153 5347 2115 5356" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5347 1148 5377 2106 5390 2115 5356 2111 5299 1153 5291 1153 5347"/>
+                        </Shape>
+                        <String CONTENT="1906, pp. 77, 78; Figs. 12, 13)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l36" HPOS="1348" VPOS="5364" WIDTH="3325" HEIGHT="104" BASELINE="1352 5421 4673 5434" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1352 5421 1348 5455 4664 5468 4673 5434 4669 5377 1352 5364 1352 5421"/>
+                        </Shape>
+                        <String CONTENT="³ See before, p. 487, and Krasheninnikoff, II, p. 79. I will here translate Krasheninnikoff’s own words, as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l37" HPOS="1148" VPOS="5438" WIDTH="3525" HEIGHT="113" BASELINE="1153 5494 4673 5516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5494 1148 5533 4664 5551 4673 5516 4669 5460 1153 5438 1153 5494"/>
+                        </Shape>
+                        <String CONTENT="his obsolete Russian and his inexact expressions, coupled with the absence of illustrations, may lead to misunder-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l38" HPOS="1148" VPOS="5525" WIDTH="3525" HEIGHT="104" BASELINE="1153 5581 4673 5594" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5581 1148 5616 4664 5629 4673 5594 4669 5538 1153 5525 1153 5581"/>
+                        </Shape>
+                        <String CONTENT="standings: “The loops (collars) are made of broad straps, soft and folded double, which are put on the dogs over"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l39" HPOS="1148" VPOS="5607" WIDTH="3525" HEIGHT="95" BASELINE="1153 5663 4673 5672" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5663 1148 5694 4664 5702 4673 5672 4669 5616 1153 5607 1153 5663"/>
+                        </Shape>
+                        <String CONTENT="the shoulder-blade, — over the left shoulder-blade of the right-hand dog and the right shoulder-blade of the left-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l40" HPOS="1148" VPOS="5685" WIDTH="3525" HEIGHT="104" BASELINE="1153 5741 4673 5759" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5741 1148 5772 4664 5789 4673 5759 4669 5702 1153 5685 1153 5741"/>
+                        </Shape>
+                        <String CONTENT="hand dog.” This means that the left shoulder of the right-hand dog is in the loop, and it pulls with its right"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l41" HPOS="1153" VPOS="5776" WIDTH="3520" HEIGHT="91" BASELINE="1153 5828 4673 5828" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5828 1153 5867 4673 5867 4673 5828 4673 5776 1153 5776 1153 5828"/>
+                        </Shape>
+                        <String CONTENT="shoulder, and vice versâ in the case of the left-hand dog. That this description must be understood exactly in this"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l42" HPOS="1153" VPOS="5841" WIDTH="3520" HEIGHT="108" BASELINE="1157 5897 4673 5910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5897 1153 5936 4664 5949 4673 5910 4669 5854 1157 5841 1157 5897"/>
+                        </Shape>
+                        <String CONTENT="way, may be seen from the passage in which Krasheninnikoff describes the Koryak harness of a pair of reindeer:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l43" HPOS="1161" VPOS="5915" WIDTH="3503" HEIGHT="112" BASELINE="1166 5975 4664 5993" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 5975 1161 6010 4656 6027 4664 5993 4660 5936 1166 5915 1166 5975"/>
+                        </Shape>
+                        <String CONTENT="“The loops by which the reindeer pull are like those of dogs: they are put on both reindeer over their right"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l44" HPOS="1148" VPOS="6001" WIDTH="3525" HEIGHT="109" BASELINE="1153 6058 4673 6075" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 6058 1148 6092 4664 6110 4673 6075 4669 6019 1153 6001 1153 6058"/>
+                        </Shape>
+                        <String CONTENT="shoulder-blades” (Krasheninnikoff, II, p. 210); i. e., both reindeer pull with their left shoulders, as I have described"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l45" HPOS="1153" VPOS="6084" WIDTH="3520" HEIGHT="104" BASELINE="1157 6140 4673 6157" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 6140 1153 6170 4664 6188 4673 6157 4669 6101 1157 6084 1157 6140"/>
+                        </Shape>
+                        <String CONTENT="before (p. 486). Dittmar’s description is much clearer. He says, “Jeder Hund trägt nämlich beständig einen festen"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l46" HPOS="1148" VPOS="6157" WIDTH="3529" HEIGHT="109" BASELINE="1153 6222 4677 6231" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 6222 1148 6257 4669 6266 4677 6231 4673 6175 1153 6157 1153 6222"/>
+                        </Shape>
+                        <String CONTENT="ledernen Halsriemen mit einem daran hängenden Haken und alle Enden der Anspannriemen verlaufen in eine weite"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l47" HPOS="1148" VPOS="6244" WIDTH="3529" HEIGHT="100" BASELINE="1153 6300 4677 6313" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 6300 1148 6331 4669 6344 4677 6313 4673 6257 1153 6244 1153 6300"/>
+                        </Shape>
+                        <String CONTENT="lose Schlinge durch die der Kopf und ein Vorderbein des Hundes gesteckt werden, während die Haken der Hals-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-149_l48" HPOS="1144" VPOS="6322" WIDTH="3533" HEIGHT="121" BASELINE="1148 6378 4677 6396" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 6378 1144 6413 4669 6443 4677 6396 4673 6339 1148 6322 1148 6378"/>
+                        </Shape>
+                        <String CONTENT="riemen in die Wiederhaken der Schlingen eingreifen. Die Hunde ziehen also mit dem Nacken und der Brust,"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

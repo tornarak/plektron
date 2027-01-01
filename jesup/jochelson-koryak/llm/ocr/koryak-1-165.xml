@@ -1,0 +1,411 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-165.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-165.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-165" HPOS="1241" VPOS="1033" WIDTH="3584" HEIGHT="5412"><TextLine ID="mz_1-165_l2" HPOS="2400" VPOS="1033" WIDTH="1225" HEIGHT="104" BASELINE="2400 1100 3625 1100" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3608 1037 3600 1033 2420 1033 2400 1045 2400 1100 2400 1137 3625 1137 3625 1100 3620 1091 3608 1037"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l1" HPOS="4587" VPOS="1041" WIDTH="183" HEIGHT="88" BASELINE="4591 1104 4770 1095" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4754 1050 4712 1045 4670 1041 4587 1041 4591 1104 4591 1129 4766 1125 4770 1095 4758 1050 4754 1050"/>
+                        </Shape>
+                        <String CONTENT="121"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l3" HPOS="1254" VPOS="1233" WIDTH="3533" HEIGHT="125" BASELINE="1258 1325 4787 1308" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4758 1245 3133 1233 3129 1233 3012 1254 2500 1237 2495 1237 1254 1262 1258 1325 1258 1350 3900 1358 3904 1358 4041 1337 4783 1337 4787 1308 4783 1291 4758 1245"/>
+                        </Shape>
+                        <String CONTENT="man, even if he were not a shaman, what ailed him when he was sick, or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l4" HPOS="1254" VPOS="1341" WIDTH="3537" HEIGHT="154" BASELINE="1258 1450 4791 1425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1258 1450 1258 1475 1404 1495 1408 1495 2245 1470 2429 1491 2433 1491 2437 1491 2441 1491 2479 1466 3012 1483 3016 1483 3300 1462 3500 1483 3504 1483 3508 1483 3570 1462 4787 1462 4791 1425 4787 1358 4758 1341 4754 1341 4750 1341 4745 1341 4741 1341 4737 1341 4700 1366 4420 1366 4366 1341 4362 1341 4358 1341 4354 1341 4350 1341 4316 1366 4125 1366 4083 1345 4079 1345 4075 1345 3879 1366 3766 1345 3762 1345 3758 1345 3754 1345 3720 1370 3258 1370 3154 1350 3150 1350 3145 1350 3141 1350 3108 1370 2683 1354 2679 1354 2675 1354 2670 1354 2637 1375 2254 1358 2250 1358 2245 1358 2183 1379 2120 1358 2116 1358 2112 1358 2108 1358 2104 1358 2075 1379 1783 1362 1779 1362 1587 1383 1412 1362 1408 1362 1254 1387 1258 1450"/>
+                        </Shape>
+                        <String CONTENT="explain a dream to him, or show him the upper world or the underground"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l5" HPOS="1258" VPOS="1466" WIDTH="2092" HEIGHT="134" BASELINE="1262 1562 3350 1550" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1262 1562 1262 1587 2837 1600 2841 1600 2983 1579 3062 1600 3066 1600 3070 1600 3075 1600 3120 1579 3312 1600 3316 1600 3320 1600 3325 1600 3350 1575 3350 1550 3329 1466 3300 1487 3141 1466 3137 1466 3133 1466 3129 1466 3129 1470 3108 1491 2691 1491 2658 1466 2654 1466 2650 1466 2645 1466 2641 1466 2637 1466 2612 1487 2591 1470 2587 1470 2583 1470 2579 1470 2200 1491 2145 1470 2141 1470 2137 1470 2133 1470 2054 1491 1970 1470 1966 1470 1962 1470 1958 1470 1954 1470 1925 1495 1425 1475 1420 1475 1258 1500 1262 1562"/>
+                        </Shape>
+                        <String CONTENT="world, or foretell what would happen to him.”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l6" HPOS="1475" VPOS="1583" WIDTH="3316" HEIGHT="125" BASELINE="1479 1683 4791 1670" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 1683 1479 1708 4787 1695 4791 1670 4787 1608 4700 1583 4695 1583 4691 1583 4687 1583 4608 1604 4337 1583 4333 1583 4329 1583 4283 1604 4237 1583 4233 1583 4229 1583 4225 1583 4179 1604 4133 1583 4129 1583 4125 1583 3975 1604 3791 1583 3787 1583 3783 1583 3679 1608 3637 1587 3633 1587 3629 1587 3625 1587 3562 1612 3233 1612 3204 1587 3200 1587 3195 1587 3191 1587 3187 1587 3129 1612 2754 1612 2725 1587 2720 1587 2716 1587 2712 1587 2541 1616 2283 1616 2250 1591 2245 1591 2241 1591 2237 1591 2120 1612 2033 1591 2029 1591 2025 1591 1475 1604 1479 1683"/>
+                        </Shape>
+                        <String CONTENT="The Koryak tales, as well as my other records of Koryak beliefs, offer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l7" HPOS="1254" VPOS="1708" WIDTH="3208" HEIGHT="121" BASELINE="1258 1800 4462 1787" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1258 1800 1258 1829 4458 1816 4462 1787 4454 1729 3683 1708 3679 1708 3383 1729 2325 1712 2320 1712 1254 1733 1258 1800"/>
+                        </Shape>
+                        <String CONTENT="but scant material relating to their ideas of the creation of the world."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l8" HPOS="1479" VPOS="1825" WIDTH="3316" HEIGHT="120" BASELINE="1483 1908 4795 1916" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 1908 1479 1937 4787 1945 4795 1916 4795 1854 4712 1829 4708 1829 4704 1829 4516 1850 4400 1829 4395 1829 3958 1850 3912 1829 3908 1829 3904 1829 3900 1829 3895 1829 3866 1850 3679 1829 3675 1829 3670 1829 3666 1829 3637 1854 3458 1854 3262 1829 3258 1829 3141 1850 3104 1825 3100 1825 3095 1825 3091 1825 2962 1845 2795 1825 2791 1825 2662 1845 2587 1825 2583 1825 2579 1825 2575 1825 2529 1845 2391 1825 2387 1825 2283 1845 2175 1825 2170 1825 2166 1825 2120 1850 1858 1850 1829 1825 1825 1825 1820 1825 1816 1825 1812 1825 1750 1850 1579 1850 1550 1825 1545 1825 1541 1825 1537 1825 1533 1825 1483 1841 1483 1908"/>
+                        </Shape>
+                        <String CONTENT="According to the Kamchadal traditions,¹ Raven (Kutq) created the earth;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l9" HPOS="1258" VPOS="1945" WIDTH="3546" HEIGHT="125" BASELINE="1262 2041 4804 2029" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1262 2041 1262 2070 4800 2058 4804 2029 4795 1970 4662 1945 4658 1945 4654 1945 4600 1966 4266 1945 4262 1945 4095 1966 3900 1945 3895 1945 3891 1945 3887 1945 3854 1966 3704 1945 3700 1945 3695 1945 3595 1970 3287 1950 3283 1950 3008 1970 2941 1950 2937 1950 2933 1950 2929 1950 2887 1970 2812 1950 2808 1950 2804 1950 2608 1970 2500 1950 2495 1950 2491 1950 2433 1975 2145 1954 2141 1954 2137 1954 2083 1979 1641 1979 1529 1954 1525 1954 1258 1979 1262 2041"/>
+                        </Shape>
+                        <String CONTENT="according to one of them, he made it out of his son Simskalin; while another"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l10" HPOS="1258" VPOS="2070" WIDTH="3554" HEIGHT="125" BASELINE="1262 2162 4812 2154" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1262 2162 1262 2187 4804 2195 4812 2154 4804 2091 3037 2070 3033 2070 3029 2070 3025 2070 2991 2091 1600 2075 1595 2075 1258 2095 1262 2162"/>
+                        </Shape>
+                        <String CONTENT="states that he carried the earth down from the sky with the help of his sister,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l11" HPOS="1258" VPOS="2187" WIDTH="3554" HEIGHT="146" BASELINE="1262 2283 4812 2270" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1262 2283 1262 2333 1458 2308 1958 2329 1962 2329 1966 2329 2037 2308 4808 2308 4812 2270 4808 2208 4775 2187 4770 2187 4766 2187 4762 2187 4608 2208 4295 2187 4291 2187 4287 2187 4283 2187 4254 2212 3795 2212 3704 2187 3700 2187 3695 2187 3691 2187 3608 2212 2958 2191 2954 2191 2950 2191 2945 2191 2920 2212 2812 2191 2808 2191 2804 2191 2741 2212 2658 2191 2654 2191 2650 2191 2645 2191 2641 2191 2608 2212 1783 2195 1779 2195 1775 2195 1733 2216 1662 2195 1658 2195 1654 2195 1479 2216 1412 2195 1408 2195 1404 2195 1258 2220 1262 2283"/>
+                        </Shape>
+                        <String CONTENT="and set it firmly in the sea. In the Koryak tales, only one name is met with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l12" HPOS="1266" VPOS="2312" WIDTH="3542" HEIGHT="113" BASELINE="1270 2395 4808 2387" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 2395 1270 2425 4804 2416 4808 2387 4800 2329 1358 2312 1354 2312 1350 2312 1266 2333 1270 2395"/>
+                        </Shape>
+                        <String CONTENT="which has any relation to the creation of the earth: it is that of Earth-Maker"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l13" HPOS="1266" VPOS="2420" WIDTH="3550" HEIGHT="130" BASELINE="1270 2525 4816 2508" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 2525 1270 2550 4812 2537 4816 2508 4808 2445 4608 2420 4604 2420 4491 2441 4458 2420 4454 2420 4450 2420 4445 2420 4441 2420 4437 2420 4404 2441 4358 2420 4354 2420 4350 2420 4345 2420 4341 2420 4312 2445 4137 2445 4037 2420 4033 2420 4029 2420 3983 2441 3950 2420 3945 2420 3941 2420 3937 2420 3933 2420 3929 2420 3895 2445 3450 2425 3445 2425 3441 2425 3375 2445 3308 2425 3304 2425 3300 2425 3204 2445 3125 2425 3120 2425 3116 2425 3112 2425 3033 2450 2958 2429 2954 2429 2950 2429 2637 2450 2587 2429 2583 2429 2175 2429 2170 2429 2166 2429 2100 2454 1304 2433 1300 2433 1295 2433 1291 2433 1266 2450 1270 2525"/>
+                        </Shape>
+                        <String CONTENT="(Tanuˊta), who married Big-Raven’s daughter.² The Koryak ideas of the form"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l14" HPOS="1275" VPOS="2575" WIDTH="3545" HEIGHT="87" BASELINE="1275 2633 4820 2633" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1275 2633 1275 2662 4820 2662 4820 2633 4820 2575 1275 2575 1275 2633"/>
+                        </Shape>
+                        <String CONTENT="of the universe are also very vague. The Chukchee believe that there are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l15" HPOS="1270" VPOS="2658" WIDTH="3542" HEIGHT="137" BASELINE="1275 2762 4812 2745" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1275 2762 1275 2795 4808 2795 4812 2745 4804 2687 4583 2658 4579 2658 4575 2658 4525 2683 4466 2658 4462 2658 4458 2658 4454 2658 4391 2683 4337 2658 4333 2658 4329 2658 4325 2658 4270 2683 4191 2658 4187 2658 4183 2658 4179 2658 4104 2683 4070 2658 4066 2658 4062 2658 4058 2658 4054 2658 3987 2679 3933 2658 3929 2658 3925 2658 3920 2658 3862 2687 3779 2662 3775 2662 3770 2662 3766 2662 3716 2687 3595 2662 3591 2662 3587 2662 3495 2687 3425 2662 3420 2662 3416 2662 3262 2687 3212 2662 3208 2662 3204 2662 3200 2662 3091 2687 2925 2666 2920 2666 2916 2666 2912 2666 2879 2691 2816 2666 2812 2666 2808 2666 2804 2666 2725 2691 2641 2666 2637 2666 2633 2666 2629 2666 2533 2691 2416 2666 2412 2666 2408 2666 2337 2691 2112 2670 2108 2670 2104 2670 2054 2695 1662 2670 1658 2670 1475 2695 1345 2670 1341 2670 1337 2670 1270 2695 1275 2762"/>
+                        </Shape>
+                        <String CONTENT="nine worlds, one above the other.³ The Koryak, like the Bella Coola Indians,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l16" HPOS="1270" VPOS="2787" WIDTH="3550" HEIGHT="121" BASELINE="1275 2879 4820 2866" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1275 2879 1275 2908 4816 2895 4820 2866 4812 2808 3637 2787 3633 2787 3629 2787 3575 2808 1320 2795 1316 2795 1312 2795 1270 2812 1275 2879"/>
+                        </Shape>
+                        <String CONTENT="think that there are five worlds; namely, our earth (Nutaˊḷqen), two worlds"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l17" HPOS="1241" VPOS="2908" WIDTH="3575" HEIGHT="133" BASELINE="1245 2995 4816 2987" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 2995 1245 3020 2954 3041 2958 3041 2962 3041 3029 3020 4816 3020 4816 2987 4808 2929 3104 2908 3100 2908 3095 2908 3020 2929 1341 2912 1337 2912 1241 2933 1245 2995"/>
+                        </Shape>
+                        <String CONTENT="above it, and two below. The lower of the two upper worlds is inhabited by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l18" HPOS="1275" VPOS="3025" WIDTH="3545" HEIGHT="125" BASELINE="1279 3120 4820 3108" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1279 3120 1279 3150 4816 3137 4820 3108 4812 3050 3904 3025 3900 3025 3775 3045 3720 3025 3716 3025 3712 3025 3545 3050 2741 3029 2737 3029 2612 3050 2458 3029 2454 3029 2087 3033 2083 3033 2079 3033 2054 3054 1995 3033 1991 3033 1987 3033 1983 3033 1900 3054 1479 3033 1475 3033 1470 3033 1429 3054 1325 3033 1320 3033 1316 3033 1312 3033 1275 3050 1279 3120"/>
+                        </Shape>
+                        <String CONTENT="the Cloud people (Yaˊhalaᵋnu); while the upper one is the abode of the Supreme"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l19" HPOS="1279" VPOS="3145" WIDTH="3541" HEIGHT="130" BASELINE="1283 3241 4820 3229" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1283 3241 1283 3275 4816 3275 4820 3229 4812 3170 4650 3145 4645 3145 4300 3166 4229 3145 4225 3145 3758 3145 3754 3145 3750 3145 3745 3145 3712 3166 3658 3145 3654 3145 3650 3145 3645 3145 3641 3145 3608 3175 3075 3175 3041 3150 3037 3150 3033 3150 3029 3150 3025 3150 2958 3170 2858 3150 2854 3150 2608 3170 2575 3150 2570 3150 2566 3150 2562 3150 2450 3170 1279 3170 1283 3241"/>
+                        </Shape>
+                        <String CONTENT="Being. Of the underground worlds, the upper one is inhabited by the kalau;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l20" HPOS="1283" VPOS="3291" WIDTH="3533" HEIGHT="100" BASELINE="1283 3358 4816 3358" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1283 3358 1283 3387 4812 3391 4816 3358 4816 3291 1283 3291 1283 3358"/>
+                        </Shape>
+                        <String CONTENT="and the lower, called Eñnaˊnenak or Ñeˊnenqal (“on the opposite side,” “yonder”),"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l21" HPOS="1279" VPOS="3391" WIDTH="3325" HEIGHT="117" BASELINE="1283 3479 4604 3470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1283 3479 1283 3508 4600 3500 4604 3470 4595 3408 1304 3391 1300 3391 1295 3391 1291 3391 1291 3395 1279 3404 1283 3479"/>
+                        </Shape>
+                        <String CONTENT="is occupied by the shades of the dead, the Peniˊnelau (“ancient people”)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l22" HPOS="1491" VPOS="3512" WIDTH="3325" HEIGHT="117" BASELINE="1495 3600 4816 3591" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 3600 1495 3629 4812 3629 4816 3591 4808 3529 1545 3512 1541 3512 1537 3512 1491 3529 1495 3600"/>
+                        </Shape>
+                        <String CONTENT="According to some informants, there is still another underground world,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l23" HPOS="1283" VPOS="3625" WIDTH="3529" HEIGHT="125" BASELINE="1287 3720 4812 3704" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 3720 1287 3750 4808 3733 4812 3704 4800 3625 2637 3650 2204 3633 2200 3633 2195 3633 2191 3633 2154 3654 1320 3637 1316 3637 1312 3637 1308 3637 1283 3650 1287 3720"/>
+                        </Shape>
+                        <String CONTENT="the one nearest to the earth, inhabited by people like those living on earth.⁴"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l24" HPOS="1287" VPOS="3745" WIDTH="3538" HEIGHT="146" BASELINE="1291 3837 4825 3825" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 3837 1291 3891 1558 3862 3362 3879 3366 3879 3370 3879 3412 3858 3533 3879 3537 3879 4033 3854 4187 3879 4191 3879 4195 3879 4300 3854 4375 3875 4379 3875 4383 3879 4604 3879 4604 3875 4608 3875 4612 3875 4641 3854 4779 3875 4783 3875 4787 3875 4791 3875 4825 3850 4825 3825 4816 3766 3683 3745 3679 3745 3675 3745 3670 3745 3633 3770 1287 3770 1291 3837"/>
+                        </Shape>
+                        <String CONTENT="From other informants I was led to conclude that the two upper worlds are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l25" HPOS="1287" VPOS="3862" WIDTH="3533" HEIGHT="125" BASELINE="1291 3962 4820 3945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 3962 1291 3987 4816 3970 4820 3945 4816 3887 4766 3862 4762 3862 4758 3862 4754 3862 4708 3883 4362 3862 4358 3862 4354 3862 4308 3883 4254 3862 4250 3862 4245 3862 4012 3883 3950 3862 3945 3862 3941 3862 3800 3887 3250 3866 3245 3866 3241 3866 3162 3887 3062 3866 3058 3866 2945 3887 2620 3870 2616 3870 2612 3870 2608 3870 2575 3891 2237 3870 2233 3870 2229 3870 2162 3895 1591 3875 1587 3875 1287 3900 1291 3962"/>
+                        </Shape>
+                        <String CONTENT="merged into one, which is inhabited by the Supreme Being and the Cloud-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l26" HPOS="1287" VPOS="3979" WIDTH="3533" HEIGHT="133" BASELINE="1291 4079 4820 4062" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 4079 1291 4112 4816 4095 4820 4062 4816 4004 4754 3979 4750 3979 4745 3979 4337 4000 4283 3979 4279 3979 4275 3979 4270 3979 4191 4000 4083 3979 4079 3979 3841 4004 3054 3983 3050 3983 3045 3983 2991 4008 2179 3987 2175 3987 2170 3987 2087 4012 1820 3991 1816 3991 1287 4008 1291 4079"/>
+                        </Shape>
+                        <String CONTENT="Dwellers (Iˊye-nɪmyɪˊsaᵋn, “inhabitants of the heaven village”). The lower worlds"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l27" HPOS="1283" VPOS="4104" WIDTH="3537" HEIGHT="141" BASELINE="1287 4200 4820 4187" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 4200 1287 4225 1975 4245 1979 4245 2087 4225 2545 4241 2550 4241 2554 4241 2558 4241 2591 4220 2925 4220 3183 4241 3187 4241 3191 4241 3241 4220 3354 4241 3358 4241 3912 4237 3916 4237 3920 4237 3950 4216 4329 4237 4333 4237 4337 4237 4379 4216 4404 4237 4408 4237 4412 4237 4416 4241 4595 4241 4595 4237 4600 4237 4645 4216 4770 4237 4775 4237 4779 4237 4783 4237 4820 4212 4820 4187 4812 4129 4170 4104 4166 4104 4050 4125 3983 4104 3979 4104 3975 4104 3970 4104 3900 4125 3854 4104 3850 4104 3845 4104 3841 4104 3750 4125 3641 4104 3637 4104 3633 4104 3550 4129 3412 4108 3408 4108 2866 4129 2616 4108 2612 4108 2608 4108 2604 4108 2575 4129 2041 4112 2037 4112 1683 4133 1558 4112 1554 4112 1283 4137 1287 4200"/>
+                        </Shape>
+                        <String CONTENT="are also merged into one, lower village (taivɪvoˊlaken), in which there are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l28" HPOS="1287" VPOS="4233" WIDTH="2933" HEIGHT="117" BASELINE="1291 4316 4220 4304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 4316 1291 4350 4216 4337 4220 4304 4212 4250 2279 4233 2275 4233 2270 4233 2266 4233 2266 4237 2262 4237 2250 4254 1595 4237 1591 4237 1287 4258 1291 4316"/>
+                        </Shape>
+                        <String CONTENT="separate sections for the kalau, the dead, and other inhabitants."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l29" HPOS="1500" VPOS="4345" WIDTH="3320" HEIGHT="121" BASELINE="1504 4433 4820 4420" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 4433 1504 4466 4816 4454 4820 4420 4812 4366 4233 4345 4229 4345 1500 4366 1504 4433"/>
+                        </Shape>
+                        <String CONTENT="The underground kalau ascend from their world to our earth, and reach"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l30" HPOS="1283" VPOS="4470" WIDTH="3542" HEIGHT="117" BASELINE="1287 4562 4825 4545" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 4562 1287 4587 4820 4570 4825 4545 4816 4483 2212 4470 2208 4470 2204 4470 2112 4491 1333 4475 1329 4475 1325 4475 1283 4491 1287 4562"/>
+                        </Shape>
+                        <String CONTENT="the lower world again, through the hearth-fire of human dwellings. The dead"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l31" HPOS="1287" VPOS="4591" WIDTH="3183" HEIGHT="113" BASELINE="1291 4675 4470 4666" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 4675 1291 4704 4466 4695 4470 4666 4462 4608 1333 4591 1329 4591 1325 4591 1287 4608 1291 4675"/>
+                        </Shape>
+                        <String CONTENT="descend to the world of shades through the fire of the burning-place."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l32" HPOS="1500" VPOS="4720" WIDTH="3325" HEIGHT="109" BASELINE="1504 4795 4825 4783" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 4795 1504 4829 4820 4816 4825 4783 4812 4720 1500 4729 1504 4795"/>
+                        </Shape>
+                        <String CONTENT="In the mythological age of Big-Raven, men could ascend to heaven, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l33" HPOS="1287" VPOS="4820" WIDTH="3533" HEIGHT="138" BASELINE="1291 4920 4820 4900" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 4920 1291 4958 4816 4929 4820 4900 4812 4845 4308 4820 4304 4820 4095 4845 3962 4825 3958 4825 3954 4825 3950 4825 3916 4850 3320 4850 3195 4829 3191 4829 3087 4850 2962 4829 2958 4829 2804 4850 2729 4829 2725 4829 2720 4829 2716 4829 2650 4850 2337 4833 2333 4833 2204 4854 2054 4833 2050 4833 2045 4833 1987 4858 1533 4837 1529 4837 1525 4837 1466 4858 1441 4837 1437 4837 1433 4837 1429 4837 1287 4862 1291 4920"/>
+                        </Shape>
+                        <String CONTENT="get down into the underground world, with great ease. Now only shamans"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l34" HPOS="1291" VPOS="4950" WIDTH="3534" HEIGHT="116" BASELINE="1295 5037 4825 5020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 5037 1295 5066 4820 5050 4825 5020 4816 4962 2179 4950 2175 4950 1291 4975 1295 5037"/>
+                        </Shape>
+                        <String CONTENT="are capable of doing it. The kalau and other spirits have become invisible"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l35" HPOS="1291" VPOS="5070" WIDTH="3529" HEIGHT="117" BASELINE="1295 5158 4820 5145" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 5158 1295 5187 4816 5175 4820 5145 4812 5087 2470 5070 2466 5070 2462 5070 2412 5091 2058 5075 2054 5075 1291 5095 1295 5158"/>
+                        </Shape>
+                        <String CONTENT="to common people, and their arrows can be discovered only by shamans. On"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l36" HPOS="1291" VPOS="5179" WIDTH="3534" HEIGHT="129" BASELINE="1295 5283 4825 5262" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 5283 1295 5308 4820 5287 4825 5262 4816 5204 4683 5179 4679 5179 4675 5179 4633 5200 4383 5179 4379 5179 4375 5179 4295 5200 4183 5179 4179 5179 4175 5179 4108 5204 3441 5183 3437 5183 3433 5183 3366 5208 3016 5187 3012 5187 2508 5212 1579 5195 1575 5195 1454 5216 1337 5195 1333 5195 1329 5195 1325 5195 1291 5212 1295 5283"/>
+                        </Shape>
+                        <String CONTENT="the other hand, there are tales according to which men who visit the under-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l37" HPOS="1291" VPOS="5300" WIDTH="3529" HEIGHT="137" BASELINE="1295 5400 4820 5383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 5400 1295 5437 4816 5412 4820 5383 4812 5325 4545 5300 4541 5300 4537 5300 4475 5320 4420 5300 4416 5300 4412 5300 4316 5320 4250 5300 4245 5300 4241 5300 4237 5300 4166 5320 4108 5300 4104 5300 4100 5300 3979 5320 3945 5300 3941 5300 3937 5300 3933 5300 3929 5300 3925 5300 3887 5325 3850 5304 3845 5304 3841 5304 3837 5304 3783 5325 3450 5304 3445 5304 3308 5325 3129 5304 3125 5304 3120 5304 3045 5329 2916 5308 2912 5308 2545 5329 2504 5308 2500 5308 2195 5308 2191 5308 2187 5308 2183 5308 2150 5333 1841 5312 1837 5312 1654 5333 1587 5312 1583 5312 1579 5312 1291 5337 1295 5400"/>
+                        </Shape>
+                        <String CONTENT="ground world are invisible to spirits. This calls to mind episodes in Indian"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l38" HPOS="1295" VPOS="5420" WIDTH="3530" HEIGHT="121" BASELINE="1300 5516 4825 5504" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 5516 1300 5541 4820 5529 4825 5504 4820 5445 4729 5420 4725 5420 4720 5420 4716 5420 4662 5441 4170 5420 4166 5420 3883 5441 3679 5420 3675 5420 3670 5420 3666 5420 3637 5445 3579 5425 3575 5425 3570 5425 3566 5425 3508 5445 3137 5425 3133 5425 3129 5425 3125 5425 3095 5450 2804 5450 2737 5425 2733 5425 2729 5425 2458 5450 1662 5429 1658 5429 1491 5450 1404 5429 1400 5429 1395 5429 1391 5429 1295 5454 1300 5516"/>
+                        </Shape>
+                        <String CONTENT="tales relating to the arrows of men, which are invisible to spirits.⁵ On the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l39" HPOS="1300" VPOS="5537" WIDTH="3520" HEIGHT="129" BASELINE="1304 5633 4820 5616" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 5633 1304 5666 4816 5650 4820 5616 4812 5562 4204 5537 4200 5537 4054 5558 3945 5537 3941 5537 3937 5537 3933 5537 3895 5562 3462 5541 3458 5541 3337 5562 3266 5541 3262 5541 3258 5541 2933 5566 2708 5545 2704 5545 2700 5545 2654 5566 2487 5545 2483 5545 2112 5570 2070 5550 2066 5550 2062 5550 2058 5550 1983 5570 1808 5550 1804 5550 1300 5562 1304 5633"/>
+                        </Shape>
+                        <String CONTENT="Kolyma River, I recorded an interesting tale relating to this subject. It was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l40" HPOS="1300" VPOS="5662" WIDTH="3525" HEIGHT="125" BASELINE="1304 5754 4825 5737" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 5754 1304 5787 4820 5770 4825 5737 4816 5679 3104 5662 3100 5662 3095 5662 3050 5683 1395 5670 1391 5670 1387 5670 1300 5691 1304 5754"/>
+                        </Shape>
+                        <String CONTENT="told by a Yakut; but I am inclined to think that the story was borrowed from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l41" HPOS="1300" VPOS="5779" WIDTH="3525" HEIGHT="129" BASELINE="1304 5879 4825 5862" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 5879 1304 5908 4820 5895 4825 5862 4812 5795 4583 5800 4533 5779 4529 5779 4525 5779 4520 5779 4466 5800 4416 5779 4412 5779 4408 5779 4162 5800 4108 5779 4104 5779 4100 5779 4095 5779 4020 5800 3958 5779 3954 5779 3950 5779 3945 5779 3941 5779 3912 5804 3795 5783 3791 5783 3787 5783 3783 5783 3754 5808 3475 5808 3158 5783 3154 5783 3150 5783 3145 5783 3112 5804 2829 5787 2825 5787 2683 5808 2483 5787 2479 5787 2370 5808 2258 5787 2254 5787 2250 5787 2245 5787 2216 5808 1791 5791 1787 5791 1783 5791 1733 5812 1495 5791 1491 5791 1487 5791 1483 5791 1458 5812 1345 5791 1341 5791 1337 5791 1333 5791 1300 5808 1304 5879"/>
+                        </Shape>
+                        <String CONTENT="the Yukaghir. “In the winter a hunter fell into a crevice in the earth formed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l43" HPOS="1520" VPOS="6033" WIDTH="980" HEIGHT="87" BASELINE="1520 6087 2500 6087" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1520 6087 1520 6120 2500 6120 2500 6087 2500 6033 1520 6033 1520 6087"/>
+                        </Shape>
+                        <String CONTENT="¹ Krasheninnikoff, II, p. 100."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l42" HPOS="3304" VPOS="6020" WIDTH="550" HEIGHT="88" BASELINE="3308 6075 3854 6083" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3308 6075 3304 6100 3845 6108 3854 6083 3854 6029 3308 6020 3308 6075"/>
+                        </Shape>
+                        <String CONTENT="² See Tale 111."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l45" HPOS="1520" VPOS="6116" WIDTH="1288" HEIGHT="88" BASELINE="1520 6170 2808 6170" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1520 6170 1520 6204 2808 6204 2808 6170 2808 6116 1520 6116 1520 6170"/>
+                        </Shape>
+                        <String CONTENT="³ Bogoras, Chukchee Materials, p. XII."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l44" HPOS="3291" VPOS="6112" WIDTH="554" HEIGHT="88" BASELINE="3295 6166 3845 6162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3295 6166 3295 6200 3841 6200 3845 6162 3833 6112 3291 6112 3295 6166"/>
+                        </Shape>
+                        <String CONTENT="⁴ See Tale 110."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l46" HPOS="1516" VPOS="6191" WIDTH="2163" HEIGHT="104" BASELINE="1520 6245 3679 6258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1520 6245 1516 6283 3670 6295 3679 6258 3675 6204 1520 6191 1520 6245"/>
+                        </Shape>
+                        <String CONTENT="⁵ Boas, Indianische Sagen, pp. 87, 94, 99, 149, 190, 238, 254, 289."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-165_l47" HPOS="1308" VPOS="6350" WIDTH="1346" HEIGHT="95" BASELINE="1312 6412 2654 6400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1308 6383 1312 6412 1312 6445 2650 6437 2654 6400 2641 6350 1308 6358 1308 6383"/>
+                        </Shape>
+                        <String CONTENT="16—JESUP NORTH PACIFIC EXPED., VOL. VI."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

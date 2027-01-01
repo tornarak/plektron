@@ -1,0 +1,160 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "622"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "long, narrow, ornamented, and well finished. The spears for every-day use"
+  },
+  "3": {
+   "text": "are not ornamented. They are of simple and rough workmanship. Some"
+  },
+  "4": {
+   "text": "spears are made with a ridge in the middle, which is also often met with"
+  },
+  "5": {
+   "text": "on spears from the Amur region (see, Fig. 195)."
+  },
+  "6": {
+   "text": "Knives for special kinds of work are represented in Fig. 144. The"
+  },
+  "7": {
+   "text": "woman’s knife, a (ñau-wal) is of a sickle-shape, its form being an imitation",
+   "native": "ñau-wal",
+   "resolved": "ñ = n+U+0303",
+   "as_typed": "woman’s knife, a ({?n~au-wal}) is of a sickle-shape, its form being an imitation"
+  },
+  "8": {
+   "text": "of the ancient flat knife made of slate.¹"
+  },
+  "9": {
+   "text": "The woman’s knife has no sheath. It is kept in the work-bag, together"
+  },
+  "10": {
+   "text": "with shavings of skin. With this knife, women cut skins and furs for clothing.²"
+  },
+  "11": {
+   "text": "The cutting is done on a cutting-board. Koryak women rarely use scissors."
+  },
+  "12": {
+   "text": "Imported broadcloth for the upper coat, and calico for shirts, are also cut"
+  },
+  "13": {
+   "text": "with the knife. Koryak blacksmiths do not manufacture scissors. The large"
+  },
+  "14": {
+   "text": "shears shown by Bogoras³ are the work of Yakut or Amur River blacksmiths."
+  },
+  "15": {
+   "text": "Yakut women cut skin for clothing with such scissors. Nevertheless Koryak"
+  },
+  "16": {
+   "text": "women exhibited great joy when we presented them with ordinary narrow"
+  },
+  "17": {
+   "text": "iron scissors in return for services rendered, or for submitting to being measured,"
+  },
+  "18": {
+   "text": "and immediately pressed them into service."
+  },
+  "19": {
+   "text": "Fig. 144, b, represents a knife with a long handle, specially used for"
+  },
+  "20": {
+   "text": "carving in bone or wood. However, this knife is also called a belt-knife,"
+  },
+  "21": {
+   "text": "and is worn at the belt in a sheath. Its wooden handle is covered with"
+  },
+  "22": {
+   "text": "sheet-brass which is adorned with scratches made with the point of a knife,"
+  },
+  "23": {
+   "text": "and evidently representing a technical ornament. Fig. 144, c, represents a"
+  },
+  "24": {
+   "text": "straight knife (tamiˊñu-wal, “working-knife”), and d a curved knife (keñɪ-wal,",
+   "native": "tamiˊñu-wal keñɪ-wal",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ɪ = U+026A",
+   "as_typed": "straight knife ({?tami'n~u-wal}, “working-knife”), and d a curved knife ({?ken~i_-wal},"
+  },
+  "25": {
+   "text": "“curved knife”), used in carving bone and wood, and in hollowing out spoons,"
+  },
+  "26": {
+   "text": "ladles, dippers, plates, and dishes."
+  },
+  "27": {
+   "text": "Fig. 145 represents an iron chisel and an iron bow-drill for work in"
+  },
+  "28": {
+   "text": "wood. The chisel (a) has a curved edge for making holes. The handle of"
+  },
+  "29": {
+   "text": "the drill (b) and the bow are made of bone of whale. A similar bow-drill,"
+  },
+  "30": {
+   "text": "only with a smaller point made of steel, is used also in riveting old kettles,",
+   "note": "dark ink blot over the a of 'also'; the letter still reads a",
+   "class": "artifact"
+  },
+  "31": {
+   "text": "and generally for boring in iron."
+  },
+  "32": {
+   "text": "I did not happen to see a pump-drill in use. It is curious that the"
+  },
+  "33": {
+   "text": "bow-drill is called in the Koryak language miˊlg̣ɪtine (“fire-procuring”). This",
+   "native": "miˊlg̣ɪtine",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A",
+   "as_typed": "bow-drill is called in the Koryak language {?mi'lg.i_tine} (“fire-procuring”). This"
+  },
+  "34": {
+   "text": "points to the fact that the use of the bow-drill for procuring fire had preceded"
+  },
+  "35": {
+   "text": "¹ Murdoch (The Point Barrow Eskimo, Fig. 106, p. 153) mentions an ancient large single-edged slate knife"
+  },
+  "36": {
+   "text": "of this shape, belonging to the Eskimo, and supposes that it was used specially for cutting food. I am inclined to"
+  },
+  "37": {
+   "text": "think that it was a woman’s knife for cutting skin. Its shape is quite similar to the woman’s iron knife of the"
+  },
+  "38": {
+   "text": "Koryak, whose blacksmiths doubtless originally imitated ancient stone models. In Mason’s article on the woman’s"
+  },
+  "39": {
+   "text": "knife of the Eskimo (Report of the U. S. National Museum, 1890, p. 411) are collected types of woman’s knives of"
+  },
+  "40": {
+   "text": "the Eskimo and certain Indian tribes from various localities. These illustrations show that nearly all — both the"
+  },
+  "41": {
+   "text": "stone knives, and those of iron made in imitation of the stone ones — have a crescent-shaped blade, just as in the"
+  },
+  "42": {
+   "text": "case of the woman’s iron knife of the Koryak. Nearly all knives of which illustrations are given by Mason have"
+  },
+  "43": {
+   "text": "handles like those of chopping-knives. Only in three of them (see Plates LIX, LXIV, and LXVIII, Figs. 1, 4, 2) do we"
+  },
+  "44": {
+   "text": "see a handle on the side, just as on our woman’s knife."
+  },
+  "45": {
+   "text": "² Ornamented woman’s knives are represented in Fig. 193."
+  },
+  "46": {
+   "text": "³ See Bogoras, The Chukchee, Vol. VII of this series, Fig. 151, c, p. 222."
+  }
+ }
+}

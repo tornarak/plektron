@@ -1,0 +1,149 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "500",
+   "note": "small ink speck left of the page number",
+   "class": "artifact"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "succeed easily with those of their country, by catching them with the lasso"
+  },
+  "3": {
+   "text": "and keeping them tied up for three days before feeding them. After that"
+  },
+  "4": {
+   "text": "treatment, he says, the reindeer are as tame as those of the domesticated"
+  },
+  "5": {
+   "text": "herd. Presumably this report is based on a misunderstanding and refers to"
+  },
+  "6": {
+   "text": "the first training of unbroken reindeer that are taken out of the herd."
+  },
+  "7": {
+   "text": "I discuss the possibility or impossibility of taming wild reindeer thus"
+  },
+  "8": {
+   "text": "fully, because the answer to this question is of the utmost importance not"
+  },
+  "9": {
+   "text": "only from the point of view of the economic interests of the reindeer-breeders,"
+  },
+  "10": {
+   "text": "but for the history of domestic animals in general. It is true that the domes-"
+  },
+  "11": {
+   "text": "ticated reindeer differs little from the wild reindeer. So far, zoölogists have",
+   "resolved": "ö = o+U+0308",
+   "as_printed": {
+    "zoölogists": "diaeresis printed over the second o"
+   },
+   "second": {
+    "87": {
+     "read": "zoölogists",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "found no anatomic differences which would justify us in considering the"
+  },
+  "13": {
+   "text": "domesticated reindeer as a distinct variety. From this it may perhaps be"
+  },
+  "14": {
+   "text": "inferred that reindeer-breeding is of comparatively recent origin; but the fact"
+  },
+  "15": {
+   "text": "must also be taken into consideration that the reindeer-breeders know hardly"
+  },
+  "16": {
+   "text": "anything of artificial selection, and that domestication was not accompanied"
+  },
+  "17": {
+   "text": "by changes in the feeding of the animals. However this may be, the more"
+  },
+  "18": {
+   "text": "pacific nature, the familiarity with man (so to speak) and the readiness to"
+  },
+  "19": {
+   "text": "obey him, which we find even in the primitive race of the Chukchee-Koryak"
+  },
+  "20": {
+   "text": "reindeer, do not develop at once. These qualities are gradually acquired,"
+  },
+  "21": {
+   "text": "and are transmitted by inheritance through a whole series of generations."
+  },
+  "22": {
+   "text": "This applies all the more to the race of Tungus reindeer. The comparative"
+  },
+  "23": {
+   "text": "weakness of the reindeer is an advantage to man in the taming of this animal,"
+  },
+  "24": {
+   "text": "which could not be accomplished by superior physical strength alone. I have"
+  },
+  "25": {
+   "text": "already cited an instance of how the draught-reindeer of a primitive Chukchee"
+  },
+  "26": {
+   "text": "herd, when first put into harness with Yakut reindeer, might be beaten to"
+  },
+  "27": {
+   "text": "death, but could not be made to draw the sledge as fast as the Yakut"
+  },
+  "28": {
+   "text": "reindeer do.¹ Should a wild stag, notwithstanding its innate fear of man,"
+  },
+  "29": {
+   "text": "join the herd, attracted by the dams, there would be danger of the herd-"
+  },
+  "30": {
+   "text": "owner, however vigilantly he might keep watch, losing a large part of his"
+  },
+  "31": {
+   "text": "herd, which the wild stag would probably lead away into the wilderness."
+  },
+  "32": {
+   "text": "The invariable custom of the Chukchee of killing the wild reindeer attracted"
+  },
+  "33": {
+   "text": "to the herd by sexual instinct appears to me to have been called into exis-"
+  },
+  "34": {
+   "text": "tence in a great measure by this very apprehension, and hence this custom"
+  },
+  "35": {
+   "text": "is invested with a religious significance. When I consider reindeer-breeding"
+  },
+  "36": {
+   "text": "as of recent origin, I still do not mean to assign to it a beginning very near to"
+  },
+  "37": {
+   "text": "our times. The Chukchee-Koryak cult related to the domesticated reindeer,"
+  },
+  "38": {
+   "text": "with its numerous rites and festivals, required much time for its evolution and"
+  },
+  "39": {
+   "text": "establishment. As it is a matter of great importance, from the point of view"
+  },
+  "40": {
+   "text": "both of science and of domestic economy, for reindeer-breeders really to be,"
+  },
+  "41": {
+   "text": "able to increase their herds by the taming of wild reindeer, let us hope that"
+  },
+  "42": {
+   "text": "¹ See p. 497."
+  }
+ }
+}

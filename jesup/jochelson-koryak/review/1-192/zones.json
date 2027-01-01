@@ -1,0 +1,10 @@
+{"ref": "1-192",
+ "reviewed": {"file": "mz/zones/koryak-1-192.xml",
+              "bands_sha256": "5b0eee59bafde429e72b3e1dd4e7e31da67af993d7fe2b2f87a119c2383fb522",
+              "lines_sha256": "a683ec7e6afed6d582458715e892ec1571a6d63f2b8c3fb1da63992c6b10cf1a"},
+ "bands": 6,
+ "edits": [
+   {"op": "split", "line": 10, "label": "MainZone-P", "why": "line 10 'Having fallen into the lower world' starts ~215 px right of the margin (hpos 1662 vs 1445; zoom confirms): a new paragraph opens mid-band, contradicting MainZone-P's one-paragraph-start rule"}
+ ],
+ "notes": [],
+ "questions": []}

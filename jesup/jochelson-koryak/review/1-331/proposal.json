@@ -1,0 +1,169 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "287"
+  },
+  "2": {
+   "text": "99. Gull-Woman and Cormorant-Woman.*",
+   "second": {
+    "76": {
+     "read": "Cormorant-Woman.*",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "Two cousins lived together. One was Gull-Woman (Yaˊxya-ñaˊut), and",
+   "native": "Yaˊxya-ñaˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "second": {
+    "82": {
+     "read": "(Yaˊxya-ñaˊut),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "the other Cormorant-Woman. They sat sewing. One day the former said,"
+  },
+  "5": {
+   "text": "“No one comes to our cave. I will go there and prepare my sinew thread.”"
+  },
+  "6": {
+   "text": "She went down to the shore. About the same time a big kamak said, “I"
+  },
+  "7": {
+   "text": "will take a walk along the shore.” He walked along the shore, and saw"
+  },
+  "8": {
+   "text": "Gull-Woman. He exclaimed, “What is it that shows so white yonder on the"
+  },
+  "9": {
+   "text": "shore?” When he came nearer, he saw Gull-Woman, and swallowed her whole."
+  },
+  "10": {
+   "text": "He returned home, and said to his wife, “I do not feel well.” As soon as"
+  },
+  "11": {
+   "text": "he lay down to rest, Gull-Woman cut his intestines with her tailoring-knife."
+  },
+  "12": {
+   "text": "He said to his wife, “Oh! cheer me up by some means.” The kamak-woman"
+  },
+  "13": {
+   "text": "sang, “Without the collar-string, without nostrils!” (Eᵋnnukoroˊtka, eñvaraˊtka!¹)",
+   "native": "Eᵋnnukoroˊtka eñvaraˊtka",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | ñ = n+U+0303",
+   "second": {
+    "82": {
+     "read": "(Eᵋnnukoroˊtka, eñvaraˊtka! ¹)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "14": {
+   "text": "The kamak died. Gull-Woman came out of his body, jumped on the cross-"
+  },
+  "15": {
+   "text": "sticks of his sleeping-tent, and tried to fly away. Being covered with slime, she"
+  },
+  "16": {
+   "text": "could not fly, and fell back on the ground. The kamak’s wife was sitting in"
+  },
+  "17": {
+   "text": "the centre of the house. Gull-Woman, on seeing her, lay flat on the ground"
+  },
+  "18": {
+   "text": "from sheer fright. After a while, however, she managed to fly up; but she"
+  },
+  "19": {
+   "text": "fell down again on the house-top. Then she flew away, and at last reached"
+  },
+  "20": {
+   "text": "her home."
+  },
+  "21": {
+   "text": "There she said to her cousin, “A kamak swallowed me. I have had a"
+  },
+  "22": {
+   "text": "narrow escape.” Cormorant-Woman said, “I will try to do as you did. Let him"
+  },
+  "23": {
+   "text": "swallow me also.” Gull-Woman said, “Don’t do it! You have no knife.” —"
+  },
+  "24": {
+   "text": "“But I have big thumb-nails. I wish it were done! I should feel elated.” That"
+  },
+  "25": {
+   "text": "one (the kamak-woman) passed by, but Cormorant-Woman could not talk to"
+  },
+  "26": {
+   "text": "her. Thereupon Cormorant-Woman went to the cave and sat down there."
+  },
+  "27": {
+   "text": "The kamak-woman passed the cave very often, but she did not see Cormorant-"
+  },
+  "28": {
+   "text": "Woman. The latter coughed, and said, “I am here!” but the kamak-woman"
+  },
+  "29": {
+   "text": "could not find her in the dark. Cormorant-Woman said again, “Here I am!"
+  },
+  "30": {
+   "text": "Swallow me!” The kamak-woman almost stepped upon her. She said, “Where"
+  },
+  "31": {
+   "text": "are you?” At last she discerned her, and said, “I will swallow you!” Cor-"
+  },
+  "32": {
+   "text": "morant-Woman answered, “Do swallow me!” The kamak-woman gulped her"
+  },
+  "33": {
+   "text": "down, and went home. “Oh!” she said after a while, “I feel ill.” She called"
+  },
+  "34": {
+   "text": "her husband,² and asked him to cheer her up. Then he also sang, “Without"
+  },
+  "35": {
+   "text": "the collar-string, without nostrils!” Cormorant-Woman killed the kamak-woman²"
+  },
+  "36": {
+   "text": "by tearing anew with her nails the scars left by Gull-Woman’s knife. Then"
+  },
+  "37": {
+   "text": "the kamak-woman died, and Cormorant-Woman went out. Digging her way"
+  },
+  "38": {
+   "text": "¹ These words are supposed to be in the language of the kamak. They belong, however, to the ordinary"
+  },
+  "39": {
+   "text": "Koryak of the western branch, with some phonetic changes, especially the use of r in the place of v. This"
+  },
+  "40": {
+   "text": "last feature makes the words similar to eastern Koryak or Chukchee."
+  },
+  "41": {
+   "text": "² The respective rôles of the kamak and his wife are evidently confused in this tale. Thus the husband,",
+   "resolved": "ô = o+U+0302",
+   "as_printed": {
+    "rôles": "circumflex over the o"
+   },
+   "second": {
+    "19": {
+     "read": "rôles of",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "42": {
+   "text": "killed not long ago, would seem to be alive again."
+  }
+ }
+}

@@ -1,0 +1,187 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-058.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-2-058.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-058" HPOS="1244" VPOS="1187" WIDTH="3542" HEIGHT="5261"><TextLine ID="mz_2-058_l2" HPOS="1283" VPOS="1191" WIDTH="186" HEIGHT="117" BASELINE="1287 1265 1469 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1283 1213 1287 1265 1287 1287 1369 1308 1374 1308 1378 1308 1469 1278 1469 1256 1456 1191 1300 1196 1283 1213"/>
+                        </Shape>
+                        <String CONTENT="430"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-058_l1" HPOS="2423" VPOS="1187" WIDTH="1205" HEIGHT="113" BASELINE="2427 1261 3628 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3602 1187 2436 1191 2423 1204 2427 1261 2427 1300 3624 1291 3628 1252 3615 1191 3602 1187"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-058_l3" HPOS="1257" VPOS="1369" WIDTH="3529" HEIGHT="134" BASELINE="1261 1456 4786 1469" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4773 1404 4729 1404 4686 1404 4643 1399 4634 1399 4599 1399 4556 1399 4521 1395 4482 1395 4469 1395 4426 1395 4400 1391 4330 1391 4296 1391 4278 1386 3880 1378 3875 1378 3697 1399 3606 1373 3602 1373 3398 1373 3394 1373 3390 1373 3385 1373 3359 1395 3268 1373 3264 1373 3260 1373 3082 1399 2644 1399 2614 1373 2609 1373 2605 1373 2601 1373 2596 1373 2536 1395 2263 1395 2184 1369 2180 1369 2176 1369 1261 1386 1261 1456 1257 1482 4777 1503 4786 1469 4786 1404 4773 1404"/>
+                        </Shape>
+                        <String CONTENT="in the Gishiga district near the sources of the Gishiga and Varkhalam Rivers,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-058_l4" HPOS="1261" VPOS="1516" WIDTH="3520" HEIGHT="113" BASELINE="1265 1577 4781 1586" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 1568 1265 1577 1261 1612 1283 1629 1287 1629 1291 1629 1296 1629 4777 1612 4781 1586 4777 1525 1283 1516 1265 1568"/>
+                        </Shape>
+                        <String CONTENT="have acquired the Tungus language. According to the census of 1897, they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-058_l5" HPOS="1261" VPOS="1633" WIDTH="3525" HEIGHT="117" BASELINE="1265 1694 4786 1702" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 1694 1261 1724 3411 1750 3416 1750 4781 1728 4786 1702 4781 1642 1265 1633 1265 1694"/>
+                        </Shape>
+                        <String CONTENT="are 73 in number (41 men). Mr. Patkanov¹ polls them erroneously in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-058_l6" HPOS="1270" VPOS="1737" WIDTH="3511" HEIGHT="134" BASELINE="1270 1819 4781 1828" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 1819 1270 1850 2991 1850 3021 1871 3026 1871 3030 1871 3034 1871 4777 1850 4781 1828 4781 1763 4690 1737 4686 1737 4682 1737 4495 1763 4257 1763 4226 1737 4222 1737 4218 1737 4213 1737 4209 1737 4114 1763 3884 1763 3849 1737 3845 1737 3841 1737 3836 1737 3832 1737 3767 1759 3706 1737 3702 1737 3697 1737 3567 1759 3520 1737 3515 1737 3511 1737 3507 1737 3446 1759 3238 1737 3234 1737 1270 1737 1270 1819"/>
+                        </Shape>
+                        <String CONTENT="Petropavlovsk district. This process of “Tungusianizing” a small part of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-058_l7" HPOS="1265" VPOS="1867" WIDTH="3521" HEIGHT="108" BASELINE="1265 1941 4786 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 1941 1265 1975 4786 1975 4786 1941 4786 1884 1265 1867 1265 1941"/>
+                        </Shape>
+                        <String CONTENT="Koryak has been going on for the last ten or twenty years, owing to their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-058_l8" HPOS="1257" VPOS="1984" WIDTH="3507" HEIGHT="126" BASELINE="1261 2058 4764 2067" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 2058 1257 2084 1374 2110 1378 2110 4760 2106 4764 2067 4760 2001 1261 1984 1261 2058"/>
+                        </Shape>
+                        <String CONTENT="intermarrying with the Tungus. On the other hand, the census mentions 17"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-058_l9" HPOS="1270" VPOS="2106" WIDTH="3511" HEIGHT="112" BASELINE="1274 2184 4781 2175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 2184 1274 2218 4777 2218 4781 2175 4773 2119 1270 2106 1274 2184"/>
+                        </Shape>
+                        <String CONTENT="Tungus who wander with the Koryak, and who have acquired Koryak as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-058_l10" HPOS="1252" VPOS="2214" WIDTH="1006" HEIGHT="139" BASELINE="1257 2305 2258 2296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2305 1257 2335 2167 2353 2171 2353 2176 2353 2258 2327 2258 2296 2245 2236 1903 2236 1833 2214 1829 2214 1825 2214 1820 2214 1816 2214 1816 2218 1794 2236 1651 2218 1647 2218 1478 2240 1296 2218 1291 2218 1287 2218 1252 2231 1257 2305"/>
+                        </Shape>
+                        <String CONTENT="their native language."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-058_l11" HPOS="1478" VPOS="2344" WIDTH="3308" HEIGHT="113" BASELINE="1478 2422 4786 2422" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1478 2422 1478 2457 4786 2457 4786 2422 4786 2361 1478 2344 1478 2422"/>
+                        </Shape>
+                        <String CONTENT="Not only are the Koryak disinclined to learn foreign tongues, but, rather"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-058_l12" HPOS="1257" VPOS="2483" WIDTH="3524" HEIGHT="91" BASELINE="1257 2543 4781 2543" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2543 1257 2574 4781 2574 4781 2543 4781 2483 1257 2483 1257 2543"/>
+                        </Shape>
+                        <String CONTENT="than adopt Russian names, they prefer to make their own words for objects"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-058_l13" HPOS="1252" VPOS="2578" WIDTH="3529" HEIGHT="121" BASELINE="1252 2665 4781 2665" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 2665 1252 2699 4781 2699 4781 2665 4781 2604 4634 2578 4630 2578 4508 2600 4287 2578 4283 2578 4278 2578 4222 2600 4040 2578 4036 2578 4031 2578 3979 2600 3845 2578 3841 2578 3836 2578 3780 2600 3719 2578 3715 2578 3710 2578 3385 2600 3177 2578 3173 2578 3056 2600 2856 2578 2852 2578 2848 2578 2783 2600 2674 2578 2670 2578 2666 2578 2605 2600 2267 2578 2046 2578 2041 2578 2037 2578 2033 2578 2007 2600 1920 2578 1916 2578 1911 2578 1907 2578 1846 2600 1725 2578 1721 2578 1252 2587 1252 2665"/>
+                        </Shape>
+                        <String CONTENT="imported by the Russians, or for those things of which they have learned but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-058_l14" HPOS="1244" VPOS="2717" WIDTH="3533" HEIGHT="117" BASELINE="1248 2777 4777 2786" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 2777 1244 2803 1530 2829 1534 2829 1647 2808 1790 2829 1794 2829 1955 2808 2028 2829 2033 2829 2037 2829 2952 2808 3190 2834 3195 2834 3199 2834 3286 2812 3533 2834 3537 2834 4773 2808 4777 2786 4773 2725 1248 2717 1248 2777"/>
+                        </Shape>
+                        <String CONTENT="recently. The Koryak names are usually characteristic of the person or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-058_l15" HPOS="1244" VPOS="2812" WIDTH="3537" HEIGHT="134" BASELINE="1248 2894 4781 2907" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 2894 1244 2925 1274 2946 1278 2946 1283 2946 1287 2946 4777 2933 4781 2907 4781 2847 4686 2821 4682 2821 4677 2821 4421 2842 4222 2821 4218 2821 4213 2821 4166 2842 3962 2821 3958 2821 3953 2821 3871 2842 3780 2821 3776 2821 3771 2821 3663 2842 3355 2816 3351 2816 2427 2838 2180 2812 2176 2812 1443 2834 1317 2812 1313 2812 1309 2812 1248 2834 1248 2894"/>
+                        </Shape>
+                        <String CONTENT="object, and frequently are aptly chosen. For instance, the chief of the district"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-058_l16" HPOS="1252" VPOS="2938" WIDTH="3529" HEIGHT="117" BASELINE="1252 3024 4781 3024" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 3024 1252 3055 4781 3055 4781 3024 4781 2959 4703 2938 4699 2938 4695 2938 4690 2938 4643 2964 4270 2964 4235 2938 4231 2938 4226 2938 4222 2938 4218 2938 4144 2959 4040 2938 4036 2938 3914 2959 3793 2938 3789 2938 3554 2959 3333 2938 3329 2938 3208 2959 3121 2938 3117 2938 3112 2938 2995 2959 2878 2938 2874 2938 2731 2959 2622 2938 2618 2938 2440 2959 2388 2938 2384 2938 2380 2938 2219 2959 2176 2938 2171 2938 2167 2938 2059 2959 1950 2938 1946 2938 1942 2938 1881 2959 1738 2938 1734 2938 1729 2938 1682 2959 1651 2938 1647 2938 1643 2938 1638 2938 1252 2946 1252 3024"/>
+                        </Shape>
+                        <String CONTENT="is called by the Koryak Taˊxa-aˊyim (“fur-tribute chief”). The Paren people"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-058_l17" HPOS="1248" VPOS="3081" WIDTH="3529" HEIGHT="99" BASELINE="1248 3141 4777 3141" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 3141 1248 3180 4777 3180 4777 3141 4777 3081 1248 3081 1248 3141"/>
+                        </Shape>
+                        <String CONTENT="called me Liˊmñɪlaˊyim (“tales chief”), because I recorded the tales; and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-058_l18" HPOS="1257" VPOS="3176" WIDTH="3086" HEIGHT="130" BASELINE="1261 3254 4343 3271" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 3254 1257 3289 4335 3306 4343 3271 4339 3206 1261 3176 1261 3254"/>
+                        </Shape>
+                        <String CONTENT="Taigonos people called me Lon-teˊnme-aˊyim (“face-measuring chief”)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-058_l19" HPOS="2696" VPOS="6326" WIDTH="594" HEIGHT="122" BASELINE="2700 6383 3290 6391" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3268 6331 2722 6326 2700 6339 2700 6383 2696 6417 3030 6448 3034 6448 3286 6426 3290 6391 3286 6378 3268 6331"/>
+                        </Shape>
+                        <String CONTENT="¹ Patkanov, p. 21."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

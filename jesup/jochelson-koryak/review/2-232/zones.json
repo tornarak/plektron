@@ -1,0 +1,10 @@
+{"ref": "2-232",
+ "reviewed": {"file": "mz/zones/koryak-2-232.xml", "bands_sha256": "9cd9afdac9cc4efa7da4b895cfc2b31e193e105e770ed93fe11c32c06cccf355",
+              "lines_sha256": "2f1bafd31196860f4a06970fc1ce5d699223df4b34e061933e8970f327ffa386"},
+ "bands": 6,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "line 18 'with fish, or by cooking' and line 19 'roots in seal or reindeer blood.' are flush (hpos 3494, 2735 against the neighbouring column edge 2739) and continue the sentence from line 17 'of roots ground together'; a band starting mid-sentence is not a paragraph start (MainZone-P), and beside a figure the text is one band: it joins band 2 as MainZone-Continued"},
+   {"op": "merge", "band": 5, "why": "line 36 'the stem of the sweet Heracleum spandilium.' is flush (hpos 2739, same as line 35 at 2731-2744) and closes the sentence begun at line 34 'instead of tea, when the latter is lacking. In'; it is no paragraph start, only a continuation beside the small figure, so it joins band 4 (MainZone-P)"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="2-425" first="mz_2-425_l32" last="mz_2-425_l52" seen="33258f3dba" status="proposed" by="model:claude-opus-5-6" note="Kinship terms by blood: term and meaning in two columns joined by dot leaders, under a printed heading; the table runs on to 2-426. An entry the print braces over two lines is one cell. The print indents the two linked terms; a table row does not carry that.">
+  <table>
+    <head>CONSANGUINITY.</head>
+    <row><cell>Ačiˊčᴇ (Paren), aˊpa (Kamenskoye),
+apaˊpel (Reindeer Koryak)</cell> <cell>Grandfather and great-uncle,
+paternal and maternal.</cell></row>
+    <row><cell>Yɪˊḷñy-ačiˊčᴇ, yiˊḷñɪ-apa (“linked grandfather”)</cell> <cell>Great-grandfather.</cell></row>
+    <row><cell>Aˊma, aˊn˙a</cell> <cell>Grandmother and great-aunt,
+paternal and maternal.</cell></row>
+    <row><cell>Yiˊḷñɪ-aˊn˙a (“linked grandmother”)</cell> <cell>Great-grandmother.</cell></row>
+    <row><cell>ᴇnniˊw (Chukchee, Endiˊw)</cell> <cell>Uncle, paternal and maternal.</cell></row>
+    <row><cell>ɪtčeiˊ</cell> <cell>Aunt, paternal and maternal.</cell></row>
+    <row><cell>Aˊpa (Paren), taˊta (Kamenskoye),
+Eˊnpɪč (Reindeer Koryak)³</cell> <cell>Father.</cell></row>
+  </table>
+</patch>

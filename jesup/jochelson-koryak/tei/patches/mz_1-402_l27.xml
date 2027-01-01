@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-402" first="mz_1-402_l27" last="mz_1-402_l43" seen="691c510c3b" status="proposed" by="model:claude-opus-5-6" note="table of episodes by mythology: numbered entry against dot leaders, one column of figures; the last row is the total under a rule, with no label printed; ditto marks stay in the entry they stand in">
+  <table>
+    <row><cell>(1) Old-World mythology</cell><cell>8</cell></row>
+    <row><cell>(2) Eskimo “</cell><cell>12</cell></row>
+    <row><cell>(3) Indian “</cell><cell>75</cell></row>
+    <row><cell>(4) Indian and Eskimo mythology</cell><cell>10</cell></row>
+    <row><cell>(5) Indian and Old-World mythology</cell><cell>9</cell></row>
+    <row><cell>(6) Indian, Eskimo, and Old-World mythology</cell><cell>8</cell></row>
+    <row><cell>(7) Eskimo and Old-World mythology</cell><cell>0</cell></row>
+    <row><cell/><cell>122</cell></row>
+  </table>
+</patch>

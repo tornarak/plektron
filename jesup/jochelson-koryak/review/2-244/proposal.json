@@ -1,0 +1,181 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "588"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "trimming there is inserted a strip of reindeer-skin about four or five inches"
+  },
+  "3": {
+   "text": "wide, and of a color different from that of the whole coat. If the coat is"
+  },
+  "4": {
+   "text": "made of dark skins, the inserted strip is of light or mottled color, and vice"
+  },
+  "5": {
+   "text": "versâ. The Chukchee woman’s coat is generally shorter than that of the",
+   "resolved": "â = a+U+0302"
+  },
+  "6": {
+   "text": "Koryak. Under the coat of the Chukchee woman the lower part of the"
+  },
+  "7": {
+   "text": "trousers is visible, but rarely under that of the Koryak woman. Among the"
+  },
+  "8": {
+   "text": "Chukchee, coats are seldom provided with hoods, while among the Koryak"
+  },
+  "9": {
+   "text": "all the women’s coats and many of the men’s travelling-coats, are furnished"
+  },
+  "10": {
+   "text": "with hoods. Funeral clothing is never made without hoods.¹ The women of"
+  },
+  "11": {
+   "text": "the Maritime Koryak use almost no caps at all, contenting themselves with"
+  },
+  "12": {
+   "text": "throwing their hoods over their heads. The women of the Reindeer Koryak"
+  },
+  "13": {
+   "text": "go without caps,² not only about the house, but even to the herd."
+  },
+  "14": {
+   "text": "The travelling-coat of men for winter (ḷaˊxlan-ɪˊ sān) is double, consisting",
+   "native": "ḷaˊxlan-ɪˊ sān",
+   "resolved": "ḷ = l+U+0323 | aˊ = a+U+02CA | ɪ = U+026A | ɪˊ = ɪ+U+02CA | ā = a+U+0304",
+   "meaning": {
+    "ḷaˊxlan-ɪˊ sān": "travelling-coat of men for winter"
+   },
+   "second": {
+    "68": {
+     "read": "sān)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "of two fur shirts so adjusted that one is inside the other, and they are put"
+  },
+  "16": {
+   "text": "on and taken off together. The inner shirt has the hair toward the body;"
+  },
+  "17": {
+   "text": "the outer, outward. The two shirts are not sewed together, so that they are"
+  },
+  "18": {
+   "text": "easily taken apart and can be worn separately. The outer one is made of"
+  },
+  "19": {
+   "text": "the skins of fawns, preferably of those of mottled color killed late in the fall."
+  },
+  "20": {
+   "text": "Black or dark brown spots on a white or grayish background are considered"
+  },
+  "21": {
+   "text": "particularly pretty, but the skins most commonly used have white or grayish"
+  },
+  "22": {
+   "text": "spots on a dark or a light-tawny background. White or light-gray skins are"
+  },
+  "23": {
+   "text": "used for funeral clothing only.³ Russian settlers and Russianized natives prefer"
+  },
+  "24": {
+   "text": "black or dark-tawny reindeer-skins. In certain localities this taste is devel-"
+  },
+  "25": {
+   "text": "oping also among the Koryak. Thus the Koryak who are engaged in trade,"
+  },
+  "26": {
+   "text": "and rich reindeer-breeders, wear outer coats of dark skins. The inner coat"
+  },
+  "27": {
+   "text": "is usually made of skins of younger fawns, from one to three months old, so"
+  },
+  "28": {
+   "text": "that the double coat may not be too thick and hinder movement. Besides,"
+  },
+  "29": {
+   "text": "the tender fur of young fawns is more pleasant to wear next to the body"
+  },
+  "30": {
+   "text": "than the thicker hair of the older fawns. The Koryak wear fur clothing"
+  },
+  "31": {
+   "text": "next to the body. Excepting those entirely Russianized, very few Koryak"
+  },
+  "32": {
+   "text": "wear chintz or calico shirts under the fur clothing. These are worn without"
+  },
+  "33": {
+   "text": "change until they fall to pieces.⁴"
+  },
+  "34": {
+   "text": "Women rarely wear a double winter coat, as they put the coat on over"
+  },
+  "35": {
+   "text": "the double fur combination-suit which will be described later on. For the"
+  },
+  "36": {
+   "text": "most part, women wear the single coat, fur inward. The skin side, well"
+  },
+  "37": {
+   "text": "¹ See Part I, pp. 106, 108."
+  },
+  "38": {
+   "text": "² It is interesting to note here Turner’s statement that the Eskimo of Hudson Bay “do not wear caps, the"
+  },
+  "39": {
+   "text": "hood of the frocks being the only head-covering” (see Turner, p. 209)."
+  },
+  "40": {
+   "text": "³ See Part I, p. 105. According to Murdoch (p. 109), the Eskimo of Point Barrow value the skins of the"
+  },
+  "41": {
+   "text": "white Siberian domestic reindeer highly “for full-dress jackets.” But the Koryak do not wear clothing of white skins."
+  },
+  "42": {
+   "text": "⁴ Like the Russian settlers, the Koryak of Russianized villages wear chintz shirts, flannel blouses, or knit"
+  },
+  "43": {
+   "text": "jackets under their fur coats. I saw-some Maritime Koryak wearing American knit sweaters or coats purchased from",
+   "note": "speck between saw and some",
+   "class": "artifact",
+   "second": {
+    "33": {
+     "read": "saw-some",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "44": {
+   "text": "the American whalers. A very comical figure indeed was presented by a Koryak clad in trousers and boots of",
+   "second": {
+    "99": {
+     "read": "of",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "45": {
+   "text": "reindeer-skins and a cutaway coat of modern stile, which he wore without shirt and vest.",
+   "as_printed": {
+    "stile": "i not y"
+   },
+   "second": {
+    "53": {
+     "read": "stile,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

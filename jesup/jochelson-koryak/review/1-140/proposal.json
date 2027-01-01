@@ -1,0 +1,241 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "98"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "While the sacrificial shavings (inaˊu) of the Gilyak and Ainu are in themselves",
+   "native": "inaˊu",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "inaˊu": "sacrificial shavings"
+   },
+   "second": {
+    "44": {
+     "read": "(inaˊu)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "sacred, the sacrificial grass (ḷauˊte) of the Koryak, as such, is not sacred. It",
+   "native": "ḷauˊte",
+   "resolved": "ḷ = l+U+0323 | ˊ = U+02CA",
+   "meaning": {
+    "ḷauˊte": "sacrificial grass"
+   },
+   "second": {
+    "42": {
+     "read": "(ḷauˊte)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "serves as clothing in ceremonial dances, and as dress and ornaments of the"
+  },
+  "5": {
+   "text": "guardian figures. This grass, after having been charmed by incantations, is"
+  },
+  "6": {
+   "text": "also used for medical purposes."
+  },
+  "7": {
+   "text": "Food and ornaments are offered to guardian figures or charms, to sacred"
+  },
+  "8": {
+   "text": "hills, to the fire, and to the dead. Meat and parts of killed animals are"
+  },
+  "9": {
+   "text": "placed in front of the guardian figures, but usually they are simply smeared",
+   "note": "small speck between “in” and “front”",
+   "class": "artifact"
+  },
+  "10": {
+   "text": "with fat. Tea, tobacco, scraps of woven fabrics, printed calico, or red cloth,"
+  },
+  "11": {
+   "text": "and other trifles, are put upon the sacred hills. After every successful hunt,"
+  },
+  "12": {
+   "text": "some meat and fat are thrown into the fire."
+  },
+  "13": {
+   "text": "The feeding of the fire (Enalvaˊtheñin) is a necessary attribute of the cult",
+   "native": "Enalvaˊtheñin",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Enalvaˊtheñin": "feeding of the fire"
+   },
+   "second": {
+    "41": {
+     "read": "(Enalvaˊtheñin)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "14": {
+   "text": "of the household hearth, and in some cases it seemed to me as though, through"
+  },
+  "15": {
+   "text": "the fire, offerings were thus made to the Supreme Being. On the Taigonos"
+  },
+  "16": {
+   "text": "Peninsula, when a drum was once brought out to me in the open without a"
+  },
+  "17": {
+   "text": "cover, one of the women threw a piece of fat into the fire, lest The-One-on-"
+  },
+  "18": {
+   "text": "High should send a storm for the transgression of the taboo. The dead are"
+  },
+  "19": {
+   "text": "given presents, which they are supposed to take to relatives who have prev-"
+  },
+  "20": {
+   "text": "iously died; and these gifts are to be regarded as offerings."
+  },
+  "21": {
+   "text": "PRAYERS IN CONNECTION WITH SACRIFICES. — Prayers addressed to deities"
+  },
+  "22": {
+   "text": "and spirits during the ceremonies of sacrificial offerings are not lengthy. Generally"
+  },
+  "23": {
+   "text": "they say, “This for thee” (Voˊtto g̣ɪˊñkɪn), without mentioning the name of the",
+   "native": "Voˊtto g̣ɪˊñkɪn",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ñ = n+U+0303",
+   "meaning": {
+    "Voˊtto g̣ɪˊñkɪn": "This for thee"
+   },
+   "second": {
+    "44": {
+     "read": "(Voˊtto g̣ɪˊñkɪn),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "24": {
+   "text": "deity to whom the sacrifice is offered.¹ I will give here some prayers pronounced"
+  },
+  "25": {
+   "text": "during sacrificial offerings, which I had a chance to hear."
+  },
+  "26": {
+   "text": "During my sojourn on the Tɪlkhai River, the official elder of the Reindeer",
+   "native": "Tɪlkhai",
+   "resolved": "ɪ = U+026A",
+   "second": {
+    "38": {
+     "read": "the Tɪlkhai",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "Koryak slaughtered a reindeer to The-One-on-High, that his reindeer-does might"
+  },
+  "28": {
+   "text": "be safely delivered of their fawn; and he said, “Well let us live, Existence!”"
+  },
+  "29": {
+   "text": "(Nɪmeˊleu mɪtvalaˊikɪn, Vahɪˊyñɪn!) While offering a reindeer to the kala, he",
+   "native": "Nɪmeˊleu mɪtvalaˊikɪn Vahɪˊyñɪn kala",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Nɪmeˊleu mɪtvalaˊikɪn, Vahɪˊyñɪn": "Well let us live, Existence!"
+   },
+   "second": {
+    "23": {
+     "read": "(Nɪmeˊleu mɪtvalaˊïkɪn, Vahɪˊyñɪn!)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "said, “This for thee, that thou mayst not be wrathful.”"
+  },
+  "31": {
+   "text": "When the Reindeer Koryak smear the sacred fire-board with fat, they"
+  },
+  "32": {
+   "text": "usually say, “Take good care of the herd!”"
+  },
+  "33": {
+   "text": "A Koryak in the settlement of Big Itkana killed a dog before starting"
+  },
+  "34": {
+   "text": "on a journey, and said, “Take this, Thou-on-High!” (Vayoˊ G̣ičholaˊitɪñ!)",
+   "native": "Vayoˊ G̣ičholaˊitɪñ",
+   "resolved": "ˊ = U+02CA | G̣ = G+U+0323 | č = c+U+030C | ɪ = U+026A | ñ = n+U+0303",
+   "meaning": {
+    "Vayoˊ G̣ičholaˊitɪñ": "Take this, Thou-on-High!"
+   },
+   "second": {
+    "85": {
+     "read": "(Vayoˊ G̣ičholaˊitɪñ!)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "And when he sprinkled the blood on the ground, he said, “Take this, kala!”",
+   "native": "kala"
+  },
+  "36": {
+   "text": "(Vayoˊ, kala!)",
+   "native": "Vayoˊ kala",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Vayoˊ, kala": "Take this, kala!"
+   },
+   "second": {
+    "25": {
+     "read": "(Vayoˊ,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "Soon after the winter solstice, the official elder (Russian, starosta) of Kuel"
+  },
+  "38": {
+   "text": "offered a dog-sacrifice to the Sun, and, appealing to him, he said, —"
+  },
+  "39": {
+   "text": "¹ Jevons (p. 245), in quoting Bastian (Der Mensch, ii. p. 109), who apparently borrowed the following from"
+  },
+  "40": {
+   "text": "Krasheninnikoff, says, “The Kureks slaughter a reindeer or dog, put its head on a pole facing east, and, mentioning"
+  },
+  "41": {
+   "text": "no name, say, ‘This for thee: grant me a blessing;’” and he sees in this fact a survival of the custom of"
+  },
+  "42": {
+   "text": "offering the totem animal itself as a sacrifice, when there was therefore no need of mentioning the name of"
+  },
+  "43": {
+   "text": "the god. Of course, in this case the conclusion is incorrect, since the Koryak know to what deity they offer"
+  },
+  "44": {
+   "text": "the sacrifice.",
+   "second": {
+    "60": {
+     "read": "sacrifice.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "64": {
+     "read": "sacrifice.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

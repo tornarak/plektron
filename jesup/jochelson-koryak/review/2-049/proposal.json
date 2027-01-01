@@ -1,0 +1,161 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "421"
+  },
+  "2": {
+   "text": "With reference to the Paren and Kamenskoye people, Dittmar says in another"
+  },
+  "3": {
+   "text": "place that they are “of a restless, warlike nature, or, rather, they have the"
+  },
+  "4": {
+   "text": "nature of robbers, which has made for them a number of enemies,”¹ and that"
+  },
+  "5": {
+   "text": "the wandering Koryak visit them only in case of dire necessity. The Rein-"
+  },
+  "6": {
+   "text": "deer Koryak, on the other hand, are, according to Dittmar,² such an honest,"
+  },
+  "7": {
+   "text": "straight-forward people, that he expresses a wish that the demoralizing influence"
+  },
+  "8": {
+   "text": "of civilization should not touch their pure patriarchal life."
+  },
+  "9": {
+   "text": "Maydell, on the contrary, considers the Koryak a wily people, who have"
+  },
+  "10": {
+   "text": "caused a good deal of harm to the Russians by their pretended submission"
+  },
+  "11": {
+   "text": "and treacherous revolts.³"
+  },
+  "12": {
+   "text": "Slunin says of the Maritime Koryak, that they are “more advanced, more"
+  },
+  "13": {
+   "text": "receptive, have better morals (?), and are more sociable in their manners,”⁴"
+  },
+  "14": {
+   "text": "than the Reindeer Koryak, but are not very hospitable; while hospitality,"
+  },
+  "15": {
+   "text": "and readiness to come to the assistance of the needy, constitute, on the"
+  },
+  "16": {
+   "text": "contrary, a distinctive trait of the nomadic Koryak."
+  },
+  "17": {
+   "text": "Kennan⁵ also praises the Reindeer Koryak for their honesty and hospit-"
+  },
+  "18": {
+   "text": "ality, while the picture he draws of the Maritime Koryak is anything but"
+  },
+  "19": {
+   "text": "attractive. “They are,” says Kennan, “cruel and brutal in disposition, insolent"
+  },
+  "20": {
+   "text": "to everybody, revengeful, dishonest, and untruthful. The settled Koraks of"
+  },
+  "21": {
+   "text": "Penzhinsk Gulf are unquestionably the worst, ugliest, most brutal and degraded"
+  },
+  "22": {
+   "text": "natives in all northeastern Siberia; more trouble than all the other inhabitants"
+  },
+  "23": {
+   "text": "of Siberia and Kamchatka together.”"
+  },
+  "24": {
+   "text": "Personally I believe that the principal traits of character of the Maritime"
+  },
+  "25": {
+   "text": "and Reindeer Koryak are much alike. They are proud, independent, inclined"
+  },
+  "26": {
+   "text": "to brag; their passions are easily aroused; they take offence readily, and try"
+  },
+  "27": {
+   "text": "to avenge themselves by any possible means. They are hospitable and so-"
+  },
+  "28": {
+   "text": "ciable with people in whom they have confidence, but do not conceal their"
+  },
+  "29": {
+   "text": "dislike for those who are unfriendly to them, or who, for some reason or"
+  },
+  "30": {
+   "text": "another, did not gain their favor. They do not fear death, and they cannot"
+  },
+  "31": {
+   "text": "be frightened by anything. For reasons such as the death of a relative,"
+  },
+  "32": {
+   "text": "quarrels, or wrath, suicide has frequently been committed among them, as"
+  },
+  "33": {
+   "text": "well as among the Chukchee, even recently."
+  },
+  "34": {
+   "text": "In former times, owing to these traits of character, feuds, or misunder-"
+  },
+  "35": {
+   "text": "standings among the Koryak, or between them and other tribes, ended in"
+  },
+  "36": {
+   "text": "mutual slaughter. At present, their manners are somewhat gentler, but in"
+  },
+  "37": {
+   "text": "dealing with them one must always take into consideration their obstinacy,"
+  },
+  "38": {
+   "text": "austerity, and dauntlessness."
+  },
+  "39": {
+   "text": "Together with the Chukchee, the Koryak are the only Siberian tribe"
+  },
+  "40": {
+   "text": "whose attitude toward the Russian authorities is that of almost perfect"
+  },
+  "41": {
+   "text": "independence. However, the Russianized Koryak of the Okhotsk district, and"
+  },
+  "42": {
+   "text": "¹ Dittmar, Die Koräken, p. 11.",
+   "native": "Koräken",
+   "resolved": "ä = a+U+0308",
+   "second": {
+    "61": {
+     "read": "Koräkėn,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "63": {
+     "read": "Koräkėn,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "43": {
+   "text": "² Ibid., p. 34."
+  },
+  "44": {
+   "text": "³ Maydell, I, pp. 527-573."
+  },
+  "45": {
+   "text": "⁴ Slunin, I, p. 392."
+  },
+  "46": {
+   "text": "⁵ Kennan, pp. 197, 203, 209."
+  }
+ }
+}

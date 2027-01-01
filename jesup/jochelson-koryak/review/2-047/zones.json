@@ -1,0 +1,10 @@
+{"ref": "2-047",
+ "reviewed": {"file": "mz/zones/koryak-2-047.xml", "bands_sha256": "86b37e6731ab5a4488758031b4e3adb21ccc9a7f4405aedc0aeddc2e41376d23",
+              "lines_sha256": "faeb2495496f7de7497c5a42eae2114edb86b9775e6118c8005c6847b7b5763e"},
+ "bands": 7,
+ "edits": [
+   {"op": "split", "line": 16, "label": "MainZone-P",
+    "why": "line 16 'The idea is prevalent among the Russians' is indented ~225 px (hpos 1361 vs flush ~1150, confirmed by zoom): a paragraph start inside band 4, which is one MainZone-P for lines 10-24"}
+ ],
+ "notes": [],
+ "questions": []}

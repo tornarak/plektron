@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-117.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-117.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-117" HPOS="1287" VPOS="1037" WIDTH="3538" HEIGHT="5263"><TextLine ID="mz_1-117_l1" HPOS="2450" VPOS="1037" WIDTH="1225" HEIGHT="108" BASELINE="2450 1112 3675 1104" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3654 1037 2479 1037 2450 1087 2450 1112 2450 1145 3670 1137 3675 1104 3662 1041 3654 1037"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_1-117-1058" HPOS="4700" VPOS="1058" WIDTH="94" HEIGHT="90" BASELINE="4700 1148 4794 1148"><Shape><Polygon POINTS="4700 1058 4794 1058 4794 1148 4700 1148"/></Shape><String HPOS="4700" VPOS="1058" WIDTH="94" HEIGHT="90" CONTENT="85"/></TextLine><TextLine ID="mz_1-117_l2" HPOS="1537" VPOS="1250" WIDTH="3288" HEIGHT="116" BASELINE="1541 1333 4825 1316" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4812 1250 4370 1250 4329 1250 4287 1250 4245 1250 1579 1250 1537 1250 1541 1333 1541 1366 4820 1354 4825 1316 4820 1283 4812 1250"/>
+                        </Shape>
+                        <String CONTENT="Fig. 37 represents four masks from Point Barrow, which were collected"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-117_l3" HPOS="1287" VPOS="1350" WIDTH="3533" HEIGHT="133" BASELINE="1291 1450 4820 1437" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 1450 1291 1483 4820 1475 4820 1437 4808 1366 3900 1375 3854 1350 3850 1350 3845 1350 3841 1350 3837 1350 3787 1375 3729 1350 3725 1350 3720 1350 3716 1350 3658 1375 3533 1354 3529 1354 3525 1354 3450 1379 3325 1354 3320 1354 3316 1354 3312 1354 3279 1379 3245 1354 3241 1354 3237 1354 3108 1354 3104 1354 3100 1354 3095 1354 3058 1379 2983 1354 2979 1354 2975 1354 2970 1354 2908 1379 2875 1354 2870 1354 2866 1354 2862 1354 2750 1375 2604 1354 2600 1354 2379 1383 2091 1358 2087 1358 2083 1358 2033 1383 1920 1358 1916 1358 1912 1358 1858 1383 1779 1358 1775 1358 1770 1358 1766 1358 1700 1383 1466 1358 1462 1358 1458 1358 1454 1358 1420 1383 1320 1358 1316 1358 1312 1358 1308 1358 1304 1358 1287 1370 1291 1450"/>
+                        </Shape>
+                        <String CONTENT="by Lieut. P. H. Ray’s expedition,¹ of which Mr. Murdoch was a member, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-117_l4" HPOS="1291" VPOS="1475" WIDTH="2509" HEIGHT="120" BASELINE="1295 1566 3800 1558" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3791 1554 3770 1495 3245 1475 3241 1475 3237 1475 3170 1495 3116 1475 3112 1475 3108 1475 3104 1475 3100 1475 3100 1479 3079 1500 2845 1500 2708 1475 2704 1475 2700 1475 2695 1475 2670 1495 2629 1475 2625 1475 2620 1475 2616 1475 2529 1500 2475 1479 2470 1479 2466 1479 2462 1479 2404 1500 2287 1479 2283 1479 2170 1500 2137 1479 2133 1479 2129 1479 2125 1479 2120 1479 2033 1500 1970 1479 1966 1479 1962 1479 1958 1479 1954 1479 1929 1495 1912 1483 1912 1479 1908 1479 1904 1479 1741 1479 1737 1479 1579 1500 1529 1479 1525 1479 1520 1479 1516 1479 1512 1479 1512 1483 1491 1504 1291 1504 1295 1566 1295 1595 3800 1595 3800 1558 3795 1550 3791 1554"/>
+                        </Shape>
+                        <String CONTENT="are deposited in the National Museum in Washington."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-117_l5" HPOS="1537" VPOS="5920" WIDTH="3283" HEIGHT="134" BASELINE="1541 6012 4820 6004" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1541 6012 1541 6037 4787 6054 4791 6054 4795 6054 4800 6054 4820 6033 4820 6004 4816 5950 4720 5920 4716 5920 4712 5920 4708 5920 4662 5945 4633 5920 4629 5920 4625 5920 4620 5920 4616 5920 4537 5945 4500 5920 4495 5920 4491 5920 4487 5920 4483 5920 4404 5945 4262 5920 4258 5920 4254 5920 4250 5920 4216 5950 3941 5950 3833 5920 3829 5920 3825 5920 3820 5920 3766 5945 3541 5920 3537 5920 3533 5920 3529 5920 3495 5950 3387 5950 3287 5920 3283 5920 3279 5920 3275 5920 3270 5920 3237 5945 3108 5925 3104 5925 3100 5925 3095 5925 3062 5950 2800 5950 2775 5925 2770 5925 2766 5925 2762 5925 2758 5925 2650 5950 2508 5925 2504 5925 2500 5925 2433 5954 2270 5954 2237 5925 2233 5925 2229 5925 2225 5925 2037 5950 1537 5929 1541 6012"/>
+                        </Shape>
+                        <String CONTENT="These, as well as the other masks from Point Barrow, described by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-117_l6" HPOS="1308" VPOS="6037" WIDTH="3508" HEIGHT="129" BASELINE="1312 6133 4816 6120" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1308 6112 1312 6133 1312 6166 4816 6154 4816 6120 4808 6062 3775 6062 3666 6037 3662 6037 3658 6037 3654 6037 3620 6062 2900 6041 2895 6041 2891 6041 2812 6062 2754 6041 2750 6041 2745 6041 2554 6062 2500 6041 2495 6041 2491 6041 2487 6041 2483 6041 2458 6066 2395 6045 2391 6045 2387 6045 2212 6066 1837 6045 1833 6045 1829 6045 1825 6045 1795 6066 1762 6045 1758 6045 1754 6045 1516 6045 1512 6045 1508 6045 1454 6066 1341 6045 1337 6045 1308 6112"/>
+                        </Shape>
+                        <String CONTENT="Mr. Murdoch,² differ little from the Koryak masks. They are somewhat better"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-117_l7" HPOS="1516" VPOS="6187" WIDTH="2017" HEIGHT="100" BASELINE="1520 6241 3533 6254" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3525 6195 1520 6187 1520 6241 1516 6275 3525 6287 3533 6254 3529 6220 3525 6195"/>
+                        </Shape>
+                        <String CONTENT="¹ The International Polar Expedition to Point Barrow, 1881-83."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-117_l8" HPOS="4100" VPOS="6191" WIDTH="633" HEIGHT="109" BASELINE="4104 6250 4733 6241" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4104 6250 4104 6283 4708 6300 4712 6300 4716 6300 4720 6300 4720 6295 4725 6295 4733 6283 4733 6241 4720 6191 4100 6195 4104 6250"/>
+                        </Shape>
+                        <String CONTENT="² Murdoch, p. 366."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

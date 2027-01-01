@@ -1,0 +1,27 @@
+{
+  "ref": "2-250",
+  "reviewed": {
+    "file": "mz/zones/koryak-2-250.xml",
+    "bands_sha256": "6741c9e83781d018cf644f812862431701d46c3530f96431ac7ab8ed77221d42",
+    "lines_sha256": "58b97a12232faf9c58b553b85895643755347676a00f3d7430fee1973029dbe8"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "box-line",
+      "line": 12,
+      "x0": 1170,
+      "y0": 6140,
+      "x1": 4720,
+      "y1": 6296,
+      "why": "Lines 12 ('extending up to the knee (see Plate XXXV, Fig. 2).', box 1196-3793) and 13 ('Both styles have', box 3862-4708) are the two halves of one printed line on the same baseline (vpos 6153/6144); two boxes over one printed line are one boxed whole."
+    },
+    {
+      "op": "drop-line",
+      "line": 13,
+      "why": "Line 13 is a second number on the same printed line as line 12; its type ('Both styles have') is covered by the box given to line 12 in the box-line edit above."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

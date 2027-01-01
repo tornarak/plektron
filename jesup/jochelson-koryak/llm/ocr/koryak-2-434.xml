@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-434.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-434.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-434" HPOS="1248" VPOS="1170" WIDTH="3568" HEIGHT="5247"><TextLine ID="mz_2-434_l1" HPOS="1283" VPOS="1170" WIDTH="199" HEIGHT="134" BASELINE="1283 1261 1482 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1283 1261 1283 1304 1482 1287 1482 1261 1482 1191 1387 1170 1382 1170 1378 1170 1374 1170 1283 1191 1283 1261"/>
+                        </Shape>
+                        <String CONTENT="768"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l2" HPOS="2440" VPOS="1200" WIDTH="1201" HEIGHT="108" BASELINE="2440 1269 3641 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3567 1200 3524 1200 3481 1200 3437 1200 3394 1200 3351 1200 3307 1200 3264 1200 3221 1200 3177 1200 3134 1200 3091 1200 3047 1200 3004 1200 2960 1200 2917 1200 2874 1200 2830 1200 2787 1200 2744 1200 2700 1200 2657 1200 2614 1200 2570 1200 2527 1200 2484 1200 2440 1209 2440 1269 2440 1308 3641 1300 3641 1269 3641 1200 3611 1200 3567 1200"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l3" HPOS="1261" VPOS="1382" WIDTH="3551" HEIGHT="121" BASELINE="1265 1473 4812 1464" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4773 1404 4729 1404 4716 1399 3138 1382 3134 1382 3017 1408 1261 1408 1265 1473 1265 1503 4807 1495 4812 1464 4803 1404 4773 1404"/>
+                        </Shape>
+                        <String CONTENT="Koryak consisted of families bound together by ties of blood or marriage or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l4" HPOS="1270" VPOS="1521" WIDTH="3542" HEIGHT="104" BASELINE="1270 1594 4812 1594" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 1594 1270 1625 4812 1625 4812 1594 4812 1529 1270 1521 1270 1594"/>
+                        </Shape>
+                        <String CONTENT="by economic relations, — the poor and weak were vassals of the rich and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l5" HPOS="1261" VPOS="1629" WIDTH="3551" HEIGHT="117" BASELINE="1265 1715 4812 1707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 1715 1265 1746 4807 1737 4812 1707 4803 1651 3095 1629 3091 1629 3086 1629 3000 1651 1335 1633 1330 1633 1326 1633 1261 1655 1265 1715"/>
+                        </Shape>
+                        <String CONTENT="strong, — but these ties were based only in part on consanguinity; and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l6" HPOS="1265" VPOS="1772" WIDTH="3551" HEIGHT="95" BASELINE="1265 1837 4816 1837" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 1837 1265 1867 4816 1867 4816 1837 4816 1772 1265 1772 1265 1837"/>
+                        </Shape>
+                        <String CONTENT="elders, elected as directed by the Russian Government, were not the natural"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l7" HPOS="1261" VPOS="1863" WIDTH="3551" HEIGHT="121" BASELINE="1265 1954 4812 1945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 1954 1265 1984 4807 1984 4812 1945 4803 1889 4599 1863 4595 1863 4591 1863 4586 1863 4552 1884 4387 1863 4382 1863 4378 1863 4374 1863 4343 1884 4317 1863 4313 1863 4309 1863 4304 1863 4300 1863 4209 1884 4122 1863 4118 1863 4114 1863 4109 1863 4066 1884 3975 1863 3971 1863 3966 1863 3836 1884 3780 1863 3776 1863 3771 1863 3650 1884 3481 1863 3476 1863 2978 1889 2835 1867 2830 1867 2696 1889 2488 1867 2484 1867 1261 1880 1265 1954"/>
+                        </Shape>
+                        <String CONTENT="heads of their communities. The representative principle itself has been"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l8" HPOS="1261" VPOS="1988" WIDTH="3555" HEIGHT="131" BASELINE="1265 2075 4816 2067" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 2075 1265 2101 4777 2119 4781 2119 4786 2119 4790 2119 4816 2097 4816 2067 4807 1993 1612 1988 1608 1988 1261 2010 1265 2075"/>
+                        </Shape>
+                        <String CONTENT="accepted very superficially. Among the Maritime Koryak a few old men of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l9" HPOS="1270" VPOS="2132" WIDTH="3537" HEIGHT="99" BASELINE="1270 2192 4807 2192" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 2192 1270 2218 4799 2231 4807 2192 4803 2132 1270 2132 1270 2192"/>
+                        </Shape>
+                        <String CONTENT="the settlement meet, and, if any one points out a man of executive ability,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l10" HPOS="1261" VPOS="2244" WIDTH="3551" HEIGHT="96" BASELINE="1265 2305 4812 2314" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 2305 1261 2331 4803 2340 4812 2314 4807 2253 1265 2244 1265 2305"/>
+                        </Shape>
+                        <String CONTENT="the others give him their support. The results of these elections are commu-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l11" HPOS="1265" VPOS="2361" WIDTH="3542" HEIGHT="117" BASELINE="1270 2426 4807 2435" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 2426 1265 2452 3424 2478 3429 2478 4803 2457 4807 2435 4803 2370 1270 2361 1270 2426"/>
+                        </Shape>
+                        <String CONTENT="nicated to the chief of the district, either directly or through the Cossacks."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l12" HPOS="1270" VPOS="2470" WIDTH="3537" HEIGHT="125" BASELINE="1274 2543 4807 2552" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 2543 1270 2569 4799 2595 4807 2552 4803 2487 1274 2470 1274 2543"/>
+                        </Shape>
+                        <String CONTENT="The district chief reports to the Governor of the Maritime Province residing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l13" HPOS="1265" VPOS="2587" WIDTH="3542" HEIGHT="134" BASELINE="1265 2669 4807 2669" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 2669 1265 2695 1950 2721 1955 2721 1959 2721 2007 2699 4803 2704 4807 2669 4807 2608 4734 2587 4729 2587 4725 2587 4595 2613 4300 2613 4261 2587 4257 2587 4252 2587 4248 2587 4127 2608 3997 2587 3992 2587 3862 2608 3671 2587 3667 2587 3554 2608 3437 2587 3433 2587 3325 2608 3238 2587 3234 2587 3229 2587 3225 2587 3164 2608 3052 2587 3047 2587 2917 2608 2778 2587 2774 2587 2770 2587 2700 2608 2492 2587 2488 2587 2289 2608 2141 2587 2137 2587 2033 2608 1920 2587 1916 2587 1773 2608 1669 2587 1664 2587 1265 2600 1265 2669"/>
+                        </Shape>
+                        <String CONTENT="in Vladivostok, who confirms the elder in his office. The elder generally"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l14" HPOS="1257" VPOS="2725" WIDTH="3550" HEIGHT="113" BASELINE="1261 2786 4807 2795" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 2786 1257 2816 1278 2834 1283 2834 1287 2834 1291 2834 2965 2816 3034 2838 3039 2838 3043 2838 4803 2816 4807 2795 4803 2734 1261 2725 1261 2786"/>
+                        </Shape>
+                        <String CONTENT="remains in office for a number of years, and then resigns. Among the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l15" HPOS="1261" VPOS="2842" WIDTH="3546" HEIGHT="100" BASELINE="1265 2912 4807 2903" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 2912 1265 2942 4803 2942 4807 2903 4799 2842 1261 2842 1265 2912"/>
+                        </Shape>
+                        <String CONTENT="Reindeer Koryak these so-called “elections” of elders are still simpler. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l16" HPOS="1261" VPOS="2946" WIDTH="3546" HEIGHT="117" BASELINE="1261 3033 4807 3033" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 3033 1261 3063 4807 3063 4807 3033 4807 2972 4482 2946 4478 2946 4473 2946 4387 2968 4330 2946 4326 2946 4322 2946 4317 2946 4313 2946 4278 2972 4066 2972 3962 2946 3958 2946 3702 2968 3645 2946 3641 2946 3637 2946 3494 2968 3420 2946 3416 2946 3411 2946 3407 2946 3325 2968 3186 2946 3182 2946 2783 2968 2531 2946 2527 2946 2523 2946 2449 2968 2245 2946 2241 2946 1950 2968 1708 2946 1703 2946 1699 2946 1621 2968 1552 2946 1547 2946 1543 2946 1539 2946 1534 2946 1504 2968 1322 2946 1317 2946 1313 2946 1261 2968 1261 3033"/>
+                        </Shape>
+                        <String CONTENT="elder is always one of the richest men, and is elected according to the instruc-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l17" HPOS="1257" VPOS="3081" WIDTH="3542" HEIGHT="99" BASELINE="1261 3146 4799 3154" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 3146 1257 3172 4790 3180 4799 3154 4794 3089 1261 3081 1261 3146"/>
+                        </Shape>
+                        <String CONTENT="tions of the old men, possessors of herds, who decide the matter at a meeting."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l18" HPOS="1486" VPOS="3189" WIDTH="3321" HEIGHT="117" BASELINE="1491 3263 4807 3271" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 3263 1486 3293 4799 3306 4807 3271 4803 3206 1491 3189 1491 3263"/>
+                        </Shape>
+                        <String CONTENT="The elder gathers the yasak, and delivers it at the Russian headquarters;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l19" HPOS="1261" VPOS="3319" WIDTH="3546" HEIGHT="104" BASELINE="1261 3388 4807 3388" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 3388 1261 3423 4807 3423 4807 3388 4807 3328 1261 3319 1261 3388"/>
+                        </Shape>
+                        <String CONTENT="he supervises the delivery of dogs by the families in his district, and super-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l20" HPOS="1257" VPOS="3436" WIDTH="3559" HEIGHT="121" BASELINE="1261 3501 4816 3509" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 3501 1257 3535 1278 3553 1283 3553 1287 3553 1291 3553 2752 3535 3043 3557 3047 3557 4812 3535 4816 3509 4816 3449 1261 3436 1261 3501"/>
+                        </Shape>
+                        <String CONTENT="intends the people during the passing of Cossacks or the mail, and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l21" HPOS="1261" VPOS="3557" WIDTH="3546" HEIGHT="104" BASELINE="1265 3622 4807 3631" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 3622 1261 3652 4799 3661 4807 3631 4803 3566 1265 3557 1265 3622"/>
+                        </Shape>
+                        <String CONTENT="visits of the officials, doctor, or minister; and he divides among the inhabitants"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l22" HPOS="1261" VPOS="3678" WIDTH="3546" HEIGHT="113" BASELINE="1265 3739 4807 3752" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 3739 1261 3774 1287 3791 1291 3791 1296 3791 1300 3791 4803 3778 4807 3752 4803 3691 1265 3678 1265 3739"/>
+                        </Shape>
+                        <String CONTENT="of the settlement the pay for the transportation of mails. Those Koryak who"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l23" HPOS="1261" VPOS="3800" WIDTH="3542" HEIGHT="99" BASELINE="1261 3869 4803 3869" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 3869 1261 3899 4803 3899 4803 3869 4803 3808 1261 3800 1261 3869"/>
+                        </Shape>
+                        <String CONTENT="live away from the main route have no mail to transport, and but seldom"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l24" HPOS="1261" VPOS="3895" WIDTH="2410" HEIGHT="134" BASELINE="1265 3982 3671 3990" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 3982 1261 4016 1278 4029 1283 4029 1287 4029 1291 4029 3667 4012 3671 3990 3671 3925 3598 3899 3593 3899 3589 3899 2826 3921 2744 3899 2739 3899 2735 3899 2731 3899 2726 3899 2705 3921 2640 3899 2635 3899 2631 3899 2505 3921 2419 3895 2414 3895 2410 3895 2406 3895 2358 3917 2310 3895 2306 3895 2302 3895 2193 3917 1894 3895 1890 3895 1885 3895 1842 3917 1669 3895 1664 3895 1660 3895 1617 3917 1547 3895 1543 3895 1539 3895 1265 3912 1265 3982"/>
+                        </Shape>
+                        <String CONTENT="furnish free dog or reindeer sledges for the officials."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l25" HPOS="1478" VPOS="4012" WIDTH="3329" HEIGHT="126" BASELINE="1482 4108 4807 4099" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1482 4108 1482 4138 4803 4129 4807 4099 4799 4042 4591 4016 4586 4016 4582 4016 4578 4016 4547 4042 4270 4042 4200 4012 4196 4012 4192 4012 4187 4012 4114 4034 4088 4012 4083 4012 4079 4012 4075 4012 4070 4012 4066 4012 4036 4038 3914 4012 3910 4012 3906 4012 3854 4038 3776 4012 3771 4012 3767 4012 3624 4038 3537 4012 3533 4012 3528 4012 3524 4012 3472 4038 3299 4012 3294 4012 3290 4012 3212 4038 3112 4016 3108 4016 2960 4042 2921 4016 2917 4016 2913 4016 2908 4016 2904 4016 2800 4042 2644 4016 2640 4016 2635 4016 2592 4038 2406 4016 2401 4016 2397 4016 2393 4016 2362 4042 2284 4016 2280 4016 2276 4016 2063 4042 1868 4016 1864 4016 1734 4042 1599 4016 1595 4016 1478 4034 1482 4108"/>
+                        </Shape>
+                        <String CONTENT="The elders of the Reindeer Koryak often simplify the fulfilment of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l26" HPOS="1252" VPOS="4155" WIDTH="3551" HEIGHT="104" BASELINE="1257 4229 4803 4220" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 4229 1257 4259 4799 4255 4803 4220 4790 4155 1252 4160 1257 4229"/>
+                        </Shape>
+                        <String CONTENT="duties above enumerated. Possessing great numbers of reindeer, they furnish"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l27" HPOS="1257" VPOS="4277" WIDTH="3550" HEIGHT="99" BASELINE="1261 4342 4807 4350" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 4342 1257 4368 4799 4376 4807 4350 4803 4285 1261 4277 1261 4342"/>
+                        </Shape>
+                        <String CONTENT="their own animals for the transportation of officials, and frequently pay out"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l28" HPOS="1261" VPOS="4394" WIDTH="3538" HEIGHT="121" BASELINE="1261 4459 4799 4472" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 4459 1261 4489 2302 4489 2445 4511 2449 4511 3611 4493 3697 4515 3702 4515 3706 4515 4794 4493 4799 4472 4794 4411 1261 4394 1261 4459"/>
+                        </Shape>
+                        <String CONTENT="in their own fur or reindeer-skins the yasak for the entire group. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l29" HPOS="1265" VPOS="4506" WIDTH="3456" HEIGHT="113" BASELINE="1270 4580 4721 4589" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 4580 1265 4610 4712 4619 4721 4589 4716 4528 1270 4506 1270 4580"/>
+                        </Shape>
+                        <String CONTENT="Taigonos elder, however, exacts the yasak from the members of his group."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l30" HPOS="1478" VPOS="4636" WIDTH="3321" HEIGHT="104" BASELINE="1478 4706 4799 4706" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1478 4706 1478 4740 4799 4740 4799 4706 4799 4645 1478 4636 1478 4706"/>
+                        </Shape>
+                        <String CONTENT="During the summer, when communication with the Russians is temporarily"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l31" HPOS="1252" VPOS="4758" WIDTH="3551" HEIGHT="112" BASELINE="1257 4818 4803 4827" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 4818 1252 4844 1296 4870 1300 4870 1304 4870 4799 4853 4803 4827 4799 4766 1257 4758 1257 4818"/>
+                        </Shape>
+                        <String CONTENT="suspended, the functions of elders also come to an end, for in no other phase"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l32" HPOS="1252" VPOS="4875" WIDTH="3542" HEIGHT="99" BASELINE="1257 4935 4794 4948" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 4935 1252 4961 4786 4974 4794 4948 4790 4888 1257 4875 1257 4935"/>
+                        </Shape>
+                        <String CONTENT="of the family or social life are the elders of any account. Quarrels within"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l33" HPOS="1252" VPOS="4992" WIDTH="3551" HEIGHT="104" BASELINE="1257 5052 4803 5065" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 5052 1252 5083 4794 5096 4803 5065 4799 5005 1257 4992 1257 5052"/>
+                        </Shape>
+                        <String CONTENT="the family do not spread beyond its limits, and friction between strangers is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l34" HPOS="1252" VPOS="5117" WIDTH="3547" HEIGHT="96" BASELINE="1257 5178 4799 5187" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 5178 1252 5204 4790 5213 4799 5187 4794 5126 1257 5117 1257 5178"/>
+                        </Shape>
+                        <String CONTENT="checked in one way or another by the parties concerned, without the inter-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l35" HPOS="1252" VPOS="5230" WIDTH="2012" HEIGHT="117" BASELINE="1257 5295 3264 5304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 5295 1252 5330 1274 5347 1278 5347 1283 5347 1287 5347 3260 5330 3264 5304 3260 5239 1257 5230 1257 5295"/>
+                        </Shape>
+                        <String CONTENT="ference of a recognized authoritative power."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l36" HPOS="1460" VPOS="5338" WIDTH="3343" HEIGHT="117" BASELINE="1465 5421 4803 5412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1465 5421 1465 5455 4799 5447 4803 5412 4794 5356 1495 5338 1491 5338 1486 5338 1482 5338 1460 5351 1465 5421"/>
+                        </Shape>
+                        <String CONTENT="Custom and religious taboos regulate the mutual relations of individuals"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l37" HPOS="1252" VPOS="5477" WIDTH="3551" HEIGHT="95" BASELINE="1257 5538 4803 5546" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 5538 1252 5564 4794 5572 4803 5546 4799 5486 1257 5477 1257 5538"/>
+                        </Shape>
+                        <String CONTENT="and families. Frequently the opinions of old men exert a moral pressure on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l38" HPOS="1252" VPOS="5594" WIDTH="3547" HEIGHT="100" BASELINE="1257 5655 4799 5668" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 5655 1252 5681 4790 5694 4799 5668 4794 5607 1257 5594 1257 5655"/>
+                        </Shape>
+                        <String CONTENT="the conduct of the interested parties. All this does not, of course, exclude"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l39" HPOS="1257" VPOS="5724" WIDTH="3542" HEIGHT="100" BASELINE="1257 5785 4799 5785" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 5785 1257 5811 4794 5824 4799 5785 4799 5724 1257 5724 1257 5785"/>
+                        </Shape>
+                        <String CONTENT="occasional violence on the part of the stronger man. On the whole, however,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l40" HPOS="1252" VPOS="5832" WIDTH="3547" HEIGHT="104" BASELINE="1257 5893 4799 5902" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 5893 1252 5923 4790 5936 4799 5902 4794 5841 1257 5832 1257 5893"/>
+                        </Shape>
+                        <String CONTENT="the general softening of manners, under the influence of Russian proximity,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l41" HPOS="1252" VPOS="5954" WIDTH="3547" HEIGHT="112" BASELINE="1257 6014 4799 6023" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 6014 1252 6049 1278 6066 1283 6066 1287 6066 1291 6066 4794 6049 4799 6023 4794 5954 1257 5954 1257 6014"/>
+                        </Shape>
+                        <String CONTENT="and possibly to a certain extent the weakening pulse of the primitive vital"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l42" HPOS="1252" VPOS="6071" WIDTH="2758" HEIGHT="112" BASELINE="1257 6131 4010 6140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 6131 1252 6162 1283 6183 1287 6183 1291 6183 1296 6183 4005 6166 4010 6140 4005 6079 1257 6071 1257 6131"/>
+                        </Shape>
+                        <String CONTENT="energy, have of late rendered violence a rare phenomenon."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l43" HPOS="1469" VPOS="6175" WIDTH="3330" HEIGHT="117" BASELINE="1469 6261 4799 6261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1469 6261 1469 6292 4799 6292 4799 6261 4799 6196 4729 6175 4725 6175 4721 6175 4716 6175 4712 6175 4682 6196 4526 6175 4521 6175 4413 6196 4369 6175 4365 6175 4361 6175 4356 6175 4274 6196 4105 6175 4101 6175 3875 6196 3819 6175 3815 6175 3810 6175 3676 6196 3411 6175 3407 6175 3403 6175 3359 6196 3260 6175 3255 6175 3251 6175 3195 6196 3026 6175 3021 6175 3017 6175 2956 6196 2895 6175 2891 6175 2887 6175 1469 6192 1469 6261"/>
+                        </Shape>
+                        <String CONTENT="It must, I think, be admitted that the imposed institution of elders is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-434_l44" HPOS="1248" VPOS="6309" WIDTH="3546" HEIGHT="108" BASELINE="1252 6374 4794 6383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 6374 1248 6409 4786 6417 4794 6383 4790 6318 1252 6309 1252 6374"/>
+                        </Shape>
+                        <String CONTENT="not devoid of all importance; for, though in a limited degree, it leads to the"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

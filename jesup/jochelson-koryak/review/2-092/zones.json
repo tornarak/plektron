@@ -1,0 +1,11 @@
+{"ref": "2-092",
+ "reviewed": {"file": "mz/zones/koryak-2-092.xml", "bands_sha256": "4db23585e9daacb0e04dbe56f73a50ae41b185da3d8a73e94c470765e308fc42",
+              "lines_sha256": "c5a810f8546c7d0f58e1a62e5c1440e8b14155ea30b6c87f456eda507a16afc4"},
+ "bands": 6,
+ "edits": [
+   {"op": "split", "line": 15, "label": "MainZone-P", "why": "line 15 ('The inner arrangement...') is indented to x 1447 against the flush margin at 1218, and line 14's predecessor 13 ends short: a paragraph start inside the body band, which must split here as MainZone-P"},
+   {"op": "drop-line", "line": 14, "why": "no printed character at line 14: its ink is a smudge (zoom 14@0 shows irregular blobs, not type)"},
+   {"op": "omit", "x0": 4400, "y0": 2708, "x1": 4486, "y1": 2790, "why": "smudge in the right margin of the line 13 row, no type"}
+ ],
+ "notes": [],
+ "questions": []}

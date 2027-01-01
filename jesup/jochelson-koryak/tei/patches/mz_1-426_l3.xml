@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-426" first="mz_1-426_l3" last="mz_1-426_l14" seen="bc4c1b33b1" status="proposed" by="model:claude-opus-5-6" note="End of the numbered list of episodes, continued from 1-425; the parallels, indented under each entry, are a nested list. The first three lines belong to entry 73 on 1-425, so they stand in an item with no number. Its first two statements cite parallels, but the print sets them flush with an entry's text, not at the parallels' indent, so they are paragraphs, as is the unnumbered statement in 75.">
+  <list>
+    <item>
+      <p>The same passage (BOAS and HUNT, Kwakiutl Texts, p. 45).</p>
+      <p>Similar episodes (BOAS, Indianische Sagen, pp. 162, 235, 282).</p>
+      <list>
+        <item>Athapascan. — A man cuts off the head of his wife’s lover (FARRAND, Chilcotin Indians, p. 45)</item>
+      </list>
+    </item>
+    <item>74. The Fox takes off her privates to dry (p. 182).
+      <list>
+        <item>Coast of Southern British Columbia. — In former times women could take off their privates
+(BOAS, Indianische Sagen, p. 72).</item>
+        <item>Athapascan. — Raven persuades some women to take off their privates and hang them in
+trees, after which he has intercourse with then (FARRAND, Chilcotin Indians, p. 19).</item>
+      </list>
+    </item>
+    <item>
+      <p>75. Creator eats excrement (p. 190).</p>
+      <p>Gull-Man says to Raven-Man, “You live on dog-meat and pick up excrement” (p. 199).</p>
+      <list>
+        <item>Coast of Northern British Columbia. — The raven Txäˊmsem eats the contents of the
+slave’s stomach. The slave says, “He eats excrement” (BOAS, Tsimshian Texts, p. 41).</item>
+      </list>
+    </item>
+  </list>
+</patch>

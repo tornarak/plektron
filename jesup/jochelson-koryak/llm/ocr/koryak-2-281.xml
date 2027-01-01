@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-281.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-281.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-281" HPOS="1148" VPOS="1165" WIDTH="3555" HEIGHT="5261"><TextLine ID="mz_2-281_l2" HPOS="2319" VPOS="1191" WIDTH="1214" HEIGHT="104" BASELINE="2319 1261 3533 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3498 1191 2319 1191 2319 1261 2319 1295 3533 1291 3533 1261 3524 1235 3498 1191"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l1" HPOS="4495" VPOS="1165" WIDTH="191" HEIGHT="135" BASELINE="4500 1248 4686 1239" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4669 1191 4625 1183 4591 1170 4534 1165 4495 1222 4500 1248 4500 1282 4656 1300 4660 1300 4664 1300 4669 1300 4669 1295 4686 1274 4686 1239 4677 1191 4669 1191"/>
+                        </Shape>
+                        <String CONTENT="617"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l3" HPOS="1153" VPOS="1373" WIDTH="3546" HEIGHT="117" BASELINE="1157 1460 4699 1451" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 1460 1157 1490 4695 1486 4699 1451 4690 1395 2956 1373 2952 1373 2947 1373 2943 1373 2913 1395 1196 1378 1192 1378 1187 1378 1183 1378 1153 1391 1157 1460"/>
+                        </Shape>
+                        <String CONTENT="the furnace and anvil, especially if the sluggishness of movement of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l4" HPOS="1157" VPOS="1490" WIDTH="3542" HEIGHT="135" BASELINE="1161 1586 4699 1573" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 1586 1161 1625 4695 1603 4699 1573 4690 1516 3984 1490 3979 1490 3975 1490 3927 1512 3815 1490 3810 1490 3806 1490 3802 1490 3771 1516 3442 1516 3368 1495 3364 1495 3359 1495 2930 1516 2856 1495 2852 1495 2848 1495 2744 1516 2566 1495 2562 1495 2557 1495 2505 1516 2397 1495 2393 1495 2150 1521 2067 1499 2063 1499 1799 1499 1794 1499 1790 1499 1786 1499 1760 1521 1625 1499 1621 1499 1617 1499 1569 1521 1261 1499 1257 1499 1252 1499 1157 1525 1161 1586"/>
+                        </Shape>
+                        <String CONTENT="primitive blacksmith and the lack of concentration upon his labor are taken"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l5" HPOS="1153" VPOS="1616" WIDTH="3546" HEIGHT="117" BASELINE="1157 1698 4699 1689" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 1698 1157 1733 4695 1724 4699 1689 4690 1633 1179 1616 1174 1616 1170 1616 1166 1616 1166 1620 1153 1629 1157 1698"/>
+                        </Shape>
+                        <String CONTENT="into consideration. Our common village blacksmith, in making small articles"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l6" HPOS="1153" VPOS="1733" WIDTH="3542" HEIGHT="121" BASELINE="1157 1819 4695 1811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 1819 1157 1854 4690 1845 4695 1811 4686 1754 3021 1733 3017 1733 2904 1754 1304 1737 1300 1737 1153 1759 1157 1819"/>
+                        </Shape>
+                        <String CONTENT="such as the primitive blacksmiths produce, manages without an assistant."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l7" HPOS="1161" VPOS="1880" WIDTH="3538" HEIGHT="95" BASELINE="1161 1941 4699 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 1941 1161 1975 4695 1975 4699 1941 4695 1880 1161 1880 1161 1941"/>
+                        </Shape>
+                        <String CONTENT="Standing near the furnace, he pulls the rope of the bellows, and, when the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l8" HPOS="1153" VPOS="1993" WIDTH="3550" HEIGHT="100" BASELINE="1157 2062 4703 2054" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2062 1157 2093 4699 2084 4703 2054 4690 1993 1153 1997 1157 2062"/>
+                        </Shape>
+                        <String CONTENT="iron has become red-hot, he takes it from the furnace and turns around to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l9" HPOS="1153" VPOS="2097" WIDTH="472" HEIGHT="117" BASELINE="1153 2179 1625 2179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 2179 1153 2214 1625 2214 1625 2179 1625 2119 1582 2097 1578 2097 1573 2097 1265 2119 1213 2097 1209 2097 1205 2097 1200 2097 1153 2119 1153 2179"/>
+                        </Shape>
+                        <String CONTENT="the anvil."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l10" HPOS="1378" VPOS="2205" WIDTH="3325" HEIGHT="143" BASELINE="1382 2301 4703 2288" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 2301 1382 2331 2826 2348 2830 2348 3307 2327 3559 2344 3563 2344 3567 2344 3615 2322 3858 2344 3862 2344 3867 2344 3919 2322 4231 2344 4235 2344 4239 2344 4244 2344 4274 2322 4413 2344 4417 2344 4421 2344 4473 2322 4664 2344 4669 2344 4673 2344 4677 2344 4703 2318 4703 2288 4699 2227 4673 2205 4669 2205 4664 2205 4660 2205 4656 2205 4651 2205 4617 2231 4135 2231 4096 2205 4092 2205 4088 2205 4083 2205 3750 2227 3676 2205 3671 2205 3667 2205 3663 2205 3585 2231 3507 2210 3502 2210 3498 2210 3372 2231 3242 2210 3238 2210 3082 2231 3013 2210 3008 2210 3004 2210 3000 2210 2943 2231 2908 2210 2904 2210 2900 2210 2488 2210 2484 2210 2479 2210 2401 2236 2323 2214 2319 2214 2315 2214 2310 2214 2241 2236 2011 2214 2007 2214 1825 2236 1378 2227 1382 2301"/>
+                        </Shape>
+                        <String CONTENT="To turn again to the Koryak blacksmith. The single bellows are used"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l11" HPOS="1148" VPOS="2327" WIDTH="3551" HEIGHT="134" BASELINE="1153 2426 4699 2413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 2426 1153 2461 4695 2461 4699 2413 4695 2353 4621 2327 4617 2327 4612 2327 4066 2348 3888 2327 3884 2327 3880 2327 3797 2348 3654 2327 3650 2327 3498 2353 3433 2331 3429 2331 3424 2331 3420 2331 3364 2353 3177 2331 3173 2331 3169 2331 3164 2331 3134 2357 2800 2357 2592 2331 2588 2331 2583 2331 2527 2353 2423 2331 2419 2331 2414 2331 2410 2331 2375 2353 2336 2331 2332 2331 2328 2331 2323 2331 2228 2357 2093 2335 2089 2335 1148 2353 1153 2426"/>
+                        </Shape>
+                        <String CONTENT="lying on the ground; and the furnace, too, like that of the Yakut blacksmith,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l12" HPOS="1153" VPOS="2452" WIDTH="3546" HEIGHT="122" BASELINE="1157 2543 4699 2535" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2543 1157 2574 4695 2565 4699 2535 4690 2474 3052 2452 3047 2452 2917 2478 1153 2478 1157 2543"/>
+                        </Shape>
+                        <String CONTENT="is built in the ground. He needs an assistant, who, sitting down flat, raises"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l13" HPOS="1153" VPOS="2574" WIDTH="3550" HEIGHT="125" BASELINE="1157 2665 4703 2652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 2643 1157 2665 1157 2691 4669 2699 4673 2699 4677 2699 4682 2699 4703 2678 4703 2652 4695 2591 2336 2574 2332 2574 2328 2574 2323 2574 2289 2595 1300 2578 1296 2578 1170 2600 1153 2643"/>
+                        </Shape>
+                        <String CONTENT="and lowers the bellows by means of a handle.¹ A Koryak smithy is less"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l14" HPOS="1153" VPOS="2682" WIDTH="3542" HEIGHT="130" BASELINE="1157 2786 4695 2769" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 2730 1157 2786 1157 2812 4690 2808 4695 2769 4690 2712 4617 2686 4612 2686 4608 2686 4604 2686 4599 2686 4569 2712 4244 2712 4148 2682 4144 2682 4140 2682 4135 2682 4131 2682 4101 2704 4044 2682 4040 2682 4036 2682 4031 2682 3923 2708 3815 2682 3810 2682 3806 2682 3802 2682 3797 2682 3758 2712 3169 2686 3164 2686 3160 2686 3156 2686 3121 2712 3086 2686 3082 2686 3078 2686 2930 2686 2926 2686 2921 2686 2917 2686 2891 2708 2791 2691 2787 2691 2783 2691 2778 2691 2739 2717 2523 2691 2518 2691 2514 2691 2510 2691 2475 2721 2189 2721 2041 2691 2037 2691 1864 2721 1304 2695 1300 2695 1153 2725 1153 2730"/>
+                        </Shape>
+                        <String CONTENT="mobile than a Yakut one. The chief blacksmiths (one, Čᴇquˊl by name, in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l15" HPOS="1153" VPOS="2808" WIDTH="3546" HEIGHT="138" BASELINE="1157 2903 4699 2890" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2903 1157 2929 3507 2946 3511 2946 3515 2946 3567 2925 4643 2942 4647 2942 4651 2942 4699 2916 4699 2890 4690 2834 4239 2808 4235 2808 4135 2829 4075 2808 4070 2808 4066 2808 4062 2808 3984 2829 3919 2808 3914 2808 3910 2808 3906 2808 3901 2808 3871 2829 2934 2812 2930 2812 2926 2812 2852 2834 2705 2812 2700 2812 2562 2834 2449 2812 2445 2812 2440 2812 2393 2834 2341 2812 2336 2812 2332 2812 2197 2838 2093 2816 2089 2816 1677 2838 1434 2816 1430 2816 1313 2838 1196 2816 1192 2816 1187 2816 1183 2816 1153 2834 1157 2903"/>
+                        </Shape>
+                        <String CONTENT="the village of Kuel; and the other, Kɪyaˊučñɪn by name, in the Paren set-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l16" HPOS="1157" VPOS="2955" WIDTH="3538" HEIGHT="95" BASELINE="1157 3016 4695 3016" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3016 1157 3050 4690 3050 4695 3016 4690 2955 1157 2955 1157 3016"/>
+                        </Shape>
+                        <String CONTENT="tlement) have built special smithies separate from the living-apartments. They"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l17" HPOS="1148" VPOS="3055" WIDTH="3547" HEIGHT="117" BASELINE="1153 3141 4695 3128" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3141 1153 3172 4690 3167 4695 3128 4686 3072 2332 3055 2328 3055 1148 3081 1153 3141"/>
+                        </Shape>
+                        <String CONTENT="are small log-cabins of about the height of a man. A large window cut in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l18" HPOS="1148" VPOS="3172" WIDTH="3542" HEIGHT="130" BASELINE="1153 3254 4690 3263" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3254 1148 3284 1174 3302 1179 3302 1183 3302 1187 3302 4686 3293 4690 3263 4690 3202 4547 3176 4543 3176 4365 3198 4252 3176 4248 3176 4244 3176 4157 3198 4092 3176 4088 3176 4083 3176 4079 3176 3988 3198 2553 3198 2505 3172 2501 3172 2497 3172 1153 3189 1153 3254"/>
+                        </Shape>
+                        <String CONTENT="the wall, and left completely open, serves as an entrance. In the ceiling,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l19" HPOS="1148" VPOS="3297" WIDTH="3547" HEIGHT="113" BASELINE="1153 3379 4695 3366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3379 1153 3410 4690 3401 4695 3366 4686 3310 1192 3297 1187 3297 1183 3297 1179 3297 1148 3310 1153 3379"/>
+                        </Shape>
+                        <String CONTENT="the logs of which are covered with earth, a square hole is cut out in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l20" HPOS="1148" VPOS="3414" WIDTH="3547" HEIGHT="113" BASELINE="1153 3496 4695 3488" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3496 1153 3527 4690 3518 4695 3488 4686 3431 1252 3414 1248 3414 1148 3436 1153 3496"/>
+                        </Shape>
+                        <String CONTENT="middle, which lies above the furnace. A small anvil is placed on a low"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l21" HPOS="1148" VPOS="3522" WIDTH="3547" HEIGHT="130" BASELINE="1153 3622 4695 3605" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3622 1153 3652 4690 3635 4695 3605 4686 3544 4534 3522 4530 3522 4526 3522 4521 3522 4491 3548 4257 3548 4200 3522 4196 3522 4192 3522 3919 3544 3871 3522 3867 3522 3862 3522 3858 3522 3793 3548 3693 3527 3689 3527 3390 3548 3277 3527 3273 3527 3268 3527 3195 3548 3108 3527 3104 3527 3099 3527 3095 3527 3052 3548 2934 3527 2930 3527 2926 3527 2921 3527 2891 3553 2809 3531 2804 3531 2800 3531 2796 3531 2739 3553 2696 3531 2692 3531 2687 3531 2579 3553 2197 3531 2193 3531 1946 3557 1595 3535 1591 3535 1148 3548 1153 3622"/>
+                        </Shape>
+                        <String CONTENT="block quite near the furnace, and the blacksmith sits² by the anvil on a low"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l22" HPOS="1148" VPOS="3648" WIDTH="3551" HEIGHT="121" BASELINE="1153 3743 4699 3730" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3743 1153 3769 4695 3756 4699 3730 4686 3648 2934 3670 2869 3648 2865 3648 2861 3648 2670 3670 2484 3648 2479 3648 2475 3648 2406 3670 2336 3648 2332 3648 2328 3648 2323 3648 2319 3648 2276 3674 2236 3652 2232 3652 2228 3652 2080 3674 2050 3652 2046 3652 2041 3652 1751 3652 1747 3652 1742 3652 1682 3674 1508 3652 1504 3652 1500 3652 1408 3674 1343 3652 1339 3652 1335 3652 1148 3674 1153 3743"/>
+                        </Shape>
+                        <String CONTENT="stool. The Koryak blacksmith’s tools are not numerous. They consist of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l23" HPOS="1148" VPOS="3787" WIDTH="3551" HEIGHT="99" BASELINE="1153 3865 4699 3852" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3865 1153 3886 4695 3878 4699 3852 4686 3787 1148 3795 1153 3865"/>
+                        </Shape>
+                        <String CONTENT="two or three hammers and forge-tongs of two or three sizes. The tools"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l24" HPOS="1148" VPOS="3891" WIDTH="3547" HEIGHT="125" BASELINE="1153 3982 4695 3964" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 3947 1153 3982 1153 4016 4690 3999 4695 3964 4686 3904 2037 3891 2033 3891 2028 3891 1963 3912 1413 3895 1408 3895 1161 3917 1148 3947"/>
+                        </Shape>
+                        <String CONTENT="nowadays are bought of Russian merchants; but along with the Russian, Chinese"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l25" HPOS="1153" VPOS="4021" WIDTH="3542" HEIGHT="108" BASELINE="1157 4103 4695 4090" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4103 1157 4129 4690 4121 4695 4090 4682 4021 1153 4029 1157 4103"/>
+                        </Shape>
+                        <String CONTENT="hammers, brought from Vladivostok, are also met with. The geological"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l26" HPOS="1148" VPOS="4151" WIDTH="3547" HEIGHT="100" BASELINE="1153 4220 4695 4212" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 4220 1153 4251 4690 4242 4695 4212 4682 4151 1148 4151 1153 4220"/>
+                        </Shape>
+                        <String CONTENT="hammers brought by me from America met with complete approval on the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l27" HPOS="1148" VPOS="4238" WIDTH="3547" HEIGHT="147" BASELINE="1153 4342 4695 4324" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 4342 1153 4385 4690 4359 4695 4324 4686 4264 4226 4238 4222 4238 4218 4238 4153 4259 4122 4238 4118 4238 4114 4238 4109 4238 3958 4259 3849 4238 3845 4238 3841 4238 3736 4264 3689 4242 3684 4242 3680 4242 3676 4242 3593 4264 3294 4242 3290 4242 3043 4264 2952 4242 2947 4242 2943 4242 2939 4242 2934 4242 2908 4268 2869 4246 2865 4246 2861 4246 2856 4246 2813 4268 2302 4246 2297 4246 2293 4246 2223 4268 2137 4246 2132 4246 2128 4246 2124 4246 2080 4268 2046 4246 2041 4246 2037 4246 2033 4246 2028 4246 1924 4272 1859 4251 1855 4251 1851 4251 1690 4272 1478 4251 1473 4251 1148 4277 1153 4342"/>
+                        </Shape>
+                        <String CONTENT="part of Koryak blacksmiths. The bellows of the chief Koryak blacksmith"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l28" HPOS="1148" VPOS="4376" WIDTH="3551" HEIGHT="130" BASELINE="1153 4459 4699 4450" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 4459 1153 4485 2020 4506 2024 4506 2028 4506 2080 4485 2436 4485 2644 4506 2648 4506 2653 4506 2657 4506 2683 4485 2791 4506 2796 4506 2926 4480 3702 4480 3810 4502 3815 4502 3819 4502 3871 4480 4101 4502 4105 4502 4573 4480 4643 4502 4647 4502 4651 4502 4656 4502 4660 4502 4699 4476 4699 4450 4690 4376 1430 4376 1426 4376 1148 4398 1153 4459"/>
+                        </Shape>
+                        <String CONTENT="are of rather large size. They give an intermittent but strong current of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l29" HPOS="1153" VPOS="4493" WIDTH="3542" HEIGHT="117" BASELINE="1157 4580 4695 4571" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4580 1157 4610 4690 4602 4695 4571 4686 4511 1213 4493 1209 4493 1205 4493 1153 4511 1157 4580"/>
+                        </Shape>
+                        <String CONTENT="air, nevertheless thick pig-iron is but poorly heated in the furnace. Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l30" HPOS="1148" VPOS="4606" WIDTH="3547" HEIGHT="121" BASELINE="1153 4701 4695 4688" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 4701 1153 4727 4690 4719 4695 4688 4686 4632 3875 4606 3871 4606 3667 4628 3554 4606 3550 4606 3546 4606 3541 4606 3502 4632 3459 4610 3455 4610 3450 4610 3446 4610 3390 4632 3342 4610 3338 4610 3333 4610 3182 4632 3047 4610 3043 4610 3039 4610 3034 4610 3004 4636 2800 4636 2644 4610 2640 4610 2635 4610 2575 4632 2501 4610 2497 4610 2492 4610 2488 4610 2436 4632 2371 4610 2367 4610 2362 4610 2197 4636 1924 4615 1920 4615 1148 4632 1153 4701"/>
+                        </Shape>
+                        <String CONTENT="blacksmiths prefer to work in bar or thin block iron. Besides, they are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l31" HPOS="1148" VPOS="4727" WIDTH="3547" HEIGHT="117" BASELINE="1153 4818 4695 4810" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 4818 1153 4844 4690 4836 4695 4810 4690 4753 4591 4727 4586 4727 4582 4727 4578 4727 4530 4749 3364 4727 3359 4727 3355 4727 3351 4727 3320 4753 3082 4753 2965 4727 2960 4727 2956 4727 2952 4727 2913 4753 2709 4732 2705 4732 2063 4753 1955 4732 1950 4732 1946 4732 1864 4753 1742 4732 1738 4732 1608 4753 1287 4732 1283 4732 1148 4758 1153 4818"/>
+                        </Shape>
+                        <String CONTENT="unfamiliar with the art of working with two hammers. They know quite"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l32" HPOS="1148" VPOS="4844" WIDTH="3547" HEIGHT="126" BASELINE="1153 4940 4695 4927" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 4940 1153 4970 4690 4957 4695 4927 4690 4870 4599 4844 4595 4844 4591 4844 4586 4844 4491 4866 4023 4844 4018 4844 3802 4866 3750 4844 3745 4844 3741 4844 3437 4870 3351 4849 3346 4849 3342 4849 3338 4849 3251 4870 2661 4849 2657 4849 2510 4870 2362 4849 2358 4849 2354 4849 2349 4849 2319 4875 1287 4853 1283 4853 1148 4879 1153 4940"/>
+                        </Shape>
+                        <String CONTENT="well how to weld iron; but only the best artisans, such as the blacksmiths"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l33" HPOS="1148" VPOS="4970" WIDTH="3547" HEIGHT="117" BASELINE="1153 5061 4695 5048" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5061 1153 5087 4690 5074 4695 5048 4686 4987 2332 4970 2328 4970 2323 4970 2258 4992 1382 4974 1378 4974 1148 4996 1153 5061"/>
+                        </Shape>
+                        <String CONTENT="mentioned above, succeed in obliterating all traces of welding. They are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l34" HPOS="1148" VPOS="5091" WIDTH="3542" HEIGHT="117" BASELINE="1153 5178 4690 5165" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5178 1153 5208 4686 5200 4690 5165 4682 5109 2518 5091 2514 5091 1148 5117 1153 5178"/>
+                        </Shape>
+                        <String CONTENT="not acquainted with the art of tempering; and iron arms or knives made by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l35" HPOS="1148" VPOS="5200" WIDTH="3547" HEIGHT="147" BASELINE="1153 5299 4695 5286" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5299 1153 5325 1950 5347 1955 5347 2271 5325 2323 5347 2328 5347 2332 5347 2336 5347 2414 5321 3147 5343 3151 5343 3156 5343 3160 5343 3190 5321 3502 5338 3507 5338 3511 5338 3580 5317 4066 5317 4187 5338 4192 5338 4382 5317 4552 5338 4556 5338 4690 5312 4695 5286 4686 5226 3641 5200 3637 5200 3420 5226 2492 5204 2488 5204 2484 5204 2479 5204 2440 5226 1682 5208 1677 5208 1673 5208 1669 5208 1638 5234 1265 5234 1205 5208 1200 5208 1196 5208 1192 5208 1187 5208 1148 5230 1153 5299"/>
+                        </Shape>
+                        <String CONTENT="them are distinguished by their flexibility, but the blades of good spears"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l36" HPOS="1148" VPOS="5321" WIDTH="3547" HEIGHT="126" BASELINE="1153 5416 4695 5403" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5416 1153 5447 4690 5434 4695 5403 4690 5347 4599 5321 4595 5321 4591 5321 4586 5321 4543 5343 3897 5321 3893 5321 3758 5343 3598 5321 3593 5321 3589 5321 3494 5347 3468 5325 3463 5325 3459 5325 3455 5325 3450 5325 3398 5347 2692 5325 2687 5325 2683 5325 2605 5347 2536 5325 2531 5325 2527 5325 2328 5351 2258 5330 2254 5330 2250 5330 1842 5351 1751 5330 1747 5330 1742 5330 1738 5330 1673 5351 1300 5330 1296 5330 1148 5356 1153 5416"/>
+                        </Shape>
+                        <String CONTENT="and knives have a thin steel plate welded to the iron. Thin steel blocks"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l37" HPOS="1148" VPOS="5442" WIDTH="3547" HEIGHT="126" BASELINE="1153 5538 4695 5525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5538 1153 5568 4690 5555 4695 5525 4686 5464 3511 5442 3507 5442 3398 5464 2739 5447 2735 5447 1148 5468 1153 5538"/>
+                        </Shape>
+                        <String CONTENT="bought for this purpose are purchased by the blacksmiths from merchants"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l38" HPOS="1153" VPOS="5572" WIDTH="3546" HEIGHT="113" BASELINE="1157 5655 4699 5642" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5655 1157 5685 4695 5672 4699 5642 4690 5572 1339 5572 1335 5572 1153 5594 1157 5655"/>
+                        </Shape>
+                        <String CONTENT="or from the Government depot. The steel loses a considerable degree of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l39" HPOS="1148" VPOS="5681" WIDTH="3542" HEIGHT="130" BASELINE="1153 5780 4690 5767" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5780 1153 5811 4686 5798 4690 5767 4677 5698 4023 5702 3810 5681 3806 5681 3802 5681 3754 5702 3663 5681 3658 5681 3654 5681 3650 5681 3645 5681 3611 5702 3563 5681 3559 5681 3554 5681 3550 5681 3494 5707 3134 5685 3130 5685 3125 5685 3056 5707 3030 5685 3026 5685 3021 5685 2822 5685 2817 5685 2813 5685 2739 5707 2679 5685 2674 5685 2670 5685 2518 5707 2453 5685 2449 5685 2445 5685 2284 5711 2076 5689 2072 5689 1968 5711 1911 5689 1907 5689 1903 5689 1898 5689 1825 5711 1751 5689 1747 5689 1742 5689 1560 5711 1322 5689 1317 5689 1313 5689 1265 5711 1179 5689 1174 5689 1170 5689 1166 5689 1161 5689 1161 5694 1148 5702 1153 5780"/>
+                        </Shape>
+                        <String CONTENT="its hardness in the furnace, but the finished blade of the knife or axe is still"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l40" HPOS="1148" VPOS="5802" WIDTH="3542" HEIGHT="143" BASELINE="1153 5893 4690 5880" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5893 1153 5923 1695 5945 1699 5945 1703 5945 1786 5923 2319 5941 2323 5941 2328 5941 2384 5919 2991 5919 3121 5941 3125 5941 3130 5941 3195 5919 3398 5941 3403 5941 3541 5915 3962 5936 3966 5936 3971 5936 4044 5915 4101 5936 4105 5936 4109 5936 4686 5915 4690 5880 4682 5824 3598 5802 3593 5802 3489 5824 2332 5806 2328 5806 2323 5806 2267 5832 1148 5832 1153 5893"/>
+                        </Shape>
+                        <String CONTENT="hard enough. The stock of coal for the furnace is usually made by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l41" HPOS="1356" VPOS="5997" WIDTH="3339" HEIGHT="95" BASELINE="1361 6053 4695 6058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1361 6053 1356 6088 4686 6092 4695 6058 4690 6001 1361 5997 1361 6053"/>
+                        </Shape>
+                        <String CONTENT="¹ From Maak’s description of a Gold blacksmith, it appears, however (Journey to the Amur, p. 207 and Plate II),"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l42" HPOS="1148" VPOS="6084" WIDTH="2363" HEIGHT="95" BASELINE="1153 6144 3511 6136" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 6144 1153 6179 3507 6175 3511 6136 3498 6084 1148 6088 1153 6144"/>
+                        </Shape>
+                        <String CONTENT="that he did manage to get along with his single bellows without an assistant."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l43" HPOS="1356" VPOS="6153" WIDTH="3334" HEIGHT="108" BASELINE="1361 6227 4690 6205" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1361 6227 1361 6261 4686 6240 4690 6205 4677 6153 1356 6170 1361 6227"/>
+                        </Shape>
+                        <String CONTENT="² The Yakut and Tungus blacksmiths, too, work sitting. The same is stated by Andree (Die Metalle bei"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l44" HPOS="1148" VPOS="6235" WIDTH="3547" HEIGHT="104" BASELINE="1153 6305 4695 6292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 6305 1153 6339 4695 6326 4695 6292 4682 6235 1148 6248 1153 6305"/>
+                        </Shape>
+                        <String CONTENT="den Naturvölkern, p. 80) concerning gipsy blacksmiths. This is probably explained by the fact that the furnace of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-281_l45" HPOS="1153" VPOS="6322" WIDTH="2965" HEIGHT="104" BASELINE="1157 6387 4118 6374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 6387 1157 6426 4114 6417 4118 6374 4105 6322 1153 6331 1157 6387"/>
+                        </Shape>
+                        <String CONTENT="these blacksmiths is on the ground, and the anvil must therefore be not much above the ground."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

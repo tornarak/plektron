@@ -1,0 +1,379 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-253.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-253.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-253" HPOS="1114" VPOS="1183" WIDTH="3542" HEIGHT="5252"><TextLine ID="mz_2-253_l1" HPOS="2280" VPOS="1196" WIDTH="1214" HEIGHT="104" BASELINE="2280 1265 3494 1265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3450 1196 3407 1196 3364 1196 3320 1196 3277 1196 2280 1196 2280 1265 2280 1300 3494 1300 3494 1265 3489 1222 3450 1196"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l2" HPOS="4452" VPOS="1183" WIDTH="139" HEIGHT="130" BASELINE="4460 1282 4591 1274" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4460 1282 4460 1308 4586 1313 4591 1274 4578 1183 4452 1191 4460 1282"/>
+                        </Shape>
+                        <String CONTENT="597"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l3" HPOS="1118" VPOS="1404" WIDTH="3533" HEIGHT="95" BASELINE="1118 1464 4651 1464" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 1404 1118 1404 1118 1464 1118 1499 4651 1499 4651 1464 4651 1404 1205 1404 1161 1404"/>
+                        </Shape>
+                        <String CONTENT="over the crown of the head to hold the cap down. When a Koryak feels too"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l4" HPOS="1118" VPOS="1512" WIDTH="3529" HEIGHT="121" BASELINE="1122 1573 4647 1586" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1573 1118 1603 1209 1629 1213 1629 1218 1629 2176 1612 2302 1633 2306 1633 4643 1616 4647 1586 4643 1525 1122 1512 1122 1573"/>
+                        </Shape>
+                        <String CONTENT="warm, he throws his cap back, and it dangles down from the loop which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l5" HPOS="1122" VPOS="1646" WIDTH="3525" HEIGHT="108" BASELINE="1122 1707 4647 1707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1707 1122 1754 4647 1733 4647 1707 4647 1646 1122 1646 1122 1707"/>
+                        </Shape>
+                        <String CONTENT="passes around his neck. A warm cap like the one here described is worn"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l6" HPOS="1118" VPOS="1741" WIDTH="3525" HEIGHT="126" BASELINE="1122 1815 4643 1828" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1815 1118 1845 1148 1867 1153 1867 1157 1867 1161 1867 4638 1854 4643 1828 4638 1767 3520 1767 3472 1741 3468 1741 3463 1741 1122 1750 1122 1815"/>
+                        </Shape>
+                        <String CONTENT="with a hoodless coat. A cap with light trimming is worn with the coat with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l7" HPOS="1122" VPOS="1884" WIDTH="3525" HEIGHT="91" BASELINE="1122 1945 4647 1945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1945 1122 1975 4647 1975 4647 1945 4647 1884 1122 1884 1122 1945"/>
+                        </Shape>
+                        <String CONTENT="a large fur hood. Herdsmen who have to run after the herd wear hoodless"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l8" HPOS="1118" VPOS="1997" WIDTH="3520" HEIGHT="117" BASELINE="1122 2058 4638 2067" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2058 1118 2088 1239 2114 1244 2114 4634 2097 4638 2067 4634 2006 1122 1997 1122 2058"/>
+                        </Shape>
+                        <String CONTENT="coats and light caps They usually put on the outer coat only for the night."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l9" HPOS="1339" VPOS="2101" WIDTH="2064" HEIGHT="135" BASELINE="1343 2179 3403 2188" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 2179 1339 2205 2492 2236 2497 2236 3398 2214 3403 2188 3398 2123 1343 2101 1343 2179"/>
+                        </Shape>
+                        <String CONTENT="Women very rarely wear caps, Maritime Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l10" HPOS="1122" VPOS="2244" WIDTH="2285" HEIGHT="91" BASELINE="1122 2301 3407 2301" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2301 1122 2335 3407 2335 3407 2301 3407 2244 1122 2244 1122 2301"/>
+                        </Shape>
+                        <String CONTENT="women, when going out of doors in winter, throw"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l11" HPOS="1118" VPOS="2340" WIDTH="2293" HEIGHT="134" BASELINE="1118 2422 3411 2422" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2422 1118 2452 1144 2470 1148 2470 1153 2470 1157 2470 1287 2448 1417 2470 1421 2470 1565 2448 1638 2470 1643 2470 1647 2470 1651 2470 1721 2448 1807 2470 1812 2470 1816 2470 1924 2448 2033 2470 2037 2470 2163 2448 2228 2470 2232 2470 2236 2474 2393 2474 2393 2470 2397 2470 2401 2470 2401 2465 2423 2448 2484 2470 2488 2470 2492 2470 2627 2448 2657 2470 2661 2470 2666 2470 2670 2474 2882 2474 2882 2470 2887 2470 2891 2470 2891 2465 2913 2448 3381 2470 3385 2470 3390 2470 3394 2470 3394 2465 3411 2448 3411 2422 3411 2361 3320 2340 3316 2340 3312 2340 3307 2340 3247 2361 3013 2340 3008 2340 2887 2361 2839 2340 2835 2340 2830 2340 2713 2361 2666 2340 2661 2340 2657 2340 2653 2340 2562 2361 2510 2340 2505 2340 2501 2340 2497 2340 2492 2340 2462 2366 1859 2366 1807 2340 1803 2340 1799 2340 1794 2340 1742 2361 1686 2340 1682 2340 1677 2340 1578 2361 1526 2340 1521 2340 1517 2340 1395 2361 1343 2340 1339 2340 1335 2340 1330 2340 1270 2361 1166 2340 1161 2340 1157 2340 1118 2357 1118 2422"/>
+                        </Shape>
+                        <String CONTENT="the hood of the coat over the head. Only the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l12" HPOS="1118" VPOS="2470" WIDTH="2293" HEIGHT="130" BASELINE="1122 2530 3411 2539" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2530 1118 2565 2280 2600 2284 2600 2289 2600 2341 2578 2783 2600 2787 2600 3407 2574 3411 2539 3407 2478 1122 2470 1122 2530"/>
+                        </Shape>
+                        <String CONTENT="Reindeer Koryak women, while wandering from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l13" HPOS="1118" VPOS="2600" WIDTH="1010" HEIGHT="112" BASELINE="1122 2665 2128 2656" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2665 1122 2691 1829 2708 1833 2708 1838 2708 1894 2686 1911 2704 1911 2708 1916 2708 1920 2708 1924 2712 2089 2712 2089 2708 2093 2708 2098 2708 2128 2682 2128 2656 2115 2600 1118 2604 1122 2665"/>
+                        </Shape>
+                        <String CONTENT="camp to camp, wear"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l14" HPOS="1118" VPOS="2717" WIDTH="1006" HEIGHT="99" BASELINE="1122 2786 2124 2777" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2786 1122 2816 2119 2808 2124 2777 2111 2717 1118 2721 1122 2786"/>
+                        </Shape>
+                        <String CONTENT="a cap under the hood."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l15" HPOS="1118" VPOS="2842" WIDTH="1010" HEIGHT="113" BASELINE="1118 2907 2128 2907" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2907 1118 2929 1447 2955 1452 2955 2128 2929 2128 2907 2128 2851 1118 2842 1118 2907"/>
+                        </Shape>
+                        <String CONTENT="Its shape does not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l16" HPOS="1118" VPOS="2933" WIDTH="1010" HEIGHT="126" BASELINE="1122 3024 2128 3016" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3024 1122 3059 2124 3050 2128 3016 2119 2959 2015 2933 2011 2933 2007 2933 1963 2955 1920 2933 1916 2933 1911 2933 1907 2933 1903 2933 1903 2938 1881 2959 1721 2959 1673 2933 1669 2933 1664 2933 1660 2933 1656 2933 1612 2959 1157 2938 1153 2938 1148 2938 1144 2938 1118 2955 1122 3024"/>
+                        </Shape>
+                        <String CONTENT="differ from that of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l17" HPOS="1118" VPOS="3076" WIDTH="1010" HEIGHT="113" BASELINE="1122 3137 2128 3146" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3137 1118 3176 1127 3185 1131 3185 1131 3189 1135 3189 1140 3189 1144 3189 2124 3167 2128 3146 2124 3085 1122 3076 1122 3137"/>
+                        </Shape>
+                        <String CONTENT="men’s cap. Women’s"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l18" HPOS="1118" VPOS="3202" WIDTH="1010" HEIGHT="100" BASELINE="1118 3258 2128 3258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 3258 1118 3302 2128 3302 2128 3258 2128 3202 1118 3202 1118 3258"/>
+                        </Shape>
+                        <String CONTENT="funeral costumes have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l19" HPOS="1118" VPOS="3332" WIDTH="1010" HEIGHT="104" BASELINE="1118 3384 2128 3384" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 3384 1118 3401 1174 3431 1179 3431 1183 3431 1187 3431 1257 3405 1352 3431 1356 3431 1361 3436 1556 3436 1556 3431 1560 3431 1565 3431 1565 3427 1591 3405 2098 3431 2102 3431 2106 3431 2111 3431 2111 3427 2128 3410 2128 3384 2128 3332 1118 3332 1118 3384"/>
+                        </Shape>
+                        <String CONTENT="no caps, — a fact"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l20" HPOS="1114" VPOS="3414" WIDTH="1010" HEIGHT="121" BASELINE="1118 3501 2124 3492" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 3501 1118 3535 2119 3535 2124 3492 2119 3440 2046 3414 2041 3414 2037 3414 2033 3414 2028 3414 1998 3436 1816 3414 1812 3414 1595 3440 1200 3418 1196 3418 1192 3418 1114 3444 1118 3501"/>
+                        </Shape>
+                        <String CONTENT="which shows that in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l21" HPOS="1118" VPOS="3540" WIDTH="1010" HEIGHT="117" BASELINE="1118 3622 2128 3622" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 3622 1118 3657 2128 3657 2128 3622 2128 3566 1916 3540 1911 3540 1907 3540 1816 3561 1764 3540 1760 3540 1755 3540 1599 3561 1495 3540 1491 3540 1486 3540 1482 3540 1447 3566 1218 3566 1157 3540 1153 3540 1148 3540 1144 3540 1140 3540 1118 3553 1118 3622"/>
+                        </Shape>
+                        <String CONTENT="former times the Kor-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l22" HPOS="1118" VPOS="3657" WIDTH="1010" HEIGHT="134" BASELINE="1122 3748 2128 3735" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3748 1122 3787 1664 3791 1669 3791 1673 3791 1738 3769 1773 3791 1777 3791 1781 3791 1786 3791 1907 3765 2102 3787 2106 3787 2111 3787 2115 3787 2115 3782 2119 3782 2128 3769 2128 3735 2119 3678 1786 3657 1781 3657 1777 3657 1773 3657 1747 3678 1222 3665 1218 3665 1118 3687 1122 3748"/>
+                        </Shape>
+                        <String CONTENT="yak women did not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l23" HPOS="1122" VPOS="3804" WIDTH="495" HEIGHT="113" BASELINE="1122 3860 1617 3860" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3860 1122 3891 1469 3917 1473 3917 1617 3891 1617 3860 1617 3804 1122 3804 1122 3860"/>
+                        </Shape>
+                        <String CONTENT="wear caps."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l24" HPOS="1339" VPOS="3891" WIDTH="789" HEIGHT="143" BASELINE="1343 3986 2128 3977" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 3986 1343 4012 1699 4034 1703 4034 1929 4008 2080 4029 2085 4029 2089 4029 2093 4029 2128 4003 2128 3977 2119 3917 1864 3891 1859 3891 1855 3891 1851 3891 1812 3917 1339 3917 1343 3986"/>
+                        </Shape>
+                        <String CONTENT="The Koryak fur"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l25" HPOS="1114" VPOS="4034" WIDTH="1014" HEIGHT="121" BASELINE="1118 4108 2128 4099" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 4108 1118 4129 1261 4155 1265 4155 1270 4155 1274 4155 1274 4151 1300 4129 1382 4151 1387 4151 1391 4151 1495 4129 1578 4155 1582 4155 1586 4155 1859 4125 2093 4151 2098 4151 2102 4151 2106 4151 2106 4147 2128 4125 2128 4099 2115 4034 1114 4042 1118 4108"/>
+                        </Shape>
+                        <String CONTENT="cap is prettier and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l26" HPOS="1118" VPOS="4164" WIDTH="1010" HEIGHT="100" BASELINE="1118 4225 2128 4225" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 4225 1118 4264 2128 4264 2128 4225 2128 4164 1118 4164 1118 4225"/>
+                        </Shape>
+                        <String CONTENT="more neatly made than"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l27" HPOS="1122" VPOS="4259" WIDTH="1002" HEIGHT="113" BASELINE="1122 4346 2124 4346" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4346 1122 4372 2124 4372 2124 4346 2124 4290 1413 4259 1408 4259 1404 4259 1400 4259 1400 4264 1374 4290 1278 4290 1174 4259 1170 4259 1166 4259 1161 4259 1157 4259 1122 4281 1122 4346"/>
+                        </Shape>
+                        <String CONTENT="the Chukchee cap."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l28" HPOS="1118" VPOS="4389" WIDTH="1006" HEIGHT="130" BASELINE="1122 4454 2124 4463" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4454 1118 4493 1131 4506 1135 4506 1135 4511 1140 4511 1144 4511 1148 4511 1569 4485 1621 4511 1625 4511 1630 4511 1799 4489 1825 4511 1825 4515 1829 4515 1833 4515 1838 4519 2085 4519 2085 4515 2089 4515 2093 4515 2119 4489 2124 4463 2119 4402 1122 4389 1122 4454"/>
+                        </Shape>
+                        <String CONTENT="Besides the pretty"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l29" HPOS="1122" VPOS="4502" WIDTH="1006" HEIGHT="134" BASELINE="1122 4584 2128 4584" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4584 1122 4610 1465 4636 1469 4636 2128 4610 2128 4584 2128 4524 2033 4502 2028 4502 2024 4502 2020 4502 1972 4524 1664 4502 1660 4502 1656 4502 1651 4502 1651 4506 1630 4528 1478 4528 1400 4502 1395 4502 1391 4502 1387 4502 1313 4524 1209 4502 1205 4502 1200 4502 1122 4524 1122 4584"/>
+                        </Shape>
+                        <String CONTENT="trimmings, it has in-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l30" HPOS="1118" VPOS="4632" WIDTH="1010" HEIGHT="113" BASELINE="1122 4693 2128 4706" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4693 1118 4727 1131 4740 1131 4745 1135 4745 1140 4745 1144 4745 2124 4732 2128 4706 2124 4645 1122 4632 1122 4693"/>
+                        </Shape>
+                        <String CONTENT="serted in the crown,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l31" HPOS="1122" VPOS="4762" WIDTH="1006" HEIGHT="95" BASELINE="1122 4823 2128 4823" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4823 1122 4857 2128 4857 2128 4823 2128 4762 1122 4762 1122 4823"/>
+                        </Shape>
+                        <String CONTENT="and at the place which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l32" HPOS="1122" VPOS="4883" WIDTH="1006" HEIGHT="109" BASELINE="1122 4940 2128 4940" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4940 1122 4966 1790 4992 1794 4992 2128 4966 2128 4940 2128 4883 1122 4883 1122 4940"/>
+                        </Shape>
+                        <String CONTENT="covers the occiput or-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l33" HPOS="1122" VPOS="4996" WIDTH="1006" HEIGHT="100" BASELINE="1127 5061 2128 5052" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 5061 1127 5096 2124 5087 2128 5052 2115 4996 1122 5000 1127 5061"/>
+                        </Shape>
+                        <String CONTENT="naments made of alter-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l34" HPOS="1122" VPOS="5113" WIDTH="3529" HEIGHT="121" BASELINE="1127 5178 4651 5191" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4638 5135 4625 5122 1127 5113 1127 5178 1122 5200 1174 5226 1179 5226 1183 5226 3420 5213 3481 5234 3485 5234 3489 5234 4647 5213 4651 5191 4647 5152 4638 5135"/>
+                        </Shape>
+                        <String CONTENT="nate stripes of black and white skin from the legs of reindeer-fawns, or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l35" HPOS="1122" VPOS="5226" WIDTH="3534" HEIGHT="125" BASELINE="1127 5299 4656 5308" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 5299 1122 5325 1343 5351 1348 5351 4651 5334 4656 5308 4651 5243 1127 5226 1127 5299"/>
+                        </Shape>
+                        <String CONTENT="lozenge patterns. Behind, long tassels of seal-pup skin, dyed red, are sewed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l36" HPOS="1118" VPOS="5356" WIDTH="3533" HEIGHT="99" BASELINE="1122 5416 4651 5429" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5416 1118 5442 4643 5455 4651 5429 4647 5369 1122 5356 1122 5416"/>
+                        </Shape>
+                        <String CONTENT="on; and on the sides, circles are embroidered with glass beads of various"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l37" HPOS="1122" VPOS="5477" WIDTH="3529" HEIGHT="117" BASELINE="1127 5538 4651 5546" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 5538 1122 5568 1148 5585 1153 5585 1157 5585 1161 5585 1534 5568 1630 5590 1634 5590 1638 5590 1643 5590 1647 5590 1677 5568 1747 5590 1751 5590 1755 5590 1881 5568 1950 5590 1955 5590 1959 5590 2215 5568 2752 5590 2757 5590 2761 5590 2813 5568 2943 5594 2947 5594 2952 5594 2956 5594 2986 5572 3052 5594 3056 5594 3060 5594 3268 5572 3325 5594 3329 5594 3333 5594 3663 5572 3723 5594 3728 5594 3732 5594 3871 5572 3901 5594 3906 5594 3910 5594 3914 5594 4200 5572 4604 5594 4608 5594 4612 5594 4617 5594 4647 5568 4651 5546 4647 5486 1127 5477 1127 5538"/>
+                        </Shape>
+                        <String CONTENT="colors. To the crown of the cap are often stitched two pieces of fur or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l38" HPOS="1122" VPOS="5581" WIDTH="3534" HEIGHT="134" BASELINE="1127 5655 4656 5663" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 5655 1122 5685 1426 5711 1430 5711 2852 5694 3117 5715 3121 5715 4651 5694 4656 5663 4651 5603 1127 5581 1127 5655"/>
+                        </Shape>
+                        <String CONTENT="leather, which project upwards like the ears of a fox. Some caps are not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l39" HPOS="1118" VPOS="5715" WIDTH="3538" HEIGHT="122" BASELINE="1122 5776 4656 5789" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5776 1118 5802 3576 5837 3580 5837 4651 5815 4656 5789 4651 5728 1122 5715 1122 5776"/>
+                        </Shape>
+                        <String CONTENT="rounded in shape at the crown, but have angular projections at the sides"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l40" HPOS="1122" VPOS="5815" WIDTH="3534" HEIGHT="143" BASELINE="1127 5910 4656 5897" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 5910 1127 5936 1300 5958 1304 5958 1473 5936 1556 5958 1560 5958 1565 5958 1569 5958 1660 5936 1734 5958 1738 5958 1742 5958 1747 5958 1751 5958 1786 5936 4651 5936 4656 5897 4651 5837 4621 5815 4617 5815 4612 5815 4608 5815 4604 5815 4599 5815 4569 5841 4300 5841 4265 5815 4261 5815 4257 5815 4252 5815 4248 5815 4192 5837 4157 5815 4153 5815 4148 5815 4144 5815 4140 5815 4135 5815 4105 5841 3806 5841 3758 5815 3754 5815 3750 5815 3745 5815 3684 5837 3433 5819 3429 5819 3424 5819 3420 5819 3385 5841 3260 5819 3255 5819 3251 5819 3190 5841 3039 5819 3034 5819 3030 5819 2982 5845 2800 5845 2770 5819 2765 5819 2761 5819 2757 5819 2137 5845 2007 5824 2002 5824 1859 5845 1742 5824 1738 5824 1734 5824 1656 5845 1504 5824 1500 5824 1122 5837 1127 5910"/>
+                        </Shape>
+                        <String CONTENT="(Fig. 124, a). The man’s funeral cap has the shape of a round decorated"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l41" HPOS="1118" VPOS="5949" WIDTH="3538" HEIGHT="122" BASELINE="1122 6010 4656 6027" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4643 5962 1122 5949 1122 6010 1118 6049 1140 6066 1144 6066 1148 6066 1153 6066 1825 6049 2007 6071 2011 6071 4651 6058 4656 6027 4651 6019 4643 5962"/>
+                        </Shape>
+                        <String CONTENT="skull-cap with ear-flaps stitched on, and an embroidered leather-strap¹ with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l42" HPOS="1122" VPOS="6049" WIDTH="1427" HEIGHT="126" BASELINE="1127 6131 2549 6144" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 6131 1122 6162 2540 6175 2549 6144 2544 6084 2371 6058 2367 6058 2232 6079 2180 6058 2176 6058 2171 6058 2167 6058 2098 6079 2015 6053 2011 6053 2007 6053 2002 6053 1950 6075 1760 6053 1755 6053 1751 6053 1708 6075 1638 6053 1634 6053 1630 6053 1387 6071 1365 6053 1365 6049 1361 6049 1356 6049 1352 6049 1127 6066 1127 6131"/>
+                        </Shape>
+                        <String CONTENT="which to tie it under the chin."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-253_l43" HPOS="2419" VPOS="6331" WIDTH="936" HEIGHT="104" BASELINE="2423 6387 3355 6396" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2423 6344 2423 6387 2419 6426 3346 6435 3355 6396 3351 6339 2427 6331 2423 6344"/>
+                        </Shape>
+                        <String CONTENT="¹ See Part I, Fig. 48, p. 107."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

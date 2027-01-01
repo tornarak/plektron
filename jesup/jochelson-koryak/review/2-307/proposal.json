@@ -1,0 +1,162 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "641"
+  },
+  "2": {
+   "text": "of ancient underground houses, and who said that potsherds of coarse clay",
+   "note": "small ink speck under the o of who",
+   "class": "artifact"
+  },
+  "3": {
+   "text": "vessels are often found among other objects in excavating ancient underground"
+  },
+  "4": {
+   "text": "dwellings on the eastern coast of Kamchatka.¹"
+  },
+  "5": {
+   "text": "Lastly, the Gishiga Cossacks, who often visit Kamchatka on duty, told"
+  },
+  "6": {
+   "text": "me personally that they came across the same kind of sherds of clay pots as"
+  },
+  "7": {
+   "text": "I found in the ruins of ancient Koryak houses."
+  },
+  "8": {
+   "text": "At present neither the Gilyak and Ainu, nor the Kamchadal and Koryak,"
+  },
+  "9": {
+   "text": "make clay pots. Schrenck expresses the opinion that even in antiquity this"
+  },
+  "10": {
+   "text": "art was unknown to the Gilyak and Ainu.² Concerning the statement of the"
+  },
+  "11": {
+   "text": "Japanese traveller, Mamia Rinso, that the Gilyak on Saghalin manufactured"
+  },
+  "12": {
+   "text": "clay ware resembling that of the Chinese and Japanese, Schrenck supposes"
+  },
+  "13": {
+   "text": "that this art was introduced by the Chinese and Japanese at a quite recent"
+  },
+  "14": {
+   "text": "date, and has been lost again. On the other hand, Schrenck finds that the"
+  },
+  "15": {
+   "text": "potsherds collected by Pfeiffer, Lopatin, and Polyakoff in various parts of the"
+  },
+  "16": {
+   "text": "Amur region and in Saghalin, samples of which were in his hands, were so"
+  },
+  "17": {
+   "text": "old as to have no ethnological connection whatever with the tribes inhabit-"
+  },
+  "18": {
+   "text": "ing the region at the present time.³"
+  },
+  "19": {
+   "text": "Leo Sternberg, the latest student of the Gilyak tribe, in his brief pre-"
+  },
+  "20": {
+   "text": "liminary sketch of the Gilyak, published in the “Ethnographical Review,”⁴ ex-"
+  },
+  "21": {
+   "text": "presses an opinion concerning the ancient Gilyak pottery identical with that"
+  },
+  "22": {
+   "text": "of Schrenck. In his opinion, the Gilyak were not familiar with pottery."
+  },
+  "23": {
+   "text": "Further on, I shall briefly touch upon his arguments. The Gilyak themselves"
+  },
+  "24": {
+   "text": "call the remains of the ancient underground dwellings on Saghalin Island,"
+  },
+  "25": {
+   "text": "where the potsherds were found, kugi-tulkč, which means “Ainu little pits;”",
+   "native": "kugi-tulkč",
+   "resolved": "č = c+U+030C",
+   "meaning": {
+    "kugi-tulkč": "Ainu little pits"
+   },
+   "language": {
+    "kugi-tulkč": "niv"
+   }
+  },
+  "26": {
+   "text": "i. e., the Gilyak attribute them to the Ainu. Following the course of his"
+  },
+  "27": {
+   "text": "arguments, Sternberg further supposes that these little pits did not belong to"
+  },
+  "28": {
+   "text": "the ancestors of the present Ainu either, for the Saghalin Ainu themselves"
+  },
+  "29": {
+   "text": "attribute them to another people by the name of Tonchi.⁵"
+  },
+  "30": {
+   "text": "Here I reach a question interesting in the highest degree, — the"
+  },
+  "31": {
+   "text": "question, Who were the ancient inhabitants of Japan and of the underground"
+  },
+  "32": {
+   "text": "dwellings in Yezo and other places, — the Ainu, or another pre-Ainu people?"
+  },
+  "33": {
+   "text": "This question divides Japanese and other investigators into two camps. Of"
+  },
+  "34": {
+   "text": "the Japanese scholars, Professor Koganei especially, espouses the former view;"
+  },
+  "35": {
+   "text": "Professor Tsuboi, the latter. Concerning Saghalin, my friend Dr. Sternberg"
+  },
+  "36": {
+   "text": "apparently seems to side with Tsuboi; while Dr. Laufer, a member of our"
+  },
+  "37": {
+   "text": "¹ See Dittmar, p. 189."
+  },
+  "38": {
+   "text": "² See Schrenck, II, p. 139. Schrenck, by the way, expresses the opinion that pottery was unknown to any",
+   "second": {
+    "9": {
+     "read": "Schrenck,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "of the so-called palæ-Asiatic peoples, with the exception of the Eskimo. He supposes that the Eskimo came to"
+  },
+  "40": {
+   "text": "America from Asia, and classes them among the palæ-Asiatics; but this opinion, as we see, is utterly refuted by"
+  },
+  "41": {
+   "text": "the facts."
+  },
+  "42": {
+   "text": "³ See Schrenck, II, p. 141."
+  },
+  "43": {
+   "text": "⁴ See Sternberg, The Gilyak (Ethnographical Review, published by the Ethnographical Section of the Imperial"
+  },
+  "44": {
+   "text": "Society of Friends of Natural History, Anthropology and Ethnography, Moscow, 1904, Parts 1, 2, 3)."
+  },
+  "45": {
+   "text": "⁵ Ethnographical Review, 1904, I, p. 5."
+  }
+ }
+}

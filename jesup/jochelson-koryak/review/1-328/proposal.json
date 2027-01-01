@@ -1,0 +1,194 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "284"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "96. Big-Raven and Fox-Woman.¹"
+  },
+  "3": {
+   "text": "Big-Raven (Quikɪnn˙aˊqu) once carried on his back a seal-stomach filled",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "as_typed": "Big-Raven ({Quiki_nn*a'qu}) once carried on his back a seal-stomach filled"
+  },
+  "4": {
+   "text": "with blubber. He met Fox-Woman (Yayoˊča-ñaˊut). “Carry me,” she said,",
+   "native": "Yayoˊča-ñaˊut",
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ñ = n+U+0303",
+   "as_typed": "with blubber. He met Fox-Woman ({?Yayo'c^a-n~a'ut}). “Carry me,” she said,"
+  },
+  "5": {
+   "text": "“I am sick.” Big-Raven took her and carried her, together with the seal-"
+  },
+  "6": {
+   "text": "stomach. On the way she drank half of the blubber, leaped down, and said,"
+  },
+  "7": {
+   "text": "“Thou art cunning, Big-Raven, but I fooled thee; I drank the blubber.” And"
+  },
+  "8": {
+   "text": "she ran away. To avenge himself, Big-Raven took a heap of fish, let it freeze,"
+  },
+  "9": {
+   "text": "and said, “Now the Fox-Women’s children will wish to eat the fish, their"
+  },
+  "10": {
+   "text": "tongues will freeze and stick to the fish, and I shall kill them all with a club.”"
+  },
+  "11": {
+   "text": "So he did. The children of the Fox came running, and started to eat the"
+  },
+  "12": {
+   "text": "frozen fish: their tongues froze to it. Big-Raven proceeded to stun them with"
+  },
+  "13": {
+   "text": "his club, and killed two of them. But Fox-Woman came, and said to Big-"
+  },
+  "14": {
+   "text": "Raven, “Why dost thou kill my children? Thoud’st better let them off; they"
+  },
+  "15": {
+   "text": "will bring berries for thee.” Big-Raven let them go; but they never came"
+  },
+  "16": {
+   "text": "back. That’s all."
+  },
+  "17": {
+   "text": "Told by Opuka an Maritime Koryak Kaˊmmake, in the",
+   "native": "Kaˊmmake",
+   "resolved": "ˊ = U+02CA",
+   "misprint": {
+    "an": "a"
+   },
+   "as_typed": "Told by Opuka an Maritime Koryak {?Ka'mmake}, in the"
+  },
+  "18": {
+   "text": "village of Kamenskoye."
+  },
+  "19": {
+   "text": "97. Mouse-Woman.*²",
+   "second": {
+    "61": {
+     "read": "Mouse-Woman.* ²",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "20": {
+   "text": "Mouse-Woman (Pipɪˊqča-ñaˊut) said to her people, “Let us play!” They",
+   "native": "Pipɪˊqča-ñaˊut",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ñ = n+U+0303",
+   "as_typed": "Mouse-Woman ({?Pipi_'qc^a-n~a'ut}) said to her people, “Let us play!” They",
+   "second": {
+    "29": {
+     "read": "(Pipɪˊqča-ñaˊut)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "began to play. Suddenly the people noticed that one of her teeth was missing."
+  },
+  "22": {
+   "text": "They asked her, “How did you lose your tooth?” — “Envious-One [Nɪpaiˊva-",
+   "native": "Nɪpaiˊva-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "as_typed": "They asked her, “How did you lose your tooth?” — “Envious-One [{?Ni_pai'va}-",
+   "second": {
+    "93": {
+     "read": "[Nɪpaiˊva-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "tɪčñɪn] shot at me from the sky, and knocked out my tooth. Surely I am",
+   "native": "tɪčñɪn",
+   "resolved": "ɪ = U+026A | č = c+U+030C | ñ = n+U+0303",
+   "as_typed": "{?ti_c^n~i_n}] shot at me from the sky, and knocked out my tooth. Surely I am",
+   "second": {
+    "5": {
+     "read": "tɪčñɪn]",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "24": {
+   "text": "going to die. How can I live after that?” The others said, “You shall not"
+  },
+  "25": {
+   "text": "die outside. Let us take you into your house.” They took her to her house,"
+  },
+  "26": {
+   "text": "and her mother asked her, “What has made you ill?” She answered, “Envious-"
+  },
+  "27": {
+   "text": "One hit me from the sky with his arrow.” The mother said, “Let us send"
+  },
+  "28": {
+   "text": "for your grandmother.” They sent for her grandmother, and carried her into"
+  },
+  "29": {
+   "text": "the house. The grandmother beat the drum, and asked, “Where has our"
+  },
+  "30": {
+   "text": "daughter’s illness come from?” There was no one to answer the question."
+  },
+  "31": {
+   "text": "The breath of the old woman did not fit into anything. Then she said, “Let"
+  },
+  "32": {
+   "text": "us go and look into the porch.” She called to Ermine-Woman (Imčaˊnam-ñaˊut),",
+   "native": "Imčaˊnam-ñaˊut",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "us go and look into the porch.” She called to Ermine-Woman ({?Imc^a'nam-n~a'ut}),",
+   "second": {
+    "88": {
+     "read": "(Imčaˊnam-ñaˊut),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "33": {
+   "text": "“I am going to the porch. Let us inspect the puddings there. The little"
+  },
+  "34": {
+   "text": "[Mouse] girl has been pilfering the provisions in the porch, and there she lost"
+  },
+  "35": {
+   "text": "her tooth.” They found the puddings. One made of nuts of the stone-pine"
+  },
+  "36": {
+   "text": "had been gnawed, and there they found a tooth. The little pilferer lost her"
+  },
+  "37": {
+   "text": "tooth close to the stone-pine-nut pudding. Ermine-Woman brought the tooth,"
+  },
+  "38": {
+   "text": "saying, “Whose tooth is this? Let us try and fit it into every small girl’s"
+  },
+  "39": {
+   "text": "¹ A sketch illustrating this tale, drawn by the narrator, is shown in Fig. 57, p. 116."
+  },
+  "40": {
+   "text": "² The myths marked with with an asterisk (*) were recorded by Mr. Bogoras (see p. 15).",
+   "misprint": {
+    "with with": "with"
+   },
+   "second": {
+    "49": {
+     "read": "(*)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

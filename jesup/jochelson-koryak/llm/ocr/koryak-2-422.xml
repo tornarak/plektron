@@ -1,0 +1,411 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-422.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-422.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-422" HPOS="1222" VPOS="1135" WIDTH="3555" HEIGHT="5287"><TextLine ID="mz_2-422_l1" HPOS="1244" VPOS="1135" WIDTH="182" HEIGHT="130" BASELINE="1252 1239 1426 1226" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 1135 1244 1152 1252 1239 1252 1265 1421 1256 1426 1226 1413 1135 1395 1135"/>
+                        </Shape>
+                        <String CONTENT="756"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l2" HPOS="2393" VPOS="1161" WIDTH="1209" HEIGHT="104" BASELINE="2393 1230 3602 1230" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3563 1165 3550 1161 2393 1161 2393 1230 2393 1265 3602 1261 3602 1230 3602 1183 3563 1165"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l3" HPOS="1226" VPOS="1339" WIDTH="3534" HEIGHT="130" BASELINE="1231 1438 4760 1425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4742 1365 4049 1365 3997 1339 3992 1339 3988 1339 3984 1339 3932 1360 3823 1339 3819 1339 3815 1339 3723 1360 3676 1339 3671 1339 3667 1339 3520 1365 3476 1343 3472 1343 3468 1343 3463 1343 3416 1365 3342 1343 3338 1343 3333 1343 3030 1365 2904 1343 2900 1343 2895 1343 2830 1365 2653 1343 2648 1343 2644 1343 2596 1365 2414 1343 2410 1343 2406 1343 2401 1343 2371 1369 2293 1347 2289 1347 2284 1347 2280 1347 2215 1369 1929 1347 1924 1347 1920 1347 1851 1373 1387 1373 1278 1347 1274 1347 1270 1347 1265 1347 1226 1365 1231 1438 1231 1469 4755 1456 4760 1425 4755 1399 4742 1365"/>
+                        </Shape>
+                        <String CONTENT="the guests, and that the host feels deeply offended should the guest not ac-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l4" HPOS="1231" VPOS="1469" WIDTH="524" HEIGHT="112" BASELINE="1235 1551 1755 1542" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 1551 1235 1581 1751 1577 1755 1542 1742 1469 1231 1490 1235 1551"/>
+                        </Shape>
+                        <String CONTENT="cept them.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l5" HPOS="1443" VPOS="1581" WIDTH="3325" HEIGHT="121" BASELINE="1447 1676 4768 1668" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 1676 1447 1702 4764 1694 4768 1668 4760 1607 3416 1581 3411 1581 3095 1607 3039 1586 3034 1586 3030 1586 3026 1586 2934 1607 2679 1586 2674 1586 2670 1586 2666 1586 2640 1612 2171 1612 2046 1586 2041 1586 2037 1586 2033 1586 2002 1607 1855 1586 1851 1586 1846 1586 1786 1607 1586 1586 1582 1586 1578 1586 1534 1607 1473 1586 1469 1586 1465 1586 1460 1586 1456 1586 1456 1590 1443 1599 1447 1676"/>
+                        </Shape>
+                        <String CONTENT="I think that his statement is based on a misunderstanding, or on reports"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l6" HPOS="1257" VPOS="1702" WIDTH="3485" HEIGHT="130" BASELINE="1261 1793 4742 1789" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 1793 1261 1832 4738 1832 4742 1789 4725 1702 4669 1728 4478 1728 4447 1702 4443 1702 4439 1702 4434 1702 4430 1702 4382 1724 4348 1702 4343 1702 4339 1702 4335 1702 3641 1724 3589 1702 3585 1702 3580 1702 3442 1724 3325 1702 3320 1702 3169 1724 3043 1702 3039 1702 3034 1702 3030 1702 2995 1724 2869 1702 2865 1702 2752 1724 2696 1702 2692 1702 2687 1702 2683 1702 2622 1724 2596 1702 2592 1702 2588 1702 2263 1702 2258 1702 1989 1724 1933 1702 1929 1702 1924 1702 1794 1724 1708 1702 1703 1702 1699 1702 1526 1724 1439 1702 1434 1702 1430 1702 1426 1702 1378 1724 1330 1702 1326 1702 1322 1702 1317 1702 1257 1724 1261 1793"/>
+                        </Shape>
+                        <String CONTENT="of Cossacks who confounded the Maritime Koryak and the Chukchee. I"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l7" HPOS="1231" VPOS="1819" WIDTH="3529" HEIGHT="126" BASELINE="1235 1915 4760 1906" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 1915 1235 1945 4755 1936 4760 1906 4755 1845 4656 1819 4651 1819 4647 1819 4643 1819 4595 1841 4023 1819 4018 1819 3919 1841 3871 1819 3867 1819 3862 1819 3706 1841 3576 1819 3572 1819 3567 1819 3563 1819 3528 1841 3463 1819 3459 1819 3455 1819 3450 1819 3446 1819 3416 1845 3138 1845 3082 1819 3078 1819 3073 1819 3069 1819 2973 1845 2939 1824 2934 1824 2930 1824 2926 1824 2921 1824 2839 1845 2445 1824 2440 1824 2341 1845 2280 1824 2276 1824 2271 1824 2150 1845 2124 1824 2119 1824 2115 1824 1855 1824 1851 1824 1846 1824 1790 1845 1617 1824 1612 1824 1608 1824 1560 1845 1452 1824 1447 1824 1443 1824 1352 1845 1296 1824 1291 1824 1287 1824 1283 1824 1231 1845 1235 1915"/>
+                        </Shape>
+                        <String CONTENT="should find difficulty in deciding who is more jealous, the Maritime or the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l8" HPOS="1231" VPOS="1958" WIDTH="3546" HEIGHT="126" BASELINE="1235 2032 4777 2019" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 2032 1235 2062 1890 2084 1894 2084 4773 2054 4777 2019 4764 1958 1231 1967 1235 2032"/>
+                        </Shape>
+                        <String CONTENT="Reindeer Koryak. If exchange of wives existed among the Koryak in former"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l9" HPOS="1231" VPOS="2062" WIDTH="3533" HEIGHT="122" BASELINE="1235 2149 4764 2140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 2149 1235 2184 4760 2175 4764 2140 4755 2084 3000 2062 2995 2062 2861 2084 1283 2067 1278 2067 1274 2067 1231 2084 1235 2149"/>
+                        </Shape>
+                        <String CONTENT="times, as it did among the Kamchadal, Chukchee, and the northwest Ameri-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l10" HPOS="1231" VPOS="2179" WIDTH="3529" HEIGHT="122" BASELINE="1235 2275 4760 2262" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 2275 1235 2301 4755 2288 4760 2262 4751 2205 4534 2179 4530 2179 4395 2201 4339 2179 4335 2179 4330 2179 4144 2201 4053 2179 4049 2179 4044 2179 4040 2179 4036 2179 4001 2201 3940 2179 3936 2179 3932 2179 3754 2201 3676 2179 3671 2179 3667 2179 3433 2205 3021 2184 3017 2184 3013 2184 2947 2205 2882 2184 2878 2184 2874 2184 2605 2205 2440 2184 2436 2184 2293 2210 1534 2188 1530 2188 1526 2188 1521 2188 1491 2214 1231 2214 1235 2275"/>
+                        </Shape>
+                        <String CONTENT="cans, like the Aleut, Eskimo, and Athapascan² tribes, I have found no"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l11" HPOS="1231" VPOS="2301" WIDTH="3533" HEIGHT="121" BASELINE="1235 2396 4764 2383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 2396 1235 2422 4760 2413 4764 2383 4755 2322 3593 2301 3589 2301 3585 2301 3580 2301 3554 2322 2488 2305 2484 2305 2479 2305 2401 2327 1621 2309 1617 2309 1231 2331 1235 2396"/>
+                        </Shape>
+                        <String CONTENT="traces of such a custom. True, in one myth two kalat have one wife,³ but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l12" HPOS="1231" VPOS="2448" WIDTH="3529" HEIGHT="95" BASELINE="1231 2509 4760 2509" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2509 1231 2543 4760 2543 4760 2509 4760 2448 1231 2448 1231 2509"/>
+                        </Shape>
+                        <String CONTENT="such actions, which men deem evil, are always attributed to evil spirits. In"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l13" HPOS="1222" VPOS="2556" WIDTH="3538" HEIGHT="109" BASELINE="1226 2634 4760 2617" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 2634 1226 2665 4755 2647 4760 2617 4747 2556 1222 2569 1226 2634"/>
+                        </Shape>
+                        <String CONTENT="another myth⁴ Yiñea-ñeut strikes her husband’s younger brother with a cut-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l14" HPOS="1226" VPOS="2669" WIDTH="3534" HEIGHT="117" BASELINE="1231 2756 4760 2743" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2756 1231 2786 4755 2773 4760 2743 4751 2682 1283 2669 1278 2669 1274 2669 1226 2686 1231 2756"/>
+                        </Shape>
+                        <String CONTENT="ting-board because he wooed her in his brothers absence. The Koryak them-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l15" HPOS="1226" VPOS="2790" WIDTH="3538" HEIGHT="135" BASELINE="1231 2877 4764 2860" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2877 1231 2903 1760 2925 1764 2925 1768 2925 1773 2925 1803 2903 2375 2920 2380 2920 2384 2920 2388 2920 2423 2899 4760 2899 4764 2860 4755 2803 2115 2790 2111 2790 2106 2790 2050 2812 1326 2795 1322 2795 1317 2795 1226 2816 1231 2877"/>
+                        </Shape>
+                        <String CONTENT="selves deny ever having had the custom of exchanging wives. They assert"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l16" HPOS="1226" VPOS="2912" WIDTH="3534" HEIGHT="117" BASELINE="1231 2998 4760 2985" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2998 1231 3029 4755 3029 4760 2985 4751 2925 1270 2912 1265 2912 1261 2912 1257 2912 1226 2925 1231 2998"/>
+                        </Shape>
+                        <String CONTENT="that a married woman had to go in a dirty dress and with unwashed face,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l17" HPOS="1226" VPOS="3029" WIDTH="3534" HEIGHT="112" BASELINE="1231 3115 4760 3102" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 3115 1231 3141 4755 3128 4760 3102 4751 3042 1278 3029 1274 3029 1270 3029 1226 3046 1231 3115"/>
+                        </Shape>
+                        <String CONTENT="that she might not attract the attention of strange men. Once I asked the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l18" HPOS="1226" VPOS="3133" WIDTH="3538" HEIGHT="134" BASELINE="1231 3237 4764 3219" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 3237 1231 3267 4760 3250 4764 3219 4755 3159 4491 3159 4452 3133 4447 3133 4443 3133 4439 3133 4326 3154 4283 3133 4278 3133 4274 3133 4161 3154 4114 3133 4109 3133 4105 3133 3875 3159 3819 3137 3815 3137 3810 3137 3806 3137 3745 3163 3554 3163 3524 3137 3520 3137 3515 3137 3511 3137 3381 3159 3290 3137 3286 3137 3281 3137 3277 3137 3190 3159 3138 3137 3134 3137 3130 3137 2991 3163 2965 3141 2960 3141 2956 3141 2952 3141 2592 3163 2250 3141 2245 3141 2241 3141 2236 3141 2206 3163 1565 3146 1560 3146 1556 3146 1469 3167 1296 3146 1291 3146 1287 3146 1226 3167 1231 3237"/>
+                        </Shape>
+                        <String CONTENT="elder of the Taigonos Reindeer Koryak, who has three wives, what he thought"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l19" HPOS="1226" VPOS="3267" WIDTH="3534" HEIGHT="112" BASELINE="1231 3353 4760 3340" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 3353 1231 3379 4755 3371 4760 3340 4751 3276 1313 3267 1309 3267 1304 3267 1226 3289 1231 3353"/>
+                        </Shape>
+                        <String CONTENT="of the Chukchee custom of exchanging wives. He replied that he would"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l20" HPOS="1226" VPOS="3384" WIDTH="3538" HEIGHT="134" BASELINE="1231 3479 4764 3462" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 3479 1231 3518 4760 3488 4764 3462 4755 3397 2115 3384 2111 3384 2106 3384 2050 3405 1300 3388 1296 3388 1291 3388 1226 3410 1231 3479"/>
+                        </Shape>
+                        <String CONTENT="gladly avail himself of the Chukchee hospitality in this regard, but would"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l21" HPOS="1231" VPOS="3501" WIDTH="3533" HEIGHT="117" BASELINE="1235 3592 4764 3583" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3592 1235 3618 4760 3609 4764 3583 4755 3522 3377 3501 3372 3501 1231 3527 1235 3592"/>
+                        </Shape>
+                        <String CONTENT="never consent to reciprocity in the matter. Krasheninnikoff says⁵ that the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l22" HPOS="1231" VPOS="3613" WIDTH="3533" HEIGHT="135" BASELINE="1235 3713 4764 3696" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3713 1235 3748 4760 3730 4764 3696 4755 3639 4421 3613 4417 3613 4413 3613 4326 3635 4274 3613 4270 3613 4265 3613 4092 3635 4040 3613 4036 3613 4031 3613 3862 3639 3776 3618 3771 3618 3767 3618 3186 3639 3065 3618 3060 3618 3056 3618 2982 3644 2644 3622 2640 3622 2635 3622 2557 3648 1231 3648 1235 3713"/>
+                        </Shape>
+                        <String CONTENT="Reindeer Koryak have two and three wives each, and keep them in different"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l23" HPOS="1231" VPOS="3752" WIDTH="3529" HEIGHT="130" BASELINE="1235 3834 4760 3817" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3834 1235 3882 4755 3852 4760 3817 4751 3761 1291 3752 1287 3752 1283 3752 1231 3769 1235 3834"/>
+                        </Shape>
+                        <String CONTENT="places, giving them separate herds and separate herdsmen, as do the reindeer-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l24" HPOS="1231" VPOS="3856" WIDTH="3533" HEIGHT="130" BASELINE="1235 3951 4764 3938" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3951 1235 3973 4729 3986 4734 3986 4738 3986 4742 3986 4764 3964 4764 3938 4755 3882 4057 3856 4053 3856 4049 3856 3975 3878 3919 3856 3914 3856 3910 3856 3580 3882 3442 3860 3437 3860 2770 3882 2562 3860 2557 3860 2553 3860 2549 3860 2510 3886 1231 3886 1235 3951"/>
+                        </Shape>
+                        <String CONTENT="breeding Chukchee. The above-mentioned elder asserted that neither at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l25" HPOS="1226" VPOS="3986" WIDTH="3534" HEIGHT="130" BASELINE="1231 4077 4760 4055" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 4077 1231 4116 4755 4090 4760 4055 4751 3999 2640 3986 2635 3986 2631 3986 2575 4008 2106 3990 2102 3990 1226 4016 1231 4077"/>
+                        </Shape>
+                        <String CONTENT="present nor in earlier times did any such custom prevail. He says that he"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l26" HPOS="1231" VPOS="4112" WIDTH="3529" HEIGHT="108" BASELINE="1235 4194 4760 4173" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 4194 1235 4220 4755 4207 4760 4173 4751 4112 1408 4112 1404 4112 1231 4134 1235 4194"/>
+                        </Shape>
+                        <String CONTENT="would not leave his wife alone with the herd for other men to come and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l27" HPOS="1226" VPOS="4225" WIDTH="3534" HEIGHT="117" BASELINE="1231 4316 4760 4294" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 4316 1231 4342 4755 4329 4760 4294 4751 4238 2640 4225 2635 4225 2631 4225 2627 4225 2596 4246 1387 4233 1382 4233 1226 4255 1231 4316"/>
+                        </Shape>
+                        <String CONTENT="avail themselves of her. If there are two or more wives, they always live"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l28" HPOS="1231" VPOS="4337" WIDTH="3529" HEIGHT="126" BASELINE="1235 4437 4760 4420" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 4437 1235 4463 4755 4446 4760 4420 4751 4359 3936 4337 3932 4337 3927 4337 3836 4359 3138 4342 3134 4342 2986 4368 1231 4368 1235 4437"/>
+                        </Shape>
+                        <String CONTENT="in one tent with the husband, as they live in the same house, among the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l29" HPOS="1235" VPOS="4450" WIDTH="3520" HEIGHT="134" BASELINE="1239 4554 4755 4532" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 4554 1239 4584 4751 4563 4755 4532 4747 4476 4547 4450 4543 4450 4539 4450 4534 4450 4495 4476 4235 4476 4144 4450 4140 4450 4135 4450 4131 4450 4040 4476 3906 4454 3901 4454 3658 4476 3606 4454 3602 4454 3598 4454 3494 4476 3442 4454 3437 4454 3433 4454 3303 4480 3251 4459 3247 4459 3242 4459 3026 4480 2995 4459 2991 4459 2986 4459 2731 4459 2726 4459 2531 4485 2236 4463 2232 4463 2228 4463 2158 4485 2002 4463 1998 4463 1235 4480 1239 4554"/>
+                        </Shape>
+                        <String CONTENT="Maritime Koryak. Among the Reindeer Koryak, the senior wife sometimes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l30" HPOS="1231" VPOS="4580" WIDTH="3524" HEIGHT="121" BASELINE="1235 4671 4755 4658" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 4671 1235 4701 4751 4688 4755 4658 4747 4602 3580 4580 3576 4580 3572 4580 3489 4606 1231 4606 1235 4671"/>
+                        </Shape>
+                        <String CONTENT="has a separate sleeping-tent; for instance, that of the Taigonos elder. On"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l31" HPOS="1231" VPOS="4693" WIDTH="3529" HEIGHT="125" BASELINE="1235 4792 4760 4779" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 4792 1235 4818 4755 4805 4760 4779 4751 4719 3689 4693 3684 4693 3680 4693 3572 4719 3541 4697 3537 4697 3533 4697 3528 4697 3524 4697 3468 4719 3238 4697 3234 4697 3229 4697 3225 4697 3195 4723 3004 4723 2813 4697 2809 4697 2804 4697 2800 4697 2770 4719 2713 4697 2709 4697 2705 4697 2700 4697 2657 4719 2479 4697 2475 4697 2471 4697 2397 4723 2332 4701 2328 4701 2323 4701 2319 4701 2267 4723 2219 4701 2215 4701 2210 4701 2046 4723 1929 4701 1924 4701 1812 4723 1630 4701 1625 4701 1339 4723 1287 4701 1283 4701 1278 4701 1274 4701 1270 4701 1231 4723 1235 4792"/>
+                        </Shape>
+                        <String CONTENT="the northern side of the Palpal Ridge, where the Reindeer Koryak come"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l32" HPOS="1231" VPOS="4814" WIDTH="3524" HEIGHT="126" BASELINE="1235 4909 4755 4896" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 4909 1235 4940 4751 4927 4755 4896 4747 4836 3667 4814 3663 4814 3658 4814 3563 4836 2427 4818 2423 4818 2419 4818 2414 4818 2388 4844 1231 4844 1235 4909"/>
+                        </Shape>
+                        <String CONTENT="into contact with the Reindeer Chukchee, with whom they enter into marriage-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l33" HPOS="1226" VPOS="4948" WIDTH="3538" HEIGHT="109" BASELINE="1231 5031 4764 5018" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 5031 1231 5057 4764 5044 4764 5018 4755 4961 1326 4948 1322 4948 1317 4948 1226 4970 1231 5031"/>
+                        </Shape>
+                        <String CONTENT="relations, the Chukchee marriage-customs may have been adopted to some"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l34" HPOS="1222" VPOS="5074" WIDTH="3538" HEIGHT="104" BASELINE="1226 5148 4760 5135" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5148 1226 5178 4755 5165 4760 5135 4747 5074 1222 5083 1226 5148"/>
+                        </Shape>
+                        <String CONTENT="extent by the Koryak; but, on the other hand, the Chukchee, who roam at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l35" HPOS="1222" VPOS="5178" WIDTH="3533" HEIGHT="134" BASELINE="1226 5273 4755 5252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5273 1226 5312 4751 5286 4755 5252 4747 5191 2635 5178 2631 5178 2627 5178 2579 5200 2007 5182 2002 5182 1998 5182 1920 5204 1543 5187 1539 5187 1222 5208 1226 5273"/>
+                        </Shape>
+                        <String CONTENT="present among the Koryak of the Parapol Dol, and whom I had occasion"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l36" HPOS="1226" VPOS="5304" WIDTH="3525" HEIGHT="134" BASELINE="1231 5390 4751 5373" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 5390 1231 5416 1981 5438 1985 5438 1989 5438 2041 5416 2579 5434 2583 5434 2588 5434 2592 5434 2622 5412 2960 5429 2965 5429 3268 5408 3624 5429 3628 5429 3632 5429 3693 5408 3797 5429 3802 5429 3806 5429 3875 5403 4005 5425 4010 5429 4378 5429 4378 5425 4382 5425 4387 5425 4417 5403 4443 5425 4447 5425 4452 5425 4456 5429 4747 5429 4751 5373 4742 5317 2111 5304 2106 5304 2102 5304 2098 5304 2072 5325 1261 5308 1257 5308 1252 5308 1248 5308 1226 5321 1231 5390"/>
+                        </Shape>
+                        <String CONTENT="to see, exchange their wives with neither relatives nor neighbors, having"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l37" HPOS="1222" VPOS="5421" WIDTH="1960" HEIGHT="138" BASELINE="1226 5512 3182 5499" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5512 1226 5538 1434 5559 1439 5559 1599 5538 2020 5555 2024 5555 2154 5533 3177 5533 3182 5499 3173 5438 1872 5421 1868 5421 1864 5421 1794 5442 1313 5425 1309 5425 1304 5425 1222 5447 1226 5512"/>
+                        </Shape>
+                        <String CONTENT="adopted the Koryak views on this subject."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l38" HPOS="1439" VPOS="5538" WIDTH="3321" HEIGHT="117" BASELINE="1443 5624 4760 5616" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1443 5624 1443 5655 4755 5646 4760 5616 4751 5559 3099 5538 3095 5538 2956 5559 1482 5542 1478 5542 1473 5542 1469 5542 1439 5555 1443 5624"/>
+                        </Shape>
+                        <String CONTENT="Of course, even among the Koryak, adultery is met with, though less"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l39" HPOS="1226" VPOS="5659" WIDTH="3534" HEIGHT="121" BASELINE="1231 5750 4760 5733" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 5750 1231 5780 4755 5763 4760 5733 4751 5676 2995 5659 2991 5659 2986 5659 2913 5681 1252 5668 1248 5668 1244 5668 1239 5668 1239 5672 1226 5681 1231 5750"/>
+                        </Shape>
+                        <String CONTENT="frequently than among civilized peoples, but never with connivance of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l40" HPOS="1231" VPOS="5772" WIDTH="3524" HEIGHT="125" BASELINE="1235 5871 4755 5854" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5871 1235 5897 4751 5884 4755 5854 4747 5793 3875 5772 3871 5772 3867 5772 3823 5793 3013 5776 3008 5776 3004 5776 2921 5802 1231 5802 1235 5871"/>
+                        </Shape>
+                        <String CONTENT="husband. In former times, a wife’s faithlessness would often lead to bloody"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l41" HPOS="1226" VPOS="5897" WIDTH="3534" HEIGHT="117" BASELINE="1231 5984 4760 5971" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 5984 1231 6014 4755 6001 4760 5971 4751 5915 2406 5897 2401 5897 2397 5897 2345 5919 1400 5902 1395 5902 1226 5923 1231 5984"/>
+                        </Shape>
+                        <String CONTENT="retribution. Nowadays the husband casts out or thrashes the faithless wife"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l42" HPOS="1231" VPOS="6019" WIDTH="3529" HEIGHT="117" BASELINE="1235 6105 4760 6092" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 6105 1235 6136 4755 6123 4760 6092 4751 6036 2410 6019 2406 6019 2401 6019 2358 6040 1322 6023 1317 6023 1313 6023 1231 6045 1235 6105"/>
+                        </Shape>
+                        <String CONTENT="without mercy, but he does not touch her lover. I know of one case in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l43" HPOS="1434" VPOS="6218" WIDTH="3326" HEIGHT="91" BASELINE="1434 6274 4760 6274" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 6274 1434 6305 4755 6309 4760 6274 4760 6218 1434 6218 1434 6274"/>
+                        </Shape>
+                        <String CONTENT="¹ See Krasheninnikoff, II, p. 202. ² A. G. Morice, The Canadian Dénés (Annual Archæological Report,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l47" HPOS="1231" VPOS="6309" WIDTH="780" HEIGHT="113" BASELINE="1231 6361 2011 6361" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 6361 1231 6391 1482 6417 1486 6422 1742 6422 1742 6417 1747 6417 1751 6417 1786 6396 1920 6417 1924 6417 1929 6417 2011 6391 2011 6361 2011 6309 1231 6309 1231 6361"/>
+                        </Shape>
+                        <String CONTENT="Toronto, 1905, p. 196)."/>
+                    </TextLine>
+
+                <TextLine ID="mz_2-422_l44" HPOS="2128" VPOS="6296" WIDTH="707" HEIGHT="117" BASELINE="2132 6352 2835 6361" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2132 6352 2128 6378 2223 6409 2228 6409 2232 6409 2475 6387 2510 6413 2514 6413 2518 6413 2523 6413 2830 6387 2835 6361 2830 6305 2132 6296 2132 6352"/>
+                        </Shape>
+                        <String CONTENT="³ See Part I, p. 134."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l45" HPOS="2969" VPOS="6300" WIDTH="642" HEIGHT="113" BASELINE="2969 6352 3611 6352" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2969 6352 2969 6378 3182 6413 3186 6413 3385 6391 3463 6413 3468 6413 3472 6413 3611 6378 3611 6352 3611 6300 2969 6300 2969 6352"/>
+                        </Shape>
+                        <String CONTENT="⁴ Ihid., I, p. 248."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-422_l46" HPOS="3697" VPOS="6300" WIDTH="1058" HEIGHT="91" BASELINE="3697 6352 4755 6352" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3697 6352 3697 6391 4755 6391 4755 6352 4755 6300 3697 6300 3697 6352"/>
+                        </Shape>
+                        <String CONTENT="⁵ See Krasheninnikoff, II, p. 221."/>
+                    </TextLine>
+
+                    
+                    </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

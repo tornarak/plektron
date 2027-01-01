@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-348.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-348.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-348" HPOS="1183" VPOS="1144" WIDTH="3564" HEIGHT="5260"><TextLine ID="mz_2-348_l1" HPOS="1187" VPOS="1144" WIDTH="208" HEIGHT="143" BASELINE="1192 1230 1395 1239" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1278 1152 1235 1148 1235 1144 1192 1161 1192 1230 1187 1256 1287 1287 1291 1287 1296 1287 1391 1265 1395 1239 1395 1178 1287 1152 1278 1152"/>
+                        </Shape>
+                        <String CONTENT="682"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l2" HPOS="2354" VPOS="1170" WIDTH="1213" HEIGHT="117" BASELINE="2358 1248 3567 1239" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3524 1170 2380 1174 2354 1191 2358 1248 2358 1287 3563 1274 3567 1239 3554 1187 3524 1170"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l3" HPOS="1183" VPOS="1365" WIDTH="3546" HEIGHT="117" BASELINE="1187 1451 4729 1443" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4695 1382 4651 1382 4647 1378 1226 1365 1222 1365 1218 1365 1213 1365 1183 1378 1187 1451 1187 1477 4721 1482 4729 1443 4721 1382 4695 1382"/>
+                        </Shape>
+                        <String CONTENT="than animals. Frequently the designs are made up of such small pieces,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l4" HPOS="1187" VPOS="1490" WIDTH="3542" HEIGHT="113" BASELINE="1192 1573 4729 1555" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 1529 1192 1573 1192 1603 4725 1590 4729 1555 4721 1499 1222 1490 1218 1490 1213 1490 1209 1490 1187 1529"/>
+                        </Shape>
+                        <String CONTENT="that it is surprising how such tedious work can be done at all. Not every"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l5" HPOS="1187" VPOS="1603" WIDTH="3542" HEIGHT="117" BASELINE="1192 1689 4729 1681" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 1689 1192 1720 4725 1715 4729 1681 4721 1625 3294 1603 3290 1603 1187 1629 1192 1689"/>
+                        </Shape>
+                        <String CONTENT="woman can cut out figures. There are specialists among them who supply"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l6" HPOS="1187" VPOS="1746" WIDTH="616" HEIGHT="117" BASELINE="1192 1806 1803 1802" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 1776 1192 1806 1192 1841 1586 1863 1591 1863 1799 1837 1803 1802 1790 1746 1200 1746 1187 1776"/>
+                        </Shape>
+                        <String CONTENT="these figures."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l7" HPOS="1400" VPOS="1837" WIDTH="3334" HEIGHT="121" BASELINE="1404 1928 4734 1915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 1928 1404 1958 4729 1945 4734 1915 4725 1858 3624 1837 3619 1837 3615 1837 3611 1837 3576 1858 2544 1841 2540 1841 2536 1841 2492 1863 1430 1845 1426 1845 1421 1845 1417 1845 1400 1858 1404 1928"/>
+                        </Shape>
+                        <String CONTENT="On some coats made of skin without hair, designs are also formed by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l8" HPOS="1187" VPOS="1958" WIDTH="3547" HEIGHT="122" BASELINE="1192 2049 4734 2032" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 2049 1192 2080 4729 2062 4734 2032 4725 1975 2986 1958 2982 1958 2978 1958 2921 1980 2193 1962 2189 1962 1187 1988 1192 2049"/>
+                        </Shape>
+                        <String CONTENT="small tufts of hair of young seal dyed red, which are sewed on in rows or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l9" HPOS="1187" VPOS="2075" WIDTH="3547" HEIGHT="130" BASELINE="1192 2171 4734 2153" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 2171 1192 2205 4729 2188 4734 2153 4725 2097 4330 2075 4326 2075 1187 2101 1192 2171"/>
+                        </Shape>
+                        <String CONTENT="in straight lines and zigzags, the tufts appearing like red spots on the white"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l10" HPOS="1187" VPOS="2197" WIDTH="3547" HEIGHT="121" BASELINE="1192 2288 4734 2275" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 2288 1192 2318 4729 2305 4734 2275 4725 2218 3849 2197 3845 2197 3472 2223 1187 2223 1192 2288"/>
+                        </Shape>
+                        <String CONTENT="background of the coat. Such tufts are also used to make triangular forms"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l11" HPOS="1187" VPOS="2318" WIDTH="3551" HEIGHT="139" BASELINE="1192 2409 4738 2400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 2409 1192 2435 2497 2457 2501 2457 2791 2435 2887 2457 2891 2457 2895 2457 2900 2457 2969 2431 3147 2452 3151 2452 3268 2431 3780 2431 3862 2452 3867 2452 3871 2452 3875 2452 3880 2452 3910 2431 4040 2452 4044 2452 4421 2431 4690 2452 4695 2452 4699 2452 4703 2452 4738 2426 4738 2400 4729 2340 2986 2318 2982 2318 2978 2318 2973 2318 2947 2340 1469 2322 1465 2322 1187 2344 1192 2409"/>
+                        </Shape>
+                        <String CONTENT="on white or black backgrounds by being sewed in as described before"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l12" HPOS="1187" VPOS="2444" WIDTH="711" HEIGHT="138" BASELINE="1187 2526 1898 2526" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2526 1187 2561 1209 2582 1213 2582 1218 2582 1222 2582 1387 2556 1508 2582 1513 2582 1517 2582 1617 2556 1842 2582 1846 2582 1851 2582 1855 2582 1898 2556 1898 2526 1898 2465 1842 2444 1838 2444 1833 2444 1586 2465 1430 2444 1426 2444 1283 2465 1231 2444 1226 2444 1222 2444 1218 2444 1213 2444 1187 2461 1187 2526"/>
+                        </Shape>
+                        <String CONTENT="(see Fig. 210)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l13" HPOS="1400" VPOS="2556" WIDTH="3338" HEIGHT="126" BASELINE="1404 2652 4738 2639" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 2652 1404 2682 4734 2669 4738 2639 4729 2578 4196 2556 4192 2556 1400 2578 1404 2652"/>
+                        </Shape>
+                        <String CONTENT="Long narrow strips of skin, almost like fringe, appear sometimes in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l14" HPOS="1183" VPOS="2699" WIDTH="3542" HEIGHT="117" BASELINE="1187 2769 4725 2760" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2769 1187 2795 2358 2816 2362 2816 2367 2816 2427 2795 2683 2816 2687 2816 2692 2816 2696 2816 2726 2795 4721 2795 4725 2760 4716 2699 1183 2699 1187 2769"/>
+                        </Shape>
+                        <String CONTENT="long strips of embroidery along the lower border of coats (see Fig. 210)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l15" HPOS="1196" VPOS="2799" WIDTH="3546" HEIGHT="121" BASELINE="1200 2890 4742 2877" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2890 1200 2920 4738 2907 4742 2877 4729 2799 1196 2812 1200 2890"/>
+                        </Shape>
+                        <String CONTENT="These are generally caught in the same way as the fringe at the bottom of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l16" HPOS="1183" VPOS="2916" WIDTH="3555" HEIGHT="121" BASELINE="1187 3007 4738 2998" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3007 1187 3037 4734 3029 4738 2998 4729 2942 4356 2916 4352 2916 4044 2938 3979 2916 3975 2916 3971 2916 3966 2916 3923 2938 3880 2916 3875 2916 3871 2916 3867 2916 3815 2938 3680 2916 3676 2916 3671 2916 3667 2916 3637 2938 3576 2916 3572 2916 3567 2916 3455 2938 3381 2916 3377 2916 3372 2916 3221 2938 3160 2916 3156 2916 3151 2916 2956 2942 2826 2920 2822 2920 2817 2920 2735 2942 2709 2920 2705 2920 2700 2920 2696 2920 2328 2942 2263 2920 2258 2920 2254 2920 2250 2920 2245 2920 2215 2946 1937 2946 1755 2920 1751 2920 1348 2942 1235 2920 1231 2920 1226 2920 1222 2920 1183 2938 1187 3007"/>
+                        </Shape>
+                        <String CONTENT="the coat, which was described before, each strip of skin being caught sepa-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l17" HPOS="1187" VPOS="3042" WIDTH="3560" HEIGHT="134" BASELINE="1192 3128 4747 3115" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3128 1192 3154 1812 3176 1816 3176 4742 3146 4747 3115 4738 3042 2540 3042 2536 3042 2158 3063 1304 3046 1300 3046 1187 3068 1192 3128"/>
+                        </Shape>
+                        <String CONTENT="rately. In the coat here referred to, they consist of long narrow strips of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l18" HPOS="1187" VPOS="3159" WIDTH="2740" HEIGHT="117" BASELINE="1187 3241 3927 3241" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3241 1187 3276 3927 3276 3927 3241 3927 3185 3750 3159 3745 3159 3589 3185 3411 3185 3385 3159 3381 3159 3377 3159 3372 3159 3368 3159 3312 3180 3277 3159 3273 3159 3268 3159 3264 3159 3147 3180 2926 3159 2921 3159 2718 3180 2583 3159 2579 3159 2423 3180 2371 3159 2367 3159 2362 3159 2358 3159 2310 3185 2067 3185 2020 3159 2015 3159 2011 3159 2007 3159 1959 3180 1851 3159 1846 3159 1734 3180 1599 3159 1595 3159 1187 3176 1187 3241"/>
+                        </Shape>
+                        <String CONTENT="bare white skin decorated with equidistant black cross-lines."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l19" HPOS="1417" VPOS="3289" WIDTH="3321" HEIGHT="108" BASELINE="1417 3362 4738 3362" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1417 3362 1417 3397 4738 3397 4738 3362 4738 3302 1417 3289 1417 3362"/>
+                        </Shape>
+                        <String CONTENT="Tassels consisting of bare skin are made of long pieces of skin slit up"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l20" HPOS="1183" VPOS="3397" WIDTH="3555" HEIGHT="117" BASELINE="1187 3488 4738 3475" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3488 1187 3514 4734 3505 4738 3475 4729 3418 3763 3397 3758 3397 3533 3418 2843 3401 2839 3401 1183 3423 1187 3488"/>
+                        </Shape>
+                        <String CONTENT="into from five to eight narrow strips, which are sewed on flat to the back"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l21" HPOS="1187" VPOS="3514" WIDTH="3551" HEIGHT="125" BASELINE="1192 3605 4738 3592" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3605 1192 3635 4729 3639 4738 3592 4729 3535 3598 3514 3593 3514 3485 3535 1369 3522 1365 3522 1187 3544 1192 3605"/>
+                        </Shape>
+                        <String CONTENT="or front of the coat. Generally these are arranged in rows, the strips being"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l22" HPOS="1183" VPOS="3635" WIDTH="3555" HEIGHT="121" BASELINE="1187 3726 4738 3713" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3726 1187 3756 4734 3743 4738 3713 4729 3657 3658 3635 3654 3635 3507 3657 1430 3644 1426 3644 1183 3665 1187 3726"/>
+                        </Shape>
+                        <String CONTENT="sewed on in pairs or in groups of three, four, or five. Sometimes tassels"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l23" HPOS="1183" VPOS="3752" WIDTH="3555" HEIGHT="121" BASELINE="1187 3847 4738 3834" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3847 1187 3873 4734 3860 4738 3834 4729 3778 4465 3752 4460 3752 4352 3774 4304 3752 4300 3752 4296 3752 4161 3774 4101 3752 4096 3752 4092 3752 4088 3752 4010 3774 3953 3752 3949 3752 3945 3752 3940 3752 3936 3752 3906 3778 3723 3778 3567 3752 3563 3752 3559 3752 3489 3778 2488 3756 2484 3756 2250 3782 1898 3761 1894 3761 1890 3761 1846 3782 1777 3761 1773 3761 1768 3761 1656 3782 1565 3761 1560 3761 1556 3761 1183 3787 1187 3847"/>
+                        </Shape>
+                        <String CONTENT="are made of threads of reindeer or elk¹ sinew, white or dyed red. Some-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l24" HPOS="1187" VPOS="3869" WIDTH="3551" HEIGHT="130" BASELINE="1192 3969 4738 3951" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3969 1192 3999 4734 3982 4738 3951 4729 3891 3862 3869 3858 3869 3854 3869 3849 3869 3823 3891 1231 3882 1226 3882 1222 3882 1218 3882 1187 3895 1192 3969"/>
+                        </Shape>
+                        <String CONTENT="times tufts of hair of young seal dyed red are tied for quite a distance down"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l25" HPOS="1192" VPOS="4021" WIDTH="3542" HEIGHT="100" BASELINE="1192 4081 4734 4081" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 4081 1192 4108 4729 4121 4734 4081 4734 4021 1192 4021 1192 4081"/>
+                        </Shape>
+                        <String CONTENT="the base of the tassel, thus producing the effect of fur tassels with string"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l26" HPOS="1192" VPOS="4112" WIDTH="3550" HEIGHT="121" BASELINE="1196 4207 4742 4194" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4207 1196 4233 4738 4225 4742 4194 4734 4129 4352 4112 4348 4112 4343 4112 4274 4134 4213 4112 4209 4112 4205 4112 3966 4134 3897 4112 3893 4112 3888 4112 3884 4112 3815 4134 3728 4112 3723 4112 3719 4112 3715 4112 3671 4134 3489 4116 3485 4116 3212 4138 3143 4116 3138 4116 3134 4116 2939 4138 2778 4116 2774 4116 2544 4138 2419 4116 2414 4116 2410 4116 2406 4116 2367 4142 2206 4121 2202 4121 1643 4142 1573 4121 1569 4121 1565 4121 1421 4142 1335 4121 1330 4121 1326 4121 1192 4147 1196 4207"/>
+                        </Shape>
+                        <String CONTENT="ends. A more complex fur tassel is made up of small pieces of white and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l27" HPOS="1192" VPOS="4238" WIDTH="3550" HEIGHT="125" BASELINE="1196 4324 4742 4311" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4324 1196 4350 4703 4363 4708 4363 4712 4363 4716 4363 4742 4342 4742 4311 4734 4255 2397 4238 2393 4238 2280 4259 1231 4242 1226 4242 1222 4242 1218 4242 1192 4255 1196 4324"/>
+                        </Shape>
+                        <String CONTENT="dark reindeer-fur, the ends of each piece being sewed together so that it"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l28" HPOS="1192" VPOS="4359" WIDTH="3542" HEIGHT="117" BASELINE="1196 4441 4734 4428" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4441 1196 4476 4729 4463 4734 4428 4725 4372 1218 4359 1213 4359 1209 4359 1205 4359 1205 4363 1192 4372 1196 4441"/>
+                        </Shape>
+                        <String CONTENT="forms a bell-shaped bead, which is wider open at one end than at the other."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l29" HPOS="1200" VPOS="4493" WIDTH="3538" HEIGHT="100" BASELINE="1200 4558 4738 4558" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 4558 1200 4593 4734 4593 4738 4558 4734 4502 1200 4493 1200 4558"/>
+                        </Shape>
+                        <String CONTENT="These are strung on a strip of skin, to which they are attached so that they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l30" HPOS="1192" VPOS="4610" WIDTH="3542" HEIGHT="126" BASELINE="1196 4684 4734 4667" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4684 1196 4714 1686 4736 1690 4736 1695 4736 1699 4736 1729 4714 2362 4732 2367 4732 2371 4732 2375 4732 2406 4710 2874 4710 2952 4732 2956 4732 2960 4732 3377 4706 3433 4727 3437 4727 3442 4727 3446 4727 3515 4706 3585 4727 3589 4727 3593 4727 3789 4706 4079 4723 4083 4723 4187 4701 4673 4723 4677 4723 4682 4723 4734 4697 4734 4667 4721 4610 1192 4623 1196 4684"/>
+                        </Shape>
+                        <String CONTENT="cannot slip off. In many cases the upper part of these fur-bead tassels con-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l31" HPOS="1192" VPOS="4714" WIDTH="3542" HEIGHT="139" BASELINE="1196 4801 4734 4788" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4801 1196 4831 1855 4853 1859 4853 1968 4831 2154 4853 2158 4853 2163 4853 2167 4853 2202 4831 3455 4844 3459 4844 3906 4823 4486 4844 4491 4844 4495 4844 4573 4823 4686 4844 4690 4844 4695 4844 4699 4844 4734 4818 4734 4788 4725 4732 2375 4714 2371 4714 2223 4736 1248 4719 1244 4719 1239 4719 1192 4736 1196 4801"/>
+                        </Shape>
+                        <String CONTENT="sists of a single strip which divides farther down. In one coat (70/2964) the fur"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l32" HPOS="1196" VPOS="4853" WIDTH="3542" HEIGHT="104" BASELINE="1200 4922 4738 4909" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 4922 1200 4957 4734 4944 4738 4909 4729 4853 1196 4853 1200 4922"/>
+                        </Shape>
+                        <String CONTENT="beads are so small, and trimmed down so regularly, that they almost appear"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l33" HPOS="1187" VPOS="4953" WIDTH="3551" HEIGHT="121" BASELINE="1192 5044 4738 5031" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5044 1192 5074 4734 5061 4738 5031 4729 4974 4209 4953 4205 4953 1187 4974 1192 5044"/>
+                        </Shape>
+                        <String CONTENT="like bone beads. In some cases glass beads are strung on with the fur"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l34" HPOS="1192" VPOS="5100" WIDTH="342" HEIGHT="95" BASELINE="1192 5156 1534 5156" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5156 1192 5195 1534 5195 1534 5156 1534 5100 1192 5100 1192 5156"/>
+                        </Shape>
+                        <String CONTENT="tassels."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l35" HPOS="1404" VPOS="5208" WIDTH="3338" HEIGHT="104" BASELINE="1408 5282 4742 5269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 5282 1408 5312 4738 5299 4742 5269 4729 5208 1404 5217 1408 5282"/>
+                        </Shape>
+                        <String CONTENT="On some of the dyed dancing-garments the ornamentation consists prin-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l36" HPOS="1192" VPOS="5312" WIDTH="3546" HEIGHT="122" BASELINE="1196 5403 4738 5390" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5403 1196 5434 4734 5421 4738 5390 4729 5330 2384 5312 2380 5312 2375 5312 2332 5334 1252 5317 1248 5317 1244 5317 1192 5334 1196 5403"/>
+                        </Shape>
+                        <String CONTENT="cipally of white skin appliqué on the red background of the garment. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l37" HPOS="1196" VPOS="5438" WIDTH="3546" HEIGHT="126" BASELINE="1200 5529 4742 5512" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 5529 1200 5564 4738 5538 4742 5512 4734 5451 2085 5438 2080 5438 2076 5438 2028 5460 1300 5442 1296 5442 1196 5464 1200 5529"/>
+                        </Shape>
+                        <String CONTENT="principal designs that occur in this form are rows of triangles. The same"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l38" HPOS="1196" VPOS="5555" WIDTH="3538" HEIGHT="117" BASELINE="1200 5637 4734 5624" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 5637 1200 5672 4729 5659 4734 5624 4721 5555 1196 5568 1200 5637"/>
+                        </Shape>
+                        <String CONTENT="kind of triangles occur commonly on the fur coats with embroidered borders.²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l39" HPOS="1196" VPOS="5676" WIDTH="3538" HEIGHT="135" BASELINE="1200 5759 4734 5750" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 5759 1200 5789 2302 5811 2306 5811 2410 5789 2960 5806 2965 5806 3260 5785 3429 5806 3433 5806 3437 5806 3442 5806 3476 5785 3979 5785 4218 5806 4222 5811 4222 5806 4456 5785 4625 5806 4630 5806 4634 5806 4734 5780 4734 5750 4725 5694 1231 5676 1226 5676 1222 5676 1218 5676 1196 5689 1200 5759"/>
+                        </Shape>
+                        <String CONTENT="Other designs in appliqué-work are shown in Fig. 200. For designs in appli-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l40" HPOS="1205" VPOS="5819" WIDTH="2718" HEIGHT="113" BASELINE="1205 5876 3923 5876" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5876 1205 5915 1226 5932 1231 5932 1235 5932 1239 5932 1387 5910 3099 5910 3186 5932 3190 5932 3195 5932 3299 5910 3624 5932 3628 5932 3632 5932 3693 5910 3867 5932 3871 5932 3875 5932 3923 5906 3923 5876 3923 5819 1205 5819 1205 5876"/>
+                        </Shape>
+                        <String CONTENT="qué see also the woman’s coat shown in Fig. 116, p. 589."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l41" HPOS="1400" VPOS="6066" WIDTH="3342" HEIGHT="96" BASELINE="1400 6123 4742 6123" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4738 6079 4734 6066 1400 6066 1400 6123 1400 6162 4742 6162 4742 6123 4742 6066 4738 6066 4738 6079"/>
+                        </Shape>
+                        <String CONTENT="¹ It should be noted that the Koryak obtain elk sinew or hair for ornamentation from the Chukchee, Tungus,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l42" HPOS="1196" VPOS="6144" WIDTH="1738" HEIGHT="91" BASELINE="1200 6201 2934 6209" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 6201 1196 6227 2926 6235 2934 6209 2930 6153 1200 6144 1200 6201"/>
+                        </Shape>
+                        <String CONTENT="or Yukaghir, as there are no elks in their own territory."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l43" HPOS="1400" VPOS="6218" WIDTH="3338" HEIGHT="100" BASELINE="1404 6274 4738 6283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 6274 1400 6309 4729 6318 4738 6283 4734 6227 1404 6218 1404 6274"/>
+                        </Shape>
+                        <String CONTENT="² Similar patterns occur in the decoration of Greenland garments. They are made in appliqué-work, which,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-348_l44" HPOS="1196" VPOS="6309" WIDTH="2293" HEIGHT="95" BASELINE="1196 6361 3489 6361" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 6361 1196 6404 3489 6404 3489 6361 3489 6309 1196 6309 1196 6361"/>
+                        </Shape>
+                        <String CONTENT="however, is never caught in the seams, nor woven. It is simply sewed on."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

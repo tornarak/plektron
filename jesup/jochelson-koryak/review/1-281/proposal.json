@@ -1,0 +1,176 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "237"
+  },
+  "2": {
+   "text": "say so.” — “Well,” asked the old woman, “what ails your father?” — “He"
+  },
+  "3": {
+   "text": "has pain all over his body. He has grown quite thin, only his bones are"
+  },
+  "4": {
+   "text": "left.” — “Your father and mother are both shamans, and they cannot master"
+  },
+  "5": {
+   "text": "the kamaks!” said the old woman. She then drew out a hare’s head and"
+  },
+  "6": {
+   "text": "gave it to Emeˊmqut. “Take it over to the kamaks’ house and throw it in",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "gave it to {Eme'mqut}. “Take it over to the kamaks’ house and throw it in"
+  },
+  "7": {
+   "text": "there. If nothing happens, come back to me.” Emeˊmqut took the hare’s",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "there. If nothing happens, come back to me.” {Eme'mqut} took the hare’s"
+  },
+  "8": {
+   "text": "head, went to the kamaks, and looked into the house. They were still sitting"
+  },
+  "9": {
+   "text": "by the hearth, and talking. The kamak-woman was saying, “You must kill"
+  },
+  "10": {
+   "text": "him to-morrow, by all means.” After she had said this, Emeˊmqut threw the",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "him to-morrow, by all means.” After she had said this, {Eme'mqut} threw the"
+  },
+  "11": {
+   "text": "hare’s head into the house. The kamak and his wife seized their little son,"
+  },
+  "12": {
+   "text": "and disappeared in the fire. Emeˊmqut let himself down into the house, took",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "and disappeared in the fire. {Eme'mqut} let himself down into the house, took"
+  },
+  "13": {
+   "text": "the hare’s head, put it on the hearth, and got away."
+  },
+  "14": {
+   "text": "“My father will die, nevertheless,” he thought on the way. Far from the"
+  },
+  "15": {
+   "text": "house he could hear his father groaning; but when he came nearer to the"
+  },
+  "16": {
+   "text": "house, the groans had ceased. “Now my father is dead,” he said. He reached"
+  },
+  "17": {
+   "text": "the roof of the house, looked into the entrance-opening, and saw his father"
+  },
+  "18": {
+   "text": "sitting by the fire, and heard him say to his mother, “I am completely recovered.”"
+  },
+  "19": {
+   "text": "But Mitiˊ replied, “This is only the temporary relief from the disease which",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "But {Miti'} replied, “This is only the temporary relief from the disease which"
+  },
+  "20": {
+   "text": "takes place before death occurs.” As soon as Emeˊmqut heard the cheerful",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "takes place before death occurs.” As soon as {Eme'mqut} heard the cheerful"
+  },
+  "21": {
+   "text": "words of his father, instead of descending the ladder, he jumped into the"
+  },
+  "22": {
+   "text": "house. He said to his father, “I have killed all the kamaks, now you will"
+  },
+  "23": {
+   "text": "be well.” — “If you have really killed all the kamaks, my son, then you are"
+  },
+  "24": {
+   "text": "right, I shall not be ill any more.” Big-Raven recovered completely and lived"
+  },
+  "25": {
+   "text": "as before."
+  },
+  "26": {
+   "text": "Told by Anne Qačiˊlqut, a Koryak woman, in the village",
+   "native": "Qačiˊlqut",
+   "resolved": "č = c+U+030C | ˊ = U+02CA",
+   "as_typed": "Told by Anne {Qac^i'lqut}, a Koryak woman, in the village"
+  },
+  "27": {
+   "text": "of Kamneskoye, November, 1900."
+  },
+  "28": {
+   "text": "75. Big-Light and the Kamaks."
+  },
+  "29": {
+   "text": "It was in the time when Emeˊmqut lived, and his father Big-Raven (Qui-",
+   "native": "Emeˊmqut Qui-",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "It was in the time when {Eme'mqut} lived, and his father Big-Raven (Qui-"
+  },
+  "30": {
+   "text": "kɪnn˙aˊqu) lived with him. Emeˊmqut married Grass-Woman (Veᵋˊai), the",
+   "native": "kɪnn˙aˊqu Emeˊmqut Veᵋˊai",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA | ᵋ = U+1D4B",
+   "doubt": {
+    "Veᵋˊai": "ᵋ may be ᵉ"
+   },
+   "as_typed": "{?ki_nn*a'qu}) lived with him. {Eme'mqut} married Grass-Woman ({?Vee_1'ai}), the",
+   "second": {
+    "87": {
+     "read": "(Veᵋˊai),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "daughter of Root-Man (Tatqaˊhɪčñɪn), from up the river. Emeˊmqut had a",
+   "native": "Tatqaˊhɪčñɪn Emeˊmqut",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | č = c+U+030C | ñ = n+U+0303",
+   "as_typed": "daughter of Root-Man ({?Tatqa'hi_c^n~i_n}), from up the river. {Eme'mqut} had a"
+  },
+  "32": {
+   "text": "little brother by the name of Big-Light (Qeskɪn˙aˊqu). Soon Grass-Woman",
+   "native": "Qeskɪn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "as_typed": "little brother by the name of Big-Light ({Qeski_n*a'qu}). Soon Grass-Woman"
+  },
+  "33": {
+   "text": "gave birth to a son, whom they called Born-again (Toˊñovet). Both boys",
+   "native": "Toˊñovet",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "gave birth to a son, whom they called Born-again ({?To'n~ovet}). Both boys"
+  },
+  "34": {
+   "text": "grew up together. When they were grown up, they went hunting and killed"
+  },
+  "35": {
+   "text": "a reindeer. Soon after that, Born-again killed another fat reindeer. Grass-"
+  },
+  "36": {
+   "text": "Woman pulled off the skin, and cut up the reindeer. Then she said, “If my"
+  },
+  "37": {
+   "text": "fathers, [i. e., parents] could taste this! I never saw such fat meat in my life!”"
+  },
+  "38": {
+   "text": "Big-Raven heard this, and said to Big-Light, “Go with your nephew to"
+  },
+  "39": {
+   "text": "Root-Man, and take him some of the reindeer-meat. Go up the river, but"
+  },
+  "40": {
+   "text": "on your way back avoid the river.” Big-Light and Born-again prepared for"
+  }
+ }
+}

@@ -1,0 +1,220 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "236"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "woman he shouted, “Come, come! I have killed all your folks.” Then he"
+  },
+  "3": {
+   "text": "said to Mitiˊ, “You are both of you women: you shall fight with her. Here",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "said to {Miti'}, “You are both of you women: you shall fight with her. Here"
+  },
+  "4": {
+   "text": "is father’s wooden knife. Stab her with it.” The kamak-woman came down.",
+   "native": "kamak",
+   "as_printed": {
+    "kamak": "kamak-woman"
+   },
+   "second": {
+    "73": {
+     "read": "kamak-woman",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "Mitiˊ was frightened, and, horror-struck, she shouted to her husband, “Khot,",
+   "native": "Mitiˊ Khot",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "{Miti'} was frightened, and, horror-struck, she shouted to her husband, “Khot,"
+  },
+  "6": {
+   "text": "khot! where shall I stab her? Khot, khot! where shall I stab her?” Then",
+   "native": "khot Khot khot"
+  },
+  "7": {
+   "text": "she threw herself upon the old woman, but she could not master her. Out"
+  },
+  "8": {
+   "text": "of sheer terror, she could not hit her. Then the old man himself jumped up."
+  },
+  "9": {
+   "text": "He said to Mitiˊ, “You are so ready to get angry with me, and now you",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "He said to {Miti'}, “You are so ready to get angry with me, and now you"
+  },
+  "10": {
+   "text": "have not courage enough to kill her.” He took the wooden knife, and killed"
+  },
+  "11": {
+   "text": "the kamak-woman. Then he said to his sons, “Now you can go about every-",
+   "native": "kamak",
+   "as_printed": {
+    "kamak": "kamak-woman"
+   },
+   "second": {
+    "9": {
+     "read": "kamak-woman.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "where unhindered, I have killed all the kamaks.”",
+   "native": "kamaks"
+  },
+  "13": {
+   "text": "Told by Anne Qačiˊlqut, a Koryak woman, in the village",
+   "native": "Qačiˊlqut",
+   "resolved": "č = c+U+030C | ˊ = U+02CA",
+   "as_typed": "Told by Anne {Qac^i'lqut}, a Koryak woman, in the village"
+  },
+  "14": {
+   "text": "of Kamenskoye, November 1900."
+  },
+  "15": {
+   "text": "74. How Emeˊmqut killed the Kamaks.",
+   "native": "Emeˊmqut Kamaks",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "74. How {Eme'mqut} killed the Kamaks."
+  },
+  "16": {
+   "text": "It was in the time when Big-Raven (Quikɪnn˙aˊqu) lived. He became ill.",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "Quikɪnn˙aˊqu": "Big-Raven"
+   },
+   "as_typed": "It was in the time when Big-Raven ({Quiki_nn*a'qu}) lived. He became ill."
+  },
+  "17": {
+   "text": "His son Emeˊmqut was returning from his hunt; and when he was near their",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "His son {Eme'mqut} was returning from his hunt; and when he was near their"
+  },
+  "18": {
+   "text": "house, he heard his father’s loud groans. He spent some time at home, and"
+  },
+  "19": {
+   "text": "then went again into the open. On his way he came to an underground"
+  },
+  "20": {
+   "text": "dwelling. It was a house without a tiˊwotil.¹ He approached cautiously. He",
+   "native": "tiˊwotil",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "tiˊwotil": "A funnel-shaped structure — a sort of storm-roof — built above the entrance-opening in the underground house of the Maritime Koryak."
+   },
+   "as_typed": "dwelling. It was a house without a {?ti'wotil}.¹ He approached cautiously. He"
+  },
+  "21": {
+   "text": "looked in and saw a kamak-woman (kamaˊkeña) with her child sitting in the",
+   "native": "kamak kamaˊkeña",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "kamaˊkeña": "kamak-woman"
+   },
+   "as_typed": "looked in and saw a kamak-woman ({?kama'ken~a}) with her child sitting in the",
+   "as_printed": {
+    "kamak": "kamak-woman"
+   },
+   "second": {
+    "31": {
+     "read": "kamak-woman",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "house. The kamak was absent. Presently Emeˊmqut heard the kamak-woman",
+   "native": "kamak Emeˊmqut kamak",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "house. The kamak was absent. Presently {Eme'mqut} heard the kamak-woman"
+  },
+  "23": {
+   "text": "say, “He goes out hunting, and cannot bring any food home. It is a long time"
+  },
+  "24": {
+   "text": "since he first attacked him, but he cannot conquer him, and our son is starving.”"
+  },
+  "25": {
+   "text": "Suddenly Emeˊmqut saw the kamak step out from the hearth-fire. The kamak-",
+   "native": "Emeˊmqut kamak kamak",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "Suddenly {Eme'mqut} saw the kamak step out from the hearth-fire. The kamak-"
+  },
+  "26": {
+   "text": "woman shouted to him, “Again empty-handed! You go there every day, and"
+  },
+  "27": {
+   "text": "I instruct you, ‘Stab him in his ear and he will die,’ and still you cannot kill"
+  },
+  "28": {
+   "text": "him!” The kamak replied, “It is not easy to kill him: both he and his wife",
+   "native": "kamak"
+  },
+  "29": {
+   "text": "are shamans. They see me from whatever side I try to approach them.”"
+  },
+  "30": {
+   "text": "The kamak-woman said, “Get up early to-morrow morning and go to them.",
+   "native": "kamak",
+   "as_printed": {
+    "kamak": "kamak-woman"
+   },
+   "second": {
+    "9": {
+     "read": "kamak-woman",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "Attack him before sunrise. Again and again you come home empty-handed,"
+  },
+  "32": {
+   "text": "and your son is starving. He may die of starvation.” Emeˊmqut heard it",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "and your son is starving. He may die of starvation.” {Eme'mqut} heard it"
+  },
+  "33": {
+   "text": "all, and said, “It seems that my father will die to-morrow morning.”"
+  },
+  "34": {
+   "text": "He left the house of the kamaks, and, deeply absorbed in thought about",
+   "native": "kamaks"
+  },
+  "35": {
+   "text": "the impending death of his father, he went into the wilderness. Suddenly he saw"
+  },
+  "36": {
+   "text": "an old woman sitting at the foot of a steep hill. When she noticed him, she"
+  },
+  "37": {
+   "text": "said, “Why are you sad, good fellow?” — “I am sad,” he answered, “because"
+  },
+  "38": {
+   "text": "my father is going to be killed and devoured to-morrow. I heard the kamaks",
+   "native": "kamaks"
+  },
+  "39": {
+   "text": "¹ A funnel-shaped structure — a sort of storm-roof — built above the entrance-opening in the under-"
+  },
+  "40": {
+   "text": "ground house of the Maritime Koryak."
+  }
+ }
+}

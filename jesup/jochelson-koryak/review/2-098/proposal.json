@@ -1,0 +1,189 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "466"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "ings have no side-entrance, entrance-room, underground passage, or draught-"
+  },
+  "3": {
+   "text": "channel, like the underground houses of the palæ-Asiatics, Aleut, and Eskimo."
+  },
+  "4": {
+   "text": "Until quite recently underground winter dwellings were found among the"
+  },
+  "5": {
+   "text": "Shuswap,¹ the Thompson River Indians,² the Lillooet,³ on the lower course"
+  },
+  "6": {
+   "text": "of the Fraser River.⁴ Remains of ancient underground houses have been"
+  },
+  "7": {
+   "text": "found among the Chilcotin,⁵ in the Thompson River region,⁶ at Nicola Lake"
+  },
+  "8": {
+   "text": "(Athapascan), and in other places in the interior of British Columbia."
+  },
+  "9": {
+   "text": "Farther to the south we find underground houses of the Salish type"
+  },
+  "10": {
+   "text": "among the Indians on the Klamath Lakes, Oregon, and in northern California"
+  },
+  "11": {
+   "text": "among the Hupa⁷ and Maidu.⁸ It is interesting to note that the Indian coast",
+   "second": {
+    "16": {
+     "read": "Hupa⁷",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "31": {
+     "read": "Maidu.⁸ It",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "tribes, like the Tlingit, Tsimshian, Haida, whose myths bear the greatest"
+  },
+  "13": {
+   "text": "resemblance to those of the inhabitants of the underground houses on the"
+  },
+  "14": {
+   "text": "Asiatic side of the Pacific, now live in large wooden houses. The house,"
+  },
+  "15": {
+   "text": "however, has a smoke-hole similar to that of the underground house; and"
+  },
+  "16": {
+   "text": "in olden times the centre of the house was excavated.⁹",
+   "second": {
+    "89": {
+     "read": "excavated.⁹",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "From this short review of different types of underground or semi-"
+  },
+  "18": {
+   "text": "subterranean dwellings on both sides of the North Pacific, we may draw the"
+  },
+  "19": {
+   "text": "conclusion that the underground houses of the palæ-Asiatic tribes bear more"
+  },
+  "20": {
+   "text": "similarity to those of the Aleut and Alaskan Eskimo than to the underground"
+  },
+  "21": {
+   "text": "dwellings of the Northwestern Indians."
+  },
+  "22": {
+   "text": "It is difficult to admit the theory of independent invention for the con-"
+  },
+  "23": {
+   "text": "struction of the underground house over this whole area. It seems to me"
+  },
+  "24": {
+   "text": "that imitation played its part here, while the climatic conditions contributed"
+  },
+  "25": {
+   "text": "to the spread of underground dwellings."
+  },
+  "26": {
+   "text": "The Koryak underground house serves for a winter as well as for a"
+  },
+  "27": {
+   "text": "summer dwelling. As I said above, there are settlements in which people"
+  },
+  "28": {
+   "text": "live only during winter, and others which are inhabited only in summer."
+  },
+  "29": {
+   "text": "The houses of the summer and winter settlements are built alike. The use"
+  },
+  "30": {
+   "text": "of a dwelling for summer or for winter depends upon its being near the"
+  },
+  "31": {
+   "text": "seashore or up the river. The houses occupied only during summer are"
+  },
+  "32": {
+   "text": "called aleˊ-yan (“summer house”), and winter dwellings are called laˊxlañ-yan",
+   "native": "aleˊ-yan laˊxlañ-yan",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "aleˊ-yan": "summer house",
+    "laˊxlañ-yan": "winter house"
+   }
+  },
+  "33": {
+   "text": "(“winter house”)."
+  },
+  "34": {
+   "text": "The Maritime Koryak build their storehouses on platforms raised on"
+  },
+  "35": {
+   "text": "poles from four to six metres above the ground, so that dogs, bears, or other"
+  },
+  "36": {
+   "text": "beasts shall not steal their provisions. To build a storehouse (Plate XXI,"
+  },
+  "37": {
+   "text": "¹ See Sixth Report on the North-Western Tribes of Canada, etc., p. 635."
+  },
+  "38": {
+   "text": "² Teit, Vol. I of this series, p. 193 and Figs. 135, 136."
+  },
+  "39": {
+   "text": "³ Teit, The Lillooet Indians, p. 212."
+  },
+  "40": {
+   "text": "⁴ Sixth Report on the North-Western Tribes of Canada, p. 633."
+  },
+  "41": {
+   "text": "⁵ Twelfth Report on the North-Western Tribes of Canada, p. 646."
+  },
+  "42": {
+   "text": "⁶ Smith, Vol. I of this series, pp. 140, 414."
+  },
+  "43": {
+   "text": "⁷ See description by Schurz, Urgeschichte der Kultur, 1900, pp 422 423.",
+   "as_printed": {
+    "pp 422 423": "printed without periods or comma"
+   },
+   "second": {
+    "91": {
+     "read": "pp 422 423.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "44": {
+   "text": "⁸ Dixon, The Northern Maidu (Bulletin American Museum of Natural History, Vol. XVII, pp. 168 et seq.)",
+   "second": {
+    "0": {
+     "read": "⁸",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "45": {
+   "text": "⁹ Boas, Tribes of the North Pacific Coast (Annual Archæological Report, 1905, Toronto, p. 236).",
+   "second": {
+    "1": {
+     "read": "⁹",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

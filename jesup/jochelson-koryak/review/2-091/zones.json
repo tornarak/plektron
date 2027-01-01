@@ -1,0 +1,19 @@
+{
+  "ref": "2-091",
+  "reviewed": {
+    "file": "mz/zones/koryak-2-091.xml",
+    "bands_sha256": "4d598d82a48690acf79ae6a2e457e63a209f6e13729d7b62ccb34d91f369951c",
+    "lines_sha256": "823272b52ba68b09e8a75d6583c9e66027b0cfbe8de066d83d1bfffc928a3850"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "split",
+      "line": 15,
+      "label": "MainZone-P",
+      "why": "line 15 ('In the fall the Koryak chop driftwood...') is indented ~208 px (hpos 1348 against the ~1140 px margin), so it opens a new paragraph inside band 2; the band splits there as MainZone-P."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

@@ -1,0 +1,185 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "225"
+  },
+  "2": {
+   "text": "66. Yiñeˊa-ñeˊut and Fog-Man.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "3": {
+   "text": "Big-Raven (Quikɪnn˙aˊqu) lived alone with his family. Once he said to",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "4": {
+   "text": "his wife, “We live all alone, we have no neighbors: it seems that we are the"
+  },
+  "5": {
+   "text": "only people who were born in the world. There is our daughter Yiñeˊa-ñeˊut",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "6": {
+   "text": "living by herself in the wilderness. Let us bring her over here and marry"
+  },
+  "7": {
+   "text": "her to our son Emeˊmqut.” — “Stop talking nonsense!” said Miti! “What",
+   "native": "Emeˊmqut Miti",
+   "resolved": "ˊ = U+02CA",
+   "doubt": {
+    "Miti!": "mark after Miti is a printed exclamation point with a dot below; the name elsewhere is Mitiˊ, so it may be exclamation punctuation or a misprint for ˊ"
+   },
+   "as_printed": {
+    "Miti!": "exclamation point with dot below, printed after Miti; the book's name elsewhere has the acute stress stroke ˊ"
+   },
+   "second": {
+    "88": {
+     "read": "Miti!",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "are you thinking of, to marry a sister to a brother! There are plenty of"
+  },
+  "9": {
+   "text": "Reindeer people on our earth.” Big-Raven rejoined, “Those Reindeer people"
+  },
+  "10": {
+   "text": "must be far away: there are none around here. Let us fetch our daughter:"
+  },
+  "11": {
+   "text": "let Emeˊmqut marry her.” Mitiˊ did not wish to go, and said, “Will you not",
+   "native": "Emeˊmqut Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "12": {
+   "text": "be ashamed when later on the Reindeer people visit our house?” — “Never"
+  },
+  "13": {
+   "text": "you mind,” said Big-Raven. “Go and fetch our daughter.”"
+  },
+  "14": {
+   "text": "Mitiˊ went to the house of her daughter, who asked her, “What did you",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "15": {
+   "text": "come for?” Mitiˊ answered, “Father has sent for you. He wants your brother",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "16": {
+   "text": "to marry you, because there are no people around here from whom to select"
+  },
+  "17": {
+   "text": "a wife for our son.” Yiñeˊa-ñeˊut did not wish to go with her mother. Mitiˊ",
+   "native": "Yiñeˊa-ñeˊut Mitiˊ",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "18": {
+   "text": "said, “Neither do I want you to go. Better leave, and go far away to the"
+  },
+  "19": {
+   "text": "Reindeer people.” Yiñeˊa-ñeˊut went away to the Reindeer people.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "20": {
+   "text": "She walked for a long time. Then she beheld the camp of the Reindeer"
+  },
+  "21": {
+   "text": "people. She came up to a tent, and heard a voice inside. It was Fog-Man"
+  },
+  "22": {
+   "text": "(Yɪñaˊmtɪlaᵋn), who was beating the drum, and singing shaman-songs. When",
+   "native": "Yɪñaˊmtɪlaᵋn",
+   "resolved": "ɪ = U+026A | ñ = n+U+0303 | ˊ = U+02CA | ᵋ = U+1D4B"
+  },
+  "23": {
+   "text": "Yiñeˊa-ñeˊut came up close to the tent, he stopped beating the drum.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "24": {
+   "text": "Then Fog-Man said to his mother in the tent, “By beating the drum and"
+  },
+  "25": {
+   "text": "by incantations I have induced Big-Raven to desire to marry his son Emeˊmqut",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "94": {
+     "read": "Emeˊmqut.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "to his daughter, and to send for her; and I have induced her to run away"
+  },
+  "27": {
+   "text": "and to come to me. Go and see now! She has arrived, and is here in front"
+  },
+  "28": {
+   "text": "of the door.” His mother went out, looked about everywhere, but did not"
+  },
+  "29": {
+   "text": "find anyone, for Yiñeˊa-ñeˊut was hiding behind a tree. The old woman went",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "30": {
+   "text": "back into the tent, and said, “There is nobody outside.” But her son sent"
+  },
+  "31": {
+   "text": "her out again, saying, “Go and look! She has come. When I beat the"
+  },
+  "32": {
+   "text": "drum, I saw her.” Fog-Man’s mother went out again, and picked up some"
+  },
+  "33": {
+   "text": "wood for the fireplace. Then she found Yiñeˊa-ñeˊut hiding behind the tree.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "34": {
+   "text": "“Who are you?” asked the old woman. “I am Big-Raven’s daughter,”"
+  },
+  "35": {
+   "text": "answered the girl. “So it is you for whose sake my son has always been beating"
+  },
+  "36": {
+   "text": "the drum. He would neither go hunting nor watch the reindeer-herd; he would"
+  },
+  "37": {
+   "text": "not eat or drink. He only kept on beating the drum. Go into the tent.”"
+  },
+  "38": {
+   "text": "Yiñeˊa-ñeˊut went in, and Fog-Man’s mother followed her. The old woman",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "39": {
+   "text": "said to her son, “Here! she has come. Now stop beating the drum.” — “Yes,"
+  },
+  "40": {
+   "text": "I will stop,” answered her son. “Put the food on the fire. I have not eaten"
+  },
+  "41": {
+   "text": "for a long time.” At this his mother brought him some food. He ate of it,"
+  },
+  "42": {
+   "text": "29—JESUP NORTH PACIFIC EXPED., VOL. VI."
+  }
+ }
+}

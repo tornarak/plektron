@@ -1,0 +1,247 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "354"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "succeed.¹ In Tale 123 (p. 318), on the contrary, Reˊra, Kĭluˊ’s sister, finds a",
+   "native": "Reˊra Kĭluˊ’s",
+   "resolved": "ˊ = U+02CA | ĭ = i+U+0306",
+   "second": {
+    "71": {
+     "read": "Reˊra, Kĭluˊ’s",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "husband, while Yiñeˊa-ñeˊut does not.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "4": {
+   "text": "11. Women have a contest of beauty and in the arts of shamanism.²"
+  },
+  "5": {
+   "text": "12. The hero causes a woman to contract a disease of which he himself"
+  },
+  "6": {
+   "text": "cures her. Then, as a reward, the woman becomes his wife. By the same"
+  },
+  "7": {
+   "text": "strategy a man may become a desired husband.³"
+  },
+  "8": {
+   "text": "13. Big-Raven’s daughter is married to one man, and later on another"
+  },
+  "9": {
+   "text": "husband brings her back when she visits her parents.⁴"
+  },
+  "10": {
+   "text": "14. Two persons sue for the hand of Big-Raven’s daughter, and the one"
+  },
+  "11": {
+   "text": "who accomplishes a certain task gets her.⁵"
+  },
+  "12": {
+   "text": "15. The marriage of Big-Raven’s children to animals, inanimate objects,"
+  },
+  "13": {
+   "text": "phenomena of nature, and supernatural beings.⁶"
+  },
+  "14": {
+   "text": "16. Mitiˊ’s and Big-Raven’s adulteries with animals and objects.⁷",
+   "native": "Mitiˊ’s",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "93": {
+     "read": "objects.⁷",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "17. Emeˊmqut marries his sister; and the latter, out of shame, exchanges",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "16": {
+   "text": "husbands with another woman.⁸",
+   "second": {
+    "87": {
+     "read": "woman.⁸",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "18. A son of Big-Raven who had been driven away from home, or his"
+  },
+  "18": {
+   "text": "deserted daughter, become powerful, and take revenge on their father;⁹ or",
+   "second": {
+    "90": {
+     "read": "father;⁹ or",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "his daughters run away from home, owing to bad treatment.¹⁰",
+   "second": {
+    "89": {
+     "read": "treatment.¹⁰",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "20": {
+   "text": "19. One of Big-Raven’s sons starts off in search of his brothers, who are"
+  },
+  "21": {
+   "text": "killed by cannibals. He kills the latter, and restores his brothers to life.¹¹",
+   "second": {
+    "95": {
+     "read": "life.¹¹",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "20. The transformation of a man into a woman, and vice versa, and stories"
+  },
+  "23": {
+   "text": "of men bearing children.¹²",
+   "second": {
+    "78": {
+     "read": "children.¹²",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "24": {
+   "text": "21. Big-Raven’s and his children’s intercourse with the inhabitants of the"
+  },
+  "25": {
+   "text": "heavenly or underground villages.¹³",
+   "second": {
+    "84": {
+     "read": "villages.¹³",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "22. Big-Raven’s struggle with the Chukchee and Reindeer Koryak.¹⁴"
+  },
+  "27": {
+   "text": "23. Tales in which Big-Raven or his family are not mentioned.¹⁵"
+  },
+  "28": {
+   "text": "24. Miscellaneous tales."
+  },
+  "29": {
+   "text": "COMPARISON OF KORYAK AND AMERICAN MYTHOLOGIES. — Before proceeding"
+  },
+  "30": {
+   "text": "to compare the elements of Koryak folk-lore with the episodes of American"
+  },
+  "31": {
+   "text": "myths, it is important to point out some peculiarities of the Koryak tales."
+  },
+  "32": {
+   "text": "We shall see, from the comparative list of episodes (pp. 363-382), that the"
+  },
+  "33": {
+   "text": "Koryak myths, while containing chiefly Indian elements, include also a certain"
+  },
+  "34": {
+   "text": "number of Eskimo episodes. In the religion of the Koryak we have already"
+  },
+  "35": {
+   "text": "¹ Tales 18, 19, 48, 58, 101 (pp. 156, 157, 200, 216, 289)."
+  },
+  "36": {
+   "text": "² Tales 7, 59 (pp. 140, 217)."
+  },
+  "37": {
+   "text": "³ Tales 64, 75, 80 (pp. 222, 237, 248)."
+  },
+  "38": {
+   "text": "⁴ Tales 79, 81, 91 (pp. 246, 248, 267)."
+  },
+  "39": {
+   "text": "⁵ Tale 82 (p. 250)."
+  },
+  "40": {
+   "text": "⁶ Tales 19, 33, 48, 52, 55, 58, 60, 63, 64, 66, 68, 80, 81-83, 86, 87, 106, 116, 123, 126, 135 (pp. 157,"
+  },
+  "41": {
+   "text": "183, 200, 207, 211, 216, 218, 221, 222, 225, 231, 247, 248, 250, 253, 258, 259, 294, 310, 318, 322, 335)."
+  },
+  "42": {
+   "text": "⁷ Tales 31, 100, 121 (pp. 180, 288, 316).",
+   "second": {
+    "1": {
+     "read": "⁷ Tales 31, 100,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "43": {
+   "text": "⁸ Tales 17, 20 (pp. 154, 159).",
+   "second": {
+    "2": {
+     "read": "⁸ Tales 17, 20",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "44": {
+   "text": "⁹ Tales 76, 114 (pp. 240, 305).",
+   "second": {
+    "2": {
+     "read": "⁹",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "45": {
+   "text": "¹⁰ Tale 69 (p. 232), see also p. 21.",
+   "second": {
+    "3": {
+     "read": "¹⁰",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "46": {
+   "text": "¹¹ Tales 3, 24, 30 (pp. 128, 166, 177)."
+  },
+  "47": {
+   "text": "¹² Tales 45, 85, 113, 129 (pp. 193, 258, 304, 324).",
+   "second": {
+    "11": {
+     "read": "¹² Tales",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "48": {
+   "text": "¹³ Tales 8, 9, 12, 81, 83, 95, 111, 113, 114 (pp. 140, 142, 146, 248, 253, 280, 299, 304, 305)."
+  },
+  "49": {
+   "text": "¹⁴ Tales 6, 26 (pp. 136, 170)."
+  },
+  "50": {
+   "text": "¹⁵ Tales 27, 36, 43, 44, 47, 57, 97, 99, 105 (pp. 171, 184, 191, 192, 198, 216, 284, 287, 293)."
+  }
+ }
+}

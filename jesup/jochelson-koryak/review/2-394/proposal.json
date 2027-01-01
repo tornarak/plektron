@@ -1,0 +1,193 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "728"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "to the elder of the Omotski Yukaghir Clan by the chief of the Kolyma district,"
+  },
+  "3": {
+   "text": "the following signs were used: X (one ruble), □ (ten rubles), ⊛ (a hundred",
+   "doubt": {
+    "⊛": "a drawn sign, a circle with eight spokes like a wheel: which character is it to be?"
+   },
+   "note": "two drawn signs in the line: a hollow square, and a circle with eight spokes",
+   "class": "print",
+   "second": {
+    "42": {
+     "read": "X",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "38": {
+     "read": "used:",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "84": {
+     "read": "⊛",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "rubles), and I (kopeks). The use of the three signs by Qačiˊlqut can be ex-",
+   "native": "Qačiˊlqut",
+   "resolved": "č = c+U+030C | ˊ = U+02CA"
+  },
+  "5": {
+   "text": "plained as an imitation of the old Russian signs by Qačiˊlqut’s ancestors. At",
+   "native": "Qačiˊlqut’s",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ’ = U+2019",
+   "second": {
+    "74": {
+     "read": "Qačiˊlqut’s",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "present Russian officials do not use these signs in their receipts. Following"
+  },
+  "7": {
+   "text": "is a more detailed explanation of the use of the three signs, based on the"
+  },
+  "8": {
+   "text": "statements of Qačiˊlqut himself.",
+   "native": "Qačiˊlqut",
+   "resolved": "č = c+U+030C | ˊ = U+02CA"
+  },
+  "9": {
+   "text": "Record from Memorandum-Book (Fig. 248)."
+  },
+  "10": {
+   "text": "1. One iron pot. The pot is represented by a circle."
+  },
+  "11": {
+   "text": "2. Two tea-kettles. The tea-kettle is represented by a circle with a beak,"
+  },
+  "12": {
+   "text": "the latter representing the spout. A little arc on the top stands"
+  },
+  "13": {
+   "text": "for the handle."
+  },
+  "14": {
+   "text": "3. Twenty-five pounds and a half of leaf-tobacco. The tobacco is repre-"
+  },
+  "15": {
+   "text": "sented by a bunch of leaves, and the fraction one-half is indicated"
+  },
+  "16": {
+   "text": "by a dot. This arithmetical sign I have not found in the receipts"
+  },
+  "17": {
+   "text": "of the tax-gatherers of the eighteenth century. It is Qačiˊlqut’s",
+   "native": "Qačiˊlqut’s",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ’ = U+2019",
+   "second": {
+    "91": {
+     "read": "is Qačiˊlqut’s",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "own invention."
+  },
+  "19": {
+   "text": "4. One large knife. The knife is represented by a long vertical line."
+  },
+  "20": {
+   "text": "5. Two small belt-knives. The knife is represented by a vertical line"
+  },
+  "21": {
+   "text": "smaller than the preceding one. In this memorandum, Qačiˊlqut",
+   "native": "Qačiˊlqut",
+   "resolved": "č = c+U+030C | ˊ = U+02CA"
+  },
+  "22": {
+   "text": "has departed somewhat from his system by denoting the number 2"
+  },
+  "23": {
+   "text": "twice, — once graphically, and again by numerical signs."
+  },
+  "24": {
+   "text": "6. Twenty pounds of wheat-flour. The flour is indicated by a black ring,"
+  },
+  "25": {
+   "text": "which stands for a full bag of flour."
+  },
+  "26": {
+   "text": "7. Six papers of needles. The paper is indicated by a rectangle, which"
+  },
+  "27": {
+   "text": "stands for a paper filled with needles."
+  },
+  "28": {
+   "text": "8. Fifty large needles. The place for indicating the object is left blank,"
+  },
+  "29": {
+   "text": "which is equivalent to “ditto;” but under the numeral signs there"
+  },
+  "30": {
+   "text": "is a long horizontal line, which signifies that the needles are of a"
+  },
+  "31": {
+   "text": "larger size."
+  },
+  "32": {
+   "text": "9. Calico prints for one shirt. The calico is represented by a horizontal"
+  },
+  "33": {
+   "text": "line, which stands for a strip of cloth cut off from a bolt of goods."
+  },
+  "34": {
+   "text": "10. One woollen shawl. The shawl is represented by a rectangle with"
+  },
+  "35": {
+   "text": "fringe on the sides."
+  },
+  "36": {
+   "text": "11. One tablecloth. The tablecloth is indicated in the same way as the"
+  },
+  "37": {
+   "text": "shawl."
+  },
+  "38": {
+   "text": "12. One scarf. The scarf is represented by a horizontal line with a fringe"
+  },
+  "39": {
+   "text": "at the end."
+  },
+  "40": {
+   "text": "13. Three arshins¹ of red cloth for a shirt.² The cloth, like the calico"
+  },
+  "41": {
+   "text": "(No. 9), is represented by a horizontal but longer line. The color"
+  },
+  "42": {
+   "text": "of the cloth is left to be implied, since the outside shirt is made by"
+  },
+  "43": {
+   "text": "rich Koryak only of red cloth."
+  },
+  "44": {
+   "text": "14. Two plates. The plate is indicated by a ring, but of a smaller size than that for the pot"
+  },
+  "45": {
+   "text": "(see No 1)."
+  },
+  "46": {
+   "text": "¹ An arshin is equivalent to two feet and a third."
+  },
+  "47": {
+   "text": "² See p. 593."
+  }
+ }
+}

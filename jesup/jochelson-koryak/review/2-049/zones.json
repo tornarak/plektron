@@ -1,0 +1,13 @@
+{
+ "ref": "2-049",
+ "reviewed": {"file": "mz/zones/koryak-2-049.xml",
+              "bands_sha256": "08abeccab453507cff2be5713422a8719cf6340e0d4dcdab1a43a43c7a69eaa6",
+              "lines_sha256": "8abdae1684d19b6a88b96f524b72d3a68b2859f2c097f9c100cdce6e4f1efaec"},
+ "bands": 8,
+ "edits": [
+   {"op": "split", "line": 39, "label": "MainZone-P",
+    "why": "line 39 'Together with the Chukchee...' is indented ~230 px past the flush left of lines 34-41 (hpos 1378 vs 1144-1153; zoom confirms the indent) and line 38 ends a sentence, so it opens a paragraph: MainZone-P per the paragraph-start type; band 7 is therefore cut at line 39"}
+ ],
+ "notes": [],
+ "questions": []
+}

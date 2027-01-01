@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-051.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-051.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-051" HPOS="1170" VPOS="1187" WIDTH="3564" HEIGHT="5369"><TextLine ID="mz_2-051_l2" HPOS="2367" VPOS="1187" WIDTH="1213" HEIGHT="104" BASELINE="2367 1256 3580 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3563 1187 2367 1187 2367 1256 2367 1291 3580 1287 3580 1256 3580 1191 3563 1187"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l1" HPOS="4539" VPOS="1187" WIDTH="186" HEIGHT="126" BASELINE="4543 1261 4725 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4543 1261 4543 1287 4586 1308 4591 1308 4595 1313 4595 1308 4725 1282 4725 1252 4712 1187 4539 1191 4543 1261"/>
+                        </Shape>
+                        <String CONTENT="423"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l3" HPOS="1417" VPOS="1365" WIDTH="3317" HEIGHT="121" BASELINE="1421 1456 4734 1447" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1421 1456 1421 1486 4729 1477 4734 1447 4725 1391 4621 1365 4617 1365 4612 1365 4608 1365 4573 1386 4352 1365 4348 1365 4343 1365 4339 1365 4304 1391 4057 1391 3945 1365 3940 1365 3671 1386 3576 1365 3572 1365 3567 1365 3359 1386 3286 1365 3281 1365 3277 1365 3273 1365 3268 1365 3238 1386 2986 1369 2982 1369 2978 1369 2973 1369 2947 1395 2553 1395 2523 1369 2518 1369 2514 1369 2336 1369 2332 1369 2328 1369 2323 1369 2302 1391 2245 1369 2241 1369 2236 1369 1417 1386 1421 1456"/>
+                        </Shape>
+                        <String CONTENT="The same official, Volkov, was for a long time unable to collect the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l4" HPOS="1196" VPOS="1482" WIDTH="3538" HEIGHT="125" BASELINE="1200 1577 4734 1564" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1577 1200 1607 4729 1607 4734 1564 4721 1503 4578 1503 4547 1482 4543 1482 4539 1482 4534 1482 4530 1482 4456 1503 4421 1482 4417 1482 4413 1482 4408 1482 4404 1482 4400 1482 4369 1508 3884 1508 3732 1482 3728 1482 3537 1508 3420 1486 3416 1486 2887 1508 2644 1486 2640 1486 2514 1508 2462 1486 2458 1486 2453 1486 2323 1512 2280 1490 2276 1490 2271 1490 1838 1512 1734 1490 1729 1490 1725 1490 1651 1512 1231 1490 1226 1490 1222 1490 1218 1490 1196 1503 1200 1577"/>
+                        </Shape>
+                        <String CONTENT="fur-tribute from the Koryak of Shestakovo village. When some of these"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l5" HPOS="1200" VPOS="1629" WIDTH="3534" HEIGHT="99" BASELINE="1200 1694 4734 1694" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1694 1200 1728 4734 1728 4734 1694 4734 1629 1200 1629 1200 1694"/>
+                        </Shape>
+                        <String CONTENT="Koryak came to Gishiginsk with furs to sell to the merchants, Volkov ordered"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l6" HPOS="1196" VPOS="1733" WIDTH="3533" HEIGHT="121" BASELINE="1200 1819 4729 1811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1819 1200 1845 4721 1854 4729 1811 4721 1750 1239 1733 1235 1733 1231 1733 1226 1733 1196 1746 1200 1819"/>
+                        </Shape>
+                        <String CONTENT="the furs to be confiscated. The Koryak went away empty-handed. When,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l7" HPOS="1196" VPOS="1850" WIDTH="3538" HEIGHT="117" BASELINE="1200 1941 4734 1928" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1941 1200 1967 4729 1958 4734 1928 4725 1867 2375 1850 2371 1850 2263 1871 1270 1854 1265 1854 1261 1854 1196 1876 1200 1941"/>
+                        </Shape>
+                        <String CONTENT="after that, Volkov passed the village of Shestakovo, the Koryak surrounded"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l8" HPOS="1196" VPOS="1971" WIDTH="3538" HEIGHT="139" BASELINE="1200 2058 4734 2049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2058 1200 2110 1361 2088 4686 2101 4690 2101 4695 2101 4699 2101 4734 2080 4734 2049 4725 1971 1239 1971 1235 1971 1231 1971 1226 1971 1196 1984 1200 2058"/>
+                        </Shape>
+                        <String CONTENT="the underground house where he stopped and tried to beat him. The chief"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l9" HPOS="1196" VPOS="2101" WIDTH="3533" HEIGHT="104" BASELINE="1200 2162 4729 2175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2162 1196 2192 4721 2205 4729 2175 4725 2114 1200 2101 1200 2162"/>
+                        </Shape>
+                        <String CONTENT="drew his sabre, and with its flat side struck over the back a Koryak who"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l10" HPOS="1196" VPOS="2205" WIDTH="3529" HEIGHT="122" BASELINE="1200 2292 4725 2283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2292 1200 2327 4721 2322 4725 2283 4716 2227 2960 2205 2956 2205 2952 2205 2947 2205 2908 2227 1552 2210 1547 2210 1196 2231 1200 2292"/>
+                        </Shape>
+                        <String CONTENT="was trying to get at him. Then all the Koryak fell upon the chief, but they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l11" HPOS="1196" VPOS="2344" WIDTH="3533" HEIGHT="113" BASELINE="1200 2405 4729 2413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2405 1196 2431 1239 2457 1244 2457 1248 2457 4725 2439 4729 2413 4725 2353 1200 2344 1200 2405"/>
+                        </Shape>
+                        <String CONTENT="were held back by his body-guard of five cossacks. The cossacks, in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l12" HPOS="1200" VPOS="2465" WIDTH="3529" HEIGHT="122" BASELINE="1200 2530 4729 2530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2530 1200 2561 1369 2587 1374 2587 1552 2565 1725 2587 1729 2587 2007 2565 2067 2587 2072 2587 2076 2587 2349 2565 3580 2587 3585 2587 4369 2565 4586 2587 4591 2587 4729 2561 4729 2530 4729 2470 1200 2465 1200 2530"/>
+                        </Shape>
+                        <String CONTENT="Koryak language (which the chief did not understand), begged the Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l13" HPOS="1196" VPOS="2569" WIDTH="3533" HEIGHT="113" BASELINE="1196 2652 4729 2652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2652 1196 2682 4729 2682 4729 2652 4729 2595 4560 2569 4556 2569 4257 2591 4179 2569 4174 2569 4170 2569 4014 2591 3966 2569 3962 2569 3958 2569 3580 2591 3372 2569 3368 2569 3364 2569 3273 2591 3173 2569 3169 2569 3164 2569 3160 2569 3121 2595 2791 2595 2514 2569 2510 2569 2189 2591 2076 2569 2072 2569 2067 2569 2020 2591 1842 2569 1838 2569 1833 2569 1755 2591 1677 2569 1673 2569 1669 2569 1196 2591 1196 2652"/>
+                        </Shape>
+                        <String CONTENT="not to ruin them by acts of violence on the chief. The Koryak yielded to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l14" HPOS="1196" VPOS="2704" WIDTH="3533" HEIGHT="99" BASELINE="1196 2769 4729 2769" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2730 1196 2769 1196 2803 4729 2803 4729 2769 4725 2704 1205 2708 1196 2730"/>
+                        </Shape>
+                        <String CONTENT="the entreaties of the cossacks on the promise of a present of powder, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l15" HPOS="1192" VPOS="2808" WIDTH="3537" HEIGHT="117" BASELINE="1192 2894 4729 2894" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 2894 1192 2925 4725 2925 4729 2894 4725 2834 3390 2808 3385 2808 3260 2829 3203 2808 3199 2808 3195 2808 3190 2808 3112 2829 3013 2808 3008 2808 3004 2808 2956 2829 2908 2808 2904 2808 2900 2808 2895 2808 2891 2808 2856 2834 2510 2834 2479 2808 2475 2808 2471 2808 2250 2808 2245 2808 2241 2808 2189 2829 2098 2808 2093 2808 2089 2808 1972 2829 1920 2808 1916 2808 1911 2808 1773 2829 1651 2808 1647 2808 1643 2808 1591 2829 1491 2808 1486 2808 1482 2808 1417 2829 1278 2808 1274 2808 1270 2808 1192 2829 1192 2894"/>
+                        </Shape>
+                        <String CONTENT="after the Koryak who had been struck by the chief had been allowed to pass"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l16" HPOS="1187" VPOS="2925" WIDTH="3542" HEIGHT="121" BASELINE="1192 3016 4729 3007" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3016 1192 3046 4725 3037 4729 3007 4721 2946 3203 2925 3199 2925 2947 2951 1187 2951 1192 3016"/>
+                        </Shape>
+                        <String CONTENT="his hand over the back of the chief’s coat (without his knowledge of it), thus"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l17" HPOS="1187" VPOS="3050" WIDTH="1262" HEIGHT="117" BASELINE="1192 3133 2449 3124" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3133 1192 3167 2445 3159 2449 3124 2440 3050 1244 3050 1239 3050 1235 3050 1187 3068 1192 3133"/>
+                        </Shape>
+                        <String CONTENT="simulating a return stroke.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l18" HPOS="1404" VPOS="3163" WIDTH="3325" HEIGHT="121" BASELINE="1408 3254 4729 3245" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 3254 1408 3284 4725 3276 4729 3245 4721 3189 4612 3163 4608 3163 4604 3163 4513 3189 4053 3189 3975 3163 3971 3163 3966 3163 3962 3163 3958 3163 3927 3185 3858 3163 3854 3163 3849 3163 3845 3163 3767 3185 3667 3163 3663 3163 3450 3185 3390 3163 3385 3163 3381 3163 3377 3163 3329 3185 3186 3163 3182 3163 3056 3193 2744 3193 2718 3167 2713 3167 2709 3167 2705 3167 2700 3167 2635 3193 2458 3193 2427 3167 2423 3167 2419 3167 2414 3167 2410 3167 2349 3189 2315 3167 2310 3167 2306 3167 2302 3167 1404 3185 1408 3254"/>
+                        </Shape>
+                        <String CONTENT="In the Report cited above there are other facts of a similar nature. For"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l19" HPOS="1183" VPOS="3280" WIDTH="3546" HEIGHT="143" BASELINE="1187 3375 4729 3366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3375 1187 3401 2835 3423 2839 3423 3130 3401 4725 3401 4729 3366 4721 3302 4101 3280 4096 3280 4092 3280 4088 3280 4057 3306 3871 3306 3767 3280 3763 3280 3611 3302 3563 3280 3559 3280 3554 3280 3420 3302 3234 3280 3229 3280 3021 3302 2973 3280 2969 3280 2965 3280 2960 3280 2956 3280 2917 3306 2783 3284 2778 3284 2666 3306 2557 3284 2553 3284 2549 3284 2501 3306 2367 3284 2362 3284 1183 3302 1187 3375"/>
+                        </Shape>
+                        <String CONTENT="instance, District Chief Mazurkevich, when visiting the village of Kamenskoye"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l20" HPOS="1192" VPOS="3423" WIDTH="3529" HEIGHT="104" BASELINE="1192 3492 4721 3492" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3492 1192 3527 4721 3527 4721 3492 4721 3431 1192 3423 1192 3492"/>
+                        </Shape>
+                        <String CONTENT="in 1872, provoked by the insolence of the Koryak Iˊvelqut, struck him in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l21" HPOS="1187" VPOS="3544" WIDTH="3534" HEIGHT="117" BASELINE="1192 3605 4721 3613" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3605 1187 3635 1213 3657 1218 3657 1222 3657 1226 3657 1365 3635 1426 3657 1430 3657 1434 3657 1647 3635 1751 3657 1755 3657 1760 3657 1764 3657 1799 3635 1890 3657 1894 3657 1898 3657 2787 3635 2960 3661 2965 3661 3082 3639 3411 3661 3416 3661 3420 3661 3511 3639 3936 3661 3940 3661 3945 3661 3992 3639 4408 3639 4612 3661 4617 3661 4621 3661 4716 3635 4721 3613 4716 3553 1192 3544 1192 3605"/>
+                        </Shape>
+                        <String CONTENT="the chest to drive him away. Iˊvelqut attacked the chief, but was caught"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l22" HPOS="1192" VPOS="3661" WIDTH="3524" HEIGHT="104" BASELINE="1192 3726 4716 3726" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3726 1192 3765 4716 3765 4716 3726 4716 3670 1192 3661 1192 3726"/>
+                        </Shape>
+                        <String CONTENT="by the latter’s body-guard, and driven out of the underground house. In a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l23" HPOS="1183" VPOS="3782" WIDTH="3533" HEIGHT="113" BASELINE="1187 3843 4716 3856" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3843 1183 3869 4708 3895 4716 3856 4712 3795 1187 3782 1187 3843"/>
+                        </Shape>
+                        <String CONTENT="few minutes the house was surrounded; and the cossacks of the guard, seeing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l24" HPOS="1187" VPOS="3908" WIDTH="3534" HEIGHT="95" BASELINE="1187 3969 4721 3969" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3969 1187 4003 4721 4003 4721 3969 4721 3908 1187 3908 1187 3969"/>
+                        </Shape>
+                        <String CONTENT="that they were unable to shield Mazurkevich from harm, offered themselves"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l25" HPOS="1183" VPOS="4008" WIDTH="3533" HEIGHT="113" BASELINE="1183 4090 4716 4090" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4090 1183 4121 4716 4121 4716 4090 4716 4029 4643 4008 4638 4008 4634 4008 4521 4029 4430 4008 4426 4008 4421 4008 4309 4029 4239 4008 4235 4008 4231 4008 4066 4029 4036 4008 4031 4008 4027 4008 3815 4008 3810 4008 3390 4029 3333 4008 3329 4008 3325 4008 3320 4008 3238 4029 3065 4008 3060 4008 3056 4008 2991 4029 2822 4008 2817 4008 2679 4029 2609 4008 2605 4008 2601 4008 2596 4008 2518 4029 2445 4008 2440 4008 2436 4008 2432 4008 2367 4029 2263 4008 2258 4008 2254 4008 2171 4029 2059 4008 2054 4008 2050 4008 1972 4029 1682 4008 1677 4008 1183 4029 1183 4090"/>
+                        </Shape>
+                        <String CONTENT="as a propitiation for the insult. The Koryak were satisfied with this sub-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l26" HPOS="1179" VPOS="4142" WIDTH="2029" HEIGHT="100" BASELINE="1183 4207 3208 4216" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4207 1179 4233 3199 4242 3208 4216 3203 4151 1183 4142 1183 4207"/>
+                        </Shape>
+                        <String CONTENT="stitution, and gave the cossacks a thrashing."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l27" HPOS="1404" VPOS="4255" WIDTH="3317" HEIGHT="121" BASELINE="1408 4329 4721 4320" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 4329 1408 4355 3056 4376 3060 4376 3333 4355 4682 4372 4686 4372 4690 4372 4695 4372 4721 4350 4721 4320 4712 4264 1404 4255 1408 4329"/>
+                        </Shape>
+                        <String CONTENT="To give an idea of the Koryak customs and manners, I will cite here"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l28" HPOS="1179" VPOS="4368" WIDTH="3537" HEIGHT="112" BASELINE="1183 4450 4716 4441" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4450 1183 4480 4712 4472 4716 4441 4708 4385 1482 4368 1478 4368 1179 4389 1183 4450"/>
+                        </Shape>
+                        <String CONTENT="some incidents of my personal intercourse with them. In the fall of 1900"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l29" HPOS="1183" VPOS="4511" WIDTH="3529" HEIGHT="112" BASELINE="1183 4571 4712 4571" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4571 1183 4597 1643 4623 1647 4623 1829 4602 2670 4602 2748 4623 2752 4623 2757 4623 2761 4623 2835 4602 3030 4623 3034 4623 3988 4602 4118 4623 4122 4623 4127 4623 4174 4602 4552 4623 4556 4623 4712 4597 4712 4571 4712 4511 1183 4511 1183 4571"/>
+                        </Shape>
+                        <String CONTENT="some Koryak from Kuel took my companions, myself, and my luggage, in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l30" HPOS="1183" VPOS="4606" WIDTH="3512" HEIGHT="121" BASELINE="1183 4688 4695 4688" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4645 1183 4688 1183 4714 4690 4727 4695 4688 4686 4606 4617 4628 3411 4606 3407 4606 3403 4606 3346 4628 3112 4606 3108 4606 3104 4606 3056 4628 2856 4606 2852 4606 2739 4628 2679 4606 2674 4606 2670 4606 2393 4628 2289 4606 2284 4606 2106 4628 2002 4606 1998 4606 1890 4628 1673 4606 1669 4606 1664 4606 1599 4628 1460 4606 1456 4606 1452 4606 1447 4606 1413 4632 1187 4632 1183 4645"/>
+                        </Shape>
+                        <String CONTENT="two skin boats, from the mouth of the Paren River to their settlement. I"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l31" HPOS="1174" VPOS="4736" WIDTH="3538" HEIGHT="126" BASELINE="1179 4797 4712 4810" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 4797 1174 4831 1200 4853 1205 4853 1209 4853 1213 4853 1460 4831 1617 4853 1621 4853 1751 4831 2176 4853 2180 4853 2184 4853 2276 4831 2362 4853 2367 4853 2371 4853 2674 4836 2705 4857 2709 4857 2713 4857 2718 4857 4135 4840 4287 4862 4291 4862 4708 4836 4712 4810 4708 4749 1179 4736 1179 4797"/>
+                        </Shape>
+                        <String CONTENT="asked them what they wanted in payment for their trouble. They held a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l32" HPOS="1179" VPOS="4862" WIDTH="3537" HEIGHT="112" BASELINE="1183 4922 4716 4931" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4922 1179 4953 1209 4974 1213 4974 1218 4974 1222 4974 4712 4957 4716 4931 4712 4870 1183 4862 1183 4922"/>
+                        </Shape>
+                        <String CONTENT="consultation among themselves, and asked for twenty bricks of tea. It must"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l33" HPOS="1179" VPOS="4970" WIDTH="3537" HEIGHT="121" BASELINE="1183 5039 4716 5048" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5039 1179 5074 1205 5091 1209 5091 1213 5091 1218 5091 4712 5074 4716 5048 4712 4987 1183 4970 1183 5039"/>
+                        </Shape>
+                        <String CONTENT="be borne in mind that they were then out of tea. In summer they do not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l34" HPOS="1174" VPOS="5096" WIDTH="3534" HEIGHT="117" BASELINE="1179 5161 4708 5174" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 5161 1174 5187 4699 5213 4708 5174 4703 5109 1179 5096 1179 5161"/>
+                        </Shape>
+                        <String CONTENT="come in contact with the Russian merchants, and their supply laid in during"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l35" HPOS="1174" VPOS="5230" WIDTH="3538" HEIGHT="91" BASELINE="1174 5286 4712 5286" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5286 1174 5321 4708 5321 4712 5286 4708 5230 1174 5230 1174 5286"/>
+                        </Shape>
+                        <String CONTENT="spring is quickly consumed. If by chance a Russian merchant were to come"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l36" HPOS="1170" VPOS="5321" WIDTH="3542" HEIGHT="121" BASELINE="1174 5408 4712 5399" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5408 1174 5442 4708 5442 4712 5399 4703 5343 2960 5321 2956 5321 2952 5321 2947 5321 2921 5343 1569 5325 1565 5325 1170 5347 1174 5408"/>
+                        </Shape>
+                        <String CONTENT="among them in the fall, he would charge from two to three rubles for a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l37" HPOS="1170" VPOS="5434" WIDTH="607" HEIGHT="138" BASELINE="1174 5516 1777 5525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5516 1170 5555 1187 5568 1192 5568 1196 5568 1200 5568 1447 5551 1469 5568 1469 5572 1473 5572 1478 5572 1482 5572 1773 5551 1777 5525 1773 5464 1591 5464 1569 5442 1569 5438 1565 5438 1560 5438 1556 5438 1417 5455 1387 5434 1382 5434 1378 5434 1374 5434 1174 5451 1174 5516"/>
+                        </Shape>
+                        <String CONTENT="brick of tea."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l38" HPOS="1395" VPOS="5577" WIDTH="3317" HEIGHT="104" BASELINE="1395 5646 4712 5646" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 5646 1395 5681 4712 5681 4712 5646 4712 5585 1395 5577 1395 5646"/>
+                        </Shape>
+                        <String CONTENT="Now, the distance by sea from the mouth of the Paren River to Kuel"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l39" HPOS="1174" VPOS="5698" WIDTH="3538" HEIGHT="100" BASELINE="1174 5767 4712 5767" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5767 1174 5798 4708 5798 4712 5767 4708 5707 1174 5698 1174 5767"/>
+                        </Shape>
+                        <String CONTENT="is about twelve miles. According to local conditions, the price set by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l40" HPOS="1174" VPOS="5811" WIDTH="3538" HEIGHT="121" BASELINE="1179 5880 4712 5889" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 5880 1174 5910 1196 5928 1200 5928 1205 5928 1209 5928 2930 5910 2956 5932 2960 5932 2965 5932 2969 5932 4708 5910 4712 5889 4708 5824 1179 5811 1179 5880"/>
+                        </Shape>
+                        <String CONTENT="Koryak was too high, and I asked them if they did not think it was too"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l41" HPOS="1174" VPOS="5932" WIDTH="3534" HEIGHT="121" BASELINE="1179 5993 4708 6006" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 5993 1174 6023 1699 6049 1703 6049 2349 6032 2388 6053 2393 6053 2397 6053 2401 6053 4703 6036 4708 6006 4708 5936 1179 5932 1179 5993"/>
+                        </Shape>
+                        <String CONTENT="much. The elder of the Kuel settlement, old Euvɪˊnpet, replied angrily and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l42" HPOS="1170" VPOS="6049" WIDTH="3533" HEIGHT="126" BASELINE="1174 6118 4703 6127" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 6118 1170 6149 1283 6175 1287 6175 4699 6162 4703 6127 4699 6066 1174 6049 1174 6118"/>
+                        </Shape>
+                        <String CONTENT="impatiently, “If thou findest that it is too much, then we do not want any"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l43" HPOS="2076" VPOS="6309" WIDTH="1639" HEIGHT="108" BASELINE="2080 6365 3715 6383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3684 6331 3658 6322 2080 6309 2080 6365 2076 6400 3706 6417 3715 6383 3715 6335 3684 6331"/>
+                        </Shape>
+                        <String CONTENT="¹ Told by a cossack who participated in the quarrel."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-051_l44" HPOS="1170" VPOS="6461" WIDTH="1574" HEIGHT="95" BASELINE="1170 6517 2744 6517" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 6517 1170 6556 2744 6556 2744 6517 2744 6461 1170 6461 1170 6517"/>
+                        </Shape>
+                        <String CONTENT="54—JESUP NORTH PACIFIC EXPED., VOL. VI. PART 2."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

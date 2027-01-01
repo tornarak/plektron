@@ -1,0 +1,19 @@
+{
+  "ref": "1-204",
+  "reviewed": {
+    "file": "mz/zones/koryak-1-204.xml",
+    "bands_sha256": "94c7926ef5cb9b2aab471f5fbabd834a236af41f8d19f358e6b39a391f4a8133",
+    "lines_sha256": "93cb218d44c71528256a471fa7429f31be8ba032b1b0c19e1ef22d2ac22ae75a"
+  },
+  "bands": 8,
+  "edits": [
+    {
+      "op": "split",
+      "line": 11,
+      "label": "MainZone-P",
+      "why": "line 11 is indented to hpos 1783 against the 1558 body margin (~225 px), opening a new paragraph inside band 3; MainZone-P holds one indented paragraph, so the band splits at its paragraph start."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

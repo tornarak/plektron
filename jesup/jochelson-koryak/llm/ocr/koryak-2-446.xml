@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-446.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-446.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-446" HPOS="1287" VPOS="1174" WIDTH="3551" HEIGHT="5269"><TextLine ID="mz_2-446_l1" HPOS="1313" VPOS="1174" WIDTH="208" HEIGHT="121" BASELINE="1313 1261 1521 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1313 1261 1313 1295 1521 1282 1521 1261 1521 1200 1391 1174 1387 1174 1382 1174 1313 1196 1313 1261"/>
+                        </Shape>
+                        <String CONTENT="780"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l2" HPOS="2449" VPOS="1191" WIDTH="1218" HEIGHT="113" BASELINE="2453 1269 3667 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3641 1191 2449 1196 2453 1269 2453 1304 3663 1295 3667 1261 3654 1196 3641 1191"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l3" HPOS="1296" VPOS="1373" WIDTH="3533" HEIGHT="130" BASELINE="1300 1473 4829 1460" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4807 1404 4764 1404 4721 1404 4677 1399 4634 1399 4591 1395 4547 1395 4504 1395 4460 1391 4417 1391 4374 1391 4330 1386 4287 1386 4244 1386 4200 1382 4157 1382 4114 1382 4083 1378 3988 1395 3932 1373 3927 1373 3923 1373 3806 1395 3650 1373 3645 1373 3476 1399 2601 1378 2596 1378 2440 1404 1447 1382 1443 1382 1296 1408 1300 1473 1300 1503 4825 1490 4829 1460 4820 1404 4807 1404"/>
+                        </Shape>
+                        <String CONTENT="and Vladivostok is by way of Irkutsk, Yakutsk, and Okhotsk. Thus a message"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l4" HPOS="1300" VPOS="1499" WIDTH="3533" HEIGHT="126" BASELINE="1304 1594 4833 1586" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 1594 1304 1625 4829 1625 4833 1586 4825 1525 3511 1499 3507 1499 3398 1521 3134 1499 3130 1499 3125 1499 3056 1525 2978 1503 2973 1503 2969 1503 2076 1525 1773 1503 1768 1503 1764 1503 1703 1525 1599 1503 1595 1503 1591 1503 1517 1525 1335 1503 1330 1503 1326 1503 1322 1503 1300 1521 1304 1594"/>
+                        </Shape>
+                        <String CONTENT="from the Governor to the chief of the district of Petropavlovsk, for instance,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l5" HPOS="1300" VPOS="1625" WIDTH="2701" HEIGHT="116" BASELINE="1304 1711 4001 1702" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 1711 1304 1741 3997 1741 4001 1702 3992 1646 2661 1625 2657 1625 2653 1625 2648 1625 2648 1629 2627 1651 1300 1651 1304 1711"/>
+                        </Shape>
+                        <String CONTENT="if sent in autumn, can reach its destination only in spring."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l6" HPOS="1517" VPOS="1737" WIDTH="3316" HEIGHT="126" BASELINE="1521 1832 4833 1819" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1521 1832 1521 1863 4829 1858 4833 1819 4825 1759 3888 1737 3884 1737 3715 1759 2661 1741 2657 1741 2510 1767 1517 1767 1521 1832"/>
+                        </Shape>
+                        <String CONTENT="RACING AND GAMES. — Reindeer and dog racing, as well as walking-contests,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l7" HPOS="1296" VPOS="1863" WIDTH="3537" HEIGHT="125" BASELINE="1300 1954 4833 1932" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 1954 1300 1988 4829 1967 4833 1932 4825 1876 2713 1863 2709 1863 2705 1863 2644 1884 2028 1867 2024 1867 2020 1867 1968 1889 1708 1871 1703 1871 1296 1893 1300 1954"/>
+                        </Shape>
+                        <String CONTENT="are popular pastimes with the Koryak. As I have mentioned above, reindeer-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l8" HPOS="1300" VPOS="1980" WIDTH="3533" HEIGHT="121" BASELINE="1304 2071 4833 2058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 2071 1304 2101 4829 2088 4833 2058 4825 1997 2588 1980 2583 1980 2462 2001 1443 1984 1439 1984 1300 2006 1304 2071"/>
+                        </Shape>
+                        <String CONTENT="racing among the Reindeer Koryak assumes a religious character, which walk-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l9" HPOS="1300" VPOS="2123" WIDTH="3529" HEIGHT="100" BASELINE="1304 2188 4829 2179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 2188 1304 2223 4825 2223 4829 2179 4820 2123 1300 2123 1304 2188"/>
+                        </Shape>
+                        <String CONTENT="ing and dog-racing do not possess. Reindeer-races, with or without prizes,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l10" HPOS="1300" VPOS="2240" WIDTH="3533" HEIGHT="104" BASELINE="1304 2309 4833 2296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 2309 1304 2344 4829 2335 4833 2296 4820 2240 1300 2249 1304 2309"/>
+                        </Shape>
+                        <String CONTENT="take place very frequently; dog-racing, on the contrary, is of rare occurrence;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l11" HPOS="1300" VPOS="2344" WIDTH="3533" HEIGHT="117" BASELINE="1304 2426 4833 2413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 2426 1304 2461 4829 2448 4833 2413 4825 2357 1387 2344 1382 2344 1378 2344 1300 2366 1304 2426"/>
+                        </Shape>
+                        <String CONTENT="while walking-contests are equally popular with the Reindeer and the Mari-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l12" HPOS="1296" VPOS="2457" WIDTH="624" HEIGHT="138" BASELINE="1300 2543 1920 2552" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 2543 1296 2578 1322 2595 1326 2595 1330 2595 1335 2595 1916 2578 1920 2552 1920 2487 1825 2461 1820 2461 1816 2461 1682 2483 1612 2457 1608 2457 1604 2457 1300 2474 1300 2543"/>
+                        </Shape>
+                        <String CONTENT="time Koryak."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l13" HPOS="1508" VPOS="2574" WIDTH="3325" HEIGHT="125" BASELINE="1513 2669 4833 2656" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1513 2669 1513 2699 4829 2686 4833 2656 4825 2600 4330 2574 4326 2574 4322 2574 4257 2600 3819 2600 3758 2574 3754 2574 3750 2574 3550 2600 3372 2578 3368 2578 3364 2578 3299 2604 2856 2604 2796 2578 2791 2578 2787 2578 2614 2604 2497 2582 2492 2582 1955 2604 1734 2582 1729 2582 1725 2582 1664 2604 1552 2582 1547 2582 1543 2582 1539 2582 1508 2600 1513 2669"/>
+                        </Shape>
+                        <String CONTENT="On Plate XXXVIII, Fig. 1, is represented a walking-contest of the Rein-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l14" HPOS="1291" VPOS="2695" WIDTH="3542" HEIGHT="121" BASELINE="1296 2790 4833 2777" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1296 2790 1296 2816 4829 2803 4833 2777 4825 2717 3715 2695 3710 2695 3706 2695 3702 2695 3671 2717 3203 2699 3199 2699 3099 2721 3039 2699 3034 2699 3030 2699 3026 2699 3021 2699 2982 2725 2666 2725 2592 2699 2588 2699 2583 2699 2579 2699 2531 2721 1573 2704 1569 2704 1565 2704 1513 2725 1339 2704 1335 2704 1330 2704 1291 2721 1296 2790"/>
+                        </Shape>
+                        <String CONTENT="deer Koryak which took place on the Topolovka River towards the close"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l15" HPOS="1291" VPOS="2825" WIDTH="3542" HEIGHT="117" BASELINE="1296 2912 4833 2894" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1296 2912 1296 2942 4829 2925 4833 2894 4825 2838 2215 2825 2210 2825 2206 2825 2202 2825 2163 2847 1374 2829 1369 2829 1365 2829 1291 2851 1296 2912"/>
+                        </Shape>
+                        <String CONTENT="of the winter. At the start the contestants formed a transverse line; but, as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l16" HPOS="1296" VPOS="2938" WIDTH="3520" HEIGHT="130" BASELINE="1300 3033 4816 3016" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 3033 1300 3068 4812 3050 4816 3016 4807 2955 3086 2938 3082 2938 3078 2938 2982 2959 2475 2942 2471 2942 2158 2964 1339 2946 1335 2946 1330 2946 1326 2946 1296 2959 1300 3033"/>
+                        </Shape>
+                        <String CONTENT="the stronger members gradually gained headway, the line became longitudinal."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l17" HPOS="1304" VPOS="3068" WIDTH="3525" HEIGHT="112" BASELINE="1309 3146 4829 3133" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1309 3146 1309 3180 4825 3167 4829 3133 4816 3068 1304 3072 1309 3146"/>
+                        </Shape>
+                        <String CONTENT="Thus they walked for a distance of about two miles to a marked goal, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l18" HPOS="1296" VPOS="3198" WIDTH="3533" HEIGHT="104" BASELINE="1300 3271 4829 3254" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 3271 1300 3302 4825 3284 4829 3254 4820 3198 1296 3198 1300 3271"/>
+                        </Shape>
+                        <String CONTENT="back again to the starting-point, where the first to arrive tore down a package"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l19" HPOS="1296" VPOS="3315" WIDTH="3533" HEIGHT="103" BASELINE="1300 3388 4829 3371" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 3388 1300 3418 4825 3405 4829 3371 4816 3315 1296 3328 1300 3388"/>
+                        </Shape>
+                        <String CONTENT="of tobacco from a pole erected in the snow. The participants in the race"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l20" HPOS="1296" VPOS="3414" WIDTH="3537" HEIGHT="126" BASELINE="1300 3509 4833 3492" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 3509 1300 3540 4829 3522 4833 3492 4825 3436 3949 3414 3945 3414 3940 3414 3893 3436 2241 3423 2236 3423 1296 3449 1300 3509"/>
+                        </Shape>
+                        <String CONTENT="not only pay attention to the rapidity of their motion, but also attempt to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l21" HPOS="1296" VPOS="3544" WIDTH="3537" HEIGHT="130" BASELINE="1300 3622 4833 3609" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 3622 1300 3661 3650 3674 3654 3674 3658 3674 3706 3652 4829 3652 4833 3609 4825 3557 1387 3544 1382 3544 1378 3544 1296 3566 1300 3622"/>
+                        </Shape>
+                        <String CONTENT="take long steps, jumping occasionally, and throwing their feet up out of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l22" HPOS="1296" VPOS="3687" WIDTH="477" HEIGHT="95" BASELINE="1296 3743 1773 3743" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1296 3743 1296 3782 1773 3782 1773 3743 1773 3687 1296 3687 1296 3743"/>
+                        </Shape>
+                        <String CONTENT="soft snow."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l23" HPOS="1513" VPOS="3795" WIDTH="3320" HEIGHT="104" BASELINE="1517 3865 4833 3856" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1517 3865 1517 3899 4829 3891 4833 3856 4820 3795 1513 3800 1517 3865"/>
+                        </Shape>
+                        <String CONTENT="I also witnessed the following games played, some by adults, others by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l24" HPOS="1291" VPOS="3895" WIDTH="417" HEIGHT="121" BASELINE="1296 3986 1708 3977" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1296 3986 1296 4016 1703 4012 1708 3977 1699 3917 1495 3895 1491 3895 1291 3921 1296 3986"/>
+                        </Shape>
+                        <String CONTENT="children."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l25" HPOS="1521" VPOS="4016" WIDTH="3308" HEIGHT="122" BASELINE="1521 4103 4829 4103" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1521 4103 1521 4138 4829 4138 4829 4103 4829 4042 4599 4016 4595 4016 4465 4038 3966 4016 3962 4016 3836 4038 3663 4016 3658 4016 3654 4016 3567 4042 3121 4042 3082 4016 3078 4016 3073 4016 3069 4016 3065 4016 3021 4038 2960 4016 2956 4016 2631 4016 2627 4016 2622 4016 2618 4016 2592 4038 2497 4016 2492 4016 2488 4016 2406 4038 2332 4016 2328 4016 2323 4016 2319 4016 2315 4016 2276 4038 1521 4034 1521 4103"/>
+                        </Shape>
+                        <String CONTENT="The raven-game (weˊlve-čiˊtɪtkɪn), is represented on Plate XXXVIII, Fig. 2,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l26" HPOS="1296" VPOS="4147" WIDTH="3533" HEIGHT="112" BASELINE="1300 4229 4829 4216" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 4229 1300 4259 4825 4246 4829 4216 4820 4160 1374 4147 1369 4147 1365 4147 1296 4168 1300 4229"/>
+                        </Shape>
+                        <String CONTENT="where the mother-raven, and the young ravens standing behind her, may"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l27" HPOS="1296" VPOS="4251" WIDTH="3529" HEIGHT="143" BASELINE="1300 4350 4825 4329" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 4350 1300 4376 1981 4394 1985 4394 1989 4394 1994 4394 2020 4372 2375 4372 2492 4394 2497 4394 2501 4394 2579 4372 3242 4389 3247 4389 3251 4389 3294 4368 3381 4389 3385 4389 3390 4389 3394 4389 3468 4363 3533 4385 3537 4385 3541 4385 4820 4363 4825 4329 4816 4272 4244 4251 4239 4251 4109 4272 3680 4255 3676 4255 3403 4281 1296 4281 1300 4350"/>
+                        </Shape>
+                        <String CONTENT="be seen. The raven that stands facing the mother-raven tries to catch"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l28" HPOS="1291" VPOS="4394" WIDTH="3542" HEIGHT="108" BASELINE="1296 4472 4833 4454" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1296 4472 1296 4502 4833 4480 4833 4454 4820 4394 1291 4407 1296 4472"/>
+                        </Shape>
+                        <String CONTENT="the young ones and eat them, while the mother exerts herself to the utmost"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l29" HPOS="1291" VPOS="4506" WIDTH="3538" HEIGHT="117" BASELINE="1296 4593 4829 4571" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1296 4593 1296 4623 4825 4602 4829 4571 4820 4515 2002 4506 1998 4506 1994 4506 1907 4528 1330 4511 1326 4511 1322 4511 1317 4511 1291 4524 1296 4593"/>
+                        </Shape>
+                        <String CONTENT="to prevent it from doing so. In spite of her efforts, it catches them one by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l30" HPOS="1296" VPOS="4619" WIDTH="3533" HEIGHT="121" BASELINE="1300 4710 4829 4688" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 4710 1300 4740 4825 4723 4829 4688 4820 4632 2709 4619 2705 4619 2700 4619 2614 4641 2089 4623 2085 4623 2080 4623 1994 4645 1660 4628 1656 4628 1296 4649 1300 4710"/>
+                        </Shape>
+                        <String CONTENT="one and drags them to its side. In this game, men and women alike take"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l31" HPOS="1291" VPOS="4753" WIDTH="3538" HEIGHT="113" BASELINE="1296 4836 4829 4810" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1296 4836 1296 4866 4825 4836 4829 4810 4816 4753 1291 4775 1296 4836"/>
+                        </Shape>
+                        <String CONTENT="part promiscuously. In some games men and women separate into two"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l32" HPOS="1296" VPOS="4853" WIDTH="3520" HEIGHT="130" BASELINE="1300 4948 4816 4927" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 4948 1300 4983 4812 4961 4816 4927 4807 4853 3463 4853 3459 4853 3455 4853 3398 4875 2705 4857 2700 4857 2696 4857 2692 4857 2666 4879 2067 4862 2063 4862 1911 4883 1465 4866 1460 4866 1296 4888 1300 4948"/>
+                        </Shape>
+                        <String CONTENT="mutually antagonistic groups. Such is the case in the game of “playing house,”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l33" HPOS="1296" VPOS="4974" WIDTH="3533" HEIGHT="122" BASELINE="1300 5065 4829 5052" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 5065 1300 5096 4825 5083 4829 5052 4820 4996 3732 4974 3728 4974 3619 4996 1469 4983 1465 4983 1296 5005 1300 5065"/>
+                        </Shape>
+                        <String CONTENT="or koyayačelañɪn (see Plate XL, Fig. 2). The men join hands and form an"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l34" HPOS="1296" VPOS="5091" WIDTH="3533" HEIGHT="130" BASELINE="1300 5187 4829 5169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4816 5109 4365 5091 4361 5091 1296 5117 1300 5187 1300 5221 4825 5204 4829 5169 4825 5165 4816 5109"/>
+                        </Shape>
+                        <String CONTENT="inner circle, which stands for the house; while the women surrounding it on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l35" HPOS="1291" VPOS="5213" WIDTH="3538" HEIGHT="125" BASELINE="1296 5308 4829 5291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1296 5308 1296 5338 4825 5321 4829 5291 4820 5234 3975 5213 3971 5213 3966 5213 3962 5213 3932 5234 1352 5226 1348 5226 1343 5226 1291 5243 1296 5308"/>
+                        </Shape>
+                        <String CONTENT="all sides try to destroy the house by pulling apart the hands of the men."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l36" HPOS="1296" VPOS="5325" WIDTH="3533" HEIGHT="135" BASELINE="1300 5429 4829 5408" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 5429 1300 5460 4825 5442 4829 5408 4820 5351 4716 5325 4712 5325 4708 5325 4703 5325 4673 5351 4339 5351 4291 5325 4287 5325 4283 5325 4278 5325 4274 5325 4239 5347 3758 5330 3754 5330 3750 5330 3745 5330 3715 5356 3281 5356 3225 5334 3221 5334 3216 5334 3212 5334 3134 5356 2956 5334 2952 5334 2783 5356 2713 5334 2709 5334 2705 5334 2549 5360 2007 5338 2002 5338 1998 5338 1937 5360 1612 5343 1608 5343 1456 5364 1339 5343 1335 5343 1330 5343 1326 5343 1296 5360 1300 5429"/>
+                        </Shape>
+                        <String CONTENT="An animated fight ensues, during which the women, kicked by the men, fly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l37" HPOS="1291" VPOS="5464" WIDTH="3538" HEIGHT="121" BASELINE="1296 5542 4829 5525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1296 5542 1296 5577 3940 5585 3945 5585 4825 5559 4829 5525 4820 5473 1369 5464 1365 5464 1361 5464 1291 5486 1296 5542"/>
+                        </Shape>
+                        <String CONTENT="off in all directions, and many fall to the ground, but presently pick them-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l38" HPOS="1287" VPOS="5590" WIDTH="3542" HEIGHT="104" BASELINE="1291 5663 4829 5650" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 5663 1291 5694 4825 5681 4829 5650 4816 5590 1287 5598 1291 5663"/>
+                        </Shape>
+                        <String CONTENT="selves up and return to their task with renewed vigor. If the women are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l39" HPOS="1291" VPOS="5711" WIDTH="3534" HEIGHT="108" BASELINE="1296 5789 4825 5767" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1296 5789 1296 5819 4820 5798 4825 5767 4812 5711 1291 5728 1296 5789"/>
+                        </Shape>
+                        <String CONTENT="more numerous than the men, they always succeed in destroying the house."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l40" HPOS="1513" VPOS="5819" WIDTH="3316" HEIGHT="126" BASELINE="1517 5910 4829 5889" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1517 5910 1517 5941 4161 5945 4166 5945 4825 5919 4829 5889 4816 5819 1513 5832 1517 5910"/>
+                        </Shape>
+                        <String CONTENT="A variation of the “raven-game” is the game wɪtaˊyočñɪn (“[a sack] filled"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l41" HPOS="1296" VPOS="5941" WIDTH="3537" HEIGHT="117" BASELINE="1300 6027 4833 6006" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 6027 1300 6058 4829 6036 4833 6006 4825 5949 2007 5941 2002 5941 1998 5941 1950 5962 1382 5945 1378 5945 1374 5945 1296 5967 1300 6027"/>
+                        </Shape>
+                        <String CONTENT="with moss”). The participants sit down on the ground in such a way that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l42" HPOS="1296" VPOS="6045" WIDTH="3542" HEIGHT="130" BASELINE="1300 6149 4838 6131" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 6149 1300 6175 4833 6157 4838 6131 4829 6071 4049 6045 4044 6045 4040 6045 4036 6045 4005 6066 3958 6045 3953 6045 3949 6045 3945 6045 3854 6071 3810 6049 3806 6049 3802 6049 3797 6049 3750 6075 3494 6075 3442 6049 3437 6049 3433 6049 3429 6049 3424 6049 3394 6071 3338 6049 3333 6049 3329 6049 3117 6071 3073 6049 3069 6049 3065 6049 3060 6049 3056 6049 3013 6075 2908 6053 2904 6053 2622 6075 2267 6053 2263 6053 2033 6079 1825 6058 1820 6058 1816 6058 1812 6058 1781 6084 1526 6084 1456 6058 1452 6058 1447 6058 1296 6084 1300 6149"/>
+                        </Shape>
+                        <String CONTENT="each one finds himself between the legs of the one behind him. The first"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l43" HPOS="1296" VPOS="6170" WIDTH="3537" HEIGHT="126" BASELINE="1300 6266 4833 6248" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 6266 1300 6296 4829 6279 4833 6248 4825 6192 3949 6170 3945 6170 3832 6192 3065 6175 3060 6175 3056 6175 3004 6201 1296 6201 1300 6266"/>
+                        </Shape>
+                        <String CONTENT="in this row represents the mother, the rest are the children. Then Kaˊla"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-446_l44" HPOS="1291" VPOS="6296" WIDTH="3534" HEIGHT="147" BASELINE="1296 6387 4825 6365" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1296 6387 1296 6443 1491 6422 1924 6443 1929 6443 1933 6443 1937 6443 1968 6422 2488 6439 2492 6439 2497 6439 2540 6417 2683 6439 2687 6439 2891 6413 4096 6426 4101 6426 4239 6404 4508 6426 4513 6426 4825 6396 4825 6365 4816 6309 2705 6296 2700 6296 2696 6296 2640 6318 2319 6300 2315 6300 1989 6322 1326 6305 1322 6305 1317 6305 1313 6305 1291 6318 1296 6387"/>
+                        </Shape>
+                        <String CONTENT="(the cannibal) approaches, saying, “Give me a child or I will eat you.” —"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

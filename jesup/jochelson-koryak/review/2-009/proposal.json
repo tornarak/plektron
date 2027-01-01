@@ -1,0 +1,308 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "391"
+  },
+  "2": {
+   "text": "that the moderating influence of Bering Sea upon the climate of the eastern"
+  },
+  "3": {
+   "text": "shore is somewhat stronger than that exercised by Okhotsk Sea and its bays"
+  },
+  "4": {
+   "text": "upon the climate of the coasts adjoining them."
+  },
+  "5": {
+   "text": "Since the country of the Koryak extends from about the 56° of north"
+  },
+  "6": {
+   "text": "latitude to the 64°,¹ the geographical position of certain points exercises some"
+  },
+  "7": {
+   "text": "influence over their climate. However, the difference in the climate of the"
+  },
+  "8": {
+   "text": "various places is not considerable. So far as the short series of available"
+  },
+  "9": {
+   "text": "observations goes to show, it seems that a greater or less amount of humid-"
+  },
+  "10": {
+   "text": "ity, or a greater or less severity of winter, results in a difference of about"
+  },
+  "11": {
+   "text": "two degrees between the yearly averages of temperature of various points."
+  },
+  "12": {
+   "text": "I will cite here, from reports of the principal physical observatory of"
+  },
+  "13": {
+   "text": "St. Petersburg, data concerning the mean annual and monthly temperatures,"
+  },
+  "14": {
+   "text": "according to observations at the Gishiginsk station, for 1901 and 1902, the"
+  },
+  "15": {
+   "text": "temperature being given in Centigrade degrees.²"
+  },
+  "16": {
+   "text": "1901."
+  },
+  "17": {
+   "text": "1902."
+  },
+  "18": {
+   "text": "January"
+  },
+  "19": {
+   "text": "—26.0"
+  },
+  "20": {
+   "text": "—22.8"
+  },
+  "21": {
+   "text": "February"
+  },
+  "22": {
+   "text": "—22.1"
+  },
+  "23": {
+   "text": "—27.6"
+  },
+  "24": {
+   "text": "March",
+   "second": {
+    "50": {
+     "read": "March",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "—16.2"
+  },
+  "26": {
+   "text": "—17.9"
+  },
+  "27": {
+   "text": "April",
+   "second": {
+    "50": {
+     "read": "April",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "— 4.4"
+  },
+  "29": {
+   "text": "— 9.6",
+   "second": {
+    "50": {
+     "read": "— 9.6",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "May"
+  },
+  "31": {
+   "text": "1.7"
+  },
+  "32": {
+   "text": "0.1"
+  },
+  "33": {
+   "text": "June"
+  },
+  "34": {
+   "text": "7.8",
+   "second": {
+    "50": {
+     "read": "7.8",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "9.4"
+  },
+  "36": {
+   "text": "July"
+  },
+  "37": {
+   "text": "13.2"
+  },
+  "38": {
+   "text": "12.1"
+  },
+  "39": {
+   "text": "August",
+   "second": {
+    "50": {
+     "read": "August",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "12.0"
+  },
+  "41": {
+   "text": "10.6"
+  },
+  "42": {
+   "text": "September"
+  },
+  "43": {
+   "text": "4.0"
+  },
+  "44": {
+   "text": "3.0"
+  },
+  "45": {
+   "text": "October"
+  },
+  "46": {
+   "text": "— 4.5"
+  },
+  "47": {
+   "text": "—11.1"
+  },
+  "48": {
+   "text": "November",
+   "second": {
+    "50": {
+     "read": "November",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "49": {
+   "text": "—14.1"
+  },
+  "50": {
+   "text": "—19.1"
+  },
+  "51": {
+   "text": "December",
+   "second": {
+    "50": {
+     "read": "December",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "52": {
+   "text": "—14.9"
+  },
+  "53": {
+   "text": "—23.8"
+  },
+  "54": {
+   "text": "Mean annual temperature"
+  },
+  "55": {
+   "text": "— 5.2"
+  },
+  "56": {
+   "text": "— 8.0"
+  },
+  "57": {
+   "text": "According to further information furnished by the Gishiginsk station, the"
+  },
+  "58": {
+   "text": "maximum temperature for 1901 was 25.1 C°. (VII. 7), and the minimum,"
+  },
+  "59": {
+   "text": "—42.0° (II. 5). The first frost in 1901 took place Aug. 24; there are no",
+   "second": {
+    "4": {
+     "read": "−42.0°",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "60": {
+   "text": "data as to when it took place in 1902. The last frost in 1901 occurred on"
+  },
+  "61": {
+   "text": "June 6; in 1902, on May 29. The first snow in 1901 fell on Sept. 27; in"
+  },
+  "62": {
+   "text": "1902, on Aug. 27. The last snow in 1901 fell on May 19; in 1902, on"
+  },
+  "63": {
+   "text": "May 25. In 1902 the Gishiga River froze up on Oct. 15, and the ice in"
+  },
+  "64": {
+   "text": "the river broke up on May 9. During my travels in the winter of 1900-01,"
+  },
+  "65": {
+   "text": "the severest frost I experienced (—41.5° C.) was in Paren, on Jan. 26. The",
+   "second": {
+    "49": {
+     "read": "(−41.5°",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "66": {
+   "text": "mean annual temperature of the coast of Bering Sea is —4°.³",
+   "second": {
+    "95": {
+     "read": "−4°.3",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "67": {
+   "text": "If we compare the Koryak country with other maritime countries of the"
+  },
+  "68": {
+   "text": "¹ See Part I, map."
+  },
+  "69": {
+   "text": "² The observations of this station prior to 1901 being incomplete, it is impossible to find the mean annual"
+  },
+  "70": {
+   "text": "temperature."
+  },
+  "71": {
+   "text": "³ See Atlas climatologique de l’Empire de Russie publié par l’Observatoire Physique Central Nicolas à l’occa-",
+   "resolved": "é = e+U+0301 | à = a+U+0300",
+   "second": {
+    "31": {
+     "read": "l’Empire",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "92": {
+     "read": "à",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "72": {
+   "text": "sion du cinquantiême anniversaire de sa fondation, 1849-99 (St. Petersburg, 1900).",
+   "resolved": "ê = e+U+0302",
+   "second": {
+    "17": {
+     "read": "du cinquantiême",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "73": {
+   "text": "50—JESUP NORTH PACIFIC EXPED., VOL. VI. PART 2."
+  }
+ }
+}

@@ -1,0 +1,179 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "246"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "resumed their human appearance, and the four went home. Emeˊmqut gave",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "3": {
+   "text": "his two sisters, Yiñeˊa-ñeˊut and Čan˙aˊi-ñaˊut, to Large-Bowlder and Big-River.",
+   "native": "Yiñeˊa-ñeˊut Čan˙aˊi-ñaˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | Č = C+U+030C | ˙ = U+02D9"
+  },
+  "4": {
+   "text": "Emeˊmqut married the kamak’s daughter, whose name was Aten˙aˊut. Thus",
+   "native": "Emeˊmqut kamak’s Aten˙aˊut",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9"
+  },
+  "5": {
+   "text": "they lived together."
+  },
+  "6": {
+   "text": "Once Big-Raven said to his son, “Why do you not take your wife to"
+  },
+  "7": {
+   "text": "visit her parents?” Emeˊmqut asked his wife, “Shall I take you over to your",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "8": {
+   "text": "parents?” But she replied, “You have killed my folks.” He replied, “Let us"
+  },
+  "9": {
+   "text": "go, all the same.” They drove there, reached the dwelling of the kamaks,",
+   "native": "kamaks"
+  },
+  "10": {
+   "text": "and found them all alive again. They had ceased, however, to eat human"
+  },
+  "11": {
+   "text": "flesh. They staid there some time, and all came afterward to Big-Raven’s"
+  },
+  "12": {
+   "text": "house, and lived together from that time on. That’s all."
+  },
+  "13": {
+   "text": "Told by Aˊyu-ñaˊut, a Maritime Koryak woman, in the",
+   "native": "Aˊyu-ñaˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "14": {
+   "text": "village of Kamenskoye, November, 1900."
+  },
+  "15": {
+   "text": "79. Loˊčex the Cannibal.",
+   "native": "Loˊčex",
+   "resolved": "ˊ = U+02CA | č = c+U+030C"
+  },
+  "16": {
+   "text": "Loˊčex came to Big-Raven’s (Quikinn˙aˊqu) to serve for his daughter",
+   "native": "Loˊčex Quikinn˙aˊqu",
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ˙ = U+02D9",
+   "meaning": {
+    "Quikinn˙aˊqu": "Big-Raven’s"
+   },
+   "as_printed": {
+    "Quikinn˙aˊqu": "two dotted i's printed; the scan has i, not ɪ"
+   },
+   "second": {
+    "50": {
+     "read": "(Quikinn˙aˊqu)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "Yiñeˊa-ñeˊut. He married her, and drove with his wife to his own house.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "18": {
+   "text": "Then Loˊčex himself kept house. He cooked, and fed his wife until she grew",
+   "native": "Loˊčex",
+   "resolved": "ˊ = U+02CA | č = c+U+030C"
+  },
+  "19": {
+   "text": "quite fat. He was a cannibal."
+  },
+  "20": {
+   "text": "One day he was busy heating stones. At that time his cousin Abundant-"
+  },
+  "21": {
+   "text": "in-Water (Iˊmlelɪn) visited him, and asked, “What are you heating stones",
+   "native": "Iˊmlelɪn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "Iˊmlelɪn": "Abundant-in-Water"
+   }
+  },
+  "22": {
+   "text": "for?” — “I want to steam wood for a bow.” Abundant-in-Water went out-"
+  },
+  "23": {
+   "text": "doors, where Yiñeˊa-ñeˊut was, and seized her, saying, “Do not believe him.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "24": {
+   "text": "He wants to roast you. Come, I will carry you away.” He took her into"
+  },
+  "25": {
+   "text": "his house, and married her. When Loˊčex stepped out of the house to look",
+   "native": "Loˊčex",
+   "resolved": "ˊ = U+02CA | č = c+U+030C"
+  },
+  "26": {
+   "text": "for his wife and did not find her, he turned into seaweed."
+  },
+  "27": {
+   "text": "Abundant-in-Water and Yiñeˊa-ñeˊut lived together. She gave birth to a",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "28": {
+   "text": "son, whom she named Self-created (Tomwoˊg̣et). Abundant-in-Water said, “I",
+   "native": "Tomwoˊg̣et",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323",
+   "meaning": {
+    "Tomwoˊg̣et": "Self-created"
+   }
+  },
+  "29": {
+   "text": "want to go with you to your parents.” They started, and soon reached Big-"
+  },
+  "30": {
+   "text": "Raven’s dwelling, where they were met by the people. Mitiˊ also came out",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "31": {
+   "text": "to meet them, and said to Yiñeˊa-ñeˊut, “How is it? One man took you, and",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "32": {
+   "text": "now another one brings you back.” She replied, “If it had not been for"
+  },
+  "33": {
+   "text": "Abundant-in-Water, you would not have seen me again. Loˊčex wanted to",
+   "native": "Loˊčex",
+   "resolved": "ˊ = U+02CA | č = c+U+030C"
+  },
+  "34": {
+   "text": "eat me up.” They staid some time with Big-Raven, and then returned home."
+  },
+  "35": {
+   "text": "Emeˊmqut went with them, and married Abundant-in-Water’s sister. That’s all.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "36": {
+   "text": "Told by Aˊyu-ñaˊut, a Maritime Koryak woman, in the",
+   "native": "Aˊyu-ñaˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "37": {
+   "text": "village of Kamenskoye, November, 1900."
+  }
+ }
+}

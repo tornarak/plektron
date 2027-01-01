@@ -1,0 +1,530 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "EXPLANATORY NOTE."
+  },
+  "1": {
+   "text": "⁂ Names of native villages and other localities are given in aboriginal form with phonetic",
+   "second": {
+    "4": {
+     "read": "⁂ Names of",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "2": {
+   "text": "spelling. Names of Russian and Russianized villages are printed in the English transcription of the"
+  },
+  "3": {
+   "text": "Russian form. In a few cases a literal translation of the Russian name is given. Russian equivalents"
+  },
+  "4": {
+   "text": "of native names or of English translations are given in the following lists."
+  },
+  "5": {
+   "text": "Northern Kamchatka and Adjacent Pacific Shore."
+  },
+  "6": {
+   "text": "Kiˊčhɪn",
+   "native": "Kiˊčhɪn",
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ɪ = U+026A",
+   "second": {
+    "50": {
+     "read": "Kiˊčhɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "Кичиги"
+  },
+  "8": {
+   "text": "Qareˊñɪn",
+   "native": "Qareˊñɪn",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A",
+   "second": {
+    "50": {
+     "read": "Qareˊñɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "Карага",
+   "second": {
+    "50": {
+     "read": "Карага",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "Ewleˊwun",
+   "native": "Ewleˊwun",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "50": {
+     "read": "Ewleˊwun",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "11": {
+   "text": "Пусторѣцкъ"
+  },
+  "12": {
+   "text": "Pitkaˊheñ",
+   "native": "Pitkaˊheñ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "second": {
+    "50": {
+     "read": "Pitkaˊheñ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "Подкагерно"
+  },
+  "14": {
+   "text": "Tɪˊḷḷɪran",
+   "native": "Tɪˊḷḷɪran",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ḷ = l+U+0323",
+   "second": {
+    "50": {
+     "read": "Tɪˊḷḷɪran",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "Тилечики"
+  },
+  "16": {
+   "text": "Iˊlir",
+   "native": "Iˊlir",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "50": {
+     "read": "Iˊlir",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Iˊlir": "a capital I with its stress stroke, dotted i"
+   }
+  },
+  "17": {
+   "text": "Култусно"
+  },
+  "18": {
+   "text": "Aˊlut",
+   "native": "Aˊlut",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "50": {
+     "read": "Aˊlut",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Aˊlut": "l printed, no dot below"
+   }
+  },
+  "19": {
+   "text": "Олюторскъ"
+  },
+  "20": {
+   "text": "Iˊlpi",
+   "native": "Iˊlpi",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "50": {
+     "read": "Iˊlpi",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Iˊlpi": "the stress stroke is printed after the I"
+   }
+  },
+  "21": {
+   "text": "Хатырка¹"
+  },
+  "22": {
+   "text": "Qaˊyɪlɪn",
+   "native": "Qaˊyɪlɪn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A"
+  },
+  "23": {
+   "text": "Хаилино"
+  },
+  "24": {
+   "text": "Cape Alutorsky, Cape Anannon²"
+  },
+  "25": {
+   "text": "Gishiga Bay."
+  },
+  "26": {
+   "text": "Poiˊtɪn",
+   "native": "Poiˊtɪn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "second": {
+    "50": {
+     "read": "Poiˊtɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Poiˊtɪn": "the stress stroke is printed after the i"
+   }
+  },
+  "27": {
+   "text": "Парень"
+  },
+  "28": {
+   "text": "Vaiˊkenan",
+   "native": "Vaiˊkenan",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "50": {
+     "read": "Vaiˊkenan",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "Каменское"
+  },
+  "30": {
+   "text": "Egaˊč R.",
+   "native": "Egaˊč",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "second": {
+    "31": {
+     "read": "Egaˊč",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "Шестаковка"
+  },
+  "32": {
+   "text": "Anadyr Country."
+  },
+  "33": {
+   "text": "Under the Cliffs"
+  },
+  "34": {
+   "text": "У Утесика"
+  },
+  "35": {
+   "text": "Hare Mountains"
+  },
+  "36": {
+   "text": "Ушканій хребетъ"
+  },
+  "37": {
+   "text": "White River"
+  },
+  "38": {
+   "text": "Бѣла рѣка"
+  },
+  "39": {
+   "text": "Red River"
+  },
+  "40": {
+   "text": "Краснина or Красная"
+  },
+  "41": {
+   "text": "Pike River"
+  },
+  "42": {
+   "text": "Щучья рѣка",
+   "as_printed": {
+    "Щучья": "Щ (shcha, with descender); draft read П"
+   },
+   "second": {
+    "25": {
+     "read": "Щучья",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "43": {
+   "text": "Big River"
+  },
+  "44": {
+   "text": "Большая рѣка"
+  },
+  "45": {
+   "text": "Chukchee Peninsula."
+  },
+  "46": {
+   "text": "Indian Point"
+  },
+  "47": {
+   "text": "Мысъ Чаплинъ"
+  },
+  "48": {
+   "text": "East Cape"
+  },
+  "49": {
+   "text": "Мысъ Дежневъ"
+  },
+  "50": {
+   "text": "Čeˊčin Bay",
+   "native": "Čeˊčin",
+   "resolved": "Č = C+U+030C | ˊ = U+02CA | č = c+U+030C",
+   "second": {
+    "30": {
+     "read": "Čeˊčin",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "51": {
+   "text": "Чечинская губа or",
+   "as_printed": {
+    "Чечинская": "middle is н-и-н; draft read н-н"
+   },
+   "second": {
+    "28": {
+     "read": "Чечинская",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "52": {
+   "text": "Заливъ Адмирала Бутакова",
+   "note": "large grouping brace spanning lines 51-52 printed at the head here; not keyed",
+   "class": "layout",
+   "as_printed": {
+    "Адмирала": "д; draft read з"
+   },
+   "second": {
+    "46": {
+     "read": "Адмирала",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "31": {
+     "read": "Заливъ Адмирала",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "53": {
+   "text": "Kuluˊči",
+   "native": "Kuluˊči",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "second": {
+    "50": {
+     "read": "Kuluˊči",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "54": {
+   "text": "Колючинъ"
+  },
+  "55": {
+   "text": "The Lower Kolyma."
+  },
+  "56": {
+   "text": "Forest Border"
+  },
+  "57": {
+   "text": "Край Лѣсовъ"
+  },
+  "58": {
+   "text": "Keiˊñu-weˊem³ (R.)",
+   "native": "Keiˊñu-weˊem",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "language": {
+    "Keiˊñu-weˊem": "ckt"
+   },
+   "meaning": {
+    "Keiˊñu-weˊem": "the same as in Russian"
+   },
+   "second": {
+    "36": {
+     "read": "Keiˊñu-weˊem³ (R.)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "59": {
+   "text": "Медвѣжья рѣка (Bear River)"
+  },
+  "60": {
+   "text": "With the Mosquito"
+  },
+  "61": {
+   "text": "У Комарка"
+  },
+  "62": {
+   "text": "Large Chukchee River"
+  },
+  "63": {
+   "text": "Большая Чукочья рѣка"
+  },
+  "64": {
+   "text": "Small Chukchee River"
+  },
+  "65": {
+   "text": "Малая Чукочья рѣка"
+  },
+  "66": {
+   "text": "Two Brooks"
+  },
+  "67": {
+   "text": "У Двухъ Високъ",
+   "as_printed": {
+    "Двухъ": "Д-в-у-х-ъ; draft read Д-з-у-х-ъ"
+   },
+   "second": {
+    "32": {
+     "read": "Двухъ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "68": {
+   "text": "Wolverine River"
+  },
+  "69": {
+   "text": "Россомашья рѣка"
+  },
+  "70": {
+   "text": "The Middle Omolon."
+  },
+  "71": {
+   "text": "Karbaschan⁴",
+   "native": "Karbaschan",
+   "language": {
+    "Karbaschan": "eve"
+   },
+   "second": {
+    "50": {
+     "read": "Karbaschan⁴",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "72": {
+   "text": "Small Boat"
+  },
+  "73": {
+   "text": "The Upper Kolyma."
+  },
+  "74": {
+   "text": "Shoudon⁵ River",
+   "native": "Shoudon",
+   "language": {
+    "Shoudon": "yux"
+   },
+   "meaning": {
+    "Shoudon": "“stony.”"
+   },
+   "second": {
+    "29": {
+     "read": "Shoudon⁵",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "75": {
+   "text": "Лаудонъ or Сухая"
+  },
+  "76": {
+   "text": "¹ The Russians call by this name the village and the river Iˊlpi, and also the whole country occupied",
+   "native": "Iˊlpi",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "61": {
+     "read": "Iˊlpi,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "77": {
+   "text": "by that division of the Kerek. The proper river Хатырка, however, lies farther to the east. Its Kerek name is"
+  },
+  "78": {
+   "text": "Hatɪˊykan or Hatɪˊrkan. On the map the Chukchee variety of the name (Vatɪˊrkan) is given.",
+   "native": "Hatɪˊykan Hatɪˊrkan Vatɪˊrkan",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "language": {
+    "Hatɪˊykan": "krk",
+    "Hatɪˊrkan": "krk",
+    "Vatɪˊrkan": "ckt"
+   },
+   "second": {
+    "5": {
+     "read": "Hatɪˊykan",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "20": {
+     "read": "Hatɪˊrkan.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "82": {
+     "read": "(Vatɪˊrkan) is",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Hatɪˊrkan": "H printed"
+   }
+  },
+  "79": {
+   "text": "² On Russian and English maps, Cape Anannon, through a general misunderstanding, has been called"
+  },
+  "80": {
+   "text": "Cape Alutorsky; and the real Cape Alutorsky, Cape Govensky."
+  },
+  "81": {
+   "text": "³ Chukchee. The meaning is the same as in Russian."
+  },
+  "82": {
+   "text": "⁴ This name, although belonging to a Yukaghir village, is Lamut. It comes from a mountain near by,"
+  },
+  "83": {
+   "text": "which has the shape of a boat."
+  },
+  "84": {
+   "text": "⁵ Yukaghir, meaning “stony.” The first Russian name is probably a corruption of it. It is, however,"
+  },
+  "85": {
+   "text": "unknown even to the Russian inhabitants of the country, though it appears on most of the maps. The second"
+  },
+  "86": {
+   "text": "Russian name means “dry river.” The Lamut name of the river is Buks˙unda, which means “icy river.” Of",
+   "native": "Buks˙unda",
+   "resolved": "˙ = U+02D9",
+   "language": {
+    "Buks˙unda": "eve"
+   },
+   "meaning": {
+    "Buks˙unda": "“icy river.”"
+   },
+   "second": {
+    "67": {
+     "read": "is Buks˙unda,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "87": {
+   "text": "this last some travellers have made, through mispronunciation, Buyunda, though the real river of this name lies"
+  },
+  "88": {
+   "text": "much farther to the south."
+  }
+ }
+}

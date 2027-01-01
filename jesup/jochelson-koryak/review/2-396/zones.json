@@ -1,0 +1,10 @@
+{"ref": "2-396",
+ "reviewed": {"file": "mz/zones/koryak-2-396.xml", "bands_sha256": "1aaa64fccb7cae55292c2842272907229eb8a32d6259b039dc20c297e39527ec",
+              "lines_sha256": "cf9bf267c81dc728c98160fcd365673c2e2f5a7e0b114baf29f02166e2b77d66"},
+ "bands": 3,
+ "edits": [
+   {"op": "split", "line": 21, "label": "MainZone-Other",
+    "why": "line 21 'List of Goods (Fig. 250).' is an italic heading set out at the full left margin (hpos 1187 vs the list's hanging column at 1420-1630), and the numbering restarts at 1 on line 22: a new heading over a new list. Lines 2-20 are the tail of the preceding numbered list (continuation lines at 1621-1630, hanging item numbers 6-11 at 1387-1443, line 2 begins mid-word 'terial;'). Per the convention a heading over a list is in that list's band, so the band must split at line 21: 2-20 the running-on list, 21-41 the heading with its List of Goods."}
+ ],
+ "notes": [],
+ "questions": []}

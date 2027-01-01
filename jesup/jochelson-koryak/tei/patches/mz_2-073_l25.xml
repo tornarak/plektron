@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="2-073" first="mz_2-073_l25" last="mz_2-073_l65" seen="c7d4f08412" status="proposed" by="model:claude-opus-5-6" note="ruled census table, a row per district and the total; Reindeer and Maritime Koryak each head three columns; Districts and Grand Total run down both heading rows">
+  <table>
+    <row role="label"><cell rows="2">DISTRICTS.</cell><cell cols="3">REINDEER KORYAK.</cell><cell cols="3">MARITIME KORYAK.</cell><cell rows="2">GRAND TOTAL.</cell></row>
+    <row role="label"><cell>Men.</cell><cell>Women.</cell><cell>Total.</cell><cell>Men.</cell><cell>Women.</cell><cell>Total.</cell></row>
+    <row><cell>Gishiga</cell><cell>1289</cell><cell>1100</cell><cell>2389</cell><cell>1000</cell><cell>1045</cell><cell>2045</cell><cell>4434</cell></row>
+    <row><cell>Petropavlovsk</cell><cell>642</cell><cell>642</cell><cell>1284</cell><cell>687</cell><cell>704</cell><cell>1391</cell><cell>2675</cell></row>
+    <row><cell>Okhotsk</cell><cell>—</cell><cell>—</cell><cell>—</cell><cell>126</cell><cell>118</cell><cell>244</cell><cell>244</cell></row>
+    <row><cell>Anadyr</cell><cell>33</cell><cell>42</cell><cell>75</cell><cell>52</cell><cell>50</cell><cell>102</cell><cell>177¹</cell></row>
+    <row><cell>Total</cell><cell>1964</cell><cell>1784</cell><cell>3748</cell><cell>1865</cell><cell>1917</cell><cell>3782</cell><cell>7530</cell></row>
+  </table>
+</patch>

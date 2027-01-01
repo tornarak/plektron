@@ -1,0 +1,155 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "649"
+  },
+  "2": {
+   "text": "Chukchee. Although some samples of Indian art among the collections of"
+  },
+  "3": {
+   "text": "the Amerian Museum of Natural History are proof of the ability of Indian",
+   "misprint": {
+    "Amerian": "American"
+   }
+  },
+  "4": {
+   "text": "artists to give their carvings quite a realistic and artistic expression of animal"
+  },
+  "5": {
+   "text": "forms,¹ yet the general tendency of the Indian art of carving is purely sym-"
+  },
+  "6": {
+   "text": "bolic, aiming principally at bringing out the most characteristic parts of the"
+  },
+  "7": {
+   "text": "body of the animal at the expense of its other parts, and of a realistic pres-"
+  },
+  "8": {
+   "text": "entation of the animal as a whole."
+  },
+  "9": {
+   "text": "The carvings of the western neighbors of the Koryak, the Tungus and"
+  },
+  "10": {
+   "text": "the Yakut, can in no wise be compared with their own. The former lack"
+  },
+  "11": {
+   "text": "all artistic merit. Taking as a fair sample the collection of Yakut carvings",
+   "second": {
+    "94": {
+     "read": "carvings",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "obtained by me, consisting of figures of animals or human beings made from"
+  },
+  "13": {
+   "text": "mammoth-tusks, we find it to consist of rigid figures having only an outward"
+  },
+  "14": {
+   "text": "resemblance to men and animals. The artist was unable to put life and"
+  },
+  "15": {
+   "text": "motion into them. It is seldom that any of the Yakut can carve even such"
+  },
+  "16": {
+   "text": "crude figures. Near Yakutsk, for instance, two or three Yakut are known to"
+  },
+  "17": {
+   "text": "turn out open-work from mammoth-ivory. They also turn out rigid realistic"
+  },
+  "18": {
+   "text": "carvings of the kind I am describing. They make combs and boxes from"
+  },
+  "19": {
+   "text": "mammoth-ivory, ornamented with open-work carving. Yet these articles are"
+  },
+  "20": {
+   "text": "rather products of mechanical art, made to meet the demand of the Russians,"
+  },
+  "21": {
+   "text": "than works of art for art’s sake."
+  },
+  "22": {
+   "text": "The art of the Yakut, principally their decorative art, is of purely Central"
+  },
+  "23": {
+   "text": "Asiatic, Chinese, or Russian origin, and consists of curves, spirals, and con-"
+  },
+  "24": {
+   "text": "ventionalized animals and plants. Only the enormous wooden kumiss goblets"
+  },
+  "25": {
+   "text": "and cups, from which the Yakut drink, and make sacrificial libations during"
+  },
+  "26": {
+   "text": "the religious kumiss festivals, are supplied with primitive technical ornamen-"
+  },
+  "27": {
+   "text": "tation, judging by the Yakut names of the carved figures.²"
+  },
+  "28": {
+   "text": "When we speak of Koryak or Chukchee carvings, it should be added"
+  },
+  "29": {
+   "text": "that we refer to the Maritime people only. The Reindeer Koryak, with very"
+  },
+  "30": {
+   "text": "few exceptions, have not developed that art. This is not due to the fact"
+  },
+  "31": {
+   "text": "that the reindeer-breeders have no æsthetic tastes, but to their lack of the"
+  },
+  "32": {
+   "text": "necessary leisure. The Maritime Koryak, on the contrary, spend the winter"
+  },
+  "33": {
+   "text": "almost idly in a more or less warm house, and have sufficient time to indulge"
+  },
+  "34": {
+   "text": "in the pleasure derived from the art of carving. The same reason may be"
+  },
+  "35": {
+   "text": "advanced to explain why only the men engage in carving: the women are"
+  },
+  "36": {
+   "text": "too busy with the household, and apply their æsthetic taste to the ornamen-"
+  },
+  "37": {
+   "text": "tation of their dresses."
+  },
+  "38": {
+   "text": "It is worth noting, that, among the Koryak carvings, we seldom find"
+  },
+  "39": {
+   "text": "figures of reindeer, and the few we do find are poorly executed. The con-"
+  },
+  "40": {
+   "text": "clusion might be drawn from this, that fondness for carving developed among"
+  },
+  "41": {
+   "text": "¹ See Boas, Decorative Art of the Indians of the North Pacific Coast (Bull. Am. Mus. Nat. Hist., IX, p. 125)."
+  },
+  "42": {
+   "text": "² See Jochelson, Kumiss Festivals of the Yakut and the Decoration of Kumiss Vessels (Boas Anniversary"
+  },
+  "43": {
+   "text": "Volume, New-York, Stechert, 1906, pp. 257--271).",
+   "second": {
+    "90": {
+     "read": "257--271).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

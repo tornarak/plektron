@@ -1,0 +1,190 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "369"
+  },
+  "2": {
+   "text": "Coasts of Northern and Southern British Columbia. — Two-headed snake (BOAS, Indianische"
+  },
+  "3": {
+   "text": "Sagen, pp. 41, 58, 81, 195, 271)."
+  },
+  "4": {
+   "text": "Coast of Washington. — A two-headed boy (FARRAND, Quinault Indians, p. 124)."
+  },
+  "5": {
+   "text": "A two-headed swan (BOAS, Kathlamet Texts, p. 107)."
+  },
+  "6": {
+   "text": "8. In order to restore a dead person to life, reindeer-blood is poured over his head (pp. 130, 228,"
+  },
+  "7": {
+   "text": "229, 230; see also p. 351)."
+  },
+  "8": {
+   "text": "European. — Water of life used as a means of bringing dead persons and bones back to"
+  },
+  "9": {
+   "text": "life is found in many European tales."
+  },
+  "10": {
+   "text": "Mongol-Turk. — Three bottles of water of life occur in a Yakut tale (KHUDYAKOFF, p. 127)."
+  },
+  "11": {
+   "text": "In one Buryat tale a heroine finds water of life on a high mountain (KHANGALOFF and"
+  },
+  "12": {
+   "text": "SATOPLAEFF, p. 37)."
+  },
+  "13": {
+   "text": "Water of life is mentioned in a Tangut variant of Geser (POTANIN, Voyage of 1884-86, II, p. 22)."
+  },
+  "14": {
+   "text": "Ostyak. — The heroes of Ostyak tales find water of life in the underground world (PAT-"
+  },
+  "15": {
+   "text": "KANOV, The Type of an Ostyak Hero according to the Ostyak Epic Tales and Heroic Stories,"
+  },
+  "16": {
+   "text": "St. Petersburg, 1891, p. 51)."
+  },
+  "17": {
+   "text": "Chukchee. — Bladders with water of life (BOGORAS, Chukchee Materials, p. XXIV)."
+  },
+  "18": {
+   "text": "Coast of Northern British Columbia. — See BOAS, Indianische Sagen, pp. 161, 192, 196,",
+   "note": "small dot after the comma at end of line, set off by a space; a speck rather than type",
+   "class": "artifact"
+  },
+  "19": {
+   "text": "206, 236, 255)."
+  },
+  "20": {
+   "text": "9. An old man hides Emeˊmqut in his belt when the cannibal kalau come (p. 129).",
+   "native": "Emeˊmqut kalau",
+   "resolved": "ˊ = U+02CA"
+  },
+  "21": {
+   "text": "Mongol-Turk. — The protector of a hero hides him in his pocket while fighting with a"
+  },
+  "22": {
+   "text": "monster (POTANIN, Voyage of 1884-86, II, pp. 115, 116)."
+  },
+  "23": {
+   "text": "Athapascan. — The good-natured giant puts a man in his slate knife-scabbard (PETITOT, p. 136)."
+  },
+  "24": {
+   "text": "ESKIMO, INDIAN, AND OLD-WORLD ELEMENTS."
+  },
+  "25": {
+   "text": "1. Raven-Man orders several pairs of boots for a journey to the sky (p. 250)."
+  },
+  "26": {
+   "text": "Coast of Washington. — A chief has many pairs of moccasins and leggings made, and walks"
+  },
+  "27": {
+   "text": "eastward to visit the Sun (BOAS, Kathlamet Texts, p. 26)."
+  },
+  "28": {
+   "text": "Coast of Southern British Columbia. — A girl makes several blankets and boots for the"
+  },
+  "29": {
+   "text": "journey to the Sun (BOAS, Indianische Sagen, p. 15)."
+  },
+  "30": {
+   "text": "A man makes a hundred pairs of boots for a journey (Ibid., p. 41)."
+  },
+  "31": {
+   "text": "Eskimo, Cumberland Sound. — Kiviuq asks his wife to make him several pairs of new mit-",
+   "native": "Kiviuq"
+  },
+  "32": {
+   "text": "tens for his journey (BOAS, Baffin-Land Eskimo, p. 185)."
+  },
+  "33": {
+   "text": "Eskimo, Greenland. — A woman packs up a bundle of boots as well as several pairs of new"
+  },
+  "34": {
+   "text": "soles for a journey (RINK, p. 209)."
+  },
+  "35": {
+   "text": "Mongol-Turk. — In a Kirghis tale the traveller orders iron boots (POTANIN, II, p. 42)."
+  },
+  "36": {
+   "text": "European. — The passage of a hero who orders three pairs of iron boots, three iron hats,"
+  },
+  "37": {
+   "text": "and three iron staffs, when starting in search of his wife or bride, is wide-spread in Old-World"
+  },
+  "38": {
+   "text": "tales (BOGORAS, Anthropologist, p. 613)."
+  },
+  "39": {
+   "text": "2. Some ornaments are thrown backward in order to detain pursuers (p. 219)."
+  },
+  "40": {
+   "text": "Kutka defecates all kinds of berries in order to detain pursuers (STELLER, p. 263).",
+   "native": "Kutka",
+   "as_printed": {
+    "Kutka": "plain t, no stress mark"
+   },
+   "second": {
+    "3": {
+     "read": "Kutka",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "Emeˊmqut throws some berries into the boat of his pursuers in order to detain them (p. 286).",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "42": {
+   "text": "Coast of Northern British Columbia. — The pursuer is detained by throwing in his way"
+  },
+  "43": {
+   "text": "some things belonging to his child (BOAS, Indianische Sagen, p. 210)."
+  },
+  "44": {
+   "text": "Stars pursue fugitives, who throw away tobacco, paint, and sling-stones. The Stars stop and"
+  },
+  "45": {
+   "text": "paint their faces (BOAS, Tsimshian Texts, p. 92)."
+  },
+  "46": {
+   "text": "Also widely known on the Great Plains."
+  },
+  "47": {
+   "text": "West Coast of Hudson Bay. — The father of a girl who is being pursued by her husband"
+  },
+  "48": {
+   "text": "tells her to throw backward various things in order to delay the pursuit (BOAS, Baffin-Land"
+  },
+  "49": {
+   "text": "Eskimo, p. 318)."
+  },
+  "50": {
+   "text": "Cumberland Sound. — A man pursued by a monster makes a great many berries by means"
+  },
+  "51": {
+   "text": "of sorcery. The monster sees them, stops and eats a great many (Ibid., p. 177)."
+  },
+  "52": {
+   "text": "Greenland. — A girl pursued by her husband, the Whale, throws backward parts of her"
+  },
+  "53": {
+   "text": "clothing in order to detain the Whale (RINK, p. 128)."
+  },
+  "54": {
+   "text": "47—JESUP NORTH PACIFIC EXPED., VOL. VI."
+  }
+ }
+}

@@ -1,0 +1,379 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-083.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-083.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-083" HPOS="1245" VPOS="1104" WIDTH="3555" HEIGHT="5258"><TextLine ID="mz_1-083_l1" HPOS="2404" VPOS="1104" WIDTH="1225" HEIGHT="104" BASELINE="2404 1170 3629 1170" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3612 1108 3604 1104 2433 1104 2404 1154 2404 1170 2404 1208 3629 1208 3629 1170 3629 1116 3612 1108"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l2" HPOS="4620" VPOS="1090" WIDTH="190" HEIGHT="152" BASELINE="4620 1195 4810 1195" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4620 1090 4810 1090 4810 1242 4620 1242"/>
+                        </Shape>
+                        <String CONTENT="59"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l3" HPOS="1250" VPOS="1300" WIDTH="3533" HEIGHT="120" BASELINE="1250 1383 4783 1383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1879 1300 1837 1320 1725 1308 1708 1308 1666 1312 1625 1312 1608 1312 1583 1325 1416 1325 1375 1325 1333 1325 1291 1329 1250 1329 1250 1383 1250 1420 4783 1420 4783 1383 4783 1325 4133 1300 4129 1300 4125 1300 4058 1325 3679 1325 3520 1300 3516 1300 3512 1300 3433 1320 3379 1300 3375 1300 3370 1300 3179 1320 3095 1300 3091 1300 3087 1300 2862 1320 2770 1300 2766 1300 2762 1300 2758 1300 2754 1300 2729 1320 2654 1300 2650 1300 2645 1300 2533 1320 2425 1300 2420 1300 2416 1300 2333 1320 2208 1300 2204 1300 2200 1300 2158 1320 2100 1300 2095 1300 2091 1300 2087 1300 2020 1320 1904 1300 1879 1300"/>
+                        </Shape>
+                        <String CONTENT="drums of the North-American Indians. Instead of the cross, which serves as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l4" HPOS="1254" VPOS="1425" WIDTH="3521" HEIGHT="112" BASELINE="1254 1508 4775 1508" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 1508 1254 1537 4775 1537 4775 1508 4775 1450 4550 1425 4175 1425 4170 1425 4166 1425 4162 1425 4129 1445 4020 1425 4016 1425 3854 1445 3287 1425 3283 1425 2962 1445 2500 1425 2495 1425 2491 1425 2420 1445 2312 1425 2308 1425 2304 1425 2300 1425 2270 1450 1683 1450 1645 1425 1641 1425 1637 1425 1387 1425 1383 1425 1254 1445 1254 1508"/>
+                        </Shape>
+                        <String CONTENT="a handle, we see on the Altai drum a vertical wooden stick, representing a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l5" HPOS="1254" VPOS="1554" WIDTH="3525" HEIGHT="108" BASELINE="1254 1625 4779 1625" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 1625 1254 1662 4779 1662 4779 1625 4779 1566 1254 1554 1254 1625"/>
+                        </Shape>
+                        <String CONTENT="human figure, passing through the centre of the circle, and a horizontal iron"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l6" HPOS="1245" VPOS="1658" WIDTH="3538" HEIGHT="117" BASELINE="1250 1750 4783 1741" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 1750 1250 1775 4779 1766 4783 1741 4779 1683 4687 1658 4683 1658 4679 1658 4675 1658 4612 1679 3891 1658 3887 1658 3762 1679 3641 1658 3637 1658 3387 1679 3287 1658 3283 1658 3279 1658 3208 1679 3020 1658 3016 1658 2841 1683 2791 1662 2787 1662 2783 1662 2779 1662 2716 1683 1966 1662 1962 1662 1775 1683 1637 1662 1633 1662 1629 1662 1550 1683 1520 1662 1516 1662 1512 1662 1308 1662 1304 1662 1300 1662 1245 1683 1250 1750"/>
+                        </Shape>
+                        <String CONTENT="chord with rattles. The drum is held by the wooden stick, and not at the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l7" HPOS="1250" VPOS="1795" WIDTH="3533" HEIGHT="105" BASELINE="1250 1866 4783 1866" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 1866 1250 1900 4783 1900 4783 1866 4783 1804 1250 1795 1250 1866"/>
+                        </Shape>
+                        <String CONTENT="intersection of the stick and the iron crossbar.¹ In American drums, which have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l8" HPOS="1245" VPOS="1916" WIDTH="3538" HEIGHT="117" BASELINE="1250 1979 4783 1987" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 1979 1245 2016 1270 2033 1275 2033 1279 2033 1283 2033 4779 2016 4783 1987 4779 1925 1250 1916 1250 1979"/>
+                        </Shape>
+                        <String CONTENT="a single head only, the straps attached to the hollow side, and crossing each"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l9" HPOS="1250" VPOS="2041" WIDTH="3529" HEIGHT="113" BASELINE="1254 2100 4779 2108" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 2100 1250 2133 1275 2150 1279 2150 1283 2150 1287 2150 2875 2133 3020 2154 3025 2154 4775 2133 4779 2108 4775 2050 1254 2041 1254 2100"/>
+                        </Shape>
+                        <String CONTENT="other, serve as a handle. These straps frequently form, not a cross, but a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l10" HPOS="1254" VPOS="2141" WIDTH="3533" HEIGHT="117" BASELINE="1254 2225 4787 2225" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 2225 1254 2258 4787 2258 4787 2225 4787 2166 4683 2141 4679 2141 4500 2162 4212 2141 4208 2141 4091 2162 4037 2141 4033 2141 4029 2141 4025 2141 3979 2162 3916 2141 3912 2141 3908 2141 3904 2141 3837 2162 3770 2141 3766 2141 3762 2141 3758 2141 3754 2141 3720 2162 3658 2141 3654 2141 3650 2141 3529 2162 3466 2141 3462 2141 3458 2141 3454 2141 3362 2162 3241 2141 3237 2141 3233 2141 3154 2162 3020 2141 3016 2141 3012 2141 2945 2162 2816 2141 2812 2141 2808 2141 2804 2141 2775 2166 2537 2166 2437 2141 2433 2141 2241 2162 2187 2141 2183 2141 2179 2141 2033 2162 1925 2141 1920 2141 1787 2162 1729 2141 1725 2141 1720 2141 1512 2162 1450 2141 1445 2141 1441 2141 1254 2162 1254 2225"/>
+                        </Shape>
+                        <String CONTENT="number of radii. According to Dr. Finsch’s description,² the drums of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l11" HPOS="1254" VPOS="2258" WIDTH="3525" HEIGHT="125" BASELINE="1258 2341 4779 2350" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1258 2341 1254 2366 4770 2383 4779 2350 4775 2287 4558 2262 4554 2262 4550 2262 4483 2283 4395 2262 4391 2262 4387 2262 4062 2283 3779 2262 3775 2262 3770 2262 3720 2283 3687 2262 3683 2262 3679 2262 3491 2262 3487 2262 3483 2262 3479 2262 3454 2283 3333 2262 3329 2262 3325 2262 3258 2283 3145 2262 3141 2262 2787 2279 2754 2258 2750 2258 2745 2258 2487 2258 2483 2258 2479 2258 2475 2258 2450 2279 2425 2258 2420 2258 2416 2258 2412 2258 2291 2279 2170 2258 2166 2258 2162 2258 2100 2279 2058 2258 2054 2258 2050 2258 2045 2258 1966 2279 1887 2258 1883 2258 1879 2258 1875 2258 1825 2279 1654 2258 1650 2258 1645 2258 1600 2279 1258 2275 1258 2341"/>
+                        </Shape>
+                        <String CONTENT="Samoyed and of the Ob-Ostyak are, like the Altai drums, round in shape,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l12" HPOS="1250" VPOS="2379" WIDTH="3529" HEIGHT="121" BASELINE="1254 2466 4779 2458" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 2466 1254 2500 4775 2491 4779 2458 4770 2404 4320 2404 4287 2379 4283 2379 4279 2379 4275 2379 4145 2404 3829 2404 3795 2379 3791 2379 3787 2379 3783 2379 3779 2379 3691 2400 3391 2379 3387 2379 3075 2400 3020 2379 3016 2379 3012 2379 3008 2379 2904 2404 2816 2383 2812 2383 2808 2383 2683 2408 2308 2408 2279 2383 2275 2383 2270 2383 2266 2383 1933 2404 1875 2383 1870 2383 1866 2383 1250 2391 1254 2466"/>
+                        </Shape>
+                        <String CONTENT="broad-rimmed, covered on one side only, and have a diameter of from 30 cm."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l13" HPOS="1250" VPOS="2516" WIDTH="462" HEIGHT="113" BASELINE="1254 2575 1712 2583" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 2575 1250 2612 1270 2629 1275 2629 1279 2629 1283 2629 1708 2612 1712 2583 1708 2525 1254 2516 1254 2575"/>
+                        </Shape>
+                        <String CONTENT="to 50 cm."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l14" HPOS="1458" VPOS="2616" WIDTH="3329" HEIGHT="117" BASELINE="1462 2704 4787 2695" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 2704 1462 2733 4783 2725 4787 2695 4783 2641 4687 2616 4683 2616 4679 2616 4675 2616 4620 2641 4258 2641 4212 2616 4208 2616 4204 2616 4066 2637 4020 2616 4016 2616 4012 2616 4008 2616 4004 2616 3975 2641 3795 2641 3733 2616 3729 2616 3725 2616 3625 2637 3479 2616 3475 2616 3375 2637 3195 2616 3191 2616 3187 2616 3183 2616 3154 2637 3020 2620 3016 2620 3012 2620 2941 2641 2804 2620 2800 2620 2679 2641 2591 2620 2587 2620 2583 2620 2383 2641 2183 2620 2179 2620 1458 2637 1462 2704"/>
+                        </Shape>
+                        <String CONTENT="Drums covered on both sides with hide, like those found among the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l15" HPOS="1254" VPOS="2741" WIDTH="3537" HEIGHT="117" BASELINE="1254 2825 4791 2825" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 2825 1254 2858 4791 2858 4791 2825 4791 2766 4550 2766 4516 2741 4512 2741 4508 2741 4504 2741 4391 2766 4075 2766 4029 2741 4025 2741 4020 2741 4016 2741 3958 2762 3783 2741 3779 2741 3537 2762 3175 2741 3170 2741 3166 2741 3104 2762 3029 2741 3025 2741 3020 2741 2862 2762 2691 2741 2687 2741 2533 2766 2254 2766 2216 2741 2212 2741 2208 2741 2204 2741 2000 2762 1825 2741 1820 2741 1712 2762 1604 2741 1600 2741 1595 2741 1541 2762 1508 2741 1504 2741 1500 2741 1495 2741 1254 2750 1254 2825"/>
+                        </Shape>
+                        <String CONTENT="North-American Indians, together with drums covered on but one side, are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l16" HPOS="1254" VPOS="2858" WIDTH="3529" HEIGHT="121" BASELINE="1254 2945 4783 2945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 2945 1254 2979 4783 2979 4783 2945 4783 2883 4612 2858 4608 2858 4604 2858 4541 2879 4229 2858 4225 2858 4100 2879 4066 2858 4062 2858 4058 2858 4054 2858 3862 2879 3787 2858 3783 2858 3779 2858 3775 2858 3691 2879 3637 2858 3633 2858 3629 2858 3625 2858 3620 2858 3583 2883 3262 2883 3195 2858 3191 2858 3187 2858 3183 2858 3100 2879 3016 2858 3012 2858 3008 2858 3004 2858 2945 2879 2545 2858 2541 2858 2537 2858 2450 2879 2395 2858 2391 2858 2387 2858 2291 2879 2220 2858 2216 2858 2212 2858 2208 2858 2166 2879 2091 2858 2087 2858 2083 2858 1920 2879 1862 2858 1858 2858 1854 2858 1850 2858 1779 2879 1650 2858 1645 2858 1641 2858 1579 2879 1429 2858 1425 2858 1254 2879 1254 2945"/>
+                        </Shape>
+                        <String CONTENT="used in Siberia only by the Buddhists (for instance, the Buryat), who use them"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l17" HPOS="1254" VPOS="2995" WIDTH="3537" HEIGHT="100" BASELINE="1254 3062 4791 3062" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 3062 1254 3095 4791 3095 4791 3062 4791 3004 1254 2995 1254 3062"/>
+                        </Shape>
+                        <String CONTENT="in their divine services. These drums are of a circular form, and have leather"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l18" HPOS="1254" VPOS="3120" WIDTH="2166" HEIGHT="113" BASELINE="1254 3183 3420 3183" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 3183 1254 3212 2654 3212 2745 3233 2750 3233 2754 3233 3420 3208 3420 3183 3420 3125 1254 3120 1254 3183"/>
+                        </Shape>
+                        <String CONTENT="handles attached to the outer edge of the rim."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l19" HPOS="1466" VPOS="3220" WIDTH="3321" HEIGHT="134" BASELINE="1466 3304 4787 3304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1466 3304 1466 3333 2879 3333 3041 3354 3045 3354 3241 3333 4029 3333 4058 3354 4062 3354 4066 3354 4070 3354 4787 3333 4787 3304 4787 3245 4483 3245 4454 3220 4450 3220 4445 3220 4441 3220 4437 3220 4391 3241 4362 3220 4358 3220 4354 3220 4350 3220 4345 3220 4270 3241 4229 3220 4225 3220 4220 3220 4216 3220 4150 3241 4104 3220 4100 3220 4095 3220 4091 3220 4050 3241 4025 3220 4020 3220 4016 3220 4012 3220 3900 3241 3808 3220 3804 3220 3800 3220 3687 3241 3579 3220 3575 3220 3570 3220 3512 3241 3487 3220 3483 3220 3479 3220 3475 3220 3470 3220 3387 3241 3191 3220 3187 3220 3025 3241 2979 3220 2975 3220 2970 3220 2858 3241 2741 3220 2737 3220 2733 3220 2670 3241 2504 3220 2500 3220 2266 3241 1466 3233 1466 3304"/>
+                        </Shape>
+                        <String CONTENT="I do not know whether the Koryak word for “drum” (yaˊyai) has any"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l20" HPOS="1258" VPOS="3362" WIDTH="3533" HEIGHT="96" BASELINE="1258 3425 4791 3425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1258 3425 1258 3458 4791 3458 4791 3425 4791 3362 1258 3362 1258 3425"/>
+                        </Shape>
+                        <String CONTENT="other meaning; but the Yukaghir word (yaˊlg̣il) means “lake,” that is, the lake"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l21" HPOS="1250" VPOS="3458" WIDTH="3537" HEIGHT="117" BASELINE="1254 3545 4787 3537" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 3545 1254 3575 4783 3570 4787 3537 4779 3483 4645 3458 4641 3458 4637 3458 4595 3479 4525 3458 4520 3458 4516 3458 4512 3458 4470 3479 4437 3458 4433 3458 4429 3458 4425 3458 4420 3458 4354 3479 4158 3458 4154 3458 4150 3458 4104 3479 4004 3458 4000 3458 3895 3479 3812 3458 3808 3458 3804 3458 3800 3458 3741 3479 3575 3458 3570 3458 3008 3483 2891 3462 2887 3462 2787 3483 2641 3462 2637 3462 2633 3462 2579 3483 2425 3462 2420 3462 2416 3462 2329 3483 2041 3462 2037 3462 2033 3462 1958 3483 1850 3462 1845 3462 1841 3462 1766 3483 1712 3462 1708 3462 1704 3462 1250 3475 1254 3545"/>
+                        </Shape>
+                        <String CONTENT="into which the shaman dives in order to descend into the kingdom of shades."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l22" HPOS="1266" VPOS="3583" WIDTH="3529" HEIGHT="108" BASELINE="1266 3662 4795 3662" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1266 3662 1266 3691 4795 3691 4795 3662 4795 3608 4625 3583 4620 3583 4504 3604 4479 3583 4475 3583 4470 3583 4466 3583 4462 3583 4379 3604 4291 3583 4287 3583 4283 3583 4158 3604 3995 3583 3991 3583 3987 3583 3920 3604 3725 3583 3529 3583 3525 3583 3520 3583 3516 3583 3491 3604 3383 3583 3379 3583 3375 3583 3312 3604 3279 3583 3275 3583 3270 3583 3266 3583 3262 3583 3170 3604 3004 3583 3000 3583 2795 3604 2512 3583 2508 3583 2504 3583 2429 3604 2304 3583 2300 3583 2183 3604 2129 3583 2125 3583 2120 3583 1912 3604 1266 3587 1266 3662"/>
+                        </Shape>
+                        <String CONTENT="This is very much like the conception of the Eskimo, the souls of whose"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l23" HPOS="1254" VPOS="3695" WIDTH="3537" HEIGHT="117" BASELINE="1258 3783 4791 3775" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1258 3783 1258 3812 4787 3808 4791 3775 4783 3712 4312 3695 4308 3695 4195 3716 4083 3695 4079 3695 3883 3716 3691 3695 3687 3695 3683 3695 3604 3716 3450 3695 3445 3695 3325 3716 3262 3695 3258 3695 3254 3695 3250 3695 3245 3695 3216 3716 3158 3695 3154 3695 3150 3695 3145 3695 3091 3716 2937 3700 2933 3700 2929 3700 2925 3700 2891 3725 2570 3725 2504 3700 2500 3700 2495 3700 2491 3700 2408 3720 2345 3700 2341 3700 2337 3700 2333 3700 2254 3720 1729 3700 1725 3700 1720 3700 1637 3720 1304 3700 1300 3700 1295 3700 1291 3700 1254 3716 1258 3783"/>
+                        </Shape>
+                        <String CONTENT="shamans descend into the lower world of the deity Sedna. The Yakut and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l24" HPOS="1262" VPOS="3829" WIDTH="3529" HEIGHT="112" BASELINE="1262 3904 4791 3904" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1262 3904 1262 3941 4791 3941 4791 3904 4791 3845 1262 3829 1262 3904"/>
+                        </Shape>
+                        <String CONTENT="Mongol regard the drum as the shaman’s horse, on which he ascends to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l25" HPOS="1254" VPOS="3958" WIDTH="2725" HEIGHT="112" BASELINE="1258 4020 3979 4029" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1258 4020 1254 4050 1270 4066 1270 4070 1275 4070 1279 4070 1283 4070 3975 4054 3979 4029 3975 3966 1258 3958 1258 4020"/>
+                        </Shape>
+                        <String CONTENT="spirits in the sky, or descends to those of the lower world."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l26" HPOS="2695" VPOS="4212" WIDTH="655" HEIGHT="104" BASELINE="2695 4275 3350 4275" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2695 4275 2695 4316 3350 4316 3350 4275 3350 4216 2695 4212 2695 4275"/>
+                        </Shape>
+                        <String CONTENT="INCANTATIONS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l27" HPOS="1470" VPOS="4416" WIDTH="3321" HEIGHT="117" BASELINE="1475 4500 4791 4508" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4766 4450 4725 4450 4683 4445 4641 4445 4600 4441 4558 4441 4541 4437 4533 4441 4512 4437 4475 4437 4433 4433 4391 4433 4375 4429 4337 4441 4141 4420 4137 4420 3954 4441 3862 4420 3858 4420 3854 4420 3850 4420 3787 4441 3279 4420 3275 4420 3154 4441 3045 4416 3041 4416 3037 4416 3033 4416 2958 4437 2766 4416 2762 4416 2758 4416 2687 4437 2604 4416 2600 4416 2312 4416 2308 4416 2304 4416 2258 4437 1475 4429 1475 4500 1470 4525 4783 4533 4791 4508 4787 4450 4766 4450"/>
+                        </Shape>
+                        <String CONTENT="The significance of family shamanism will become clearer by a discussion"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l28" HPOS="1254" VPOS="4550" WIDTH="3537" HEIGHT="108" BASELINE="1258 4612 4791 4629" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1258 4612 1254 4641 4783 4658 4791 4629 4787 4566 1258 4550 1258 4612"/>
+                        </Shape>
+                        <String CONTENT="of the festivals of the Koryak. It seems desirable, however, to treat first the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l29" HPOS="1254" VPOS="4679" WIDTH="3529" HEIGHT="112" BASELINE="1258 4741 4783 4750" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1258 4741 1254 4770 1279 4787 1283 4787 1287 4787 1291 4791 4779 4791 4783 4750 4779 4687 1258 4679 1258 4741"/>
+                        </Shape>
+                        <String CONTENT="magic formulas used by them. In almost every family there is some woman,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l30" HPOS="1258" VPOS="4808" WIDTH="3529" HEIGHT="87" BASELINE="1258 4862 4787 4862" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1258 4862 1258 4895 4787 4895 4787 4862 4787 4808 1258 4808 1258 4862"/>
+                        </Shape>
+                        <String CONTENT="usually an elderly one, who knows some magic formulas; but in many cases"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l31" HPOS="1254" VPOS="4912" WIDTH="3529" HEIGHT="113" BASELINE="1258 4975 4783 4991" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1258 4975 1254 5004 4775 5025 4783 4991 4779 4929 1258 4912 1258 4975"/>
+                        </Shape>
+                        <String CONTENT="some particular women become known as specialists in the practice of incantations,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l32" HPOS="1254" VPOS="5033" WIDTH="2783" HEIGHT="100" BASELINE="1258 5091 4037 5104" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1258 5091 1254 5120 4029 5133 4037 5104 4033 5045 1258 5033 1258 5091"/>
+                        </Shape>
+                        <String CONTENT="and in this respect rival the powers of professional shamans."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l33" HPOS="1475" VPOS="5141" WIDTH="3316" HEIGHT="129" BASELINE="1479 5216 4791 5229" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 5216 1475 5241 1633 5266 1637 5266 2437 5250 2583 5270 2587 5270 4787 5254 4791 5229 4787 5166 1479 5141 1479 5216"/>
+                        </Shape>
+                        <String CONTENT="The belief regarding magic formulas is, that the course of events may be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l34" HPOS="1250" VPOS="5254" WIDTH="3550" HEIGHT="141" BASELINE="1254 5337 4800 5350" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4795 5325 4775 5283 4662 5262 4658 5262 4654 5262 4579 5283 4200 5262 4195 5262 4191 5262 4187 5262 4162 5283 4104 5262 4100 5262 4095 5262 4091 5262 4025 5283 3929 5262 3925 5262 3920 5262 3916 5262 3887 5283 3808 5262 3804 5262 3800 5262 3675 5283 3504 5258 3500 5258 3495 5258 3433 5279 3354 5258 3350 5258 3345 5258 3166 5279 3054 5258 3050 5258 3045 5258 2979 5279 2841 5258 2837 5258 2625 5279 2079 5254 2075 5254 2070 5254 2004 5275 1779 5254 1775 5254 1262 5266 1254 5337 1250 5366 1300 5387 1304 5387 1308 5387 2325 5370 2500 5391 2504 5391 3441 5375 3620 5395 3625 5395 4795 5375 4800 5350 4795 5291 4795 5325"/>
+                        </Shape>
+                        <String CONTENT="influenced by spoken words, and that the spirits frequently heed them; or that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l35" HPOS="1258" VPOS="5404" WIDTH="3529" HEIGHT="91" BASELINE="1258 5462 4787 5462" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1258 5462 1258 5495 4787 5495 4787 5462 4787 5404 1258 5404 1258 5462"/>
+                        </Shape>
+                        <String CONTENT="an action related in the text of an incantation will be repeated, adapted to a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l36" HPOS="1254" VPOS="5512" WIDTH="3529" HEIGHT="113" BASELINE="1258 5575 4783 5591" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1258 5575 1254 5620 4775 5625 4783 5591 4779 5529 1258 5512 1258 5575"/>
+                        </Shape>
+                        <String CONTENT="given case. In this way, diseases are treated, amulets and charms are consecrated,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l37" HPOS="1258" VPOS="5633" WIDTH="3475" HEIGHT="100" BASELINE="1262 5695 4733 5704" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1262 5695 1258 5725 4725 5733 4733 5704 4729 5641 1262 5633 1262 5695"/>
+                        </Shape>
+                        <String CONTENT="animals that serve as food-supply are attracted, and evil spirits are banished."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l38" HPOS="1470" VPOS="5750" WIDTH="3317" HEIGHT="108" BASELINE="1475 5816 4787 5829" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 5816 1470 5845 4779 5858 4787 5829 4783 5758 1475 5750 1475 5816"/>
+                        </Shape>
+                        <String CONTENT="All incantations originate from the Creator (Tenantoˊmwᴀn). He bequeathed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l39" HPOS="1462" VPOS="5920" WIDTH="3325" HEIGHT="96" BASELINE="1466 5975 4787 5987" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1466 5975 1462 6004 4779 6016 4787 5987 4783 5933 1466 5920 1466 5975"/>
+                        </Shape>
+                        <String CONTENT="¹ Potanin (IV, p. 679) calls attention to the similarity of the cruciform figures on the drum to similar"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l40" HPOS="1258" VPOS="6004" WIDTH="3517" HEIGHT="112" BASELINE="1262 6058 4775 6070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1262 6058 1258 6091 4766 6116 4775 6070 4770 6016 1262 6004 1262 6058"/>
+                        </Shape>
+                        <String CONTENT="figures on the clay cylinders discovered in Italy, and considered to belong to the pre-Etruscan period (Mortillet,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l41" HPOS="1258" VPOS="6091" WIDTH="3512" HEIGHT="96" BASELINE="1262 6145 4770 6158" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1262 6145 1258 6175 4762 6187 4770 6158 4766 6104 1262 6091 1262 6145"/>
+                        </Shape>
+                        <String CONTENT="Le Signe de la Croix avant le Christianisme: Paris, 1886, pp. 80, 95, 96); but it does not seem to me that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l42" HPOS="1258" VPOS="6175" WIDTH="2908" HEIGHT="100" BASELINE="1262 6229 4166 6241" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1262 6229 1258 6262 4158 6275 4166 6241 4162 6187 1262 6175 1262 6229"/>
+                        </Shape>
+                        <String CONTENT="the sign of the cross on the drum-handle had in itself any religious or symbolical meaning."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-083_l43" HPOS="1470" VPOS="6254" WIDTH="1034" HEIGHT="108" BASELINE="1475 6308 2504 6329" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 6308 1470 6341 2495 6362 2504 6329 2500 6275 1475 6254 1475 6308"/>
+                        </Shape>
+                        <String CONTENT="² Finsch, p. 550, Plates 45, 47."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

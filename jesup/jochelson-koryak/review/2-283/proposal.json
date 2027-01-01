@@ -1,0 +1,52 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "619"
+  },
+  "2": {
+   "text": "a lashing, and in this regard the iron adze differs from the ancient one made"
+  },
+  "3": {
+   "text": "of bone. This adze serves for the rough hewing of the outer side of wood."
+  },
+  "4": {
+   "text": "With it are hewn the runners and stanchions of sledges, snow-shoes, the frames"
+  },
+  "5": {
+   "text": "of skin boats, etc., which are finished afterwards with knives."
+  },
+  "6": {
+   "text": "Fig. 140, b, shows a curved adze (weḷōˊg̣aˊttɪ, “adze with ears”), with",
+   "native": "weḷōˊg̣aˊttɪ",
+   "resolved": "ḷ = l+U+0323 | ō = o+U+0304 | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A",
+   "meaning": {
+    "weḷōˊg̣aˊttɪ": "adze with ears"
+   },
+   "second": {
+    "56": {
+     "read": "(weḷōˊg̣aˊttɪ,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "which wooden buckets, troughs, dishes, and other wooden vessels,¹ are hollowed"
+  },
+  "8": {
+   "text": "out. The handle of this adze consists of two parts, — one of wood, and one"
+  },
+  "9": {
+   "text": "of bone, — which are spliced together."
+  },
+  "10": {
+   "text": "¹ See pp. 570, 571."
+  }
+ }
+}

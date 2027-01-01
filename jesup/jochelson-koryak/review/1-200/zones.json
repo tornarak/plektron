@@ -1,0 +1,10 @@
+{"ref": "1-200",
+ "reviewed": {"file": "mz/zones/koryak-1-200.xml", "bands_sha256": "badf876f68a8e1dd6d5f6e57f7c95dae1a15493edd21ecfc7f67eaea267481d3",
+              "lines_sha256": "d4b71a7653cb0c54d37dd57f3c669d57145fd926b1b163b27e6df6b7876a7d37"},
+ "bands": 7,
+ "edits": [
+   {"op": "box-line", "line": 0, "x0": 1496, "y0": 1044, "x1": 1680, "y1": 1176,
+    "why": "line 0's box holds only the digit 1 of the folio 156 (hpos 1512, width 38); the 56 is the unlined ink at 1562-1658 x 1074-1162, so the page number's box cuts it. Convention: only a page number that is in no line or that its box cuts is put right."}
+ ],
+ "notes": [],
+ "questions": []}

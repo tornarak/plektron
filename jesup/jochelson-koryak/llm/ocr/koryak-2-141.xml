@@ -1,0 +1,379 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-141.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-141.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-141" HPOS="1109" VPOS="1200" WIDTH="3564" HEIGHT="5243"><TextLine ID="mz_2-141_l1" HPOS="2280" VPOS="1200" WIDTH="1214" HEIGHT="108" BASELINE="2284 1274 3494 1265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2280 1230 2284 1274 2284 1308 3489 1300 3494 1265 3481 1200 2310 1204 2280 1230"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l2" HPOS="4443" VPOS="1209" WIDTH="187" HEIGHT="99" BASELINE="4447 1278 4630 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4617 1222 4573 1217 4543 1209 4443 1213 4447 1278 4447 1308 4630 1304 4630 1269 4617 1222 4617 1222"/>
+                        </Shape>
+                        <String CONTENT="499"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l3" HPOS="1109" VPOS="1386" WIDTH="3529" HEIGHT="122" BASELINE="1114 1477 4638 1469" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 1477 1114 1508 4634 1503 4638 1469 4630 1408 3091 1386 3086 1386 2830 1412 1109 1412 1114 1477"/>
+                        </Shape>
+                        <String CONTENT="help of domesticated animals are known. The first is by means of specially"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l4" HPOS="1114" VPOS="1512" WIDTH="3516" HEIGHT="117" BASELINE="1118 1599 4630 1590" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 1599 1118 1629 4625 1620 4630 1590 4621 1521 1248 1512 1244 1512 1114 1534 1118 1599"/>
+                        </Shape>
+                        <String CONTENT="trained reindeer, called “hunting reindeer,” or man˙sčiˊk (маньщикъ, from manit’"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l5" HPOS="1118" VPOS="1625" WIDTH="3520" HEIGHT="147" BASELINE="1122 1720 4638 1711" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1720 1122 1772 1491 1772 1491 1767 1495 1767 1500 1767 1530 1746 2007 1767 2011 1767 2015 1767 2106 1746 2184 1767 2189 1767 2193 1772 2193 1767 2197 1767 2276 1746 4630 1746 4638 1711 4630 1651 4408 1651 4378 1625 4374 1625 4369 1625 4365 1625 4361 1625 4313 1651 3992 1651 3962 1625 3958 1625 3953 1625 3949 1625 3945 1625 3854 1646 3754 1625 3750 1625 3745 1625 3689 1646 3563 1625 3559 1625 2839 1651 2744 1629 2739 1629 2735 1629 2635 1651 2575 1629 2570 1629 2566 1629 2562 1629 2475 1651 2384 1629 2380 1629 2375 1629 2371 1629 2315 1651 2171 1629 2167 1629 2163 1629 2115 1651 2041 1629 2037 1629 2033 1629 1118 1642 1122 1720"/>
+                        </Shape>
+                        <String CONTENT="[манить], “to entice”), by the Russians, and ondadaˊ by the Tungus. In my"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l6" HPOS="1114" VPOS="1763" WIDTH="3524" HEIGHT="113" BASELINE="1118 1828 4638 1841" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 1828 1114 1854 4630 1876 4638 1841 4634 1776 1118 1763 1118 1828"/>
+                        </Shape>
+                        <String CONTENT="travels over northeastern Siberia I had occasion to meet Tungus hunters riding"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l7" HPOS="1114" VPOS="1893" WIDTH="3524" HEIGHT="108" BASELINE="1114 1958 4638 1958" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 1958 1114 1988 4634 2001 4638 1958 4638 1893 1114 1893 1114 1958"/>
+                        </Shape>
+                        <String CONTENT="reindeer, who led another reindeer (ondadaˊ) by a long line. Above everything"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l8" HPOS="1114" VPOS="1984" WIDTH="3529" HEIGHT="143" BASELINE="1118 2080 4643 2067" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2080 1118 2106 1313 2127 1317 2127 1322 2127 1326 2127 1356 2106 2197 2106 2280 2127 2284 2127 2289 2127 2466 2101 2510 2123 2514 2123 2518 2123 2813 2101 4634 2101 4643 2067 4630 2001 4096 2006 4049 1984 4044 1984 4040 1984 3888 2006 3793 1984 3789 1984 3784 1984 3780 1984 3776 1984 3745 2010 3381 2010 3277 1988 3273 1988 3268 1988 3216 2010 3004 1988 3000 1988 2995 1988 2939 2010 2882 1988 2878 1988 2874 1988 2765 2010 2631 1988 2627 1988 2497 2010 2427 1988 2423 1988 2419 1988 2241 2014 1721 1993 1716 1993 1534 2014 1413 1993 1408 1993 1300 2014 1170 1993 1166 1993 1161 1993 1114 2014 1118 2080"/>
+                        </Shape>
+                        <String CONTENT="else, the ondadaˊ is a good guide: it leads its master through woods and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l9" HPOS="1114" VPOS="2106" WIDTH="3529" HEIGHT="121" BASELINE="1118 2201 4643 2188" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2201 1118 2227 4638 2223 4643 2188 4630 2123 4079 2127 4023 2106 4018 2106 4014 2106 4010 2106 3919 2127 3841 2106 3836 2106 3832 2106 3828 2106 3823 2106 3797 2127 3750 2106 3745 2106 3741 2106 3598 2127 3468 2106 3463 2106 3459 2106 3455 2106 3416 2132 3221 2110 3216 2110 3212 2110 3138 2136 2713 2136 2596 2110 2592 2110 2588 2110 2518 2132 2393 2110 2388 2110 2384 2110 2380 2110 2349 2132 2111 2114 2106 2114 1994 2136 1959 2114 1955 2114 1950 2114 1430 2114 1426 2114 1421 2114 1369 2136 1205 2114 1200 2114 1196 2114 1114 2140 1118 2201"/>
+                        </Shape>
+                        <String CONTENT="other impenetrable places by the surest paths; directed by its scent and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l10" HPOS="1114" VPOS="2249" WIDTH="3529" HEIGHT="99" BASELINE="1118 2318 4643 2309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2318 1118 2348 4638 2340 4643 2309 4634 2249 1114 2249 1118 2318"/>
+                        </Shape>
+                        <String CONTENT="hearing, it brings him to the pasture of wild reindeer. Then the hunter pays"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l11" HPOS="1122" VPOS="2366" WIDTH="3525" HEIGHT="99" BASELINE="1122 2431 4647 2431" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2431 1122 2465 4647 2465 4647 2431 4643 2366 1122 2366 1122 2431"/>
+                        </Shape>
+                        <String CONTENT="out the line, and lets the man˙sčiˊk go ahead, while he himself hides behind"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l12" HPOS="1122" VPOS="2465" WIDTH="3521" HEIGHT="122" BASELINE="1127 2561 4643 2552" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 2561 1127 2587 4638 2578 4643 2552 4634 2491 4460 2465 4456 2465 4309 2491 3481 2491 3377 2465 3372 2465 3368 2465 3294 2487 3221 2465 3216 2465 3212 2465 3208 2465 3203 2465 3177 2487 3060 2465 3056 2465 2878 2491 2757 2470 2752 2470 2748 2470 2674 2491 2605 2470 2601 2470 2596 2470 2592 2470 2531 2491 2501 2470 2497 2470 2492 2470 2488 2470 2076 2491 1898 2470 1894 2470 1890 2470 1807 2491 1625 2470 1621 2470 1443 2491 1239 2470 1235 2470 1231 2470 1122 2496 1127 2561"/>
+                        </Shape>
+                        <String CONTENT="a bush or hill. The man˙sčiˊk begins to dig in the snow to get some lichen."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l13" HPOS="1122" VPOS="2595" WIDTH="3534" HEIGHT="109" BASELINE="1127 2673 4656 2665" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 2673 1127 2704 4651 2695 4656 2665 4643 2595 1122 2600 1127 2673"/>
+                        </Shape>
+                        <String CONTENT="When the wild reindeer, noticing the man˙sčiˊk, and impelled by love of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l14" HPOS="1122" VPOS="2712" WIDTH="3521" HEIGHT="130" BASELINE="1127 2803 4643 2786" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 2803 1127 2842 4638 2816 4643 2786 4634 2712 2163 2712 2158 2712 1838 2734 1400 2717 1395 2717 1122 2738 1127 2803"/>
+                        </Shape>
+                        <String CONTENT="gregariousness, approaches, the hunter begins gently to draw in the “enticer,”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l15" HPOS="1122" VPOS="2851" WIDTH="3525" HEIGHT="95" BASELINE="1122 2912 4647 2912" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2912 1122 2946 4647 2946 4647 2912 4647 2851 1122 2851 1122 2912"/>
+                        </Shape>
+                        <String CONTENT="until the wild reindeer, following step by step, gradually comes within easy"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l16" HPOS="1122" VPOS="2972" WIDTH="3529" HEIGHT="91" BASELINE="1122 3033 4651 3033" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3033 1122 3063 4651 3063 4651 3033 4651 2972 1122 2972 1122 3033"/>
+                        </Shape>
+                        <String CONTENT="range of the hunter. The second method is employed by the Tungus in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l17" HPOS="1118" VPOS="3085" WIDTH="3529" HEIGHT="113" BASELINE="1122 3146 4647 3154" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3146 1118 3180 1140 3198 1144 3198 1148 3198 1153 3198 4643 3180 4647 3154 4643 3094 1122 3085 1122 3146"/>
+                        </Shape>
+                        <String CONTENT="autumn during the rutting-season of wild reindeer. The hunter starts out on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l18" HPOS="1118" VPOS="3202" WIDTH="3533" HEIGHT="121" BASELINE="1122 3267 4651 3276" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3267 1118 3302 1135 3315 1140 3315 1144 3315 1148 3315 1317 3297 1348 3319 1352 3319 1356 3319 1361 3323 1764 3323 1764 3319 1768 3319 1773 3319 1799 3297 1929 3319 1933 3319 2050 3297 2739 3297 2887 3323 2891 3323 3026 3302 3424 3323 3429 3323 3632 3302 4643 3310 4651 3276 4647 3211 1122 3202 1122 3267"/>
+                        </Shape>
+                        <String CONTENT="his expedition with his best two stags, the strongest in the herd. Having"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l19" HPOS="1122" VPOS="3323" WIDTH="3525" HEIGHT="108" BASELINE="1127 3388 4647 3397" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 3388 1122 3414 4638 3431 4647 3397 4643 3332 1127 3323 1127 3388"/>
+                        </Shape>
+                        <String CONTENT="found the tracks of a herd of wild reindeer, the hunter lets one stag loose,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l20" HPOS="1127" VPOS="3436" WIDTH="3533" HEIGHT="108" BASELINE="1127 3514 4660 3514" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 3514 1127 3544 4660 3544 4660 3514 4656 3436 1127 3444 1127 3514"/>
+                        </Shape>
+                        <String CONTENT="after having tied a thong in several loops around its antlers. Feeling itself"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l21" HPOS="1122" VPOS="3544" WIDTH="3534" HEIGHT="121" BASELINE="1127 3635 4656 3626" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 3635 1127 3665 4651 3657 4656 3626 4647 3570 3997 3544 3992 3544 3828 3566 3667 3544 3663 3544 3554 3566 3459 3544 3455 3544 3450 3544 3251 3566 3138 3544 3134 3544 3130 3544 3091 3566 3056 3544 3052 3544 3047 3544 3043 3544 2713 3570 2596 3548 2592 3548 2588 3548 2514 3570 1716 3548 1712 3548 1543 3570 1421 3548 1417 3548 1309 3570 1148 3548 1144 3548 1140 3548 1135 3548 1135 3553 1122 3561 1127 3635"/>
+                        </Shape>
+                        <String CONTENT="free, the rutting stag, taking the scent of the tracks of the wild dams, runs"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l22" HPOS="1127" VPOS="3665" WIDTH="3529" HEIGHT="117" BASELINE="1131 3756 4656 3748" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3756 1131 3782 4651 3774 4656 3748 4647 3687 3238 3665 3234 3665 1127 3691 1131 3756"/>
+                        </Shape>
+                        <String CONTENT="to overtake them. The wild stag does not allow his adversary to approach"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l23" HPOS="1127" VPOS="3800" WIDTH="3524" HEIGHT="117" BASELINE="1131 3865 4651 3873" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3865 1127 3899 1153 3917 1157 3917 1161 3917 1166 3917 4647 3899 4651 3873 4647 3808 1131 3800 1131 3865"/>
+                        </Shape>
+                        <String CONTENT="the females, but engages in single fight with him, and becomes entangled in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l24" HPOS="1131" VPOS="3934" WIDTH="3529" HEIGHT="87" BASELINE="1131 3990 4660 3990" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3990 1131 4021 4660 4021 4660 3990 4660 3934 1131 3934 1131 3990"/>
+                        </Shape>
+                        <String CONTENT="the thong. The hunter, mounted on the other stag, finds the combatants"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l25" HPOS="1131" VPOS="4051" WIDTH="3525" HEIGHT="91" BASELINE="1131 4112 4656 4112" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4112 1131 4142 4656 4142 4656 4112 4656 4051 1131 4051 1131 4112"/>
+                        </Shape>
+                        <String CONTENT="with their antlers entangled, and slays the wild reindeer. Sometimes he"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l26" HPOS="1127" VPOS="4147" WIDTH="3533" HEIGHT="117" BASELINE="1127 4229 4660 4229" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 4229 1127 4264 4660 4264 4660 4229 4660 4173 4517 4147 4513 4147 4296 4168 3758 4147 3754 4147 3750 4147 3745 4147 3706 4173 3485 4173 3372 4147 3368 4147 3060 4168 2878 4147 2874 4147 2705 4168 2445 4147 2440 4147 2436 4147 2432 4147 2401 4173 2184 4173 1968 4147 1963 4147 1959 4147 1894 4168 1825 4147 1820 4147 1816 4147 1695 4168 1630 4147 1625 4147 1621 4147 1513 4168 1447 4147 1443 4147 1439 4147 1127 4168 1127 4229"/>
+                        </Shape>
+                        <String CONTENT="succeeds also in killing a female, which, according to the hunters, watches"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l27" HPOS="1131" VPOS="4290" WIDTH="3525" HEIGHT="95" BASELINE="1131 4346 4656 4346" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4346 1131 4385 4656 4385 4656 4346 4656 4290 1131 4290 1131 4346"/>
+                        </Shape>
+                        <String CONTENT="from afar the struggles of the males, and takes flight only on the approach"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l28" HPOS="1131" VPOS="4411" WIDTH="3525" HEIGHT="91" BASELINE="1131 4472 4656 4472" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4472 1131 4502 4656 4502 4656 4472 4656 4411 1131 4411 1131 4472"/>
+                        </Shape>
+                        <String CONTENT="of man. The third method consists in enticing wild stags in the autumn by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l29" HPOS="1127" VPOS="4502" WIDTH="3533" HEIGHT="121" BASELINE="1131 4593 4660 4584" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4593 1131 4623 4656 4615 4660 4584 4651 4524 2952 4502 2947 4502 2943 4502 2882 4524 1526 4506 1521 4506 1127 4528 1131 4593"/>
+                        </Shape>
+                        <String CONTENT="means of domesticated dams. This method is resorted to in wooded localities"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l30" HPOS="1127" VPOS="4619" WIDTH="3533" HEIGHT="121" BASELINE="1131 4714 4660 4701" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4714 1131 4740 4656 4736 4660 4701 4651 4645 4547 4619 4543 4619 4539 4619 4491 4645 4322 4645 4291 4619 4287 4619 4283 4619 4278 4619 4274 4619 4270 4619 4235 4641 3923 4619 3919 4619 3914 4619 3823 4641 3771 4619 3767 4619 3763 4619 3420 4645 2501 4623 2497 4623 2492 4623 2488 4623 2458 4645 2193 4628 2189 4628 2072 4649 1170 4628 1166 4628 1161 4628 1157 4628 1127 4645 1131 4714"/>
+                        </Shape>
+                        <String CONTENT="that are free from wolves. Having found a pasture of wild reindeer, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l31" HPOS="1131" VPOS="4762" WIDTH="3529" HEIGHT="104" BASELINE="1131 4831 4660 4831" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4831 1131 4866 4660 4866 4660 4831 4660 4771 1131 4762 1131 4831"/>
+                        </Shape>
+                        <String CONTENT="hunter leaves there, alone and unguarded, some dams from his herd, which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l32" HPOS="1127" VPOS="4862" WIDTH="3529" HEIGHT="121" BASELINE="1131 4953 4656 4944" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4953 1131 4979 4647 4983 4656 4944 4647 4888 4530 4862 4526 4862 4521 4862 4473 4883 4400 4862 4395 4862 4391 4862 4387 4862 4343 4883 3858 4862 3854 4862 3728 4883 3632 4862 3628 4862 3624 4862 3619 4862 3615 4862 3576 4888 3182 4888 3026 4862 3021 4862 3017 4862 3013 4862 2982 4883 2774 4866 2770 4866 2765 4866 2761 4866 2735 4888 2622 4866 2618 4866 1976 4888 1790 4866 1786 4866 1781 4866 1695 4888 1612 4866 1608 4866 1604 4866 1599 4866 1543 4888 1369 4866 1365 4866 1127 4892 1131 4953"/>
+                        </Shape>
+                        <String CONTENT="are then in their rutting-period. The dams attract the wild stags. A day"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l33" HPOS="1135" VPOS="5009" WIDTH="3529" HEIGHT="95" BASELINE="1135 5070 4664 5070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5070 1135 5104 4664 5104 4664 5070 4664 5009 1135 5009 1135 5070"/>
+                        </Shape>
+                        <String CONTENT="or two later the hunter stealthily approaches his dams, and endeavors to shoot"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l34" HPOS="1131" VPOS="5100" WIDTH="3529" HEIGHT="134" BASELINE="1135 5182 4660 5191" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5182 1131 5217 1157 5234 1161 5234 1166 5234 1170 5234 4656 5221 4660 5191 4660 5130 4591 5104 4586 5104 4287 5104 4283 5104 4278 5104 4274 5104 4248 5126 4174 5104 4170 5104 4166 5104 3936 5126 3754 5104 3750 5104 3745 5104 3741 5104 3702 5130 3000 5130 2783 5100 2778 5100 2583 5122 2514 5100 2510 5100 2505 5100 2501 5100 2445 5122 2263 5100 2258 5100 2254 5100 2184 5122 2072 5100 2067 5100 2063 5100 1998 5122 1820 5100 1816 5100 1812 5100 1760 5122 1712 5100 1708 5100 1703 5100 1699 5100 1647 5122 1526 5100 1521 5100 1135 5117 1135 5182"/>
+                        </Shape>
+                        <String CONTENT="the wild reindeer that have imprudently gone too near them. The Koryak,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l35" HPOS="1135" VPOS="5247" WIDTH="3525" HEIGHT="100" BASELINE="1135 5308 4660 5308" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5308 1135 5338 4656 5347 4660 5308 4660 5247 1135 5247 1135 5308"/>
+                        </Shape>
+                        <String CONTENT="too, take advantage of the wild stags visiting the tame dams in their herds,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l36" HPOS="1131" VPOS="5338" WIDTH="3533" HEIGHT="122" BASELINE="1135 5429 4664 5421" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5429 1135 5460 4660 5451 4664 5421 4656 5364 3958 5338 3953 5338 3949 5338 3945 5338 3914 5364 3645 5364 3528 5338 3524 5338 3329 5360 3273 5338 3268 5338 3264 5338 3260 5338 3164 5360 3047 5338 3043 5338 2865 5364 2692 5343 2687 5343 2683 5343 2627 5364 2601 5343 2596 5343 2592 5343 2588 5343 2154 5364 1994 5343 1989 5343 1825 5364 1634 5343 1630 5343 1625 5343 1547 5364 1404 5343 1400 5343 1395 5343 1343 5364 1278 5343 1274 5343 1270 5343 1131 5369 1135 5429"/>
+                        </Shape>
+                        <String CONTENT="and slay them, while the Chukchee consider it an ill omen if in such cases"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l37" HPOS="1131" VPOS="5460" WIDTH="3533" HEIGHT="121" BASELINE="1135 5551 4664 5542" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 5490 1135 5551 1135 5581 4660 5572 4664 5542 4656 5481 2930 5460 2926 5460 2921 5460 2917 5460 2882 5481 1174 5464 1170 5464 1166 5464 1161 5464 1140 5473 1131 5490"/>
+                        </Shape>
+                        <String CONTENT="the wild stag escapes from the herd. It will thus be seen that the principle"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l38" HPOS="1131" VPOS="5577" WIDTH="3533" HEIGHT="125" BASELINE="1135 5672 4664 5663" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5672 1135 5702 4660 5694 4664 5663 4660 5603 4591 5577 4586 5577 4582 5577 4578 5577 4573 5577 4543 5598 4408 5577 4404 5577 4400 5577 4395 5577 4365 5603 3979 5603 3945 5577 3940 5577 3936 5577 3932 5577 3927 5577 3836 5598 3793 5577 3789 5577 3784 5577 3780 5577 3693 5598 3550 5577 3546 5577 3541 5577 3537 5577 3507 5603 3234 5603 3173 5577 3169 5577 3164 5577 3160 5577 3156 5577 3130 5598 3069 5577 3065 5577 3060 5577 2956 5598 2904 5577 2900 5577 2895 5577 2748 5603 2618 5581 2614 5581 2609 5581 2557 5603 2510 5581 2505 5581 2501 5581 2189 5603 2132 5581 2128 5581 2124 5581 2119 5581 2067 5603 1864 5581 1859 5581 1617 5603 1469 5581 1465 5581 1460 5581 1456 5581 1426 5603 1335 5581 1330 5581 1326 5581 1322 5581 1239 5603 1161 5581 1157 5581 1153 5581 1148 5581 1144 5581 1144 5585 1131 5594 1135 5672"/>
+                        </Shape>
+                        <String CONTENT="in all three methods is to kill the wild reindeer; and in the last method it is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l39" HPOS="1135" VPOS="5728" WIDTH="3525" HEIGHT="96" BASELINE="1135 5789 4660 5789" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5789 1135 5824 4660 5824 4660 5789 4660 5728 1135 5728 1135 5789"/>
+                        </Shape>
+                        <String CONTENT="also desired to obtain a stronger and larger breed from the domesticated dams."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l40" HPOS="1348" VPOS="5815" WIDTH="3316" HEIGHT="121" BASELINE="1352 5910 4664 5897" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1352 5910 1352 5936 4660 5932 4664 5897 4656 5841 4088 5815 4083 5815 4079 5815 4075 5815 4049 5841 3780 5841 3645 5815 3641 5815 3637 5815 3528 5845 3195 5845 3143 5819 3138 5819 3134 5819 3130 5819 3125 5819 3091 5841 2930 5819 2926 5819 2709 5841 2592 5819 2588 5819 1348 5837 1352 5910"/>
+                        </Shape>
+                        <String CONTENT="Mr. W. D. Nemirovich-Danchenko, in two articles on “The Mezen"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l41" HPOS="1140" VPOS="5936" WIDTH="3533" HEIGHT="139" BASELINE="1144 6032 4673 6023" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 6032 1144 6053 2900 6075 2904 6075 3121 6053 4634 6071 4638 6071 4643 6071 4647 6071 4673 6049 4673 6023 4664 5962 4486 5962 4456 5936 4452 5936 4447 5936 4443 5936 4439 5936 4395 5958 4118 5936 4114 5936 4109 5936 4049 5958 3945 5936 3940 5936 3936 5936 3884 5958 3732 5936 3728 5936 3723 5936 3663 5962 3325 5962 3294 5936 3290 5936 3286 5936 3281 5936 2882 5962 2813 5941 2809 5941 2804 5941 2800 5941 2735 5962 2635 5941 2631 5941 2449 5962 2119 5941 2115 5941 2111 5941 2028 5962 1937 5941 1933 5941 1929 5941 1140 5954 1144 6032"/>
+                        </Shape>
+                        <String CONTENT="Tundra”, and “The Country of the Lapps”,¹ informs us that the Samoyed are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l42" HPOS="1135" VPOS="6058" WIDTH="3529" HEIGHT="121" BASELINE="1140 6149 4664 6140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 6149 1140 6179 4664 6170 4664 6140 4656 6079 2947 6058 2943 6058 2791 6079 1387 6062 1382 6062 1135 6084 1140 6149"/>
+                        </Shape>
+                        <String CONTENT="not able to tame the wild reindeer of the Mezen Tundra, but that the Lapps"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-141_l43" HPOS="1777" VPOS="6339" WIDTH="2246" HEIGHT="104" BASELINE="1781 6396 4023 6404" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1781 6396 1777 6435 4014 6443 4023 6404 4018 6348 1781 6339 1781 6396"/>
+                        </Shape>
+                        <String CONTENT="¹ Picturesque Russia (Russian), St. Petersburg 1881; Vol. I, pp. 95, 178."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

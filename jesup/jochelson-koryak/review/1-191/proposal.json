@@ -1,0 +1,230 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "147"
+  },
+  "2": {
+   "text": "again went hunting, met Sphagnum-Woman (Viˊtɪ-ñaˊut), took her for his wife,",
+   "native": "Viˊtɪ-ñaˊut",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303",
+   "meaning": {
+    "Viˊtɪ-ñaˊut": "Sphagnum-Woman"
+   },
+   "as_typed": "again went hunting, met Sphagnum-Woman ({?Vi'ti_-n~a'ut}), took her for his wife,"
+  },
+  "3": {
+   "text": "and also conducted her home."
+  },
+  "4": {
+   "text": "Emeˊmqut’s cousin Illaˊ envied his success in having found pretty wives",
+   "native": "Emeˊmqut’s Illaˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "{Eme'mqut}’s cousin {Illa'} envied his success in having found pretty wives"
+  },
+  "5": {
+   "text": "for himself, and conceived a plan to kill him in order to take away his wives."
+  },
+  "6": {
+   "text": "Illaˊ said to his sister Kĭluˊ, “Go and call Emeˊmqut. Tell him that I have",
+   "native": "Illaˊ Kĭluˊ Emeˊmqut",
+   "resolved": "ˊ = U+02CA | ĭ = i+U+0306",
+   "as_typed": "{Illa'} said to his sister {Ki)lu'}, “Go and call {Eme'mqut}. Tell him that I have"
+  },
+  "7": {
+   "text": "found a tall larch-tree with gum. Let him go with me to take out the gum;"
+  },
+  "8": {
+   "text": "and while there, I will throw the tree upon him and kill him.” She went and"
+  },
+  "9": {
+   "text": "called Emeˊmqut, and he and Illaˊ started off to the woods. They began to",
+   "native": "Emeˊmqut Illaˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "called {Eme'mqut}, and he and {Illa'} started off to the woods. They began to"
+  },
+  "10": {
+   "text": "pick out the gum. Suddenly Illaˊ threw the tree down upon Emeˊmqut and",
+   "native": "Illaˊ Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "pick out the gum. Suddenly {Illa'} threw the tree down upon {Eme'mqut} and"
+  },
+  "11": {
+   "text": "killed him."
+  },
+  "12": {
+   "text": "Illaˊ ran home, singing and repeating to himself, “Now Marmot-Woman",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "{Illa'} ran home, singing and repeating to himself, “Now Marmot-Woman"
+  },
+  "13": {
+   "text": "is mine, and Sphagnum-Woman is also mine.” He came running home, and"
+  },
+  "14": {
+   "text": "said to Kĭluˊ, “Go into Creator’s house and tell Emeˊmqut’s wives, your future",
+   "native": "Kĭluˊ Emeˊmqut’s",
+   "resolved": "ˊ = U+02CA | ĭ = i+U+0306",
+   "as_typed": "said to {Ki)lu'}, “Go into Creator’s house and tell {Eme'mqut}’s wives, your future"
+  },
+  "15": {
+   "text": "sisters-in-law, to come to me.”"
+  },
+  "16": {
+   "text": "Kĭluˊ came into Creator’s underground house, and saw Emeˊmqut lying",
+   "native": "Kĭluˊ Emeˊmqut",
+   "resolved": "ˊ = U+02CA | ĭ = i+U+0306",
+   "as_typed": "{Ki)lu'} came into Creator’s underground house, and saw {Eme'mqut} lying"
+  },
+  "17": {
+   "text": "in bed with his wives, and all of them chewing larch-gum. She returned to"
+  },
+  "18": {
+   "text": "her brother, and said, “Emeˊmqut is at home alive, and lying with his wives.” —",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "her brother, and said, “{Eme'mqut} is at home alive, and lying with his wives.” —"
+  },
+  "19": {
+   "text": "“Well,” said Illaˊ, “now I will kill him in another way.”",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "“Well,” said {Illa'}, “now I will kill him in another way.”"
+  },
+  "20": {
+   "text": "On the next day Illaˊ sent his sister to Emeˊmqut to tell him that he",
+   "native": "Illaˊ Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "On the next day {Illa'} sent his sister to {Eme'mqut} to tell him that he"
+  },
+  "21": {
+   "text": "had found a bear’s den. Illaˊ added, “He shall go with me to kill the bear.”",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "had found a bear’s den. {Illa'} added, “He shall go with me to kill the bear.”"
+  },
+  "22": {
+   "text": "Kĭluˊ delivered the message to Emeˊmqut. Emeˊmqut came, and went to the",
+   "native": "Kĭluˊ Emeˊmqut Emeˊmqut",
+   "resolved": "ˊ = U+02CA | ĭ = i+U+0306",
+   "as_typed": "{Ki)lu'} delivered the message to {Eme'mqut}. {Eme'mqut} came, and went to the"
+  },
+  "23": {
+   "text": "woods with Illaˊ. As soon as they reached the den, the bear jumped out,",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "woods with {Illa'}. As soon as they reached the den, the bear jumped out,"
+  },
+  "24": {
+   "text": "rushed upon Emeˊmqut, and tore him into small pieces.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "rushed upon {Eme'mqut}, and tore him into small pieces."
+  },
+  "25": {
+   "text": "Illaˊ ran home again, singing and repeating, “Now Marmot-Woman is",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "{Illa'} ran home again, singing and repeating, “Now Marmot-Woman is"
+  },
+  "26": {
+   "text": "mine, and Sphagnum-Woman is also mine.” He came running home, and said"
+  },
+  "27": {
+   "text": "to his sister, “Go and call your sisters-in-law.” She went into Creator’s house,"
+  },
+  "28": {
+   "text": "and saw Emeˊmqut sitting at the hearth, and his wives cooking bear-meat.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "and saw {Eme'mqut} sitting at the hearth, and his wives cooking bear-meat."
+  },
+  "29": {
+   "text": "Kĭluˊ came home, and said to her brother, “Why, Emeˊmqut is alive at home,",
+   "native": "Kĭluˊ Emeˊmqut",
+   "resolved": "ˊ = U+02CA | ĭ = i+U+0306",
+   "as_typed": "{Ki)lu'} came home, and said to her brother, “Why, {Eme'mqut} is alive at home,"
+  },
+  "30": {
+   "text": "and his wives are cooking bear-meat.”"
+  },
+  "31": {
+   "text": "“Well,” said Illaˊ, “now I will put an end to him.” He dug a hole in",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "“Well,” said {Illa'}, “now I will put an end to him.” He dug a hole in"
+  },
+  "32": {
+   "text": "his underground house, and made an opening which led to the lower world"
+  },
+  "33": {
+   "text": "(ᴇnñelenaiˊten), and put a reindeer-skin on top of the hole. “Go and call",
+   "native": "ᴇnñelenaiˊten",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ᴇ = U+1D07",
+   "meaning": {
+    "ᴇnñelenaiˊten": "the lower world"
+   },
+   "doubt": {
+    "ᴇnñelenaiˊten": "initial letter could be ᴇ (small capital)"
+   },
+   "second": {
+    "10": {
+     "read": "(ᴇnñelenaiˊten),",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "11": {
+     "read": "(ᴇnñelenaiˊten),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "Emeˊmqut to play cards with me.” Thus said Illaˊ to his sister. Emeˊmqut",
+   "native": "Emeˊmqut Illaˊ Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "{Eme'mqut} to play cards with me.” Thus said {Illa'} to his sister. {Eme'mqut}"
+  },
+  "35": {
+   "text": "replied, “I am coming.” When Kĭluˊ was gone, Emeˊmqut said to his wives,",
+   "native": "Kĭluˊ Emeˊmqut",
+   "resolved": "ˊ = U+02CA | ĭ = i+U+0306",
+   "as_typed": "replied, “I am coming.” When {Ki)lu'} was gone, {Eme'mqut} said to his wives,"
+  },
+  "36": {
+   "text": "“He is likely to kill me this time, for he has made a hole for me which leads"
+  },
+  "37": {
+   "text": "to the lower world. I shall go now. If I do not come back for a long time,"
+  },
+  "38": {
+   "text": "go out and look at my lance which is standing there. If it should be shedding"
+  },
+  "39": {
+   "text": "tears, then I am no longer among the living. Then tie some whalebone around"
+  },
+  "40": {
+   "text": "your bodies, which will wound him when he lies down to sleep with you.”"
+  },
+  "41": {
+   "text": "Emeˊmqut went away. When he entered Illaˊ’s house, Kĭluˊ said to him,",
+   "native": "Emeˊmqut Illaˊ’s Kĭluˊ",
+   "resolved": "ˊ = U+02CA | ĭ = i+U+0306",
+   "as_typed": "{Eme'mqut} went away. When he entered {Illa'}’s house, {Ki)lu'} said to him,"
+  },
+  "42": {
+   "text": "“There is a skin spread for you: sit down on it.” As soon as Emeˊmqut",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "“There is a skin spread for you: sit down on it.” As soon as {Eme'mqut}"
+  },
+  "43": {
+   "text": "stepped on the skin, he fell down into the lower world."
+  }
+ }
+}

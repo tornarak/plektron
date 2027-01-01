@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-454.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-2-454.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-454" HPOS="1231" VPOS="1170" WIDTH="3529" HEIGHT="5269"><TextLine ID="mz_2-454_l1" HPOS="1252" VPOS="1170" WIDTH="191" HEIGHT="143" BASELINE="1257 1269 1443 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 1191 1352 1170 1348 1170 1343 1170 1339 1170 1261 1196 1252 1209 1257 1269 1257 1313 1443 1282 1443 1261 1439 1200 1434 1191"/>
+                        </Shape>
+                        <String CONTENT="782"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-454_l2" HPOS="2406" VPOS="1200" WIDTH="1196" HEIGHT="117" BASELINE="2406 1278 3602 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3576 1200 2440 1200 2410 1248 2406 1278 2406 1317 3598 1304 3602 1269 3593 1209 3576 1200"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-454_l3" HPOS="1469" VPOS="1395" WIDTH="3291" HEIGHT="113" BASELINE="1473 1477 4760 1469" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1473 1477 1473 1508 4755 1503 4760 1469 4751 1408 1469 1395 1473 1477"/>
+                        </Shape>
+                        <String CONTENT="The dramatic dances of children and adults, consisting in the imitation"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-454_l4" HPOS="1239" VPOS="1534" WIDTH="3516" HEIGHT="95" BASELINE="1239 1594 4755 1594" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 1594 1239 1629 4755 1629 4755 1594 4755 1534 1239 1534 1239 1594"/>
+                        </Shape>
+                        <String CONTENT="of the movements and sounds of animals, are the same with the Koryak as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-454_l5" HPOS="1239" VPOS="1625" WIDTH="3516" HEIGHT="138" BASELINE="1244 1715 4755 1707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 1715 1244 1741 2917 1763 2921 1763 3099 1741 4751 1741 4755 1707 4747 1651 4356 1625 4352 1625 4252 1646 4209 1625 4205 1625 4200 1625 4196 1625 4153 1646 4109 1625 4105 1625 4101 1625 4096 1625 4092 1625 4062 1651 3819 1651 3758 1625 3754 1625 3750 1625 3745 1625 3741 1625 3710 1651 3268 1651 3134 1625 3130 1625 2982 1651 2852 1629 2848 1629 2462 1651 2284 1629 2280 1629 2276 1629 2210 1651 2180 1629 2176 1629 2171 1629 1716 1629 1712 1629 1708 1629 1643 1651 1530 1629 1526 1629 1521 1629 1443 1651 1317 1629 1313 1629 1309 1629 1239 1655 1244 1715"/>
+                        </Shape>
+                        <String CONTENT="with the Chukchee.¹ Plate XL, Fig. 1, illustrates a dance of the Reindeer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-454_l6" HPOS="1235" VPOS="1746" WIDTH="3516" HEIGHT="143" BASELINE="1239 1837 4751 1828" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 1837 1239 1863 1456 1884 1460 1884 1586 1863 2449 1863 2579 1884 2583 1884 2588 1884 2661 1863 2692 1884 2696 1884 2700 1884 2705 1889 2991 1889 2991 1884 2995 1884 3078 1858 3130 1880 3134 1880 3138 1880 3567 1858 3789 1880 3793 1880 3797 1880 3888 1858 3932 1880 3936 1880 3940 1884 4413 1884 4413 1880 4417 1880 4421 1880 4452 1858 4504 1880 4508 1880 4513 1880 4517 1880 4521 1880 4552 1858 4708 1880 4712 1880 4716 1880 4721 1880 4751 1854 4751 1828 4742 1772 4226 1772 4187 1746 4183 1746 4179 1746 4174 1746 4170 1746 4092 1772 3819 1772 3780 1746 3776 1746 3771 1746 3767 1746 3641 1767 3481 1746 3476 1746 2978 1772 2813 1750 2809 1750 2644 1772 2527 1750 2523 1750 2518 1750 2453 1776 2037 1776 2007 1750 2002 1750 1998 1750 1994 1750 1989 1750 1924 1772 1868 1750 1864 1750 1859 1750 1235 1763 1239 1837"/>
+                        </Shape>
+                        <String CONTENT="Koryak which I saw on the Taigonos Peninsula. Men standing in a row"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-454_l7" HPOS="1231" VPOS="1871" WIDTH="3516" HEIGHT="130" BASELINE="1235 1958 4747 1949" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 1958 1235 1988 4738 2001 4747 1949 4738 1893 3476 1871 3472 1871 1231 1893 1235 1958"/>
+                        </Shape>
+                        <String CONTENT="face a row of women, and men and women produce in turn guttural rattling"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-454_l8" HPOS="1231" VPOS="1993" WIDTH="3520" HEIGHT="134" BASELINE="1235 2075 4751 2067" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 2075 1235 2127 4751 2101 4751 2067 4742 2010 1465 1993 1460 1993 1231 2014 1235 2075"/>
+                        </Shape>
+                        <String CONTENT="sounds in imitation of seals, trample on one spot, bend and unbend their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-454_l9" HPOS="1244" VPOS="2119" WIDTH="1500" HEIGHT="117" BASELINE="1244 2197 2744 2197" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 2123 1244 2197 1244 2236 2744 2236 2744 2197 2744 2136 1244 2119 1244 2123"/>
+                        </Shape>
+                        <String CONTENT="knees, and move their shoulders."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-454_l10" HPOS="2015" VPOS="6335" WIDTH="1921" HEIGHT="104" BASELINE="2020 6396 3936 6387" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3923 6365 3901 6335 2015 6339 2020 6396 2020 6439 3932 6430 3936 6387 3923 6335 3919 6335 3923 6365"/>
+                        </Shape>
+                        <String CONTENT="¹ See Bogoras, The Chukchee, Vol. VII of this series, p. 268."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

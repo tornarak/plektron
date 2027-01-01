@@ -1,0 +1,156 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "72"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "which was a small cup filled with water (Fig. 30, b), which was changed every"
+  },
+  "3": {
+   "text": "day during the festival; and on a grass bag were small boiled pieces of the"
+  },
+  "4": {
+   "text": "nostrils, lips, flippers, and tail of the white whale. The little cup is called"
+  },
+  "5": {
+   "text": "eˊnaxla-koˊiñin (“for a friend a cup”). A similar cup, used in the whale festival,",
+   "native": "eˊnaxla-koˊiñin",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "eˊnaxla-koˊiñin": "for a friendˊ a cup"
+   },
+   "second": {
+    "33": {
+     "read": "friend¹",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "is represented in Fig. 30, c. The sacrificial parts are called tayñinyaˊñvo",
+   "native": "tayñinyaˊñvo",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "tayñinyaˊñvo": "desired [pieces]"
+   }
+  },
+  "7": {
+   "text": "(“desired [pieces]”); that is,"
+  },
+  "8": {
+   "text": "the choicest. It is interest-"
+  },
+  "9": {
+   "text": "ing to note that the sacrifice"
+  },
+  "10": {
+   "text": "to the spirit of the animal"
+  },
+  "11": {
+   "text": "consists of parts of its own"
+  },
+  "12": {
+   "text": "body, while, on the other"
+  },
+  "13": {
+   "text": "hand, these parts represent"
+  },
+  "14": {
+   "text": "the white whale itself."
+  },
+  "15": {
+   "text": "It was very quiet in the"
+  },
+  "16": {
+   "text": "house. The people spoke"
+  },
+  "17": {
+   "text": "in whispers, and the host"
+  },
+  "18": {
+   "text": "pointed out a place for us"
+  },
+  "19": {
+   "text": "in front of the shrine. We"
+  },
+  "20": {
+   "text": "sat down on the log which"
+  },
+  "21": {
+   "text": "separates the sleeping-place"
+  },
+  "22": {
+   "text": "from the middle of the house."
+  },
+  "23": {
+   "text": "The interior of the house"
+  },
+  "24": {
+   "text": "had a strange, mysterious,"
+  },
+  "25": {
+   "text": "and at the same time a"
+  },
+  "26": {
+   "text": "depressing look. There was no fire on the hearth; the coals were only"
+  },
+  "27": {
+   "text": "smouldering. Eight stone lamps on wooden stands, the number corresponding"
+  },
+  "28": {
+   "text": "to the number of families that participated in the festival, were burning with"
+  },
+  "29": {
+   "text": "smoking flames all around the house, where the walls are slanting, and gave"
+  },
+  "30": {
+   "text": "off a very unpleasant smell of seal-oil. Their light was lost in the darkness"
+  },
+  "31": {
+   "text": "of the vast underground house, the largest in the village. The walls, black"
+  },
+  "32": {
+   "text": "from soot, completely absorbed the light of the lamps, and it was very difficult"
+  },
+  "33": {
+   "text": "to discern the figures of the women, who were busy cooking. The men and"
+  },
+  "34": {
+   "text": "the children were sitting motionless in the middle of the house. All were silent,"
+  },
+  "35": {
+   "text": "or spoke in whispers, for fear of awaking the guest before it was time."
+  },
+  "36": {
+   "text": "At last the preparatory cooking was done, and all went outside, since,"
+  },
+  "37": {
+   "text": "during the ceremonies of that evening, no one was allowed to leave the house."
+  },
+  "38": {
+   "text": "Soon all returned, and each family brought a bundle of fagots, and they built"
+  },
+  "39": {
+   "text": "a large fire on the hearth, which lighted the house, and made it appear less"
+  },
+  "40": {
+   "text": "gloomy than before. Amid the silence that was still reigning, the women"
+  },
+  "41": {
+   "text": "placed near the fire kettles brought from their homes, and melted in them"
+  },
+  "42": {
+   "text": "the blubber of the white whale and seals. The women continued to whisper"
+  },
+  "43": {
+   "text": "one to another. After the oil was tried out, they went back, each to her"
+  }
+ }
+}

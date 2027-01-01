@@ -1,0 +1,331 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-031.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-031.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-031" HPOS="1004" VPOS="1895" WIDTH="3562" HEIGHT="4567"><TextLine ID="mz_1-031_l1" HPOS="1433" VPOS="1895" WIDTH="2671" HEIGHT="188" BASELINE="1437 2029 4104 2037" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4066 1920 4050 1912 4020 1912 3979 1912 3937 1912 3895 1908 3854 1908 3812 1908 3770 1908 3729 1908 3687 1908 3650 1904 3591 1929 3541 1908 3537 1908 3533 1908 3529 1908 3525 1908 3525 1912 3491 1941 3408 1908 3404 1908 3400 1908 3229 1912 3225 1912 3220 1912 3220 1916 3204 1929 3175 1912 3170 1912 3166 1912 3162 1912 3158 1912 3070 1941 3037 1912 3037 1908 3033 1908 3029 1908 3025 1908 3020 1908 3016 1908 2983 1929 2754 1904 2750 1904 2604 1920 2575 1895 2570 1895 2566 1895 2562 1895 2404 1920 2329 1904 2325 1904 2320 1904 2316 1904 2312 1904 2312 1908 2275 1941 2020 1941 1958 1912 1954 1912 1950 1912 1945 1912 1895 1937 1870 1912 1870 1908 1866 1908 1862 1908 1858 1908 1754 1929 1675 1908 1670 1908 1666 1908 1662 1908 1658 1908 1658 1912 1637 1929 1608 1908 1604 1908 1600 1908 1595 1908 1591 1908 1587 1908 1587 1912 1558 1937 1470 1912 1466 1912 1462 1912 1458 1912 1454 1912 1437 1925 1437 2029 1433 2058 1450 2075 1450 2079 1454 2079 1458 2079 1462 2079 2295 2062 2770 2083 2775 2083 4100 2062 4104 2037 4100 2012 4066 1920"/>
+                        </Shape>
+                        <String CONTENT="PART I. — RELIGION AND MYTHS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l2" HPOS="1975" VPOS="2308" WIDTH="1620" HEIGHT="125" BASELINE="1975 2404 3595 2404" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1975 2404 1975 2433 3595 2433 3595 2404 3595 2329 3529 2308 3525 2308 3520 2308 3320 2329 3300 2312 3300 2308 3295 2308 3291 2308 3020 2308 3016 2308 3012 2308 2950 2329 2929 2312 2929 2308 2925 2308 2920 2308 2295 2308 2291 2308 2287 2308 2283 2308 2283 2312 2262 2333 2062 2333 2016 2308 2012 2308 2008 2308 2004 2308 2000 2308 1975 2325 1975 2404"/>
+                        </Shape>
+                        <String CONTENT="I. — HISTORICAL REMARKS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l3" HPOS="1233" VPOS="2529" WIDTH="3325" HEIGHT="116" BASELINE="1233 2616 4558 2616" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4525 2554 4512 2545 4425 2529 4420 2529 4295 2550 4179 2529 4175 2529 4170 2529 4108 2550 4075 2529 4070 2529 4066 2529 4062 2529 3962 2550 3933 2529 3929 2529 3925 2529 3920 2529 3916 2529 3837 2554 3558 2554 3529 2529 3525 2529 3520 2529 3516 2529 3512 2529 3458 2550 3283 2529 3279 2529 3275 2529 3212 2550 3125 2529 3120 2529 3116 2529 3112 2529 3050 2554 2820 2554 2791 2529 2787 2529 2783 2529 2779 2529 2650 2550 2537 2529 2533 2529 2529 2529 2445 2550 2387 2529 2383 2529 2379 2529 2375 2529 2312 2550 1233 2541 1233 2616 1233 2645 4558 2645 4558 2616 4558 2579 4525 2554"/>
+                        </Shape>
+                        <String CONTENT="The Koryak have remained until now the least known of all the tribes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l4" HPOS="1012" VPOS="2650" WIDTH="3546" HEIGHT="116" BASELINE="1012 2733 4558 2733" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1012 2733 1012 2766 4558 2766 4558 2733 4558 2675 4425 2650 4420 2650 4416 2650 4362 2670 4287 2650 4283 2650 4279 2650 4166 2670 4058 2650 4054 2650 3112 2670 2979 2650 2975 2650 2970 2650 2966 2650 2929 2675 2654 2675 2587 2650 2583 2650 2579 2650 2575 2650 2570 2650 2537 2675 2291 2675 2245 2650 2241 2650 2237 2650 2233 2650 2229 2650 2195 2675 1862 2675 1750 2650 1745 2650 1741 2650 1679 2670 1591 2650 1587 2650 1583 2650 1441 2670 1375 2650 1370 2650 1366 2650 1362 2650 1291 2670 1091 2650 1087 2650 1083 2650 1012 2670 1012 2733"/>
+                        </Shape>
+                        <String CONTENT="of Siberia. So far no one has made a special study of them. Steller, Krashe-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l5" HPOS="1012" VPOS="2770" WIDTH="3546" HEIGHT="117" BASELINE="1012 2854 4558 2854" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1012 2854 1012 2887 4558 2887 4558 2854 4558 2795 4041 2795 3941 2770 3937 2770 3700 2791 3591 2770 3587 2770 3420 2791 3354 2770 3350 2770 3345 2770 3341 2770 3291 2791 3166 2770 3162 2770 3158 2770 3116 2791 3058 2770 3054 2770 3050 2770 2866 2791 2700 2770 2695 2770 2691 2770 2620 2791 2495 2770 2491 2770 2487 2770 2483 2770 2450 2795 2037 2795 1933 2770 1929 2770 1737 2791 1500 2770 1495 2770 1491 2770 1441 2791 1362 2770 1358 2770 1354 2770 1350 2770 1295 2791 1216 2770 1212 2770 1208 2770 1204 2770 1154 2791 1087 2770 1083 2770 1079 2770 1075 2770 1012 2791 1012 2854"/>
+                        </Shape>
+                        <String CONTENT="ninnikoff, Dittmar, Baron von Maydell, and Slunin refer to them more or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l6" HPOS="1012" VPOS="2887" WIDTH="446" HEIGHT="121" BASELINE="1012 2970 1458 2970" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1012 2970 1012 3008 1458 3008 1458 2970 1458 2908 1379 2887 1375 2887 1370 2887 1012 2904 1012 2970"/>
+                        </Shape>
+                        <String CONTENT="less fully."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l7" HPOS="1229" VPOS="3004" WIDTH="3333" HEIGHT="125" BASELINE="1233 3095 4562 3087" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1233 3095 1233 3129 4558 3120 4562 3087 4554 3029 4379 3004 4375 3004 4370 3004 4320 3029 4133 3029 4104 3004 4100 3004 4095 3004 4091 3004 4087 3004 4037 3029 3650 3029 3600 3004 3595 3004 3591 3004 3587 3004 3529 3025 3337 3004 3333 3004 2979 3025 2916 3004 2912 3004 2908 3004 2904 3004 2900 3004 2875 3029 2845 3008 2841 3008 2837 3008 2833 3008 2687 3029 2575 3008 2570 3008 2458 3029 2175 3008 2170 3008 2166 3008 2100 3029 1954 3008 1950 3008 1229 3016 1233 3095"/>
+                        </Shape>
+                        <String CONTENT="The two travellers first mentioned¹ devoted themselves more than others"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l8" HPOS="1004" VPOS="3125" WIDTH="3562" HEIGHT="137" BASELINE="1008 3216 4566 3208" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1008 3216 1008 3245 4400 3262 4404 3262 4566 3237 4566 3208 4554 3137 3983 3145 3941 3125 3937 3125 3933 3125 3737 3145 3704 3125 3700 3125 3695 3125 3691 3125 3566 3145 3400 3125 3395 3125 3391 3125 3304 3145 3254 3125 3250 3125 3245 3125 3241 3125 3166 3145 3116 3125 3112 3125 3108 3125 2975 3145 2862 3125 2858 3125 2854 3125 2775 3150 2741 3129 2737 3129 2733 3129 2729 3129 2441 3150 2375 3129 2370 3129 2366 3129 2362 3129 2358 3129 2325 3150 2270 3129 2266 3129 2262 3129 2133 3150 2075 3129 2070 3129 2066 3129 2062 3129 2016 3150 1962 3129 1958 3129 1954 3129 1950 3129 1900 3150 1783 3129 1779 3129 1541 3150 1429 3129 1425 3129 1304 3150 1195 3129 1191 3129 1004 3154 1008 3216"/>
+                        </Shape>
+                        <String CONTENT="to the ethnographical description of the Kamchatka-Okhotsk region, mainly of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l9" HPOS="1008" VPOS="3250" WIDTH="3550" HEIGHT="116" BASELINE="1012 3337 4558 3329" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1012 3337 1012 3366 4554 3362 4558 3329 4550 3270 2820 3250 2816 3250 2812 3250 2808 3250 2770 3270 1054 3254 1050 3254 1045 3254 1008 3270 1012 3337"/>
+                        </Shape>
+                        <String CONTENT="the Kamchadal. Up to the present time their descriptions furnish the only"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l10" HPOS="1012" VPOS="3395" WIDTH="3546" HEIGHT="92" BASELINE="1012 3454 4558 3454" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1012 3454 1012 3487 4558 3487 4558 3454 4558 3395 1012 3395 1012 3454"/>
+                        </Shape>
+                        <String CONTENT="trustworthy ethnographical material on Kamchatka; but the science of eth-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l11" HPOS="1004" VPOS="3491" WIDTH="3554" HEIGHT="117" BASELINE="1008 3579 4558 3570" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1008 3579 1008 3608 4554 3600 4558 3570 4550 3512 2825 3491 2820 3491 2816 3491 2770 3512 1316 3495 1312 3495 1004 3516 1008 3579"/>
+                        </Shape>
+                        <String CONTENT="nography in the eighteenth century — i. e., at the time when those scientists"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l12" HPOS="1008" VPOS="3608" WIDTH="3550" HEIGHT="112" BASELINE="1012 3695 4558 3687" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1012 3695 1012 3720 4554 3712 4558 3687 4554 3633 4508 3608 4504 3608 4500 3608 4495 3608 4416 3629 3512 3608 3508 3608 3504 3608 3500 3608 3466 3633 3220 3633 3066 3608 3062 3608 2950 3629 2833 3608 2829 3608 2825 3608 2770 3633 2583 3612 2579 3612 2450 3633 1950 3612 1945 3612 1637 3633 1420 3612 1416 3612 1008 3637 1012 3695"/>
+                        </Shape>
+                        <String CONTENT="were making a study of the tribes of northeastern Asia — was in a rudi-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l13" HPOS="1008" VPOS="3745" WIDTH="3550" HEIGHT="100" BASELINE="1008 3812 4558 3812" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1008 3812 1008 3845 4558 3845 4558 3812 4554 3745 1008 3750 1008 3812"/>
+                        </Shape>
+                        <String CONTENT="mentary state, and the methods applied by them can no longer be regarded"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l14" HPOS="1008" VPOS="3875" WIDTH="3554" HEIGHT="95" BASELINE="1008 3933 4562 3933" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1008 3933 1008 3970 4562 3970 4562 3933 4562 3875 1008 3875 1008 3933"/>
+                        </Shape>
+                        <String CONTENT="as satisfactory. Steller, for instance, in his book on the Kamchadal, says that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l15" HPOS="1012" VPOS="3995" WIDTH="3542" HEIGHT="92" BASELINE="1012 4054 4554 4054" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1012 4054 1012 4087 4550 4087 4554 4054 4550 3995 1012 3995 1012 4054"/>
+                        </Shape>
+                        <String CONTENT="there are no special shamans, and that they have no special shamanistic garb"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l16" HPOS="1008" VPOS="4116" WIDTH="3550" HEIGHT="88" BASELINE="1008 4175 4558 4175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1008 4175 1008 4204 4558 4204 4558 4175 4558 4116 1008 4116 1008 4175"/>
+                        </Shape>
+                        <String CONTENT="and no drums;² and at the same time his book contains three illustrations"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l17" HPOS="1004" VPOS="4216" WIDTH="3554" HEIGHT="113" BASELINE="1008 4300 4558 4287" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1008 4300 1008 4329 4554 4320 4558 4287 4550 4220 1391 4216 1387 4216 1004 4237 1008 4300"/>
+                        </Shape>
+                        <String CONTENT="representing front, back, and side views of a shaman dressed in ceremonial"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l18" HPOS="1008" VPOS="4325" WIDTH="3550" HEIGHT="133" BASELINE="1012 4420 4558 4408" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1012 4420 1012 4458 4554 4437 4558 4408 4550 4350 3820 4325 3816 4325 3608 4345 3545 4325 3541 4325 3537 4325 3533 4325 3445 4345 3387 4325 3383 4325 3379 4325 3237 4350 2579 4329 2575 4329 2400 4350 2329 4329 2325 4329 2320 4329 2183 4354 1312 4333 1308 4333 1304 4333 1237 4354 1162 4333 1158 4333 1154 4333 1008 4358 1012 4420"/>
+                        </Shape>
+                        <String CONTENT="garb, beating the drum and performing shamanistic rites. The illustrations"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l19" HPOS="1008" VPOS="4466" WIDTH="3550" HEIGHT="96" BASELINE="1008 4533 4558 4533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1008 4533 1008 4562 4558 4562 4558 4533 4554 4466 1008 4470 1008 4533"/>
+                        </Shape>
+                        <String CONTENT="are clearly those of a Tungus shaman dressed in a coat with tassels, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l20" HPOS="1008" VPOS="4566" WIDTH="3546" HEIGHT="121" BASELINE="1012 4654 4554 4645" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1012 4654 1012 4687 4550 4679 4554 4645 4545 4591 4329 4566 4325 4566 4145 4587 4079 4566 4075 4566 4070 4566 4066 4566 3979 4587 3925 4566 3920 4566 3916 4566 3758 4587 3700 4566 3695 4566 3691 4566 3591 4587 3454 4566 3450 4566 3266 4587 3166 4566 3162 4566 3158 4566 3154 4566 3120 4591 2929 4591 2783 4566 2779 4566 2612 4591 2491 4570 2487 4570 1270 4591 1108 4570 1104 4570 1100 4570 1008 4595 1012 4654"/>
+                        </Shape>
+                        <String CONTENT="other paraphernalia characteristic of Tungus shamanism; but the legends to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l21" HPOS="1004" VPOS="4691" WIDTH="3550" HEIGHT="117" BASELINE="1008 4775 4554 4766" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1008 4775 1008 4808 4550 4800 4554 4766 4545 4708 1050 4691 1045 4691 1041 4691 1004 4708 1008 4775"/>
+                        </Shape>
+                        <String CONTENT="the illustrations state that they represent a shaman of the Kamchadal.³ Krashe-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l22" HPOS="1004" VPOS="4804" WIDTH="3554" HEIGHT="121" BASELINE="1008 4895 4558 4883" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1008 4895 1008 4925 4554 4916 4558 4883 4545 4820 4150 4825 4108 4804 4104 4804 4100 4804 3945 4825 3766 4804 3762 4804 3633 4825 3579 4804 3575 4804 3570 4804 3566 4804 3516 4829 3095 4829 3029 4808 3025 4808 3020 4808 2787 4829 2720 4808 2716 4808 2712 4808 2708 4808 2704 4808 2670 4829 2587 4808 2583 4808 2579 4808 2575 4808 2529 4829 2420 4808 2416 4808 2412 4808 2354 4833 1850 4833 1737 4812 1075 4812 1070 4812 1066 4812 1004 4833 1008 4895"/>
+                        </Shape>
+                        <String CONTENT="ninnikoff describes some exceedingly interesting ceremonies during the annual"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l23" HPOS="1004" VPOS="4920" WIDTH="3550" HEIGHT="130" BASELINE="1008 5016 4554 5004" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1008 5016 1008 5050 4550 5037 4554 5004 4545 4945 4416 4920 4412 4920 4408 4920 4404 4920 4375 4941 4129 4920 4125 4920 4120 4920 4050 4941 4008 4920 4004 4920 4000 4920 3995 4920 3945 4945 3445 4945 3400 4920 3395 4920 3391 4920 3387 4920 3383 4920 3350 4945 3200 4925 3195 4925 3191 4925 3141 4945 2975 4925 2970 4925 2966 4925 2962 4925 2933 4950 2679 4950 2533 4925 2529 4925 2525 4925 2520 4925 2487 4945 2195 4925 2191 4925 2187 4925 2183 4925 2154 4950 2091 4929 2087 4929 2083 4929 2079 4929 2025 4950 1612 4929 1608 4929 1604 4929 1541 4950 1512 4929 1508 4929 1504 4929 1037 4929 1033 4929 1029 4929 1025 4929 1004 4945 1008 5016"/>
+                        </Shape>
+                        <String CONTENT="fall festival of the Kamchadal, but fails to explain them in any way. Both Krashe-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l24" HPOS="1004" VPOS="5062" WIDTH="3554" HEIGHT="104" BASELINE="1008 5125 4558 5133" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1008 5125 1004 5158 4550 5166 4558 5133 4554 5070 1008 5062 1008 5125"/>
+                        </Shape>
+                        <String CONTENT="ninnikoff and Steller, in describing Kamchatka, mention the Koryak; but the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l25" HPOS="1012" VPOS="5187" WIDTH="3546" HEIGHT="100" BASELINE="1012 5250 4558 5250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1012 5250 1012 5287 4558 5287 4558 5250 4554 5187 1012 5187 1012 5250"/>
+                        </Shape>
+                        <String CONTENT="authors’ information of the religious conceptions of the Koryak is meagre and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l26" HPOS="1008" VPOS="5283" WIDTH="3542" HEIGHT="121" BASELINE="1012 5375 4550 5362" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1012 5375 1012 5404 4545 5400 4550 5362 4545 5308 4500 5283 4495 5283 4491 5283 4487 5283 4437 5304 3829 5283 3825 5283 3820 5283 3741 5304 3545 5283 3541 5283 3537 5283 3533 5283 3504 5304 3329 5287 3325 5287 3320 5287 3316 5287 3291 5308 3162 5287 3158 5287 3154 5287 3095 5308 2745 5287 2741 5287 2737 5287 2654 5308 2425 5287 2420 5287 2183 5312 2129 5291 2125 5291 2120 5291 2116 5291 2058 5312 1400 5291 1395 5291 1279 5312 1037 5291 1033 5291 1029 5291 1025 5291 1008 5304 1012 5375"/>
+                        </Shape>
+                        <String CONTENT="faulty, although there is no doubt that in the first half of the eighteenth"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l27" HPOS="1012" VPOS="5408" WIDTH="3546" HEIGHT="112" BASELINE="1016 5495 4558 5487" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1016 5495 1016 5520 4554 5512 4558 5487 4550 5429 2841 5408 2837 5408 2833 5408 2775 5429 1183 5412 1179 5412 1012 5433 1016 5495"/>
+                        </Shape>
+                        <String CONTENT="century a good deal of what has now disappeared was in existence. Of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l28" HPOS="1020" VPOS="5525" WIDTH="3538" HEIGHT="120" BASELINE="1020 5612 4558 5612" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1020 5612 1020 5645 4558 5645 4558 5612 4558 5550 4387 5550 4358 5525 4354 5525 4350 5525 4345 5525 4341 5525 4291 5545 4212 5525 4208 5525 4204 5525 4200 5525 4137 5545 4083 5525 4079 5525 4075 5525 4070 5525 4016 5545 3954 5525 3950 5525 3945 5525 3941 5525 3887 5550 3558 5550 3525 5525 3520 5525 3516 5525 3512 5525 3508 5525 3462 5545 3312 5525 3308 5525 3304 5525 3250 5545 3095 5525 3091 5525 3087 5525 3029 5545 2987 5525 2983 5525 2979 5525 2975 5525 2929 5545 2745 5525 2741 5525 2737 5525 2658 5545 2579 5525 2575 5525 2570 5525 2470 5545 2425 5525 2420 5525 2416 5525 2412 5525 2329 5545 2270 5525 2266 5525 2262 5525 2258 5525 2195 5545 2120 5525 2116 5525 2112 5525 2108 5525 2058 5545 1970 5525 1966 5525 1962 5525 1862 5545 1779 5525 1775 5525 1770 5525 1766 5525 1704 5545 1562 5525 1558 5525 1450 5545 1020 5537 1020 5612"/>
+                        </Shape>
+                        <String CONTENT="Reindeer Koryak, Krasheninnikoff tells us⁴ that they have no festivals, have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l29" HPOS="1012" VPOS="5645" WIDTH="3542" HEIGHT="138" BASELINE="1016 5733 4554 5720" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1016 5733 1016 5762 1483 5783 1487 5783 1883 5762 2087 5783 2091 5783 2095 5783 2100 5783 2133 5762 3033 5779 3037 5779 3041 5779 3116 5758 3141 5779 3145 5779 3150 5779 3154 5783 3341 5783 3341 5779 3916 5754 3970 5775 3975 5775 3979 5775 4112 5754 4145 5775 4150 5775 4154 5775 4158 5779 4516 5779 4516 5775 4520 5775 4525 5775 4554 5750 4554 5720 4545 5662 2195 5645 2191 5645 2187 5645 2125 5666 1525 5650 1520 5650 1012 5670 1016 5733"/>
+                        </Shape>
+                        <String CONTENT="no conception of God, but only of devils;⁵ and, further, that the Maritime"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l30" HPOS="1016" VPOS="5762" WIDTH="2621" HEIGHT="142" BASELINE="1020 5845 3637 5854" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1020 5845 1016 5887 1025 5895 1029 5895 1029 5900 1033 5900 1037 5900 1041 5900 1375 5879 1420 5900 1425 5900 1429 5904 1725 5904 1725 5900 1729 5900 1733 5900 1733 5895 1754 5879 2220 5900 2225 5900 2320 5879 2345 5900 2350 5900 2354 5900 2358 5900 2904 5883 2933 5904 2937 5904 2941 5904 2945 5904 3633 5879 3637 5854 3637 5787 3604 5766 3600 5766 3595 5766 3591 5766 3466 5787 3395 5766 3391 5766 3387 5766 3383 5766 3320 5787 3195 5766 3191 5766 3083 5787 2979 5766 2975 5766 2970 5766 2920 5787 2887 5766 2883 5766 2879 5766 2875 5766 2870 5766 2804 5787 2741 5766 2737 5766 2733 5766 2729 5766 2650 5787 2629 5770 2629 5766 2625 5766 2620 5766 2616 5766 2454 5783 2325 5762 2320 5762 2316 5762 2312 5762 2283 5783 2158 5762 2154 5762 2029 5783 1020 5775 1020 5845"/>
+                        </Shape>
+                        <String CONTENT="Koryak worship as a deity “Kuˊtkhu” of the Kamchadal."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l31" HPOS="1225" VPOS="5883" WIDTH="3316" HEIGHT="129" BASELINE="1229 5966 4541 5979" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1229 5966 1225 5995 4533 6012 4541 5979 4537 5916 4325 5891 4320 5891 4125 5912 3875 5891 3870 5891 3462 5912 3425 5887 3420 5887 3416 5887 3412 5887 3287 5908 3083 5887 3079 5887 2979 5908 2870 5887 2866 5887 2862 5887 2816 5908 2666 5887 2662 5887 2475 5908 2425 5887 2420 5887 2416 5887 2412 5887 2341 5908 2229 5883 2225 5883 2116 5904 2016 5883 2012 5883 2008 5883 1954 5904 1908 5883 1904 5883 1900 5883 1229 5895 1229 5966"/>
+                        </Shape>
+                        <String CONTENT="Dittmar visited the Koryak region in 1852. He was a mining engineer,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l32" HPOS="1229" VPOS="6070" WIDTH="3112" HEIGHT="100" BASELINE="1233 6125 4341 6137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1233 6125 1229 6158 4333 6170 4341 6137 4337 6083 1233 6070 1233 6125"/>
+                        </Shape>
+                        <String CONTENT="¹ They were members of the so-called “Kamchatka Expedition,” which lasted from 1733 to 1743."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l33" HPOS="1233" VPOS="6150" WIDTH="558" HEIGHT="116" BASELINE="1237 6204 1791 6220" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1237 6204 1233 6233 1512 6266 1516 6266 1787 6250 1791 6220 1787 6166 1237 6150 1237 6204"/>
+                        </Shape>
+                        <String CONTENT="² Steller, p. 277."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l34" HPOS="2650" VPOS="6154" WIDTH="1020" HEIGHT="100" BASELINE="2654 6208 3670 6220" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2654 6208 2650 6241 3662 6254 3670 6220 3666 6166 2654 6154 2654 6208"/>
+                        </Shape>
+                        <String CONTENT="³ Ibid., Plates a-c, opp. p. 284."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l36" HPOS="1237" VPOS="6250" WIDTH="954" HEIGHT="91" BASELINE="1237 6300 2191 6300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1237 6300 1237 6341 2191 6341 2191 6300 2191 6250 1237 6250 1237 6300"/>
+                        </Shape>
+                        <String CONTENT="⁴ Krasheninnikoff, II, p. 217."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l35" HPOS="2645" VPOS="6237" WIDTH="505" HEIGHT="104" BASELINE="2650 6291 3150 6308" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2650 6291 2645 6325 3141 6341 3150 6308 3145 6254 2650 6237 2650 6291"/>
+                        </Shape>
+                        <String CONTENT="⁵ Ibid., p. 214."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-031_l37" HPOS="2691" VPOS="6345" WIDTH="179" HEIGHT="117" BASELINE="2691 6429 2870 6429" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2691 6429 2691 6462 2870 6462 2870 6429 2866 6345 2691 6345 2691 6429"/>
+                        </Shape>
+                        <String CONTENT="[13]"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

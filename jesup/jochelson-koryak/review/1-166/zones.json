@@ -1,0 +1,29 @@
+{
+  "ref": "1-166",
+  "reviewed": {
+    "file": "mz/zones/koryak-1-166.xml",
+    "bands_sha256": "6a3b1f0875f5c7431417337c7f759c7b70c091e5c989a1d06dbb9d861b4baa8b",
+    "lines_sha256": "279c1bbbf03c1e9efd31018a842fa378e4e2f0bc16f6227da789df5b04aff603"
+  },
+  "bands": 9,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 6,
+      "label": "MainZone-Other",
+      "why": "Line 38 opens a numbered list of star names (hanging indent, hpos 1529), not a paragraph: the list is MainZone-Other."
+    },
+    {
+      "op": "merge",
+      "band": 7,
+      "why": "Line 39 is the continuation line of list item 1, so it belongs to the same MainZone-Other list band as line 38."
+    },
+    {
+      "op": "merge",
+      "band": 8,
+      "why": "Line 40 is list item 2 of the same numbered star-name list, so it joins the one MainZone-Other band."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

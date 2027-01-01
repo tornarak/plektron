@@ -1,0 +1,158 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "398"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "shores. Owing to the constant cold fogs in the beginning of summer and"
+  },
+  "3": {
+   "text": "the heat-energy expended in melting the snow, the earth gets but little heated."
+  },
+  "4": {
+   "text": "More or less clear and comparatively warm days come not earlier than at"
+  },
+  "5": {
+   "text": "the end of July and beginning of August. The soil, however, thaws out"
+  },
+  "6": {
+   "text": "only to an inconsiderable depth."
+  },
+  "7": {
+   "text": "Regular observations with reference to this matter have hardly been"
+  },
+  "8": {
+   "text": "carried on as yet, but all over that region the natives utilize a hole in the"
+  },
+  "9": {
+   "text": "ever-frozen soil as a cellar in which to preserve their provisions. Slunin"
+  },
+  "10": {
+   "text": "found a frozen layer of soil in the Gishiga tundra at a depth of 0.9 metres,"
+  },
+  "11": {
+   "text": "and on the Stolbovoi tundra at a depth of from 0.36 to 0.54 metres.¹ Dittmar",
+   "note": "raised speck to the right of 'Dittmar', detached from the word, not a comma",
+   "class": "artifact"
+  },
+  "12": {
+   "text": "found in summer, near Gishiginsk, a thick layer of fossil ice at a depth or",
+   "misprint": {
+    "or": "of"
+   }
+  },
+  "13": {
+   "text": "from 45 cm. to 60 cm.² On the Sedanke River he found the frozen soil at"
+  },
+  "14": {
+   "text": "a depth of from 60 cm. to 90 cm.³"
+  },
+  "15": {
+   "text": "On the northern slopes of even very small heights, in gorges, or in"
+  },
+  "16": {
+   "text": "rocky bays, the ice-glazed snow, hardened by the winds, melts only toward"
+  },
+  "17": {
+   "text": "the end of August. The moist, moss-covered turf-layer of the tundra is"
+  },
+  "18": {
+   "text": "another means by which the heat is prevented from penetrating deep into"
+  },
+  "19": {
+   "text": "the soil. The rain-water and the water from the melting snow, which evap-"
+  },
+  "20": {
+   "text": "orates but very slightly, unable to penetrate the frozen soil, stagnate on the"
+  },
+  "21": {
+   "text": "surface of the plain, forming extensive swamps, and rendering all communi-"
+  },
+  "22": {
+   "text": "cation difficult or impossible during summer. Thus, from the beginning of"
+  },
+  "23": {
+   "text": "May until the middle or end of October, the Russian settlement of Gishiginsk,"
+  },
+  "24": {
+   "text": "as well as other settlements, is completely cut off from the Koryak villages"
+  },
+  "25": {
+   "text": "and camps."
+  },
+  "26": {
+   "text": "Communication between points situated at a short distance from one"
+  },
+  "27": {
+   "text": "another is carried on by the Koryak on foot, and by the Tungus by riding"
+  },
+  "28": {
+   "text": "their reindeer. The animals best adapted for use in moving from place to"
+  },
+  "29": {
+   "text": "place in that swampy region would be pack-horses; but there are very"
+  },
+  "30": {
+   "text": "few horses available, particularly in the Gishiga district. The Russian"
+  },
+  "31": {
+   "text": "inhabitants of Gishiginsk owned in 1901 only about sixty-five horses, brought"
+  },
+  "32": {
+   "text": "thither at different times from the Yakutsk Province. Though these horses"
+  },
+  "33": {
+   "text": "are very hardy, they cannot long endure the journeying through the swamps,"
+  },
+  "34": {
+   "text": "but wear out quickly, since they have only the scant green fodder upon",
+   "note": "speck to the right of 'upon', not punctuation",
+   "class": "artifact"
+  },
+  "35": {
+   "text": "which to depend. The Russians use them only for short-distance riding"
+  },
+  "36": {
+   "text": "between their own settlements along the Gishiga River, or from the settlement"
+  },
+  "37": {
+   "text": "Gishiginsk to the Tungus fairs on the Varkhalan and Nayakhan Rivers;"
+  },
+  "38": {
+   "text": "and seldom during summer does a Russian merchant venture even to the"
+  },
+  "39": {
+   "text": "nearest Koryak villages."
+  },
+  "40": {
+   "text": "For getting over from Gishiga to Paren (Poitɪn) in the fall of 1900, I",
+   "native": "Poitɪn",
+   "resolved": "ɪ = U+026A",
+   "as_printed": {
+    "Poitɪn": "scan prints Poitɪn (dotted i, barred ɪ), no stress stroke between i and t (1-427 prints Poiˊtɪn)"
+   },
+   "second": {
+    "61": {
+     "read": "(Poitɪn)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "¹ See Slunin, I, p. 250."
+  },
+  "42": {
+   "text": "² See Dittmar, Reisen in Kamtschatka, pp. 427, 431."
+  },
+  "43": {
+   "text": "³ Ibid., p. 483."
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "35",
+   "second": {
+    "50": {
+     "read": "35",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "2": {
+   "text": "along the Paren River, I found a sacred fire-board that had been left behind"
+  },
+  "3": {
+   "text": "in one of the houses. It was lying on the ground near the wall, covered"
+  },
+  "4": {
+   "text": "with dust, among some seal-bones, old dishes, and scraps of clothing."
+  },
+  "5": {
+   "text": "The sacred fire-board of the Reindeer Koryak, the “master of the herd”"
+  },
+  "6": {
+   "text": "(qayaˊ-etɪˊnvɪlaᵋn), is kept during the winter in a bag on a pack-sledge or on",
+   "native": "qayaˊ-etɪˊnvɪlaᵋn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B",
+   "doubt": {
+    "qayaˊ-etɪˊnvɪlaᵋn": "superscript may be ᵉ rather than ᵋ"
+   },
+   "second": {
+    "12": {
+     "read": "(qayaˊ-etɪˊnvɪlaᵋn),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "the covered sledge, which is occupied during travels by the mother and the"
+  },
+  "8": {
+   "text": "small children. When the wandering family makes a stop, the sledges are left"
+  },
+  "9": {
+   "text": "outside, near the tent. During the summer the sacred fire-board hangs on a"
+  },
+  "10": {
+   "text": "cross-beam in the tent."
+  },
+  "11": {
+   "text": "Besides the articles enumerated above, that are necessary for obtaining"
+  },
+  "12": {
+   "text": "fire by drilling, and the bag for the coal-dust, the “master of the herd” of"
+  },
+  "13": {
+   "text": "the Reindeer Koryak is also supplied with a lasso, a watch-dog, a sacrificial"
+  },
+  "14": {
+   "text": "ladle, an image of a wolf (Fig. 3, a), and several little wooden figures. The"
+  },
+  "15": {
+   "text": "sacred fire-board keeps the wolf near him to prevent his assailing the herd,"
+  },
+  "16": {
+   "text": "while the little forked figures (Fig. 3, b) serve as his assistants in guarding"
+  },
+  "17": {
+   "text": "the herd, and are called oyaˊčiku, which properly means “boys,” “fellows,”",
+   "native": "oyaˊčiku",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "meaning": {
+    "oyaˊčiku": "“boys,” “fellows,”"
+   }
+  },
+  "18": {
+   "text": "although this word has also the meaning of “laborers” and “herdsmen.” The"
+  },
+  "19": {
+   "text": "sacred fire-board also secures the herd against sickness, and prevents the"
+  }
+ }
+}

@@ -1,0 +1,232 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "290"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "you must haul behind you; but take care not to look back while dragging"
+  },
+  "3": {
+   "text": "them along.” Illaˊ started on his way, but at almost every step he would look",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "4": {
+   "text": "back at the mortars. One time a reindeer-leg appeared out of the farthest"
+  },
+  "5": {
+   "text": "mortar. He sprang at it with his knife, intending to kill it, and to get the"
+  },
+  "6": {
+   "text": "marrow out of its bones. Another time, when he turned back, a reindeer-"
+  },
+  "7": {
+   "text": "head peered out of the darkness. He sprang at it with his knife, struck it"
+  },
+  "8": {
+   "text": "with the blade, and chopped the face into small pieces. At last he arrived"
+  },
+  "9": {
+   "text": "home, and left the sledge with Emeˊmqut. Only tobacco-mortars were on it.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "10": {
+   "text": "That’s all."
+  },
+  "11": {
+   "text": "Told in the maritime village Kamenskoye."
+  },
+  "12": {
+   "text": "102. Emeˊmqut and the Kaˊla.*",
+   "native": "Emeˊmqut Kaˊla",
+   "resolved": "ˊ = U+02CA",
+   "as_printed": {
+    "Kaˊla": "K a ˊ l a (acute after a)"
+   },
+   "second": {
+    "84": {
+     "read": "Kaˊla.*",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "87": {
+     "read": "Kaˊla.*",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "Emeˊmqut lived with his family. One time he went out into the wilder-",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "14": {
+   "text": "ness, where he found a house. A voice from within said, “Halloo, Ḷaˊwa!",
+   "native": "Ḷaˊwa",
+   "resolved": "Ḷ = L+U+0323 | ˊ = U+02CA",
+   "second": {
+    "95": {
+     "read": "Ḷaˊwa!",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "How are you getting along with your man-hunting?”¹ He said, “Well, we"
+  },
+  "16": {
+   "text": "have killed some wild reindeer.² How is your wife?” — “She has just been"
+  },
+  "17": {
+   "text": "delivered of a child. And we have also killed a man here at home. Now,"
+  },
+  "18": {
+   "text": "Ḷaˊwa, will you beat the drum?” — “Where is it?” — “Where should it be?",
+   "native": "Ḷaˊwa",
+   "resolved": "Ḷ = L+U+0323 | ˊ = U+02CA",
+   "second": {
+    "4": {
+     "read": "Ḷaˊwa,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "It is yonder on the cross-pole.” Emeˊmqut beat the drum, and put them to",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "20": {
+   "text": "sleep, — the kamak and his wife; then he revived the dead man, and at",
+   "native": "kamak"
+  },
+  "21": {
+   "text": "midnight they both fled. Later on the kamak’s wife wished to urinate, and",
+   "native": "kamak"
+  },
+  "22": {
+   "text": "came out of the house. “How light of foot our son has become!” said both"
+  },
+  "23": {
+   "text": "kamak parents. “How is it that there are here two footprints, — one on",
+   "native": "kamak"
+  },
+  "24": {
+   "text": "this side, and another on that?” They entered the house, and went to sleep"
+  },
+  "25": {
+   "text": "again. In a short time their real son came home. “Halloo, Ḷaˊwa! Not",
+   "native": "Ḷaˊwa",
+   "resolved": "Ḷ = L+U+0323 | ˊ = U+02CA",
+   "second": {
+    "90": {
+     "read": "Ḷaˊwa!",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "long ago you were at home, and now you arrive again.” — “When have I"
+  },
+  "27": {
+   "text": "been at home? I have just arrived!” (Tiˊta g̣ŭˊmma traˊtɪk? vɪˊtču traˊtɪk!)³ —",
+   "native": "Tiˊta g̣ŭˊmma traˊtɪk vɪˊtču traˊtɪk",
+   "resolved": "g̣ = g+U+0323 | ŭ = u+U+0306 | ˊ = U+02CA | ɪ = U+026A | č = c+U+030C",
+   "as_printed": {
+    "Tiˊta": "T i ˊ t a (dotted i before the acute)"
+   },
+   "second": {
+    "50": {
+     "read": "(Tiˊta",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "69": {
+     "read": "g̣ŭˊmma traˊtɪk? vɪˊtču",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "91": {
+     "read": "traˊtɪk!)³ —",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "“How is your reindeer-hunt going?” — “Nothing killed! We are quite short"
+  },
+  "29": {
+   "text": "of food.” — “Ho, Ḷaˊwa! beat the drum.” He took the drum, which was",
+   "native": "Ḷaˊwa",
+   "resolved": "Ḷ = L+U+0323 | ˊ = U+02CA",
+   "second": {
+    "30": {
+     "read": "Ḷaˊwa!",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "covered with pieces of skin taken from women’s breasts and sewed together."
+  },
+  "31": {
+   "text": "Then he beat the drum, singing, “Tray troy, tray troy!”⁴",
+   "second": {
+    "93": {
+     "read": "tray troy!”⁴",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "The revived man lived with Emeˊmqut. He married a daughter of a",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "33": {
+   "text": "reindeer-breeder, and they lived quite happily thereafter."
+  },
+  "34": {
+   "text": "Told in the maritime village Kamenskoye."
+  },
+  "35": {
+   "text": "¹ Oyaˊmya (“man”) is a word used only by spirits. The usual word is Oyaˊmtawelaᵋn.",
+   "native": "Oyaˊmya Oyaˊmtawelaᵋn",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B",
+   "meaning": {
+    "Oyaˊmya": "man"
+   },
+   "second": {
+    "6": {
+     "read": "Oyaˊmya",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "91": {
+     "read": "is Oyaˊmtawelaᵋn.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "² Here the spirits speak of men as “wild reindeer.” In other tales a man is spoken of as “a little seal.”"
+  },
+  "37": {
+   "text": "³ These words are supposed to be in the language of the kamak. They differ from the ordinary Koryak",
+   "native": "kamak"
+  },
+  "38": {
+   "text": "of the western branch only by the repeated use of r instead of v, which makes them similar to the eastern"
+  },
+  "39": {
+   "text": "Koryak dialect, or the Chukchee (cf. also footnote to p. 287)."
+  },
+  "40": {
+   "text": "⁴ Compare preceding footnote."
+  }
+ }
+}

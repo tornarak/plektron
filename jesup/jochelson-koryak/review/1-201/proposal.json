@@ -1,0 +1,220 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "157",
+   "second": {
+    "50": {
+     "read": "157",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "2": {
+   "text": "their dog loose.” Then he went home, and said to his brothers, “Why did"
+  },
+  "3": {
+   "text": "you let the dog loose? Why did you not marry Kĭluˊ?” — “She is ugly,”",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "you let the dog loose? Why did you not marry {Ki)lu'}?” — “She is ugly,”"
+  },
+  "4": {
+   "text": "said his brothers. “She does not look nice now,” said Yiñeˊa-ñeˊut’s husband;",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "said his brothers. “She does not look nice now,” said {Yin~e'a-n~e'ut}’s husband;"
+  },
+  "5": {
+   "text": "“but she may look better later on.” Then his younger brother married Kĭluˊ.",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "“but she may look better later on.” Then his younger brother married {Ki)lu'}."
+  },
+  "6": {
+   "text": "Yiñeˊa-ñeˊut’s and Kĭluˊ’s husbands lived at Creator’s house for some time,",
+   "native": "Yiñeˊa-ñeˊut Kĭluˊ",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ĭ = i+U+0306",
+   "as_typed": "{Yin~e'a-n~e'ut}’s and {Ki)lu'}’s husbands lived at Creator’s house for some time,",
+   "second": {
+    "30": {
+     "read": "Kĭluˊ’s",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "and then they took their wives home. Before their departure, Haˊna knocked",
+   "native": "Haˊna",
+   "resolved": "ˊ = U+02CA"
+  },
+  "8": {
+   "text": "her daughter Kĭluˊ down with her cutting-board. She broke in two, and the",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "her daughter {Ki)lu'} down with her cutting-board. She broke in two, and the"
+  },
+  "9": {
+   "text": "real, the pretty Kĭluˊ appeared. Emeˊmqut married his brother-in-law’s sister,",
+   "native": "Kĭluˊ Emeˊmqut",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "real, the pretty {Ki)lu'} appeared. {Eme'mqut} married his brother-in-law’s sister,"
+  },
+  "10": {
+   "text": "Noˊtakavya.¹",
+   "native": "Noˊtakavya",
+   "resolved": "ˊ = U+02CA",
+   "as_printed": {
+    "Noˊtakavya": "scan prints stress mark only after the o; no acute after the second a"
+   },
+   "second": {
+    "42": {
+     "read": "Noˊtakavya.¹",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "11": {
+   "text": "Thereupon they lived together. Emeˊmqut would go on a visit to the",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "Thereupon they lived together. {Eme'mqut} would go on a visit to the"
+  },
+  "12": {
+   "text": "Bear settlement, and the Bear people would call upon Creator. That’s all."
+  },
+  "13": {
+   "text": "Told by Kučāˊñin, a Reindeer Koryak woman, in camp",
+   "native": "Kučāˊñin",
+   "resolved": "č = c+U+030C | ā = a+U+0304 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "14": {
+   "text": "on Chaibuga River, April, 1901."
+  },
+  "15": {
+   "text": "19. Yiñeˊa-ñeˊut and Sun-Man.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "19. {Yin~e'a-n~e'ut} and Sun-Man."
+  },
+  "16": {
+   "text": "Creator (Tenantoˊmwᴀn) and his family lived alone. Once he said to his",
+   "native": "Tenantoˊmwᴀn",
+   "resolved": "ˊ = U+02CA | ᴀ = U+1D00",
+   "as_typed": "Creator ({Tenanto'mwa_n}) and his family lived alone. Once he said to his"
+  },
+  "17": {
+   "text": "daughter Yiñeˊa-ñeˊut, “Go to the summer house and dry the clothing that",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "daughter {Yin~e'a-n~e'ut}, “Go to the summer house and dry the clothing that"
+  },
+  "18": {
+   "text": "was left there. It must be all wet after yesterday’s rain.” Yiñeˊa-ñeˊut went.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "was left there. It must be all wet after yesterday’s rain.” {Yin~e'a-n~e'ut} went."
+  },
+  "19": {
+   "text": "She arrived at the summer house, hung out the clothes, and thought, “I had"
+  },
+  "20": {
+   "text": "better stay over night here. The clothes will not get dry till evening. I shall"
+  },
+  "21": {
+   "text": "dry them during the evening.” She staid there over night."
+  },
+  "22": {
+   "text": "When evening came, she suddenly noticed that a flame was coming through"
+  },
+  "23": {
+   "text": "the opening in the roof and from the porch. She was frightened, but the flame"
+  },
+  "24": {
+   "text": "soon disappeared."
+  },
+  "25": {
+   "text": "Then sea-water poured into the underground house. She was so tired"
+  },
+  "26": {
+   "text": "from fear, that she fell asleep. Then Sun-Man (Teikeˊmtilaᵋn) came and married",
+   "native": "Teikeˊmtilaᵋn",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B",
+   "as_printed": {
+    "Teikeˊmtilaᵋn": "no hyphen between m and t; vowel has a dot (i, not ɪ); scan prints Teikeˊmtilaᵋn"
+   },
+   "second": {
+    "68": {
+     "read": "(Teikeˊmtilaᵋn)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "her. In the morning he woke Yiñeˊa-ñeˊut, saying, “You have slept enough!",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "her. In the morning he woke {Yin~e'a-n~e'ut}, saying, “You have slept enough!"
+  },
+  "28": {
+   "text": "You slept so long on account of your fright. Let us go to your parents. I"
+  },
+  "29": {
+   "text": "am your husband now.” She arose and went out with Sun-Man. The herd"
+  },
+  "30": {
+   "text": "of reindeer was gathered there, and the sledges were all ready. They started off."
+  },
+  "31": {
+   "text": "At Creator’s house the people said suddenly, “Yiñeˊa-ñeˊut is being driven",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "At Creator’s house the people said suddenly, “{Yin~e'a-n~e'ut} is being driven"
+  },
+  "32": {
+   "text": "here. She married in the summer house.” Kĭluˊ heard this, ran out to meet",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "here. She married in the summer house.” {Ki)lu'} heard this, ran out to meet"
+  },
+  "33": {
+   "text": "them, and said to her cousin, “How did you manage to get married? Tell"
+  },
+  "34": {
+   "text": "me, how did it happen?” — “I will tell you later on,” replied Yiñeˊa-ñeˊut.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "me, how did it happen?” — “I will tell you later on,” replied {Yin~e'a-n~e'ut}."
+  },
+  "35": {
+   "text": "Kĭluˊ reproached her, saying, “You have a rich man for your husband, and",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "{Ki)lu'} reproached her, saying, “You have a rich man for your husband, and"
+  },
+  "36": {
+   "text": "you don’t want to talk to me any more.” Then Yiñeˊa-ñeˊut told her what",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "you don’t want to talk to me any more.” Then {Yin~e'a-n~e'ut} told her what"
+  },
+  "37": {
+   "text": "had happened. She said, “In the evening I was sitting in the underground"
+  },
+  "38": {
+   "text": "house, and suddenly a flame appeared, then sea-water poured in. Being tired"
+  },
+  "39": {
+   "text": "¹ This is one of the Koryak mythical names of the bear, and it means “the one who walks around"
+  },
+  "40": {
+   "text": "the earth.”"
+  }
+ }
+}

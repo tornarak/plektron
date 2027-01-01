@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-109.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-109.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-109" HPOS="1166" VPOS="1174" WIDTH="3572" HEIGHT="5369"><TextLine ID="mz_2-109_l1" HPOS="2362" VPOS="1174" WIDTH="1218" HEIGHT="108" BASELINE="2362 1243 3580 1243" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2362 1178 2362 1243 2362 1282 3580 1282 3580 1243 3580 1174 2371 1174 2362 1178"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l2" HPOS="4539" VPOS="1174" WIDTH="169" HEIGHT="100" BASELINE="4547 1252 4708 1243" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4673 1183 4630 1178 4608 1174 4539 1178 4547 1252 4547 1274 4703 1274 4708 1243 4695 1183 4673 1183"/>
+                        </Shape>
+                        <String CONTENT="471"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l3" HPOS="1417" VPOS="1356" WIDTH="3321" HEIGHT="139" BASELINE="1421 1447 4738 1438" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1421 1447 1421 1473 2982 1495 2986 1495 3160 1469 3255 1490 3260 1490 3264 1490 3403 1469 4469 1490 4473 1490 4478 1490 4526 1469 4699 1490 4703 1490 4708 1490 4712 1490 4738 1464 4738 1438 4729 1382 4625 1356 4621 1356 4617 1356 4612 1356 4573 1382 4244 1382 4213 1356 4209 1356 4205 1356 4200 1356 4196 1356 4153 1378 4031 1356 4027 1356 4023 1356 3971 1378 3823 1356 3819 1356 3815 1356 3763 1378 3741 1356 3736 1356 3732 1356 3728 1356 3723 1356 3628 1378 3277 1356 3273 1356 3151 1378 3091 1356 3086 1356 3082 1356 3078 1356 3073 1356 3043 1382 2887 1360 2882 1360 2666 1382 2618 1360 2614 1360 2609 1360 2605 1360 2514 1386 2228 1386 2197 1360 2193 1360 2189 1360 2184 1360 1417 1373 1421 1447"/>
+                        </Shape>
+                        <String CONTENT="The best-trained race of reindeer is that owned by the Lapps, who"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l4" HPOS="1200" VPOS="1499" WIDTH="3534" HEIGHT="113" BASELINE="1205 1560 4734 1568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 1521 1205 1560 1200 1594 1226 1612 1231 1612 1235 1612 1239 1612 4729 1603 4734 1568 4729 1508 1226 1499 1205 1521"/>
+                        </Shape>
+                        <String CONTENT="make use of the watch-dog for guarding their herds. The Lapps, moreover,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l5" HPOS="1205" VPOS="1607" WIDTH="3524" HEIGHT="126" BASELINE="1205 1676 4729 1685" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 1676 1205 1711 2852 1711 3099 1733 3104 1733 4725 1711 4729 1685 4725 1625 1205 1607 1205 1676"/>
+                        </Shape>
+                        <String CONTENT="lay in stores of reindeer-moss,¹ so that the reindeer are better cared for by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l6" HPOS="1200" VPOS="1746" WIDTH="3534" HEIGHT="108" BASELINE="1200 1802 4734 1802" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1802 1200 1832 1760 1832 1807 1854 1812 1854 1816 1854 1820 1854 1898 1832 2895 1854 2900 1854 3039 1832 3160 1854 3164 1854 3307 1832 3381 1854 3385 1854 3390 1854 3537 1832 3572 1854 3576 1854 3580 1854 3585 1854 4734 1837 4734 1802 4734 1746 1200 1746 1200 1802"/>
+                        </Shape>
+                        <String CONTENT="them than by other reindeer-breeders. All this points to the fact that."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l7" HPOS="1192" VPOS="1854" WIDTH="3546" HEIGHT="100" BASELINE="1196 1919 4738 1928" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 1919 1192 1945 4729 1954 4738 1928 4734 1863 1196 1854 1196 1919"/>
+                        </Shape>
+                        <String CONTENT="reindeer-breeding in the extreme west of the Old World is of more ancient."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l8" HPOS="1192" VPOS="1975" WIDTH="3537" HEIGHT="109" BASELINE="1196 2040 4729 2054" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2040 1192 2067 4721 2084 4729 2054 4725 1988 1196 1975 1196 2040"/>
+                        </Shape>
+                        <String CONTENT="origin, since, in the domestication of animals, the more advanced the system,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l9" HPOS="1196" VPOS="2080" WIDTH="2181" HEIGHT="117" BASELINE="1196 2166 3377 2166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2166 1196 2197 3377 2197 3377 2166 3377 2101 3307 2080 3303 2080 3299 2080 3294 2080 3290 2080 3255 2101 3121 2080 3117 2080 2323 2101 2167 2080 2163 2080 1933 2101 1881 2080 1877 2080 1872 2080 1868 2080 1794 2101 1734 2080 1729 2080 1725 2080 1721 2080 1716 2080 1716 2084 1695 2106 1482 2106 1408 2080 1404 2080 1400 2080 1395 2080 1304 2101 1252 2080 1248 2080 1244 2080 1239 2080 1196 2101 1196 2166"/>
+                        </Shape>
+                        <String CONTENT="the longer is the period required to develop it."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l10" HPOS="1408" VPOS="2214" WIDTH="3326" HEIGHT="113" BASELINE="1413 2275 4734 2288" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1413 2275 1408 2305 1439 2327 1443 2327 1447 2327 1452 2327 4729 2314 4734 2288 4729 2227 1413 2214 1413 2275"/>
+                        </Shape>
+                        <String CONTENT="Schrenck considers the Tungus as primarily a reindeer people, and he"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l11" HPOS="1196" VPOS="2344" WIDTH="3538" HEIGHT="95" BASELINE="1196 2405 4734 2405" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2405 1196 2439 4729 2439 4734 2405 4729 2344 1196 2344 1196 2405"/>
+                        </Shape>
+                        <String CONTENT="advances the hypothesis that they transmitted reindeer-breeding both to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l12" HPOS="1196" VPOS="2448" WIDTH="3533" HEIGHT="126" BASELINE="1200 2526 4729 2517" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2526 1200 2552 2302 2574 2306 2574 2310 2574 2315 2574 2345 2552 2670 2552 2956 2574 2960 2574 3125 2548 3424 2569 3429 2569 3654 2548 3689 2569 3693 2569 3697 2569 3702 2574 4075 2574 4075 2569 4079 2569 4083 2569 4114 2548 4651 2569 4656 2569 4660 2569 4729 2543 4729 2517 4716 2448 1196 2448 1200 2526"/>
+                        </Shape>
+                        <String CONTENT="East and to the West, to the Samoyeds and Lapps inclusive.² He thinks³"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l13" HPOS="1192" VPOS="2574" WIDTH="3542" HEIGHT="104" BASELINE="1196 2639 4734 2647" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2639 1192 2669 4725 2678 4734 2647 4729 2582 1196 2574 1196 2639"/>
+                        </Shape>
+                        <String CONTENT="that the Koryak and the Chukchee may have obtained. domesticated reindeer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l14" HPOS="1192" VPOS="2695" WIDTH="2978" HEIGHT="113" BASELINE="1196 2756 4170 2764" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2756 1192 2795 1200 2803 1205 2803 1205 2808 1209 2808 1213 2808 1218 2808 4166 2790 4170 2764 4166 2704 1196 2695 1196 2756"/>
+                        </Shape>
+                        <String CONTENT="from the Tungus, who came to the polar region from the south."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l15" HPOS="1404" VPOS="2812" WIDTH="3325" HEIGHT="121" BASELINE="1408 2873 4729 2881" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 2873 1404 2903 1426 2925 1426 2929 1430 2929 1434 2929 1439 2929 1790 2907 2865 2929 2869 2929 3065 2907 3134 2929 3138 2929 3143 2929 3923 2912 4161 2933 4166 2933 4313 2912 4651 2933 4656 2933 4660 2933 4725 2907 4729 2881 4725 2825 1408 2812 1408 2873"/>
+                        </Shape>
+                        <String CONTENT="Bogoras admits the possibility of an influence of Tungus reindeer-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l16" HPOS="1183" VPOS="2929" WIDTH="3546" HEIGHT="104" BASELINE="1187 2998 4729 3007" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2998 1183 3024 4721 3033 4729 3007 4729 2942 1187 2929 1187 2998"/>
+                        </Shape>
+                        <String CONTENT="breeding in inducing the Koryak and the Chukchee to breed domestic rein-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l17" HPOS="1183" VPOS="3055" WIDTH="3546" HEIGHT="112" BASELINE="1187 3115 4729 3124" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3115 1183 3146 1213 3167 1218 3167 1222 3167 1226 3167 4725 3150 4729 3124 4725 3063 1187 3055 1187 3115"/>
+                        </Shape>
+                        <String CONTENT="deer of their own; but he thinks that they may have tamed wild reindeer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l18" HPOS="1187" VPOS="3167" WIDTH="3538" HEIGHT="126" BASELINE="1192 3232 4725 3254" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3232 1187 3258 1218 3280 1222 3280 1226 3280 1231 3280 1777 3263 1911 3284 1916 3284 2501 3267 2614 3289 2618 3293 4721 3293 4725 3254 4721 3189 1192 3167 1192 3232"/>
+                        </Shape>
+                        <String CONTENT="which they had found in their own territory, without actually obtaining"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l19" HPOS="1183" VPOS="3280" WIDTH="3533" HEIGHT="112" BASELINE="1187 3358 4716 3366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3358 1183 3384 4708 3392 4716 3366 4708 3280 1187 3289 1187 3358"/>
+                        </Shape>
+                        <String CONTENT="domesticated animals from the Tungus. “This would seem the more plausible,”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l20" HPOS="1187" VPOS="3405" WIDTH="3525" HEIGHT="109" BASELINE="1187 3479 4712 3479" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3479 1187 3514 4712 3514 4712 3479 4708 3405 1187 3414 1187 3479"/>
+                        </Shape>
+                        <String CONTENT="says Bogoras, “since their reindeer is quite different from that of the Tungus.”⁴"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l21" HPOS="1187" VPOS="3531" WIDTH="3542" HEIGHT="104" BASELINE="1187 3600 4729 3600" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3600 1187 3635 4729 3635 4729 3600 4729 3540 1187 3531 1187 3600"/>
+                        </Shape>
+                        <String CONTENT="In support of this hypothesis, the fact could be cited, that, while the Tungus"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l22" HPOS="1187" VPOS="3661" WIDTH="3542" HEIGHT="100" BASELINE="1187 3722 4729 3722" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3722 1187 3761 4729 3761 4729 3722 4729 3661 1187 3661 1187 3722"/>
+                        </Shape>
+                        <String CONTENT="are principally reindeer-riders, the Koryak and the Chukchee use their reindeer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l23" HPOS="1187" VPOS="3774" WIDTH="971" HEIGHT="99" BASELINE="1187 3839 2158 3839" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3839 1187 3873 2158 3873 2158 3839 2158 3778 1187 3774 1187 3839"/>
+                        </Shape>
+                        <String CONTENT="harnessed to sledges."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l24" HPOS="1404" VPOS="3869" WIDTH="3325" HEIGHT="143" BASELINE="1408 3951 4729 3964" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 3951 1404 3977 1447 4003 1452 4003 1456 4003 2423 3986 3624 4012 3628 4012 4725 3990 4729 3964 4729 3904 4630 3878 4625 3878 4621 3878 4617 3878 4556 3899 4508 3878 4504 3878 4500 3878 4092 3899 3962 3878 3958 3878 3953 3878 3888 3899 3784 3878 3780 3878 3628 3899 3273 3899 3225 3873 3221 3873 3216 3873 3099 3895 2978 3873 2973 3873 2969 3873 2908 3895 2674 3873 2670 3873 2562 3895 2523 3869 2518 3869 2514 3869 2510 3869 2505 3869 2436 3891 2306 3869 2302 3869 2119 3891 1972 3869 1968 3869 1963 3869 1898 3891 1408 3878 1408 3951"/>
+                        </Shape>
+                        <String CONTENT="Whatever the origin of reindeer-breeding among the Koryak and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l25" HPOS="1179" VPOS="3986" WIDTH="3550" HEIGHT="139" BASELINE="1183 4073 4729 4090" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4073 1179 4094 1222 4121 1226 4121 1231 4121 1942 4103 2085 4125 2089 4125 4725 4112 4729 4090 4725 4029 3945 4003 3940 4003 3936 4003 3845 4025 3776 3999 3771 3999 3767 3999 3763 3999 3702 4021 3329 3999 3325 3999 3320 3999 3273 4021 3203 3999 3199 3999 3195 3999 3190 3999 3186 3999 3156 4025 2956 4025 2878 3995 2874 3995 2869 3995 2865 3995 2804 4016 2575 3995 2570 3995 2566 3995 2562 3995 2527 4021 2302 4021 2254 3995 2250 3995 2245 3995 2093 4016 1994 3990 1989 3990 1985 3990 1981 3990 1920 4016 1534 4016 1482 3990 1478 3990 1473 3990 1469 3990 1465 3990 1430 4012 1391 3990 1387 3990 1382 3990 1378 3990 1322 4012 1183 3986 1183 4073"/>
+                        </Shape>
+                        <String CONTENT="Chukchee may have been, there is no doubt that its development was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l26" HPOS="1179" VPOS="4099" WIDTH="3550" HEIGHT="147" BASELINE="1183 4190 4729 4203" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4190 1179 4220 1283 4246 1287 4246 4725 4233 4729 4203 4725 4147 4478 4147 4400 4112 4395 4112 4391 4112 4387 4112 4317 4147 3763 4147 3684 4112 3680 4112 3676 4112 3455 4138 3346 4108 3342 4108 3338 4108 3333 4108 3329 4108 3290 4134 3143 4108 3138 4108 3134 4108 3130 4108 3082 4138 2986 4108 2982 4108 2978 4108 2973 4108 2969 4108 2926 4138 2739 4112 2735 4112 2583 4138 2436 4108 2432 4108 2427 4108 2423 4108 2388 4138 2124 4138 2063 4103 2059 4103 2054 4103 1907 4125 1872 4103 1868 4103 1864 4103 1859 4103 1855 4103 1851 4103 1807 4134 1716 4108 1712 4108 1708 4108 1703 4108 1699 4108 1669 4129 1638 4103 1634 4103 1630 4103 1625 4103 1500 4129 1447 4103 1443 4103 1439 4103 1434 4103 1374 4134 1183 4099 1183 4190"/>
+                        </Shape>
+                        <String CONTENT="stimulated by hunting-expeditions into the interior of the country on the part"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l27" HPOS="1179" VPOS="4251" WIDTH="3542" HEIGHT="112" BASELINE="1183 4311 4721 4329" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4311 1179 4342 1205 4359 1209 4359 1213 4359 1218 4359 2011 4342 2063 4363 2067 4363 2072 4363 4716 4350 4721 4329 4721 4268 1183 4251 1183 4311"/>
+                        </Shape>
+                        <String CONTENT="of the maritime inhabitants. In those years when they had no luck in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l28" HPOS="1179" VPOS="4350" WIDTH="3542" HEIGHT="139" BASELINE="1183 4428 4721 4446" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4428 1179 4467 1205 4485 1209 4485 1213 4485 1218 4485 1560 4467 2067 4489 2072 4489 4716 4476 4721 4446 4721 4385 3619 4359 3615 4359 2952 4376 2874 4355 2869 4355 2865 4355 2072 4372 1799 4350 1794 4350 1183 4368 1183 4428"/>
+                        </Shape>
+                        <String CONTENT="fishing, hunting-expeditions in search of land-animals were more frequently"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l29" HPOS="1179" VPOS="4493" WIDTH="3546" HEIGHT="113" BASELINE="1183 4554 4725 4567" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4554 1179 4584 1205 4602 1209 4602 1213 4602 1218 4602 2302 4584 2367 4606 2371 4606 2375 4606 4721 4589 4725 4567 4725 4506 1183 4493 1183 4554"/>
+                        </Shape>
+                        <String CONTENT="undertaken, and lasted longer. This was necessary for the support of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l30" HPOS="1183" VPOS="4615" WIDTH="3538" HEIGHT="108" BASELINE="1183 4675 4721 4684" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4675 1183 4723 4716 4710 4721 4684 4716 4615 1183 4615 1183 4675"/>
+                        </Shape>
+                        <String CONTENT="population. At the same time, a protracted stay of individual hunters, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l31" HPOS="1174" VPOS="4732" WIDTH="3547" HEIGHT="99" BASELINE="1179 4797 4721 4805" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 4797 1174 4823 4712 4831 4721 4805 4716 4740 1179 4732 1179 4797"/>
+                        </Shape>
+                        <String CONTENT="sometimes of entire hunting-parties, in the interior of the country, led to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l32" HPOS="1179" VPOS="4831" WIDTH="3537" HEIGHT="126" BASELINE="1183 4922 4716 4914" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4922 1183 4953 4708 4957 4716 4914 4708 4853 4526 4831 4521 4831 4343 4853 4313 4831 4309 4831 4304 4831 4300 4831 4296 4831 4231 4853 4205 4831 4200 4831 4196 4831 4192 4831 4066 4853 4040 4831 4036 4831 4031 4831 4027 4831 3854 4853 3810 4831 3806 4831 3802 4831 3593 4853 3433 4831 3429 4831 3247 4853 3065 4831 3060 4831 2913 4857 2731 4836 2726 4836 2722 4836 2661 4857 2041 4836 2037 4836 2033 4836 1942 4857 1916 4836 1911 4836 1907 4836 1617 4836 1612 4836 1608 4836 1513 4857 1222 4836 1218 4836 1213 4836 1179 4849 1183 4922"/>
+                        </Shape>
+                        <String CONTENT="taming of wild reindeer or to the acquisition of domesticated reindeer from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l33" HPOS="1179" VPOS="4970" WIDTH="3537" HEIGHT="117" BASELINE="1183 5035 4716 5044" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5035 1179 5061 1313 5087 1317 5087 4712 5083 4716 5044 4716 4979 1183 4970 1183 5035"/>
+                        </Shape>
+                        <String CONTENT="neighboring tribes. The acquisition of domesticated reindeer or the taming"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l34" HPOS="1183" VPOS="5065" WIDTH="3529" HEIGHT="148" BASELINE="1187 5148 4712 5165" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5148 1183 5178 1209 5200 1213 5200 1218 5200 1222 5200 1226 5200 1309 5178 1434 5200 1439 5204 1439 5200 1569 5178 1747 5200 1751 5200 1755 5200 1829 5178 2072 5200 2076 5200 2258 5182 2315 5204 2319 5204 2323 5204 2822 5182 2952 5208 2956 5208 3164 5187 3351 5208 3355 5208 3663 5187 3893 5208 3897 5208 4105 5191 4140 5213 4144 5213 4148 5213 4153 5213 4157 5213 4222 5191 4703 5191 4712 5165 4708 5104 2726 5074 2722 5074 2228 5091 1916 5070 1911 5070 1330 5087 1187 5065 1187 5148"/>
+                        </Shape>
+                        <String CONTENT="of wild ones insured the people against starvation in case of failure in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l35" HPOS="1179" VPOS="5204" WIDTH="3537" HEIGHT="117" BASELINE="1183 5265 4716 5278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5265 1179 5304 1205 5321 1209 5321 1213 5321 1218 5321 4712 5308 4716 5278 4716 5217 1183 5204 1183 5265"/>
+                        </Shape>
+                        <String CONTENT="fishing, and against accidents in hunting land-animals. It also made it possi-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l36" HPOS="1179" VPOS="5321" WIDTH="3542" HEIGHT="126" BASELINE="1183 5390 4721 5399" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5330 1183 5390 1179 5416 1300 5442 1304 5442 2947 5425 3000 5447 3004 5447 3008 5447 4716 5425 4721 5399 4716 5338 1187 5321 1183 5330"/>
+                        </Shape>
+                        <String CONTENT="ble for certain parts of the tribe to remain entirely in the interior of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l37" HPOS="1179" VPOS="5447" WIDTH="3112" HEIGHT="108" BASELINE="1183 5507 4291 5525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5507 1179 5538 4283 5555 4291 5525 4287 5464 1183 5447 1183 5507"/>
+                        </Shape>
+                        <String CONTENT="country; and it facilitated, moreover, migration from place to place."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l38" HPOS="1400" VPOS="5559" WIDTH="3316" HEIGHT="130" BASELINE="1404 5624 4716 5642" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 5624 1400 5655 1560 5681 1565 5681 3056 5668 3173 5689 3177 5689 4712 5672 4716 5642 4712 5581 1404 5559 1404 5624"/>
+                        </Shape>
+                        <String CONTENT="The domesticated reindeer not only began to furnish food and clothing,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l39" HPOS="1174" VPOS="5681" WIDTH="3538" HEIGHT="108" BASELINE="1179 5750 4712 5759" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 5750 1174 5780 4703 5789 4712 5759 4708 5698 1179 5681 1179 5750"/>
+                        </Shape>
+                        <String CONTENT="but rendered possible the transportation of tents, household goods, and sup-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l40" HPOS="1179" VPOS="5806" WIDTH="3537" HEIGHT="113" BASELINE="1179 5867 4716 5884" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 5867 1179 5919 4712 5919 4716 5884 4712 5824 1179 5806 1179 5867"/>
+                        </Shape>
+                        <String CONTENT="plies. In the interior of the country the reindeer proved a more convenient"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l41" HPOS="1374" VPOS="6058" WIDTH="2831" HEIGHT="112" BASELINE="1378 6114 4205 6131" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 6114 1374 6153 4196 6170 4205 6131 4200 6075 1378 6058 1378 6114"/>
+                        </Shape>
+                        <String CONTENT="¹ Schrenck (II, p. 180) once met two reindeer-sledges of Saghalin-Orok loaded with lichens."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l42" HPOS="1382" VPOS="6136" WIDTH="703" HEIGHT="104" BASELINE="1387 6192 2085 6209" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 6192 1382 6222 2076 6240 2085 6209 2080 6153 1387 6136 1387 6192"/>
+                        </Shape>
+                        <String CONTENT="² Schrenck, II, p. 178."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l43" HPOS="1378" VPOS="6222" WIDTH="590" HEIGHT="109" BASELINE="1382 6279 1968 6283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 6279 1378 6305 1578 6331 1582 6331 1963 6309 1968 6283 1963 6227 1382 6222 1382 6279"/>
+                        </Shape>
+                        <String CONTENT="³ Ibid., II, p. 176."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l44" HPOS="1378" VPOS="6300" WIDTH="1734" HEIGHT="104" BASELINE="1382 6357 3112 6374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 6357 1378 6387 3104 6404 3112 6374 3108 6318 1382 6300 1382 6357"/>
+                        </Shape>
+                        <String CONTENT="⁴ Bogoras, The Chukchee, Vol. VII of this series, p. 71."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-109_l45" HPOS="1166" VPOS="6435" WIDTH="1582" HEIGHT="108" BASELINE="1170 6495 2748 6508" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 6495 1166 6530 2739 6543 2748 6508 2744 6448 1170 6435 1170 6495"/>
+                        </Shape>
+                        <String CONTENT="60—JESUP NORTH PACIFIC EXPED., VOL. VI, PART 2."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

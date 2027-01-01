@@ -1,0 +1,259 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-311.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-311.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-311" HPOS="1109" VPOS="1204" WIDTH="3547" HEIGHT="5265"><TextLine ID="mz_2-311_l1" HPOS="2280" VPOS="1209" WIDTH="1209" HEIGHT="108" BASELINE="2284 1282 3489 1274" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3463 1209 2280 1213 2284 1282 2284 1317 3485 1308 3489 1274 3476 1217 3463 1209"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l2" HPOS="4439" VPOS="1204" WIDTH="191" HEIGHT="126" BASELINE="4443 1274 4630 1282" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4443 1274 4439 1300 4530 1330 4534 1330 4539 1330 4625 1308 4630 1282 4625 1213 4443 1204 4443 1274"/>
+                        </Shape>
+                        <String CONTENT="645"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l3" HPOS="1114" VPOS="1421" WIDTH="3524" HEIGHT="100" BASELINE="1114 1486 4638 1486" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 1434 1114 1486 1114 1521 4638 1521 4638 1486 4638 1421 1135 1421 1114 1434"/>
+                        </Shape>
+                        <String CONTENT="manufactured clay pots, and not even that their more southerly fellow-tribesmen"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l4" HPOS="1109" VPOS="1512" WIDTH="3529" HEIGHT="126" BASELINE="1114 1607 4638 1594" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 1607 1114 1638 4634 1625 4638 1594 4634 1538 4560 1512 4556 1512 4552 1512 4547 1512 4543 1512 4504 1534 3845 1512 3841 1512 3836 1512 3741 1534 3585 1512 3580 1512 3377 1538 2358 1516 2354 1516 2349 1516 2276 1542 1677 1521 1673 1521 1526 1542 1395 1521 1391 1521 1109 1547 1114 1607"/>
+                        </Shape>
+                        <String CONTENT="are still making pottery. That the present pottery of the Yakut, still made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l5" HPOS="1114" VPOS="1651" WIDTH="3524" HEIGHT="103" BASELINE="1118 1715 4638 1728" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 1715 1114 1741 4630 1754 4638 1728 4634 1664 1118 1651 1118 1715"/>
+                        </Shape>
+                        <String CONTENT="with the hands, without the potter’s wheel and without knowledge of the art"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l6" HPOS="1114" VPOS="1772" WIDTH="3524" HEIGHT="121" BASELINE="1118 1837 4638 1845" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 1837 1114 1867 1265 1893 1270 1893 4634 1876 4638 1845 4634 1772 1118 1772 1118 1837"/>
+                        </Shape>
+                        <String CONTENT="of glazing, is of ancient origin, has been completely proved by Sieroszevski"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l7" HPOS="1114" VPOS="1876" WIDTH="1244" HEIGHT="117" BASELINE="1114 1958 2358 1958" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 1958 1114 1993 2358 1993 2358 1958 2354 1876 1114 1893 1114 1958"/>
+                        </Shape>
+                        <String CONTENT="in his work on the Yakut.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l8" HPOS="1322" VPOS="2010" WIDTH="3316" HEIGHT="122" BASELINE="1326 2075 4638 2084" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1326 2075 1322 2101 1439 2127 1443 2127 2748 2110 3034 2132 3039 2132 4634 2110 4638 2084 4634 2019 1326 2010 1326 2075"/>
+                        </Shape>
+                        <String CONTENT="After this chapter had been written, I had the pleasure of meeting in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l9" HPOS="1109" VPOS="2127" WIDTH="3529" HEIGHT="117" BASELINE="1114 2192 4638 2201" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 2192 1109 2227 1131 2244 1135 2244 1140 2244 1144 2244 4634 2227 4638 2201 4634 2132 1114 2127 1114 2192"/>
+                        </Shape>
+                        <String CONTENT="Berlin Dr. E. Baelz, formerly professor at the University of Tokio. He had"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l10" HPOS="1114" VPOS="2262" WIDTH="3524" HEIGHT="104" BASELINE="1114 2322 4638 2322" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 2322 1114 2348 4634 2366 4638 2322 4638 2262 1114 2262 1114 2322"/>
+                        </Shape>
+                        <String CONTENT="the kindness to place at my disposal the manuscript of his most interesting"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l11" HPOS="1114" VPOS="2353" WIDTH="3529" HEIGHT="134" BASELINE="1114 2444 4643 2444" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 2444 1114 2487 4643 2470 4643 2444 4643 2379 4500 2353 4495 2353 4491 2353 4400 2374 4283 2353 4278 2353 4274 2353 4218 2374 3099 2353 3095 2353 2878 2374 2809 2353 2804 2353 2800 2353 2796 2353 2744 2374 2492 2353 2488 2353 2315 2374 2115 2353 2111 2353 2106 2353 2102 2353 2072 2379 1864 2379 1742 2353 1738 2353 1734 2353 1690 2374 1513 2353 1508 2353 1504 2353 1500 2353 1469 2379 1114 2379 1114 2444"/>
+                        </Shape>
+                        <String CONTENT="paper, “Zur Vor- und Urgeschichte Japans,”² in which he discusses the Ainu"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l12" HPOS="1114" VPOS="2470" WIDTH="3529" HEIGHT="125" BASELINE="1118 2565 4643 2556" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2565 1118 2595 4638 2587 4643 2556 4638 2496 4539 2470 4534 2470 4530 2470 4526 2470 4521 2470 4495 2491 4469 2470 4465 2470 4460 2470 4456 2470 4452 2470 4361 2491 4304 2470 4300 2470 4296 2470 4118 2491 4088 2470 4083 2470 4079 2470 4075 2470 3854 2491 3736 2470 3732 2470 3598 2491 3303 2470 3299 2470 3294 2470 3290 2470 3268 2491 3242 2470 3238 2470 3234 2470 3004 2470 3000 2470 2852 2496 2722 2474 2718 2474 2406 2496 2349 2474 2345 2474 2341 2474 2336 2474 2289 2496 2219 2474 2215 2474 2210 2474 2206 2474 2163 2496 2063 2474 2059 2474 2054 2474 2011 2496 1621 2474 1617 2474 1491 2496 1352 2474 1348 2474 1114 2500 1118 2565"/>
+                        </Shape>
+                        <String CONTENT="question. Professor Baelz is in full accord with Professor Koganei, and thinks"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l13" HPOS="1114" VPOS="2621" WIDTH="3533" HEIGHT="91" BASELINE="1114 2682 4647 2682" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 2682 1114 2712 4647 2712 4647 2682 4647 2621 1114 2621 1114 2682"/>
+                        </Shape>
+                        <String CONTENT="that the remains of underground dwellings and the primitive pottery of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l14" HPOS="1118" VPOS="2743" WIDTH="3525" HEIGHT="99" BASELINE="1118 2803 4643 2803" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2803 1118 2829 4638 2842 4643 2803 4643 2743 1118 2743 1118 2803"/>
+                        </Shape>
+                        <String CONTENT="stone age in Japan belong to the ancestors of the present Ainu. He states,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l15" HPOS="1114" VPOS="2834" WIDTH="3533" HEIGHT="138" BASELINE="1118 2925 4647 2916" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2925 1118 2951 2427 2972 2432 2972 2436 2972 2440 2972 2471 2951 4643 2951 4647 2916 4643 2860 4543 2834 4539 2834 4534 2834 4530 2834 4482 2855 2700 2838 2696 2838 2692 2838 2687 2838 2661 2860 2575 2838 2570 2838 2566 2838 2562 2838 2484 2860 1604 2838 1599 2838 1317 2860 1157 2838 1153 2838 1148 2838 1144 2838 1114 2855 1118 2925"/>
+                        </Shape>
+                        <String CONTENT="that according to Batchelor, the best authority on the Ainu language, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l16" HPOS="1118" VPOS="2959" WIDTH="3516" HEIGHT="135" BASELINE="1122 3029 4634 3042" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3029 1118 3063 1148 3085 1153 3085 1157 3085 1161 3085 2119 3063 2297 3085 2302 3085 3390 3068 4526 3094 4530 3094 4534 3094 4630 3068 4634 3042 4625 2959 1122 2964 1122 3029"/>
+                        </Shape>
+                        <String CONTENT="word “Koropokguru” means simply “inhabitants of underground dwellings.”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l17" HPOS="1122" VPOS="3081" WIDTH="3521" HEIGHT="121" BASELINE="1127 3154 4643 3163" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 3154 1122 3180 4634 3202 4643 3163 4638 3098 1127 3081 1127 3154"/>
+                        </Shape>
+                        <String CONTENT="The Ainu themselves have traditions relating to the former use of pottery;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l18" HPOS="1118" VPOS="3219" WIDTH="3525" HEIGHT="96" BASELINE="1118 3276 4643 3276" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 3276 1118 3310 4638 3315 4643 3276 4643 3219 1118 3219 1118 3276"/>
+                        </Shape>
+                        <String CONTENT="and among the Kurilian Ainu clay pots like those of the stone age are in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l19" HPOS="1114" VPOS="3332" WIDTH="3533" HEIGHT="117" BASELINE="1118 3392 4647 3401" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 3392 1114 3423 1144 3444 1148 3444 1153 3444 1157 3444 2436 3427 2904 3449 2908 3449 4643 3427 4647 3401 4643 3340 1118 3332 1118 3392"/>
+                        </Shape>
+                        <String CONTENT="use even now. Clay figures representing men, which were found by Professor"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l20" HPOS="1118" VPOS="3444" WIDTH="3529" HEIGHT="122" BASELINE="1122 3514 4647 3522" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3514 1118 3548 1140 3566 1144 3566 1148 3566 1153 3566 4643 3548 4647 3522 4643 3457 1122 3444 1122 3514"/>
+                        </Shape>
+                        <String CONTENT="Baelz together with potsherds and other remains of the stone age, are repre-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l21" HPOS="1114" VPOS="3548" WIDTH="3533" HEIGHT="135" BASELINE="1118 3631 4647 3639" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 3631 1114 3665 1135 3683 1140 3683 1144 3683 1148 3683 4643 3665 4647 3639 4643 3579 4014 3553 4010 3553 4005 3553 3958 3574 3858 3553 3854 3553 3849 3553 3845 3553 3815 3579 3637 3579 3585 3553 3580 3553 3576 3553 3572 3553 3515 3574 3424 3553 3420 3553 3416 3553 3225 3574 3104 3553 3099 3553 2982 3574 2852 3548 2848 3548 2843 3548 2757 3574 2579 3574 2549 3548 2544 3548 2540 3548 2536 3548 2531 3548 2471 3570 2349 3548 2345 3548 2241 3570 2184 3548 2180 3548 2176 3548 2171 3548 2089 3570 1963 3548 1959 3548 1955 3548 1911 3570 1868 3548 1864 3548 1859 3548 1716 3570 1634 3548 1630 3548 1625 3548 1118 3566 1118 3631"/>
+                        </Shape>
+                        <String CONTENT="sented with full beards like those of the Ainu. Professor Baelz’s theory on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l22" HPOS="1118" VPOS="3674" WIDTH="3533" HEIGHT="121" BASELINE="1118 3761 4651 3761" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 3761 1118 3795 4651 3795 4651 3761 4651 3696 4591 3674 4586 3674 4582 3674 4578 3674 4526 3696 4491 3674 4486 3674 4482 3674 4478 3674 4473 3674 4421 3696 4278 3674 4274 3674 4049 3696 3260 3674 3255 3674 3251 3674 3247 3674 3216 3700 2848 3700 2523 3674 2518 3674 2514 3674 2440 3696 2280 3674 2276 3674 2158 3696 1989 3674 1985 3674 1981 3674 1894 3696 1699 3674 1695 3674 1569 3696 1421 3674 1417 3674 1270 3696 1174 3674 1170 3674 1166 3674 1161 3674 1118 3696 1118 3761"/>
+                        </Shape>
+                        <String CONTENT="the origin of the Ainu offers, however, great difficulties. He maintains their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l23" HPOS="1114" VPOS="3821" WIDTH="3537" HEIGHT="91" BASELINE="1114 3878 4651 3878" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 3878 1114 3912 4647 3912 4651 3878 4647 3821 1114 3821 1114 3878"/>
+                        </Shape>
+                        <String CONTENT="relationship to the Caucasian race. If this theory is accepted, we must assume"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l24" HPOS="1118" VPOS="3938" WIDTH="3538" HEIGHT="96" BASELINE="1118 3999 4656 3999" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 3999 1118 4034 4651 4034 4656 3999 4651 3938 1118 3938 1118 3999"/>
+                        </Shape>
+                        <String CONTENT="that the Ainu, after reaching their present seat, adopted the material culture"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l25" HPOS="1118" VPOS="4034" WIDTH="3538" HEIGHT="126" BASELINE="1118 4121 4656 4121" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 4121 1118 4160 4651 4160 4656 4121 4651 4060 4465 4034 4460 4034 4456 4034 4400 4055 3732 4034 3728 4034 3576 4055 3450 4034 3446 4034 3273 4055 3160 4034 3156 4034 3151 4034 3069 4055 2947 4034 2943 4034 2822 4055 2666 4034 2661 4034 2657 4034 2583 4055 2523 4034 2518 4034 2514 4034 2284 4055 2158 4034 2154 4034 2015 4055 1751 4034 1747 4034 1742 4034 1690 4055 1599 4034 1595 4034 1591 4034 1430 4055 1322 4034 1317 4034 1313 4034 1265 4055 1209 4034 1205 4034 1200 4034 1196 4034 1118 4055 1118 4121"/>
+                        </Shape>
+                        <String CONTENT="of the palæ-Asiatic tribes and of the American tribes of the northern shore"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l26" HPOS="1122" VPOS="4151" WIDTH="971" HEIGHT="126" BASELINE="1122 4238 2093 4238" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4238 1122 4277 2093 4277 2093 4238 2093 4177 1617 4151 1612 4151 1608 4151 1560 4173 1469 4151 1465 4151 1460 4151 1361 4173 1313 4151 1309 4151 1304 4151 1300 4151 1257 4173 1213 4151 1209 4151 1205 4151 1200 4151 1122 4173 1122 4238"/>
+                        </Shape>
+                        <String CONTENT="of the Pacific Ocean."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l27" HPOS="1330" VPOS="6266" WIDTH="1197" HEIGHT="104" BASELINE="1335 6322 2527 6335" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1335 6322 1330 6357 2518 6370 2527 6335 2523 6279 1335 6266 1335 6322"/>
+                        </Shape>
+                        <String CONTENT="¹ See Sieroszevski, The Yakut, p. 377."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-311_l28" HPOS="1339" VPOS="6357" WIDTH="1856" HEIGHT="112" BASELINE="1343 6413 3195 6409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3164 6357 1339 6357 1343 6413 1343 6448 3082 6469 3086 6469 3195 6443 3195 6409 3186 6383 3164 6357"/>
+                        </Shape>
+                        <String CONTENT="² Published in Zeitschrift für Ethnologie, 1907, pp. 281--310."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

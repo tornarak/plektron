@@ -1,0 +1,177 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON THE KORYAK."
+  },
+  "1": {
+   "text": "415",
+   "second": {
+    "50": {
+     "read": "415",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "2": {
+   "text": "The Koryak tribe, taken as a whole, is at present, after the Chukchee,"
+  },
+  "3": {
+   "text": "the healthiest of all the tribes of northeastern Siberia. Of the influence of"
+  },
+  "4": {
+   "text": "civilization upon them, I shall speak in the last chapter."
+  },
+  "5": {
+   "text": "THE SENSES. — The Koryak discriminate between people of their own"
+  },
+  "6": {
+   "text": "tribe and those of another by their smell: Thus, for instance, they cannot",
+   "second": {
+    "52": {
+     "read": "smell:",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "stand the smell of a Russian house or of a Tungus tent. And I can say for"
+  },
+  "8": {
+   "text": "myself, that, after an intercourse of many years with various Siberian tribes,"
+  },
+  "9": {
+   "text": "I was able to recognize the characteristic smell of a Yukaghir, a Tungus,"
+  },
+  "10": {
+   "text": "or a Yakut."
+  },
+  "11": {
+   "text": "Their vision is very keen. They are able to distinguish objects, and"
+  },
+  "12": {
+   "text": "recognize persons, at a distance at which I can see nothing. Near-sightedness"
+  },
+  "13": {
+   "text": "is rare among them; and one would hardly find among them an instance of"
+  },
+  "14": {
+   "text": "looking through half-closed eyes, so characteristic of near-sighted people. I",
+   "second": {
+    "94": {
+     "read": "people. I",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "did, however, meet with two or three cases of near-sightedness. Such persons"
+  },
+  "16": {
+   "text": "felt helpless, and did not go out hunting, nor did they drive the first sledge"
+  },
+  "17": {
+   "text": "of a train."
+  },
+  "18": {
+   "text": "The Koryak dislike salty and bitter things. While the Yukaghir, Yakut,"
+  },
+  "19": {
+   "text": "and Tungus frequently came to us for salt, the Koryak seemed to feel no"
+  },
+  "20": {
+   "text": "need for it. Those people to whom I gave mustard to taste expectorated"
+  },
+  "21": {
+   "text": "for quite a while."
+  },
+  "22": {
+   "text": "They are very fond of hard biscuit; but many of them prefer the fresh,"
+  },
+  "23": {
+   "text": "slightly sour rye bread baked by the Russians of that locality, and which I"
+  },
+  "24": {
+   "text": "carried with me in a frozen state in bags. Before meal-time they put the"
+  },
+  "25": {
+   "text": "bread before the fire to thaw it out. The sour and pungent taste of putrid"
+  },
+  "26": {
+   "text": "fish and decomposing meat seems to tickle the Koryak palate."
+  },
+  "27": {
+   "text": "They are very fond of sweet things, and sugar is in the greatest demand"
+  },
+  "28": {
+   "text": "among articles of exchange. They compare the taste of sugar to that of"
+  },
+  "29": {
+   "text": "reindeer-fat, or to the taste of the marrow of the reindeer leg-bones."
+  },
+  "30": {
+   "text": "The Koryak like fat in all forms; as, for instance, fish-oil, reindeer-fat, the"
+  },
+  "31": {
+   "text": "blubber of sea-animals, and the fat of other animals, but they cannot consume"
+  },
+  "32": {
+   "text": "it in such quantities as the Yakut consume melted butter. Excessive use of"
+  },
+  "33": {
+   "text": "the blubber of the spotted-seal (Phoca ochotensis) produces vomiting; and many"
+  },
+  "34": {
+   "text": "of them cannot bear the smell of the blubber of the male of the ringed-seal."
+  },
+  "35": {
+   "text": "The Koryak distinguish the following colors, — black and dark blue"
+  },
+  "36": {
+   "text": "(called by one name, nuˊuqen), white (neˊlhaqen), red (nayeˊčeqen), green, light",
+   "native": "nuˊuqen neˊlhaqen nayeˊčeqen",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "meaning": {
+    "nuˊuqen": "black and dark blue",
+    "neˊlhaqen": "white",
+    "nayeˊčeqen": "red"
+   }
+  },
+  "37": {
+   "text": "blue, and coffee-color (notaˊlhayeqen), and yellow (malɪ̄ˊčeqen). When they",
+   "native": "notaˊlhayeqen malɪ̄ˊčeqen",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ɪ̄ = ɪ+U+0304 | č = c+U+030C",
+   "meaning": {
+    "notaˊlhayeqen": "coffee-color",
+    "malɪ̄ˊčeqen": "yellow"
+   }
+  },
+  "38": {
+   "text": "are shown (for instance, on printed calico) the various colors intermediary"
+  },
+  "39": {
+   "text": "between those enumerated, they class them among one or another of the"
+  },
+  "40": {
+   "text": "above. Red is regarded as the most beautiful color. Faces with ruddy"
+  },
+  "41": {
+   "text": "cheeks are considered handsome. Soft light-brown hair and brown eyes are"
+  },
+  "42": {
+   "text": "valued as marks of feminine beauty. Dark eyes and coarse black hair in a"
+  },
+  "43": {
+   "text": "woman are looked upon as signs of ill-nature."
+  },
+  "44": {
+   "text": "53—JESUP NORTH PACIFIG EXPED., VOL. VI, PART 2.",
+   "misprint": {
+    "PACIFIG": "PACIFIC"
+   }
+  }
+ }
+}

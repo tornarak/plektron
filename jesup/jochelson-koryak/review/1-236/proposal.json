@@ -1,0 +1,194 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "192"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "entreaties. The old woman said, “I will live alone, as before.” The people"
+  },
+  "3": {
+   "text": "said to her, “If you had not revived us, we should all of us be dead.”"
+  },
+  "4": {
+   "text": "Thus they lived. That’s all."
+  },
+  "5": {
+   "text": "Told by Tyˊkken, a Reindeer Koryak woman, in camp",
+   "native": "Tyˊkken",
+   "resolved": "ˊ = U+02CA",
+   "language": {
+    "Tyˊkken": "kpy"
+   },
+   "second": {
+    "24": {
+     "read": "by Tyˊkken,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "on Topolovka River, April 18, 1901."
+  },
+  "7": {
+   "text": "44. How Sculpin-Man ate his Companions."
+  },
+  "8": {
+   "text": "Sculpin-Man¹ (Iḷaˊkamtɪlaᵋn) and Dog-Salmon-Man² (ᴇneˊmtɪlaᵋn) lived in",
+   "native": "Iḷaˊkamtɪlaᵋn ᴇneˊmtɪlaᵋn",
+   "resolved": "ḷ = l+U+0323 | ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B | ᴇ = U+1D07",
+   "second": {
+    "29": {
+     "read": "(Iḷaˊkamtɪlaᵋn)",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "78": {
+     "read": "(ᴇneˊmtɪlaᵋn)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "one village. Salveline-Man³ (Vitɪˊmtilaᵋn) and Tom-Cod-Man⁴ (Vaxneˊmtilaᵋn)",
+   "native": "Vitɪˊmtilaᵋn Vaxneˊmtilaᵋn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B",
+   "second": {
+    "90": {
+     "read": "(Vaxneˊmtilaᵋn)",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "89": {
+     "read": "(Vaxneˊmtilaᵋn)",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "46": {
+     "read": "(Vitɪˊmtilaᵋn)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "lived with them."
+  },
+  "11": {
+   "text": "Once Sculpin-Man said to Dog-Salmon-Man, to Salveline-Man, and to"
+  },
+  "12": {
+   "text": "Tom-Cod-Man, “Let us go and hunt wild reindeer.” They went hunting, but"
+  },
+  "13": {
+   "text": "they did not take any provisions along. They walked all day, and did not"
+  },
+  "14": {
+   "text": "kill one reindeer. “Now we have to go to sleep without having had any"
+  },
+  "15": {
+   "text": "food,” they said. They stopped for the night, built a fire, and, hungry as"
+  },
+  "16": {
+   "text": "they were, lay down. Sculpin-Man took a piece of wood and began to whittle"
+  },
+  "17": {
+   "text": "out a pointed stick. Dog-Salmon-Man and Salveline-Man asked him, “What"
+  },
+  "18": {
+   "text": "are you doing there?” Sculpin-Man replied, “Eh! nothing, it is just a stick"
+  },
+  "19": {
+   "text": "to beat out my fur coat.” — “No,” they rejoined, “you are getting ready to"
+  },
+  "20": {
+   "text": "broil something, perhaps some fish.” — “What kind of fish should I broil?”"
+  },
+  "21": {
+   "text": "said Sculpin-Man. “Where should I get fish?” They went to bed; and as"
+  },
+  "22": {
+   "text": "soon as they had gone to sleep, Sculpin-Man got up, took Tom-Cod-Man,"
+  },
+  "23": {
+   "text": "killed him, put him on his spit, broiled him, and ate him. On the following"
+  },
+  "24": {
+   "text": "morning Dog-Salmon-Man and Salveline-Man got up; and, since they did not"
+  },
+  "25": {
+   "text": "find Tom-Cod-Man, they said to Sculpin-Man “Where is our comrade?” Didn’t"
+  },
+  "26": {
+   "text": "he go somewhere?” — “Why do you ask me?” Sculpin-Man replied. “He may"
+  },
+  "27": {
+   "text": "felt like going home, and has left us.” Sculpin-Man, Dog-Salmon-Man, and"
+  },
+  "28": {
+   "text": "have Salveline-Man went on, but did not procure any game on that day, either.",
+   "note": "have: printed “have” at the head of the line after line 27 ends “and”; plainly wrong, no single correction certain",
+   "class": "print"
+  },
+  "29": {
+   "text": "They were very hungry when they settled down for the night. When they"
+  },
+  "30": {
+   "text": "were getting ready to go to bed, Sculpin-Man again began to whittle a piece"
+  },
+  "31": {
+   "text": "of wood. “What are you doing there? What do you want to roast?” asked"
+  },
+  "32": {
+   "text": "Dog-Salmon-Man and Salveline-Man. “This is a snow-beater for my fur coat,”"
+  },
+  "33": {
+   "text": "replied Sculpin-Man. When his friends had gone to sleep, he got up, killed"
+  },
+  "34": {
+   "text": "Salveline-Man, broiled him on the spit, and ate him. On the following morning,"
+  },
+  "35": {
+   "text": "when they arose, Dog-Salmon-Man asked, “Where did Salveline-Man disappear"
+  },
+  "36": {
+   "text": "to?” — “Perhaps he went home in the night,” answered Sculpin-Man."
+  },
+  "37": {
+   "text": "Sculpin-Man and Dog-Salmon-Man went on, and killed no game on that"
+  },
+  "38": {
+   "text": "day, either. They stopped for the night, and Sculpin-Man again began to"
+  },
+  "39": {
+   "text": "whittle out a stick. Dog-Salmon-Man said to him, “You seem to be preparing"
+  },
+  "40": {
+   "text": "¹ Cotus quadricornus."
+  },
+  "41": {
+   "text": "² Oncorhynchus keta.",
+   "as_printed": {
+    "keta": "italic lowercase k, printed keta"
+   },
+   "second": {
+    "85": {
+     "read": "keta.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "87": {
+     "read": "keta.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "42": {
+   "text": "³ Salvelinus malma Walb."
+  },
+  "43": {
+   "text": "⁴ Eleginus Navaga."
+  }
+ }
+}

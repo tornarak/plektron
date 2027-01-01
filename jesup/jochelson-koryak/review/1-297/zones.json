@@ -1,0 +1,9 @@
+{"ref": "1-297",
+ "reviewed": {"file": "mz/zones/koryak-1-297.xml", "bands_sha256": "9d33dc87ee720c7e7d0164b7ad812a8c6552b79d1da9b87b6e03928cde9f46f5",
+              "lines_sha256": "5c931118c0590e29929ca34bb7232685dcf630a0e0dfadd3b8df3d4a936b2bc7"},
+ "bands": 8,
+ "edits": [
+   {"op": "split", "line": 21, "label": "MainZone-P", "why": "line 21 (hpos 1470 vs flush ~1245; head indented ~220 units) opens a new paragraph, 'While looking for the grindstone', inside band 5; a band is one paragraph so it splits here with MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

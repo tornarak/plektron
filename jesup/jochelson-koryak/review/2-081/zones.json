@@ -1,0 +1,19 @@
+{
+  "ref": "2-081",
+  "reviewed": {
+    "file": "mz/zones/koryak-2-081.xml",
+    "bands_sha256": "af4114343abbb7e608a69d59929e3bd03817b87855fa2a0bc9c4bc4fa6844fe4",
+    "lines_sha256": "deddb120a54468e8b1e8f10fbe472d6722c7634ffb3f12386edd61b8b981cc70"
+  },
+  "bands": 7,
+  "edits": [
+    {
+      "op": "split",
+      "line": 16,
+      "label": "MainZone-P",
+      "why": "line 16 starts a new paragraph (hpos 1361 vs 1135 for the continuation lines; 'The Koryak seldom...'), so band 3 holds two MainZone-P paragraphs and must split at 16"
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

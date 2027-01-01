@@ -1,0 +1,187 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-170.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-2-170.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-170" HPOS="1192" VPOS="1204" WIDTH="3550" HEIGHT="2245"><TextLine ID="mz_2-170_l2" HPOS="1218" VPOS="1213" WIDTH="212" HEIGHT="113" BASELINE="1218 1274 1430 1274" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 1274 1218 1304 1374 1326 1378 1326 1382 1326 1430 1300 1430 1274 1430 1213 1218 1213 1218 1274"/>
+                        </Shape>
+                        <String CONTENT="524"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-170_l1" HPOS="2362" VPOS="1204" WIDTH="1205" HEIGHT="109" BASELINE="2367 1278 3567 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3546 1204 2371 1209 2362 1217 2367 1278 2367 1313 3563 1304 3567 1269 3554 1204 3546 1204"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-170_l3" HPOS="1200" VPOS="1408" WIDTH="3538" HEIGHT="121" BASELINE="1205 1473 4738 1482" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4712 1417 4669 1417 4664 1412 1205 1408 1205 1473 1200 1499 1239 1525 1244 1525 1248 1525 1252 1525 1257 1525 1326 1503 1677 1525 1682 1525 2839 1503 3091 1529 3095 1529 3329 1508 3468 1529 3472 1529 3641 1508 4278 1529 4283 1529 4287 1529 4352 1508 4686 1529 4690 1529 4695 1529 4734 1508 4738 1482 4734 1417 4712 1417"/>
+                        </Shape>
+                        <String CONTENT="or hummocky ice, driving, even with good dogs, is considerably slower,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-170_l4" HPOS="1205" VPOS="1516" WIDTH="3537" HEIGHT="135" BASELINE="1209 1599 4742 1586" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 1599 1209 1625 2050 1651 2054 1651 2059 1651 2106 1629 3117 1646 3121 1646 3125 1646 3169 1625 3195 1646 3199 1646 3203 1646 3208 1646 3481 1625 3515 1646 3520 1646 3524 1646 3528 1646 3819 1642 3823 1642 3828 1642 3854 1620 3897 1642 3901 1642 3906 1642 3910 1642 3984 1620 4699 1642 4703 1642 4708 1642 4712 1642 4742 1616 4742 1586 4729 1516 1205 1525 1209 1599"/>
+                        </Shape>
+                        <String CONTENT="because the sledge sinks into the snow, or on account of the necessity of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-170_l5" HPOS="1209" VPOS="1655" WIDTH="819" HEIGHT="99" BASELINE="1209 1715 2028 1715" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 1715 1209 1754 2028 1754 2028 1715 2028 1655 1209 1655 1209 1715"/>
+                        </Shape>
+                        <String CONTENT="clearing obstacles."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-170_l6" HPOS="1430" VPOS="1763" WIDTH="3282" HEIGHT="117" BASELINE="1434 1837 4712 1828" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 1837 1434 1867 4703 1880 4712 1828 4703 1767 1430 1763 1434 1837"/>
+                        </Shape>
+                        <String CONTENT="The value of an ordinary Koryak dog ranges from 8 to 12 rubles. A"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-170_l7" HPOS="1209" VPOS="1880" WIDTH="3520" HEIGHT="126" BASELINE="1213 1954 4729 1945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 1954 1213 1984 1898 1984 1994 2006 1998 2006 2002 2006 2007 2006 2011 2006 2041 1984 2471 1984 2687 2006 2692 2006 3117 2001 3121 2001 3125 2001 3151 1980 3286 2001 3290 2001 3463 1980 3598 2001 3602 2001 3815 1980 3919 2001 3923 2001 4725 1980 4729 1945 4721 1889 1209 1880 1213 1954"/>
+                        </Shape>
+                        <String CONTENT="“leader” costs 15 rubles. A particularly bright ”leader” costs from 20 to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-170_l8" HPOS="1209" VPOS="1988" WIDTH="477" HEIGHT="118" BASELINE="1213 2080 1686 2071" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2080 1213 2106 1686 2097 1686 2071 1677 2014 1469 1988 1465 1988 1209 2019 1213 2080"/>
+                        </Shape>
+                        <String CONTENT="25 rubles."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-170_l9" HPOS="1421" VPOS="2101" WIDTH="3313" HEIGHT="152" BASELINE="1426 2197 4734 2184" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1426 2197 1426 2227 2367 2253 2371 2253 2375 2253 2380 2253 2414 2227 3156 2249 3160 2249 3164 2249 3169 2249 3203 2223 3307 2223 3624 2249 3628 2249 3741 2223 3767 2244 3771 2244 3776 2244 3780 2244 3971 2223 4001 2244 4005 2244 4010 2244 4014 2244 4144 2223 4170 2244 4174 2244 4179 2244 4183 2249 4539 2249 4539 2244 4729 2214 4734 2184 4729 2127 4634 2101 4630 2101 4625 2101 4621 2101 4573 2123 4456 2101 4452 2101 4447 2101 4443 2101 4404 2127 4179 2127 4144 2101 4140 2101 4135 2101 4131 2101 4127 2101 4122 2101 4088 2123 3932 2101 3927 2101 3923 2101 3919 2101 3893 2127 3606 2127 3498 2106 3494 2106 3333 2127 3121 2106 3117 2106 2960 2127 2787 2106 2783 2106 2778 2106 2722 2127 2440 2110 2436 2110 2432 2110 2427 2110 2401 2132 2267 2110 2263 2110 2033 2132 1911 2110 1907 2110 1903 2110 1825 2132 1738 2110 1734 2110 1729 2110 1725 2110 1651 2132 1421 2123 1426 2197"/>
+                        </Shape>
+                        <String CONTENT="The fee for carrying freight is usually 1 ruble per pud (36 pounds) for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-170_l10" HPOS="1205" VPOS="2227" WIDTH="3520" HEIGHT="121" BASELINE="1209 2318 4725 2309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 2318 1209 2348 4721 2340 4725 2309 4716 2249 3043 2227 3039 2227 3034 2227 2952 2249 1725 2231 1721 2231 1205 2253 1209 2318"/>
+                        </Shape>
+                        <String CONTENT="100 versts (66 miles); but merchants pay less, particularly to Koryak drivers, —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-170_l11" HPOS="1205" VPOS="2348" WIDTH="2649" HEIGHT="122" BASELINE="1209 2439 3854 2431" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 2439 1209 2465 3845 2470 3854 2431 3849 2370 3819 2348 3815 2348 3810 2348 3806 2348 3802 2348 3758 2370 2926 2348 2921 2348 2917 2348 2843 2370 2765 2348 2761 2348 2757 2348 2752 2348 2748 2348 2713 2370 2666 2348 2661 2348 2657 2348 2492 2374 2380 2353 2375 2353 2371 2353 2310 2374 2106 2353 2102 2353 1725 2374 1547 2353 1543 2353 1539 2353 1447 2374 1248 2357 1244 2357 1239 2357 1235 2357 1205 2370 1209 2439"/>
+                        </Shape>
+                        <String CONTENT="2.50 rubles or 2 rubles for a whole sledge-load of 5 pud."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-170_l12" HPOS="1417" VPOS="2474" WIDTH="3317" HEIGHT="130" BASELINE="1421 2561 4734 2552" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1421 2561 1421 2591 4682 2604 4686 2604 4690 2604 4734 2578 4734 2552 4725 2491 1452 2474 1447 2474 1443 2474 1439 2474 1417 2487 1421 2561"/>
+                        </Shape>
+                        <String CONTENT="A passenger-sledge (counting, of course, a single passenger only) costs"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-170_l13" HPOS="1222" VPOS="2595" WIDTH="3507" HEIGHT="135" BASELINE="1226 2682 4729 2673" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 2682 1231 2730 1287 2708 4721 2712 4729 2673 4721 2613 1330 2595 1326 2595 1222 2617 1226 2682"/>
+                        </Shape>
+                        <String CONTENT="3 kopeks per verst, or 3 rubles per 100 versts, at the mail-carrier’s rate,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-170_l14" HPOS="1205" VPOS="2708" WIDTH="3520" HEIGHT="121" BASELINE="1205 2795 4725 2795" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 2795 1205 2829 4725 2829 4725 2795 4725 2734 4352 2708 4348 2708 4101 2730 3997 2708 3992 2708 3845 2730 3736 2708 3732 2708 3520 2730 3468 2708 3463 2708 3459 2708 3455 2708 3450 2708 3416 2734 2761 2734 2666 2708 2661 2708 2657 2708 2653 2708 2579 2730 2401 2708 2397 2708 2393 2708 2323 2730 2128 2708 2124 2708 1764 2730 1716 2708 1712 2708 1708 2708 1703 2708 1612 2730 1526 2708 1521 2708 1517 2708 1513 2708 1473 2730 1447 2708 1443 2708 1439 2708 1257 2708 1252 2708 1248 2708 1205 2730 1205 2795"/>
+                        </Shape>
+                        <String CONTENT="which has been established by the government. I usually paid 10 rubles per"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-170_l15" HPOS="1192" VPOS="2825" WIDTH="3533" HEIGHT="134" BASELINE="1196 2907 4725 2916" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2907 1192 2938 1222 2959 1226 2959 1231 2959 1235 2959 4721 2951 4725 2916 4725 2855 4500 2829 4495 2829 4335 2851 4213 2829 3854 2829 3849 2829 3845 2829 3841 2829 3810 2851 3507 2829 3502 2829 2570 2847 2462 2825 2458 2825 2453 2825 2367 2847 2258 2825 2254 2825 2250 2825 2197 2847 2007 2825 2002 2825 1881 2847 1708 2825 1703 2825 1699 2825 1656 2847 1621 2825 1617 2825 1612 2825 1608 2825 1604 2825 1552 2847 1408 2825 1404 2825 1196 2842 1196 2907"/>
+                        </Shape>
+                        <String CONTENT="driving-sledge for such distances as Paren-Gishiga or Paren-Kamenskoye,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-170_l16" HPOS="1192" VPOS="2955" WIDTH="3520" HEIGHT="130" BASELINE="1196 3033 4712 3042" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 3033 1192 3059 1218 3081 1222 3081 1226 3081 1231 3081 2939 3059 2973 3085 2978 3085 2982 3085 2986 3085 3186 3063 3472 3063 3520 3085 3524 3085 3528 3085 3654 3063 3923 3085 3927 3085 4495 3063 4703 3085 4712 3042 4703 2955 1196 2964 1196 3033"/>
+                        </Shape>
+                        <String CONTENT="approximately 150 and 200 versts (100 and 132 miles); but for long"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-170_l17" HPOS="1196" VPOS="3094" WIDTH="3525" HEIGHT="91" BASELINE="1196 3154 4721 3154" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 3154 1196 3185 4721 3185 4721 3154 4721 3094 1196 3094 1196 3154"/>
+                        </Shape>
+                        <String CONTENT="distances, without relay of dogs, the fee is lower. Thus from Gishiginsk to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-170_l18" HPOS="1192" VPOS="3193" WIDTH="3524" HEIGHT="143" BASELINE="1196 3276 4716 3267" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 3276 1196 3306 1439 3332 1443 3332 1447 3332 1530 3310 1608 3332 1612 3332 1617 3336 1617 3332 1621 3332 1699 3310 2575 3310 2631 3332 2635 3332 2640 3332 2757 3310 3082 3328 3086 3328 3091 3328 3095 3328 3125 3306 3312 3328 3316 3328 3489 3306 3732 3328 3736 3328 3741 3328 3823 3306 3867 3328 3871 3328 3875 3328 3880 3328 3932 3306 4096 3328 4101 3328 4712 3319 4716 3267 4708 3211 1231 3193 1226 3193 1222 3193 1218 3193 1192 3206 1196 3276"/>
+                        </Shape>
+                        <String CONTENT="Anadyr (a distance of some 800 versts, or 530 miles) a sledge for a trip"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-170_l19" HPOS="1192" VPOS="3328" WIDTH="1170" HEIGHT="121" BASELINE="1196 3392 2362 3384" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3371 1196 3392 1196 3423 1573 3449 1578 3449 1582 3449 1586 3449 1586 3444 1608 3427 2297 3444 2302 3444 2306 3444 2362 3418 2362 3384 2349 3328 1205 3332 1192 3371"/>
+                        </Shape>
+                        <String CONTENT="one way costs 25 rubles."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

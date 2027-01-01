@@ -1,0 +1,186 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "102"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "implied in the words wuyɪˊvɪ (“breathing”) and wuˊyɪl-wuˊyɪl (“shadow”). Further-",
+   "native": "wuyɪˊvɪ wuˊyɪl-wuˊyɪl",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "meaning": {
+    "wuyɪˊvɪ": "breathing",
+    "wuˊyɪl-wuˊyɪl": "shadow"
+   }
+  },
+  "3": {
+   "text": "more, the demarcation between life and death is very ill defined. The dead"
+  },
+  "4": {
+   "text": "body is believed not to be deprived of the ability to move. The deceased"
+  },
+  "5": {
+   "text": "may arise, if he is not watched. On the Taigonos Peninsula, the Reindeer"
+  },
+  "6": {
+   "text": "Koryak told me that a Koryak, by name Eiˊg̣elin, died a few years ago. It",
+   "native": "Eiˊg̣elin",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323"
+  },
+  "7": {
+   "text": "so happened that everybody in the house went to sleep, then he arose. When"
+  },
+  "8": {
+   "text": "the people awoke, and saw that he was standing, they stabbed him with their"
+  },
+  "9": {
+   "text": "knives; but he merely laughed. Then they tried to club him, but were unable"
+  },
+  "10": {
+   "text": "to kill him. They dragged him to the fire, but could not burn him. He"
+  },
+  "11": {
+   "text": "walked from house to house, saying, “Here, I am leading Eiˊg̣elin.” Finally",
+   "native": "Eiˊg̣elin",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323",
+   "second": {
+    "82": {
+     "read": "Eiˊg̣elin.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "a Russian undertook to burn him. He was given reindeer and a sledge, then"
+  },
+  "13": {
+   "text": "he cut Eiˊg̣elin to pieces and carted them away to be burned.",
+   "native": "Eiˊg̣elin",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323"
+  },
+  "14": {
+   "text": "The soul does not leave earth at once. The person may be dead, but"
+  },
+  "15": {
+   "text": "his soul is soaring high above him. The soul resembles a small fire. It is"
+  },
+  "16": {
+   "text": "outside of the body during illness. If the illness is slight, the soul keeps close"
+  },
+  "17": {
+   "text": "above the patient; and if it is severe, it is higher up, and farther away from"
+  },
+  "18": {
+   "text": "him. Powerful shamans are able to cause the soul to return, and thus restore"
+  },
+  "19": {
+   "text": "to life a person that has died recently. The Koryak Yulta, from Kamenskoye,",
+   "native": "Yulta"
+  },
+  "20": {
+   "text": "told me that his father had died twice. The first time he died at sunset."
+  },
+  "21": {
+   "text": "A shaman, summoned from the Livaty settlement, spent all night beating the"
+  },
+  "22": {
+   "text": "drum; and toward sunrise Yulta’s father revived. He lived for a long time",
+   "native": "Yulta’s"
+  },
+  "23": {
+   "text": "after that. After his recovery he told the people that he had been walking"
+  },
+  "24": {
+   "text": "all alone in the other world for a long time. Finally he beheld a house, and"
+  },
+  "25": {
+   "text": "near it he saw his fellow-villager Qatčeˊpin. He asked him, “How didst thou",
+   "native": "Qatčeˊpin",
+   "resolved": "č = c+U+030C | ˊ = U+02CA"
+  },
+  "26": {
+   "text": "get here?” and Qatčeˊpin replied, “I sold to the Russian chief two dogs that",
+   "native": "Qatčeˊpin",
+   "resolved": "č = c+U+030C | ˊ = U+02CA"
+  },
+  "27": {
+   "text": "I had promised to offer to the Supreme Being. On account of this I died.”"
+  },
+  "28": {
+   "text": "It so happened that Qatčeˊpin died the same night; and when Yulta’s father",
+   "native": "Qatčeˊpin Yulta’s",
+   "resolved": "č = c+U+030C | ˊ = U+02CA"
+  },
+  "29": {
+   "text": "revived, wood was being piled up for burning Qatčeˊpin’s body.",
+   "native": "Qatčeˊpin’s",
+   "resolved": "č = c+U+030C | ˊ = U+02CA"
+  },
+  "30": {
+   "text": "Often death is brought about by attacks of the kalau, and it is believed",
+   "native": "kalau"
+  },
+  "31": {
+   "text": "that the kalau cut their victims. It is not quite clear how this is believed to",
+   "native": "kalau"
+  },
+  "32": {
+   "text": "be done. On the one hand, the kala seems to eat human flesh in the most",
+   "native": "kala"
+  },
+  "33": {
+   "text": "material way, tearing out pieces of flesh from live people, and devouring their"
+  },
+  "34": {
+   "text": "internal organs. The Koryak say that he likes human liver particularly well."
+  },
+  "35": {
+   "text": "On the other hand, the body of the deceased, before it is burned, does not"
+  },
+  "36": {
+   "text": "show any signs of having been touched by any one. According to the Chuk-"
+  },
+  "37": {
+   "text": "chee conception, evil spirits steal the soul (uwɪˊrit) in order to eat it, and they",
+   "native": "uwɪˊrit",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "meaning": {
+    "uwɪˊrit": "soul"
+   },
+   "language": {
+    "uwɪˊrit": "ckt"
+   }
+  },
+  "38": {
+   "text": "fatten it before feasting on it.¹ We find this conception in a clearer form"
+  },
+  "39": {
+   "text": "among the Yakut. The evil spirits eat the soul kut, one of the three souls",
+   "native": "kut",
+   "meaning": {
+    "kut": "one of the three souls of men"
+   },
+   "language": {
+    "kut": "sah"
+   }
+  },
+  "40": {
+   "text": "of men."
+  },
+  "41": {
+   "text": "The Koryak have also a double conception of the country of the shadows."
+  },
+  "42": {
+   "text": "While the soul rises to the Supreme Being, the deceased and his other soul,"
+  },
+  "43": {
+   "text": "¹ Bogoras, Chukchee Materials, p. 17."
+  }
+ }
+}

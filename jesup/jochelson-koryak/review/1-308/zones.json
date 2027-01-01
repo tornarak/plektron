@@ -1,0 +1,10 @@
+{"ref": "1-308",
+ "reviewed": {"file": "mz/zones/koryak-1-308.xml", "bands_sha256": "9572d43969c72f7e22878755b3bbc4c0c220d198e8f83d47f0d7511507aac0e5",
+              "lines_sha256": "67a56e8a741df437993fd6f4cfb81abdabd9865a88cb391d405eb6b54c183174"},
+ "bands": 8,
+ "edits": [
+   {"op": "absorb", "line": 40, "into": "above",
+    "why": "line 40 \"Kamenskoye, Dec. 25, 1900.\" is the second line of the \"Told by …\" attribution under the tale (line 39, band 8); the convention puts \"Told by …\" and its second line in one MainZone-Other band of its own, and the machine left line 40 in no band"}
+ ],
+ "notes": [],
+ "questions": []}

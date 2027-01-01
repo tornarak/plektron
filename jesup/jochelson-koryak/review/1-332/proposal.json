@@ -1,0 +1,172 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "288"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "through several mounds of drifted snow, she finally reached her home. Then"
+  },
+  "3": {
+   "text": "both the kamaks¹ said, “We have had enough of these doings. We have"
+  },
+  "4": {
+   "text": "only inflicted punishment upon our own bodies.” After that they ceased to"
+  },
+  "5": {
+   "text": "walk along the shore. That’s all."
+  },
+  "6": {
+   "text": "Told in the maritime village Kamenskoye."
+  },
+  "7": {
+   "text": "100. Mitiˊ and Magpie-Man.*",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "77": {
+     "read": "Magpie-Man.*",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "It was at the time when Big-Raven (Quikɪnn˙aˊqu) and his people lived.",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "9": {
+   "text": "Big-Raven said, “I will go and get some willow-bark.”² Mitiˊ went to feed",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "10": {
+   "text": "their little puppies. Magpie-Man (Vakɪˊthɪmtɪlaᵋn) came to the dog-shed, and",
+   "native": "Vakɪˊthɪmtɪlaᵋn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B"
+  },
+  "11": {
+   "text": "ate with the puppies (of their food). To indicate his love, he pecked at Mitiˊ’s",
+   "native": "Mitiˊ’s",
+   "resolved": "ˊ = U+02CA"
+  },
+  "12": {
+   "text": "face, so that her nose was covered with scratches. Big-Raven came home,"
+  },
+  "13": {
+   "text": "and asked, “What is the matter with your nose?” She said, “The sharp ends"
+  },
+  "14": {
+   "text": "in the corner of the dog-shed scratched me thus.” Then Big-Raven cut off"
+  },
+  "15": {
+   "text": "all the ends of the poles in the corners of the dog-shed. Next morning he"
+  },
+  "16": {
+   "text": "said again, “I will go and get some willow-bark.” Mitiˊ went out, jumped on",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "17": {
+   "text": "top of the dog-shed, and sang, “I am walking a cross-stick!” Then Magpie-"
+  },
+  "18": {
+   "text": "Man came; and she said to him, “Let us go in. Big-Raven will not come"
+  },
+  "19": {
+   "text": "back soon. He will not catch us.” She took him into the house; but as"
+  },
+  "20": {
+   "text": "soon as they entered the sleeping-tent, and began to make love, Big-Raven"
+  },
+  "21": {
+   "text": "came back, and shouted, “Mitiˊ! take the load of willow.” Mitiˊ said, “Let",
+   "native": "Mitiˊ Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "22": {
+   "text": "the iˊklō³ bring it down. I am busy trampling a half-scraped skin with my",
+   "native": "iˊklō",
+   "resolved": "ˊ = U+02CA | ō = o+U+0304",
+   "second": {
+    "9": {
+     "read": "iˊklō ³",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "feet.” — “Nay,” said Big-Raven. “I want you to take it down. They will"
+  },
+  "24": {
+   "text": "soil it with their mucus.” Mitiˊ took it, and with a violent pull drew it into",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "25": {
+   "text": "the house. Then Big-Raven entered, and made a smouldering fire. He"
+  },
+  "26": {
+   "text": "covered the porch, and stopped up the smoke-hole, so that the sleeping-tent"
+  },
+  "27": {
+   "text": "also was filled with smoke. Then a cry, as of a magpie, came from within,"
+  },
+  "28": {
+   "text": "and finally Magpie-Man came out. He had difficulty in finding a crack through"
+  },
+  "29": {
+   "text": "which to escape. “Oh!” said Big-Raven, “see what the magpies have done"
+  },
+  "30": {
+   "text": "to me!” Magpie-Man went home. Mitiˊ, however, was with child. After a",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "31": {
+   "text": "while she laid two eggs. The two children grew rapidly, and Big-Raven"
+  },
+  "32": {
+   "text": "loved them."
+  },
+  "33": {
+   "text": "One time the people of Big-Raven were storing their catch of fish. One"
+  },
+  "34": {
+   "text": "of the twin children said, “Mother, we are hungry.” She said, “Go and tell"
+  },
+  "35": {
+   "text": "father.” They went out, and he gave each of them a whole dried salmon."
+  },
+  "36": {
+   "text": "They came back and ate the fish. Then they said again, “Mother, we are"
+  },
+  "37": {
+   "text": "hungry.” — “Go and tell father.” They went out and said, “Father, we are"
+  },
+  "38": {
+   "text": "¹ It would seem that both kamaks must have revived after having been killed."
+  },
+  "39": {
+   "text": "² The bark of the willow, especially that from the roots, is used for food by most of the tribes of north-",
+   "second": {
+    "0": {
+     "read": "² The",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "eastern Siberia. It is pounded fine, and mixed with blood, putrid liver, oil, etc."
+  },
+  "41": {
+   "text": "³ Small wooden charms of human shape (p. 42)."
+  }
+ }
+}

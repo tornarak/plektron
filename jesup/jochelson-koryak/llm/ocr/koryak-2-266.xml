@@ -1,0 +1,259 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-266.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-266.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-266" HPOS="1209" VPOS="1191" WIDTH="3542" HEIGHT="5265"><TextLine ID="mz_2-266_l1" HPOS="1222" VPOS="1191" WIDTH="234" HEIGHT="122" BASELINE="1226 1256 1456 1265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1443 1256 1408 1196 1226 1191 1226 1256 1222 1282 1244 1304 1244 1308 1248 1308 1252 1308 1365 1313 1369 1313 1374 1313 1452 1282 1456 1265 1456 1200 1443 1196 1443 1256"/>
+                        </Shape>
+                        <String CONTENT="606"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l2" HPOS="2371" VPOS="1200" WIDTH="1214" HEIGHT="126" BASELINE="2375 1278 3585 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2375 1278 2375 1326 3580 1304 3585 1269 3572 1200 2371 1204 2375 1278"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l3" HPOS="1218" VPOS="1382" WIDTH="3516" HEIGHT="130" BASELINE="1222 1482 4734 1469" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4686 1404 4643 1404 4621 1399 4621 1404 3845 1382 3841 1382 3732 1404 3667 1382 3663 1382 3658 1382 3459 1408 3329 1386 3325 1386 3320 1386 3264 1408 2726 1386 2722 1386 2540 1408 2393 1386 2388 1386 2384 1386 2380 1386 2336 1412 2007 1391 2002 1391 1998 1391 1937 1412 1621 1391 1617 1391 1218 1408 1222 1482 1222 1512 4729 1503 4734 1469 4729 1408 4721 1404 4686 1404"/>
+                        </Shape>
+                        <String CONTENT="loops of straps that are tied to the bag or other burden (Plate XXXV, Fig. 1)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l4" HPOS="1222" VPOS="1529" WIDTH="3525" HEIGHT="100" BASELINE="1226 1599 4747 1590" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 1599 1226 1629 4742 1620 4747 1590 4738 1534 1222 1529 1226 1599"/>
+                        </Shape>
+                        <String CONTENT="In carrying burdens, the yoke or cross-bar is placed over the chest, the straps"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l5" HPOS="1218" VPOS="1629" WIDTH="3529" HEIGHT="117" BASELINE="1222 1715 4747 1707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 1715 1222 1746 4742 1737 4747 1707 4738 1651 3377 1629 3372 1629 1218 1655 1222 1715"/>
+                        </Shape>
+                        <String CONTENT="rest on the fore arms, while the load rests on the small of the back. This is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l6" HPOS="1226" VPOS="1754" WIDTH="3516" HEIGHT="122" BASELINE="1231 1841 4742 1824" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 1841 1231 1871 4734 1876 4742 1824 4734 1767 2132 1754 2128 1754 2124 1754 2076 1776 1378 1759 1374 1759 1226 1780 1231 1841"/>
+                        </Shape>
+                        <String CONTENT="a clumsy method of carrying burdens. The yoke presses against the chest,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l7" HPOS="1222" VPOS="1867" WIDTH="3525" HEIGHT="126" BASELINE="1226 1962 4747 1945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 1962 1226 1993 4742 1980 4747 1945 4738 1889 3867 1867 3862 1867 3858 1867 3793 1889 2119 1876 2115 1876 2111 1876 2106 1876 2080 1897 1257 1880 1252 1880 1248 1880 1244 1880 1222 1893 1226 1962"/>
+                        </Shape>
+                        <String CONTENT="the straps hinder the motions of the arms, and the burden lies too low on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l8" HPOS="1222" VPOS="1997" WIDTH="3525" HEIGHT="117" BASELINE="1226 2080 4747 2062" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 2080 1226 2114 4742 2097 4747 2062 4738 2001 1257 1997 1252 1997 1248 1997 1244 1997 1222 2010 1226 2080"/>
+                        </Shape>
+                        <String CONTENT="the back. To prevent the yoke from slipping down in walking, it is fastened"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l9" HPOS="1218" VPOS="2136" WIDTH="2172" HEIGHT="91" BASELINE="1222 2201 3390 2192" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 2201 1222 2227 3385 2218 3390 2192 3381 2136 1218 2136 1222 2201"/>
+                        </Shape>
+                        <String CONTENT="by means of a thong to the neck or coat-colla."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l10" HPOS="1434" VPOS="2223" WIDTH="3317" HEIGHT="130" BASELINE="1439 2318 4751 2301" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1439 2318 1439 2353 4747 2335 4751 2301 4742 2244 3923 2223 3919 2223 3914 2223 3867 2244 3186 2227 3182 2227 3177 2227 3082 2249 1434 2249 1439 2318"/>
+                        </Shape>
+                        <String CONTENT="While the method used by the men, of carrying loads by means of chest-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l11" HPOS="1218" VPOS="2348" WIDTH="3524" HEIGHT="139" BASELINE="1222 2439 4742 2422" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 2439 1222 2487 4742 2461 4742 2422 4734 2366 3021 2348 3017 2348 3013 2348 2926 2370 1326 2357 1322 2357 1218 2379 1222 2439"/>
+                        </Shape>
+                        <String CONTENT="yokes, is found also among the Eskimo,¹ the method employed by the Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l12" HPOS="1213" VPOS="3185" WIDTH="3534" HEIGHT="134" BASELINE="1218 3271 4747 3263" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2037 3189 1994 3189 1950 3189 1907 3189 1864 3189 1820 3193 1777 3193 1734 3193 1690 3193 1647 3193 1604 3198 1560 3198 1517 3198 1473 3198 1430 3198 1387 3202 1343 3202 1330 3202 1213 3206 1218 3271 1218 3297 2653 3319 2657 3319 2995 3297 4742 3297 4747 3263 4738 3198 2059 3185 2037 3189"/>
+                        </Shape>
+                        <String CONTENT="women is met with among many Indian tribes.² The carrying-strap is depicted"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l13" HPOS="1218" VPOS="3306" WIDTH="3524" HEIGHT="112" BASELINE="1218 3388 4742 3388" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 3388 1218 3418 4742 3418 4742 3388 4742 3328 4651 3306 4647 3306 4643 3306 4638 3306 4565 3328 3065 3306 3060 3306 3056 3306 2995 3328 2826 3306 2822 3306 2674 3328 2601 3306 2596 3306 2592 3306 2588 3306 2540 3332 1968 3332 1907 3306 1903 3306 1898 3306 1712 3328 1526 3306 1521 3306 1218 3328 1218 3388"/>
+                        </Shape>
+                        <String CONTENT="on codices and monuments of ancient Mexico.³ It is in use among the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l14" HPOS="1218" VPOS="3423" WIDTH="3524" HEIGHT="121" BASELINE="1218 3509 4742 3509" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 3509 1218 3540 4738 3544 4742 3509 4742 3444 4699 3423 4695 3423 4690 3423 4582 3444 4508 3423 4504 3423 4500 3423 3372 3444 3316 3423 3312 3423 3307 3423 3303 3423 3234 3444 3151 3423 3147 3423 3143 3423 3004 3444 2973 3423 2969 3423 2965 3423 2735 3423 2731 3423 2614 3444 2497 3423 2492 3423 2349 3444 2289 3423 2284 3423 2280 3423 2276 3423 2271 3423 2241 3449 2046 3449 1989 3423 1985 3423 1981 3423 1976 3423 1972 3423 1942 3449 1738 3449 1621 3423 1617 3423 1612 3423 1608 3423 1578 3449 1391 3449 1270 3423 1265 3423 1261 3423 1218 3444 1218 3509"/>
+                        </Shape>
+                        <String CONTENT="Ainu. Among the ancient Kamchadal, only the women used the head-band,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l15" HPOS="1218" VPOS="3540" WIDTH="3524" HEIGHT="117" BASELINE="1222 3631 4742 3622" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3631 1222 3657 4738 3652 4742 3622 4734 3561 2982 3540 2978 3540 2973 3540 2895 3561 1296 3544 1291 3544 1287 3544 1218 3566 1222 3631"/>
+                        </Shape>
+                        <String CONTENT="while the men used the breast-yoke like the Koryak.⁴ The Koryak women"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l16" HPOS="1213" VPOS="3665" WIDTH="3525" HEIGHT="135" BASELINE="1218 3756 4738 3743" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 3756 1218 3800 4734 3774 4738 3743 4729 3665 2388 3665 2384 3665 2380 3665 2310 3687 1356 3670 1352 3670 1213 3691 1218 3756"/>
+                        </Shape>
+                        <String CONTENT="put burdens, and also their children, into grass, nettle, or skin bags, which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l17" HPOS="1213" VPOS="3800" WIDTH="3525" HEIGHT="112" BASELINE="1218 3860 4738 3869" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 3860 1213 3895 1235 3912 1239 3912 1244 3912 1248 3912 4734 3908 4738 3869 4734 3808 1218 3800 1218 3860"/>
+                        </Shape>
+                        <String CONTENT="they hold on the back, and carry them by means of a head-band passing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l18" HPOS="1213" VPOS="3908" WIDTH="3529" HEIGHT="113" BASELINE="1218 3990 4742 3977" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 3990 1218 4021 4738 4008 4742 3977 4734 3921 1573 3908 1569 3908 1213 3930 1218 3990"/>
+                        </Shape>
+                        <String CONTENT="across the forehead. Plate XXXVI shows how women carry children on their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l19" HPOS="1213" VPOS="4034" WIDTH="3529" HEIGHT="108" BASELINE="1218 4112 4742 4099" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 4112 1218 4142 4738 4129 4742 4099 4729 4034 1213 4038 1218 4112"/>
+                        </Shape>
+                        <String CONTENT="backs, in a bag or without one, by means of head-bands. The head-band"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l20" HPOS="1213" VPOS="4142" WIDTH="3529" HEIGHT="143" BASELINE="1218 4229 4742 4220" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 4229 1218 4259 1526 4285 1530 4285 2783 4264 2969 4285 2973 4285 3247 4259 3689 4281 3693 4281 3793 4259 3858 4281 3862 4281 3867 4281 3992 4259 4708 4281 4712 4281 4716 4281 4721 4281 4742 4259 4742 4220 4734 4164 3190 4142 3186 4142 2930 4164 1582 4147 1578 4147 1213 4168 1218 4229"/>
+                        </Shape>
+                        <String CONTENT="or carrying-strap is made of stout thong-seal hide. Fig. 132 shows the strap"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l21" HPOS="1209" VPOS="5455" WIDTH="3533" HEIGHT="126" BASELINE="1213 5551 4742 5538" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4677 5460 4634 5460 4612 5460 4547 5473 4469 5460 4460 5460 4417 5460 4387 5460 4361 5473 4317 5460 4287 5460 4257 5460 4231 5473 3541 5455 3537 5455 3533 5455 3528 5455 3498 5477 2501 5455 2497 5455 2271 5481 1460 5460 1456 5460 1209 5486 1213 5551 1213 5581 4738 5568 4742 5538 4738 5477 4682 5455 4677 5460"/>
+                        </Shape>
+                        <String CONTENT="stretched out. The small sticks in the middle are inserted to stretch the skin"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l22" HPOS="1213" VPOS="5581" WIDTH="3529" HEIGHT="117" BASELINE="1218 5672 4742 5659" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5672 1218 5698 4738 5689 4742 5659 4734 5598 2393 5581 2388 5581 2271 5603 1356 5585 1352 5585 1213 5607 1218 5672"/>
+                        </Shape>
+                        <String CONTENT="and make it thinner. The ends of the strap are cut out and provided with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l23" HPOS="1213" VPOS="5702" WIDTH="3529" HEIGHT="117" BASELINE="1218 5789 4742 5780" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5789 1218 5819 4742 5815 4742 5780 4734 5720 1274 5702 1270 5702 1265 5702 1213 5720 1218 5789"/>
+                        </Shape>
+                        <String CONTENT="slits through which to pass the straps of bags and of wooden or skin buckets,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l24" HPOS="1218" VPOS="5824" WIDTH="3160" HEIGHT="117" BASELINE="1222 5910 4378 5902" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 5910 1222 5941 4378 5932 4378 5902 4369 5841 1248 5824 1244 5824 1239 5824 1235 5824 1218 5837 1222 5910"/>
+                        </Shape>
+                        <String CONTENT="for tying (see Plate XXXV, Fig. 2; and Plate XXXVI; also Fig. 160, a)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l25" HPOS="1421" VPOS="6114" WIDTH="2454" HEIGHT="91" BASELINE="1421 6166 3875 6166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1421 6166 1421 6205 3875 6205 3875 6166 3875 6114 1421 6114 1421 6166"/>
+                        </Shape>
+                        <String CONTENT="¹ See Nelson, p. 211; and Mason, The Human Beast of Burden, Fig. 2, p. 256."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l26" HPOS="1417" VPOS="6183" WIDTH="2493" HEIGHT="100" BASELINE="1421 6240 3910 6248" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1421 6240 1417 6274 3901 6283 3910 6248 3906 6192 1421 6183 1421 6240"/>
+                        </Shape>
+                        <String CONTENT="² See Mason, The Human Beast of Burden, pp. 262, 263, 265, 268, 273, 277, 282."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l27" HPOS="1421" VPOS="6274" WIDTH="3239" HEIGHT="96" BASELINE="1421 6326 4660 6326" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1421 6326 1421 6370 4660 6370 4660 6326 4660 6274 1421 6274 1421 6326"/>
+                        </Shape>
+                        <String CONTENT="³ See Morse, Was Middle America peopled from Asia? (Popular Science Monthly, November, 1898, p. 5)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-266_l28" HPOS="1421" VPOS="6339" WIDTH="980" HEIGHT="117" BASELINE="1426 6396 2401 6417" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1426 6396 1421 6435 2393 6456 2401 6417 2397 6361 1426 6339 1426 6396"/>
+                        </Shape>
+                        <String CONTENT="⁴ See Krasheninnikoff, II, p. 24."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

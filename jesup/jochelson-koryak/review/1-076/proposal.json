@@ -1,0 +1,207 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "54 JOCHELSON, THE KORYAK.",
+   "note": "small speck above-right of the folio misread as 1 in the draft; no 1 is printed",
+   "class": "artifact",
+   "second": {
+    "26": {
+     "read": "54 JOCHELSON,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "1": {
+   "text": "who was all covered with syphilitic ulcers, but whom I had no opportunity"
+  },
+  "2": {
+   "text": "of seeing, did not die because she was supported by her guardian spirits."
+  },
+  "3": {
+   "text": "On the other hand, child-birth may result in a complete or temporary loss"
+  },
+  "4": {
+   "text": "of shamanistic power. During the period of menstruation a woman is not"
+  },
+  "5": {
+   "text": "permitted to touch a drum."
+  },
+  "6": {
+   "text": "Emeˊmqut’s shamanistic power disappeared after the mythical Triton had",
+   "native": "Emeˊmqut’s",
+   "resolved": "ˊ = U+02CA"
+  },
+  "7": {
+   "text": "bewitched him, and caused him to give birth to a boy. His power was restored"
+  },
+  "8": {
+   "text": "to him after his sister had killed the Triton’s sister, by which deed the act of"
+  },
+  "9": {
+   "text": "giving birth was completely eliminated.¹ Tale 113 also tells of the transfor-"
+  },
+  "10": {
+   "text": "mation of men into women. Illaˊ dressed himself like a woman and went to",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "11": {
+   "text": "his neighbors. When River-Man (Veyeˊmɪlaᵋn), the neighbor’s son, recognized",
+   "native": "Veyeˊmɪlaᵋn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B",
+   "second": {
+    "49": {
+     "read": "an (Veyeˊmɪlaᵋn),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "him, Illaˊ, in revenge, filled him with the continual desire to become a woman.",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "13": {
+   "text": "In Tale 129 Kĭluˊ’s brother became pregnant with twins. When he was",
+   "native": "Kĭluˊ’s",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "second": {
+    "23": {
+     "read": "Kĭluˊ’s",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "14": {
+   "text": "unable to give birth, his sister took out his entrails and put the entrails of a"
+  },
+  "15": {
+   "text": "mouse in their place. After the children had been born, she replaced his"
+  },
+  "16": {
+   "text": "entrails. Apparently the tranformation was not complete in this case.",
+   "misprint": {
+    "tranformation": "transformation"
+   }
+  },
+  "17": {
+   "text": "FAMILY SHAMANISM. The Drum. — In the chapter on guardians and"
+  },
+  "18": {
+   "text": "charms I referred to the drum as a household guardian. In connection with"
+  },
+  "19": {
+   "text": "professional shamanism I mentioned that the drum is closely connected with"
+  },
+  "20": {
+   "text": "shamanistic performances, but not with the person of the shaman, as is the"
+  },
+  "21": {
+   "text": "case among other Asiatic shamans. I shall point out here the part played"
+  },
+  "22": {
+   "text": "by the drum in family shamanism."
+  },
+  "23": {
+   "text": "The power of the drum lies in the sounds emitted by it. On the one"
+  },
+  "24": {
+   "text": "hand, the rhythm and change of pitch produced by skilful beating with the stick"
+  },
+  "25": {
+   "text": "evoke an emotional excitement in primitive man, thus placing the drum in the"
+  },
+  "26": {
+   "text": "ranks of a musical instrument. On the other hand, the sound of the drum,"
+  },
+  "27": {
+   "text": "just like the human voice or song, is in itself considered as something living,"
+  },
+  "28": {
+   "text": "capable of influencing the invisible spirits. The stick is the tongue of the"
+  },
+  "29": {
+   "text": "drum, the Yukaghir say. As seen from Tale 9, The-Master-on-High himself,"
+  },
+  "30": {
+   "text": "in his creative activity, needs a drum. Big-Raven borrowed the drum from"
+  },
+  "31": {
+   "text": "him, and gave it to men."
+  },
+  "32": {
+   "text": "The following song, which was sung while beating the drum by a Reindeer"
+  },
+  "33": {
+   "text": "Koryak woman of the Taigonos Peninsula, and which may be regarded as a"
+  },
+  "34": {
+   "text": "prayer to the Creator (Tenantoˊmwᴀn), to whom it was addressed, characterizes",
+   "native": "Tenantoˊmwᴀn",
+   "resolved": "ˊ = U+02CA | ᴀ = U+1D00"
+  },
+  "35": {
+   "text": "the relation of the latter to the acquiring of the drum by man."
+  },
+  "36": {
+   "text": "Text."
+  },
+  "37": {
+   "text": "“G̣ɪˊča iviˊhiᵋ ‘yaˊyai g̣eteiˊkilɪn’ nɪmeˊleu mɪnɪˊtvala qoyaˊu eviˊyɪke ɪˊmɪñ",
+   "native": "G̣ɪˊča iviˊhiᵋ ‘yaˊyai g̣eteiˊkilɪn’ nɪmeˊleu mɪnɪˊtvala qoyaˊu eviˊyɪke ɪˊmɪñ",
+   "resolved": "G̣ = G+U+0323 | g̣ = g+U+0323 | ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ᵋ = U+1D4B | ñ = n+U+0303",
+   "second": {
+    "96": {
+     "read": "ɪˊmɪñ",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "14": {
+     "read": "“G̣ɪˊča iviˊhiᵋ ‘yaˊyai",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "37": {
+     "read": "g̣eteiˊkilɪn’",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "75": {
+     "read": "mɪnɪˊtvala qoyaˊu eviˊyɪke",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "38": {
+   "text": "“Thou said, ‘drum make’ well (we) shall live the reindeer not dying also",
+   "second": {
+    "20": {
+     "read": "‘drum",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "36": {
+     "read": "well",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "yavaˊletɪn kɪmiˊñu nɪmeˊleu.”",
+   "native": "yavaˊletɪn kɪmiˊñu nɪmeˊleu",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303",
+   "second": {
+    "31": {
+     "read": "yavaˊletɪn kɪmiˊñu",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "afterwards children well (let live).”"
+  },
+  "41": {
+   "text": "¹ See Tale 85."
+  }
+ }
+}

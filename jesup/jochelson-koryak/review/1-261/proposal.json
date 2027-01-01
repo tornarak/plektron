@@ -1,0 +1,200 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "217"
+  },
+  "2": {
+   "text": "She was half naked and breathless when she reached her father, who lived on"
+  },
+  "3": {
+   "text": "the bank of the river. Everybody who met her laughed at her torn clothing."
+  },
+  "4": {
+   "text": "She said to her father, “A kamak has eaten up Yiñeˊa-ñeˊut.” Her father",
+   "native": "kamak Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "She said to her father, “A {kamak} has eaten up {Yin~e'a-n~e'ut}.” Her father"
+  },
+  "5": {
+   "text": "said, “Let us go and see what has happened to her.” They went, and saw"
+  },
+  "6": {
+   "text": "Yiñeˊa-ñeˊut, accompanied by a handsome man, coming to meet them. Yiñeˊa-",
+   "native": "Yiñeˊa-ñeˊut Yiñeˊa-",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "{Yin~e'a-n~e'ut}, accompanied by a handsome man, coming to meet them. {Yin~e'a}-",
+   "second": {
+    "94": {
+     "read": "Yiñeˊa-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Yiñeˊañeˊut": "scan prints Yiñeˊa- at end of line 6 and ñeˊut at start of line 7; hyphen printed"
+   }
+  },
+  "7": {
+   "text": "ñeˊut said to Kĭluˊ, “If you had not run away, he would have married you.”",
+   "native": "ñeˊut Kĭluˊ",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ĭ = i+U+0306",
+   "as_typed": "{?n~e'ut} said to {Ki)lu'}, “If you had not run away, he would have married you.”"
+  },
+  "8": {
+   "text": "Then Kĭluˊ began to envy her cousin. That’s all.",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "Then {Ki)lu'} began to envy her cousin. That’s all."
+  },
+  "9": {
+   "text": "Told by Navaquˊt, a Maritime Koryak woman, in the",
+   "native": "Navaquˊt",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "Told by {?Navaqu't}, a Maritime Koryak woman, in the"
+  },
+  "10": {
+   "text": "village of Kuel, October, 1900."
+  },
+  "11": {
+   "text": "59. Contest between the Wives of Emeˊmqut and Envious-One.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "59. Contest between the Wives of {Eme'mqut} and Envious-One."
+  },
+  "12": {
+   "text": "One morning Emeˊmqut came to Envious-One (Nɪpaiˊvatɪčñɪn) and asked,",
+   "native": "Emeˊmqut Nɪpaiˊvatɪčñɪn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | č = c+U+030C | ñ = n+U+0303",
+   "as_typed": "One morning {Eme'mqut} came to Envious-One ({Ni_pai'vati_c^n~i_n}) and asked,"
+  },
+  "13": {
+   "text": "“Have you seen any girls anywhere?” His friend shouted, “Yes, I have. Now"
+  },
+  "14": {
+   "text": "let us go there!” — “Wait a little,” said Emeˊmqut, “until I have finished roasting",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "let us go there!” — “Wait a little,” said {Eme'mqut}, “until I have finished roasting"
+  },
+  "15": {
+   "text": "these guts.” Emeˊmqut left Envious-One. He roasted the guts and went",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "these guts.” {Eme'mqut} left Envious-One. He roasted the guts and went"
+  },
+  "16": {
+   "text": "away. Soon after, Emeˊmqut found a wife and married her. Envious-One,",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "away. Soon after, {Eme'mqut} found a wife and married her. Envious-One,"
+  },
+  "17": {
+   "text": "on his part, took for his wife old Weˊñnil.",
+   "native": "Weˊñnil",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "on his part, took for his wife old {?We'n~nil}."
+  },
+  "18": {
+   "text": "Both brought their wives home, and said, “Now let us see whose wife is"
+  },
+  "19": {
+   "text": "fairer.” Envious-One said, “I am going to bring my wife here.” He went to"
+  },
+  "20": {
+   "text": "his house, dressed his wife in a nice fur coat with a border embroidered with"
+  },
+  "21": {
+   "text": "long, dyed hair from the chest of a reindeer. He ordered a pair of reindeer to"
+  },
+  "22": {
+   "text": "be hitched up, and drove with his wife to Emeˊmqut’s. On the way he stopped",
+   "native": "Emeˊmqut’s",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "be hitched up, and drove with his wife to {Eme'mqut}’s. On the way he stopped"
+  },
+  "23": {
+   "text": "and washed his wife’s face thoroughly with snow. They arrived. Then"
+  },
+  "24": {
+   "text": "Emeˊmqut said to his relatives, “Hide my wife.” Envious-One came down",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "{Eme'mqut} said to his relatives, “Hide my wife.” Envious-One came down"
+  },
+  "25": {
+   "text": "into the house. They feasted him on blubber. “Now, whose wife is fairer?”"
+  },
+  "26": {
+   "text": "said Emeˊmqut. First they brought in Weˊñnil, and made her sit down. She",
+   "native": "Emeˊmqut Weˊñnil",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "said {Eme'mqut}. First they brought in {?We'n~nil}, and made her sit down. She"
+  },
+  "27": {
+   "text": "sat there with her long eyelashes, in her embroidered fur coat with a flap"
+  },
+  "28": {
+   "text": "behind. Every few moments Envious-One went to his wife, caressed her, and"
+  },
+  "29": {
+   "text": "stroked and parted her hair. “Weˊñnil will always be fair,” thought her husband.",
+   "native": "Weˊñnil",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "stroked and parted her hair. “{?We'n~nil} will always be fair,” thought her husband."
+  },
+  "30": {
+   "text": "Then they brought in Emeˊmqut’s wife from her hiding-place. When",
+   "native": "Emeˊmqut’s",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "Then they brought in {Eme'mqut}’s wife from her hiding-place. When"
+  },
+  "31": {
+   "text": "Envious-One saw her, he was so fascinated with her beauty that he immediately"
+  },
+  "32": {
+   "text": "had an attack of diarrhœa, and fainted. When he came to, he said, “I have"
+  },
+  "33": {
+   "text": "been asleep. Whatever came out of my bowels is mine, I shall eat it again.”"
+  },
+  "34": {
+   "text": "He ate his excrement. As soon as he cast his eyes again upon Emeˊmqut’s",
+   "native": "Emeˊmqut’s",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "He ate his excrement. As soon as he cast his eyes again upon {Eme'mqut}’s"
+  },
+  "35": {
+   "text": "wife, he forthwith passed out what he had eaten, and fainted. Soon he"
+  },
+  "36": {
+   "text": "recovered his senses, and said, “I have been asleep, whatever came out of"
+  },
+  "37": {
+   "text": "my bowels is mine.” He ate his excrement again."
+  },
+  "38": {
+   "text": "Then Emeˊmqut said, “Enough, now go home.” But Envious-One said,",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "Then {Eme'mqut} said, “Enough, now go home.” But Envious-One said,"
+  },
+  "39": {
+   "text": "“Let our wives first show their shamanistic powers. Let us see who will take"
+  },
+  "40": {
+   "text": "the prize.” Weˊñnil took the drum first. When she began to beat it, a",
+   "native": "Weˊñnil",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "the prize.” {?We'n~nil} took the drum first. When she began to beat it, a"
+  },
+  "41": {
+   "text": "28—JESUP NORTH PACIFIC EXPED., VOL. VI."
+  }
+ }
+}

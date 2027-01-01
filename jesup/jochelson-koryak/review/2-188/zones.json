@@ -1,0 +1,11 @@
+{"ref": "2-188",
+ "reviewed": {"file": "mz/zones/koryak-2-188.xml",
+              "bands_sha256": "2f5e490bfce5257b9e61478c86d2e7a7a3a10798282c79b87a144b9b471b2a7d",
+              "lines_sha256": "f861f810350a1fdba25945c68532321c03ec5b690c31d5027497b27c15ce8c49"},
+ "bands": 6,
+ "edits": [
+   {"op": "split", "line": 38, "label": "MainZone-P",
+    "why": "line 38 'The progress of the kayak...' starts at hpos 1452 against the flush margin 1231: a new paragraph opening inside band 5, so the band splits there; line 37 'the prow.' ends the paragraph above"}
+ ],
+ "notes": [],
+ "questions": []}

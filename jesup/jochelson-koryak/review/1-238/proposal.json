@@ -1,0 +1,196 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "194"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "her son, “Qetaˊ, your wife is being carried away!” The Fish-Men came running,",
+   "native": "Qetaˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "her son, “{?Qeta'}, your wife is being carried away!” The Fish-Men came running,",
+   "second": {
+    "16": {
+     "read": "“Qetaˊ,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "and the old woman told them that Twilight-Man had stolen Yiñeˊa-ñeˊut; but",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "and the old woman told them that Twilight-Man had stolen {Yin~e'a-n~e'ut}; but"
+  },
+  "4": {
+   "text": "the Fish-Men did not look for her, and continued on their journey to their"
+  },
+  "5": {
+   "text": "own country, in the sea."
+  },
+  "6": {
+   "text": "Once Creator said to his wife, “Go to see your daughter, take some"
+  },
+  "7": {
+   "text": "food to her. I am always thinking of her.” Mitiˊ took some food and went",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "food to her. I am always thinking of her.” {Miti'} took some food and went"
+  },
+  "8": {
+   "text": "to Yiñeˊa-ñeˊut’s hut; but she soon returned, and said to her husband, “The",
+   "native": "Yiñeˊa-ñeˊut’s",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "to {Yin~e'a-n~e'ut}’s hut; but she soon returned, and said to her husband, “The"
+  },
+  "9": {
+   "text": "tree fell into the water, and was carried off by the current, together with"
+  },
+  "10": {
+   "text": "Yiñeˊa-ñeˊut.” — “No wonder that I think of her all the time!” said Creator.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "{Yin~e'a-n~e'ut}.” — “No wonder that I think of her all the time!” said Creator."
+  },
+  "11": {
+   "text": "“It didn’t use to be that way with me before. Well, nothing can be done"
+  },
+  "12": {
+   "text": "now: we cannot get her back.”"
+  },
+  "13": {
+   "text": "Soon Yiñeˊa-ñeˊut gave birth to a son, whom she had conceived from",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "Soon {Yin~e'a-n~e'ut} gave birth to a son, whom she had conceived from"
+  },
+  "14": {
+   "text": "Twilight-Man. She said to her husband, “Father and mother are no doubt"
+  },
+  "15": {
+   "text": "thinking that I have been drowned: it would be nice if they could see me and"
+  },
+  "16": {
+   "text": "my son.” Twilight-Man’s father heard what she had said, and asked his son,"
+  },
+  "17": {
+   "text": "“What did your wife say to you?” He replied that she would like to have"
+  },
+  "18": {
+   "text": "her parents see her. “Well, take her over to her father and mother’s,” said"
+  },
+  "19": {
+   "text": "the old man. “Let them not grieve over her. They may think that she has"
+  },
+  "20": {
+   "text": "perished.” Twilight-Man prepared for their journey. Yiñeˊa-ñeˊut made some",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "perished.” Twilight-Man prepared for their journey. {Yin~e'a-n~e'ut} made some"
+  },
+  "21": {
+   "text": "pudding. At last they started off with a long train of reindeer-sledges."
+  },
+  "22": {
+   "text": "They drove up to Creator’s house. Illaˊ went outside, saw the train, and",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "They drove up to Creator’s house. {Illa'} went outside, saw the train, and"
+  },
+  "23": {
+   "text": "called to Mitiˊ, “Come out! your daughter is coming!” — “Which daughter?”",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "called to {Miti'}, “Come out! your daughter is coming!” — “Which daughter?”"
+  },
+  "24": {
+   "text": "replied Mitiˊ. “The one who was carried off by the water.” — “Look here!",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "replied {Miti'}. “The one who was carried off by the water.” — “Look here!"
+  },
+  "25": {
+   "text": "they have come,” said Illaˊ. “Take out a fire-brand.” Mitiˊ took out a fire-",
+   "native": "Illaˊ Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "they have come,” said {Illa'}. “Take out a fire-brand.” {Miti'} took out a fire-"
+  },
+  "26": {
+   "text": "brand; but when she had climbed halfway up the ladder, Kĭluˊ upset it, and",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "brand; but when she had climbed halfway up the ladder, {Ki)lu'} upset it, and"
+  },
+  "27": {
+   "text": "Mitiˊ fell back into the underground house. Kĭluˊ set the ladder back, and",
+   "native": "Mitiˊ Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "{Miti'} fell back into the underground house. {Ki)lu'} set the ladder back, and"
+  },
+  "28": {
+   "text": "was the first one to meet them. Then Mitiˊ came out with her fire-brand.",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "was the first one to meet them. Then {Miti'} came out with her fire-brand."
+  },
+  "29": {
+   "text": "Then Twilight-Man slaughtered some reindeer. Creator also slaughtered a few"
+  },
+  "30": {
+   "text": "of his reindeer. Twilight-Man and his wife staid at Creator’s for some time,"
+  },
+  "31": {
+   "text": "and then drove back home; and Creator with his sons remained at his place."
+  },
+  "32": {
+   "text": "Summer came. Emeˊmqut and his brothers went to sea, hunting seals,",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "Summer came. {Eme'mqut} and his brothers went to sea, hunting seals,"
+  },
+  "33": {
+   "text": "white whales, and whales; Creator staid at home to put in a supply of wood."
+  },
+  "34": {
+   "text": "One morning Creator went out to gather wood. He was walking along,"
+  },
+  "35": {
+   "text": "saying to himself, “Pshaw! I am so tired! I am sick of carrying wood.” He"
+  },
+  "36": {
+   "text": "strolled along the seashore. There he found two dead dog-salmon. They"
+  },
+  "37": {
+   "text": "were old, and had many teeth.¹ They had been carried out to sea by the",
+   "note": "stray dot on the baseline between 'and' and 'had'",
+   "class": "artifact"
+  },
+  "38": {
+   "text": "river, and then cast ashore by the waves. Creator came up to the fishes,"
+  },
+  "39": {
+   "text": "kicked them with his foot, and said, “Become father and mother to me.”"
+  },
+  "40": {
+   "text": "They turned into an old man and an old woman, and Creator became a young"
+  },
+  "41": {
+   "text": "¹ The salmon Oncorhynchus die after spawning. They change their looks and “grow old,” as the Koryak",
+   "second": {
+    "19": {
+     "read": "Oncorhynchus die",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "42": {
+   "text": "say. The head becomes bigger, and large teeth appear in the lower jaw."
+  }
+ }
+}

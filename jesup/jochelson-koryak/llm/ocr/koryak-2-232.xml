@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-232.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-232.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-232" HPOS="1174" VPOS="1174" WIDTH="3560" HEIGHT="5265"><TextLine ID="mz_2-232_l2" HPOS="1213" VPOS="1174" WIDTH="135" HEIGHT="139" BASELINE="1222 1278 1348 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1309 1174 1213 1183 1222 1278 1222 1313 1348 1300 1348 1269 1335 1178 1309 1174"/>
+                        </Shape>
+                        <String CONTENT="578"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l1" HPOS="2349" VPOS="1200" WIDTH="1210" HEIGHT="104" BASELINE="2354 1265 3559 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3520 1200 3476 1200 3433 1200 3390 1200 3346 1200 3303 1200 3260 1200 3216 1200 3173 1200 3130 1200 3086 1200 3043 1200 3000 1200 2956 1200 2913 1200 2869 1200 2826 1200 2783 1200 2739 1200 2696 1200 2653 1200 2609 1200 2566 1200 2523 1200 2479 1200 2436 1200 2393 1200 2349 1204 2354 1265 2354 1304 3554 1291 3559 1256 3546 1226 3520 1200"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l3" HPOS="1174" VPOS="1386" WIDTH="3542" HEIGHT="117" BASELINE="1179 1469 4716 1451" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4686 1417 4643 1417 4599 1412 4556 1412 4513 1408 4469 1408 4426 1404 4382 1404 4339 1404 4296 1399 4252 1399 4209 1395 4166 1395 4148 1391 1213 1386 1209 1386 1205 1386 1200 1386 1174 1399 1179 1469 1179 1503 4712 1486 4716 1451 4708 1417 4686 1417"/>
+                        </Shape>
+                        <String CONTENT="the mice resort to suicide by hanging themselves in the crotches of branches."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l4" HPOS="1187" VPOS="1490" WIDTH="3534" HEIGHT="130" BASELINE="1192 1590 4721 1573" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 1590 1192 1620 4716 1603 4721 1573 4716 1512 4686 1490 4682 1490 4677 1490 4673 1490 3919 1512 3858 1490 3854 1490 3849 1490 3845 1490 3793 1516 3663 1495 3658 1495 3654 1495 3585 1516 3528 1495 3524 1495 3520 1495 3515 1495 3511 1495 3476 1516 3325 1495 3320 1495 2952 1521 2921 1499 2917 1499 2913 1499 2908 1499 2904 1499 2822 1521 2436 1499 2432 1499 2427 1499 2371 1521 1187 1516 1192 1590"/>
+                        </Shape>
+                        <String CONTENT="The following roots are dug out of mice-holes: bulbs of martagon (Fritil-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l5" HPOS="1179" VPOS="1612" WIDTH="3542" HEIGHT="125" BASELINE="1183 1707 4721 1694" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1707 1183 1737 4716 1724 4721 1694 4712 1638 4560 1612 4556 1612 4552 1612 4478 1633 4018 1612 4014 1612 3741 1633 3572 1612 3567 1612 3563 1612 3559 1612 3528 1638 3498 1616 3494 1616 3489 1616 3485 1616 3481 1616 3433 1638 3390 1616 3385 1616 3381 1616 3177 1638 3147 1616 3143 1616 3138 1616 2934 1616 2930 1616 2926 1616 2865 1638 2644 1616 2640 1616 2236 1642 2067 1620 2063 1620 1430 1642 1218 1620 1213 1620 1209 1620 1205 1620 1179 1638 1183 1707"/>
+                        </Shape>
+                        <String CONTENT="laria sarana); Claytonia acutifolia Wild, called “sweet-root” by the Rus-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l6" HPOS="1179" VPOS="1733" WIDTH="3542" HEIGHT="130" BASELINE="1183 1828 4721 1815" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1828 1183 1863 4716 1850 4721 1815 4716 1759 4634 1733 4630 1733 4625 1733 4621 1733 4573 1754 4456 1733 4452 1733 4200 1754 4153 1733 4148 1733 4144 1733 3689 1754 3541 1733 3537 1733 3533 1733 3429 1759 3403 1737 3398 1737 3394 1737 3390 1737 3385 1737 3325 1763 3138 1763 3108 1737 3104 1737 3099 1737 3095 1737 2952 1759 2891 1737 2887 1737 2882 1737 2878 1737 2791 1759 2115 1741 2111 1741 2106 1741 2102 1741 2076 1763 1989 1741 1985 1741 1981 1741 1976 1741 1907 1763 1530 1741 1526 1741 1408 1763 1235 1741 1231 1741 1226 1741 1179 1763 1183 1828"/>
+                        </Shape>
+                        <String CONTENT="sians, ɪˊnat by the Koryak; roots of wild sorrel (Polygonum polymorphum);"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l7" HPOS="1179" VPOS="1858" WIDTH="3546" HEIGHT="117" BASELINE="1183 1945 4725 1936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 1897 1183 1945 1183 1975 4725 1971 4725 1936 4716 1867 1231 1858 1226 1858 1222 1858 1192 1871 1179 1897"/>
+                        </Shape>
+                        <String CONTENT="the root called meˊtčin by the Koryak and “bitter-root” by the Russians; and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l8" HPOS="3489" VPOS="2006" WIDTH="1236" HEIGHT="108" BASELINE="3489 2062 4725 2062" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3489 2062 3489 2084 3546 2110 3550 2110 3554 2110 4153 2088 4296 2114 4300 2114 4725 2084 4725 2062 4725 2006 3489 2006 3489 2062"/>
+                        </Shape>
+                        <String CONTENT="the roots of sedge grass"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l9" HPOS="3489" VPOS="2088" WIDTH="1236" HEIGHT="126" BASELINE="3494 2184 4725 2175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3494 2184 3494 2214 4721 2205 4725 2175 4716 2114 4578 2088 4573 2088 4209 2110 4166 2088 4161 2088 4157 2088 4153 2088 4096 2114 3524 2093 3520 2093 3515 2093 3511 2093 3489 2110 3494 2184"/>
+                        </Shape>
+                        <String CONTENT="(called paˊlxo by the Kor-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l10" HPOS="3489" VPOS="2214" WIDTH="1240" HEIGHT="126" BASELINE="3494 2305 4729 2292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3494 2305 3494 2340 4725 2322 4729 2292 4716 2236 4118 2236 4062 2214 4057 2214 4053 2214 4049 2214 3992 2236 3914 2214 3910 2214 3906 2214 3901 2214 3836 2240 3602 2218 3598 2218 3593 2218 3489 2244 3494 2305"/>
+                        </Shape>
+                        <String CONTENT="yak). All these roots are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l11" HPOS="3489" VPOS="2335" WIDTH="1236" HEIGHT="122" BASELINE="3494 2422 4725 2413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3494 2422 3494 2457 4721 2448 4725 2413 4716 2357 4313 2335 4309 2335 3489 2361 3494 2422"/>
+                        </Shape>
+                        <String CONTENT="eaten both raw and cooked."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l12" HPOS="3498" VPOS="2474" WIDTH="1227" HEIGHT="95" BASELINE="3502 2539 4725 2530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3502 2539 3502 2569 4721 2561 4725 2530 4716 2478 3498 2474 3502 2539"/>
+                        </Shape>
+                        <String CONTENT="When eaten raw, they are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l13" HPOS="3489" VPOS="2574" WIDTH="1236" HEIGHT="138" BASELINE="3494 2660 4725 2652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3494 2660 3494 2691 3680 2712 3684 2712 4413 2686 4434 2704 4434 2708 4439 2708 4443 2708 4447 2712 4591 2712 4591 2708 4721 2682 4725 2652 4716 2595 4118 2574 4114 2574 4109 2574 4105 2574 4070 2595 3533 2578 3528 2578 3524 2578 3520 2578 3489 2591 3494 2660"/>
+                        </Shape>
+                        <String CONTENT="dipped in seal-oil or poun-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l14" HPOS="3489" VPOS="2691" WIDTH="1236" HEIGHT="143" BASELINE="3494 2782 4725 2773" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3494 2782 3494 2803 3910 2829 3914 2829 3919 2829 3966 2803 3992 2829 3997 2829 4001 2829 4005 2834 4105 2834 4105 2829 4109 2829 4174 2799 4417 2825 4421 2825 4426 2825 4526 2799 4690 2825 4695 2825 4699 2825 4703 2825 4703 2821 4725 2799 4725 2773 4716 2721 4283 2691 4278 2691 4274 2691 4270 2691 4270 2695 4244 2721 3923 2721 3815 2695 3810 2695 3806 2695 3802 2695 3702 2721 3676 2699 3676 2695 3671 2695 3667 2695 3537 2695 3533 2695 3528 2695 3524 2695 3489 2717 3494 2782"/>
+                        </Shape>
+                        <String CONTENT="ded with roe. They are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l15" HPOS="3498" VPOS="2816" WIDTH="1227" HEIGHT="113" BASELINE="3498 2899 4725 2899" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3498 2899 3498 2929 4725 2929 4725 2899 4725 2838 4630 2816 4625 2816 4621 2816 4248 2838 4118 2816 4114 2816 4109 2816 4044 2838 3940 2816 3936 2816 3932 2816 3841 2838 3793 2816 3789 2816 3784 2816 3780 2816 3719 2838 3667 2816 3663 2816 3658 2816 3498 2838 3498 2899"/>
+                        </Shape>
+                        <String CONTENT="cooked with fish and rein-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l16" HPOS="3489" VPOS="2933" WIDTH="1232" HEIGHT="135" BASELINE="3494 3020 4721 3011" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3494 3020 3494 3046 3953 3068 3958 3068 3962 3068 4044 3046 4075 3068 4079 3068 4083 3068 4088 3068 4716 3042 4721 3011 4712 2955 4101 2933 4096 2933 4092 2933 4088 2933 4053 2955 3533 2938 3528 2938 3524 2938 3520 2938 3489 2951 3494 3020"/>
+                        </Shape>
+                        <String CONTENT="deer-meat, either in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l17" HPOS="3489" VPOS="3050" WIDTH="1236" HEIGHT="139" BASELINE="3494 3141 4725 3128" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3494 3141 3494 3172 4304 3189 4309 3189 4313 3189 4426 3163 4686 3185 4690 3185 4695 3185 4699 3185 4725 3159 4725 3128 4716 3072 4309 3050 4304 3050 3784 3076 3520 3059 3515 3059 3511 3059 3507 3059 3489 3072 3494 3141"/>
+                        </Shape>
+                        <String CONTENT="form of a porridge made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l18" HPOS="3494" VPOS="3198" WIDTH="1235" HEIGHT="112" BASELINE="3494 3254 4729 3254" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3494 3254 3494 3289 3923 3289 3945 3306 3945 3310 3949 3310 3953 3310 3958 3310 4729 3284 4729 3254 4729 3198 3494 3198 3494 3254"/>
+                        </Shape>
+                        <String CONTENT="of roots ground together"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l19" HPOS="3494" VPOS="3293" WIDTH="1231" HEIGHT="138" BASELINE="3494 3379 4725 3379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3494 3379 3494 3401 3927 3431 3932 3431 3936 3431 3940 3431 3979 3405 4044 3427 4049 3427 4053 3427 4179 3405 4222 3431 4226 3431 4231 3431 4235 3431 4239 3431 4313 3405 4721 3414 4725 3379 4725 3323 4595 3293 4591 3293 4244 3315 4196 3293 4192 3293 4187 3293 4183 3293 4179 3293 4179 3297 4153 3323 3932 3323 3906 3297 3906 3293 3901 3293 3897 3293 3797 3293 3793 3293 3789 3293 3697 3319 3593 3293 3589 3293 3585 3293 3580 3293 3494 3319 3494 3379"/>
+                        </Shape>
+                        <String CONTENT="with fish, or by cooking"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l20" HPOS="2735" VPOS="3410" WIDTH="1461" HEIGHT="121" BASELINE="2739 3501 4196 3492" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2735 3444 2739 3501 2739 3531 4192 3522 4196 3492 4187 3431 3593 3410 3589 3410 2739 3436 2735 3444"/>
+                        </Shape>
+                        <String CONTENT="roots in seal or reindeer blood."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l21" HPOS="2848" VPOS="3522" WIDTH="1881" HEIGHT="130" BASELINE="2852 3622 4729 3613" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2852 3622 2852 3652 4725 3644 4729 3613 4721 3553 4473 3522 4469 3522 4465 3522 4460 3522 4460 3527 4434 3548 4352 3522 4348 3522 4343 3522 4339 3522 4283 3553 3858 3553 3819 3522 3815 3522 3810 3522 3806 3522 3802 3522 3741 3548 3719 3527 3715 3527 3710 3527 3533 3527 3528 3527 3524 3527 3455 3553 3359 3527 3355 3527 3351 3527 3346 3527 3255 3553 3229 3531 3229 3527 3225 3527 3221 3527 3216 3527 3091 3548 2869 3527 2865 3527 2861 3527 2856 3527 2856 3531 2852 3531 2848 3535 2852 3622"/>
+                        </Shape>
+                        <String CONTENT="Willow-herb (Epilobium angustifolium:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l22" HPOS="2739" VPOS="3648" WIDTH="1990" HEIGHT="126" BASELINE="2744 3743 4729 3730" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2744 3743 2744 3774 4725 3761 4729 3730 4721 3674 4261 3648 4257 3648 4127 3670 4075 3648 4070 3648 4066 3648 4062 3648 4057 3648 4027 3674 3862 3652 3858 3652 3854 3652 3802 3678 2739 3678 2744 3743"/>
+                        </Shape>
+                        <String CONTENT="Koryak, mᴇˊnmet occupies the first place"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l23" HPOS="2735" VPOS="3774" WIDTH="1994" HEIGHT="130" BASELINE="2739 3860 4729 3847" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2739 3860 2739 3886 4057 3904 4062 3904 4244 3882 4656 3899 4660 3899 4664 3899 4729 3873 4729 3847 4721 3791 3403 3774 3398 3774 3394 3774 3390 3774 3390 3778 3385 3778 3372 3795 3169 3778 3164 3778 2735 3800 2739 3860"/>
+                        </Shape>
+                        <String CONTENT="among edible herbs. The stems of willow-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l24" HPOS="2739" VPOS="3886" WIDTH="1986" HEIGHT="143" BASELINE="2744 3982 4725 3964" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2744 3982 2744 4008 3000 4008 3026 4029 3030 4029 3034 4029 3039 4029 3494 4003 3576 4025 3580 4025 3585 4025 3589 4025 3593 4025 3619 4003 3997 4021 4001 4021 4005 4021 4057 3999 4144 4021 4148 4021 4153 4021 4157 4021 4161 4021 4161 4016 4183 3999 4556 4016 4560 4016 4565 4016 4569 4016 4595 3995 4682 4016 4686 4016 4690 4016 4695 4016 4699 4016 4725 3990 4725 3964 4716 3912 4313 3912 4265 3886 4261 3886 4257 3886 4252 3886 4248 3886 4209 3912 3862 3891 3858 3891 3854 3891 3849 3891 3819 3912 3247 3895 3242 3895 3238 3895 3234 3895 3234 3899 3229 3899 3212 3925 2965 3925 2943 3904 2943 3899 2939 3899 2934 3899 2930 3899 2739 3917 2744 3982"/>
+                        </Shape>
+                        <String CONTENT="herb are dried in bunches in the sun or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l25" HPOS="2744" VPOS="4012" WIDTH="1981" HEIGHT="135" BASELINE="2748 4103 4725 4090" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2748 4103 2748 4125 3546 4147 3550 4147 3554 4147 3619 4121 3758 4147 3763 4147 3767 4147 3849 4121 3875 4147 3880 4147 3884 4147 3888 4147 4062 4116 4213 4142 4218 4142 4721 4121 4725 4090 4716 4034 4118 4012 4114 4012 4109 4012 4053 4034 3463 4016 3459 4016 3455 4016 3394 4038 3047 4021 3043 4021 2744 4042 2748 4103"/>
+                        </Shape>
+                        <String CONTENT="over the hearth, and are chopped with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l26" HPOS="2744" VPOS="4129" WIDTH="1985" HEIGHT="139" BASELINE="2748 4220 4729 4203" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2748 4220 2748 4246 3208 4268 3212 4268 3446 4242 3515 4268 3520 4268 3524 4268 3654 4242 4144 4264 4148 4264 4153 4264 4231 4233 4304 4259 4309 4259 4313 4264 4552 4264 4552 4259 4556 4259 4560 4259 4560 4255 4586 4233 4690 4259 4695 4259 4699 4259 4703 4259 4708 4259 4708 4255 4729 4233 4729 4203 4721 4129 3732 4129 3728 4129 3723 4129 3680 4151 3238 4134 3234 4134 3229 4134 3225 4134 3186 4155 2813 4138 2809 4138 2804 4138 2744 4160 2748 4220"/>
+                        </Shape>
+                        <String CONTENT="stone hatchets (see Fig. 103). Pieces of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l27" HPOS="2748" VPOS="4277" WIDTH="1981" HEIGHT="91" BASELINE="2748 4333 4729 4333" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2748 4333 2748 4368 4729 4368 4729 4333 4729 4277 2748 4277 2748 4333"/>
+                        </Shape>
+                        <String CONTENT="seal-blubber or reindeer-fat are dipped into"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l28" HPOS="2739" VPOS="4376" WIDTH="1990" HEIGHT="130" BASELINE="2744 4459 4729 4450" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2744 4459 2744 4485 3264 4506 3268 4506 3273 4506 3355 4485 3476 4506 3481 4506 3485 4506 3563 4485 4010 4502 4014 4502 4018 4502 4023 4502 4023 4498 4044 4480 4235 4502 4239 4502 4244 4502 4300 4480 4439 4502 4443 4502 4447 4502 4513 4480 4673 4502 4677 4502 4682 4502 4729 4476 4729 4450 4721 4394 2783 4376 2778 4376 2774 4376 2770 4376 2739 4389 2744 4459"/>
+                        </Shape>
+                        <String CONTENT="the powder thus obtained, and are thus"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l29" HPOS="2744" VPOS="4493" WIDTH="1981" HEIGHT="135" BASELINE="2748 4580 4725 4567" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2748 4580 2748 4606 3273 4628 3277 4628 3281 4628 3286 4628 3312 4606 3394 4623 3398 4623 3697 4602 3754 4623 3758 4623 3763 4623 3910 4602 4027 4623 4031 4623 4179 4597 4669 4619 4673 4619 4677 4619 4725 4593 4725 4567 4716 4511 3403 4493 3398 4493 3394 4493 3329 4515 2869 4498 2865 4498 2744 4519 2748 4580"/>
+                        </Shape>
+                        <String CONTENT="eaten. The flour is also made into a pud-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l30" HPOS="2744" VPOS="4610" WIDTH="1981" HEIGHT="139" BASELINE="2748 4701 4725 4693" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2748 4701 2748 4727 3572 4749 3576 4749 3580 4749 3585 4749 3585 4745 3606 4727 3723 4745 3728 4745 3732 4745 3802 4723 4235 4723 4365 4745 4369 4745 4721 4719 4725 4693 4721 4632 4682 4610 4677 4610 4673 4610 4669 4610 4517 4632 4421 4610 4417 4610 4413 4610 4408 4610 4348 4632 4287 4610 4283 4610 4278 4610 4274 4610 4231 4632 4187 4610 4183 4610 4179 4610 4174 4610 4088 4632 4066 4615 4066 4610 4062 4610 4057 4610 4053 4610 3854 4632 3680 4615 3676 4615 3671 4615 3667 4615 3637 4636 2787 4615 2783 4615 2778 4615 2774 4615 2744 4632 2748 4701"/>
+                        </Shape>
+                        <String CONTENT="ding by grinding the crushed herb with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l31" HPOS="2744" VPOS="4723" WIDTH="1985" HEIGHT="130" BASELINE="2748 4823 4729 4805" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2748 4823 2748 4853 4725 4836 4729 4805 4721 4745 4231 4723 4226 4723 4222 4723 4218 4723 4192 4745 3776 4727 3771 4727 3767 4727 3723 4749 3238 4732 3234 4732 3229 4732 3225 4732 3195 4758 2744 4758 2748 4823"/>
+                        </Shape>
+                        <String CONTENT="berries and melted seal-oil. In Kamchatka"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l32" HPOS="2744" VPOS="4844" WIDTH="1985" HEIGHT="126" BASELINE="2748 4940 4729 4927" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2748 4940 2748 4970 4729 4957 4729 4927 4721 4866 4517 4844 4513 4844 4508 4844 4504 4844 4504 4849 4482 4870 4144 4870 4066 4844 4062 4844 4057 4844 4053 4844 3992 4870 3550 4849 3546 4849 3541 4849 3537 4849 3537 4853 3515 4870 2995 4853 2991 4853 2852 4875 2796 4853 2791 4853 2787 4853 2783 4853 2778 4853 2744 4870 2748 4940"/>
+                        </Shape>
+                        <String CONTENT="the pith is taken from the split stems, dried"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l33" HPOS="2744" VPOS="4970" WIDTH="1981" HEIGHT="117" BASELINE="2748 5061 4725 5048" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2748 5061 2748 5087 4721 5074 4725 5048 4716 4992 4070 4970 4066 4970 4062 4970 4057 4970 4057 4974 4053 4974 4040 4992 3420 4974 3416 4974 2744 4996 2748 5061"/>
+                        </Shape>
+                        <String CONTENT="in the sun, and stored away for winter use."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l34" HPOS="2752" VPOS="5100" WIDTH="1973" HEIGHT="104" BASELINE="2757 5178 4725 5165" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2757 5178 2757 5204 4721 5191 4725 5165 4712 5100 2752 5109 2757 5178"/>
+                        </Shape>
+                        <String CONTENT="The fresh leaves of willow-herb are used"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l35" HPOS="2744" VPOS="5213" WIDTH="1977" HEIGHT="112" BASELINE="2748 5299 4721 5286" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2748 5299 2748 5325 4716 5317 4721 5286 4712 5226 2765 5213 2761 5213 2757 5213 2752 5213 2752 5217 2748 5217 2744 5217 2748 5299"/>
+                        </Shape>
+                        <String CONTENT="instead of tea, when the latter is lacking. In"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l36" HPOS="2744" VPOS="5321" WIDTH="1985" HEIGHT="130" BASELINE="2748 5416 4729 5403" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2748 5416 2748 5451 4725 5438 4729 5403 4721 5343 4539 5321 4534 5321 4530 5321 4443 5343 4391 5321 4387 5321 4382 5321 4378 5321 4374 5321 4374 5325 4352 5347 4183 5347 4131 5321 4127 5321 4122 5321 4118 5321 4053 5347 3867 5325 3862 5325 3858 5325 3784 5347 3741 5325 3736 5325 3732 5325 3611 5347 3559 5325 3554 5325 3550 5325 3546 5325 3472 5347 3424 5325 3420 5325 3416 5325 3411 5325 3407 5325 3407 5330 3381 5351 3177 5330 3173 5330 3169 5330 3164 5330 3164 5334 3143 5356 2995 5356 2939 5330 2934 5330 2930 5330 2744 5356 2748 5416"/>
+                        </Shape>
+                        <String CONTENT="northern Kamchatka the Koryak use for food"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l37" HPOS="2739" VPOS="5464" WIDTH="1982" HEIGHT="108" BASELINE="2744 5538 4721 5525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2744 5538 2744 5572 4716 5559 4721 5525 4708 5464 2739 5473 2744 5538"/>
+                        </Shape>
+                        <String CONTENT="the stem of the sweet Heracleum spandilium."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l38" HPOS="1395" VPOS="5564" WIDTH="3334" HEIGHT="134" BASELINE="1400 5668 4729 5642" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 5668 1400 5698 4725 5672 4729 5642 4721 5585 4252 5564 4248 5564 4135 5585 3745 5568 3741 5568 3606 5590 3112 5572 3108 5572 2947 5594 2020 5581 2015 5581 1395 5603 1400 5668"/>
+                        </Shape>
+                        <String CONTENT="Berries as well as roots are used fresh, raw, or cooked in porridge made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l39" HPOS="1183" VPOS="5689" WIDTH="3546" HEIGHT="156" BASELINE="1187 5789 4729 5763" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5789 1192 5845 1304 5819 1591 5841 1595 5841 1599 5841 1604 5841 1634 5819 2124 5832 2128 5832 2397 5811 4677 5819 4682 5819 4686 5819 4690 5819 4729 5793 4729 5763 4721 5698 2943 5689 2939 5689 2934 5689 2848 5711 2354 5694 2349 5694 2219 5715 1833 5698 1829 5698 1825 5698 1747 5724 1183 5724 1187 5789"/>
+                        </Shape>
+                        <String CONTENT="of blood, or of cooked fish or meat. Berries also form an ingredient in puddings"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l40" HPOS="1192" VPOS="5811" WIDTH="3537" HEIGHT="134" BASELINE="1196 5910 4729 5880" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5871 1196 5910 1196 5945 4725 5919 4729 5880 4721 5815 2709 5811 2705 5811 2700 5811 2644 5832 2380 5815 2375 5815 1630 5841 1361 5824 1356 5824 1200 5845 1192 5871"/>
+                        </Shape>
+                        <String CONTENT="made of ground fish-roe, fat, and pounded fish. A favorite dish is furnished"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l41" HPOS="1196" VPOS="5919" WIDTH="3533" HEIGHT="143" BASELINE="1200 6027 4729 5997" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5967 1200 6027 1200 6062 4725 6032 4729 5997 4721 5941 4222 5919 4218 5919 4213 5919 4166 5941 3789 5923 3784 5923 3780 5923 3710 5945 3489 5928 3485 5928 1200 5954 1196 5967"/>
+                        </Shape>
+                        <String CONTENT="by the pounded flesh of sun-dried dog-salmon mixed with seal-oil and blea-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l42" HPOS="1192" VPOS="6045" WIDTH="3542" HEIGHT="130" BASELINE="1196 6144 4734 6123" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 6144 1196 6170 4682 6175 4686 6175 4690 6175 4734 6149 4734 6123 4725 6066 4083 6045 4079 6045 4075 6045 4010 6066 3732 6049 3728 6049 1192 6071 1196 6144"/>
+                        </Shape>
+                        <String CONTENT="berries. This mixture is pounded in wooden trays or dishes with wooden or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l43" HPOS="1192" VPOS="6162" WIDTH="3537" HEIGHT="134" BASELINE="1196 6270 4729 6244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 6270 1196 6296 4725 6274 4729 6244 4721 6183 4209 6162 4205 6162 4101 6183 3975 6166 3971 6166 1192 6192 1196 6270"/>
+                        </Shape>
+                        <String CONTENT="bone pestles. A bone pestle is represented in Fig. 112. The following is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-232_l44" HPOS="1192" VPOS="6283" WIDTH="3537" HEIGHT="156" BASELINE="1196 6383 4729 6361" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 6383 1196 6439 4729 6409 4729 6361 4721 6305 4023 6283 4018 6283 3871 6305 3364 6287 3359 6287 3355 6287 3294 6309 1296 6300 1291 6300 1192 6322 1196 6383"/>
+                        </Shape>
+                        <String CONTENT="a list of the principal berries used: Empetrum nigrum, Vaccinium uliginosum,"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

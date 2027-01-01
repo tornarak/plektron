@@ -1,0 +1,4 @@
+{"page": [6000, 7800], "fixes": [
+  {"op": "drop", "line": [4595, 2786, 4660, 2916], "note": "line 15 (text ']', x 4595-4660, same row as line 14) is a second number on the printed line now boxed whole as line 14", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [1148, 2816, 4586, 2912], "to": [1148, 2786, 4790, 2916], "note": "the line ends '...near-sighted people. I'; the final 'I' is part of the same printed row and stands at x 4595-4660, outside line 14's box, so line 14's box must run round the whole row", "by": "model:deepseek-v4p1-flash-1214"}
+]}

@@ -1,0 +1,11 @@
+{"ref": "1-081",
+ "reviewed": {"file": "mz/zones/koryak-1-081.xml",
+              "bands_sha256": "f6a122e9be6e7435581241807fd731a94271922c272d10730055cdce531c2596",
+              "lines_sha256": "0230c2870a4d2a4ad58b41f3c6d82fdb875ad2f7b4b8e75997455d186d886ced"},
+ "bands": 8,
+ "edits": [
+   {"op": "box-line", "line": 1, "x0": 4565, "y0": 1083, "x1": 4740, "y1": 1212,
+    "why": "the page-number box (hpos 4641, width 34) holds only the '5' (its OCR text is '5'); the zoom at 4x shows the '7' of the folio '57' standing beside it at ~4686-4729 and in no line, so the box is drawn round the whole printed number, edges on bare paper"}
+ ],
+ "notes": [],
+ "questions": []}

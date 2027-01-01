@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-278.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-278.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-278" HPOS="1213" VPOS="1191" WIDTH="3551" HEIGHT="5261"><TextLine ID="mz_2-278_l1" HPOS="1244" VPOS="1191" WIDTH="216" HEIGHT="135" BASELINE="1244 1274 1460 1274" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 1200 1244 1204 1244 1274 1244 1300 1374 1326 1378 1326 1382 1326 1460 1300 1460 1274 1460 1217 1274 1191 1270 1191 1265 1191 1248 1200"/>
+                        </Shape>
+                        <String CONTENT="614"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l2" HPOS="2393" VPOS="1213" WIDTH="1213" HEIGHT="108" BASELINE="2393 1282 3606 1282" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3563 1217 3550 1213 2393 1213 2393 1282 2393 1321 3606 1313 3606 1282 3606 1239 3563 1217"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l3" HPOS="1226" VPOS="1395" WIDTH="3538" HEIGHT="139" BASELINE="1231 1490 4764 1482" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4695 1417 4651 1417 4608 1412 4595 1412 4586 1417 3593 1395 3589 1395 3338 1417 2995 1395 2991 1395 2986 1395 2921 1421 2813 1399 2809 1399 2804 1399 2735 1421 2653 1399 2648 1399 2644 1399 2640 1399 2583 1421 2540 1399 2536 1399 2531 1399 2384 1421 2263 1399 2258 1399 2150 1421 1950 1399 1946 1399 1825 1421 1625 1399 1621 1399 1617 1399 1612 1399 1582 1425 1226 1425 1231 1490 1231 1512 2566 1534 2570 1534 4760 1508 4764 1482 4755 1421 4738 1417 4695 1417"/>
+                        </Shape>
+                        <String CONTENT="are no beds of ore, depend, in the development of blacksmithing, upon the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l4" HPOS="1226" VPOS="1516" WIDTH="3529" HEIGHT="122" BASELINE="1231 1612 4755 1599" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 1612 1231 1638 4751 1625 4755 1599 4747 1538 3580 1516 3576 1516 3572 1516 3507 1538 1270 1525 1265 1525 1261 1525 1257 1525 1226 1538 1231 1612"/>
+                        </Shape>
+                        <String CONTENT="tribes that know how to smelt iron from ore.¹ Excepting the Yakut, who"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l5" HPOS="1231" VPOS="1659" WIDTH="3529" HEIGHT="100" BASELINE="1235 1728 4760 1720" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 1728 1235 1759 4755 1750 4760 1720 4747 1659 1231 1664 1235 1728"/>
+                        </Shape>
+                        <String CONTENT="came to the north in comparatively recent times, the civilized nations nearest"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l6" HPOS="1231" VPOS="1754" WIDTH="3524" HEIGHT="143" BASELINE="1235 1850 4755 1837" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 1850 1235 1876 1903 1897 1907 1897 1911 1897 1916 1897 1950 1876 2297 1893 2302 1893 2501 1871 2813 1893 2817 1893 2978 1871 3008 1893 3013 1893 3017 1893 3021 1893 3151 1871 3932 1889 3936 1889 3940 1889 3945 1889 3975 1867 4144 1867 4174 1889 4179 1889 4183 1889 4187 1893 4716 1893 4716 1889 4721 1889 4725 1889 4755 1863 4755 1837 4747 1780 3697 1754 3693 1754 3572 1780 3463 1759 3459 1759 3134 1780 3030 1759 3026 1759 3021 1759 2969 1780 2943 1759 2939 1759 2934 1759 2527 1759 2523 1759 2518 1759 2514 1759 2479 1780 2228 1763 2223 1763 2219 1763 2215 1763 2180 1785 1599 1763 1595 1763 1591 1763 1547 1785 1426 1763 1421 1763 1231 1789 1235 1850"/>
+                        </Shape>
+                        <String CONTENT="to the Koryak that have developed the art of metallurgy — the Japanese"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l7" HPOS="1226" VPOS="1884" WIDTH="3525" HEIGHT="113" BASELINE="1231 1971 4751 1958" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 1971 1231 1997 4747 1993 4751 1958 4742 1893 1369 1884 1365 1884 1226 1906 1231 1971"/>
+                        </Shape>
+                        <String CONTENT="and Chinese — were separated from them by tribes which, even if they did"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l8" HPOS="1226" VPOS="2001" WIDTH="3534" HEIGHT="131" BASELINE="1231 2084 4760 2075" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2084 1231 2132 3550 2110 4716 2127 4721 2127 4725 2127 4729 2127 4760 2106 4760 2075 4751 2006 1317 2001 1313 2001 1309 2001 1226 2023 1231 2084"/>
+                        </Shape>
+                        <String CONTENT="adopt from the former the art of blacksmithing, did not learn the art of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l9" HPOS="1235" VPOS="2119" WIDTH="3516" HEIGHT="121" BASELINE="1235 2205 4751 2205" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 2205 1235 2231 4747 2240 4751 2205 4751 2145 4578 2119 4573 2119 4387 2140 4252 2119 4248 2119 4244 2119 4170 2140 4079 2119 4075 2119 4070 2119 3563 2140 3385 2119 3381 2119 3186 2140 3156 2119 3151 2119 3147 2119 2921 2119 2917 2119 2796 2140 2679 2119 2674 2119 2670 2119 2666 2119 2631 2140 2540 2119 2536 2119 2531 2119 2527 2119 2523 2119 2484 2145 2223 2145 2150 2119 2145 2119 2141 2119 2137 2119 2085 2140 1972 2119 1968 2119 1963 2119 1890 2140 1686 2119 1682 2119 1486 2140 1330 2119 1326 2119 1322 2119 1235 2140 1235 2205"/>
+                        </Shape>
+                        <String CONTENT="mining. Thus, leaving out the Kamchadal, — from a technical point of view,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l10" HPOS="1231" VPOS="2262" WIDTH="3524" HEIGHT="95" BASELINE="1231 2322 4755 2322" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2322 1231 2357 4755 2357 4755 2322 4755 2262 1231 2262 1231 2322"/>
+                        </Shape>
+                        <String CONTENT="evidently a tribe less gifted than the Koryak, — the Koryak were separated"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l11" HPOS="1226" VPOS="2361" WIDTH="3521" HEIGHT="117" BASELINE="1231 2448 4747 2435" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2448 1231 2478 4742 2465 4747 2435 4738 2366 1252 2361 1248 2361 1244 2361 1239 2361 1239 2366 1226 2374 1231 2448"/>
+                        </Shape>
+                        <String CONTENT="from the Japanese by the Ainu and Gilyak, who, as Schrenck has proved,²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l12" HPOS="1226" VPOS="2496" WIDTH="3529" HEIGHT="99" BASELINE="1226 2561 4755 2561" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 2561 1226 2595 4755 2595 4755 2561 4755 2500 1226 2496 1226 2561"/>
+                        </Shape>
+                        <String CONTENT="had acquired the blacksmith’s art from the Japanese. From the Chinese and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l13" HPOS="1218" VPOS="2591" WIDTH="2852" HEIGHT="126" BASELINE="1222 2686 4070 2673" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 2686 1222 2717 4066 2708 4070 2673 4062 2613 3411 2591 3407 2591 3403 2591 3359 2613 3255 2591 3251 2591 3247 2591 3242 2591 3221 2613 3177 2591 3173 2591 3169 2591 3164 2591 3104 2621 2505 2621 2475 2595 2471 2595 2466 2595 2176 2595 2171 2595 2167 2595 2163 2595 2163 2600 2158 2600 2141 2621 2059 2600 2054 2600 2050 2600 2046 2600 1981 2621 1521 2600 1517 2600 1513 2600 1439 2621 1252 2600 1248 2600 1244 2600 1239 2600 1218 2613 1222 2686"/>
+                        </Shape>
+                        <String CONTENT="from the Yakut the Koryak were separated by Tungus tribes."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l14" HPOS="1434" VPOS="2721" WIDTH="3321" HEIGHT="117" BASELINE="1439 2808 4755 2799" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1439 2808 1439 2838 4755 2825 4755 2799 4747 2738 1482 2721 1478 2721 1473 2721 1434 2738 1439 2808"/>
+                        </Shape>
+                        <String CONTENT="According to historical data, the first Russian conquerors of Siberia not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l15" HPOS="1218" VPOS="2834" WIDTH="3533" HEIGHT="125" BASELINE="1222 2929 4751 2916" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 2929 1222 2959 4747 2951 4751 2916 4742 2855 3684 2834 3680 2834 3563 2855 2397 2838 2393 2838 1218 2860 1222 2929"/>
+                        </Shape>
+                        <String CONTENT="infrequently had blacksmiths in their parties; but when compelled to work"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l16" HPOS="1226" VPOS="2985" WIDTH="3521" HEIGHT="91" BASELINE="1226 3046 4747 3046" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 3046 1226 3076 4747 3076 4747 3046 4747 2985 1226 2985 1226 3046"/>
+                        </Shape>
+                        <String CONTENT="ores, they often had recourse to natives expert in this line of work, such as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l17" HPOS="1218" VPOS="3072" WIDTH="3529" HEIGHT="121" BASELINE="1222 3167 4747 3154" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3167 1222 3193 4742 3189 4747 3154 4738 3098 3958 3072 3953 3072 3949 3072 3858 3094 3806 3072 3802 3072 3797 3072 3793 3072 3789 3072 3750 3098 3472 3098 3260 3076 3255 3076 2748 3098 2635 3076 2631 3076 2627 3076 2540 3098 2453 3076 2449 3076 2445 3076 2440 3076 2388 3102 2341 3081 2336 3081 2332 3081 1738 3102 1443 3081 1439 3081 1434 3081 1382 3102 1261 3081 1257 3081 1252 3081 1248 3081 1218 3098 1222 3167"/>
+                        </Shape>
+                        <String CONTENT="the Tartar and Yakut.³ In the seventeenth century the higher authorities"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l18" HPOS="1222" VPOS="3215" WIDTH="3525" HEIGHT="117" BASELINE="1226 3276 4747 3284" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 3276 1222 3310 1248 3328 1252 3328 1257 3328 1261 3328 2926 3310 2991 3332 2995 3332 3000 3332 4742 3310 4747 3284 4742 3224 1226 3215 1226 3276"/>
+                        </Shape>
+                        <String CONTENT="of Siberia more than once addressed to the Moscow Government requests to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l19" HPOS="1218" VPOS="3315" WIDTH="1534" HEIGHT="129" BASELINE="1222 3397 2752 3405" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3397 1218 3431 1235 3444 1239 3444 1244 3444 1248 3444 2748 3427 2752 3405 2752 3345 2674 3319 2670 3319 2419 3319 2414 3319 2410 3319 2406 3319 2406 3323 2384 3340 2236 3319 2232 3319 2024 3340 1565 3340 1530 3315 1526 3315 1521 3315 1517 3315 1222 3332 1222 3397"/>
+                        </Shape>
+                        <String CONTENT="send “experts on ores” to Siberia."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l20" HPOS="1434" VPOS="3431" WIDTH="3317" HEIGHT="139" BASELINE="1439 3514 4751 3522" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1439 3514 1434 3544 1452 3561 1452 3566 1456 3566 1460 3566 1465 3566 2865 3548 3099 3570 3104 3570 4747 3548 4751 3522 4747 3462 4443 3436 4439 3436 4434 3436 4343 3457 4222 3436 3984 3436 3979 3436 3975 3436 3971 3436 3949 3457 3862 3436 3858 3436 3854 3436 3849 3436 3793 3457 3676 3436 3671 3436 3572 3457 3546 3436 3541 3436 3537 3436 3533 3436 3303 3457 2787 3457 2757 3431 2752 3431 2748 3431 2744 3431 2562 3453 2345 3431 2341 3431 2336 3431 2276 3453 2176 3431 2171 3431 2167 3431 2119 3457 1924 3457 1898 3431 1894 3431 1890 3431 1885 3431 1881 3431 1825 3453 1439 3449 1439 3514"/>
+                        </Shape>
+                        <String CONTENT="During the early times of the conquest of Siberia, the Russian Govern-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l21" HPOS="1218" VPOS="3557" WIDTH="3524" HEIGHT="117" BASELINE="1222 3644 4742 3635" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3644 1222 3674 4738 3665 4742 3635 4734 3579 3095 3557 3091 3557 2960 3579 1439 3561 1434 3561 1218 3583 1222 3644"/>
+                        </Shape>
+                        <String CONTENT="ment forbade the selling of arms, powder, and lead to those natives who"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l22" HPOS="1222" VPOS="3674" WIDTH="3525" HEIGHT="121" BASELINE="1226 3765 4747 3756" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 3765 1226 3795 4742 3787 4747 3756 4738 3696 3026 3674 3021 3674 3017 3674 2969 3696 2089 3678 2085 3678 1222 3700 1226 3765"/>
+                        </Shape>
+                        <String CONTENT="were as yet unpacified. Krasheninnikoff says of the Kamchadal⁴ that it was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l23" HPOS="1218" VPOS="3813" WIDTH="3524" HEIGHT="99" BASELINE="1222 3878 4742 3886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3878 1218 3904 4734 3912 4742 3886 4738 3821 1222 3813 1222 3878"/>
+                        </Shape>
+                        <String CONTENT="forbidden to sell them iron tools and copper dishes, lest they might make"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l24" HPOS="1222" VPOS="3943" WIDTH="3525" HEIGHT="91" BASELINE="1222 4003 4747 4003" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4003 1222 4034 4747 4034 4747 4003 4747 3943 1222 3943 1222 4003"/>
+                        </Shape>
+                        <String CONTENT="side-arms for use against the Russians. Such conditions could not advance"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l25" HPOS="1222" VPOS="4064" WIDTH="3525" HEIGHT="91" BASELINE="1222 4125 4747 4125" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4125 1222 4155 4747 4155 4747 4125 4747 4064 1222 4064 1222 4125"/>
+                        </Shape>
+                        <String CONTENT="the development of the art of metal-working among those natives of Siberia"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l26" HPOS="1218" VPOS="4173" WIDTH="2688" HEIGHT="117" BASELINE="1222 4238 3906 4246" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4238 1218 4264 1252 4285 1257 4285 1261 4285 1265 4285 2531 4268 2557 4290 2562 4290 2566 4290 2570 4290 3901 4268 3906 4246 3901 4181 1222 4173 1222 4238"/>
+                        </Shape>
+                        <String CONTENT="who previous to that period had not been familiar with it."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l27" HPOS="1439" VPOS="4277" WIDTH="3303" HEIGHT="117" BASELINE="1439 4359 4742 4359" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1439 4359 1439 4394 4742 4394 4742 4359 4742 4298 4673 4277 4669 4277 4664 4277 4660 4277 4586 4298 4447 4277 4443 4277 4300 4298 4248 4277 4244 4277 4239 4277 4131 4298 4010 4277 4005 4277 4001 4277 3997 4277 3966 4303 3533 4303 3286 4277 3281 4277 3277 4277 3221 4298 3117 4277 3112 4277 2718 4298 2683 4277 2679 4277 2674 4277 2367 4277 2362 4277 2358 4277 2354 4277 2319 4298 2197 4277 2193 4277 2189 4277 2128 4298 2020 4277 2015 4277 2011 4277 2007 4277 1972 4303 1612 4303 1473 4277 1469 4277 1465 4277 1460 4277 1439 4290 1439 4359"/>
+                        </Shape>
+                        <String CONTENT="Of course, the blacksmith’s art could develop among the Koryak only"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l28" HPOS="1218" VPOS="4398" WIDTH="3529" HEIGHT="117" BASELINE="1218 4485 4747 4485" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 4485 1218 4515 4747 4515 4747 4485 4747 4420 4621 4398 4617 4398 4612 4398 4608 4398 4578 4424 4092 4424 4027 4398 4023 4398 4018 4398 3793 4420 3697 4398 3693 4398 3689 4398 3537 4420 3476 4398 3472 4398 3468 4398 3299 4420 3212 4398 3208 4398 3203 4398 3199 4398 3195 4398 3164 4420 3073 4398 3069 4398 3065 4398 3060 4398 3000 4420 2939 4398 2934 4398 2930 4398 2787 4420 2696 4398 2692 4398 2687 4398 2245 4420 2150 4398 2145 4398 2141 4398 1981 4420 1946 4398 1942 4398 1937 4398 1703 4398 1699 4398 1695 4398 1634 4420 1534 4398 1530 4398 1526 4398 1439 4420 1296 4398 1291 4398 1287 4398 1218 4420 1218 4485"/>
+                        </Shape>
+                        <String CONTENT="after the Russians began to sell tools freely and to import iron as material"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l29" HPOS="1218" VPOS="4515" WIDTH="3524" HEIGHT="121" BASELINE="1222 4606 4742 4593" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4606 1222 4636 4738 4623 4742 4593 4734 4537 3576 4515 3572 4515 3567 4515 3563 4515 3537 4537 2471 4519 2466 4519 2462 4519 2384 4545 1218 4545 1222 4606"/>
+                        </Shape>
+                        <String CONTENT="for manufacturing tools. At present the Russian Government, among other"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l30" HPOS="1218" VPOS="4636" WIDTH="3529" HEIGHT="117" BASELINE="1222 4727 4747 4719" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4727 1222 4753 4742 4745 4747 4719 4738 4658 2982 4636 2978 4636 2973 4636 2904 4658 1257 4641 1252 4641 1248 4641 1244 4641 1218 4654 1222 4727"/>
+                        </Shape>
+                        <String CONTENT="things, keeps bar and block iron and tools in the depot established in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l31" HPOS="1226" VPOS="4753" WIDTH="3516" HEIGHT="122" BASELINE="1226 4840 4742 4840" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4840 1226 4875 4742 4875 4742 4840 4742 4775 4686 4753 4682 4753 4677 4753 4673 4753 4625 4779 4352 4779 4304 4753 4300 4753 4296 4753 4070 4775 4036 4753 4031 4753 4027 4753 4023 4753 4018 4753 4014 4753 3984 4775 3936 4753 3932 4753 3927 4753 3923 4753 3849 4775 3776 4753 3771 4753 3767 4753 3645 4775 3598 4753 3593 4753 3589 4753 3585 4753 3580 4753 3546 4775 3498 4753 3494 4753 3489 4753 3485 4753 3411 4775 3216 4753 3212 4753 3069 4775 3017 4753 3013 4753 3008 4753 3004 4753 2952 4775 2900 4753 2895 4753 2891 4753 2618 4775 2497 4753 2492 4753 2488 4753 2484 4753 2453 4779 2254 4779 2158 4753 2154 4753 2150 4753 2028 4775 1916 4753 1911 4753 1907 4753 1903 4753 1872 4775 1664 4753 1660 4753 1417 4775 1300 4753 1296 4753 1291 4753 1226 4775 1226 4840"/>
+                        </Shape>
+                        <String CONTENT="village of Kushka (the residence of the chief of the district), at the mouth"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l32" HPOS="1218" VPOS="4870" WIDTH="3524" HEIGHT="135" BASELINE="1222 4953 4742 4961" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4953 1218 4987 1244 5005 1248 5005 1252 5005 1257 5005 4738 4987 4742 4961 4738 4901 3841 4875 3836 4875 3728 4896 3572 4875 3567 4875 3416 4896 3299 4875 3294 4875 3065 4896 3034 4875 3030 4875 3026 4875 3021 4875 2822 4892 2787 4870 2783 4870 2778 4870 2774 4870 2653 4892 2492 4870 2488 4870 2484 4870 2432 4892 2076 4870 2072 4870 1955 4892 1807 4870 1803 4870 1222 4888 1222 4953"/>
+                        </Shape>
+                        <String CONTENT="of the Gishiga River, to be sold to the natives of the Gishiga district at a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l33" HPOS="1218" VPOS="4996" WIDTH="3520" HEIGHT="134" BASELINE="1222 5083 4738 5074" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 5083 1222 5130 4734 5113 4738 5074 4729 5018 2978 4996 2973 4996 2856 5018 1322 5000 1317 5000 1218 5022 1222 5083"/>
+                        </Shape>
+                        <String CONTENT="price equal to the cost price in Vladivostok plus transport expenses by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l34" HPOS="1218" VPOS="5113" WIDTH="901" HEIGHT="117" BASELINE="1222 5195 2119 5204" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 5195 1218 5221 2111 5230 2119 5204 2115 5139 1976 5113 1972 5113 1222 5126 1222 5195"/>
+                        </Shape>
+                        <String CONTENT="steamer to Gishiga."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l35" HPOS="1439" VPOS="5234" WIDTH="3308" HEIGHT="117" BASELINE="1439 5321 4747 5321" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1439 5321 1439 5351 4747 5351 4747 5321 4747 5260 4634 5234 4630 5234 4500 5260 4157 5260 4131 5234 4127 5234 4122 5234 4118 5234 4114 5234 4023 5256 3919 5234 3719 5234 3715 5234 3710 5234 3706 5234 3676 5256 3533 5234 3225 5234 3221 5234 3216 5234 3212 5234 3182 5256 3138 5234 3134 5234 3130 5234 3013 5256 2869 5234 2865 5234 2861 5234 2770 5256 2683 5234 2679 5234 2674 5234 2566 5256 1439 5247 1439 5321"/>
+                        </Shape>
+                        <String CONTENT="It is difficult to say exactly when blacksmithing developed as a regular"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l36" HPOS="1218" VPOS="5369" WIDTH="3524" HEIGHT="112" BASELINE="1218 5442 4742 5442" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5442 1218 5468 4738 5481 4742 5442 4742 5377 1218 5369 1218 5442"/>
+                        </Shape>
+                        <String CONTENT="home industry among the Koryak. We find the first printed data concerning"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l37" HPOS="1218" VPOS="5473" WIDTH="3524" HEIGHT="121" BASELINE="1218 5564 4742 5564" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5564 1218 5594 4742 5594 4742 5564 4742 5499 4634 5473 4630 5473 4625 5473 4578 5494 4265 5473 4261 5473 3966 5494 3849 5473 3845 5473 3611 5494 3550 5473 3546 5473 3541 5473 3537 5473 3489 5494 3442 5473 3437 5473 3433 5473 3307 5494 3247 5473 3242 5473 3238 5473 3234 5473 3173 5494 3039 5473 3034 5473 3030 5473 2939 5494 2709 5473 2705 5473 2700 5473 2627 5494 2557 5473 2553 5473 2549 5473 2544 5473 2475 5494 2332 5473 2328 5473 2215 5494 2171 5473 2167 5473 2163 5473 2158 5473 2102 5494 1989 5473 1985 5473 1981 5473 1976 5473 1946 5499 1773 5499 1742 5473 1738 5473 1734 5473 1443 5473 1439 5473 1335 5494 1274 5473 1270 5473 1265 5473 1261 5473 1218 5494 1218 5564"/>
+                        </Shape>
+                        <String CONTENT="the Koryak as blacksmiths in Dittmar’s⁵ descriptions. These refer to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l38" HPOS="1222" VPOS="5594" WIDTH="1530" HEIGHT="121" BASELINE="1222 5681 2752 5681" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 5681 1222 5715 2752 5715 2752 5681 2752 5620 2336 5620 2289 5594 2284 5594 2280 5594 2028 5616 1955 5594 1950 5594 1946 5594 1799 5616 1747 5594 1742 5594 1738 5594 1734 5594 1729 5594 1703 5616 1647 5594 1643 5594 1638 5594 1526 5616 1322 5594 1317 5594 1313 5594 1222 5616 1222 5681"/>
+                        </Shape>
+                        <String CONTENT="middle of the nineteenth century."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l39" HPOS="1430" VPOS="5945" WIDTH="3317" HEIGHT="113" BASELINE="1434 6001 4747 6014" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 6001 1430 6045 4738 6058 4747 6014 4742 5958 1434 5945 1434 6001"/>
+                        </Shape>
+                        <String CONTENT="¹ On the location of iron-beds in the Kamchadal and Koryak territories, see Krasheninnikoff, I, p. 304; Pal-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l40" HPOS="1213" VPOS="6032" WIDTH="2116" HEIGHT="104" BASELINE="1218 6092 3329 6105" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 6092 1213 6123 3320 6136 3329 6105 3329 6045 1218 6032 1218 6092"/>
+                        </Shape>
+                        <String CONTENT="las, Neue nordische Beiträge, 1793, V, p. 271; Dittmar, pp. 281, 363."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l41" HPOS="1426" VPOS="6114" WIDTH="819" HEIGHT="95" BASELINE="1430 6170 2245 6175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 6170 1426 6201 2236 6209 2245 6175 2241 6118 1430 6114 1430 6170"/>
+                        </Shape>
+                        <String CONTENT="² See Schrenck, II, p. 255."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l42" HPOS="1434" VPOS="6183" WIDTH="2125" HEIGHT="113" BASELINE="1439 6240 3559 6253" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1439 6240 1434 6283 3550 6296 3559 6253 3554 6196 1439 6183 1439 6240"/>
+                        </Shape>
+                        <String CONTENT="³ See, for example, Slovtzoff, Historical Survey of Siberia, pp. 43, 88."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l43" HPOS="1426" VPOS="6261" WIDTH="997" HEIGHT="113" BASELINE="1430 6318 2423 6335" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 6318 1426 6357 2414 6374 2423 6335 2419 6279 1430 6261 1430 6318"/>
+                        </Shape>
+                        <String CONTENT="⁴ See Krasheninnikoff, II, p. 48."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-278_l44" HPOS="1421" VPOS="6344" WIDTH="1089" HEIGHT="108" BASELINE="1426 6400 2510 6413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1426 6400 1421 6439 2501 6452 2510 6413 2505 6357 1426 6344 1426 6400"/>
+                        </Shape>
+                        <String CONTENT="⁵ See Dittmar, Die Koräken, p. 11."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

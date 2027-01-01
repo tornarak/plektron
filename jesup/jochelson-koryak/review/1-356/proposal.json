@@ -1,0 +1,83 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "312"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "daughter.” But Crab whispered, “Keep your peace; do not answer until he"
+  },
+  "3": {
+   "text": "offers his other daughter.”",
+   "second": {
+    "81": {
+     "read": "daughter.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "After a while Big-Raven sang again, “Oh! I am indeed very thirsty!"
+  },
+  "5": {
+   "text": "If anybody gives me to drink, I will give him my daughter An˙aˊrukča-ñaˊut.” —",
+   "native": "An˙aˊrukča-ñaˊut",
+   "resolved": "˙ = U+02D9 | ˊ = U+02CA | ̌ = c+U+030C | ̃ = n+U+0303",
+   "second": {
+    "86": {
+     "read": "An˙aˊrukča-ñaˊut.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "“Now,” said Crab, “give him to drink.” They gave him water, and with one"
+  },
+  "7": {
+   "text": "draught he emptied the bucket. “This is not enough,” said he. “I shall go"
+  },
+  "8": {
+   "text": "to the river.” He went to the river, and drank it dry. “Now,” said he,"
+  },
+  "9": {
+   "text": "“carry me back to my village.”"
+  },
+  "10": {
+   "text": "They took him to his house; and he said to his daughters, “Do not be"
+  },
+  "11": {
+   "text": "angry with me, O my daughters! I have promised to give away both of you.”"
+  },
+  "12": {
+   "text": "Emeˊmqut married one; and White-Whale-Man (Sisiˊsan¹), the other. Big-",
+   "native": "Emeˊmqut Sisiˊsan",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "69": {
+     "read": "(Sisiˊsan ¹),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "Raven vomited the water, and created rivers out of it. That’s all."
+  },
+  "14": {
+   "text": "Told in the village of Voyampolka."
+  },
+  "15": {
+   "text": "¹ Emeˊmqut and White-Whale-Man are Crab’s children. They have the same names as the son and",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "16": {
+   "text": "brother-in-law of Big-Raven (see p. 21, Footnote 6)."
+  }
+ }
+}

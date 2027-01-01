@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-323.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-323.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-323" HPOS="1153" VPOS="1170" WIDTH="3563" HEIGHT="5269"><TextLine ID="mz_2-323_l2" HPOS="2341" VPOS="1187" WIDTH="1209" HEIGHT="104" BASELINE="2341 1256 3550 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3511 1187 2375 1187 2341 1256 2341 1291 3546 1287 3550 1252 3541 1230 3511 1187"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l1" HPOS="4517" VPOS="1170" WIDTH="182" HEIGHT="134" BASELINE="4521 1248 4699 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4695 1191 4651 1183 4608 1178 4578 1170 4521 1170 4521 1248 4517 1269 4604 1304 4608 1304 4612 1304 4617 1304 4695 1278 4699 1256 4699 1191 4695 1191"/>
+                        </Shape>
+                        <String CONTENT="657"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l3" HPOS="1174" VPOS="1399" WIDTH="3538" HEIGHT="96" BASELINE="1174 1460 4712 1460" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 1460 1174 1486 4703 1495 4712 1460 4708 1399 1174 1399 1174 1460"/>
+                        </Shape>
+                        <String CONTENT="two classes of carvings, the religious and the realistic, there are, of course,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l4" HPOS="1174" VPOS="1503" WIDTH="3534" HEIGHT="109" BASELINE="1179 1573 4708 1581" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 1573 1174 1603 4699 1612 4708 1581 4703 1516 1179 1503 1179 1573"/>
+                        </Shape>
+                        <String CONTENT="intermediate stages, especially in carvings that serve practical purposes; but,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l5" HPOS="1174" VPOS="1633" WIDTH="3542" HEIGHT="100" BASELINE="1174 1698 4716 1698" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 1698 1174 1733 4716 1733 4716 1698 4716 1638 1174 1633 1174 1698"/>
+                        </Shape>
+                        <String CONTENT="in so far as realistic sculpture aims to afford pleasure, it has a development"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l6" HPOS="1170" VPOS="1728" WIDTH="3299" HEIGHT="122" BASELINE="1174 1819 4469 1811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 1819 1174 1850 4465 1845 4469 1811 4460 1754 4183 1728 4179 1728 4174 1728 4088 1750 4040 1728 4036 1728 4031 1728 4027 1728 4023 1728 3992 1754 3802 1754 3750 1728 3745 1728 3741 1728 3736 1728 3667 1750 3611 1728 3606 1728 3602 1728 3368 1750 3320 1728 3316 1728 3312 1728 3307 1728 3225 1750 3156 1728 3151 1728 3147 1728 3143 1728 3091 1750 3034 1728 3030 1728 3026 1728 2791 1754 2601 1733 2596 1733 2592 1733 2514 1754 1820 1733 1816 1733 1812 1733 1725 1754 1196 1733 1192 1733 1187 1733 1183 1733 1183 1737 1170 1746 1174 1819"/>
+                        </Shape>
+                        <String CONTENT="independent of religion: its only source is in the æsthetic need of man."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l7" HPOS="1382" VPOS="1850" WIDTH="3334" HEIGHT="121" BASELINE="1387 1941 4716 1932" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 1941 1387 1971 4712 1962 4716 1932 4708 1871 3056 1850 3052 1850 3047 1850 3043 1850 3008 1871 1417 1854 1413 1854 1408 1854 1404 1854 1382 1867 1387 1941"/>
+                        </Shape>
+                        <String CONTENT="Of course, all our wants, both material and spiritual, influence each other"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l8" HPOS="1166" VPOS="1975" WIDTH="3546" HEIGHT="113" BASELINE="1170 2062 4712 2054" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 2062 1170 2088 4708 2080 4712 2054 4703 1993 1209 1975 1205 1975 1200 1975 1196 1975 1166 1988 1170 2062"/>
+                        </Shape>
+                        <String CONTENT="to a certain extent. So religious ideas have almost always influenced the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l9" HPOS="1166" VPOS="2097" WIDTH="3550" HEIGHT="126" BASELINE="1170 2184 4716 2171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 2184 1170 2210 3528 2223 3533 2223 3715 2201 4712 2201 4716 2171 4708 2110 1222 2097 1218 2097 1213 2097 1166 2114 1170 2184"/>
+                        </Shape>
+                        <String CONTENT="character of art, and the influence has generally been detrimental.¹ I even"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l10" HPOS="1170" VPOS="2214" WIDTH="3542" HEIGHT="126" BASELINE="1174 2301 4712 2288" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 2301 1174 2340 4708 2318 4712 2288 4703 2231 2354 2214 2349 2214 2345 2214 2302 2236 1526 2218 1521 2218 1170 2240 1174 2301"/>
+                        </Shape>
+                        <String CONTENT="go so far as to think that the symbolic tendency in the plastic art of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l11" HPOS="1170" VPOS="2327" WIDTH="3542" HEIGHT="125" BASELINE="1174 2422 4712 2413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 2422 1174 2452 4708 2444 4712 2413 4703 2353 4408 2327 4404 2327 4400 2327 4395 2327 4365 2353 3819 2353 3750 2327 3745 2327 3741 2327 3203 2348 3125 2327 3121 2327 3117 2327 2995 2348 2947 2327 2943 2327 2939 2327 2934 2327 2874 2353 2791 2331 2787 2331 2783 2331 2778 2331 2731 2357 2458 2357 2410 2331 2406 2331 2401 2331 2293 2353 2245 2331 2241 2331 2236 2331 2232 2331 2145 2353 2098 2331 2093 2331 2089 2331 1170 2348 1174 2422"/>
+                        </Shape>
+                        <String CONTENT="Indians of the North Pacific coast is also due, to a certain extent, to religious"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l12" HPOS="1166" VPOS="2448" WIDTH="3546" HEIGHT="117" BASELINE="1170 2535 4712 2526" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 2535 1170 2565 4708 2561 4712 2526 4703 2470 3095 2448 3091 2448 2813 2474 1166 2474 1170 2535"/>
+                        </Shape>
+                        <String CONTENT="ideas. The symbolism of these Indians in sculpture is a perversion of true"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l13" HPOS="1166" VPOS="2587" WIDTH="3542" HEIGHT="121" BASELINE="1170 2652 4708 2660" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 2652 1166 2678 1244 2704 1248 2704 1252 2704 2748 2686 2982 2708 2986 2708 4703 2686 4708 2660 4703 2595 1170 2587 1170 2652"/>
+                        </Shape>
+                        <String CONTENT="realistic art. The high technique displayed by Indian artists in their carvings"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l14" HPOS="1166" VPOS="2695" WIDTH="3546" HEIGHT="117" BASELINE="1170 2777 4712 2769" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 2777 1170 2812 4708 2803 4712 2769 4703 2712 1248 2695 1244 2695 1239 2695 1166 2717 1170 2777"/>
+                        </Shape>
+                        <String CONTENT="of masks, helmets, and other articles, clearly proves that realistic represen-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l15" HPOS="1170" VPOS="2816" WIDTH="2172" HEIGHT="113" BASELINE="1170 2890 3342 2890" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 2890 1170 2929 3342 2929 3342 2890 3338 2816 1170 2829 1170 2890"/>
+                        </Shape>
+                        <String CONTENT="tations of animals are not beyond their power.²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l16" HPOS="1387" VPOS="2951" WIDTH="3325" HEIGHT="104" BASELINE="1387 3011 4712 3011" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 3011 1387 3055 4712 3055 4712 3011 4712 2951 1387 2951 1387 3011"/>
+                        </Shape>
+                        <String CONTENT="Professor Boas explains the symbolic tendency of the Northwestern Indians"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l17" HPOS="1166" VPOS="3072" WIDTH="3542" HEIGHT="100" BASELINE="1166 3137 4708 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 3137 1166 3163 4703 3172 4708 3137 4708 3076 1166 3072 1166 3137"/>
+                        </Shape>
+                        <String CONTENT="by the dependence of the art of sculpture on the material, — that is, that,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l18" HPOS="1161" VPOS="3172" WIDTH="3551" HEIGHT="117" BASELINE="1161 3258 4712 3245" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3258 1161 3289 4708 3276 4712 3245 4703 3189 2345 3172 2341 3172 2145 3193 1213 3176 1209 3176 1205 3176 1183 3185 1161 3258"/>
+                        </Shape>
+                        <String CONTENT="since it serves for decorative purposes, the subject to be represented is more"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l19" HPOS="1161" VPOS="3289" WIDTH="3551" HEIGHT="134" BASELINE="1166 3379 4712 3371" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 3379 1166 3401 2882 3423 2887 3423 2891 3423 2939 3401 4708 3401 4712 3371 4703 3310 3026 3289 3021 3289 3017 3289 2926 3310 1335 3293 1330 3293 1161 3315 1166 3379"/>
+                        </Shape>
+                        <String CONTENT="or less subordinate to the object on which it is shown,³ — but it is quite"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l20" HPOS="1161" VPOS="3410" WIDTH="3547" HEIGHT="130" BASELINE="1161 3496 4708 3488" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3496 1161 3540 4703 3518 4708 3488 4699 3431 3030 3410 3026 3410 2848 3431 1356 3414 1352 3414 1179 3436 1161 3496"/>
+                        </Shape>
+                        <String CONTENT="possible that the symbolism of the carvings made in connection with totem-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l21" HPOS="1161" VPOS="3548" WIDTH="3547" HEIGHT="117" BASELINE="1166 3622 4708 3609" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 3622 1166 3665 4703 3639 4708 3609 4695 3548 1161 3557 1166 3622"/>
+                        </Shape>
+                        <String CONTENT="posts was due to a vague conception, on the part of the artists, of the totem"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l22" HPOS="1161" VPOS="3648" WIDTH="3547" HEIGHT="121" BASELINE="1161 3739 4708 3726" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3739 1161 3769 4703 3756 4708 3726 4699 3670 3554 3648 3550 3648 3546 3648 3541 3648 3511 3670 2453 3652 2449 3652 1179 3678 1161 3739"/>
+                        </Shape>
+                        <String CONTENT="ancestors, whom they imagined now as real animals, and now in anthropo-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l23" HPOS="1161" VPOS="3765" WIDTH="3547" HEIGHT="121" BASELINE="1166 3860 4708 3847" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 3860 1166 3886 4703 3878 4708 3847 4703 3791 4604 3765 4599 3765 4595 3765 4591 3765 4543 3787 3910 3765 3906 3765 3901 3765 3819 3787 3684 3765 3680 3765 3429 3791 2492 3769 2488 3769 2484 3769 2410 3791 2349 3769 2345 3769 2341 3769 2210 3795 1395 3774 1391 3774 1161 3800 1166 3860"/>
+                        </Shape>
+                        <String CONTENT="morphic form. The only features which are essential, therefore, for the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l24" HPOS="1161" VPOS="3891" WIDTH="3547" HEIGHT="117" BASELINE="1161 3977 4708 3969" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3977 1161 4008 4703 3999 4708 3969 4699 3904 1469 3891 1465 3891 1179 3912 1161 3977"/>
+                        </Shape>
+                        <String CONTENT="recognition of the ancestor, are those that are most characteristic of his animal"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l25" HPOS="1161" VPOS="4016" WIDTH="3542" HEIGHT="113" BASELINE="1166 4099 4703 4086" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 4099 1166 4129 4699 4121 4703 4086 4695 4029 1235 4016 1231 4016 1226 4016 1161 4038 1166 4099"/>
+                        </Shape>
+                        <String CONTENT="state, at the expense of the secondary features. The application to the human"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l26" HPOS="1161" VPOS="4125" WIDTH="3547" HEIGHT="121" BASELINE="1166 4216 4708 4207" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 4216 1166 4246 4703 4238 4708 4207 4699 4147 2934 4125 2930 4125 2926 4125 2874 4147 1196 4129 1192 4129 1187 4129 1183 4129 1161 4142 1166 4216"/>
+                        </Shape>
+                        <String CONTENT="face, of the characteristic features of the head of the animal which serves as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l27" HPOS="1157" VPOS="4277" WIDTH="2085" HEIGHT="108" BASELINE="1157 4333 3242 4333" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4333 1157 4368 1183 4385 1187 4385 1192 4385 1196 4385 1200 4385 1252 4363 1526 4385 1530 4385 1534 4385 1582 4363 1716 4385 1721 4385 1725 4385 1799 4363 2072 4385 2076 4385 3034 4363 3186 4385 3190 4385 3195 4385 3242 4359 3242 4333 3242 4277 1157 4277 1157 4333"/>
+                        </Shape>
+                        <String CONTENT="a totem, may be explained in the same way."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l28" HPOS="1369" VPOS="4372" WIDTH="3339" HEIGHT="113" BASELINE="1374 4454 4708 4446" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1374 4454 1374 4485 4703 4476 4708 4446 4699 4389 1421 4372 1417 4372 1413 4372 1369 4389 1374 4454"/>
+                        </Shape>
+                        <String CONTENT="Carvings representing Animals. — In the archæologic remains of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l29" HPOS="1153" VPOS="4485" WIDTH="3555" HEIGHT="121" BASELINE="1157 4576 4708 4567" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4576 1157 4606 4703 4597 4708 4567 4699 4506 2930 4485 2926 4485 2921 4485 2917 4485 2917 4489 2895 4506 1755 4489 1751 4489 1153 4511 1157 4576"/>
+                        </Shape>
+                        <String CONTENT="stone age of the Old and New Worlds we find, among works of primitive"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l30" HPOS="1153" VPOS="4610" WIDTH="3550" HEIGHT="117" BASELINE="1157 4697 4703 4684" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4697 1157 4727 4699 4719 4703 4684 4695 4628 2341 4610 2336 4610 2098 4632 1278 4615 1274 4615 1153 4636 1157 4697"/>
+                        </Shape>
+                        <String CONTENT="art, representations mainly of human figures, and very few of animals. In"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l31" HPOS="1153" VPOS="4723" WIDTH="3546" HEIGHT="126" BASELINE="1157 4818 4699 4805" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4818 1157 4849 4695 4836 4699 4805 4690 4749 3823 4723 3819 4723 3706 4745 3632 4723 3628 4723 3624 4723 3481 4749 3377 4727 3372 4727 2900 4749 2579 4727 2575 4727 2570 4727 2527 4749 2336 4727 2332 4727 2328 4727 2254 4753 1439 4732 1434 4732 1322 4753 1205 4732 1200 4732 1196 4732 1192 4732 1153 4749 1157 4818"/>
+                        </Shape>
+                        <String CONTENT="the miniature sculpture of the Eskimo, principally made of ivory, we see, on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l32" HPOS="1161" VPOS="4844" WIDTH="3542" HEIGHT="126" BASELINE="1161 4935 4703 4922" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 4935 1161 4970 4699 4957 4703 4922 4695 4866 3520 4844 3515 4844 3511 4844 3507 4844 3472 4866 1200 4853 1196 4853 1192 4853 1187 4853 1161 4935"/>
+                        </Shape>
+                        <String CONTENT="the contrary, a tendency to reproduce mostly animal forms; but in the Chuk-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l33" HPOS="1161" VPOS="4957" WIDTH="3542" HEIGHT="134" BASELINE="1161 5057 4703 5039" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 5057 1161 5091 4699 5074 4703 5039 4695 4983 3875 4957 3871 4957 3867 4957 3806 4983 3736 4961 3732 4961 3728 4961 3723 4961 3667 4983 3221 4961 3216 4961 3212 4961 3138 4983 3030 4961 3026 4961 3021 4961 3017 4961 2982 4983 2934 4961 2930 4961 2926 4961 2921 4961 2822 4987 2601 4966 2596 4966 2592 4966 2588 4966 2557 4992 2263 4992 2184 4966 2180 4966 2176 4966 2011 4992 1933 4970 1929 4970 1924 4970 1378 4992 1213 4970 1209 4970 1205 4970 1183 4979 1161 5057"/>
+                        </Shape>
+                        <String CONTENT="chee and Koryak carvings we find, side by side with animal forms, also those"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l34" HPOS="1157" VPOS="5109" WIDTH="806" HEIGHT="95" BASELINE="1157 5169 1963 5169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5169 1157 5200 1959 5204 1963 5169 1963 5109 1157 5109 1157 5169"/>
+                        </Shape>
+                        <String CONTENT="of human beings."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l35" HPOS="1369" VPOS="5204" WIDTH="3334" HEIGHT="134" BASELINE="1374 5291 4703 5282" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1374 5291 1374 5321 4569 5338 4573 5338 4699 5312 4703 5282 4695 5221 1404 5204 1400 5204 1395 5204 1391 5204 1369 5217 1374 5291"/>
+                        </Shape>
+                        <String CONTENT="Carvings of human beings have been described in the preceding pages."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l36" HPOS="1153" VPOS="5321" WIDTH="3550" HEIGHT="134" BASELINE="1157 5408 4703 5399" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5408 1157 5438 4660 5455 4664 5455 4669 5455 4673 5455 4703 5434 4703 5399 4695 5343 2978 5321 2973 5321 2969 5321 2891 5347 1153 5347 1157 5408"/>
+                        </Shape>
+                        <String CONTENT="I shall now take up specimens of carvings of animals. Here I must repeat"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l37" HPOS="1161" VPOS="5447" WIDTH="3538" HEIGHT="134" BASELINE="1161 5529 4699 5520" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 5529 1161 5559 2128 5581 2132 5581 2137 5581 2202 5559 2410 5581 2414 5581 2419 5581 2423 5581 2453 5559 3238 5577 3242 5577 3247 5577 3251 5577 3286 5555 3797 5555 3828 5577 3832 5577 3836 5577 3841 5581 4127 5581 4127 5577 4335 5555 4565 5577 4569 5577 4695 5551 4699 5520 4690 5464 1239 5447 1235 5447 1231 5447 1179 5460 1161 5529"/>
+                        </Shape>
+                        <String CONTENT="what I have already said, that the carvings of animals among the Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l38" HPOS="1157" VPOS="5585" WIDTH="3542" HEIGHT="104" BASELINE="1157 5646 4699 5646" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5646 1157 5689 4699 5689 4699 5646 4699 5585 1157 5585 1157 5646"/>
+                        </Shape>
+                        <String CONTENT="and Chukchee are much less frequently adapted to definite purposes than they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l39" HPOS="1352" VPOS="5837" WIDTH="3347" HEIGHT="99" BASELINE="1356 5902 4699 5889" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1356 5902 1356 5936 4695 5923 4699 5889 4686 5837 1352 5845 1356 5902"/>
+                        </Shape>
+                        <String CONTENT="¹ Taking our illustrations from the history of the sculpture of civilized nations, we see, that, among the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l40" HPOS="1161" VPOS="5932" WIDTH="3538" HEIGHT="87" BASELINE="1161 5984 4699 5984" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 5984 1161 6019 4695 6019 4699 5984 4695 5932 1166 5932 1161 5984"/>
+                        </Shape>
+                        <String CONTENT="Greeks, religious ideas corresponded with the requirements of realistic art; Buddhism, and to a certain extent"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l41" HPOS="1161" VPOS="6010" WIDTH="3534" HEIGHT="91" BASELINE="1161 6062 4695 6062" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 6062 1161 6101 4695 6101 4695 6062 4695 6010 1192 6010 1161 6062"/>
+                        </Shape>
+                        <String CONTENT="Christianity, introduced a great deal of conventionalism into sculpture; while the Semitic religion entirely suppressed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l42" HPOS="1153" VPOS="6088" WIDTH="594" HEIGHT="91" BASELINE="1157 6144 1747 6140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 6144 1157 6179 1742 6175 1747 6140 1734 6088 1153 6088 1157 6144"/>
+                        </Shape>
+                        <String CONTENT="this branch of art."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l43" HPOS="1361" VPOS="6157" WIDTH="3334" HEIGHT="100" BASELINE="1365 6218 4695 6209" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 6218 1365 6257 4695 6248 4695 6209 4682 6157 1361 6162 1365 6218"/>
+                        </Shape>
+                        <String CONTENT="² See Boas, The Decorative Art of the Indians of the North Pacific Coast (Bulletin of the American Museum"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l44" HPOS="1153" VPOS="6240" WIDTH="1335" HEIGHT="99" BASELINE="1157 6300 2488 6309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 6300 1153 6331 2479 6339 2488 6309 2484 6248 1157 6240 1157 6300"/>
+                        </Shape>
+                        <String CONTENT="of Natural History, 1897, Vol. IX, p. 124)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-323_l45" HPOS="1352" VPOS="6318" WIDTH="685" HEIGHT="121" BASELINE="1356 6374 2037 6383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1356 6374 1352 6409 1799 6439 1803 6439 2033 6417 2037 6383 2033 6326 1356 6318 1356 6374"/>
+                        </Shape>
+                        <String CONTENT="³ Ibid., pp. 123-176."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,411 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-264.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-264.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-264" HPOS="1239" VPOS="1191" WIDTH="3555" HEIGHT="5244"><TextLine ID="mz_2-264_l1" HPOS="1274" VPOS="1196" WIDTH="204" HEIGHT="117" BASELINE="1274 1252 1478 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 1209 1274 1252 1274 1287 1408 1313 1413 1313 1417 1313 1478 1287 1478 1252 1452 1196 1283 1196 1274 1209"/>
+                        </Shape>
+                        <String CONTENT="604"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l2" HPOS="2419" VPOS="1191" WIDTH="1205" HEIGHT="117" BASELINE="2423 1269 3624 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3589 1200 3546 1200 3502 1200 3459 1200 3416 1200 3372 1200 3329 1200 3286 1200 3242 1200 3199 1200 3156 1200 3112 1200 3069 1200 3026 1200 2982 1200 2939 1200 2895 1200 2852 1200 2809 1200 2765 1200 2722 1200 2679 1200 2635 1200 2592 1200 2549 1200 2505 1200 2462 1200 2419 1209 2423 1269 2423 1308 3619 1295 3624 1261 3611 1191 3589 1191 3589 1200"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l3" HPOS="1486" VPOS="1382" WIDTH="3304" HEIGHT="121" BASELINE="1486 1473 4790 1473" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4781 1417 4738 1417 4695 1412 4651 1412 4608 1408 4565 1408 4521 1408 4478 1404 4434 1404 4430 1399 4430 1404 4421 1399 4391 1399 4348 1399 4304 1395 4270 1395 4248 1404 4218 1395 4218 1395 4174 1391 4140 1391 4114 1404 4010 1382 4001 1382 3997 1382 3940 1404 3758 1382 3754 1382 3750 1382 3693 1404 3624 1382 3619 1382 3615 1382 3390 1404 3264 1382 3260 1382 3255 1382 3199 1404 3099 1382 3095 1382 3091 1382 3043 1404 2986 1382 2982 1382 2978 1382 2973 1382 2917 1404 2891 1382 2887 1382 2882 1382 2878 1382 2874 1382 2822 1404 2722 1382 2718 1382 2713 1382 2666 1404 1486 1399 1486 1473 1486 1503 4790 1503 4790 1473 4790 1417 4781 1417"/>
+                        </Shape>
+                        <String CONTENT="The Koryak women part the hair in the middle from the forehead down"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l4" HPOS="1261" VPOS="1503" WIDTH="3533" HEIGHT="117" BASELINE="1261 1590 4794 1590" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 1590 1261 1620 4794 1620 4794 1590 4794 1529 4669 1503 4664 1503 4660 1503 4595 1525 4521 1503 4517 1503 4513 1503 3008 1525 2934 1503 2930 1503 2926 1503 2921 1503 2917 1503 2891 1525 2865 1503 2861 1503 2856 1503 2579 1503 2575 1503 2570 1503 2505 1525 2453 1503 2449 1503 2445 1503 2440 1503 2436 1503 2406 1525 2380 1503 2375 1503 2371 1503 2158 1503 2154 1503 2150 1503 2145 1503 2115 1525 2063 1503 2059 1503 2054 1503 2050 1503 2046 1503 2015 1529 1842 1529 1786 1503 1781 1503 1777 1503 1773 1503 1768 1503 1738 1529 1530 1529 1473 1503 1469 1503 1465 1503 1261 1525 1261 1590"/>
+                        </Shape>
+                        <String CONTENT="to the neck, and braid it behind in two braids, so that each braid begins"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l5" HPOS="1265" VPOS="1625" WIDTH="3525" HEIGHT="116" BASELINE="1265 1711 4790 1711" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 1711 1265 1741 4790 1741 4790 1711 4790 1651 3186 1625 3182 1625 3177 1625 3125 1646 2926 1625 2921 1625 2822 1646 2761 1625 2757 1625 2752 1625 2748 1625 2744 1625 2709 1646 2618 1625 2614 1625 2609 1625 2605 1625 2557 1646 2393 1625 2388 1625 2384 1625 2380 1625 2349 1651 2072 1651 1968 1625 1963 1625 1959 1625 1955 1625 1924 1651 1708 1651 1591 1625 1586 1625 1582 1625 1495 1646 1391 1625 1387 1625 1265 1646 1265 1711"/>
+                        </Shape>
+                        <String CONTENT="quite close to the ear. The back of the head is thus left free for the orna-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l6" HPOS="1261" VPOS="1741" WIDTH="3525" HEIGHT="122" BASELINE="1265 1832 4786 1824" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 1832 1265 1863 4781 1858 4786 1824 4777 1763 3125 1741 3121 1741 3004 1763 1560 1746 1556 1746 1261 1767 1265 1832"/>
+                        </Shape>
+                        <String CONTENT="mented leather strip, which extends nearly from one ear to the other. This"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l7" HPOS="1257" VPOS="1863" WIDTH="3529" HEIGHT="125" BASELINE="1261 1954 4786 1945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 1954 1261 1980 4777 1988 4786 1945 4777 1884 3034 1863 3030 1863 3026 1863 3021 1863 2991 1884 1395 1867 1391 1867 1257 1889 1261 1954"/>
+                        </Shape>
+                        <String CONTENT="style of dressing the hair is found also among the women of the Eskimo,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l8" HPOS="1257" VPOS="2001" WIDTH="3533" HEIGHT="109" BASELINE="1261 2062 4790 2071" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 2062 1257 2088 1287 2110 1291 2110 1296 2110 1300 2110 4786 2093 4790 2071 4786 2010 1261 2001 1261 2062"/>
+                        </Shape>
+                        <String CONTENT="Chukchee, and the tundra Yukaghir. Even nowadays stone pendants are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l9" HPOS="1261" VPOS="2127" WIDTH="3529" HEIGHT="96" BASELINE="1261 2188 4790 2188" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 2188 1261 2223 4790 2223 4790 2188 4790 2127 1261 2127 1261 2188"/>
+                        </Shape>
+                        <String CONTENT="often attached to the ends of the braids.¹ At present the ends of the braids"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l10" HPOS="1257" VPOS="2240" WIDTH="3520" HEIGHT="117" BASELINE="1261 2301 4777 2309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 2301 1257 2331 3862 2357 3867 2357 4773 2335 4777 2309 4773 2249 1261 2240 1261 2301"/>
+                        </Shape>
+                        <String CONTENT="are usually tied with a thong or sinew-thread on which beads are strung."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l11" HPOS="1265" VPOS="2357" WIDTH="3516" HEIGHT="104" BASELINE="1265 2426 4781 2426" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 2426 1265 2461 4781 2461 4781 2426 4781 2366 1265 2357 1265 2426"/>
+                        </Shape>
+                        <String CONTENT="The braids tied in this way rest on the chest or back, oftener on the chest."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l12" HPOS="1482" VPOS="2461" WIDTH="3304" HEIGHT="117" BASELINE="1482 2548 4786 2548" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1482 2548 1482 2578 4786 2578 4786 2548 4786 2483 4690 2461 4686 2461 4682 2461 4513 2483 4404 2461 4400 2461 4166 2483 4036 2461 4031 2461 4027 2461 3971 2483 3871 2461 3867 2461 3862 2461 3815 2483 3763 2461 3758 2461 3754 2461 3641 2483 3615 2461 3611 2461 3606 2461 3602 2461 3598 2461 3550 2483 3364 2461 3359 2461 3355 2461 3299 2483 3117 2461 3112 2461 2956 2483 2874 2461 2869 2461 2865 2461 2713 2483 2618 2461 2614 2461 2609 2461 2605 2461 2549 2487 2367 2487 2336 2461 2332 2461 2328 2461 2323 2461 2319 2461 2263 2483 1482 2474 1482 2548"/>
+                        </Shape>
+                        <String CONTENT="The men cut or shave the hair with a sharp knife in the middle of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l13" HPOS="1248" VPOS="2587" WIDTH="3538" HEIGHT="112" BASELINE="1252 2660 4786 2669" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 2660 1248 2691 4777 2699 4786 2669 4781 2595 1252 2587 1252 2660"/>
+                        </Shape>
+                        <String CONTENT="head, forming a round tonsure like that of a Catholic priest, leaving all around"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l14" HPOS="1248" VPOS="2699" WIDTH="3538" HEIGHT="126" BASELINE="1252 2786 4786 2777" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 2786 1252 2825 4781 2816 4786 2777 4777 2721 3017 2699 3013 2699 3008 2699 2956 2721 1387 2704 1382 2704 1248 2725 1252 2786"/>
+                        </Shape>
+                        <String CONTENT="a thick ring of short hair; so that the forehead is free, and the hair is removed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l15" HPOS="1244" VPOS="2821" WIDTH="3542" HEIGHT="117" BASELINE="1248 2912 4786 2903" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 2912 1248 2938 4781 2933 4786 2903 4781 2847 4682 2821 4677 2821 4673 2821 4556 2847 4187 2847 4135 2821 4131 2821 4127 2821 4005 2842 3940 2821 3936 2821 3932 2821 3789 2842 3723 2821 3719 2821 3715 2821 3554 2842 3351 2821 3346 2821 3342 2821 3255 2842 3121 2821 3117 2821 2978 2847 2861 2825 2856 2825 2852 2825 2791 2847 2761 2825 2757 2825 2752 2825 2748 2825 2592 2847 2518 2825 2514 2825 2510 2825 2297 2847 2189 2825 2184 2825 2180 2825 2176 2825 2145 2847 2072 2825 2067 2825 2063 2825 2059 2825 2002 2851 1677 2851 1565 2825 1560 2825 1556 2825 1469 2847 1278 2825 1274 2825 1270 2825 1265 2825 1244 2838 1248 2912"/>
+                        </Shape>
+                        <String CONTENT="from the nape of the neck and the region about and under the ears. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l16" HPOS="1244" VPOS="2938" WIDTH="3542" HEIGHT="143" BASELINE="1248 3033 4786 3020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 3033 1248 3059 2406 3081 2410 3081 2648 3059 3472 3076 3476 3076 3606 3055 4738 3072 4742 3072 4747 3072 4751 3072 4786 3050 4786 3020 4777 2959 3606 2938 3602 2938 3598 2938 3593 2938 3567 2959 1300 2946 1296 2946 1291 2946 1244 2964 1248 3033"/>
+                        </Shape>
+                        <String CONTENT="ring of hair is often supported by a small thong. The Koryak tie their hair"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l17" HPOS="1252" VPOS="3085" WIDTH="3525" HEIGHT="95" BASELINE="1252 3146 4777 3146" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 3146 1252 3180 4777 3180 4777 3146 4777 3085 1252 3085 1252 3146"/>
+                        </Shape>
+                        <String CONTENT="with this thong when fighting, running races, tending the flock, or working."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l18" HPOS="1473" VPOS="3176" WIDTH="3308" HEIGHT="126" BASELINE="1478 3271 4781 3258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1478 3271 1478 3302 4777 3293 4781 3258 4773 3202 4612 3202 4586 3176 4582 3176 4578 3176 4573 3176 4447 3198 4174 3176 4170 3176 3645 3202 3537 3180 3533 3180 3528 3180 3463 3206 3195 3206 3164 3180 3160 3180 3156 3180 3151 3180 3147 3180 3091 3206 2683 3206 2614 3180 2609 3180 2605 3180 2601 3180 2544 3206 2423 3185 2419 3185 2306 3206 2189 3185 2184 3185 2180 3185 2111 3206 2011 3185 2007 3185 2002 3185 1924 3206 1473 3193 1478 3271"/>
+                        </Shape>
+                        <String CONTENT="Tattooing for the sake of ornament has nearly gone out of use. I have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l19" HPOS="1244" VPOS="3302" WIDTH="3537" HEIGHT="116" BASELINE="1248 3392 4781 3384" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 3392 1248 3418 4777 3410 4781 3384 4773 3323 3086 3302 3082 3302 2791 3323 1400 3306 1395 3306 1244 3328 1248 3392"/>
+                        </Shape>
+                        <String CONTENT="spoken before of tattooing as a protective device.² Ornamental tattooing is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l20" HPOS="1248" VPOS="3427" WIDTH="3533" HEIGHT="130" BASELINE="1252 3514 4781 3501" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 3514 1252 3557 4777 3531 4781 3501 4773 3431 1465 3427 1460 3427 1248 3449 1252 3514"/>
+                        </Shape>
+                        <String CONTENT="practised by women only, but I have seen very few tattooed women; all"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l21" HPOS="1257" VPOS="3566" WIDTH="3524" HEIGHT="91" BASELINE="1257 3626 4781 3626" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 3626 1257 3657 4781 3657 4781 3626 4781 3566 1257 3566 1257 3626"/>
+                        </Shape>
+                        <String CONTENT="were married. Two of them were childless, so that the tattooing may have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l22" HPOS="1248" VPOS="3678" WIDTH="3529" HEIGHT="113" BASELINE="1252 3748 4777 3739" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 3748 1252 3778 4768 3791 4777 3739 4768 3683 1248 3678 1252 3748"/>
+                        </Shape>
+                        <String CONTENT="been done as a cure for barrenness. That in former times tattooing among"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l23" HPOS="1248" VPOS="3800" WIDTH="3533" HEIGHT="95" BASELINE="1252 3865 4781 3856" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 3865 1252 3895 4777 3886 4781 3856 4768 3800 1248 3804 1252 3865"/>
+                        </Shape>
+                        <String CONTENT="women was widespread, may be concluded from several myths Thus it is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l24" HPOS="1244" VPOS="3899" WIDTH="3537" HEIGHT="117" BASELINE="1248 3986 4781 3977" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 3986 1248 4016 4777 4008 4781 3977 4773 3921 3013 3899 3008 3899 3004 3899 2952 3921 1343 3904 1339 3904 1335 3904 1244 3925 1248 3986"/>
+                        </Shape>
+                        <String CONTENT="related³ how River-Man, on turning into a woman, had his face tattooed to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l25" HPOS="1244" VPOS="4021" WIDTH="3537" HEIGHT="130" BASELINE="1248 4108 4781 4094" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 4108 1248 4151 4777 4142 4781 4094 4773 4029 1317 4021 1313 4021 1309 4021 1244 4042 1248 4108"/>
+                        </Shape>
+                        <String CONTENT="please Illaˊ. Neither Steller nor Krasheninnikoff mentions that the Kamchadal"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l26" HPOS="1244" VPOS="4134" WIDTH="3537" HEIGHT="143" BASELINE="1248 4229 4781 4216" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 4229 1248 4277 4777 4251 4781 4216 4773 4155 3602 4134 3598 4134 3593 4134 3589 4134 3554 4155 1469 4142 1465 4142 1244 4164 1248 4229"/>
+                        </Shape>
+                        <String CONTENT="practised tattooing; both state⁴ that the Kamchadal painted their faces red"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l27" HPOS="1244" VPOS="4255" WIDTH="3533" HEIGHT="126" BASELINE="1248 4350 4777 4337" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 4350 1248 4381 4773 4368 4777 4337 4768 4277 3598 4255 3593 4255 3589 4255 3502 4277 1382 4264 1378 4264 1244 4285 1248 4350"/>
+                        </Shape>
+                        <String CONTENT="and white. Ornamental tattooing is called by the Koryak lō-kele; i. e., “paint-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l28" HPOS="1248" VPOS="4381" WIDTH="3533" HEIGHT="134" BASELINE="1248 4467 4781 4467" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 4428 1248 4467 1248 4489 1326 4515 1330 4515 1335 4515 1447 4493 2388 4515 2393 4515 2523 4493 2826 4515 2830 4515 3273 4493 3359 4515 3364 4515 3368 4515 3641 4493 4569 4515 4573 4515 4781 4489 4781 4467 4781 4407 4677 4381 4673 4381 4669 4381 4608 4402 4460 4381 4456 4381 4218 4402 4018 4381 4014 4381 3832 4402 3550 4381 3546 4381 3424 4402 3160 4381 3156 4381 2947 4402 2687 4381 2683 4381 2562 4402 2341 4381 2336 4381 2137 4402 2059 4381 2054 4381 2050 4381 1946 4402 1872 4381 1868 4381 1864 4381 1859 4381 1803 4402 1682 4381 1677 4381 1673 4381 1612 4402 1578 4381 1573 4381 1569 4381 1565 4381 1265 4394 1248 4428"/>
+                        </Shape>
+                        <String CONTENT="ing of the face.” Perhaps this appellation applies as well to painting the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l29" HPOS="1248" VPOS="4498" WIDTH="3533" HEIGHT="121" BASELINE="1252 4589 4781 4580" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 4589 1252 4619 4777 4610 4781 4580 4773 4524 3524 4498 3520 4498 3377 4519 3251 4498 3247 4498 2965 4524 2644 4502 2640 4502 2635 4502 2631 4502 2601 4528 1981 4528 1803 4502 1799 4502 1682 4524 1521 4502 1517 4502 1513 4502 1434 4524 1274 4502 1270 4502 1265 4502 1261 4502 1261 4506 1248 4515 1252 4589"/>
+                        </Shape>
+                        <String CONTENT="face with colors, a custom no longer met with. Allusions to this custom are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l30" HPOS="1248" VPOS="4619" WIDTH="3529" HEIGHT="121" BASELINE="1252 4706 4777 4697" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 4706 1252 4740 4773 4732 4777 4697 4768 4632 1283 4619 1278 4619 1274 4619 1270 4619 1248 4632 1252 4706"/>
+                        </Shape>
+                        <String CONTENT="found in mythology: for instance, it is told that Big-Raven’s elder son painted"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l31" HPOS="1248" VPOS="4736" WIDTH="3533" HEIGHT="121" BASELINE="1248 4823 4781 4823" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 4823 1248 4857 4781 4857 4781 4823 4781 4758 4695 4736 4690 4736 4686 4736 4482 4758 4274 4736 4270 4736 4265 4736 4213 4758 4166 4736 4161 4736 4157 4736 4153 4736 4096 4758 3971 4736 3966 4736 3962 4736 3910 4758 3828 4736 3823 4736 3819 4736 3815 4736 3763 4758 3476 4736 3472 4736 3307 4758 3125 4736 3121 4736 2952 4758 2891 4736 2887 4736 2882 4736 2878 4736 2813 4758 2757 4736 2752 4736 2748 4736 2744 4736 2657 4758 2471 4736 2466 4736 2462 4736 2414 4758 2263 4736 2258 4736 2132 4758 1942 4736 1937 4736 1933 4736 1868 4758 1842 4736 1838 4736 1833 4736 1829 4736 1825 4736 1747 4758 1703 4736 1699 4736 1695 4736 1690 4736 1647 4758 1248 4753 1248 4823"/>
+                        </Shape>
+                        <String CONTENT="his own belly.⁵ Judging from Nordquist’s and Borgoras’s descriptions, Chuk-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l32" HPOS="1244" VPOS="4862" WIDTH="3537" HEIGHT="112" BASELINE="1248 4940 4781 4931" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 4940 1248 4974 4777 4966 4781 4931 4768 4862 1244 4879 1248 4940"/>
+                        </Shape>
+                        <String CONTENT="chee tattooing is more complex than that of the Koryak. The tattooing of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l33" HPOS="1244" VPOS="4996" WIDTH="3533" HEIGHT="100" BASELINE="1248 5061 4777 5052" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 5061 1248 5096 4773 5087 4777 5052 4768 4996 1244 4996 1248 5061"/>
+                        </Shape>
+                        <String CONTENT="Koryak women, which I had occasion to see, consisted of two or three hori-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l34" HPOS="1248" VPOS="5126" WIDTH="3533" HEIGHT="87" BASELINE="1248 5182 4781 5182" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 5182 1248 5213 4781 5213 4781 5182 4781 5126 1248 5126 1248 5182"/>
+                        </Shape>
+                        <String CONTENT="zontal lines over the nose, or of two or three equidistant curves on the chin"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l35" HPOS="1244" VPOS="5239" WIDTH="3537" HEIGHT="95" BASELINE="1244 5299 4781 5299" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 5299 1244 5334 4777 5334 4781 5299 4777 5239 1244 5239 1244 5299"/>
+                        </Shape>
+                        <String CONTENT="and cheeks. The Koryak, and the other tribes of eastern Siberia that practise"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l36" HPOS="1244" VPOS="5334" WIDTH="3537" HEIGHT="152" BASELINE="1248 5425 4781 5412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 5425 1248 5455 1630 5481 1634 5481 1638 5481 1699 5455 2102 5455 2145 5481 2150 5481 2154 5481 2158 5486 2328 5486 2328 5481 2332 5481 2336 5481 2375 5455 2856 5477 2861 5477 2995 5451 3034 5477 3039 5477 3043 5477 3047 5477 3052 5477 3121 5455 3151 5477 3156 5477 3160 5477 3164 5481 3554 5481 3554 5477 3758 5447 3836 5473 3841 5473 3845 5473 4578 5447 4734 5468 4738 5468 4742 5468 4747 5468 4781 5442 4781 5412 4773 5356 3611 5334 3606 5334 3602 5334 3598 5334 3572 5356 2449 5338 2445 5338 2440 5338 2436 5338 2406 5360 1283 5343 1278 5343 1274 5343 1270 5343 1244 5356 1248 5425"/>
+                        </Shape>
+                        <String CONTENT="tattooing, do not apply the designs by pricking, but by passing under the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l37" HPOS="1239" VPOS="5451" WIDTH="3538" HEIGHT="139" BASELINE="1244 5546 4777 5533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 5546 1244 5572 2414 5590 2419 5590 2887 5568 2939 5590 2943 5590 2947 5590 2952 5590 3030 5568 3169 5590 3173 5590 3372 5568 3520 5590 3524 5590 3528 5590 3598 5564 3650 5585 3654 5585 3658 5585 3828 5564 4057 5585 4062 5585 4066 5585 4144 5564 4218 5585 4222 5585 4226 5585 4773 5564 4777 5533 4768 5477 4283 5451 4278 5451 4157 5473 4109 5451 4105 5451 4101 5451 4096 5451 4031 5473 3962 5451 3958 5451 3953 5451 3836 5473 3780 5451 3776 5451 3771 5451 3593 5477 3537 5455 3533 5455 3528 5455 2973 5477 2908 5455 2904 5455 2900 5455 2895 5455 2830 5477 2644 5455 2640 5455 2540 5477 2471 5455 2466 5455 2462 5455 2219 5481 2154 5460 2150 5460 2145 5460 2041 5481 1807 5460 1803 5460 1443 5481 1296 5460 1291 5460 1287 5460 1239 5481 1244 5546"/>
+                        </Shape>
+                        <String CONTENT="skin a needle and thread which is coated with coal mixed with grease."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l38" HPOS="1248" VPOS="5568" WIDTH="3512" HEIGHT="130" BASELINE="1252 5668 4760 5650" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 5668 1252 5698 4755 5681 4760 5650 4742 5568 4690 5594 4101 5594 3997 5568 3992 5568 3867 5594 3802 5572 3797 5572 3793 5572 3789 5572 3736 5598 3463 5598 3433 5572 3429 5572 3424 5572 3134 5572 3130 5572 3125 5572 3121 5572 3091 5594 2952 5577 2947 5577 2943 5577 2939 5577 2908 5598 2848 5577 2843 5577 2839 5577 2835 5577 2739 5598 2484 5577 2250 5577 2245 5577 2241 5577 2236 5577 2206 5598 1248 5594 1252 5668"/>
+                        </Shape>
+                        <String CONTENT="Hence the Gishiga Russians call the Koryak tattooing “face-embroidery.”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l39" HPOS="1252" VPOS="5711" WIDTH="3525" HEIGHT="104" BASELINE="1257 5785 4777 5776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 5785 1257 5815 4773 5806 4777 5776 4768 5711 1252 5711 1257 5785"/>
+                        </Shape>
+                        <String CONTENT="I learned from one Koryak that in olden times the method of pricking and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l40" HPOS="1244" VPOS="5819" WIDTH="2805" HEIGHT="117" BASELINE="1248 5906 4049 5897" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 5906 1248 5936 4044 5928 4049 5897 4040 5837 1348 5819 1343 5819 1244 5841 1248 5906"/>
+                        </Shape>
+                        <String CONTENT="rubbing greasy black paint into the holes was also practised."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l41" HPOS="1460" VPOS="5928" WIDTH="3317" HEIGHT="130" BASELINE="1465 6023 4777 6010" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1465 6023 1465 6058 4773 6045 4777 6010 4768 5954 4131 5928 4127 5928 4122 5928 4118 5928 4088 5949 3515 5932 3511 5932 3507 5932 3502 5932 3476 5954 3372 5932 3368 5932 3364 5932 3316 5954 2176 5936 2171 5936 2167 5936 2163 5936 2132 5958 1486 5936 1482 5936 1478 5936 1473 5936 1473 5941 1460 5949 1465 6023"/>
+                        </Shape>
+                        <String CONTENT="SNOW-GOGGLES SNOW-SHOES, STAFFS, AND ICE-CREEPERS. — Like all other"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l42" HPOS="1248" VPOS="6058" WIDTH="3525" HEIGHT="121" BASELINE="1252 6144 4773 6131" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 6144 1252 6179 4768 6166 4773 6131 4764 6075 2423 6058 2419 6058 2414 6058 2345 6079 1287 6062 1283 6062 1278 6062 1274 6062 1248 6075 1252 6144"/>
+                        </Shape>
+                        <String CONTENT="Arctic tribes, the Koryak use snow-goggles to protect the eyes from the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l43" HPOS="1452" VPOS="6261" WIDTH="758" HEIGHT="87" BASELINE="1452 6313 2210 6313" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1452 6313 1452 6348 2210 6348 2210 6313 2210 6261 1452 6261 1452 6313"/>
+                        </Shape>
+                        <String CONTENT="¹ See Fig. 138, p. 610."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l44" HPOS="2648" VPOS="6261" WIDTH="707" HEIGHT="109" BASELINE="2648 6313 3355 6313" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2648 6313 2648 6339 3047 6370 3052 6370 3355 6339 3355 6313 3355 6261 2648 6261 2648 6313"/>
+                        </Shape>
+                        <String CONTENT="² See Part I, p. 46."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l46" HPOS="3710" VPOS="6261" WIDTH="529" HEIGHT="109" BASELINE="3710 6313 4239 6313" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3710 6313 3710 6339 3962 6365 3966 6370 4205 6370 4205 6365 4209 6365 4213 6365 4239 6344 4239 6313 4239 6261 3710 6261 3710 6313"/>
+                        </Shape>
+                        <String CONTENT="³ Ibid., p. 304."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-264_l48" HPOS="1452" VPOS="6331" WIDTH="1335" HEIGHT="104" BASELINE="1456 6387 2787 6400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 6387 1452 6422 2778 6435 2787 6400 2783 6344 1456 6331 1456 6387"/>
+                        </Shape>
+                        <String CONTENT="⁴ Steller, p. 300; Krasheninnikoff, II, p. 68."/>
+                    </TextLine>
+
+                <TextLine ID="mz_2-264_l47" HPOS="3290" VPOS="6326" WIDTH="832" HEIGHT="109" BASELINE="3294 6383 4122 6400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3294 6383 3290 6417 4114 6435 4122 6400 4118 6344 3294 6326 3294 6383"/>
+                        </Shape>
+                        <String CONTENT="⁵ See Part I, pp. 166, 177."/>
+                    </TextLine>
+
+                    
+                    </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,11 @@
+{"ref": "1-188",
+ "reviewed": {"file": "mz/zones/koryak-1-188.xml",
+              "bands_sha256": "5b98a23d0e5317c9e4e7cd7a6161c9acad609361ccc785361cff8339a9541ad2",
+              "lines_sha256": "0e4820db490891b0c485e234fab13263690ef20853cfd2bff140c2e3ebd5a05b"},
+ "bands": 7,
+ "edits": [
+   {"op": "absorb", "line": 43, "into": "above",
+    "why": "line 43 (\"on Chaibuga River, April, 1901.\") is the second line of the \"Told by Kuccain...\" attribution: the convention puts \"Told by ...\" under a tale in its own MainZone-Other band, its second line with it, and the machine banded only line 42"}
+ ],
+ "notes": [],
+ "questions": []}

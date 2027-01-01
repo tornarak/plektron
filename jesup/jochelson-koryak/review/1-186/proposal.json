@@ -1,0 +1,160 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "142"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "9. How Universe makes Rain.¹"
+  },
+  "3": {
+   "text": "It was at the time when Big-Raven (Quikɪnn˙aˊqu) lived. At one time",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "as_typed": "It was at the time when Big-Raven ({Quiki_nn*a'qu}) lived. At one time"
+  },
+  "4": {
+   "text": "rain was pouring down continually. All of Big-Raven’s belongings got wet:"
+  },
+  "5": {
+   "text": "his clothes and provisions in the storehouse began to rot, and his underground"
+  },
+  "6": {
+   "text": "house filled with water. Finally he said to his eldest son, Emeˊmqut, “Universe²",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "house filled with water. Finally he said to his eldest son, {Eme'mqut}, “Universe²"
+  },
+  "7": {
+   "text": "(Ñaˊiñɪnen) must be doing something up there. It is not without cause that",
+   "native": "Ñaˊiñɪnen",
+   "resolved": "Ñ = N+U+0303 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A",
+   "as_typed": "({N~a'in~i_nen}) must be doing something up there. It is not without cause that"
+  },
+  "8": {
+   "text": "the rain pours down incessantly. Let us fly up to where the rain comes"
+  },
+  "9": {
+   "text": "from, and see.”"
+  },
+  "10": {
+   "text": "They went out, put on their raven coats, and flew up. They came to"
+  },
+  "11": {
+   "text": "Universe. While still outside, they heard the sound of a drum. They entered"
+  },
+  "12": {
+   "text": "the house, and found Universe beating the drum, and his wife Rain-Woman"
+  },
+  "13": {
+   "text": "(Iˊleña) sitting next to him. In order to produce rain, he cut off his wife’s",
+   "native": "Iˊleña",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "({?I'len~a}) sitting next to him. In order to produce rain, he cut off his wife’s"
+  },
+  "14": {
+   "text": "vulva, and hung it to the drum; then he cut off his penis and beat with it,"
+  },
+  "15": {
+   "text": "instead of an ordinary drum-stick. When he beat the drum, the water squirted"
+  },
+  "16": {
+   "text": "out of the vulva, which caused rain on earth. When Universe saw Big-Raven"
+  },
+  "17": {
+   "text": "and his son enter, he stopped beating the drum, and put it away. The rain"
+  },
+  "18": {
+   "text": "stopped at once."
+  },
+  "19": {
+   "text": "Then Big-Raven said to his son, “The rain has stopped: we may go now.”"
+  },
+  "20": {
+   "text": "Big-Raven went out to see what would happen next. As soon as they had"
+  },
+  "21": {
+   "text": "gone outside, Universe began to beat the drum again, and the rain commenced"
+  },
+  "22": {
+   "text": "to pour down as before."
+  },
+  "23": {
+   "text": "Big-Raven re-entered the house, Universe put away his drum, and the"
+  },
+  "24": {
+   "text": "rain stopped. Big-Raven whispered to his son, “We will pretend to go; and,"
+  },
+  "25": {
+   "text": "when they think we are gone, we will hide, and see what they are doing to"
+  },
+  "26": {
+   "text": "cause the rain to pour down. — Now we will really go home,” said Big-Raven"
+  },
+  "27": {
+   "text": "to Universe. “It seems that there will be no more rain for some time to come.”"
+  },
+  "28": {
+   "text": "Big-Raven and Emeˊmqut pretended to leave the house, and made it",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "Big-Raven and {Eme'mqut} pretended to leave the house, and made it"
+  },
+  "29": {
+   "text": "appear that they went through the entrance; but they both turned into reindeer-"
+  },
+  "30": {
+   "text": "hair, and lay down on the floor. Thereupon Universe said to his wife, “Hand"
+  },
+  "31": {
+   "text": "me the drum: I will beat it again.” She gave him the drum, and he began"
+  },
+  "32": {
+   "text": "to beat it with his penis, and the rain again poured down out of the vulva"
+  },
+  "33": {
+   "text": "upon the earth."
+  },
+  "34": {
+   "text": "Big-Raven said to his son, “I will make them fall asleep. You must"
+  },
+  "35": {
+   "text": "watch where Universe puts the drum and stick.” Suddenly Universe and Rain-"
+  },
+  "36": {
+   "text": "Woman became very sleepy. He put the drum aside, and both fell sound"
+  },
+  "37": {
+   "text": "asleep. Big-Raven took the drum, and noticed that Rain-Woman’s vulva was"
+  },
+  "38": {
+   "text": "attached to it; then he took the stick, and found out that it was Universe’s"
+  },
+  "39": {
+   "text": "penis. Big-Raven took the drum and stick, and roasted them over the fire"
+  },
+  "40": {
+   "text": "¹ This tale is told in order to put a stop to a rain or a snow storm is not supposed to be told in",
+   "note": "the i of is is a broken sort: dot and serifs inked, stem missing; a wide space precedes it",
+   "class": "print",
+   "second": {
+    "68": {
+     "read": "w storm □ □s not",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "good weather. The narrator did not know the end of this tale."
+  },
+  "42": {
+   "text": "² One of the names of the Supreme Being (see p. 24)."
+  }
+ }
+}

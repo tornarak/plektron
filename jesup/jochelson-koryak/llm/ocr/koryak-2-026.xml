@@ -1,0 +1,419 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-026.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-026.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-026" HPOS="1170" VPOS="1165" WIDTH="3559" HEIGHT="5261"><TextLine ID="mz_2-026_l1" HPOS="1183" VPOS="1165" WIDTH="204" HEIGHT="135" BASELINE="1187 1243 1387 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1361 1174 1317 1170 1309 1165 1196 1178 1187 1187 1187 1243 1183 1282 1196 1295 1196 1300 1200 1300 1205 1300 1209 1300 1382 1278 1387 1252 1387 1191 1361 1174"/>
+                        </Shape>
+                        <String CONTENT="408"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l2" HPOS="2336" VPOS="1187" WIDTH="1205" HEIGHT="113" BASELINE="2341 1261 3541 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3520 1187 2354 1191 2336 1209 2341 1261 2341 1300 3537 1287 3541 1252 3528 1187 3520 1187"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l3" HPOS="1174" VPOS="1365" WIDTH="3547" HEIGHT="134" BASELINE="1179 1464 4721 1451" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4686 1404 4643 1404 4599 1399 4556 1399 4513 1399 4469 1395 4426 1395 4382 1395 4339 1391 4296 1391 4252 1391 4135 1391 4127 1386 4122 1386 4079 1382 4040 1382 4036 1386 4027 1382 3992 1382 3949 1378 3945 1378 3923 1386 3871 1373 3862 1373 3819 1373 3780 1373 3715 1386 3676 1369 3645 1369 3628 1365 3398 1391 3307 1369 3303 1369 3299 1369 2713 1391 2540 1369 2536 1369 2531 1369 2458 1391 2410 1369 2406 1369 2401 1369 2397 1369 2393 1369 2358 1391 1764 1373 1760 1373 1755 1373 1664 1395 1608 1373 1604 1373 1599 1373 1595 1373 1513 1395 1447 1373 1443 1373 1439 1373 1434 1373 1361 1395 1226 1373 1222 1373 1218 1373 1213 1373 1174 1391 1179 1464 1179 1499 4716 1486 4721 1451 4712 1404 4686 1404"/>
+                        </Shape>
+                        <String CONTENT="that, in the Nishne-Kolymsk dialect of the Yukaghir, the Chukchee are called"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l4" HPOS="1179" VPOS="1490" WIDTH="1686" HEIGHT="122" BASELINE="1183 1577 2865 1568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1577 1183 1612 2861 1603 2865 1568 2848 1490 2770 1512 2436 1490 2432 1490 2427 1490 2423 1490 2423 1495 2401 1516 1179 1516 1183 1577"/>
+                        </Shape>
+                        <String CONTENT="Kudeˊje, which also means “warrior.”¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l5" HPOS="1391" VPOS="1612" WIDTH="3330" HEIGHT="116" BASELINE="1391 1698 4721 1698" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 1698 1391 1728 4721 1728 4721 1698 4721 1633 4660 1612 4656 1612 4651 1612 4647 1612 4604 1633 4179 1612 4174 1612 4053 1633 4001 1612 3997 1612 3992 1612 3858 1633 3736 1612 3732 1612 3606 1633 3446 1612 3442 1612 3437 1612 3433 1612 3398 1633 3182 1612 3177 1612 3173 1612 3082 1633 3026 1612 3021 1612 3017 1612 2739 1633 2674 1612 2670 1612 2666 1612 2661 1612 2657 1612 2631 1633 2449 1612 2445 1612 2440 1612 2436 1612 2410 1633 2358 1612 2354 1612 2349 1612 2132 1633 2089 1612 2085 1612 2080 1612 1898 1633 1855 1612 1851 1612 1846 1612 1842 1612 1838 1612 1807 1638 1513 1638 1426 1612 1421 1612 1417 1612 1413 1612 1408 1612 1391 1625 1391 1698"/>
+                        </Shape>
+                        <String CONTENT="Separate branches of Reindeer and of Maritime Koryak give to each"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l6" HPOS="1174" VPOS="1741" WIDTH="3551" HEIGHT="113" BASELINE="1174 1819 4725 1819" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 1819 1174 1854 4725 1854 4725 1819 4721 1741 1174 1754 1174 1819"/>
+                        </Shape>
+                        <String CONTENT="other territorial names, according to their place of wandering, the point of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l7" HPOS="1179" VPOS="1880" WIDTH="3533" HEIGHT="100" BASELINE="1179 1941 4712 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 1941 1179 1967 4708 1980 4712 1941 4712 1880 1179 1880 1179 1941"/>
+                        </Shape>
+                        <String CONTENT="the horizon or the rivers where their settlements are situated. For instance,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l8" HPOS="1170" VPOS="1967" WIDTH="3546" HEIGHT="126" BASELINE="1174 2062 4716 2049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 2062 1174 2093 4712 2088 4716 2049 4708 1988 3546 1967 3541 1967 3537 1967 3533 1967 3507 1988 1222 1975 1218 1975 1213 1975 1170 1993 1174 2062"/>
+                        </Shape>
+                        <String CONTENT="the Reindeer Koryak of the Taigonos Peninsula call themselves Taigonotolu"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l9" HPOS="1179" VPOS="2088" WIDTH="3542" HEIGHT="130" BASELINE="1183 2188 4721 2175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2188 1183 2218 4716 2201 4721 2175 4712 2114 4608 2088 4604 2088 4599 2088 4556 2110 4482 2088 4478 2088 4473 2088 4469 2088 4421 2110 4365 2088 4361 2088 4356 2088 4131 2110 3914 2088 3910 2088 3906 2088 3901 2088 3867 2114 3658 2114 3541 2088 3537 2088 3381 2114 3329 2093 3325 2093 3320 2093 2969 2114 2934 2093 2930 2093 2926 2093 2692 2093 2687 2093 2683 2093 2605 2114 2501 2093 2497 2093 2492 2093 2488 2093 2453 2114 2202 2097 2197 2097 2193 2097 2189 2097 2163 2119 2059 2097 2054 2097 1651 2119 1205 2097 1200 2097 1196 2097 1192 2097 1192 2101 1179 2110 1183 2188"/>
+                        </Shape>
+                        <String CONTENT="(“Taigonos people”), from the Russian word Taigonos (Тайгоносъ);² the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l10" HPOS="1170" VPOS="2205" WIDTH="3551" HEIGHT="130" BASELINE="1174 2305 4721 2288" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 2305 1174 2335 4716 2322 4721 2288 4712 2227 3962 2205 3958 2205 3823 2227 3372 2210 3368 2210 1170 2236 1174 2305"/>
+                        </Shape>
+                        <String CONTENT="inhabitants of the village of Kamenskoye are called Vaˊikenalu (“Kamenskoye"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l11" HPOS="1174" VPOS="2327" WIDTH="3547" HEIGHT="138" BASELINE="1179 2426 4721 2413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 2426 1179 2465 4716 2439 4721 2413 4712 2353 4222 2327 4218 2327 4053 2348 3962 2327 3958 2327 3953 2327 3949 2327 3901 2348 3845 2327 3841 2327 3836 2327 3524 2353 2900 2331 2895 2331 2891 2331 2800 2353 2735 2331 2731 2331 2726 2331 2722 2331 2666 2353 2484 2331 2479 2331 2349 2357 1395 2335 1391 2335 1174 2361 1179 2426"/>
+                        </Shape>
+                        <String CONTENT="people”), from Vaˊikenan, which is the Koryak name of that village; the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l12" HPOS="1179" VPOS="2444" WIDTH="3537" HEIGHT="130" BASELINE="1183 2543 4716 2530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2543 1183 2574 4712 2565 4716 2530 4708 2470 4604 2444 4599 2444 4595 2444 4591 2444 4560 2465 4339 2444 4335 2444 4330 2444 4239 2465 4196 2444 4192 2444 4187 2444 4023 2465 3945 2444 3940 2444 3936 2444 3932 2444 3845 2465 3789 2444 3784 2444 3780 2444 3776 2444 3684 2465 3537 2444 3533 2444 3368 2470 3325 2448 3320 2448 3316 2448 3312 2448 3221 2470 2731 2448 2726 2448 2722 2448 2627 2470 2436 2448 2432 2448 2427 2448 2349 2474 2167 2452 2163 2452 2028 2474 1903 2452 1898 2452 1179 2470 1183 2543"/>
+                        </Shape>
+                        <String CONTENT="inhabitants of the village of Nayakhan are called Eˊig̣ɪvalu (“people from the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l13" HPOS="1183" VPOS="2569" WIDTH="3529" HEIGHT="122" BASELINE="1187 2660 4712 2652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2660 1187 2691 4708 2686 4712 2652 4703 2591 3056 2569 3052 2569 2804 2591 1374 2574 1369 2574 1183 2595 1187 2660"/>
+                        </Shape>
+                        <String CONTENT="west”), from Eˊig̣ɪval (“sunset,” “west”), the Koryak name of that settlement."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l14" HPOS="1187" VPOS="2686" WIDTH="3529" HEIGHT="126" BASELINE="1192 2782 4716 2773" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 2782 1192 2812 4712 2803 4716 2773 4708 2712 4534 2686 4530 2686 4526 2686 4434 2708 4326 2686 4322 2686 4317 2686 4270 2708 4075 2686 4070 2686 4066 2686 3988 2708 3611 2686 3606 2686 3017 2708 2969 2686 2965 2686 2960 2686 2830 2712 2783 2691 2778 2691 2774 2691 2666 2712 2570 2691 2566 2691 2562 2691 2557 2691 2505 2712 2458 2691 2453 2691 2449 2691 2445 2691 2354 2712 2154 2691 2150 2691 1187 2699 1192 2782"/>
+                        </Shape>
+                        <String CONTENT="The Koryak of Gishiga call the Koryak of Kamchatka, as well as the Kam-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l15" HPOS="1183" VPOS="2834" WIDTH="3533" HEIGHT="108" BASELINE="1183 2899 4716 2899" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2899 1183 2925 4712 2942 4716 2899 4716 2834 1183 2834 1183 2899"/>
+                        </Shape>
+                        <String CONTENT="chadal, Iˊvtāḷaᵋḷu (sing., Iˊvtalaᵋn or Ivtaḷalaᵋn), “the lower ones,” “those living"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l16" HPOS="1183" VPOS="2946" WIDTH="3538" HEIGHT="104" BASELINE="1187 3020 4721 3011" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3020 1187 3050 4716 3042 4721 3011 4712 2951 1183 2946 1187 3020"/>
+                        </Shape>
+                        <String CONTENT="below.” According to an oral statement by Mr. Bogoras, the Kerek call the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l17" HPOS="1183" VPOS="3063" WIDTH="2688" HEIGHT="122" BASELINE="1187 3128 3871 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3128 1183 3159 2605 3185 2609 3185 3867 3163 3871 3137 3867 3076 1187 3063 1187 3128"/>
+                        </Shape>
+                        <String CONTENT="Maritime Koryak living south of them by the same name."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l18" HPOS="1387" VPOS="3172" WIDTH="3338" HEIGHT="117" BASELINE="1391 3258 4725 3250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 3258 1391 3289 4721 3280 4725 3250 4716 3189 1413 3172 1408 3172 1404 3172 1400 3172 1400 3176 1387 3185 1391 3258"/>
+                        </Shape>
+                        <String CONTENT="PHYSICAL TYPE. — As yet but very little of the anthropological material"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l19" HPOS="1174" VPOS="3284" WIDTH="3551" HEIGHT="130" BASELINE="1179 3379 4725 3366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 3379 1179 3414 4721 3401 4725 3366 4716 3306 3593 3284 3589 3284 3585 3284 3533 3306 1283 3293 1278 3293 1174 3315 1179 3379"/>
+                        </Shape>
+                        <String CONTENT="collected by the Jesup Expedition in reference to the Koryak has been worked"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l20" HPOS="1179" VPOS="3410" WIDTH="3546" HEIGHT="121" BASELINE="1183 3501 4725 3488" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3501 1183 3531 4721 3518 4725 3488 4716 3431 3541 3410 3537 3410 3533 3410 3528 3410 3498 3431 2406 3414 2401 3414 2397 3414 2354 3436 1395 3418 1391 3418 1179 3440 1183 3501"/>
+                        </Shape>
+                        <String CONTENT="up; but I shall make use here of some data from the essential measurements"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l21" HPOS="1179" VPOS="3535" WIDTH="3546" HEIGHT="113" BASELINE="1183 3622 4725 3609" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3622 1183 3648 4721 3639 4725 3609 4716 3548 1261 3535 1257 3535 1252 3535 1179 3557 1183 3622"/>
+                        </Shape>
+                        <String CONTENT="of the Koryak worked out by Mrs. Jochelson,³ as well as of observations"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l22" HPOS="1183" VPOS="3644" WIDTH="2324" HEIGHT="130" BASELINE="1187 3739 3507 3726" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3739 1187 3774 3502 3774 3507 3726 3498 3670 3004 3644 3000 3644 2900 3665 2852 3644 2848 3644 2843 3644 2839 3644 2835 3644 2800 3665 2752 3644 2748 3644 2744 3644 2739 3644 2687 3670 2210 3648 2206 3648 1682 3674 1473 3652 1469 3652 1465 3652 1395 3674 1209 3652 1205 3652 1200 3652 1196 3652 1196 3657 1192 3657 1183 3661 1187 3739"/>
+                        </Shape>
+                        <String CONTENT="from the anthropometrical notes of the Expedition."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l23" HPOS="1404" VPOS="3787" WIDTH="3321" HEIGHT="99" BASELINE="1408 3856 4725 3843" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 3856 1408 3886 4721 3873 4725 3843 4716 3787 1404 3787 1408 3856"/>
+                        </Shape>
+                        <String CONTENT="The Koryak are below the average height, and indeed may be said to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l24" HPOS="1183" VPOS="3908" WIDTH="3533" HEIGHT="104" BASELINE="1183 3977 4716 3977" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3977 1183 4003 4712 4012 4716 3977 4716 3917 1183 3908 1183 3977"/>
+                        </Shape>
+                        <String CONTENT="be of rather short stature. From the measurements of 173 men and 133"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l25" HPOS="1187" VPOS="4034" WIDTH="3534" HEIGHT="100" BASELINE="1187 4094 4721 4094" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4094 1187 4125 4716 4134 4721 4094 4721 4034 1187 4034 1187 4094"/>
+                        </Shape>
+                        <String CONTENT="women, we found that the average height for men is 1596 mm. (the maximum,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l26" HPOS="1192" VPOS="4134" WIDTH="3533" HEIGHT="121" BASELINE="1196 4225 4725 4207" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4225 1196 4255 4721 4238 4725 4207 4716 4147 2089 4134 2085 4134 1192 4160 1196 4225"/>
+                        </Shape>
+                        <String CONTENT="1700 mm.; the minimum, 1490 mm.), and that the average height for women"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l27" HPOS="1183" VPOS="4268" WIDTH="3542" HEIGHT="117" BASELINE="1187 4337 4725 4329" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4337 1187 4363 2553 4385 2557 4385 2562 4385 2566 4385 2596 4363 3832 4381 3836 4381 3841 4381 3901 4359 4101 4381 4105 4381 4109 4381 4153 4359 4179 4381 4183 4381 4187 4381 4192 4385 4404 4385 4404 4381 4530 4359 4682 4381 4686 4381 4690 4381 4695 4381 4725 4355 4725 4329 4716 4272 1183 4268 1187 4337"/>
+                        </Shape>
+                        <String CONTENT="is 1491 mm. (the maximum, 1610 mm.; the minimum, 1380 mm.). The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l28" HPOS="1183" VPOS="4368" WIDTH="3542" HEIGHT="117" BASELINE="1187 4454 4725 4446" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4454 1187 4485 4721 4476 4725 4446 4716 4389 3013 4368 3008 4368 3004 4368 2943 4389 1604 4372 1599 4372 1183 4394 1187 4454"/>
+                        </Shape>
+                        <String CONTENT="average height of the Koryak of northern Kamchatka (based on measure-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l29" HPOS="1187" VPOS="4515" WIDTH="3538" HEIGHT="95" BASELINE="1187 4571 4725 4571" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4571 1187 4602 4716 4610 4725 4571 4721 4515 1187 4515 1187 4571"/>
+                        </Shape>
+                        <String CONTENT="ments of 24 men and 19 women) is 1620 mm. for men (the maximum,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l30" HPOS="1192" VPOS="4628" WIDTH="3533" HEIGHT="108" BASELINE="1196 4697 4725 4688" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4697 1196 4732 4716 4736 4725 4688 4712 4628 1192 4632 1196 4697"/>
+                        </Shape>
+                        <String CONTENT="1710 mm.; the minimum, 1530 mm.) and 1530 mm. for women (the maximum,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l31" HPOS="1387" VPOS="4953" WIDTH="3342" HEIGHT="99" BASELINE="1391 5009 4729 5022" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 5009 1387 5039 4721 5052 4729 5022 4729 4966 1391 4953 1391 5009"/>
+                        </Shape>
+                        <String CONTENT="¹ Kudeˊje is the co-operative voice (“to kill together”) of the verb kudeˊde (“to kill”). Kudeˊlepul"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l32" HPOS="1187" VPOS="5044" WIDTH="3538" HEIGHT="86" BASELINE="1192 5100 4725 5096" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5100 1192 5130 4721 5126 4725 5096 4712 5044 1187 5044 1192 5100"/>
+                        </Shape>
+                        <String CONTENT="means “fellow-killers,” “fellow-fighters;” that is, the men who kill or fight together, — warriors. In primitive"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l33" HPOS="1187" VPOS="5122" WIDTH="3538" HEIGHT="91" BASELINE="1192 5182 4725 5174" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5182 1192 5213 4721 5204 4725 5174 4712 5122 1187 5126 1192 5182"/>
+                        </Shape>
+                        <String CONTENT="times it was but natural for a people to call by this name a tribe with whom they were constantly at war"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l34" HPOS="1192" VPOS="5200" WIDTH="3537" HEIGHT="99" BASELINE="1196 5256 4729 5265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5256 1192 5295 4721 5299 4729 5265 4725 5208 1196 5200 1196 5256"/>
+                        </Shape>
+                        <String CONTENT="(see W. Jochelson, Essay on the Grammar of the Yukaghir Language, in American Anthropologist, N. S., 1905,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l35" HPOS="1196" VPOS="5286" WIDTH="559" HEIGHT="91" BASELINE="1196 5343 1755 5343" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5343 1196 5377 1755 5377 1755 5343 1755 5286 1196 5286 1196 5343"/>
+                        </Shape>
+                        <String CONTENT="Vol. VII, p. 403)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l36" HPOS="1395" VPOS="5360" WIDTH="3330" HEIGHT="95" BASELINE="1395 5412 4725 5412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 5412 1395 5455 4725 5455 4725 5412 4725 5360 1395 5360 1395 5412"/>
+                        </Shape>
+                        <String CONTENT="² The Russian word taigaˊ (тайга) means “a vast marshy Siberian forest;” and nos (носъ) means “nose”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l37" HPOS="1192" VPOS="5434" WIDTH="3537" HEIGHT="95" BASELINE="1196 5490 4729 5499" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5490 1192 5525 4721 5529 4729 5499 4725 5442 1196 5434 1196 5490"/>
+                        </Shape>
+                        <String CONTENT="and also “cape.” Probably the peninsula between Gishiga and Penshina Bays is called by the Russians Taigonos"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l38" HPOS="1192" VPOS="5520" WIDTH="3533" HEIGHT="100" BASELINE="1196 5581 4725 5572" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5581 1196 5620 4721 5611 4725 5572 4712 5520 1192 5525 1196 5581"/>
+                        </Shape>
+                        <String CONTENT="(“the forest cape”) from the forests in its river-valleys, especially the poplar forests in the valley of the Topolovka"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l39" HPOS="1187" VPOS="5603" WIDTH="2094" HEIGHT="99" BASELINE="1192 5663 3281 5659" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5663 1192 5694 3273 5702 3281 5659 3268 5603 1187 5607 1192 5663"/>
+                        </Shape>
+                        <String CONTENT="River, which means “Poplar River” (from toˊpol [тополь], “poplar”)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l40" HPOS="1400" VPOS="5685" WIDTH="3329" HEIGHT="91" BASELINE="1400 5737 4729 5737" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 5737 1400 5776 4729 5776 4729 5737 4729 5685 1400 5685 1400 5737"/>
+                        </Shape>
+                        <String CONTENT="³ I wish to state here that the anthropometrical work of my party in the field was carried out by Mrs."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l41" HPOS="1187" VPOS="5759" WIDTH="3538" HEIGHT="108" BASELINE="1192 5824 4725 5811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5824 1192 5867 4721 5845 4725 5811 4712 5759 1187 5767 1192 5824"/>
+                        </Shape>
+                        <String CONTENT="Jochelson. With the permission of Professor Boas, she worked out a part of the anthropometrical material of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l42" HPOS="1187" VPOS="5841" WIDTH="3538" HEIGHT="104" BASELINE="1192 5906 4725 5893" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5906 1192 5945 4721 5932 4725 5893 4712 5841 1187 5850 1192 5906"/>
+                        </Shape>
+                        <String CONTENT="Jesup Expedition in Siberia for her thesis for the degree of M.D. of the University of Zürich, Switzerland."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l43" HPOS="1192" VPOS="5919" WIDTH="3533" HEIGHT="100" BASELINE="1196 5975 4725 5984" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5975 1192 6006 4716 6019 4725 5984 4721 5928 1196 5919 1196 5975"/>
+                        </Shape>
+                        <String CONTENT="This work was also published in the Archiv für Anthropologie, Jahrgang V, Neue Reihe, Heft 1, 2, 1906, pp. 1—63,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l44" HPOS="1192" VPOS="6001" WIDTH="3533" HEIGHT="96" BASELINE="1196 6062 4725 6053" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 6062 1196 6097 4721 6088 4725 6053 4712 6001 1192 6006 1196 6062"/>
+                        </Shape>
+                        <String CONTENT="under the title “Zur Topographie des weiblichen Körpers nordostsibirischer Völker,” and a Russian translation was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l45" HPOS="1196" VPOS="6084" WIDTH="3533" HEIGHT="99" BASELINE="1200 6144 4729 6136" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 6144 1200 6183 4729 6162 4729 6136 4716 6084 1196 6088 1200 6144"/>
+                        </Shape>
+                        <String CONTENT="printed in the Russian Anthropological Journal in Moscow. For the Koryak men and women Mrs. Jochelson"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l46" HPOS="1196" VPOS="6157" WIDTH="3525" HEIGHT="100" BASELINE="1200 6222 4721 6209" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 6222 1200 6257 4716 6253 4721 6209 4708 6157 1196 6166 1200 6222"/>
+                        </Shape>
+                        <String CONTENT="worked out the following measurements and indices: standing height, height of the ear, length of the head, breadth"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l47" HPOS="1196" VPOS="6240" WIDTH="3529" HEIGHT="95" BASELINE="1200 6300 4725 6292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 6300 1200 6335 4725 6326 4725 6292 4712 6240 1196 6244 1200 6300"/>
+                        </Shape>
+                        <String CONTENT="of the head, bizygomatic breadth, anatomical index of the face, and the length-height index of the head. For"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-026_l48" HPOS="1192" VPOS="6322" WIDTH="2605" HEIGHT="104" BASELINE="1196 6383 3797 6374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 6383 1196 6426 3793 6426 3797 6374 3784 6322 1192 6326 1196 6383"/>
+                        </Shape>
+                        <String CONTENT="comparative data and special measurements of women, see the above-mentioned work."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

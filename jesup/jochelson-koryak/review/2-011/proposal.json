@@ -1,0 +1,253 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "JOCHELSON, THE KORYAK."
+    },
+    "1": {
+      "text": "393"
+    },
+    "2": {
+      "text": "1901."
+    },
+    "3": {
+      "text": "1902."
+    },
+    "4": {
+      "text": "July"
+    },
+    "5": {
+      "text": "8.3 mm."
+    },
+    "6": {
+      "text": "21.0 mm."
+    },
+    "7": {
+      "text": "August",
+      "second": {
+        "50": {
+          "read": "August",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "9.1"
+    },
+    "9": {
+      "text": "“"
+    },
+    "10": {
+      "text": "69.2"
+    },
+    "11": {
+      "text": "“"
+    },
+    "12": {
+      "text": "September"
+    },
+    "13": {
+      "text": ""
+    },
+    "14": {
+      "text": "26.9"
+    },
+    "15": {
+      "text": "“"
+    },
+    "16": {
+      "text": "58.6"
+    },
+    "17": {
+      "text": "“"
+    },
+    "18": {
+      "text": "October"
+    },
+    "19": {
+      "text": "45.4"
+    },
+    "20": {
+      "text": "“"
+    },
+    "21": {
+      "text": "17.7 “",
+      "second": {
+        "50": {
+          "read": "17.7 “",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "November"
+    },
+    "23": {
+      "text": "45.2"
+    },
+    "24": {
+      "text": "“"
+    },
+    "25": {
+      "text": "1.4"
+    },
+    "26": {
+      "text": "“"
+    },
+    "27": {
+      "text": "December"
+    },
+    "28": {
+      "text": ""
+    },
+    "29": {
+      "text": "30.5"
+    },
+    "30": {
+      "text": "“",
+      "second": {
+        "50": {
+          "read": "“",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "10.4"
+    },
+    "32": {
+      "text": "“"
+    },
+    "33": {
+      "text": "Total for the year"
+    },
+    "34": {
+      "text": "218.2 mm."
+    },
+    "35": {
+      "text": "282.9 mm."
+    },
+    "36": {
+      "text": "In 1901 there were 52 days of snow and 26 days of rain, and but 42"
+    },
+    "37": {
+      "text": "days of fine weather were recorded. In 1902 there were 62 days of snow"
+    },
+    "38": {
+      "text": "and 28 days of rain. But the amount of humidity and the almost constant"
+    },
+    "39": {
+      "text": "cloudiness point to the maritime nature of the climate of that country. I",
+      "second": {
+        "93": {
+          "read": "country. I",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "40": {
+      "text": "will cite here some observations made by me during my travels, which may"
+    },
+    "41": {
+      "text": "give some idea of the difference in the amount of humidity in the atmosphere"
+    },
+    "42": {
+      "text": "between places east and west of the Stanovoi Ridge."
+    },
+    "43": {
+      "text": "On leaving Gishiga in summer (in the month of August, 1901), on my"
+    },
+    "44": {
+      "text": "way to the Kolyma River, I had, among other provisions, dried fish and rye"
+    },
+    "45": {
+      "text": "biscuits packed in seal-skin bags, which are moisture-proof. On the third day"
+    },
+    "46": {
+      "text": "I was compelled to throw out almost all the fish, and about half of the bis-"
+    },
+    "47": {
+      "text": "cuits were covered with mould. On the contrary, up the Kolyma River dried"
+    },
+    "48": {
+      "text": "fish kept well for weeks in my bags, and the rye biscuits became even dryer"
+    },
+    "49": {
+      "text": "than they had been before."
+    },
+    "50": {
+      "text": "The following fact is still more interesting. Leaf-tobacco, for exchange and"
+    },
+    "51": {
+      "text": "for presents, had been purchased for the Expedition in Russia by the Irkutsk"
+    },
+    "52": {
+      "text": "firm of Anna Ivanovna Gromov.¹ It was shipped in boxes by sea from Odessa"
+    },
+    "53": {
+      "text": "to Vladivostok. In July, 1900, on leaving Vladivostok for Gishiga, I took"
+    },
+    "54": {
+      "text": "the tobacco along with me on the steamer. Part of it I left in Ola Bay,"
+    },
+    "55": {
+      "text": "whence it was sent directly to Verkhne-Kolymsk. The rest I took along to"
+    },
+    "56": {
+      "text": "Gishiga. In the spring of 1901 I weighed the remainder of the tobacco,"
+    },
+    "57": {
+      "text": "which was kept packed in its original case in the Government warehouse."
+    },
+    "58": {
+      "text": "The leaves proved to be moist; and to each pud of weight, according to the"
+    },
+    "59": {
+      "text": "original invoice, there were found three pounds and a half (Russian) additional"
+    },
+    "60": {
+      "text": "weight.² In October of the same year I arrived at Verkhne-Kolymsk, and,"
+    },
+    "61": {
+      "text": "upon opening the boxes of tobacco sent from Ola, I found the leaves to"
+    },
+    "62": {
+      "text": "¹ I avail myself of this opportunity to express my gratitude to Mrs. A. I. Gromov, and her son-in law Mitro-"
+    },
+    "63": {
+      "text": "phan Vasilievich Pakhtin, the manager of the firm, for the help and gratuitous services rendered by them to the"
+    },
+    "64": {
+      "text": "Siberian section of the Expedition. The firm of A. I. Gromov is the largest in East Siberia dealing in furs, and"
+    },
+    "65": {
+      "text": "supplying the districts along the Lena River with European wares. It has its own steamer-line. Mrs. A. I. Gromov"
+    },
+    "66": {
+      "text": "rendered valuable services to many polar expeditions. She sent her steamer “Lena,” the former auxiliary vessel of"
+    },
+    "67": {
+      "text": "the steamer “Vega” of Nordenskiöld’s Polar Expedition, in search of Baron Toll. Many ethnographical works on",
+      "resolved": "ö = o+U+0308"
+    },
+    "68": {
+      "text": "Siberia have been published at the expense of Mrs. Gromov; the large work on the Yakut, by V. Sieroszevski"
+    },
+    "69": {
+      "text": "being one of them."
+    },
+    "70": {
+      "text": "² Froty Russian hor 36.01 Englis pounds, pounds, constitute one pud.",
+      "misprint": {
+        "Froty": "Forty",
+        "hor": "or",
+        "Englis": "English"
+      },
+      "note": "pounds, pounds, printed twice",
+      "class": "print"
+    }
+  }
+}

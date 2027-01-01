@@ -1,0 +1,10 @@
+{"ref": "1-201",
+ "reviewed": {"file": "mz/zones/koryak-1-201.xml", "bands_sha256": "e6efe07518b1334b8fa7add2b0107235614e6add083e59c2adc35e4762871a0c",
+              "lines_sha256": "17ee61f95bc0e32a57fadd39b714f8d3bb81d2ac3ae46bbee83d5d3b6725d996"},
+ "bands": 10,
+ "edits": [
+   {"op": "split", "line": 25, "label": "MainZone-P",
+    "why": "line 25 'Then sea-water poured into the underground house.' is indented ~70 px (zoom 25@0) and opens a new paragraph after line 24, which ends 'soon disappeared.'; band 8 already labelled MainZone-P cannot hold two paragraph starts, so a new MainZone-P band begins at line 25"}
+ ],
+ "notes": [],
+ "questions": []}

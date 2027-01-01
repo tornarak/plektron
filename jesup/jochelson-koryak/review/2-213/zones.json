@@ -1,0 +1,9 @@
+{"ref": "2-213",
+ "reviewed": {"file": "mz/zones/koryak-2-213.xml", "bands_sha256": "6a3fb4b1226aa12772d638b94057e791dfa28fa54d715bfb6a24e0a5ad7891b2",
+              "lines_sha256": "480d10f6155835761e4d7412edaf1fdfd2be41583f5d01691f819aef4c7ce796"},
+ "bands": 7,
+ "edits": [
+   {"op": "split", "line": 21, "label": "MainZone-P", "why": "line 21 'Fortifications. — The maritime Koryak fortified their villages in order' is indented (hpos 1343 vs 1122) and opens a new paragraph with a run-in heading closed by a stop and dash; the convention makes that heading the paragraph's own first line, in its MainZone-P, so band 5 splits here"}
+ ],
+ "notes": [],
+ "questions": []}

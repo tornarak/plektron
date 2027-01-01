@@ -1,0 +1,379 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-065.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-065.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-065" HPOS="1118" VPOS="1187" WIDTH="3555" HEIGHT="5235"><TextLine ID="mz_2-065_l1" HPOS="2280" VPOS="1187" WIDTH="1209" HEIGHT="113" BASELINE="2284 1261 3489 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3463 1187 2302 1191 2280 1217 2284 1261 2284 1300 3485 1291 3489 1252 3476 1196 3463 1187"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l2" HPOS="4452" VPOS="1196" WIDTH="182" HEIGHT="104" BASELINE="4452 1274 4634 1274" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4625 1217 4582 1209 4547 1196 4452 1200 4452 1274 4452 1300 4634 1300 4634 1274 4630 1217 4625 1217"/>
+                        </Shape>
+                        <String CONTENT="437"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l3" HPOS="1339" VPOS="1378" WIDTH="3312" HEIGHT="112" BASELINE="1339 1460 4651 1460" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 1460 1339 1490 4647 1490 4651 1460 4647 1404 4521 1378 4517 1378 4404 1399 4300 1378 4296 1378 4114 1399 3854 1378 3849 1378 3845 1378 3841 1378 3810 1404 3359 1404 3247 1378 3242 1378 3238 1378 3234 1378 3199 1404 2817 1404 2657 1378 2653 1378 2453 1399 2388 1378 2384 1378 2380 1378 2375 1378 2297 1399 2119 1378 2115 1378 2111 1378 2054 1399 1898 1378 1894 1378 1890 1378 1820 1399 1643 1378 1638 1378 1634 1378 1630 1378 1599 1404 1339 1404 1339 1460"/>
+                        </Shape>
+                        <String CONTENT="2-4. The first Koryak settlements on the western shore of Penshina"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l4" HPOS="1122" VPOS="1495" WIDTH="3529" HEIGHT="117" BASELINE="1127 1577 4651 1586" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 1577 1122 1603 4643 1612 4651 1586 4651 1525 4582 1499 4578 1499 4391 1499 4387 1499 4382 1499 4378 1499 4348 1521 3849 1499 3845 1499 3697 1521 3455 1499 3450 1499 3446 1499 3377 1521 2965 1499 2960 1499 2956 1499 2887 1521 2735 1495 2731 1495 2622 1516 2380 1495 2375 1495 2241 1516 2089 1495 2085 1495 2080 1495 1985 1516 1807 1495 1582 1495 1578 1495 1573 1495 1569 1495 1539 1516 1127 1503 1127 1577"/>
+                        </Shape>
+                        <String CONTENT="Bay are found on Cape Itkana, where there are three settlements, — Little"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l5" HPOS="1127" VPOS="1620" WIDTH="3524" HEIGHT="134" BASELINE="1131 1694 4651 1702" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 1694 1127 1724 1460 1750 1465 1750 2865 1733 2895 1754 2900 1754 2904 1754 2908 1754 4647 1733 4651 1702 4647 1633 1131 1620 1131 1694"/>
+                        </Shape>
+                        <String CONTENT="Itkana (Neniˊyig̣ičun), Middle Itkana (Osg̣iˊnčo), and Big Itkana (ɪtkanu). Little"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l6" HPOS="1127" VPOS="1750" WIDTH="3524" HEIGHT="108" BASELINE="1127 1819 4651 1819" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 1819 1127 1858 4651 1858 4651 1819 4651 1759 1127 1750 1127 1819"/>
+                        </Shape>
+                        <String CONTENT="Itkana is situated thirteen miles and a half from Middle Itkana, and the latter"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l7" HPOS="1118" VPOS="1854" WIDTH="3529" HEIGHT="121" BASELINE="1122 1941 4647 1932" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1941 1122 1975 4643 1975 4647 1932 4638 1876 2891 1854 2887 1854 2882 1854 2804 1876 1157 1858 1153 1858 1148 1858 1144 1858 1118 1871 1122 1941"/>
+                        </Shape>
+                        <String CONTENT="thirty miles from Big Itkana. I mention these settlements together, as they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l8" HPOS="1122" VPOS="1997" WIDTH="3529" HEIGHT="100" BASELINE="1122 2062 4651 2062" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2062 1122 2097 4651 2097 4651 2062 4651 1997 1122 1997 1122 2062"/>
+                        </Shape>
+                        <String CONTENT="constitute officially the single “Itkana Clan” (Итканскій родъ). Besides, families"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l9" HPOS="1118" VPOS="2114" WIDTH="3529" HEIGHT="104" BASELINE="1122 2175 4647 2184" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2175 1118 2201 4638 2218 4647 2184 4643 2123 1122 2114 1122 2175"/>
+                        </Shape>
+                        <String CONTENT="often move from one settlement to another. During my winter sojourn there,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l10" HPOS="1118" VPOS="2210" WIDTH="3533" HEIGHT="134" BASELINE="1122 2296 4651 2305" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2296 1118 2327 1140 2344 1144 2344 1148 2344 1153 2344 4647 2340 4651 2305 4651 2240 4578 2214 4573 2214 4569 2214 4447 2236 4378 2214 4374 2214 4369 2214 4365 2214 4309 2236 4018 2214 4014 2214 3880 2236 3810 2214 3806 2214 3802 2214 3797 2214 3793 2214 3763 2236 3710 2214 3706 2214 3702 2214 3697 2214 3693 2214 3663 2240 3225 2240 3173 2214 3169 2214 3164 2214 2891 2236 2661 2210 2657 2210 2536 2231 2453 2210 2449 2210 2445 2210 1122 2227 1122 2296"/>
+                        </Shape>
+                        <String CONTENT="all the inhabitants of Middle Itkana moved over to their relatives in Big"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l11" HPOS="1122" VPOS="2344" WIDTH="3525" HEIGHT="108" BASELINE="1127 2413 4647 2422" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 2413 1122 2444 4638 2452 4647 2422 4643 2357 1127 2344 1127 2413"/>
+                        </Shape>
+                        <String CONTENT="Itkana. Three families who lived permanently in Middle Itkana were afraid, after"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l12" HPOS="1118" VPOS="2465" WIDTH="3538" HEIGHT="109" BASELINE="1122 2526 4656 2539" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2526 1118 2561 4647 2574 4656 2539 4651 2478 1122 2465 1122 2526"/>
+                        </Shape>
+                        <String CONTENT="the epidemic of measles in 1900, to stay at the settlement in such small numbers."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l13" HPOS="1339" VPOS="2600" WIDTH="3317" HEIGHT="95" BASELINE="1339 2660 4656 2660" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 2660 1339 2695 4656 2695 4656 2660 4656 2600 1339 2600 1339 2660"/>
+                        </Shape>
+                        <String CONTENT="According to statistics of 1886, the three settlements consisted of eighteen"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l14" HPOS="1122" VPOS="2708" WIDTH="3534" HEIGHT="108" BASELINE="1127 2773 4656 2786" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 2773 1122 2803 4647 2816 4656 2786 4651 2721 1127 2708 1127 2773"/>
+                        </Shape>
+                        <String CONTENT="families, or 157 persons (63 men, 94 women); according to Patkanov (1897),"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l15" HPOS="1118" VPOS="2834" WIDTH="3533" HEIGHT="112" BASELINE="1122 2894 4651 2903" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2894 1118 2929 1148 2946 1153 2946 1157 2946 1161 2946 4647 2929 4651 2903 4647 2842 1122 2834 1122 2894"/>
+                        </Shape>
+                        <String CONTENT="there were 155 persons (65 men, 90 women); while, according to my own"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l16" HPOS="1122" VPOS="2951" WIDTH="3529" HEIGHT="117" BASELINE="1127 3016 4651 3024" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 3016 1122 3042 1170 3068 1174 3068 1179 3068 4647 3050 4651 3024 4647 2959 1127 2951 1127 3016"/>
+                        </Shape>
+                        <String CONTENT="figures (1901), there were fifteen families, or 117 persons (59 men, 58 women)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l17" HPOS="1127" VPOS="3068" WIDTH="3533" HEIGHT="104" BASELINE="1127 3137 4660 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 3137 1127 3172 4660 3172 4660 3137 4660 3072 1127 3068 1127 3137"/>
+                        </Shape>
+                        <String CONTENT="Besides these 117 Itkana people, there lived among them, in the winter of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l18" HPOS="1131" VPOS="3193" WIDTH="3512" HEIGHT="109" BASELINE="1135 3254 4643 3267" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3254 1131 3284 1153 3302 1157 3302 1161 3302 1166 3302 4638 3297 4643 3267 4638 3198 1135 3193 1135 3254"/>
+                        </Shape>
+                        <String CONTENT="1901, 11 Koryak from Paren. In 1900 they lost 32 persons (7 men, 25"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l19" HPOS="1131" VPOS="3310" WIDTH="3525" HEIGHT="100" BASELINE="1131 3379 4656 3379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3379 1131 3410 4656 3410 4656 3379 4651 3310 1131 3315 1131 3379"/>
+                        </Shape>
+                        <String CONTENT="women) from measles. Of the above total figure of 1901, 93 persons lived"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l20" HPOS="1131" VPOS="3423" WIDTH="3533" HEIGHT="108" BASELINE="1131 3501 4664 3501" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3501 1131 3531 4664 3531 4664 3501 4660 3423 1131 3423 1131 3501"/>
+                        </Shape>
+                        <String CONTENT="in Big Itkana, and 35 in Little Itkana. If the enumeration of 1886 and of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l21" HPOS="1131" VPOS="3561" WIDTH="3529" HEIGHT="91" BASELINE="1131 3618 4660 3618" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3618 1131 3652 4660 3652 4660 3618 4660 3561 1131 3561 1131 3618"/>
+                        </Shape>
+                        <String CONTENT="the census are correct, then the people of Itkana are decreasing in number"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l22" HPOS="1122" VPOS="3661" WIDTH="3534" HEIGHT="113" BASELINE="1127 3735 4656 3743" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 3735 1122 3761 4647 3774 4656 3743 4651 3678 1127 3661 1127 3735"/>
+                        </Shape>
+                        <String CONTENT="but I should state here that the Itkana people, from their size, constitution,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l23" HPOS="1122" VPOS="3791" WIDTH="3534" HEIGHT="104" BASELINE="1127 3860 4656 3852" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 3860 1127 3895 4651 3886 4656 3852 4643 3791 1122 3795 1127 3860"/>
+                        </Shape>
+                        <String CONTENT="and appearance, gave me the impression of being physically the best represent-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l24" HPOS="1122" VPOS="3908" WIDTH="1726" HEIGHT="113" BASELINE="1127 3969 2848 3977" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 3912 1127 3969 1122 4003 1135 4016 1135 4021 1140 4021 1144 4021 1148 4021 2843 4003 2848 3977 2843 3917 1127 3908 1127 3912"/>
+                        </Shape>
+                        <String CONTENT="atives among the Koryak that I saw."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l25" HPOS="1339" VPOS="4008" WIDTH="3325" HEIGHT="121" BASELINE="1343 4099 4664 4090" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 4099 1343 4129 4660 4121 4664 4090 4656 4029 3013 4008 3008 4008 2856 4029 1473 4012 1469 4012 1339 4034 1343 4099"/>
+                        </Shape>
+                        <String CONTENT="5-8. Four settlements — Paren (Poˊitɪn), Kuel, Khaimchiki, and Tɪlgovo"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l26" HPOS="1122" VPOS="4151" WIDTH="3534" HEIGHT="117" BASELINE="1127 4212 4656 4220" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 4212 1122 4238 1330 4264 1335 4264 2726 4246 2891 4268 2895 4268 4651 4246 4656 4220 4651 4160 1127 4151 1127 4212"/>
+                        </Shape>
+                        <String CONTENT="— form one group of Maritime Koryak, known under the name of “Paren"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l27" HPOS="1131" VPOS="4251" WIDTH="3529" HEIGHT="130" BASELINE="1131 4333 4660 4342" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4333 1131 4381 4656 4372 4660 4342 4656 4281 4504 4255 4500 4255 4140 4277 3958 4255 3953 4255 3949 4255 3858 4277 3667 4255 3663 4255 3658 4255 3654 4255 3619 4281 3047 4281 2891 4251 2887 4251 2882 4251 2817 4272 2657 4251 2653 4251 2648 4251 2575 4272 2462 4251 2458 4251 1131 4268 1131 4333"/>
+                        </Shape>
+                        <String CONTENT="people” (Паренцы). Officially they form at present three clans, — First,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l28" HPOS="1131" VPOS="4381" WIDTH="3529" HEIGHT="134" BASELINE="1135 4446 4660 4463" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4446 1131 4480 4031 4515 4036 4515 4656 4493 4660 4463 4656 4398 1135 4381 1135 4446"/>
+                        </Shape>
+                        <String CONTENT="Second, and Third Paren Clans (Первый, Второй, и Третій Паренскій родъ)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l29" HPOS="1131" VPOS="4498" WIDTH="3516" HEIGHT="108" BASELINE="1135 4576 4647 4567" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4576 1135 4606 4643 4597 4647 4567 4634 4498 1131 4502 1135 4576"/>
+                        </Shape>
+                        <String CONTENT="In the 1897 census they were divided into two clans, — First and Second;¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l30" HPOS="1131" VPOS="4619" WIDTH="3533" HEIGHT="113" BASELINE="1135 4688 4664 4697" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4688 1131 4719 4656 4732 4664 4697 4660 4636 1135 4619 1135 4688"/>
+                        </Shape>
+                        <String CONTENT="but in 1900 I found among them three elders (two in Kuel and one in Paren)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l31" HPOS="1131" VPOS="4732" WIDTH="993" HEIGHT="117" BASELINE="1135 4814 2124 4805" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4814 1135 4849 2119 4840 2124 4805 2115 4749 1213 4732 1209 4732 1205 4732 1131 4753 1135 4814"/>
+                        </Shape>
+                        <String CONTENT="who collected tribute."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l32" HPOS="1343" VPOS="4875" WIDTH="3321" HEIGHT="99" BASELINE="1343 4935 4664 4935" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 4935 1343 4966 4660 4974 4664 4935 4664 4875 1343 4875 1343 4935"/>
+                        </Shape>
+                        <String CONTENT="Of the above four settlements, Paren and Tɪlqovo are winter settlements;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l33" HPOS="1131" VPOS="4983" WIDTH="3030" HEIGHT="104" BASELINE="1135 5048 4161 5057" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5048 1131 5078 4153 5087 4161 5057 4157 4996 1135 4983 1135 5048"/>
+                        </Shape>
+                        <String CONTENT="Khaimchiki, a summer settlement; and Kuel, a permanent village."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l34" HPOS="1348" VPOS="5100" WIDTH="3325" HEIGHT="108" BASELINE="1352 5178 4673 5169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1352 5178 1352 5208 4669 5200 4673 5169 4660 5100 1348 5100 1352 5178"/>
+                        </Shape>
+                        <String CONTENT="Paren (Poˊitɪn), the larger winter settlement, is situated on the bank of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l35" HPOS="1127" VPOS="5221" WIDTH="3533" HEIGHT="117" BASELINE="1131 5282 4660 5295" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 5282 1127 5317 1153 5334 1157 5334 1161 5334 1166 5334 2271 5317 2302 5338 2306 5338 2310 5338 2315 5338 4656 5321 4660 5295 4656 5234 1131 5221 1131 5282"/>
+                        </Shape>
+                        <String CONTENT="the Paren River (Poˊitu-veˊyem), about thirteen miles from its mouth. In"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l36" HPOS="1135" VPOS="5356" WIDTH="3525" HEIGHT="91" BASELINE="1135 5412 4660 5412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5412 1135 5447 4660 5447 4660 5412 4660 5356 1135 5356 1135 5412"/>
+                        </Shape>
+                        <String CONTENT="summer most of the inhabitants live near the mouth of the river, in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l37" HPOS="1131" VPOS="5442" WIDTH="3004" HEIGHT="126" BASELINE="1135 5525 4135 5538" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5525 1131 5555 4127 5568 4135 5538 4135 5473 4101 5451 4096 5451 4092 5451 4088 5451 3351 5473 3190 5451 3186 5451 3182 5451 3134 5473 2648 5447 2644 5447 2640 5447 2544 5468 2362 5447 2358 5447 2354 5447 2306 5468 2223 5447 2219 5447 2215 5447 2210 5447 2167 5468 2141 5442 2137 5442 2132 5442 2128 5442 2002 5464 1716 5442 1712 5442 1708 5442 1617 5464 1135 5464 1135 5525"/>
+                        </Shape>
+                        <String CONTENT="summer settlement Khaimchiki; but a part of them stay in Kuel."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l38" HPOS="1343" VPOS="5581" WIDTH="3321" HEIGHT="104" BASELINE="1348 5646 4664 5655" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1348 5646 1343 5676 4656 5685 4664 5655 4660 5594 1348 5581 1348 5646"/>
+                        </Shape>
+                        <String CONTENT="Kuel, near the mouth of a small river of the same name, is situated on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l39" HPOS="1127" VPOS="5685" WIDTH="2085" HEIGHT="134" BASELINE="1131 5763 3212 5776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 5702 1131 5763 1127 5798 1148 5815 1153 5815 1157 5815 1161 5815 1755 5798 1820 5819 1825 5819 1829 5819 3208 5802 3212 5776 3208 5715 2384 5689 2380 5689 1872 5707 1833 5685 1829 5685 1825 5685 1820 5685 1131 5698 1131 5702"/>
+                        </Shape>
+                        <String CONTENT="the seashore, about ten miles north of Paren."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l40" HPOS="1352" VPOS="5811" WIDTH="3312" HEIGHT="130" BASELINE="1356 5884 4664 5893" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1356 5884 1352 5915 1382 5936 1387 5936 1391 5936 1395 5936 2796 5919 3039 5941 3043 5941 4660 5919 4664 5893 4660 5828 1356 5811 1356 5884"/>
+                        </Shape>
+                        <String CONTENT="Tɪlqovo had in 1900-01 one house, where a family from Kuel lived"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l41" HPOS="1131" VPOS="5945" WIDTH="3529" HEIGHT="117" BASELINE="1135 6006 4660 6014" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 6006 1131 6040 1157 6058 1161 6058 1166 6058 1170 6058 2787 6040 2900 6062 2904 6062 4656 6040 4660 6014 4656 5954 1135 5945 1135 6006"/>
+                        </Shape>
+                        <String CONTENT="during the winter. Some winters there are two houses here. It is on the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l42" HPOS="1140" VPOS="6045" WIDTH="2514" HEIGHT="138" BASELINE="1144 6127 3654 6136" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 6127 1140 6162 1166 6179 1170 6179 1174 6179 1179 6179 2349 6162 2406 6183 2410 6183 2414 6183 3650 6162 3654 6136 3650 6075 3346 6049 3342 6049 3338 6049 3268 6071 3086 6049 3082 6049 3078 6049 3013 6071 2900 6049 2895 6049 2761 6075 2445 6075 2406 6045 2401 6045 2397 6045 2393 6045 2388 6045 2341 6071 2076 6071 2028 6045 2024 6045 1877 6045 1872 6045 1868 6045 1864 6045 1864 6049 1842 6066 1144 6058 1144 6127"/>
+                        </Shape>
+                        <String CONTENT="Tɪlqai River, a little over fourteen miles from the sea."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-065_l43" HPOS="2171" VPOS="6318" WIDTH="1457" HEIGHT="104" BASELINE="2176 6374 3628 6383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2176 6374 2171 6413 3619 6422 3628 6383 3624 6326 2176 6318 2176 6374"/>
+                        </Shape>
+                        <String CONTENT="¹ According to Patkanov’s written information."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

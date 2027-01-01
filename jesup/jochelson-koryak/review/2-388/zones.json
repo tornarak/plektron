@@ -1,0 +1,11 @@
+{"ref": "2-388",
+ "reviewed": {"file": "mz/zones/koryak-2-388.xml",
+              "bands_sha256": "1258a0ed670024cba47cc531ca523fa3b27db3b5c7cfa202e2cc33a38f284a43",
+              "lines_sha256": "396b51b7633f586004d9bfd157c9d641bb4fdfaec73046bca2f95d766caf05d4"},
+ "bands": 4,
+ "edits": [
+   {"op": "merge", "band": 3,
+    "why": "lines 24-25 belong to the paragraph that band 2 carries: band 2 ends '...a lighter upper side,' and line 24 continues 'all the patterns in the upper and lower half being' beside the blotted figure with no opening indent (hpos 2263, same inset as lines 14-23), and line 25 'placed in the same direction.' returns to the margin mid-sentence; a MainZone-P here contradicts MainZone-Continued, so the two bands are one"}
+ ],
+ "notes": [],
+ "questions": []}

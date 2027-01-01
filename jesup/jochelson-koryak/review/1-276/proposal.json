@@ -1,0 +1,170 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "232",
+   "second": {
+    "50": {
+     "read": "232",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "“And where is the fire?” asked Big-Raven. “The rain has put it out.” —"
+  },
+  "3": {
+   "text": "And where is the rain?” asked Big-Raven. “The rain went up to the sky,”"
+  },
+  "4": {
+   "text": "answered Dog-Man."
+  },
+  "5": {
+   "text": "Told by Ñayaˊva, a Reindeer Koryak woman, in a camp",
+   "native": "Ñayaˊva",
+   "resolved": "Ñ = N+U+0303 | ˊ = U+02CA"
+  },
+  "6": {
+   "text": "on the Palpal Mountain-Ridge, March, 1901.",
+   "native": "Palpal"
+  },
+  "7": {
+   "text": "69. Big-Raven’s Daughters and the Wooden Whale."
+  },
+  "8": {
+   "text": "Once Big-Raven (Quikɪnn˙aˊqu) said to his wife, “Let us take our daughters",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "9": {
+   "text": "to the wilderness; let them live there.” Then they took their daughters, Yiñeˊa-",
+   "native": "Yiñeˊa-",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_printed": {
+    "Yiñeˊa-": "hyphen printed at line end and word continued as ñeˊut on line 10",
+    "Yiñeˊañeˊut": "scan prints Yiñeˊa- at end of line 9 with hyphen, and ñeˊut at start of line 10"
+   },
+   "second": {
+    "95": {
+     "read": "Yiñeˊa-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "ñeˊut and Čan˙aˊi-ñaˊut, into the wilderness. They settled down by themselves",
+   "native": "ñeˊut Čan˙aˊi-ñaˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | Č = C+U+030C | ˙ = U+02D9"
+  },
+  "11": {
+   "text": "in an underground house. Their father and mother would eat fat reindeer-"
+  },
+  "12": {
+   "text": "meat, but to their daughters they would send the lean pieces."
+  },
+  "13": {
+   "text": "Yiñeˊa-ñeˊut and Čan˙aˊi-ñaˊut became angry with their parents. They",
+   "native": "Yiñeˊa-ñeˊut Čan˙aˊi-ñaˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | Č = C+U+030C | ˙ = U+02D9"
+  },
+  "14": {
+   "text": "fetched a large log, made a whale out of it, and put it into a pail of water."
+  },
+  "15": {
+   "text": "On the following morning they looked into the pail, and saw that the whale"
+  },
+  "16": {
+   "text": "had grown so large that there was no room for it inside. They carried"
+  },
+  "17": {
+   "text": "it to a small lake. On the following morning they saw that there was no"
+  },
+  "18": {
+   "text": "room for it in the lake. They transferred it to a larger lake; but on the"
+  },
+  "19": {
+   "text": "next day the whale had grown so large that there was not room enough for"
+  },
+  "20": {
+   "text": "it in the large lake. They put it into the river, entered it, and said, “Spotted-"
+  },
+  "21": {
+   "text": "Whale, take us over where there is a settlement.” Thus they were carried"
+  },
+  "22": {
+   "text": "to sea. That’s all."
+  },
+  "23": {
+   "text": "Told by Ñayaˊva, a Reindeer Koryak woman, in a camp",
+   "native": "Ñayaˊva",
+   "resolved": "Ñ = N+U+0303 | ˊ = U+02CA"
+  },
+  "24": {
+   "text": "on the Palpal Mountain-Ridge, March, 1901.",
+   "native": "Palpal"
+  },
+  "25": {
+   "text": "70. Big-Raven and Young-Kala.",
+   "native": "Young-Kala"
+  },
+  "26": {
+   "text": "Big-Raven (Quikɪnn˙aˊqu) said to his wife, “I am going to take a swing",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "27": {
+   "text": "on the strap.” He took his strap, went to the woods, attached it to a tree,"
+  },
+  "28": {
+   "text": "and began to swing. “I wish some one would swing me!” he said. Young-"
+  },
+  "29": {
+   "text": "Kala (Qai-kaˊla) came and said, “I will swing you.” He began to swing him.",
+   "native": "Kala Qai-kaˊla",
+   "resolved": "ˊ = U+02CA"
+  },
+  "30": {
+   "text": "Big-Raven asked, “Who is swinging me? is it a man, or somebody else?”"
+  },
+  "31": {
+   "text": "Young-Kala replied, “It is a man who is swinging you. You and I have the",
+   "native": "Young-Kala"
+  },
+  "32": {
+   "text": "same reindeer, with the same antlers on their heads.” That’s all."
+  },
+  "33": {
+   "text": "Told by Ñayaˊva a Reindeer Koryak woman, in a camp",
+   "native": "Ñayaˊva",
+   "resolved": "Ñ = N+U+0303 | ˊ = U+02CA"
+  },
+  "34": {
+   "text": "on the Palpal Mountain-Ridge, March, 1901.",
+   "native": "Palpal"
+  },
+  "35": {
+   "text": "71. Emeˊmqut and Little-Charm-Man.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "36": {
+   "text": "Little-Charm-Man (Ikleˊmtɪlaᵋn) said to Emeˊmqut, “Let us go and eat",
+   "native": "Ikleˊmtɪlaᵋn Emeˊmqut",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B"
+  },
+  "37": {
+   "text": "king-salmon’s¹ heads.” They went; but Emeˊmqut took out Little-Charm-Man’s",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "38": {
+   "text": "¹ Salmo chawicha."
+  }
+ }
+}

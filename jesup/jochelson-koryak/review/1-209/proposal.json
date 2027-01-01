@@ -1,0 +1,219 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "165"
+  },
+  "2": {
+   "text": "kala asked; but the house gave no answer whatever, while to Creator’s",
+   "native": "kala",
+   "as_printed": {
+    "kala": "kala, singular with no final u, as printed"
+   },
+   "second": {
+    "3": {
+     "read": "kala",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "question it replied, “Yes, you built me.” Thus it was with all the things near"
+  },
+  "4": {
+   "text": "the house. Finally they entered the house, and asked the seats who made"
+  },
+  "5": {
+   "text": "them. They said nothing in reply to the kala’s question, but to that of",
+   "native": "kala’s",
+   "second": {
+    "60": {
+     "read": "kala’s",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "Creator they said that he had built them. The posts and crosse-bams, the",
+   "misprint": {
+    "crosse-bams": "cross-beams"
+   }
+  },
+  "7": {
+   "text": "hearth and the oil-lamps, in the underground house, replied to the same"
+  },
+  "8": {
+   "text": "effect. “There,” said Creator to the kala, “if you had made the house, the",
+   "native": "kala"
+  },
+  "9": {
+   "text": "things would have replied to you, and not to me.” He gave the old kala a",
+   "native": "kala"
+  },
+  "10": {
+   "text": "thrashing, and turned him out. The kala went away crying, and said to his",
+   "native": "kala"
+  },
+  "11": {
+   "text": "wife and children, “The house is ours, but I could not recover it. Creator"
+  },
+  "12": {
+   "text": "has settled down there. We have asked all the things who made them, and"
+  },
+  "13": {
+   "text": "they would not give me an answer, but they did answer him.” Kala-Woman",
+   "native": "Kala-Woman",
+   "second": {
+    "92": {
+     "read": "Kala-Woman",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "14": {
+   "text": "(Kaˊla-ñaˊut) said to her husband, “Let us go there together.” They went,",
+   "native": "Kaˊla-ñaˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Kaˊla-ñaˊut": "Kala-Woman"
+   },
+   "second": {
+    "9": {
+     "read": "(Kaˊla-ñaˊut)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "and Kala-Woman and Mitiˊ now put questions to various things, asking them",
+   "native": "Kala-Woman Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "12": {
+     "read": "Kala-Woman",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "who had made them, beginning with the grass with which the storehouse was"
+  },
+  "17": {
+   "text": "covered. “Who has plucked you, and covered the storehouse with you?” asked"
+  },
+  "18": {
+   "text": "Kala-Woman; but the grass was silent. When Mitiˊ put the question, the",
+   "native": "Kala-Woman Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "8": {
+     "read": "Kala-Woman;",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "grass replied, “You plucked me, you covered the storehouse with me.” Then"
+  },
+  "20": {
+   "text": "they went into the house, and asked the pails, kettles, bags, chamber-vessels,"
+  },
+  "21": {
+   "text": "and other things, who had made them, and they all answered that Mitiˊ had",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "22": {
+   "text": "made them. Thereupon the kalau were turned out of the house. They went",
+   "native": "kalau"
+  },
+  "23": {
+   "text": "to their children in the wilderness, and all died of starvation."
+  },
+  "24": {
+   "text": "Creator remained in the kalau’s house. When summer came, and the",
+   "native": "kalau’s",
+   "second": {
+    "43": {
+     "read": "kalau’s",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "sea-fish appeared at the mouths of the river, he moved to his old village, and"
+  },
+  "26": {
+   "text": "went fishing. That’s all."
+  },
+  "27": {
+   "text": "Told by Tyˊkken, a Reindeer Koryak woman, in camp,",
+   "native": "Tyˊkken",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "24": {
+     "read": "Tyˊkken,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "on the Topolovka River, April 13, 1901."
+  },
+  "29": {
+   "text": "23. How Creator went Sealing."
+  },
+  "30": {
+   "text": "Creator (Tenantoˊmwᴀn) went sealing. He saw a seal come out of the",
+   "native": "Tenantoˊmwᴀn",
+   "resolved": "ˊ = U+02CA | ᴀ = U+1D00",
+   "meaning": {
+    "Tenantoˊmwᴀn": "Creator"
+   }
+  },
+  "31": {
+   "text": "water and lie down. He had neither harpoon-line, nor harpoon, nor harpoon-"
+  },
+  "32": {
+   "text": "shaft. “I do not feel like going home for a harpoon, but there is no one"
+  },
+  "33": {
+   "text": "to send for it,” said Creator. “I will send my penis.” He cut off his penis,"
+  },
+  "34": {
+   "text": "and said to it, “Go to Mitiˊ and ask her for a harpoon-line and a harpoon.”",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "35": {
+   "text": "He went. He came into Mitiˊ’s house, and stood there. She did not recognize",
+   "native": "Mitiˊ’s",
+   "resolved": "ˊ = U+02CA"
+  },
+  "36": {
+   "text": "him. “A red head has come, he cannot speak, keeps quiet, it must be a"
+  },
+  "37": {
+   "text": "Russian,” thought Mitiˊ. She called Illaˊ, her nephew. Illaˊ came in. The",
+   "native": "Mitiˊ Illaˊ Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "38": {
+   "text": "Penis said, “Opo pondro, opo pondro.” — “What is it you say?” asked Illaˊ.",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "39": {
+   "text": "“We do not understand you.” The Penis could not make them understand,"
+  },
+  "40": {
+   "text": "and returned to Creator empty-handed. Creator asked him, “Well, have you"
+  }
+ }
+}

@@ -1,0 +1,194 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "272"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "When she arrived at Lower Village, she was met by Fog-Man, who"
+  },
+  "3": {
+   "text": "called out to his sister, Fog-Woman (Yɪñaˊm-ñaˊut), “Come out and welcome",
+   "native": "Yɪñaˊm-ñaˊut",
+   "resolved": "ɪ = U+026A | ñ = n+U+0303 | aˊ = a+U+02CA",
+   "meaning": {
+    "Yɪñaˊm-ñaˊut": "Fog-Woman"
+   }
+  },
+  "4": {
+   "text": "the guest!” Fog-Woman came out. Čan˙aˊi-ñaˊut gave her the bag of meat",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | n˙ = n+U+02D9 | aˊ = a+U+02CA | ñ = n+U+0303",
+   "as_typed": "the guest!” Fog-Woman came out. {C^an*a'i-n~a'ut} gave her the bag of meat"
+  },
+  "5": {
+   "text": "and fat. Driftwood-Woman also came out of the house. Then Čan˙aˊi-ñaˊut",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | n˙ = n+U+02D9 | aˊ = a+U+02CA | ñ = n+U+0303",
+   "as_typed": "and fat. Driftwood-Woman also came out of the house. Then {C^an*a'i-n~a'ut}"
+  },
+  "6": {
+   "text": "and the other woman entered. Driftwood-Woman untied the bag and took"
+  },
+  "7": {
+   "text": "out the meat. She took a fat piece, turned it about in her hand, and said,"
+  },
+  "8": {
+   "text": "“When my husband comes, we will eat the meat, and laugh at Čan˙aˊi-ñaˊut.”",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | n˙ = n+U+02D9 | aˊ = a+U+02CA | ñ = n+U+0303"
+  },
+  "9": {
+   "text": "Čan˙aˊi-ñaˊut became angry, but did not answer. Soon she made preparations",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | n˙ = n+U+02D9 | aˊ = a+U+02CA | ñ = n+U+0303"
+  },
+  "10": {
+   "text": "to go back to her parents. Everybody went outside and gave her presents."
+  },
+  "11": {
+   "text": "One gave an otter; another, a wolverene. Driftwood-Woman came out carrying"
+  },
+  "12": {
+   "text": "a woman’s knife, and said to Čan˙aˊi-ñaˊut, “Lately Twilight-Man, running on",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | n˙ = n+U+02D9 | aˊ = a+U+02CA | ñ = n+U+0303",
+   "second": {
+    "47": {
+     "read": "Čan˙aˊi-ñaˊut,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "snow-shoes, has overtaken a wolverene and trampled it to death. I will give"
+  },
+  "14": {
+   "text": "you a strip of its skin to trim of your coat.” Čan˙aˊi-ñaˊut, in her wrath at",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | n˙ = n+U+02D9 | aˊ = a+U+02CA | ñ = n+U+0303"
+  },
+  "15": {
+   "text": "Driftwood-Woman, who was sneering at her, snatched the knife out of her"
+  },
+  "16": {
+   "text": "hand and cut off her nose. Then she sat down on her sledge, and made the"
+  },
+  "17": {
+   "text": "reindeer run at top speed."
+  },
+  "18": {
+   "text": "Fog-Man said to his sister, “I will go in pursuit. Since she has cut off"
+  },
+  "19": {
+   "text": "her friend’s nose, she certainly does not want to live with Twilight-Man any"
+  },
+  "20": {
+   "text": "longer, so I am going to marry her.” With this he ran in pursuit of Čan˙aˊi-",
+   "native": "Čan˙aˊi-",
+   "resolved": "Č = C+U+030C | n˙ = n+U+02D9 | aˊ = a+U+02CA",
+   "second": {
+    "94": {
+     "read": "of Čan˙aˊi-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Čan˙aˊiñaˊut": "printed Čan˙aˊi- at line end, ñaˊut on line 21; hyphen printed"
+   }
+  },
+  "21": {
+   "text": "ñaˊut, but went astray.",
+   "native": "ñaˊut",
+   "resolved": "ñ = n+U+0303 | aˊ = a+U+02CA"
+  },
+  "22": {
+   "text": "When Čan˙aˊi-ñaˊut returned home, she broke up camp, put the tent on",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | n˙ = n+U+02D9 | aˊ = a+U+02CA | ñ = n+U+0303"
+  },
+  "23": {
+   "text": "her sledge, gathered the herd together, and went to her father’s home. She"
+  },
+  "24": {
+   "text": "left a small tent for her mother-in-law. When she was approaching Big-"
+  },
+  "25": {
+   "text": "Raven’s house, the people went out to see who was driving the reindeer, and"
+  },
+  "26": {
+   "text": "they saw Čan˙aˊi-ñaˊut. Her brothers asked her, “Where is your husband?” but",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | n˙ = n+U+02D9 | aˊ = a+U+02CA | ñ = n+U+0303"
+  },
+  "27": {
+   "text": "she did not answer. She remained at her father’s house."
+  },
+  "28": {
+   "text": "In the mean time Twilight-Man came back from his trip; and when he"
+  },
+  "29": {
+   "text": "saw Driftwood-Woman with her nose cut off, he immediately left and went"
+  },
+  "30": {
+   "text": "toward his old camp. He found his old mother sitting in a shattered tent."
+  },
+  "31": {
+   "text": "When she saw him, she scolded him, saying, “Why did your wife leave you?”"
+  },
+  "32": {
+   "text": "He went on to the house of Big-Raven. Emeˊmqut discerned him at a",
+   "native": "Emeˊmqut",
+   "resolved": "eˊ = e+U+02CA"
+  },
+  "33": {
+   "text": "distance, and called out to Čan˙aˊi-ñaˊut, “Your husband is coming!” When",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | n˙ = n+U+02D9 | aˊ = a+U+02CA | ñ = n+U+0303"
+  },
+  "34": {
+   "text": "Čan˙aˊi-ñaˊut heard that, she put on several coats of reindeer-skin, and said,",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | n˙ = n+U+02D9 | aˊ = a+U+02CA | ñ = n+U+0303"
+  },
+  "35": {
+   "text": "“If he stabs me with his knife, he cannot get at my body.”"
+  },
+  "36": {
+   "text": "Soon Twilight-Man arrived, entered the house, and sat down near Čan˙aˊi-",
+   "native": "Čan˙aˊi-",
+   "resolved": "Č = C+U+030C | n˙ = n+U+02D9 | aˊ = a+U+02CA"
+  },
+  "37": {
+   "text": "ñaˊut. She saw that he was not angry with her, and said to him, “You see",
+   "native": "ñaˊut",
+   "resolved": "ñ = n+U+0303 | aˊ = a+U+02CA"
+  },
+  "38": {
+   "text": "that I have put on several coats, for I thought that you would kill me for"
+  },
+  "39": {
+   "text": "having cut off your second wife’s nose. If you should stab me with your"
+  },
+  "40": {
+   "text": "knife, the knife could not get at my body.”"
+  },
+  "41": {
+   "text": "Soon after that, Fog-Man, who had wandered about for some time, but"
+  },
+  "42": {
+   "text": "who had found his way to Big-Raven’s house, arrived. Čan˙aˊi-ñaˊut knew",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | n˙ = n+U+02D9 | aˊ = a+U+02CA | ñ = n+U+0303"
+  },
+  "43": {
+   "text": "that he was pursuing her. She took the beads off her neck, gave them to"
+  }
+ }
+}

@@ -1,0 +1,183 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "476"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "Samoyeds of the fifteenth century used to ride their reindeer at that time,"
+  },
+  "3": {
+   "text": "but also used them in harness.¹ At present, the Samoyeds, like their neigh-"
+  },
+  "4": {
+   "text": "bors the Ostyak, use the reindeer only in harness, but that does not exclude"
+  },
+  "5": {
+   "text": "the possibility of other uses of the reindeer by them in the past.² In the"
+  },
+  "6": {
+   "text": "opinion of ethnologists, the original country of the Samoyeds extended at one"
+  },
+  "7": {
+   "text": "time considerably farther south than at present, or as far as the region of"
+  },
+  "8": {
+   "text": "the Sayansk Mountains, whence they were crowded to the north by the"
+  },
+  "9": {
+   "text": "Turko-Tartar tribes. Moreover, some of the Samoyed tribes which remained"
+  },
+  "10": {
+   "text": "in the Sayansk Mountains and along the upper course of the Yenisei River"
+  },
+  "11": {
+   "text": "have become assimilated with the Turks or the Mongols. These tribes"
+  },
+  "12": {
+   "text": "include the Tartarized Karagos and Soyot. The small tribe of the Karagos,"
+  },
+  "13": {
+   "text": "and part of the Soyot, are still engaged in reindeer-breeding, and use their"
+  },
+  "14": {
+   "text": "reindeer for riding only.³",
+   "second": {
+    "88": {
+     "read": "only.³",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "But the principal and typical reindeer-riders at present are the Tungus."
+  },
+  "16": {
+   "text": "The use of reindeer by them as pack and riding animals is evidently influ-"
+  },
+  "17": {
+   "text": "enced by the character of the locality in which they live, as well as by their"
+  },
+  "18": {
+   "text": "mode of life. The Tungus occupy the most mountainous as well as the"
+  },
+  "19": {
+   "text": "most wooded part of northeastern Siberia, and, as typical hunters, they are"
+  },
+  "20": {
+   "text": "always wandering about. In summer they have to pass over deep swamps,"
+  },
+  "21": {
+   "text": "or to cross not only mountain-streams but also large rivers; and it is exceed-"
+  },
+  "22": {
+   "text": "ingly difficult to cross high mountain ridges, or to penetrate wild, dense"
+  },
+  "23": {
+   "text": "woods, with sledges. This necessitates the use of pack and riding animals."
+  },
+  "24": {
+   "text": "For the same reason the Karagos and Soyot, living in mountains not easily"
+  },
+  "25": {
+   "text": "accessible, have trained their reindeer to riding. According to the verbal"
+  },
+  "26": {
+   "text": "statement of Klementz, the Karagos, in ascending and descending mountains,"
+  },
+  "27": {
+   "text": "dismount, and lead their reindeer by the rein. The same is done in the"
+  },
+  "28": {
+   "text": "mountains by the Tungus, who take great care of their reindeer when travel-"
+  },
+  "29": {
+   "text": "ling. Being a comparatively frail animal, the reindeer is easily exhausted, or"
+  },
+  "30": {
+   "text": "succumbs to bruises and strain. The Tungus, therefore, always see to it that"
+  },
+  "31": {
+   "text": "their reindeer are not overworked, and that wounds are not caused by the"
+  },
+  "32": {
+   "text": "friction of the saddle and packs.⁴"
+  },
+  "33": {
+   "text": "The Scandinavian Lapps, in spite of the mountainous and woody nature"
+  },
+  "34": {
+   "text": "¹ E. Hahn, Die Haustiere und ihre Beziehungen zur Wirtschaft des Menschen Leipzig, 1896), p. 265; Keller,",
+   "note": "opening parenthesis before Leipzig is broken: only its thick middle stroke is inked; keyed as ( from its position tight against Leipzig",
+   "class": "print",
+   "second": {
+    "74": {
+     "read": "Leipzig,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "Naturgeschichte der Haustiere (Berlin, 1905), p. 201. On the other hand, Middendorff (Vol. III, p. 494) cites the"
+  },
+  "36": {
+   "text": "opinions of Martens (Archiv für Naturgeschichte, 1858, I) and of Marsden (Travels of Marco Polo, 1818, p. 222),",
+   "resolved": "ü = u+U+0308",
+   "second": {
+    "26": {
+     "read": "für",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "50": {
+     "read": "I) and",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "which discredit the statements of ancient writers as to reindeer-riding. But the fact that at present, as we shall see"
+  },
+  "38": {
+   "text": "further on, some tribes make use of the reindeer as a riding-animal, justifies the conclusion that the a-priori reasoning"
+  },
+  "39": {
+   "text": "of the writers quoted above, as to the past, has no foundation in fact."
+  },
+  "40": {
+   "text": "² Judging by their epos, the Ostyak used the reindeer as a draught-animal in ancient times as well. At the",
+   "second": {
+    "62": {
+     "read": "a draúght-animal in",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "time described in their legends, reindeer-breeding among the Ostyak was developed to a greater extent, and extended"
+  },
+  "42": {
+   "text": "farther south, than at present. See S. Patkanov, The Type of an Ostyak Hero, according to Ostyak Legends and"
+  },
+  "43": {
+   "text": "Hero Tales (St. Petersburg, 1891), pp. 34, 35."
+  },
+  "44": {
+   "text": "³ My information as to the Karagos and the Soyot was obtained personally from Dr. Dimitri Klementz,"
+  },
+  "45": {
+   "text": "curator of the Ethnographic Division of the Museum of Emperor Alexander III., St. Petersburg, who is known for"
+  },
+  "46": {
+   "text": "his explorations, principally archæological, in southern Siberia and Mongolia."
+  },
+  "47": {
+   "text": "⁴ Reindeer-riding will be described in detail in the work on the Yukaghir."
+  }
+ }
+}

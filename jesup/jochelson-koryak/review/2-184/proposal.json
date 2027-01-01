@@ -1,0 +1,156 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "536"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "Width at 3d thwart 23.0 cm.",
+   "second": {
+    "55": {
+     "read": ". . . . . . .",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "Width at stern thwart 21.0 cm."
+  },
+  "4": {
+   "text": "Length from stern rib (dˊ) to main rib (dˊˊ) 69.0 cm.",
+   "resolved": "ˊ = U+02CA",
+   "doubt": {
+    "dˊˊ": "two straight slanting wedge strokes after the d, like a doubled ˊ (double prime ″); possibly right double quote ”"
+   },
+   "second": {
+    "78": {
+     "read": "(d″) . . . 69.0",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "Greatest width of bottom 14.0 cm"
+  },
+  "6": {
+   "text": "Height from main beam to thwart 8.0 cm."
+  },
+  "7": {
+   "text": "A boat in the village of Kuel that was considered large, which I measured,"
+  },
+  "8": {
+   "text": "had a length of nine metres, and a maximum width between the gunwales"
+  },
+  "9": {
+   "text": "of two metres and a half. The maximum width was not in the middle, but"
+  },
+  "10": {
+   "text": "nearer to the stern. The Koryak boats of Penshina Bay are considerably"
+  },
+  "11": {
+   "text": "wider in proportion to their length than the Chukchee¹ and Eskimo boats."
+  },
+  "12": {
+   "text": "The boat mentioned by me had thirty ribs on each side, approximately twenty-"
+  },
+  "13": {
+   "text": "five centimetres apart. The usual number of thwarts is four or five for eight"
+  },
+  "14": {
+   "text": "or ten oarsmen, — two oarsmen to each bench. Men as well as women row."
+  },
+  "15": {
+   "text": "The thwarts are mostly situated aft, leaving the forward part free. The freight"
+  },
+  "16": {
+   "text": "is placed in the middle of the boat, for which purpose the thwarts are far"
+  },
+  "17": {
+   "text": "apart at that place. The prow, where the ribs are fastened to the central"
+  },
+  "18": {
+   "text": "timber, is somewhat narrower than the stern part, and the prow is a little"
+  },
+  "19": {
+   "text": "higher than the stern. In Kamenskoye the prow projects upward more (see"
+  },
+  "20": {
+   "text": "Part I, Plate VII, opp. p. 80) than in the boats on the Paren, where the"
+  },
+  "21": {
+   "text": "model was made from which Fig. 80 was drawn."
+  },
+  "22": {
+   "text": "On the coast of Bering Sea, boats are covered with walrus-hide; on the"
+  },
+  "23": {
+   "text": "coast of Okhotsk Sea, owing to the absence of the walrus there, the boats"
+  },
+  "24": {
+   "text": "are covered with skins of the thong-seal. The skin of the walrus is first split,"
+  },
+  "25": {
+   "text": "as it is too thick. At present, even in Bering Sea, the practice of covering"
+  },
+  "26": {
+   "text": "boats with the skins of thong-seals is spreading, largely owing to the disappear-"
+  },
+  "27": {
+   "text": "ance of the walrus. The skins of the thong-seal are dressed and the hair"
+  },
+  "28": {
+   "text": "is removed. The cover is sewed together with very close stitches. Before"
+  },
+  "29": {
+   "text": "being drawn over the frame, it is soaked in the river or in the sea. Then"
+  },
+  "30": {
+   "text": "it is pulled over the frame so that the edges extend upward over the gunwale."
+  },
+  "31": {
+   "text": "Then the edges are folded over the gunwale. Not far from the edge a"
+  },
+  "32": {
+   "text": "number of slits are made, through which stout thongs are passed by means"
+  },
+  "33": {
+   "text": "of which the cover is tied to the rails (f)² (see Figs. 81 and 82). After"
+  },
+  "34": {
+   "text": "the cover has been put on, the boat is turned upside down and dried, so"
+  },
+  "35": {
+   "text": "that the contracting cover presses the wooden frame tightly together. Then"
+  },
+  "36": {
+   "text": "the seams are filled with fat, and the whole cover is greased with seal-oil, so"
+  },
+  "37": {
+   "text": "that it may not get wet in the water, and the skin boat is launched into the"
+  },
+  "38": {
+   "text": "sea.³ Fig. 81, drawn from a model, represents the side-view of a skin boat"
+  },
+  "39": {
+   "text": "with cover on. The oars have long rounded blades. Instead of the rowlock,"
+  },
+  "40": {
+   "text": "¹ The exact measurements of the length and maximum width of the large Chukchee skin boat brought by"
+  },
+  "41": {
+   "text": "Mr. Bogoras are 11.5 metres and 1.5 metres respectively (cf. Bogoras, The Chukchee, Vol. VII of this series, p. 127)."
+  },
+  "42": {
+   "text": "² Compare the same process in Boas, Central Eskimo, Fig. 480, p. 528."
+  },
+  "43": {
+   "text": "³ On the festival of the launching of the skin boat, see Part I, p. 79."
+  }
+ }
+}

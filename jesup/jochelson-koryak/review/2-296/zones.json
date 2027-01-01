@@ -1,0 +1,11 @@
+{"ref": "2-296",
+ "reviewed": {"file": "mz/zones/koryak-2-296.xml",
+              "bands_sha256": "8d0aab2ba77c9d9847a40a2941c6bdedd90d503527f5c56c545d2d1f8460f076",
+              "lines_sha256": "7199ce110269543c73f28aa90c7158b89704d86e5abf42b65ff0fbc87bbfd061"},
+ "bands": 8,
+ "edits": [
+   {"op": "merge", "band": 4,
+    "why": "line 12 '(Fig. 153, b).' is flush in the narrow column (hpos 2670, same as line 11) and completes the sentence of paragraph band 3 ('...preserved in bunches (Fig. 153, b).'); it is not a paragraph opening, so it is the tail of band 3 (MainZone-P), not a MainZone-Continued band of one line"}
+ ],
+ "notes": [],
+ "questions": []}

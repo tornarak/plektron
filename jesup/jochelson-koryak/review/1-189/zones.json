@@ -1,0 +1,11 @@
+{"ref": "1-189",
+ "reviewed": {"file": "mz/zones/koryak-1-189.xml",
+              "bands_sha256": "27d418bfd95b90b9f05fe1ff5375aaab595dafa2827ec659aa72d1892d596269",
+              "lines_sha256": "83488f3a2cfe30b8b7e0be5837c4c31714239183c93ed2e4cd48be474f2f4495"},
+ "bands": 8,
+ "edits": [
+   {"op": "merge", "band": 5, "why": "band 5 starts at line 15 (hpos 1320, flush), mid-sentence 'father, and said…' continuing line 14; it is no paragraph start, so it is not a band of its own"},
+   {"op": "split", "line": 14, "label": "MainZone-P", "why": "line 14 'Eme’mqut came back from hunting' has hpos 1525 vs the 1320 margin, ~205 px indent: it opens a paragraph (MainZone-P), and the machine had it closing band 4"}
+ ],
+ "notes": [],
+ "questions": []}

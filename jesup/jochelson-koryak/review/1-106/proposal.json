@@ -1,0 +1,159 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "78"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "The Putting-away of the Skin Boat for the Winter. — Soon after the"
+  },
+  "3": {
+   "text": "whale festival, the Maritime Koryak celebrate the festival of putting away the"
+  },
+  "4": {
+   "text": "skin boat. This is called Menaᵋtvaˊñtara, which literally means, “Let us pull",
+   "native": "Menaᵋtvaˊñtara",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Menaᵋtvaˊñtara": "Let us pull ashore the skin boat"
+   },
+   "doubt": {
+    "Menaᵋtvaˊñtara": "superscript may be ᵉ (small e) rather than ᵋ (small open e)"
+   },
+   "second": {
+    "42": {
+     "read": "Menaᵋtvaˊñtara,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "ashore the skin boat.” While the whale festival is celebrated by the entire"
+  },
+  "6": {
+   "text": "village, this is a family festival. Every family puts away for the winter its"
+  },
+  "7": {
+   "text": "own skin boat. Guests are not invited for that event, and no special food is"
+  },
+  "8": {
+   "text": "prepared. This festival is celebrated at the first new moon following the close"
+  },
+  "9": {
+   "text": "of the hunting-season. First of all, the covering of seal-skins is taken off the"
+  },
+  "10": {
+   "text": "wooden frame of the boat, on the beach. Then the fire in the house is put"
+  },
+  "11": {
+   "text": "out. The ashes and all refuse on the hearth are picked up, carried out, and"
+  },
+  "12": {
+   "text": "thrown at the foot of one of the guardians of the habitation standing in the settle-"
+  },
+  "13": {
+   "text": "ment, preferably near the one belonging to the family which puts away its boat."
+  },
+  "14": {
+   "text": "It is supposed that by putting out the old fire, and removing the ashes and"
+  },
+  "15": {
+   "text": "refuse, all hostile spirits are also removed from the house. Then a new fire"
+  },
+  "16": {
+   "text": "is started outside, near the boat, by means of a drill and the sacred fire-board."
+  },
+  "17": {
+   "text": "After a flame has been obtained, a fire is built of alder-branches; and pieces"
+  },
+  "18": {
+   "text": "of seal and white-whale fat are thrown into it as a sacrificial offering. During"
+  },
+  "19": {
+   "text": "the ceremony the mouth of the sacred fire-board is smeared with fat, its eyes"
+  },
+  "20": {
+   "text": "are cleaned with a knife, and they say to it, “Behold! the sea now frozen!”"
+  },
+  "21": {
+   "text": "(Qɪhiteˊhin aˊñqan g̣eqiˊtalin!)",
+   "native": "Qɪhiteˊhin aˊñqan g̣eqiˊtalin",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | g̣ = g+U+0323"
+  },
+  "22": {
+   "text": "When the fire outside has gone out, the frame of the boat is put away"
+  },
+  "23": {
+   "text": "on the snow behind the houses. Then the people enter the house and start"
+  },
+  "24": {
+   "text": "a new fire inside. In olden times the fire was brought from outside; but at"
+  },
+  "25": {
+   "text": "present it is started with a strike-a-light or a match. In those settlements"
+  },
+  "26": {
+   "text": "that are nearer to Kamchatka, and which have become more or less Rus-"
+  },
+  "27": {
+   "text": "sianized, the drilling of fire on the sacred fire-board is observed as a mere"
+  },
+  "28": {
+   "text": "matter of form. The people merely insert the drill with the bow into the"
+  },
+  "29": {
+   "text": "little hole of the sacred fire-board; but the fire is really started with a match."
+  },
+  "30": {
+   "text": "After the new fire has been built on the hearth, the outer entrance-door"
+  },
+  "31": {
+   "text": "of the porch is boarded up, covered with earth and snow, and a ladder is put"
+  },
+  "32": {
+   "text": "into the smoke-hole. During the summer this ladder is kept on the roof."
+  },
+  "33": {
+   "text": "Its top, which has a carved face, and its foot, are smeared with fat, and"
+  },
+  "34": {
+   "text": "charmed by means of an incantation, in order that the ladder may not admit"
+  },
+  "35": {
+   "text": "any kalau into the house. The placing of the ladder and the closing of the",
+   "native": "kalau"
+  },
+  "36": {
+   "text": "porch-door take place in those settlements that are inhabited all the year round,"
+  },
+  "37": {
+   "text": "as, for instance, in the village of Kuel. In settlements that serve only as",
+   "native": "Kuel"
+  },
+  "38": {
+   "text": "winter residences, like Paren, the ladder is not taken out for the summer, and",
+   "native": "Paren"
+  },
+  "39": {
+   "text": "the outer door is never opened:"
+  },
+  "40": {
+   "text": "After the dwelling has been arranged for the winter, a ceremony is per-"
+  },
+  "41": {
+   "text": "formed symbolizing the departure of the boat on a journey out to sea. Forked"
+  },
+  "42": {
+   "text": "alder-branches are put on the frame of the boat at the places where the"
+  },
+  "43": {
+   "text": "oarsmen sit, and also on the stern, while a bundle of sacrificial grass is hung"
+  }
+ }
+}

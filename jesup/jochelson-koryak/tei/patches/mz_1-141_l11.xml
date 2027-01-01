@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-141_l11…mz_1-141_l13 on 1-141. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-141` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-141" first="mz_1-141_l11" last="mz_1-141_l13" seen="5548a1b628" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">“Añqaiˊtɪñ</seg> <seg xml:id="w2">qoyāˊña,</seg> <seg xml:id="w3">aᵋˊḷḷai</seg> <seg xml:id="w4">ha</seg> <seg xml:id="w5">g̣ɪˊčᴇ.</seg> <seg xml:id="w6">Alaˊpka</seg> <seg xml:id="w7">g̣ɪˊmma</seg> <seg xml:id="w8">yaq</seg> <seg xml:id="w9">yakyulaˊitɪn?”</seg></l>
+    <l><seg corresp="#w1">“(To the) sea</seg> <seg corresp="#w2">(a) reindeer,</seg> <seg corresp="#w3">Oh,</seg> <seg corresp="#w4">yet</seg> <seg corresp="#w5">thou.</seg> <seg corresp="#w6">(If) not</seg> <seg corresp="#w7">I</seg> <seg corresp="#w8">how</seg> <seg corresp="#w9">for life?”</seg></l>
+    <l><seg corresp="#w3">mother,</seg> <seg corresp="#w6">lookest</seg></l>
+  </lg>
+</patch>

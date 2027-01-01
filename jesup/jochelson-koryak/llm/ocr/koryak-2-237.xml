@@ -1,0 +1,403 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-237.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-237.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-237" HPOS="1166" VPOS="1152" WIDTH="3563" HEIGHT="5387"><TextLine ID="mz_2-237_l1" HPOS="2345" VPOS="1170" WIDTH="1218" HEIGHT="104" BASELINE="2349 1235 3563 1243" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3528 1170 2384 1170 2354 1213 2349 1235 2345 1269 3554 1274 3563 1243 3554 1213 3528 1170"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l2" HPOS="4526" VPOS="1152" WIDTH="190" HEIGHT="122" BASELINE="4530 1243 4716 1235" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4699 1170 4656 1165 4612 1157 4582 1152 4526 1174 4530 1243 4530 1274 4716 1269 4716 1235 4712 1174 4699 1170"/>
+                        </Shape>
+                        <String CONTENT="583"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l3" HPOS="1391" VPOS="1369" WIDTH="3334" HEIGHT="104" BASELINE="1395 1434 4725 1443" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 1434 1391 1464 4716 1473 4725 1443 4721 1373 1395 1369 1395 1434"/>
+                        </Shape>
+                        <String CONTENT="Like certain other vegetable poisons, as opium and hasheesh, the alkaloid"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l4" HPOS="1187" VPOS="1499" WIDTH="3538" HEIGHT="95" BASELINE="1187 1560 4725 1560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 1560 1187 1594 4721 1594 4725 1560 4721 1499 1187 1499 1187 1560"/>
+                        </Shape>
+                        <String CONTENT="of fly-agaric produces intoxication, hallucinations, and delirium. Light forms"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l5" HPOS="1187" VPOS="1620" WIDTH="3534" HEIGHT="95" BASELINE="1187 1676 4721 1676" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 1676 1187 1715 4721 1715 4721 1676 4721 1620 1187 1620 1187 1676"/>
+                        </Shape>
+                        <String CONTENT="of intoxication are accompanied by a certain degree of animation and some"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l6" HPOS="1187" VPOS="1741" WIDTH="3538" HEIGHT="91" BASELINE="1187 1802 4725 1802" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 1802 1187 1832 4721 1832 4725 1802 4721 1741 1187 1741 1187 1802"/>
+                        </Shape>
+                        <String CONTENT="spontaneity of movements. Many shamans, previous to their seances, eat"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l7" HPOS="1179" VPOS="1832" WIDTH="3546" HEIGHT="139" BASELINE="1183 1923 4725 1915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1923 1183 1949 1443 1971 1447 1971 2219 1949 2332 1971 2336 1971 2341 1971 2427 1949 2947 1967 2952 1967 2956 1967 3047 1945 3854 1945 3884 1967 3888 1967 3893 1967 3897 1971 4114 1971 4114 1967 4118 1967 4174 1945 4231 1967 4235 1967 4239 1967 4244 1967 4291 1945 4326 1967 4330 1967 4335 1967 4339 1971 4682 1971 4682 1967 4686 1967 4690 1967 4725 1941 4725 1915 4716 1854 4322 1832 4317 1832 4153 1854 4109 1832 4105 1832 4101 1832 4096 1832 4023 1854 3979 1832 3975 1832 3971 1832 3849 1854 3784 1832 3780 1832 3776 1832 3615 1854 3502 1832 3498 1832 3494 1832 3489 1832 3455 1858 3030 1858 2960 1832 2956 1832 2952 1832 2765 1858 2510 1837 2505 1837 2501 1837 2445 1858 1976 1837 1972 1837 1820 1858 1712 1837 1708 1837 1703 1837 1634 1858 1560 1837 1556 1837 1552 1837 1179 1854 1183 1923"/>
+                        </Shape>
+                        <String CONTENT="fly-agaric in order to get into ecstatic states. Once I asked a Reindeer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l8" HPOS="1183" VPOS="1971" WIDTH="3542" HEIGHT="100" BASELINE="1183 2036 4725 2036" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2036 1183 2071 4725 2071 4725 2036 4725 1980 1183 1971 1183 2036"/>
+                        </Shape>
+                        <String CONTENT="Koryak, who was reputed to be an excellent singer, to sing into the phono-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l9" HPOS="1179" VPOS="2067" WIDTH="3546" HEIGHT="134" BASELINE="1183 2171 4725 2153" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2171 1183 2201 4721 2179 4725 2153 4716 2093 4161 2067 4157 2067 4005 2088 3884 2067 3880 2067 3875 2067 3871 2067 3823 2093 3156 2071 3151 2071 3147 2071 3073 2093 2774 2075 2770 2075 2332 2097 2228 2075 2223 2075 2219 2075 2215 2075 2184 2097 1582 2080 1578 2080 1473 2101 1387 2080 1382 2080 1378 2080 1179 2106 1183 2171"/>
+                        </Shape>
+                        <String CONTENT="graph. Several times he attempted, but without success. He evidently grew"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l10" HPOS="1183" VPOS="2197" WIDTH="3538" HEIGHT="134" BASELINE="1187 2279 4721 2270" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2279 1187 2309 2835 2331 2839 2331 3052 2305 3520 2327 3524 2327 3637 2305 4495 2327 4500 2327 4504 2327 4591 2305 4669 2327 4673 2327 4677 2327 4682 2327 4686 2327 4721 2301 4721 2270 4712 2214 1222 2197 1218 2197 1213 2197 1209 2197 1183 2210 1187 2279"/>
+                        </Shape>
+                        <String CONTENT="timid before the invisible recorder; but after eating two fungi, he began to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l11" HPOS="1179" VPOS="2331" WIDTH="3542" HEIGHT="113" BASELINE="1183 2392 4721 2400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2392 1179 2426 1205 2444 1209 2444 1213 2444 1218 2444 4716 2435 4721 2400 4716 2340 1183 2331 1183 2392"/>
+                        </Shape>
+                        <String CONTENT="sing in a loud voice, gesticulating with his hands. I had to support him,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l12" HPOS="1179" VPOS="2444" WIDTH="3542" HEIGHT="104" BASELINE="1183 2509 4721 2517" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2509 1179 2539 4712 2548 4721 2517 4716 2448 1183 2444 1183 2509"/>
+                        </Shape>
+                        <String CONTENT="lest he fall on the machine; and when the cylinder came to an end, I had"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l13" HPOS="1183" VPOS="2569" WIDTH="3533" HEIGHT="117" BASELINE="1187 2630 4716 2643" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2630 1183 2665 1205 2682 1209 2682 1213 2682 1218 2682 2345 2665 2371 2686 2375 2686 2380 2686 2384 2686 4712 2669 4716 2643 4716 2582 1187 2569 1187 2630"/>
+                        </Shape>
+                        <String CONTENT="to tear him away from the horn, where he remained bending over it for a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l14" HPOS="1179" VPOS="2673" WIDTH="1526" HEIGHT="139" BASELINE="1183 2751 2705 2760" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2751 1179 2777 1313 2808 1317 2808 1322 2808 1417 2786 1638 2808 1643 2808 1647 2808 1695 2786 1972 2812 1976 2812 1981 2812 2063 2790 2128 2812 2132 2812 2137 2812 2141 2812 2210 2790 2618 2812 2622 2812 2627 2812 2700 2786 2705 2760 2705 2704 2349 2678 2345 2678 1989 2695 1946 2673 1942 2673 1937 2673 1183 2686 1183 2751"/>
+                        </Shape>
+                        <String CONTENT="long time, keeping up his songs."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l15" HPOS="1395" VPOS="2803" WIDTH="3326" HEIGHT="117" BASELINE="1400 2868 4721 2881" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 2868 1395 2899 1430 2920 1434 2920 1439 2920 1443 2920 4716 2916 4721 2881 4716 2821 1400 2803 1400 2868"/>
+                        </Shape>
+                        <String CONTENT="Under strong intoxication, the senses become deranged; surrounding"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l16" HPOS="1179" VPOS="2938" WIDTH="3537" HEIGHT="112" BASELINE="1179 2998 4716 2998" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 2998 1179 3024 1270 3050 1274 3050 1278 3050 1504 3029 1586 3050 1591 3050 1595 3050 1855 3029 2280 3029 2354 3050 2358 3050 2362 3050 2367 3050 2445 3029 2575 3050 2579 3050 2709 3029 3004 3050 3008 3050 3013 3050 3091 3029 3338 3050 3342 3050 4209 3029 4330 3050 4335 3050 4339 3050 4343 3050 4374 3029 4473 3050 4478 3050 4712 3024 4716 2998 4712 2938 1179 2938 1179 2998"/>
+                        </Shape>
+                        <String CONTENT="objects appear either very large or very small, hallucinations set in, sponta-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l17" HPOS="1174" VPOS="3042" WIDTH="3555" HEIGHT="121" BASELINE="1179 3120 4729 3111" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 3120 1179 3141 2813 3163 2817 3163 3073 3141 4725 3141 4729 3111 4716 3042 1174 3059 1179 3120"/>
+                        </Shape>
+                        <String CONTENT="neous movements, and convulsions. So far as I could observe, attacks of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l18" HPOS="1170" VPOS="3150" WIDTH="3551" HEIGHT="126" BASELINE="1174 3241 4721 3232" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 3241 1174 3276 4716 3263 4721 3232 4712 3172 3593 3150 3589 3150 3398 3172 3329 3150 3325 3150 3320 3150 3316 3150 3312 3150 3286 3172 3216 3150 3212 3150 3208 3150 3203 3150 3147 3172 1591 3154 1586 3154 1443 3176 1408 3154 1404 3154 1400 3154 1395 3154 1170 3176 1174 3241"/>
+                        </Shape>
+                        <String CONTENT="great animation alternate with moments of deep depression. The person"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l19" HPOS="1174" VPOS="3267" WIDTH="3542" HEIGHT="134" BASELINE="1179 3358 4716 3349" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 3358 1179 3388 4708 3401 4716 3349 4708 3293 4517 3267 4513 3267 4508 3267 4460 3293 4075 3293 3971 3267 3966 3267 3962 3267 3958 3267 3927 3293 3736 3293 3615 3267 3611 3267 3429 3289 3333 3267 3329 3267 3325 3267 3195 3289 3065 3267 3060 3267 2930 3293 2817 3271 2813 3271 2583 3293 2436 3271 2432 3271 2427 3271 2367 3293 2250 3271 2245 3271 2241 3271 2180 3293 1972 3271 1968 3271 1963 3271 1881 3293 1768 3271 1764 3271 1174 3289 1179 3358"/>
+                        </Shape>
+                        <String CONTENT="intoxicated by fly-agaric sits quietly rocking from side to side, even taking"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l20" HPOS="1174" VPOS="3388" WIDTH="3542" HEIGHT="130" BASELINE="1179 3479 4716 3470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 3479 1179 3518 4712 3501 4716 3470 4708 3410 2947 3388 2943 3388 2939 3388 2852 3410 1413 3392 1408 3392 1174 3414 1179 3479"/>
+                        </Shape>
+                        <String CONTENT="part in the conversation with his family. Suddenly his eyes dilate, he begins"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l21" HPOS="1179" VPOS="3527" WIDTH="3537" HEIGHT="104" BASELINE="1183 3587 4716 3596" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3587 1179 3618 4708 3631 4716 3596 4716 3535 1183 3527 1183 3587"/>
+                        </Shape>
+                        <String CONTENT="to gesticulate convulsively, converses with persons whom he imagines he sees,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l22" HPOS="1174" VPOS="3657" WIDTH="2710" HEIGHT="91" BASELINE="1174 3713 3884 3713" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 3713 1174 3748 3884 3748 3884 3713 3884 3657 1174 3657 1174 3713"/>
+                        </Shape>
+                        <String CONTENT="sings, and dances. Then an interval of rest sets in again."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l23" HPOS="1387" VPOS="3765" WIDTH="3334" HEIGHT="117" BASELINE="1391 3826 4721 3834" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 3826 1387 3860 1408 3878 1413 3878 1417 3878 1421 3878 2726 3860 3060 3882 3065 3882 4716 3860 4721 3834 4716 3774 1391 3765 1391 3826"/>
+                        </Shape>
+                        <String CONTENT="However, to keep up the intoxication, additional doses of fungi are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l24" HPOS="1174" VPOS="3865" WIDTH="3538" HEIGHT="134" BASELINE="1179 3947 4712 3960" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 3947 1174 3973 1265 3999 1270 3999 1274 3999 4708 3990 4712 3960 4708 3899 4604 3873 3715 3873 3710 3873 3706 3873 3658 3895 3589 3873 3585 3873 3580 3873 3576 3873 3572 3873 3541 3895 3515 3869 3511 3869 3507 3869 3502 3869 3286 3891 3095 3869 3091 3869 2778 3891 2722 3869 2718 3869 2713 3869 2709 3869 2635 3891 2557 3869 2553 3869 2549 3869 2388 3891 2297 3865 2293 3865 2289 3865 2284 3865 2232 3886 2007 3865 2002 3865 1179 3882 1179 3947"/>
+                        </Shape>
+                        <String CONTENT="necessary. Finally a deep slumber results, which is followed by headache,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l25" HPOS="1174" VPOS="4012" WIDTH="3542" HEIGHT="96" BASELINE="1174 4068 4716 4068" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 4068 1174 4108 4716 4108 4716 4068 4716 4012 1174 4012 1174 4068"/>
+                        </Shape>
+                        <String CONTENT="sensations of nausea, and an impulse to repeat the intoxication. If there is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l26" HPOS="1174" VPOS="4134" WIDTH="3542" HEIGHT="95" BASELINE="1174 4190 4716 4190" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 4190 1174 4229 4716 4229 4716 4190 4716 4134 1174 4134 1174 4190"/>
+                        </Shape>
+                        <String CONTENT="a further supply of fungi, they are eaten. At the beginning of winter, when"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l27" HPOS="1174" VPOS="4225" WIDTH="3542" HEIGHT="138" BASELINE="1179 4307 4716 4316" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 4307 1174 4333 1235 4359 1239 4359 1244 4359 2822 4342 2952 4363 2956 4363 4712 4342 4716 4316 4712 4255 4027 4229 4023 4229 4018 4229 3975 4251 3884 4229 3880 4229 3875 4229 3750 4251 3689 4229 3684 4229 3680 4229 3676 4229 3671 4229 3632 4255 3320 4255 3260 4229 3255 4229 3251 4229 3247 4229 3203 4251 3156 4229 3151 4229 3147 4229 3143 4229 3065 4251 2856 4225 2852 4225 2848 4225 2796 4251 2588 4251 2557 4225 2553 4225 2549 4225 2544 4225 2414 4251 2189 4251 2158 4225 2154 4225 2150 4225 2145 4225 2141 4225 2076 4246 2050 4225 2046 4225 2041 4225 2037 4225 1890 4246 1768 4225 1764 4225 1760 4225 1755 4225 1721 4246 1621 4225 1617 4225 1612 4225 1543 4251 1291 4251 1261 4225 1257 4225 1252 4225 1248 4225 1244 4225 1179 4242 1179 4307"/>
+                        </Shape>
+                        <String CONTENT="the supply is still large, old men begin their carousals. In Kuel there are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l28" HPOS="1174" VPOS="4350" WIDTH="3542" HEIGHT="117" BASELINE="1174 4437 4716 4437" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 4437 1174 4467 4716 4467 4716 4437 4716 4376 4517 4376 4486 4350 4482 4350 4478 4350 4473 4350 4469 4350 4408 4372 4244 4350 4239 4350 4096 4372 3945 4350 3940 4350 3936 4350 3871 4372 3476 4350 3472 4350 3468 4350 3420 4376 3091 4376 2895 4350 2891 4350 2887 4350 2882 4350 2852 4372 2796 4350 2791 4350 2787 4350 2644 4372 2614 4350 2609 4350 2605 4350 2384 4350 2380 4350 2375 4350 2284 4372 2046 4350 2041 4350 2037 4350 1989 4372 1786 4350 1781 4350 1677 4372 1460 4350 1456 4350 1174 4372 1174 4437"/>
+                        </Shape>
+                        <String CONTENT="two elders of the Paren clans,¹ and during my sojourn in that village I was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l29" HPOS="1179" VPOS="4493" WIDTH="3533" HEIGHT="96" BASELINE="1179 4554 4712 4554" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 4554 1179 4589 4712 4589 4712 4554 4712 4493 1179 4493 1179 4554"/>
+                        </Shape>
+                        <String CONTENT="sometimes unable to hold conversation with either of them for days at a time."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l30" HPOS="1179" VPOS="4602" WIDTH="3533" HEIGHT="104" BASELINE="1183 4675 4712 4667" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4675 1183 4706 4708 4697 4712 4667 4703 4606 1179 4602 1183 4675"/>
+                        </Shape>
+                        <String CONTENT="They were either intoxicated by the fungi or in a bad mood from the after-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l31" HPOS="1174" VPOS="4723" WIDTH="3542" HEIGHT="100" BASELINE="1179 4779 4716 4792" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 4779 1174 4810 4708 4823 4716 4792 4712 4736 1179 4723 1179 4779"/>
+                        </Shape>
+                        <String CONTENT="effects. At the same season the Reindeer Koryak resort to the coast settle-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l32" HPOS="1174" VPOS="4844" WIDTH="3542" HEIGHT="113" BASELINE="1179 4905 4716 4914" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 4905 1174 4931 1226 4957 1231 4957 1235 4957 4712 4940 4716 4914 4716 4853 1179 4844 1179 4905"/>
+                        </Shape>
+                        <String CONTENT="ments to purchase and eat fly-agaric. To regale a guest with fly-agaric is a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l33" HPOS="1174" VPOS="4966" WIDTH="3542" HEIGHT="117" BASELINE="1174 5031 4716 5031" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5031 1174 5057 1248 5083 1252 5083 1257 5083 1387 5061 1617 5083 1621 5083 1894 5061 2011 5083 2015 5083 2263 5061 2891 5061 2978 5083 2982 5083 2986 5083 3104 5061 3498 5083 3502 5083 4716 5057 4716 5031 4712 4966 1174 4966 1174 5031"/>
+                        </Shape>
+                        <String CONTENT="sign of special regard. Dr. Slunin says a small glass of brandy or diluted"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l34" HPOS="1170" VPOS="5061" WIDTH="3178" HEIGHT="121" BASELINE="1174 5143 4348 5152" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5143 1170 5174 4339 5182 4348 5152 4343 5065 3979 5065 3975 5065 3971 5065 3927 5087 3372 5065 3368 5065 2986 5087 2917 5065 2913 5065 2908 5065 2904 5065 2843 5087 2722 5061 2718 5061 2510 5083 2462 5061 2458 5061 2453 5061 1174 5078 1174 5143"/>
+                        </Shape>
+                        <String CONTENT="alcohol serves as a splendid antidote in cases of fly-agaric poisoning.²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l35" HPOS="1395" VPOS="5191" WIDTH="3321" HEIGHT="126" BASELINE="1400 5260 4716 5269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 5260 1395 5291 1426 5312 1430 5312 1434 5312 1439 5312 3013 5295 3078 5317 3082 5317 3086 5317 4712 5295 4716 5269 4712 5208 1400 5191 1400 5260"/>
+                        </Shape>
+                        <String CONTENT="There is reason to think that the effect of fly-agaric would be stronger"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l36" HPOS="1174" VPOS="5304" WIDTH="3538" HEIGHT="117" BASELINE="1179 5390 4712 5382" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 5390 1179 5421 4708 5416 4712 5382 4703 5325 3082 5304 3078 5304 2869 5325 1565 5308 1560 5308 1174 5330 1179 5390"/>
+                        </Shape>
+                        <String CONTENT="were not its alkaloid quickly taken out of the organism with the urine. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l37" HPOS="1174" VPOS="5421" WIDTH="3538" HEIGHT="121" BASELINE="1179 5512 4712 5503" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4695 5438 4656 5421 4651 5421 4647 5421 4530 5442 4443 5421 4439 5421 4434 5421 4430 5421 4387 5442 4222 5421 4218 5421 4213 5421 4170 5442 4010 5421 4005 5421 4001 5421 3958 5442 3585 5421 3580 5421 3576 5421 3489 5442 3333 5421 3329 5421 3164 5442 3060 5421 3056 5421 3052 5421 3004 5442 2956 5421 2952 5421 2947 5421 2943 5421 2865 5451 2596 5451 2549 5425 2544 5425 2540 5425 2436 5447 2137 5425 2132 5425 2128 5425 2072 5447 2011 5425 2007 5425 2002 5425 1864 5447 1621 5425 1617 5425 1612 5425 1547 5447 1500 5425 1495 5425 1491 5425 1174 5438 1179 5512 1179 5542 4708 5533 4712 5503 4708 5499 4695 5438"/>
+                        </Shape>
+                        <String CONTENT="Koryak know this by experience, and the urine of persons intoxicated with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l38" HPOS="1174" VPOS="5546" WIDTH="3538" HEIGHT="113" BASELINE="1174 5633 4712 5633" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5633 1174 5659 4708 5659 4712 5633 4712 5572 4651 5546 4647 5546 4643 5546 4530 5568 3576 5546 3572 5546 3567 5546 3563 5546 3528 5568 3420 5546 3416 5546 3411 5546 3333 5568 3177 5546 3173 5546 3169 5546 3164 5546 3138 5568 3082 5546 3078 5546 3073 5546 3069 5546 3008 5568 2917 5546 2913 5546 2908 5546 2904 5546 2852 5568 2748 5546 2744 5546 2640 5568 2475 5546 2471 5546 2354 5568 2293 5546 2289 5546 2284 5546 1734 5568 1664 5546 1660 5546 1656 5546 1651 5546 1586 5568 1517 5546 1513 5546 1508 5546 1313 5568 1209 5546 1205 5546 1200 5546 1196 5546 1174 5559 1174 5633"/>
+                        </Shape>
+                        <String CONTENT="fly-agaric is not wasted. The drunkard himself drinks it to prolong his"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l39" HPOS="1170" VPOS="5672" WIDTH="3538" HEIGHT="113" BASELINE="1174 5746 4708 5754" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5746 1170 5772 4699 5785 4708 5754 4708 5689 1174 5672 1174 5746"/>
+                        </Shape>
+                        <String CONTENT="hallucinations, or he offers it to others as a treat. According to the Koryak,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l40" HPOS="1174" VPOS="5785" WIDTH="3542" HEIGHT="117" BASELINE="1174 5871 4716 5871" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5871 1174 5902 4716 5902 4716 5871 4716 5811 4612 5785 4608 5785 4604 5785 4539 5806 4426 5785 4421 5785 4304 5806 4183 5785 4179 5785 3806 5806 3528 5785 3524 5785 3520 5785 3515 5785 3489 5806 3459 5785 3455 5785 3450 5785 3446 5785 3273 5806 3177 5785 3173 5785 3169 5785 3164 5785 3121 5806 3060 5785 3056 5785 3052 5785 2848 5806 2752 5785 2748 5785 2744 5785 2644 5806 2609 5785 2605 5785 2601 5785 2063 5785 2059 5785 2054 5785 2050 5785 2020 5811 1820 5811 1755 5785 1751 5785 1747 5785 1617 5806 1486 5785 1482 5785 1330 5806 1226 5785 1222 5785 1218 5785 1174 5806 1174 5871"/>
+                        </Shape>
+                        <String CONTENT="the urine of one intoxicated by fly-agaric has an intoxicating effect like the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l41" HPOS="1170" VPOS="5923" WIDTH="3542" HEIGHT="117" BASELINE="1174 5984 4712 5993" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5984 1170 6006 1313 6036 1317 6036 1543 6014 1682 6036 1686 6036 2835 6014 2943 6040 2947 6040 2952 6040 3173 6019 4014 6040 4018 6040 4023 6040 4070 6019 4404 6019 4634 6040 4638 6040 4643 6040 4708 6014 4712 5993 4712 5932 1174 5923 1174 5984"/>
+                        </Shape>
+                        <String CONTENT="fungus, though not to so great a degree. I remember how, in the village"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l42" HPOS="1170" VPOS="6019" WIDTH="3542" HEIGHT="134" BASELINE="1174 6101 4712 6110" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 6101 1170 6131 1200 6153 1205 6153 1209 6153 1213 6153 4708 6136 4712 6110 4712 6045 4660 6023 4656 6023 4651 6023 4482 6045 4413 6023 4408 6023 4049 6023 4044 6023 4040 6023 4036 6023 4010 6045 3966 6023 3962 6023 3958 6023 3736 6045 3632 6023 3628 6023 3624 6023 3576 6049 3294 6049 3264 6023 3260 6023 3255 6023 3251 6023 3247 6023 3156 6045 2718 6045 2670 6019 2666 6019 2661 6019 2657 6019 2596 6040 2375 6019 2371 6019 2189 6045 1430 6045 1395 6019 1391 6019 1387 6019 1382 6019 1174 6036 1174 6101"/>
+                        </Shape>
+                        <String CONTENT="of Paren, a company of fly-agaric eaters used a can in which California fruit"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l43" HPOS="1174" VPOS="6157" WIDTH="3534" HEIGHT="109" BASELINE="1174 6227 4708 6227" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 6227 1174 6266 4708 6266 4708 6227 4708 6170 1174 6157 1174 6227"/>
+                        </Shape>
+                        <String CONTENT="had been put up, as a beaker, into which the urine was passed, to be drunk"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l45" HPOS="1374" VPOS="6309" WIDTH="455" HEIGHT="104" BASELINE="1374 6361 1829 6361" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1374 6361 1374 6387 1578 6413 1582 6413 1829 6387 1829 6361 1829 6309 1374 6309 1374 6361"/>
+                        </Shape>
+                        <String CONTENT="¹ See p. 437."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l44" HPOS="2804" VPOS="6300" WIDTH="607" HEIGHT="100" BASELINE="2809 6357 3411 6365" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2809 6357 2804 6391 3403 6400 3411 6365 3407 6309 2809 6300 2809 6357"/>
+                        </Shape>
+                        <String CONTENT="² Slunin, I, p. 654."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-237_l46" HPOS="1166" VPOS="6435" WIDTH="1573" HEIGHT="104" BASELINE="1170 6504 2739 6495" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 6504 1170 6539 2739 6530 2739 6495 2726 6435 1166 6439 1170 6504"/>
+                        </Shape>
+                        <String CONTENT="74—JESUP NORTH PACIFIC EXPED., VOL. VI, PART 2."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

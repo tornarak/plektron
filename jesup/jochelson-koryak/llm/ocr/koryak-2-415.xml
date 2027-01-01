@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-415.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-415.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-415" HPOS="1127" VPOS="1187" WIDTH="3537" HEIGHT="5230"><TextLine ID="mz_2-415_l1" HPOS="2293" VPOS="1187" WIDTH="1205" HEIGHT="108" BASELINE="2297 1261 3498 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3472 1187 2293 1191 2297 1261 2297 1295 3494 1287 3498 1252 3485 1191 3472 1187"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l2" HPOS="4452" VPOS="1200" WIDTH="208" HEIGHT="95" BASELINE="4452 1269 4660 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4625 1200 4452 1200 4452 1269 4452 1295 4660 1295 4660 1269 4660 1204 4625 1200"/>
+                        </Shape>
+                        <String CONTENT="749"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l3" HPOS="1140" VPOS="1391" WIDTH="3516" HEIGHT="99" BASELINE="1144 1456 4656 1464" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 1456 1140 1482 4647 1490 4656 1464 4651 1399 1144 1391 1144 1456"/>
+                        </Shape>
+                        <String CONTENT="with all of them, and shares his bed, now with one, and then with another."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l4" HPOS="1148" VPOS="1503" WIDTH="3503" HEIGHT="113" BASELINE="1148 1577 4651 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 1577 1148 1616 4651 1616 4651 1577 4651 1521 1148 1503 1148 1577"/>
+                        </Shape>
+                        <String CONTENT="The sense of shame forbids a woman to be present at the acts of the intimate"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l5" HPOS="1135" VPOS="1612" WIDTH="3516" HEIGHT="121" BASELINE="1135 1698 4651 1698" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 1698 1135 1733 4651 1733 4651 1698 4651 1638 4443 1612 4439 1612 4278 1633 4174 1612 4170 1612 4166 1612 4070 1633 3971 1612 3966 1612 3962 1612 3919 1633 3862 1612 3858 1612 3854 1612 3849 1612 3806 1633 3758 1612 3754 1612 3750 1612 3572 1633 3424 1612 3420 1612 3208 1633 3091 1612 3086 1612 2947 1633 2770 1612 2765 1612 2761 1612 2705 1633 2627 1612 2622 1612 2618 1612 2614 1612 2557 1633 2388 1612 2384 1612 2380 1612 2323 1633 2141 1612 2137 1612 1985 1633 1725 1612 1721 1612 1716 1612 1664 1633 1491 1612 1486 1612 1135 1625 1135 1698"/>
+                        </Shape>
+                        <String CONTENT="life of her sister. What, then, is the origin of this, which I should call “two-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l6" HPOS="1131" VPOS="1724" WIDTH="1071" HEIGHT="130" BASELINE="1135 1819 2202 1811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 1819 1135 1854 2197 1845 2202 1811 2189 1741 1968 1746 1946 1728 1946 1724 1942 1724 1937 1724 1933 1724 1929 1724 1859 1746 1803 1724 1799 1724 1794 1724 1790 1724 1738 1746 1695 1724 1690 1724 1686 1724 1682 1724 1677 1724 1643 1750 1430 1728 1426 1728 1421 1728 1417 1728 1391 1750 1352 1728 1348 1728 1343 1728 1339 1728 1335 1728 1309 1750 1196 1728 1192 1728 1187 1728 1131 1750 1135 1819"/>
+                        </Shape>
+                        <String CONTENT="sided Koryak levirate”?"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l7" HPOS="1348" VPOS="1867" WIDTH="3303" HEIGHT="113" BASELINE="1352 1941 4651 1932" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1352 1941 1352 1967 4643 1980 4651 1932 4643 1893 4148 1893 4088 1867 4023 1893 3962 1867 3932 1893 3875 1867 3815 1893 3377 1893 3268 1867 3182 1893 3008 1867 2826 1897 2518 1871 2358 1897 2263 1871 2141 1897 2106 1871 1348 1889 1352 1941"/>
+                        </Shape>
+                        <String CONTENT="McLennan¹ and his followers consider the custom of levirate among"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l8" HPOS="1127" VPOS="1975" WIDTH="3524" HEIGHT="113" BASELINE="1131 2062 4651 2054" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 2062 1131 2088 4647 2080 4651 2054 4643 1993 1222 1975 1218 1975 1213 1975 1127 1997 1131 2062"/>
+                        </Shape>
+                        <String CONTENT="other tribes as a survival of polyandry. Westermarck² demolishes this view"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l9" HPOS="1135" VPOS="2119" WIDTH="3521" HEIGHT="95" BASELINE="1135 2179 4656 2179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 2179 1135 2214 4656 2214 4656 2179 4656 2119 1135 2119 1135 2179"/>
+                        </Shape>
+                        <String CONTENT="with great conclusiveness. But if we admit that McLennan is right, whatever"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l10" HPOS="1135" VPOS="2227" WIDTH="3521" HEIGHT="104" BASELINE="1135 2296 4656 2296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 2296 1135 2331 4656 2331 4656 2296 4656 2236 1135 2227 1135 2296"/>
+                        </Shape>
+                        <String CONTENT="he says applies to the one-sided levirate usually spoken of by the ethnologists"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l11" HPOS="1135" VPOS="2357" WIDTH="3521" HEIGHT="95" BASELINE="1135 2418 4656 2418" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 2418 1135 2452 4656 2452 4656 2418 4656 2357 1135 2357 1135 2418"/>
+                        </Shape>
+                        <String CONTENT="and sociologists; i. e., when the younger brother marries the elder brother’s"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l12" HPOS="1135" VPOS="2470" WIDTH="3521" HEIGHT="112" BASELINE="1140 2530 4656 2539" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 2530 1135 2561 1166 2582 1170 2582 1174 2582 1179 2582 4651 2565 4656 2539 4651 2478 1140 2470 1140 2530"/>
+                        </Shape>
+                        <String CONTENT="widow. But, of course, nobody considers the marriage of a widower with the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l13" HPOS="1140" VPOS="2569" WIDTH="2727" HEIGHT="126" BASELINE="1140 2652 3867 2660" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 2652 1140 2695 3862 2686 3867 2660 3862 2600 3741 2574 3736 2574 3394 2595 3333 2574 3329 2574 3325 2574 3320 2574 3255 2595 3234 2578 3234 2574 3229 2574 3225 2574 3065 2574 3060 2574 2731 2595 2627 2574 2622 2574 2618 2574 2536 2595 2510 2574 2510 2569 2505 2569 2501 2569 2497 2569 2358 2591 2189 2569 2184 2569 2180 2569 2124 2591 2046 2569 2041 2569 2037 2569 1140 2587 1140 2652"/>
+                        </Shape>
+                        <String CONTENT="younger sister of his deceased wife a survival of polyandry."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l14" HPOS="1348" VPOS="2686" WIDTH="3308" HEIGHT="126" BASELINE="1352 2777 4656 2769" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1352 2777 1352 2812 4651 2803 4656 2769 4651 2708 4625 2686 4621 2686 4617 2686 4612 2686 4608 2686 4604 2686 4573 2708 4395 2686 4391 2686 4387 2686 4382 2686 4352 2712 3763 2712 3710 2686 3706 2686 3702 2686 3602 2708 3550 2686 3546 2686 3541 2686 3537 2686 3450 2708 3104 2686 3099 2686 2960 2712 2913 2691 2908 2691 2904 2691 2800 2712 2709 2691 2705 2691 2700 2691 2184 2712 1985 2691 1981 2691 1816 2712 1786 2691 1781 2691 1777 2691 1374 2691 1369 2691 1365 2691 1361 2691 1361 2695 1348 2704 1352 2777"/>
+                        </Shape>
+                        <String CONTENT="Lubbock’s and Spencer’s explanation of levirate is, that woman is viewed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l15" HPOS="1131" VPOS="2812" WIDTH="3516" HEIGHT="117" BASELINE="1135 2899 4647 2890" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 2899 1135 2929 4643 2925 4647 2890 4638 2834 2978 2812 2973 2812 1131 2838 1135 2899"/>
+                        </Shape>
+                        <String CONTENT="as a property which the brother-in-law inherits along with other possessions."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l16" HPOS="1131" VPOS="2946" WIDTH="3520" HEIGHT="113" BASELINE="1135 3007 4651 3020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3007 1131 3042 1153 3059 1157 3059 1161 3059 1166 3059 4647 3055 4651 3020 4647 2959 1135 2946 1135 3007"/>
+                        </Shape>
+                        <String CONTENT="Possibly the explanation may apply to the levirate custom of some tribes;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l17" HPOS="1131" VPOS="3063" WIDTH="3520" HEIGHT="113" BASELINE="1135 3133 4651 3141" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3133 1131 3154 4643 3176 4651 3141 4647 3076 1135 3063 1135 3133"/>
+                        </Shape>
+                        <String CONTENT="but in cases where the widower takes the younger sister of his deceased wife,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l18" HPOS="1131" VPOS="3180" WIDTH="3529" HEIGHT="109" BASELINE="1131 3258 4660 3258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3258 1131 3289 4660 3289 4660 3258 4656 3180 1131 3193 1131 3258"/>
+                        </Shape>
+                        <String CONTENT="there can be no question of proprietary title to her; also in the passing of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l19" HPOS="1131" VPOS="3293" WIDTH="3525" HEIGHT="134" BASELINE="1135 3379 4656 3371" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3379 1135 3405 2887 3427 2891 3427 3251 3401 3606 3423 3611 3423 3615 3423 3671 3401 3797 3423 3802 3423 3806 3423 3810 3423 3845 3401 3901 3423 3906 3423 3910 3423 4651 3401 4656 3371 4647 3310 1170 3293 1166 3293 1161 3293 1157 3293 1131 3306 1135 3379"/>
+                        </Shape>
+                        <String CONTENT="the widow to her deceased husband’s younger brother, the family right does"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l20" HPOS="1131" VPOS="3427" WIDTH="3525" HEIGHT="121" BASELINE="1135 3492 4656 3501" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3492 1131 3518 1517 3544 1521 3544 2826 3527 2895 3548 2900 3548 2904 3548 4651 3527 4656 3501 4651 3436 1135 3427 1135 3492"/>
+                        </Shape>
+                        <String CONTENT="not always coincide with the right of property, as it appears from the Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l21" HPOS="1135" VPOS="3531" WIDTH="3525" HEIGHT="117" BASELINE="1135 3618 4660 3618" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3618 1135 3648 4660 3648 4660 3618 4660 3557 4552 3531 4547 3531 4543 3531 4491 3553 4382 3531 4378 3531 4374 3531 4287 3553 4174 3531 4170 3531 4070 3553 3979 3531 3975 3531 3971 3531 2973 3553 2865 3531 2861 3531 2544 3553 2228 3531 2223 3531 2219 3531 2215 3531 2180 3557 1981 3557 1517 3531 1513 3531 1391 3553 1270 3531 1265 3531 1135 3553 1135 3618"/>
+                        </Shape>
+                        <String CONTENT="order of inheritance. Besides, according to the customs of the Koryak, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l22" HPOS="1140" VPOS="3674" WIDTH="3516" HEIGHT="100" BASELINE="1140 3739 4656 3739" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 3739 1140 3774 4656 3774 4656 3739 4656 3674 1140 3674 1140 3739"/>
+                        </Shape>
+                        <String CONTENT="elder brother, although he receives part of the inheritance left by his younger"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l23" HPOS="1135" VPOS="3782" WIDTH="1526" HEIGHT="117" BASELINE="1140 3847 2661 3856" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 3847 1135 3882 1157 3899 1161 3899 1166 3899 1170 3899 2657 3882 2661 3856 2657 3795 1140 3782 1140 3847"/>
+                        </Shape>
+                        <String CONTENT="brother, cannot marry his widow."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l24" HPOS="1352" VPOS="3899" WIDTH="3304" HEIGHT="117" BASELINE="1356 3964 4656 3973" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1356 3964 1352 3995 1387 4016 1391 4016 1395 4016 1400 4016 4651 3999 4656 3973 4651 3912 1356 3899 1356 3964"/>
+                        </Shape>
+                        <String CONTENT="The view that levirate is connected with the cult of ancestors — such"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l25" HPOS="1131" VPOS="4008" WIDTH="3520" HEIGHT="121" BASELINE="1135 4094 4651 4086" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4094 1135 4129 4647 4125 4651 4086 4643 4029 3143 4008 3138 4008 2882 4029 1526 4012 1521 4012 1131 4034 1135 4094"/>
+                        </Shape>
+                        <String CONTENT="as prevailed among the ancient Hindoos and Hebrews, through the necessity"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l26" HPOS="1135" VPOS="4151" WIDTH="3521" HEIGHT="95" BASELINE="1135 4212 4656 4212" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4212 1135 4246 4656 4246 4656 4212 4656 4151 1135 4151 1135 4212"/>
+                        </Shape>
+                        <String CONTENT="of having an heir in the interests of salvation and bliss in heaven — does"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l27" HPOS="1131" VPOS="4251" WIDTH="3525" HEIGHT="117" BASELINE="1135 4333 4656 4324" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4333 1135 4368 4651 4359 4656 4324 4647 4268 1274 4251 1270 4251 1131 4272 1135 4333"/>
+                        </Shape>
+                        <String CONTENT="not apply to the Koryak levirate either, not only because it is two-sided, but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l28" HPOS="1135" VPOS="4394" WIDTH="3525" HEIGHT="91" BASELINE="1135 4454 4660 4454" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4454 1135 4485 4660 4485 4660 4454 4660 4394 1135 4394 1135 4454"/>
+                        </Shape>
+                        <String CONTENT="also because among the Koryak any widow of the elder brother, and not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l29" HPOS="1131" VPOS="4493" WIDTH="3520" HEIGHT="135" BASELINE="1135 4576 4651 4567" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4576 1135 4606 2674 4628 2679 4628 2895 4602 3671 4623 3676 4628 4239 4628 4239 4623 4244 4623 4291 4602 4469 4623 4473 4623 4478 4623 4526 4602 4604 4623 4608 4623 4612 4623 4617 4623 4621 4623 4651 4597 4651 4567 4643 4511 1187 4493 1183 4493 1179 4493 1131 4511 1135 4576"/>
+                        </Shape>
+                        <String CONTENT="alone one without any offspring, or without male offspring, passes over to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l30" HPOS="1140" VPOS="4632" WIDTH="958" HEIGHT="95" BASELINE="1140 4693 2098 4693" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 4693 1140 4727 2098 4727 2098 4693 2098 4632 1140 4632 1140 4693"/>
+                        </Shape>
+                        <String CONTENT="the younger brother."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l31" HPOS="1356" VPOS="4736" WIDTH="3308" HEIGHT="108" BASELINE="1361 4801 4664 4814" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1361 4801 1356 4831 4656 4844 4664 4814 4664 4749 1361 4736 1361 4801"/>
+                        </Shape>
+                        <String CONTENT="Nevertheless I do think that Koryak levirate, though from another point"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l32" HPOS="1140" VPOS="4857" WIDTH="3524" HEIGHT="104" BASELINE="1140 4931 4664 4931" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 4931 1140 4961 4664 4961 4664 4931 4660 4857 1140 4866 1140 4931"/>
+                        </Shape>
+                        <String CONTENT="of view, is connected with the cult of ancestors, or rather with the cult of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l33" HPOS="1135" VPOS="4979" WIDTH="3521" HEIGHT="117" BASELINE="1140 5044 4656 5052" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 5044 1135 5074 1166 5096 1170 5096 1174 5096 1179 5096 4651 5078 4656 5052 4651 4987 1140 4979 1140 5044"/>
+                        </Shape>
+                        <String CONTENT="the family hearth. I have pointed out before³ that each Koryak family has"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l34" HPOS="1135" VPOS="5096" WIDTH="3521" HEIGHT="121" BASELINE="1140 5165 4656 5174" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 5165 1135 5200 1161 5217 1166 5217 1170 5217 1174 5217 4651 5200 4656 5174 4651 5109 1140 5096 1140 5165"/>
+                        </Shape>
+                        <String CONTENT="its guardians and its incantations. The family hearth, the chief family guar-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l35" HPOS="1131" VPOS="5221" WIDTH="3525" HEIGHT="113" BASELINE="1135 5282 4656 5291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5282 1131 5312 1174 5334 1179 5334 1183 5334 4651 5317 4656 5291 4651 5230 1135 5221 1135 5282"/>
+                        </Shape>
+                        <String CONTENT="dian, is averse to admitting strangers. Since primitive man views every"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l36" HPOS="1140" VPOS="5343" WIDTH="3516" HEIGHT="104" BASELINE="1140 5408 4656 5408" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 5408 1140 5447 4656 5447 4656 5408 4651 5343 1140 5343 1140 5408"/>
+                        </Shape>
+                        <String CONTENT="stranger as a possible foe, the family guardians are inimically disposed toward"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l37" HPOS="1131" VPOS="5460" WIDTH="3525" HEIGHT="117" BASELINE="1135 5520 4656 5533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5520 1131 5551 1326 5577 1330 5577 4651 5568 4656 5533 4651 5473 1135 5460 1135 5520"/>
+                        </Shape>
+                        <String CONTENT="every stranger, and are ready to guard the family against the evil eye, word,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l38" HPOS="1140" VPOS="5590" WIDTH="3516" HEIGHT="91" BASELINE="1140 5650 4656 5650" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 5650 1140 5681 4656 5681 4656 5650 4656 5590 1140 5590 1140 5650"/>
+                        </Shape>
+                        <String CONTENT="and other magic acts of strangers. Access to the family hearth is had with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l39" HPOS="1131" VPOS="5685" WIDTH="3525" HEIGHT="130" BASELINE="1135 5763 4656 5772" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5763 1131 5793 1174 5815 1179 5815 1183 5815 4651 5798 4656 5772 4647 5685 1135 5694 1135 5763"/>
+                        </Shape>
+                        <String CONTENT="difficulty only. Besides, the family hearth is connected with the deceased"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l40" HPOS="1135" VPOS="5802" WIDTH="3521" HEIGHT="139" BASELINE="1140 5889 4656 5880" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 5889 1140 5919 2171 5919 2341 5941 2345 5941 3086 5915 4417 5936 4421 5936 4426 5936 4430 5936 4460 5915 4617 5936 4621 5936 4625 5936 4630 5936 4656 5910 4656 5880 4647 5824 2895 5802 2891 5802 2726 5824 1231 5806 1226 5806 1222 5806 1135 5828 1140 5889"/>
+                        </Shape>
+                        <String CONTENT="relatives whose souls return in new-born children. Marriages between two"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l41" HPOS="1343" VPOS="6075" WIDTH="3313" HEIGHT="104" BASELINE="1348 6131 4656 6144" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1348 6131 1343 6166 4647 6179 4656 6144 4656 6088 1348 6075 1348 6131"/>
+                        </Shape>
+                        <String CONTENT="¹ See I. J. McLennan, The Levirate and Polyandry (The Fortnightly Review, London, 1877, Vol. XXI,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l42" HPOS="1135" VPOS="6157" WIDTH="469" HEIGHT="96" BASELINE="1140 6227 1604 6218" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 6227 1140 6253 1604 6253 1604 6218 1591 6157 1135 6162 1140 6227"/>
+                        </Shape>
+                        <String CONTENT="pp. 694-707)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l43" HPOS="1348" VPOS="6244" WIDTH="2415" HEIGHT="95" BASELINE="1348 6296 3763 6296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1348 6296 1348 6339 3763 6339 3763 6296 3763 6244 1348 6244 1348 6296"/>
+                        </Shape>
+                        <String CONTENT="² See E. Westermarck, The History of Human Marriage, London, 1901, p. 510."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-415_l44" HPOS="1339" VPOS="6309" WIDTH="767" HEIGHT="108" BASELINE="1343 6365 2106 6378" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 6365 1339 6404 2098 6417 2106 6378 2102 6322 1343 6309 1343 6365"/>
+                        </Shape>
+                        <String CONTENT="³ See Part I, pp. 46, 59."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

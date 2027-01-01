@@ -1,0 +1,17 @@
+{
+  "ref": "1-353",
+  "reviewed": {
+    "file": "mz/zones/koryak-1-353.xml",
+    "bands_sha256": "09414d979d149af5e81542ea41d06cc0aa3f9a24288c83261278dfc27e351b6c",
+    "lines_sha256": "2291b298caecb5bf084bb001040a4eeb9ecc589f51af2d9f8561ae3b46cd5f5a"
+  },
+  "bands": 7,
+  "edits": [
+    {"op": "relabel", "band": 7, "label": "MainZone-Other",
+     "why": "line 33 'Told in the village of Pallan.' is the tale's attribution at the foot of the page, a MainZone-Other band of its own per the convention on 'Told by ...' under a tale; it is not a publisher mark"},
+    {"op": "split", "line": 34, "label": "QuireMarksZone",
+     "why": "line 34 '[309]' is the page number in square brackets, the QuireMarksZone mark; it takes a band alone, the attribution line 33 keeping the band above"}
+  ],
+  "notes": [],
+  "questions": []
+}

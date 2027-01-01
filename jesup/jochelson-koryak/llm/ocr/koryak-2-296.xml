@@ -1,0 +1,403 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-296.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-296.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-296" HPOS="1222" VPOS="1183" WIDTH="3542" HEIGHT="5247"><TextLine ID="mz_2-296_l1" HPOS="1248" VPOS="1191" WIDTH="195" HEIGHT="117" BASELINE="1248 1252 1443 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 1252 1248 1278 1309 1308 1313 1308 1317 1308 1443 1278 1443 1252 1443 1191 1248 1191 1248 1252"/>
+                        </Shape>
+                        <String CONTENT="630"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l2" HPOS="2388" VPOS="1183" WIDTH="1210" HEIGHT="117" BASELINE="2393 1261 3598 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2393 1261 2393 1300 3593 1287 3598 1252 3585 1183 2388 1187 2393 1261"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l3" HPOS="1226" VPOS="1382" WIDTH="3534" HEIGHT="117" BASELINE="1231 1469 4760 1451" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 1469 1231 1499 4755 1486 4760 1451 4751 1386 1547 1382 1543 1382 1226 1404 1231 1469"/>
+                        </Shape>
+                        <String CONTENT="are gathered in autumn. This plant grows on sloping sandy river-banks, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l4" HPOS="1239" VPOS="1521" WIDTH="3516" HEIGHT="99" BASELINE="1239 1581 4755 1581" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 1581 1239 1607 4751 1620 4755 1581 4755 1521 1239 1521 1239 1581"/>
+                        </Shape>
+                        <String CONTENT="often reaches the height of a man. The women cut it down with knives,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l5" HPOS="1235" VPOS="1620" WIDTH="3529" HEIGHT="126" BASELINE="1239 1707 4764 1694" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 1707 1239 1728 3572 1746 3576 1746 3736 1724 4729 1741 4734 1741 4738 1741 4742 1741 4764 1720 4764 1694 4755 1633 1374 1620 1369 1620 1235 1642 1239 1707"/>
+                        </Shape>
+                        <String CONTENT="and carry it in sheaves to the villages. The grass is twisted into braids"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l6" HPOS="1231" VPOS="1728" WIDTH="3373" HEIGHT="130" BASELINE="1235 1837 4604 1815" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 1837 1235 1858 4599 1854 4604 1815 4595 1754 4326 1728 4322 1728 4317 1728 4313 1728 4287 1754 4018 1754 3966 1728 3962 1728 3958 1728 3953 1728 3949 1728 3914 1754 3580 1733 3576 1733 3572 1733 3511 1754 2583 1737 2579 1737 2575 1737 2505 1763 2024 1741 2020 1741 1898 1767 1829 1746 1825 1746 1820 1746 1816 1746 1747 1767 1539 1746 1534 1746 1530 1746 1526 1746 1500 1767 1391 1746 1387 1746 1231 1763 1235 1837"/>
+                        </Shape>
+                        <String CONTENT="(Fig. 153, a), and bunches of these are hung on sticks in the storehouse."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l7" HPOS="1456" VPOS="1863" WIDTH="3304" HEIGHT="112" BASELINE="1460 1932 4760 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1460 1932 1456 1967 4751 1975 4760 1941 4755 1876 1460 1863 1460 1932"/>
+                        </Shape>
+                        <String CONTENT="The outer bark of the edible willow-herb¹ (Epilobium angustifolium) is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l8" HPOS="2674" VPOS="1997" WIDTH="2086" HEIGHT="96" BASELINE="2674 2058 4760 2058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2674 2058 2674 2093 4760 2093 4760 2058 4760 1997 2674 1997 2674 2058"/>
+                        </Shape>
+                        <String CONTENT="used for technical purposes. The pith is taken"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l9" HPOS="2666" VPOS="2093" WIDTH="2094" HEIGHT="134" BASELINE="2670 2179 4760 2171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2670 2179 2670 2205 3260 2227 3264 2227 3390 2205 3420 2227 3424 2227 3429 2227 3433 2227 3559 2205 3684 2227 3689 2227 3693 2227 3802 2201 4209 2223 4213 2223 4218 2223 4222 2223 4244 2201 4291 2223 4296 2223 4300 2223 4304 2223 4374 2201 4434 2223 4439 2223 4443 2223 4755 2201 4760 2171 4751 2114 3732 2093 3728 2093 3723 2093 3719 2093 3719 2097 3697 2114 3026 2097 3021 2097 2666 2119 2670 2179"/>
+                        </Shape>
+                        <String CONTENT="out and used as food. Thread is twisted"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l10" HPOS="2674" VPOS="2231" WIDTH="2086" HEIGHT="96" BASELINE="2679 2292 4760 2301" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2679 2292 2674 2318 4751 2327 4760 2301 4755 2240 2679 2231 2679 2292"/>
+                        </Shape>
+                        <String CONTENT="from the bark in the same way as from nettle."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l11" HPOS="2679" VPOS="2327" WIDTH="2081" HEIGHT="125" BASELINE="2683 2422 4760 2413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2683 2422 2683 2452 4755 2444 4760 2413 4755 2348 4729 2327 4725 2327 4721 2327 4716 2327 4712 2327 4708 2327 4677 2348 4500 2327 4495 2327 4491 2327 4486 2327 4452 2353 4170 2353 4122 2327 4118 2327 4114 2327 4109 2327 4031 2348 3988 2327 3984 2327 3979 2327 3875 2348 3758 2327 3754 2327 3576 2353 3446 2331 3442 2331 3437 2331 3342 2353 2995 2331 2991 2331 2679 2348 2683 2422"/>
+                        </Shape>
+                        <String CONTENT="The winter supplies of willow-herb are gathered"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l12" HPOS="2670" VPOS="2478" WIDTH="2090" HEIGHT="96" BASELINE="2670 2539 4760 2539" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2670 2539 2670 2574 4760 2574 4760 2539 4760 2478 2670 2478 2670 2539"/>
+                        </Shape>
+                        <String CONTENT="also in the fall, and are preserved in bunches"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l13" HPOS="2670" VPOS="2569" WIDTH="611" HEIGHT="135" BASELINE="2674 2669 3281 2665" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2674 2669 2674 2695 3273 2704 3281 2665 3277 2595 3221 2569 3216 2569 3212 2569 3208 2569 3203 2569 3203 2574 3173 2604 2882 2604 2705 2569 2700 2569 2696 2569 2692 2569 2692 2574 2670 2595 2674 2669"/>
+                        </Shape>
+                        <String CONTENT="(Fig. 153, b):"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l14" HPOS="2770" VPOS="2686" WIDTH="1985" HEIGHT="143" BASELINE="2774 2782 4755 2769" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2774 2782 2774 2808 3255 2829 3260 2829 3723 2803 3927 2825 3932 2825 3936 2825 4010 2803 4083 2825 4088 2825 4092 2825 4231 2799 4291 2821 4296 2821 4300 2825 4530 2825 4530 2821 4534 2821 4539 2821 4539 2816 4560 2799 4716 2821 4721 2821 4725 2821 4729 2821 4755 2795 4755 2769 4751 2712 4656 2686 4651 2686 4647 2686 4643 2686 4638 2686 4604 2708 4465 2686 4460 2686 4235 2708 4192 2686 4187 2686 4183 2686 4179 2686 4075 2712 3736 2691 3732 2691 3728 2691 3723 2691 3723 2695 3702 2712 3645 2695 3641 2695 3637 2695 3424 2717 3355 2695 3351 2695 3346 2695 2973 2717 2791 2695 2787 2695 2783 2695 2778 2695 2778 2699 2774 2699 2770 2699 2774 2782"/>
+                        </Shape>
+                        <String CONTENT="The Koryak must have used nettle for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l15" HPOS="2679" VPOS="2816" WIDTH="2072" HEIGHT="113" BASELINE="2679 2899 4751 2899" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2679 2899 2679 2929 4751 2929 4751 2899 4751 2842 4339 2816 4335 2816 4218 2838 4166 2816 4161 2816 4157 2816 4153 2816 4057 2838 3949 2816 3945 2816 3750 2838 3676 2816 3671 2816 3667 2816 3390 2838 3234 2816 3229 2816 3225 2816 3177 2838 3125 2816 3121 2816 3117 2816 2986 2838 2913 2816 2908 2816 2904 2816 2679 2838 2679 2899"/>
+                        </Shape>
+                        <String CONTENT="weaving before meeting with the Russians."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l16" HPOS="2679" VPOS="2946" WIDTH="2076" HEIGHT="104" BASELINE="2679 3020 4755 3020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2679 3020 2679 3050 4755 3050 4755 3020 4755 2959 2679 2946 2679 3020"/>
+                        </Shape>
+                        <String CONTENT="From certain passages in Dittmar’s² book on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l17" HPOS="2679" VPOS="3068" WIDTH="2076" HEIGHT="104" BASELINE="2679 3137 4755 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2679 3137 2679 3172 4755 3172 4755 3137 4755 3081 2679 3068 2679 3137"/>
+                        </Shape>
+                        <String CONTENT="Kamchatka, the conclusion might be drawn"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l18" HPOS="2679" VPOS="3198" WIDTH="2081" HEIGHT="95" BASELINE="2679 3258 4760 3258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2679 3258 2679 3293 4760 3293 4760 3258 4760 3198 2679 3198 2679 3258"/>
+                        </Shape>
+                        <String CONTENT="that the Russians had taught the Kamchadal"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l19" HPOS="2679" VPOS="3306" WIDTH="2081" HEIGHT="104" BASELINE="2679 3379 4760 3379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2679 3379 2679 3410 4760 3410 4760 3379 4760 3319 2679 3306 2679 3379"/>
+                        </Shape>
+                        <String CONTENT="how to treat nettle for textile purposes; but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l20" HPOS="2670" VPOS="3418" WIDTH="2090" HEIGHT="109" BASELINE="2674 3501 4760 3492" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2674 3501 2674 3527 4755 3518 4760 3492 4747 3418 2670 3431 2674 3501"/>
+                        </Shape>
+                        <String CONTENT="Krasheninnikoff and Steller, who wrote of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l21" HPOS="2674" VPOS="3535" WIDTH="2077" HEIGHT="122" BASELINE="2674 3622 4751 3622" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2674 3622 2674 3648 4747 3657 4751 3622 4751 3561 4473 3535 4469 3535 4343 3557 4200 3535 4196 3535 4192 3535 4109 3557 4088 3535 4083 3535 4079 3535 4075 3535 4070 3535 4023 3561 3515 3561 3463 3535 3459 3535 3455 3535 3450 3535 3385 3561 3125 3561 3104 3540 3104 3535 3099 3535 3095 3535 3091 3535 2674 3548 2674 3622"/>
+                        </Shape>
+                        <String CONTENT="Kamchatka nearly a century before Dittmar,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l22" HPOS="2666" VPOS="3670" WIDTH="2085" HEIGHT="117" BASELINE="2670 3743 4751 3730" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2670 3743 2670 3769 3255 3787 3260 3787 3654 3765 3893 3787 3897 3787 3901 3787 3945 3765 4014 3787 4018 3787 4023 3787 4027 3787 4083 3761 4200 3782 4205 3782 4317 3761 4348 3782 4352 3782 4356 3782 4361 3787 4504 3787 4504 3782 4508 3782 4513 3782 4513 3778 4534 3761 4695 3782 4699 3782 4703 3782 4751 3756 4751 3730 4738 3670 2666 3678 2670 3743"/>
+                        </Shape>
+                        <String CONTENT="speak of the use of nettle for nets and bas-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l23" HPOS="2670" VPOS="3795" WIDTH="2085" HEIGHT="117" BASELINE="2670 3860 4755 3860" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2670 3860 2670 3886 3325 3912 3329 3912 4755 3886 4755 3860 4755 3800 2670 3795 2670 3860"/>
+                        </Shape>
+                        <String CONTENT="kets as a long-known industry of the Kam-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l24" HPOS="2670" VPOS="3886" WIDTH="347" HEIGHT="122" BASELINE="2674 3977 3017 3969" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2674 3977 2674 4008 3013 4003 3017 3969 3004 3886 2778 3908 2735 3886 2731 3886 2726 3886 2722 3886 2670 3908 2674 3977"/>
+                        </Shape>
+                        <String CONTENT="chadal.³"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l25" HPOS="2783" VPOS="4012" WIDTH="1968" HEIGHT="139" BASELINE="2783 4099 4751 4099" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2783 4099 2783 4125 3190 4151 3195 4151 3377 4129 3736 4129 3758 4147 3758 4151 3763 4151 3767 4151 3771 4151 4751 4125 4751 4099 4751 4034 4677 4012 4673 4012 4669 4012 4664 4012 4660 4012 4625 4034 4508 4012 4504 4012 4500 4012 4430 4034 4296 4012 4291 4012 4161 4038 3971 4038 3949 4016 3949 4012 3945 4012 3940 4012 3936 4012 3932 4012 3875 4034 2783 4025 2783 4099"/>
+                        </Shape>
+                        <String CONTENT="The Koryak women gather nettles also in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l26" HPOS="2666" VPOS="4138" WIDTH="2085" HEIGHT="117" BASELINE="2666 4220 4751 4220" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2666 4220 2666 4246 4747 4255 4751 4220 4751 4164 4135 4138 4131 4138 4023 4160 3966 4138 3962 4138 3958 4138 3953 4138 3949 4138 3914 4160 3854 4138 3849 4138 3845 4138 3841 4138 3750 4160 3693 4138 3689 4138 3684 4138 3498 4160 3390 4138 3385 4138 3381 4138 3303 4160 3156 4138 3151 4138 3147 4138 3095 4164 2666 4164 2666 4220"/>
+                        </Shape>
+                        <String CONTENT="autumn, after the end of the fishing-season,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l27" HPOS="2661" VPOS="4255" WIDTH="2090" HEIGHT="113" BASELINE="2666 4337 4751 4333" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2666 4337 2666 4368 4747 4368 4751 4333 4742 4277 2709 4255 2705 4255 2700 4255 2661 4272 2666 4337"/>
+                        </Shape>
+                        <String CONTENT="tie it into bunches, and hang it under the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l28" HPOS="2666" VPOS="4402" WIDTH="2085" HEIGHT="87" BASELINE="2666 4459 4751 4459" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2666 4459 2666 4489 4751 4489 4751 4459 4751 4402 2666 4402 2666 4459"/>
+                        </Shape>
+                        <String CONTENT="storehouses to dry. In winter they work their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l29" HPOS="2670" VPOS="4493" WIDTH="2085" HEIGHT="130" BASELINE="2670 4576 4755 4576" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2670 4576 2670 4623 4755 4606 4755 4576 4755 4511 4721 4493 4716 4493 4712 4493 4708 4493 4703 4493 4656 4515 4309 4493 4304 4493 4300 4493 4209 4515 4135 4493 4131 4493 4127 4493 4122 4493 4118 4493 4118 4498 4096 4519 3871 4519 3823 4493 3819 4493 3815 4493 3810 4493 3732 4515 3684 4493 3680 4493 3676 4493 3476 4515 3416 4493 3411 4493 3407 4493 3403 4493 3355 4515 3307 4493 3303 4493 3299 4493 3294 4493 3225 4515 3203 4498 3203 4493 3199 4493 3195 4493 3004 4493 3000 4493 2995 4493 2991 4493 2991 4498 2969 4519 2670 4519 2670 4576"/>
+                        </Shape>
+                        <String CONTENT="yarn. With their teeth they pull off the soft"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l30" HPOS="2666" VPOS="4641" WIDTH="2089" HEIGHT="95" BASELINE="2666 4697 4755 4697" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2666 4697 2666 4736 4755 4736 4755 4697 4755 4641 2666 4641 2666 4697"/>
+                        </Shape>
+                        <String CONTENT="fibres from the hard woody nettle-stems, pound"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l31" HPOS="2661" VPOS="4753" WIDTH="2090" HEIGHT="96" BASELINE="2666 4814 4751 4823" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2666 4814 2661 4840 4742 4849 4751 4823 4747 4762 2666 4753 2666 4814"/>
+                        </Shape>
+                        <String CONTENT="them with a stick until the fibres come apart,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l32" HPOS="2666" VPOS="4879" WIDTH="2085" HEIGHT="95" BASELINE="2666 4940 4751 4940" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2666 4940 2666 4974 4751 4974 4751 4940 4751 4879 2666 4879 2666 4940"/>
+                        </Shape>
+                        <String CONTENT="and then twist these in the same way as they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l33" HPOS="2666" VPOS="4974" WIDTH="754" HEIGHT="113" BASELINE="2670 5057 3420 5048" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2670 5057 2670 5087 3420 5083 3420 5048 3411 4992 2709 4974 2705 4974 2700 4974 2696 4974 2666 4987 2670 5057"/>
+                        </Shape>
+                        <String CONTENT="do sinew-thread."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l34" HPOS="2774" VPOS="5113" WIDTH="1981" HEIGHT="95" BASELINE="2778 5178 4755 5169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2778 5178 2778 5208 4751 5200 4755 5169 4747 5113 2774 5113 2778 5178"/>
+                        </Shape>
+                        <String CONTENT="I have already spoken of the use of sinew-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l35" HPOS="2666" VPOS="5230" WIDTH="2089" HEIGHT="100" BASELINE="2670 5295 4755 5304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2670 5295 2666 5321 4747 5330 4755 5304 4751 5239 2670 5230 2670 5295"/>
+                        </Shape>
+                        <String CONTENT="thread in sewing. For basket and bag weaving"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l36" HPOS="1226" VPOS="5334" WIDTH="3529" HEIGHT="117" BASELINE="1226 5416 4755 5416" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5382 1226 5416 1226 5451 4755 5451 4755 5416 4755 5356 4014 5334 4010 5334 3854 5356 3641 5334 3637 5334 3632 5334 3580 5356 3507 5334 3502 5334 3498 5334 3273 5356 3095 5334 3091 5334 3086 5334 3008 5356 2722 5334 2718 5334 2601 5356 2523 5334 2518 5334 2514 5334 2111 5356 2076 5334 2072 5334 2067 5334 1855 5334 1851 5334 1712 5356 1552 5334 1547 5334 1239 5356 1226 5382"/>
+                        </Shape>
+                        <String CONTENT="or netting, strands are made of from four to six fibres, which are twisted"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l37" HPOS="1222" VPOS="5451" WIDTH="3533" HEIGHT="139" BASELINE="1226 5538 4755 5529" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5538 1226 5572 4699 5590 4703 5590 4708 5590 4755 5564 4755 5529 4747 5473 2991 5451 2986 5451 2869 5473 1257 5455 1252 5455 1248 5455 1244 5455 1222 5468 1226 5538"/>
+                        </Shape>
+                        <String CONTENT="together. The spinning of the thread for weaving from these plant and sinew"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l38" HPOS="1430" VPOS="5681" WIDTH="416" HEIGHT="99" BASELINE="1434 5737 1846 5750" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 5737 1430 5767 1838 5780 1846 5750 1842 5694 1434 5681 1434 5737"/>
+                        </Shape>
+                        <String CONTENT="¹ See p. 578."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l39" HPOS="1421" VPOS="5763" WIDTH="3343" HEIGHT="100" BASELINE="1426 5819 4764 5828" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1426 5819 1421 5854 4755 5863 4764 5828 4760 5772 1426 5763 1426 5819"/>
+                        </Shape>
+                        <String CONTENT="² Dittmar, Travel in Kamtschatka, pp. 160, 164, 363. It is quite possible that what Dittmar says does not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l40" HPOS="1222" VPOS="5841" WIDTH="3533" HEIGHT="104" BASELINE="1226 5897 4755 5915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5897 1222 5928 4747 5945 4755 5915 4751 5854 1226 5841 1226 5897"/>
+                        </Shape>
+                        <String CONTENT="refer to the preparation of nettle by the Kamchadal in general, but to the endeavors of Zavoyko, Governor of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l41" HPOS="1226" VPOS="5923" WIDTH="3529" HEIGHT="100" BASELINE="1231 5980 4755 5993" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4747 5932 1231 5923 1231 5980 1226 6010 4747 6023 4755 5993 4751 5958 4747 5932"/>
+                        </Shape>
+                        <String CONTENT="Kamchatka, to accustom them to an improved method of treatment by means of spinning-wheel and weaver’s loom."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l42" HPOS="1226" VPOS="6001" WIDTH="3534" HEIGHT="100" BASELINE="1231 6058 4760 6071" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 6058 1226 6088 4751 6101 4760 6071 4755 6014 1231 6001 1231 6058"/>
+                        </Shape>
+                        <String CONTENT="But from the passages referred to in Dittmar it is not quite clear that he wanted to speak only of improvements"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l43" HPOS="1226" VPOS="6079" WIDTH="3529" HEIGHT="104" BASELINE="1231 6136 4755 6153" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4742 6123 4716 6092 1231 6079 1231 6136 1226 6166 4747 6183 4755 6153 4751 6097 4747 6092 4742 6123"/>
+                        </Shape>
+                        <String CONTENT="in the Kamchadal method of manufacture. I do not know whether the better method introduced by the Russians"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l44" HPOS="1222" VPOS="6162" WIDTH="3533" HEIGHT="108" BASELINE="1226 6218 4755 6231" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 6218 1222 6257 4747 6270 4755 6231 4751 6175 1226 6162 1226 6218"/>
+                        </Shape>
+                        <String CONTENT="has been preserved among the Kamchadal, but the Koryak employ even now the most primitive method of prepara-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l45" HPOS="1231" VPOS="6244" WIDTH="429" HEIGHT="87" BASELINE="1235 6300 1660 6296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 6300 1235 6331 1660 6331 1660 6296 1647 6244 1231 6244 1235 6300"/>
+                        </Shape>
+                        <String CONTENT="tion of nettle."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-296_l46" HPOS="1430" VPOS="6318" WIDTH="1635" HEIGHT="112" BASELINE="1434 6374 3065 6391" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 6374 1430 6413 3056 6430 3065 6391 3060 6335 1434 6318 1434 6374"/>
+                        </Shape>
+                        <String CONTENT="³ See Steller, pp. 83, 317; Krasheninnikoff, I, p. 332."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

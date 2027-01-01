@@ -1,0 +1,125 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "677"
+  },
+  "2": {
+   "text": "Along the shores of Penshina Bay the ornamentations on cutting-boards"
+  },
+  "3": {
+   "text": "frequently consist of figures of steamers or schooners which land from time"
+  },
+  "4": {
+   "text": "to time at the settlement. These engravings resemble in every respect those"
+  },
+  "5": {
+   "text": "of the Eskimo in their manner of representing schooners and steamers.¹"
+  },
+  "6": {
+   "text": "Figs. 195 and 196 represent forms of engravings of foreign origin"
+  },
+  "7": {
+   "text": "adopted from the Tungus and other neighbors. Fig. 195, a-c, represents"
+  },
+  "8": {
+   "text": "specimens of workmanship of Koryak blacksmiths,² with ornaments engraved"
+  },
+  "9": {
+   "text": "and with inlaid copper and brass. The art of the blacksmith being of recent"
+  },
+  "10": {
+   "text": "origin among the Koryak, their decorations on articles of iron are adopted"
+  },
+  "11": {
+   "text": "from other tribes. In my opinion, the ornamentations of the belt-knife (a),"
+  },
+  "12": {
+   "text": "of the “large knife” (c),³ and of the spear (b). shown in Fig. 195, came down",
+   "second": {
+    "30": {
+     "read": "(c),³",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "60": {
+     "read": "(b).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "to the Koryak from the Amur natives through the medium of the Tungus;"
+  },
+  "14": {
+   "text": "and the Amur people, in their turn, adopted them from the Chinese. This"
+  },
+  "15": {
+   "text": "ornamentation appears as a simplified conventionalization of the simple and"
+  },
+  "16": {
+   "text": "combined cocks, which we see in the Amur spear (Fig. 195, d).⁴ The orna-",
+   "second": {
+    "76": {
+     "read": "195,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "mentation of the wooden handle of the knife a, which is inlaid with tin, is"
+  },
+  "18": {
+   "text": "evidently adopted from the Yakut, among whom such knife-handles are often"
+  },
+  "19": {
+   "text": "found; and the ornamentation represents, as I was told, in a conventional"
+  },
+  "20": {
+   "text": "way, the larch-tree. The short handle of the large knife c is made of bone"
+  },
+  "21": {
+   "text": "of whale."
+  },
+  "22": {
+   "text": "The interior part of the ornament of the cutting-board (Fig. 196, a) is"
+  },
+  "23": {
+   "text": "also of the Amur type. The middle of this board serves for winding embroi-"
+  },
+  "24": {
+   "text": "¹ See Boas, The Central Eskimo, Plate V, Fig. f; Hoffman, Figs 29--31, p. 797. Samples of Koryak cutting-boards",
+   "second": {
+    "32": {
+     "read": "Plate v,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "42": {
+     "read": "Fig. f;",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "60": {
+     "read": "29--31, p.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "with figures of steamers are in the Koryak collection of the American Museum of Natural History in New York."
+  },
+  "26": {
+   "text": "² See p. 611."
+  },
+  "27": {
+   "text": "³ See pp. 561, 620."
+  },
+  "28": {
+   "text": "⁴ See Laufer, The Decorative Art of the Amur Tribes."
+  }
+ }
+}

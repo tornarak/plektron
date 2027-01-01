@@ -1,0 +1,11 @@
+{"ref": "1-275",
+ "reviewed": {"file": "mz/zones/koryak-1-275.xml",
+              "bands_sha256": "bebe2778d50097bf8a2b890ee9c5a249d51f4cb8f3dd7947102160db1deef572",
+              "lines_sha256": "f1c479a7197152e10ad414a4dba85ccdc8b3ba4b41d6135ec8f75de17b08984b"},
+ "bands": 8,
+ "edits": [
+   {"op": "split", "line": 14, "label": "MainZone-P",
+    "why": "line 14 ('Then Big-Raven said to his daughters, “Go and gather some berries.') is indented ~220 px (hpos 1479 against 1258 flush): a new paragraph opening inside band 5, so the band splits there, the part below keeping MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

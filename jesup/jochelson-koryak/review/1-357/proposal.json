@@ -1,0 +1,204 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "footnotes": {
+  "note": "The asterisk after 'Wry-Mouth-Woman.*' on line 4 marks a note that is not on this page; the only note on the page is ¹ (line 34), called at Quykɪˊnn˙axu¹ on line 5."
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "XIII. — TALES OF THE KORYAK OF THE COAST VILLAGES"
+  },
+  "1": {
+   "text": "ON BERING SEA."
+  },
+  "2": {
+   "text": "Villages of Kiˊchigi (Kiˊčhɪn), Tillechiki (Tɪˊḷḷɪran), Khayilin (Qaˊyɪlɪn),",
+   "native": "Kiˊchigi Kiˊčhɪn Tillechiki Tɪˊḷḷɪran Khayilin Qaˊyɪlɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ḷ = l+U+0323",
+   "doubt": {
+    "Kiˊchigi": "Kiˊchig̣i (dot under g not seen at 4x)"
+   },
+   "as_typed": "Villages of {?Ki'chigi} ({Ki'c^hi_n}), Tillechiki ({Ti_'l.l.i_ran}), Khayilin ({Qa'yi_li_n}),",
+   "second": {
+    "21": {
+     "read": "of Kiˊchigi",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "64": {
+     "read": "(Tɪˊḷḷɪran),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "Pakhaˊcha (Poqaˊč), and Opuka.",
+   "native": "Pakhaˊcha Poqaˊč Opuka",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "as_typed": "{?Pakha'cha} ({?Poqa'c^}), and Opuka.",
+   "as_printed": {
+    "Poqaˊč": "Poqaˊč (stress ˊ printed after a; the book elsewhere lists Poqač unstressed)"
+   },
+   "second": {
+    "46": {
+     "read": "(Poqaˊč),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "118. Big-Raven and Wry-Mouth-Woman.*",
+   "second": {
+    "76": {
+     "read": "Wry-Mouth-Woman.*",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "Big-Raven (Quykɪˊnn˙axu¹) and Mitiˊ quarrelled. Mitiˊ said, “I shall leave",
+   "native": "Quykɪˊnn˙axu Mitiˊ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9",
+   "as_typed": "Big-Raven ({?Quyki_'nn*axu}¹) and {Miti'} quarrelled. {Miti'} said, “I shall leave"
+  },
+  "6": {
+   "text": "you!” Nevertheless she did not go, but staid with her husband. Emeˊmqut,",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_printed": {
+    "staid": "staid (old spelling of stayed)"
+   },
+   "as_typed": "you!” Nevertheless she did not go, but staid with her husband. {Eme'mqut},",
+   "second": {
+    "58": {
+     "read": "staid",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "however, left his parents, and, roaming in the wilderness, found a small Fox"
+  },
+  "8": {
+   "text": "woman. He said, “I will take you for my wife,” and carried her home. One"
+  },
+  "9": {
+   "text": "time he was combing her hair with an ivory comb, when she said to him,"
+  },
+  "10": {
+   "text": "“Please step back. You smell like a Raven!”"
+  },
+  "11": {
+   "text": "About this time she was pregnant. One day Envious-One (Nɪpaiˊvayun),",
+   "native": "Nɪpaiˊvayun",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "as_typed": "About this time she was pregnant. One day Envious-One ({?Ni_pai'vayun}),"
+  },
+  "12": {
+   "text": "who lived with them, said aloud, “What a strong smell this Fox woman has!”"
+  },
+  "13": {
+   "text": "He had courted her, but without success; and now the Fox woman took"
+  },
+  "14": {
+   "text": "offence at his words, and ran away from the house. Emeˊmqut went in search",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "offence at his words, and ran away from the house. {Eme'mqut} went in search"
+  },
+  "15": {
+   "text": "of her; but they had no news of him for a very long time. Then Big-Raven"
+  },
+  "16": {
+   "text": "and Mitiˊ went to look for him. On their way they found a small house,",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "and {Miti'} went to look for him. On their way they found a small house,"
+  },
+  "17": {
+   "text": "which belonged to Wry-Mouth-Woman (Aˊrɪ-ñaˊut), the mistress of the sea.",
+   "native": "Aˊrɪ-ñaˊut",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303",
+   "as_typed": "which belonged to Wry-Mouth-Woman ({?A'ri_-n~a'ut}), the mistress of the sea."
+  },
+  "18": {
+   "text": "They looked down the entrance. “Have you not seen our son Emeˊmqut?” —",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "They looked down the entrance. “Have you not seen our son {Eme'mqut}?” —"
+  },
+  "19": {
+   "text": "“We have not. But come down and rest awhile from your journey.” Mean-"
+  },
+  "20": {
+   "text": "while Wry-Mouth-Woman created an invisible sea around the bottom of the"
+  },
+  "21": {
+   "text": "ladder. “Come down!” she said. Big-Raven stepped off the ladder, and"
+  },
+  "22": {
+   "text": "was drowned. Then Wry-Mouth-Woman said to her son, “Raven’s wife is"
+  },
+  "23": {
+   "text": "very pretty. Take her for your bride.” In the evening the old Mɪg̣aˊ, the",
+   "native": "Mɪg̣aˊ",
+   "resolved": "ɪ = U+026A | g̣ = g+U+0323 | ˊ = U+02CA",
+   "as_typed": "very pretty. Take her for your bride.” In the evening the old {?Mi_g.a'}, the"
+  },
+  "24": {
+   "text": "husband of Wry-Mouth-Woman, came home. His wife said to him, “I have"
+  },
+  "25": {
+   "text": "found a good bride for our son.” Mɪg̣aˊ said, “She is the wife of another man.",
+   "native": "Mɪg̣aˊ",
+   "resolved": "ɪ = U+026A | g̣ = g+U+0323 | ˊ = U+02CA",
+   "as_typed": "found a good bride for our son.” {?Mi_g.a'} said, “She is the wife of another man."
+  },
+  "26": {
+   "text": "We do not want her. There is no good in a deed like that! Why have"
+  },
+  "27": {
+   "text": "you killed Creator (Tenantoˊmwᴀn)? The Sun may be extinguished.” The",
+   "native": "Tenantoˊmwᴀn",
+   "resolved": "ˊ = U+02CA | ᴀ = U+1D00",
+   "as_typed": "you killed Creator ({Tenanto'mwa_n})? The Sun may be extinguished.” The"
+  },
+  "28": {
+   "text": "woman, however, paid no heed to his words."
+  },
+  "29": {
+   "text": "Big-Raven had seven sons. The strongest of all was Kɪhɪhɪčɪn˙aˊxu; the",
+   "native": "Kɪhɪhɪčɪn˙aˊxu",
+   "resolved": "ɪ = U+026A | č = c+U+030C | ˙ = U+02D9 | ˊ = U+02CA",
+   "as_typed": "Big-Raven had seven sons. The strongest of all was {?Ki_hi_hi_c^i_n*a'xu}; the"
+  },
+  "30": {
+   "text": "most skilful in shamanistic art, Emeˊmqut; and the most brilliant one, Dawn-",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "most skilful in shamanistic art, {Eme'mqut}; and the most brilliant one, Dawn-"
+  },
+  "31": {
+   "text": "coming-out (Tñaˊnto). They went in search of their father, and came to the",
+   "native": "Tñaˊnto",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "coming-out ({?Tn~a'nto}). They went in search of their father, and came to the"
+  },
+  "32": {
+   "text": "house of Wry-Mouth-Woman. Looking down the entrance, they asked her,"
+  },
+  "33": {
+   "text": "“Have you not seen Big-Raven?” — “No, he has not passed here. Come"
+  },
+  "34": {
+   "text": "¹ The local pronunciation of Big-Raven’s name."
+  },
+  "35": {
+   "text": "[313]"
+  },
+  "36": {
+   "text": "40—JESUP NORTH PACIFIC EXPED., VOL. VI."
+  }
+ }
+}

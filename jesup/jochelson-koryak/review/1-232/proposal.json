@@ -1,0 +1,178 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "188"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "40. The Wind People."
+  },
+  "3": {
+   "text": "It was at the time when Creator (Tenantoˊmwᴀn) lived. Once a violent",
+   "native": "Tenantoˊmwᴀn",
+   "resolved": "ˊ = U+02CA | ᴀ = U+1D00",
+   "meaning": {
+    "Tenantoˊmwᴀn": "Creator"
+   }
+  },
+  "4": {
+   "text": "snow-storm broke out, and it blew incessantly. Creator got ready to go to"
+  },
+  "5": {
+   "text": "Wind-Man’s (Kɪtɪˊhɪmtɪlaᵋn) village to find out why the storm was raging so",
+   "native": "Kɪtɪˊhɪmtɪlaᵋn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B",
+   "meaning": {
+    "Kɪtɪˊhɪmtɪlaᵋn": "Wind-Man"
+   },
+   "second": {
+    "25": {
+     "read": "(Kɪtɪˊhɪmtɪlaᵋn)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "incessantly. He took a skin boat instead of a sledge, to which he hitched"
+  },
+  "7": {
+   "text": "mice instead of reindeer, and he started. He came to the village of the Wind"
+  },
+  "8": {
+   "text": "people (Kɪtiˊy-nɪˊmyɪsaᵋn). All the inhabitants of the village surrounded him,",
+   "native": "Kɪtiˊy-nɪˊmyɪsaᵋn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B",
+   "meaning": {
+    "Kɪtiˊy-nɪˊmyɪsaᵋn": "Wind people"
+   },
+   "second": {
+    "21": {
+     "read": "(Kɪtiˊy-nɪˊmyɪsaᵋn).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "and laughed at his sledge and reindeer. “How will you carry off our presents"
+  },
+  "10": {
+   "text": "on such reindeer?” they asked. “Just put them into the boat, and do not"
+  },
+  "11": {
+   "text": "mind how I carry them off.” The Wind people took out all the food and"
+  },
+  "12": {
+   "text": "clothes they had, and loaded the skin boat heaping full. Creator drove back"
+  },
+  "13": {
+   "text": "his mice, which dragged the loaded skin boat home, and then returned to the"
+  },
+  "14": {
+   "text": "village of the Wind people. They loaded his skin boat again, and he carried"
+  },
+  "15": {
+   "text": "off everything they had. Creator’s mice gnawed off all the straps of the Wind"
+  },
+  "16": {
+   "text": "people’s sledges and of the harness. The Wind people could not drive any"
+  },
+  "17": {
+   "text": "more, and the snow-storm ceased. That’s all."
+  },
+  "18": {
+   "text": "Told by Qaičivaˊñten, a Reindeer Koryak woman, in",
+   "native": "Qaičivaˊñten",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ñ = n+U+0303",
+   "second": {
+    "29": {
+     "read": "Qaičivaˊñten, a",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "camp on Topolovka River, April 18, 1901."
+  },
+  "20": {
+   "text": "41. Toˊleq the Fox.",
+   "native": "Toˊleq",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Toˊleq": "the Fox"
+   }
+  },
+  "21": {
+   "text": "There was a Fox. His name was Toˊleq. Once upon a time he went",
+   "native": "Toˊleq",
+   "resolved": "ˊ = U+02CA",
+   "note": "small ink speck between the period after Toˊleq and Once",
+   "class": "artifact"
+  },
+  "22": {
+   "text": "fishing with a frame net. He came to the river and set the net. Soon a"
+  },
+  "23": {
+   "text": "Bear came to the opposite bank, and shouted to Fox, asking him, “Where"
+  },
+  "24": {
+   "text": "is your ford?” Fox pretended not to see or hear him, and kept on singing,"
+  },
+  "25": {
+   "text": "shouting, and repeating, “What a lot of mosquitoes! Oh, I am bitten by"
+  },
+  "26": {
+   "text": "them all over!” Bear shouted still louder, “Hey! I shall cross to the other"
+  },
+  "27": {
+   "text": "side, and kill you, if you do not listen to me.” Then Fox answered, “Well,"
+  },
+  "28": {
+   "text": "I have been calling you for a long time. There is a ford up yonder.” Bear"
+  },
+  "29": {
+   "text": "crossed the river, came to Fox, and said, “What a lot of fish you have!"
+  },
+  "30": {
+   "text": "Give me your net. I shall catch still more.” Fox gave him the net. Bear"
+  },
+  "31": {
+   "text": "went into the water and set the net. At the same time Fox made an arrow",
+   "second": {
+    "10": {
+     "read": "ent intò the",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "out of urine, and a bow out of excrement, and shot Bear in the side. He"
+  },
+  "33": {
+   "text": "wounded him, and shouted, “The Chukchee are assailing us!” Bear got out"
+  },
+  "34": {
+   "text": "of the water with difficulty. Fox said, “Let me cure you.” He heated a stone"
+  },
+  "35": {
+   "text": "and put it into the wound. Bear screamed, “Oh, how painful! You are"
+  },
+  "36": {
+   "text": "killing me.” Fox answered, “No, as soon as the pain is over, you will feel"
+  },
+  "37": {
+   "text": "better.” But Bear soon fell down dead. Fox heated some stones red-hot,"
+  },
+  "38": {
+   "text": "and broiled the bear-meat, saying, “I will broil the meat, and then take it"
+  },
+  "39": {
+   "text": "home.” Suddenly, however, a Wolf ran up to him, and said, “Give me some"
+  }
+ }
+}

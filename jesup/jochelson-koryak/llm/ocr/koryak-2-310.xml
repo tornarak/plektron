@@ -1,0 +1,427 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-310.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-310.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-310" HPOS="1166" VPOS="1161" WIDTH="3555" HEIGHT="5278"><TextLine ID="mz_2-310_l1" HPOS="1192" VPOS="1161" WIDTH="216" HEIGHT="147" BASELINE="1196 1243 1408 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 1161 1196 1183 1196 1243 1192 1274 1296 1308 1300 1308 1304 1308 1309 1308 1404 1282 1408 1252 1404 1196 1283 1165 1252 1161"/>
+                        </Shape>
+                        <String CONTENT="644"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l2" HPOS="2358" VPOS="1187" WIDTH="1196" HEIGHT="108" BASELINE="2358 1256 3554 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3528 1191 3511 1187 2384 1187 2358 1204 2358 1256 2358 1295 3554 1291 3554 1256 3554 1187 3528 1187 3528 1191"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l3" HPOS="1200" VPOS="1373" WIDTH="3516" HEIGHT="135" BASELINE="1205 1460 4716 1469" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4669 1404 4625 1404 4582 1399 4539 1399 4495 1395 4452 1395 4408 1395 4365 1391 4322 1391 4278 1386 4235 1386 4196 1382 3355 1399 3247 1378 3242 1378 3008 1399 2778 1373 2774 1373 2635 1395 2436 1373 2432 1373 2223 1395 1205 1378 1205 1460 1200 1490 1226 1508 1231 1508 1235 1508 1239 1508 4712 1499 4716 1469 4712 1404 4669 1404"/>
+                        </Shape>
+                        <String CONTENT="Yezo, on their part, attribute this art to the mythical tribe Koropokguru,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l4" HPOS="1196" VPOS="1490" WIDTH="3520" HEIGHT="122" BASELINE="1200 1581 4716 1573" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1581 1200 1612 4712 1607 4716 1573 4712 1516 4612 1490 4608 1490 4604 1490 4599 1490 4552 1512 4452 1490 4447 1490 4443 1490 4400 1512 3936 1490 3932 1490 3927 1490 3836 1512 3754 1490 3750 1490 3745 1490 3741 1490 3658 1512 3424 1490 3420 1490 3216 1512 3108 1490 3104 1490 3099 1490 3095 1490 3065 1512 2891 1495 2887 1495 2882 1495 2878 1495 2848 1516 2722 1495 2718 1495 2505 1516 2302 1495 2297 1495 2293 1495 2232 1516 2050 1495 2046 1495 1920 1516 1734 1495 1729 1495 1725 1495 1643 1516 1534 1495 1530 1495 1526 1495 1434 1516 1283 1495 1278 1495 1274 1495 1196 1516 1200 1581"/>
+                        </Shape>
+                        <String CONTENT="while the Ainu of Saghalin claim that the mythical tribe Tonchi made the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l5" HPOS="1192" VPOS="1625" WIDTH="3524" HEIGHT="129" BASELINE="1196 1707 4716 1689" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 1707 1196 1754 4712 1720 4716 1689 4703 1625 1192 1638 1196 1707"/>
+                        </Shape>
+                        <String CONTENT="pots which have been found in the ruins of underground dwellings.¹ He also"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l6" HPOS="1192" VPOS="1728" WIDTH="3529" HEIGHT="130" BASELINE="1196 1824 4721 1811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 1824 1196 1858 4716 1850 4721 1811 4712 1754 4530 1754 4500 1728 4495 1728 4491 1728 4486 1728 4482 1728 4387 1750 3455 1733 3450 1733 3446 1733 3442 1733 3403 1754 2635 1733 2631 1733 2627 1733 2622 1733 2588 1754 2531 1733 2527 1733 2523 1733 2362 1759 2332 1737 2328 1737 2323 1737 2319 1737 2011 1759 1773 1737 1768 1737 1764 1737 1712 1759 1565 1737 1560 1737 1556 1737 1469 1759 1235 1737 1231 1737 1226 1737 1222 1737 1192 1754 1196 1824"/>
+                        </Shape>
+                        <String CONTENT="thinks that if the Gilyak and Ainu had known this art before, it would not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l7" HPOS="1183" VPOS="1854" WIDTH="720" HEIGHT="121" BASELINE="1187 1936 1903 1945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 1936 1183 1967 1894 1975 1903 1945 1903 1884 1855 1858 1851 1858 1846 1858 1842 1858 1560 1880 1491 1854 1486 1854 1482 1854 1257 1876 1213 1854 1209 1854 1205 1854 1200 1854 1196 1854 1196 1858 1192 1858 1187 1863 1187 1936"/>
+                        </Shape>
+                        <String CONTENT="have been lost."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l8" HPOS="1404" VPOS="1971" WIDTH="3312" HEIGHT="139" BASELINE="1408 2058 4716 2049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 2058 1408 2088 2020 2088 2163 2110 2167 2110 2475 2088 2588 2110 2592 2110 2718 2088 4712 2088 4716 2049 4708 1993 3203 1971 3199 1971 2952 1997 1404 1997 1408 2058"/>
+                        </Shape>
+                        <String CONTENT="I shall not expatiate upon the linguistic interpretation of the words"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l9" HPOS="1196" VPOS="2101" WIDTH="3516" HEIGHT="109" BASELINE="1200 2179 4712 2171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2179 1200 2210 4708 2201 4712 2171 4699 2101 1196 2106 1200 2179"/>
+                        </Shape>
+                        <String CONTENT="“Tonchi” and “Koropokguru,” which may be found in the works referred to.²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l10" HPOS="1192" VPOS="2218" WIDTH="3529" HEIGHT="130" BASELINE="1196 2309 4721 2292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2309 1196 2335 3806 2348 3810 2348 4118 2327 4686 2344 4690 2344 4695 2344 4699 2344 4721 2322 4721 2292 4708 2218 1192 2231 1196 2309"/>
+                        </Shape>
+                        <String CONTENT="I wish only to remark that oral tradition cannot take the place of history if"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l11" HPOS="1183" VPOS="2331" WIDTH="3529" HEIGHT="147" BASELINE="1187 2426 4712 2413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2426 1187 2452 1781 2452 1894 2478 1898 2478 1903 2478 2050 2448 2930 2448 3528 2474 3533 2474 3871 2444 4153 2470 4157 2470 4656 2465 4660 2465 4712 2439 4712 2413 4703 2353 3567 2331 3563 2331 3559 2331 3515 2353 2380 2335 2375 2335 2371 2335 2367 2335 2336 2361 1183 2361 1187 2426"/>
+                        </Shape>
+                        <String CONTENT="it does not agree with the data of archæology, physical anthropology, lin-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l12" HPOS="1183" VPOS="2452" WIDTH="3529" HEIGHT="139" BASELINE="1187 2548 4712 2535" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2548 1187 2591 4708 2565 4712 2535 4703 2474 3537 2452 3533 2452 3528 2452 3437 2474 2436 2457 2432 2457 2427 2457 2349 2478 1309 2461 1304 2461 1183 2483 1187 2548"/>
+                        </Shape>
+                        <String CONTENT="guistics, and comparative culture. In the last-named respects much remains to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l13" HPOS="1183" VPOS="2595" WIDTH="3529" HEIGHT="100" BASELINE="1187 2669 4712 2656" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2669 1187 2695 4708 2682 4712 2656 4703 2595 1183 2595 1187 2669"/>
+                        </Shape>
+                        <String CONTENT="be done, but what has already been done with reference to the Ainu com-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l14" HPOS="1183" VPOS="2699" WIDTH="3525" HEIGHT="139" BASELINE="1187 2790 4708 2777" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2790 1187 2838 1504 2816 1599 2834 1604 2834 4703 2808 4708 2777 4699 2717 2358 2699 2354 2699 2349 2699 2284 2721 1244 2704 1239 2704 1235 2704 1183 2721 1187 2790"/>
+                        </Shape>
+                        <String CONTENT="pletely proves that the Koropokguru are the ancestors of the present Ainu."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l15" HPOS="1187" VPOS="2834" WIDTH="3525" HEIGHT="104" BASELINE="1187 2907 4712 2899" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2890 1187 2907 1187 2938 4708 2929 4712 2899 4699 2834 1205 2834 1187 2890"/>
+                        </Shape>
+                        <String CONTENT="It is enough to read the description of the contemporary underground dwellings"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l16" HPOS="1179" VPOS="2951" WIDTH="3533" HEIGHT="104" BASELINE="1183 3024 4712 3011" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3024 1183 3055 4708 3042 4712 3011 4699 2951 1179 2959 1183 3024"/>
+                        </Shape>
+                        <String CONTENT="of the Ainu on Shikotan to come to the conclusion that after their destruc-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l17" HPOS="1179" VPOS="3059" WIDTH="3533" HEIGHT="117" BASELINE="1183 3150 4712 3128" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3150 1183 3176 4708 3163 4712 3128 4703 3068 1890 3059 1885 3059 1777 3081 1231 3063 1226 3063 1222 3063 1179 3081 1183 3150"/>
+                        </Shape>
+                        <String CONTENT="tion they would form the same kind of pits as we still find on Yezo.³ It is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l18" HPOS="1179" VPOS="3172" WIDTH="3533" HEIGHT="125" BASELINE="1183 3267 4712 3254" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3267 1183 3297 4708 3284 4712 3254 4703 3193 3533 3172 3528 3172 3524 3172 3520 3172 3485 3193 1304 3180 1300 3180 1179 3202 1183 3267"/>
+                        </Shape>
+                        <String CONTENT="quite possible that the names handed down by tradition of what purports to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l19" HPOS="1179" VPOS="3297" WIDTH="3537" HEIGHT="113" BASELINE="1183 3384 4716 3375" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 3349 1183 3384 1183 3410 4712 3405 4716 3375 4703 3297 1192 3315 1179 3349"/>
+                        </Shape>
+                        <String CONTENT="be vanished tribes are but the ancient names of territorial groups or clans of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l20" HPOS="1174" VPOS="3431" WIDTH="3538" HEIGHT="100" BASELINE="1179 3501 4712 3492" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 3501 1179 3531 4708 3522 4712 3492 4699 3431 1174 3436 1179 3501"/>
+                        </Shape>
+                        <String CONTENT="one or another of the now existing tribes, just as I have been able to prove"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l21" HPOS="1174" VPOS="3522" WIDTH="3534" HEIGHT="139" BASELINE="1179 3626 4708 3609" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 3626 1179 3661 4703 3661 4708 3609 4699 3548 4205 3522 4200 3522 4196 3522 4144 3544 4053 3522 4049 3522 4044 3522 3923 3544 3858 3522 3854 3522 3849 3522 3845 3522 3841 3522 3815 3548 3745 3527 3741 3527 3736 3527 3732 3527 3689 3548 3342 3527 3338 3527 3333 3527 3238 3548 3082 3527 3078 3527 2926 3553 2852 3531 2848 3531 2843 3531 2289 3553 2093 3531 2089 3531 2085 3531 2015 3557 1742 3535 1738 3535 1604 3557 1530 3535 1526 3535 1521 3535 1174 3561 1179 3626"/>
+                        </Shape>
+                        <String CONTENT="concerning the so-called vanished tribes of the Khodintsi, Omoki, Kongienisi,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l22" HPOS="1174" VPOS="3648" WIDTH="3538" HEIGHT="130" BASELINE="1179 3748 4712 3730" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 3748 1179 3778 4708 3761 4712 3730 4703 3674 4534 3648 4530 3648 4526 3648 4521 3648 4491 3674 4270 3674 4196 3648 4192 3648 4187 3648 4027 3670 3949 3648 3945 3648 3940 3648 3732 3674 3702 3652 3697 3652 3693 3652 3689 3652 3541 3674 2856 3657 2852 3657 2848 3657 2843 3657 2804 3678 2332 3657 2328 3657 2184 3678 1794 3661 1790 3661 1786 3661 1781 3661 1751 3683 1261 3665 1257 3665 1252 3665 1174 3687 1179 3748"/>
+                        </Shape>
+                        <String CONTENT="etc., of the Kolyma region,⁴ that they are not vanished tribes, but ancient"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l23" HPOS="1174" VPOS="3769" WIDTH="2346" HEIGHT="135" BASELINE="1179 3860 3520 3852" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 3804 1179 3860 1179 3904 3515 3882 3520 3852 3511 3795 2822 3769 2817 3769 2813 3769 2722 3791 2670 3769 2666 3769 2661 3769 2657 3769 2653 3769 2622 3791 2570 3769 2566 3769 2562 3769 2557 3769 2505 3791 2106 3774 2102 3774 1976 3795 1933 3774 1929 3774 1924 3774 1920 3774 1916 3774 1881 3795 1833 3774 1829 3774 1825 3774 1820 3774 1768 3800 1417 3800 1369 3774 1365 3774 1361 3774 1356 3774 1265 3795 1200 3774 1196 3774 1174 3804"/>
+                        </Shape>
+                        <String CONTENT="local names of the divisions of the Yukaghir tribe."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l24" HPOS="1395" VPOS="3891" WIDTH="3317" HEIGHT="125" BASELINE="1400 3986 4712 3973" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 3986 1400 4016 4708 4003 4712 3973 4703 3912 3619 3891 3615 3891 3611 3891 3606 3891 3580 3917 1395 3917 1400 3986"/>
+                        </Shape>
+                        <String CONTENT="The present-day absence of pottery among the Ainu and Gilyak cannot"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l25" HPOS="1170" VPOS="4008" WIDTH="3533" HEIGHT="130" BASELINE="1174 4108 4703 4094" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 4108 1174 4134 4695 4138 4703 4094 4695 4029 4608 4008 4604 4008 4599 4008 4543 4034 3693 4034 3546 4008 3541 4008 3537 4008 3533 4008 3502 4034 2406 4012 2401 4012 2115 4038 1946 4016 1942 4016 1937 4016 1872 4038 1729 4016 1725 4016 1170 4034 1174 4108"/>
+                        </Shape>
+                        <String CONTENT="be proof that they never had it formerly, either. We possess many proofs,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l26" HPOS="1170" VPOS="4142" WIDTH="3529" HEIGHT="135" BASELINE="1174 4229 4699 4207" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4212 1174 4229 1174 4255 1703 4277 1708 4277 1712 4277 1716 4277 1747 4251 2041 4251 2176 4272 2180 4272 2184 4272 2254 4246 2744 4246 4690 4251 4699 4207 4690 4151 1877 4142 1872 4142 1187 4168 1170 4212"/>
+                        </Shape>
+                        <String CONTENT="and among others my own data collected among the Koryak, that pottery"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l27" HPOS="1174" VPOS="4251" WIDTH="3529" HEIGHT="130" BASELINE="1179 4350 4703 4324" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 4350 1179 4381 4699 4363 4703 4324 4695 4264 2939 4251 2934 4251 2813 4272 2354 4255 2349 4255 2345 4255 2271 4277 1937 4259 1933 4259 1174 4285 1179 4350"/>
+                        </Shape>
+                        <String CONTENT="may disappear with the advent of metal utensils.⁵ Likewise nothing is proved"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l28" HPOS="1174" VPOS="4376" WIDTH="3538" HEIGHT="126" BASELINE="1179 4463 4712 4446" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 4463 1179 4493 3823 4502 3828 4502 3832 4502 3893 4480 4708 4480 4712 4446 4699 4376 1174 4381 1179 4463"/>
+                        </Shape>
+                        <String CONTENT="by the absence of any mention of pottery in the myths. The memory of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l29" HPOS="1170" VPOS="4498" WIDTH="3542" HEIGHT="130" BASELINE="1174 4593 1976 4576 4712 4576" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 4593 1174 4628 4712 4602 4712 4576 4708 4515 1391 4498 1387 4498 1170 4519 1174 4593"/>
+                        </Shape>
+                        <String CONTENT="peoples that possess no knowledge of writing is, on the whole, very short"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l30" HPOS="1174" VPOS="4615" WIDTH="3534" HEIGHT="117" BASELINE="1179 4701 4708 4688" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 4667 1179 4701 1179 4732 4703 4719 4708 4688 4699 4632 2354 4615 2349 4615 2236 4636 1261 4619 1257 4619 1252 4619 1192 4636 1174 4667"/>
+                        </Shape>
+                        <String CONTENT="with reference to facts relating to their past life. To give an instance, I was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l31" HPOS="1170" VPOS="4749" WIDTH="3533" HEIGHT="104" BASELINE="1174 4823 4703 4810" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 4823 1174 4853 4699 4844 4703 4810 4690 4749 1170 4758 1174 4823"/>
+                        </Shape>
+                        <String CONTENT="surprised when the Arctic Yakut who came to the extreme north very recently"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l32" HPOS="1170" VPOS="4866" WIDTH="3538" HEIGHT="108" BASELINE="1174 4940 4708 4931" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 4940 1174 4974 4703 4966 4708 4931 4695 4866 1170 4875 1174 4940"/>
+                        </Shape>
+                        <String CONTENT="did not know, when questioned by me on this point, that their ancestors had"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l33" HPOS="1369" VPOS="5057" WIDTH="3339" HEIGHT="91" BASELINE="1374 5117 4708 5109" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1374 5117 1374 5148 4703 5139 4708 5109 4695 5057 1369 5061 1374 5117"/>
+                        </Shape>
+                        <String CONTENT="¹ It should be remarked that so far no traditions ascribing them to mythical tribes have sprung up with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l34" HPOS="1170" VPOS="5135" WIDTH="3529" HEIGHT="99" BASELINE="1174 5200 4699 5187" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5200 1174 5234 4695 5221 4699 5187 4686 5135 1170 5143 1174 5200"/>
+                        </Shape>
+                        <String CONTENT="reference to the potsherds found in 1865 in the excavations of underground dwellings at the mouth of the Amur"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l35" HPOS="1174" VPOS="5217" WIDTH="3525" HEIGHT="95" BASELINE="1179 5278 4699 5269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 5278 1179 5312 4695 5304 4699 5269 4686 5217 1174 5221 1179 5278"/>
+                        </Shape>
+                        <String CONTENT="(see Schrenck, II p. 141), and to the remnants of such dwellings between Khabarovsk and the mouth of the Amur"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l36" HPOS="1174" VPOS="5304" WIDTH="3525" HEIGHT="95" BASELINE="1174 5360 4699 5360" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5360 1174 5390 4695 5399 4699 5360 4699 5304 1174 5304 1174 5360"/>
+                        </Shape>
+                        <String CONTENT="(see Laufer, Die angeblichen Urvölker von Yezo und Sakhalin, in Centralblatt für Anthrop., Ethnol. und Urgeschichte,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l37" HPOS="1170" VPOS="5382" WIDTH="906" HEIGHT="95" BASELINE="1174 5442 2076 5434" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5442 1174 5477 2072 5468 2076 5434 2063 5382 1170 5386 1174 5442"/>
+                        </Shape>
+                        <String CONTENT="5. Jahrgang, Heft 6, p. 329)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l38" HPOS="1378" VPOS="5455" WIDTH="3330" HEIGHT="100" BASELINE="1382 5516 4708 5507" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 5516 1382 5555 4703 5546 4708 5507 4695 5455 1378 5460 1382 5516"/>
+                        </Shape>
+                        <String CONTENT="² See Laufer, Die angeblichen Urvölker von Yezo und Sakhalin, etc., p. 325; Koganei, Ueber die Urbewohner"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l39" HPOS="1166" VPOS="5538" WIDTH="663" HEIGHT="95" BASELINE="1170 5594 1829 5603" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5594 1166 5624 1820 5633 1829 5603 1825 5546 1170 5538 1170 5594"/>
+                        </Shape>
+                        <String CONTENT="Japans, pp. 314, 315."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l40" HPOS="1382" VPOS="5611" WIDTH="3326" HEIGHT="100" BASELINE="1387 5672 4708 5663" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 5672 1387 5711 4703 5702 4708 5663 4695 5611 1382 5616 1387 5672"/>
+                        </Shape>
+                        <String CONTENT="³ See Grimm, Beitrag zur Kenntniss der Koropokguru auf Yezo u. Bemerkungen über die Shikotan-Aino"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l41" HPOS="1170" VPOS="5702" WIDTH="2449" HEIGHT="91" BASELINE="1170 5759 3619 5759" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5759 1170 5793 3619 5793 3619 5759 3619 5702 1170 5702 1170 5759"/>
+                        </Shape>
+                        <String CONTENT="(1892); Hitchcock, The Ancient Pit-Dwellers of Yezo, Japan (Washington, 1892)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l42" HPOS="1374" VPOS="5772" WIDTH="3334" HEIGHT="91" BASELINE="1378 5828 4708 5832" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 5828 1374 5858 4699 5863 4708 5832 4703 5776 1378 5772 1378 5828"/>
+                        </Shape>
+                        <String CONTENT="⁴ See Jochelson, On the Question of the Vanished Tribes of the Kolyma District (Bulletin of the East Siberian"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l43" HPOS="1170" VPOS="5863" WIDTH="2718" HEIGHT="91" BASELINE="1170 5915 3888 5915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5915 1170 5954 3888 5954 3888 5915 3888 5863 1170 5863 1170 5915"/>
+                        </Shape>
+                        <String CONTENT="Section of the Russian Imperial Geographical Society, Irkutsk, 1897, Vol. XXVIII, Part I)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l44" HPOS="1365" VPOS="5923" WIDTH="3334" HEIGHT="100" BASELINE="1369 5980 4699 5988" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 5980 1365 6014 4690 6023 4699 5988 4695 5932 1369 5923 1369 5980"/>
+                        </Shape>
+                        <String CONTENT="⁵ On the disappearance of pottery among the eastern Indians of North America, upon the arrival of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l45" HPOS="1174" VPOS="6014" WIDTH="3525" HEIGHT="96" BASELINE="1179 6071 4699 6066" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 6071 1179 6110 4695 6105 4699 6066 4686 6014 1174 6014 1179 6071"/>
+                        </Shape>
+                        <String CONTENT="whites, see Charles Rau, The Archæological Collection of the United States National Museum (Smithsonian Con-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l46" HPOS="1170" VPOS="6092" WIDTH="3520" HEIGHT="100" BASELINE="1174 6153 4690 6144" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 6153 1174 6192 4686 6183 4690 6144 4677 6092 1170 6097 1174 6153"/>
+                        </Shape>
+                        <String CONTENT="tributions to Knowledge, Washington, 1876, Vol. XXII, p. 73). Concerning the inhabitants of the island Kadyak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l47" HPOS="1174" VPOS="6175" WIDTH="3521" HEIGHT="95" BASELINE="1179 6235 4695 6227" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 6235 1179 6270 4690 6261 4695 6227 4682 6175 1174 6179 1179 6235"/>
+                        </Shape>
+                        <String CONTENT="and the western Eskimo, see p. 642, Footnote 4. There are indications that in southern Siberia, primitive pottery"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l48" HPOS="1179" VPOS="6261" WIDTH="3516" HEIGHT="91" BASELINE="1179 6313 4695 6313" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 6313 1179 6348 4690 6352 4695 6313 4695 6261 1179 6261 1179 6313"/>
+                        </Shape>
+                        <String CONTENT="was forgotten and lost by the local inhabitants about the time of the arrival of the Russians (see D. Klements,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-310_l49" HPOS="1179" VPOS="6339" WIDTH="1951" HEIGHT="100" BASELINE="1179 6396 3130 6396" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 6396 1179 6439 3130 6439 3130 6396 3130 6339 1179 6339 1179 6396"/>
+                        </Shape>
+                        <String CONTENT="The Antiquities of the Minusinsk Museum, Tomsk, 1886, p. 65)."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,4 @@
+{"page": [6000, 7500], "fixes": [
+  {"op": "drop", "line": [1562, 1054, 1620, 1175], "note": "second box on the printed folio '232' already boxed whole by line 0", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [1487, 1054, 1550, 1179], "to": [1487, 1054, 1640, 1179], "note": "lines 0 and 1 are two boxes over the single printed folio '232' (line 0 hpos 1487 width 63, line 1 hpos 1562 width 58, same baseline): one box round the whole folio", "by": "model:deepseek-v4p1-flash-1214"}
+]}

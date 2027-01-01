@@ -1,0 +1,178 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "122"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "by the frost,¹ and got into the underground world. There he found Yakut"
+  },
+  "3": {
+   "text": "people, like those on earth. They had the same kind of horses, just the same"
+  },
+  "4": {
+   "text": "horned cattle, the same kinds of houses, stalls, and storehouses; and the people"
+  },
+  "5": {
+   "text": "were just the same. He went into a house, and found the people eating."
+  },
+  "6": {
+   "text": "He greeted them; but, instead of responding to his greeting, the host looked"
+  },
+  "7": {
+   "text": "about the house, and said, ‘What kind of an abasyˊ (evil spirit) is talking",
+   "native": "abasyˊ",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "abasyˊ": "evil spirit"
+   }
+  },
+  "8": {
+   "text": "here?’ Thus the new-comer discovered that he was invisible. As he was very"
+  },
+  "9": {
+   "text": "hungry, he went up to the table and helped himself to meat, fish, and frozen"
+  },
+  "10": {
+   "text": "cream out of dishes and wooden plates that were standing there, so that their"
+  },
+  "11": {
+   "text": "contents disappeared rapidly. The host scolded his children for eating so"
+  },
+  "12": {
+   "text": "much, saying that everything was disappearing very quickly. One of these"
+  },
+  "13": {
+   "text": "children was a pretty young girl. Having satisfied his hunger, the Yakut sat"
+  },
+  "14": {
+   "text": "down near her, embraced her, and, following the Yakut custom, smelled of"
+  },
+  "15": {
+   "text": "her. All of a sudden the people noticed that the girl began to writhe, and"
+  },
+  "16": {
+   "text": "that she had an hysterical fit. As soon as the Yakut left her alone, she"
+  },
+  "17": {
+   "text": "quieted down. At night he lay down by her side, and when he embraced"
+  },
+  "18": {
+   "text": "her she again fell into a fit. On the next day a shaman was called, who"
+  },
+  "19": {
+   "text": "donned his attire and began to beat the drum. Then the Yakut sat down"
+  },
+  "20": {
+   "text": "near the girl and embraced her, and again she writhed and screamed. Suddenly"
+  },
+  "21": {
+   "text": "the shaman said, ‘I see! it is a spirit from the middle earth above us, who is"
+  },
+  "22": {
+   "text": "strangling her.’ He made his conjurations, and finally entered into negotiations"
+  },
+  "23": {
+   "text": "with the Yakut, asking him what he would like to have to leave the girl alone."
+  },
+  "24": {
+   "text": "The Yakut replied that he would leave the place if they gave him a black fox."
+  },
+  "25": {
+   "text": "The shaman gave him the fox, and exorcised him. Then he took him out"
+  },
+  "26": {
+   "text": "of the house and showed him how to get out to the earth; and thus, after"
+  },
+  "27": {
+   "text": "prolonged wandering, the Yakut returned home and told of his experience.”"
+  },
+  "28": {
+   "text": "The luminaries are supposed to be beings of the same kind as men. As"
+  },
+  "29": {
+   "text": "stated before, the Sun (Tiˊykɪtiy) is regarded as a deity, and is frequently",
+   "native": "Tiˊykɪtiy",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "Tiˊykɪtiy": "the Sun"
+   }
+  },
+  "30": {
+   "text": "identified with the Supreme Being; but in the tales he is regarded rather as",
+   "second": {
+    "98": {
+     "read": "as",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "a country inhabited by the Sun people, particularly by Sun-Man, his daughter and"
+  },
+  "32": {
+   "text": "son.² In the incantation on p. 62 a woman of the country of the dawn is"
+  },
+  "33": {
+   "text": "mentioned who is regarded as the sun. On the other hand, it is told that"
+  },
+  "34": {
+   "text": "the Sun was swallowed by the raven.³"
+  },
+  "35": {
+   "text": "In some tales the Moon is described as a man;⁴ in others, as a woman⁵ whom"
+  },
+  "36": {
+   "text": "Emeˊmqut takes for his wife. In still another tale we meet with a Star-Man.⁴",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "37": {
+   "text": "I recorded the following names of stars: —"
+  },
+  "38": {
+   "text": "1. Ursa Major, Elweˊkyeñ (“the wild reindeer-buck”) and Elweˊeñen (“wild",
+   "native": "Elweˊkyeñ Elweˊeñen",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Elweˊkyeñ": "the wild reindeer-buck",
+    "Elweˊeñen": "wild reindeer star"
+   }
+  },
+  "39": {
+   "text": "reindeer star”)."
+  },
+  "40": {
+   "text": "2. The Pleiades, Keˊtmet (“little sieve”).",
+   "native": "Keˊtmet",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Keˊtmet": "little sieve"
+   }
+  },
+  "41": {
+   "text": "¹ In the cold of winter, when there is little snow, the surface-soil cracks, and forms wide rents, which"
+  },
+  "42": {
+   "text": "in spring are washed out by the melting snow, and become regular ravines."
+  },
+  "43": {
+   "text": "² Tales 12, 21."
+  },
+  "44": {
+   "text": "³ Tale 82."
+  },
+  "45": {
+   "text": "⁴ Tale 114."
+  },
+  "46": {
+   "text": "⁵ Tale 29."
+  }
+ }
+}

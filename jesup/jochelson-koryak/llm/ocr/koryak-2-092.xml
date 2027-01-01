@@ -1,0 +1,379 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-092.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-092.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-092" HPOS="1213" VPOS="1174" WIDTH="3560" HEIGHT="5239"><TextLine ID="mz_2-092_l1" HPOS="1239" VPOS="1178" WIDTH="213" HEIGHT="113" BASELINE="1239 1235 1452 1235" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 1183 1239 1235 1239 1269 1257 1287 1257 1291 1261 1291 1265 1291 1270 1291 1452 1261 1452 1235 1452 1178 1244 1178 1239 1183"/>
+                        </Shape>
+                        <String CONTENT="460"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l2" HPOS="2393" VPOS="1174" WIDTH="1248" HEIGHT="108" BASELINE="2397 1248 3641 1239" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2397 1248 2397 1282 3637 1274 3641 1239 3628 1174 2393 1178 2397 1248"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l3" HPOS="1218" VPOS="1360" WIDTH="3546" HEIGHT="126" BASELINE="1222 1456 4764 1438" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4729 1382 4686 1382 4643 1382 4599 1378 4556 1378 4513 1378 4469 1378 4426 1373 4382 1373 4339 1373 4296 1369 4252 1369 4209 1369 4166 1369 4122 1365 4079 1365 4036 1365 3992 1360 3949 1360 3919 1360 3862 1378 3195 1360 3190 1360 1218 1386 1222 1456 1222 1486 4760 1469 4764 1438 4755 1382 4729 1382"/>
+                        </Shape>
+                        <String CONTENT="is covered up. During the day, however, the entrance is seldom closed, since"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l4" HPOS="1222" VPOS="1482" WIDTH="3542" HEIGHT="130" BASELINE="1226 1577 4764 1560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 1577 1226 1612 4760 1590 4764 1560 4755 1499 2995 1482 2991 1482 2986 1482 2895 1503 2128 1486 2124 1486 1222 1512 1226 1577"/>
+                        </Shape>
+                        <String CONTENT="people are constantly coming and going. In the evening, after all are in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l5" HPOS="1235" VPOS="1616" WIDTH="3525" HEIGHT="99" BASELINE="1235 1685 4760 1685" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 1685 1235 1715 4760 1715 4760 1685 4760 1629 1235 1616 1235 1685"/>
+                        </Shape>
+                        <String CONTENT="bed, the entrance is always covered up. The one who closes it gets up the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l6" HPOS="1222" VPOS="1733" WIDTH="3529" HEIGHT="117" BASELINE="1226 1798 4751 1811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 1798 1222 1832 1244 1850 1248 1850 1252 1850 1257 1850 4747 1837 4751 1811 4747 1746 1226 1733 1226 1798"/>
+                        </Shape>
+                        <String CONTENT="ladder, and with his hand pushes out the cover from below over the opening."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l7" HPOS="1226" VPOS="1845" WIDTH="2276" HEIGHT="130" BASELINE="1226 1923 3502 1923" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 1923 1226 1954 1274 1975 1278 1975 1283 1975 3502 1954 3502 1923 3502 1867 1261 1845 1257 1845 1252 1845 1248 1845 1226 1858 1226 1923"/>
+                        </Shape>
+                        <String CONTENT="Of course, crevices enough remain for ventilation."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l8" HPOS="1443" VPOS="1980" WIDTH="3330" HEIGHT="121" BASELINE="1447 2045 4773 2036" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 2045 1447 2071 2765 2097 2770 2101 3082 2101 3082 2097 3086 2097 3091 2097 3091 2093 3117 2071 3797 2071 3880 2093 3884 2093 3888 2093 4768 2075 4773 2036 4764 1980 1443 1980 1447 2045"/>
+                        </Shape>
+                        <String CONTENT="The cover of the entrance-opening also serves to regulate the draught."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l9" HPOS="1222" VPOS="2084" WIDTH="3542" HEIGHT="113" BASELINE="1226 2166 4764 2153" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 2166 1226 2197 4760 2184 4764 2153 4755 2097 1309 2084 1304 2084 1300 2084 1222 2106 1226 2166"/>
+                        </Shape>
+                        <String CONTENT="while the fire is burning. It is placed vertically, near the entrance to face"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l10" HPOS="1218" VPOS="2218" WIDTH="3546" HEIGHT="96" BASELINE="1222 2283 4764 2275" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 2283 1222 2314 4760 2305 4764 2275 4751 2218 1218 2223 1222 2283"/>
+                        </Shape>
+                        <String CONTENT="the wind, in order to prevent it from blowing into the entrance. The grass"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l11" HPOS="1218" VPOS="2314" WIDTH="3550" HEIGHT="138" BASELINE="1222 2413 4768 2396" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 2413 1222 2452 4764 2426 4768 2396 4760 2335 3923 2314 3919 2314 3914 2314 3867 2335 1287 2327 1283 2327 1278 2327 1218 2348 1222 2413"/>
+                        </Shape>
+                        <String CONTENT="plug on the roof of the entrance-room is also utilized for regulating the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l12" HPOS="1218" VPOS="2444" WIDTH="3550" HEIGHT="117" BASELINE="1222 2530 4768 2517" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 2530 1222 2556 4760 2561 4768 2517 4760 2457 1261 2444 1257 2444 1252 2444 1248 2444 1218 2457 1222 2530"/>
+                        </Shape>
+                        <String CONTENT="draught. It is placed at the edge, in a direction opposite that of the wind,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l13" HPOS="1222" VPOS="2565" WIDTH="3546" HEIGHT="126" BASELINE="1226 2652 4768 2639" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 2652 1226 2678 4729 2691 4734 2691 4738 2691 4742 2691 4768 2669 4768 2639 4760 2569 1304 2565 1300 2565 1296 2565 1222 2587 1226 2652"/>
+                        </Shape>
+                        <String CONTENT="which, after striking against the plug, gets into the opening. Of course, all"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l14" HPOS="1218" VPOS="2699" WIDTH="3151" HEIGHT="100" BASELINE="1222 2769 4369 2760" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 2769 1222 2799 4365 2790 4369 2760 4356 2699 1218 2704 1222 2769"/>
+                        </Shape>
+                        <String CONTENT="these arrangements are of no avail when strong winds are blowing."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l16" HPOS="1447" VPOS="2790" WIDTH="3317" HEIGHT="135" BASELINE="1452 2890 4764 2873" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1452 2890 1452 2925 4760 2925 4764 2873 4751 2790 4604 2812 4482 2790 4478 2790 4179 2812 4014 2790 4010 2790 4005 2790 3914 2816 3763 2795 3758 2795 3754 2795 3750 2795 3710 2821 3515 2821 3485 2795 3481 2795 3476 2795 3472 2795 3056 2821 3021 2799 3017 2799 3013 2799 3008 2799 2852 2821 2726 2799 2722 2799 2171 2825 1447 2812 1452 2890"/>
+                        </Shape>
+                        <String CONTENT="The inner arrangement of the underground house is as follows. On the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l17" HPOS="1218" VPOS="2925" WIDTH="3546" HEIGHT="112" BASELINE="1222 3007 4764 2998" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3007 1222 3037 4760 3029 4764 2998 4755 2942 1274 2925 1270 2925 1265 2925 1218 2942 1222 3007"/>
+                        </Shape>
+                        <String CONTENT="side opposite the door leading to the entrance-room, behind the posts, is a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l18" HPOS="1218" VPOS="3029" WIDTH="3537" HEIGHT="147" BASELINE="1222 3133 4755 3111" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3133 1222 3176 4751 3150 4755 3111 4751 3055 4686 3029 4682 3029 4677 3029 4573 3050 4521 3029 4517 3029 4513 3029 4508 3029 4504 3029 4465 3050 3966 3033 3962 3033 3958 3033 3953 3033 3923 3055 3364 3033 3359 3033 3355 3033 3303 3059 3216 3037 3212 3037 3208 3037 3203 3037 3147 3059 2770 3037 2765 3037 2761 3037 2757 3037 2726 3059 2453 3042 2449 3042 2445 3042 2440 3042 2410 3068 1920 3068 1278 3046 1274 3046 1270 3046 1218 3068 1222 3133"/>
+                        </Shape>
+                        <String CONTENT="platform, from 30 cm. to 60 cm. high, made of boards (see Figs. 60 and 61)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l19" HPOS="1222" VPOS="3154" WIDTH="3542" HEIGHT="122" BASELINE="1226 3245 4764 3232" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 3245 1226 3276 4760 3263 4764 3232 4755 3176 3637 3154 3632 3154 3628 3154 3567 3180 1222 3180 1226 3245"/>
+                        </Shape>
+                        <String CONTENT="This place (ayoˊ-ai) serves as a seat and as a bedroom for visitors. It is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l20" HPOS="1218" VPOS="3284" WIDTH="3546" HEIGHT="113" BASELINE="1222 3366 4764 3353" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3366 1222 3397 4760 3388 4764 3353 4755 3289 1530 3284 1526 3284 1218 3306 1222 3366"/>
+                        </Shape>
+                        <String CONTENT="covered with seal and reindeer skins. Upon it, near the walls, are stored"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l21" HPOS="1218" VPOS="3388" WIDTH="3550" HEIGHT="139" BASELINE="1222 3488 4768 3470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3488 1222 3514 3871 3527 3875 3527 3880 3527 3975 3505 4729 3522 4734 3522 4738 3522 4742 3522 4768 3501 4768 3470 4760 3401 4135 3388 4131 3388 3958 3410 3884 3388 3880 3388 3875 3388 3745 3414 3528 3392 3524 3392 3520 3392 3515 3392 3481 3418 2982 3418 2887 3397 2882 3397 2878 3397 2874 3397 2809 3418 2744 3397 2739 3397 2735 3397 2731 3397 2726 3397 2696 3423 2514 3423 2367 3397 2362 3397 2358 3397 2289 3418 2106 3397 2102 3397 2098 3397 2028 3423 1846 3401 1842 3401 1838 3401 1833 3401 1807 3423 1781 3401 1777 3401 1773 3401 1500 3401 1495 3401 1218 3427 1222 3488"/>
+                        </Shape>
+                        <String CONTENT="away household articles that are in frequent use. The right and left sides of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l22" HPOS="1218" VPOS="3509" WIDTH="3546" HEIGHT="130" BASELINE="1222 3609 4764 3592" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3609 1222 3639 4760 3626 4764 3592 4755 3535 4651 3509 4647 3509 4643 3509 4595 3531 4092 3514 4088 3514 3962 3531 3906 3509 3901 3509 3897 3509 3893 3509 3888 3509 3858 3535 3186 3514 3182 3514 3052 3535 2995 3514 2991 3514 2986 3514 2982 3514 2978 3514 2947 3540 2839 3518 2835 3518 2830 3518 2752 3540 2631 3518 2627 3518 2622 3518 2557 3540 2037 3522 2033 3522 2028 3522 1950 3544 1261 3522 1257 3522 1252 3522 1248 3522 1218 3540 1222 3609"/>
+                        </Shape>
+                        <String CONTENT="the house are called yelñɪ-xal. On the right side lives the master; on the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l23" HPOS="1213" VPOS="3631" WIDTH="3551" HEIGHT="125" BASELINE="1218 3726 4764 3713" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 3726 1218 3756 4760 3743 4764 3713 4755 3652 3810 3631 3806 3631 3619 3652 3576 3631 3572 3631 3567 3631 3563 3631 3498 3657 3364 3635 3359 3635 3212 3657 2978 3635 2973 3635 2718 3657 2670 3635 2666 3635 2661 3635 2553 3657 1213 3657 1218 3726"/>
+                        </Shape>
+                        <String CONTENT="left, his brothers, relatives, and neighbors. The places behind the posts are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l24" HPOS="1213" VPOS="3752" WIDTH="3551" HEIGHT="134" BASELINE="1218 3843 4764 3830" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 3843 1218 3873 3576 3886 3580 3886 3776 3865 4760 3865 4764 3830 4755 3769 3572 3752 3567 3752 3563 3752 3520 3774 2644 3756 2640 3756 1213 3778 1218 3843"/>
+                        </Shape>
+                        <String CONTENT="called yoyoˊñɪ.¹ They serve for bedrooms, and have a dirt floor like the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l25" HPOS="1213" VPOS="3873" WIDTH="3551" HEIGHT="122" BASELINE="1218 3969 4764 3956" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 3969 1218 3995 4760 3982 4764 3956 4755 3895 4213 3873 4209 3873 4053 3895 3945 3873 3940 3873 3836 3895 3654 3873 3650 3873 3645 3873 3606 3895 3580 3873 3576 3873 3572 3873 3567 3873 3351 3899 2393 3878 2388 3878 2384 3878 2271 3904 1625 3882 1621 3882 1617 3882 1560 3908 1213 3908 1218 3969"/>
+                        </Shape>
+                        <String CONTENT="centre of the house. These places are separated from the middle of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l26" HPOS="1213" VPOS="3986" WIDTH="3551" HEIGHT="135" BASELINE="1218 4090 4764 4068" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 4090 1218 4121 4760 4103 4764 4068 4751 4008 4421 4008 4378 3986 4374 3986 4369 3986 4257 4008 4140 3986 4135 3986 4131 3986 4036 4012 3923 3990 3919 3990 3914 3990 3867 4016 3485 4016 3424 3990 3420 3990 3416 3990 3411 3990 3333 4016 2752 3995 2748 3995 2536 4021 2015 3999 2011 3999 2007 3999 1955 4021 1491 4003 1486 4003 1213 4025 1218 4090"/>
+                        </Shape>
+                        <String CONTENT="room by means of logs (Fig. 60, L). The floor is strewn with willow-branches"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l27" HPOS="1213" VPOS="4121" WIDTH="3547" HEIGHT="121" BASELINE="1218 4207 4760 4190" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 4207 1218 4242 4755 4229 4760 4190 4747 4121 1213 4142 1218 4207"/>
+                        </Shape>
+                        <String CONTENT="covered over with dry grass (grass mats are used in northern Kamchatka), and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l28" HPOS="1218" VPOS="4251" WIDTH="3537" HEIGHT="108" BASELINE="1222 4324 4755 4311" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4324 1222 4359 4751 4346 4755 4311 4742 4251 1218 4259 1222 4324"/>
+                        </Shape>
+                        <String CONTENT="then with seal and reindeer skins. Sleeping-tents are pitched over these skins."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l29" HPOS="1443" VPOS="4372" WIDTH="3330" HEIGHT="108" BASELINE="1447 4446 4773 4433" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 4446 1447 4472 4716 4480 4721 4480 4725 4480 4773 4454 4773 4433 4764 4376 1443 4372 1447 4446"/>
+                        </Shape>
+                        <String CONTENT="These tents are of the same shape as the inner tents of the Reindeer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l30" HPOS="1213" VPOS="4489" WIDTH="3551" HEIGHT="108" BASELINE="1218 4563 4764 4554" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 4563 1218 4597 4760 4589 4764 4554 4751 4489 1213 4493 1218 4563"/>
+                        </Shape>
+                        <String CONTENT="Koryak, but, instead of being made of heavy reindeer-skins, they are made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l31" HPOS="1218" VPOS="4602" WIDTH="3542" HEIGHT="117" BASELINE="1222 4684 4760 4675" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4684 1222 4714 4751 4719 4760 4675 4747 4602 1218 4615 1222 4684"/>
+                        </Shape>
+                        <String CONTENT="of old skins which have served for bedding before; or they are made of old"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l32" HPOS="1213" VPOS="4706" WIDTH="3547" HEIGHT="147" BASELINE="1218 4805 4760 4788" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 4805 1218 4831 1777 4853 1781 4853 1786 4853 1790 4853 1820 4831 2033 4849 2037 4849 2041 4849 2111 4827 2510 4827 2557 4849 2562 4849 2566 4849 2670 4827 2718 4849 2722 4849 2726 4849 3047 4823 3108 4844 3112 4844 3117 4849 3364 4849 3364 4844 3368 4844 3372 4844 3398 4823 3437 4844 3442 4844 3446 4844 4755 4823 4760 4788 4751 4732 4244 4706 4239 4706 4235 4706 4187 4727 4135 4706 4131 4706 4127 4706 3979 4727 3875 4706 3871 4706 3867 4706 3793 4732 3732 4710 3728 4710 3723 4710 3719 4710 3667 4732 3472 4710 3468 4710 3463 4710 3377 4732 3294 4710 3290 4710 3286 4710 3281 4710 3277 4710 3242 4732 3130 4710 3125 4710 3121 4710 3034 4732 2991 4710 2986 4710 2982 4710 2978 4710 2973 4710 2934 4736 2822 4714 2817 4714 2341 4736 2163 4714 2158 4714 2154 4714 2093 4740 2024 4719 2020 4719 2015 4719 1721 4740 1465 4719 1460 4719 1456 4719 1365 4740 1252 4719 1248 4719 1244 4719 1239 4719 1213 4736 1218 4805"/>
+                        </Shape>
+                        <String CONTENT="fur clothing. The hair of the skins is closely clipped with a knife. These"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l33" HPOS="1218" VPOS="4849" WIDTH="3546" HEIGHT="121" BASELINE="1222 4922 4764 4909" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4922 1222 4948 2046 4970 2050 4970 2401 4948 3481 4966 3485 4966 3676 4944 4760 4944 4764 4909 4751 4849 1218 4857 1222 4922"/>
+                        </Shape>
+                        <String CONTENT="tents serve as bedrooms only, and are let down at night. In the daytime"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l34" HPOS="1213" VPOS="4948" WIDTH="3547" HEIGHT="139" BASELINE="1218 5044 4760 5031" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5044 1218 5065 2349 5087 2354 5087 2592 5065 2887 5087 2891 5087 2895 5087 2900 5087 2930 5065 3078 5087 3082 5087 3086 5087 3091 5087 3125 5065 3481 5087 3485 5087 3489 5087 3528 5065 3559 5087 3563 5087 3567 5087 3572 5087 3576 5087 3671 5061 3719 5083 3723 5083 3728 5083 3875 5061 4716 5083 4721 5083 4725 5083 4729 5083 4760 5057 4760 5031 4755 4974 4656 4948 4651 4948 4647 4948 4530 4970 3979 4948 3975 4948 3554 4974 3494 4953 3489 4953 3485 4953 3481 4953 3390 4974 2700 4953 2696 4953 2570 4974 2501 4953 2497 4953 2492 4953 2267 4979 2154 4957 2150 4957 2145 4957 2085 4979 2059 4957 2054 4957 2050 4957 2046 4957 1877 4979 1747 4957 1742 4957 1738 4957 1656 4979 1452 4957 1447 4957 1443 4957 1374 4979 1265 4957 1261 4957 1257 4957 1252 4957 1213 4974 1218 5044"/>
+                        </Shape>
+                        <String CONTENT="the front side of the tent is raised, and fastened on top with thongs. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l35" HPOS="1213" VPOS="5083" WIDTH="3542" HEIGHT="112" BASELINE="1218 5165 4755 5148" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5165 1218 5195 4751 5178 4755 5148 4747 5091 1270 5083 1265 5083 1261 5083 1213 5100 1218 5165"/>
+                        </Shape>
+                        <String CONTENT="children are kept on the skins under the raised tents, and the women also"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l36" HPOS="1213" VPOS="5187" WIDTH="3538" HEIGHT="130" BASELINE="1218 5286 4751 5273" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5286 1218 5312 4742 5317 4751 5273 4742 5213 4062 5187 4057 5187 4053 5187 3962 5208 3901 5187 3897 5187 3893 5187 3888 5187 3884 5187 3845 5208 3390 5191 3385 5191 3286 5213 3251 5191 3247 5191 3242 5191 3238 5191 2943 5213 2731 5191 2726 5191 2566 5213 2518 5191 2514 5191 2510 5191 2505 5191 2432 5213 2401 5191 2397 5191 2393 5191 2388 5191 2206 5217 2111 5195 2106 5195 2102 5195 2098 5195 2037 5217 2007 5195 2002 5195 1998 5195 1994 5195 1877 5217 1760 5195 1755 5195 1625 5217 1434 5195 1430 5195 1426 5195 1348 5217 1278 5195 1274 5195 1270 5195 1265 5195 1213 5217 1218 5286"/>
+                        </Shape>
+                        <String CONTENT="sit there with their work (see Plate XXXVI). The men sit, during the day,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l37" HPOS="1218" VPOS="5325" WIDTH="3533" HEIGHT="130" BASELINE="1222 5403 4751 5386" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 5403 1222 5434 1543 5455 1547 5455 1552 5455 1556 5455 1595 5434 4747 5434 4751 5386 4738 5325 1218 5338 1222 5403"/>
+                        </Shape>
+                        <String CONTENT="on logs in front of the tents, unless they are lounging in bed. They sleep"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l38" HPOS="1218" VPOS="5438" WIDTH="3537" HEIGHT="113" BASELINE="1222 5520 4755 5503" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 5520 1222 5551 4751 5542 4755 5503 4742 5438 1218 5451 1222 5520"/>
+                        </Shape>
+                        <String CONTENT="in the tents with their heads toward the middle of the house. Bags filled"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l39" HPOS="1222" VPOS="5564" WIDTH="3533" HEIGHT="112" BASELINE="1226 5646 4755 5624" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5646 1226 5676 4751 5659 4755 5624 4742 5564 1222 5581 1226 5646"/>
+                        </Shape>
+                        <String CONTENT="with clothing, scraps of skin, nets, and other household articles, serve as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l40" HPOS="1226" VPOS="5676" WIDTH="2233" HEIGHT="126" BASELINE="1226 5763 3459 5763" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5763 1226 5802 3459 5789 3459 5763 3459 5702 3320 5676 3316 5676 3312 5676 3255 5698 3169 5676 3164 5676 3160 5676 3156 5676 3091 5698 2731 5676 2726 5676 2488 5698 2427 5676 2423 5676 2419 5676 2414 5676 2371 5698 2180 5676 2176 5676 2171 5676 2128 5698 2085 5676 2080 5676 2076 5676 2072 5676 1981 5698 1929 5676 1924 5676 1920 5676 1916 5676 1838 5698 1690 5676 1686 5676 1430 5698 1300 5676 1296 5676 1291 5676 1226 5698 1226 5763"/>
+                        </Shape>
+                        <String CONTENT="pillows, while the bolster is supplied by the log."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l41" HPOS="1456" VPOS="5802" WIDTH="3304" HEIGHT="108" BASELINE="1456 5876 4760 5876" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 5876 1456 5910 4760 5910 4760 5876 4760 5819 1456 5802 1456 5876"/>
+                        </Shape>
+                        <String CONTENT="To give better support to the main roof-beams in large houses, three"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l42" HPOS="1218" VPOS="5928" WIDTH="3542" HEIGHT="108" BASELINE="1222 6001 4760 5988" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 6001 1222 6036 4755 6023 4760 5988 4747 5928 1218 5936 1222 6001"/>
+                        </Shape>
+                        <String CONTENT="additional posts are driven in between the central posts (Fig. 61, Pˊ), except"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l43" HPOS="1226" VPOS="6036" WIDTH="1414" HEIGHT="117" BASELINE="1226 6118 2640 6118" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 6118 1226 6153 2640 6153 2640 6118 2640 6062 2050 6036 2046 6036 2041 6036 2037 6036 2007 6062 1755 6062 1630 6036 1625 6036 1491 6058 1439 6036 1434 6036 1430 6036 1226 6058 1226 6118"/>
+                        </Shape>
+                        <String CONTENT="on the side opposite the door."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-092_l44" HPOS="1356" VPOS="6318" WIDTH="3122" HEIGHT="95" BASELINE="1356 6370 4478 6370" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1356 6370 1356 6413 4478 6413 4478 6370 4478 6318 1356 6318 1356 6370"/>
+                        </Shape>
+                        <String CONTENT="¹ By this name the sleeping-tents or the inner tents of the Reindeer Koryak dwelling are also called."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

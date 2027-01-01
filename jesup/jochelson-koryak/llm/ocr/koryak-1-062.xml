@@ -1,0 +1,203 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-062.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-062.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-062" HPOS="1458" VPOS="1054" WIDTH="3542" HEIGHT="5341"><TextLine ID="mz_1-062_l2" HPOS="1479" VPOS="1054" WIDTH="146" HEIGHT="133" BASELINE="1487 1145 1625 1133" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1525 1054 1520 1054 1491 1066 1479 1075 1487 1145 1487 1170 1575 1187 1579 1187 1583 1187 1587 1187 1625 1158 1625 1133 1616 1070 1529 1054 1525 1054"/>
+                        </Shape>
+                        <String CONTENT="44"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-062_l1" HPOS="2612" VPOS="1054" WIDTH="1229" HEIGHT="108" BASELINE="2616 1129 3841 1120" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3825 1054 2612 1058 2616 1129 2616 1162 3837 1154 3841 1120 3829 1054 3825 1054"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-062_l3" HPOS="1466" VPOS="1245" WIDTH="3529" HEIGHT="142" BASELINE="1470 1345 4995 1329" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4800 1250 4779 1245 4754 1266 4725 1245 4716 1245 4691 1245 4666 1266 4616 1245 4612 1245 4608 1245 4437 1266 4404 1245 4400 1245 4395 1245 4391 1245 4154 1266 4108 1245 4104 1245 4100 1245 4095 1245 4091 1245 4058 1270 3908 1250 3904 1250 3900 1250 3895 1250 3866 1270 3829 1245 3825 1245 3820 1245 3816 1245 3683 1270 3629 1245 3625 1245 3620 1245 3616 1245 3520 1270 3387 1245 3383 1245 3379 1245 3312 1270 3195 1250 3191 1250 3187 1250 3133 1275 3037 1250 3033 1250 3029 1250 3025 1250 2983 1270 2775 1250 2770 1250 2645 1275 2608 1250 2604 1250 2600 1250 2595 1250 2387 1270 2358 1250 2354 1250 2350 1250 2345 1250 2212 1279 2083 1254 1858 1254 1854 1254 1850 1254 1779 1279 1545 1254 1541 1254 1537 1254 1466 1279 1470 1345 1470 1379 4108 1387 4112 1387 4991 1362 4995 1329 4987 1270 4825 1250 4800 1250"/>
+                        </Shape>
+                        <String CONTENT="of the dwelling (Yayaˊ-kamak-lō) is placed in the shrine (op-yan) and fed on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-062_l4" HPOS="1470" VPOS="1391" WIDTH="850" HEIGHT="100" BASELINE="1475 1454 2320 1462" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 1454 1470 1483 2312 1491 2320 1462 2316 1400 1475 1391 1475 1454"/>
+                        </Shape>
+                        <String CONTENT="different occasions."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-062_l5" HPOS="1675" VPOS="1491" WIDTH="3325" HEIGHT="121" BASELINE="1679 1583 5000 1575" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1679 1583 1679 1612 4995 1604 5000 1575 4995 1516 4900 1491 4895 1491 4891 1491 4887 1491 4829 1512 4712 1491 4708 1491 4704 1491 4700 1491 4670 1516 4104 1516 4004 1491 4000 1491 3995 1491 3991 1491 3962 1516 3766 1516 3591 1491 3587 1491 3250 1516 3120 1495 2908 1495 2904 1495 2900 1495 2895 1495 2870 1516 2745 1495 2741 1495 2608 1516 2170 1495 2166 1495 1675 1512 1679 1583"/>
+                        </Shape>
+                        <String CONTENT="DIVINING-STONES. — The divining-stone plays an important part in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-062_l6" HPOS="1462" VPOS="1608" WIDTH="3533" HEIGHT="121" BASELINE="1466 1700 4995 1691" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1466 1700 1466 1729 4991 1720 4995 1691 4987 1637 4437 1637 4383 1608 4379 1608 4375 1608 4258 1629 4191 1608 4187 1608 4183 1608 4179 1608 4104 1633 4004 1608 4000 1608 3995 1608 3991 1608 3987 1608 3950 1637 3795 1637 3704 1608 3700 1608 3695 1608 3691 1608 3625 1637 3425 1637 3333 1608 3329 1608 3325 1608 3320 1608 3316 1608 3279 1633 3237 1608 3233 1608 3229 1608 3225 1608 3220 1608 3137 1637 3008 1612 3004 1612 2566 1637 2441 1612 2437 1612 2433 1612 2379 1637 2183 1612 2179 1612 2175 1612 2066 1637 1937 1612 1933 1612 1929 1612 1870 1637 1833 1612 1829 1612 1825 1612 1525 1612 1520 1612 1516 1612 1462 1637 1466 1700"/>
+                        </Shape>
+                        <String CONTENT="ritualistic life of the Koryak. Like all the guardians, the divining-stone con-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-062_l7" HPOS="1466" VPOS="1737" WIDTH="3534" HEIGHT="117" BASELINE="1466 1820 5000 1820" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1466 1820 1466 1854 5000 1854 5000 1820 5000 1762 4837 1737 4833 1737 4237 1758 3920 1737 3916 1737 3804 1758 3775 1737 3770 1737 3766 1737 3520 1737 3516 1737 3512 1737 3508 1737 3475 1758 3362 1737 3358 1737 3354 1737 3308 1758 3225 1737 3220 1737 3216 1737 3212 1737 3150 1758 3054 1737 3050 1737 3045 1737 2995 1758 2933 1737 2929 1737 2925 1737 2687 1758 2587 1737 2583 1737 2437 1762 1641 1762 1558 1737 1554 1737 1550 1737 1545 1737 1466 1758 1466 1820"/>
+                        </Shape>
+                        <String CONTENT="stitutes a necessary attribute of the family hearth. Divining is practised at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-062_l8" HPOS="1462" VPOS="1854" WIDTH="3529" HEIGHT="125" BASELINE="1466 1945 4991 1937" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1466 1945 1466 1970 4983 1979 4991 1937 4983 1879 4708 1879 4662 1854 4658 1854 4654 1854 4650 1854 4600 1875 3100 1858 3095 1858 3091 1858 3050 1879 2975 1858 2970 1858 2966 1858 2112 1879 2033 1858 2029 1858 1525 1858 1520 1858 1516 1858 1462 1879 1466 1945"/>
+                        </Shape>
+                        <String CONTENT="all ceremonies, — when a child is given a name, before starting on a journey,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-062_l9" HPOS="1462" VPOS="1970" WIDTH="3525" HEIGHT="130" BASELINE="1466 2066 4987 2054" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1466 2066 1466 2100 4983 2100 4987 2054 4979 1995 4816 1970 4812 1970 4808 1970 4758 1995 4508 1995 4462 1970 4458 1970 4454 1970 4450 1970 4445 1970 4416 1995 4083 1995 3829 1970 3825 1970 3820 1970 3816 1970 3787 1995 3679 1975 3675 1975 3283 1995 3254 1975 3250 1975 3245 1975 2962 1975 2958 1975 2954 1975 2895 1995 2716 1975 2712 1975 2708 1975 2629 2000 2533 1979 2529 1979 2525 1979 2454 2000 1845 1979 1841 1979 1691 2000 1537 1979 1533 1979 1529 1979 1462 2004 1466 2066"/>
+                        </Shape>
+                        <String CONTENT="after a death, during the whale festival, etc. The divining-stone is sewed up"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-062_l10" HPOS="1466" VPOS="2104" WIDTH="3525" HEIGHT="108" BASELINE="1470 2183 4991 2175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1470 2183 1470 2212 4991 2208 4991 2175 4979 2104 1466 2108 1470 2183"/>
+                        </Shape>
+                        <String CONTENT="in a leather bag (Fig. 15), and a number of charms are frequently attached"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-062_l11" HPOS="1462" VPOS="4975" WIDTH="3525" HEIGHT="137" BASELINE="1466 5062 4987 5054" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4920 4979 4895 4979 4766 4995 4554 4979 4545 4979 4504 4979 4475 4975 4108 4995 4045 4975 4041 4975 4037 4975 3937 4995 3862 4975 3858 4975 3854 4975 3462 4995 3325 4975 3320 4975 3316 4975 3216 5000 1812 4979 1808 4979 1712 5000 1629 4979 1625 4979 1620 4979 1616 4979 1575 5000 1504 4979 1500 4979 1495 4979 1470 4987 1462 4995 1466 5062 1466 5091 2287 5091 2450 5112 2454 5112 2458 5112 2462 5112 2495 5091 2716 5091 2950 5112 2954 5112 2958 5112 2962 5112 2995 5091 3195 5108 3200 5108 3204 5108 3208 5108 3233 5087 3450 5108 3454 5108 3458 5108 3516 5087 3641 5108 3645 5108 4983 5083 4987 5054 4983 5000 4941 4979 4920 4979"/>
+                        </Shape>
+                        <String CONTENT="to it. When in use, it is hung on a stick, a question is put, and the stick"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-062_l12" HPOS="1458" VPOS="5095" WIDTH="3529" HEIGHT="117" BASELINE="1462 5183 4987 5175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 5183 1462 5212 4983 5204 4987 5175 4983 5120 4891 5095 4887 5095 4883 5095 4879 5095 4816 5116 4733 5095 4729 5095 4725 5095 4720 5095 4670 5116 4616 5095 4612 5095 4608 5095 4604 5095 4550 5120 4150 5120 4120 5095 4116 5095 4112 5095 4108 5095 4104 5095 4037 5116 3895 5095 3891 5095 3887 5095 3820 5120 3475 5120 3437 5095 3433 5095 3429 5095 3425 5095 3195 5125 2712 5125 2666 5100 2662 5100 2658 5100 2654 5100 2591 5120 2179 5100 2175 5100 1458 5112 1462 5183"/>
+                        </Shape>
+                        <String CONTENT="is lifted. If the stone does not move, it means that the answer is in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-062_l13" HPOS="1458" VPOS="5216" WIDTH="3529" HEIGHT="117" BASELINE="1462 5304 4987 5295" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 5304 1462 5333 4983 5325 4987 5295 4979 5241 4429 5216 4425 5216 4262 5237 4179 5216 4175 5216 4170 5216 4166 5216 4162 5216 4133 5241 3683 5241 3554 5216 3550 5216 3545 5216 3475 5237 3295 5216 3291 5216 3287 5216 3212 5241 2662 5220 2658 5220 2654 5220 2650 5220 2616 5241 2554 5220 2550 5220 2545 5220 2379 5241 2295 5220 2291 5220 2287 5220 2158 5241 1962 5220 1958 5220 1845 5241 1695 5220 1691 5220 1458 5245 1462 5304"/>
+                        </Shape>
+                        <String CONTENT="negative. If it swings, it indicates an affirmative answer. Sometimes two or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-062_l14" HPOS="1462" VPOS="5354" WIDTH="3525" HEIGHT="112" BASELINE="1466 5412 4987 5420" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1466 5412 1462 5445 1495 5466 1500 5466 1504 5466 1508 5466 4983 5450 4987 5420 4983 5362 1466 5354 1466 5412"/>
+                        </Shape>
+                        <String CONTENT="three sticks are tied together, and the stone is hung from the point where"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-062_l15" HPOS="1462" VPOS="5458" WIDTH="3508" HEIGHT="117" BASELINE="1466 5541 4970 5537" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1466 5541 1466 5570 4962 5575 4970 5537 4962 5483 4837 5458 4833 5458 4691 5479 4508 5458 4504 5458 4283 5479 4066 5458 4062 5458 4058 5458 4054 5458 4020 5483 3720 5483 3616 5458 3612 5458 3608 5458 3562 5483 3100 5483 2975 5458 2970 5458 2966 5458 2883 5479 2516 5458 2512 5458 2508 5458 2462 5479 2329 5458 2325 5458 2225 5479 2200 5458 2195 5458 2191 5458 1929 5458 1925 5458 1920 5458 1916 5458 1883 5483 1675 5483 1500 5458 1495 5458 1491 5458 1487 5458 1462 5475 1466 5541"/>
+                        </Shape>
+                        <String CONTENT="they are joined. By inclining this support, the stone is enabled to swing."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-062_l16" HPOS="1466" VPOS="5587" WIDTH="3517" HEIGHT="113" BASELINE="1470 5662 4983 5654" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1470 5662 1470 5700 4979 5691 4983 5654 4975 5587 1466 5587 1470 5662"/>
+                        </Shape>
+                        <String CONTENT="Divining-stones are rounded pebbles picked up on the river-banks, but selected"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-062_l17" HPOS="1462" VPOS="5708" WIDTH="3525" HEIGHT="108" BASELINE="1466 5783 4987 5775" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1466 5783 1466 5816 4983 5808 4987 5775 4979 5720 1462 5708 1466 5783"/>
+                        </Shape>
+                        <String CONTENT="by experienced men or shamans. Before they are used, a spell is wrought over"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-062_l18" HPOS="1462" VPOS="5816" WIDTH="3513" HEIGHT="121" BASELINE="1462 5900 4975 5900" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 5900 1462 5937 4975 5937 4975 5900 4975 5837 4925 5816 4920 5816 4916 5816 4912 5816 4833 5837 4766 5816 4762 5816 4758 5816 4754 5816 4687 5837 4570 5816 4566 5816 4295 5837 4041 5816 4037 5816 4033 5816 3950 5837 3712 5816 3708 5816 3416 5837 3362 5816 3358 5816 3354 5816 3350 5816 3300 5837 3250 5816 3245 5816 3241 5816 3045 5837 2991 5816 2987 5816 2983 5816 2979 5816 2975 5816 2950 5837 2870 5816 2866 5816 2862 5816 2729 5837 2675 5816 2670 5816 2666 5816 2662 5816 2658 5816 2629 5841 2316 5841 2062 5816 2058 5816 2054 5816 1987 5837 1829 5816 1825 5816 1820 5816 1816 5816 1787 5841 1570 5841 1516 5816 1512 5816 1508 5816 1504 5816 1462 5837 1462 5900"/>
+                        </Shape>
+                        <String CONTENT="them. The divining-stone is called an˙aˊpel or an˙aˊpilaˊqu (“little grandmother”)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-062_l19" HPOS="1675" VPOS="5941" WIDTH="3308" HEIGHT="109" BASELINE="1679 6020 4983 6012" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1679 6020 1679 6050 4979 6045 4983 6012 4975 5950 1712 5941 1708 5941 1704 5941 1700 5941 1675 5954 1679 6020"/>
+                        </Shape>
+                        <String CONTENT="AMULETS. — All objects over which incantations are uttered are called"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-062_l20" HPOS="1462" VPOS="6058" WIDTH="3521" HEIGHT="142" BASELINE="1462 6145 4983 6145" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 6145 1462 6170 1583 6195 1587 6195 1962 6175 2016 6195 2020 6195 2025 6200 2345 6200 2345 6195 2350 6195 2391 6175 2479 6195 2483 6195 2487 6195 2770 6175 2987 6195 2991 6200 3291 6200 3291 6195 3295 6195 3300 6195 3329 6175 3716 6195 3720 6195 3820 6175 4120 6195 4125 6195 4983 6179 4983 6145 4983 6079 4925 6058 4920 6058 4916 6058 4012 6079 3900 6058 3895 6058 3720 6079 3504 6058 3500 6058 3362 6079 3300 6058 3295 6058 3291 6058 3287 6058 3204 6079 3137 6058 3133 6058 3129 6058 3125 6058 3120 6058 3091 6079 3025 6058 3020 6058 3016 6058 2916 6079 2854 6058 2850 6058 2845 6058 2716 6079 2470 6058 2466 6058 2325 6079 2295 6058 2291 6058 2287 6058 2025 6058 2020 6058 2016 6058 1970 6079 1870 6058 1866 6058 1770 6079 1704 6058 1700 6058 1695 6058 1462 6079 1462 6145"/>
+                        </Shape>
+                        <String CONTENT="ewyaˊnwɪčō (ewyaˊna signifies “conjuring,” endowing with supernatural power”),"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-062_l21" HPOS="1458" VPOS="6175" WIDTH="3525" HEIGHT="220" BASELINE="1462 6262 4983 6254" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1458 6245 1462 6262 1462 6395 1787 6391 1791 6391 1795 6391 1958 6279 1991 6304 1995 6304 2000 6304 2004 6304 2125 6283 2375 6312 2379 6312 2504 6308 2508 6308 2512 6308 2562 6275 2608 6308 2612 6308 2616 6308 2620 6308 2737 6283 2779 6312 2783 6312 2787 6312 2791 6312 2945 6291 3204 6329 3208 6329 3212 6329 3216 6329 3270 6291 3587 6291 3795 6333 3800 6333 3804 6333 3870 6308 4004 6329 4008 6329 4316 6291 4579 6337 4583 6337 4587 6337 4645 6308 4979 6291 4983 6254 4975 6200 4770 6175 4766 6175 4529 6195 4483 6175 4479 6175 4475 6175 4470 6175 4466 6175 4433 6200 4104 6200 4037 6175 4033 6175 4029 6175 4025 6175 3950 6195 3891 6175 3887 6175 3883 6175 3750 6195 3616 6175 3612 6175 3608 6175 3558 6195 3462 6175 3458 6175 3454 6175 3450 6175 3416 6195 3320 6175 3316 6175 3312 6175 3212 6200 2800 6179 2795 6179 2700 6200 2616 6179 2612 6179 2608 6179 2458 6200 2325 6179 2320 6179 1683 6200 1608 6179 1604 6179 1600 6179 1475 6200 1458 6245"/>
+                        </Shape>
+                        <String CONTENT="and serve as amulets. In this sense, all the Koryak penates and guardians"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,243 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "274"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "When Fog-Man landed with his wife at his father’s settlement, everybody"
+  },
+  "3": {
+   "text": "came out to meet them. Yiñeˊa-ñeˊut did not go into the house, however,",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "came out to meet them. {Yin~e'a-n~e'ut} did not go into the house, however,"
+  },
+  "4": {
+   "text": "but remained outside to play with the girls. The people laughed at Attaˊgen,",
+   "native": "Attaˊgen",
+   "resolved": "ˊ = U+02CA",
+   "as_printed": {
+    "Attaˊgen": "plain g, no dot below and no turned comma, as printed"
+   },
+   "second": {
+    "93": {
+     "read": "at Attaˊgen,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "94": {
+     "read": "at Attaˊgen,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "saying, “A nice bride did he bring for his son! She had hardly reached shore,"
+  },
+  "6": {
+   "text": "when she began to play with the children.”"
+  },
+  "7": {
+   "text": "Soon a skin boat was seen to approach, which came to Fog-Man’s house"
+  },
+  "8": {
+   "text": "from another village. It reached the shore, and Fog-Man’s sister, Fog-Woman"
+  },
+  "9": {
+   "text": "(Yɪñaˊm-ñaˊut), stepped out of it. They asked her why she had come. She",
+   "native": "Yɪñaˊm-ñaˊut",
+   "resolved": "ɪ = U+026A | ñ = n+U+0303 | ˊ = U+02CA",
+   "meaning": {
+    "Yɪñaˊm-ñaˊut": "Fog-Woman"
+   }
+  },
+  "10": {
+   "text": "answered, “I heard that my brother is to be married, and I came to see my"
+  },
+  "11": {
+   "text": "sister-in-law.” — “She is playing outside,” answered her relatives. “Well, then,"
+  },
+  "12": {
+   "text": "call her in to me,” said Fog-Woman. Yiñeˊa-ñeˊut was called in. When Fog-",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "call her in to me,” said Fog-Woman. {Yin~e'a-n~e'ut} was called in. When Fog-"
+  },
+  "13": {
+   "text": "Woman looked at her, she said, “Why did you say she was not a proper wife"
+  },
+  "14": {
+   "text": "for my brother? She is simply very young, and she wants to play all the time.”"
+  },
+  "15": {
+   "text": "Later on, Yiñeˊa-ñeˊut said to her husband’s sister, “I am going to give",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "Later on, {Yin~e'a-n~e'ut} said to her husband’s sister, “I am going to give"
+  },
+  "16": {
+   "text": "you some of the presents that I have brought along from mother.” Yiñeˊa-",
+   "native": "Yiñeˊa-",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_printed": {
+    "Yiñeˊa-": "hyphenated line-end fragment, as printed",
+    "Yiñeˊañeˊut": "name broken at line end, Yiñeˊa- on 16 and ñeˊut on 17; printed hyphen is the name’s own"
+   },
+   "second": {
+    "95": {
+     "read": "Yiñeˊa-",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "94": {
+     "read": "Yiñeˊa-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "ñeˊut went out and threw down from the sledge two bags, — one full of fat",
+   "native": "ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "18": {
+   "text": "meat, and the other one full of reindeer-fawn skins; but she could not carry"
+  },
+  "19": {
+   "text": "them: they were too heavy for her. Then she went back to the house, and"
+  },
+  "20": {
+   "text": "said to her sister-in-law, “Go and take for yourself one bag of fat meat and"
+  },
+  "21": {
+   "text": "another bag filled with fawn-skins.” They went out, and Yiñeˊa-ñeˊut pulled",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "another bag filled with fawn-skins.” They went out, and {Yin~e'a-n~e'ut} pulled"
+  },
+  "22": {
+   "text": "out of the bags fat meat and black fawn-skins. Fog-Woman said, “You see"
+  },
+  "23": {
+   "text": "what a kind and good sister-in-law we have.” To this, Fog-Woman’s mother"
+  },
+  "24": {
+   "text": "replied, “That is the reason we went to Big-Raven to make this match.”"
+  },
+  "25": {
+   "text": "Yiñeˊa-ñeˊut’s sister-in-law prepared for her homeward trip. When she",
+   "native": "Yiñeˊa-ñeˊut’s",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "second": {
+    "31": {
+     "read": "sister-in-̣law",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "was taking leave of her brother, she said, “You ought to be considerate of"
+  },
+  "27": {
+   "text": "your wife, she is so very young yet.” To Yiñeˊa-ñeˊut she said, “Play one",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "your wife, she is so very young yet.” To {Yin~e'a-n~e'ut} she said, “Play one"
+  },
+  "28": {
+   "text": "day, on the next work and attend to the household.”"
+  },
+  "29": {
+   "text": "Fog-Woman went away in her boat. When she arrived at her house,"
+  },
+  "30": {
+   "text": "she told her daughters about her sister-in-law, saying, “She is so good! she"
+  },
+  "31": {
+   "text": "has given me many presents, — meat and skins.”"
+  },
+  "32": {
+   "text": "After Yiñeˊa-ñeˊut’s departure from her parents’ house, her brother Emeˊm-",
+   "native": "Yiñeˊa-ñeˊut’s Emeˊm-",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "After {Yin~e'a-n~e'ut}’s departure from her parents’ house, her brother Emeˊm-"
+  },
+  "33": {
+   "text": "qut married Grass-Woman (Veᵋˊai), Root-Man’s (Tatqaˊhɪčñɪn) daughter. Soon",
+   "native": "qut Veᵋˊai Tatqaˊhɪčñɪn",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | ɪ = U+026A | č = c+U+030C | ñ = n+U+0303",
+   "meaning": {
+    "Veᵋˊai": "Grass-Woman",
+    "Tatqaˊhɪčñɪn": "Root-Man"
+   }
+  },
+  "34": {
+   "text": "a son, Born-again (Ioˊñovet), was born to them, and a daughter, Yellow-",
+   "native": "Ioˊñovet",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Ioˊñovet": "Born-again"
+   },
+   "second": {
+    "32": {
+     "read": "(Ioˊñovet),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "Woman (Čeiˊpɪ-ñeˊut).",
+   "native": "Čeiˊpɪ-ñeˊut",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303",
+   "meaning": {
+    "Čeiˊpɪ-ñeˊut": "Yellow-Woman"
+   }
+  },
+  "36": {
+   "text": "In a short time Yiñeˊa-ñeˊut also was with child, and gave birth to a",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "In a short time {Yin~e'a-n~e'ut} also was with child, and gave birth to a"
+  },
+  "37": {
+   "text": "girl. They named her Ice-Hole-Woman (Aˊime-ñeˊut).",
+   "native": "Aˊime-ñeˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Aˊime-ñeˊut": "Ice-Hole-Woman"
+   }
+  },
+  "38": {
+   "text": "Once Fog-Man went to sea, hunting, and killed a whale. The people"
+  },
+  "39": {
+   "text": "came up to Yiñeˊa-ñeˊut’s house, and shouted, “Come out to meet Fog-Man!",
+   "native": "Yiñeˊa-ñeˊut’s",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "came up to {Yin~e'a-n~e'ut}’s house, and shouted, “Come out to meet Fog-Man!"
+  },
+  "40": {
+   "text": "He is towing a whale.” Girls from the neighboring houses came and derided"
+  },
+  "41": {
+   "text": "Yiñeˊa-ñeˊut, saying, “Well, what kind of embroidered dancing-clothes will she",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "{Yin~e'a-n~e'ut}, saying, “Well, what kind of embroidered dancing-clothes will she"
+  },
+  "42": {
+   "text": "put on now to meet the whale? She has not embroidered anything. She has"
+  },
+  "43": {
+   "text": "done nothing all day but play.” Yiñeˊa-ñeˊut kept silence. When the boats",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "done nothing all day but play.” {Yin~e'a-n~e'ut} kept silence. When the boats"
+  }
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "footnotes": {
+  "note": "The asterisk on the heading at line 24 (134. Big-Raven and Big-Crab.*) has its footnote on the following page, not on this page."
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "334"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "saw some dark object in the mountain-pass near by. She said to her brother,"
+  },
+  "3": {
+   "text": "“You roam about the world, and tell us nothing of what you have seen."
+  },
+  "4": {
+   "text": "Perhaps you have left a son somewhere, and it is he who has fallen from"
+  },
+  "5": {
+   "text": "hunger and exhaustion. Go, therefore, and bring him here.” North-Wind"
+  },
+  "6": {
+   "text": "brought his son into the house. They took off his seal-skin garments, and"
+  },
+  "7": {
+   "text": "dressed him in a nice suit of soft mountain-sheep-skin. Then North-Wind’s"
+  },
+  "8": {
+   "text": "sister said to him again, “You roam all over the world, but you tell us nothing"
+  },
+  "9": {
+   "text": "of what you have seen. Perhaps you have somewhere a wife who is starving"
+  },
+  "10": {
+   "text": "without your help. Go, find her, and relieve her from want.”"
+  },
+  "11": {
+   "text": "About this time Sŭˊna-ñeˊut went out of her house, and saw far ahead",
+   "native": "Sŭˊna-ñeˊut",
+   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "12": {
+   "text": "a faint streak of light breaking through the clouds. Then her husband and"
+  },
+  "13": {
+   "text": "her son came to her mind, and she said, “There was a time when I had a"
+  },
+  "14": {
+   "text": "husband. We lived, and had plenty to eat, and now we are dying from want.”"
+  },
+  "15": {
+   "text": "Mitiˊ also began to complain, and said, “There was a time when we had a",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "16": {
+   "text": "dry son-in-law who gave us dry weather. While he was with us, we lived"
+  },
+  "17": {
+   "text": "in abundance, and had our choice of the best food. But this son-in-law of"
+  },
+  "18": {
+   "text": "ours is good for nothing: he is rotten, and we rot with him.” Meanwhile"
+  },
+  "19": {
+   "text": "the sky began to clear, and a bright dawn arose above the horizon. The"
+  },
+  "20": {
+   "text": "air grew drier, and at last North-Wind came. They had again plenty of food."
+  },
+  "21": {
+   "text": "Raven grew angry with his other son-in-law, and kicked him out of the house."
+  },
+  "22": {
+   "text": "After that they lived well again. That’s all."
+  },
+  "23": {
+   "text": "Told in the village of Kaˊvran.",
+   "native": "Kaˊvran",
+   "resolved": "ˊ = U+02CA"
+  },
+  "24": {
+   "text": "134. Big-Raven and Big-Crab.*",
+   "second": {
+    "82": {
+     "read": "Big-Crab.*",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "It was at the time when Big-Raven (Quskɪˊlnaku) lived. His wife was",
+   "native": "Quskɪˊlnaku",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA"
+  },
+  "26": {
+   "text": "Mitiˊ; his eldest son, Emeˊmqut; his second son, Kotxamaˊmtilqaᵋn; his eldest",
+   "native": "Mitiˊ Emeˊmqut Kotxamaˊmtilqaᵋn",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B",
+   "doubt": {
+    "Kotxamaˊmtilqaᵋn": "the superscript may be ᵉ (U+1D49) rather than ᵋ (U+1D4B)"
+   },
+   "second": {
+    "74": {
+     "read": "Kotxamaˊmtilqaᵋn;",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "daughter, Sŭˊna-ñeˊut; his second daughter, Añˊarukla-ñaˊut. His third daughter,",
+   "native": "Sŭˊna-ñeˊut Añˊarukla-ñaˊut",
+   "resolved": "ŭ = u+U+0306 | ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "28": {
+   "text": "N˙aˊa, was his favorite. Mitiˊ’s brother was named Ciciˊlxan; her sister, Laˊki.",
+   "native": "N˙aˊa Mitiˊ’s Ciciˊlxan Laˊki",
+   "resolved": "˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "29": {
+   "text": "They all lived together."
+  },
+  "30": {
+   "text": "Big-Raven went along the coast, and saw Crab (Aˊvva) lying on the",
+   "native": "Aˊvva",
+   "resolved": "ˊ = U+02CA"
+  },
+  "31": {
+   "text": "sand. At first he thought it was a flock of geese; but soon he was sure it"
+  },
+  "32": {
+   "text": "was Crab. Then he began to sing, “O Crab! You have slept long enough."
+  },
+  "33": {
+   "text": "Now it is time for you to wake up. I am very hungry. When the tide comes,"
+  },
+  "34": {
+   "text": "take me on your back; take me to your land; give me plenty to eat.” —"
+  },
+  "35": {
+   "text": "“All right!” said Crab."
+  },
+  "36": {
+   "text": "He took him on his back, and carried him down into the depths of the"
+  },
+  "37": {
+   "text": "sea. There Big-Raven was fed with dried seal-meat that was harder than dry"
+  },
+  "38": {
+   "text": "wood. Crab’s sons said, “Do not give him any water to drink. Let him tell"
+  },
+  "39": {
+   "text": "us what brides may be had at his house.” They dried up the river, so"
+  },
+  "40": {
+   "text": "that he could get no water to drink. Big-Raven awoke, and wished to drink,"
+  }
+ }
+}

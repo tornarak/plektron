@@ -1,0 +1,184 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "LIST OF EPISODES OF KORYAK TALES COMPARED WITH"
+  },
+  "1": {
+   "text": "SIMILAR OR IDENTICAL"
+  },
+  "2": {
+   "text": "ELEMENTS OF OTHER MYTHOLOGIES."
+  },
+  "3": {
+   "text": "OLD-WORLD ELEMENTS."
+  },
+  "4": {
+   "text": "1. Episodes of antlers, hoofs, reindeer, sledges, snowshoes, boats, houses, teeth, etc., of iron or silver"
+  },
+  "5": {
+   "text": "(pp. 145, 155, 163, 176, 201, 208, 222, 226, 251, 254, 281, 282)."
+  },
+  "6": {
+   "text": "Mongol-Turk. — Episodes of objects and beings of iron, silver, and gold, occur very often."
+  },
+  "7": {
+   "text": "2. Episodes of bloody sacrifices (pp. 201, 202, 267, 279, 282, 283, 301)."
+  },
+  "8": {
+   "text": "Mongol-Turk. — Bloody sacrifices occur often."
+  },
+  "9": {
+   "text": "3. Girls are placed in seclusion by their parents, that they may not be seen by suitors (pp. 125, 131,"
+  },
+  "10": {
+   "text": "176, 193, 198, 291, 302)."
+  },
+  "11": {
+   "text": "Mongol-Turk. — Similar episodes occur in KHUDYAKOFF’S Yakut Tales, p. 113."
+  },
+  "12": {
+   "text": "Tungus. — Episodes of like nature occur often in tales recorded by the author, to be pub-"
+  },
+  "13": {
+   "text": "lished later."
+  },
+  "14": {
+   "text": "Ostyak. — The Ostyak of former times placed in seclusion grown-up girls (PATKANOV, The"
+  },
+  "15": {
+   "text": "Type of an Ostyak Hero according to the Ostyak Epic Tales and Heroic Stories, St. Petersburg,"
+  },
+  "16": {
+   "text": "1891, p. 50)."
+  },
+  "17": {
+   "text": "Slav. — The Slav tribes had the same custom."
+  },
+  "18": {
+   "text": "4. Big-Raven’s son, Bear’s-Ear, goes into the wilderness, and meets two strong men, — one carrying"
+  },
+  "19": {
+   "text": "forests, the other carrying mountains, — whom he takes as companions. The three overcome"
+  },
+  "20": {
+   "text": "a kala (p. 240).",
+   "native": "kala",
+   "as_printed": {
+    "kala": "printed kala, no final u"
+   },
+   "second": {
+    "25": {
+     "read": "a kala",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "Mongol-Turk. — All episodes of this tale we find not only in the Mongol-Turk traditions,"
+  },
+  "22": {
+   "text": "but also in other Old-World folk-lore (see p. 350)."
+  },
+  "23": {
+   "text": "5. Emeˊmqut, since his birth, remains lying on his bed without motion (p. 200).",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "24": {
+   "text": "Mongol-Turk and Russian. — The same incident is found (see p. 351)."
+  },
+  "25": {
+   "text": "6. The kala’s daughter, Aten˙aˊut, is so beautiful that her bare hand illuminates the darkness of the",
+   "native": "kala’s Aten˙aˊut",
+   "resolved": "˙ = U+02D9 | ˊ = U+02CA",
+   "second": {
+    "9": {
+     "read": "kala’s",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "28": {
+     "read": "Aten˙aˊut, is",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "night (p. 245)."
+  },
+  "27": {
+   "text": "Mongol-Turk. — The bride of Khan-Guzhir (the Buryat name of Geser) is so beautiful that"
+  },
+  "28": {
+   "text": "the night is transformed into day when she goes out of the house (KHANGALOFF and SATOPLAEFF,"
+  },
+  "29": {
+   "text": "p. 64)."
+  },
+  "30": {
+   "text": "Ostyak. — One Ostyak epic hero is so beautiful that he illuminates the house like the dawn"
+  },
+  "31": {
+   "text": "(PATKANOV, The Type of an Ostyak Hero according to the Ostyak Epic Tales and Heroic Stories,"
+  },
+  "32": {
+   "text": "St. Petersburg, 1891, p. 24)."
+  },
+  "33": {
+   "text": "7. Big-Raven falls into the house of the kamaks. They are about to eat him. He says, “Do not",
+   "native": "kamaks",
+   "as_printed": {
+    "kamaks": "printed kamaks, final s printed"
+   },
+   "second": {
+    "48": {
+     "read": "kamaks.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "eat me! I am old and lean. I will send my son Emeˊmqut to you: he is young and fat.”",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "35": {
+   "text": "The kamaks let Big-Raven off. He sends Emeˊmqut, who kills the kamaks (p. 244).",
+   "native": "kamaks Emeˊmqut kamaks",
+   "resolved": "ˊ = U+02CA"
+  },
+  "36": {
+   "text": "Mongol-Turk. — An old man is caught by a cannibal woman. He promises to send his"
+  },
+  "37": {
+   "text": "young son to her, if she will let him off. She does so. The son of the old man comes and"
+  },
+  "38": {
+   "text": "kills her (KHANGALOFF and SATOPLAEFF, p. 11)."
+  },
+  "39": {
+   "text": "8. Pursuer turns into a reindeer-hair and a bush (pp. 148, 182, 214)."
+  },
+  "40": {
+   "text": "Old World. — We find the same episode in European fairy-tales."
+  },
+  "41": {
+   "text": "ESKIMO ELEMENTS."
+  },
+  "42": {
+   "text": "1. Foxes crawl into White-Whale-Man’s house, and are killed (p. 319)."
+  },
+  "43": {
+   "text": "Cumberland Sound. — Foxes enter the house of an old woman, and the house becomes so"
+  },
+  "44": {
+   "text": "full of them that they die of suffocation (BOAS, Baffin-Land Eskimo, p. 216)."
+  },
+  "45": {
+   "text": "[363]"
+  }
+ }
+}

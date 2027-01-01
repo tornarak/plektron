@@ -1,0 +1,9 @@
+{"ref": "2-142",
+ "reviewed": {"file": "mz/zones/koryak-2-142.xml", "bands_sha256": "e61e48a7a7d8407afff5f3fbff8c48a9dad2ada35358b7237a1ae06825e3b595",
+              "lines_sha256": "fa7ddb93d4714336c23892805c10198ce062ee9da965c550e07af032edccb756"},
+ "bands": 5,
+ "edits": [
+   {"op": "merge", "band": 4, "why": "line 13 starts flush at hpos 1235 (line 7 is indented to hpos 1460), continuing the sentence 'considering the / domesticated reindeer' from band 3; a band starting mid-paragraph merges into the one above, and no later line in it opens a paragraph."}
+ ],
+ "notes": [],
+ "questions": []}

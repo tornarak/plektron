@@ -1,0 +1,9 @@
+{"ref": "2-340",
+ "reviewed": {"file": "mz/zones/koryak-2-340.xml", "bands_sha256": "d00e552d8c4fa21b6b43975217301d00d9be4d1e5c18b960037a0914d6a0f9ba",
+              "lines_sha256": "f36f8302212d9359623be53967ef80119e8ec007b381fa1a09fb43927da1f175"},
+ "bands": 6,
+ "edits": [
+   {"op": "merge", "band": 5, "why": "line 21 opens flush at the left margin (zoomed 21@0: no indent), so band 5 is not a paragraph start but the continuation of the paragraph opened at line 17 ('Fig. 192 represents...'); one paragraph, one band, keeping band 4's MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

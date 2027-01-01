@@ -1,0 +1,227 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-235.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-235.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-235" HPOS="1135" VPOS="1152" WIDTH="3551" HEIGHT="5257"><TextLine ID="mz_2-235_l1" HPOS="2302" VPOS="1174" WIDTH="1213" HEIGHT="113" BASELINE="2302 1248 3515 1239" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3468 1174 2328 1174 2302 1222 2302 1248 2302 1287 3511 1278 3515 1239 3502 1187 3468 1174"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-235_l2" HPOS="4478" VPOS="1152" WIDTH="182" HEIGHT="130" BASELINE="4486 1252 4660 1239" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4608 1178 4565 1165 4530 1152 4478 1178 4486 1252 4486 1282 4660 1265 4660 1239 4651 1183 4608 1178"/>
+                        </Shape>
+                        <String CONTENT="581"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-235_l3" HPOS="1135" VPOS="1386" WIDTH="3542" HEIGHT="96" BASELINE="1135 1451 4677 1451" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 1451 1135 1482 4677 1482 4677 1451 4677 1386 1135 1386 1135 1451"/>
+                        </Shape>
+                        <String CONTENT="are often added. Ground tobacco is kept in birch-bark tobacco-boxes, which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-235_l4" HPOS="1140" VPOS="1499" WIDTH="3533" HEIGHT="104" BASELINE="1140 1568 4673 1568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 1568 1140 1603 4673 1603 4673 1568 4669 1499 1140 1503 1140 1568"/>
+                        </Shape>
+                        <String CONTENT="are suspended from the belt in skin cases. These cases are often embroidered"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-235_l5" HPOS="1148" VPOS="1629" WIDTH="3525" HEIGHT="112" BASELINE="1148 1689 4673 1689" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 1689 1148 1720 1365 1720 1395 1741 1400 1741 1404 1741 1408 1741 1638 1720 1972 1720 2002 1741 2007 1741 2011 1741 2015 1741 2180 1720 2323 1741 2328 1741 2432 1720 2540 1741 2544 1741 2726 1720 3039 1741 3043 1741 3047 1741 3108 1720 3433 1741 3437 1741 3567 1720 3780 1741 3784 1741 4673 1715 4673 1689 4673 1629 1148 1629 1148 1689"/>
+                        </Shape>
+                        <String CONTENT="with glass beads (see Fig. 133). When chewing, the pinch of tobacco is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-235_l6" HPOS="1144" VPOS="1750" WIDTH="3529" HEIGHT="108" BASELINE="1144 1811 4673 1811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 1811 1144 1858 4673 1837 4673 1811 4673 1750 1144 1750 1144 1811"/>
+                        </Shape>
+                        <String CONTENT="placed between the cheek and the jaw-bone. When thus used, the tobacco"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-235_l7" HPOS="1144" VPOS="1871" WIDTH="3529" HEIGHT="91" BASELINE="1144 1928 4673 1928" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 1928 1144 1958 4669 1962 4673 1928 4673 1871 1144 1871 1144 1928"/>
+                        </Shape>
+                        <String CONTENT="causes an abundant flow of saliva, and therefore the Koryak constantly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-235_l8" HPOS="1140" VPOS="1975" WIDTH="537" HEIGHT="113" BASELINE="1144 2036 1677 2049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2036 1140 2075 1669 2088 1677 2049 1673 1988 1144 1975 1144 2036"/>
+                        </Shape>
+                        <String CONTENT="expectorate."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-235_l9" HPOS="1374" VPOS="2080" WIDTH="3308" HEIGHT="138" BASELINE="1378 2171 4682 2162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 2171 1378 2197 3017 2218 3021 2218 3372 2197 4647 2214 4651 2214 4656 2214 4660 2214 4682 2192 4682 2162 4673 2106 4517 2080 4513 2080 4508 2080 4460 2106 4235 2106 4205 2080 4200 2080 4196 2080 4192 2080 4187 2080 4127 2106 3897 2106 3871 2080 3867 2080 3862 2080 3858 2080 3854 2080 3793 2101 3728 2080 3723 2080 3719 2080 3277 2101 3208 2080 3203 2080 3199 2080 3091 2101 3034 2080 3030 2080 3026 2080 3021 2080 3017 2080 2986 2106 2852 2084 2848 2084 2627 2106 2380 2084 2375 2084 2371 2084 2297 2106 1374 2093 1378 2171"/>
+                        </Shape>
+                        <String CONTENT="Tobacco-leaves are also used for chewing. In this form, tobacco does"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-235_l10" HPOS="1140" VPOS="2205" WIDTH="3529" HEIGHT="122" BASELINE="1144 2288 4669 2279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2288 1144 2327 4669 2318 4669 2279 4660 2227 2904 2205 2900 2205 2895 2205 2830 2227 1278 2210 1274 2210 1140 2231 1144 2288"/>
+                        </Shape>
+                        <String CONTENT="not irritate the mucous membrane of the mouth as much as when ground."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-235_l11" HPOS="1153" VPOS="2331" WIDTH="2874" HEIGHT="108" BASELINE="1153 2409 4027 2409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 2409 1153 2439 4027 2439 4027 2409 4027 2344 1153 2331 1153 2409"/>
+                        </Shape>
+                        <String CONTENT="The use of it rolled, however, is more economical. A rolled"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-235_l12" HPOS="1144" VPOS="2444" WIDTH="2883" HEIGHT="125" BASELINE="1144 2526 4027 2526" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2526 1144 2569 4027 2556 4027 2526 4027 2470 3628 2444 3624 2444 3619 2444 3572 2465 3515 2444 3511 2444 3507 2444 3407 2465 3355 2444 3351 2444 3346 2444 3342 2444 3260 2465 3112 2444 3108 2444 3104 2444 3099 2444 3073 2470 2895 2470 2809 2444 2804 2444 2800 2444 2609 2465 2540 2444 2536 2444 2531 2444 2354 2465 2293 2444 2289 2444 2284 2444 2141 2465 1946 2444 1942 2444 1937 2444 1864 2465 1842 2444 1838 2444 1833 2444 1660 2444 1656 2444 1556 2465 1495 2444 1491 2444 1486 2444 1291 2465 1218 2444 1213 2444 1209 2444 1205 2444 1144 2465 1144 2526"/>
+                        </Shape>
+                        <String CONTENT="piece of a leaf will last for a long time. After having tobacco"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-235_l13" HPOS="1144" VPOS="2587" WIDTH="2887" HEIGHT="95" BASELINE="1144 2652 4031 2652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2652 1144 2682 4027 2682 4031 2652 4027 2591 1144 2587 1144 2652"/>
+                        </Shape>
+                        <String CONTENT="in the mouth for a time, the Koryak takes it out and puts it"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-235_l14" HPOS="1135" VPOS="2678" WIDTH="2892" HEIGHT="125" BASELINE="1140 2773 4027 2760" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 2773 1140 2803 4023 2790 4027 2760 4014 2699 3715 2699 3663 2678 3658 2678 3654 2678 3650 2678 3645 2678 3606 2704 3316 2704 3268 2678 3264 2678 3260 2678 3255 2678 3203 2699 3156 2678 3151 2678 3147 2678 3143 2678 3052 2704 2939 2682 2934 2682 2930 2682 2861 2708 2544 2708 2523 2686 2523 2682 2518 2682 2514 2682 2510 2682 2358 2704 2263 2682 2258 2682 2254 2682 2020 2712 1638 2712 1604 2686 1599 2686 1595 2686 1591 2686 1135 2699 1140 2773"/>
+                        </Shape>
+                        <String CONTENT="behind his ear, as we do with a pencil, and then continues to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-235_l15" HPOS="1140" VPOS="2829" WIDTH="1617" HEIGHT="91" BASELINE="1140 2890 2757 2890" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 2890 1140 2920 2757 2920 2757 2890 2757 2829 1140 2829 1140 2890"/>
+                        </Shape>
+                        <String CONTENT="chew it afresh a few minutes later."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-235_l16" HPOS="1356" VPOS="2933" WIDTH="2680" HEIGHT="130" BASELINE="1361 3011 4036 2998" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1361 3011 1361 3037 1846 3063 1851 3063 1855 3063 1859 3063 1859 3059 1881 3042 2874 3059 2878 3059 2882 3059 2887 3059 2913 3037 2991 3059 2995 3059 3000 3059 3004 3059 3008 3059 3039 3037 3069 3059 3073 3059 3078 3059 3082 3059 3268 3033 3299 3055 3303 3055 3307 3055 3312 3059 3598 3059 3598 3055 3602 3055 3606 3055 3628 3037 3645 3055 3650 3055 3654 3055 3658 3059 3858 3059 3858 3055 3862 3055 3867 3055 3867 3050 3888 3033 3988 3055 3992 3055 3997 3055 4001 3055 4036 3029 4036 2998 4023 2933 1356 2938 1361 3011"/>
+                        </Shape>
+                        <String CONTENT="I saw very few Koryak smoking, at least among those of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-235_l17" HPOS="1144" VPOS="3046" WIDTH="2870" HEIGHT="134" BASELINE="1144 3124 4014 3124" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 3124 1144 3159 1170 3176 1174 3176 1179 3176 1183 3176 1612 3154 1725 3180 1729 3180 1734 3180 1855 3154 1950 3176 1955 3176 1959 3176 2397 3154 2471 3180 2475 3180 2479 3180 2601 3154 2722 3180 2726 3180 2731 3180 2817 3154 2869 3180 2874 3180 2878 3180 3104 3176 3108 3176 3112 3176 3112 3172 3130 3154 3199 3180 3203 3180 3208 3180 3342 3154 3372 3176 3377 3176 3381 3176 3385 3176 4014 3159 4014 3124 4014 3072 3880 3046 3875 3046 3745 3068 3615 3046 3611 3046 3511 3068 3429 3046 3424 3046 3420 3046 3416 3046 3355 3072 3026 3072 2978 3046 2973 3046 2969 3046 2965 3046 2887 3068 2713 3046 2709 3046 2705 3046 2648 3072 2236 3072 2210 3046 2206 3046 2202 3046 2197 3046 2037 3068 2007 3046 2002 3046 1998 3046 1994 3046 1989 3046 1929 3068 1695 3046 1690 3046 1686 3046 1608 3068 1144 3059 1144 3124"/>
+                        </Shape>
+                        <String CONTENT="Penshina Bay: therefore very few pipes are found. They"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-235_l18" HPOS="1144" VPOS="3189" WIDTH="2879" HEIGHT="100" BASELINE="1144 3250 4023 3250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4014 3189 1144 3189 1144 3250 1144 3289 4023 3289 4023 3250 4023 3245 4014 3189"/>
+                        </Shape>
+                        <String CONTENT="manufacture very few themselves. Thus the large pipe repres-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-235_l19" HPOS="1144" VPOS="5694" WIDTH="3542" HEIGHT="112" BASELINE="1148 5759 4686 5776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5759 1144 5789 4677 5806 4686 5776 4682 5711 1148 5694 1148 5759"/>
+                        </Shape>
+                        <String CONTENT="ented in Fig. 114, purchased in the village of Kamenskoye, had been bought"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-235_l20" HPOS="1144" VPOS="5798" WIDTH="3525" HEIGHT="147" BASELINE="1148 5880 4669 5897" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5880 1144 5906 1248 5932 1252 5932 1643 5915 2059 5936 2063 5936 3732 5923 3784 5945 3789 5945 3793 5945 4664 5923 4669 5897 4664 5837 4382 5837 4348 5811 4343 5811 4339 5811 4335 5811 4209 5832 4174 5811 4170 5811 4166 5811 4161 5811 4157 5811 4070 5832 3858 5811 3854 5811 3658 5828 3585 5806 3580 5806 3576 5806 3177 5828 3108 5806 3104 5806 3099 5806 3095 5806 3030 5828 2752 5802 2748 5802 2067 5824 1942 5798 1937 5798 1933 5798 1881 5819 1851 5798 1846 5798 1842 5798 1838 5798 1148 5815 1148 5880"/>
+                        </Shape>
+                        <String CONTENT="from the Chukchee, and resembles the large Eskimo pipes of this type."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-235_l21" HPOS="1153" VPOS="5923" WIDTH="3516" HEIGHT="139" BASELINE="1157 6001 4669 6019" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 6001 1153 6027 1183 6049 1187 6049 1192 6049 1196 6049 1985 6032 2037 6053 2041 6053 2046 6053 2739 6036 4660 6062 4669 6019 4664 5954 1157 5923 1157 6001"/>
+                        </Shape>
+                        <String CONTENT="The pipe shown in Fig. 185, c, had been obtained on the coast of Bering"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-235_l22" HPOS="1148" VPOS="6049" WIDTH="3529" HEIGHT="121" BASELINE="1153 6118 4677 6136" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 6118 1148 6144 1296 6170 1300 6170 4673 6162 4677 6136 4673 6075 1153 6049 1153 6118"/>
+                        </Shape>
+                        <String CONTENT="Sea. I saw a few small copper pipes that had been imported by merchants"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-235_l23" HPOS="1144" VPOS="6179" WIDTH="3533" HEIGHT="104" BASELINE="1148 6240 4677 6253" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 6240 1144 6270 4669 6283 4677 6253 4673 6192 1148 6179 1148 6240"/>
+                        </Shape>
+                        <String CONTENT="from Vladivostok: these are of Chinese origin. For smoking-purposes, tobacco"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-235_l24" HPOS="1135" VPOS="6296" WIDTH="3542" HEIGHT="113" BASELINE="1140 6357 4677 6374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 6357 1135 6391 4669 6409 4677 6374 4673 6313 1140 6296 1140 6357"/>
+                        </Shape>
+                        <String CONTENT="is cut up fine with an ordinary knife on a board, and mixed with finely cut"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

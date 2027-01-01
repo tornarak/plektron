@@ -1,0 +1,132 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "541"
+  },
+  "2": {
+   "text": "and Kamchadal, who have no skin boats. These canoes are called struzhok"
+  },
+  "3": {
+   "text": "(стружокъ) by the Russians, and yañčaˊatwat or yañɪyaˊatwat by the Koryak.",
+   "native": "yañčaˊatwat yañɪyaˊatwat",
+   "resolved": "ñ = n+U+0303 | č = c+U+030C | ˊ = U+02CA | ɪ = U+026A",
+   "language": {
+    "yañčaˊatwat": "kpy",
+    "yañɪyaˊatwat": "kpy"
+   }
+  },
+  "4": {
+   "text": "They are hollowed out of poplar or aspen trunks by means of an adze, and"
+  },
+  "5": {
+   "text": "are so well made that they are not heavier than skin canoes.¹ The dug-out"
+  },
+  "6": {
+   "text": "is propelled with a double-bladed paddle, while in shallow and rapid rivers"
+  },
+  "7": {
+   "text": "it is punted with two short poles. The dug-out is rather a river-boat; but"
+  },
+  "8": {
+   "text": "the inhabitants of Kamenskoye, and the maritime Koryak of northern Kam-"
+  },
+  "9": {
+   "text": "chatka, go out in them on the bays to hunt seals, like the Kamchadal."
+  },
+  "10": {
+   "text": "Another kind of dug-out, but for river use exclusively, is that called bat"
+  },
+  "11": {
+   "text": "(батъ) by the Russians, or eḷḷᴇˊut by the Koryak. It is about twelve metres",
+   "native": "eḷḷᴇˊut",
+   "resolved": "ḷ = l+U+0323 | ᴇ = U+1D07 | ˊ = U+02CA",
+   "language": {
+    "eḷḷᴇˊut": "kpy"
+   },
+   "second": {
+    "4": {
+     "read": "(батъ)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "long, or longer, narrow, and heavy, roughly hewn, and hollowed like a trough."
+  },
+  "13": {
+   "text": "It is in use also among the Kamchadal, but is not met with among the"
+  },
+  "14": {
+   "text": "Yukaghir. This boat is used mainly for crossing rivers and for trips up and"
+  },
+  "15": {
+   "text": "down rivers. It is built for two persons on the prow and one at the stern,"
+  },
+  "16": {
+   "text": "who use long poles for punting, When fish are caught on the bank opposite",
+   "misprint": {
+    "punting,": "punting."
+   }
+  },
+  "17": {
+   "text": "a village, they are taken across in such boats. For ferrying cargoes and men"
+  },
+  "18": {
+   "text": "across the river or floating them down the river, a catamaran is made of two"
+  },
+  "19": {
+   "text": "such boats, which are joined by means of a bridge (Fig. 84). A double boat"
+  },
+  "20": {
+   "text": "of this kind is very convenient for freighting, and is quite safe. Whenever"
+  },
+  "21": {
+   "text": "the Koryak fish in the river, above their village, they descend with their"
+  },
+  "22": {
+   "text": "families and their catch in such crafts when the fishing is over."
+  },
+  "23": {
+   "text": "HUNTING OF SEA-MAMMALS. — Among the palæasiatic tribes, the seden-",
+   "resolved": "æ = U+00E6"
+  },
+  "24": {
+   "text": "tary Yukaghir alone live by fishing exclusively. The Kamchadal engage in"
+  },
+  "25": {
+   "text": "fishing principally, and hunt very little for sea-mammals. Among the Maritime"
+  },
+  "26": {
+   "text": "Koryak, as among the Gilyak, the hunting of sea-mammals is of great import-"
+  },
+  "27": {
+   "text": "ance, although at present in most of the Koryak settlements fish is a more"
+  },
+  "28": {
+   "text": "important staple food than sea-mammals. In former times the hunt for sea-"
+  },
+  "29": {
+   "text": "mammals was more important among the Koryak than it is at present. Like"
+  },
+  "30": {
+   "text": "the Eskimo, the Maritime Chukchee continue to hunt principally sea-mammals,"
+  },
+  "31": {
+   "text": "and fishing plays a secondary rôle in their household economy.",
+   "resolved": "ô = o+U+0302"
+  },
+  "32": {
+   "text": "Seal-Hunting. — Seal is the mammal most extensively hunted, especially"
+  },
+  "33": {
+   "text": "¹ Further details concerning dug-out canoes will be found in the monograph on the Yukaghir."
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{"ref": "1-074",
+ "reviewed": {"file": "mz/zones/koryak-1-074.xml",
+              "bands_sha256": "f695d2786c879ee7828f6ca88c6708a3e2b141c823fa978545cc3d80b4adda99",
+              "lines_sha256": "ea35f26ab934f23f44857b65319933ce2d18d1b084b5428c94fe1be75523d24f"},
+ "bands": 6,
+ "edits": [
+   {"op": "add-line", "x0": 1516, "y0": 1100, "x1": 1606, "y1": 1170,
+    "why": "page number 52 stands in no line (unlined row 1516,1100,1606,1170); band 1 holds only 'JOCHELSON, THE KORYAK.'; the convention puts right a page number that is in no line, leaving the head one line or two as machine has them"}
+ ],
+ "notes": [],
+ "questions": []}

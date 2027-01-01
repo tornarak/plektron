@@ -1,0 +1,165 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "33",
+   "second": {
+    "50": {
+     "read": "33",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "2": {
+   "text": "tribe (with the exception of those that serve individual shamans¹), the “protectors"
+  },
+  "3": {
+   "text": "or guardians” belong each to a family, an individual, and in some cases to a"
+  },
+  "4": {
+   "text": "whole village. In general, the guardians form a group of objects that are sup-"
+  },
+  "5": {
+   "text": "posed to take care of the welfare of man, and keep away all evil from him. The"
+  },
+  "6": {
+   "text": "particular function of the guardians depends upon the office with which they are"
+  },
+  "7": {
+   "text": "charged. The same little figure may act as the guardian"
+  },
+  "8": {
+   "text": "of a family or of an individual. Nevertheless some"
+  },
+  "9": {
+   "text": "“guardians” have definite forms and duties."
+  },
+  "10": {
+   "text": "I shall now enumerate those guardians about which"
+  },
+  "11": {
+   "text": "I have succeeded in gathering information, and which are"
+  },
+  "12": {
+   "text": "contained in the collection of"
+  },
+  "13": {
+   "text": "the Museum."
+  },
+  "14": {
+   "text": "SACRED IMPLEMENTS FOR"
+  },
+  "15": {
+   "text": "FIRE-MAKING. — The sacred"
+  },
+  "16": {
+   "text": "implements for making fire"
+  },
+  "17": {
+   "text": "are the following: —"
+  },
+  "18": {
+   "text": "A fire-board with holes"
+  },
+  "19": {
+   "text": "in it, called g̣iˊčg̣ič or g̣eˊčg̣ei",
+   "native": "g̣iˊčg̣ič g̣eˊčg̣ei",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | č = c+U+030C",
+   "meaning": {
+    "g̣iˊčg̣ič": "A fire-board with holes in it",
+    "g̣eˊčg̣ei": "A fire-board with holes in it"
+   },
+   "second": {
+    "54": {
+     "read": "g̣iˊčg̣ič or",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "89": {
+     "read": "or g̣eˊčg̣ei",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "20": {
+   "text": "(Chukchee, g̣ɪˊrg̣ir), in which",
+   "native": "g̣ɪˊrg̣ir",
+   "resolved": "g̣ = g+U+0323 | ɪ = U+026A | ˊ = U+02CA",
+   "language": {
+    "g̣ɪˊrg̣ir": "ckt"
+   },
+   "second": {
+    "53": {
+     "read": "g̣ɪˊrg̣ir),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "the drill is turned. The board"
+  },
+  "22": {
+   "text": "is usually of dry aspen-wood,"
+  },
+  "23": {
+   "text": "which readily ignites, and is"
+  },
+  "24": {
+   "text": "roughly shaped like a human"
+  },
+  "25": {
+   "text": "being. A head is carved out"
+  },
+  "26": {
+   "text": "at one end; and eyes, nose, and mouth are indicated (Fig. 2, a, b). In some"
+  },
+  "27": {
+   "text": "boards the opposite end is carved to represent the legs."
+  },
+  "28": {
+   "text": "A small bow, called eˊyet (Fig. 2, c).",
+   "native": "eˊyet",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "eˊyet": "A small bow"
+   },
+   "second": {
+    "59": {
+     "read": "eˊyet",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "A wooden drill, called māˊxem (“arrow”), Fig. 2, d.",
+   "native": "māˊxem",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+   "meaning": {
+    "māˊxem": "arrow"
+   },
+   "second": {
+    "51": {
+     "read": "māˊxem",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "¹ See Chapter IV, Professional Shamans."
+  },
+  "31": {
+   "text": "5—JESUP NORTH PACIFIC EXPED., VOL. VI.",
+   "second": {
+    "84": {
+     "read": "VOL.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

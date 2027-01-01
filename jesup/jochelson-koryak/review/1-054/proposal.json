@@ -1,0 +1,293 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "36 JOCHELSON, THE KORYAK.",
+   "second": {
+    "26": {
+     "read": "36",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "1": {
+   "text": "reindeer from straying away, and, as often happens, from getting lost. When"
+  },
+  "2": {
+   "text": "a reindeer is slaughtered, the sacred fire-board is taken out and smeared with"
+  },
+  "3": {
+   "text": "blood. Instead of a grass collar, the Reindeer Koryak put on it a tie made"
+  },
+  "4": {
+   "text": "of the hair from the mane of a reindeer-buck."
+  },
+  "5": {
+   "text": "Among the Maritime group, as well as among the Reindeer Koryak,"
+  },
+  "6": {
+   "text": "the sacred fire-board is connected with the family welfare, and therefore it"
+  },
+  "7": {
+   "text": "must not be carried into a strange house. But if two families join for the"
+  },
+  "8": {
+   "text": "winter and live in one house, in order to obviate the necessity of procuring"
+  },
+  "9": {
+   "text": "fuel for two houses, both take their own charms along into the common house,"
+  },
+  "10": {
+   "text": "without risk to their effectiveness by so doing. The sacred fire-board is usually"
+  },
+  "11": {
+   "text": "transmitted to the younger son, — or to the younger daughter, provided her"
+  },
+  "12": {
+   "text": "husband remains in his father-in-law’s house and the brothers establish new"
+  },
+  "13": {
+   "text": "houses for themselves or raise separate herds. Often fire-boards are found"
+  },
+  "14": {
+   "text": "that have outlasted two, three, or more generations."
+  },
+  "15": {
+   "text": "THE DRUM. — The drum (yaˊyai), which, as will be seen later on, plays",
+   "native": "yaˊyai",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "yaˊyai": "drum"
+   },
+   "second": {
+    "37": {
+     "read": "(yaˊyai),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "an important rôle in ceremonials and shamanistic performances, at the same",
+   "resolved": "ô = o+U+0302",
+   "second": {
+    "20": {
+     "read": "rôle",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "time ranks with the sacred fire-board as one of the guardians of the house-"
+  },
+  "18": {
+   "text": "hold. The drum is the master of the sleeping-apartment where it is kept."
+  },
+  "19": {
+   "text": "Every married couple has a drum of their own. A bride who has her own"
+  },
+  "20": {
+   "text": "sleeping-tents also possesses her own drum. The drum is especially held in"
+  },
+  "21": {
+   "text": "esteem by the Reindeer Koryak. Just as a herd cannot exist without a sacred"
+  },
+  "22": {
+   "text": "fire-board, so a family cannot get along without a drum."
+  },
+  "23": {
+   "text": "KAMAKS AND KALAKS. — A large class of guardian charms are called",
+   "native": "KAMAKS KALAKS",
+   "as_printed": {
+    "KAMAKS": "small-capital heading, printed KAMAKS (plural)"
+   },
+   "second": {
+    "5": {
+     "read": "Kamaks",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "23": {
+     "read": "Kalaks.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "24": {
+   "text": "kamaks and kalaks,¹ — the same names as are applied to the hostile spirits",
+   "native": "kamaks kalaks",
+   "second": {
+    "20": {
+     "read": "kalaks,¹ —",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "described before.² It appears from this that these names do not always signify"
+  },
+  "26": {
+   "text": "a thing harmful and evil, like the Yakut word abasyˊ.³",
+   "native": "abasyˊ",
+   "resolved": "ˊ = U+02CA",
+   "language": {
+    "abasyˊ": "sah"
+   },
+   "meaning": {
+    "abasyˊ": "a thing harmful and evil"
+   },
+   "second": {
+    "92": {
+     "read": "abasyˊ.³",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "In distinction from the evil spirits, this class of “charm-guardians” are"
+  },
+  "28": {
+   "text": "often called otkamak, or okkamak; that is, “wooden kamak.” By the Maritime",
+   "native": "otkamak okkamak kamak",
+   "meaning": {
+    "otkamak": "wooden kamak",
+    "okkamak": "wooden kamak"
+   },
+   "second": {
+    "23": {
+     "read": "otkamak, or",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "39": {
+     "read": "okkamak;",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "Koryak, the most important place among the wooden kamaks is assigned to",
+   "native": "kamaks"
+  },
+  "30": {
+   "text": "the one considered as guardian of the inhabited place. It cannot, however,"
+  },
+  "31": {
+   "text": "be called “guardian of the village,” in the sense of guardian of the commu-"
+  },
+  "32": {
+   "text": "nity, since the social organization of the Koryak is so loose that the term"
+  },
+  "33": {
+   "text": "“community” cannot very well be applied. The wooden kamak (okkamak) is",
+   "native": "kamak okkamak",
+   "meaning": {
+    "okkamak": "wooden kamak"
+   },
+   "second": {
+    "89": {
+     "read": "(okkamak) is",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "considered rather as a guardian of the habitation. He is also called Nɪmyoˊlhɪn,",
+   "native": "Nɪmyoˊlhɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "meaning": {
+    "Nɪmyoˊlhɪn": "habitation"
+   },
+   "second": {
+    "93": {
+     "read": "Nɪmyoˊlhɪn,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "which signifies “habitation,” and he appears as a guardian or master of it."
+  },
+  "36": {
+   "text": "The “guardian of the habitation” has the shape of a post, tapering at"
+  },
+  "37": {
+   "text": "the top, and sometimes forked, the thinner branch representing the arm of"
+  },
+  "38": {
+   "text": "the charm. It is located close to the village, usually on a hill overlooking"
+  },
+  "39": {
+   "text": "¹ The Koryak plural of kamak is kaˊmaku. Since kamak has been used with an English plural (Bogoras,",
+   "native": "kamak kaˊmaku",
+   "resolved": "ˊ = U+02CA",
+   "language": {
+    "kamak": "kpy",
+    "kaˊmaku": "kpy"
+   },
+   "breakdown": {
+    "kaˊmaku": "Koryak plural of kamak"
+   },
+   "second": {
+    "36": {
+     "read": "kaˊmaku.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "Anthropologist, p. 631), the English plural has been used here."
+  },
+  "41": {
+   "text": "² See p. 27."
+  },
+  "42": {
+   "text": "³ Abasyˊ (pl. abasylaˊr) means not only “evil spirit,” corresponding to the Koryak kala or to the Chuk-",
+   "native": "Abasyˊ abasylaˊr kala",
+   "resolved": "ˊ = U+02CA",
+   "language": {
+    "Abasyˊ": "sah",
+    "abasylaˊr": "sah",
+    "kala": "kpy"
+   },
+   "meaning": {
+    "Abasyˊ": "not only “evil spirit,” but everything harmful in nature"
+   },
+   "breakdown": {
+    "abasylaˊr": "pl."
+   },
+   "note": "footnote mark 3 worn away at start of note; supplied",
+   "class": "print",
+   "as_printed": {
+    "kala": "printed kala (a, not u)"
+   },
+   "second": {
+    "82": {
+     "read": "kala or to",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "4": {
+     "read": "Abasyˊ (pl.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "18": {
+     "read": "pl. abasylaˊr) means",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "43": {
+   "text": "chee kele, but everything harmful in nature.",
+   "native": "kele",
+   "language": {
+    "kele": "ckt"
+   },
+   "second": {
+    "17": {
+     "read": "kele,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

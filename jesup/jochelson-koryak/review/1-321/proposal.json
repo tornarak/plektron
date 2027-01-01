@@ -1,0 +1,188 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "277"
+  },
+  "2": {
+   "text": "to go home. Take me back, and let your sister go with me. We shall live"
+  },
+  "3": {
+   "text": "there together.” The brothers of Driftwood-Woman consented, and took them"
+  },
+  "4": {
+   "text": "across the sea. When they arrived, Fog-Man asked Yiñeˊa-ñeˊut, “Where is",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "5": {
+   "text": "our daughter?” She answered, “When we were picking berries, I sent her to"
+  },
+  "6": {
+   "text": "Strong-One for food, and she never came back.”"
+  },
+  "7": {
+   "text": "Behind a high ridge of mountains, far away from the sea, lived two"
+  },
+  "8": {
+   "text": "brothers with their mother. One was called Wolf-Man (Eᵋhɪˊmtɪlaᵋn); the other,",
+   "native": "Eᵋhɪˊmtɪlaᵋn",
+   "resolved": "ᵋ = U+1D4B | ɪ = U+026A | ˊ = U+02CA",
+   "second": {
+    "76": {
+     "read": "(Eᵋhɪˊmtɪlaᵋn);",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "Hathope.¹ Wolf-Man was a shaman. Once he said to his brother, “I see"
+  },
+  "10": {
+   "text": "that beyond the mountain-ridge near the sea, in Big-Raven’s country, a dead"
+  },
+  "11": {
+   "text": "girl is lying in a crevice in the ground. I will go there, bring her to life,"
+  },
+  "12": {
+   "text": "and you shall marry her.” The brothers crossed the mountain-ridge, ran down"
+  },
+  "13": {
+   "text": "to the crevice, and found the dead girl, whom Wolf-Man revived. Thereupon"
+  },
+  "14": {
+   "text": "Hathope married her. Then Wolf-Man wanted to go home; but Hathope"
+  },
+  "15": {
+   "text": "said, “Let us live for a while in my wife’s country before she leaves it forever.”"
+  },
+  "16": {
+   "text": "Thus it happened that they staid and lived some time in Big-Raven’s country."
+  },
+  "17": {
+   "text": "One day Big-Raven said to his son Big-Light, “Take your sister Čan˙aˊi-",
+   "native": "Čan˙aˊi-",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA",
+   "as_printed": {
+    "Čan˙aˊi-": "Čan˙aˊi- with line-end hyphen; ñaˊut continues on line 18",
+    "Čan˙aˊiñaˊut": "Čan˙aˊi- at end of line 17 plus ñaˊut at head of line 18, hyphen printed at line break"
+   },
+   "second": {
+    "94": {
+     "read": "Čan˙aˊi-",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "93": {
+     "read": "Čan˙aˊi-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "ñaˊut, your nephew Born-again, and your niece Yellow-Woman, and go hunting",
+   "native": "ñaˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "19": {
+   "text": "wild reindeer. Yonder are many reindeer.” Big-Light obeyed his father’s"
+  },
+  "20": {
+   "text": "orders. He reached the hunting-ground accompanied by his sister, his nephew,"
+  },
+  "21": {
+   "text": "and his niece, and built an earth lodge. There they spent the night, and on"
+  },
+  "22": {
+   "text": "the following morning Big-Light went hunting. Čan˙aˊi-ñaˊut, Born-again, and",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "23": {
+   "text": "Yellow-Woman remained in the lodge. After Big-Light had left, Čan˙aˊi-ñaˊut",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "24": {
+   "text": "went outside, walked off some distance from the house, and discovered two"
+  },
+  "25": {
+   "text": "men, and a girl between them. One of the men was beating the drum, singing,"
+  },
+  "26": {
+   "text": "and saying repeatedly, “To-day my wife sees her land for the last time. Soon"
+  },
+  "27": {
+   "text": "we shall leave here, and she will not see this country again.” Čan˙aˊi-ñaˊut",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "28": {
+   "text": "thought to herself, “I will go nearer, and see what kind of people they are;”"
+  },
+  "29": {
+   "text": "but as soon as she approached, they jumped up and started to run. Čan˙aˊi-",
+   "native": "Čan˙aˊi-",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "30": {
+   "text": "ñaˊut looked, and saw two wolves running away and a woman behind them.",
+   "native": "ñaˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "31": {
+   "text": "Čan˙aˊi-ñaˊut ran home, called Born-again and Yellow-Woman, and said to",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "32": {
+   "text": "them, “I do not know what it is that I have seen. First three persons were"
+  },
+  "33": {
+   "text": "sitting on the ground. One of them was singing. As soon as I went near,"
+  },
+  "34": {
+   "text": "the two men turned into wolves and ran away, followed by the woman.”"
+  },
+  "35": {
+   "text": "Big-Light killed a wild reindeer. Suddenly he heard a voice. Some one"
+  },
+  "36": {
+   "text": "was singing. “I will go and see who is singing there,” said Big-Light to"
+  },
+  "37": {
+   "text": "himself. He went; and when he came near enough, he understood the words"
+  },
+  "38": {
+   "text": "of the song: “My brother has revived a girl, I married her. Now she sees"
+  },
+  "39": {
+   "text": "her country for the last time. Soon we shall leave for our own country.”"
+  },
+  "40": {
+   "text": "Big-Light came up closer, and saw two men on the ground, and a woman"
+  },
+  "41": {
+   "text": "between them. He looked at the woman, and thought, “How much she"
+  },
+  "42": {
+   "text": "resembles my sister Yiñeˊa-ñeˊut!” Suddenly the men became wolves, ran",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "43": {
+   "text": "¹ A name of the wolf which is used only in myths; also Athap.",
+   "second": {
+    "2": {
+     "read": "1 A",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

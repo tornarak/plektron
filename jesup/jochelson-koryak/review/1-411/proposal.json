@@ -1,0 +1,271 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "367"
+  },
+  "2": {
+   "text": "The same episode (BOAS, Chinook Texts, p. 56)."
+  },
+  "3": {
+   "text": "Coast of Southern British Columbia. — Three travellers pretend to eat reptiles, while they"
+  },
+  "4": {
+   "text": "conceal them under their blankets (BOAS, Indianische Sagen, p. 120)."
+  },
+  "5": {
+   "text": "8. Big-Raven or Emeˊmqut pulls out a post to which the dogs used to be tied, and a herd of rein-",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "6": {
+   "text": "deer come out (pp. 143, 164, 187)."
+  },
+  "7": {
+   "text": "West Coast of Hudson Bay. — A spirit makes a hole in the ground with his spear, and"
+  },
+  "8": {
+   "text": "caribou jump out (BOAS, Baffin-Land Eskimo, p. 306)."
+  },
+  "9": {
+   "text": "Athapascan. — The Raven keeps caribou in his tent (PETITOT, pp. 154, 380).",
+   "second": {
+    "73": {
+     "read": "tent (Petitot, pp.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "Algonquin. — A similar episode (KROEBER, Cheyenne Tales, Journal of American Folk-Lore,"
+  },
+  "11": {
+   "text": "Vol. XII, p. 47)."
+  },
+  "12": {
+   "text": "9. Big-Raven urinates, and the flood-tide sets in (p. 206)."
+  },
+  "13": {
+   "text": "Rain comes from the vulva of The-One-on-High’s wife (p. 142)."
+  },
+  "14": {
+   "text": "Athapascan. — Enno-Guhin or some other person urinates, and makes a river (PETITOT,",
+   "native": "Enno-Guhin",
+   "second": {
+    "94": {
+     "read": "(Petitot,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "22": {
+     "read": "— Enno-Guhin or",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "pp. 34, 41, 138)."
+  },
+  "16": {
+   "text": "Cumberland Sound. — One girl stamps on the ice and makes thunder; another urinates"
+  },
+  "17": {
+   "text": "and thus makes rain (BOAS, Baffin-Land Eskimo, p. 175)."
+  },
+  "18": {
+   "text": "British Columbia. — The Old Man makes rain by urinating (TEIT, Thompson Indians, p. 341)."
+  },
+  "19": {
+   "text": "Central Eskimo. — One of three sisters makes rain by urinating (BOAS, Central Eskimo,"
+  },
+  "20": {
+   "text": "p. 600)."
+  },
+  "21": {
+   "text": "10. Yiñeˊa-ñeˊut marries a stick or a tree (pp. 255, 256).",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "22": {
+   "text": "Fog-Man marries Driftwood-Woman, who then turns into driftwood (p. 275)."
+  },
+  "23": {
+   "text": "Coast of Alaska. — A trunk of driftwood is the husband of all the women of a village"
+  },
+  "24": {
+   "text": "(BOAS, Indianische Sagen, p. 321).",
+   "as_printed": {
+    "Sagen": "a single S, Sagen"
+   },
+   "second": {
+    "63": {
+     "read": "Sagen,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "64": {
+     "read": "Sagen,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "Cumberland Sound. — “A large piece of driftwood, which is a young woman’s husband”"
+  },
+  "26": {
+   "text": "(BOAS, Baffin-Land Eskimo, p. 185)."
+  },
+  "27": {
+   "text": "Central Eskimo. — Kiviung finds a woman who lives all alone with her daughter. Her",
+   "native": "Kiviung",
+   "second": {
+    "26": {
+     "read": "Kiviung",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "son-in-law is a log of driftwood which has four boughs (BOAS, Central Eskimo, p. 623)."
+  },
+  "29": {
+   "text": "OLD-WORLD AND INDIAN ELEMENTS."
+  },
+  "30": {
+   "text": "1. Emeˊmqut says to his wives, “If my lance should shed tears, then I am no longer among the",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "31": {
+   "text": "living” (p. 147)."
+  },
+  "32": {
+   "text": "European. — The life-token occurs very often in European tales."
+  },
+  "33": {
+   "text": "Mongol-Turk. — Seven travellers are going to separate. Each one of them plants a tree,"
+  },
+  "34": {
+   "text": "which will wither as soon as the owner dies (POTANIN, Voyage of 1884-86, pp. 145, 147)."
+  },
+  "35": {
+   "text": "Athapascan. — A giant gives a staff to a young man, and tells him that the staff will break"
+  },
+  "36": {
+   "text": "in twain as soon as he dies (BOAS, Traditions of the Ts’ets’āˊut, p. 44).",
+   "native": "Ts’ets’āˊut",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+   "second": {
+    "81": {
+     "read": "the Ts’ets’āˊut, p.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "The good giant tells the hero that the clouds will be dyed with his blood, and the sky will"
+  },
+  "38": {
+   "text": "become red, as soon as he is vanquished by the race of bad giants (PETITOT, p. 138)."
+  },
+  "39": {
+   "text": "2. One-sided guardian (pp. 37, 39, 40)."
+  },
+  "40": {
+   "text": "Gilyak. — One-sided idol (SCHRENCK, II, p. 743; Plate LIV, Fig. 4)."
+  },
+  "41": {
+   "text": "Tungus. — Two one-sided strong men (tale recorded by the author in manuscript)."
+  },
+  "42": {
+   "text": "Russianized Yukaghir. — Tale of a one-sided man (BOGORAS, Anthropologist, p. 681)."
+  },
+  "43": {
+   "text": "Coast of Northern British Columbia. — One-sided man Kasāˊno (BOAS, Indianische Sagen,",
+   "native": "Kasāˊno",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+   "as_printed": {
+    "BOAS": "small capitals, printed B O A S"
+   },
+   "second": {
+    "74": {
+     "read": "(Boas,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "69": {
+     "read": "Kasāˊno (Boas,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "44": {
+   "text": "p. 256).",
+   "as_printed": {
+    "p. 256).": "a full stop after the closing parenthesis"
+   },
+   "second": {
+    "50": {
+     "read": "p. 256).",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "68": {
+     "read": "256).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "45": {
+   "text": "Athapascan. — The one-sided monster Edzil’ (PETITOT, p. 363).",
+   "native": "Edzil’",
+   "second": {
+    "72": {
+     "read": "Edzil’ (Petitot,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "46": {
+   "text": "3. The daughter of the kamak defecates beads and copper rings (p. 324).",
+   "native": "kamak"
+  },
+  "47": {
+   "text": "Mongol-Turk. — A girl produces beads when blowing her nose (KHUDYAKOFF, p. 88)."
+  },
+  "48": {
+   "text": "A hero vomits and defecates gold (POTANIN, II, p. 164)."
+  },
+  "49": {
+   "text": "Yukaghir. — A hero’s horse defecates silver coins (JOCHELSON, Yukaghir Materials, p. 52).",
+   "as_printed": {
+    "JOCHELSON": "small capitals, printed J O C H E L S O N"
+   },
+   "second": {
+    "62": {
+     "read": "(Jochelson,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "50": {
+   "text": "Coast of Northern British Columbia. — A woman pretends to defecate copper pins (BOAS,"
+  },
+  "51": {
+   "text": "Indianische Sagen, p. 226)."
+  },
+  "52": {
+   "text": "Coast of Southern British Columbia. — Qāˊix’s son defecates copper (Ibid., p. 73).",
+   "native": "Qāˊix’s",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+   "second": {
+    "50": {
+     "read": "Qāˊix’s",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{"ref": "1-268",
+ "reviewed": {"file": "mz/zones/koryak-1-268.xml", "bands_sha256": "66c1084f53e253f2b93b0e4f8d458801335b6d0d0e2c4b7aaf05a5f7da543cdf",
+              "lines_sha256": "bac1138ea43e569aa078365683c15d74654531d707fe93afa5b6fb8c6251cf09"},
+ "bands": 7,
+ "edits": [
+   {"op": "add", "y0": 6083, "y1": 6291, "label": "MainZone-Other",
+    "why": "Lines 40-41, the 'Told by Navaquˊt, a Maritime Koryak woman, in the village of Kuel, March, 1901.' attribution under tale 65, lie in no band; the convention gives 'Told by …' under a tale a MainZone-Other band of its own, its second line with it."}
+ ],
+ "notes": [],
+ "questions": []}

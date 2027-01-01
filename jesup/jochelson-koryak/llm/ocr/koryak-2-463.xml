@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-463.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-2-463.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-463" HPOS="1200" VPOS="1183" WIDTH="3564" HEIGHT="5377"><TextLine ID="mz_2-463_l1" HPOS="2375" VPOS="1183" WIDTH="1214" HEIGHT="108" BASELINE="2380 1252 3589 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2384 1217 2380 1252 2375 1287 3580 1291 3589 1261 3589 1187 2419 1183 2384 1217"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l2" HPOS="4560" VPOS="1183" WIDTH="200" HEIGHT="130" BASELINE="4560 1261 4760 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4560 1183 4760 1183 4760 1313 4560 1313"/>
+                        </Shape>
+                        <String CONTENT="791"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l3" HPOS="1218" VPOS="1386" WIDTH="3546" HEIGHT="109" BASELINE="1218 1456 4764 1456" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 1456 1218 1495 4764 1495 4764 1456 4760 1386 1218 1391 1218 1456"/>
+                        </Shape>
+                        <String CONTENT="detachments equal to the one led by Pavlutsky against Paren, the result of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l4" HPOS="1218" VPOS="1516" WIDTH="3537" HEIGHT="96" BASELINE="1218 1577 4755 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 1577 1218 1612 4751 1612 4755 1577 4747 1516 1218 1516 1218 1577"/>
+                        </Shape>
+                        <String CONTENT="such expeditions, considering the national character of the Koryak, would"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l5" HPOS="1213" VPOS="1633" WIDTH="3542" HEIGHT="100" BASELINE="1218 1698 4755 1689" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 1698 1218 1733 4751 1724 4755 1689 4747 1633 1213 1633 1218 1698"/>
+                        </Shape>
+                        <String CONTENT="have been a complete depopulation of the country. Fortunately the Russians"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l6" HPOS="1218" VPOS="1763" WIDTH="3537" HEIGHT="87" BASELINE="1218 1819 4755 1819" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 1819 1218 1850 4751 1850 4755 1819 4751 1763 1218 1763 1218 1819"/>
+                        </Shape>
+                        <String CONTENT="were not in a position to do that. To equip and send a party of a few"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l7" HPOS="1218" VPOS="1867" WIDTH="3537" HEIGHT="104" BASELINE="1218 1941 4755 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 1941 1218 1971 4751 1971 4755 1941 4751 1880 1218 1867 1218 1941"/>
+                        </Shape>
+                        <String CONTENT="hundred men to the extreme northeast of Siberia, as was occasionally done"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l8" HPOS="1218" VPOS="1988" WIDTH="3533" HEIGHT="105" BASELINE="1218 2058 4751 2058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 2058 1218 2093 4751 2093 4751 2058 4751 1997 1218 1988 1218 2058"/>
+                        </Shape>
+                        <String CONTENT="by the Government in expeditions like Shestakoff’s and Pavlutsky’s, was an"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l9" HPOS="1209" VPOS="2093" WIDTH="3542" HEIGHT="117" BASELINE="1213 2179 4751 2171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2179 1213 2210 4747 2201 4751 2171 4742 2114 2995 2093 2991 2093 2735 2114 1348 2097 1343 2097 1209 2119 1213 2179"/>
+                        </Shape>
+                        <String CONTENT="enterprise connected with great difficulties; and if the men had to be trans-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l10" HPOS="1209" VPOS="2214" WIDTH="3542" HEIGHT="130" BASELINE="1213 2301 4751 2288" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2301 1213 2344 4747 2322 4751 2288 4742 2231 2393 2214 2388 2214 2384 2214 2293 2236 1382 2218 1378 2218 1209 2240 1213 2301"/>
+                        </Shape>
+                        <String CONTENT="ported from European Russia, the expense was very great. Besides arms"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l11" HPOS="1209" VPOS="2335" WIDTH="3542" HEIGHT="113" BASELINE="1213 2418 4751 2409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2418 1213 2448 4747 2439 4751 2409 4742 2335 1348 2335 1343 2335 1209 2357 1213 2418"/>
+                        </Shape>
+                        <String CONTENT="and ammunition, the Cossacks had to carry with them large transports of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l12" HPOS="1209" VPOS="2457" WIDTH="3542" HEIGHT="125" BASELINE="1213 2539 4751 2530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2539 1213 2582 4747 2565 4751 2530 4742 2465 1417 2457 1413 2457 1209 2478 1213 2539"/>
+                        </Shape>
+                        <String CONTENT="provisions and clothing. The provisions had to be renewed every year, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l13" HPOS="1213" VPOS="2595" WIDTH="3542" HEIGHT="96" BASELINE="1213 2656 4755 2656" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2656 1213 2691 4755 2691 4755 2656 4751 2595 1213 2595 1213 2656"/>
+                        </Shape>
+                        <String CONTENT="were transported on horses, dogs, and reindeer across absolutely desert and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l14" HPOS="1205" VPOS="2695" WIDTH="3542" HEIGHT="117" BASELINE="1209 2777 4747 2769" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 2777 1209 2812 4742 2812 4747 2769 4738 2712 1265 2695 1261 2695 1257 2695 1205 2712 1209 2777"/>
+                        </Shape>
+                        <String CONTENT="almost inaccessible localities. The peoples of the Yakut territory through"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l15" HPOS="1209" VPOS="2816" WIDTH="3538" HEIGHT="117" BASELINE="1213 2890 4747 2903" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2890 1209 2916 4738 2933 4747 2903 4742 2842 3567 2816 3563 2816 1213 2825 1213 2890"/>
+                        </Shape>
+                        <String CONTENT="which the soldiers and transports passed were ruined by these expeditions;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l16" HPOS="1205" VPOS="2929" WIDTH="3546" HEIGHT="117" BASELINE="1209 3016 4751 3007" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3016 1209 3046 4747 3037 4751 3007 4742 2951 3004 2929 3000 2929 2995 2929 2991 2929 2960 2951 1248 2933 1244 2933 1239 2933 1235 2933 1205 2946 1209 3016"/>
+                        </Shape>
+                        <String CONTENT="their animals would die from exhaustion, and the men would succumb to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l17" HPOS="1205" VPOS="3050" WIDTH="3546" HEIGHT="117" BASELINE="1209 3137 4751 3128" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3137 1209 3167 4747 3159 4751 3128 4742 3072 2978 3050 2973 3050 2969 3050 2965 3050 2930 3072 1248 3055 1244 3055 1239 3055 1235 3055 1205 3068 1209 3137"/>
+                        </Shape>
+                        <String CONTENT="diseases. When the soldiers, after a hard journey of two or three years, at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l18" HPOS="1205" VPOS="3167" WIDTH="3546" HEIGHT="126" BASELINE="1209 3258 4751 3250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3258 1209 3293 4747 3284 4751 3250 4742 3189 3117 3167 3112 3167 2887 3193 1205 3193 1209 3258"/>
+                        </Shape>
+                        <String CONTENT="last reached their destination, they had to face a rough climate and innumerable"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l19" HPOS="1213" VPOS="3315" WIDTH="3534" HEIGHT="103" BASELINE="1213 3375 4747 3375" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 3375 1213 3418 4747 3414 4747 3375 4747 3315 1213 3315 1213 3375"/>
+                        </Shape>
+                        <String CONTENT="privations and dangers. The provisions for the garrisons of remote fortresses,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l20" HPOS="1218" VPOS="3431" WIDTH="3533" HEIGHT="100" BASELINE="1218 3496 4751 3496" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 3496 1218 3531 4751 3531 4751 3496 4747 3431 1218 3431 1218 3496"/>
+                        </Shape>
+                        <String CONTENT="which had to be supplied from Yakutsk, were often not sent at all, or arrived"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l21" HPOS="1205" VPOS="3544" WIDTH="3542" HEIGHT="104" BASELINE="1209 3618 4747 3605" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3618 1209 3648 4742 3639 4747 3605 4734 3544 1205 3548 1209 3618"/>
+                        </Shape>
+                        <String CONTENT="in insufficient quantities or imperfect condition. The Cossacks were forced"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l22" HPOS="1205" VPOS="3648" WIDTH="3542" HEIGHT="139" BASELINE="1209 3735 4747 3726" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3735 1209 3765 2263 3765 2488 3787 2492 3787 2497 3787 2501 3787 2531 3765 3455 3782 3459 3782 3463 3782 3468 3782 3498 3761 3884 3761 4257 3782 4261 3782 4265 3782 4270 3782 4300 3761 4517 3782 4521 3782 4526 3782 4530 3782 4560 3761 4669 3782 4673 3782 4677 3782 4747 3756 4747 3726 4738 3670 2978 3648 2973 3648 2969 3648 2926 3670 1378 3652 1374 3652 1205 3674 1209 3735"/>
+                        </Shape>
+                        <String CONTENT="to hunt and fish for food, and not infrequently suffered hunger; when not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l23" HPOS="1209" VPOS="3795" WIDTH="3538" HEIGHT="113" BASELINE="1209 3852 4747 3852" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3852 1209 3882 2215 3882 2284 3904 2289 3904 2293 3908 2783 3908 2783 3904 2787 3904 2791 3904 2822 3882 2965 3904 2969 3904 2973 3904 3065 3882 3225 3904 3229 3904 3351 3882 3407 3904 3411 3904 3416 3904 3702 3882 3763 3904 3767 3904 3771 3904 3776 3904 3862 3882 4647 3904 4651 3904 4656 3904 4747 3878 4747 3852 4742 3795 1209 3795 1209 3852"/>
+                        </Shape>
+                        <String CONTENT="under cover of the fortifications, they were always in danger of sudden"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l24" HPOS="1205" VPOS="3917" WIDTH="3542" HEIGHT="91" BASELINE="1205 3973 4747 3973" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3973 1205 4008 4747 4008 4747 3973 4747 3917 1205 3917 1205 3973"/>
+                        </Shape>
+                        <String CONTENT="attacks; and the results attained at the cost of such exertion were that an"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l25" HPOS="1209" VPOS="4034" WIDTH="3538" HEIGHT="95" BASELINE="1209 4090 4747 4090" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4090 1209 4129 4742 4129 4747 4090 4742 4034 1209 4034 1209 4090"/>
+                        </Shape>
+                        <String CONTENT="army which had to conquer a people resisting Russia’s power was limited in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l26" HPOS="1205" VPOS="4151" WIDTH="3533" HEIGHT="95" BASELINE="1209 4216 4738 4207" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4216 1209 4246 4734 4246 4738 4207 4729 4151 1205 4151 1209 4216"/>
+                        </Shape>
+                        <String CONTENT="its military operations to a period of from three to four months a year."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l27" HPOS="1209" VPOS="4251" WIDTH="3538" HEIGHT="112" BASELINE="1209 4333 4747 4333" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4333 1209 4363 4742 4363 4747 4333 4742 4277 4478 4277 4439 4251 4434 4251 4430 4251 4426 4251 4278 4277 4105 4277 4075 4251 4070 4251 4066 4251 4062 4251 4057 4251 4001 4277 3810 4277 3780 4251 3776 4251 3771 4251 3767 4251 3585 4272 3208 4251 3203 4251 3199 4251 3138 4272 3013 4251 3008 4251 3004 4251 2947 4272 2783 4251 2778 4251 2666 4272 1209 4264 1209 4333"/>
+                        </Shape>
+                        <String CONTENT="During that period one or another detachment would attack a village or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l28" HPOS="1200" VPOS="4381" WIDTH="3547" HEIGHT="121" BASELINE="1205 4446 4747 4454" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4446 1200 4480 1222 4498 1226 4498 1231 4498 1235 4498 2874 4480 2995 4502 3000 4502 4742 4480 4747 4454 4742 4394 1205 4381 1205 4446"/>
+                        </Shape>
+                        <String CONTENT="infuse terror into several villages, only to retreat for an entire year to its"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l29" HPOS="1205" VPOS="4515" WIDTH="3537" HEIGHT="91" BASELINE="1205 4576 4742 4576" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4576 1205 4606 4738 4606 4742 4576 4738 4515 1205 4515 1205 4576"/>
+                        </Shape>
+                        <String CONTENT="fortress, leaving the state of the country unchanged. We have seen that such"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l30" HPOS="1205" VPOS="4602" WIDTH="3537" HEIGHT="125" BASELINE="1209 4697 4742 4684" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4697 1209 4727 4738 4723 4742 4684 4729 4619 4205 4623 4092 4602 4088 4602 3893 4623 3758 4602 3754 4602 3750 4602 3745 4602 3715 4628 3463 4628 3416 4606 3411 4606 3407 4606 3234 4628 3173 4606 3169 4606 3164 4606 2904 4628 2744 4606 2739 4606 2475 4628 2401 4606 2397 4606 2393 4606 1578 4632 1456 4610 1452 4610 1205 4636 1209 4697"/>
+                        </Shape>
+                        <String CONTENT="was the case in Pavlutsky’s expedition against Paren. His position in regard"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l31" HPOS="1200" VPOS="4723" WIDTH="3538" HEIGHT="121" BASELINE="1205 4814 4738 4805" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4814 1205 4844 4734 4836 4738 4805 4729 4749 3628 4723 3624 4723 3619 4723 3563 4745 3377 4723 3372 4723 3208 4745 3147 4723 3143 4723 3138 4723 3134 4723 3060 4745 3000 4723 2995 4723 2991 4723 2839 4749 2722 4727 2718 4727 2713 4727 2653 4749 2093 4727 2089 4727 2085 4727 1994 4749 1686 4727 1682 4727 1491 4749 1382 4727 1378 4727 1200 4753 1205 4814"/>
+                        </Shape>
+                        <String CONTENT="to the attainment of his end — the subjection of the Chukchee and Koryak —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l32" HPOS="1209" VPOS="4870" WIDTH="3538" HEIGHT="96" BASELINE="1209 4931 4747 4931" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4931 1209 4966 4742 4966 4747 4931 4742 4870 1209 4870 1209 4931"/>
+                        </Shape>
+                        <String CONTENT="was especially hopeless; for, after the death of Shestakoff, he had to fight"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l33" HPOS="1209" VPOS="4979" WIDTH="3533" HEIGHT="104" BASELINE="1209 5048 4742 5048" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5048 1209 5083 4742 5083 4742 5048 4742 4992 1209 4979 1209 5048"/>
+                        </Shape>
+                        <String CONTENT="both peoples, each of whom it was hard enough to keep in check to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l34" HPOS="1205" VPOS="5113" WIDTH="3542" HEIGHT="87" BASELINE="1205 5169 4747 5169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5169 1205 5200 4747 5200 4747 5169 4747 5113 1205 5113 1205 5169"/>
+                        </Shape>
+                        <String CONTENT="degree prescribed by the Government in accordance with the recommen-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l35" HPOS="1200" VPOS="5217" WIDTH="3538" HEIGHT="104" BASELINE="1205 5278 4738 5291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5278 1200 5308 4729 5321 4738 5291 4734 5230 1205 5217 1205 5278"/>
+                        </Shape>
+                        <String CONTENT="dations of the Siberian rulers. Another impediment to Pavlutsky’s military"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l36" HPOS="1200" VPOS="5343" WIDTH="3542" HEIGHT="99" BASELINE="1205 5408 4742 5399" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5408 1205 5442 4738 5434 4742 5399 4729 5343 1200 5347 1205 5408"/>
+                        </Shape>
+                        <String CONTENT="operations against the Koryak was the fact that he had his headquarters at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l37" HPOS="1205" VPOS="5447" WIDTH="3537" HEIGHT="117" BASELINE="1209 5529 4742 5520" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5529 1209 5564 4738 5555 4742 5520 4734 5464 1248 5447 1244 5447 1239 5447 1235 5447 1205 5460 1209 5529"/>
+                        </Shape>
+                        <String CONTENT="the fortress Anadyrsk, which was about four hundred miles distant from the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l38" HPOS="1205" VPOS="5559" WIDTH="3537" HEIGHT="122" BASELINE="1209 5642 4742 5650" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5642 1205 5672 4734 5681 4742 5650 4738 5590 4595 5564 4591 5564 4586 5564 4521 5585 4456 5564 4452 5564 4005 5564 4001 5564 3997 5564 3992 5564 3966 5585 3914 5564 3910 5564 3906 5564 3901 5564 3828 5585 3320 5564 3316 5564 3156 5585 3073 5564 3069 5564 3065 5564 3060 5564 3008 5585 2943 5559 2939 5559 2934 5559 2761 5581 2583 5559 2579 5559 2575 5559 2523 5585 2128 5585 2098 5559 2093 5559 2089 5559 2085 5559 2080 5559 2033 5581 1842 5559 1838 5559 1833 5559 1738 5581 1625 5559 1621 5559 1209 5572 1209 5642"/>
+                        </Shape>
+                        <String CONTENT="Bay of Penshina, the nearest bay of the Sea of Okhotsk. In Pavlutsky’s time"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l39" HPOS="1205" VPOS="5694" WIDTH="3533" HEIGHT="108" BASELINE="1209 5763 4738 5772" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5763 1205 5793 4729 5802 4738 5772 4734 5707 1209 5694 1209 5763"/>
+                        </Shape>
+                        <String CONTENT="Kamchatka no longer depended on Anadyrsk, and had its own administrators;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l40" HPOS="1200" VPOS="5806" WIDTH="3460" HEIGHT="117" BASELINE="1205 5889 4660 5880" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5889 1205 5923 4656 5915 4660 5880 4651 5824 1231 5806 1226 5806 1222 5806 1218 5806 1200 5815 1205 5889"/>
+                        </Shape>
+                        <String CONTENT="for at that time direct communication by sea with Okhotsk was maintained."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l41" HPOS="1417" VPOS="5945" WIDTH="3325" HEIGHT="95" BASELINE="1417 6006 4742 6006" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1417 6006 1417 6040 4742 6040 4742 6006 4738 5945 1417 5945 1417 6006"/>
+                        </Shape>
+                        <String CONTENT="On his return to Anadyrsk, after the Paren victory, Pavlutsky found"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l42" HPOS="1200" VPOS="6049" WIDTH="3538" HEIGHT="113" BASELINE="1205 6131 4738 6118" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 6131 1205 6162 4734 6149 4738 6118 4729 6053 1322 6049 1317 6049 1200 6071 1205 6131"/>
+                        </Shape>
+                        <String CONTENT="orders from Yakutsk to treat the aborigines more leniently, and to suspend"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l43" HPOS="1200" VPOS="6157" WIDTH="3534" HEIGHT="148" BASELINE="1205 6253 4734 6240" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 6253 1205 6279 1664 6305 1669 6305 1673 6305 1738 6283 1829 6305 1833 6305 1838 6305 2258 6283 2336 6305 2341 6305 2345 6305 2648 6300 2653 6300 2657 6300 2687 6279 3715 6296 3719 6296 3723 6296 3728 6296 3758 6274 4699 6296 4703 6296 4708 6296 4712 6296 4734 6274 4734 6240 4725 6183 4486 6157 4482 6157 4343 6179 4296 6157 4291 6157 4287 6157 4096 6179 4036 6157 4031 6157 4027 6157 3906 6179 3793 6157 3789 6157 3650 6179 3559 6157 3554 6157 3550 6157 3546 6157 3541 6157 3511 6183 3472 6162 3468 6162 3463 6162 3342 6183 3086 6162 3082 6162 3078 6162 3013 6188 2661 6188 2488 6162 2484 6162 2302 6188 1469 6166 1465 6166 1460 6166 1365 6188 1257 6166 1252 6166 1248 6166 1200 6188 1205 6253"/>
+                        </Shape>
+                        <String CONTENT="all military operations pending new orders. Finding his plans for future"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l44" HPOS="1205" VPOS="6279" WIDTH="2792" HEIGHT="138" BASELINE="1209 6361 3997 6370" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 6361 1205 6400 1226 6417 1231 6417 1235 6417 1239 6417 3992 6400 3997 6370 3997 6309 3923 6283 3919 6283 3593 6283 3589 6283 3585 6283 3580 6283 3580 6287 3559 6305 3476 6283 3472 6283 3468 6283 3463 6283 3398 6305 3147 6283 3143 6283 2991 6305 2965 6283 2960 6283 2956 6283 2778 6283 2774 6283 2605 6305 2475 6279 2471 6279 2245 6300 2210 6279 2206 6279 2202 6279 2197 6279 2193 6279 2111 6300 2063 6279 2059 6279 2054 6279 2050 6279 1963 6300 1942 6283 1942 6279 1937 6279 1933 6279 1929 6279 1924 6279 1872 6300 1786 6279 1781 6279 1777 6279 1773 6279 1729 6300 1513 6279 1508 6279 1209 6296 1209 6361"/>
+                        </Shape>
+                        <String CONTENT="campaigns checked, Pavlutsky resolved to leave for Yakutsk."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-463_l45" HPOS="1205" VPOS="6461" WIDTH="1608" HEIGHT="99" BASELINE="1205 6517 2813 6517" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 6517 1205 6560 2813 6560 2813 6517 2813 6461 1205 6461 1205 6517"/>
+                        </Shape>
+                        <String CONTENT="100—JESUP NORTH PACIFIC EXPED., VOL. VI, PART 2."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

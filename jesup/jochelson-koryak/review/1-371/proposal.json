@@ -1,0 +1,137 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "footnotes": {
+  "note": "The raised asterisk (*) after “Wife.” on line 2 marks a footnote whose note is not printed on this page (it is continued on a following page)."
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "XIV. — TALES OF THE KAMCHADAL."
+  },
+  "1": {
+   "text": "Villages of Tighiˊl, Uˊtkholoka, Kaˊvran, and Sedaˊnka.",
+   "native": "Tighiˊl Uˊtkholoka Kaˊvran Sedaˊnka",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "7": {
+     "read": "Villages of",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "48": {
+     "read": "Tighiˊl, Uˊtkholoka, Kaˊvran,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "91": {
+     "read": "Sedaˊnka.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "2": {
+   "text": "131. Kutq and his Wife.*",
+   "native": "Kutq",
+   "second": {
+    "87": {
+     "read": "Wife.*",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "It was in the time when Raven (Kutq) and his wife were living. Once",
+   "native": "Kutq"
+  },
+  "4": {
+   "text": "upon a time he asked her to go with him to gather eggs. Raven’s wife"
+  },
+  "5": {
+   "text": "attached a bullock to her sledge, and started on the journey. The old man"
+  },
+  "6": {
+   "text": "went afoot. The old woman drove her bullock for some time, when a Hare"
+  },
+  "7": {
+   "text": "ran across the trail, and said to her, “O granny! let me have a place on your"
+  },
+  "8": {
+   "text": "little sledge.” — “Where shall I put you? You will break my little sledge.” —"
+  },
+  "9": {
+   "text": "“If you will not give me a place, I shall eat you some day.” Then she let"
+  },
+  "10": {
+   "text": "him get on, and said, “Sit down here at the back.”"
+  },
+  "11": {
+   "text": "They went on, and met a Fox. “O granny! where are you going?” —"
+  },
+  "12": {
+   "text": "“I am going to look for eggs.” — “Let me sit down on your sledge, granny.” —"
+  },
+  "13": {
+   "text": "“Where shall I put you? You will break my little sledge.” — “If you do not"
+  },
+  "14": {
+   "text": "let me sit down, I shall eat you.” — “Well, then, take your place here on"
+  },
+  "15": {
+   "text": "the runner.”"
+  },
+  "16": {
+   "text": "After that they met a Wolf. “Where are you going, granny?” — “We"
+  },
+  "17": {
+   "text": "are going to look for eggs.” — “Take me with you, granny.” — “How can"
+  },
+  "18": {
+   "text": "I take you? You will break my little sledge.” — “If you do not take me,"
+  },
+  "19": {
+   "text": "I shall eat you.” — “Well, then, take your seat here in the front.”"
+  },
+  "20": {
+   "text": "After that they met a Bear. “Take me with you, granny.” — “How"
+  },
+  "21": {
+   "text": "can I take you? You will break my sledge.” — “If you do not take me, I"
+  },
+  "22": {
+   "text": "shall eat you.” — “Well, then, sit down in front, on the curved shaft.”"
+  },
+  "23": {
+   "text": "They proceeded, and after a while the sledge broke down. The old"
+  },
+  "24": {
+   "text": "woman began to cry. Then she sent the Hare for a good straight stick to"
+  },
+  "25": {
+   "text": "replace the broken runner; but the Hare brought only a few willow-twigs."
+  },
+  "26": {
+   "text": "“Oh, you crazy thing! — Fox, you bring a new runner!” The Fox brought"
+  },
+  "27": {
+   "text": "her only a few thin, half-broken boughs. The old woman grew angry, and"
+  },
+  "28": {
+   "text": "sent the Wolf; but he brought an old piece of half-rotten aspen. Then she"
+  },
+  "29": {
+   "text": "scolded the Wolf, and sent the Bear; but he brought a tree-trunk all hollow within."
+  },
+  "30": {
+   "text": "Much as the old woman was averse to leaving her bullock, she had to"
+  },
+  "31": {
+   "text": "go herself. While she was away, the Wolf and the Bear killed the bullock,"
+  },
+  "32": {
+   "text": "and taking off the skin whole, without a cut in the abdomen, filled it with"
+  },
+  "33": {
+   "text": "[327]"
+  }
+ }
+}

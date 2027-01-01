@@ -1,0 +1,9 @@
+{"ref": "1-052",
+ "reviewed": {"file": "mz/zones/koryak-1-052.xml", "bands_sha256": "77eca81512e290d88fa7f0e04547639f0255a693345e4da9deb2616dbb750414",
+              "lines_sha256": "8ec2b13285c1f4dbd634fbc19481910ff4bd65f7e3cd9fce0627e924198cde40"},
+ "bands": 5,
+ "edits": [
+   {"op": "split", "line": 16, "label": "MainZone-P", "why": "line 16 'The other functions…' has an opening indent (~220 px, hpos 1579 vs 1354 on line 17), a paragraph start inside band 4, so band 4 splits here into a new MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

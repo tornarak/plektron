@@ -1,0 +1,194 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "463"
+  },
+  "2": {
+   "text": "dwellings found on the islands of Yezo and Saghalin will be discussed in"
+  },
+  "3": {
+   "text": "Chapter X, in the section on ancient pottery of the Koryak."
+  },
+  "4": {
+   "text": "I stated before that Koryak underground houses no longer exist in"
+  },
+  "5": {
+   "text": "Gishiga Bay; but remains of such ancient dwellings may be seen on the"
+  },
+  "6": {
+   "text": "shores and islands of Gishiga Bay and the Okhotsk Sea as far as the village"
+  },
+  "7": {
+   "text": "of Yamsk, and possibly still farther south."
+  },
+  "8": {
+   "text": "A link between these remains and those of former Gilyak-Ainu earth"
+  },
+  "9": {
+   "text": "dwellings and their present underground houses seems to be found in the"
+  },
+  "10": {
+   "text": "ruins of such dwellings on the banks of the lower course of the Amur River"
+  },
+  "11": {
+   "text": "and at its mouth,¹ which may also be ascribed to the ancient Gilyak."
+  },
+  "12": {
+   "text": "Returning to the Arctic palæ-Asiatics, we find that the ancient Yukaghir"
+  },
+  "13": {
+   "text": "had underground houses.² We shall discuss these dwellings in greater detail"
+  },
+  "14": {
+   "text": "in the work devoted to the Yukaghir."
+  },
+  "15": {
+   "text": "The Chukchee, even the Maritime branch of the tribe, now make their"
+  },
+  "16": {
+   "text": "houses of reindeer-skins;³ but along the Arctic shore, from Cape Erri (or"
+  },
+  "17": {
+   "text": "Shelagski) to Bering Strait,⁴ and along the Chukchee shore of Bering Sea,"
+  },
+  "18": {
+   "text": "south of East Cape (or Chukotsky),⁵ remains of underground dwellings are"
+  },
+  "19": {
+   "text": "found. The frames of these houses were mainly of bone of whale, because"
+  },
+  "20": {
+   "text": "timber was not available."
+  },
+  "21": {
+   "text": "Wrangell, having heard from the Chukchee that these dwellings formerly"
+  },
+  "22": {
+   "text": "belonged to the Onkilon, assumed that they were left by the Eskimo who",
+   "native": "Onkilon"
+  },
+  "23": {
+   "text": "had lived on the Asiatic shore of the Arctic, but who subsequently wandered"
+  },
+  "24": {
+   "text": "off to America. It has been shown before (p. 407) that Onkilon is a wrongly",
+   "native": "Onkilon"
+  },
+  "25": {
+   "text": "recorded Chukchee-Koryak word, Añqalaᵋn (“maritime dweller”). Even now",
+   "native": "Añqalaᵋn",
+   "resolved": "ñ = n+U+0303 | ᵋ = U+1D4B",
+   "doubt": {
+    "Añqalaᵋn": "raised glyph could be ᵉ (U+1D49) rather than ᵋ (U+1D4B)"
+   },
+   "meaning": {
+    "Añqalaᵋn": "maritime dweller"
+   },
+   "second": {
+    "50": {
+     "read": "Añqalaᵋn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Añqalaᵋn": "no stress stroke printed"
+   }
+  },
+  "26": {
+   "text": "the Koryak and the Chukchee apply this name to every maritime inhabitant."
+  },
+  "27": {
+   "text": "This name, however, does not throw any light on the tribal relationship"
+  },
+  "28": {
+   "text": "of the dwellers."
+  },
+  "29": {
+   "text": "From the resemblance between the remains of subterranean dwellings on"
+  },
+  "30": {
+   "text": "the Asiatic shores of the Polar Sea and those found on the islands and the"
+  },
+  "31": {
+   "text": "northern shores of America, Markham⁶ has formed the theory that the Eskimo"
+  },
+  "32": {
+   "text": "emigrated into Greenland from Asia, the groundlessness of which theory has"
+  },
+  "33": {
+   "text": "been proved by Professor Boas.⁷",
+   "second": {
+    "90": {
+     "read": "Boas.⁷",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "Schrenck⁸ has suggested that the remains of underground houses along",
+   "second": {
+    "7": {
+     "read": "Schrenck⁸",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "¹ For the pits of ancient dwellings on the Amur River see B. Laufer, Die angeblichen Urvölker von Yezo",
+   "resolved": "ö = o+U+0308"
+  },
+  "36": {
+   "text": "und Sachalin (Centralblatt für Anthropologie, Ethnologie und Urgeschichte, Jena, Vol. V, pp. 321-330).",
+   "resolved": "ü = u+U+0308"
+  },
+  "37": {
+   "text": "² See Hedenstrom in the Siberian Messenger, p. 105, and in Fragments about Siberia, p. 97; Wrangell, I,"
+  },
+  "38": {
+   "text": "p. 7, II, p. 57; Müller, Sammlung, Russ. Gesch., III, p. 46; Pallas, Neue Nord. Beitr., I, pp. 234, 235.",
+   "resolved": "ü = u+U+0308"
+  },
+  "39": {
+   "text": "³ Bogoras, The Chukchee, Vol. VII, of this series, p. 178."
+  },
+  "40": {
+   "text": "⁴ Wrangell, II, pp. 220, 221; Nordenskiöld, I, pp. 403-406, 456.",
+   "resolved": "ö = o+U+0308"
+  },
+  "41": {
+   "text": "⁵ Bogoras, The Chukchee, Vol. VII, of this series, p. 180."
+  },
+  "42": {
+   "text": "⁶ R. Markham, On the Origin and Migrations of the Greenland Esquimaux (The Journal of the Royal Geo-"
+  },
+  "43": {
+   "text": "graphical Society [London, 1865], Vol. XXXV, p. 87)."
+  },
+  "44": {
+   "text": "⁷ See Boas, Ueber die ehemalige Verbreitung der Eskimos im arktisch-amerikanischen Archipel (Zeitschrift"
+  },
+  "45": {
+   "text": "der Gesellschaft für Erdkunde zu Berlin, 1883, Vol. XVIII, p. 118).",
+   "resolved": "ü = u+U+0308"
+  },
+  "46": {
+   "text": "⁸ Schrenck, II, p. 28.",
+   "second": {
+    "2": {
+     "read": "⁸ Schrenck, II, p.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "47": {
+   "text": "59—JESUP NORTH PACIFIC EXPED., VOL. VI, PART 2."
+  }
+ }
+}

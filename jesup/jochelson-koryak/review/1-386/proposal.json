@@ -1,0 +1,177 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "342"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "It is important to point out here some peculiarities of the present Kam-"
+  },
+  "3": {
+   "text": "chadal myths as compared with those related by Steller, and with the Koryak"
+  },
+  "4": {
+   "text": "myths. In the myths collected by Mr. Bogoras, adventures are ascribed to"
+  },
+  "5": {
+   "text": "Kutq and to members of his family, which, among the Koryak, are told about",
+   "native": "Kutq"
+  },
+  "6": {
+   "text": "kalau.¹ For instance, in one tale² Mitiˊ cuts off her nose and lips, and catches",
+   "native": "kalau Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "7": {
+   "text": "the mice which are in her light; but the Fox sets the mice free, and finally"
+  },
+  "8": {
+   "text": "kills Mitiˊ by throwing her down a rock. In Koryak tales³ all this is told",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "9": {
+   "text": "with reference to a kala-woman. I am inclined to attribute this divergence",
+   "native": "kala-woman"
+  },
+  "10": {
+   "text": "to the effect of Russian influence. The Kamchadal adopted Christianity long"
+  },
+  "11": {
+   "text": "ago, and in a certain sense they are devout Christians, while the Russian"
+  },
+  "12": {
+   "text": "priests constantly try to persuade the natives of Siberia who have been con-"
+  },
+  "13": {
+   "text": "verted to Christianity that their former gods are devils and evil spirits. Thus,"
+  },
+  "14": {
+   "text": "the Yukaghir of the upper Kolyma, in my presence, called their ancient"
+  },
+  "15": {
+   "text": "guardian-idol, which was hanging in the woods, “Satan;” and the scaffold"
+  },
+  "16": {
+   "text": "graves of their ancestors, and those above ground, which they used to worship,"
+  },
+  "17": {
+   "text": "the Russianized Yukaghir of the Lower Kolyma now call “the graves of the"
+  },
+  "18": {
+   "text": "perished (могилы пропащихъ),” an expression which is otherwise applied to",
+   "as_printed": {
+    "пропащихъ": "щ with descender, not ц"
+   },
+   "second": {
+    "29": {
+     "read": "пропащихъ),”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "31": {
+     "read": "пропащихъ),”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "animals only; and they remained quite indifferent when I proceeded to open"
+  },
+  "20": {
+   "text": "those graves.⁴"
+  },
+  "21": {
+   "text": "COMPARISON WITH CHUKCHEE MYTHOLOGY. — The relation of the Koryak"
+  },
+  "22": {
+   "text": "folk-lore to that of the Chukchee is somewhat different from its relation to the"
+  },
+  "23": {
+   "text": "Kamchadal folk-lore. As may be seen from the publications of Mr. Bogoras,⁵"
+  },
+  "24": {
+   "text": "the influence of the Eskimo myths upon Chukchee folk-lore was greater than"
+  },
+  "25": {
+   "text": "that upon Koryak folk-lore; and the cycle of raven myths is therefore less"
+  },
+  "26": {
+   "text": "preponderant than that of the Koryak. Big-Raven and Raven-Man of the"
+  },
+  "27": {
+   "text": "Koryak are merged into one person named Kuˊrkɪl (Raven): and the Creator",
+   "native": "Kuˊrkɪl",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "Kuˊrkɪl": "Raven"
+   }
+  },
+  "28": {
+   "text": "of the Koryak myths, identified among the Koryak with Big-Raven, appears"
+  },
+  "29": {
+   "text": "among the Chukchee (with the exception of the passages enumerated before)⁶"
+  },
+  "30": {
+   "text": "as a being independent of Kuˊrkɪl, but the same as the Supreme Being. From",
+   "native": "Kuˊrkɪl",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A"
+  },
+  "31": {
+   "text": "this we may draw the conclusion that the raven of the Chukchee, owing, per-"
+  },
+  "32": {
+   "text": "haps, to the effect of their contact with the Eskimo, has lost its place as the"
+  },
+  "33": {
+   "text": "ancestor of the tribe, and remains merely a hero of the animal epos. On the"
+  },
+  "34": {
+   "text": "other hand, the Chukchee have retained more cosmogonic tales about the raven"
+  },
+  "35": {
+   "text": "than the Koryak, which, however, might be explained by the fact that Koryak"
+  },
+  "36": {
+   "text": "folk-lore is on the decline. Incidents of maritime life, which are very prominent"
+  },
+  "37": {
+   "text": "in the Koryak myths, are even more prevalent in those of the Chukchee, where"
+  },
+  "38": {
+   "text": "they assume a coloring of Eskimo life."
+  },
+  "39": {
+   "text": "¹ Tales 32, 56, 79, 112 (pp. 181, 212, 246, 402)."
+  },
+  "40": {
+   "text": "² Tale 131 (p. 331)."
+  },
+  "41": {
+   "text": "³ Tales 32, 56 (pp. 181, 212)."
+  },
+  "42": {
+   "text": "⁴ It must be noted here that in one Koryak tale of Kamenskoye (Tale 108, p. 295), Big-Raven’s son,"
+  },
+  "43": {
+   "text": "Emeˊmqut, appears as a cannibal in the same manner as the monster gormandizer of Tale 112, p. 302. This",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "44": {
+   "text": "may also be ascribed to Russian influence."
+  },
+  "45": {
+   "text": "⁵ Chukchee Materials, Introductory; Anthropologist, pp. 682, 683."
+  },
+  "46": {
+   "text": "⁶ See p. 17."
+  }
+ }
+}

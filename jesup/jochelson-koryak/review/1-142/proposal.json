@@ -1,0 +1,169 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "VI. — BIRTH, DEATH, AND FUNERALS."
+  },
+  "1": {
+   "text": "BIRTH. — Before a child is born, the Supreme Being sends into the"
+  },
+  "2": {
+   "text": "mother’s womb the soul (uyiˊčit) of some deceased relative of the child to be",
+   "native": "uyiˊčit",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "meaning": {
+    "uyiˊčit": "soul"
+   },
+   "second": {
+    "35": {
+     "read": "(uyiˊčit)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "born. The length of life of each soul is determined beforehand. Souls are"
+  },
+  "4": {
+   "text": "hanging on the cross-beams of the house of The-One-on-High. The duration"
+  },
+  "5": {
+   "text": "of the earthly life of the future possessor of the soul is marked by the strap"
+  },
+  "6": {
+   "text": "which is attached to the soul’s neck or thumb. The shorter the strap, the"
+  },
+  "7": {
+   "text": "shorter will be the life of the new-born. A drawing made by the Koryak"
+  },
+  "8": {
+   "text": "Yulta, already described (see Fig. 40, p. 93), illustrates the Koryak idea of",
+   "native": "Yulta"
+  },
+  "9": {
+   "text": "souls hanging in the house of the Supreme Being."
+  },
+  "10": {
+   "text": "As soon as a child is born, it is given the name of the dead relative"
+  },
+  "11": {
+   "text": "whose soul has been reborn in it. The father of the new-born uses a divining-"
+  },
+  "12": {
+   "text": "stone called Little-Grandmother (An˙aˊpel) to discover whose soul has entered",
+   "native": "An˙aˊpel",
+   "resolved": "˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "An˙aˊpel": "Little-Grandmother"
+   },
+   "second": {
+    "48": {
+     "read": "(An˙aˊpel)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "the child. The divining-stone is hung by a string to a stick, the latter is"
+  },
+  "14": {
+   "text": "lifted, and the stone begins to swing; or it is hung from a tripod made of"
+  },
+  "15": {
+   "text": "small sticks. The father of the child enumerates the names of the deceased"
+  },
+  "16": {
+   "text": "relatives on his and his wife’s side. When the name of the relative whose"
+  },
+  "17": {
+   "text": "soul has entered the child is mentioned, the divining-stone begins to swing"
+  },
+  "18": {
+   "text": "quicker. Another way of determining the identity of the soul is by observation"
+  },
+  "19": {
+   "text": "of the behavior of the child itself. A number of names are mentioned. If"
+  },
+  "20": {
+   "text": "the child cries while a name is pronounced, it shows that it is not the name"
+  },
+  "21": {
+   "text": "of the soul reborn in the child. When the proper name is pronounced, the"
+  },
+  "22": {
+   "text": "child stops crying, or begins to smile. After the name has been given, the"
+  },
+  "23": {
+   "text": "father takes the child in his arms, carries it out from the sleeping-tent into"
+  },
+  "24": {
+   "text": "the house, and says to his people, “A relative has come” (Qaituˊmñin yeˊti).",
+   "native": "Qaituˊmñin yeˊti",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Qaituˊmñin yeˊti": "A relative has come"
+   },
+   "second": {
+    "87": {
+     "read": "(Qaituˊmñin yeˊti).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "On one occasion during our stay in the village of Kamenskoye, a child was"
+  },
+  "26": {
+   "text": "named after the deceased father-in-law of Yulta’s son. The latter lifted the",
+   "native": "Yulta’s",
+   "second": {
+    "60": {
+     "read": "Yulta’s",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "child, and said to the mother, “Here, thy father has come!”"
+  },
+  "28": {
+   "text": "If a mistake is made in divining the identity of the soul which entered"
+  },
+  "29": {
+   "text": "the new-born child, something will ail the child after it has been named. Then"
+  },
+  "30": {
+   "text": "this mistake may be corrected, and its name is usually changed by means of"
+  },
+  "31": {
+   "text": "repeated divination."
+  },
+  "32": {
+   "text": "Neither I myself nor my wife was present at a confinement, nor did we"
+  },
+  "33": {
+   "text": "witness the divining while the child was named.¹ What I am going to describe"
+  },
+  "34": {
+   "text": "here is recorded from what the Koryak have told me."
+  },
+  "35": {
+   "text": "¹ In every village, I made inquiries about pregnant women, asking them to call my wife when the con-"
+  },
+  "36": {
+   "text": "finement should take place, that she might become acquainted with the Koryak methods of midwifery; but the"
+  },
+  "37": {
+   "text": "Koryak concealed all births from us. On two occasions women were confined in the villages where we were"
+  },
+  "38": {
+   "text": "staying, but we learned of it only post factum."
+  },
+  "39": {
+   "text": "[100]"
+  }
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "799",
+   "note": "the folio runs wider than its box; the gaps band at hpos 4715 is the final 9",
+   "class": "layout",
+   "second": {
+    "50": {
+     "read": "799",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "2": {
+   "text": "According to historical data referring to Siberia before the First Tribute"
+  },
+  "3": {
+   "text": "Commission, the collectors in the native settlements and camps were Cossacks"
+  },
+  "4": {
+   "text": "and officials, who received lists of all assessable men; that is, of adults"
+  },
+  "5": {
+   "text": "capable of hunting. The details of this method of collecting tribute can no"
+  },
+  "6": {
+   "text": "longer be ascertained. All we know is, that the illiterate collectors, who were"
+  },
+  "7": {
+   "text": "in the majority, carried little sticks with notches to indicate the number of"
+  },
+  "8": {
+   "text": "men assessed. Each hunter had to pay his own share.¹ In addition, however,"
+  },
+  "9": {
+   "text": "the collectors expected presents for themselves, for the military commanders,"
+  },
+  "10": {
+   "text": "and for other high officials. In some cases presents were sent to the Czar"
+  },
+  "11": {
+   "text": "himself. These presents were known as the “gratuitous” or “complimentary”"
+  },
+  "12": {
+   "text": "tribute (поминочный или поклонный ясакъ), as distinguished from the crown"
+  },
+  "13": {
+   "text": "tribute or tribute proper (податной ясакъ).²"
+  },
+  "14": {
+   "text": "The collectors were accompanied to unsafe localities by Cossack escorts,"
+  },
+  "15": {
+   "text": "who demanded their share of presents. Besides, the collectors carried with"
+  },
+  "16": {
+   "text": "them merchandise for barter. Thus it happened that the furs which reached"
+  },
+  "17": {
+   "text": "the Treasury were never of the best quality. In Kamchatka these practices"
+  },
+  "18": {
+   "text": "were indulged in with exceptional freedom. In a country so far distant from"
+  },
+  "19": {
+   "text": "the central Administration, the collectors and their men were in reality bands"
+  },
+  "20": {
+   "text": "of robbers whose exploits would rouse the Kamchadal to fury and despair."
+  },
+  "21": {
+   "text": "Thus one of these collectors and his escort of twenty-five Cossacks were"
+  },
+  "22": {
+   "text": "burned by the Kamchadal on the Avacha River, the Kamchadal hostages"
+  },
+  "23": {
+   "text": "perishing with the rest. When the collector arrived, the Kamchadal greeted"
+  },
+  "24": {
+   "text": "him with honors, assigned to him and his Cossacks a separate summer house"
+  },
+  "25": {
+   "text": "on piles, and, promising to pay the tribute on the following morning, left"
+  },
+  "26": {
+   "text": "hostages selected from among the best men of the village. At night, when"
+  },
+  "27": {
+   "text": "the house was set on fire, the Kamchadal called to the hostages to escape;"
+  },
+  "28": {
+   "text": "but they answered that they were in chains, and bade their people outside"
+  },
+  "29": {
+   "text": "burn the house, leaving them to their fate.³"
+  },
+  "30": {
+   "text": "As far as the Koryak are concerned, it may, I think, be asserted, that"
+  },
+  "31": {
+   "text": "not only was there no standard for the tribute, but that it was paid only"
+  },
+  "32": {
+   "text": "once in a while, under direct compulsion of military parties; and after the"
+  },
+  "33": {
+   "text": "foundation of the fortress Gishiginsk, the Koryak tribute became a voluntary"
+  },
+  "34": {
+   "text": "contribution, which the representatives of the various Koryak groups them-"
+  },
+  "35": {
+   "text": "selves delivered at the fortress."
+  },
+  "36": {
+   "text": "The task of the First Tribute Commission, which was appointed by"
+  },
+  "37": {
+   "text": "ning of the seventeenth century (II, p. 342), he tells of a collector who demanded from the Kamchadal two or three"
+  },
+  "38": {
+   "text": "sables instead of one."
+  },
+  "39": {
+   "text": "¹ During the early period of the conquest of Siberia, some heads of tribes with advanced social and political"
+  },
+  "40": {
+   "text": "organization, like the khans of the Kirghiz and of some Tatar peoples of western Siberia, were bound to pay a"
+  },
+  "41": {
+   "text": "certain yearly tribute in sables and other furs for the whole tribe. For example, the Tatar prince Yedigher had to"
+  },
+  "42": {
+   "text": "pay yearly a thousand sables (see Fischer, Sibirische Geschichte, p. 182)."
+  },
+  "43": {
+   "text": "² There existed still another kind of tribute called “decimal” (десятинный). It was levied exclusively from",
+   "second": {
+    "65": {
+     "read": "(десятинньій).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "44": {
+   "text": "Russian hunters in Siberia, who had to reserve for the Treasury the fur of every tenth animal killed."
+  },
+  "45": {
+   "text": "³ Krasheninnikoff, II, p. 352."
+  },
+  "46": {
+   "text": "101—JESUP NORTH PACIFIC EXPED., VOL. VI, PART 2."
+  }
+ }
+}

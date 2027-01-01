@@ -1,0 +1,19 @@
+{
+  "ref": "1-143",
+  "reviewed": {
+    "file": "mz/zones/koryak-1-143.xml",
+    "bands_sha256": "8a9ed1a01ba5d61303bfda983dbcf8314c6dc1f5e9c5a94d04d931fee57de884",
+    "lines_sha256": "a212570589f0f1dd6b996b126a61dd5671032df9e215e904e4df30ac968f58bb"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "split",
+      "line": 38,
+      "label": "MainZone-P",
+      "why": "Line 38 ('Though a man cannot live without a soul...') starts at x=1462 while the surrounding body lines sit at x=1241-1254, an indent of about 210 px: it opens a new paragraph, so the band splits there as MainZone-P (MainZone-P is 'a paragraph that begins on this page — its first line is indented')."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

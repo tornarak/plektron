@@ -1,0 +1,245 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "376"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "36. Kamaks come to a house, find blubber and eat it. They sing to the people, “It tastes well, the",
+   "native": "Kamaks",
+   "as_printed": {
+    "Kamaks": "printed K-a-m-a-k-s, with the English plural -s"
+   },
+   "second": {
+    "7": {
+     "read": "Kamaks",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "blubber; but when there is no more blubber, we shall eat you” (p. 293)."
+  },
+  "4": {
+   "text": "Coast of Washington. — A monster eats all the meat, and says to the people, “What shall"
+  },
+  "5": {
+   "text": "I eat now? there are only skins and you” (BOAS, Chinook Texts, p. 31)."
+  },
+  "6": {
+   "text": "37. Fox offers to cure the Bear, who has been wounded by a man. He inserts into the wound a"
+  },
+  "7": {
+   "text": "red-hot stone, which burns the Bear to death (pp. 185, 188)."
+  },
+  "8": {
+   "text": "Coast of Alaska. — Raven causes the Loon to swallow a red-hot stone, and afterward to"
+  },
+  "9": {
+   "text": "drink water, so that her intestines are scalded (BOAS, Indianische Sagen, p. 317)."
+  },
+  "10": {
+   "text": "Coast of Washington. — Coyote, disguised as a warrior, wounds Raccoon so that fat comes"
+  },
+  "11": {
+   "text": "out of the wound. When Raccoon comes home, Coyote, under pretence of curing him, pulls"
+  },
+  "12": {
+   "text": "out the fat and kills him (BOAS, Kathlamet Texts, p. 153)."
+  },
+  "13": {
+   "text": "California. — Deer’s children kill Bear by throwing hot rock into her mouth. (DIXON,",
+   "as_printed": {
+    "DIXON": "small capitals D-I-X-O-N, the I a small-cap I without dot"
+   },
+   "second": {
+    "95": {
+     "read": "(Dixon,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "14": {
+   "text": "Maidu Myths, p. 81)."
+  },
+  "15": {
+   "text": "38. Kamak-Woman says to a tall tree, “Bend down your head” (p. 213).",
+   "native": "Kamak",
+   "as_printed": {
+    "Kamak": "printed hyphenated: Kamak-Woman"
+   },
+   "second": {
+    "9": {
+     "read": "Kamak-Woman",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "Fox says to the cross-beam in the house of the kamaks, “Get up higher!” and then, “Bend down",
+   "native": "kamaks"
+  },
+  "17": {
+   "text": "to the ground” (p. 181)."
+  },
+  "18": {
+   "text": "Kutq’s wife says to a large tree, “Raise your top” (p. 331).",
+   "native": "Kutq"
+  },
+  "19": {
+   "text": "Coast of Southern British Columbia. — Coyote makes the tree which his son has climbed"
+  },
+  "20": {
+   "text": "rise to the sky (BOAS, Indianische Sagen, p. 17)."
+  },
+  "21": {
+   "text": "Algonquin. — Manabozho says to the tree on which he is sitting during the flood, “Stretch"
+  },
+  "22": {
+   "text": "yourself” (SCHOOLCRAFT, p. 39)."
+  },
+  "23": {
+   "text": "Athapascan. — Old man, by magic, makes tree which young man has climbed grow higher"
+  },
+  "24": {
+   "text": "and higher, until young man cannot return (FARRAND, Chilcotin Indians, p. 29)."
+  },
+  "25": {
+   "text": "An arrow rises to the sky, and drags up a man (PETITOT, pp. 128, 355)."
+  },
+  "26": {
+   "text": "39. A shaman mends the broken leg of a kala-woman, but one piece of the bone he cannot find:",
+   "native": "kala",
+   "as_printed": {
+    "kala": "printed hyphenated: kala-woman"
+   },
+   "second": {
+    "44": {
+     "read": "a kala-woman,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "therefore the leg is not perfect (p. 173)."
+  },
+  "28": {
+   "text": "Coasts of Northern and Southern British Columbia. — A bone of a dead animal is missing,"
+  },
+  "29": {
+   "text": "and when he is revived, he is not perfect (BOAS, Indianische Sagen, pp. 149, 255, 260).",
+   "as_printed": {
+    "BOAS": "small capitals B-O-A-S"
+   },
+   "second": {
+    "52": {
+     "read": "(Boas,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "Athapascan. — A bone of the dead Raven is missing. When revived, he is not perfect"
+  },
+  "31": {
+   "text": "(PETITOT, p. 37)."
+  },
+  "32": {
+   "text": "40. Čan˙aˊvile catches a great quantity of fish. He eats a raw head, and shuts his eyes. Meanwhile",
+   "native": "Čan˙aˊvile",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA",
+   "second": {
+    "9": {
+     "read": "40. Čan˙aˊvile",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "33": {
+   "text": "Wolves (at another time Bears) come, grab the fish, and fight over them. Čan˙aˊvile says,",
+   "native": "Čan˙aˊvile",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA",
+   "second": {
+    "88": {
+     "read": "Čan˙aˊvile",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "“Don’t fight: just take as much as you like.” When he opens his eyes, no Wolves, Bears,"
+  },
+  "35": {
+   "text": "or Fish are there (p. 174)."
+  },
+  "36": {
+   "text": "Coasts of Northern and Southern British Columbia. — The booty of a hunter or fisher is"
+  },
+  "37": {
+   "text": "eaten while he sleeps (BOAS, Indianische Sagen, pp. 7, 74, 232; KRAUSE, p. 265)."
+  },
+  "38": {
+   "text": "Gulls eat the Giant’s olachen (BOAS, Tsimshian Texts, p. 31)."
+  },
+  "39": {
+   "text": "41. Gull-Man calls all kinds of birds to marry his sister. One after another is refused, until the"
+  },
+  "40": {
+   "text": "Paroquet-Auk-Man comes (p. 198)."
+  },
+  "41": {
+   "text": "Coast of Northern British Columbia. — A mother calls all kinds of animals to marry her"
+  },
+  "42": {
+   "text": "daughter. Finally a chief from heaven is accepted (BOAS, Tsimshian Texts, p. 222 also BOAS,"
+  },
+  "43": {
+   "text": "Indianische Sagen, p. 283)."
+  },
+  "44": {
+   "text": "42. Emeˊmqut marries his sister. Their son grows up and hunts ducks. The ducks say, “Your",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "45": {
+   "text": "father is your mother’s own brother.” The boy comes running home and tells what the"
+  },
+  "46": {
+   "text": "ducks have said to him (p. 154)."
+  },
+  "47": {
+   "text": "Coast of Southern British Columbia. — A man marries his sister. They have a boy. The"
+  },
+  "48": {
+   "text": "boy grows up and goes out to hunt. One evening he comes from hunting, and asks his mother,"
+  },
+  "49": {
+   "text": "“Is not father your relative, you look so like him?” (BOAS, Indianische Sagen, p. 37)."
+  },
+  "50": {
+   "text": "43. Big-Raven tells the kalau that when he is fattened, fat hangs from his body, and runs off his",
+   "native": "kalau"
+  },
+  "51": {
+   "text": "fingers (p. 185)."
+  },
+  "52": {
+   "text": "Coast of Southern British Columbia. — Seal holds his hands near the fire, and fat runs"
+  },
+  "53": {
+   "text": "off his fingers into a bowl, and is offered to Raven (BOAS, Indianische Sagen, p. 57)."
+  },
+  "54": {
+   "text": "Seal holds his hands over the fire, and the fat which runs off is offered to his guests."
+  },
+  "55": {
+   "text": "Raven wishes to imitate him, but only scorches his fingers (Ibid., p. 76)."
+  }
+ }
+}

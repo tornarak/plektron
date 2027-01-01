@@ -1,0 +1,167 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "112"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "year. Since during that period there had been an epidemic, and many people"
+  },
+  "3": {
+   "text": "had died, many gifts were sent. This was the first burning after the epidemic"
+  },
+  "4": {
+   "text": "was over, and every family made use of this opportunity of communicating"
+  },
+  "5": {
+   "text": "with the country of the dead, and of sending something to a deceased relative."
+  },
+  "6": {
+   "text": "Every present was wrapped up separately in a piece of bright printed calico",
+   "second": {
+    "95": {
+     "read": "calico",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "or red cloth, and charmed by the conjuror, who in her incantations enumerated"
+  },
+  "8": {
+   "text": "for whom each gift was intended. The following articles were among the"
+  },
+  "9": {
+   "text": "presents: sugar, tea, tobacco, larch-gum, beads (large and small), bread and"
+  },
+  "10": {
+   "text": "biscuit that I had given them at their request, and reindeer meat and fat."
+  },
+  "11": {
+   "text": "Two agaric fungi were sent to one old man who had been very fond of agaric"
+  },
+  "12": {
+   "text": "intoxication. No clothing was among the presents, and no fish or seal-meat,"
+  },
+  "13": {
+   "text": "or anything connected with hunting at sea or with fishing in the river Apparently",
+   "note": "no full stop or other stop printed between river and Apparently; gap is blank",
+   "class": "print"
+  },
+  "14": {
+   "text": "the Koryak, like the Eskimo, believe that everything relating to the dead must"
+  },
+  "15": {
+   "text": "be kept away from the sea-mammals. After the presents had been given, the"
+  },
+  "16": {
+   "text": "women went away, and the men started a fire a little aside from the wood-"
+  },
+  "17": {
+   "text": "pile, and with it lighted the pyre in several places. The first fire-brand was"
+  },
+  "18": {
+   "text": "placed by the official chief of the settlement (see Plate XIII, Fig. 1)."
+  },
+  "19": {
+   "text": "When the clothes were burned, and the child’s head appeared, her grand-"
+  },
+  "20": {
+   "text": "father took a pole, and, thrusting it into the body, said, “Of yonder magpie"
+  },
+  "21": {
+   "text": "pricked” (Aˊñaḷan vakɪˊtha tɪˊnpɪnen); or, in a free translation, “This is the",
+   "native": "Aˊñaḷan vakɪˊtha tɪˊnpɪnen",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | ḷ = l+U+0323",
+   "second": {
+    "16": {
+     "read": "(Aˊñaḷan",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "36": {
+     "read": "vakɪˊtha tɪˊnpɪnen);",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "magpie of the underworld, which pricked.” He imitated the actions of the"
+  },
+  "23": {
+   "text": "magpie of the world of the dead, in order to inform the deceased that she"
+  },
+  "24": {
+   "text": "was passing to another world, and must not return to the house. The further"
+  },
+  "25": {
+   "text": "actions of the dead girl’s grandfather had the same end in view. When the"
+  },
+  "26": {
+   "text": "flames of the pyre were dying away, he broke some twigs from the alder and"
+  },
+  "27": {
+   "text": "willow bushes that were growing near by, and strewed them around the pyre."
+  },
+  "28": {
+   "text": "These twigs represented a dense forest which was supposed to surround the"
+  },
+  "29": {
+   "text": "burning-place. We left the place while the pyre was still burning. Before"
+  },
+  "30": {
+   "text": "leaving, the grandfather went around the pyre, first from right to left, and"
+  },
+  "31": {
+   "text": "then from left to right, in order to so obscure his tracks that the deceased"
+  },
+  "32": {
+   "text": "would not be able to follow him. Then, stepping away from the pyre toward"
+  },
+  "33": {
+   "text": "the houses, he drew with his stick a line on the snow, jumped across it, and"
+  },
+  "34": {
+   "text": "shook himself. The others followed his example. The line was supposed to"
+  },
+  "35": {
+   "text": "represent a river which separated the village from the burning-place."
+  },
+  "36": {
+   "text": "All these actions are identical with episodes in the tales of the “magic"
+  },
+  "37": {
+   "text": "flight.” After being taken out of the house, the deceased is apparently regarded"
+  },
+  "38": {
+   "text": "as a spirit hostile to the living."
+  },
+  "39": {
+   "text": "The question why and how dead persons become dangerous to those to"
+  },
+  "40": {
+   "text": "whom they were near and dear in life, is one of the most difficult ones in"
+  },
+  "41": {
+   "text": "ethnology. Fear of the dead is known among all peoples. I did not hear"
+  },
+  "42": {
+   "text": "among the Koryak any tales of a direct transformation of a dead person into"
+  },
+  "43": {
+   "text": "an evil spirit or kala; but the Chukchee have such tales, and they may also",
+   "native": "kala",
+   "meaning": {
+    "kala": "an evil spirit"
+   },
+   "as_printed": {
+    "kala": "printed kala, one spirit; kalau is the plural"
+   }
+  }
+ }
+}

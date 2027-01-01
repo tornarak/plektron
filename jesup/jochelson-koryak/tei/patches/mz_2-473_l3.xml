@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_2-473_l3…mz_2-473_l23 on 2-473. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 2-473` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="2-473" first="mz_2-473_l3" last="mz_2-473_l23" seen="5785315a27" status="proposed" by="model:claude-opus-5-6" note="A price table in two columns joined by dot leaders, no heading on this page.">
+  <table>
+    <row><cell>Sable (superior quality)</cell> <cell>10.00</cell></row>
+    <row><cell>Sable (inferior quality)</cell> <cell>8.00</cell></row>
+    <row><cell>White fox</cell> <cell>1.50</cell></row>
+    <row><cell>Wolf</cell> <cell>2.50</cell></row>
+    <row><cell>Red fox</cell> <cell>2.00</cell></row>
+    <row><cell>Cross-fox</cell> <cell>8.00</cell></row>
+    <row><cell>Ermine</cell> <cell>0.08¹</cell></row>
+  </table>
+</patch>

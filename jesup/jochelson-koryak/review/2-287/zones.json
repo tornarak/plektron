@@ -1,0 +1,25 @@
+{
+  "ref": "2-287",
+  "reviewed": {
+    "file": "mz/zones/koryak-2-287.xml",
+    "bands_sha256": "4d677257a77c0df4fb28bf2dde29a59aeff6d7fae194299ca71b6f7af2c5e283",
+    "lines_sha256": "ceef11d2597cbf743b9e7407a225b2e6498b6d83c45b439e8f1f1e52d0c7ec42"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "split",
+      "line": 38,
+      "label": "MainZone-Continued",
+      "why": "line 38 (hpos 1183, width 3529) is the first full-width line below the figure, where lines 20-37 are ~900 px lines set beside it; the convention makes text that goes on under a figure a band of its own, MainZone-Continued, even in the middle of the sentence (line 37 ends 'of the imported ket-')."
+    },
+    {
+      "op": "split",
+      "line": 45,
+      "label": "QuireMarksZone",
+      "why": "line 45 '79—JESUP NORTH PACIFIC EXPED., VOL. VI, PART 2.' is the printer's sheet signature printed alone at the foot below the notes, not a footnote: QuireMarksZone per the type's description."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

@@ -1,0 +1,339 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-427.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-2-427.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-427" HPOS="1205" VPOS="1828" WIDTH="3559" HEIGHT="4693"><TextLine ID="mz_2-427_l1" HPOS="2401" VPOS="1828" WIDTH="1184" HEIGHT="126" BASELINE="2401 1923 3585 1923" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3572 1850 3559 1845 3528 1832 3524 1832 3238 1854 3216 1837 3216 1832 3212 1832 3208 1832 3203 1832 3199 1832 3164 1850 3147 1832 3147 1828 3143 1828 3138 1828 2878 1828 2874 1828 2869 1828 2865 1828 2835 1858 2644 1858 2618 1832 2618 1828 2614 1828 2609 1828 2436 1828 2401 1880 2401 1923 2401 1954 3585 1954 3585 1923 3585 1858 3572 1850"/>
+                        </Shape>
+                        <String CONTENT="XIII. — SOCIAL LIFE."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l2" HPOS="1434" VPOS="2075" WIDTH="3330" HEIGHT="122" BASELINE="1434 2162 4764 2162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4686 2093 4643 2093 4599 2088 4556 2088 4513 2088 4469 2088 4447 2084 4335 2097 4283 2080 4252 2080 4209 2101 3854 2101 3797 2075 3793 2075 3789 2075 3784 2075 3706 2097 3645 2075 3641 2075 3637 2075 3632 2075 3546 2097 3472 2075 3468 2075 3463 2075 3346 2097 3221 2075 3216 2075 3212 2075 3164 2097 3078 2075 3073 2075 3069 2075 3065 2075 3060 2075 3034 2101 2848 2101 2653 2075 2648 2075 2644 2075 2640 2075 2609 2101 2436 2101 2341 2075 2336 2075 2332 2075 2137 2097 1864 2075 1859 2075 1855 2075 1851 2075 1816 2097 1482 2075 1478 2075 1473 2075 1434 2093 1434 2162 1434 2197 4764 2197 4764 2162 4764 2097 4725 2093 4686 2093"/>
+                        </Shape>
+                        <String CONTENT="ANCIENT FORMS OF SOCIAL LIFE. — Social units, in the sense of organized"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l3" HPOS="1218" VPOS="2210" WIDTH="3542" HEIGHT="121" BASELINE="1222 2270 4760 2279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 2270 1218 2301 1643 2327 1647 2327 2930 2309 3151 2331 3156 2331 4755 2309 4760 2279 4755 2218 1222 2210 1222 2270"/>
+                        </Shape>
+                        <String CONTENT="tribal or gentile groups, do not exist among the Koryak. The agnatic family"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l4" HPOS="1218" VPOS="2327" WIDTH="3546" HEIGHT="104" BASELINE="1222 2387 4764 2400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 2387 1218 2418 4755 2431 4764 2400 4760 2340 1222 2327 1222 2387"/>
+                        </Shape>
+                        <String CONTENT="is the social unit. We do, however, find certain facts which seem to indicate"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l5" HPOS="1218" VPOS="2448" WIDTH="3542" HEIGHT="121" BASELINE="1222 2509 4760 2522" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 2509 1218 2539 2705 2569 2709 2569 4755 2552 4760 2522 4755 2461 1222 2448 1222 2509"/>
+                        </Shape>
+                        <String CONTENT="the incipient formation of social groups exceeding the limits of a large patri-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l6" HPOS="1218" VPOS="2569" WIDTH="3546" HEIGHT="100" BASELINE="1222 2630 4764 2639" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 2630 1218 2660 4755 2669 4764 2639 4760 2578 1222 2569 1222 2630"/>
+                        </Shape>
+                        <String CONTENT="archal family. One such element, as I have stated before, is the relationship"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l7" HPOS="1218" VPOS="2686" WIDTH="3542" HEIGHT="109" BASELINE="1222 2751 4760 2764" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 2751 1218 2782 4751 2795 4760 2764 4755 2699 1222 2686 1222 2751"/>
+                        </Shape>
+                        <String CONTENT="through marriage. Families which enter into such relationships thereby assume"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l8" HPOS="1218" VPOS="2790" WIDTH="2228" HEIGHT="122" BASELINE="1222 2873 3446 2886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 2873 1218 2899 3437 2912 3446 2886 3442 2821 2726 2821 2596 2795 2592 2795 2011 2812 1968 2790 1963 2790 1959 2790 1222 2803 1222 2873"/>
+                        </Shape>
+                        <String CONTENT="certain reciprocal material and moral obligations."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l9" HPOS="1434" VPOS="2925" WIDTH="3330" HEIGHT="104" BASELINE="1439 2990 4764 2998" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1439 2990 1434 3020 4755 3029 4764 2998 4760 2938 1439 2925 1439 2990"/>
+                        </Shape>
+                        <String CONTENT="In those customs of the Koryak which refer to social relations, two anti-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l10" HPOS="1218" VPOS="3059" WIDTH="3546" HEIGHT="95" BASELINE="1218 3115 4764 3115" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 3115 1218 3154 4764 3154 4764 3115 4764 3059 1218 3059 1218 3115"/>
+                        </Shape>
+                        <String CONTENT="thetical tendencies are clearly discernible. One of these tendencies, which we"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l11" HPOS="1218" VPOS="3167" WIDTH="3542" HEIGHT="104" BASELINE="1222 3232 4760 3241" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3232 1218 3263 4751 3271 4760 3241 4755 3176 1222 3167 1222 3232"/>
+                        </Shape>
+                        <String CONTENT="might call anti-social, furthers the isolation of family groups of blood-relatives."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l12" HPOS="1226" VPOS="3276" WIDTH="3534" HEIGHT="134" BASELINE="1231 3353 4760 3362" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 3353 1226 3379 2046 3405 2050 3405 2969 3388 3221 3410 3225 3410 4755 3388 4760 3362 4755 3293 1231 3276 1231 3353"/>
+                        </Shape>
+                        <String CONTENT="The other tendency, on the contrary, develops the germs of a broader social"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l13" HPOS="1218" VPOS="3410" WIDTH="3542" HEIGHT="117" BASELINE="1222 3475 4760 3483" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3475 1218 3496 1261 3522 1265 3522 1270 3522 2865 3505 2995 3527 3000 3527 4755 3505 4760 3483 4755 3418 1222 3410 1222 3475"/>
+                        </Shape>
+                        <String CONTENT="organization. This antagonism in the social life of the Koryak was more"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l14" HPOS="1222" VPOS="3535" WIDTH="3538" HEIGHT="96" BASELINE="1222 3596 4760 3596" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3596 1222 3631 4755 3631 4760 3596 4755 3535 1222 3535 1222 3596"/>
+                        </Shape>
+                        <String CONTENT="marked before the advent of the Russians. Natural evolution would undoubt-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l15" HPOS="1213" VPOS="3648" WIDTH="3542" HEIGHT="117" BASELINE="1218 3709 4755 3722" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 3709 1213 3735 1296 3761 1300 3761 1304 3761 2245 3743 2401 3765 2406 3765 4751 3748 4755 3722 4751 3661 1218 3648 1218 3709"/>
+                        </Shape>
+                        <String CONTENT="edly have led to an increasing predominance of the social element. Under"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l16" HPOS="1213" VPOS="3765" WIDTH="3542" HEIGHT="113" BASELINE="1218 3826 4755 3843" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 3826 1213 3860 1239 3878 1244 3878 1248 3878 1252 3878 4751 3869 4755 3843 4751 3782 1218 3765 1218 3826"/>
+                        </Shape>
+                        <String CONTENT="the influence of the Russians, however, the social structure of the Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l17" HPOS="1213" VPOS="3873" WIDTH="3551" HEIGHT="130" BASELINE="1218 3947 4764 3960" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 3947 1213 3982 1235 3999 1239 3999 1244 3999 1248 3999 2302 3982 2397 4003 2401 4003 2406 4003 4760 3986 4764 3960 4760 3899 1218 3873 1218 3947"/>
+                        </Shape>
+                        <String CONTENT="has degenerated. All antagonism having become obliterated, their present"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l18" HPOS="1209" VPOS="4008" WIDTH="3546" HEIGHT="104" BASELINE="1213 4068 4755 4081" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 4068 1209 4099 4747 4112 4755 4081 4751 4021 1213 4008 1213 4068"/>
+                        </Shape>
+                        <String CONTENT="social life is colorless, and an independent development of social forms can"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l19" HPOS="1218" VPOS="4134" WIDTH="1066" HEIGHT="112" BASELINE="1218 4194 2284 4194" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 4194 1218 4220 1513 4246 1517 4246 1669 4225 1955 4246 1959 4246 2284 4225 2284 4194 2284 4134 1218 4134 1218 4194"/>
+                        </Shape>
+                        <String CONTENT="no longer be expected."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l20" HPOS="1434" VPOS="4233" WIDTH="3321" HEIGHT="113" BASELINE="1439 4311 4755 4320" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1439 4311 1434 4337 4747 4346 4755 4320 4751 4255 1439 4233 1439 4311"/>
+                        </Shape>
+                        <String CONTENT="I shall attempt to reconstruct the ancient social life of the Koryak from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l21" HPOS="1209" VPOS="4368" WIDTH="3546" HEIGHT="117" BASELINE="1213 4433 4755 4441" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 4433 1209 4454 1313 4480 1317 4480 2744 4463 3004 4485 3008 4485 4751 4463 4755 4441 4751 4376 1213 4368 1213 4433"/>
+                        </Shape>
+                        <String CONTENT="traditions as well as from still discernible survivals of the past. Constant"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l22" HPOS="1218" VPOS="4489" WIDTH="3533" HEIGHT="113" BASELINE="1222 4550 4751 4558" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4550 1218 4576 1430 4602 1434 4602 4747 4584 4751 4558 4747 4498 1222 4489 1222 4550"/>
+                        </Shape>
+                        <String CONTENT="wars, not only with other peoples, but between the separate groups of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l23" HPOS="1213" VPOS="4597" WIDTH="3534" HEIGHT="122" BASELINE="1218 4671 4747 4684" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 4671 1213 4697 4738 4719 4747 4684 4742 4619 1218 4597 1218 4671"/>
+                        </Shape>
+                        <String CONTENT="Koryak themselves, and the ravages of blood-revenge between the families,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l24" HPOS="1213" VPOS="4723" WIDTH="3525" HEIGHT="130" BASELINE="1218 4784 4738 4801" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 4784 1213 4814 2197 4840 2202 4840 2358 4823 2527 4844 2531 4844 2696 4823 2982 4849 2986 4849 2991 4849 3069 4827 3429 4849 3433 4849 3776 4827 4014 4853 4018 4853 4374 4831 4677 4853 4682 4853 4686 4853 4734 4827 4738 4801 4734 4740 1218 4723 1218 4784"/>
+                        </Shape>
+                        <String CONTENT="rendered life insecure. Every stranger was regarded as a possible enemy."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l25" HPOS="1213" VPOS="4836" WIDTH="3538" HEIGHT="130" BASELINE="1218 4905 4751 4922" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 4905 1213 4940 1235 4957 1239 4957 1244 4957 1248 4957 2930 4944 3000 4966 3004 4966 3008 4966 4747 4948 4751 4922 4747 4862 1218 4836 1218 4905"/>
+                        </Shape>
+                        <String CONTENT="If an unknown man appeared in the settlement or the camp, he was at once"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l26" HPOS="1209" VPOS="4966" WIDTH="3542" HEIGHT="99" BASELINE="1213 5026 4751 5035" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 5026 1209 5057 4742 5065 4751 5035 4747 4970 1213 4966 1213 5026"/>
+                        </Shape>
+                        <String CONTENT="asked where he came from, his weapons were inspected, and he was forced"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l27" HPOS="1209" VPOS="5074" WIDTH="3542" HEIGHT="117" BASELINE="1213 5143 4751 5161" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 5143 1209 5174 4742 5191 4751 5161 4751 5100 1213 5074 1213 5143"/>
+                        </Shape>
+                        <String CONTENT="into a contest in order that his strength and agility might be ascertained. Then"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l28" HPOS="1209" VPOS="5200" WIDTH="3542" HEIGHT="108" BASELINE="1213 5265 4751 5282" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 5265 1209 5291 4742 5308 4751 5282 4751 5217 1213 5200 1213 5265"/>
+                        </Shape>
+                        <String CONTENT="only was he admitted to the house. I was told of an ancient Koryak brave"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l29" HPOS="1213" VPOS="5304" WIDTH="3534" HEIGHT="147" BASELINE="1218 5386 4747 5403" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5386 1213 5408 1400 5438 1404 5438 1408 5438 1469 5416 1582 5438 1586 5438 1829 5416 2163 5442 2167 5442 2276 5421 2501 5442 2505 5442 2978 5421 3052 5447 3056 5447 3060 5447 4092 5429 4205 5451 4209 5451 4742 5425 4747 5403 4742 5343 4131 5317 4127 5317 4122 5317 4040 5338 3962 5317 3958 5317 3953 5317 3949 5317 3884 5338 3815 5312 3810 5312 3806 5312 3680 5334 3385 5312 3381 5312 3377 5312 3372 5312 3342 5338 3000 5338 2969 5308 2965 5308 2960 5308 2956 5308 2180 5330 2102 5304 2098 5304 2093 5304 2089 5304 2007 5325 1656 5304 1651 5304 1647 5304 1569 5325 1534 5304 1530 5304 1526 5304 1521 5304 1517 5304 1469 5325 1335 5304 1330 5304 1218 5321 1218 5386"/>
+                        </Shape>
+                        <String CONTENT="who, before attacking a man, would appear before him in disguise, in a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l30" HPOS="1213" VPOS="5442" WIDTH="3534" HEIGHT="126" BASELINE="1218 5503 4747 5516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5503 1213 5533 2939 5564 2943 5564 3385 5546 3567 5568 3572 5568 4742 5546 4747 5516 4742 5455 1218 5442 1218 5503"/>
+                        </Shape>
+                        <String CONTENT="miserable condition, his clothes in rags, and carrying a poor bow. In the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l31" HPOS="1209" VPOS="5559" WIDTH="3538" HEIGHT="109" BASELINE="1213 5624 4747 5637" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 5624 1209 5655 4738 5668 4747 5637 4742 5568 1213 5559 1213 5624"/>
+                        </Shape>
+                        <String CONTENT="ensuing contest he would defend himself but feebly, trying meanwhile to find"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l32" HPOS="1213" VPOS="5668" WIDTH="3538" HEIGHT="138" BASELINE="1218 5746 4751 5759" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5746 1213 5772 2605 5802 2609 5802 3390 5785 3602 5806 3606 5806 4747 5785 4751 5759 4747 5698 3286 5672 3281 5672 2596 5689 2397 5668 2393 5668 1218 5681 1218 5746"/>
+                        </Shape>
+                        <String CONTENT="out the strength of his adversary. During the contests at feasts, the warriors"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l33" HPOS="1209" VPOS="5806" WIDTH="3538" HEIGHT="117" BASELINE="1213 5863 4747 5876" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 5863 1209 5889 1439 5915 1443 5915 3520 5902 3559 5923 3563 5923 3567 5923 3572 5923 4742 5902 4747 5876 4747 5815 1213 5806 1213 5863"/>
+                        </Shape>
+                        <String CONTENT="of the various settlements would carefully note each other’s strength and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l34" HPOS="1213" VPOS="5923" WIDTH="3538" HEIGHT="122" BASELINE="1218 5984 4751 5993" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5984 1213 6014 3186 6045 3190 6045 4747 6023 4751 5993 4747 5932 1218 5923 1218 5984"/>
+                        </Shape>
+                        <String CONTENT="methods, in order to profit by the knowledge thus obtained when real feuds"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l35" HPOS="1218" VPOS="6036" WIDTH="568" HEIGHT="104" BASELINE="1222 6097 1786 6110" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 6097 1218 6127 1777 6140 1786 6110 1781 6049 1222 6036 1222 6097"/>
+                        </Shape>
+                        <String CONTENT="would arise."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l36" HPOS="1439" VPOS="6144" WIDTH="3308" HEIGHT="122" BASELINE="1443 6218 4747 6235" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1443 6218 1439 6248 4738 6266 4747 6235 4747 6175 1443 6144 1443 6218"/>
+                        </Shape>
+                        <String CONTENT="The attitude towards an outsider as an enemy or ill-wisher found expres-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l37" HPOS="1205" VPOS="6279" WIDTH="3542" HEIGHT="125" BASELINE="1209 6339 4747 6352" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 6339 1205 6374 2557 6404 2562 6404 4742 6387 4747 6352 4742 6283 1209 6279 1209 6339"/>
+                        </Shape>
+                        <String CONTENT="sion not only in the fear of physical injury, but also in the fear of the evil"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-427_l38" HPOS="2865" VPOS="6400" WIDTH="221" HEIGHT="121" BASELINE="2874 6478 3086 6469" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2874 6478 2874 6521 3082 6521 3086 6469 3073 6400 2865 6404 2874 6478"/>
+                        </Shape>
+                        <String CONTENT="[761]"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

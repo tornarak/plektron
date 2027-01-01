@@ -1,0 +1,379 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-352.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-352.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-352" HPOS="1248" VPOS="1109" WIDTH="3551" HEIGHT="5274"><TextLine ID="mz_2-352_l1" HPOS="1265" VPOS="1109" WIDTH="221" HEIGHT="139" BASELINE="1265 1196 1486 1196" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1482 1183 1443 1126 1400 1118 1395 1118 1352 1113 1339 1109 1265 1131 1265 1196 1265 1230 1291 1248 1296 1248 1300 1248 1304 1248 1486 1222 1486 1196 1486 1170 1482 1183"/>
+                        </Shape>
+                        <String CONTENT="686"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l2" HPOS="2427" VPOS="1139" WIDTH="1201" HEIGHT="113" BASELINE="2432 1213 3628 1204" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3598 1144 3585 1139 2432 1144 2427 1152 2432 1213 2432 1252 3624 1239 3628 1204 3619 1183 3598 1144"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l3" HPOS="1257" VPOS="1330" WIDTH="3537" HEIGHT="117" BASELINE="1261 1417 4794 1404" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4768 1352 4725 1352 4682 1352 4638 1347 4595 1347 4552 1347 4530 1343 2436 1330 2432 1330 1261 1356 1257 1399 1261 1417 1261 1447 4790 1438 4794 1404 4786 1352 4768 1352"/>
+                        </Shape>
+                        <String CONTENT="use the designs employed in the ornamentation of the common dress, which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l4" HPOS="1261" VPOS="1447" WIDTH="3533" HEIGHT="121" BASELINE="1265 1538 4794 1529" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 1516 1265 1538 1265 1568 4790 1560 4794 1529 4786 1469 3030 1447 3026 1447 3021 1447 3017 1447 2991 1469 1287 1451 1261 1516"/>
+                        </Shape>
+                        <String CONTENT="have undoubtedly been adopted from the Russians or the Tungus, merely for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l5" HPOS="1265" VPOS="1590" WIDTH="1960" HEIGHT="99" BASELINE="1265 1651 3225 1651" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 1651 1265 1681 3221 1689 3225 1651 3225 1594 1265 1590 1265 1651"/>
+                        </Shape>
+                        <String CONTENT="beauty, without reference to their meaning."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l6" HPOS="1478" VPOS="1711" WIDTH="3316" HEIGHT="91" BASELINE="1478 1772 4794 1772" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1478 1772 1478 1802 4794 1802 4794 1772 4794 1711 1478 1711 1478 1772"/>
+                        </Shape>
+                        <String CONTENT="Although, in the ornamentation of the common dress, we meet with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l7" HPOS="1257" VPOS="1811" WIDTH="3533" HEIGHT="117" BASELINE="1261 1893 4790 1884" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 1893 1261 1928 4786 1928 4790 1884 4781 1828 1417 1811 1413 1811 1257 1832 1261 1893"/>
+                        </Shape>
+                        <String CONTENT="ancient designs which we have seen on funeral clothes, yet we frequently"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l8" HPOS="1257" VPOS="1923" WIDTH="3537" HEIGHT="126" BASELINE="1261 2014 4794 2006" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 2014 1261 2049 4790 2040 4794 2006 4781 1941 4486 1945 4434 1923 4430 1923 4426 1923 4209 1945 4157 1923 4153 1923 4148 1923 4144 1923 4053 1945 3936 1923 3932 1923 3693 1945 3628 1923 3624 1923 3619 1923 3615 1923 3572 1945 3481 1923 3476 1923 3472 1923 3364 1945 3303 1923 3299 1923 3294 1923 3290 1923 3212 1945 2887 1928 2882 1928 2679 1949 2614 1928 2609 1928 2605 1928 2089 1949 1885 1928 1881 1928 1686 1949 1560 1928 1556 1928 1552 1928 1473 1949 1296 1928 1291 1928 1287 1928 1283 1928 1257 1945 1261 2014"/>
+                        </Shape>
+                        <String CONTENT="find, also, realistic representations of men and animals, combinations of curved"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l9" HPOS="1257" VPOS="2067" WIDTH="3537" HEIGHT="99" BASELINE="1257 2132 4794 2132" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2132 1257 2166 4790 2166 4794 2132 4790 2071 1257 2067 1257 2132"/>
+                        </Shape>
+                        <String CONTENT="lines, and conventionalized plants. The realistic reproductions of animals in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l10" HPOS="1257" VPOS="2192" WIDTH="3529" HEIGHT="104" BASELINE="1257 2249 4786 2249" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2249 1257 2283 4781 2296 4786 2249 4786 2192 1257 2192 1257 2249"/>
+                        </Shape>
+                        <String CONTENT="dress-ornamentation may have developed as a result of the imitation by women,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l11" HPOS="1257" VPOS="2288" WIDTH="3533" HEIGHT="138" BASELINE="1257 2374 4790 2374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2374 1257 2396 1851 2422 1855 2426 2050 2426 2050 2422 2054 2422 2059 2422 2085 2400 2128 2422 2132 2422 2137 2422 2141 2422 2215 2400 2540 2422 2544 2422 2770 2400 2800 2422 2804 2422 2809 2422 2813 2422 4790 2396 4790 2374 4790 2314 4591 2314 4560 2288 4556 2288 4552 2288 4547 2288 4135 2309 4027 2288 4023 2288 3858 2309 3745 2288 3741 2288 3736 2288 3680 2309 3316 2288 3312 2288 3082 2309 3030 2288 3026 2288 3021 2288 2822 2309 2605 2288 2601 2288 2471 2309 2328 2288 2323 2288 2319 2288 2254 2309 2223 2288 2219 2288 2215 2288 2210 2288 2206 2288 2115 2309 1872 2288 1868 2288 1257 2305 1257 2374"/>
+                        </Shape>
+                        <String CONTENT="in their designs, of the objects produced by men in their sculptural art."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l12" HPOS="1252" VPOS="2409" WIDTH="3542" HEIGHT="117" BASELINE="1257 2496 4794 2487" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2496 1257 2526 4790 2517 4794 2487 4786 2426 1287 2409 1283 2409 1278 2409 1274 2409 1252 2422 1257 2496"/>
+                        </Shape>
+                        <String CONTENT="Combinations of curved lines and conventionalized animals, such as we have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l13" HPOS="1252" VPOS="2526" WIDTH="3542" HEIGHT="121" BASELINE="1257 2617 4794 2604" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2617 1257 2647 4790 2634 4794 2604 4786 2548 3784 2526 3780 2526 3563 2548 1690 2535 1686 2535 1252 2556 1257 2617"/>
+                        </Shape>
+                        <String CONTENT="seen on knives and spears, were adopted, in my opinion, from the Amur"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l14" HPOS="1252" VPOS="2643" WIDTH="3542" HEIGHT="121" BASELINE="1257 2734 4794 2725" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2734 1257 2764 4790 2756 4794 2725 4786 2669 4300 2669 4248 2643 4244 2643 4239 2643 4235 2643 4170 2665 4127 2643 4122 2643 4118 2643 4114 2643 4031 2665 3953 2643 3949 2643 3945 2643 3940 2643 3897 2665 3776 2643 3771 2643 3390 2665 3286 2643 3281 2643 3277 2643 3199 2665 3047 2643 3043 2643 3039 2643 2973 2669 1304 2647 1300 2647 1296 2647 1291 2647 1252 2665 1257 2734"/>
+                        </Shape>
+                        <String CONTENT="through the medium of the Tungus; while the conventionalized plants, as we"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l15" HPOS="1252" VPOS="2773" WIDTH="3542" HEIGHT="130" BASELINE="1257 2855 4794 2847" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2855 1257 2881 2093 2881 2228 2903 2232 2903 2236 2903 2241 2903 2271 2881 2566 2881 2713 2903 2718 2903 3117 2877 3485 2899 3489 2899 3845 2877 3975 2899 3979 2899 3984 2899 4031 2877 4092 2899 4096 2899 4101 2903 4573 2903 4573 2899 4578 2899 4582 2899 4608 2877 4734 2899 4738 2899 4742 2899 4794 2873 4794 2847 4786 2790 1304 2773 1300 2773 1296 2773 1252 2790 1257 2855"/>
+                        </Shape>
+                        <String CONTENT="shall see further on, were copied from the designs on the calico prints im-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l16" HPOS="1257" VPOS="2912" WIDTH="3537" HEIGHT="108" BASELINE="1257 2977 4794 2977" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2977 1257 3020 4790 3003 4794 2977 4790 2912 1257 2912 1257 2977"/>
+                        </Shape>
+                        <String CONTENT="ported by Russian merchants. Some woman referred to the Russo-Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l17" HPOS="1257" VPOS="3007" WIDTH="3537" HEIGHT="113" BASELINE="1257 3089 4794 3089" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 3089 1257 3115 4786 3120 4794 3089 4794 3033 4721 3007 4716 3007 4712 3007 4708 3007 4617 3029 4018 3007 4014 3007 3880 3033 3377 3033 3329 3007 3325 3007 3320 3007 3095 3029 3047 3007 3043 3007 3039 3007 2934 3029 2757 3007 2752 3007 2635 3029 2453 3007 2449 3007 2445 3007 2375 3029 2167 3007 2163 3007 1257 3016 1257 3089"/>
+                        </Shape>
+                        <String CONTENT="half-breed Fletcher¹ as the author of certain patterns. These were mostly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l18" HPOS="1252" VPOS="3141" WIDTH="3538" HEIGHT="104" BASELINE="1257 3206 4790 3215" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 3206 1252 3237 4781 3245 4790 3215 4786 3141 1257 3141 1257 3206"/>
+                        </Shape>
+                        <String CONTENT="figures representing conventionalized plants, copied from designs on imported"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l19" HPOS="1257" VPOS="3250" WIDTH="3537" HEIGHT="112" BASELINE="1257 3332 4794 3332" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 3332 1257 3362 4790 3362 4794 3332 4790 3276 3281 3250 3277 3250 3273 3250 3221 3271 3034 3250 3030 3250 3026 3250 2947 3271 2800 3250 2796 3250 2276 3271 2102 3250 2098 3250 1950 3271 1781 3250 1777 3250 1773 3250 1768 3250 1734 3276 1521 3276 1361 3250 1356 3250 1257 3271 1257 3332"/>
+                        </Shape>
+                        <String CONTENT="calico or cloth. The woman using them knows that the design represents"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l20" HPOS="1252" VPOS="3371" WIDTH="3542" HEIGHT="125" BASELINE="1257 3457 4794 3449" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 3457 1257 3496 4790 3479 4794 3449 4786 3384 1313 3371 1309 3371 1304 3371 1252 3388 1257 3457"/>
+                        </Shape>
+                        <String CONTENT="plants and leaves, but personally I know of no case where a woman would"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l21" HPOS="1252" VPOS="3501" WIDTH="2393" HEIGHT="125" BASELINE="1257 3561 3645 3574" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 3561 1252 3596 1265 3609 1265 3613 1270 3613 1274 3613 1278 3613 1924 3596 2093 3618 2098 3618 2176 3600 2197 3618 2197 3622 2202 3622 2206 3622 2210 3622 2479 3600 2796 3622 2800 3622 3416 3605 3485 3626 3489 3626 3494 3626 3641 3600 3645 3574 3641 3514 1257 3501 1257 3561"/>
+                        </Shape>
+                        <String CONTENT="imitate plants which grow naturally before her eyes."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l22" HPOS="1469" VPOS="3626" WIDTH="3330" HEIGHT="104" BASELINE="1469 3691 4799 3691" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1469 3691 1469 3730 4799 3730 4799 3691 4799 3631 1469 3626 1469 3691"/>
+                        </Shape>
+                        <String CONTENT="It is claimed that, among advanced agricultural tribes, the plant-ornament"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l23" HPOS="1248" VPOS="3743" WIDTH="3542" HEIGHT="104" BASELINE="1252 3808 4790 3817" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 3808 1248 3834 4781 3847 4790 3817 4786 3752 1252 3743 1252 3808"/>
+                        </Shape>
+                        <String CONTENT="appears in decorative art after the animal-ornament. I should add, however,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l24" HPOS="1248" VPOS="3856" WIDTH="3533" HEIGHT="121" BASELINE="1252 3925 4781 3938" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 3925 1248 3956 1278 3977 1283 3977 1287 3977 1291 3977 4777 3964 4781 3938 4773 3856 1252 3860 1252 3925"/>
+                        </Shape>
+                        <String CONTENT="that, as regards the plant in Fig. 204, (3), or that on the rug in Fig. 239, I"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l25" HPOS="1257" VPOS="3990" WIDTH="3533" HEIGHT="96" BASELINE="1257 4055 4790 4055" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 4055 1257 4086 4790 4086 4790 4055 4790 3990 1257 3990 1257 4055"/>
+                        </Shape>
+                        <String CONTENT="was told that it represents the flower of the dog-brier, which grows in abun-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l26" HPOS="1252" VPOS="4099" WIDTH="3547" HEIGHT="117" BASELINE="1257 4164 4799 4177" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 4164 1252 4194 1278 4212 1283 4212 1287 4212 1291 4212 2401 4194 2432 4216 2436 4216 2440 4216 2445 4216 4794 4199 4799 4177 4794 4112 1257 4099 1257 4164"/>
+                        </Shape>
+                        <String CONTENT="dance in the valleys of the Koryak rivers. One Koryak even told me that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l27" HPOS="1257" VPOS="4225" WIDTH="3537" HEIGHT="99" BASELINE="1257 4294 4794 4294" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 4294 1257 4324 4790 4324 4794 4294 4786 4225 1257 4229 1257 4294"/>
+                        </Shape>
+                        <String CONTENT="some women copied the figures for the leather patterns from leaves and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l28" HPOS="1252" VPOS="4320" WIDTH="3538" HEIGHT="143" BASELINE="1257 4402 4790 4411" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 4402 1252 4433 1959 4459 1963 4459 3017 4441 3043 4463 3047 4463 3052 4463 3056 4463 4786 4441 4790 4411 4790 4350 4721 4324 4716 4324 4712 4324 4608 4346 3251 4324 3247 4324 3060 4346 2939 4320 2934 4320 2930 4320 2865 4342 2800 4320 2796 4320 2791 4320 2592 4342 2531 4320 2527 4320 2523 4320 2518 4320 2453 4346 2236 4346 2197 4320 2193 4320 2189 4320 2184 4320 2180 4320 2111 4342 1924 4320 1920 4320 1257 4337 1257 4402"/>
+                        </Shape>
+                        <String CONTENT="flowers of living plants. I admit the possibility of this, although personally"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l29" HPOS="1261" VPOS="4454" WIDTH="3538" HEIGHT="109" BASELINE="1261 4528 4799 4528" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 4528 1261 4563 4794 4563 4799 4528 4790 4454 1261 4454 1261 4528"/>
+                        </Shape>
+                        <String CONTENT="I have not met such women. As the habit of observation on the part of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l30" HPOS="1252" VPOS="4580" WIDTH="3542" HEIGHT="104" BASELINE="1257 4641 4794 4654" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 4641 1252 4671 4786 4684 4794 4654 4790 4593 1257 4580 1257 4641"/>
+                        </Shape>
+                        <String CONTENT="man when on his hunting expeditions furnishes him with material for carvings"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l31" HPOS="1252" VPOS="4701" WIDTH="3538" HEIGHT="113" BASELINE="1257 4766 4790 4779" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 4766 1252 4797 1274 4814 1278 4814 1283 4814 1287 4814 4786 4810 4790 4779 4786 4714 1257 4701 1257 4766"/>
+                        </Shape>
+                        <String CONTENT="and engravings, so does the observation of woman when gathering berries,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l32" HPOS="1252" VPOS="4801" WIDTH="2502" HEIGHT="134" BASELINE="1257 4883 3754 4892" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 4883 1252 4909 1426 4935 1430 4935 3750 4918 3754 4892 3750 4831 3572 4805 3424 4805 3420 4805 3416 4805 3411 4805 3411 4810 3390 4827 3281 4805 3277 4805 3273 4805 3216 4827 3190 4805 3186 4805 3182 4805 3177 4805 2917 4827 2757 4805 2752 4805 2471 4823 2449 4805 2449 4801 2445 4801 2440 4801 2436 4801 2432 4801 2384 4823 2315 4801 2310 4801 2306 4801 2302 4801 2219 4823 1257 4818 1257 4883"/>
+                        </Shape>
+                        <String CONTENT="herbs, and roots, supply her with material for designs."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l33" HPOS="1473" VPOS="4944" WIDTH="3326" HEIGHT="100" BASELINE="1473 5009 4799 5009" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1473 5009 1473 5044 4799 5044 4799 5009 4799 4948 1473 4944 1473 5009"/>
+                        </Shape>
+                        <String CONTENT="How women copy figures from drawings on imported calico prints and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l34" HPOS="1257" VPOS="5065" WIDTH="3537" HEIGHT="96" BASELINE="1257 5130 4794 5130" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 5130 1257 5161 4790 5161 4794 5130 4786 5065 1257 5065 1257 5130"/>
+                        </Shape>
+                        <String CONTENT="other tissues is shown in Fig. 203, representing specimens which I obtained"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l35" HPOS="1252" VPOS="5191" WIDTH="3542" HEIGHT="95" BASELINE="1252 5252 4794 5252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 5252 1252 5286 4794 5286 4794 5252 4794 5191 1252 5191 1252 5252"/>
+                        </Shape>
+                        <String CONTENT="from a girl in Kamenskoye. Fig. 203, a, represents a conventionalized plant-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l36" HPOS="1252" VPOS="5299" WIDTH="3542" HEIGHT="100" BASELINE="1257 5364 4794 5373" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 5364 1252 5390 4786 5399 4794 5373 4790 5308 1257 5299 1257 5364"/>
+                        </Shape>
+                        <String CONTENT="ornament as it appeared on a piece of Russian calico which I obtained from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l37" HPOS="1257" VPOS="5434" WIDTH="3533" HEIGHT="86" BASELINE="1257 5490 4790 5490" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 5490 1257 5516 4786 5520 4790 5490 4790 5434 1257 5434 1257 5490"/>
+                        </Shape>
+                        <String CONTENT="the woman; b, the pattern, is a copy reproduced by the woman from a."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l38" HPOS="1261" VPOS="5520" WIDTH="3533" HEIGHT="139" BASELINE="1265 5607 4794 5616" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 5607 1261 5629 1309 5655 1313 5655 1317 5655 2969 5637 3047 5659 3052 5659 3056 5659 4790 5637 4794 5616 4790 5551 4539 5525 4534 5525 4395 5546 4300 5525 4296 5525 4291 5525 4127 5546 3927 5525 3923 5525 3919 5525 3858 5546 3745 5525 3741 5525 3736 5525 3654 5546 3550 5525 3546 5525 3429 5546 3199 5525 3195 5525 3190 5525 3108 5546 3030 5520 3026 5520 3021 5520 2848 5542 2661 5520 2657 5520 2653 5520 2575 5542 2445 5520 2440 5520 2436 5520 2345 5542 1265 5529 1265 5607"/>
+                        </Shape>
+                        <String CONTENT="The pattern is cut out of a piece of the thick skin of a thong-seal. We can"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l39" HPOS="1257" VPOS="5646" WIDTH="3537" HEIGHT="117" BASELINE="1261 5733 4794 5724" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 5733 1261 5763 4790 5763 4794 5724 4786 5668 3026 5646 3021 5646 3017 5646 3013 5646 3013 5650 2991 5668 1491 5650 1486 5650 1257 5672 1261 5733"/>
+                        </Shape>
+                        <String CONTENT="see that the copy is rather crude. It shows a freehand, rough silhouette."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l40" HPOS="1265" VPOS="5763" WIDTH="3534" HEIGHT="130" BASELINE="1270 5841 4799 5854" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 5841 1265 5867 1317 5893 1322 5893 1326 5893 4794 5880 4799 5854 4799 5793 4708 5772 4703 5772 4699 5772 3619 5789 1270 5763 1270 5841"/>
+                        </Shape>
+                        <String CONTENT="This design was used in cutting out the patterns from the dark fur of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l41" HPOS="1252" VPOS="5902" WIDTH="3547" HEIGHT="99" BASELINE="1257 5962 4799 5971" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 5962 1252 5993 4790 6001 4799 5971 4794 5910 1257 5902 1257 5962"/>
+                        </Shape>
+                        <String CONTENT="fawn in the following manner: the pattern is put on the obverse side of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l42" HPOS="1252" VPOS="5993" WIDTH="3547" HEIGHT="134" BASELINE="1257 6075 4799 6092" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 6110 4790 6127 4799 6092 4794 6032 3697 6006 3693 6006 3095 6023 2947 6001 2943 6001 1352 6014 1261 5993 1257 6075 1252 6110"/>
+                        </Shape>
+                        <String CONTENT="fur, and by means of a bone knife its outline is drawn on the skin (some"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-352_l43" HPOS="2835" VPOS="6292" WIDTH="399" HEIGHT="91" BASELINE="2835 6344 3234 6344" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3225 6292 2835 6292 2835 6300 2835 6344 2835 6383 3234 6383 3234 6344 3234 6326 3225 6292"/>
+                        </Shape>
+                        <String CONTENT="¹ See p. 665."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

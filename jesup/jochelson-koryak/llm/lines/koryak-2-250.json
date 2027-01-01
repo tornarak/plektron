@@ -1,0 +1,4 @@
+{"page": [6000, 7800], "fixes": [
+  {"op": "drop", "line": [3862, 6144, 4708, 6292], "note": "Line 13 is a second number on the same printed line as line 12; its type ('Both styles have') is covered by the box given to line 12 in the box-line edit above.", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [1196, 6153, 3793, 6292], "to": [1170, 6140, 4720, 6296], "note": "Lines 12 ('extending up to the knee (see Plate XXXV, Fig. 2).', box 1196-3793) and 13 ('Both styles have', box 3862-4708) are the two halves of one printed line on the same baseline (vpos 6153/6144); two boxes over one printed line are one boxed whole.", "by": "model:deepseek-v4p1-flash-1214"}
+]}

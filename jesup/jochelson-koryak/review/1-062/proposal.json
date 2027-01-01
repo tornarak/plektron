@@ -1,0 +1,99 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "44"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "of the dwelling (Yayaˊ-kamak-lō) is placed in the shrine (op-yan) and fed on",
+   "native": "Yayaˊ-kamak-lō op-yan",
+   "resolved": "ˊ = U+02CA | ō = o+U+0304",
+   "as_printed": {
+    "Yayaˊ-kamak-lō": "lō with no ᵋ after it"
+   },
+   "second": {
+    "31": {
+     "read": "(Yayaˊ-kamak-lō)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "different occasions."
+  },
+  "4": {
+   "text": "DIVINING-STONES. — The divining-stone plays an important part in the"
+  },
+  "5": {
+   "text": "ritualistic life of the Koryak. Like all the guardians, the divining-stone con-"
+  },
+  "6": {
+   "text": "stitutes a necessary attribute of the family hearth. Divining is practised at"
+  },
+  "7": {
+   "text": "all ceremonies, — when a child is given a name, before starting on a journey,"
+  },
+  "8": {
+   "text": "after a death, during the whale festival, etc. The divining-stone is sewed up"
+  },
+  "9": {
+   "text": "in a leather bag (Fig. 15), and a number of charms are frequently attached"
+  },
+  "10": {
+   "text": "to it. When in use, it is hung on a stick, a question is put, and the stick"
+  },
+  "11": {
+   "text": "is lifted. If the stone does not move, it means that the answer is in the"
+  },
+  "12": {
+   "text": "negative. If it swings, it indicates an affirmative answer. Sometimes two or"
+  },
+  "13": {
+   "text": "three sticks are tied together, and the stone is hung from the point where"
+  },
+  "14": {
+   "text": "they are joined. By inclining this support, the stone is enabled to swing."
+  },
+  "15": {
+   "text": "Divining-stones are rounded pebbles picked up on the river-banks, but selected"
+  },
+  "16": {
+   "text": "by experienced men or shamans. Before they are used, a spell is wrought over"
+  },
+  "17": {
+   "text": "them. The divining-stone is called an˙aˊpel or an˙aˊpilaˊqu (“little grandmother”).",
+   "native": "an˙aˊpel an˙aˊpilaˊqu",
+   "resolved": "˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "an˙aˊpel": "little grandmother",
+    "an˙aˊpilaˊqu": "little grandmother"
+   }
+  },
+  "18": {
+   "text": "AMULETS. — All objects over which incantations are uttered are called"
+  },
+  "19": {
+   "text": "ewyaˊnwɪčō (ewyaˊna signifies “conjuring,” endowing with supernatural power”),",
+   "native": "ewyaˊnwɪčō ewyaˊna",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | č = c+U+030C | ō = o+U+0304",
+   "meaning": {
+    "ewyaˊna": "“conjuring,” endowing with supernatural power"
+   }
+  },
+  "20": {
+   "text": "and serve as amulets. In this sense, all the Koryak penates and guardians",
+   "second": {
+    "76": {
+     "read": "penates",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

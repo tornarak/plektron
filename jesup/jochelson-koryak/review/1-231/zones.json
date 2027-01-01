@@ -1,0 +1,11 @@
+{"ref": "1-231",
+ "reviewed": {"file": "mz/zones/koryak-1-231.xml",
+              "bands_sha256": "6e069a4b879cf0fb74fbb88c85c19c13d18825d6cc3c57cc05470414f4e6393f",
+              "lines_sha256": "0309ef2112530e26d7837d424aa71c4ba9ac05a7bc9a276b8bea03dbe8a93a1e"},
+ "bands": 7,
+ "edits": [
+   {"op": "absorb", "line": 38, "into": "above",
+    "why": "line 38, 'on Topolovka River, April 18, 1901.', is the second printed line of the 'Told by …' attribution; the convention gives that attribution one MainZone-Other band of its own with its second line with it, and the machine left line 38 in no band"}
+ ],
+ "notes": [],
+ "questions": []}

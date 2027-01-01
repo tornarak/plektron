@@ -1,0 +1,371 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-023.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-2-023.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-023" HPOS="1118" VPOS="1152" WIDTH="3559" HEIGHT="4979"><TextLine ID="mz_2-023_l2" HPOS="2276" VPOS="1157" WIDTH="1213" HEIGHT="104" BASELINE="2276 1226 3489 1226" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3450 1157 2297 1157 2276 1165 2276 1226 2276 1261 3489 1261 3489 1226 3481 1196 3450 1157"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l1" HPOS="4452" VPOS="1152" WIDTH="182" HEIGHT="104" BASELINE="4460 1230 4634 1217" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4582 1165 4539 1157 4521 1152 4452 1157 4460 1230 4460 1256 4630 1256 4634 1217 4621 1165 4582 1165"/>
+                        </Shape>
+                        <String CONTENT="405"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l3" HPOS="1335" VPOS="1360" WIDTH="3321" HEIGHT="117" BASELINE="1335 1425 4656 1425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1335 1425 1335 1451 1833 1477 1838 1477 1842 1477 1924 1456 2302 1477 2306 1477 2310 1477 2388 1456 2666 1477 2670 1477 2674 1477 2757 1456 3221 1456 3255 1477 3260 1477 3264 1477 3268 1477 4656 1451 4656 1425 4656 1365 1335 1360 1335 1425"/>
+                        </Shape>
+                        <String CONTENT="It is hardly necessary to say that the species of fish caught by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l4" HPOS="1122" VPOS="1482" WIDTH="3529" HEIGHT="95" BASELINE="1127 1547 4651 1538" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 1547 1127 1577 4647 1573 4651 1538 4643 1482 1122 1482 1127 1547"/>
+                        </Shape>
+                        <String CONTENT="Koryak are the same as those on the American side of Bering Sea, but they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l5" HPOS="1122" VPOS="1581" WIDTH="3534" HEIGHT="113" BASELINE="1122 1664 4656 1664" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1664 1122 1694 4656 1694 4656 1664 4656 1607 3741 1581 3736 1581 3528 1603 3398 1581 3394 1581 3390 1581 3342 1603 3138 1581 3134 1581 3130 1581 3078 1607 2787 1607 2588 1581 2583 1581 2579 1581 2497 1603 2432 1581 2427 1581 2423 1581 2210 1603 2011 1581 2007 1581 1764 1603 1708 1581 1703 1581 1699 1581 1539 1603 1443 1581 1439 1581 1434 1581 1430 1581 1365 1603 1174 1581 1170 1581 1166 1581 1122 1603 1122 1664"/>
+                        </Shape>
+                        <String CONTENT="differ from those of the arctic rivers west of the Stanovoi Ridge. There we"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l6" HPOS="1122" VPOS="1724" WIDTH="3538" HEIGHT="95" BASELINE="1122 1785 4660 1785" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1785 1122 1819 4656 1819 4660 1785 4656 1724 1122 1724 1122 1785"/>
+                        </Shape>
+                        <String CONTENT="find mainly the Coregonidæ, which ascend the rivers from the polar sea, while"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l7" HPOS="1118" VPOS="1815" WIDTH="3542" HEIGHT="130" BASELINE="1122 1906 4660 1897" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1906 1122 1945 4656 1945 4660 1897 4651 1841 4495 1815 4491 1815 4486 1815 4430 1837 4300 1815 4296 1815 4291 1815 4235 1837 4027 1815 4023 1815 4018 1815 4014 1815 3984 1841 3632 1841 3437 1815 3433 1815 3320 1837 3138 1815 3134 1815 3130 1815 3039 1837 2895 1815 2891 1815 2887 1815 2882 1815 2856 1841 2787 1819 2783 1819 2778 1819 2627 1841 2384 1819 2380 1819 2258 1841 2206 1819 2202 1819 2197 1819 2193 1819 2189 1819 2150 1845 1803 1845 1773 1819 1768 1819 1764 1819 1469 1819 1465 1819 1460 1819 1413 1841 1322 1819 1317 1819 1313 1819 1309 1819 1226 1841 1148 1819 1144 1819 1140 1819 1135 1819 1131 1819 1131 1824 1118 1832 1122 1906"/>
+                        </Shape>
+                        <String CONTENT="in the Koryak waters the Salmonidæ (especially of the genus Oncorhynchus)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l8" HPOS="1122" VPOS="1967" WIDTH="1245" HEIGHT="91" BASELINE="1122 2027 2367 2027" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2027 1122 2058 2367 2058 2367 2027 2367 1967 1122 1967 1122 2027"/>
+                        </Shape>
+                        <String CONTENT="are of greatest importance."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l9" HPOS="1330" VPOS="2067" WIDTH="3339" HEIGHT="117" BASELINE="1335 2149 4669 2132" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1335 2149 1335 2175 4630 2184 4634 2184 4638 2184 4643 2184 4669 2162 4669 2132 4656 2067 1330 2084 1335 2149"/>
+                        </Shape>
+                        <String CONTENT="INFLUENCE OF CLIMATIC CONDITIONS UPON PROGRESS. — From this brief"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l10" HPOS="1118" VPOS="2184" WIDTH="3538" HEIGHT="117" BASELINE="1122 2266 4656 2253" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2266 1122 2301 4651 2288 4656 2253 4647 2197 1161 2184 1157 2184 1153 2184 1148 2184 1118 2197 1122 2266"/>
+                        </Shape>
+                        <String CONTENT="description of the nature of the region, it may be seen to what extent its form"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l11" HPOS="1122" VPOS="2296" WIDTH="3538" HEIGHT="122" BASELINE="1127 2387 4660 2374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 2387 1127 2418 4656 2405 4660 2374 4651 2318 3481 2296 3476 2296 3472 2296 3468 2296 3433 2318 1196 2305 1192 2305 1187 2305 1122 2327 1127 2387"/>
+                        </Shape>
+                        <String CONTENT="of culture depends upon surrounding conditions. It can hardly be expected"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l12" HPOS="1131" VPOS="2444" WIDTH="3529" HEIGHT="95" BASELINE="1131 2504 4660 2504" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 2504 1131 2539 4660 2539 4660 2504 4660 2444 1131 2444 1131 2504"/>
+                        </Shape>
+                        <String CONTENT="that under such a climate the manner of existence can be materially changed."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l13" HPOS="1127" VPOS="2530" WIDTH="3533" HEIGHT="130" BASELINE="1131 2630 4660 2613" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 2630 1131 2660 4656 2647 4660 2613 4651 2556 4261 2530 4257 2530 4252 2530 4248 2530 4213 2556 3940 2556 3880 2530 3875 2530 3871 2530 3754 2556 3719 2535 3715 2535 3710 2535 3706 2535 3702 2535 3650 2561 3078 2561 3043 2535 3039 2535 3034 2535 3030 2535 2887 2561 2791 2539 2787 2539 2783 2539 2778 2539 2718 2561 2514 2539 2510 2539 2384 2561 2349 2539 2345 2539 2341 2539 2336 2539 1985 2565 1881 2543 1877 2543 1673 2565 1565 2543 1560 2543 1556 2543 1473 2565 1382 2543 1378 2543 1374 2543 1127 2552 1131 2630"/>
+                        </Shape>
+                        <String CONTENT="In the far north, material culture depends more upon the degree of latitude"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l14" HPOS="1131" VPOS="2682" WIDTH="3533" HEIGHT="95" BASELINE="1131 2743 4664 2743" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 2743 1131 2777 4664 2777 4664 2743 4664 2682 1131 2682 1131 2743"/>
+                        </Shape>
+                        <String CONTENT="than upon human efforts. Agriculture is impossible, because the earth does"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l15" HPOS="1127" VPOS="2777" WIDTH="3533" HEIGHT="117" BASELINE="1131 2864 4660 2855" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 2864 1131 2894 4656 2890 4660 2855 4651 2799 2982 2777 2978 2777 2973 2777 2882 2799 1395 2782 1391 2782 1127 2803 1131 2864"/>
+                        </Shape>
+                        <String CONTENT="not thaw out to a sufficient depth; the soil is mostly marshy; and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l16" HPOS="1131" VPOS="2925" WIDTH="2263" HEIGHT="91" BASELINE="1131 2981 3394 2981" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 2981 1131 3016 3394 3016 3394 2981 3394 2925 1131 2925 1131 2981"/>
+                        </Shape>
+                        <String CONTENT="temperature is too low for the growth of cereals."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l17" HPOS="1343" VPOS="3037" WIDTH="3321" HEIGHT="100" BASELINE="1343 3107 4664 3107" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 3107 1343 3133 4660 3137 4664 3107 4664 3042 1343 3037 1343 3107"/>
+                        </Shape>
+                        <String CONTENT="In 1901 there were in Gishiginsk only seventy-eight days without frosts,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l18" HPOS="1135" VPOS="3137" WIDTH="3529" HEIGHT="117" BASELINE="1135 3219 4664 3219" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3219 1135 3254 4664 3254 4664 3219 4664 3163 4508 3137 4504 3137 4500 3137 4439 3159 4365 3137 4361 3137 4356 3137 4157 3159 4040 3137 4036 3137 4031 3137 3958 3159 3719 3137 3715 3137 3611 3159 3554 3137 3550 3137 3546 3137 3255 3159 3151 3137 3147 3137 3034 3159 2973 3137 2969 3137 2965 3137 2960 3137 2956 3137 2926 3159 2774 3137 2770 3137 2765 3137 2761 3137 2726 3163 2462 3163 2397 3137 2393 3137 2388 3137 2384 3137 2341 3159 2263 3137 2258 3137 2254 3137 2250 3137 2171 3159 1994 3137 1989 3137 1534 3159 1478 3137 1473 3137 1469 3137 1465 3137 1395 3159 1222 3137 1218 3137 1213 3137 1135 3159 1135 3219"/>
+                        </Shape>
+                        <String CONTENT="which is not a sufficiently long period for the growth of cereals. This time"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l19" HPOS="1127" VPOS="3254" WIDTH="3533" HEIGHT="130" BASELINE="1131 3345 4660 3336" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3345 1131 3375 4651 3384 4660 3336 4656 3280 4556 3254 4552 3254 4547 3254 4543 3254 4491 3276 4382 3254 4378 3254 4374 3254 4369 3254 4339 3280 4049 3280 3988 3254 3984 3254 3979 3254 3975 3254 3893 3276 3841 3254 3836 3254 3832 3254 3611 3276 3541 3254 3537 3254 3533 3254 3528 3254 3437 3276 3368 3254 3364 3254 3359 3254 3078 3276 2969 3254 2965 3254 2960 3254 2882 3280 2748 3258 2744 3258 2739 3258 2679 3280 2605 3258 2601 3258 2596 3258 1127 3276 1131 3345"/>
+                        </Shape>
+                        <String CONTENT="is in reality still more curtailed, since the growth of cereals does not begin,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l20" HPOS="1131" VPOS="3405" WIDTH="3538" HEIGHT="87" BASELINE="1131 3462 4669 3462" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3462 1131 3492 4664 3492 4669 3462 4664 3405 1131 3405 1131 3462"/>
+                        </Shape>
+                        <String CONTENT="or stops if already begun, till the temperature is somewhat above the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l21" HPOS="1127" VPOS="3492" WIDTH="3537" HEIGHT="126" BASELINE="1131 3587 4664 3570" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3587 1131 3618 4660 3609 4664 3570 4656 3514 3780 3492 3776 3492 3771 3492 3728 3514 3472 3496 3468 3496 2856 3518 1153 3505 1148 3505 1144 3505 1140 3505 1140 3509 1127 3518 1131 3587"/>
+                        </Shape>
+                        <String CONTENT="freezing-point. Botanists regard the temperature above 6° C. as a necessary"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l22" HPOS="1131" VPOS="3618" WIDTH="1392" HEIGHT="117" BASELINE="1135 3704 2523 3696" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3704 1135 3735 2518 3735 2523 3696 2514 3639 1946 3618 1942 3618 1131 3644 1135 3704"/>
+                        </Shape>
+                        <String CONTENT="one for the growth of cereals."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l23" HPOS="1356" VPOS="3748" WIDTH="3317" HEIGHT="104" BASELINE="1361 3826 4673 3817" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1361 3826 1361 3852 4669 3843 4673 3817 4664 3756 1356 3748 1361 3826"/>
+                        </Shape>
+                        <String CONTENT="Taking into consideration the poor quality of the grasses, and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l24" HPOS="1135" VPOS="3882" WIDTH="3534" HEIGHT="100" BASELINE="1135 3943 4669 3943" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3943 1135 3969 4664 3982 4669 3943 4669 3882 1135 3882 1135 3943"/>
+                        </Shape>
+                        <String CONTENT="enormous expanses covered with moss, lichen, and marshes, cattle-breeding"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l25" HPOS="1135" VPOS="3973" WIDTH="3534" HEIGHT="117" BASELINE="1140 4064 4669 4055" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 4064 1140 4090 4664 4081 4669 4055 4660 3995 3151 3973 3147 3973 2891 3995 1469 3977 1465 3977 1135 3999 1140 4064"/>
+                        </Shape>
+                        <String CONTENT="as an industry is also impossible. As we shall see below, the efforts of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l26" HPOS="1144" VPOS="4112" WIDTH="3529" HEIGHT="100" BASELINE="1144 4177 4673 4177" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 4177 1144 4212 4673 4212 4673 4177 4673 4112 1144 4112 1144 4177"/>
+                        </Shape>
+                        <String CONTENT="Russian Administration to develop cattle-breeding among the Russianized"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l27" HPOS="1144" VPOS="4233" WIDTH="3529" HEIGHT="100" BASELINE="1144 4298 4673 4298" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 4298 1144 4333 4673 4333 4673 4298 4673 4238 1144 4233 1144 4298"/>
+                        </Shape>
+                        <String CONTENT="Maritime Koryak of Kamchatka and the Okhotsk district — that is, in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l28" HPOS="1140" VPOS="4350" WIDTH="3325" HEIGHT="113" BASELINE="1144 4411 4465 4420" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 4411 1140 4441 1157 4459 1157 4463 1161 4463 1166 4463 1170 4463 4460 4446 4465 4420 4460 4359 1144 4350 1144 4411"/>
+                        </Shape>
+                        <String CONTENT="more southern parts of the territory — has met with very little success."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l29" HPOS="1365" VPOS="4472" WIDTH="3312" HEIGHT="99" BASELINE="1365 4541 4677 4541" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 4541 1365 4571 4673 4571 4677 4541 4673 4476 1365 4472 1365 4541"/>
+                        </Shape>
+                        <String CONTENT="The fur-trade cannot be regarded as a means of improving the general"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l30" HPOS="1140" VPOS="4580" WIDTH="3533" HEIGHT="117" BASELINE="1144 4662 4673 4649" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 4662 1144 4697 4669 4684 4673 4649 4664 4593 1265 4580 1261 4580 1140 4602 1144 4662"/>
+                        </Shape>
+                        <String CONTENT="welfare of the natives, since, aside from the fact that the profits derived from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l31" HPOS="1135" VPOS="4697" WIDTH="3538" HEIGHT="126" BASELINE="1140 4784 4673 4775" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 4784 1140 4810 4664 4823 4673 4775 4664 4714 1161 4697 1157 4697 1153 4697 1148 4697 1148 4701 1135 4710 1140 4784"/>
+                        </Shape>
+                        <String CONTENT="it remain in the hands of unscrupulous traders, the number of fur-bearing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l32" HPOS="1140" VPOS="4814" WIDTH="2974" HEIGHT="117" BASELINE="1144 4901 4114 4892" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 4901 1144 4931 4109 4922 4114 4892 4105 4836 2657 4814 2653 4814 2540 4836 1261 4818 1257 4818 1140 4840 1144 4901"/>
+                        </Shape>
+                        <String CONTENT="animals is rapidly decreasing, owing to their ruthless destruction."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l33" HPOS="1356" VPOS="4931" WIDTH="3321" HEIGHT="121" BASELINE="1361 5022 4677 5013" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1361 5022 1361 5052 4673 5044 4677 5013 4673 4957 4578 4931 4573 4931 4569 4931 4565 4931 4517 4957 4114 4957 4062 4931 4057 4931 4053 4931 4049 4931 3962 4953 3919 4931 3914 4931 3910 4931 3906 4931 3901 4931 3871 4953 3559 4931 3554 4931 3550 4931 3546 4931 3520 4957 3299 4957 3238 4931 3234 4931 3229 4931 2973 4961 2731 4961 2700 4935 2696 4935 2692 4935 2687 4935 2683 4935 2601 4957 2414 4935 2410 4935 2306 4957 2232 4935 2228 4935 2223 4935 2219 4935 2163 4957 2063 4935 2059 4935 2054 4935 1981 4957 1933 4935 1929 4935 1924 4935 1356 4953 1361 5022"/>
+                        </Shape>
+                        <String CONTENT="Fishing and the hunting of sea-mammals, as indicated above, can be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l34" HPOS="1140" VPOS="5052" WIDTH="3537" HEIGHT="117" BASELINE="1144 5139 4677 5130" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 5139 1144 5169 4673 5161 4677 5130 4669 5074 3034 5052 3030 5052 2783 5074 1326 5057 1322 5057 1140 5078 1144 5139"/>
+                        </Shape>
+                        <String CONTENT="carried on in the summer only; so that during the long winter the Maritime"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l35" HPOS="1148" VPOS="5200" WIDTH="3070" HEIGHT="104" BASELINE="1148 5256 4218 5256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5256 1148 5304 4218 5286 4218 5256 4218 5200 1148 5200 1148 5256"/>
+                        </Shape>
+                        <String CONTENT="population have to depend exclusively upon their summer supplies."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l36" HPOS="1361" VPOS="5312" WIDTH="3316" HEIGHT="100" BASELINE="1365 5377 4677 5369" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 5377 1365 5412 4673 5403 4677 5369 4669 5312 1361 5312 1365 5377"/>
+                        </Shape>
+                        <String CONTENT="Reindeer-breeding, though affording a more reliable source of sustenance"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l37" HPOS="1148" VPOS="5412" WIDTH="3525" HEIGHT="126" BASELINE="1148 5494 4673 5494" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5494 1148 5529 4669 5538 4673 5494 4673 5438 4543 5412 4539 5412 4356 5434 4326 5412 4322 5412 4317 5412 4313 5412 4209 5434 3355 5412 3351 5412 3247 5434 3104 5412 3099 5412 2960 5434 2874 5412 2869 5412 2865 5412 2861 5412 2774 5434 2700 5412 2696 5412 2692 5412 2687 5412 2640 5438 2345 5438 2297 5412 2293 5412 2046 5412 2041 5412 1911 5434 1842 5412 1838 5412 1833 5412 1829 5412 1825 5412 1794 5434 1725 5412 1721 5412 1716 5412 1408 5434 1356 5412 1352 5412 1348 5412 1148 5434 1148 5494"/>
+                        </Shape>
+                        <String CONTENT="to the wandering Reindeer people than that offered by hunting and fishing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l38" HPOS="1148" VPOS="5533" WIDTH="3529" HEIGHT="113" BASELINE="1148 5616 4677 5616" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5616 1148 5646 4677 5646 4677 5616 4677 5559 4573 5533 4569 5533 4465 5555 3333 5533 3329 5533 3325 5533 3242 5559 2800 5559 2726 5533 2722 5533 2718 5533 2713 5533 2709 5533 2679 5555 2570 5533 2566 5533 2423 5555 2367 5533 2362 5533 2358 5533 2354 5533 2263 5555 2193 5533 2189 5533 2184 5533 1864 5555 1699 5533 1695 5533 1690 5533 1686 5533 1656 5555 1530 5533 1526 5533 1413 5555 1356 5533 1352 5533 1348 5533 1148 5555 1148 5616"/>
+                        </Shape>
+                        <String CONTENT="to the Maritime people, is still in a most primitive state. The type of a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l39" HPOS="1148" VPOS="5672" WIDTH="3529" HEIGHT="95" BASELINE="1153 5737 4677 5728" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5737 1153 5767 4673 5759 4677 5728 4669 5672 1148 5672 1153 5737"/>
+                        </Shape>
+                        <String CONTENT="Reindeer household has so far remained unchanged, contact with Russian"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l40" HPOS="1144" VPOS="5776" WIDTH="3529" HEIGHT="113" BASELINE="1148 5858 4673 5850" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5858 1148 5889 4669 5880 4673 5850 4664 5793 1205 5776 1200 5776 1196 5776 1144 5793 1148 5858"/>
+                        </Shape>
+                        <String CONTENT="civilization for a century and a half not having exercised any influence upon"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l41" HPOS="1148" VPOS="5910" WIDTH="3529" HEIGHT="96" BASELINE="1153 5980 4677 5971" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5980 1153 6006 4677 5997 4677 5971 4669 5910 1148 5910 1153 5980"/>
+                        </Shape>
+                        <String CONTENT="it. This primitive state of the material life of the Koryak, left almost intact"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-023_l42" HPOS="1144" VPOS="6032" WIDTH="3529" HEIGHT="99" BASELINE="1148 6097 4673 6088" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 6097 1148 6131 4673 6123 4673 6088 4664 6032 1144 6032 1148 6097"/>
+                        </Shape>
+                        <String CONTENT="by outside influence, determines the primitive state of their mental culture."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

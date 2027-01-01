@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-228.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-228.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-228" HPOS="1196" VPOS="1191" WIDTH="3564" HEIGHT="5231"><TextLine ID="mz_2-228_l2" HPOS="1222" VPOS="1191" WIDTH="208" HEIGHT="139" BASELINE="1226 1287 1430 1278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 1209 1226 1287 1226 1308 1313 1330 1317 1330 1322 1330 1430 1300 1430 1278 1421 1209 1252 1191 1248 1191 1244 1191 1222 1209"/>
+                        </Shape>
+                        <String CONTENT="574"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l1" HPOS="2367" VPOS="1200" WIDTH="1205" HEIGHT="117" BASELINE="2371 1278 3572 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3537 1200 2388 1204 2367 1217 2371 1278 2371 1317 3567 1304 3572 1269 3563 1243 3537 1200"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l3" HPOS="1213" VPOS="1412" WIDTH="3542" HEIGHT="100" BASELINE="1218 1482 4755 1473" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 1482 1218 1512 4751 1503 4755 1473 4747 1412 1213 1412 1218 1482"/>
+                        </Shape>
+                        <String CONTENT="In settlements where dog-salmon is the main supply, this species of smelt is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l4" HPOS="1213" VPOS="1512" WIDTH="3538" HEIGHT="117" BASELINE="1218 1599 4751 1590" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 1599 1218 1629 4747 1625 4751 1590 4742 1534 3255 1512 3251 1512 1213 1538 1218 1599"/>
+                        </Shape>
+                        <String CONTENT="eaten by men only in the years when no dog-salmon has been caught. In"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l5" HPOS="1213" VPOS="1629" WIDTH="3538" HEIGHT="134" BASELINE="1218 1720 4751 1711" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 1720 1218 1763 4747 1750 4751 1711 4742 1651 3186 1629 3182 1629 1213 1655 1218 1720"/>
+                        </Shape>
+                        <String CONTENT="years when there is plenty of dog-salmon, it is used only for making a soup"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l6" HPOS="1213" VPOS="1767" WIDTH="633" HEIGHT="126" BASELINE="1218 1828 1846 1841" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 1828 1213 1871 1222 1880 1226 1880 1226 1884 1231 1884 1235 1884 1239 1884 1395 1863 1417 1880 1417 1884 1421 1884 1426 1884 1430 1884 1595 1867 1755 1893 1760 1893 1764 1893 1842 1867 1846 1841 1842 1780 1218 1767 1218 1828"/>
+                        </Shape>
+                        <String CONTENT="for the dogs."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l7" HPOS="1426" VPOS="1867" WIDTH="3334" HEIGHT="126" BASELINE="1430 1958 4760 1945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 1958 1430 1993 4755 1980 4760 1945 4751 1889 3754 1867 3750 1867 3567 1889 2601 1871 2596 1871 2475 1897 1426 1897 1430 1958"/>
+                        </Shape>
+                        <String CONTENT="Sea-mammals, mainly seals, occupy a prominent place in the household"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l8" HPOS="1205" VPOS="1984" WIDTH="3555" HEIGHT="126" BASELINE="1209 2080 4760 2067" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 2080 1209 2110 4755 2097 4760 2067 4751 2010 3832 1984 3828 1984 3823 1984 3819 1984 3784 2006 3511 1988 3507 1988 3385 2010 3290 1988 3286 1988 3281 1988 3030 2010 2934 1988 2930 1988 2926 1988 2757 2010 2687 1988 2683 1988 2679 1988 2536 2010 2453 1988 2449 1988 2445 1988 2440 1988 2380 2014 2332 1993 2328 1993 2323 1993 1924 2014 1586 1993 1582 1993 1578 1993 1517 2014 1408 1993 1404 1993 1400 1993 1395 1993 1365 2014 1296 1993 1291 1993 1287 1993 1283 1993 1205 2014 1209 2080"/>
+                        </Shape>
+                        <String CONTENT="of the Maritime Koryak; but since the supplies do not hold out long, meat"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l9" HPOS="1205" VPOS="2114" WIDTH="3555" HEIGHT="126" BASELINE="1209 2201 4760 2188" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 2201 1209 2227 4712 2240 4716 2240 4721 2240 4725 2240 4760 2218 4760 2188 4751 2132 2462 2114 2458 2114 2354 2136 1287 2119 1283 2119 1278 2119 1205 2140 1209 2201"/>
+                        </Shape>
+                        <String CONTENT="of sea-mammals is not eaten often. Towards spring, hardly any storehouse"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l10" HPOS="1205" VPOS="2236" WIDTH="3550" HEIGHT="121" BASELINE="1209 2322 4755 2309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 2322 1209 2344 4699 2357 4703 2357 4708 2357 4755 2331 4755 2309 4747 2253 2549 2236 2544 2236 2228 2257 1391 2240 1387 2240 1205 2262 1209 2322"/>
+                        </Shape>
+                        <String CONTENT="contains meat of sea-mammals. In summer and autumn their meat, parti-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l11" HPOS="1205" VPOS="2357" WIDTH="3546" HEIGHT="121" BASELINE="1209 2444 4751 2426" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 2444 1209 2478 4747 2465 4751 2426 4742 2361 1313 2357 1309 2357 1205 2379 1209 2444"/>
+                        </Shape>
+                        <String CONTENT="cularly that of young ones, is consumed in large quantities, and considered"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l12" HPOS="1205" VPOS="2470" WIDTH="1543" HEIGHT="121" BASELINE="1209 2561 2748 2552" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 2561 1209 2591 2744 2582 2748 2552 2739 2491 2093 2470 2089 2470 1205 2496 1209 2561"/>
+                        </Shape>
+                        <String CONTENT="a more toothsome food than fish."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l13" HPOS="1430" VPOS="2582" WIDTH="3317" HEIGHT="126" BASELINE="1434 2678 4747 2665" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 2678 1434 2708 4742 2699 4747 2665 4742 2608 4695 2582 4690 2582 4686 2582 4682 2582 4677 2582 4643 2604 4599 2582 4595 2582 4591 2582 4118 2604 4001 2582 3997 2582 3992 2582 3940 2604 3880 2582 3875 2582 3871 2582 3867 2582 3819 2604 3758 2582 3754 2582 3750 2582 3745 2582 3637 2608 3563 2587 3559 2587 3554 2587 3550 2587 3498 2608 3424 2587 3420 2587 3416 2587 3411 2587 3346 2608 2718 2587 2713 2587 2384 2613 2280 2591 2276 2591 2271 2591 2197 2613 2063 2591 2059 2591 2054 2591 1963 2613 1881 2591 1877 2591 1872 2591 1430 2604 1434 2678"/>
+                        </Shape>
+                        <String CONTENT="The meat of seals and other sea-mammals is principally eaten boiled."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l14" HPOS="1213" VPOS="2730" WIDTH="3534" HEIGHT="99" BASELINE="1218 2799 4747 2790" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 2799 1218 2829 4742 2821 4747 2790 4738 2730 1213 2730 1218 2799"/>
+                        </Shape>
+                        <String CONTENT="There is reason to think that in former times meat was cooked in clay pots."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l15" HPOS="1205" VPOS="2829" WIDTH="3546" HEIGHT="117" BASELINE="1209 2916 4751 2907" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 2916 1209 2946 4747 2938 4751 2907 4742 2851 3004 2829 3000 2829 2995 2829 2991 2829 2952 2855 1205 2855 1209 2916"/>
+                        </Shape>
+                        <String CONTENT="Late in autumn, when the killed seals freeze, the Koryak preserve them"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l16" HPOS="1205" VPOS="2977" WIDTH="3546" HEIGHT="91" BASELINE="1205 3033 4751 3033" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3033 1205 3068 4751 3068 4751 3033 4751 2977 1205 2977 1205 3033"/>
+                        </Shape>
+                        <String CONTENT="entire, if not wanted for immediate consumption. At other times they are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l17" HPOS="1200" VPOS="3063" WIDTH="3551" HEIGHT="126" BASELINE="1205 3159 4751 3146" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3159 1205 3189 4747 3176 4751 3146 4742 3089 3576 3063 3572 3063 3567 3063 3563 3063 3533 3089 3450 3068 3446 3068 3442 3068 3065 3089 2995 3068 2991 3068 2986 3068 2982 3068 2921 3089 2752 3068 2748 3068 2744 3068 2683 3089 2527 3068 2523 3068 2518 3068 2514 3068 2484 3089 1599 3072 1595 3072 1591 3072 1586 3072 1552 3094 1335 3076 1330 3076 1200 3098 1205 3159"/>
+                        </Shape>
+                        <String CONTENT="cut up right after the hunt, lest they decay. The blubber is cut into pieces"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l18" HPOS="1200" VPOS="3185" WIDTH="3560" HEIGHT="138" BASELINE="1205 3276 4760 3267" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3276 1205 3302 2973 3323 2978 3323 2982 3323 3078 3302 4755 3302 4760 3267 4747 3193 4174 3206 4122 3185 4118 3185 4114 3185 4109 3185 4053 3206 3992 3185 3988 3185 3984 3185 3797 3206 3745 3185 3741 3185 3736 3185 3732 3185 3689 3206 3515 3185 3511 3185 3407 3206 3303 3185 3299 3185 3195 3206 3121 3185 3117 3185 3112 3185 3108 3185 3104 3185 3073 3211 2770 3211 2713 3189 2709 3189 2705 3189 2484 3211 2367 3189 2362 3189 2241 3211 2215 3189 2210 3189 2206 3189 1985 3189 1981 3189 1976 3189 1972 3189 1942 3215 1686 3215 1517 3189 1513 3189 1508 3189 1417 3211 1356 3189 1352 3189 1348 3189 1200 3215 1205 3276"/>
+                        </Shape>
+                        <String CONTENT="and tried out. Until cold weather sets in, the oil is kept in bags made of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l19" HPOS="1200" VPOS="3302" WIDTH="3551" HEIGHT="125" BASELINE="1205 3397 4751 3379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3397 1205 3427 4747 3418 4751 3379 4742 3323 3875 3302 3871 3302 3867 3302 3862 3302 3836 3323 3008 3306 3004 3306 3000 3306 2995 3306 2960 3328 2210 3310 2206 3310 1200 3336 1205 3397"/>
+                        </Shape>
+                        <String CONTENT="a seal’s stomach or of bladders. For this purpose a wooden pipe is inserted"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l20" HPOS="1200" VPOS="3427" WIDTH="3551" HEIGHT="117" BASELINE="1205 3518 4751 3505" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3518 1205 3544 4747 3535 4751 3505 4742 3449 4083 3427 4079 3427 1200 3449 1205 3518"/>
+                        </Shape>
+                        <String CONTENT="in the opening of the bladder or bag. It serves as a neck to the soft"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l21" HPOS="1200" VPOS="3540" WIDTH="3551" HEIGHT="130" BASELINE="1205 3639 4751 3622" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3639 1205 3670 4747 3652 4751 3622 4742 3561 3893 3540 3888 3540 3884 3540 3880 3540 3849 3561 3013 3544 3008 3544 3004 3544 3000 3544 2960 3570 1200 3570 1205 3639"/>
+                        </Shape>
+                        <String CONTENT="bottle, and is closed with a wooden or bone stopper, the edges of the bladder"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l22" HPOS="1205" VPOS="3670" WIDTH="3542" HEIGHT="121" BASELINE="1205 3756 4747 3756" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3756 1205 3782 4742 3791 4747 3756 4747 3696 4530 3670 4526 3670 4426 3691 4343 3670 4339 3670 4335 3670 4330 3670 4252 3691 4170 3670 4166 3670 4161 3670 3459 3691 3333 3670 3329 3670 3164 3691 3086 3670 3082 3670 3078 3670 2973 3691 2865 3670 2861 3670 2661 3691 2484 3670 2479 3670 2475 3670 2432 3691 2375 3670 2371 3670 2367 3670 2362 3670 2297 3691 2063 3670 2059 3670 1942 3691 1764 3670 1760 3670 1755 3670 1751 3670 1716 3691 1660 3670 1656 3670 1651 3670 1647 3670 1565 3691 1460 3670 1456 3670 1205 3691 1205 3756"/>
+                        </Shape>
+                        <String CONTENT="or stomach being fastened tight to the pipe with a sinew thread. In winter,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l23" HPOS="1200" VPOS="3778" WIDTH="3547" HEIGHT="130" BASELINE="1205 3878 4747 3860" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3878 1205 3908 4742 3891 4747 3860 4742 3804 4677 3778 4673 3778 4669 3778 4664 3778 4617 3800 4452 3778 4447 3778 4443 3778 4439 3778 4408 3804 4192 3804 4135 3778 4131 3778 4127 3778 4122 3778 4070 3800 3312 3782 3307 3782 2969 3808 2921 3787 2917 3787 2913 3787 2206 3808 2141 3787 2137 3787 2132 3787 2007 3813 1352 3791 1348 3791 1200 3817 1205 3878"/>
+                        </Shape>
+                        <String CONTENT="seal-oil is frozen and cut with a knife as needed. The meat of gutted seals"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l24" HPOS="1200" VPOS="3904" WIDTH="3542" HEIGHT="125" BASELINE="1205 3999 4742 3986" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3999 1205 4025 4734 4029 4742 3986 4734 3925 3728 3904 3723 3904 3489 3925 2497 3908 2492 3908 2371 3934 1200 3934 1205 3999"/>
+                        </Shape>
+                        <String CONTENT="is cut into small pieces and placed in the storehouse in troughs or buckets,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l25" HPOS="1205" VPOS="4042" WIDTH="3542" HEIGHT="100" BASELINE="1209 4108 4747 4099" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4108 1209 4142 4742 4134 4747 4099 4734 4042 1205 4047 1209 4108"/>
+                        </Shape>
+                        <String CONTENT="where it is preserved until cooking time. Seal-meat is sometimes dried in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l26" HPOS="1200" VPOS="4147" WIDTH="3555" HEIGHT="130" BASELINE="1205 4233 4755 4225" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4233 1205 4264 4708 4277 4712 4277 4716 4277 4721 4277 4755 4255 4755 4225 4747 4147 2978 4147 2973 4147 2969 4147 2887 4168 1244 4151 1239 4151 1235 4151 1231 4151 1200 4164 1205 4233"/>
+                        </Shape>
+                        <String CONTENT="the sun in summer. It is cut into thin slices and hung up on the poles of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l27" HPOS="1200" VPOS="4285" WIDTH="3547" HEIGHT="100" BASELINE="1205 4350 4747 4342" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4350 1205 4385 4742 4376 4747 4342 4734 4285 1200 4290 1205 4350"/>
+                        </Shape>
+                        <String CONTENT="drying-frames, or it is spread out on the ground. On journeys, seal-meat is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l28" HPOS="1205" VPOS="4389" WIDTH="2284" HEIGHT="113" BASELINE="1205 4472 3489 4472" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4472 1205 4502 3489 4502 3489 4472 3489 4415 3325 4389 3320 4389 2904 4411 2739 4389 2735 4389 2731 4389 2687 4411 2670 4394 2670 4389 2666 4389 2661 4389 2475 4389 2471 4389 2323 4411 2210 4389 2206 4389 2202 4389 2132 4415 1391 4415 1270 4389 1265 4389 1261 4389 1205 4411 1205 4472"/>
+                        </Shape>
+                        <String CONTENT="also eaten raw, cut with a knife into small slices."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l29" HPOS="1421" VPOS="4524" WIDTH="3326" HEIGHT="99" BASELINE="1426 4593 4747 4580" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1426 4593 1426 4623 4742 4610 4747 4580 4738 4524 1421 4524 1426 4593"/>
+                        </Shape>
+                        <String CONTENT="The meat of the white whale, on account of its taste, is prized more"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l30" HPOS="1196" VPOS="4619" WIDTH="3551" HEIGHT="126" BASELINE="1200 4714 4747 4706" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 4714 1200 4745 4742 4736 4747 4706 4738 4641 4291 4619 4287 4619 4127 4641 4014 4619 4010 4619 3893 4641 3841 4619 3836 4619 3832 4619 3828 4619 3767 4641 3537 4619 3533 4619 3381 4641 3299 4619 3294 4619 3290 4619 3286 4619 3281 4619 3247 4641 3065 4619 3060 4619 3056 4619 2943 4645 2791 4623 2787 4623 2627 4645 2492 4623 2488 4623 2349 4645 1955 4623 1950 4623 1825 4645 1604 4623 1599 4623 1595 4623 1534 4645 1447 4623 1443 4623 1439 4623 1196 4641 1200 4714"/>
+                        </Shape>
+                        <String CONTENT="highly than seal-meat, and its oil is particularly well liked. The white-whale"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l31" HPOS="1196" VPOS="4740" WIDTH="3551" HEIGHT="122" BASELINE="1200 4836 4747 4823" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 4836 1200 4862 4742 4849 4747 4823 4738 4766 4634 4740 4630 4740 4625 4740 4530 4762 4374 4740 4369 4740 4365 4740 4304 4762 4244 4740 4239 4740 4235 4740 4231 4740 4179 4762 4079 4740 4075 4740 4070 4740 4014 4762 3511 4745 3507 4745 3502 4745 3446 4766 3381 4745 3377 4745 3372 4745 3264 4766 2783 4745 2778 4745 2566 4766 2458 4745 2453 4745 2449 4745 2371 4771 2210 4749 2206 4749 2202 4749 2137 4771 1660 4749 1656 4749 1473 4771 1270 4749 1265 4749 1261 4749 1196 4771 1200 4836"/>
+                        </Shape>
+                        <String CONTENT="oil is entirely free from the unpleasant smell of seal-oil. A single white"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l32" HPOS="1205" VPOS="4870" WIDTH="3546" HEIGHT="113" BASELINE="1205 4948 4751 4948" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4948 1205 4983 4751 4983 4751 4948 4747 4870 1205 4883 1205 4948"/>
+                        </Shape>
+                        <String CONTENT="whale yields between six hundred and twelve hundred pounds, or more, of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l33" HPOS="1200" VPOS="4979" WIDTH="3547" HEIGHT="121" BASELINE="1205 5074 4747 5065" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5074 1205 5100 4742 5091 4747 5065 4738 5005 4634 4979 4630 4979 4625 4979 4573 5000 4547 4979 4543 4979 4539 4979 4534 4979 4530 4979 4465 5000 3736 4979 3732 4979 3619 5000 3541 4979 3537 4979 3533 4979 3528 4979 3472 5000 3429 4979 3424 4979 3420 4979 3156 5000 3121 4979 3117 4979 3112 4979 3108 4979 2930 5005 2778 4983 2774 4983 2770 4983 2705 5005 1651 4983 1647 4983 1543 5005 1339 4983 1335 4983 1200 5009 1205 5074"/>
+                        </Shape>
+                        <String CONTENT="a light-colored oil, which congeals at 4° or 5° C. The fried skin of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l34" HPOS="1205" VPOS="5130" WIDTH="1864" HEIGHT="91" BASELINE="1205 5187 3069 5187" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5187 1205 5217 3065 5221 3069 5187 3069 5130 1205 5130 1205 5187"/>
+                        </Shape>
+                        <String CONTENT="white whale, too, is considered a dainty."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l35" HPOS="1417" VPOS="5217" WIDTH="3330" HEIGHT="143" BASELINE="1421 5308 4747 5299" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1421 5308 1421 5338 1881 5360 1885 5360 2072 5338 2982 5356 2986 5356 2991 5356 3086 5334 3854 5334 4131 5356 4135 5356 4140 5356 4196 5334 4517 5356 4521 5356 4526 5356 4530 5356 4560 5334 4699 5356 4703 5356 4708 5356 4712 5356 4747 5330 4747 5299 4738 5243 4595 5217 4591 5217 4586 5217 4534 5239 4296 5217 4291 5217 4122 5239 4096 5217 4092 5217 4088 5217 3875 5217 3871 5217 3867 5217 3815 5239 3763 5217 3758 5217 3754 5217 3589 5239 3494 5217 3489 5217 3485 5217 3290 5239 3238 5217 3234 5217 3229 5217 3073 5243 2904 5221 2900 5221 2757 5243 2709 5221 2705 5221 2700 5221 2696 5221 2614 5247 2258 5247 2193 5221 2189 5221 2184 5221 2180 5221 2115 5243 1963 5221 1959 5221 1417 5239 1421 5308"/>
+                        </Shape>
+                        <String CONTENT="In Bering-Sea the meat of walrus and sea-lions is highly valued; but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l36" HPOS="1196" VPOS="5343" WIDTH="3546" HEIGHT="121" BASELINE="1200 5429 4742 5421" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 5429 1200 5464 4738 5455 4742 5421 4734 5364 3689 5343 3684 5343 1196 5364 1200 5429"/>
+                        </Shape>
+                        <String CONTENT="both animals are becoming more and more scarce, owing to their pursuit by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l37" HPOS="1205" VPOS="5464" WIDTH="3537" HEIGHT="134" BASELINE="1209 5551 4742 5542" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5551 1209 5598 4738 5572 4742 5542 4734 5486 3008 5464 3004 5464 3000 5464 2995 5464 2960 5486 1408 5468 1404 5468 1205 5490 1209 5551"/>
+                        </Shape>
+                        <String CONTENT="poaching schooners. Walrus used to be particularly numerous in Karagha"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l38" HPOS="1205" VPOS="5603" WIDTH="3537" HEIGHT="99" BASELINE="1209 5672 4742 5659" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5672 1209 5702 4738 5689 4742 5659 4734 5603 1205 5603 1209 5672"/>
+                        </Shape>
+                        <String CONTENT="Bay and in the coves of Karagha Island. Even now, Koryak hunters, not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l39" HPOS="1200" VPOS="5702" WIDTH="3542" HEIGHT="122" BASELINE="1205 5789 4742 5776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5789 1205 5824 4738 5811 4742 5776 4734 5720 2419 5702 2414 5702 2280 5724 1322 5707 1317 5707 1200 5728 1205 5789"/>
+                        </Shape>
+                        <String CONTENT="only from the villages of Qareˊnɪn and Kičhɪn, but also from Alut, undertake"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l40" HPOS="1205" VPOS="5824" WIDTH="3247" HEIGHT="121" BASELINE="1209 5910 4452 5902" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5910 1209 5945 4447 5936 4452 5902 4443 5845 2830 5824 2826 5824 2713 5845 1330 5828 1326 5828 1205 5850 1209 5910"/>
+                        </Shape>
+                        <String CONTENT="walrussing-expedition to Karagha Island in summer in their skin boats."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l41" HPOS="1426" VPOS="5936" WIDTH="3316" HEIGHT="143" BASELINE="1430 6032 4742 6014" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 6032 1430 6062 2869 6058 3078 6079 3082 6079 3476 6053 3528 6075 3533 6075 3537 6079 3910 6079 3910 6075 3914 6075 3984 6049 4261 6071 4265 6071 4270 6071 4274 6071 4304 6049 4330 6071 4335 6071 4339 6071 4343 6075 4699 6075 4699 6071 4703 6071 4708 6071 4742 6045 4742 6014 4734 5958 4079 5936 4075 5936 3849 5962 1426 5962 1430 6032"/>
+                        </Shape>
+                        <String CONTENT="The reindeer is the source of the principal foodsupply of the Reindeer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l42" HPOS="1200" VPOS="6053" WIDTH="3538" HEIGHT="152" BASELINE="1205 6153 4738 6136" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 6153 1205 6183 1417 6205 1421 6205 1578 6183 2965 6201 2969 6201 3264 6196 3268 6196 3273 6196 3303 6175 3442 6196 3446 6196 3450 6196 3498 6175 4729 6175 4738 6136 4734 6075 4695 6053 4690 6053 4686 6053 4682 6053 4127 6075 4075 6053 4070 6053 4066 6053 4062 6053 4057 6053 4027 6075 3984 6053 3979 6053 3975 6053 3845 6079 3069 6058 3065 6058 3060 6058 2960 6084 2328 6062 2323 6062 2319 6062 2315 6062 2284 6088 1200 6088 1205 6153"/>
+                        </Shape>
+                        <String CONTENT="Koryak. The marrow, kidney, liver, gristle, and tendons of the legs, which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l43" HPOS="1196" VPOS="6175" WIDTH="3546" HEIGHT="130" BASELINE="1200 6274 4742 6257" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 6274 1200 6305 4738 6292 4742 6257 4734 6196 4179 6175 4174 6175 4170 6175 4122 6196 4070 6175 4066 6175 4062 6175 3919 6196 3858 6175 3854 6175 3849 6175 3845 6175 3841 6175 3810 6201 3763 6179 3758 6179 3754 6179 3750 6179 3697 6201 3507 6179 3502 6179 3377 6201 3286 6179 3281 6179 3277 6179 3273 6179 3225 6205 2458 6205 2384 6183 2380 6183 2375 6183 2184 6205 2072 6183 2067 6183 2063 6183 2059 6183 2033 6209 1976 6188 1972 6188 1968 6188 1604 6209 1430 6188 1426 6188 1421 6188 1417 6188 1387 6214 1196 6214 1200 6274"/>
+                        </Shape>
+                        <String CONTENT="are torn off with the teeth, are eaten raw, after the reindeer is killed. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-228_l44" HPOS="1205" VPOS="6305" WIDTH="3533" HEIGHT="117" BASELINE="1209 6391 4738 6378" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 6391 1209 6422 4738 6417 4738 6378 4729 6322 2384 6305 2380 6305 2375 6305 2371 6305 2341 6326 1608 6309 1604 6309 1205 6331 1209 6391"/>
+                        </Shape>
+                        <String CONTENT="marrow is treated as a dainty. It is obtained by breaking the bone with a"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

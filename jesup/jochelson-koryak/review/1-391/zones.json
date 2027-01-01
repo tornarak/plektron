@@ -1,0 +1,19 @@
+{
+ "ref": "1-391",
+ "reviewed": {
+  "file": "mz/zones/koryak-1-391.xml",
+  "bands_sha256": "ad14d144bf7462a73b1c9295a1e626fdc90ab082348514ef7b9ea57755098ace",
+  "lines_sha256": "818bc3e7d0bd73d4399c73271f642345a7113ffa8d73871c30ec5b0d553f9aea"
+ },
+ "bands": 9,
+ "edits": [
+  {
+   "op": "split",
+   "line": 18,
+   "label": "MainZone-P",
+   "why": "the coordinator, off the scan: line 18 is set in 217 px"
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

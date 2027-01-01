@@ -32,5 +32,7 @@
   {"op": "add", "box": [2860, 4344, 3100, 4436], "id": "corr_2-168-4344", "by": "model:claude-sonnet-5-6"},
   {"op": "add", "box": [3740, 4346, 3990, 4436], "id": "corr_2-168-4346", "by": "model:claude-sonnet-5-6"},
   {"op": "move", "line": [1942, 2296, 2223, 2392], "after": [1738, 2201, 2466, 2296], "note": "second line of the first column's head, HOUSE-/HOLDS.", "by": "model:claude-sonnet-5-6"},
-  {"op": "move", "line": [2670, 2301, 3316, 2405], "after": [2609, 2201, 3407, 2309], "note": "second line of the second column's head", "by": "model:claude-sonnet-5-6"}
+  {"op": "move", "line": [2670, 2301, 3316, 2405], "after": [2609, 2201, 3407, 2309], "note": "second line of the second column's head", "by": "model:claude-sonnet-5-6"},
+  {"op": "move", "line": [2860, 2852, 3100, 2955], "before": [3760, 2850, 3990, 2955], "note": "scan: the middle column's 4 stands left of 16 in its row", "by": "model:claude-opus-5-6"},
+  {"op": "move", "line": [2860, 2966, 3100, 3068], "before": [3845, 2946, 3927, 3055], "note": "scan: the middle column's 5 stands left of 20 in its row", "by": "model:claude-opus-5-6"}
 ]}

@@ -1,0 +1,3 @@
+{"page": [6000, 7800], "fixes": [
+  {"op": "box", "line": [1248, 1157, 1283, 1278], "to": [1220, 1150, 1420, 1285], "note": "The page number 496 at the head is one printed line, but line 0's box holds only the digit 4 while 96 stands unlined beside it; box the whole 496 on bare paper.", "by": "model:deepseek-v4p1-flash-1214"}
+]}

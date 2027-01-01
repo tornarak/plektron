@@ -1,0 +1,9 @@
+{"ref": "1-090",
+ "reviewed": {"file": "mz/zones/koryak-1-090.xml", "bands_sha256": "40cfad8a33728604fccec385b01830d9e685a23371b5fad9085c90af4cc3a674",
+              "lines_sha256": "4bd44fffbfd8b1f25ec79d4df305faa6b4a6163d392f27e09f49c91f48f575fc"},
+ "bands": 7,
+ "edits": [
+   {"op": "split", "line": 38, "label": "MainZone-P", "why": "line 38 ('The whale festival is not a family festival') starts at hpos 1570 against the 1354-1366 margin of lines 30-37 and 39-42 (~210 px indent), visible in the zoom past the margin speck: a new paragraph opening mid-band, so band 6 splits here"}
+ ],
+ "notes": [],
+ "questions": []}

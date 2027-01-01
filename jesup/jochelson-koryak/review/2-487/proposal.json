@@ -1,0 +1,692 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "815"
+  },
+  "2": {
+   "text": "Leg̣uˊmtilaᵋn (Worm-Man).",
+   "native": "Leg̣uˊmtilaᵋn",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ᵋ = U+1D4B",
+   "meaning": {
+    "Leg̣uˊmtilaᵋn": "Worm-Man"
+   }
+  },
+  "3": {
+   "text": "Leñleˊñčan (Shestakovo), village.",
+   "native": "Leñleˊñčan",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | č = c+U+030C"
+  },
+  "4": {
+   "text": "Loˊčex (cannibal kala), mythical name, 29, 246.",
+   "native": "Loˊčex kala",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "meaning": {
+    "Loˊčex": "cannibal kala"
+   }
+  },
+  "5": {
+   "text": "Maiˊñi-čaˊičan (Great-Cold).",
+   "native": "Maiˊñi-čaˊičan",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | č = c+U+030C",
+   "meaning": {
+    "Maiˊñi-čaˊičan": "Great-Cold"
+   }
+  },
+  "6": {
+   "text": "Malᴀn, Kerek village, 440.",
+   "native": "Malᴀn",
+   "resolved": "ᴀ = U+1D00"
+  },
+  "7": {
+   "text": "Maˊmeč Bay, 397.",
+   "native": "Maˊmeč",
+   "resolved": "ˊ = U+02CA | č = c+U+030C"
+  },
+  "8": {
+   "text": "Maˊmeč Cape, 732.",
+   "native": "Maˊmeč",
+   "resolved": "ˊ = U+02CA | č = c+U+030C"
+  },
+  "9": {
+   "text": "Maˊmeč Ridge, 385, 554",
+   "native": "Maˊmeč",
+   "resolved": "ˊ = U+02CA | č = c+U+030C"
+  },
+  "10": {
+   "text": "Maˊmeč (Mameche), village.",
+   "native": "Maˊmeč",
+   "resolved": "ˊ = U+02CA | č = c+U+030C"
+  },
+  "11": {
+   "text": "Mečivnen, Kerek village, 440, 441.",
+   "native": "Mečivnen",
+   "resolved": "č = c+U+030C"
+  },
+  "12": {
+   "text": "Meñeˊvalaᵋn (One-who-defecates-with-Black-",
+   "native": "Meñeˊvalaᵋn",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ᵋ = U+1D4B",
+   "meaning": {
+    "Meñeˊvalaᵋn": "One-who-defecates-with-Black-Moss"
+   }
+  },
+  "13": {
+   "text": "Moss)."
+  },
+  "14": {
+   "text": "Mɪlpuˊtayan, son of Big-Raven, 21.",
+   "native": "Mɪlpuˊtayan",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA"
+  },
+  "15": {
+   "text": "Miˊlut (Hare).",
+   "native": "Miˊlut",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Miˊlut": "Hare"
+   }
+  },
+  "16": {
+   "text": "Mitiˊ. See Index.",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "17": {
+   "text": "(Miˊti-ñe, Chukchee name of Raven’s wife, 21.)",
+   "native": "Miˊti-ñe",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "language": {
+    "Miˊti-ñe": "ckt"
+   },
+   "meaning": {
+    "Miˊti-ñe": "Chukchee name of Raven’s wife"
+   },
+   "as_printed": {
+    "Miˊti-ñe": "a straight stress stroke stands after the first i"
+   }
+  },
+  "18": {
+   "text": "N˙aˊa, daughter of Big-Raven, 334, 335.",
+   "native": "N˙aˊa",
+   "resolved": "˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "19": {
+   "text": "Ñaˊiñɪnen (Outer-One, Universe, World).",
+   "native": "Ñaˊiñɪnen",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "Ñaˊiñɪnen": "Outer-One, Universe, World"
+   }
+  },
+  "20": {
+   "text": "Nakaˊtvugen (athlete).",
+   "native": "Nakaˊtvugen",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Nakaˊtvugen": "athlete"
+   }
+  },
+  "21": {
+   "text": "Naˊñqa-kaˊle (One-who-paints-his-Belly).",
+   "native": "Naˊñqa-kaˊle",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Naˊñqa-kaˊle": "One-who-paints-his-Belly"
+   }
+  },
+  "22": {
+   "text": "(Ñaˊrñɪnen [Outer-one, World, Universe], Chuk-",
+   "native": "Ñaˊrñɪnen",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ɪ = U+026A",
+   "language": {
+    "Ñaˊrñɪnen": "ckt"
+   },
+   "meaning": {
+    "Ñaˊrñɪnen": "Outer-one, World, Universe"
+   }
+  },
+  "23": {
+   "text": "chee.)"
+  },
+  "24": {
+   "text": "Navaquˊt, woman’s name, 60, 75, 217, 221, 222,",
+   "native": "Navaquˊt",
+   "resolved": "ˊ = U+02CA"
+  },
+  "25": {
+   "text": "224."
+  },
+  "26": {
+   "text": "Naviˊli-ñeˊut (Immovable-Woman).",
+   "native": "Naviˊli-ñeˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Naviˊli-ñeˊut": "Immovable-Woman"
+   }
+  },
+  "27": {
+   "text": "Ñayaˊva, woman’s name, 232, 233.",
+   "native": "Ñayaˊva",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "28": {
+   "text": "Neˊnenqal (World of the Dead), 189.",
+   "native": "Neˊnenqal",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Neˊnenqal": "World of the Dead"
+   }
+  },
+  "29": {
+   "text": "Neniˊyig̣ičun (Little Itkana), village, 437.",
+   "native": "Neniˊyig̣ičun",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | č = c+U+030C"
+  },
+  "30": {
+   "text": "Ñeˊnvetɪčñɪn, evil spirit, 27.",
+   "native": "Ñeˊnvetɪčñɪn",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ɪ = U+026A | č = c+U+030C",
+   "meaning": {
+    "Ñeˊnvetɪčñɪn": "evil spirit"
+   }
+  },
+  "31": {
+   "text": "Ñeˊuñuto, woman’s name, 184-187, 189.",
+   "native": "Ñeˊuñuto",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "32": {
+   "text": "Nɪmyoˊlhɪn, habitation, 36.",
+   "native": "Nɪmyoˊlhɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "meaning": {
+    "Nɪmyoˊlhɪn": "habitation"
+   }
+  },
+  "33": {
+   "text": "Ñiˊnvit, evil spirit, 27.",
+   "native": "Ñiˊnvit",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "meaning": {
+    "Ñiˊnvit": "evil spirit"
+   }
+  },
+  "34": {
+   "text": "Nɪpaiˊvatɪčñɪn (Envious-One).",
+   "native": "Nɪpaiˊvatɪčñɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ñ = n+U+0303",
+   "meaning": {
+    "Nɪpaiˊvatɪčñɪn": "Envious-One"
+   }
+  },
+  "35": {
+   "text": "Noˊtakavya (One-who-walks-around-the-Earth).",
+   "native": "Noˊtakavya",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Noˊtakavya": "One-who-walks-around-the-Earth"
+   }
+  },
+  "36": {
+   "text": "Ɵˊmkɪnaˊlqatat (One-who-carries-Forests-Hither-",
+   "native": "Ɵˊmkɪnaˊlqatat",
+   "resolved": "Ɵ = U+019F | ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "Ɵˊmkɪnaˊlqatat": "One-who-carries-Forests-Hither-and-Thither"
+   }
+  },
+  "37": {
+   "text": "and-Thither)."
+  },
+  "38": {
+   "text": "Opɪlli, man’s name, 751.",
+   "native": "Opɪlli",
+   "resolved": "ɪ = U+026A"
+  },
+  "39": {
+   "text": "Osg̣iˊnčo (Middle Itkana), village, 23, 437.",
+   "native": "Osg̣iˊnčo",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | č = c+U+030C"
+  },
+  "40": {
+   "text": "Otkamak (wooden kamak), 34, 36, 37, 40. See",
+   "native": "Otkamak kamak",
+   "meaning": {
+    "Otkamak": "wooden kamak"
+   }
+  },
+  "41": {
+   "text": "Index, under Kamak, Guardian, Protector.",
+   "native": "Kamak"
+  },
+  "42": {
+   "text": "Otkɪˊñin (Tree-Trunk-Man).",
+   "native": "Otkɪˊñin",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Otkɪˊñin": "Tree-Trunk-Man"
+   }
+  },
+  "43": {
+   "text": "Pal-kamaˊka-ñaˊut (Good-Kamak-Woman).",
+   "native": "Pal-kamaˊka-ñaˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Pal-kamaˊka-ñaˊut": "Good-Kamak-Woman"
+   }
+  },
+  "44": {
+   "text": "Paˊqa, woman’s name, 253, 255, 264, 267.",
+   "native": "Paˊqa",
+   "resolved": "ˊ = U+02CA"
+  },
+  "45": {
+   "text": "Peniˊnelau (the dead).",
+   "native": "Peniˊnelau",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Peniˊnelau": "the dead"
+   }
+  },
+  "46": {
+   "text": "Pɪčiˊqalaᵋn (Little-Bird-Man).",
+   "native": "Pɪčiˊqalaᵋn",
+   "resolved": "ɪ = U+026A | č = c+U+030C | ˊ = U+02CA | ᵋ = U+1D4B",
+   "meaning": {
+    "Pɪčiˊqalaᵋn": "Little-Bird-Man"
+   }
+  },
+  "47": {
+   "text": "Pičvuˊčin, god of hunting, 118, 310.",
+   "native": "Pičvuˊčin",
+   "resolved": "č = c+U+030C | ˊ = U+02CA",
+   "meaning": {
+    "Pičvuˊčin": "god of hunting"
+   }
+  },
+  "48": {
+   "text": "Pipiˊqča-ñaˊut (Mouse-Woman).",
+   "native": "Pipiˊqča-ñaˊut",
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ñ = n+U+0303",
+   "meaning": {
+    "Pipiˊqča-ñaˊut": "Mouse-Woman"
+   }
+  },
+  "49": {
+   "text": "Pipɪqɪlg̣ɪˊmtɪlaᵋn (Mouse-Man).",
+   "native": "Pipɪqɪlg̣ɪˊmtɪlaᵋn",
+   "resolved": "ɪ = U+026A | g̣ = g+U+0323 | ˊ = U+02CA | ᵋ = U+1D4B",
+   "meaning": {
+    "Pipɪqɪlg̣ɪˊmtɪlaᵋn": "Mouse-Man"
+   },
+   "as_printed": {
+    "Pipɪqɪlg̣ɪˊmtɪlaᵋn": "no hyphen printed after Pipɪ, dot under the g"
+   }
+  },
+  "50": {
+   "text": "Pitkaˊheñ (Podkaghirnoye), village, 81, 439.",
+   "native": "Pitkaˊheñ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "51": {
+   "text": "Poinaˊqu (Running-over-the-Grass).",
+   "native": "Poinaˊqu",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Poinaˊqu": "Running-over-the-Grass"
+   }
+  },
+  "52": {
+   "text": "Poˊitɪn (Paren), village.",
+   "native": "Poˊitɪn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A"
+  },
+  "53": {
+   "text": "Poˊitu-veˊyem (Paren River).",
+   "native": "Poˊitu-veˊyem",
+   "resolved": "ˊ = U+02CA"
+  },
+  "54": {
+   "text": "Poqač River, 467, 522, 529, 650, 663, 675.",
+   "native": "Poqač",
+   "resolved": "č = c+U+030C"
+  },
+  "55": {
+   "text": "Poqaˊč village, 440, 676.",
+   "native": "Poqaˊč",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "note": "a speck before 440",
+   "class": "artifact"
+  },
+  "56": {
+   "text": "Poqaˊko (Diarrhœa-Man).",
+   "native": "Poqaˊko",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Poqaˊko": "Diarrhœa-Man"
+   }
+  },
+  "57": {
+   "text": "Qačai, man’s name, 32.",
+   "native": "Qačai",
+   "resolved": "č = c+U+030C"
+  },
+  "58": {
+   "text": "(Qaˊčɪkɪčheča [Chukchee], woman transformed",
+   "native": "Qaˊčɪkɪčheča",
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ɪ = U+026A",
+   "language": {
+    "Qaˊčɪkɪčheča": "ckt"
+   },
+   "meaning": {
+    "Qaˊčɪkɪčheča": "woman transformed into man"
+   }
+  },
+  "59": {
+   "text": "into man, 53.)"
+  },
+  "60": {
+   "text": "Qačiˊlqut, man’s name, 124, 727, 728, 730, 754.",
+   "native": "Qačiˊlqut",
+   "resolved": "č = c+U+030C | ˊ = U+02CA"
+  },
+  "61": {
+   "text": "Qačiˊlqut, Anne, Koryak woman, 235-237, 240,",
+   "native": "Qačiˊlqut",
+   "resolved": "č = c+U+030C | ˊ = U+02CA"
+  },
+  "62": {
+   "text": "243, 268, 273, 280, 283."
+  },
+  "63": {
+   "text": "Qaičivaˊñten, woman’s name, 183, 188.",
+   "native": "Qaičivaˊñten",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "64": {
+   "text": "Qai-Kala (Young-Kala).",
+   "native": "Qai-Kala",
+   "meaning": {
+    "Qai-Kala": "Young-Kala"
+   }
+  },
+  "65": {
+   "text": "Qai-pipɪˊqɪlñɪn (Little-Mouse).",
+   "native": "Qai-pipɪˊqɪlñɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Qai-pipɪˊqɪlñɪn": "Little-Mouse"
+   }
+  },
+  "66": {
+   "text": "Qaitakaˊlñɪn (Brother),",
+   "native": "Qaitakaˊlñɪn",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "Qaitakaˊlñɪn": "Brother"
+   }
+  },
+  "67": {
+   "text": "Qaiviˊlok, man’s name, 69-71, 74, 99.",
+   "native": "Qaiviˊlok",
+   "resolved": "ˊ = U+02CA"
+  },
+  "68": {
+   "text": "Qāˊix, 365.",
+   "native": "Qāˊix",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA"
+  },
+  "69": {
+   "text": "Qareˊñɪn (Karagha), village.",
+   "native": "Qareˊñɪn",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A"
+  },
+  "70": {
+   "text": "Qatčeˊpin, man’s name, 102.",
+   "native": "Qatčeˊpin",
+   "resolved": "č = c+U+030C | ˊ = U+02CA"
+  },
+  "71": {
+   "text": "Qavaˊu, qeveˊu, man transformed into woman,",
+   "native": "Qavaˊu qeveˊu",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Qavaˊu": "man transformed into woman",
+    "qeveˊu": "man transformed into woman"
+   }
+  },
+  "72": {
+   "text": "52, 53, 458, 754."
+  },
+  "73": {
+   "text": "Qayɪlɪn River, 529.",
+   "native": "Qayɪlɪn",
+   "resolved": "ɪ = U+026A"
+  },
+  "74": {
+   "text": "Qayɪlɪn, village, 779.",
+   "native": "Qayɪlɪn",
+   "resolved": "ɪ = U+026A"
+  },
+  "75": {
+   "text": "Qeliˊva (Frost).",
+   "native": "Qeliˊva",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Qeliˊva": "Frost"
+   }
+  },
+  "76": {
+   "text": "Qepɪˊmtelaᵋn (Wolverene-Man).",
+   "native": "Qepɪˊmtelaᵋn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B",
+   "meaning": {
+    "Qepɪˊmtelaᵋn": "Wolverene-Man"
+   },
+   "as_printed": {
+    "Qepɪˊmtelaᵋn": "one unbroken word, no hyphen after m"
+   }
+  },
+  "77": {
+   "text": "Qeskɪn˙aˊqu (Big-Light).",
+   "native": "Qeskɪn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "Qeskɪn˙aˊqu": "Big-Light"
+   }
+  },
+  "78": {
+   "text": "Qeˊvenik, brother of Illaˊ, 201.",
+   "native": "Qeˊvenik Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "79": {
+   "text": "Qomya, man’s name, 745.",
+   "native": "Qomya",
+   "as_printed": {
+    "Qomya": "no stress mark; 2-411 prints one at its end"
+   }
+  },
+  "80": {
+   "text": "Qoyaˊ-Mitiˊ (Reindeer-Mitiˊ).",
+   "native": "Qoyaˊ-Mitiˊ Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Qoyaˊ-Mitiˊ": "Reindeer-Mitiˊ"
+   }
+  },
+  "81": {
+   "text": "Qoyaˊ-Quikɪnn˙aˊqu (Reindeer-Big-Raven).",
+   "native": "Qoyaˊ-Quikɪnn˙aˊqu",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ˙ = U+02D9",
+   "meaning": {
+    "Qoyaˊ-Quikɪnn˙aˊqu": "Reindeer-Big-Raven"
+   }
+  },
+  "82": {
+   "text": "Quiˊkɪl (Raven).",
+   "native": "Quiˊkɪl",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "Quiˊkɪl": "Raven"
+   }
+  },
+  "83": {
+   "text": "Quikɪnn˙aˊqu (Big-Raven).",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "Quikɪnn˙aˊqu": "Big-Raven"
+   }
+  },
+  "84": {
+   "text": "Quiˊkɪy (Raven).",
+   "native": "Quiˊkɪy",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "Quiˊkɪy": "Raven"
+   }
+  },
+  "85": {
+   "text": "Raˊvač (Distant-One).",
+   "native": "Raˊvač",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "meaning": {
+    "Raˊvač": "Distant-One"
+   }
+  },
+  "86": {
+   "text": "Rekɪˊnnok (Rekinniki), village.",
+   "native": "Rekɪˊnnok",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA"
+  },
+  "87": {
+   "text": "Reˊra (White-Whale).",
+   "native": "Reˊra",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Reˊra": "White-Whale"
+   }
+  },
+  "88": {
+   "text": "Ririˊun (South-Wind).",
+   "native": "Ririˊun",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Ririˊun": "South-Wind"
+   }
+  },
+  "89": {
+   "text": "(Siˊduku, daughter of Kamchadal Raven, 22.)",
+   "native": "Siˊduku",
+   "resolved": "ˊ = U+02CA"
+  },
+  "90": {
+   "text": "(Sɪˊmskalin, son of Kamchadal Raven, 22, 121.)",
+   "native": "Sɪˊmskalin",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA"
+  },
+  "91": {
+   "text": "Sisiˊsan (White-Whale-Man).",
+   "native": "Sisiˊsan",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Sisiˊsan": "White-Whale-Man"
+   }
+  },
+  "92": {
+   "text": "Sŭˊna-ñeˊut, daughter of Raven, 333-336.",
+   "native": "Sŭˊna-ñeˊut",
+   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "93": {
+   "text": "Tag̣ayaˊmtilaᵋnu (Ant people).",
+   "native": "Tag̣ayaˊmtilaᵋnu",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ᵋ = U+1D4B",
+   "meaning": {
+    "Tag̣ayaˊmtilaᵋnu": "Ant people"
+   }
+  },
+  "94": {
+   "text": "Taigonoˊtalu, the people of the Taigonos Penin-",
+   "native": "Taigonoˊtalu",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Taigonoˊtalu": "the people of the Taigonos Peninsula"
+   },
+   "as_printed": {
+    "Taigonoˊtalu": "no hyphen printed after the stress"
+   }
+  },
+  "95": {
+   "text": "sula, 432."
+  },
+  "96": {
+   "text": "Taivɪvoˊlaken (Lower-World).",
+   "native": "Taivɪvoˊlaken",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "meaning": {
+    "Taivɪvoˊlaken": "Lower-World"
+   }
+  },
+  "97": {
+   "text": "Tanuˊta (Earth-Maker).",
+   "native": "Tanuˊta",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Tanuˊta": "Earth-Maker"
+   }
+  },
+  "98": {
+   "text": "Tapan, Kerek village, 440, 441.",
+   "native": "Tapan"
+  },
+  "99": {
+   "text": "Tapatahɪn, Kerek village, 440, 441.",
+   "native": "Tapatahɪn",
+   "resolved": "ɪ = U+026A"
+  },
+  "100": {
+   "text": "Tatoˊlalaᵋn (Fox-Man).",
+   "native": "Tatoˊlalaᵋn",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B",
+   "meaning": {
+    "Tatoˊlalaᵋn": "Fox-Man"
+   }
+  },
+  "101": {
+   "text": "Tatqaˊhɪčnɪn (Root-Man).",
+   "native": "Tatqaˊhɪčnɪn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | č = c+U+030C",
+   "meaning": {
+    "Tatqaˊhɪčnɪn": "Root-Man"
+   },
+   "as_printed": {
+    "Tatqaˊhɪčnɪn": "looked at 4x: the n after č has no tilde"
+   }
+  },
+  "102": {
+   "text": "Tatqaˊ-ñaˊut (Root-Woman).",
+   "native": "Tatqaˊ-ñaˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Tatqaˊ-ñaˊut": "Root-Woman"
+   }
+  },
+  "103": {
+   "text": "Taᵋˊyañ (Cloud-Maker).",
+   "native": "Taᵋˊyañ",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Taᵋˊyañ": "Cloud-Maker"
+   }
+  }
+ }
+}

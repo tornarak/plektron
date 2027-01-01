@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-028.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-028.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-028" HPOS="1196" VPOS="1170" WIDTH="3551" HEIGHT="5234"><TextLine ID="mz_2-028_l1" HPOS="1200" VPOS="1178" WIDTH="213" HEIGHT="87" BASELINE="1205 1243 1413 1235" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 1243 1205 1265 1408 1261 1413 1235 1400 1178 1200 1183 1205 1243"/>
+                        </Shape>
+                        <String CONTENT="410"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l2" HPOS="2354" VPOS="1170" WIDTH="1213" HEIGHT="112" BASELINE="2358 1243 3567 1235" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3524 1170 2384 1174 2354 1191 2358 1243 2358 1282 3563 1274 3567 1235 3554 1187 3524 1170"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l3" HPOS="1404" VPOS="1360" WIDTH="3330" HEIGHT="117" BASELINE="1408 1451 4734 1443" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4703 1378 3177 1360 3173 1360 3026 1386 1404 1386 1408 1451 1408 1477 4729 1469 4734 1443 4725 1391 4703 1378"/>
+                        </Shape>
+                        <String CONTENT="In the same manner, the maximum breadth of face of the Koryak is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l4" HPOS="1196" VPOS="1486" WIDTH="3538" HEIGHT="113" BASELINE="1200 1573 4734 1560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1573 1200 1599 4729 1590 4734 1560 4721 1486 1196 1495 1200 1573"/>
+                        </Shape>
+                        <String CONTENT="below that of the Mongolian-Turkish tribes. The average breadth of face of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l5" HPOS="1200" VPOS="1607" WIDTH="3538" HEIGHT="113" BASELINE="1200 1681 4738 1681" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1681 1200 1720 4734 1720 4738 1681 4729 1607 1200 1620 1200 1681"/>
+                        </Shape>
+                        <String CONTENT="the men is 146.2 mm. (maximum, 160 mm.; minimum, 132 mm.); that of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l6" HPOS="1200" VPOS="1746" WIDTH="3529" HEIGHT="91" BASELINE="1200 1802 4729 1802" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1802 1200 1837 4729 1837 4729 1802 4729 1746 1200 1746 1200 1802"/>
+                        </Shape>
+                        <String CONTENT="the women, 139.5 mm. (maximum, 151 mm.; minimum, 126 mm.). The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l7" HPOS="1196" VPOS="1841" WIDTH="3542" HEIGHT="130" BASELINE="1200 1923 4738 1910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1923 1200 1954 3541 1971 3546 1971 3858 1949 4703 1967 4708 1967 4712 1967 4716 1967 4738 1945 4738 1910 4725 1841 1196 1863 1200 1923"/>
+                        </Shape>
+                        <String CONTENT="measurements of the Yakut taken by us give the average breadth of face of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l8" HPOS="1196" VPOS="1962" WIDTH="3533" HEIGHT="113" BASELINE="1196 2045 4729 2045" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2045 1196 2075 4729 2075 4729 2045 4729 1984 4660 1962 4656 1962 4651 1962 4313 1984 4235 1962 4231 1962 4226 1962 4222 1962 4161 1984 3771 1962 3767 1962 3763 1962 3706 1984 3637 1962 3632 1962 3628 1962 2735 1984 2523 1962 2518 1962 2514 1962 2449 1984 2384 1962 2380 1962 2375 1962 2250 1988 1352 1988 1239 1962 1235 1962 1231 1962 1226 1962 1222 1962 1196 2045"/>
+                        </Shape>
+                        <String CONTENT="the men as 150 mm., and of the women as 142 mm.¹ The face is generally"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l9" HPOS="1196" VPOS="2080" WIDTH="3538" HEIGHT="134" BASELINE="1196 2166 4734 2158" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2166 1196 2192 1417 2214 1421 2214 1426 2214 1430 2214 1460 2192 2908 2192 2947 2214 2952 2214 2956 2214 2960 2214 3138 2188 3390 2210 3394 2210 3572 2188 3862 2210 3867 2210 4313 2188 4460 2210 4465 2210 4469 2210 4517 2188 4690 2210 4695 2210 4699 2210 4703 2210 4734 2184 4734 2158 4725 2101 2982 2080 2978 2080 2973 2080 2969 2080 2943 2101 1356 2084 1352 2084 1213 2101 1196 2166"/>
+                        </Shape>
+                        <String CONTENT="oval, with the corners of the lower jaw strongly developed, and the chin"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l10" HPOS="1196" VPOS="2205" WIDTH="2749" HEIGHT="109" BASELINE="1196 2288 3945 2279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2288 1196 2314 3940 2305 3945 2279 3936 2223 1361 2205 1356 2205 1213 2227 1196 2288"/>
+                        </Shape>
+                        <String CONTENT="narrow. A number of types are shown on Plates XIV-XVIII."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l11" HPOS="1413" VPOS="2314" WIDTH="3316" HEIGHT="125" BASELINE="1417 2405 4729 2396" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1417 2405 1417 2435 4721 2439 4729 2396 4721 2340 4387 2314 4382 2314 4378 2314 4330 2335 4265 2314 4261 2314 4257 2314 4252 2314 4179 2335 4023 2314 4018 2314 4014 2314 3945 2335 3802 2314 3797 2314 3793 2314 3736 2335 3689 2314 3684 2314 3680 2314 3567 2335 3524 2314 3520 2314 3515 2314 3221 2335 3117 2314 3112 2314 3108 2314 3104 2314 3056 2344 2705 2344 2674 2318 2670 2318 2666 2318 2661 2318 2657 2318 2592 2340 2566 2318 2562 2318 2557 2318 2553 2318 2406 2340 2263 2318 2258 2318 2137 2340 1981 2318 1976 2318 1413 2331 1417 2405"/>
+                        </Shape>
+                        <String CONTENT="The prevailing color of hair among the men is black. Out of 282 men,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l12" HPOS="1196" VPOS="2435" WIDTH="3525" HEIGHT="121" BASELINE="1200 2526 4721 2517" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2526 1200 2556 4716 2552 4721 2517 4712 2457 2965 2435 2960 2435 2956 2435 2895 2457 1439 2439 1434 2439 1196 2461 1200 2526"/>
+                        </Shape>
+                        <String CONTENT="220 (78 per cent) had black hair, 59 (20.9 per cent) had brown hair, 2 (0.7"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l13" HPOS="1196" VPOS="2561" WIDTH="3533" HEIGHT="130" BASELINE="1196 2652 4729 2639" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2652 1196 2691 4725 2669 4729 2639 4721 2578 2475 2561 2471 2561 1213 2587 1196 2652"/>
+                        </Shape>
+                        <String CONTENT="per cent) had light-brown hair, and 1 (0.3 per cent) was a blond. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l14" HPOS="1196" VPOS="2669" WIDTH="3533" HEIGHT="143" BASELINE="1196 2769 4729 2751" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2769 1196 2812 4725 2782 4729 2751 4721 2695 4283 2695 4231 2669 4226 2669 4222 2669 4079 2691 4010 2669 4005 2669 4001 2669 3997 2669 3923 2691 3880 2669 3875 2669 3871 2669 3867 2669 3862 2669 3836 2695 3780 2673 3776 2673 3771 2673 3420 2695 3307 2673 3303 2673 3299 2673 3251 2695 3195 2673 3190 2673 3186 2673 3182 2673 3177 2673 3147 2695 2679 2678 2674 2678 2670 2678 2666 2678 2631 2704 2267 2704 2085 2678 2080 2678 1955 2704 1447 2682 1443 2682 1213 2708 1196 2769"/>
+                        </Shape>
+                        <String CONTENT="prevailing color of hair among the women is likewise black, but the percent-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l15" HPOS="1196" VPOS="2799" WIDTH="3533" HEIGHT="121" BASELINE="1196 2890 4729 2881" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2890 1196 2912 4721 2920 4729 2881 4721 2821 3125 2799 3121 2799 2952 2821 1430 2803 1426 2803 1213 2825 1196 2890"/>
+                        </Shape>
+                        <String CONTENT="age is considerably lower than it is among the men. Out of 185 women,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l16" HPOS="1205" VPOS="2920" WIDTH="3520" HEIGHT="130" BASELINE="1209 3011 4725 3003" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3011 1209 3050 4721 3037 4725 3003 4716 2938 1278 2920 1274 2920 1270 2920 1205 2942 1209 3011"/>
+                        </Shape>
+                        <String CONTENT="98 (53 per cent) had black hair, 78 (42 per cent) had brown hair, 8 (4.3"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l17" HPOS="1200" VPOS="3037" WIDTH="3529" HEIGHT="139" BASELINE="1205 3124 4729 3115" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3124 1205 3176 1361 3150 1586 3172 1591 3172 1595 3172 1660 3150 1968 3172 1972 3172 2427 3150 2644 3172 2648 3172 3017 3146 3073 3167 3078 3167 3082 3167 3446 3146 3667 3167 3671 3167 3676 3167 3754 3146 3845 3167 3849 3167 3854 3167 3858 3167 3940 3146 3975 3167 3979 3167 3984 3167 3988 3167 3992 3167 4049 3146 4079 3167 4083 3167 4088 3167 4092 3167 4725 3150 4729 3115 4721 3059 3091 3037 3086 3037 2956 3059 1582 3042 1578 3042 1200 3063 1205 3124"/>
+                        </Shape>
+                        <String CONTENT="per cent) had light-brown hair, and 1 (0.5 per cent) was a blond.² Gray"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l18" HPOS="1196" VPOS="3150" WIDTH="3533" HEIGHT="130" BASELINE="1200 3245 4729 3232" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 3245 1200 3280 4725 3280 4729 3232 4721 3176 4205 3150 4200 3150 3910 3172 3858 3150 3854 3150 3849 3150 3693 3172 3598 3150 3593 3150 3589 3150 3585 3150 3520 3180 3320 3180 3290 3154 3286 3154 3281 3154 3277 3154 3273 3154 3190 3180 2943 3180 2913 3154 2908 3154 2904 3154 2900 3154 2765 3176 2570 3154 2566 3154 2562 3154 2471 3176 2271 3159 2267 3159 2263 3159 2258 3159 2228 3185 1812 3185 1773 3159 1768 3159 1764 3159 1760 3159 1196 3172 1200 3245"/>
+                        </Shape>
+                        <String CONTENT="hair is seldom seen. Out of 14 old men of an estimated age of from fifty-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l19" HPOS="1196" VPOS="3289" WIDTH="3542" HEIGHT="125" BASELINE="1200 3362 4738 3349" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 3362 1200 3392 2232 3414 2236 3414 2241 3414 2245 3414 2276 3392 2475 3410 2479 3410 2484 3410 2488 3410 2518 3388 2856 3410 2861 3410 3091 3388 3177 3410 3182 3410 3186 3410 3693 3384 4101 3384 4157 3405 4161 3405 4166 3405 4170 3405 4174 3405 4200 3384 4226 3405 4231 3405 4235 3405 4239 3410 4465 3410 4465 3405 4469 3405 4513 3384 4625 3405 4630 3405 4734 3379 4738 3349 4725 3289 1196 3302 1200 3362"/>
+                        </Shape>
+                        <String CONTENT="five to seventy years, only 2 had gray hair. There was not a single bald"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l20" HPOS="1196" VPOS="3414" WIDTH="3542" HEIGHT="108" BASELINE="1196 3483 4738 3475" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 3483 1196 3522 4734 3514 4738 3475 4725 3414 1213 3418 1196 3483"/>
+                        </Shape>
+                        <String CONTENT="person among the entire number of persons whose measurements were taken;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l21" HPOS="1196" VPOS="3535" WIDTH="3546" HEIGHT="100" BASELINE="1200 3600 4742 3592" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 3600 1200 3635 4738 3626 4742 3592 4734 3535 1196 3535 1200 3600"/>
+                        </Shape>
+                        <String CONTENT="but, according to the myths, bald-headed people may be found among the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l22" HPOS="1200" VPOS="3631" WIDTH="1132" HEIGHT="143" BASELINE="1205 3722 2332 3709" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3722 1205 3752 1565 3774 1569 3774 1573 3774 1578 3774 1578 3769 1582 3769 1595 3752 2289 3765 2293 3765 2297 3765 2302 3765 2332 3743 2332 3709 2319 3631 1703 3652 1656 3631 1651 3631 1647 3631 1643 3631 1565 3657 1218 3635 1213 3635 1209 3635 1205 3635 1205 3639 1200 3639 1205 3722"/>
+                        </Shape>
+                        <String CONTENT="Koryak, though seldom.³"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l23" HPOS="1413" VPOS="3748" WIDTH="3329" HEIGHT="125" BASELINE="1417 3843 4742 3830" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1417 3843 1417 3873 4738 3860 4742 3830 4734 3769 4565 3748 4560 3748 4556 3748 4552 3748 4521 3774 3849 3774 3793 3748 3789 3748 3784 3748 3606 3774 2770 3752 2765 3752 2596 3774 2540 3752 2536 3752 2531 3752 2527 3752 2523 3752 2523 3756 2501 3774 1699 3756 1695 3756 1690 3756 1608 3778 1460 3756 1456 3756 1452 3756 1447 3756 1413 3774 1417 3843"/>
+                        </Shape>
+                        <String CONTENT="All of the 282 men had straight hair; while out of 179 women, 3 had"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l24" HPOS="1200" VPOS="3873" WIDTH="3542" HEIGHT="135" BASELINE="1205 3960 4742 3951" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3960 1205 3986 1426 4008 1430 4008 1434 4008 1439 4008 1469 3986 2219 3986 2250 4008 2254 4008 2258 4008 2263 4008 2570 3986 2648 4008 2653 4008 2657 4008 2813 3986 2895 4008 2900 4008 2904 4008 2908 4008 2995 3982 3164 4003 3169 4003 3411 3982 3828 4003 3832 4008 4070 4008 4070 4003 4075 4003 4079 4003 4109 3982 4291 4003 4296 4003 4300 4003 4343 3982 4517 4003 4521 4003 4526 4003 4530 4003 4560 3982 4699 4003 4703 4003 4708 4003 4712 4003 4742 3977 4742 3951 4734 3895 3199 3873 3195 3873 2934 3895 1513 3878 1508 3878 1200 3899 1205 3960"/>
+                        </Shape>
+                        <String CONTENT="wavy hair: the hair of the rest was straight. Mr. Bogoras says that the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l25" HPOS="1200" VPOS="4012" WIDTH="3538" HEIGHT="100" BASELINE="1205 4086 4738 4073" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4086 1205 4112 4734 4103 4738 4073 4729 4012 1200 4012 1205 4086"/>
+                        </Shape>
+                        <String CONTENT="hair of the Chukchee, as well as that of the Koryak, is often wavy or even"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l26" HPOS="1205" VPOS="4116" WIDTH="3529" HEIGHT="117" BASELINE="1209 4203 4734 4194" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4203 1209 4233 4729 4225 4734 4194 4725 4134 1343 4116 1339 4116 1205 4138 1209 4203"/>
+                        </Shape>
+                        <String CONTENT="curly.⁴ The above statement refers apparently to the Koryak of Bering Sea."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l27" HPOS="1209" VPOS="4246" WIDTH="3525" HEIGHT="126" BASELINE="1213 4320 4734 4307" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 4320 1213 4350 2310 4372 2315 4372 2531 4346 2744 4368 2748 4368 2917 4346 2995 4368 3000 4368 3004 4368 3008 4368 3078 4346 4725 4346 4734 4307 4725 4251 1209 4246 1213 4320"/>
+                        </Shape>
+                        <String CONTENT="I was told that among the Koryak of Alutor there are people with curly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l28" HPOS="1200" VPOS="4359" WIDTH="3347" HEIGHT="113" BASELINE="1205 4441 4547 4433" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4441 1205 4472 4543 4463 4547 4433 4539 4372 1200 4359 1205 4441"/>
+                        </Shape>
+                        <String CONTENT="hair; but the Koryak of the Pacific coast whom I saw had straight hair."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l29" HPOS="1426" VPOS="4489" WIDTH="3312" HEIGHT="108" BASELINE="1426 4558 4738 4558" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1426 4558 1426 4589 4729 4597 4738 4558 4734 4498 1426 4489 1426 4558"/>
+                        </Shape>
+                        <String CONTENT="The prevailing color of eyes is dark brown. Out of 257 men examined,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l30" HPOS="1209" VPOS="4597" WIDTH="3533" HEIGHT="135" BASELINE="1213 4680 4742 4671" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 4680 1213 4710 2154 4732 2158 4732 2163 4732 2167 4732 2197 4710 3229 4727 3234 4727 3238 4727 3242 4727 3273 4706 3455 4706 3619 4727 3624 4727 3628 4727 3710 4706 3789 4727 3793 4727 3797 4727 3936 4706 4348 4727 4352 4727 4738 4701 4742 4671 4734 4615 1283 4597 1278 4597 1274 4597 1209 4619 1213 4680"/>
+                        </Shape>
+                        <String CONTENT="189 (73.5 per cent) had dark-brown eyes; 62 (24.2 per cent), light-brown"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l31" HPOS="1205" VPOS="4714" WIDTH="3537" HEIGHT="139" BASELINE="1209 4801 4742 4792" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4801 1209 4831 1439 4853 1443 4853 1447 4853 1513 4831 1556 4853 1560 4853 1565 4853 1569 4853 1625 4831 1682 4853 1686 4853 1690 4853 1695 4853 1699 4853 1729 4831 1786 4853 1790 4853 1794 4853 1799 4853 1851 4831 1911 4853 1916 4853 1920 4853 2098 4831 2315 4853 2319 4853 2323 4853 2328 4853 2358 4831 2687 4831 2908 4853 2913 4853 3147 4827 3303 4849 3307 4849 3468 4827 3498 4849 3502 4849 3507 4849 3511 4849 3658 4827 3858 4849 3862 4849 4738 4823 4742 4792 4734 4736 3104 4714 3099 4714 2965 4736 1651 4719 1647 4719 1205 4740 1209 4801"/>
+                        </Shape>
+                        <String CONTENT="eyes; 4 (1.5 per cent), black eyes; and 2 (0.7 per cent), gray eyes. Out"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l32" HPOS="1205" VPOS="4853" WIDTH="3537" HEIGHT="100" BASELINE="1209 4922 4742 4914" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4922 1209 4948 4734 4953 4742 4914 4729 4853 1205 4857 1209 4922"/>
+                        </Shape>
+                        <String CONTENT="of 166 women, 151 (90.9 per cent) had dark-brown eyes; 12 (7.2 per cent),"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l33" HPOS="1200" VPOS="4948" WIDTH="3542" HEIGHT="143" BASELINE="1205 5044 4742 5031" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5044 1205 5070 1998 5091 2002 5091 2007 5091 2011 5091 2046 5070 2271 5070 2336 5091 2341 5091 2345 5091 2349 5091 2354 5091 2388 5065 2432 5087 2436 5087 2440 5087 2596 5065 2627 5087 2631 5087 2635 5087 2640 5087 2787 5065 2991 5087 2995 5087 3390 5065 3481 5087 3485 5087 3489 5087 3632 5061 4348 5061 4430 5083 4434 5083 4439 5083 4738 5057 4742 5031 4738 4974 4638 4948 4634 4948 4630 4948 4625 4948 4573 4970 4417 4948 4413 4948 4408 4948 4352 4974 3914 4974 3836 4948 3832 4948 3828 4948 3502 4974 3320 4953 3316 4953 3312 4953 3255 4974 3212 4953 3208 4953 3203 4953 3091 4974 3034 4953 3030 4953 3026 4953 2839 4979 2622 4979 2592 4953 2588 4953 2583 4953 2579 4953 2375 4979 2236 4957 2232 4957 2072 4979 1200 4970 1205 5044"/>
+                        </Shape>
+                        <String CONTENT="light-brown eyes; and 3 (1.8 per cent), black eyes. Thus we see that the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l34" HPOS="1205" VPOS="5065" WIDTH="3537" HEIGHT="126" BASELINE="1209 5161 4742 5148" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5161 1209 5191 4738 5178 4742 5148 4734 5091 4278 5065 4274 5065 4157 5087 4105 5065 4101 5065 4096 5065 4092 5065 4049 5087 4005 5065 4001 5065 3997 5065 3992 5065 3940 5087 3836 5065 3832 5065 3537 5091 3099 5070 3095 5070 3091 5070 3008 5091 2943 5070 2939 5070 2934 5070 2683 5091 2228 5074 2223 5074 2219 5074 2215 5074 2189 5096 2124 5074 2119 5074 2115 5074 1816 5096 1656 5074 1651 5074 1647 5074 1565 5096 1395 5074 1391 5074 1205 5100 1209 5161"/>
+                        </Shape>
+                        <String CONTENT="number of men with dark eyes exceeds that of women with hair of the same"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l35" HPOS="1209" VPOS="5213" WIDTH="3529" HEIGHT="99" BASELINE="1209 5273 4738 5273" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5273 1209 5312 4738 5312 4738 5273 4738 5213 1209 5213 1209 5273"/>
+                        </Shape>
+                        <String CONTENT="color, while dark-haired women are much more numerous than dark-haired men."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l36" HPOS="1209" VPOS="5312" WIDTH="3529" HEIGHT="117" BASELINE="1213 5395 4738 5386" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 5395 1213 5429 4734 5421 4738 5386 4729 5330 1248 5312 1244 5312 1239 5312 1235 5312 1209 5325 1213 5395"/>
+                        </Shape>
+                        <String CONTENT="Among the men we find a larger percentage of persons with eyes of a light color."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l37" HPOS="1430" VPOS="5442" WIDTH="3312" HEIGHT="126" BASELINE="1434 5516 4742 5507" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 5516 1434 5546 2497 5568 2501 5568 2674 5546 2757 5568 2761 5568 2765 5568 2770 5568 2843 5546 4157 5564 4161 5564 4278 5542 4304 5564 4309 5564 4313 5564 4317 5568 4508 5568 4508 5564 4513 5564 4517 5564 4547 5542 4738 5542 4742 5507 4734 5442 1430 5442 1434 5516"/>
+                        </Shape>
+                        <String CONTENT="The form of the Koryak eye is not of a marked Mongolian type, still"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l38" HPOS="1200" VPOS="5559" WIDTH="3542" HEIGHT="126" BASELINE="1205 5637 4742 5624" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5637 1205 5663 1963 5663 2124 5685 2128 5685 2132 5685 2197 5663 2375 5685 2380 5685 2384 5685 2440 5659 2566 5681 2570 5681 2826 5659 2891 5681 2895 5681 2900 5681 3034 5659 3121 5681 3125 5681 3130 5685 3372 5685 3372 5681 3377 5681 3381 5681 3411 5659 3554 5681 3559 5681 3563 5681 3567 5681 3611 5655 3663 5676 3667 5676 3671 5676 3815 5655 3871 5676 3875 5676 3880 5676 4738 5659 4742 5624 4729 5559 1200 5572 1205 5637"/>
+                        </Shape>
+                        <String CONTENT="it is narrow. The outer corners are raised, and the upper fold is well"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l39" HPOS="1408" VPOS="5832" WIDTH="2302" HEIGHT="91" BASELINE="1408 5884 3710 5884" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 5884 1408 5923 3710 5923 3710 5884 3710 5832 1408 5832 1408 5884"/>
+                        </Shape>
+                        <String CONTENT="¹ See Jochelson, Zur Topographie des weiblichen Körpers etc., pp. 17-19."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l40" HPOS="1404" VPOS="5915" WIDTH="3343" HEIGHT="91" BASELINE="1404 5967 4747 5967" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 5967 1404 6006 4747 6006 4747 5967 4747 5915 1404 5915 1404 5967"/>
+                        </Shape>
+                        <String CONTENT="² Although the genealogical information obtained about the blonds showed that their fathers and mothers"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l41" HPOS="1205" VPOS="5984" WIDTH="3537" HEIGHT="95" BASELINE="1209 6040 4742 6049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 6040 1205 6071 4734 6079 4742 6049 4738 5993 1209 5984 1209 6040"/>
+                        </Shape>
+                        <String CONTENT="were Koryak, it is fair to presume that there is an admixture of Russian blood. Moreover, the eyes of the woman"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l42" HPOS="1205" VPOS="6071" WIDTH="3355" HEIGHT="91" BASELINE="1209 6127 4560 6123" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 6127 1209 6162 4556 6157 4560 6123 4547 6071 1205 6071 1209 6127"/>
+                        </Shape>
+                        <String CONTENT="are light brown, and those of the man are gray, neither of which colors is ever met with among the Koryak."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l43" HPOS="1408" VPOS="6144" WIDTH="3339" HEIGHT="96" BASELINE="1413 6205 4747 6196" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1413 6205 1413 6240 4747 6231 4747 6196 4734 6144 1408 6149 1413 6205"/>
+                        </Shape>
+                        <String CONTENT="³ Some myths tell how Big-Raven or other people, who have been for some time in the anus or stomach of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l44" HPOS="1209" VPOS="6235" WIDTH="1795" HEIGHT="96" BASELINE="1209 6287 3004 6287" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 6287 1209 6322 3000 6331 3004 6287 3004 6235 1209 6235 1209 6287"/>
+                        </Shape>
+                        <String CONTENT="a man or an animal, grow bald (see Part I, pp. 169, 293)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-028_l45" HPOS="1408" VPOS="6300" WIDTH="1726" HEIGHT="104" BASELINE="1413 6357 3134 6370" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1413 6357 1408 6391 3125 6404 3134 6370 3130 6313 1413 6300 1413 6357"/>
+                        </Shape>
+                        <String CONTENT="⁴ Bogoras, The Chukchee, Vol. VII of this series, p. 34."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

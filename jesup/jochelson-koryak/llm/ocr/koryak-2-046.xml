@@ -1,0 +1,427 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-046.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-046.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-046" HPOS="1118" VPOS="1157" WIDTH="3555" HEIGHT="5273"><TextLine ID="mz_2-046_l1" HPOS="1135" VPOS="1157" WIDTH="204" HEIGHT="138" BASELINE="1135 1248 1339 1248" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 1248 1135 1278 1153 1295 1157 1295 1161 1295 1166 1295 1339 1269 1339 1248 1339 1178 1270 1157 1265 1157 1261 1157 1135 1178 1135 1248"/>
+                        </Shape>
+                        <String CONTENT="418"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l2" HPOS="2293" VPOS="1178" WIDTH="1205" HEIGHT="109" BASELINE="2293 1248 3498 1248" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3420 1178 3377 1178 3333 1178 3290 1178 3247 1178 3203 1178 3160 1178 3117 1178 3073 1178 3030 1178 2986 1178 2943 1178 2900 1178 2856 1178 2813 1178 2770 1178 2726 1178 2683 1178 2640 1178 2596 1178 2553 1178 2510 1178 2466 1178 2423 1178 2380 1178 2336 1178 2293 1178 2293 1248 2293 1287 3498 1282 3498 1248 3498 1178 3463 1178 3420 1178"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l3" HPOS="1118" VPOS="1365" WIDTH="3542" HEIGHT="117" BASELINE="1122 1456 4660 1447" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4630 1404 4586 1404 4543 1399 4500 1399 4456 1395 4413 1395 4369 1395 4326 1391 4283 1391 4239 1386 4196 1386 4153 1382 4109 1382 4066 1382 4027 1378 2930 1365 2926 1365 2722 1386 1456 1369 1452 1369 1118 1391 1122 1456 1122 1482 4656 1477 4660 1447 4651 1404 4630 1404"/>
+                        </Shape>
+                        <String CONTENT="ance. Even when they are in a normal condition, a twitching of the face is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l4" HPOS="1122" VPOS="1512" WIDTH="2927" HEIGHT="91" BASELINE="1122 1573 4049 1573" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1573 1122 1603 4049 1603 4049 1573 4049 1512 1122 1512 1122 1573"/>
+                        </Shape>
+                        <String CONTENT="observable, and they have a haggard look and an uneven gait."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l5" HPOS="1335" VPOS="1603" WIDTH="3325" HEIGHT="121" BASELINE="1339 1694 4660 1685" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 1694 1339 1724 4656 1715 4660 1685 4651 1625 3000 1603 2995 1603 2991 1603 2986 1603 2960 1625 1365 1607 1361 1607 1356 1607 1352 1607 1335 1620 1339 1694"/>
+                        </Shape>
+                        <String CONTENT="Contagious and epidemic diseases find fertile ground among the Koryak as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l6" HPOS="1118" VPOS="1720" WIDTH="3542" HEIGHT="125" BASELINE="1122 1815 4660 1802" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1815 1122 1845 4656 1837 4660 1802 4651 1746 3793 1720 3789 1720 3684 1741 3619 1720 3615 1720 3611 1720 3606 1720 3559 1741 3507 1720 3502 1720 3498 1720 3303 1746 2588 1724 2583 1724 2445 1746 2302 1724 2297 1724 2293 1724 2184 1750 1565 1728 1560 1728 1118 1754 1122 1815"/>
+                        </Shape>
+                        <String CONTENT="among other Siberian tribes. Even measles, which in civilized countries is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l7" HPOS="1127" VPOS="1871" WIDTH="3533" HEIGHT="109" BASELINE="1127 1936 4660 1936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 1936 1127 1980 4660 1962 4660 1936 4660 1871 1127 1871 1127 1936"/>
+                        </Shape>
+                        <String CONTENT="generally confined to children, and is comparatively harmless, carries off large"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l8" HPOS="1127" VPOS="1988" WIDTH="2102" HEIGHT="96" BASELINE="1127 2049 3229 2049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 2049 1127 2084 3229 2084 3229 2049 3229 1988 1127 1988 1127 2049"/>
+                        </Shape>
+                        <String CONTENT="numbers of grown people among the Koryak."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l9" HPOS="1335" VPOS="2101" WIDTH="3329" HEIGHT="113" BASELINE="1339 2162 4664 2171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 2162 1335 2197 1356 2214 1361 2214 1365 2214 1369 2214 4660 2197 4664 2171 4660 2110 1339 2101 1339 2162"/>
+                        </Shape>
+                        <String CONTENT="Small-pox and measles appeared among the Koryak after they came in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l10" HPOS="1122" VPOS="2231" WIDTH="3542" HEIGHT="91" BASELINE="1122 2288 4664 2288" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2288 1122 2322 4664 2322 4664 2288 4664 2231 1122 2231 1122 2288"/>
+                        </Shape>
+                        <String CONTENT="contact with the Russians. Small-pox is said to have appeared for the first"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l11" HPOS="1122" VPOS="2348" WIDTH="3542" HEIGHT="96" BASELINE="1122 2409 4664 2409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2409 1122 2444 4664 2444 4664 2409 4664 2348 1122 2348 1122 2409"/>
+                        </Shape>
+                        <String CONTENT="time in the Okhotsk-Kamchatka territory about 1767. Since then it has been"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l12" HPOS="1122" VPOS="2470" WIDTH="3542" HEIGHT="91" BASELINE="1122 2530 4664 2530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2530 1122 2561 4664 2561 4664 2530 4664 2470 1122 2470 1122 2530"/>
+                        </Shape>
+                        <String CONTENT="epidemic in that region several times. The contagion spread from Yakutsk"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l13" HPOS="1122" VPOS="2587" WIDTH="3542" HEIGHT="95" BASELINE="1122 2652 4664 2652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2652 1122 2682 4664 2682 4664 2652 4664 2587 1122 2587 1122 2652"/>
+                        </Shape>
+                        <String CONTENT="or the Kolyma River; but, since intercourse between the bulk of the Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l14" HPOS="1118" VPOS="2686" WIDTH="3546" HEIGHT="117" BASELINE="1122 2773 4664 2764" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2773 1122 2803 4660 2795 4664 2764 4656 2704 1205 2686 1200 2686 1196 2686 1118 2708 1122 2773"/>
+                        </Shape>
+                        <String CONTENT="tribe and the Russians was not frequent until recently, small-pox did not rage"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l15" HPOS="1118" VPOS="2799" WIDTH="3546" HEIGHT="121" BASELINE="1122 2894 4664 2881" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2894 1122 2920 4660 2907 4664 2881 4656 2821 3589 2799 3585 2799 3468 2825 1118 2825 1122 2894"/>
+                        </Shape>
+                        <String CONTENT="in the interior of the Koryak territory to the extent that it did among other"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l16" HPOS="1122" VPOS="2920" WIDTH="3542" HEIGHT="117" BASELINE="1127 3011 4664 3003" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 3011 1127 3037 4660 3033 4664 3003 4660 2946 4560 2920 4556 2920 4552 2920 4547 2920 4500 2942 4274 2920 4270 2920 4265 2920 4261 2920 4231 2946 3667 2946 3576 2920 3572 2920 3567 2920 3450 2942 3290 2920 3286 2920 2887 2946 2722 2925 2718 2925 2614 2946 2471 2925 2466 2925 1898 2946 1734 2925 1729 2925 1725 2925 1721 2925 1686 2946 1508 2925 1504 2925 1382 2946 1209 2925 1205 2925 1200 2925 1122 2951 1127 3011"/>
+                        </Shape>
+                        <String CONTENT="tribes. The last epidemic of small-pox occurred in 1895. It came from the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l17" HPOS="1127" VPOS="3055" WIDTH="3546" HEIGHT="104" BASELINE="1131 3133 4673 3124" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3133 1131 3159 4669 3150 4673 3124 4664 3063 1127 3055 1131 3133"/>
+                        </Shape>
+                        <String CONTENT="Kolyma side, and claimed numerous victims among the Chukchee of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l18" HPOS="1122" VPOS="3159" WIDTH="2940" HEIGHT="134" BASELINE="1127 3241 4062 3250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 3241 1122 3267 1209 3293 1213 3293 1218 3293 4057 3276 4062 3250 4062 3189 4001 3163 3997 3163 3992 3163 3988 3163 3927 3185 3550 3163 3546 3163 3541 3163 3537 3163 3511 3189 3290 3189 3238 3163 3234 3163 3229 3163 3091 3185 3004 3163 3000 3163 2995 3163 2635 3185 2601 3159 2596 3159 2592 3159 2588 3159 2583 3159 2505 3180 2393 3159 2388 3159 2289 3180 2184 3159 2180 3159 2176 3159 2115 3180 1959 3159 1955 3159 1950 3159 1903 3180 1747 3159 1742 3159 1738 3159 1734 3159 1695 3185 1369 3185 1343 3159 1339 3159 1335 3159 1330 3159 1127 3176 1127 3241"/>
+                        </Shape>
+                        <String CONTENT="northern tundra; but the Koryak were affected very little by it."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l19" HPOS="1335" VPOS="3276" WIDTH="3334" HEIGHT="121" BASELINE="1339 3366 4669 3358" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 3366 1339 3397 4664 3392 4669 3358 4656 3297 4578 3276 4573 3276 4569 3276 4565 3276 4560 3276 4530 3297 4317 3276 4313 3276 4309 3276 4304 3276 4274 3302 3767 3302 3697 3276 3693 3276 3689 3276 3684 3276 3593 3297 3476 3276 3472 3276 3364 3297 3338 3276 3333 3276 3329 3276 3160 3276 3156 3276 2908 3302 2843 3280 2839 3280 2835 3280 2722 3302 2648 3280 2644 3280 2640 3280 2635 3280 2583 3306 2310 3306 2271 3280 2267 3280 2263 3280 2258 3280 2254 3280 2189 3306 2011 3306 1981 3280 1976 3280 1972 3280 1968 3280 1864 3302 1721 3280 1716 3280 1335 3297 1339 3366"/>
+                        </Shape>
+                        <String CONTENT="Epidemics of measles are hardly less fatal. The last one was brought"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l20" HPOS="1122" VPOS="3405" WIDTH="3547" HEIGHT="113" BASELINE="1127 3488 4669 3479" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 3488 1127 3518 4664 3514 4669 3479 4651 3418 1304 3405 1300 3405 1122 3427 1127 3488"/>
+                        </Shape>
+                        <String CONTENT="to the Koryak from Kamchatka in 1899. In some cases the havoc wrought"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l21" HPOS="1135" VPOS="3527" WIDTH="3534" HEIGHT="130" BASELINE="1135 3605 4669 3605" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3605 1135 3635 1179 3657 1183 3657 1187 3657 1192 3657 1274 3635 1790 3635 1820 3657 1825 3657 1829 3657 1833 3657 2080 3635 2588 3657 2592 3657 2596 3657 2674 3635 3537 3657 3541 3657 4122 3635 4460 3657 4465 3657 4669 3631 4669 3605 4656 3544 1135 3527 1135 3605"/>
+                        </Shape>
+                        <String CONTENT="by it was so great as to carry off a third of the population. Among the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l22" HPOS="1131" VPOS="3657" WIDTH="3538" HEIGHT="108" BASELINE="1131 3726 4669 3726" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3726 1131 3761 4660 3765 4669 3726 4651 3661 1131 3657 1131 3726"/>
+                        </Shape>
+                        <String CONTENT="Reindeer Koryak of the Taigonos Peninsula, for instance, 97 persons, according"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l23" HPOS="1122" VPOS="3756" WIDTH="3542" HEIGHT="139" BASELINE="1127 3843 4664 3834" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 3843 1127 3873 2263 3895 2267 3895 2271 3895 2276 3895 2306 3873 2731 3891 2735 3891 3697 3869 3979 3891 3984 3891 3988 3891 3992 3891 4027 3869 4105 3891 4109 3891 4114 3891 4118 3891 4122 3891 4153 3869 4369 3891 4374 3891 4378 3891 4382 3891 4413 3869 4556 3891 4560 3891 4565 3891 4664 3865 4664 3834 4656 3778 2913 3756 2908 3756 2904 3756 2900 3756 2874 3778 1699 3761 1695 3761 1122 3782 1127 3843"/>
+                        </Shape>
+                        <String CONTENT="to my record of families, died of it.¹ While the census figures of 1897 show"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l24" HPOS="1122" VPOS="3878" WIDTH="3551" HEIGHT="143" BASELINE="1127 3969 4673 3960" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 3969 1127 4021 1322 3995 2258 3995 2384 4016 2388 4016 2393 4016 2471 3995 2661 4016 2666 4016 2670 4016 2713 3995 2791 4016 2796 4016 2800 4016 3091 3990 3602 4012 3606 4016 3854 4016 3854 4012 3858 4012 3862 4012 3888 3990 3927 4012 3932 4012 3936 4016 4296 4016 4296 4012 4300 4012 4348 3990 4630 4012 4634 4012 4638 4012 4643 4012 4673 3986 4673 3960 4664 3904 4517 3878 4513 3878 4508 3878 4443 3899 4400 3878 4395 3878 4391 3878 4387 3878 4343 3899 4278 3878 4274 3878 4270 3878 4265 3878 4213 3899 3927 3878 3923 3878 3780 3899 3472 3878 3468 3878 3463 3878 3416 3899 3312 3878 3307 3878 3303 3878 3299 3878 3264 3904 2809 3904 2367 3882 2362 3882 2232 3904 2141 3882 2137 3882 2132 3882 2024 3904 1942 3882 1937 3882 1933 3882 1929 3882 1924 3882 1890 3908 1604 3908 1404 3882 1400 3882 1395 3882 1322 3904 1166 3882 1161 3882 1157 3882 1153 3882 1122 3899 1127 3969"/>
+                        </Shape>
+                        <String CONTENT="that there were in all only 297 persons on the Taigonos Peninsula before"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l25" HPOS="1127" VPOS="4025" WIDTH="3537" HEIGHT="117" BASELINE="1127 4086 4664 4086" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 4086 1127 4116 1335 4116 1369 4138 1374 4138 1378 4138 1382 4142 1751 4142 1751 4138 1755 4138 1760 4138 1790 4116 2908 4116 2960 4138 2965 4138 2969 4138 2973 4138 3052 4116 3750 4116 3789 4138 3793 4138 3797 4138 3802 4138 4439 4116 4526 4138 4530 4138 4534 4138 4660 4112 4664 4086 4660 4025 1127 4025 1127 4086"/>
+                        </Shape>
+                        <String CONTENT="the epidemic, the enumeration made by me after the epidemic gives 318"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l26" HPOS="1127" VPOS="4125" WIDTH="680" HEIGHT="126" BASELINE="1131 4207 1807 4199" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4207 1131 4242 1751 4251 1755 4251 1760 4251 1807 4225 1807 4199 1794 4125 1127 4147 1131 4207"/>
+                        </Shape>
+                        <String CONTENT="persons there.²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l27" HPOS="1335" VPOS="4229" WIDTH="3334" HEIGHT="130" BASELINE="1339 4329 4669 4316" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 4329 1339 4359 4664 4346 4669 4316 4656 4251 4599 4229 4595 4229 4591 4229 4586 4229 4500 4251 4248 4229 4244 4229 4239 4229 4235 4229 4209 4255 3732 4255 3637 4229 3632 4229 3628 4229 3624 4229 3528 4255 3481 4233 3476 4233 3472 4233 3468 4233 3424 4255 2943 4233 2939 4233 2809 4255 2752 4233 2748 4233 2744 4233 2609 4255 2484 4233 2479 4233 2475 4233 2471 4233 2436 4259 2358 4238 2354 4238 2349 4238 2345 4238 2289 4259 2093 4238 2089 4238 2085 4238 2033 4259 2007 4238 2002 4238 1998 4238 1994 4238 1335 4255 1339 4329"/>
+                        </Shape>
+                        <String CONTENT="Like the Chukchee, the Koryak call syphilis the Chuvantzy or Yukaghir"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l28" HPOS="1127" VPOS="4385" WIDTH="3542" HEIGHT="91" BASELINE="1127 4441 4669 4441" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 4441 1127 4476 4669 4476 4669 4441 4651 4385 1127 4385 1127 4441"/>
+                        </Shape>
+                        <String CONTENT="disease (atal or etel vaˊɪrgin³), evidently because it was through these tribes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l29" HPOS="1127" VPOS="4476" WIDTH="3537" HEIGHT="139" BASELINE="1131 4563 4664 4554" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4563 1131 4593 2453 4615 2458 4615 2462 4615 2553 4593 4660 4593 4664 4554 4656 4498 2895 4476 2891 4476 2887 4476 2826 4498 1170 4480 1166 4480 1161 4480 1157 4480 1127 4493 1131 4563"/>
+                        </Shape>
+                        <String CONTENT="that the infection was brought from the Russians. The Paren people call it"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l30" HPOS="1122" VPOS="4623" WIDTH="3542" HEIGHT="96" BASELINE="1122 4680 4664 4680" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4680 1122 4719 4664 4719 4664 4680 4664 4623 1122 4623 1122 4680"/>
+                        </Shape>
+                        <String CONTENT="also tag̣ɪˊta. In our travels among the Reindeer Koryak, as well as through"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l31" HPOS="1330" VPOS="4879" WIDTH="3343" HEIGHT="91" BASELINE="1335 4935 4673 4944" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1335 4935 1330 4961 4664 4970 4673 4944 4669 4888 1335 4879 1335 4935"/>
+                        </Shape>
+                        <String CONTENT="¹ To give an idea of the ravages of measles among the Koryak in 1900, I will cite here what I heard from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l32" HPOS="1122" VPOS="4961" WIDTH="2953" HEIGHT="113" BASELINE="1127 5026 4075 5013" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 5026 1127 5074 4075 5039 4075 5013 4062 4961 1122 4970 1127 5026"/>
+                        </Shape>
+                        <String CONTENT="a young Koryak employed as a herdsman by a wealthy widow, the sister of the Taigonos elder."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l33" HPOS="1339" VPOS="5039" WIDTH="3330" HEIGHT="91" BASELINE="1343 5100 4669 5091" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 5100 1343 5130 4664 5126 4669 5091 4656 5039 1339 5039 1343 5100"/>
+                        </Shape>
+                        <String CONTENT="“Our tent stood alone on the shore of the Avekova River. There were ten of us. We all took sick, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l34" HPOS="1131" VPOS="5113" WIDTH="3533" HEIGHT="95" BASELINE="1135 5169 4664 5178" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5169 1131 5200 4656 5208 4664 5178 4660 5122 1135 5113 1135 5169"/>
+                        </Shape>
+                        <String CONTENT="could hardly drag ourselves about. Soon one after another died. Another herdsman and myself, both ill, drove"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l35" HPOS="1135" VPOS="5204" WIDTH="3529" HEIGHT="87" BASELINE="1135 5256 4664 5256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5256 1135 5291 4664 5291 4664 5256 4664 5204 1135 5204 1135 5256"/>
+                        </Shape>
+                        <String CONTENT="the dead to be burned. Finally this herdsman, too, died. There were now three of us, — our mistress, another"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l36" HPOS="1135" VPOS="5278" WIDTH="3529" HEIGHT="91" BASELINE="1140 5334 4664 5343" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 5334 1135 5360 4656 5369 4664 5343 4660 5286 1140 5278 1140 5334"/>
+                        </Shape>
+                        <String CONTENT="woman, and myself. Soon the other woman died. Alone I drove her a little way from our tent; but I had no"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l37" HPOS="1131" VPOS="5351" WIDTH="3533" HEIGHT="100" BASELINE="1135 5408 4664 5416" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5408 1131 5442 4656 5451 4664 5416 4660 5360 1135 5351 1135 5408"/>
+                        </Shape>
+                        <String CONTENT="strength to burn her, for I could not pick up the wood. I put the dead woman on the snow, killed the reindeer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l38" HPOS="1131" VPOS="5438" WIDTH="3533" HEIGHT="95" BASELINE="1135 5494 4664 5503" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5494 1131 5525 4656 5533 4664 5503 4660 5447 1135 5438 1135 5494"/>
+                        </Shape>
+                        <String CONTENT="on which I had brought her, and placed him alongside of her. Then I plucked some alder-tree branches, covered"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l39" HPOS="1127" VPOS="5520" WIDTH="3052" HEIGHT="91" BASELINE="1131 5577 4179 5585" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 5577 1127 5603 4170 5611 4179 5585 4174 5529 1131 5520 1131 5577"/>
+                        </Shape>
+                        <String CONTENT="the dead woman and the reindeer with them, and pressed them down from the top with the sledge."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l40" HPOS="1322" VPOS="5594" WIDTH="3347" HEIGHT="95" BASELINE="1326 5650 4669 5659" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1326 5650 1322 5681 4660 5689 4669 5659 4664 5603 1326 5594 1326 5650"/>
+                        </Shape>
+                        <String CONTENT="“An awful storm was raging at the time. When I returned home, I found the tent had fallen down, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l41" HPOS="1131" VPOS="5676" WIDTH="3533" HEIGHT="96" BASELINE="1135 5733 4664 5741" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5733 1131 5763 4656 5772 4664 5741 4660 5685 1135 5676 1135 5733"/>
+                        </Shape>
+                        <String CONTENT="that my mistress was lying under the uprooted stakes of the framework. All alone, she had been unable to withstand"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l42" HPOS="1140" VPOS="5759" WIDTH="3524" HEIGHT="95" BASELINE="1140 5811 4664 5811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 5811 1140 5854 4664 5854 4664 5811 4664 5759 1140 5759 1140 5811"/>
+                        </Shape>
+                        <String CONTENT="the strong wind, and fasten down the falling tent. I drew her from under the tent, and with difficulty we pitched"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l43" HPOS="1135" VPOS="5845" WIDTH="3534" HEIGHT="87" BASELINE="1135 5897 4669 5897" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5897 1135 5932 4669 5932 4669 5897 4651 5845 1135 5845 1135 5897"/>
+                        </Shape>
+                        <String CONTENT="it again the best we could. Thus only two of us recovered. After that, I wandered about for several days to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l44" HPOS="1131" VPOS="5910" WIDTH="1682" HEIGHT="104" BASELINE="1131 5980 2813 5980" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 5980 1131 6014 2813 6014 2813 5980 2809 5910 1131 5919 1131 5980"/>
+                        </Shape>
+                        <String CONTENT="collect the herd, which had scattered in all directions.”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l45" HPOS="1335" VPOS="6001" WIDTH="3338" HEIGHT="91" BASELINE="1335 6053 4673 6053" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1335 6053 1335 6092 4669 6092 4673 6053 4669 6001 1335 6001 1335 6053"/>
+                        </Shape>
+                        <String CONTENT="In the summer of 1901 I sent this herdsman with my cossack to find the skull of the woman that had not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l46" HPOS="1127" VPOS="6071" WIDTH="2883" HEIGHT="99" BASELINE="1131 6127 4010 6140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 6127 1127 6157 4001 6170 4010 6140 4005 6084 1131 6071 1131 6127"/>
+                        </Shape>
+                        <String CONTENT="been burned, but they could not discover it. Very likely the bears had carried off the corpse."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l47" HPOS="1330" VPOS="6149" WIDTH="2133" HEIGHT="104" BASELINE="1335 6205 3463 6214" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1335 6205 1330 6240 3455 6253 3463 6214 3459 6157 1335 6149 1335 6205"/>
+                        </Shape>
+                        <String CONTENT="² For the difference between the figures 297 and 318 see Chapter III."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l48" HPOS="1335" VPOS="6227" WIDTH="3338" HEIGHT="108" BASELINE="1339 6283 4673 6292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 6283 1335 6326 4664 6335 4673 6292 4669 6235 1339 6227 1339 6283"/>
+                        </Shape>
+                        <String CONTENT="³ By the name atal, or etel, as the Paren people pronounce it, the Koryak call the Chuvantzy as well as the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-046_l49" HPOS="1127" VPOS="6309" WIDTH="325" HEIGHT="121" BASELINE="1131 6370 1452 6378" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 6370 1127 6400 1291 6430 1296 6430 1447 6409 1452 6378 1447 6318 1131 6309 1131 6370"/>
+                        </Shape>
+                        <String CONTENT="Yukaghir."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

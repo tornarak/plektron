@@ -1,0 +1,181 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "629"
+  },
+  "2": {
+   "text": "Pounded coal mixed with fish-glue is used for coloring sledge-stanchions,"
+  },
+  "3": {
+   "text": "engravings on bone carvings, sinew and nettle thread, and sometimes wood-"
+  },
+  "4": {
+   "text": "carvings.¹ A decoction of cranberry with ashes of Elymus mollis is used in"
+  },
+  "5": {
+   "text": "dyeing black the strips and pieces of ringed-seal skins and of the thin skin"
+  },
+  "6": {
+   "text": "from dogs’ necks, which are used for ornamenting clothing."
+  },
+  "7": {
+   "text": "Red dyes of various hues are made of ochre, alder-bark, and of berries"
+  },
+  "8": {
+   "text": "of Empetrum nigrum. Ochre is used also as a paint, — either dry (for"
+  },
+  "9": {
+   "text": "instance, in painting the cheeks of wooden masks²), or dissolved in water."
+  },
+  "10": {
+   "text": "Alder-bark serves mainly for dyeing dressed reindeer-hides, from which clothing"
+  },
+  "11": {
+   "text": "is made to be worn with the fur side in. Dressed skins are rubbed with it,"
+  },
+  "12": {
+   "text": "or it is boiled in water and the skin is soaked in the hot decoction. In the"
+  },
+  "13": {
+   "text": "former case an uneven reddish dye results; in the latter, a bright even cinnamon"
+  },
+  "14": {
+   "text": "color is obtained. Special skill is required for this process. Expert workers"
+  },
+  "15": {
+   "text": "are found among the Maritime Koryak women, who know how to lay a"
+  },
+  "16": {
+   "text": "very showy bright cinnamon hue on skin. After being treated with hot alder-"
+  },
+  "17": {
+   "text": "dye, the skin hardens, and must be rubbed afresh to render it soft."
+  },
+  "18": {
+   "text": "DRESSING OF SKINS AND CUTTING OF THONGS. — In the Koryak household,"
+  },
+  "19": {
+   "text": "dressing of skins and cutting of thongs are important occupations, as all of"
+  },
+  "20": {
+   "text": "the clothing is made of skins, which must first be dressed; while thongs are"
+  },
+  "21": {
+   "text": "needed not only for lines, breast-collars, lassoes, harness, etc., but also for"
+  },
+  "22": {
+   "text": "tying together sleds, for nets, and for many other necessities."
+  },
+  "23": {
+   "text": "The dressing of skins is the task of women, while thongs are cut by"
+  },
+  "24": {
+   "text": "men. The methods employed in both these industries are identical among"
+  },
+  "25": {
+   "text": "the Koryak and Chukchee, and for the description of details the reader is"
+  },
+  "26": {
+   "text": "referred to Bogoras’s work on the Chukchee.³ I will only remark that in"
+  },
+  "27": {
+   "text": "certain places these occupations develop into home industries. This is particu-"
+  },
+  "28": {
+   "text": "larly true of the making of thongs. Strong thongs are obtained only from"
+  },
+  "29": {
+   "text": "sea-animals. Accordingly the Maritime Koryak manufacture them, and ex-"
+  },
+  "30": {
+   "text": "change thongs of ringed-seal and walrus-hide with the Reindeer Koryak."
+  },
+  "31": {
+   "text": "BASKET-WORK. — The bags and sacks made of seal-hides and reindeer-"
+  },
+  "32": {
+   "text": "skin have been spoken of before (see p. 607). Here I shall confine myself"
+  },
+  "33": {
+   "text": "to a description of the manufacture of woven bags and baskets. Like the"
+  },
+  "34": {
+   "text": "manufacture of clothing, weaving is the occupation of women, and it is"
+  },
+  "35": {
+   "text": "developed chiefly among the Maritime Koryak. The material for weaving"
+  },
+  "36": {
+   "text": "is quite varied. The roots of different species of willow, the wild rye (Elymus"
+  },
+  "37": {
+   "text": "mollis; Koryak, tuˊwai), willow-herb grass (Epilobium angustifolium; Koryak,",
+   "native": "tuˊwai",
+   "resolved": "ˊ = u+U+02CA",
+   "language": {
+    "tuˊwai": "ckt"
+   },
+   "meaning": {
+    "tuˊwai": "the wild rye"
+   },
+   "as_typed": "mollis; Koryak, {?tu'wai}), willow-herb grass (Epilobium angustifolium; Koryak,",
+   "second": {
+    "5": {
+     "read": "mollis;",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "38": {
+   "text": "meˊnmet or meˊnmetan), nettle (Urtica disica L.), thread from reindeer-sinew,",
+   "native": "meˊnmet meˊnmetan",
+   "resolved": "ˊ = e+U+02CA",
+   "misprint": {
+    "disica": "dioica"
+   },
+   "language": {
+    "meˊnmet": "ckt",
+    "meˊnmetan": "ckt"
+   },
+   "meaning": {
+    "meˊnmet": "willow-herb grass",
+    "meˊnmetan": "willow-herb grass"
+   },
+   "as_typed": "{?me'nmet} or {?me'nmetan}), nettle (Urtica disica L.), thread from reindeer-sinew,",
+   "as_printed": {
+    "meˊnmet": "ordinary round lowercase e, as the scan shows; not the small capital ᴇ of 2-232"
+   },
+   "second": {
+    "5": {
+     "read": "meˊnmet or",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "and imported twine, are used."
+  },
+  "40": {
+   "text": "Willow-roots, previous to weaving, are soaked in warm water, by which"
+  },
+  "41": {
+   "text": "process flexible white rods are obtained. The stems of the Elymus mollis"
+  },
+  "42": {
+   "text": "¹ See for instance, the wooden dog (Fig. 178, a) dyed in black."
+  },
+  "43": {
+   "text": "² See Part I, p. 84."
+  },
+  "44": {
+   "text": "³ See Bogoras, The Chukchee, Vol. VII of this series, pp. 217, 228."
+  }
+ }
+}

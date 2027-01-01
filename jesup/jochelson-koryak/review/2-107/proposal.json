@@ -1,0 +1,150 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "V. — REINDEER-BREEDING."
+  },
+  "1": {
+   "text": "THE BEGINNING OF REINDEER-BREEDING. — The domestication of wild"
+  },
+  "2": {
+   "text": "reindeer is probably of less ancient origin than that of other draught-animals."
+  },
+  "3": {
+   "text": "This is shown by the fact that the domestic reindeer still differ but little"
+  },
+  "4": {
+   "text": "from the wild variety. In the prehistoric period the reindeer lived much"
+  },
+  "5": {
+   "text": "farther to the south than they do at present. Numerous remains of this"
+  },
+  "6": {
+   "text": "species have been found in the palæolithic stations in Switzerland and in"
+  },
+  "7": {
+   "text": "France. But the ancient inhabitants of Europe confined themselves to hunting"
+  },
+  "8": {
+   "text": "reindeer without making any effort to tame them. As with the passing of"
+  },
+  "9": {
+   "text": "the glacial period the climate became milder, the reindeer abandoned central"
+  },
+  "10": {
+   "text": "Europe, retreating gradually northward. In Asia, however, the reindeer still"
+  },
+  "11": {
+   "text": "occurs as far south as the Amur River, the southern extremity of Saghalin"
+  },
+  "12": {
+   "text": "Island,¹ and on the Sayansk Mountains. The wild reindeer are still met with"
+  },
+  "13": {
+   "text": "in certain localities in the mountains of Kuznetsk-Alatau Ridge.²"
+  },
+  "14": {
+   "text": "Professor Keller, relying on the statement of Professor Frijs of Chris-"
+  },
+  "15": {
+   "text": "tiania, that the Lapps of northern Scandinavia were engaged in fishing and"
+  },
+  "16": {
+   "text": "hunting as late as the ninth century, and cared for reindeer only as game,"
+  },
+  "17": {
+   "text": "admits the possibility that the beginning of the taming of the reindeer does"
+  },
+  "18": {
+   "text": "not date farther back than a thousand years;³ but a period comparatively so"
+  },
+  "19": {
+   "text": "short is hardly sufficient for the completion of the difficult undertaking of"
+  },
+  "20": {
+   "text": "taming a wild animal."
+  },
+  "21": {
+   "text": "The process of domesticating wild animals is a gradual one, passing"
+  },
+  "22": {
+   "text": "through different stages of taming, and the reindeer are not yet wholly"
+  },
+  "23": {
+   "text": "domesticated. The taming of the reindeer presented special difficulties, owing"
+  },
+  "24": {
+   "text": "to their low intelligence. Even the most tame and docile reindeer do not"
+  },
+  "25": {
+   "text": "recognize their master, and turn off the road if not directed, or unless tied"
+  },
+  "26": {
+   "text": "to the sledge ahead of them in the train. Among the reindeer-breeders of"
+  },
+  "27": {
+   "text": "northern Europe and Asia, from the Lapps to the Chukchee,⁴ we still find"
+  },
+  "28": {
+   "text": "¹ See P. I. Smidt, The Island of Saghalin (Magazin des Russischen Reiches, [St. Petersburg, April, 1905], p. 155)."
+  },
+  "29": {
+   "text": "² They are found there only on the high summits, and by their presence prove that at one time the region"
+  },
+  "30": {
+   "text": "passed through the glacial period, at the expiration of which the reindeer retired to the summits. This was pointed"
+  },
+  "31": {
+   "text": "out by Prince Peter Kropotkin and Dimitri Klementz. The traces of glaciers in the river-systems of the Kuznetsk-"
+  },
+  "32": {
+   "text": "Alatau region were made a subject of study by I. Tolmachev. According to the verbal statement of Mr. Klementz,"
+  },
+  "33": {
+   "text": "Alatau hunters regard the reindeer as a special variety of the wild goat (Capra), and call it by the Turanian name"
+  },
+  "34": {
+   "text": "Ax-kix, which means “white wild goat” (ax, “white”; kix, “wild goat”).",
+   "as_printed": {
+    "goat”).": "closing curly quote, paren and full stop are all inked at the line end"
+   },
+   "second": {
+    "95": {
+     "read": "kix, “wild goat”).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "³ C. Keller, Naturgeschichte der Haustiere (Berlin, 1905), p. 200; Frijs, Wanderungen in den drei Lapplän-",
+   "resolved": "ä = a+U+0308",
+   "second": {
+    "96": {
+     "read": "Lapplän-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "dern (Globus, 1872, Vol. XXII, p. 2)."
+  },
+  "37": {
+   "text": "⁴ The following tribes are at present engaged in reindeer-breeding, — the Lapps (Scandinavian and. Rus-",
+   "misprint": {
+    "and.": "and"
+   }
+  },
+  "38": {
+   "text": "sian), the Zyryans, the Samoyeds, the Ostyak, the Dolgan, the Karagos, the Soyot on the Yenisei, the northern"
+  },
+  "39": {
+   "text": "Yakut, the Yukaghir, the Tungus tribes, the Koryak, and the Chukchee. In 1770 the domesticated Scandinavian"
+  },
+  "40": {
+   "text": "[469]"
+  }
+ }
+}

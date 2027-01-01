@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-239.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-239.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-239" HPOS="1174" VPOS="1165" WIDTH="3564" HEIGHT="5252"><TextLine ID="mz_2-239_l1" HPOS="2354" VPOS="1178" WIDTH="1218" HEIGHT="113" BASELINE="2358 1252 3572 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2358 1252 2354 1282 3563 1291 3572 1261 3572 1187 2358 1178 2358 1252"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l2" HPOS="4534" VPOS="1165" WIDTH="191" HEIGHT="122" BASELINE="4539 1261 4725 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4708 1200 4664 1187 4621 1174 4586 1165 4552 1178 4534 1196 4539 1261 4539 1287 4725 1282 4725 1252 4721 1200 4708 1200"/>
+                        </Shape>
+                        <String CONTENT="585"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l3" HPOS="1413" VPOS="1365" WIDTH="3321" HEIGHT="125" BASELINE="1417 1451 4734 1460" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1417 1451 1413 1482 4725 1490 4734 1460 4729 1395 4296 1369 4291 1369 4023 1391 3988 1369 3984 1369 3979 1369 3975 1369 3871 1391 3572 1369 3567 1369 3394 1391 3333 1369 3329 1369 3325 1369 3320 1369 3277 1391 3234 1369 3229 1369 3225 1369 3221 1369 3216 1369 3190 1391 3073 1365 3069 1365 3065 1365 3060 1365 3026 1391 2757 1391 2718 1365 2713 1365 2709 1365 2705 1365 2592 1391 2410 1391 2380 1365 2375 1365 2371 1365 2367 1365 2362 1365 2302 1386 2158 1365 2154 1365 2150 1365 2059 1386 1907 1365 1903 1365 1898 1365 1807 1386 1738 1365 1734 1365 1729 1365 1417 1378 1417 1451"/>
+                        </Shape>
+                        <String CONTENT="The Maritime Koryak consider one dried dog-salmon and a half per man,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l4" HPOS="1205" VPOS="1495" WIDTH="3520" HEIGHT="117" BASELINE="1205 1577 4725 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 1577 1205 1612 4725 1612 4725 1577 4725 1516 4634 1495 4630 1495 4625 1495 4621 1495 4560 1516 4504 1495 4500 1495 4495 1495 4317 1516 4166 1495 4161 1495 3697 1516 3637 1495 3632 1495 3628 1495 3624 1495 3580 1516 3450 1495 3446 1495 3442 1495 3377 1516 3221 1495 3216 1495 3043 1516 2978 1495 2973 1495 2969 1495 2965 1495 2960 1495 2930 1521 2705 1521 2588 1495 2583 1495 2579 1495 2518 1516 2241 1495 2236 1495 2080 1516 1881 1495 1877 1495 1408 1516 1283 1495 1278 1495 1274 1495 1205 1516 1205 1577"/>
+                        </Shape>
+                        <String CONTENT="with some seal-oil, sufficient for one day when fish is consumed exclusively."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l5" HPOS="1200" VPOS="1607" WIDTH="3529" HEIGHT="121" BASELINE="1205 1698 4729 1689" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 1698 1205 1728 4725 1720 4729 1689 4721 1633 4526 1633 4495 1607 4491 1607 4486 1607 4482 1607 4478 1607 4430 1629 4330 1607 4326 1607 4322 1607 4278 1629 4200 1607 4196 1607 4192 1607 4187 1607 4144 1629 4053 1607 4049 1607 4044 1607 4040 1607 4036 1607 4001 1629 3884 1607 3880 1607 3572 1629 3481 1607 3476 1607 3472 1607 3468 1607 3416 1633 3069 1633 3039 1607 3034 1607 3030 1607 3026 1607 3021 1607 2956 1633 2631 1612 2627 1612 2622 1612 2562 1638 2388 1638 2358 1612 2354 1612 2349 1612 2345 1612 2341 1612 2276 1633 1924 1612 1920 1612 1200 1625 1205 1698"/>
+                        </Shape>
+                        <String CONTENT="This is equivalent to about three or four pounds of fish.¹ A single thong-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l6" HPOS="1196" VPOS="1733" WIDTH="3533" HEIGHT="130" BASELINE="1196 1819 4729 1806" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 1819 1196 1850 3546 1863 3550 1863 4725 1837 4729 1806 4721 1750 2397 1733 2393 1733 2388 1733 2384 1733 2354 1754 1330 1737 1326 1737 1213 1754 1196 1819"/>
+                        </Shape>
+                        <String CONTENT="seal is sufficient for a week for a family of six or seven. With the Reindeer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l7" HPOS="1196" VPOS="1850" WIDTH="3538" HEIGHT="117" BASELINE="1196 1941 4734 1932" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 1941 1196 1967 4729 1958 4734 1932 4725 1876 4395 1876 4348 1850 4343 1850 4339 1850 4335 1850 4330 1850 4300 1871 4248 1850 4244 1850 4239 1850 4101 1871 4031 1850 4027 1850 4023 1850 4018 1850 3936 1871 3884 1850 3880 1850 3875 1850 3667 1871 3606 1850 3602 1850 3598 1850 3429 1871 3364 1850 3359 1850 3355 1850 3216 1871 3078 1850 3073 1850 2835 1876 2739 1854 2735 1854 2731 1854 2726 1854 2674 1876 2622 1854 2618 1854 2614 1854 2306 1876 2128 1854 2124 1854 1976 1876 1755 1854 1751 1854 1547 1876 1517 1854 1513 1854 1508 1854 1226 1854 1222 1854 1196 1941"/>
+                        </Shape>
+                        <String CONTENT="Koryak a single reindeer will do for three days for a family of the same"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l8" HPOS="1187" VPOS="1971" WIDTH="3551" HEIGHT="139" BASELINE="1192 2062 4738 2054" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 2062 1192 2088 2947 2110 2952 2110 2956 2110 2960 2110 2991 2084 3815 2084 3875 2106 3880 2106 3884 2106 4040 2084 4070 2106 4075 2106 4079 2106 4083 2110 4656 2110 4656 2106 4660 2106 4738 2075 4738 2054 4729 1997 4625 1971 4621 1971 4617 1971 4560 1993 4387 1971 4382 1971 3923 1993 3862 1971 3858 1971 3854 1971 3849 1971 3806 1993 3750 1971 3745 1971 3741 1971 3602 1993 3489 1971 3485 1971 3481 1971 3390 1993 3316 1971 3312 1971 3307 1971 3303 1971 3255 1993 3069 1971 3065 1971 3060 1971 2952 1997 1924 1975 1920 1975 1812 1997 1686 1975 1682 1975 1677 1975 1612 1997 1508 1975 1504 1975 1374 1997 1244 1975 1239 1975 1235 1975 1187 1997 1192 2062"/>
+                        </Shape>
+                        <String CONTENT="size. In the village of Kamenskoye, where I collected data concerning the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l9" HPOS="1196" VPOS="2093" WIDTH="3538" HEIGHT="117" BASELINE="1196 2179 4734 2171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2179 1196 2210 4729 2201 4734 2171 4725 2110 1391 2093 1387 2093 1213 2114 1196 2179"/>
+                        </Shape>
+                        <String CONTENT="number of seals stored by the inhabitants for winter, I also obtained inform-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l10" HPOS="1196" VPOS="2210" WIDTH="3533" HEIGHT="117" BASELINE="1196 2301 4729 2292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2301 1196 2327 4725 2318 4729 2292 4721 2231 2995 2210 2991 2210 2986 2210 2939 2231 1283 2214 1278 2214 1274 2214 1218 2227 1196 2301"/>
+                        </Shape>
+                        <String CONTENT="ation concerning the winter supplies of sun-dried dog-salmon. For 18 fami-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l11" HPOS="1192" VPOS="2348" WIDTH="3537" HEIGHT="100" BASELINE="1192 2418 4729 2418" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 2418 1192 2448 4725 2448 4729 2418 4725 2357 1192 2348 1192 2418"/>
+                        </Shape>
+                        <String CONTENT="lies, numbering in all 100 souls, there were laid in for the winter 34,000"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l12" HPOS="1187" VPOS="2448" WIDTH="3542" HEIGHT="121" BASELINE="1192 2535 4729 2526" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 2535 1192 2569 4725 2561 4729 2526 4721 2470 3108 2448 3104 2448 2921 2470 1404 2452 1400 2452 1187 2474 1192 2535"/>
+                        </Shape>
+                        <String CONTENT="sun-dried dog-salmon; i. e., 340 fish per head. On the basis of the calcula-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l13" HPOS="1192" VPOS="2587" WIDTH="3537" HEIGHT="112" BASELINE="1196 2647 4729 2656" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2647 1192 2682 1213 2699 1218 2699 1222 2699 1226 2699 4725 2682 4729 2656 4725 2595 1218 2587 1196 2647"/>
+                        </Shape>
+                        <String CONTENT="tions made above, this would suffice for 226 days, or seven months and a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l14" HPOS="1196" VPOS="2686" WIDTH="3538" HEIGHT="143" BASELINE="1196 2773 4734 2764" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2773 1196 2829 1408 2803 1833 2803 1864 2825 1868 2825 1872 2825 1877 2825 2843 2803 2952 2825 2956 2825 3134 2799 3251 2821 3255 2821 3424 2799 3663 2821 3667 2821 3841 2799 3914 2821 3919 2821 3923 2821 4057 2799 4114 2821 4118 2821 4122 2825 4560 2825 4560 2821 4565 2821 4569 2821 4604 2799 4686 2821 4690 2821 4695 2821 4699 2821 4703 2821 4734 2795 4734 2764 4725 2686 3086 2686 3082 2686 2952 2708 1222 2691 1196 2773"/>
+                        </Shape>
+                        <String CONTENT="half. In the preceding chapter I stated² that in 1901 the inhabitants of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l15" HPOS="1196" VPOS="2838" WIDTH="3533" HEIGHT="91" BASELINE="1196 2894 4729 2894" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2894 1196 2929 4729 2929 4729 2894 4729 2838 1213 2838 1196 2894"/>
+                        </Shape>
+                        <String CONTENT="Kamenskoye had for the winter an average supply of 14.3 thong-seals per"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l16" HPOS="1192" VPOS="2929" WIDTH="3537" HEIGHT="117" BASELINE="1192 3016 4729 3016" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3016 1192 3046 4725 3046 4729 3016 4729 2951 4699 2929 4695 2929 4690 2929 4686 2929 4486 2951 4361 2929 4356 2929 4252 2951 4092 2929 4088 2929 3975 2955 3325 2955 3134 2929 3130 2929 3125 2929 3121 2929 3091 2955 2904 2955 2852 2929 2848 2929 2843 2929 2839 2929 2787 2951 2739 2929 2735 2929 2731 2929 2726 2929 2653 2951 2592 2929 2588 2929 2583 2929 2579 2929 2505 2951 2479 2929 2475 2929 2471 2929 2228 2929 2223 2929 2219 2929 2163 2951 2054 2929 2050 2929 1820 2951 1638 2929 1634 2929 1447 2951 1378 2929 1374 2929 1369 2929 1365 2929 1283 2951 1231 2929 1226 2929 1222 2929 1218 2929 1213 2929 1192 2942 1192 3016"/>
+                        </Shape>
+                        <String CONTENT="family, which would furnish food for a little over two months and a half."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l17" HPOS="1196" VPOS="3046" WIDTH="3533" HEIGHT="139" BASELINE="1196 3137 4729 3128" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 3137 1196 3163 2891 3185 2895 3185 2900 3185 2965 3159 3385 3159 3420 3180 3424 3180 3429 3180 3433 3180 4725 3159 4729 3128 4721 3072 4400 3046 4395 3046 4291 3068 4239 3046 4235 3046 4231 3046 4036 3068 3984 3046 3979 3046 3975 3046 3971 3046 3897 3068 3836 3046 3832 3046 3828 3046 3823 3046 3819 3046 3789 3072 3203 3072 3021 3046 3017 3046 3013 3046 2952 3072 2774 3050 2770 3050 2765 3050 2705 3072 2315 3050 2310 3050 2180 3072 1712 3050 1708 3050 1703 3050 1638 3072 1530 3050 1526 3050 1521 3050 1434 3072 1226 3050 1222 3050 1196 3137"/>
+                        </Shape>
+                        <String CONTENT="Thus the inhabitants of Kamenskoye had an average food-supply for ten"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l18" HPOS="1187" VPOS="3167" WIDTH="3542" HEIGHT="122" BASELINE="1187 3258 4729 3250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3258 1187 3289 4725 3280 4729 3250 4716 3185 4274 3189 4226 3167 4222 3167 4218 3167 4213 3167 4209 3167 4179 3193 3780 3193 3502 3167 3498 3167 3325 3189 3268 3167 3264 3167 3260 3167 3030 3189 2960 3167 2956 3167 2952 3167 2787 3193 2731 3172 2726 3172 2722 3172 2393 3193 2189 3172 2184 3172 2180 3172 2093 3193 1937 3172 1933 3172 1929 3172 1842 3193 1664 3172 1660 3172 1521 3193 1413 3172 1408 3172 1205 3198 1187 3258"/>
+                        </Shape>
+                        <String CONTENT="months. The time during which fishing and sea-hunting cannot be counted"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l19" HPOS="1187" VPOS="3293" WIDTH="3542" HEIGHT="117" BASELINE="1187 3379 4729 3371" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3379 1187 3410 4725 3401 4729 3371 4721 3310 1421 3293 1417 3293 1205 3315 1187 3379"/>
+                        </Shape>
+                        <String CONTENT="on at all, or very little, is nine months; consequently that year the inhabitants"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l20" HPOS="1187" VPOS="3410" WIDTH="3542" HEIGHT="117" BASELINE="1187 3496 4729 3496" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3496 1187 3527 4729 3527 4729 3496 4729 3436 4625 3410 4621 3410 4617 3410 4565 3431 3767 3410 3763 3410 3654 3431 3498 3410 3494 3410 3182 3431 3121 3410 3117 3410 3112 3410 2939 3431 2882 3410 2878 3410 2874 3410 2869 3410 2865 3410 2830 3436 2514 3436 2323 3410 2319 3410 2163 3431 1976 3410 1972 3410 1764 3431 1708 3410 1703 3410 1699 3410 1482 3431 1274 3410 1270 3410 1265 3410 1213 3423 1187 3496"/>
+                        </Shape>
+                        <String CONTENT="of Kamenskoye had a little more than they needed. The surplus must be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l21" HPOS="1187" VPOS="3527" WIDTH="3538" HEIGHT="117" BASELINE="1187 3618 4725 3609" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3618 1187 3644 4721 3639 4725 3609 4716 3548 2956 3527 2952 3527 2947 3527 2874 3548 1595 3531 1591 3531 1205 3553 1187 3618"/>
+                        </Shape>
+                        <String CONTENT="accounted for as food for visitors. The meat of sea-mammals, and the fish"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l22" HPOS="1187" VPOS="3661" WIDTH="3547" HEIGHT="104" BASELINE="1192 3726 4734 3735" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3726 1187 3756 4725 3765 4734 3735 4734 3670 1192 3661 1192 3726"/>
+                        </Shape>
+                        <String CONTENT="which the Maritime Koryak give to the Reindeer Koryak, must not be taken"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l23" HPOS="1187" VPOS="3791" WIDTH="3529" HEIGHT="95" BASELINE="1187 3852 4716 3847" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3852 1187 3886 4712 3886 4716 3847 4703 3791 1205 3791 1187 3852"/>
+                        </Shape>
+                        <String CONTENT="into account, as the former receive reindeer-meat in exchange for the latter."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l24" HPOS="1400" VPOS="3882" WIDTH="3325" HEIGHT="139" BASELINE="1404 3973 4725 3960" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 3973 1404 4003 2445 4021 2449 4021 2882 3999 3147 4021 3151 4021 3325 3999 3359 4021 3364 4021 3368 4021 3372 4021 3502 3999 3572 4021 3576 4021 3580 4021 3585 4021 3589 4021 3619 3995 3671 4016 3676 4016 3680 4016 3914 3995 3962 4016 3966 4016 3971 4016 3975 4016 4027 3995 4677 4016 4682 4016 4686 4016 4690 4016 4725 3990 4725 3960 4716 3904 4092 3882 4088 3882 1400 3904 1404 3973"/>
+                        </Shape>
+                        <String CONTENT="I have said before that for a family of six or seven a single reindeer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l25" HPOS="1179" VPOS="4025" WIDTH="3546" HEIGHT="100" BASELINE="1183 4094 4725 4086" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4094 1183 4125 4721 4116 4725 4086 4712 4025 1179 4025 1183 4094"/>
+                        </Shape>
+                        <String CONTENT="is counted sufficient for three days, ten reindeer for a month, and ninety for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l26" HPOS="1187" VPOS="4129" WIDTH="3538" HEIGHT="117" BASELINE="1187 4216 4725 4207" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4216 1187 4246 4721 4238 4725 4207 4716 4151 2956 4129 2952 4129 2809 4151 1244 4134 1239 4134 1235 4134 1209 4142 1187 4216"/>
+                        </Shape>
+                        <String CONTENT="nine months. I do not take into consideration the three summer months, as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l27" HPOS="1187" VPOS="4251" WIDTH="3529" HEIGHT="112" BASELINE="1187 4333 4716 4324" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4333 1187 4363 4712 4359 4716 4324 4708 4268 1226 4251 1222 4251 1218 4251 1213 4251 1187 4333"/>
+                        </Shape>
+                        <String CONTENT="the reindeer-breeders rarely kill full-growm reindeer for food in summer."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l28" HPOS="1179" VPOS="4363" WIDTH="3550" HEIGHT="122" BASELINE="1183 4454 4729 4441" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4454 1183 4485 4725 4472 4729 4441 4716 4363 1179 4385 1183 4454"/>
+                        </Shape>
+                        <String CONTENT="Many Reindeer Koryak in summer live principally on fish; the meat of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l29" HPOS="1174" VPOS="4480" WIDTH="3551" HEIGHT="139" BASELINE="1179 4576 4725 4563" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 4576 1179 4619 4721 4593 4725 4563 4716 4502 4530 4480 4526 4480 4309 4502 4265 4480 4261 4480 4257 4480 4131 4502 4083 4480 4079 4480 4075 4480 4070 4480 4066 4480 4031 4506 3637 4506 3554 4480 3550 4480 3546 4480 3541 4480 3537 4480 3507 4506 3000 4485 2995 4485 2843 4506 2770 4485 2765 4485 2761 4485 2757 4485 2687 4506 2354 4485 2349 4485 2115 4511 1339 4489 1335 4489 1174 4511 1179 4576"/>
+                        </Shape>
+                        <String CONTENT="perished calves or of full-grown deer fallen from disease; on berries, edible"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l30" HPOS="1179" VPOS="4602" WIDTH="3546" HEIGHT="125" BASELINE="1183 4697 4725 4684" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4697 1183 4727 4721 4714 4725 4684 4716 4623 3567 4602 3563 4602 3559 4602 3554 4602 3528 4623 2536 4606 2531 4606 2354 4628 1621 4610 1617 4610 1179 4632 1183 4697"/>
+                        </Shape>
+                        <String CONTENT="roots, and herbs. If the total number of Reindeer Koryak (3748) is divided"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l31" HPOS="1187" VPOS="4723" WIDTH="3542" HEIGHT="121" BASELINE="1187 4818 4729 4805" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4818 1187 4844 4725 4831 4729 4805 4721 4749 4617 4723 4612 4723 3654 4745 3606 4723 3602 4723 3598 4723 3593 4723 3520 4749 2965 4727 2960 4727 2839 4749 2713 4727 2709 4727 2705 4727 2609 4749 2436 4727 2432 4727 2258 4753 1760 4732 1755 4732 1469 4753 1404 4732 1400 4732 1395 4732 1391 4732 1326 4753 1218 4732 1213 4732 1187 4818"/>
+                        </Shape>
+                        <String CONTENT="by 6, we obtain 624 families, for which about 56,000 reindeer would be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l32" HPOS="1179" VPOS="4840" WIDTH="3550" HEIGHT="126" BASELINE="1183 4935 4729 4922" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4935 1183 4966 4725 4953 4729 4922 4716 4844 3771 4862 3706 4840 3702 4840 3697 4840 3463 4866 3329 4844 3325 4844 3320 4844 3247 4866 2093 4849 2089 4849 2085 4849 2080 4849 2054 4870 1972 4849 1968 4849 1963 4849 1959 4849 1890 4870 1864 4849 1859 4849 1855 4849 1638 4849 1634 4849 1630 4849 1625 4849 1595 4870 1391 4849 1387 4849 1179 4875 1183 4935"/>
+                        </Shape>
+                        <String CONTENT="required, if all the Reindeer Koryak were to live for nine months on meat of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l33" HPOS="1179" VPOS="4961" WIDTH="3546" HEIGHT="122" BASELINE="1183 5052 4725 5044" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5052 1183 5083 4721 5074 4725 5044 4716 4987 4513 4961 4508 4961 4504 4961 4456 4983 3632 4961 3628 4961 3468 4983 3407 4961 3403 4961 3398 4961 3247 4983 3195 4961 3190 4961 3186 4961 2947 4987 2900 4966 2895 4966 2891 4966 2067 4987 1790 4966 1786 4966 1634 4987 1213 4966 1209 4966 1205 4966 1200 4966 1179 4983 1183 5052"/>
+                        </Shape>
+                        <String CONTENT="full-grown reindeer exclusively. This number is evidently somewhat above"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l34" HPOS="1183" VPOS="5109" WIDTH="3542" HEIGHT="95" BASELINE="1183 5169 4725 5169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5169 1183 5204 4725 5204 4725 5169 4725 5109 1183 5109 1183 5169"/>
+                        </Shape>
+                        <String CONTENT="the actual number of reindeer killed. Thus, in 1899, 32,566 reindeer-skins"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l35" HPOS="1183" VPOS="5226" WIDTH="3546" HEIGHT="95" BASELINE="1183 5286 4729 5286" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5286 1183 5321 4729 5321 4729 5286 4729 5226 1183 5226 1183 5286"/>
+                        </Shape>
+                        <String CONTENT="were exported. Although over half of this number (about 18,000) were skins"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l36" HPOS="1183" VPOS="5347" WIDTH="3542" HEIGHT="91" BASELINE="1183 5408 4725 5408" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5408 1183 5438 4725 5438 4725 5408 4721 5347 1183 5347 1183 5408"/>
+                        </Shape>
+                        <String CONTENT="of calves one month old,³ a number at least equal to that of the exported"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l37" HPOS="1179" VPOS="5464" WIDTH="3542" HEIGHT="95" BASELINE="1183 5533 4721 5525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5533 1183 5559 4716 5555 4721 5525 4708 5464 1179 5468 1183 5533"/>
+                        </Shape>
+                        <String CONTENT="skins must have been required for the clothes and tents of the Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l38" HPOS="1179" VPOS="5559" WIDTH="3546" HEIGHT="122" BASELINE="1183 5642 4725 5650" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5642 1179 5672 4716 5681 4725 5650 4721 5590 4569 5564 4565 5564 4261 5585 4231 5564 4226 5564 4222 5564 3927 5564 3923 5564 3815 5585 3658 5564 3654 5564 3650 5564 3645 5564 3615 5585 3489 5564 3485 5564 3481 5564 3390 5585 3333 5564 3329 5564 3325 5564 3320 5564 3316 5564 3281 5590 2956 5590 2887 5559 2882 5559 2878 5559 2874 5559 2817 5581 2748 5559 2744 5559 2739 5559 2735 5559 2687 5581 2514 5559 2510 5559 2505 5559 2440 5585 2254 5585 2223 5559 2219 5559 2215 5559 2210 5559 2206 5559 2150 5581 2028 5559 2024 5559 2020 5559 1972 5581 1911 5559 1907 5559 1903 5559 1898 5559 1894 5559 1855 5585 1556 5585 1526 5559 1521 5559 1517 5559 1513 5559 1508 5559 1460 5581 1252 5559 1248 5559 1244 5559 1183 5577 1183 5642"/>
+                        </Shape>
+                        <String CONTENT="themselves, and for those given in barter to the Maritime Koryak and Rus-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l39" HPOS="1179" VPOS="5711" WIDTH="3546" HEIGHT="95" BASELINE="1179 5772 4725 5772" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 5772 1179 5806 4725 5806 4725 5772 4725 5711 1179 5711 1179 5772"/>
+                        </Shape>
+                        <String CONTENT="sian settlers. Furthermore, a small part of the skins exported through Gishiga"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l40" HPOS="1174" VPOS="5806" WIDTH="3551" HEIGHT="117" BASELINE="1179 5893 4725 5880" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 5893 1179 5923 4721 5915 4725 5880 4716 5824 2362 5806 2358 5806 2354 5806 2302 5828 1491 5811 1486 5811 1174 5832 1179 5893"/>
+                        </Shape>
+                        <String CONTENT="come from the Anadyr district; but this amount is fully compensated, if not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l41" HPOS="1174" VPOS="5923" WIDTH="3551" HEIGHT="139" BASELINE="1179 6014 4725 6006" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 6014 1179 6040 1604 6062 1608 6062 1612 6062 1677 6040 1764 6062 1768 6062 1773 6062 1777 6062 1781 6062 1812 6040 2471 6040 2696 6062 2700 6062 2835 6040 4721 6040 4725 6006 4716 5945 2969 5923 2965 5923 2960 5923 2956 5923 2926 5945 1452 5928 1447 5928 1174 5949 1179 6014"/>
+                        </Shape>
+                        <String CONTENT="exceeded, by the skins of Koryak reindeer that are exported through the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l42" HPOS="1382" VPOS="6140" WIDTH="3347" HEIGHT="113" BASELINE="1387 6205 4729 6214" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 6205 1382 6244 4721 6253 4729 6214 4725 6157 1387 6140 1387 6205"/>
+                        </Shape>
+                        <String CONTENT="¹ The weight of a fresh dog-salmon, including head, bones, and viscera, is from five to fourteen Russian"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l43" HPOS="1174" VPOS="6240" WIDTH="2801" HEIGHT="104" BASELINE="1179 6305 3975 6292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 6305 1179 6344 3971 6335 3975 6292 3962 6240 1174 6248 1179 6305"/>
+                        </Shape>
+                        <String CONTENT="pounds; the average weight is eight Russian pounds, or a little over seven English pounds."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-239_l45" HPOS="1382" VPOS="6313" WIDTH="404" HEIGHT="104" BASELINE="1387 6370 1786 6383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 6370 1382 6404 1777 6417 1786 6383 1781 6326 1387 6313 1387 6370"/>
+                        </Shape>
+                        <String CONTENT="² See p. 549"/>
+                    </TextLine>
+
+                <TextLine ID="mz_2-239_l44" HPOS="2874" VPOS="6309" WIDTH="815" HEIGHT="108" BASELINE="2878 6365 3689 6378" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2878 6365 2874 6404 3680 6417 3689 6378 3684 6322 2878 6309 2878 6365"/>
+                        </Shape>
+                        <String CONTENT="³ See Chapter XII, Trade."/>
+                    </TextLine>
+
+                    
+                    </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,162 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "164"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "wives and Sun-Man’s son. On their way they met no blazing sea and no"
+  },
+  "3": {
+   "text": "burning mountain. They came to Envious-One’s house first. He remained at"
+  },
+  "4": {
+   "text": "home with his wife. Emeˊmqut, with his wife and her brother, continued his",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "5": {
+   "text": "journey. When they were approaching his house, Illaˊ was outside. He shouted",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "6": {
+   "text": "into the house, “Emeˊmqut has come with his wife!” Creator replied, “The",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "7": {
+   "text": "bones of our son have long been white.” But Illaˊ said, “Why, really, Emeˊmqut",
+   "native": "Illaˊ Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "8": {
+   "text": "and his wife have arrived.” Then Mitiˊ came out to meet them, carrying a",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "9": {
+   "text": "fire-brand, and Creator slaughtered many reindeer. Creator pulled out of the"
+  },
+  "10": {
+   "text": "ground a post to which dogs used to be tied, and a herd of reindeer came"
+  },
+  "11": {
+   "text": "from out of the ground. Creator married Yiñeˊa-ñeˊut to Sun-Man’s son. They",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "12": {
+   "text": "lived quietly together. With the approach of winter, they would wander over"
+  },
+  "13": {
+   "text": "to the camp of Sun-Man, and toward summer they would return to Creator’s"
+  },
+  "14": {
+   "text": "village. That’s all."
+  },
+  "15": {
+   "text": "Told by Aˊvvač, a Reindeer Koryak woman, in camp on",
+   "native": "Aˊvvač",
+   "resolved": "ˊ = U+02CA | č = c+U+030C"
+  },
+  "16": {
+   "text": "Kilimadja River, April 20, 1901.",
+   "native": "Kilimadja"
+  },
+  "17": {
+   "text": "22. How Creator frightened the Kalau.",
+   "native": "Kalau"
+  },
+  "18": {
+   "text": "It was at the time when Creator (Tenantoˊmwᴀn) lived. His provisions",
+   "native": "Tenantoˊmwᴀn",
+   "resolved": "ˊ = U+02CA | ᴀ = U+1D00",
+   "meaning": {
+    "Tenantoˊmwᴀn": "Creator"
+   }
+  },
+  "19": {
+   "text": "had given out, and his people were suffering from hunger. He proposed"
+  },
+  "20": {
+   "text": "to go hunting. He started off, and reached the settlement of the Maritime"
+  },
+  "21": {
+   "text": "kalau. They had plenty of food. An immense quantity of dried salmon¹",
+   "native": "kalau",
+   "second": {
+    "94": {
+     "read": "salmon¹",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "hung in the house. Creator turned into a raven, flew into the underground"
+  },
+  "23": {
+   "text": "house, and croaked, “Kho, kho, kho!” All the kalau became frightened,",
+   "native": "kalau"
+  },
+  "24": {
+   "text": "left their house, and ran away to the wilderness, saying, “What kind of a"
+  },
+  "25": {
+   "text": "terrible spirit has come here?” Creator ran home, and said to his wife and"
+  },
+  "26": {
+   "text": "children, “Let us move quickly. I have found a place abounding in food.”"
+  },
+  "27": {
+   "text": "They started on their reindeer-sledges, and settled in the underground house"
+  },
+  "28": {
+   "text": "of the kalau.",
+   "native": "kalau"
+  },
+  "29": {
+   "text": "When the kalau had recovered from their fright, the oldest among them",
+   "native": "kalau"
+  },
+  "30": {
+   "text": "said, “I am going to see what is going on in our house.” He arrived at the"
+  },
+  "31": {
+   "text": "house, met Creator outside, and said to him, “Why did you take possession"
+  },
+  "32": {
+   "text": "of our house?” Creator replied, “Is this your house? I made it.” But the"
+  },
+  "33": {
+   "text": "kala said, “This is my underground house, and that storehouse there is mine.”",
+   "native": "kala"
+  },
+  "34": {
+   "text": "Then Creator said, “Let us ask them who has made them, — you, or I.”"
+  },
+  "35": {
+   "text": "The kala was the first to ask the storehouse, “Did I not build you?” The",
+   "native": "kala"
+  },
+  "36": {
+   "text": "storehouse said nothing, it kept silent. Then Creator put the question, and"
+  },
+  "37": {
+   "text": "the storehouse answered, “You built me.” Thereupon they came to the under-"
+  },
+  "38": {
+   "text": "ground house. Creator said to the kala, “Well, ask it who made it.” The",
+   "native": "kala"
+  },
+  "39": {
+   "text": "¹ Salmo lagocephalus."
+  }
+ }
+}

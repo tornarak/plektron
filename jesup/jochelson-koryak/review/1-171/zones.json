@@ -1,0 +1,19 @@
+{
+  "ref": "1-171",
+  "reviewed": {
+    "file": "mz/zones/koryak-1-171.xml",
+    "bands_sha256": "cee202ee871ebaa0941fc0f50b1121f4f69101c68687c5b718cd5155e7408915",
+    "lines_sha256": "d152fb7467606b1a3cea2dbc7588357d612ef322e2ef1db20a674b7448f7f4c0"
+  },
+  "bands": 8,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 3,
+      "label": "MainZone-P",
+      "why": "Line 4 is body prose and its first line is indented (hpos 1441 against the 1216 margin, ~225 px): a paragraph start on this page, so MainZone-P, not MainZone-Other."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

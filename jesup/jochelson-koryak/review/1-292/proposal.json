@@ -1,0 +1,185 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "248"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "off, and they ate of the food that had been prepared. When the celebration"
+  },
+  "3": {
+   "text": "was over, Grebe-Man withdrew, and in passing by he took Čan˙aˊi-ñaˊut’s heart",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "was over, Grebe-Man withdrew, and in passing by he took {C^an*a'i-n~a'ut}’s heart"
+  },
+  "4": {
+   "text": "away. After he had gone, Čan˙aˊi-ñaˊut died.",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "away. After he had gone, {C^an*a'i-n~a'ut} died."
+  },
+  "5": {
+   "text": "Again they sent Emeˊmqut to call him. He said, “Can˙aˊi-ñaˊut has died.",
+   "native": "Emeˊmqut Can˙aˊi-ñaˊut",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303",
+   "doubt": {
+    "Can˙aˊi-ñaˊut": "Čan˙aˊi-ñaˊut (caron not printed)"
+   },
+   "as_typed": "Again they sent {Eme'mqut} to call him. He said, “Can˙aˊi-ñaˊut has died.",
+   "as_printed": {
+    "Can˙aˊi-ñaˊut": "C printed without caron"
+   },
+   "second": {
+    "76": {
+     "read": "“Can˙aˊi-ñaˊut",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "Come and revive her.” They went, and came to Big-Raven’s house. Grebe-"
+  },
+  "7": {
+   "text": "Man beat the drum, and sang his shaman’s song. Then he put her heart in"
+  },
+  "8": {
+   "text": "its former place, and Čan˙aˊi-ñaˊut returned to life. He married her and took",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "its former place, and {C^an*a'i-n~a'ut} returned to life. He married her and took"
+  },
+  "9": {
+   "text": "her to his house. At the same time Big-Raven gave his elder daughter,"
+  },
+  "10": {
+   "text": "Yiñeˊa-ñeˊut, in marriage to Fog-Man (Yɪñaˊag̣it). Finally all returned to Big-",
+   "native": "Yiñeˊa-ñeˊut Yɪñaˊag̣it",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323",
+   "as_typed": "{Yin~e'a-n~e'ut}, in marriage to Fog-Man (Yɪñaˊag̣it). Finally all returned to Big-"
+  },
+  "11": {
+   "text": "Raven’s house, lived together, and hunted whales successfully. That’s all."
+  },
+  "12": {
+   "text": "Told by Aˊyu-ñaˊut, a Maritime Koryak woman, in the",
+   "native": "Aˊyu-ñaˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "13": {
+   "text": "village of Kamenskoye, November, 1900."
+  },
+  "14": {
+   "text": "81. Cloud-Man’s Marriage with Yiñeˊa-ñeˊut.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "81. Cloud-Man’s Marriage with {Yin~e'a-n~e'ut}."
+  },
+  "15": {
+   "text": "Fog-Man (Yɪñaˊag̣it) came to Big-Raven (Quikinn˙aˊqu) to serve for a",
+   "native": "Yɪñaˊag̣it Quikinn˙aˊqu",
+   "resolved": "ɪ = U+026A | ñ = n+U+0303 | ˊ = U+02CA | g̣ = g+U+0323 | ˙ = U+02D9",
+   "second": {
+    "67": {
+     "read": "(Quikinn˙aˊqu)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Quikinn˙aˊqu": "two dotted i’s printed, no small capital"
+   }
+  },
+  "16": {
+   "text": "bride. He married Yiñeˊa-ñeˊut. She gave birth to a daughter, whom she",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "bride. He married {Yin~e'a-n~e'ut}. She gave birth to a daughter, whom she"
+  },
+  "17": {
+   "text": "named Yellow-Woman (Čeˊipɪ-ñeˊut). Fog-Man said, “Let us go to my mother.”",
+   "native": "Čeˊipɪ-ñeˊut",
+   "resolved": "Č = C+U+030C | ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303"
+  },
+  "18": {
+   "text": "They drove off, and arrived at his mother’s house. After they had lived there"
+  },
+  "19": {
+   "text": "for some time, Fog-Man said to his wife and to his younger brother, “Let us"
+  },
+  "20": {
+   "text": "go hunting.” They left their village, went into the wilderness, and put up a"
+  },
+  "21": {
+   "text": "tent. Whenever one of the brothers went out hunting, the other one would"
+  },
+  "22": {
+   "text": "stay at home. They caught many reindeer."
+  },
+  "23": {
+   "text": "Once Fog-Man went out hunting, and the younger brother remained at"
+  },
+  "24": {
+   "text": "home with his sister-in-law. Yiñeˊa-ñeˊut went outside with a reindeer-skin and",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "home with his sister-in-law. {Yin~e'a-n~e'ut} went outside with a reindeer-skin and"
+  },
+  "25": {
+   "text": "a scraping-knife, and scraped the skin outside. Then her brother-in-law came"
+  },
+  "26": {
+   "text": "to her and coveted her. She resented his overtures, and just lifted her scraping-"
+  },
+  "27": {
+   "text": "knife to strike him, when her brother-in-law fell down dead. She was frightened,"
+  },
+  "28": {
+   "text": "and said, “My husband will scold me for killing my brother-in-law.” She took"
+  },
+  "29": {
+   "text": "the corpse, carried it into the storehouse (on poles), wrapped it up in a dressed"
+  },
+  "30": {
+   "text": "reindeer-skin, and put it into a seal-skin bag, which she tied up. Then she"
+  },
+  "31": {
+   "text": "returned into the dwelling."
+  },
+  "32": {
+   "text": "Soon after that, her husband came home from hunting. He asked, “Where"
+  },
+  "33": {
+   "text": "is my brother?” Yiñeˊa-ñeˊut replied, “I do not know: he probably went to",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "is my brother?” {Yin~e'a-n~e'ut} replied, “I do not know: he probably went to"
+  },
+  "34": {
+   "text": "visit his parents.” Fog-Man went out of the house to hang up his bow on"
+  },
+  "35": {
+   "text": "the posts under the storehouse, and a drop of blood dripped down on his head."
+  },
+  "36": {
+   "text": "He climbed up to the storehouse, searched everywhere, and could not find"
+  },
+  "37": {
+   "text": "whence the blood came. He descended again. While he was attending to"
+  },
+  "38": {
+   "text": "his work, more blood dripped down. He climbed up again, looked over all"
+  },
+  "39": {
+   "text": "the bags, and untied them. Finally he came to the bag that contained the"
+  },
+  "40": {
+   "text": "corpse. He unwrapped the reindeer-skin, and found his brother’s body in it."
+  }
+ }
+}

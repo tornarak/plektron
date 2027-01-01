@@ -1,0 +1,168 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "172"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK.",
+   "note": "small ink speck left of JOCHELSON",
+   "class": "artifact"
+  },
+  "2": {
+   "text": "had been eaten up. Little-Bird-Man said, “This is enough for me; I do not"
+  },
+  "3": {
+   "text": "eat much,” and remained in the place where the Goose camp had been."
+  },
+  "4": {
+   "text": "Seeing that the Goose people were gone, Kala-Woman (Kala-ñaˊut) said,",
+   "native": "Kala-Woman Kala-ñaˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "meaning": {
+    "Kala-ñaˊut": "Kala-Woman"
+   },
+   "as_printed": {
+    "Kala-ñaˊut": "no stress ˊ on Kala-; scan shows Kala-ñaˊut"
+   },
+   "second": {
+    "82": {
+     "read": "(Kala-ñaˊut)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "“I will go and look at their camping-place: perhaps they have left something.”"
+  },
+  "6": {
+   "text": "She went, and found Little-Bird-Man. She said, “Little-Bird-Man, why did you"
+  },
+  "7": {
+   "text": "remain here?” He answered, “I was so sound asleep that the Goose people"
+  },
+  "8": {
+   "text": "could not wake me up.” Kala-Woman examined all that had been left by the",
+   "native": "Kala-Woman"
+  },
+  "9": {
+   "text": "Goose people, and noticed the cloud-berry. Little-Bird-Man said, “Don’t eat it:"
+  },
+  "10": {
+   "text": "it was left for me.” But she ate the berry, just the same, and said, “Later on I"
+  },
+  "11": {
+   "text": "will pick many berries for you.” Then she said, “Let us play now: let us have"
+  },
+  "12": {
+   "text": "a contest. We will see whose body can endure the most heat. Let us roast"
+  },
+  "13": {
+   "text": "each other and see who will get burnt.” They fetched wood. Little-Bird-Man"
+  },
+  "14": {
+   "text": "brought a stone-pine-tree branch into Kala-Woman’s underground house, and",
+   "native": "Kala-Woman"
+  },
+  "15": {
+   "text": "it became a large pile. Kala-Woman brought poplar-wood, which does not",
+   "native": "Kala-Woman"
+  },
+  "16": {
+   "text": "produce intense heat. Kala-Woman made a fire on the hearth, and said to",
+   "native": "Kala-Woman"
+  },
+  "17": {
+   "text": "Little-Bird-Man, “Get up on the cross-beam.” He got up, and she closed the"
+  },
+  "18": {
+   "text": "entrance of the house, so that no heat could escape. Kala-Woman added",
+   "native": "Kala-Woman"
+  },
+  "19": {
+   "text": "more and more wood to the fire; but Little-Bird-Man found a hole in the"
+  },
+  "20": {
+   "text": "cover of the entrance-opening; and whenever he felt very hot, he flew outside,"
+  },
+  "21": {
+   "text": "shouting to Kala-Woman, “Add more wood. It is not hot here.” Finally she",
+   "native": "Kala-Woman"
+  },
+  "22": {
+   "text": "said, “Come down. You are so small, and still I cannot roast you.” He"
+  },
+  "23": {
+   "text": "went down. Then she took off all her clothes, and got up on the cross-beam."
+  },
+  "24": {
+   "text": "Little-Bird-Man put stone-pine-wood into the fire, which produces intense heat."
+  },
+  "25": {
+   "text": "Soon Kala-Woman began to roast. She ran from one part of the cross-beam",
+   "native": "Kala-Woman"
+  },
+  "26": {
+   "text": "to another, and shouted, “How could you stand such heat, Little-Bird-Man?” —"
+  },
+  "27": {
+   "text": "“Well,” he answered, “sit there a little longer. When I was sitting there, I"
+  },
+  "28": {
+   "text": "did not say that it was hot.” But Kala-Woman could not endure the heat",
+   "native": "Kala-Woman"
+  },
+  "29": {
+   "text": "any longer, came down from the cross-beam, and said, “You have endured it,"
+  },
+  "30": {
+   "text": "but I cannot. Now let us arrange another contest. Let us see whose legs"
+  },
+  "31": {
+   "text": "are stronger.” — “All right!” answered Little-Bird-Man. They went to get"
+  },
+  "32": {
+   "text": "some stones. Little-Bird-Man brought a small pebble, put it on the floor, and"
+  },
+  "33": {
+   "text": "it became a huge bowlder. Kala-Woman also brought a stone. “Well, let",
+   "native": "Kala-Woman"
+  },
+  "34": {
+   "text": "us throw stones at each other, and try to break our legs,” she said. “I shall"
+  },
+  "35": {
+   "text": "first throw at you.” — “All right,” said Little-Bird-Man, “but turn up your"
+  },
+  "36": {
+   "text": "eyes while throwing.” Kala-Woman half closed her eyes, and threw her stone.",
+   "native": "Kala-Woman"
+  },
+  "37": {
+   "text": "Little-Bird-Man raised himself on his wings, let the stone pass under, and"
+  },
+  "38": {
+   "text": "returned to his place again. Then he crushed a red bilberry, and painted his"
+  },
+  "39": {
+   "text": "leg with it. Kala-Woman asked, “Well, Little-Bird-Man, have I broken your",
+   "native": "Kala-Woman"
+  },
+  "40": {
+   "text": "leg?” — “No, you only scratched it,” he replied. “Well, if your thin little leg"
+  },
+  "41": {
+   "text": "did not get broken, then surely you will not be able to break my stout leg.”"
+  },
+  "42": {
+   "text": "Little-Bird-Man threw his large stone, and smashed her leg. He jumped away"
+  },
+  "43": {
+   "text": "from her, and sang, “I have broken Kala-Woman’s leg! now she will have",
+   "native": "Kala-Woman"
+  }
+ }
+}

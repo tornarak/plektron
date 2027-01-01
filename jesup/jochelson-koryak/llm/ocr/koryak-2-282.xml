@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-282.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-282.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-282" HPOS="1200" VPOS="1174" WIDTH="3568" HEIGHT="5239"><TextLine ID="mz_2-282_l1" HPOS="1209" VPOS="1174" WIDTH="217" HEIGHT="95" BASELINE="1209 1239 1426 1239" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 1239 1209 1269 1426 1269 1426 1239 1426 1174 1209 1174 1209 1239"/>
+                        </Shape>
+                        <String CONTENT="618"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l2" HPOS="2371" VPOS="1178" WIDTH="1218" HEIGHT="113" BASELINE="2375 1252 3589 1243" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3541 1178 2371 1183 2375 1252 2375 1291 3585 1278 3589 1243 3580 1222 3541 1178"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l3" HPOS="1200" VPOS="1360" WIDTH="3555" HEIGHT="126" BASELINE="1205 1456 4755 1443" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4712 1404 4669 1399 4625 1399 4582 1399 4539 1395 4495 1395 4452 1391 4408 1391 4365 1386 4322 1386 4278 1382 4235 1382 4192 1378 4148 1378 4105 1378 4062 1373 4018 1373 3975 1369 3932 1369 3888 1365 3845 1365 3828 1360 3784 1382 3728 1360 3723 1360 3719 1360 3554 1386 3468 1365 3463 1365 3459 1365 3455 1365 3390 1386 3247 1365 3242 1365 3021 1386 2817 1365 2813 1365 2809 1365 2804 1365 2774 1391 1200 1391 1205 1456 1205 1486 4751 1473 4755 1443 4747 1404 4712 1404"/>
+                        </Shape>
+                        <String CONTENT="Koryak blacksmiths in summer. They make fires of driftwood, and pour"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l4" HPOS="1205" VPOS="1482" WIDTH="3550" HEIGHT="134" BASELINE="1209 1577 4755 1560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 1577 1209 1603 2973 1616 2978 1616 3468 1594 3680 1616 3684 1616 3802 1594 3854 1616 3858 1616 3862 1616 4053 1590 4096 1612 4101 1612 4105 1612 4751 1590 4755 1560 4747 1503 3867 1482 3862 1482 3858 1482 3776 1503 2102 1490 2098 1490 1205 1516 1209 1577"/>
+                        </Shape>
+                        <String CONTENT="water over the coals after the wood has burned over. Then they carry the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l5" HPOS="1200" VPOS="1599" WIDTH="3551" HEIGHT="125" BASELINE="1205 1698 4751 1685" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 1698 1205 1724 4747 1715 4751 1685 4738 1616 4222 1620 4187 1599 4183 1599 4179 1599 4174 1599 4170 1599 4127 1620 4018 1599 4014 1599 4010 1599 3927 1620 3845 1599 3841 1599 3836 1599 3832 1599 3784 1620 3667 1599 3663 1599 3658 1599 3615 1620 3572 1599 3567 1599 3563 1599 3559 1599 3554 1599 3520 1625 3082 1603 3078 1603 3073 1603 3069 1603 3039 1629 2839 1629 2752 1603 2748 1603 2744 1603 2739 1603 2683 1625 2557 1603 2553 1603 2549 1603 2462 1625 2388 1603 2384 1603 2380 1603 2375 1603 2371 1603 2341 1629 1890 1607 1885 1607 1881 1607 1877 1607 1846 1633 1439 1633 1369 1607 1365 1607 1361 1607 1200 1633 1205 1698"/>
+                        </Shape>
+                        <String CONTENT="coals over to the smithy in skin bags. The Koryak blacksmith has a special"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l6" HPOS="1205" VPOS="1720" WIDTH="3542" HEIGHT="125" BASELINE="1209 1815 4747 1798" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 1815 1209 1845 4742 1837 4747 1798 4738 1741 3867 1720 3862 1720 3858 1720 3854 1720 3819 1741 3030 1724 3026 1724 3021 1724 2956 1746 2163 1728 2158 1728 2154 1728 2080 1750 1309 1733 1304 1733 1205 1754 1209 1815"/>
+                        </Shape>
+                        <String CONTENT="suit for his work. In summer he works bare to the waist, dressed only in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l7" HPOS="1205" VPOS="1854" WIDTH="3546" HEIGHT="113" BASELINE="1209 1936 4751 1923" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 1936 1209 1967 4747 1954 4751 1923 4742 1867 1261 1854 1257 1854 1252 1854 1205 1871 1209 1936"/>
+                        </Shape>
+                        <String CONTENT="old skin trousers, and in winter he puts on a worn fur coat. Of course, in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l8" HPOS="1209" VPOS="1967" WIDTH="3065" HEIGHT="117" BASELINE="1209 2049 4274 2049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 2049 1209 2084 4274 2084 4274 2049 4274 1984 4244 1967 4239 1967 4235 1967 4231 1967 3095 1988 3039 1967 3034 1967 3030 1967 3026 1967 2947 1988 2878 1967 2874 1967 2869 1967 2765 1988 2635 1967 2631 1967 2627 1967 2557 1988 2375 1967 2371 1967 2145 1988 2093 1967 2089 1967 2085 1967 1747 1988 1643 1967 1638 1967 1634 1967 1586 1993 1209 1993 1209 2049"/>
+                        </Shape>
+                        <String CONTENT="severe cold no work at all is done in the smithy above described."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l9" HPOS="1430" VPOS="2101" WIDTH="3330" HEIGHT="104" BASELINE="1434 2171 4760 2162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 2171 1434 2205 4755 2197 4760 2162 4751 2101 1430 2101 1434 2171"/>
+                        </Shape>
+                        <String CONTENT="The blacksmiths of Kuel and Paren work both on merchants’ orders and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l10" HPOS="1200" VPOS="2210" WIDTH="3560" HEIGHT="112" BASELINE="1205 2292 4760 2283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 2292 1205 2322 4755 2314 4760 2283 4751 2227 1235 2210 1231 2210 1226 2210 1222 2210 1200 2223 1205 2292"/>
+                        </Shape>
+                        <String CONTENT="for the barter carried on by the artisans themselves. The Russian merchants"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l11" HPOS="1205" VPOS="2327" WIDTH="3550" HEIGHT="117" BASELINE="1209 2409 4755 2400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 2409 1209 2444 4751 2435 4755 2400 4747 2335 1421 2327 1417 2327 1205 2348 1209 2409"/>
+                        </Shape>
+                        <String CONTENT="supply the artisans with iron, and pay for the work with tea, tobacco, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l12" HPOS="1209" VPOS="2470" WIDTH="3551" HEIGHT="95" BASELINE="1209 2530 4760 2530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 2530 1209 2565 4760 2565 4760 2530 4760 2470 1209 2470 1209 2530"/>
+                        </Shape>
+                        <String CONTENT="other wares. Besides, the blacksmiths themselves acquire iron, hammer out"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l13" HPOS="1205" VPOS="2569" WIDTH="3559" HEIGHT="109" BASELINE="1209 2652 4764 2643" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 2652 1209 2678 4764 2669 4764 2643 4751 2569 1205 2582 1209 2652"/>
+                        </Shape>
+                        <String CONTENT="knives and spears, and travel with these to the local fairs or the camps of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l14" HPOS="1205" VPOS="2682" WIDTH="3550" HEIGHT="126" BASELINE="1209 2773 4755 2764" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 2773 1209 2808 4751 2803 4755 2764 4747 2704 3034 2682 3030 2682 3026 2682 2969 2704 1482 2686 1478 2686 1205 2708 1209 2773"/>
+                        </Shape>
+                        <String CONTENT="nomad reindeer-breeders, and exchange the iron goods for reindeer-skins, meat,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l15" HPOS="1205" VPOS="2799" WIDTH="3550" HEIGHT="143" BASELINE="1209 2894 4755 2881" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 2894 1209 2920 1434 2920 1482 2942 1486 2942 1491 2942 1651 2920 2384 2938 2388 2938 2393 2938 2484 2916 3195 2916 3225 2938 3229 2938 3234 2938 3238 2942 3572 2942 3572 2938 3576 2938 3684 2912 3979 2933 3984 2933 4751 2912 4755 2881 4742 2816 4166 2821 4092 2799 4088 2799 4083 2799 4079 2799 4075 2799 4044 2825 3689 2825 3641 2799 3637 2799 3632 2799 3628 2799 3624 2799 3593 2821 3355 2803 3351 2803 3169 2825 3117 2803 3112 2803 3108 2803 3104 2803 3043 2825 2800 2803 2796 2803 2501 2825 2436 2803 2432 2803 2427 2803 2423 2803 2358 2825 1760 2808 1755 2808 1617 2829 1460 2808 1456 2808 1452 2808 1447 2808 1421 2829 1356 2808 1352 2808 1348 2808 1205 2834 1209 2894"/>
+                        </Shape>
+                        <String CONTENT="and furs. The last-named are afterward exchanged to merchants. Skilful"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l16" HPOS="1205" VPOS="2920" WIDTH="3550" HEIGHT="130" BASELINE="1209 3011 4755 3003" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3011 1209 3042 4747 3050 4755 3003 4747 2946 4369 2946 4322 2920 4317 2920 4313 2920 4309 2920 4304 2920 4274 2946 3845 2946 3702 2920 3697 2920 3507 2942 3394 2920 3390 2920 3385 2920 3338 2946 3069 2946 3017 2920 3013 2920 3008 2920 3004 2920 2934 2946 2835 2925 2830 2925 2718 2951 2401 2951 2371 2925 2367 2925 2362 2925 2358 2925 2354 2925 2284 2946 2076 2925 2072 2925 2067 2925 1998 2946 1890 2925 1885 2925 1764 2946 1669 2925 1664 2925 1660 2925 1205 2942 1209 3011"/>
+                        </Shape>
+                        <String CONTENT="blacksmiths, like those above mentioned, are paid special respect. As among"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l17" HPOS="1205" VPOS="3037" WIDTH="3546" HEIGHT="130" BASELINE="1209 3133 4751 3120" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3133 1209 3167 4747 3159 4751 3120 4742 3063 3745 3037 3741 3037 3736 3037 3732 3037 3702 3059 2583 3042 2579 3042 2575 3042 2570 3042 2540 3063 2414 3042 2410 3042 2406 3042 2401 3042 2371 3068 2293 3046 2289 3046 2284 3046 2280 3046 2215 3068 1478 3046 1473 3046 1369 3068 1265 3046 1261 3046 1257 3046 1205 3068 1209 3133"/>
+                        </Shape>
+                        <String CONTENT="all primitive peoples, the blacksmith’s art is not viewed by the Koryak as a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l18" HPOS="1205" VPOS="3167" WIDTH="3550" HEIGHT="117" BASELINE="1209 3254 4755 3245" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3254 1209 3280 4747 3284 4755 3245 4747 3185 1244 3167 1239 3167 1235 3167 1231 3167 1205 3180 1209 3254"/>
+                        </Shape>
+                        <String CONTENT="trade which every one can learn, but as a divine gift.¹ In Kuel and Paren,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l19" HPOS="1209" VPOS="3302" WIDTH="3546" HEIGHT="99" BASELINE="1213 3366 4755 3358" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 3366 1213 3401 4751 3392 4755 3358 4747 3302 1209 3302 1213 3366"/>
+                        </Shape>
+                        <String CONTENT="however, a considerable part of the Koryak can hammer iron; and in addition"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l20" HPOS="1209" VPOS="3401" WIDTH="3542" HEIGHT="121" BASELINE="1213 3488 4751 3479" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 3488 1213 3522 4747 3514 4751 3479 4742 3423 3095 3401 3091 3401 2965 3423 1391 3405 1387 3405 1209 3427 1213 3488"/>
+                        </Shape>
+                        <String CONTENT="to the recognized talent, there are second-rate blacksmiths, who work periodi-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l21" HPOS="1209" VPOS="3522" WIDTH="3551" HEIGHT="122" BASELINE="1213 3609 4760 3600" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 3609 1213 3644 4755 3635 4760 3600 4751 3544 3039 3522 3034 3522 3030 3522 2973 3544 1313 3527 1309 3527 1209 3548 1213 3609"/>
+                        </Shape>
+                        <String CONTENT="cally, before fairs, in order to acquire clothing and food in exchange for the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l22" HPOS="1209" VPOS="3639" WIDTH="3551" HEIGHT="139" BASELINE="1213 3730 4760 3722" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 3730 1213 3778 1608 3756 2848 3778 2852 3778 3078 3752 3286 3774 3290 3774 3463 3752 4569 3774 4573 3774 4578 3774 4582 3774 4617 3752 4716 3774 4721 3774 4725 3774 4729 3774 4760 3748 4760 3722 4755 3665 4656 3639 4651 3639 4647 3639 4643 3639 4599 3661 3559 3639 3554 3639 3303 3661 3173 3639 3169 3639 3065 3661 2991 3639 2986 3639 2982 3639 2978 3639 2908 3665 2835 3644 2830 3644 2826 3644 2028 3665 1985 3644 1981 3644 1721 3644 1716 3644 1591 3665 1395 3644 1391 3644 1209 3670 1213 3730"/>
+                        </Shape>
+                        <String CONTENT="products of their art. In general, the villages of Paren and Kuel may be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l23" HPOS="1209" VPOS="3778" WIDTH="3551" HEIGHT="100" BASELINE="1213 3839 4760 3847" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 3839 1209 3869 4751 3878 4760 3847 4755 3787 1213 3778 1213 3839"/>
+                        </Shape>
+                        <String CONTENT="considered as the centres of Koryak blacksmithing; while Kamenskoye is a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l24" HPOS="1209" VPOS="3886" WIDTH="3559" HEIGHT="117" BASELINE="1213 3969 4768 3960" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 3969 1213 4003 4764 3995 4768 3960 4755 3886 1209 3904 1213 3969"/>
+                        </Shape>
+                        <String CONTENT="commercial settlement in which are concentrated the Koryak intermediaries of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l25" HPOS="1209" VPOS="3999" WIDTH="3551" HEIGHT="126" BASELINE="1213 4090 4760 4077" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 4090 1213 4125 4755 4112 4760 4077 4751 4016 2436 3999 2432 3999 2427 3999 2362 4021 1365 4003 1361 4003 1209 4025 1213 4090"/>
+                        </Shape>
+                        <String CONTENT="exchange between the Russians and the “Reindeer men” (Koryak and Chukchee)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l26" HPOS="1213" VPOS="4129" WIDTH="3555" HEIGHT="122" BASELINE="1218 4212 4768 4199" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 4212 1218 4242 4729 4251 4734 4251 4738 4251 4742 4251 4768 4229 4768 4199 4755 4129 1213 4138 1218 4212"/>
+                        </Shape>
+                        <String CONTENT="In accordance with this, the Parenians and Kuelians, as representatives of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l27" HPOS="1209" VPOS="4238" WIDTH="3555" HEIGHT="134" BASELINE="1213 4333 4764 4320" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 4333 1213 4359 4725 4372 4729 4372 4734 4372 4738 4372 4764 4350 4764 4320 4755 4264 4586 4238 4582 4238 4578 4238 4530 4264 4023 4264 3949 4238 3945 4238 3940 4238 3732 4259 3585 4238 3580 4238 3576 4238 3572 4238 3541 4264 3325 4242 3320 4242 3091 4264 2822 4242 2817 4242 2497 4264 2401 4242 2397 4242 2393 4242 2388 4242 2384 4242 2341 4268 2158 4246 2154 4246 2150 4246 2080 4268 1209 4259 1213 4333"/>
+                        </Shape>
+                        <String CONTENT="labor, are poorer than the inhabitants of Kamenskoye, the representatives"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l28" HPOS="1209" VPOS="4381" WIDTH="629" HEIGHT="95" BASELINE="1213 4441 1838 4450" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 4441 1209 4467 1829 4476 1838 4450 1833 4389 1213 4381 1213 4441"/>
+                        </Shape>
+                        <String CONTENT="of commerce."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l29" HPOS="1434" VPOS="4476" WIDTH="3326" HEIGHT="121" BASELINE="1439 4571 4760 4563" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1439 4571 1439 4597 4755 4589 4760 4563 4751 4502 4617 4476 4612 4476 4608 4476 4530 4498 4460 4476 4456 4476 4452 4476 4326 4498 4179 4476 4174 4476 4062 4498 3949 4476 3945 4476 3940 4476 3888 4498 3845 4476 3841 4476 3836 4476 3723 4498 3619 4476 3615 4476 3611 4476 3546 4498 3416 4476 3411 4476 3407 4476 3351 4498 3325 4476 3320 4476 3316 4476 3312 4476 3307 4476 3221 4498 3195 4476 3190 4476 3186 4476 3182 4476 3000 4480 2995 4480 2991 4480 2960 4506 2544 4506 2514 4480 2510 4480 2505 4480 2501 4480 2362 4502 2098 4480 2093 4480 2089 4480 2020 4502 1916 4480 1911 4480 1434 4493 1439 4571"/>
+                        </Shape>
+                        <String CONTENT="The articles hammered out are finished by the blacksmiths with files."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l30" HPOS="1218" VPOS="4619" WIDTH="3542" HEIGHT="100" BASELINE="1222 4693 4760 4680" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4693 1222 4719 4755 4706 4760 4680 4751 4619 1218 4619 1222 4693"/>
+                        </Shape>
+                        <String CONTENT="The art of polishing iron is unknown to them. The work of Koryak black-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l31" HPOS="1218" VPOS="4745" WIDTH="3351" HEIGHT="95" BASELINE="1218 4805 4569 4805" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 4805 1218 4840 4569 4840 4569 4805 4569 4745 1218 4745 1218 4805"/>
+                        </Shape>
+                        <String CONTENT="smiths is limited to side-arms, tools, and several other household objects."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l32" HPOS="1426" VPOS="4840" WIDTH="3334" HEIGHT="139" BASELINE="1430 4935 4760 4922" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 4935 1430 4957 1838 4979 1842 4979 1959 4957 2046 4979 2050 4979 2054 4979 2549 4953 2783 4953 2813 4974 2817 4974 2822 4974 2826 4974 2960 4953 3117 4974 3121 4974 3125 4974 3173 4953 3572 4953 3602 4974 3606 4974 3611 4974 3615 4974 3745 4948 4153 4948 4200 4970 4205 4970 4209 4970 4755 4948 4760 4922 4751 4862 3650 4840 3645 4840 3641 4840 3589 4866 1426 4866 1430 4935"/>
+                        </Shape>
+                        <String CONTENT="Fig. 139 represents an axe (a) and an adze (b) made in Paren. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l33" HPOS="1205" VPOS="4974" WIDTH="3550" HEIGHT="113" BASELINE="1209 5048 4755 5039" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5048 1209 5078 4747 5087 4755 5039 4742 4974 1205 4979 1209 5048"/>
+                        </Shape>
+                        <String CONTENT="axe (aiˊḷān) is in the shape of a common Russian axe, and is used for chopping"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l34" HPOS="1213" VPOS="5104" WIDTH="3547" HEIGHT="96" BASELINE="1213 5165 4760 5165" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 5165 1213 5200 4760 5200 4760 5165 4760 5104 1213 5104 1213 5165"/>
+                        </Shape>
+                        <String CONTENT="trees and wood. The adze (b) is mounted on a handle, axe-fashion, but its"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l35" HPOS="1213" VPOS="5200" WIDTH="3534" HEIGHT="112" BASELINE="1218 5282 4747 5273" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5282 1218 5312 4742 5304 4747 5273 4734 5200 1213 5213 1218 5282"/>
+                        </Shape>
+                        <String CONTENT="blade is set crosswise and is curved. This tool is called “axe with ears”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l36" HPOS="1205" VPOS="5321" WIDTH="3555" HEIGHT="117" BASELINE="1209 5408 4760 5399" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5408 1209 5438 4755 5429 4760 5399 4751 5338 1244 5321 1239 5321 1235 5321 1231 5321 1205 5334 1209 5408"/>
+                        </Shape>
+                        <String CONTENT="(weḷō-aiḷān). It is used in hollowing out troughs and dug-out canoes, like a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l37" HPOS="1213" VPOS="5438" WIDTH="1461" HEIGHT="134" BASELINE="1218 5520 2674 5529" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5520 1213 5555 1239 5572 1244 5572 1248 5572 1252 5572 2670 5555 2674 5529 2674 5468 2622 5442 2618 5442 2614 5442 2241 5464 2076 5442 2072 5442 2067 5442 1981 5464 1907 5438 1903 5438 1898 5438 1894 5438 1846 5460 1729 5438 1725 5438 1721 5438 1664 5460 1573 5438 1569 5438 1565 5438 1560 5438 1517 5460 1443 5438 1439 5438 1434 5438 1218 5455 1218 5520"/>
+                        </Shape>
+                        <String CONTENT="crooked adze (see Fig. 140, b)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l38" HPOS="1430" VPOS="5555" WIDTH="3334" HEIGHT="121" BASELINE="1434 5650 4764 5642" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 5650 1434 5676 4760 5668 4764 5642 4760 5581 4695 5555 4690 5555 4686 5555 4682 5555 4677 5555 4643 5577 4513 5555 4508 5555 4504 5555 4460 5577 4391 5555 4387 5555 4382 5555 4378 5555 4326 5581 4075 5581 4044 5555 4040 5555 4036 5555 4031 5555 3910 5581 3667 5581 3628 5555 3624 5555 3619 5555 3615 5555 3611 5555 3533 5577 3459 5555 3455 5555 3450 5555 3091 5581 2965 5559 2960 5559 2956 5559 2861 5581 2414 5559 2410 5559 1430 5572 1434 5650"/>
+                        </Shape>
+                        <String CONTENT="Fig. 140, a, b, represents two adzes made in Paren. That marked a is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l39" HPOS="1209" VPOS="5672" WIDTH="3551" HEIGHT="126" BASELINE="1213 5772 4760 5759" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 5772 1213 5798 4755 5789 4760 5759 4755 5698 4690 5672 4686 5672 4682 5672 4677 5672 4673 5672 4643 5694 4421 5672 4417 5672 4261 5694 4213 5672 4209 5672 4205 5672 4001 5694 3806 5672 3802 5672 3628 5694 3580 5672 3576 5672 3572 5672 3567 5672 3515 5698 3446 5676 3442 5676 3437 5676 2791 5698 2631 5676 2627 5676 2527 5698 2436 5676 2432 5676 2427 5676 2423 5676 2419 5676 2384 5702 2267 5681 2263 5681 1690 5702 1508 5681 1504 5681 1209 5707 1213 5772"/>
+                        </Shape>
+                        <String CONTENT="a straight adze (g̣aˊttɪ). In shape it is an imitation of the ancient Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l40" HPOS="1209" VPOS="5798" WIDTH="3551" HEIGHT="117" BASELINE="1213 5889 4760 5880" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 5889 1213 5915 4755 5906 4760 5880 4751 5819 3000 5798 2995 5798 2787 5819 1300 5802 1296 5802 1291 5802 1209 5824 1213 5889"/>
+                        </Shape>
+                        <String CONTENT="adze made of ivory or horn. Its handle is also curved, like that of a bone"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l41" HPOS="1213" VPOS="5915" WIDTH="3547" HEIGHT="125" BASELINE="1218 6010 4760 6001" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 6010 1218 6036 4751 6040 4760 6001 4755 5941 4656 5915 4651 5915 4647 5915 4643 5915 4595 5936 4552 5915 4547 5915 4543 5915 4539 5915 4482 5936 4421 5915 4417 5915 4413 5915 4127 5936 4005 5915 4001 5915 3880 5936 3815 5915 3810 5915 3806 5915 3606 5936 3576 5915 3572 5915 3567 5915 3199 5915 3195 5915 3190 5915 3186 5915 3156 5936 2952 5919 2947 5919 2943 5919 2939 5919 2908 5941 1812 5919 1807 5919 1803 5919 1751 5941 1573 5919 1569 5919 1430 5941 1304 5919 1300 5919 1296 5919 1213 5945 1218 6010"/>
+                        </Shape>
+                        <String CONTENT="adze. The handle of the specimen here figured is made of bone of whale,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l42" HPOS="1218" VPOS="6058" WIDTH="3542" HEIGHT="99" BASELINE="1222 6123 4760 6114" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 6123 1222 6157 4755 6149 4760 6114 4751 6058 1218 6058 1222 6123"/>
+                        </Shape>
+                        <String CONTENT="but wooden handles also occur. The blade is mounted on the handle without"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l43" HPOS="1426" VPOS="6231" WIDTH="3334" HEIGHT="95" BASELINE="1430 6292 4760 6283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 6292 1430 6326 4760 6318 4760 6283 4747 6231 1426 6235 1430 6292"/>
+                        </Shape>
+                        <String CONTENT="¹ Among the Yakut the blacksmiths stand on a level with the shamans. The Yukaghir blacksmiths have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-282_l44" HPOS="1205" VPOS="6309" WIDTH="2696" HEIGHT="104" BASELINE="1209 6378 3901 6365" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 6378 1209 6413 3901 6409 3901 6365 3888 6309 1205 6318 1209 6378"/>
+                        </Shape>
+                        <String CONTENT="special protecting spirits. The position of the blacksmiths among the Tungus is similar."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

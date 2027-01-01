@@ -1,0 +1,195 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "601"
+  },
+  "2": {
+   "text": "Women’s summer boots, like men’s dancing-boots with legs of curried"
+  },
+  "3": {
+   "text": "leather, are decorated with pinked stripes of the thin soft white skin of the"
+  },
+  "4": {
+   "text": "dog’s neck, forming the so-called “tooth-pattern.” Sometimes the toes up to"
+  },
+  "5": {
+   "text": "the instep are made of the skin of ringed-seal dyed black, while the instep"
+  },
+  "6": {
+   "text": "and legs are of reindeer-leather dyed a cinnamon color. The women of the"
+  },
+  "7": {
+   "text": "Maritime Koryak wear such boots also in winter, when at home; or they"
+  },
+  "8": {
+   "text": "put them on after finishing their out-door work, or while drying their winter"
+  },
+  "9": {
+   "text": "boots on returning home from a trip. But such leather foot-wear, for change,"
+  },
+  "10": {
+   "text": "is made larger than the summer leather boots, so that they can be put on"
+  },
+  "11": {
+   "text": "over the fur stockings."
+  },
+  "12": {
+   "text": "I have said before, that, even in winter, women rarely wear a cap, but"
+  },
+  "13": {
+   "text": "cover their heads with the hood which is attached to the coat. In summer"
+  },
+  "14": {
+   "text": "they also go bare-headed, or in stormy weather they throw the hood of the"
+  },
+  "15": {
+   "text": "summer coat over the head. Nowadays many women tie a kerchief on their"
+  },
+  "16": {
+   "text": "head in summer, as is customary among Russian women (see Plate XXX, Fig. 2)."
+  },
+  "17": {
+   "text": "Men’s summer caps are made either of fawn-skins or of the dressed skin"
+  },
+  "18": {
+   "text": "of ringed-seal, with the hair on (Fig. 128). The latter"
+  },
+  "19": {
+   "text": "material is used chiefly by the Maritime Koryak."
+  },
+  "20": {
+   "text": "Summer mittens are made of curried reindeer-skin,"
+  },
+  "21": {
+   "text": "or of the dressed skin of ringed-seal, or of spotted seal."
+  },
+  "22": {
+   "text": "During the sea-hunting season the Maritime Koryak"
+  },
+  "23": {
+   "text": "wear mittens of dog-skin."
+  },
+  "24": {
+   "text": "The Koryak very rarely wear gloves, which, to"
+  },
+  "25": {
+   "text": "judge by the pattern, have been adopted from the"
+  },
+  "26": {
+   "text": "neighboring Tungus tribes. The back and the palm"
+  },
+  "27": {
+   "text": "of each glove are cut from the same pattern. These"
+  },
+  "28": {
+   "text": "parts are placed one upon the other, and the edges,"
+  },
+  "29": {
+   "text": "and also the sides of the hand and fingers, stitched"
+  },
+  "30": {
+   "text": "together with sinew-thread. The thumb is cut sepa-",
+   "note": "the line-end hyphen is a solid ink blob, not an e or comma",
+   "class": "print",
+   "as_printed": {
+    "sepa-": "a solid ink blob at line end, read as hyphen"
+   },
+   "second": {
+    "95": {
+     "read": "sepa□",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "rately, and consists, like the rest of the glove, of two"
+  },
+  "32": {
+   "text": "halves of the same shape. It is inserted in an opening"
+  },
+  "33": {
+   "text": "left in the glove under the index-finger."
+  },
+  "34": {
+   "text": "CHILDREN’S CLOTHING. — Clothing for children"
+  },
+  "35": {
+   "text": "up to the age of five or six, and sometimes that of"
+  },
+  "36": {
+   "text": "children even a little older, consists, like the women’s underwear, of a com-"
+  },
+  "37": {
+   "text": "bination-suit, called kei-kei or maˊḷñɪ-kei (“bifurcated kei”). The children’s",
+   "native": "kei-kei maˊḷñɪ-kei kei",
+   "resolved": "ˊ = U+02CA | ḷ = l+U+0323 | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "kei-kei": "combination-suit",
+    "maˊḷñɪ-kei": "bifurcated kei"
+   },
+   "breakdown": {
+    "maˊḷñɪ-kei": "bifurcated kei"
+   },
+   "second": {
+    "33": {
+     "read": "kei-kei",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "49": {
+     "read": "maˊḷñɪ-kei",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "77": {
+     "read": "kei”).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "38": {
+   "text": "combination-suit differs from that of women in several respects. It often has"
+  },
+  "39": {
+   "text": "a hood sewed on. It has a long slit between the two halves of the trousers,"
+  },
+  "40": {
+   "text": "and a fur flap (Koryak, māka) stitched on at the back, over the slit. On",
+   "native": "māka",
+   "resolved": "ā = a+U+0304",
+   "doubt": {
+    "māka": "mäka"
+   },
+   "meaning": {
+    "māka": "fur flap"
+   },
+   "language": {
+    "māka": "kpy"
+   },
+   "second": {
+    "36": {
+     "read": "māka)",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "37": {
+     "read": "māka)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "the inner side of this flap dry moss and powdered rotten wood are placed."
+  },
+  "42": {
+   "text": "The flap is passed up in front between the legs, and the two straps attached"
+  },
+  "43": {
+   "text": "to its ends are tied around the waist. The child’s excretions are absorbed"
+  }
+ }
+}

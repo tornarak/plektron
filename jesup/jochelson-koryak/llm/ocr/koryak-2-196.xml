@@ -1,0 +1,323 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-196.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-2-196.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-196" HPOS="1244" VPOS="1157" WIDTH="3559" HEIGHT="5273"><TextLine ID="mz_2-196_l2" HPOS="1274" VPOS="1157" WIDTH="195" HEIGHT="121" BASELINE="1278 1261 1469 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 1161 1382 1157 1274 1183 1278 1261 1278 1278 1469 1274 1469 1252 1465 1178 1434 1161 1400 1161"/>
+                        </Shape>
+                        <String CONTENT="548"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l1" HPOS="2419" VPOS="1174" WIDTH="1209" HEIGHT="117" BASELINE="2423 1248 3628 1239" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2419 1196 2423 1248 2423 1291 3624 1278 3628 1239 3615 1174 2445 1178 2419 1196"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l3" HPOS="1261" VPOS="1360" WIDTH="3538" HEIGHT="139" BASELINE="1265 1460 4799 1443" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4773 1382 4729 1382 4686 1382 4643 1382 4257 1382 4226 1369 4209 1369 4166 1369 4153 1365 4127 1378 4088 1365 4079 1365 4036 1365 3997 1365 3880 1382 3208 1360 3203 1360 3199 1360 3156 1382 2978 1365 2973 1365 2644 1386 2536 1365 2531 1365 2527 1365 2449 1386 2302 1365 2297 1365 2293 1365 2289 1365 2258 1386 1742 1369 1738 1369 1734 1369 1677 1391 1560 1369 1556 1369 1552 1369 1482 1391 1335 1369 1330 1369 1326 1369 1261 1391 1265 1460 1265 1499 4794 1473 4799 1443 4790 1382 4773 1382"/>
+                        </Shape>
+                        <String CONTENT="ging the line along, but the necessity of breathing compels it to emerge."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l4" HPOS="1265" VPOS="1482" WIDTH="3534" HEIGHT="125" BASELINE="1270 1577 4799 1560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 1577 1270 1607 4794 1594 4799 1560 4790 1503 3914 1482 3910 1482 3906 1482 3836 1508 1265 1508 1270 1577"/>
+                        </Shape>
+                        <String CONTENT="Then the hunters endeavor to harpoon it again; but if the seal has been"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l5" HPOS="1257" VPOS="1603" WIDTH="3542" HEIGHT="125" BASELINE="1261 1694 4799 1685" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 1694 1261 1728 4794 1720 4799 1685 4790 1625 3069 1603 3065 1603 2930 1629 1257 1629 1261 1694"/>
+                        </Shape>
+                        <String CONTENT="killed outright or severely wounded, it is dragged to the boat and lifted into"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l6" HPOS="1257" VPOS="1724" WIDTH="1040" HEIGHT="121" BASELINE="1261 1815 2297 1806" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 1815 1261 1845 2293 1837 2297 1806 2289 1750 1929 1724 1924 1724 1716 1750 1387 1728 1382 1728 1378 1728 1374 1728 1348 1750 1283 1728 1278 1728 1274 1728 1270 1728 1265 1728 1265 1733 1261 1733 1257 1733 1261 1815"/>
+                        </Shape>
+                        <String CONTENT="it by means of hooks."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l7" HPOS="1478" VPOS="1863" WIDTH="3325" HEIGHT="117" BASELINE="1482 1932 4803 1923" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1482 1932 1482 1958 2991 1980 2995 1980 3255 1958 4799 1958 4803 1923 4794 1863 1478 1863 1482 1932"/>
+                        </Shape>
+                        <String CONTENT="Whenever a hunter has caught a seal on shore, and has not succeeded"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l8" HPOS="1252" VPOS="1962" WIDTH="3538" HEIGHT="122" BASELINE="1257 2058 4790 2045" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2058 1257 2084 4786 2084 4790 2045 4781 1988 4083 1962 4079 1962 3953 1984 3880 1962 3875 1962 3871 1962 3867 1962 3802 1984 3619 1962 3615 1962 3611 1962 3606 1962 3572 1988 3177 1967 3173 1967 2982 1988 2904 1967 2900 1967 2895 1967 2670 1988 2553 1967 2549 1967 2544 1967 2540 1967 2510 1993 1252 1993 1257 2058"/>
+                        </Shape>
+                        <String CONTENT="in cutting off its retreat, he sends a harpoon after it without using a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l9" HPOS="1252" VPOS="2080" WIDTH="3542" HEIGHT="134" BASELINE="1257 2175 4794 2166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2175 1257 2205 4786 2214 4794 2166 4786 2106 4660 2080 4656 2080 4556 2101 4469 2080 4465 2080 4460 2080 4456 2080 4413 2101 4361 2080 4356 2080 4352 2080 4348 2080 4287 2101 3979 2080 3975 2080 3971 2080 3966 2080 3936 2106 3697 2106 3589 2080 3585 2080 3580 2080 3515 2101 3368 2080 3364 2080 3173 2101 3082 2080 3078 2080 3073 2080 3069 2080 2973 2106 2904 2084 2900 2084 2895 2084 2891 2084 2839 2106 2774 2084 2770 2084 2765 2084 2761 2084 2709 2106 2583 2084 2579 2084 2219 2106 2059 2084 2054 2084 2050 2084 1959 2106 1933 2084 1929 2084 1924 2084 1686 2084 1682 2084 1677 2084 1599 2106 1526 2084 1521 2084 1517 2084 1513 2084 1447 2106 1309 2084 1304 2084 1300 2084 1252 2106 1257 2175"/>
+                        </Shape>
+                        <String CONTENT="throwing-board. When hunting in kayaks, and in the pursuit of seals basking"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l10" HPOS="1257" VPOS="2223" WIDTH="3537" HEIGHT="108" BASELINE="1261 2292 4794 2283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 2292 1261 2327 4786 2331 4794 2283 4781 2223 1257 2227 1261 2292"/>
+                        </Shape>
+                        <String CONTENT="on ice-floes, both kinds of harpoons are employed, without the throwing-board,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l11" HPOS="1257" VPOS="2353" WIDTH="3021" HEIGHT="91" BASELINE="1257 2409 4278 2409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2409 1257 2444 4278 2444 4278 2409 4278 2353 1257 2353 1257 2409"/>
+                        </Shape>
+                        <String CONTENT="or with it; but the former method is in much more frequent use."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l12" HPOS="1460" VPOS="2448" WIDTH="3339" HEIGHT="117" BASELINE="1465 2530 4799 2522" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1465 2530 1465 2565 4794 2556 4799 2522 4790 2457 1504 2448 1500 2448 1495 2448 1491 2448 1460 2461 1465 2530"/>
+                        </Shape>
+                        <String CONTENT="On floating ice, seals are hunted both at the beginning of summer and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l13" HPOS="1248" VPOS="2578" WIDTH="3551" HEIGHT="108" BASELINE="1252 2656 4799 2643" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 2656 1252 2686 4794 2673 4799 2643 4786 2578 1248 2587 1252 2656"/>
+                        </Shape>
+                        <String CONTENT="in autumn, when the ice, freezing near the shores, is torn off and carried"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l14" HPOS="1252" VPOS="2686" WIDTH="3547" HEIGHT="113" BASELINE="1257 2773 4799 2764" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2773 1257 2799 4794 2790 4799 2764 4790 2708 3108 2686 3104 2686 2973 2708 1500 2691 1495 2691 1252 2712 1257 2773"/>
+                        </Shape>
+                        <String CONTENT="out to sea. The hunters go out in a skin boat. On noticing one or more"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l15" HPOS="1252" VPOS="2812" WIDTH="3547" HEIGHT="113" BASELINE="1257 2894 4799 2881" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2894 1257 2925 4794 2912 4799 2881 4790 2825 1391 2812 1387 2812 1252 2834 1257 2894"/>
+                        </Shape>
+                        <String CONTENT="seals on a floe, one or more hunters are lowered into kayaks, and endeavor"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l16" HPOS="1252" VPOS="2925" WIDTH="3542" HEIGHT="117" BASELINE="1257 3011 4794 3003" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 3011 1257 3042 4790 3033 4794 3003 4786 2946 3047 2925 3043 2925 3039 2925 3034 2925 3008 2946 1734 2929 1729 2929 1252 2951 1257 3011"/>
+                        </Shape>
+                        <String CONTENT="to approach the seal from under the wind, until within range of the harpoon."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l17" HPOS="1248" VPOS="3042" WIDTH="3551" HEIGHT="125" BASELINE="1252 3137 4799 3115" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 3137 1252 3167 4794 3150 4799 3115 4786 3042 1248 3063 1252 3137"/>
+                        </Shape>
+                        <String CONTENT="During this operation the hunters have bags made of the white skins of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l18" HPOS="1248" VPOS="3167" WIDTH="3546" HEIGHT="117" BASELINE="1252 3258 4794 3241" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 3258 1252 3284 4790 3271 4794 3241 4786 3180 2137 3167 2132 3167 2128 3167 2067 3189 1274 3172 1270 3172 1265 3172 1261 3172 1261 3176 1248 3185 1252 3258"/>
+                        </Shape>
+                        <String CONTENT="fawns over their heads and shoulders. If the seals notice the kayak, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l19" HPOS="1248" VPOS="3276" WIDTH="3551" HEIGHT="129" BASELINE="1252 3379 4799 3358" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 3379 1252 3405 4794 3384 4799 3358 4790 3297 4118 3276 4114 3276 4109 3276 4105 3276 4075 3297 3450 3280 3446 3280 3442 3280 3368 3306 1248 3306 1252 3379"/>
+                        </Shape>
+                        <String CONTENT="hunter stops paddling and lets his white hood still farther down, so as to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l20" HPOS="1248" VPOS="3401" WIDTH="3551" HEIGHT="139" BASELINE="1252 3492 4799 3479" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 3492 1252 3518 2197 3540 2202 3540 2479 3518 3416 3535 3420 3535 3615 3514 4794 3514 4799 3479 4790 3423 3624 3401 3619 3401 3615 3401 3611 3401 3585 3427 1248 3427 1252 3492"/>
+                        </Shape>
+                        <String CONTENT="look like an ice-floe. As soon as the seals have become quiet, the hunter"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l21" HPOS="1248" VPOS="3514" WIDTH="3546" HEIGHT="151" BASELINE="1252 3618 4794 3600" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 3618 1252 3644 1911 3644 2072 3665 2076 3665 2354 3639 2852 3661 2856 3661 3069 3635 3247 3657 3251 3657 3494 3635 4790 3635 4794 3600 4790 3540 4716 3514 4712 3514 4708 3514 4703 3514 4660 3535 4434 3514 4430 3514 4304 3535 4257 3514 4252 3514 4248 3514 4244 3514 4192 3535 4031 3514 4027 3514 4023 3514 3949 3535 3919 3514 3914 3514 3910 3514 3906 3514 3767 3540 3693 3518 3689 3518 3684 3518 3225 3540 3134 3518 3130 3518 3125 3518 3121 3518 3117 3518 3086 3540 2479 3522 2475 3522 2328 3544 2258 3522 2254 3522 2250 3522 2245 3522 2241 3522 2210 3544 1447 3527 1443 3527 1248 3553 1252 3618"/>
+                        </Shape>
+                        <String CONTENT="continues his approach. Grasping the harpoon with his right hand, ready"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l22" HPOS="1252" VPOS="3648" WIDTH="3542" HEIGHT="113" BASELINE="1257 3735 4794 3722" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 3735 1257 3761 4790 3752 4794 3722 4786 3652 1287 3648 1283 3648 1278 3648 1274 3648 1252 3661 1257 3735"/>
+                        </Shape>
+                        <String CONTENT="for action, he tries at the same time to take hold of the floe, and to pull"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l23" HPOS="1252" VPOS="3756" WIDTH="3542" HEIGHT="130" BASELINE="1257 3856 4794 3839" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 3856 1257 3886 4790 3873 4794 3839 4786 3778 3910 3756 3906 3756 3901 3756 3897 3756 3871 3782 1252 3782 1257 3856"/>
+                        </Shape>
+                        <String CONTENT="himself toward it with his left hand by means of a bone hook attached to a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l24" HPOS="1252" VPOS="3878" WIDTH="3542" HEIGHT="138" BASELINE="1257 3973 4794 3956" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 3973 1257 4012 4747 4016 4751 4016 4755 4016 4760 4016 4794 3995 4794 3956 4786 3899 4669 3878 4664 3878 1252 3899 1257 3973"/>
+                        </Shape>
+                        <String CONTENT="long pole (Fig. 91). In case the seal is asleep, the hunter may go up to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l25" HPOS="1244" VPOS="4961" WIDTH="3550" HEIGHT="126" BASELINE="1248 5057 4794 5035" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4755 4970 4712 4970 4669 4970 4625 4970 4582 4970 4539 4970 4495 4970 4452 4970 4408 4970 4365 4970 4322 4970 4304 4970 4278 4970 4235 4970 4192 4970 4183 4970 4148 4970 4105 4970 4062 4970 4018 4970 3975 4970 3966 4970 3953 4974 3736 4966 3715 4966 3671 4966 3628 4966 3585 4966 3541 4966 3498 4966 3455 4966 3411 4966 3372 4966 3346 4979 3125 4966 3108 4966 3065 4966 3021 4961 2978 4961 2960 4961 2939 4983 1244 4983 1248 5057 1248 5087 4790 5065 4794 5035 4781 4970 4755 4970"/>
+                        </Shape>
+                        <String CONTENT="ice-floe in his skin boat, and even climb up from the kayak. In the same"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l26" HPOS="1252" VPOS="5083" WIDTH="3265" HEIGHT="121" BASELINE="1257 5174 4517 5161" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 5174 1257 5204 4513 5191 4517 5161 4508 5100 2341 5083 2336 5083 2332 5083 2263 5104 1760 5087 1755 5087 1252 5109 1257 5174"/>
+                        </Shape>
+                        <String CONTENT="manner rocks and islands on which seals lie are approached in kayaks."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l27" HPOS="1465" VPOS="5195" WIDTH="3329" HEIGHT="126" BASELINE="1469 5291 4794 5273" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1469 5291 1469 5321 4790 5304 4794 5273 4786 5217 3962 5195 3958 5195 3953 5195 3880 5217 3502 5200 3498 5200 1465 5221 1469 5291"/>
+                        </Shape>
+                        <String CONTENT="Hunters in kayaks cut off the retreat to the sea, of seals which have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l28" HPOS="1252" VPOS="5347" WIDTH="2784" HEIGHT="95" BASELINE="1252 5408 4036 5408" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 5408 1252 5442 4036 5442 4036 5408 4036 5347 1252 5347 1252 5408"/>
+                        </Shape>
+                        <String CONTENT="remained in shallow bays and river-estuaries during ebb-tide."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l29" HPOS="1473" VPOS="5434" WIDTH="3321" HEIGHT="147" BASELINE="1478 5529 4794 5516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1478 5529 1478 5559 2458 5581 2462 5581 4794 5546 4794 5516 4790 5460 4695 5434 4690 5434 4686 5434 4556 5460 4088 5460 4014 5434 4010 5434 4005 5434 3871 5455 3767 5434 3763 5434 3758 5434 3671 5460 3641 5438 3637 5438 3632 5438 3628 5438 3624 5438 3567 5460 3372 5438 3368 5438 3364 5438 3312 5460 3277 5438 3273 5438 3268 5438 3264 5438 3260 5438 3212 5460 3130 5438 3125 5438 3121 5438 2921 5460 2809 5438 2804 5438 2800 5438 2705 5460 2510 5442 2505 5442 2501 5442 2497 5442 2458 5468 2137 5468 2098 5442 2093 5442 2089 5442 2085 5442 1473 5455 1478 5529"/>
+                        </Shape>
+                        <String CONTENT="Winter supplies are principally obtained from the hunt in autumn. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l30" HPOS="1248" VPOS="5568" WIDTH="3542" HEIGHT="117" BASELINE="1252 5655 4790 5637" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 5655 1252 5685 4786 5668 4790 5637 4781 5568 2284 5568 2280 5568 2124 5590 1391 5572 1387 5572 1248 5594 1252 5655"/>
+                        </Shape>
+                        <String CONTENT="seals caught from early until late in summer, and principally the spotted"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l31" HPOS="1252" VPOS="5689" WIDTH="3538" HEIGHT="113" BASELINE="1257 5772 4790 5759" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 5772 1257 5802 4786 5789 4790 5759 4781 5702 1395 5689 1391 5689 1252 5711 1257 5772"/>
+                        </Shape>
+                        <String CONTENT="seals killed during the dog-salmon run, serve for immediate use only. It is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l32" HPOS="1252" VPOS="5815" WIDTH="3538" HEIGHT="139" BASELINE="1257 5893 4790 5871" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 5893 1257 5954 1729 5928 2497 5945 2501 5945 3069 5919 3368 5941 3372 5941 3377 5941 3381 5941 3416 5915 4582 5932 4586 5932 4786 5906 4790 5871 4777 5815 1252 5824 1257 5893"/>
+                        </Shape>
+                        <String CONTENT="impossible to lay by supplies at this season, because the meat decomposes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l33" HPOS="1248" VPOS="5928" WIDTH="2575" HEIGHT="117" BASELINE="1252 6014 3823 6001" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 6014 1252 6045 3819 6032 3823 6001 3815 5945 2119 5928 2115 5928 2111 5928 2106 5928 2080 5949 1404 5932 1400 5932 1248 5954 1252 6014"/>
+                        </Shape>
+                        <String CONTENT="rapidly. Besides, the seals are not very fat in summer."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l34" HPOS="1465" VPOS="6036" WIDTH="3316" HEIGHT="130" BASELINE="1469 6136 4781 6118" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1469 6136 1469 6166 4777 6149 4781 6118 4773 6058 4348 6036 4343 6036 1465 6066 1469 6136"/>
+                        </Shape>
+                        <String CONTENT="During the fishing-season the hunters pay little attention to seal-hunting."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l35" HPOS="1257" VPOS="6153" WIDTH="3529" HEIGHT="156" BASELINE="1261 6257 4786 6231" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 6257 1261 6283 1473 6309 1478 6309 1482 6309 1486 6309 1521 6279 2310 6279 2414 6305 2419 6305 2423 6305 2557 6274 2965 6300 2969 6300 2973 6300 2978 6300 3013 6270 3203 6270 3602 6296 3606 6296 3906 6292 3910 6292 3914 6292 3945 6270 3971 6292 3975 6292 3979 6292 3984 6292 3988 6292 4062 6266 4192 6287 4196 6287 4200 6287 4205 6287 4239 6261 4738 6287 4742 6287 4747 6287 4751 6287 4786 6261 4786 6231 4777 6175 4322 6153 4317 6153 4187 6175 3763 6157 3758 6157 3580 6179 3056 6162 3052 6162 3047 6162 3043 6162 3008 6188 1257 6188 1261 6257"/>
+                        </Shape>
+                        <String CONTENT="They are too intent upon catching fish and preparing it for the winter"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-196_l36" HPOS="1252" VPOS="6287" WIDTH="3542" HEIGHT="143" BASELINE="1257 6374 4794 6357" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 6344 1257 6374 1257 6409 2020 6430 2024 6430 2028 6430 2033 6430 2067 6404 2323 6404 2770 6426 2774 6426 2778 6426 2783 6426 2813 6404 3684 6417 3689 6417 3984 6396 4166 6417 4170 6417 4174 6417 4218 6396 4439 6417 4443 6417 4790 6391 4794 6357 4786 6300 2141 6287 2137 6287 2132 6287 2085 6309 1469 6292 1465 6292 1265 6313 1252 6344"/>
+                        </Shape>
+                        <String CONTENT="supply. Besides, there is plenty of food in summer. It may happen that"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

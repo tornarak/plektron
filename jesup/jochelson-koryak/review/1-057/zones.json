@@ -1,0 +1,11 @@
+{"ref": "1-057",
+ "reviewed": {"file": "mz/zones/koryak-1-057.xml",
+              "bands_sha256": "5c683b896e57165b2b2504ad40d12b11ce9836c2615d2c1dd0473662a2d985a8",
+              "lines_sha256": "98c072133870c96c13d7cd8f8ec601763789026d86a68f1b5d2c717c0f8a4d10"},
+ "bands": 5,
+ "edits": [
+   {"op": "add-line", "x0": 4394, "y0": 1118, "x1": 4488, "y1": 1188,
+    "why": "the printed page number 39 beside the running title stands in no line (unlined row x 4394-4488, y 1118-1188); the running head's page number in no line is put right, and it falls inside RunningTitleZone band 1 (y 1050-1233)"}
+ ],
+ "notes": [],
+ "questions": []}

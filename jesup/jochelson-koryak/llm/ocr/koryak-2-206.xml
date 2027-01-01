@@ -1,0 +1,299 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-206.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-206.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-206" HPOS="1226" VPOS="1174" WIDTH="3564" HEIGHT="5235"><TextLine ID="mz_2-206_l1" HPOS="1265" VPOS="1174" WIDTH="182" HEIGHT="117" BASELINE="1270 1265 1447 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 1213 1270 1265 1270 1291 1443 1282 1447 1252 1434 1174 1283 1187 1265 1213"/>
+                        </Shape>
+                        <String CONTENT="558"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l2" HPOS="2414" VPOS="1187" WIDTH="1210" HEIGHT="108" BASELINE="2419 1261 3624 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3593 1187 2423 1191 2414 1200 2419 1261 2419 1295 3619 1287 3624 1252 3615 1209 3593 1187"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l3" HPOS="1244" VPOS="1373" WIDTH="3542" HEIGHT="117" BASELINE="1248 1464 4786 1456" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 1464 1248 1490 4781 1482 4786 1456 4777 1395 3030 1373 3026 1373 3021 1373 2952 1395 1287 1378 1283 1378 1278 1378 1274 1378 1244 1395 1248 1464"/>
+                        </Shape>
+                        <String CONTENT="the Koryak are rather poor shots, and do not care to hunt birds. In spite"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l4" HPOS="1248" VPOS="1521" WIDTH="3538" HEIGHT="95" BASELINE="1248 1577 4786 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 1577 1248 1616 4781 1616 4786 1577 4781 1521 1248 1521 1248 1577"/>
+                        </Shape>
+                        <String CONTENT="of the abundance of birds in spring and autumn, during the season of their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l5" HPOS="1248" VPOS="1620" WIDTH="3538" HEIGHT="117" BASELINE="1252 1702 4786 1694" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 1702 1252 1737 4781 1728 4786 1694 4777 1638 1339 1620 1335 1620 1330 1620 1248 1642 1252 1702"/>
+                        </Shape>
+                        <String CONTENT="migrations north and south, they kill very few, and do not lay by any stores"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l6" HPOS="1239" VPOS="1733" WIDTH="2120" HEIGHT="130" BASELINE="1244 1811 3359 1819" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 1811 1239 1845 1261 1863 1265 1863 1270 1863 1274 1863 3355 1850 3359 1819 3355 1759 2367 1759 2306 1733 2302 1733 2297 1733 1244 1746 1244 1811"/>
+                        </Shape>
+                        <String CONTENT="of bird-meat. The birds are eaten fresh only."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l7" HPOS="1456" VPOS="1854" WIDTH="3325" HEIGHT="117" BASELINE="1460 1941 4781 1932" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1460 1941 1460 1971 4777 1962 4781 1932 4773 1876 3585 1854 3580 1854 1456 1876 1460 1941"/>
+                        </Shape>
+                        <String CONTENT="Sea-fowl are caught by means of snares made of whalebone or sinew-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l8" HPOS="1239" VPOS="1971" WIDTH="3551" HEIGHT="135" BASELINE="1244 2062 4790 2054" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 2062 1244 2093 4747 2106 4751 2106 4755 2106 4760 2106 4790 2084 4790 2054 4768 1988 4552 1971 4547 1971 4543 1971 4539 1971 4508 1997 4005 1997 3893 1971 3888 1971 3776 1993 3680 1971 3676 1971 3671 1971 3667 1971 3619 1997 3143 1997 3026 1971 3021 1971 2895 1997 1664 1975 1660 1975 1656 1975 1573 1997 1547 1975 1543 1975 1539 1975 1291 1975 1287 1975 1283 1975 1278 1975 1239 1993 1244 2062"/>
+                        </Shape>
+                        <String CONTENT="thread. Winter birds, like the ptarmigan, are caught with nooses made of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l9" HPOS="1239" VPOS="2097" WIDTH="3538" HEIGHT="117" BASELINE="1244 2184 4777 2175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 2184 1244 2214 4773 2205 4777 2175 4768 2114 1296 2097 1291 2097 1287 2097 1239 2114 1244 2184"/>
+                        </Shape>
+                        <String CONTENT="sinew-thread, which are tied to a board that has been placed in the snow."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l10" HPOS="1248" VPOS="2210" WIDTH="3529" HEIGHT="121" BASELINE="1252 2305 4777 2296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 2305 1252 2331 4773 2322 4777 2296 4768 2236 4612 2210 4608 2210 4604 2210 4530 2231 4439 2210 4434 2210 4430 2210 4426 2210 4330 2231 4222 2210 4218 2210 4213 2210 4209 2210 4174 2231 4135 2210 4131 2210 4127 2210 3971 2231 3940 2210 3936 2210 3932 2210 3927 2210 3923 2210 3832 2231 3741 2210 3736 2210 3732 2210 3728 2210 3632 2231 3524 2210 3520 2210 3515 2210 3455 2231 3394 2210 3390 2210 3385 2210 3255 2231 2943 2214 2939 2214 2934 2214 2869 2236 2362 2214 2358 2214 2354 2214 2306 2236 2115 2214 2111 2214 1981 2236 1846 2214 1842 2214 1838 2214 1751 2236 1248 2227 1252 2305"/>
+                        </Shape>
+                        <String CONTENT="They are also driven into nets made of nettle-thread and killed with sling-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l11" HPOS="1239" VPOS="2331" WIDTH="2558" HEIGHT="134" BASELINE="1244 2418 3797 2426" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 2418 1239 2448 1265 2465 1270 2465 1274 2465 1278 2465 3793 2448 3797 2426 3797 2357 3763 2335 3758 2335 3754 2335 3750 2335 3745 2335 3689 2357 3173 2335 3169 2335 3164 2335 3160 2335 3138 2357 3091 2335 3086 2335 3082 2335 2947 2357 2891 2335 2887 2335 2882 2335 2679 2357 2566 2335 2562 2335 2557 2335 2553 2335 2518 2357 2458 2331 2453 2331 2449 2331 2297 2353 2250 2331 2245 2331 2241 2331 2236 2331 2193 2353 2158 2331 2154 2331 2150 2331 2145 2331 1244 2348 1244 2418"/>
+                        </Shape>
+                        <String CONTENT="stones that are hurled with slings of seal-skin (Fig. 94)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l12" HPOS="1456" VPOS="2470" WIDTH="3325" HEIGHT="104" BASELINE="1456 2539 4781 2539" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 2539 1456 2574 4781 2574 4781 2539 4781 2478 1456 2470 1456 2539"/>
+                        </Shape>
+                        <String CONTENT="If there happens to be a nesting-place of ducks or geese, or other birds"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l13" HPOS="1235" VPOS="2587" WIDTH="3538" HEIGHT="108" BASELINE="1239 2652 4773 2660" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 2652 1235 2686 4764 2695 4773 2660 4764 2587 1239 2587 1239 2652"/>
+                        </Shape>
+                        <String CONTENT="of passage, not far from the village, the Koryak drive them ashore and kill"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l14" HPOS="1235" VPOS="3293" WIDTH="3538" HEIGHT="117" BASELINE="1235 3379 4773 3379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3379 1235 3410 4768 3410 4773 3379 4773 3319 4699 3293 4695 3293 4690 3293 4686 3293 4625 3315 3828 3293 3823 3293 3819 3293 3776 3315 3719 3293 3715 3293 3710 3293 3706 3293 3650 3315 3468 3293 3463 3293 3459 3293 3394 3319 3021 3319 2809 3293 2804 3293 2562 3315 2453 3293 2449 3293 2297 3315 2098 3293 2093 3293 2089 3293 2011 3315 1825 3293 1820 3293 1816 3293 1729 3315 1604 3293 1599 3293 1465 3315 1278 3293 1274 3293 1270 3293 1265 3293 1235 3310 1235 3379"/>
+                        </Shape>
+                        <String CONTENT="them with clubs during the moulting-season, which is late in July or early"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l15" HPOS="1235" VPOS="3410" WIDTH="3538" HEIGHT="130" BASELINE="1235 3501 4773 3501" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3501 1235 3527 4764 3540 4773 3501 4768 3436 4634 3410 4630 3410 4452 3431 4356 3410 4352 3410 4348 3410 4343 3410 4300 3431 4274 3410 4270 3410 4265 3410 4261 3410 4257 3410 4209 3436 3789 3436 3758 3410 3754 3410 3750 3410 3745 3410 3741 3410 3693 3431 3502 3410 3498 3410 3368 3431 3177 3410 2930 3410 2926 3410 2921 3410 2917 3410 2891 3431 2770 3410 2765 3410 2761 3410 2696 3431 2648 3410 2644 3410 2640 3410 2466 3431 2293 3410 2289 3410 2158 3431 2033 3410 2028 3410 2024 3410 1959 3431 1872 3410 1868 3410 1864 3410 1859 3410 1794 3431 1235 3427 1235 3501"/>
+                        </Shape>
+                        <String CONTENT="in August. In the village Talovka, bird-darts (Fig. 95) were used for killing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l16" HPOS="1239" VPOS="3531" WIDTH="3538" HEIGHT="117" BASELINE="1239 3613 4777 3613" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 3613 1239 3648 4773 3648 4777 3613 4773 3557 4664 3531 4660 3531 4656 3531 4604 3553 4469 3531 4465 3531 4460 3531 4400 3553 4291 3531 4287 3531 4283 3531 4226 3553 4092 3531 4088 3531 3624 3553 3576 3531 3572 3531 3567 3531 3563 3531 3502 3553 3325 3531 3320 3531 3316 3531 3225 3553 3169 3531 3164 3531 3160 3531 3156 3531 3151 3531 3117 3557 2852 3557 2757 3531 2752 3531 2748 3531 2622 3553 2488 3531 2484 3531 2319 3553 2028 3531 2024 3531 1898 3553 1686 3531 1682 3531 1573 3553 1430 3531 1426 3531 1239 3553 1239 3613"/>
+                        </Shape>
+                        <String CONTENT="moulting birds. Within a few miles, up the Talovka River, lies the favorite"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l17" HPOS="1235" VPOS="3648" WIDTH="3538" HEIGHT="143" BASELINE="1239 3739 4773 3730" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 3739 1239 3769 1682 3791 1686 3791 2241 3769 2336 3791 2341 3791 2345 3791 2774 3769 2982 3791 2986 3791 3121 3765 3511 3787 3515 3791 3815 3791 3815 3787 3819 3787 3871 3765 4157 3765 4187 3787 4192 3787 4196 3787 4200 3787 4647 3765 4721 3787 4725 3787 4729 3787 4734 3787 4738 3787 4773 3761 4773 3730 4764 3674 4578 3674 4547 3648 4543 3648 4539 3648 4534 3648 4530 3648 4478 3670 4335 3648 4330 3648 4326 3648 4322 3648 4291 3670 4205 3648 4200 3648 4196 3648 4192 3648 4187 3648 4157 3670 3966 3648 3962 3648 3958 3648 3910 3674 3524 3674 3485 3648 3481 3648 3476 3648 3472 3648 2930 3674 2856 3652 2852 3652 2848 3652 2843 3652 2783 3674 2696 3652 2692 3652 2687 3652 2683 3652 2614 3674 1235 3665 1239 3739"/>
+                        </Shape>
+                        <String CONTENT="breeding-place of the geese. In August the villagers go there in kayaks to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l18" HPOS="1235" VPOS="3774" WIDTH="3542" HEIGHT="138" BASELINE="1239 3847 4777 3856" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 3847 1235 3882 3732 3912 3736 3912 4773 3891 4777 3856 4773 3791 1239 3774 1239 3847"/>
+                        </Shape>
+                        <String CONTENT="hunt them while moulting. They use bird-darts exactly like those employed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l19" HPOS="1231" VPOS="4606" WIDTH="3537" HEIGHT="134" BASELINE="1235 4693 4768 4706" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4747 4641 4703 4636 4660 4632 4617 4628 4573 4623 4530 4619 4486 4619 4443 4615 4391 4615 4387 4615 4382 4615 4378 4615 4348 4636 4283 4615 4278 4615 4274 4615 4131 4636 3702 4615 3697 4615 3693 4615 3628 4636 3563 4610 3559 4610 3554 4610 3550 4610 3489 4632 3429 4610 3424 4610 3420 4610 3312 4632 3112 4610 3108 4610 2874 4632 2726 4610 2722 4610 2718 4610 2666 4632 2358 4632 2323 4606 2319 4606 2315 4606 2310 4606 2193 4628 2128 4606 2124 4606 2119 4606 1911 4628 1859 4606 1855 4606 1851 4606 1846 4606 1799 4628 1686 4606 1682 4606 1677 4606 1599 4628 1486 4606 1482 4606 1478 4606 1421 4628 1235 4619 1235 4693 1231 4723 1252 4740 1257 4740 1261 4740 1265 4740 4764 4736 4768 4706 4768 4641 4747 4641"/>
+                        </Shape>
+                        <String CONTENT="by the Russianized tribes on the Anadyr and the Kolyma. The Koryak,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l20" HPOS="1235" VPOS="4745" WIDTH="3529" HEIGHT="108" BASELINE="1235 4818 4764 4818" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 4818 1235 4853 4764 4853 4764 4818 4764 4758 1235 4745 1235 4818"/>
+                        </Shape>
+                        <String CONTENT="however, do not employ the throwing-board, but hurl the dart with the hand."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l21" HPOS="1452" VPOS="4853" WIDTH="3316" HEIGHT="134" BASELINE="1456 4931 4768 4940" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 4931 1452 4957 1578 4983 1582 4983 3043 4966 3164 4987 3169 4987 4764 4966 4768 4940 4764 4879 1456 4853 1456 4931"/>
+                        </Shape>
+                        <String CONTENT="WAR. — At the present time the Koryak wage no war. The weapons"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l22" HPOS="1231" VPOS="4992" WIDTH="3529" HEIGHT="104" BASELINE="1235 5052 4760 5061" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5052 1231 5078 4751 5096 4760 5061 4755 5000 1235 4992 1235 5052"/>
+                        </Shape>
+                        <String CONTENT="which were used in days of old for war and hunting alike, as bow, arrows,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l23" HPOS="1231" VPOS="5117" WIDTH="3537" HEIGHT="117" BASELINE="1231 5178 4768 5178" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 5178 1231 5208 1469 5208 1500 5230 1504 5230 1508 5230 1513 5234 1729 5234 1729 5230 1734 5230 1738 5230 1768 5208 2310 5208 2341 5230 2345 5230 2349 5230 2354 5230 2796 5208 3459 5208 3550 5230 3554 5230 3559 5230 3776 5208 4235 5230 4239 5230 4764 5213 4768 5178 4764 5117 1252 5117 1231 5178"/>
+                        </Shape>
+                        <String CONTENT="and spear, have been preserved to a certain degree as hunting-weapons;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l24" HPOS="1231" VPOS="5226" WIDTH="3533" HEIGHT="121" BASELINE="1235 5282 4764 5295" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5282 1231 5312 1322 5338 1326 5338 1330 5338 3576 5325 3602 5347 3606 5347 3611 5347 3615 5347 4760 5325 4764 5295 4760 5239 1235 5226 1235 5282"/>
+                        </Shape>
+                        <String CONTENT="while the weapons that were used in war only, have now either entirely"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l25" HPOS="1226" VPOS="5343" WIDTH="1938" HEIGHT="130" BASELINE="1231 5399 3164 5416" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 5399 1226 5438 1257 5460 1261 5460 1265 5460 1270 5460 2674 5447 2874 5473 2878 5473 3160 5447 3164 5416 3160 5360 1248 5343 1231 5399"/>
+                        </Shape>
+                        <String CONTENT="disappeared or are retained als keepsakes."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l26" HPOS="1465" VPOS="5464" WIDTH="3303" HEIGHT="104" BASELINE="1469 5525 4768 5538" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1469 5525 1465 5555 4760 5568 4768 5538 4764 5468 1469 5464 1469 5525"/>
+                        </Shape>
+                        <String CONTENT="Weapons. — Previous to the introduction of iron, stone and bone, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l27" HPOS="1235" VPOS="5585" WIDTH="3529" HEIGHT="109" BASELINE="1235 5646 4764 5659" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5646 1235 5694 4760 5685 4764 5659 4760 5598 1235 5585 1235 5646"/>
+                        </Shape>
+                        <String CONTENT="partly also wood, were used as material for arrow-heads. We have seen"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l28" HPOS="1231" VPOS="5707" WIDTH="3529" HEIGHT="99" BASELINE="1235 5772 4760 5767" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5772 1235 5806 4755 5802 4760 5767 4751 5711 1231 5707 1235 5772"/>
+                        </Shape>
+                        <String CONTENT="before that stone harpoon-heads are still in use; but stone arrow-heads (autaˊ-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l29" HPOS="1239" VPOS="5837" WIDTH="3529" HEIGHT="86" BASELINE="1239 5893 4768 5893" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 5893 1239 5923 4768 5923 4768 5893 4768 5837 1239 5837 1239 5893"/>
+                        </Shape>
+                        <String CONTENT="maˊxem) are now hard to find. I never saw a complete arrow with stone"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l30" HPOS="1231" VPOS="5945" WIDTH="3537" HEIGHT="121" BASELINE="1235 6014 4768 6006" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 6014 1235 6045 2518 6066 2523 6066 2527 6066 2570 6045 2718 6066 2722 6066 3078 6040 3338 6040 3368 6062 3372 6062 3377 6062 3381 6066 3671 6066 3671 6062 3676 6062 3719 6040 3823 6062 3828 6062 3832 6062 3836 6062 3867 6040 3893 6062 3897 6062 3901 6062 3906 6066 4400 6066 4400 6062 4404 6062 4408 6062 4434 6040 4460 6062 4465 6062 4469 6062 4473 6066 4725 6066 4725 6062 4729 6062 4734 6062 4768 6036 4768 6006 4760 5949 1231 5945 1235 6014"/>
+                        </Shape>
+                        <String CONTENT="head. They were evidently superseded more quickly by iron-pointed arrows"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l31" HPOS="1235" VPOS="6075" WIDTH="3533" HEIGHT="91" BASELINE="1235 6136 4768 6136" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 6136 1235 6166 4768 6166 4768 6136 4768 6075 1235 6075 1235 6136"/>
+                        </Shape>
+                        <String CONTENT="than were those made of bone. Stone arrow-heads may be found in exca-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l32" HPOS="1239" VPOS="6192" WIDTH="3529" HEIGHT="95" BASELINE="1239 6253 4768 6253" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4764 6192 1239 6192 1239 6253 1239 6287 4768 6287 4768 6253 4768 6196 4764 6192"/>
+                        </Shape>
+                        <String CONTENT="vating ancient dwellings, but they are also preserved by some of the people"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-206_l33" HPOS="1235" VPOS="6318" WIDTH="3529" HEIGHT="91" BASELINE="1235 6374 4764 6374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 6374 1235 6409 4764 6409 4764 6374 4764 6318 1235 6318 1235 6374"/>
+                        </Shape>
+                        <String CONTENT="as keepsakes or as amulets. Three stone arrow-heads are represented in"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,172 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "465"
+  },
+  "2": {
+   "text": "dwellings, subterranean public houses (kashim) were found, which were designed"
+  },
+  "3": {
+   "text": "for festivals, entertainments, or steam-baths. In some places remains of similar"
+  },
+  "4": {
+   "text": "underground houses of the Gilyak type were found."
+  },
+  "5": {
+   "text": "On Bering Strait the Eskimo were found to possess underground houses¹"
+  },
+  "6": {
+   "text": "of the waˊlkar type of the Chukchee Peninsula, described above. On the",
+   "native": "waˊlkar",
+   "resolved": "ˊ = U+02CA"
+  },
+  "7": {
+   "text": "shores of the Arctic Ocean we find again small earth huts of the Kamchadal"
+  },
+  "8": {
+   "text": "type, with entrance through the smoke-hole, but with a frame made of the"
+  },
+  "9": {
+   "text": "bones of whales. Farther east we find stones also used as building-material"
+  },
+  "10": {
+   "text": "for the walls of the earth hut, with a roof made of bone of whale. The"
+  },
+  "11": {
+   "text": "stone walls frequently penetrate but very slightly into the ground, or are"
+  },
+  "12": {
+   "text": "erected on the surface of the soil, being fenced up with an earth rampart.²"
+  },
+  "13": {
+   "text": "On the shores of the Arctic Ocean the subterranean winter houses have"
+  },
+  "14": {
+   "text": "been almost superseded by snow dwellings."
+  },
+  "15": {
+   "text": "Remains of underground houses, or tales about them, have been found"
+  },
+  "16": {
+   "text": "among many Indian tribes of northwestern America, and among some of"
+  },
+  "17": {
+   "text": "them underground dwellings are found even now."
+  },
+  "18": {
+   "text": "One tale of the Bella Coola, a coast tribe of British Columbia which"
+  },
+  "19": {
+   "text": "belongs to the Salish stock, points to their former possession of subterranean"
+  },
+  "20": {
+   "text": "dwellings.³ We also find a reference to the underground house, exit from"
+  },
+  "21": {
+   "text": "which is made through the smoke-hole, in one myth of another tribe of the"
+  },
+  "22": {
+   "text": "Salish stock, the Quinault Indians, who dwell on the coast of Washington.⁴"
+  },
+  "23": {
+   "text": "Among the Ts’ᴇts’āˊut, an Athapascan coast tribe, the house is made of",
+   "native": "Ts’ᴇts’āˊut",
+   "resolved": "ᴇ = U+1D07 | ā = a+U+0304 | ˊ = U+02CA",
+   "second": {
+    "22": {
+     "read": "T̃s’ᴇts’āˊut,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "23": {
+     "read": "T̃s’ᴇts’āˊut,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "24": {
+   "text": "bark, and, though constructed above ground, it is arranged for the winter to"
+  },
+  "25": {
+   "text": "live in as in a Koryak underground house. When snow falls very deep, the"
+  },
+  "26": {
+   "text": "door is blocked up, and the exit is effected through the roof.⁵"
+  },
+  "27": {
+   "text": "The custom of building underground or semi-subterranean houses prevailed"
+  },
+  "28": {
+   "text": "in former times, or is still observed among the inland tribes of the Salish"
+  },
+  "29": {
+   "text": "stock. All such houses were or are still used as dwellings only during the"
+  },
+  "30": {
+   "text": "winter.⁶ The smoke-hole in the middle of the roof is used as an entrance,"
+  },
+  "31": {
+   "text": "through which one descends into the house by a notched log. As with the"
+  },
+  "32": {
+   "text": "Koryak and Kamchadal, the hearth is on the floor at the bottom of the"
+  },
+  "33": {
+   "text": "ladder. The roof is constructed of poles or timber. Most of these dwellings"
+  },
+  "34": {
+   "text": "are circular in shape, though some are square.⁷ The pit is dug out from",
+   "second": {
+    "60": {
+     "read": "square.⁷",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "four to five metres in diameter, and a metre and a half deep. The roof is"
+  },
+  "36": {
+   "text": "covered with grass, and the whole is covered up with earth, so that from a"
+  },
+  "37": {
+   "text": "distance the underground house looks like a mound. These underground dwell-"
+  },
+  "38": {
+   "text": "¹ See Murdoch, p. 72; Nelson, p. 242. ² See Boas, The Central Eskimo, p. 539; Turner, p. 228."
+  },
+  "39": {
+   "text": "³ See Boas, Bella Coola Indians, p. 79."
+  },
+  "40": {
+   "text": "⁴ See Farrand, Quinault Indians, p. 94."
+  },
+  "41": {
+   "text": "⁵ See Tenth Report on the North-Western Tribes of Canada (Report of the British Association for the"
+  },
+  "42": {
+   "text": "Advancement of Science, 1895, p. 561)."
+  },
+  "43": {
+   "text": "⁶ See Sixth Report on the North-Western Tribes of Canada (Report of the British Association for the Advance-",
+   "second": {
+    "30": {
+     "read": "the North-Western",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "44": {
+   "text": "ment of Science, 1890, pp. 633, 635)."
+  },
+  "45": {
+   "text": "⁷ Teit, The Lillooet Indians (Vol. II of this series, p. 212)."
+  }
+ }
+}

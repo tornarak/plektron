@@ -1,0 +1,19 @@
+{
+  "ref": "2-453",
+  "reviewed": {
+    "file": "mz/zones/koryak-2-453.xml",
+    "bands_sha256": "30c56bd69cba83c57f2c72003fb030e4a5a3cb96445015c8cbf2813902a8967f",
+    "lines_sha256": "44bc376343bb3b4823caa2bb8a6eeca0a6d3f1c8a13130fa23a022477523edff"
+  },
+  "bands": 7,
+  "edits": [
+    {
+      "op": "split",
+      "line": 38,
+      "label": "MainZone-P",
+      "why": "line 38 is indented from the body margin (hpos 1434 against 1222 on line 39), opening a new paragraph, so band 6 holds two MainZone-P paragraphs."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

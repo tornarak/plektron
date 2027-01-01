@@ -1,0 +1,159 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "15"
+  },
+  "2": {
+   "text": "from Steller’s book some pictures of Japanese gods, which Steller¹ represents"
+  },
+  "3": {
+   "text": "as the Kamchatka good and evil deities, and of whom no mention at all is"
+  },
+  "4": {
+   "text": "made in the text of Steller’s book. Slunin’s personal observations do not"
+  },
+  "5": {
+   "text": "add much new material to the ethnographical information which he obtained"
+  },
+  "6": {
+   "text": "at second-hand."
+  },
+  "7": {
+   "text": "Mr. Bogoras has had the kindness to place at my disposal the Koryak"
+  },
+  "8": {
+   "text": "myths from Kamchatka and from the Pacific coast recorded by him.² These"
+  },
+  "9": {
+   "text": "have been embodied in the present work on the Koryak. Besides this, he"
+  },
+  "10": {
+   "text": "has revised and corrected the transcriptions of all Koryak names, words, in-"
+  },
+  "11": {
+   "text": "cantations, and other Koryak phrases, contained in this book. Mr. Bogoras"
+  },
+  "12": {
+   "text": "made a special study of both the Chukchee and the Koryak languages, which"
+  },
+  "13": {
+   "text": "are closely related to each other."
+  },
+  "14": {
+   "text": "Nicholas Vilkhin, a Russianized Koryak of the settlement of Gishiginsk,"
+  },
+  "15": {
+   "text": "assisted me on the spot in recording and translating the myths. For scientific"
+  },
+  "16": {
+   "text": "purposes he is the only tolerably good interpreter in the Gishiga district. He"
+  },
+  "17": {
+   "text": "has equal command of the local Russian dialect and the Koryak language, and"
+  },
+  "18": {
+   "text": "is more intelligent than two or three other Russianized Koryak who also live"
+  },
+  "19": {
+   "text": "there, and who are at the same time familiar with both languages. Still"
+  },
+  "20": {
+   "text": "I had to labor hard before I had him trained for the work. The cossacks’"
+  },
+  "21": {
+   "text": "and other Russian settlers’ knowledge of the Koryak language scarcely goes"
+  },
+  "22": {
+   "text": "further than simple phrases used in trade, and their language frequently"
+  },
+  "23": {
+   "text": "represents a peculiar Koryak-Russian jargon. It goes without saying that the"
+  },
+  "24": {
+   "text": "Russian interpreters proved unfit for my purposes. Vilkhin was in the employ"
+  },
+  "25": {
+   "text": "of the expedition throughout my entire stay in the Gishiga district."
+  },
+  "26": {
+   "text": "The Maritime Koryak of northern Kamchatka, although still preserving"
+  },
+  "27": {
+   "text": "their language, have long since embraced Christianity, and, setting aside a"
+  },
+  "28": {
+   "text": "number of superstitions, have forgotten their former religion. The same may"
+  },
+  "29": {
+   "text": "be said, to a great extent, of the Alutora Maritime Koryak, who also have"
+  },
+  "30": {
+   "text": "been converted to Christianity; but, according to Mr. Bogoras, the latter"
+  },
+  "31": {
+   "text": "have preserved a great number of myths. The Reindeer Koryak, however,"
+  },
+  "32": {
+   "text": "as well as the Maritime Koryak north of Alutorsky Cape, along the shore of"
+  },
+  "33": {
+   "text": "the Pacific Ocean, and the Maritime Koryak inhabiting the shores of Pen-"
+  },
+  "34": {
+   "text": "shina Bay, have to a considerable extent preserved their primitive religion."
+  },
+  "35": {
+   "text": "The efforts of the Russians to convert them to the Orthodox faith have"
+  },
+  "36": {
+   "text": "so far proved futile. Especially the Maritime Koryak who live nearest to the"
+  },
+  "37": {
+   "text": "settlement of Gishiginsk, the Russian centre of the Gishiga district, prove to"
+  },
+  "38": {
+   "text": "be more conservative in matters pertaining to religion than those who come"
+  },
+  "39": {
+   "text": "in contact with the Koryak of Kamchatka, like the inhabitants of the villages"
+  },
+  "40": {
+   "text": "of Kamenskoye (Vaˊikenan), Talovka (Xeˊs˙xen), Maˊmeč, and Rekiˊnnok.³ But,",
+   "native": "Vaˊikenan Xeˊs˙xen Maˊmeč Rekiˊnnok",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | č = c+U+030C",
+   "as_typed": "of Kamenskoye ({Va'ikenan}), Talovka ({?Xe's*xen}), {?Ma'mec^}, and {?Reki'nnok}.³ But,",
+   "as_printed": {
+    "Rekiˊnnok": "dotted i with a round dot, as printed (not ɪ)"
+   },
+   "second": {
+    "84": {
+     "read": "Rekiˊnnok.³",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "54": {
+     "read": "(Xeˊs˙xẹn),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "¹ Steller, 3 plates opp. p. 252."
+  },
+  "42": {
+   "text": "² The following tales were recorded by Mr. Bogoras: Nos. 97-109 and 115-139."
+  },
+  "43": {
+   "text": "³ See map. In the text Russian names of villages, rivers, etc., have been used. If there are Koryak"
+  },
+  "44": {
+   "text": "names, these have been added in parentheses. Koryak names only are used when there are no Russian names."
+  }
+ }
+}

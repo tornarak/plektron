@@ -1,0 +1,179 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "756"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "the guests, and that the host feels deeply offended should the guest not ac-"
+  },
+  "3": {
+   "text": "cept them.¹"
+  },
+  "4": {
+   "text": "I think that his statement is based on a misunderstanding, or on reports"
+  },
+  "5": {
+   "text": "of Cossacks who confounded the Maritime Koryak and the Chukchee. I"
+  },
+  "6": {
+   "text": "should find difficulty in deciding who is more jealous, the Maritime or the"
+  },
+  "7": {
+   "text": "Reindeer Koryak. If exchange of wives existed among the Koryak in former",
+   "as_printed": {
+    "Koryak": "Koryak printed; r sits on the baseline"
+   },
+   "second": {
+    "16": {
+     "read": "Koryak.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "79": {
+     "read": "the Koryak",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "times, as it did among the Kamchadal, Chukchee, and the northwest Ameri-"
+  },
+  "9": {
+   "text": "cans, like the Aleut, Eskimo, and Athapascan² tribes, I have found no"
+  },
+  "10": {
+   "text": "traces of such a custom. True, in one myth two kalat have one wife,³ but",
+   "native": "kalat"
+  },
+  "11": {
+   "text": "such actions, which men deem evil, are always attributed to evil spirits. In"
+  },
+  "12": {
+   "text": "another myth⁴ Yiñea-ñeut strikes her husband’s younger brother with a cut-",
+   "native": "Yiñea-ñeut",
+   "resolved": "ñ = n+U+0303",
+   "as_typed": "another myth⁴ {Yin~ea-n~eut} strikes her husband’s younger brother with a cut-",
+   "as_printed": {
+    "Yiñea-ñeut": "no stress mark on either e, plain at 600 dpi"
+   }
+  },
+  "13": {
+   "text": "ting-board because he wooed her in his brothers absence. The Koryak them-",
+   "misprint": {
+    "brothers": "brother's"
+   }
+  },
+  "14": {
+   "text": "selves deny ever having had the custom of exchanging wives. They assert"
+  },
+  "15": {
+   "text": "that a married woman had to go in a dirty dress and with unwashed face,"
+  },
+  "16": {
+   "text": "that she might not attract the attention of strange men. Once I asked the"
+  },
+  "17": {
+   "text": "elder of the Taigonos Reindeer Koryak, who has three wives, what he thought",
+   "native": "Taigonos"
+  },
+  "18": {
+   "text": "of the Chukchee custom of exchanging wives. He replied that he would"
+  },
+  "19": {
+   "text": "gladly avail himself of the Chukchee hospitality in this regard, but would"
+  },
+  "20": {
+   "text": "never consent to reciprocity in the matter. Krasheninnikoff says⁵ that the"
+  },
+  "21": {
+   "text": "Reindeer Koryak have two and three wives each, and keep them in different"
+  },
+  "22": {
+   "text": "places, giving them separate herds and separate herdsmen, as do the reindeer-"
+  },
+  "23": {
+   "text": "breeding Chukchee. The above-mentioned elder asserted that neither at"
+  },
+  "24": {
+   "text": "present nor in earlier times did any such custom prevail. He says that he"
+  },
+  "25": {
+   "text": "would not leave his wife alone with the herd for other men to come and"
+  },
+  "26": {
+   "text": "avail themselves of her. If there are two or more wives, they always live"
+  },
+  "27": {
+   "text": "in one tent with the husband, as they live in the same house, among the"
+  },
+  "28": {
+   "text": "Maritime Koryak. Among the Reindeer Koryak, the senior wife sometimes"
+  },
+  "29": {
+   "text": "has a separate sleeping-tent; for instance, that of the Taigonos elder. On",
+   "native": "Taigonos"
+  },
+  "30": {
+   "text": "the northern side of the Palpal Ridge, where the Reindeer Koryak come",
+   "native": "Palpal"
+  },
+  "31": {
+   "text": "into contact with the Reindeer Chukchee, with whom they enter into marriage-"
+  },
+  "32": {
+   "text": "relations, the Chukchee marriage-customs may have been adopted to some"
+  },
+  "33": {
+   "text": "extent by the Koryak; but, on the other hand, the Chukchee, who roam at"
+  },
+  "34": {
+   "text": "present among the Koryak of the Parapol Dol, and whom I had occasion"
+  },
+  "35": {
+   "text": "to see, exchange their wives with neither relatives nor neighbors, having"
+  },
+  "36": {
+   "text": "adopted the Koryak views on this subject."
+  },
+  "37": {
+   "text": "Of course, even among the Koryak, adultery is met with, though less"
+  },
+  "38": {
+   "text": "frequently than among civilized peoples, but never with connivance of the"
+  },
+  "39": {
+   "text": "husband. In former times, a wife’s faithlessness would often lead to bloody"
+  },
+  "40": {
+   "text": "retribution. Nowadays the husband casts out or thrashes the faithless wife"
+  },
+  "41": {
+   "text": "without mercy, but he does not touch her lover. I know of one case in"
+  },
+  "42": {
+   "text": "¹ See Krasheninnikoff, II, p. 202. ² A. G. Morice, The Canadian Dénés (Annual Archæological Report,",
+   "resolved": "é = e+U+0301"
+  },
+  "43": {
+   "text": "Toronto, 1905, p. 196)."
+  },
+  "44": {
+   "text": "³ See Part I, p. 134."
+  },
+  "45": {
+   "text": "⁴ Ihid., I, p. 248.",
+   "misprint": {
+    "Ihid.": "Ibid."
+   }
+  },
+  "46": {
+   "text": "⁵ See Krasheninnikoff, II, p. 221."
+  }
+ }
+}

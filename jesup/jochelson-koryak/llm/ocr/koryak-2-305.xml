@@ -1,0 +1,403 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-305.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-305.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-305" HPOS="1153" VPOS="1187" WIDTH="3559" HEIGHT="5382"><TextLine ID="mz_2-305_l1" HPOS="2328" VPOS="1187" WIDTH="1222" HEIGHT="113" BASELINE="2332 1261 3550 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3507 1187 2328 1191 2328 1196 2332 1261 2332 1300 3546 1291 3550 1252 3541 1209 3507 1187"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l2" HPOS="4513" VPOS="1191" WIDTH="190" HEIGHT="122" BASELINE="4513 1256 4703 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4686 1191 4513 1191 4513 1256 4513 1287 4578 1313 4582 1313 4586 1313 4703 1287 4703 1256 4703 1191 4686 1191"/>
+                        </Shape>
+                        <String CONTENT="639"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l3" HPOS="1161" VPOS="1369" WIDTH="3547" HEIGHT="139" BASELINE="1166 1456 4708 1464" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2132 1369 2128 1369 2067 1391 1933 1369 1911 1369 1877 1391 1794 1373 1768 1373 1755 1373 1721 1391 1621 1378 1595 1378 1552 1378 1534 1378 1504 1395 1296 1395 1278 1382 1248 1382 1205 1382 1196 1382 1166 1386 1166 1456 1161 1486 1192 1508 1196 1508 1200 1508 1205 1508 4703 1495 4708 1464 4708 1399 4625 1373 4621 1373 4617 1373 4287 1395 4252 1373 4248 1373 4244 1373 3880 1373 3875 1373 3871 1373 3815 1395 3767 1373 3763 1373 3758 1373 3754 1373 3750 1373 3719 1395 3645 1373 3641 1373 3637 1373 3632 1373 3628 1373 3598 1395 3463 1373 3459 1373 3455 1373 3364 1395 3281 1373 3277 1373 3273 1373 3121 1395 3060 1373 3056 1373 3052 1373 2939 1395 2869 1369 2865 1369 2861 1369 2757 1391 2666 1369 2661 1369 2657 1369 2653 1369 2601 1391 2484 1369 2479 1369 2475 1369 2427 1391 2401 1369 2397 1369 2393 1369 2388 1369 2384 1369 2306 1391 2137 1369 2132 1369"/>
+                        </Shape>
+                        <String CONTENT="discovering the location of the fireside. I really did find charred logs, coals,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l4" HPOS="1166" VPOS="1512" WIDTH="3542" HEIGHT="121" BASELINE="1170 1573 4708 1581" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 1573 1166 1612 1187 1629 1192 1629 1196 1629 1200 1633 1434 1633 1434 1629 1439 1629 1443 1629 1469 1607 1521 1629 1526 1629 1530 1633 1859 1633 1859 1629 1864 1629 1868 1629 1894 1607 1924 1629 1929 1629 1933 1629 1937 1629 2072 1607 2388 1629 2393 1629 4703 1607 4708 1581 4703 1521 1170 1512 1170 1573"/>
+                        </Shape>
+                        <String CONTENT="stones forming the hearth, potsherds, and remains of tools. Let us now"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l5" HPOS="1166" VPOS="1633" WIDTH="1057" HEIGHT="100" BASELINE="1170 1689 2223 1698" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 1689 1166 1724 2215 1733 2223 1698 2219 1642 1170 1633 1170 1689"/>
+                        </Shape>
+                        <String CONTENT="consider the potsherds."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l6" HPOS="1382" VPOS="1759" WIDTH="3330" HEIGHT="95" BASELINE="1382 1819 4712 1819" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 1819 1382 1854 4712 1854 4712 1819 4712 1759 1382 1759 1382 1819"/>
+                        </Shape>
+                        <String CONTENT="All the potsherds found by me are made of coarse clay, containing fine"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l7" HPOS="1166" VPOS="1850" WIDTH="3542" HEIGHT="138" BASELINE="1170 1949 4708 1932" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 1949 1170 1988 4703 1962 4708 1932 4703 1876 4638 1850 4634 1850 4630 1850 4625 1850 4621 1850 4586 1871 4304 1850 4300 1850 4296 1850 4291 1850 4261 1876 4070 1876 4023 1850 4018 1850 4014 1850 3810 1876 3338 1854 3333 1854 3329 1854 3260 1876 3156 1854 3151 1854 2900 1880 2102 1858 2098 1858 2093 1858 2041 1884 1647 1863 1643 1863 1500 1884 1417 1863 1413 1863 1408 1863 1166 1889 1170 1949"/>
+                        </Shape>
+                        <String CONTENT="gravel and pieces of quartz. They are quite thin (4-12 mm.), so that their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l8" HPOS="1170" VPOS="2001" WIDTH="3533" HEIGHT="92" BASELINE="1170 2062 4703 2062" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 2062 1170 2093 4703 2093 4703 2062 4703 2001 1170 2001 1170 2062"/>
+                        </Shape>
+                        <String CONTENT="manufacture has little in common with that of the thick and clumsy clay"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l9" HPOS="1166" VPOS="2114" WIDTH="3542" HEIGHT="104" BASELINE="1170 2184 4708 2175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 2184 1170 2218 4703 2210 4708 2175 4699 2114 1166 2114 1170 2184"/>
+                        </Shape>
+                        <String CONTENT="lamps and unbaked quadrangular kettles of the modern Chukchee and Asiatic"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l10" HPOS="1161" VPOS="2227" WIDTH="3551" HEIGHT="108" BASELINE="1166 2305 4712 2296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 2305 1166 2335 4708 2327 4712 2296 4703 2253 4382 2253 4339 2227 4291 2253 3906 2253 3862 2227 3758 2253 3611 2227 3472 2253 3411 2227 3342 2253 3281 2227 3169 2253 3117 2227 2930 2257 2809 2231 2683 2257 2596 2231 2514 2257 2263 2231 2176 2257 2067 2231 1161 2249 1166 2305"/>
+                        </Shape>
+                        <String CONTENT="Eskimo described by Bogoras.¹ The potsherds found in the excavations are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l11" HPOS="1161" VPOS="2327" WIDTH="3547" HEIGHT="125" BASELINE="1166 2422 4708 2409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 2422 1166 2452 4703 2444 4708 2409 4703 2344 4673 2327 4669 2327 4664 2327 4660 2327 4552 2348 4526 2327 4521 2327 4517 2327 4513 2327 4508 2327 4504 2327 4473 2353 4144 2353 4092 2327 4088 2327 4083 2327 3862 2348 3815 2327 3810 2327 3806 2327 3802 2327 3732 2348 3689 2327 3684 2327 3680 2327 3676 2327 3632 2348 3585 2327 3580 2327 3576 2327 3429 2353 3242 2331 3238 2331 3234 2331 3173 2353 3082 2331 3078 2331 3073 2331 3069 2331 2973 2357 2614 2357 2583 2331 2579 2331 2575 2331 2570 2331 2341 2357 2263 2335 2258 2335 2254 2335 2250 2335 2184 2357 2150 2335 2145 2335 2141 2335 2137 2335 1976 2361 1682 2361 1651 2335 1647 2335 1643 2335 1638 2335 1161 2348 1166 2422"/>
+                        </Shape>
+                        <String CONTENT="black with soot and fat, and were evidently well baked, as they remained"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l12" HPOS="1161" VPOS="2452" WIDTH="2931" HEIGHT="122" BASELINE="1166 2543 4092 2535" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 2543 1166 2574 4088 2565 4092 2535 4083 2474 2648 2452 2644 2452 2640 2452 2635 2452 2635 2457 2614 2474 1621 2457 1617 2457 1161 2478 1166 2543"/>
+                        </Shape>
+                        <String CONTENT="strong and hard, although they had been lying in the wet soil."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l13" HPOS="1391" VPOS="2587" WIDTH="3321" HEIGHT="104" BASELINE="1391 2660 4712 2660" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 2660 1391 2691 4712 2691 4712 2660 4712 2600 1391 2587 1391 2660"/>
+                        </Shape>
+                        <String CONTENT="The Koryak themselves well know that the potsherds now found are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l14" HPOS="1161" VPOS="2721" WIDTH="3547" HEIGHT="95" BASELINE="1161 2782 4708 2782" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 2782 1161 2816 4708 2816 4708 2782 4708 2721 1170 2721 1161 2782"/>
+                        </Shape>
+                        <String CONTENT="remnants of the clay vessels in which their near ancestors used to cook their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l15" HPOS="1161" VPOS="2829" WIDTH="3542" HEIGHT="117" BASELINE="1166 2890 4703 2899" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 2890 1161 2929 1187 2946 1192 2946 1196 2946 1200 2946 4699 2929 4703 2899 4699 2838 1166 2829 1166 2890"/>
+                        </Shape>
+                        <String CONTENT="food. The Koryak call a clay pot sᴇkuˊkeña, i. e., “clay kettle” (from sā, “earth"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l16" HPOS="1161" VPOS="2933" WIDTH="3542" HEIGHT="122" BASELINE="1161 3020 4703 3011" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3020 1161 3050 4695 3055 4703 3011 4695 2955 2991 2933 2986 2933 2982 2933 2921 2955 1296 2938 1291 2938 1179 2955 1161 3020"/>
+                        </Shape>
+                        <String CONTENT="and clay;” and kukeña, “kettle or pot”). Iron kettles are called by them"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l17" HPOS="1166" VPOS="3076" WIDTH="771" HEIGHT="100" BASELINE="1166 3137 1937 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 3137 1166 3176 1937 3172 1937 3137 1937 3076 1166 3076 1166 3137"/>
+                        </Shape>
+                        <String CONTENT="poḷounto-kukeña."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l18" HPOS="1382" VPOS="3172" WIDTH="3326" HEIGHT="117" BASELINE="1382 3258 4708 3258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 3258 1382 3289 4708 3289 4708 3258 4708 3198 4599 3172 4595 3172 4465 3193 4218 3172 4213 3172 4209 3172 4161 3198 3906 3198 3875 3172 3871 3172 3867 3172 3862 3172 3676 3193 3394 3172 3390 3172 3281 3193 3056 3172 3052 3172 3047 3172 3004 3193 2882 3172 2878 3172 2713 3193 2549 3172 2544 3172 2171 3193 2089 3172 2085 3172 2080 3172 2076 3172 2028 3193 1976 3172 1972 3172 1968 3172 1382 3180 1382 3258"/>
+                        </Shape>
+                        <String CONTENT="In a myth² it is related how Yiñea-ñeut, when a child, was deserted by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l19" HPOS="1153" VPOS="3306" WIDTH="3546" HEIGHT="117" BASELINE="1157 3375 4699 3384" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3375 1153 3401 1183 3423 1187 3423 1192 3423 1196 3423 4695 3414 4699 3384 4699 3319 1157 3306 1157 3375"/>
+                        </Shape>
+                        <String CONTENT="her father Big-Raven in an underground house. There she grew up alone,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l20" HPOS="1161" VPOS="3436" WIDTH="3538" HEIGHT="95" BASELINE="1161 3501 4699 3501" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3501 1161 3531 4695 3531 4699 3501 4695 3436 1183 3436 1161 3501"/>
+                        </Shape>
+                        <String CONTENT="caught birds, and cooked them in the clay pot she found behind the fireplace."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l21" HPOS="1170" VPOS="3544" WIDTH="3542" HEIGHT="108" BASELINE="1170 3613 4712 3613" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 3613 1170 3652 4712 3652 4712 3613 4712 3557 1170 3544 1170 3613"/>
+                        </Shape>
+                        <String CONTENT="The mentioning of pottery in mythology shows that the Koryak themselves"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l22" HPOS="1161" VPOS="3678" WIDTH="1626" HEIGHT="91" BASELINE="1161 3735 2787 3735" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3735 1161 3769 2787 3769 2787 3735 2787 3678 1179 3678 1161 3735"/>
+                        </Shape>
+                        <String CONTENT="assign to pottery an ancient origin."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l23" HPOS="1382" VPOS="3795" WIDTH="3330" HEIGHT="96" BASELINE="1382 3856 4712 3856" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 3856 1382 3891 4712 3891 4712 3856 4712 3795 1382 3795 1382 3856"/>
+                        </Shape>
+                        <String CONTENT="A fairly accurate idea of the size and form of the whole pots may be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l24" HPOS="1161" VPOS="3908" WIDTH="3538" HEIGHT="104" BASELINE="1161 3973 4699 3982" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3973 1161 4012 4695 4008 4699 3982 4695 3917 1170 3908 1161 3973"/>
+                        </Shape>
+                        <String CONTENT="gained from the fragments. The restoration of a pot is shown in Fig. 165, a."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l25" HPOS="1161" VPOS="4021" WIDTH="3538" HEIGHT="104" BASELINE="1166 4090 4699 4099" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 4090 1161 4116 4690 4125 4699 4099 4695 4034 1166 4021 1166 4090"/>
+                        </Shape>
+                        <String CONTENT="Its mouth has a diameter of about 21 cm., and its height must have been"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l26" HPOS="1161" VPOS="4134" WIDTH="3542" HEIGHT="112" BASELINE="1161 4216 4703 4216" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 4216 1161 4246 4703 4246 4703 4216 4703 4155 4643 4134 4638 4134 4634 4134 4630 4134 4578 4155 3810 4134 3806 4134 3802 4134 3754 4160 3472 4160 3411 4134 3407 4134 3403 4134 3398 4134 3394 4134 3364 4160 3017 4160 2913 4134 2908 4134 2735 4155 2622 4134 2618 4134 2614 4134 2523 4155 2362 4134 2358 4134 2354 4134 2289 4160 1803 4160 1473 4134 1469 4134 1179 4155 1161 4216"/>
+                        </Shape>
+                        <String CONTENT="approximately 24 cm., while the walls are 4-8 mm. thick. The pot is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l27" HPOS="1161" VPOS="4255" WIDTH="3547" HEIGHT="108" BASELINE="1166 4329 4708 4337" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 4329 1161 4355 4699 4363 4708 4337 4699 4255 1166 4259 1166 4329"/>
+                        </Shape>
+                        <String CONTENT="moulded with the hand, and the outside bears all over it the impressions of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l28" HPOS="1157" VPOS="4394" WIDTH="3546" HEIGHT="95" BASELINE="1157 4454 4703 4454" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4454 1157 4489 4703 4489 4703 4454 4703 4394 1157 4394 1157 4454"/>
+                        </Shape>
+                        <String CONTENT="close-woven twined basketry, such as is shown in Fig. 161. Evidently this"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l29" HPOS="1161" VPOS="4493" WIDTH="3538" HEIGHT="117" BASELINE="1161 4576 4699 4567" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 4576 1161 4610 4695 4610 4699 4567 4690 4506 1187 4493 1161 4576"/>
+                        </Shape>
+                        <String CONTENT="impression was made by taking a piece of twined fabric in one hand, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l30" HPOS="1161" VPOS="4610" WIDTH="3542" HEIGHT="126" BASELINE="1161 4697 4703 4688" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 4697 1161 4736 4699 4723 4703 4688 4695 4632 3078 4610 3073 4610 2921 4632 1387 4615 1382 4615 1179 4636 1161 4697"/>
+                        </Shape>
+                        <String CONTENT="pressing it against the moist pot, the twined woof being placed so that the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l31" HPOS="1157" VPOS="4745" WIDTH="3551" HEIGHT="121" BASELINE="1161 4805 4708 4818" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 4805 1157 4840 1179 4857 1183 4857 1187 4857 1192 4857 2328 4840 2388 4862 2393 4862 2397 4862 3342 4844 3524 4866 3528 4866 4703 4844 4708 4818 4703 4758 1183 4745 1161 4805"/>
+                        </Shape>
+                        <String CONTENT="lines run at right angles to the rim. In some fragments of pots the impress"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l32" HPOS="1166" VPOS="4875" WIDTH="3537" HEIGHT="91" BASELINE="1166 4935 4703 4935" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 4935 1166 4966 4699 4966 4703 4935 4699 4875 1166 4875 1166 4935"/>
+                        </Shape>
+                        <String CONTENT="of this woven fabric is very distinct. Another fragment in the collection"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l33" HPOS="1161" VPOS="4979" WIDTH="3542" HEIGHT="104" BASELINE="1166 5048 4703 5057" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 5048 1161 5074 4695 5083 4703 5057 4699 4987 1166 4979 1166 5048"/>
+                        </Shape>
+                        <String CONTENT="indicates that the pot of which it once formed a part must have had a still"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l34" HPOS="1166" VPOS="5100" WIDTH="3537" HEIGHT="104" BASELINE="1166 5169 4703 5169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 5169 1166 5204 4699 5204 4703 5169 4699 5113 1166 5100 1166 5169"/>
+                        </Shape>
+                        <String CONTENT="larger diameter. The piece is too small to reconstruct the exact form of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l35" HPOS="1166" VPOS="5234" WIDTH="3537" HEIGHT="104" BASELINE="1166 5291 4703 5291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 5291 1166 5338 4699 5321 4703 5291 4699 5234 1166 5234 1166 5291"/>
+                        </Shape>
+                        <String CONTENT="pot, but it would seem that the pot was not less than 30 cm. wide at the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l36" HPOS="1157" VPOS="5343" WIDTH="3546" HEIGHT="121" BASELINE="1161 5403 4703 5416" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 5403 1157 5438 1179 5455 1183 5455 1187 5455 1192 5455 3403 5442 3520 5464 3524 5464 4699 5442 4703 5416 4699 5356 1183 5343 1161 5403"/>
+                        </Shape>
+                        <String CONTENT="mouth. All the pots are covered with a heavy layer of soot. A thick pot-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l37" HPOS="1153" VPOS="5460" WIDTH="2583" HEIGHT="117" BASELINE="1157 5520 3736 5533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5520 1153 5551 1252 5577 1257 5577 3732 5572 3736 5533 3732 5468 1157 5460 1157 5520"/>
+                        </Shape>
+                        <String CONTENT="sherd showing a decorated rim is shown in Fig. 165, b."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l38" HPOS="1382" VPOS="5572" WIDTH="3326" HEIGHT="113" BASELINE="1387 5646 4708 5655" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 5646 1382 5676 4699 5685 4708 5655 4703 5590 1387 5572 1387 5646"/>
+                        </Shape>
+                        <String CONTENT="The unquestionable existence of pottery among the Koryak in the recent"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l39" HPOS="1161" VPOS="5702" WIDTH="3551" HEIGHT="113" BASELINE="1161 5772 4712 5772" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 5772 1161 5815 4712 5802 4712 5772 4708 5702 1170 5707 1161 5772"/>
+                        </Shape>
+                        <String CONTENT="past presents great interest, in view of the fact that the former existence of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l40" HPOS="1161" VPOS="5832" WIDTH="3538" HEIGHT="100" BASELINE="1161 5893 4699 5893" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 5893 1161 5932 4695 5923 4699 5893 4695 5832 1183 5832 1161 5893"/>
+                        </Shape>
+                        <String CONTENT="pottery among other so-called palæ-Asiatic peoples has been disputed by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l41" HPOS="1161" VPOS="5923" WIDTH="642" HEIGHT="130" BASELINE="1166 6010 1803 6001" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 6010 1166 6036 1777 6053 1781 6053 1786 6053 1790 6053 1790 6049 1794 6049 1803 6036 1803 6001 1794 5945 1565 5923 1560 5923 1161 5949 1166 6010"/>
+                        </Shape>
+                        <String CONTENT="many writers."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l42" HPOS="1369" VPOS="6066" WIDTH="3334" HEIGHT="104" BASELINE="1369 6131 4703 6131" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 6131 1369 6170 4703 6170 4703 6131 4703 6066 1369 6066 1369 6131"/>
+                        </Shape>
+                        <String CONTENT="Let us consider, first of all, the Kamchadal, a neighboring tribe kindred to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l43" HPOS="1348" VPOS="6244" WIDTH="2588" HEIGHT="100" BASELINE="1352 6300 3936 6313" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1352 6300 1348 6331 3927 6344 3936 6313 3932 6257 1352 6244 1352 6300"/>
+                        </Shape>
+                        <String CONTENT="¹ See Bogoras, The Chukchee, Vol. VII of this series, Figs. 102-104, pp. 185, 186."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l44" HPOS="1356" VPOS="6326" WIDTH="950" HEIGHT="96" BASELINE="1361 6383 2306 6391" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1361 6383 1356 6413 2297 6422 2306 6391 2302 6335 1361 6326 1361 6383"/>
+                        </Shape>
+                        <String CONTENT="² See Part I, p. 306, No. 114."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l45" HPOS="2787" VPOS="6326" WIDTH="1478" HEIGHT="109" BASELINE="2791 6383 4265 6400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2791 6383 2787 6417 4257 6435 4265 6400 4265 6344 2791 6326 2791 6383"/>
+                        </Shape>
+                        <String CONTENT="¹ See Steller, p. 322; Krasheninnikoff, II, p. 45."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-305_l46" HPOS="1157" VPOS="6469" WIDTH="1578" HEIGHT="100" BASELINE="1157 6521 2735 6521" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 6521 1157 6569 2735 6569 2735 6521 2735 6469 1157 6469 1157 6521"/>
+                        </Shape>
+                        <String CONTENT="81—JESUP NORTH PACIFIC EXPED., VOL. VI, PART 2."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

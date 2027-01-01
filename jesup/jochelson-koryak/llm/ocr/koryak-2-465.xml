@@ -1,0 +1,411 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-465.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-465.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-465" HPOS="1200" VPOS="1170" WIDTH="3564" HEIGHT="5230"><TextLine ID="mz_2-465_l1" HPOS="2393" VPOS="1170" WIDTH="1213" HEIGHT="108" BASELINE="2393 1243 3606 1235" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2393 1200 2393 1243 2393 1278 3602 1269 3606 1235 3593 1170 2419 1170 2393 1200"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l2" HPOS="4565" VPOS="1170" WIDTH="186" HEIGHT="121" BASELINE="4573 1256 4751 1243" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4695 1183 4651 1178 4625 1170 4565 1174 4573 1256 4573 1291 4751 1282 4751 1243 4742 1191 4695 1183"/>
+                        </Shape>
+                        <String CONTENT="793"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l3" HPOS="1226" VPOS="1352" WIDTH="3534" HEIGHT="138" BASELINE="1231 1438 4760 1447" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 1438 1226 1469 1270 1490 1274 1490 1278 1490 4755 1473 4760 1447 4755 1382 4573 1356 4569 1356 4408 1378 4287 1356 4283 1356 4278 1356 4218 1378 3953 1356 3949 1356 3945 1356 3871 1378 3763 1356 3758 1356 3754 1356 3706 1378 3663 1356 3658 1356 3654 1356 3650 1356 3602 1382 3407 1382 3377 1356 3372 1356 3368 1356 3364 1356 3359 1356 3281 1378 3238 1356 3234 1356 3229 1356 3225 1356 3169 1378 3047 1356 3043 1356 2839 1373 2809 1352 2804 1352 2800 1352 2796 1352 2791 1352 2705 1378 2315 1378 2284 1352 2280 1352 2276 1352 2271 1352 2111 1373 2067 1352 2063 1352 2059 1352 1231 1369 1231 1438"/>
+                        </Shape>
+                        <String CONTENT="the ship “Gabriel,” with a crew of one hundred men belonging to the military"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l4" HPOS="1248" VPOS="1477" WIDTH="3343" HEIGHT="117" BASELINE="1252 1555 4591 1564" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 1555 1248 1590 4582 1594 4591 1564 4582 1477 1252 1486 1252 1555"/>
+                        </Shape>
+                        <String CONTENT="expedition of Shestakoff, remained in Nishne-Kamchatka until July, 1731.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l5" HPOS="1447" VPOS="1594" WIDTH="3313" HEIGHT="134" BASELINE="1452 1681 4760 1689" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1452 1681 1447 1711 1469 1728 1473 1728 1478 1728 1482 1728 4755 1720 4760 1689 4755 1625 4161 1599 4157 1599 4153 1599 4148 1599 4114 1620 4057 1599 4053 1599 4049 1599 4044 1599 3979 1620 3914 1599 3910 1599 3906 1599 3776 1620 3723 1599 3719 1599 3715 1599 3455 1620 3398 1599 3394 1599 3390 1599 3234 1620 3069 1594 3065 1594 2848 1616 2800 1594 2796 1594 2791 1594 1452 1612 1452 1681"/>
+                        </Shape>
+                        <String CONTENT="As soon as the “Gabriel” had weighed anchor and gained the open sea,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l6" HPOS="1231" VPOS="1741" WIDTH="3529" HEIGHT="100" BASELINE="1231 1802 4760 1802" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 1802 1231 1841 4760 1841 4760 1802 4760 1741 1231 1741 1231 1802"/>
+                        </Shape>
+                        <String CONTENT="the Kamchadal attacked the fortress Nishne-Kamchatsk and took possession"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l7" HPOS="1231" VPOS="1863" WIDTH="3529" HEIGHT="91" BASELINE="1231 1919 4760 1919" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 1919 1231 1954 4760 1954 4760 1919 4760 1863 1231 1863 1231 1919"/>
+                        </Shape>
+                        <String CONTENT="of it. Presently a detachment was despatched to take Verkhne-Kamchatsk"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l8" HPOS="1222" VPOS="1975" WIDTH="3538" HEIGHT="100" BASELINE="1226 2036 4760 2045" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 2036 1222 2062 4751 2075 4760 2045 4755 1984 1226 1975 1226 2036"/>
+                        </Shape>
+                        <String CONTENT="and Bolsheretsk, and everywhere the Russians were slain. It so happened,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l9" HPOS="1231" VPOS="2093" WIDTH="3529" HEIGHT="112" BASELINE="1231 2162 4760 2162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2162 1231 2192 4755 2205 4760 2162 4760 2101 1231 2093 1231 2162"/>
+                        </Shape>
+                        <String CONTENT="however, that the “Gabriel” unexpectedly returned on account of an impending"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l10" HPOS="1226" VPOS="2227" WIDTH="3538" HEIGHT="87" BASELINE="1226 2283 4764 2283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 2283 1226 2314 4760 2314 4764 2283 4760 2227 1226 2227 1226 2283"/>
+                        </Shape>
+                        <String CONTENT="storm. The ship was not prepared for a sea-voyage; besides, the crew were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l11" HPOS="1226" VPOS="2322" WIDTH="3529" HEIGHT="113" BASELINE="1231 2405 4755 2392" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2405 1231 2435 4751 2431 4755 2392 4747 2327 1365 2322 1361 2322 1226 2344 1231 2405"/>
+                        </Shape>
+                        <String CONTENT="not eager to go to the Anadyr. The sudden return of the “Gabriel” saved"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l12" HPOS="1226" VPOS="2439" WIDTH="3534" HEIGHT="113" BASELINE="1231 2526 4760 2517" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2526 1231 2552 4755 2543 4760 2517 4751 2457 1265 2439 1261 2439 1257 2439 1252 2439 1226 2452 1231 2526"/>
+                        </Shape>
+                        <String CONTENT="the Russians on the peninsula. With the assistance of the sailors, Verkhne-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l13" HPOS="1226" VPOS="2565" WIDTH="3534" HEIGHT="108" BASELINE="1231 2634 4760 2643" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2634 1226 2665 4751 2673 4760 2643 4755 2578 1231 2565 1231 2634"/>
+                        </Shape>
+                        <String CONTENT="Kamchatsk and Bolsheretsk were successfully held, Nishne-Kamchatsk was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l14" HPOS="1222" VPOS="2695" WIDTH="1955" HEIGHT="113" BASELINE="1226 2756 3177 2764" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 2756 1222 2786 1287 2808 1291 2808 1296 2808 3173 2790 3177 2764 3173 2704 1226 2695 1226 2756"/>
+                        </Shape>
+                        <String CONTENT="recaptured, and the revolt was suppressed."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l15" HPOS="1443" VPOS="2808" WIDTH="3317" HEIGHT="104" BASELINE="1447 2881 4760 2873" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 2881 1447 2912 4755 2903 4760 2873 4751 2816 1443 2808 1447 2881"/>
+                        </Shape>
+                        <String CONTENT="When the news of the revolt and its suppression reached Yakutsk, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l16" HPOS="1222" VPOS="2933" WIDTH="3533" HEIGHT="100" BASELINE="1226 2998 4755 2990" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 2998 1226 3033 4751 3024 4755 2990 4742 2933 1222 2938 1226 2998"/>
+                        </Shape>
+                        <String CONTENT="Administration resolved to send a commission to Kamchatka for the investi-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l17" HPOS="1226" VPOS="3063" WIDTH="3534" HEIGHT="113" BASELINE="1226 3120 4760 3120" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 3120 1226 3167 2605 3150 2644 3172 2648 3172 2653 3172 2657 3176 2991 3176 2991 3172 2995 3172 3000 3172 3030 3150 3385 3150 3598 3172 3602 3172 3858 3150 4040 3172 4044 3172 4348 3150 4443 3172 4447 3172 4452 3172 4760 3146 4760 3120 4760 3063 1226 3063 1226 3120"/>
+                        </Shape>
+                        <String CONTENT="gation of the causes of the uprising, of the numerous revolts of Cossacks"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l18" HPOS="1218" VPOS="3172" WIDTH="3537" HEIGHT="117" BASELINE="1222 3232 4755 3241" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3232 1218 3263 3043 3289 3047 3289 4751 3267 4755 3241 4751 3180 1222 3172 1222 3232"/>
+                        </Shape>
+                        <String CONTENT="against their chiefs, and of the incessant feuds between the chiefs and their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l19" HPOS="1222" VPOS="3280" WIDTH="3533" HEIGHT="130" BASELINE="1226 3362 4755 3349" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 3362 1226 3410 4751 3384 4755 3349 4747 3289 1395 3280 1391 3280 1222 3302 1226 3362"/>
+                        </Shape>
+                        <String CONTENT="parties, for rumors had been current in Yakutsk of the cruelty, violence, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l20" HPOS="1218" VPOS="3392" WIDTH="3542" HEIGHT="122" BASELINE="1222 3483 4760 3475" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3483 1222 3514 4755 3505 4760 3475 4751 3418 4647 3392 4643 3392 4638 3392 4591 3414 4482 3392 4478 3392 4473 3392 4430 3414 4248 3392 4244 3392 4239 3392 4187 3414 4075 3392 4070 3392 4066 3392 4005 3418 3802 3418 3771 3392 3767 3392 3763 3392 3758 3392 3754 3392 3693 3418 3424 3418 3390 3392 3385 3392 3381 3392 3377 3392 2956 3418 2865 3397 2861 3397 2856 3397 2653 3418 2549 3397 2544 3397 2540 3397 2479 3418 2306 3397 2302 3397 2297 3397 2215 3418 2098 3397 2093 3397 1877 3418 1218 3414 1222 3483"/>
+                        </Shape>
+                        <String CONTENT="licentiousness of the Cossack chiefs and soldiers on the peninsula. At the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l21" HPOS="1218" VPOS="3514" WIDTH="3537" HEIGHT="117" BASELINE="1218 3600 4755 3600" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 3600 1218 3631 4751 3631 4755 3600 4755 3540 4699 3514 4695 3514 4690 3514 4686 3514 4608 3535 4452 3514 4447 3514 4443 3514 4395 3535 4291 3514 4287 3514 4170 3535 3979 3514 3975 3514 3971 3514 3923 3535 3836 3514 3832 3514 3828 3514 3823 3514 3758 3535 3706 3514 3702 3514 3697 3514 3533 3535 3333 3514 3047 3514 3043 3514 3039 3514 3034 3514 3004 3535 2856 3514 2852 3514 2661 3540 2293 3540 2245 3514 2241 3514 2236 3514 2232 3514 2184 3535 2150 3514 2145 3514 2141 3514 2137 3514 2132 3514 2037 3540 1755 3540 1725 3514 1721 3514 1716 3514 1712 3514 1708 3514 1656 3535 1608 3514 1604 3514 1599 3514 1595 3514 1517 3535 1439 3514 1434 3514 1430 3514 1426 3514 1378 3535 1218 3531 1218 3600"/>
+                        </Shape>
+                        <String CONTENT="head of the commission were Majors Mekhlin and Pavlutsky. The investi-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l22" HPOS="1213" VPOS="3635" WIDTH="3547" HEIGHT="139" BASELINE="1218 3726 4760 3717" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 3726 1218 3765 2154 3752 2358 3774 2362 3774 2592 3752 2804 3774 2809 3774 2813 3774 2861 3748 3845 3748 4369 3769 4374 3769 4378 3769 4421 3748 4530 3769 4534 3769 4539 3769 4582 3748 4712 3769 4716 3769 4721 3769 4725 3769 4760 3743 4760 3717 4755 3661 4656 3635 4651 3635 4647 3635 4643 3635 4582 3657 4456 3635 4452 3635 3815 3657 3780 3635 3776 3635 3771 3635 3494 3635 3489 3635 3251 3657 2986 3635 2982 3635 2978 3635 2973 3635 2926 3661 1565 3639 1560 3639 1556 3639 1508 3661 1365 3639 1361 3639 1213 3665 1218 3726"/>
+                        </Shape>
+                        <String CONTENT="gation lasted from 1733 to 1739. Sentences of death were passed by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l23" HPOS="1222" VPOS="3782" WIDTH="3533" HEIGHT="91" BASELINE="1222 3843 4755 3843" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3843 1222 3873 4755 3873 4755 3843 4755 3782 1222 3782 1222 3843"/>
+                        </Shape>
+                        <String CONTENT="commissioners on several Kamchadal instigators of the uprising, as well as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l24" HPOS="1222" VPOS="3882" WIDTH="1942" HEIGHT="108" BASELINE="1222 3960 3164 3960" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3960 1222 3990 3164 3990 3164 3960 3160 3882 1222 3895 1222 3960"/>
+                        </Shape>
+                        <String CONTENT="on Cossacks convicted of criminal actions.²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l25" HPOS="1434" VPOS="3999" WIDTH="3317" HEIGHT="130" BASELINE="1439 4086 4751 4073" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1439 4086 1439 4116 3641 4129 3645 4129 4747 4103 4751 4073 4742 4012 1469 3999 1465 3999 1460 3999 1456 3999 1434 4012 1439 4086"/>
+                        </Shape>
+                        <String CONTENT="After his mission to Kamchatka, Pavlutsky, in 1740, was made military"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l26" HPOS="1213" VPOS="4142" WIDTH="3538" HEIGHT="91" BASELINE="1213 4199 4751 4199" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 4199 1213 4233 4747 4233 4751 4199 4747 4142 1213 4142 1213 4199"/>
+                        </Shape>
+                        <String CONTENT="commander of Yakutsk; but in 1742 the Government again determined to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l27" HPOS="1209" VPOS="4246" WIDTH="3542" HEIGHT="104" BASELINE="1213 4311 4751 4320" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 4311 1209 4342 4742 4350 4751 4320 4742 4246 1213 4246 1213 4311"/>
+                        </Shape>
+                        <String CONTENT="subject the Chukchee and Koryak by force of arms, and Pavlutsky was ordered"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l28" HPOS="1213" VPOS="4355" WIDTH="3534" HEIGHT="117" BASELINE="1218 4437 4747 4428" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 4437 1218 4472 4742 4467 4747 4428 4734 4355 1213 4368 1218 4437"/>
+                        </Shape>
+                        <String CONTENT="back to his Anadyrsk post. Pavlutsky travelled from Yakutsk by way of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l29" HPOS="1213" VPOS="4476" WIDTH="3525" HEIGHT="126" BASELINE="1213 4558 4738 4558" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 4558 1213 4589 4734 4602 4738 4558 4738 4498 4669 4476 4664 4476 4660 4476 4526 4498 4500 4476 4495 4476 4491 4476 4486 4476 4196 4498 4044 4476 4040 4476 4036 4476 3958 4498 3854 4476 3849 4476 3667 4502 3307 4502 3277 4476 3273 4476 3268 4476 3264 4476 3260 4476 3199 4498 3026 4476 3021 4476 3017 4476 2934 4498 2882 4476 2878 4476 2874 4476 2731 4498 2700 4476 2696 4476 2692 4476 2687 4476 2683 4476 2605 4498 2527 4476 2523 4476 2518 4476 2514 4476 2423 4498 2250 4476 2245 4476 2241 4476 2193 4498 2011 4476 2007 4476 2002 4476 1929 4498 1903 4476 1898 4476 1894 4476 1890 4476 1885 4476 1829 4502 1621 4502 1591 4476 1586 4476 1582 4476 1578 4476 1573 4476 1513 4498 1387 4476 1382 4476 1213 4489 1213 4558"/>
+                        </Shape>
+                        <String CONTENT="Kolymsk, as before, instead of following the coast of the Sea of Okhotsk,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l30" HPOS="1209" VPOS="4619" WIDTH="3533" HEIGHT="95" BASELINE="1209 4680 4742 4680" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4680 1209 4714 4742 4714 4742 4680 4742 4619 1209 4619 1209 4680"/>
+                        </Shape>
+                        <String CONTENT="for he was anxious for the time being to avoid encounters with the Koryak."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l31" HPOS="1209" VPOS="4727" WIDTH="3529" HEIGHT="109" BASELINE="1213 4797 4738 4810" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 4797 1209 4823 4729 4836 4738 4810 4734 4740 1213 4727 1213 4797"/>
+                        </Shape>
+                        <String CONTENT="Hurried as his journey was, he did not reach Anadyrsk before November, 1743."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l32" HPOS="1421" VPOS="4857" WIDTH="3321" HEIGHT="96" BASELINE="1421 4922 4742 4922" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1421 4922 1421 4953 4742 4953 4742 4922 4742 4857 1421 4857 1421 4922"/>
+                        </Shape>
+                        <String CONTENT="After his arrival, Pavlutsky concentrated all his efforts on the fight with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l33" HPOS="1200" VPOS="4948" WIDTH="3542" HEIGHT="126" BASELINE="1205 5044 4742 5035" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5044 1205 5074 4738 5065 4742 5035 4734 4974 4547 4948 4543 4948 4539 4948 4534 4948 4504 4974 3897 4974 3849 4948 3845 4948 3841 4948 3663 4970 3502 4948 3498 4948 3398 4970 3351 4948 3346 4948 3342 4948 3338 4948 3268 4970 3221 4948 3216 4948 3212 4948 3208 4948 3147 4970 3008 4948 3004 4948 3000 4948 2921 4974 2778 4953 2774 4953 2627 4974 2575 4953 2570 4953 2566 4953 2276 4974 2245 4953 2241 4953 2236 4953 2037 4953 2033 4953 1786 4974 1682 4953 1677 4953 1673 4953 1669 4953 1647 4974 1621 4953 1617 4953 1612 4953 1430 4953 1426 4953 1421 4953 1361 4974 1257 4953 1252 4953 1248 4953 1200 4974 1205 5044"/>
+                        </Shape>
+                        <String CONTENT="the Chukchee, and left the Koryak undisturbed. When the messengers from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l34" HPOS="1205" VPOS="5087" WIDTH="3537" HEIGHT="117" BASELINE="1209 5152 4742 5161" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5152 1205 5178 1248 5204 1252 5204 1257 5204 4738 5195 4742 5161 4738 5096 1209 5087 1209 5152"/>
+                        </Shape>
+                        <String CONTENT="Oklansk, in the winter of 1745, brought the news that the fortress was being"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l35" HPOS="1200" VPOS="5213" WIDTH="3542" HEIGHT="117" BASELINE="1205 5282 4742 5273" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5282 1205 5308 2965 5330 2969 5330 3372 5304 3862 5325 3867 5325 4738 5304 4742 5273 4734 5217 1200 5213 1205 5282"/>
+                        </Shape>
+                        <String CONTENT="besieged, Pavlutsky was making preparations for a campaign against the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l36" HPOS="1205" VPOS="5308" WIDTH="3533" HEIGHT="121" BASELINE="1209 5399 4738 5390" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5399 1209 5429 4734 5425 4738 5390 4729 5334 4547 5308 4543 5308 4539 5308 4486 5330 4014 5308 4010 5308 3815 5330 3750 5308 3745 5308 3741 5308 3450 5330 3381 5308 3377 5308 3372 5308 3368 5308 3320 5330 3273 5308 3268 5308 3264 5308 3125 5330 3008 5308 3004 5308 3000 5308 2995 5308 2960 5334 2856 5312 2852 5312 2848 5312 2791 5334 2757 5312 2752 5312 2748 5312 2744 5312 2245 5334 2189 5312 2184 5312 2180 5312 2176 5312 2124 5334 2098 5312 2093 5312 2089 5312 1786 5312 1781 5312 1591 5334 1239 5312 1235 5312 1231 5312 1226 5312 1205 5330 1209 5399"/>
+                        </Shape>
+                        <String CONTENT="Chukchee, although he knew of the Koryak insurrection. The men whom"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l37" HPOS="1413" VPOS="5512" WIDTH="3334" HEIGHT="86" BASELINE="1413 5564 4747 5564" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1413 5564 1413 5598 4747 5598 4747 5564 4747 5512 1413 5512 1413 5564"/>
+                        </Shape>
+                        <String CONTENT="¹ According to the original plan of Shestakoff’s military expedition, the ship “Gabriel,” which had left"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l38" HPOS="1205" VPOS="5585" WIDTH="3533" HEIGHT="91" BASELINE="1209 5642 4738 5637" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5642 1209 5676 4734 5672 4738 5637 4725 5585 1205 5585 1209 5642"/>
+                        </Shape>
+                        <String CONTENT="Okhotsk at the same time with Shestakoff, was to visit Kamchatka, and from there proceed to the mouth of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l39" HPOS="1209" VPOS="5672" WIDTH="3525" HEIGHT="91" BASELINE="1209 5724 4734 5724" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5724 1209 5759 4729 5763 4734 5724 4734 5672 1209 5672 1209 5724"/>
+                        </Shape>
+                        <String CONTENT="Alut River, where the commander of the expedition expected to arrive from the shores of the Okhotsk Sea (see p. 787)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l40" HPOS="1209" VPOS="5746" WIDTH="3529" HEIGHT="91" BASELINE="1213 5806 4738 5798" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 5806 1213 5837 4734 5828 4738 5798 4725 5746 1209 5750 1213 5806"/>
+                        </Shape>
+                        <String CONTENT="in order to subdue the Alutor Koryak; from there it was intended that the ship should sail to the mouth of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l41" HPOS="1209" VPOS="5819" WIDTH="3529" HEIGHT="104" BASELINE="1213 5884 4738 5876" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 5884 1213 5923 4734 5915 4738 5876 4725 5819 1209 5828 1213 5884"/>
+                        </Shape>
+                        <String CONTENT="Anadyr River, exploring the shores on the way, and continue up the river to the fortification Anadyrsk, which Shestakoff"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l42" HPOS="1200" VPOS="5906" WIDTH="3538" HEIGHT="91" BASELINE="1205 5967 4738 5958" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5967 1205 5997 4738 5988 4738 5958 4725 5906 1200 5910 1205 5967"/>
+                        </Shape>
+                        <String CONTENT="intended to reach by land. When the news of Shestakoff’s end arrived, the “Gabriel” remained in Kamchatka, expect-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l43" HPOS="1200" VPOS="5984" WIDTH="3534" HEIGHT="100" BASELINE="1205 6049 4734 6036" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 6049 1205 6084 4729 6075 4734 6036 4721 5984 1200 5993 1205 6049"/>
+                        </Shape>
+                        <String CONTENT="ing further orders. In June, 1731, she was ordered to proceed to the Anadyr and to enter the service of Pavlutsky."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l44" HPOS="1400" VPOS="6066" WIDTH="3329" HEIGHT="96" BASELINE="1404 6123 4729 6118" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 6123 1404 6162 4725 6162 4729 6118 4716 6066 1400 6066 1404 6123"/>
+                        </Shape>
+                        <String CONTENT="² Among the Russians who were executed was the Cossack officer Shtinnikoff. In 1729 a Japanese ship with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l45" HPOS="1200" VPOS="6144" WIDTH="3529" HEIGHT="91" BASELINE="1205 6205 4729 6196" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 6205 1205 6235 4725 6231 4729 6196 4716 6144 1200 6149 1205 6205"/>
+                        </Shape>
+                        <String CONTENT="seventeen Japanese was carried by the winds to the southern shores of Kamchatka. In order to make use of their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l46" HPOS="1205" VPOS="6227" WIDTH="3529" HEIGHT="95" BASELINE="1209 6283 4734 6287" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 6283 1205 6313 4725 6322 4734 6287 4729 6231 1209 6227 1209 6283"/>
+                        </Shape>
+                        <String CONTENT="merchandise, Shtinnikoff ordered all the Japanese to be killed. Only two escaped death, — an old man and a boy,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-465_l47" HPOS="1200" VPOS="6305" WIDTH="2675" HEIGHT="95" BASELINE="1205 6361 3875 6357" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 6361 1205 6400 3875 6396 3875 6357 3862 6305 1200 6305 1205 6361"/>
+                        </Shape>
+                        <String CONTENT="who were subsequently taken to St. Petersburg and presented to the Empress Elizabeth."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

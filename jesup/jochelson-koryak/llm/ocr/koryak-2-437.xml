@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-437.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-437.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-437" HPOS="1166" VPOS="1183" WIDTH="3559" HEIGHT="5239"><TextLine ID="mz_2-437_l1" HPOS="2332" VPOS="1187" WIDTH="1218" HEIGHT="113" BASELINE="2336 1261 3550 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3511 1187 2345 1191 2332 1204 2336 1261 2336 1300 3546 1291 3550 1252 3537 1213 3511 1187"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l2" HPOS="4526" VPOS="1183" WIDTH="143" HEIGHT="121" BASELINE="4530 1261 4669 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4656 1200 4612 1196 4569 1187 4560 1183 4526 1183 4530 1261 4530 1304 4664 1295 4669 1256 4656 1200 4656 1200"/>
+                        </Shape>
+                        <String CONTENT="771"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l3" HPOS="1166" VPOS="1382" WIDTH="3546" HEIGHT="121" BASELINE="1170 1469 4712 1451" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 1469 1170 1499 4673 1503 4677 1503 4682 1503 4686 1503 4712 1482 4712 1451 4699 1382 1166 1395 1170 1469"/>
+                        </Shape>
+                        <String CONTENT="living apart. In connection with the separation of brothers, the custom of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l4" HPOS="1166" VPOS="1495" WIDTH="3537" HEIGHT="125" BASELINE="1170 1590 4703 1581" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 1590 1170 1616 4695 1620 4703 1581 4695 1521 4539 1495 4534 1495 4391 1516 4356 1495 4352 1495 4348 1495 4343 1495 3849 1516 3741 1495 3736 1495 3511 1516 3338 1495 3333 1495 3221 1516 3190 1495 3186 1495 3182 1495 2934 1495 2930 1495 2718 1521 2328 1499 2323 1499 2210 1521 2128 1499 2124 1499 2119 1499 2115 1499 2041 1521 1916 1499 1911 1499 1560 1521 1439 1499 1434 1499 1430 1499 1352 1521 1274 1499 1270 1499 1265 1499 1261 1499 1166 1525 1170 1590"/>
+                        </Shape>
+                        <String CONTENT="minority succession has become established. The mother, the aged father,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l5" HPOS="1170" VPOS="1616" WIDTH="3538" HEIGHT="121" BASELINE="1174 1707 4708 1694" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 1707 1174 1737 4703 1724 4708 1694 4699 1638 3563 1616 3559 1616 3385 1638 2609 1620 2605 1620 2341 1642 1304 1625 1300 1625 1170 1646 1174 1707"/>
+                        </Shape>
+                        <String CONTENT="and the unmarried sisters, remain with the younger brother, who also retains"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l6" HPOS="1166" VPOS="1733" WIDTH="3542" HEIGHT="125" BASELINE="1170 1824 4708 1815" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 1824 1170 1858 4703 1850 4708 1815 4699 1754 2960 1733 2956 1733 2952 1733 2947 1733 2921 1754 1218 1737 1213 1737 1209 1737 1166 1754 1170 1824"/>
+                        </Shape>
+                        <String CONTENT="the house, all family protectors and amulets, and the boat. The reindeer of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l7" HPOS="1170" VPOS="1880" WIDTH="3117" HEIGHT="95" BASELINE="1170 1941 4287 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 1941 1170 1975 4287 1975 4287 1941 4287 1880 1170 1880 1170 1941"/>
+                        </Shape>
+                        <String CONTENT="remaining members of the family are under his general supervision."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l8" HPOS="1395" VPOS="1988" WIDTH="3313" HEIGHT="122" BASELINE="1395 2058 4708 2058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 2058 1395 2084 1599 2110 1604 2110 1872 2088 2080 2088 2111 2110 2115 2110 2119 2110 2124 2110 4703 2084 4708 2058 4703 2001 1395 1988 1395 2058"/>
+                        </Shape>
+                        <String CONTENT="VENDETTA. — Blood-revenge does not seem to occur at present. This"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l9" HPOS="1166" VPOS="2093" WIDTH="3542" HEIGHT="121" BASELINE="1170 2184 4708 2175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 2184 1170 2214 4703 2205 4708 2175 4699 2119 3880 2093 3875 2093 3697 2114 3593 2093 3589 2093 3585 2093 3515 2114 3403 2093 3398 2093 3394 2093 3390 2093 3359 2119 3125 2119 2943 2093 2939 2093 2934 2093 2930 2093 2900 2119 2783 2097 2778 2097 2046 2119 1881 2097 1877 2097 1872 2097 1868 2097 1833 2119 1725 2097 1721 2097 1716 2097 1712 2097 1677 2119 1608 2097 1604 2097 1599 2097 1265 2119 1196 2097 1192 2097 1187 2097 1183 2097 1179 2097 1179 2101 1166 2110 1170 2184"/>
+                        </Shape>
+                        <String CONTENT="is one of the late results of Russian influence, for the archives record cases"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l10" HPOS="1170" VPOS="2214" WIDTH="3538" HEIGHT="121" BASELINE="1170 2301 4708 2301" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 2301 1170 2335 4703 2335 4708 2301 4703 2240 4578 2214 4573 2214 4569 2214 4513 2236 4365 2214 4361 2214 3294 2236 3260 2214 3255 2214 3251 2214 3043 2214 3039 2214 3034 2214 2939 2236 2679 2214 2674 2214 2670 2214 2601 2236 2419 2214 2414 2214 2410 2214 2349 2240 1591 2240 1543 2214 1539 2214 1534 2214 1530 2214 1439 2236 1261 2214 1257 2214 1252 2214 1170 2236 1170 2301"/>
+                        </Shape>
+                        <String CONTENT="of blood-vengeance reported by district officials to the Province Administration"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l11" HPOS="1170" VPOS="2344" WIDTH="3542" HEIGHT="108" BASELINE="1174 2426 4712 2418" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 2426 1174 2452 4708 2444 4712 2418 4703 2361 1387 2344 1382 2344 1170 2366 1174 2426"/>
+                        </Shape>
+                        <String CONTENT="up to very recent times. The disappearance of this custom, however, must"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l12" HPOS="1170" VPOS="2474" WIDTH="3538" HEIGHT="104" BASELINE="1174 2543 4708 2530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 2543 1174 2578 4703 2565 4708 2530 4699 2474 1170 2474 1174 2543"/>
+                        </Shape>
+                        <String CONTENT="be ascribed solely to the cultural influence of Russian manners, and not to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l13" HPOS="1170" VPOS="2582" WIDTH="1617" HEIGHT="113" BASELINE="1174 2665 2787 2656" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 2665 1174 2695 2783 2686 2787 2656 2778 2600 1205 2582 1200 2582 1196 2582 1192 2582 1170 2595 1174 2665"/>
+                        </Shape>
+                        <String CONTENT="the stringency of the Russian laws."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l14" HPOS="1395" VPOS="2712" WIDTH="3317" HEIGHT="104" BASELINE="1400 2782 4712 2773" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 2782 1400 2816 4708 2808 4712 2773 4703 2717 1395 2712 1400 2782"/>
+                        </Shape>
+                        <String CONTENT="The Administration is powerless to enforce respect for the Russian laws"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l15" HPOS="1166" VPOS="2816" WIDTH="3546" HEIGHT="122" BASELINE="1170 2907 4712 2894" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 2907 1170 2938 4708 2925 4712 2894 4703 2834 2349 2816 2345 2816 2341 2816 2336 2816 2302 2838 1192 2821 1187 2821 1183 2821 1179 2821 1179 2825 1166 2834 1170 2907"/>
+                        </Shape>
+                        <String CONTENT="in the desolate tundras. In distant localities beyond the easy reach of Russian"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l16" HPOS="1174" VPOS="2951" WIDTH="3538" HEIGHT="104" BASELINE="1174 3020 4712 3020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 3020 1174 3055 4708 3055 4712 3020 4703 2951 1174 2955 1174 3020"/>
+                        </Shape>
+                        <String CONTENT="settlers, murders in the name of revenge for blood or insult probably still"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l17" HPOS="1174" VPOS="3085" WIDTH="833" HEIGHT="87" BASELINE="1174 3141 2007 3141" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 3141 1174 3167 2002 3172 2007 3141 2007 3085 1174 3085 1174 3141"/>
+                        </Shape>
+                        <String CONTENT="continue to occur."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l18" HPOS="1391" VPOS="3167" WIDTH="3321" HEIGHT="139" BASELINE="1395 3254 4712 3263" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 3254 1391 3280 1434 3306 1439 3306 1443 3306 4708 3293 4712 3263 4708 3198 4582 3172 4578 3172 4287 3193 4144 3172 4140 3172 4036 3198 3815 3198 3784 3172 3780 3172 3776 3172 3771 3172 3767 3172 3710 3193 3000 3167 2995 3167 2991 3167 2934 3189 2830 3167 2826 3167 2822 3167 2731 3189 2635 3167 2631 3167 2627 3167 2471 3193 2219 3193 2193 3167 2189 3167 2184 3167 2180 3167 2176 3167 2128 3189 1972 3167 1968 3167 1963 3167 1877 3189 1747 3167 1742 3167 1738 3167 1695 3189 1395 3180 1395 3254"/>
+                        </Shape>
+                        <String CONTENT="With the Koryak, as with all primitive peoples, the practice of taking"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l19" HPOS="1183" VPOS="3310" WIDTH="3529" HEIGHT="100" BASELINE="1183 3379 4712 3379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3379 1183 3410 4712 3410 4712 3379 4712 3319 1183 3310 1183 3379"/>
+                        </Shape>
+                        <String CONTENT="blood-revenge has arisen as a re-action to lawless violence. Within certain"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l20" HPOS="1170" VPOS="3431" WIDTH="3546" HEIGHT="100" BASELINE="1174 3501 4716 3492" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 3501 1174 3531 4712 3522 4716 3492 4703 3431 1170 3431 1174 3501"/>
+                        </Shape>
+                        <String CONTENT="limits this object has been attained; but no sooner did one murder occurred"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l21" HPOS="1174" VPOS="3553" WIDTH="3542" HEIGHT="99" BASELINE="1174 3618 4716 3618" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 3618 1174 3652 4716 3652 4716 3618 4712 3553 1174 3553 1174 3618"/>
+                        </Shape>
+                        <String CONTENT="than it would be followed by an entire series of other murders, and the feud"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l22" HPOS="1170" VPOS="3652" WIDTH="3542" HEIGHT="143" BASELINE="1174 3743 4712 3730" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 3743 1174 3774 2080 3795 2085 3795 2089 3795 2137 3774 2228 3795 2232 3795 2236 3795 2475 3769 3273 3791 3277 3795 3528 3795 3528 3791 3533 3791 3602 3765 3910 3787 3914 3787 4027 3765 4118 3787 4122 3787 4127 3787 4708 3765 4712 3730 4703 3674 3533 3652 3528 3652 3411 3678 1170 3678 1174 3743"/>
+                        </Shape>
+                        <String CONTENT="between two family groups would not infrequently be kept alive through"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l23" HPOS="1174" VPOS="3800" WIDTH="898" HEIGHT="99" BASELINE="1174 3860 2072 3860" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 3860 1174 3899 2072 3899 2072 3860 2072 3800 1174 3800 1174 3860"/>
+                        </Shape>
+                        <String CONTENT="several generations."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l24" HPOS="1395" VPOS="3886" WIDTH="3321" HEIGHT="130" BASELINE="1400 3982 4716 3969" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 3982 1400 4016 4712 4003 4716 3969 4708 3912 4521 3886 4517 3886 4513 3886 4508 3886 4478 3912 4274 3912 4218 3886 4213 3886 4209 3886 4010 3908 3958 3886 3953 3886 3949 3886 3945 3886 3940 3886 3906 3912 3680 3912 3615 3886 3611 3886 3606 3886 3602 3886 3494 3912 3377 3891 3372 3891 3160 3912 3056 3891 3052 3891 3047 3891 2960 3912 2835 3891 2830 3891 2609 3912 2462 3895 2458 3895 2453 3895 2449 3895 2419 3917 2276 3895 2271 3895 2267 3895 2197 3917 1968 3895 1963 3895 1859 3917 1690 3895 1686 3895 1682 3895 1617 3917 1526 3895 1521 3895 1517 3895 1395 3908 1400 3982"/>
+                        </Shape>
+                        <String CONTENT="The duty of avenging the murder of a relative fell upon the male members"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l25" HPOS="1174" VPOS="4012" WIDTH="3538" HEIGHT="139" BASELINE="1179 4094 4712 4103" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 4094 1174 4125 1205 4147 1209 4147 1213 4147 1218 4147 1222 4147 1300 4125 1387 4147 1391 4147 1395 4147 1504 4125 1656 4147 1660 4147 2228 4125 2271 4147 2276 4147 2280 4147 2670 4125 3060 4151 3065 4151 3173 4129 4703 4134 4712 4103 4712 4042 4643 4016 4638 4016 4330 4016 4326 4016 4322 4016 4317 4016 4291 4038 4213 4016 4209 4016 4205 4016 3143 4038 2748 4012 2744 4012 2739 4012 2679 4038 2024 4038 1976 4012 1972 4012 1968 4012 1963 4012 1916 4038 1439 4038 1408 4012 1404 4012 1400 4012 1395 4012 1179 4029 1179 4094"/>
+                        </Shape>
+                        <String CONTENT="of the consanguineous group. According to the accounts of the Koryak,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l26" HPOS="1174" VPOS="4151" WIDTH="3538" HEIGHT="113" BASELINE="1179 4212 4712 4220" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 4212 1174 4246 1200 4264 1205 4264 1209 4264 1213 4264 4708 4251 4712 4220 4708 4160 1179 4151 1179 4212"/>
+                        </Shape>
+                        <String CONTENT="the immediate avengers were the brothers; then followed cousins, nephews,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l27" HPOS="1179" VPOS="4277" WIDTH="3533" HEIGHT="95" BASELINE="1179 4337 4712 4337" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 4337 1179 4372 4712 4372 4712 4337 4712 4277 1179 4277 1179 4337"/>
+                        </Shape>
+                        <String CONTENT="and the more remote relatives on the father’s or mother’s side. In case there"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l28" HPOS="1183" VPOS="4398" WIDTH="3533" HEIGHT="91" BASELINE="1183 4459 4716 4459" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4459 1183 4489 4716 4489 4716 4459 4716 4398 1183 4398 1183 4459"/>
+                        </Shape>
+                        <String CONTENT="were no brothers, the father or uncle, unless impeded by age, would take"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l29" HPOS="1179" VPOS="4498" WIDTH="3537" HEIGHT="112" BASELINE="1183 4580 4716 4567" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4580 1183 4610 4712 4602 4716 4567 4708 4506 1218 4498 1213 4498 1209 4498 1205 4498 1179 4511 1183 4580"/>
+                        </Shape>
+                        <String CONTENT="their place. On the whole, however, vengeance for blood was considered"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l30" HPOS="1187" VPOS="4615" WIDTH="3529" HEIGHT="112" BASELINE="1187 4697 4716 4697" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4697 1187 4727 4716 4727 4716 4697 4716 4636 4656 4615 4651 4615 4647 4615 4643 4615 4569 4636 4513 4615 4508 4615 4504 4615 4500 4615 4443 4636 4395 4615 4391 4615 4387 4615 4382 4615 4291 4641 4053 4641 4023 4615 4018 4615 4014 4615 4010 4615 3906 4636 3628 4615 3624 4615 3277 4636 3229 4615 3225 4615 3221 4615 3108 4636 3082 4615 3078 4615 3073 4615 3069 4615 2969 4636 2917 4615 2913 4615 2908 4615 2904 4615 2817 4636 2609 4615 2605 4615 2601 4615 2540 4636 2410 4615 2406 4615 2401 4615 2341 4636 2197 4615 2193 4615 2189 4615 2128 4636 1187 4623 1187 4697"/>
+                        </Shape>
+                        <String CONTENT="by the Koryak to be the duty of all blood-relatives, and not of single"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l31" HPOS="1183" VPOS="4753" WIDTH="3533" HEIGHT="96" BASELINE="1183 4818 4716 4818" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4818 1183 4849 4716 4849 4716 4818 4716 4758 1183 4753 1183 4818"/>
+                        </Shape>
+                        <String CONTENT="individuals. A consanguineous group consisting of one or several families"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l32" HPOS="1187" VPOS="4879" WIDTH="3525" HEIGHT="95" BASELINE="1187 4940 4712 4940" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4940 1187 4966 4708 4974 4712 4940 4712 4879 1187 4879 1187 4940"/>
+                        </Shape>
+                        <String CONTENT="was also jointly responsible for a murder committed by one of its members,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l33" HPOS="1179" VPOS="4996" WIDTH="3542" HEIGHT="95" BASELINE="1179 5057 4721 5057" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 5057 1179 5091 4721 5091 4721 5057 4721 4996 1179 4996 1179 5057"/>
+                        </Shape>
+                        <String CONTENT="and in so far must be regarded as one juridical personality. We know that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l34" HPOS="1179" VPOS="5091" WIDTH="3537" HEIGHT="135" BASELINE="1183 5182 4716 5174" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5182 1183 5204 2497 5226 2501 5226 2505 5226 2588 5204 2921 5221 2926 5221 3086 5200 3208 5221 3212 5221 3216 5221 3290 5200 3381 5221 3385 5221 3390 5221 3784 5200 3828 5221 3832 5221 3836 5226 4421 5226 4421 5221 4426 5221 4513 5200 4669 5221 4673 5221 4677 5221 4682 5221 4716 5195 4716 5174 4708 5113 2965 5091 2960 5091 2956 5091 2952 5091 2952 5096 2930 5113 1222 5096 1218 5096 1213 5096 1209 5096 1179 5109 1183 5182"/>
+                        </Shape>
+                        <String CONTENT="the old men often attempted to check the spread of blood-revenge. For"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l35" HPOS="1179" VPOS="5230" WIDTH="3542" HEIGHT="100" BASELINE="1183 5299 4721 5291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5299 1183 5330 4716 5321 4721 5291 4708 5230 1179 5234 1183 5299"/>
+                        </Shape>
+                        <String CONTENT="this purpose, ransom was resorted to. The Reindeer people would give reindeer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l36" HPOS="1183" VPOS="5334" WIDTH="3538" HEIGHT="117" BASELINE="1187 5421 4721 5412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5421 1187 5451 4716 5442 4721 5412 4712 5347 1382 5334 1378 5334 1183 5356 1187 5421"/>
+                        </Shape>
+                        <String CONTENT="to the family of the victim; while the ransom of the Maritime people would"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l37" HPOS="1187" VPOS="5477" WIDTH="2831" HEIGHT="95" BASELINE="1187 5538 4018 5538" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5538 1187 5572 4018 5572 4018 5538 4018 5477 1187 5477 1187 5538"/>
+                        </Shape>
+                        <String CONTENT="consist of skins, embroidered clothes, arms, and other articles."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l38" HPOS="1400" VPOS="5564" WIDTH="3321" HEIGHT="134" BASELINE="1404 5646 4721 5659" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 5646 1400 5676 1430 5698 1434 5698 1439 5698 1443 5698 4716 5685 4721 5659 4716 5598 4595 5572 4382 5572 4378 5572 4374 5572 4369 5572 4339 5594 3862 5572 3858 5572 3723 5594 3667 5572 3663 5572 3658 5572 3654 5572 3650 5572 3615 5594 3489 5568 3485 5568 3342 5590 3229 5568 3225 5568 3221 5568 3173 5594 2865 5594 2813 5568 2809 5568 2804 5568 2800 5568 2735 5590 2614 5568 2609 5568 2605 5568 2553 5590 2024 5590 1989 5564 1985 5564 1981 5564 1976 5564 1404 5581 1404 5646"/>
+                        </Shape>
+                        <String CONTENT="In one of his reports to the Governor in 1885, the chief of the Gishiga"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l39" HPOS="1179" VPOS="5694" WIDTH="3537" HEIGHT="112" BASELINE="1183 5776 4716 5767" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5776 1183 5806 4712 5802 4716 5767 4708 5711 1231 5694 1226 5694 1222 5694 1179 5711 1183 5776"/>
+                        </Shape>
+                        <String CONTENT="district refers to one case of murder committed at a fair on the Palpal. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l40" HPOS="1179" VPOS="5815" WIDTH="3537" HEIGHT="113" BASELINE="1183 5897 4716 5884" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5897 1183 5928 4712 5919 4716 5884 4708 5828 1278 5815 1274 5815 1270 5815 1179 5837 1183 5897"/>
+                        </Shape>
+                        <String CONTENT="relatives of the murderer entered into negotiations with the relatives of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l41" HPOS="1187" VPOS="5949" WIDTH="3525" HEIGHT="113" BASELINE="1192 6010 4712 6019" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 6010 1187 6032 1300 6062 1304 6062 1309 6062 1486 6040 1552 6062 1556 6062 1560 6062 1565 6062 1647 6040 1712 6062 1716 6062 1721 6062 2007 6040 2648 6062 2653 6062 2657 6062 2718 6040 3065 6062 3069 6062 4708 6053 4712 6019 4708 5958 1192 5949 1192 6010"/>
+                        </Shape>
+                        <String CONTENT="victim in regard to a ransom; but when the latter proved too exacting,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l42" HPOS="1183" VPOS="6053" WIDTH="3542" HEIGHT="130" BASELINE="1187 6127 4725 6136" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 6127 1183 6162 1209 6179 1213 6179 1218 6179 1222 6179 2427 6162 2960 6183 2965 6183 4721 6162 4725 6136 4721 6053 1187 6062 1187 6127"/>
+                        </Shape>
+                        <String CONTENT="the former cut short the negotations, hurriedly broke camp under cover of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l43" HPOS="1183" VPOS="6188" WIDTH="3533" HEIGHT="104" BASELINE="1187 6253 4716 6244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 6253 1187 6292 4712 6283 4716 6244 4703 6188 1183 6192 1187 6253"/>
+                        </Shape>
+                        <String CONTENT="night, and, accompanied by distant relatives, migrated northward, leaving the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-437_l44" HPOS="1183" VPOS="6292" WIDTH="3533" HEIGHT="130" BASELINE="1187 6374 4716 6365" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4703 6305 1218 6292 1213 6292 1209 6292 1205 6292 1183 6305 1187 6374 1187 6404 4677 6422 4682 6422 4686 6422 4690 6422 4716 6400 4716 6365 4712 6344 4703 6305"/>
+                        </Shape>
+                        <String CONTENT="family of the victim free to act in accordance with custom. It is further"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,10 @@
+{"ref": "1-203",
+ "reviewed": {"file": "mz/zones/koryak-1-203.xml", "bands_sha256": "4f9dc44dc82607a69e5730d0da289d64f72bd83d1c781aee19b42fe37c1e0a37",
+              "lines_sha256": "b61660aa41e5f5247d83b0eaa8daa4023987b78d443a133f1fe951ef82d5ffc7"},
+ "bands": 10,
+ "edits": [
+   {"op": "box-line", "line": 1, "x0": 4485, "y0": 1010, "x1": 4660, "y1": 1140,
+    "why": "line 1 is the printed folio '159' at the head; its box (hpos 4495, width 92) covers only '15' (OCR reads '15') and cuts the final 9, which is therefore in no line. The convention puts right a page number that its box cuts: new box round the whole '159', edges on bare paper."}
+ ],
+ "notes": [],
+ "questions": []}

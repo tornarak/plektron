@@ -1,0 +1,3 @@
+{"page": [6000, 7500], "fixes": [
+  {"op": "box", "line": [4641, 1083, 4675, 1212], "to": [4565, 1083, 4740, 1212], "note": "the page-number box (hpos 4641, width 34) holds only the '5' (its OCR text is '5'); the zoom at 4x shows the '7' of the folio '57' standing beside it at ~4686-4729 and in no line, so the box is drawn round the whole printed number, edges on bare paper", "by": "model:deepseek-v4p1-flash-1214"}
+]}

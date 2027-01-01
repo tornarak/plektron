@@ -1,0 +1,403 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-287.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-287.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-287" HPOS="1170" VPOS="1170" WIDTH="3568" HEIGHT="5399"><TextLine ID="mz_2-287_l1" HPOS="2354" VPOS="1174" WIDTH="1218" HEIGHT="108" BASELINE="2358 1248 3572 1239" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3524 1178 3511 1174 2354 1178 2354 1183 2358 1248 2358 1282 3567 1274 3572 1239 3559 1191 3524 1178"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l2" HPOS="4539" VPOS="1170" WIDTH="182" HEIGHT="104" BASELINE="4543 1239 4721 1248" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4716 1191 4673 1187 4630 1178 4599 1170 4543 1170 4543 1239 4539 1265 4712 1274 4721 1248 4721 1196 4716 1191"/>
+                        </Shape>
+                        <String CONTENT="623"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l3" HPOS="1200" VPOS="1378" WIDTH="3538" HEIGHT="121" BASELINE="1200 1447 4738 1447" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1447 1200 1473 2020 1499 2024 1499 2128 1477 2397 1499 2401 1499 2406 1499 2462 1477 3741 1477 3776 1499 3780 1499 3784 1499 3789 1499 4734 1473 4738 1447 4734 1386 1200 1378 1200 1447"/>
+                        </Shape>
+                        <String CONTENT="its use for drilling holes; but it is certain that the Koryak, prior to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l4" HPOS="1200" VPOS="1495" WIDTH="3534" HEIGHT="108" BASELINE="1200 1568 4734 1568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1568 1200 1603 4734 1603 4734 1568 4734 1499 1200 1495 1200 1568"/>
+                        </Shape>
+                        <String CONTENT="introduction of iron, were already using either a stone or a bone bow-drill"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l5" HPOS="1196" VPOS="1629" WIDTH="3538" HEIGHT="117" BASELINE="1196 1689 4734 1689" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 1689 1196 1728 1907 1724 2015 1746 2020 1746 2371 1724 2553 1746 2557 1746 2562 1746 2566 1746 2596 1724 2791 1724 3134 1746 3138 1746 3637 1724 3871 1746 3875 1746 3880 1746 3884 1746 3914 1724 4326 1724 4673 1746 4677 1746 4682 1746 4734 1720 4734 1689 4729 1629 1196 1629 1196 1689"/>
+                        </Shape>
+                        <String CONTENT="to bore holes with. It may be supposed that the holes in stone ear-rings"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l6" HPOS="1200" VPOS="1750" WIDTH="893" HEIGHT="87" BASELINE="1200 1806 2093 1806" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1806 1200 1837 2093 1837 2093 1806 2093 1750 1200 1750 1200 1806"/>
+                        </Shape>
+                        <String CONTENT="must have been"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l7" HPOS="1196" VPOS="1850" WIDTH="910" HEIGHT="125" BASELINE="1200 1928 2106 1915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1928 1200 1958 1794 1975 1799 1975 1955 1954 2067 1971 2072 1971 2076 1971 2080 1971 2106 1949 2106 1915 2093 1850 1196 1867 1200 1928"/>
+                        </Shape>
+                        <String CONTENT="made by means of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l8" HPOS="1192" VPOS="1958" WIDTH="425" HEIGHT="117" BASELINE="1196 2036 1617 2045" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2036 1192 2067 1608 2075 1617 2045 1617 1980 1578 1958 1573 1958 1569 1958 1565 1958 1196 1971 1196 2036"/>
+                        </Shape>
+                        <String CONTENT="the drill."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l9" HPOS="1304" VPOS="2080" WIDTH="794" HEIGHT="143" BASELINE="1309 2171 2098 2162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1309 2171 1309 2192 1460 2223 1465 2223 1469 2223 1573 2192 1677 2223 1682 2223 1686 2223 1690 2223 1755 2188 1890 2218 1894 2218 2093 2184 2098 2162 2089 2106 1773 2106 1751 2084 1751 2080 1747 2080 1742 2080 1738 2080 1734 2080 1651 2106 1304 2101 1309 2171"/>
+                        </Shape>
+                        <String CONTENT="Fig. 146 repre-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l10" HPOS="1196" VPOS="2227" WIDTH="906" HEIGHT="87" BASELINE="1196 2283 2102 2283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2283 1196 2314 2102 2314 2102 2283 2102 2227 1196 2227 1196 2283"/>
+                        </Shape>
+                        <String CONTENT="sents a saw made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l11" HPOS="1200" VPOS="2314" WIDTH="898" HEIGHT="143" BASELINE="1205 2409 2098 2396" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 2409 1205 2431 1252 2457 1257 2457 1261 2457 1265 2457 1330 2431 1469 2452 1473 2452 1599 2426 1794 2452 1799 2452 2063 2448 2067 2448 2072 2448 2072 2444 2098 2413 2098 2396 2089 2340 1937 2314 1933 2314 1929 2314 1885 2335 1838 2314 1833 2314 1829 2314 1664 2340 1200 2331 1205 2409"/>
+                        </Shape>
+                        <String CONTENT="by the Reindeer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l12" HPOS="1192" VPOS="2435" WIDTH="901" HEIGHT="130" BASELINE="1196 2530 2093 2522" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2530 1196 2556 2085 2565 2093 2522 2085 2461 1946 2435 1942 2435 1937 2435 1933 2435 1898 2461 1682 2461 1647 2435 1643 2435 1638 2435 1634 2435 1630 2435 1625 2435 1582 2461 1209 2439 1205 2439 1200 2439 1196 2439 1196 2444 1192 2444 1196 2530"/>
+                        </Shape>
+                        <String CONTENT="Koryak for cutting"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l13" HPOS="1192" VPOS="2587" WIDTH="901" HEIGHT="91" BASELINE="1192 2647 2093 2647" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 2647 1192 2678 2093 2678 2093 2647 2093 2587 1192 2587 1192 2647"/>
+                        </Shape>
+                        <String CONTENT="reindeer-antlers. It"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l14" HPOS="1192" VPOS="2678" WIDTH="901" HEIGHT="117" BASELINE="1196 2769 2093 2756" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2769 1196 2795 2089 2782 2093 2756 2085 2699 1859 2678 1855 2678 1192 2699 1196 2769"/>
+                        </Shape>
+                        <String CONTENT="is made of sheet-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l15" HPOS="1192" VPOS="2821" WIDTH="906" HEIGHT="95" BASELINE="1192 2886 2098 2886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 2886 1192 2916 2098 2916 2098 2886 2098 2825 1192 2821 1192 2886"/>
+                        </Shape>
+                        <String CONTENT="iron by means of a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l16" HPOS="1187" VPOS="2916" WIDTH="911" HEIGHT="121" BASELINE="1192 3007 2098 2998" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3007 1192 3037 2098 3029 2098 2998 2089 2942 1695 2942 1643 2916 1638 2916 1634 2916 1630 2916 1625 2916 1595 2942 1218 2920 1213 2920 1209 2920 1205 2920 1205 2925 1187 2938 1192 3007"/>
+                        </Shape>
+                        <String CONTENT="file, after the pattern"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l17" HPOS="1192" VPOS="3046" WIDTH="901" HEIGHT="130" BASELINE="1196 3124 2093 3111" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 3124 1196 3150 1486 3176 1491 3176 1751 3172 1755 3172 1760 3172 1803 3141 1890 3167 1894 3167 1898 3167 2089 3146 2093 3111 2085 3050 1261 3046 1257 3046 1252 3046 1192 3068 1196 3124"/>
+                        </Shape>
+                        <String CONTENT="of imported steel"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l18" HPOS="1192" VPOS="3172" WIDTH="914" HEIGHT="125" BASELINE="1192 3241 2106 3241" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3241 1192 3276 1218 3293 1222 3293 1226 3293 1231 3297 1421 3297 1421 3293 1426 3293 1430 3293 1430 3289 1452 3271 1565 3293 1569 3293 1734 3271 1916 3293 1920 3293 1924 3293 1981 3271 2011 3293 2015 3293 2020 3293 2024 3293 2028 3293 2106 3267 2106 3241 2102 3172 1192 3180 1192 3241"/>
+                        </Shape>
+                        <String CONTENT="saws. The teeth of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l19" HPOS="1192" VPOS="3306" WIDTH="901" HEIGHT="112" BASELINE="1192 3362 2093 3362" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3362 1192 3384 1317 3414 1322 3414 1326 3414 1330 3414 1365 3388 1434 3410 1439 3410 1443 3410 1647 3388 1677 3414 1682 3414 1686 3414 1690 3418 1790 3418 1790 3414 1794 3414 1885 3388 2059 3414 2063 3414 2067 3414 2072 3414 2072 3410 2093 3388 2093 3362 2093 3306 1192 3306 1192 3362"/>
+                        </Shape>
+                        <String CONTENT="the saw are very"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l20" HPOS="1187" VPOS="3418" WIDTH="369" HEIGHT="96" BASELINE="1192 3483 1556 3475" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3483 1192 3514 1552 3509 1556 3475 1543 3418 1187 3423 1192 3483"/>
+                        </Shape>
+                        <String CONTENT="uneven."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l21" HPOS="1300" VPOS="3505" WIDTH="793" HEIGHT="130" BASELINE="1304 3605 2093 3592" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 3605 1304 3635 2089 3622 2093 3592 2085 3531 1894 3505 1890 3505 1885 3505 1816 3531 1686 3509 1682 3509 1486 3535 1317 3514 1313 3514 1309 3514 1304 3514 1304 3518 1300 3518 1304 3605"/>
+                        </Shape>
+                        <String CONTENT="Nearly the whole"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l22" HPOS="1183" VPOS="3626" WIDTH="910" HEIGHT="130" BASELINE="1187 3726 2093 3717" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3726 1187 3756 2089 3748 2093 3717 2085 3648 1825 3626 1820 3626 1816 3626 1812 3626 1786 3648 1755 3626 1751 3626 1747 3626 1742 3626 1738 3626 1734 3626 1699 3648 1486 3631 1482 3631 1478 3631 1395 3652 1270 3631 1265 3631 1261 3631 1183 3648 1187 3726"/>
+                        </Shape>
+                        <String CONTENT="of the Koryak black-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l23" HPOS="1183" VPOS="3752" WIDTH="910" HEIGHT="121" BASELINE="1187 3843 2093 3834" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3843 1187 3873 2089 3865 2093 3834 2085 3778 1794 3752 1790 3752 1786 3752 1781 3752 1755 3774 1708 3752 1703 3752 1699 3752 1695 3752 1617 3778 1317 3756 1313 3756 1183 3782 1187 3843"/>
+                        </Shape>
+                        <String CONTENT="smith’s work is con-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l24" HPOS="1196" VPOS="3878" WIDTH="893" HEIGHT="112" BASELINE="1196 3960 2089 3960" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 3960 1196 3990 2089 3986 2089 3960 2089 3904 1929 3878 1924 3878 1920 3878 1872 3899 1747 3878 1742 3878 1738 3878 1677 3904 1443 3904 1421 3882 1421 3878 1417 3878 1413 3878 1408 3878 1196 3895 1196 3960"/>
+                        </Shape>
+                        <String CONTENT="fined to the iron"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l25" HPOS="1187" VPOS="3999" WIDTH="898" HEIGHT="126" BASELINE="1192 4077 2085 4068" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 4077 1192 4099 1309 4125 1313 4125 1517 4099 1625 4125 1630 4125 1634 4125 1790 4121 1794 4121 1799 4121 1799 4116 1825 4094 2037 4121 2041 4121 2046 4121 2050 4121 2085 4094 2085 4068 2076 4016 1213 3999 1209 3999 1205 3999 1200 3999 1200 4003 1187 4012 1192 4077"/>
+                        </Shape>
+                        <String CONTENT="tools above de-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l26" HPOS="1187" VPOS="4116" WIDTH="898" HEIGHT="109" BASELINE="1187 4199 2085 4199" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4199 1187 4220 2080 4225 2085 4199 2085 4134 1981 4116 1976 4116 1972 4116 1881 4138 1833 4116 1829 4116 1825 4116 1708 4138 1651 4116 1647 4116 1643 4116 1526 4138 1478 4116 1473 4116 1469 4116 1465 4116 1395 4138 1326 4116 1322 4116 1317 4116 1187 4138 1187 4199"/>
+                        </Shape>
+                        <String CONTENT="scribed. I should"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l27" HPOS="1187" VPOS="4229" WIDTH="898" HEIGHT="126" BASELINE="1192 4316 2085 4324" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 4316 1187 4346 2076 4355 2085 4324 2080 4259 1773 4233 1768 4233 1764 4233 1673 4255 1630 4229 1625 4229 1621 4229 1617 4229 1612 4229 1608 4229 1573 4251 1439 4229 1434 4229 1192 4246 1192 4316"/>
+                        </Shape>
+                        <String CONTENT="mention, in addition,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l28" HPOS="1187" VPOS="4359" WIDTH="906" HEIGHT="126" BASELINE="1192 4437 2093 4428" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 4437 1192 4467 2059 4485 2063 4485 2067 4485 2072 4485 2093 4463 2093 4428 2085 4359 1213 4359 1209 4359 1205 4359 1200 4359 1200 4363 1187 4372 1192 4437"/>
+                        </Shape>
+                        <String CONTENT="the manufacture of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l29" HPOS="1192" VPOS="4485" WIDTH="897" HEIGHT="108" BASELINE="1192 4558 2089 4558" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 4558 1192 4593 2089 4593 2089 4558 2089 4502 1192 4485 1192 4558"/>
+                        </Shape>
+                        <String CONTENT="kettles from impor-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l30" HPOS="1192" VPOS="4619" WIDTH="888" HEIGHT="108" BASELINE="1192 4675 2080 4675" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 4675 1192 4710 1209 4727 1213 4727 1218 4727 1222 4727 1356 4706 1491 4727 1495 4727 2080 4706 2080 4675 2080 4619 1192 4619 1192 4675"/>
+                        </Shape>
+                        <String CONTENT="ted sheet-iron by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l31" HPOS="1205" VPOS="4719" WIDTH="871" HEIGHT="121" BASELINE="1205 4801 2076 4801" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4801 1205 4840 2076 4840 2076 4801 2076 4745 1205 4719 1205 4801"/>
+                        </Shape>
+                        <String CONTENT="Koryak artisans."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l32" HPOS="1205" VPOS="4840" WIDTH="888" HEIGHT="130" BASELINE="1205 4918 2093 4918" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4918 1205 4948 1226 4966 1231 4966 1235 4966 1239 4970 1426 4970 1426 4966 1430 4966 1434 4966 1434 4961 1456 4944 2059 4966 2063 4966 2067 4966 2072 4966 2093 4944 2093 4918 2093 4862 1205 4840 1205 4918"/>
+                        </Shape>
+                        <String CONTENT="They beat these"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l33" HPOS="1192" VPOS="4966" WIDTH="897" HEIGHT="99" BASELINE="1192 5035 2089 5035" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5035 1192 5065 2089 5065 2089 5035 2089 4979 1192 4966 1192 5035"/>
+                        </Shape>
+                        <String CONTENT="kettles out with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l34" HPOS="1187" VPOS="5087" WIDTH="902" HEIGHT="104" BASELINE="1192 5161 2089 5148" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5161 1192 5191 2085 5178 2089 5148 2080 5091 1187 5087 1192 5161"/>
+                        </Shape>
+                        <String CONTENT="hammers, and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l35" HPOS="1192" VPOS="5200" WIDTH="897" HEIGHT="117" BASELINE="1192 5273 2089 5273" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5273 1192 5317 2089 5317 2089 5273 2089 5213 1192 5200 1192 5273"/>
+                        </Shape>
+                        <String CONTENT="bottoms are fastened"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l36" HPOS="1187" VPOS="5330" WIDTH="902" HEIGHT="108" BASELINE="1192 5386 2089 5395" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5386 1187 5425 1192 5429 1196 5429 1196 5434 1200 5434 1205 5434 1209 5434 1330 5412 1604 5434 1608 5434 1612 5434 1617 5434 1643 5412 1799 5438 1803 5438 2085 5412 2089 5395 2085 5338 1192 5330 1192 5386"/>
+                        </Shape>
+                        <String CONTENT="on with mortise-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l37" HPOS="1187" VPOS="5447" WIDTH="902" HEIGHT="99" BASELINE="1187 5516 2089 5516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5516 1187 5546 2089 5546 2089 5516 2089 5455 1187 5447 1187 5516"/>
+                        </Shape>
+                        <String CONTENT="locks, in imitation"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l38" HPOS="1179" VPOS="5564" WIDTH="906" HEIGHT="108" BASELINE="1183 5633 2085 5624" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5633 1183 5672 2080 5663 2085 5624 2072 5564 1179 5568 1183 5633"/>
+                        </Shape>
+                        <String CONTENT="of the imported ket-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l39" HPOS="1183" VPOS="5698" WIDTH="3529" HEIGHT="95" BASELINE="1183 5754 4712 5754" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5754 1183 5789 4708 5793 4712 5754 4695 5698 1183 5698 1183 5754"/>
+                        </Shape>
+                        <String CONTENT="tles, so that they arew ell suited for cooking-purposes. They do not make tin"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l40" HPOS="1179" VPOS="5811" WIDTH="3542" HEIGHT="112" BASELINE="1183 5871 4721 5880" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5871 1179 5897 1300 5923 1304 5923 4716 5906 4721 5880 4716 5819 1183 5811 1183 5871"/>
+                        </Shape>
+                        <String CONTENT="teapots, as they cannot solder on the spouts. The blacksmiths also make"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l41" HPOS="1183" VPOS="5928" WIDTH="3529" HEIGHT="117" BASELINE="1183 5993 4712 6006" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5993 1183 6045 4708 6045 4712 6006 4699 5936 1183 5928 1183 5993"/>
+                        </Shape>
+                        <String CONTENT="pick-axes for picking ice-holes, marline-spikes, awls for sewing dog’s harness,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l42" HPOS="1179" VPOS="6032" WIDTH="3529" HEIGHT="117" BASELINE="1183 6114 4708 6110" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 6114 1183 6149 4703 6144 4708 6110 4699 6040 1647 6032 1643 6032 1179 6053 1183 6114"/>
+                        </Shape>
+                        <String CONTENT="scrapers for dressing skins,¹ paring-chisels, bracelets, and needle-holders.²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l43" HPOS="1391" VPOS="6192" WIDTH="559" HEIGHT="91" BASELINE="1391 6244 1950 6244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 6244 1391 6283 1950 6283 1950 6244 1950 6192 1391 6192 1391 6244"/>
+                        </Shape>
+                        <String CONTENT="¹ See Fig. 189, a."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l44" HPOS="1391" VPOS="6261" WIDTH="3334" HEIGHT="113" BASELINE="1395 6326 4725 6335" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 6326 1391 6361 4716 6374 4725 6335 4725 6274 1395 6261 1395 6326"/>
+                        </Shape>
+                        <String CONTENT="² See also iron fish-hook (Fig. 79, p. 534), harpoon and arrow heads (pp. 546, 559), bird-dart (Fig. 95,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l45" HPOS="1170" VPOS="6352" WIDTH="2263" HEIGHT="104" BASELINE="1174 6417 3433 6409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 6417 1174 6452 3424 6456 3433 6409 3420 6352 1170 6357 1174 6417"/>
+                        </Shape>
+                        <String CONTENT="p. 558), armor (p. 562), picks (p. 578), and ice-creepers (Fig. 30, p. 605)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-287_l46" HPOS="1179" VPOS="6474" WIDTH="1582" HEIGHT="95" BASELINE="1179 6530 2761 6530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 6530 1179 6569 2761 6569 2761 6530 2761 6474 1179 6474 1179 6530"/>
+                        </Shape>
+                        <String CONTENT="79—JESUP NORTH PACIFIC EXPED., VOL. VI, PART 2."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

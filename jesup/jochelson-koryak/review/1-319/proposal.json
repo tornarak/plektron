@@ -1,0 +1,167 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "275"
+  },
+  "2": {
+   "text": "with the whale approached the shore, she said to her father-in-law, “Come to"
+  },
+  "3": {
+   "text": "the storehouse with me.” The two went into the storehouse, and Yiñeˊa-ñeˊut",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "the storehouse with me.” The two went into the storehouse, and {Yin~e'a-n~e'ut}"
+  },
+  "4": {
+   "text": "pulled out from the bags that she had brought from home, hatchets, knives,"
+  },
+  "5": {
+   "text": "coats of fawn-skins with fur trimmings, embroidered and beaded edges, and"
+  },
+  "6": {
+   "text": "put them on the women who were there. She herself put on a dancing-suit"
+  },
+  "7": {
+   "text": "with rich fur trimmings and magnificent embroidery. Thereupon the women"
+  },
+  "8": {
+   "text": "accompanied Yiñeˊa-ñeˊut to the shore to meet the whale with dances.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "accompanied {Yin~e'a-n~e'ut} to the shore to meet the whale with dances."
+  },
+  "9": {
+   "text": "The skin boats landed, the whale was hauled up on the shore, and the"
+  },
+  "10": {
+   "text": "women stopped dancing and singing. Then everybody, with knives in their"
+  },
+  "11": {
+   "text": "hands, crowded around the whale, and began to cut it up. Only Fog-Man"
+  },
+  "12": {
+   "text": "and his wife were sitting aside. The people called to him, “Fog-Man, we are"
+  },
+  "13": {
+   "text": "carving the whale, come join us!” but he replied, “Let the people cut for"
+  },
+  "14": {
+   "text": "themselves, there will be enough left for me.” Soon another skin boat full"
+  },
+  "15": {
+   "text": "of people came in sight. They landed, and joined in cutting up the whale."
+  },
+  "16": {
+   "text": "Fog-Man shouted from his place, “Let the new-comers cut plenty for them-"
+  },
+  "17": {
+   "text": "selves, let them fill their skin boat.”"
+  },
+  "18": {
+   "text": "At that time Yiñeˊa-ñeˊut went to look after her daughter. She returned,",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "At that time {Yin~e'a-n~e'ut} went to look after her daughter. She returned,"
+  },
+  "19": {
+   "text": "and said to Fog-Man, “Our daughter is thirsty. Go to the boat of the people"
+  },
+  "20": {
+   "text": "who have just arrived, and get some fresh water there. They always keep"
+  },
+  "21": {
+   "text": "a supply of it.” Fog-Man ran down to the boat, and saw a girl standing in"
+  },
+  "22": {
+   "text": "the water, holding the boat. She would not come up to the shore. Fog-Man"
+  },
+  "23": {
+   "text": "said to her, “Push the boat farther up the beach. I want to get some fresh"
+  },
+  "24": {
+   "text": "water from the bucket.” The girl did not say a word in reply. He took"
+  },
+  "25": {
+   "text": "her by the shoulder, intending to draw the boat nearer; but she shouted to"
+  },
+  "26": {
+   "text": "her brothers, “Come here! Fog-Man has assaulted me.” The girl’s brothers"
+  },
+  "27": {
+   "text": "stopped cutting the whale, ran down to the shore, tied Fog-Man, threw him"
+  },
+  "28": {
+   "text": "into the boat, and went off to sea. He had only time to call to his mother,"
+  },
+  "29": {
+   "text": "“Take care of your daughter-in-law.”"
+  },
+  "30": {
+   "text": "The people in the skin boat took Fog-Man to their house, on the other"
+  },
+  "31": {
+   "text": "side of the sea. The girl whom Fog-Man had touched was called Driftwood-"
+  },
+  "32": {
+   "text": "Woman (Yoˊm-ña). When the skin boat landed, her older brother, Strong-One",
+   "native": "Yoˊm-ña",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "Woman ({?Yo'm-n~a}). When the skin boat landed, her older brother, Strong-One",
+   "second": {
+    "15": {
+     "read": "(Yoˊm-ña).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "33": {
+   "text": "(Aˊn˙qiw), said to Fog-Man, “You insulted the girl: now you have to marry",
+   "native": "Aˊn˙qiw",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+   "as_typed": "({?A'n*qiw}), said to Fog-Man, “You insulted the girl: now you have to marry",
+   "second": {
+    "7": {
+     "read": "(Aˊn˙qiw),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "her.” Fog-Man answered, “Well, I will take her: how can I get away from"
+  },
+  "35": {
+   "text": "you, now that I am on this side of the sea?” Thus Fog-Man lived at Strong-"
+  },
+  "36": {
+   "text": "One’s house."
+  },
+  "37": {
+   "text": "After Fog-Man had been carried off by strangers, his father took care"
+  },
+  "38": {
+   "text": "of the whale, and celebrated the festival of sending it home. Then he said"
+  },
+  "39": {
+   "text": "to his people, “Let us go along the trail leading to Big-Raven’s house. Let"
+  },
+  "40": {
+   "text": "the women gather berries.” They got ready and started off in a skin boat"
+  },
+  "41": {
+   "text": "in the direction of Big-Raven’s village."
+  },
+  "42": {
+   "text": "At this time, Strong-One also made up his mind to take a trip in the"
+  },
+  "43": {
+   "text": "direction of Big-Raven’s village for the purpose of gathering a supply of roots"
+  }
+ }
+}

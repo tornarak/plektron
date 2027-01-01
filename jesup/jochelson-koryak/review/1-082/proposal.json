@@ -1,0 +1,90 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "58 JOCHELSON, THE KORYAK.",
+   "as_printed": {
+    "KORYAK.": "a full stop is printed after KORYAK at the end of the running title"
+   },
+   "second": {
+    "86": {
+     "read": "KORYAK.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "34": {
+     "read": "58 JOCHELSON, THE",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "1": {
+   "text": "The Koryak drum approaches the Asiatic drum, but its handle is not of"
+  },
+  "2": {
+   "text": "metal: it does not form a cross, and is not placed in the centre, but nearer"
+  },
+  "3": {
+   "text": "to the lower edge. All asymmetrical drums are held (in the left hand) in"
+  },
+  "4": {
+   "text": "such a way that the wider part of the oval points upward. Since the handle"
+  },
+  "5": {
+   "text": "of the Koryak drum is not in the centre, it is held, when being beaten, in a"
+  },
+  "6": {
+   "text": "slanting position, so that the stick strikes at"
+  },
+  "7": {
+   "text": "the lower part of the membrane. Other Asiatic"
+  },
+  "8": {
+   "text": "drums are mostly struck in the centre."
+  },
+  "9": {
+   "text": "On the American Continent, proceeding"
+  },
+  "10": {
+   "text": "from the Eskimo southward, we find among"
+  },
+  "11": {
+   "text": "the Indians small, round, broad-rimmed drums used for purposes of shamanism,"
+  },
+  "12": {
+   "text": "as well as in dancing-houses."
+  },
+  "13": {
+   "text": "It is interesting to note, that, according to Potanin’s description,¹ the"
+  },
+  "14": {
+   "text": "drums of northwestern Mogolia and those of the natives of the Russian part",
+   "misprint": {
+    "Mogolia": "Mongolia"
+   }
+  },
+  "15": {
+   "text": "of the Altai Mountains have not the egg-shaped form common to East Siberian"
+  },
+  "16": {
+   "text": "drums. They are round, and not large in size. Fig. 25 represents both sides"
+  },
+  "17": {
+   "text": "of an Altai drum, according to Mr. Potanin.² Circles and crosses representing"
+  },
+  "18": {
+   "text": "drums, and other curved lines, are drawn upon the outer and inner sides of"
+  },
+  "19": {
+   "text": "the membrane. Some Altai drums have drawings of animals, like those on"
+  },
+  "20": {
+   "text": "¹ Potanin, IV, pp. 44, 679."
+  },
+  "21": {
+   "text": "² Ibid., Plate XIII, Figs. 68, 69."
+  }
+ }
+}

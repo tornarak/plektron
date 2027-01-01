@@ -1,0 +1,9 @@
+{"ref": "1-109",
+ "reviewed": {"file": "mz/zones/koryak-1-109.xml", "bands_sha256": "3fbb619f049a43a6767445dde98277ec1f2882c5dc028ae3c26f2bf68b388339",
+              "lines_sha256": "552a3c8c563f7a35bc3690eadad1927cbe84b6dd60a37d758e8b3d09194f2266"},
+ "bands": 7,
+ "edits": [
+   {"op": "add-line", "x0": 4598, "y0": 1114, "x1": 4694, "y1": 1186, "why": "the page number 79 at the running head is printed ink in no line (unlined row); the convention puts a page number that is in no line into a line, and it falls inside RunningTitleZone band 1 (y 1050-1233)"}
+ ],
+ "notes": [],
+ "questions": []}

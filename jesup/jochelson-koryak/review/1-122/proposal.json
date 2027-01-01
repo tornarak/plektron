@@ -1,0 +1,187 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "90",
+   "note": "small speck right of the folio in the blank; not type",
+   "class": "artifact"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "tales he is not called by his usual name, Eᵋˊg̣ɪḷñɪn, but Umyaˊɪlhɪn (“broad-soled",
+   "native": "Eᵋˊg̣ɪḷñɪn Umyaˊɪlhɪn",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ḷ = l+U+0323 | ñ = n+U+0303",
+   "doubt": {
+    "Eᵋˊg̣ɪḷñɪn": "superscript keyed ᵋ; the shape may be ᵉ (U+1D49)"
+   },
+   "meaning": {
+    "Umyaˊɪlhɪn": "broad-soled one"
+   },
+   "second": {
+    "57": {
+     "read": "Eᵋˊg̣ɪḷñɪn,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "one”) or Ñaˊiñɪnosaᵋn (“one who keeps himself outside”).",
+   "native": "Ñaˊiñɪnosaᵋn",
+   "resolved": "Ñ = N+U+0303 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ᵋ = U+1D4B",
+   "doubt": {
+    "Ñaˊiñɪnosaᵋn": "superscript keyed ᵋ; the shape may be ᵉ (U+1D49)"
+   },
+   "meaning": {
+    "Ñaˊiñɪnosaᵋn": "one who keeps himself outside"
+   },
+   "second": {
+    "27": {
+     "read": "Ñaˊiñɪnosaᵋn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "After having killed a wolf, the Reindeer Koryak slaughter a reindeer,"
+  },
+  "5": {
+   "text": "cut off its head, and put its body, with that of the killed wolf, on a platform"
+  },
+  "6": {
+   "text": "raised on posts. The reindeer-head is placed so as to face eastward. It is"
+  },
+  "7": {
+   "text": "a sacrifice to The-One-on-High, who is thus asked not to permit the wolf to"
+  },
+  "8": {
+   "text": "attack the herd. Special food is prepared in the evening, and the wolf is fed."
+  },
+  "9": {
+   "text": "The night is spent without sleep, in beating the drum and dancing to entertain"
+  },
+  "10": {
+   "text": "the wolf, lest his relatives come and take revenge. Beating the drum, and"
+  },
+  "11": {
+   "text": "addressing themselves to the wolf, the people say, “Be well!” (Nɪmeˊleu",
+   "native": "Nɪmeˊleu",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "second": {
+    "93": {
+     "read": "(Nɪmeˊleu",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "g̣atvaˊñvota!) and addressing The-One-on-High, they say, “Be good, do not",
+   "native": "g̣atvaˊñvota",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ñ = n+U+0303",
+   "second": {
+    "9": {
+     "read": "g̣atvaˊñvota!)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "make the wolf bad!”"
+  },
+  "14": {
+   "text": "Practices in Connection with Fox-Hunting. — When a captured fox is"
+  },
+  "15": {
+   "text": "brought into the house, it is soothed like a child. While pulling off its skin,"
+  },
+  "16": {
+   "text": "and cutting the joints of the legs, they say in a pitiful tone, “Eh, what a lean"
+  },
+  "17": {
+   "text": "one!” to which some one replies for the fox, “I will soon send you a gray fox.”"
+  },
+  "18": {
+   "text": "A grass mat is put around the body like a coat. The male fox is given a"
+  },
+  "19": {
+   "text": "little wooden knife, and the female a thimble and needle-case; then it is placed"
+  },
+  "20": {
+   "text": "on the platform of the storehouse."
+  },
+  "21": {
+   "text": "SACRIFICES."
+  },
+  "22": {
+   "text": "The sacrifices offered by the Koryak to the supreme and other super-"
+  },
+  "23": {
+   "text": "natural beings may be divided into two classes, — bloody and bloodless ones."
+  },
+  "24": {
+   "text": "It is remarkable, that, among the tribes of the northwestern part of North"
+  },
+  "25": {
+   "text": "America, we find only bloodless offerings to the deities, consisting of food,"
+  },
+  "26": {
+   "text": "ornaments, and other trifling gifts.¹ These sacrifices, however, play a secondary"
+  },
+  "27": {
+   "text": "part. Among the Eskimo, the most effective means of guarding against mis-"
+  },
+  "28": {
+   "text": "fortune consists in the observance of various taboos; and a frank confession"
+  },
+  "29": {
+   "text": "by the person who transgressed a taboo² serves as the best propitiatory"
+  },
+  "30": {
+   "text": "measure. Among the Indians, purification, prayers, and incantations are the"
+  },
+  "31": {
+   "text": "most effective means of gaining the good-will of the supernatural powers. Of"
+  },
+  "32": {
+   "text": "course we find all these among the Koryak also; but sacrifices play the most"
+  },
+  "33": {
+   "text": "conspicuous part in their religious life. It seems justifiable to assume that"
+  },
+  "34": {
+   "text": "bloody sacrifices are connected with the pastoral life of the Reindeer tribes,"
+  },
+  "35": {
+   "text": "just as we find the same custom among the cattle-raising tribes of Siberia"
+  },
+  "36": {
+   "text": "generally, and among the Reindeer peoples in the north of Siberia, as the"
+  },
+  "37": {
+   "text": "Samoyed and Ostyak. It is probably not a mere accident that in the myths"
+  },
+  "38": {
+   "text": "recorded by me, mostly offerings of reindeer are mentioned;³ but at present"
+  },
+  "39": {
+   "text": "¹ See Boas, Baffin-Land Eskimo, pp. 129, 146; Teit, pp. 344, 345; Boas, Bella Coola Indians, p. 29."
+  },
+  "40": {
+   "text": "² Boas, Baffin-Land Eskimo, p. 147."
+  },
+  "41": {
+   "text": "³ A dog-sacrifice is mentioned in but one tale, No. 92. It should be noted that the tales do not mention"
+  },
+  "42": {
+   "text": "at all sacrifices to evil spirits (kalau).",
+   "native": "kalau",
+   "meaning": {
+    "kalau": "evil spirits"
+   }
+  }
+ }
+}

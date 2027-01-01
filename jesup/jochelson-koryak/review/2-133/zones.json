@@ -1,0 +1,11 @@
+{"ref": "2-133",
+ "reviewed": {"file": "mz/zones/koryak-2-133.xml", "bands_sha256": "64591d1f16cda92f03c40dff093b0a47840bfbfe5e04f18168c1d6f14de8ccf1",
+              "lines_sha256": "18069731b6760b3e870997fd967f398010e48e251014b12b929737b62b725041"},
+ "bands": 7,
+ "edits": [
+   {"op": "box-line", "line": 1, "x0": 4490, "y0": 1170, "x1": 4655, "y1": 1305,
+    "why": "the folio's ink is wider than line 1's box and outside it; one box round the whole page number"},
+   {"op": "drop-line", "line": 2, "why": "second box over the same printed page number, already covered by line 1's whole box"}
+ ],
+ "notes": [],
+ "questions": []}

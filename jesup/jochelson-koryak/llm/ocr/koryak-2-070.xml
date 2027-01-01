@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-070.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-070.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-070" HPOS="1170" VPOS="1191" WIDTH="3585" HEIGHT="5209"><TextLine ID="mz_2-070_l1" HPOS="1183" VPOS="1191" WIDTH="225" HEIGHT="122" BASELINE="1187 1252 1408 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 1204 1187 1252 1183 1274 1291 1313 1296 1313 1300 1313 1304 1313 1404 1282 1408 1261 1408 1200 1200 1191 1187 1204"/>
+                        </Shape>
+                        <String CONTENT="442"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l2" HPOS="2354" VPOS="1191" WIDTH="1213" HEIGHT="104" BASELINE="2354 1261 3567 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3541 1191 2354 1191 2354 1261 2354 1295 3567 1295 3567 1261 3567 1209 3541 1191"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l3" HPOS="1183" VPOS="1365" WIDTH="3546" HEIGHT="134" BASELINE="1187 1464 4729 1451" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3780 1365 3776 1365 3771 1365 3689 1386 3637 1365 3632 1365 3628 1365 3624 1365 3533 1391 2770 1369 2765 1369 2640 1391 2570 1369 2566 1369 2562 1369 2557 1369 2553 1369 2523 1391 2367 1369 2362 1369 2358 1369 2354 1369 2310 1395 2024 1373 2020 1373 2015 1373 1924 1395 1881 1373 1877 1373 1872 1373 1660 1395 1599 1373 1595 1373 1591 1373 1387 1395 1265 1373 1261 1373 1257 1373 1183 1395 1187 1464 1187 1499 4725 1486 4729 1451 4721 1391 4508 1391 4473 1365 4469 1365 4465 1365 4460 1365 4456 1365 4417 1386 4374 1365 4369 1365 4365 1365 4196 1386 4166 1365 4161 1365 4157 1365 4153 1365 4040 1386 3932 1365 3927 1365 3923 1365 3862 1386 3784 1365 3780 1365"/>
+                        </Shape>
+                        <String CONTENT="villages (37-42) of Alut (Russian Olutorsk, Олюторскъ), ɪḷir (Russian Kultusno"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l4" HPOS="1183" VPOS="1490" WIDTH="3542" HEIGHT="143" BASELINE="1187 1573 4725 1581" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 1573 1183 1607 1213 1629 1218 1629 1222 1629 1226 1629 1231 1629 1304 1607 1742 1629 1747 1629 1933 1607 1981 1629 1985 1629 1989 1629 2913 1607 2952 1633 2956 1633 2960 1633 2965 1633 3312 1612 3650 1633 3654 1633 4595 1612 4673 1633 4677 1633 4682 1633 4686 1633 4690 1633 4721 1607 4725 1581 4721 1521 4482 1495 4478 1495 4356 1516 4278 1495 4274 1495 3875 1495 3871 1495 3867 1495 3793 1516 3602 1495 3598 1495 3593 1495 3550 1516 3390 1495 3385 1495 3247 1516 3190 1495 3186 1495 3182 1495 3177 1495 3095 1516 2700 1490 2696 1490 2510 1512 2427 1490 2423 1490 2419 1490 2414 1490 2354 1516 1586 1516 1547 1490 1543 1490 1539 1490 1534 1490 1530 1490 1526 1490 1500 1512 1469 1490 1465 1490 1460 1490 1456 1490 1187 1508 1187 1573"/>
+                        </Shape>
+                        <String CONTENT="or Kultusnoye, Култусное), Tɪḷḷɪran (Russian Tilechiki, Тилечики), Vetvey"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l5" HPOS="1179" VPOS="1607" WIDTH="3555" HEIGHT="130" BASELINE="1183 1707 4734 1694" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1707 1183 1737 4729 1724 4734 1694 4725 1633 4578 1607 4573 1607 4569 1607 4565 1607 4534 1633 4356 1633 4326 1607 4322 1607 4317 1607 4313 1607 4309 1607 4304 1607 4274 1633 4101 1633 4049 1607 4044 1607 4040 1607 4036 1607 4031 1607 4001 1629 3767 1607 3763 1607 3650 1629 3554 1607 3550 1607 3546 1607 3299 1633 2544 1612 2540 1612 2536 1612 2466 1633 2410 1612 2406 1612 2401 1612 2254 1638 2098 1616 2093 1616 1799 1638 1651 1616 1647 1616 1643 1616 1586 1638 1556 1616 1552 1616 1547 1616 1218 1616 1213 1616 1209 1616 1205 1616 1179 1633 1183 1707"/>
+                        </Shape>
+                        <String CONTENT="(Ветвей), Vivnɪk (Вывнуки), Kičhɪn (Russian Kichiga, Кичига), and Tɪmḷatɪ"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l6" HPOS="1179" VPOS="1728" WIDTH="3555" HEIGHT="130" BASELINE="1183 1828 4734 1815" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1828 1183 1858 4729 1845 4734 1815 4721 1741 3732 1750 3667 1728 3663 1728 3658 1728 3511 1754 3372 1733 3368 1733 3364 1733 3359 1733 3333 1754 3281 1733 3277 1733 3273 1733 3268 1733 3221 1754 3173 1733 3169 1733 3164 1733 3030 1754 2900 1733 2895 1733 2891 1733 2887 1733 2856 1754 2497 1733 2492 1733 2488 1733 2432 1754 1976 1737 1972 1737 1968 1737 1890 1759 1773 1737 1768 1737 1660 1759 1634 1737 1630 1737 1625 1737 1218 1737 1213 1737 1209 1737 1205 1737 1179 1754 1183 1828"/>
+                        </Shape>
+                        <String CONTENT="(Тымлаты). To the group of Alutor Koryak belong also a certain number of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l7" HPOS="1183" VPOS="1880" WIDTH="1565" HEIGHT="100" BASELINE="1183 1941 2748 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1941 1183 1980 2748 1967 2748 1941 2748 1880 1183 1880 1183 1941"/>
+                        </Shape>
+                        <String CONTENT="people who wander with reindeer."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l8" HPOS="1400" VPOS="1980" WIDTH="3338" HEIGHT="130" BASELINE="1404 2058 4738 2049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 2058 1404 2088 2063 2088 2093 2110 2098 2110 2102 2110 2106 2110 2588 2088 2813 2110 2817 2110 3078 2084 3173 2106 3177 2106 3182 2106 3186 2106 3264 2084 3394 2106 3398 2106 3654 2084 4556 2106 4560 2106 4565 2106 4569 2106 4604 2084 4686 2106 4690 2106 4695 2106 4699 2106 4703 2106 4738 2080 4738 2049 4725 1980 1400 1988 1404 2058"/>
+                        </Shape>
+                        <String CONTENT="The data on the Alutor Koryak at my disposal belong to two lines of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l9" HPOS="1179" VPOS="2093" WIDTH="3550" HEIGHT="121" BASELINE="1183 2184 4729 2171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2184 1183 2214 4725 2201 4729 2171 4721 2114 3684 2093 3680 2093 3528 2119 1179 2119 1183 2184"/>
+                        </Shape>
+                        <String CONTENT="information. The census of 1897 enumerates them by clans, according to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l10" HPOS="1187" VPOS="2214" WIDTH="3057" HEIGHT="117" BASELINE="1187 2301 4244 2301" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2301 1187 2331 4244 2331 4244 2301 4244 2240 3039 2214 3034 2214 2679 2236 2440 2214 2436 2214 2432 2214 2358 2236 2158 2214 2154 2214 2037 2236 1916 2214 1911 2214 1712 2236 1556 2214 1552 2214 1447 2236 1313 2214 1309 2214 1187 2236 1187 2301"/>
+                        </Shape>
+                        <String CONTENT="written information of Mr. Patkanov, and Mr. Bogoras by villages."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l11" HPOS="1395" VPOS="2331" WIDTH="3091" HEIGHT="121" BASELINE="1400 2422 4486 2409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 2422 1400 2452 4482 2439 4486 2409 4478 2353 3455 2331 3450 2331 3446 2331 3442 2331 3403 2353 1434 2340 1430 2340 1426 2340 1421 2340 1395 2353 1400 2422"/>
+                        </Shape>
+                        <String CONTENT="According to the census of 1897, we have the following clans: —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l12" HPOS="1391" VPOS="2444" WIDTH="3338" HEIGHT="151" BASELINE="1395 2548 4729 2530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 2548 1395 2574 2028 2574 2093 2595 2098 2595 2102 2595 2562 2569 2869 2591 2874 2591 2878 2591 2882 2591 2913 2565 3667 2565 3815 2587 3819 2587 3823 2587 3828 2587 3858 2565 4725 2565 4729 2530 4721 2470 4083 2470 4031 2444 4027 2444 4023 2444 3884 2470 3385 2448 3381 2448 3377 2448 3333 2470 3273 2448 3268 2448 3264 2448 3260 2448 3190 2470 3069 2448 3065 2448 2939 2474 2835 2452 2830 2452 2713 2474 2067 2457 2063 2457 2059 2457 2054 2457 2024 2478 1439 2457 1434 2457 1430 2457 1426 2457 1391 2474 1395 2548"/>
+                        </Shape>
+                        <String CONTENT="Alutor Clan (Олюторскій родъ), which includes 117 sedentary persons"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l13" HPOS="1170" VPOS="2574" WIDTH="3555" HEIGHT="117" BASELINE="1174 2665 4725 2656" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 2665 1174 2691 4721 2682 4725 2656 4716 2591 2939 2574 2934 2574 2930 2574 2843 2600 1170 2600 1174 2665"/>
+                        </Shape>
+                        <String CONTENT="(61 men, 56 women) and 81 nomads (43 men, 38 women), a total of 198"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l14" HPOS="1183" VPOS="2721" WIDTH="3546" HEIGHT="108" BASELINE="1183 2782 4729 2782" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2782 1183 2829 4729 2808 4729 2782 4729 2721 1183 2721 1183 2782"/>
+                        </Shape>
+                        <String CONTENT="persons. Of the sedentary people, 101 (52 men, 49 women) lived in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l15" HPOS="1183" VPOS="2812" WIDTH="2861" HEIGHT="139" BASELINE="1183 2899 4044 2899" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2899 1183 2925 1617 2951 1621 2951 1786 2929 2150 2929 2176 2951 2180 2951 2184 2951 2189 2951 3723 2929 3958 2951 3962 2951 3966 2951 4044 2925 4044 2899 4044 2838 3381 2812 3377 2812 3372 2812 3286 2834 3225 2812 3221 2812 3216 2812 3212 2812 3138 2834 2973 2812 2969 2812 2965 2812 2917 2838 2254 2838 2202 2812 2197 2812 2193 2812 2189 2812 2150 2834 2106 2812 2102 2812 2098 2812 1994 2834 1942 2812 1937 2812 1933 2812 1929 2812 1924 2812 1924 2816 1903 2838 1625 2838 1504 2812 1500 2812 1395 2834 1239 2812 1235 2812 1231 2812 1183 2834 1183 2899"/>
+                        </Shape>
+                        <String CONTENT="Alut village, and 16 (9 men, 7 women) in the Kičhɪn village."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l16" HPOS="1391" VPOS="2929" WIDTH="3343" HEIGHT="126" BASELINE="1395 3020 4734 3011" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 3020 1395 3055 4729 3046 4734 3011 4725 2955 4114 2955 4053 2929 4049 2929 4044 2929 4040 2929 4036 2929 4005 2955 3736 2955 3667 2929 3663 2929 3658 2929 3654 2929 3567 2951 3424 2929 3420 2929 3199 2951 3065 2929 3060 2929 2943 2955 2856 2933 2852 2933 2848 2933 2731 2955 2206 2933 2202 2933 2080 2955 1955 2933 1950 2933 1391 2951 1395 3020"/>
+                        </Shape>
+                        <String CONTENT="Kultusno Clan (Култусный родъ), which consists of 202 sedentary persons"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l17" HPOS="1174" VPOS="3072" WIDTH="3547" HEIGHT="121" BASELINE="1179 3146 4721 3133" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 3146 1179 3172 2189 3193 2193 3193 2410 3167 2531 3189 2536 3189 2540 3189 2635 3167 3004 3167 3034 3189 3039 3189 3043 3189 3047 3189 3208 3167 3411 3189 3416 3189 3606 3163 3936 3185 3940 3185 4044 3163 4213 3185 4218 3185 4716 3163 4721 3133 4708 3072 1174 3081 1179 3146"/>
+                        </Shape>
+                        <String CONTENT="(96 men, 106 women) and 149 nomads (73 men, 76 women), a total of 351"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l18" HPOS="1179" VPOS="3167" WIDTH="3576" HEIGHT="143" BASELINE="1183 3263 4755 3254" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3263 1183 3302 1903 3289 2566 3310 2570 3310 2575 3310 2670 3289 2839 3306 2843 3306 3286 3284 3524 3306 3528 3306 3806 3284 4044 3306 4049 3306 4053 3306 4114 3284 4283 3306 4287 3306 4291 3306 4343 3284 4369 3306 4374 3306 4378 3306 4382 3310 4695 3310 4695 3306 4699 3306 4755 3280 4755 3254 4747 3193 3723 3167 3719 3167 3468 3189 3342 3167 3338 3167 3229 3189 3134 3167 3130 3167 3125 3167 3121 3167 3047 3189 2973 3167 2969 3167 2965 3167 2809 3193 2765 3172 2761 3172 2757 3172 2752 3172 2670 3193 2614 3172 2609 3172 2605 3172 2098 3193 2024 3172 2020 3172 2015 3172 1846 3193 1669 3172 1664 3172 1660 3172 1656 3172 1625 3198 1179 3198 1183 3263"/>
+                        </Shape>
+                        <String CONTENT="persons. The sedentary people lived in the villages of Vivnɪk and Tɪḷḷɪran."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l19" HPOS="1183" VPOS="3293" WIDTH="1483" HEIGHT="117" BASELINE="1187 3379 2666 3371" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3379 1187 3410 2661 3401 2666 3371 2657 3315 1968 3293 1963 3293 1183 3315 1187 3379"/>
+                        </Shape>
+                        <String CONTENT="No separate numbers are given."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l20" HPOS="1400" VPOS="3405" WIDTH="3329" HEIGHT="148" BASELINE="1404 3492 4729 3501" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 3492 1400 3514 1504 3544 1508 3544 1513 3544 1760 3522 1898 3544 1903 3544 1907 3544 1911 3544 1942 3522 2033 3544 2037 3544 2041 3544 2497 3522 2800 3522 2826 3544 2830 3544 2835 3544 2839 3544 3394 3527 3420 3548 3424 3548 3429 3548 3433 3553 3693 3553 3693 3548 3697 3548 3702 3548 3732 3527 4721 3531 4729 3501 4729 3436 4647 3410 4643 3410 4638 3410 4634 3410 4578 3431 4400 3410 4395 3410 4105 3431 4001 3410 3997 3410 3776 3431 2930 3405 2926 3405 2809 3427 2653 3405 2648 3405 2536 3427 2479 3405 2475 3405 2471 3405 2362 3427 2310 3405 2306 3405 2302 3405 2193 3427 2132 3405 2128 3405 2124 3405 1985 3427 1404 3423 1404 3492"/>
+                        </Shape>
+                        <String CONTENT="Tɪḷḷɪran or Tilechinski Clan (Тилечинскій родъ), which comprises 84"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l21" HPOS="1183" VPOS="3557" WIDTH="3546" HEIGHT="100" BASELINE="1183 3613 4729 3613" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3613 1183 3644 4725 3657 4729 3613 4729 3557 1183 3557 1183 3613"/>
+                        </Shape>
+                        <String CONTENT="sedentary persons (46 men, 38 women) and 8 nomads (3 men, 5 women),"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l22" HPOS="1183" VPOS="3652" WIDTH="3551" HEIGHT="122" BASELINE="1187 3743 4734 3735" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3743 1187 3769 4725 3774 4734 3735 4729 3674 4699 3652 4695 3652 4690 3652 4686 3652 4582 3678 3854 3678 3780 3652 3776 3652 3771 3652 3767 3652 3706 3674 3632 3652 3628 3652 3624 3652 3619 3652 3528 3674 3442 3652 3437 3652 3433 3652 2752 3678 2627 3657 2622 3657 1725 3678 1634 3657 1630 3657 1625 3657 1621 3657 1560 3678 1534 3657 1530 3657 1526 3657 1335 3657 1330 3657 1183 3683 1187 3743"/>
+                        </Shape>
+                        <String CONTENT="a total of 92 persons. Of the sedentary people, 61 (31 men, 30 women)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l23" HPOS="1179" VPOS="3765" WIDTH="3130" HEIGHT="143" BASELINE="1183 3860 4309 3852" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3860 1183 3886 2462 3908 2466 3908 2471 3908 2475 3908 2501 3886 4304 3886 4309 3852 4300 3791 3979 3765 3975 3765 3971 3765 3893 3787 3858 3765 3854 3765 3849 3765 3845 3765 3841 3765 3836 3765 3810 3791 3416 3791 3368 3765 3364 3765 3359 3765 3355 3765 3351 3765 3325 3791 2973 3791 2917 3765 2913 3765 2908 3765 2739 3791 2683 3769 2679 3769 2674 3769 2670 3769 2622 3795 2341 3795 2306 3769 2302 3769 2297 3769 2293 3769 2150 3791 1942 3769 1937 3769 1179 3787 1183 3860"/>
+                        </Shape>
+                        <String CONTENT="lived in the Tɪḷḷɪran village, and 23 (15 men, 8 women) in Vivnɪk."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l24" HPOS="1404" VPOS="3895" WIDTH="3325" HEIGHT="126" BASELINE="1408 3964 4729 3982" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 3964 1404 3995 1447 4021 1452 4021 1456 4021 4725 4012 4729 3982 4725 3917 1408 3895 1408 3964"/>
+                        </Shape>
+                        <String CONTENT="Vivnɪk Clan (Вывнукскій родъ), consisting of 96 sedentary people (54"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l25" HPOS="1179" VPOS="4034" WIDTH="3546" HEIGHT="95" BASELINE="1183 4103 4725 4094" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4103 1183 4129 4721 4125 4725 4094 4712 4034 1179 4038 1183 4103"/>
+                        </Shape>
+                        <String CONTENT="men, 42 women) and 14 nomads (10 men, 4 women), a total of 110 persons."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l26" HPOS="1179" VPOS="4125" WIDTH="3546" HEIGHT="147" BASELINE="1183 4212 4725 4225" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4212 1179 4238 1218 4264 1222 4264 1226 4264 1231 4264 1330 4242 1417 4264 1421 4264 1426 4264 1534 4242 1595 4264 1599 4264 1604 4268 1981 4268 1981 4264 1985 4264 1989 4264 2015 4246 2037 4264 2041 4264 2046 4264 2367 4268 2371 4268 2375 4268 2380 4268 2406 4246 2436 4268 2440 4268 2445 4268 2449 4268 2575 4246 2622 4268 2627 4268 2631 4268 2791 4246 3559 4272 3563 4272 3567 4272 3628 4251 4716 4255 4725 4225 4721 4160 4539 4134 4534 4134 4387 4155 4317 4134 4313 4134 4044 4134 4040 4134 4036 4134 4031 4134 4005 4155 3949 4134 3945 4134 3940 4134 2705 4151 2661 4129 2657 4129 2653 4129 2367 4151 2302 4125 2297 4125 2293 4125 2289 4125 2210 4151 1760 4151 1725 4125 1721 4125 1716 4125 1712 4125 1708 4125 1660 4151 1469 4151 1439 4125 1434 4125 1430 4125 1426 4125 1421 4125 1378 4147 1322 4125 1317 4125 1313 4125 1183 4142 1183 4212"/>
+                        </Shape>
+                        <String CONTENT="Of the sedentary people, 79 (44 men, 35 women) lived in Vivnɪk village,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l27" HPOS="1179" VPOS="4251" WIDTH="2310" HEIGHT="117" BASELINE="1183 4337 3489 4329" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4337 1183 4363 3481 4368 3489 4329 3481 4272 2423 4251 2419 4251 2414 4251 2323 4272 1322 4255 1317 4255 1179 4277 1183 4337"/>
+                        </Shape>
+                        <String CONTENT="and 17 (10 men, 7 women) in the Kičhɪn village."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l28" HPOS="1400" VPOS="4389" WIDTH="3334" HEIGHT="104" BASELINE="1400 4454 4734 4454" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 4454 1400 4493 4734 4493 4734 4454 4734 4394 1400 4389 1400 4454"/>
+                        </Shape>
+                        <String CONTENT="Kičhɪn Clan (Кичигинскій родъ), which consists of 95 sedentary persons"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l29" HPOS="1179" VPOS="4493" WIDTH="3546" HEIGHT="117" BASELINE="1183 4584 4725 4571" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4584 1183 4610 4721 4597 4725 4571 4716 4511 2380 4493 2375 4493 2258 4515 1205 4498 1200 4498 1196 4498 1192 4498 1192 4502 1179 4511 1183 4584"/>
+                        </Shape>
+                        <String CONTENT="(56 men, 39 women) and 63 nomads (34 men, 29 women), a total of 158"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l30" HPOS="1179" VPOS="4610" WIDTH="3546" HEIGHT="135" BASELINE="1183 4701 4725 4693" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4701 1183 4745 4721 4736 4725 4693 4716 4632 2952 4610 2947 4610 2826 4632 1686 4615 1682 4615 1179 4636 1183 4701"/>
+                        </Shape>
+                        <String CONTENT="persons. Of the sedentary people, 86 (50 men, 36 women) lived in Kičhɪn,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l31" HPOS="1183" VPOS="4727" WIDTH="1717" HEIGHT="122" BASELINE="1187 4818 2900 4810" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4818 1187 4849 2895 4840 2900 4810 2891 4753 2540 4727 2536 4727 2531 4727 2475 4749 2406 4727 2401 4727 2397 4727 2393 4727 2388 4727 2358 4749 2319 4727 2315 4727 2310 4727 2306 4727 2215 4753 1625 4753 1530 4732 1526 4732 1521 4732 1387 4753 1330 4732 1326 4732 1322 4732 1183 4758 1187 4818"/>
+                        </Shape>
+                        <String CONTENT="and 9 (6 men, 3 women) in Tɪḷḷɪran."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l32" HPOS="1404" VPOS="4844" WIDTH="3325" HEIGHT="122" BASELINE="1408 4935 4729 4927" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 4935 1408 4966 4725 4957 4729 4927 4721 4870 4500 4870 4465 4844 4460 4844 4456 4844 4452 4844 4348 4870 4079 4870 4049 4844 4044 4844 4040 4844 4036 4844 4031 4844 4027 4844 3992 4866 3841 4844 3836 4844 3723 4866 3537 4844 3533 4844 3372 4866 3169 4844 3164 4844 3160 4844 3056 4870 2926 4849 2921 4849 2917 4849 2848 4870 2692 4849 2687 4849 2683 4849 2614 4870 2523 4849 2518 4849 2514 4849 2332 4870 2167 4849 2163 4849 1404 4862 1408 4935"/>
+                        </Shape>
+                        <String CONTENT="The whole number of the five clans of the Alutor Koryak, according to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l33" HPOS="1183" VPOS="4974" WIDTH="2948" HEIGHT="139" BASELINE="1187 5057 4131 5048" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5057 1187 5087 2089 5109 2093 5109 2098 5109 2102 5109 2102 5104 2124 5087 2419 5087 2440 5104 2440 5109 2445 5109 2449 5109 2453 5113 2596 5113 2596 5109 2601 5109 2605 5109 2631 5087 3481 5104 3485 5104 3489 5104 3494 5104 3524 5083 3693 5104 3697 5104 3702 5104 3758 5083 4083 5104 4088 5104 4092 5104 4096 5104 4131 5078 4131 5048 4122 4992 1222 4974 1218 4974 1213 4974 1209 4974 1183 4987 1187 5057"/>
+                        </Shape>
+                        <String CONTENT="the census of 1897, shows 909 persons (476 men, 433 women)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l34" HPOS="1400" VPOS="5100" WIDTH="3329" HEIGHT="126" BASELINE="1404 5178 4729 5165" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 5178 1404 5200 2150 5226 2154 5226 2557 5200 3065 5221 3069 5221 3385 5200 3572 5221 3576 5221 3580 5221 3585 5221 3624 5195 3723 5217 3728 5217 4725 5200 4729 5165 4716 5100 1400 5104 1404 5178"/>
+                        </Shape>
+                        <String CONTENT="In the manuscript notes of Mr. Patkanov the villages of Vetvey and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l35" HPOS="1196" VPOS="5221" WIDTH="1522" HEIGHT="104" BASELINE="1196 5291 2718 5291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5291 1196 5325 2718 5325 2718 5291 2718 5230 1196 5221 1196 5291"/>
+                        </Shape>
+                        <String CONTENT="Tɪmḷatɪ are not mentioned at all."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l36" HPOS="1413" VPOS="5325" WIDTH="3312" HEIGHT="122" BASELINE="1413 5412 4725 5412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1413 5412 1413 5447 4721 5447 4725 5412 4721 5351 4491 5325 4486 5325 4348 5347 4231 5325 4226 5325 4222 5325 4170 5347 4118 5325 4114 5325 4109 5325 4105 5325 4014 5351 3671 5351 3645 5325 3641 5325 3637 5325 3632 5325 3476 5347 3429 5325 3424 5325 3420 5325 3307 5347 3130 5325 3125 5325 3013 5347 2900 5325 2895 5325 2722 5351 2423 5351 2371 5325 2367 5325 2362 5325 2358 5325 2271 5347 2228 5325 2223 5325 2219 5325 1976 5347 1413 5338 1413 5412"/>
+                        </Shape>
+                        <String CONTENT="The census of Mr. Bogoras, of the Alutor Koryak, was made by villages."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l37" HPOS="1183" VPOS="5447" WIDTH="3382" HEIGHT="117" BASELINE="1187 5533 4565 5525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5533 1187 5564 4560 5555 4565 5525 4556 5464 1209 5447 1205 5447 1200 5447 1196 5447 1196 5451 1183 5460 1187 5533"/>
+                        </Shape>
+                        <String CONTENT="For purposes of comparison I will quote also available older official data."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l38" HPOS="1413" VPOS="5559" WIDTH="3312" HEIGHT="143" BASELINE="1417 5668 2028 5650 4725 5650" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1417 5668 1417 5698 4317 5702 4322 5702 4721 5676 4725 5650 4721 5585 4586 5559 4582 5559 4578 5559 4526 5585 4495 5564 4491 5564 4486 5564 4482 5564 4248 5585 3763 5564 3758 5564 3754 5564 3689 5585 3641 5564 3637 5564 3632 5564 3628 5564 3572 5590 3143 5590 3095 5564 3091 5564 3086 5564 3082 5564 3078 5564 3043 5590 2809 5590 2700 5564 2696 5564 2388 5585 2210 5564 2206 5564 2028 5585 1903 5564 1898 5564 1786 5585 1625 5564 1621 5564 1413 5590 1417 5668"/>
+                        </Shape>
+                        <String CONTENT="37. The village Alut, according to the census of 1859, had 147 inhabit-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l39" HPOS="1183" VPOS="5707" WIDTH="3538" HEIGHT="112" BASELINE="1187 5767 4721 5776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5767 1183 5802 1205 5819 1209 5819 1213 5819 1218 5819 4716 5811 4721 5776 4716 5715 1187 5707 1187 5767"/>
+                        </Shape>
+                        <String CONTENT="ants (79 men, 68 women); according to the report of the governor (1898),"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l40" HPOS="1196" VPOS="5837" WIDTH="3529" HEIGHT="86" BASELINE="1196 5893 4725 5893" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5893 1196 5923 4725 5923 4725 5893 4725 5837 1196 5837 1196 5893"/>
+                        </Shape>
+                        <String CONTENT="101 persons (52 men, 49 women), with eleven underground houses. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l41" HPOS="1183" VPOS="5945" WIDTH="3542" HEIGHT="121" BASELINE="1187 6010 4725 6001" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 6010 1187 6040 2223 6062 2228 6062 2232 6062 2236 6062 2267 6040 2692 6040 2722 6062 2726 6062 2731 6062 2735 6066 2952 6066 2952 6062 2956 6062 3060 6036 3498 6058 3502 6058 3507 6058 3585 6036 3797 6058 3802 6058 4721 6036 4725 6001 4712 5945 1183 5949 1187 6010"/>
+                        </Shape>
+                        <String CONTENT="data of Mr. Bogoras, however (1901), show only 80 persons with seven"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l42" HPOS="1183" VPOS="6040" WIDTH="3538" HEIGHT="126" BASELINE="1187 6136 4721 6123" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 6136 1187 6166 4716 6162 4721 6123 4712 6066 4569 6040 4565 6040 4560 6040 4513 6066 4161 6066 4101 6040 4096 6040 4092 6040 4088 6040 4027 6062 3953 6040 3949 6040 3945 6040 3689 6062 3637 6040 3632 6040 3628 6040 3624 6040 3524 6066 3390 6045 3385 6045 2943 6066 2874 6045 2869 6045 2865 6045 2861 6045 2817 6066 2484 6045 2479 6045 2475 6045 2410 6066 2367 6045 2362 6045 2358 6045 2176 6071 1335 6049 1330 6049 1183 6075 1187 6136"/>
+                        </Shape>
+                        <String CONTENT="underground houses. This decrease is apparently to be ascribed to mortality"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l43" HPOS="1183" VPOS="6166" WIDTH="3542" HEIGHT="134" BASELINE="1187 6257 4725 6244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 6257 1187 6283 3533 6300 3537 6300 3684 6279 4725 6279 4725 6244 4716 6183 2367 6166 2362 6166 2132 6188 1218 6170 1213 6170 1209 6170 1205 6170 1183 6183 1187 6257"/>
+                        </Shape>
+                        <String CONTENT="from disease. The inhabitants of Alut have recently been converted to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-070_l44" HPOS="1187" VPOS="6279" WIDTH="1032" HEIGHT="121" BASELINE="1192 6374 2219 6365" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 6374 1192 6400 2219 6396 2219 6365 2215 6305 2137 6279 2132 6279 2128 6279 1963 6300 1539 6283 1534 6283 1530 6283 1526 6283 1526 6287 1504 6305 1222 6283 1218 6283 1213 6283 1209 6283 1187 6300 1192 6374"/>
+                        </Shape>
+                        <String CONTENT="Greek Orthodox faith."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,179 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "80"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "grass masks by the Maritime Koryak during the whale festival. I also found"
+  },
+  "3": {
+   "text": "wooden masks in use among them. In October, 1900, I sent Mr. Axelrod"
+  },
+  "4": {
+   "text": "from the village of Kuel to the winter village of Paren for the purpose of",
+   "native": "Kuel Paren"
+  },
+  "5": {
+   "text": "taking anthropometric measurements of the inhabitants who had just moved"
+  },
+  "6": {
+   "text": "there from their summer settlement. Mr. Axelrod, on his return, brought"
+  },
+  "7": {
+   "text": "back, among other things, a few wooden masks. Since those masks appeared"
+  },
+  "8": {
+   "text": "to me to be similar to the crude masks of the northern Alaskan Eskimo, and"
+  },
+  "9": {
+   "text": "since the use of masks in general suggested a possible contact between the"
+  },
+  "10": {
+   "text": "Koryak and the tribes of the western coasts of America, I went personally to"
+  },
+  "11": {
+   "text": "the village of Paren in order to acquire more detailed information regarding",
+   "native": "Paren"
+  },
+  "12": {
+   "text": "the meaning and use of these masks. The settlement of Paren is fifteen miles",
+   "native": "Paren"
+  },
+  "13": {
+   "text": "distant from Kuel. It is situated on the left bank of the Paren River, ten",
+   "native": "Kuel Paren"
+  },
+  "14": {
+   "text": "miles above its estuary. The inhabitants spend spring, summer, and autumn"
+  },
+  "15": {
+   "text": "on the seashore in the settlement of Khaiˊmchik, at the mouth of the river",
+   "native": "Khaiˊmchik",
+   "resolved": "ˊ = U+02CA"
+  },
+  "16": {
+   "text": "Paren. As soon as the hunting-season closes, they move to Paren. While",
+   "native": "Paren Paren"
+  },
+  "17": {
+   "text": "the seashore is altogether treeless, forests grow near the winter settlement,"
+  },
+  "18": {
+   "text": "offering some protection against sea gales, and furnishing wood for fuel and"
+  },
+  "19": {
+   "text": "building-material."
+  },
+  "20": {
+   "text": "In Paren I learned the following about the use of masks, called by the",
+   "native": "Paren"
+  },
+  "21": {
+   "text": "Koryak uḷyaˊutkoučñin (literally, “wearing of masks;” from uˊḷya, “a mask”).",
+   "native": "uḷyaˊutkoučñin uˊḷya",
+   "resolved": "ḷ = l+U+0323 | ˊ = U+02CA | č = c+U+030C | ñ = n+U+0303",
+   "meaning": {
+    "uḷyaˊutkoučñin": "wearing of masks",
+    "uˊḷya": "a mask"
+   },
+   "breakdown": {
+    "uḷyaˊutkoučñin": "from uˊḷya (“a mask”)"
+   },
+   "note": "speck above a in Koryak, not a diaeresis",
+   "class": "artifact",
+   "second": {
+    "14": {
+     "read": "Koryák uḷyaˊutkoučñin",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "They are worn during the first winter month after the new moon. Their use"
+  },
+  "23": {
+   "text": "is partly for religious purposes, partly for amusement, the celebration being a"
+  },
+  "24": {
+   "text": "kind of masquerade. The object of walking about in masks and masquerade"
+  },
+  "25": {
+   "text": "costumes is to drive away the kalau (kneˊñvit-aitaˊti)¹ who have taken pos-",
+   "native": "kalau kneˊñvit-aitaˊti",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "26": {
+   "text": "session of the houses during the absence of the people in summer. The masks"
+  },
+  "27": {
+   "text": "represent Big-Raven and members of his family, who constantly waged war with"
+  },
+  "28": {
+   "text": "the kalau. However, when the masked performers descended into the house",
+   "native": "kalau"
+  },
+  "29": {
+   "text": "where I stopped, they were met with shouts of “Ugh! kalau have arrived!”",
+   "native": "kalau"
+  },
+  "30": {
+   "text": "(G̣ik, ñeˊnvetɪcñɪn yelxiˊvi!) which was apparently meant either as a joke, or to",
+   "native": "G̣ik ñeˊnvetɪcñɪn yelxiˊvi",
+   "resolved": "G̣ = G+U+0323 | ɪ = U+026A | ñ = n+U+0303 | ˊ = U+02CA",
+   "second": {
+    "3": {
+     "read": "(G̣ik,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "frighten the kalau that were in the house. There are masks representing men",
+   "native": "kalau"
+  },
+  "32": {
+   "text": "and others representing women. The difference between them is that the former"
+  },
+  "33": {
+   "text": "have mustaches, in a few cases also chin-beards, drawn with black paint or a"
+  },
+  "34": {
+   "text": "piece of coal, while the latter are not painted at all. In Paren, only young",
+   "native": "Paren"
+  },
+  "35": {
+   "text": "men wore masks, not girls. They were dressed in the most homely manner."
+  },
+  "36": {
+   "text": "They had pulled the sleeves of their shaggy reindeer coats over their legs,"
+  },
+  "37": {
+   "text": "and tied them so that the hood dangled behind like a tail; and they wore"
+  },
+  "38": {
+   "text": "old greasy leather shirts. They rolled down into the house with great noise,"
+  },
+  "39": {
+   "text": "missing several steps of the ladder. They examined all the nooks and corners."
+  },
+  "40": {
+   "text": "Then they commenced a dance, and represented various scenes of the coming"
+  },
+  "41": {
+   "text": "winter life, — bear-hunting, sledge-riding, and racing. Plate V, Fig. 2 (see opp."
+  },
+  "42": {
+   "text": "p. 74), represents three masked persons pretending to warm themselves by a wood-"
+  },
+  "43": {
+   "text": "¹ See p. 27."
+  }
+ }
+}

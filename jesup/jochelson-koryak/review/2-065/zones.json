@@ -1,0 +1,19 @@
+{
+  "ref": "2-065",
+  "reviewed": {
+    "file": "mz/zones/koryak-2-065.xml",
+    "bands_sha256": "0cc8dec861f2d0c53fad6516864f5f5829436794b82f5103e52d8e9bf570b968",
+    "lines_sha256": "cfa38e4d9d9be713b9c7e1fe7e486bc657a5346d7cd96ce55701e642bd972c6c"
+  },
+  "bands": 8,
+  "edits": [
+    {
+      "op": "split",
+      "line": 37,
+      "label": "MainZone-P",
+      "why": "line 37 'Kuel, near the mouth of a small river...' is indented ~70 px from the left margin while line 36 fills the measure to 'in Kuel.', so a new paragraph opens here; band 6 runs two paragraphs together."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

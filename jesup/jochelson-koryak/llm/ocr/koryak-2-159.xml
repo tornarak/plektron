@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-159.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-159.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-159" HPOS="1144" VPOS="1178" WIDTH="3564" HEIGHT="5252"><TextLine ID="mz_2-159_l1" HPOS="2336" VPOS="1183" WIDTH="1218" HEIGHT="108" BASELINE="2336 1252 3554 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2336 1187 2336 1252 2336 1291 3554 1291 3554 1252 3554 1183 2358 1183 2336 1187"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l2" HPOS="4517" VPOS="1178" WIDTH="173" HEIGHT="117" BASELINE="4521 1265 4690 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4651 1178 4534 1187 4517 1213 4521 1265 4521 1295 4690 1295 4690 1252 4677 1183 4651 1178"/>
+                        </Shape>
+                        <String CONTENT="513"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l3" HPOS="1157" VPOS="1365" WIDTH="3546" HEIGHT="121" BASELINE="1161 1456 4703 1447" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 1456 1161 1486 4699 1477 4703 1447 4690 1373 3841 1386 3810 1365 3806 1365 3802 1365 3567 1365 3563 1365 3442 1386 3320 1365 3316 1365 3312 1365 3247 1386 3156 1365 3151 1365 3147 1365 3143 1365 3047 1386 2930 1365 2926 1365 2921 1365 2856 1391 2505 1369 2501 1369 2497 1369 2492 1369 2458 1395 2033 1395 2002 1369 1998 1369 1994 1369 1682 1369 1677 1369 1673 1369 1599 1391 1526 1369 1521 1369 1517 1369 1513 1369 1456 1391 1218 1369 1213 1369 1209 1369 1157 1391 1161 1456"/>
+                        </Shape>
+                        <String CONTENT="sledge is deemed a great sin, for thus the Kamchadal women sit on it.”¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l4" HPOS="1161" VPOS="1486" WIDTH="3547" HEIGHT="121" BASELINE="1166 1577 4708 1568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 1577 1166 1607 4703 1607 4708 1568 4699 1508 2934 1486 2930 1486 2926 1486 2865 1508 1200 1490 1196 1490 1192 1490 1187 1490 1161 1503 1166 1577"/>
+                        </Shape>
+                        <String CONTENT="On the other hand, Steller relates that the Kamchadal sat more frequently"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l5" HPOS="1161" VPOS="1607" WIDTH="3547" HEIGHT="121" BASELINE="1166 1694 4708 1685" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 1694 1166 1728 4703 1728 4708 1685 4699 1629 2934 1607 2930 1607 2826 1629 1612 1612 1608 1612 1161 1633 1166 1694"/>
+                        </Shape>
+                        <String CONTENT="on one side of their sledge to be able to jump down quickly in dangerous"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l6" HPOS="1157" VPOS="1728" WIDTH="3329" HEIGHT="126" BASELINE="1161 1819 4486 1806" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 1819 1161 1854 4482 1837 4486 1806 4473 1733 2804 1750 2505 1728 2501 1728 2497 1728 2432 1750 2267 1728 2263 1728 2258 1728 2193 1754 1955 1733 1950 1733 1682 1754 1517 1733 1513 1733 1508 1733 1452 1754 1226 1733 1222 1733 1218 1733 1157 1754 1161 1819"/>
+                        </Shape>
+                        <String CONTENT="places, but sometimes when driving on a smooth plain they sat astride.²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l7" HPOS="1387" VPOS="1850" WIDTH="3321" HEIGHT="134" BASELINE="1387 1936 4708 1936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 1936 1387 1962 2089 1962 2128 1984 2132 1984 2137 1984 2141 1984 2276 1962 4703 1975 4708 1936 4708 1876 4573 1850 4569 1850 4565 1850 4508 1871 4482 1850 4478 1850 4473 1850 4469 1850 4465 1850 4413 1871 4261 1850 4257 1850 4252 1850 4196 1871 4075 1850 3901 1850 3897 1850 3893 1850 3888 1850 3862 1871 3658 1850 3654 1850 3650 1850 3554 1876 3364 1876 3338 1850 3333 1850 3329 1850 3325 1850 3195 1876 2943 1876 2895 1850 2891 1850 2887 1850 2882 1850 2800 1871 2735 1850 2731 1850 2726 1850 2722 1850 2631 1871 2393 1850 2388 1850 2384 1850 2289 1871 1387 1863 1387 1936"/>
+                        </Shape>
+                        <String CONTENT="TREATMENT OF THE DOG. Feeding. — The northern driving-dog, being"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l8" HPOS="1161" VPOS="1997" WIDTH="3542" HEIGHT="91" BASELINE="1161 2058 4703 2058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 2058 1161 2088 4703 2088 4703 2058 4703 1997 1161 1997 1161 2058"/>
+                        </Shape>
+                        <String CONTENT="a carnivorous animal, requires for its nourishment the same food as man."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l9" HPOS="1166" VPOS="2084" WIDTH="3537" HEIGHT="121" BASELINE="1170 2175 4703 2166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 2175 1170 2205 4699 2201 4703 2166 4695 2110 4452 2110 4421 2084 4417 2084 4413 2084 4408 2084 4404 2084 4356 2106 4278 2084 4274 2084 4270 2084 4265 2084 4261 2084 4226 2106 4127 2084 4122 2084 4118 2084 4075 2106 4031 2084 4027 2084 4023 2084 4018 2084 3945 2106 3893 2084 3888 2084 3884 2084 3719 2106 3554 2084 3550 2084 3546 2084 3485 2106 3312 2084 3307 2084 3047 2106 2973 2084 2969 2084 2965 2084 2843 2110 2570 2088 2566 2088 2562 2088 2501 2110 2354 2088 2349 2088 2345 2088 2280 2110 1911 2088 1907 2088 1794 2110 1682 2088 1677 2088 1673 2088 1599 2110 1456 2088 1452 2088 1447 2088 1387 2110 1343 2088 1339 2088 1335 2088 1166 2101 1170 2175"/>
+                        </Shape>
+                        <String CONTENT="This has the advantage that the procuring and storing of food for both man"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l10" HPOS="1153" VPOS="2218" WIDTH="3550" HEIGHT="104" BASELINE="1157 2288 4703 2296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2288 1153 2314 4695 2322 4703 2296 4695 2218 1157 2218 1157 2288"/>
+                        </Shape>
+                        <String CONTENT="and his domestic animals may be attended to at one and the same time and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l11" HPOS="1157" VPOS="2322" WIDTH="3546" HEIGHT="139" BASELINE="1161 2418 4703 2405" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 2418 1161 2461 4699 2435 4703 2405 4699 2348 4630 2322 4625 2322 4621 2322 4617 2322 4612 2322 4582 2344 4482 2322 4478 2322 4473 2322 4469 2322 4439 2348 4218 2348 4187 2322 4183 2322 4179 2322 4174 2322 4170 2322 4166 2322 4135 2344 4092 2322 4088 2322 4083 2322 4079 2322 4005 2344 3945 2322 3940 2322 3936 2322 3932 2322 3927 2322 3901 2344 3845 2322 3841 2322 3836 2322 3832 2322 3789 2344 3697 2322 3693 2322 3689 2322 3585 2344 3524 2322 3520 2322 3515 2322 3511 2322 3459 2348 3346 2327 3342 2327 3338 2327 3264 2348 2028 2331 2024 2331 2020 2331 1946 2353 1226 2331 1222 2331 1218 2331 1157 2353 1161 2418"/>
+                        </Shape>
+                        <String CONTENT="place. On the other hand, an abundant supply of animal food is required:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l12" HPOS="1161" VPOS="2461" WIDTH="3542" HEIGHT="104" BASELINE="1161 2535 4703 2535" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 2535 1161 2565 4703 2565 4703 2535 4703 2474 1161 2461 1161 2535"/>
+                        </Shape>
+                        <String CONTENT="hence dog-breeding is possible only on the seacoast or near rivers rich in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l13" HPOS="1157" VPOS="2569" WIDTH="3546" HEIGHT="117" BASELINE="1157 2656 4703 2656" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2656 1157 2686 4703 2686 4703 2656 4703 2595 4495 2569 4491 2569 4486 2569 4430 2591 4287 2569 4283 2569 4157 2591 3966 2569 3962 2569 3958 2569 3906 2591 3225 2569 3221 2569 3008 2591 2787 2569 2783 2569 2388 2591 2284 2569 2280 2569 2276 2569 2210 2591 1911 2569 1907 2569 1790 2591 1473 2569 1469 2569 1330 2591 1196 2569 1192 2569 1187 2569 1183 2569 1157 2587 1157 2656"/>
+                        </Shape>
+                        <String CONTENT="fish. Besides, dog-breeding necessitates settled habits, as it requires large"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l14" HPOS="1153" VPOS="2686" WIDTH="3550" HEIGHT="122" BASELINE="1157 2773 4703 2764" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2773 1157 2808 4699 2799 4703 2764 4695 2708 2965 2686 2960 2686 2956 2686 2891 2708 1235 2691 1231 2691 1226 2691 1153 2712 1157 2773"/>
+                        </Shape>
+                        <String CONTENT="stocks of animal food for the winter, when sea-hunting ceases, as is the case"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l15" HPOS="1157" VPOS="2808" WIDTH="3546" HEIGHT="117" BASELINE="1157 2894 4703 2894" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2894 1157 2925 4703 2925 4703 2894 4703 2834 4530 2808 4526 2808 4521 2808 4465 2829 4330 2808 4326 2808 4322 2808 4265 2829 4192 2808 4187 2808 4183 2808 4062 2829 3966 2808 3962 2808 3958 2808 3793 2829 3741 2808 3736 2808 3732 2808 3728 2808 3641 2829 3611 2808 3606 2808 3602 2808 3598 2808 3593 2808 3533 2829 3459 2808 3455 2808 3450 2808 3446 2808 3377 2829 3182 2808 3177 2808 3052 2829 2921 2808 2631 2808 2627 2808 2622 2808 2618 2808 2592 2829 2514 2808 2510 2808 2505 2808 2501 2808 2440 2829 2332 2808 2328 2808 1157 2825 1157 2894"/>
+                        </Shape>
+                        <String CONTENT="in the territory occupied by the Koryak. The main food of the Siberian dogs"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l16" HPOS="1153" VPOS="2929" WIDTH="3542" HEIGHT="130" BASELINE="1153 3016 4695 3016" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3016 1153 3042 4690 3059 4695 3016 4695 2955 4565 2929 4560 2929 4387 2955 3906 2955 3841 2929 3836 2929 3832 2929 3828 2929 3823 2929 3793 2955 3390 2955 3316 2929 3312 2929 3307 2929 3303 2929 3260 2951 3169 2929 3164 2929 3160 2929 2917 2951 2861 2929 2856 2929 2852 2929 2848 2929 2804 2951 2666 2929 2661 2929 2657 2929 2653 2929 2622 2955 2306 2955 2202 2929 2197 2929 2193 2929 2115 2951 2002 2929 1998 2929 1864 2951 1838 2929 1833 2929 1829 2929 1630 2929 1625 2929 1500 2951 1356 2929 1352 2929 1153 2951 1153 3016"/>
+                        </Shape>
+                        <String CONTENT="consists of fish. On the coast, fish is caught in summer in great quantities,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l17" HPOS="1153" VPOS="3050" WIDTH="3542" HEIGHT="135" BASELINE="1153 3137 4695 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3137 1153 3159 1972 3185 1976 3185 2089 3163 2124 3185 2128 3185 2132 3185 2137 3185 2536 3163 4690 3176 4695 3137 4695 3076 3854 3050 3849 3050 3845 3050 3784 3072 3619 3050 3615 3050 3463 3072 3316 3050 3312 3050 3065 3072 2852 3050 2848 3050 2722 3072 2601 3050 2596 3050 2592 3050 2588 3050 2557 3072 2497 3050 2492 3050 2488 3050 2085 3072 1833 3050 1829 3050 1473 3072 1300 3050 1296 3050 1153 3072 1153 3137"/>
+                        </Shape>
+                        <String CONTENT="and is conveniently prepared for winter supplies. The Koryak dogs, too,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l18" HPOS="1148" VPOS="3163" WIDTH="3551" HEIGHT="134" BASELINE="1153 3258 4699 3250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3258 1153 3297 4695 3284 4699 3250 4690 3189 4586 3163 4582 3163 4578 3163 4573 3163 4534 3185 4062 3163 4057 3163 4053 3163 4010 3185 3962 3163 3958 3163 3953 3163 3949 3163 3893 3185 3841 3163 3836 3163 3832 3163 3828 3163 3780 3185 3715 3163 3710 3163 3706 3163 3524 3185 3394 3163 3390 3163 3286 3185 3229 3163 3225 3163 3221 3163 3216 3163 3151 3185 3091 3163 3086 3163 3082 3163 3078 3163 3073 3163 3043 3185 2986 3163 2982 3163 2978 3163 2778 3189 2700 3167 2696 3167 2692 3167 2687 3167 2605 3189 2553 3167 2549 3167 2544 3167 2310 3189 2167 3167 2163 3167 2158 3167 2080 3193 1656 3193 1508 3167 1504 3167 1500 3167 1439 3189 1317 3167 1313 3167 1148 3193 1153 3258"/>
+                        </Shape>
+                        <String CONTENT="prefer fish to any other kind of animal food. The principal fish caught by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l19" HPOS="1153" VPOS="3289" WIDTH="3550" HEIGHT="116" BASELINE="1153 3375 4703 3375" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3375 1153 3405 4703 3405 4703 3375 4703 3315 4599 3289 4595 3289 4591 3289 4539 3310 3368 3289 3364 3289 3264 3310 3173 3289 3169 3289 3164 3289 3056 3310 2973 3289 2969 3289 2965 3289 2817 3310 2670 3289 2666 3289 2488 3310 2375 3289 2371 3289 2367 3289 2276 3310 2132 3289 2128 3289 2124 3289 2041 3310 1924 3289 1920 3289 1916 3289 1838 3310 1768 3289 1764 3289 1760 3289 1755 3289 1708 3310 1682 3289 1677 3289 1673 3289 1369 3289 1365 3289 1361 3289 1300 3310 1209 3289 1205 3289 1200 3289 1196 3289 1153 3310 1153 3375"/>
+                        </Shape>
+                        <String CONTENT="the Koryak is the dog-salmon (Oncorhynchus keta). It serves also as the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l20" HPOS="1148" VPOS="3401" WIDTH="3547" HEIGHT="126" BASELINE="1153 3496 4695 3483" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3496 1153 3527 4690 3527 4695 3483 4690 3427 4638 3401 4634 3401 4630 3401 4157 3423 4118 3401 4114 3401 4109 3401 4105 3401 4101 3401 4018 3423 3832 3401 3828 3401 3823 3401 3819 3401 3793 3423 3706 3401 3702 3401 3697 3401 3502 3427 3160 3405 3156 3405 3151 3405 3147 3405 3112 3427 3069 3405 3065 3405 3060 3405 3056 3405 2965 3427 2900 3405 2895 3405 2891 3405 2887 3405 2804 3427 2705 3405 2700 3405 2696 3405 2692 3405 2661 3431 2384 3431 2336 3405 2332 3405 2328 3405 2323 3405 2245 3431 1222 3410 1218 3410 1213 3410 1148 3431 1153 3496"/>
+                        </Shape>
+                        <String CONTENT="staple food for dogs. In part the dogs’ food is supplied by the small fish"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l21" HPOS="1153" VPOS="3527" WIDTH="3550" HEIGHT="117" BASELINE="1153 3613 4703 3613" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3613 1153 3644 4703 3644 4703 3613 4703 3553 4530 3527 4526 3527 4521 3527 4473 3548 4348 3527 4343 3527 4339 3527 4283 3548 2895 3527 2891 3527 2700 3548 2605 3527 2601 3527 2596 3527 2436 3548 2306 3527 2302 3527 2193 3548 2167 3527 2163 3527 2158 3527 1968 3527 1963 3527 1734 3548 1495 3527 1491 3527 1486 3527 1400 3548 1330 3527 1326 3527 1322 3527 1153 3548 1153 3613"/>
+                        </Shape>
+                        <String CONTENT="uyoˊk (Salmo socialis). Dog-salmon dried in the sun is fed dry to the dogs"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l22" HPOS="1148" VPOS="3644" WIDTH="3551" HEIGHT="134" BASELINE="1153 3726 4699 3735" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3726 1148 3752 1231 3778 1235 3778 1239 3778 4695 3761 4699 3735 4695 3674 3923 3648 3919 3648 3914 3648 3849 3674 3325 3674 3221 3648 3216 3648 3047 3670 2982 3648 2978 3648 2973 3648 2969 3648 2926 3670 2826 3644 2822 3644 2817 3644 2631 3665 2397 3644 2393 3644 2228 3665 2102 3644 2098 3644 1963 3670 1582 3670 1534 3644 1530 3644 1526 3644 1521 3644 1469 3665 1335 3644 1330 3644 1153 3661 1153 3726"/>
+                        </Shape>
+                        <String CONTENT="during journeys. The skeleton of the dog-salmon, too, on which small pieces"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l23" HPOS="1153" VPOS="3795" WIDTH="3550" HEIGHT="91" BASELINE="1153 3852 4703 3852" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3852 1153 3886 4703 3886 4703 3852 4703 3795 1153 3795 1153 3852"/>
+                        </Shape>
+                        <String CONTENT="of meat remain after the soft parts have been removed for drying, supplies"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l24" HPOS="1144" VPOS="3899" WIDTH="3551" HEIGHT="109" BASELINE="1148 3964 4695 3977" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 3964 1144 3990 4686 4008 4695 3977 4690 3912 1148 3899 1148 3964"/>
+                        </Shape>
+                        <String CONTENT="food after being dried in the sun. When at home, a thin soup for the dogs,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l25" HPOS="1153" VPOS="4029" WIDTH="3546" HEIGHT="96" BASELINE="1153 4090 4699 4090" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 4090 1153 4125 4699 4125 4699 4090 4699 4029 1153 4029 1153 4090"/>
+                        </Shape>
+                        <String CONTENT="made from the bones and heads of dog-salmon, dried uyoˊk, and other fish-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l26" HPOS="1144" VPOS="4142" WIDTH="3555" HEIGHT="113" BASELINE="1148 4203 4699 4212" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4203 1144 4238 1170 4255 1174 4255 1179 4255 1183 4255 4695 4238 4699 4212 4695 4151 1148 4142 1148 4203"/>
+                        </Shape>
+                        <String CONTENT="offal, is cooked in an iron kettle. Into this soup pieces of seal-blubber are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l27" HPOS="1144" VPOS="4246" WIDTH="3551" HEIGHT="117" BASELINE="1148 4333 4695 4324" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4333 1148 4363 4690 4363 4695 4324 4686 4268 3056 4246 3052 4246 2817 4268 1395 4251 1391 4251 1144 4272 1148 4333"/>
+                        </Shape>
+                        <String CONTENT="sometimes thrown. The soup for the dogs, when ready, is cooled a little"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l28" HPOS="1148" VPOS="4381" WIDTH="3551" HEIGHT="104" BASELINE="1148 4454 4699 4454" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4454 1148 4485 4699 4485 4699 4454 4699 4394 1148 4381 1148 4454"/>
+                        </Shape>
+                        <String CONTENT="by pouring it into wooden or seal skin buckets (Plate XXVII, Fig. 1; see also"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l29" HPOS="1148" VPOS="4498" WIDTH="3555" HEIGHT="104" BASELINE="1148 4571 4703 4571" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4571 1148 4602 4703 4602 4703 4571 4703 4498 1148 4498 1148 4571"/>
+                        </Shape>
+                        <String CONTENT="Fig. 104), which are then carried out of the houses on the backs of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l30" HPOS="1148" VPOS="4632" WIDTH="3555" HEIGHT="91" BASELINE="1148 4693 4703 4693" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4693 1148 4723 4703 4723 4703 4693 4703 4632 1148 4632 1148 4693"/>
+                        </Shape>
+                        <String CONTENT="the women by means of head-bands. As the food for the dogs is prepared"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l31" HPOS="1148" VPOS="4727" WIDTH="3551" HEIGHT="117" BASELINE="1148 4814 4699 4814" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4814 1148 4844 4699 4844 4699 4814 4699 4745 4664 4727 4660 4727 4656 4727 4651 4727 4647 4727 4643 4727 4604 4753 4036 4753 3979 4727 3975 4727 3971 4727 3828 4749 3754 4727 3750 4727 3745 4727 3741 4727 3736 4727 3710 4749 3637 4727 3632 4727 3628 4727 3624 4727 3554 4749 3394 4727 3390 4727 3385 4727 3333 4753 2583 4753 2510 4727 2505 4727 2501 4727 2497 4727 2432 4749 2245 4727 2241 4727 2141 4749 2115 4727 2111 4727 2106 4727 1911 4727 1907 4727 1903 4727 1846 4753 1539 4753 1231 4727 1226 4727 1222 4727 1148 4749 1148 4814"/>
+                        </Shape>
+                        <String CONTENT="of those parts of fish which decompose most rapidly during the summer and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l32" HPOS="1148" VPOS="4849" WIDTH="3547" HEIGHT="125" BASELINE="1148 4935 4695 4935" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4935 1148 4961 4690 4974 4695 4935 4695 4875 4565 4849 4560 4849 4556 4849 4500 4870 4439 4849 4434 4849 4430 4849 4330 4870 4235 4849 4231 4849 4226 4849 3828 4870 3645 4849 3641 4849 3637 4849 3589 4870 3537 4849 3533 4849 3528 4849 3524 4849 3481 4870 3420 4849 3416 4849 3411 4849 3407 4849 3351 4870 3203 4849 3199 4849 3082 4870 2800 4849 2796 4849 2791 4849 2731 4870 2631 4849 2627 4849 2622 4849 2531 4870 2393 4849 2388 4849 2384 4849 2319 4870 2254 4849 2250 4849 2245 4849 1148 4870 1148 4935"/>
+                        </Shape>
+                        <String CONTENT="autumn, a strong stench fills the houses while it is being cooked. During"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l33" HPOS="1153" VPOS="4992" WIDTH="3542" HEIGHT="95" BASELINE="1153 5048 4695 5048" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5048 1153 5087 4695 5087 4695 5048 4695 4992 1153 4992 1153 5048"/>
+                        </Shape>
+                        <String CONTENT="our residence in the underground houses of the Koryak, this stench from the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l34" HPOS="1148" VPOS="5091" WIDTH="3551" HEIGHT="130" BASELINE="1153 5161 4699 5169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5161 1148 5187 1248 5217 1252 5217 1257 5217 1387 5195 1521 5217 1526 5217 1677 5195 1833 5217 1838 5217 2787 5195 2995 5221 3000 5221 4695 5195 4699 5169 4690 5091 1153 5096 1153 5161"/>
+                        </Shape>
+                        <String CONTENT="dogs’ food caused us the greatest annoyance. The dogs are fed outside of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l35" HPOS="1144" VPOS="5221" WIDTH="3551" HEIGHT="113" BASELINE="1148 5282 4695 5295" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5282 1144 5312 1174 5334 1179 5334 1183 5334 1187 5334 4690 5325 4695 5295 4690 5234 1148 5221 1148 5282"/>
+                        </Shape>
+                        <String CONTENT="the house. Plate XXVII, Fig. 1, shows two women pouring the warm soup,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l36" HPOS="1148" VPOS="5343" WIDTH="3542" HEIGHT="95" BASELINE="1153 5403 4690 5412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5403 1148 5429 4682 5438 4690 5412 4686 5351 1153 5343 1153 5403"/>
+                        </Shape>
+                        <String CONTENT="which is of the color of iron-rust, from wooden buckets into a long wooden"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l37" HPOS="1148" VPOS="5447" WIDTH="3542" HEIGHT="134" BASELINE="1148 5529 4690 5529" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5529 1148 5555 1326 5581 1330 5581 1495 5559 2189 5581 2193 5581 2319 5559 3338 5559 3429 5581 3433 5581 3437 5581 3606 5559 4365 5559 4513 5581 4517 5581 4690 5559 4690 5529 4690 5473 3715 5447 3710 5447 3455 5468 3381 5447 3377 5447 3372 5447 3190 5468 3082 5447 3078 5447 3073 5447 2982 5468 2917 5447 2913 5447 2908 5447 2644 5468 2397 5447 2393 5447 2206 5468 1959 5447 1955 5447 1950 5447 1881 5468 1599 5447 1595 5447 1460 5468 1391 5447 1387 5447 1382 5447 1148 5468 1148 5529"/>
+                        </Shape>
+                        <String CONTENT="trough. Before feeding, children untie those dogs, which for some reason"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l38" HPOS="1144" VPOS="5590" WIDTH="3546" HEIGHT="95" BASELINE="1144 5650 4690 5650" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 5650 1144 5685 4690 5685 4690 5650 4690 5590 1144 5590 1144 5650"/>
+                        </Shape>
+                        <String CONTENT="are tied up. Impetuously the dogs make for the trough, and furiously begin"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l39" HPOS="1144" VPOS="5702" WIDTH="3542" HEIGHT="122" BASELINE="1148 5763 4686 5772" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5763 1144 5789 1378 5819 1382 5819 1387 5819 1473 5798 1552 5819 1556 5819 1560 5819 1565 5819 1656 5798 2033 5819 2037 5819 2158 5798 2267 5819 2271 5824 2527 5824 2527 5819 2531 5819 2536 5819 2566 5798 2679 5819 2683 5824 2683 5819 2800 5798 3073 5819 3078 5819 4682 5811 4686 5772 4682 5711 1148 5702 1148 5763"/>
+                        </Shape>
+                        <String CONTENT="to lap up the soup, dipping their snouts into the liquid up to the eyes,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l40" HPOS="1144" VPOS="5819" WIDTH="3546" HEIGHT="100" BASELINE="1148 5884 4690 5893" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5884 1144 5910 4682 5919 4690 5893 4686 5828 1148 5819 1148 5884"/>
+                        </Shape>
+                        <String CONTENT="searching for the more substantial solid portions of the food. Fights are rare"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l41" HPOS="1144" VPOS="5949" WIDTH="3551" HEIGHT="91" BASELINE="1144 6010 4695 6010" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 6010 1144 6040 4695 6040 4695 6010 4695 5949 1144 5949 1144 6010"/>
+                        </Shape>
+                        <String CONTENT="among the dogs while feeding, for they well know that the dog that starts"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l42" HPOS="1148" VPOS="6045" WIDTH="3547" HEIGHT="121" BASELINE="1148 6131 4695 6131" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 6131 1148 6166 4695 6166 4695 6131 4695 6071 4573 6045 4569 6045 4456 6066 3710 6045 3706 6045 3702 6045 3697 6045 3663 6071 3104 6071 3047 6045 3043 6045 3039 6045 3034 6045 2973 6066 2791 6045 2787 6045 2679 6066 2627 6045 2622 6045 2618 6045 2614 6045 2562 6066 2458 6045 2453 6045 2449 6045 2445 6045 2414 6071 2145 6071 2085 6045 2080 6045 2076 6045 1825 6066 1582 6045 1578 6045 1465 6066 1283 6045 1278 6045 1148 6066 1148 6131"/>
+                        </Shape>
+                        <String CONTENT="a fight will be struck over the head by the women or children who supervise"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l43" HPOS="1335" VPOS="6313" WIDTH="1023" HEIGHT="117" BASELINE="1339 6370 2358 6378" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 6370 1335 6404 1434 6430 1439 6430 2354 6413 2358 6378 2354 6322 1339 6313 1339 6370"/>
+                        </Shape>
+                        <String CONTENT="¹ See Krasheninnikoff, II, p. 81."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-159_l44" HPOS="2926" VPOS="6313" WIDTH="667" HEIGHT="109" BASELINE="2930 6374 3593 6387" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3580 6322 2930 6313 2930 6374 2926 6409 3585 6422 3593 6387 3589 6378 3580 6322"/>
+                        </Shape>
+                        <String CONTENT="² See Steller, p. 371."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

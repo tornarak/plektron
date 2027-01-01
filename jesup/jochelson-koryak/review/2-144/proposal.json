@@ -1,0 +1,158 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "VI. — DOG-BREEDING."
+  },
+  "1": {
+   "text": "THE BEGINNINGS OF DOG-DRIVING, AND ITS FORMER AND PRESENT EXTENT. —"
+  },
+  "2": {
+   "text": "No doubt the dog was domesticated long before it was used for driving."
+  },
+  "3": {
+   "text": "According to a tradition recorded by me in the village Itkana, the use of"
+  },
+  "4": {
+   "text": "dogs for driving, among the Koryak, began as follows. Once upon a time"
+  },
+  "5": {
+   "text": "some children who were playing with a dog tied it to a wooden chamber-"
+  },
+  "6": {
+   "text": "vessel (očaˊlyo). The dog dragged the vessel along. “Ah,” said the people,",
+   "native": "očaˊlyo",
+   "resolved": "č = c+U+030C | ˊ = U+02CA",
+   "meaning": {
+    "očaˊlyo": "wooden chamber-vessel"
+   },
+   "second": {
+    "16": {
+     "read": "(očaˊlyo).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "“it can draw!” and they hitched the dog to a sled.¹ This tradition points to"
+  },
+  "8": {
+   "text": "the fact that in the memory of Koryak now living a reminiscence has been"
+  },
+  "9": {
+   "text": "preserved of the time when the dog, though already a domesticated animal,"
+  },
+  "10": {
+   "text": "was not employed for driving-purposes.²"
+  },
+  "11": {
+   "text": "According to the statements of early travellers and writers, like Marco"
+  },
+  "12": {
+   "text": "Polo and Witsen, dog-driving in western Siberia was formerly employed much"
+  },
+  "13": {
+   "text": "farther to the south than it is now. As stated by Witsen, at the time when"
+  },
+  "14": {
+   "text": "he wrote (1785) there were no horses in the northern parts of the Yenisei"
+  },
+  "15": {
+   "text": "district, but only dogs; and even near Tomsk horses were used in summer for"
+  },
+  "16": {
+   "text": "driving, and dogs in winter.³ Later on, the horse supplanted the Siberian"
+  },
+  "17": {
+   "text": "driving-dog, and in the extreme north it found its competitor in the Arctic"
+  },
+  "18": {
+   "text": "reindeer. In more southerly latitudes the dog has held its place as a driving"
+  },
+  "19": {
+   "text": "and draught animal only in the southeastern part of Siberia, in Kamchatka,"
+  },
+  "20": {
+   "text": "on Saghalin Island, and in the Amur region. In the well-known expedition"
+  },
+  "21": {
+   "text": "to the Yugra country in 1499 the Russian Army was accompanied, according"
+  },
+  "22": {
+   "text": "to Lehrberg, by hundreds of dog-sledges.⁴ The same writer states that in"
+  },
+  "23": {
+   "text": "former times dog-driving was in use west of the Ural Mountains in the"
+  },
+  "24": {
+   "text": "government of Perm. Middendorf supposes that in Europe the driving-dog"
+  },
+  "25": {
+   "text": "was superseded by the horse in antiquity, probably in prehistoric times. He"
+  },
+  "26": {
+   "text": "¹ Steller (p. 133) quotes the tradition of the Kamchadal, according to which their creator Kutka did not"
+  },
+  "27": {
+   "text": "hitch up dogs, but dragged the sled himself."
+  },
+  "28": {
+   "text": "² It is interesting to note that in Koryak mythology reindeer-driving as a sign of wealth is contrasted with"
+  },
+  "29": {
+   "text": "going afoot as an indication of poverty (see Part 1, pp. 253, 281, 283), but not with dog-driving. In my judgment,"
+  },
+  "30": {
+   "text": "it cannot be inferred from this that the Koryak dog was not used for driving until after the reindeer had been"
+  },
+  "31": {
+   "text": "tamed. In the first place, the dog is the most ancient domesticated animal, and, besides, it was very easy to teach"
+  },
+  "32": {
+   "text": "it to draw a sled; in the second place, primitive imagination, as well as the most modern, employs extreme"
+  },
+  "33": {
+   "text": "situations to enhance contrast, unwittingly or purposely disregarding intermediate conditions that do not bring out"
+  },
+  "34": {
+   "text": "the contrast so well. In one myth (see Part 1, p. 210) Big-Grandfather asks his daughters to give him some soup"
+  },
+  "35": {
+   "text": "for feeding the dogs. He goes out and calls the dogs, and the reindeer which have carried off the Fog-Man turn"
+  },
+  "36": {
+   "text": "into dogs and run back to the trough with their sled. From this myth it may be concluded that the creator of"
+  },
+  "37": {
+   "text": "the Koryak world is conceived of as having driving-dogs."
+  },
+  "38": {
+   "text": "³ See Middendorf, II, p. 520.",
+   "second": {
+    "67": {
+     "read": "II, p.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "⁴ See Lehrberg, Untersuchungen zur älteren Geschichte Russlands: I. Ueber das Yugrische Land (St. Peters-",
+   "resolved": "ä = a+U+0308",
+   "second": {
+    "36": {
+     "read": "älteren",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "burg, 1816), p. 17."
+  },
+  "41": {
+   "text": "[502]"
+  }
+ }
+}

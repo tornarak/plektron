@@ -1,0 +1,167 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "433"
+  },
+  "2": {
+   "text": "of fishing, and hunting sea-mammals, a few families only, or members of"
+  },
+  "3": {
+   "text": "families, remain during summer, without reindeer, at the mouths of these rivers."
+  },
+  "4": {
+   "text": "Officially these Koryak are called the “Taigonos Clan” (Тайгоносскій родъ)."
+  },
+  "5": {
+   "text": "According to old official statistics (a census taken in 1882 by the chief"
+  },
+  "6": {
+   "text": "of the district), there were in this clan sixty-nine families (121 men and 130"
+  },
+  "7": {
+   "text": "women, making a total of 251 persons);¹ according to Patkanov (1897), the"
+  },
+  "8": {
+   "text": "number of Taigonos Koryak was 381 persons (202 men, 179 women); while"
+  },
+  "9": {
+   "text": "according to my own enumeration (1901), there were seventy-three families"
+  },
+  "10": {
+   "text": "(168 men, 150 women, or 318 persons in all). The difference between"
+  },
+  "11": {
+   "text": "Patkanov’s figures and mine may be accounted for by the fact that, according"
+  },
+  "12": {
+   "text": "to information gathered by myself, 97 of the Taigonos clan died of measles"
+  },
+  "13": {
+   "text": "in 1900. Adding 97 to 318 would give 415; but at the time of my"
+  },
+  "14": {
+   "text": "enumeration about 20 persons from other clans were included. The remaining"
+  },
+  "15": {
+   "text": "difference may be ascribed to the natural increase from 1897 to 1900."
+  },
+  "16": {
+   "text": "2. The three “clans,” called by the Administration the First, Second, and"
+  },
+  "17": {
+   "text": "Third Gishiga Clans (Первый, Второй, и Третій Гижигинскій родъ). Although",
+   "as_printed": {
+    "Третій": "Cyrillic Т, as printed; draft has Latin T",
+    "Гижигинскій": "Г, as printed; draft has Т"
+   },
+   "second": {
+    "57": {
+     "read": "Третій",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "71": {
+     "read": "Гижигинскій",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "66": {
+     "read": "Третій Гижигинскій",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "they wander in different places, they keep within the limits of a certain area;"
+  },
+  "19": {
+   "text": "namely, north of Gishiga and Penshina Bays, between the Penshina and"
+  },
+  "20": {
+   "text": "Varkhalam Rivers, and partly on the Parapol tundra to the south of Penshina"
+  },
+  "21": {
+   "text": "River. The families of these clans often intermingle; but, as a rule, the First"
+  },
+  "22": {
+   "text": "Gishiga Clan wanders principally between the Varkhalam and Paren Rivers"
+  },
+  "23": {
+   "text": "and their valleys; the Second, along the Tɪlqai and Mikina Rivers; and the",
+   "native": "Tɪlqai",
+   "resolved": "ɪ = U+026A"
+  },
+  "24": {
+   "text": "Third, along the Oklan, a tributary of the Penshina River, and the tundra"
+  },
+  "25": {
+   "text": "between the Penshina River and the village of Pustoretsk (Ewleˊwun). During",
+   "native": "Ewleˊwun",
+   "resolved": "ˊ = U+02CA"
+  },
+  "26": {
+   "text": "the winter some families of the First Gishiga Clan wander with the Tungus"
+  },
+  "27": {
+   "text": "up the Varkhalam, Gishiga, and Paren Rivers, across the Stanovoi Ridge,"
+  },
+  "28": {
+   "text": "and go as far as the Omolon and Korkodon, tributaries of the Kolyma River."
+  },
+  "29": {
+   "text": "According to old official statistics, these clans consisted of 423 persons"
+  },
+  "30": {
+   "text": "(152 of the First Clan, 167 of the Second, and 104 of the Third). Patkanov’s"
+  },
+  "31": {
+   "text": "figures show 531 persons (280 men and 251 women).² I succeeded in 1901"
+  },
+  "32": {
+   "text": "in enumerating the group of the Second Gishiga Clan only, which roamed"
+  },
+  "33": {
+   "text": "along the Tɪlqai River, consisting of twelve families (or 63 persons) living in",
+   "native": "Tɪlqai",
+   "resolved": "ɪ = U+026A"
+  },
+  "34": {
+   "text": "five tents. In these five tents 11 persons died of measles in 1900."
+  },
+  "35": {
+   "text": "3. The Opuka Clan (Опукскій родъ), wandering in the northeastern part"
+  },
+  "36": {
+   "text": "of the district, in the northern part of the Parapol tundra, and partly on the"
+  },
+  "37": {
+   "text": "Palpal Ridge. According to the old figures there were 206 of them, while"
+  },
+  "38": {
+   "text": "according to Patkanov there were 431 persons;³ but it seems to me that this"
+  },
+  "39": {
+   "text": "¹ According to the census of 1850, the Taigonos clan consisted of 235 persons (104 men, 131 women)."
+  },
+  "40": {
+   "text": "² According to Mr. Patkanov’s written information, there were in the First Gishiga Clan 115 persons (70 men,"
+  },
+  "41": {
+   "text": "45 women); in the Second, 279 persons (140 men, 139 women); in the Third, 137 persons (70 men, 67 women);"
+  },
+  "42": {
+   "text": "but in Mr. Patkanov’s published work (see p. 20) the total number for the three Gishiga Clans shows 590 persons."
+  },
+  "43": {
+   "text": "³ See Patkanov, p. 20. In his written information Mr. Patkanov gives the total number of this clan as 396"
+  },
+  "44": {
+   "text": "persons (222 men, 174 women)."
+  }
+ }
+}

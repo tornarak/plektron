@@ -1,0 +1,19 @@
+{
+  "ref": "2-128",
+  "reviewed": {
+    "file": "mz/zones/koryak-2-128.xml",
+    "bands_sha256": "9ea4ece0255026fc71ace480f0d5a5d72eea169fce83736183810265e82dd31b",
+    "lines_sha256": "ed3740d57a8754758ee4590b98ad5139a01f336d6c0e2cbe4afd4bd4c27bdeaa"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "split",
+      "line": 3,
+      "label": "MainZone-P",
+      "why": "line 3 starts at hpos 1469, indented ~220 px from the body margin at 1235-1252, and completes the single-line paragraph of line 2; it opens a new MainZone-P paragraph."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-118.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-118.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-118" HPOS="1354" VPOS="1037" WIDTH="3554" HEIGHT="5258"><TextLine ID="mz_1-118_l1" HPOS="1366" VPOS="1037" WIDTH="163" HEIGHT="121" BASELINE="1375 1116 1529 1108" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1375 1116 1375 1137 1420 1158 1425 1158 1429 1158 1433 1158 1529 1125 1529 1108 1516 1037 1366 1041 1375 1116"/>
+                        </Shape>
+                        <String CONTENT="86"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l2" HPOS="2516" VPOS="1041" WIDTH="1225" HEIGHT="109" BASELINE="2520 1108 3741 1116" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3729 1083 3695 1041 2550 1041 2525 1066 2520 1108 2516 1150 3737 1150 3741 1116 3737 1100 3729 1083"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l3" HPOS="1354" VPOS="1241" WIDTH="3537" HEIGHT="138" BASELINE="1358 1333 4891 1325" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4770 1262 4758 1258 4687 1258 4645 1258 4604 1258 4562 1254 4520 1254 4479 1254 4437 1250 4395 1250 4354 1250 4312 1250 4270 1245 4262 1245 4154 1262 4108 1241 4104 1241 4100 1241 3879 1262 3816 1241 3812 1241 3808 1241 3400 1262 3295 1241 3291 1241 3179 1262 3129 1241 3125 1241 3120 1241 3116 1241 3066 1266 2900 1245 2895 1245 2616 1266 2412 1245 2408 1245 2404 1245 2354 1266 2075 1245 2070 1245 2066 1245 2008 1266 1854 1245 1850 1245 1745 1266 1720 1245 1716 1245 1712 1245 1391 1245 1387 1245 1383 1245 1379 1245 1354 1262 1358 1333 1358 1358 3008 1379 3012 1379 3220 1354 3433 1354 3470 1375 3475 1375 3479 1375 3483 1375 3654 1354 4441 1375 4445 1375 4450 1375 4454 1375 4483 1354 4512 1375 4516 1375 4520 1375 4525 1379 4854 1379 4854 1375 4858 1375 4862 1375 4891 1350 4891 1325 4883 1266 4783 1262 4770 1262"/>
+                        </Shape>
+                        <String CONTENT="finished. All of them have openings for the eyes and mouth. The eyes are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l4" HPOS="1362" VPOS="1391" WIDTH="3533" HEIGHT="92" BASELINE="1362 1450 4895 1450" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1362 1450 1362 1483 4895 1483 4895 1450 4895 1391 1362 1391 1362 1450"/>
+                        </Shape>
+                        <String CONTENT="narrower than on the Koryak masks; and on two of them the outer corners"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l5" HPOS="1358" VPOS="1483" WIDTH="3533" HEIGHT="117" BASELINE="1362 1570 4891 1562" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1362 1570 1362 1600 4887 1595 4891 1562 4883 1508 4591 1508 4541 1483 4537 1483 4533 1483 4529 1483 4483 1504 4441 1483 4437 1483 4433 1483 4429 1483 4425 1483 4395 1508 4108 1508 4054 1483 4050 1483 4045 1483 4041 1483 3983 1504 3837 1483 3833 1483 3645 1504 3491 1483 3487 1483 3483 1483 3479 1483 3450 1504 3395 1483 3391 1483 3387 1483 3383 1483 3341 1504 3191 1483 3187 1483 2925 1508 2837 1487 2833 1487 2829 1487 1650 1508 1433 1487 1429 1487 1425 1487 1358 1512 1362 1570"/>
+                        </Shape>
+                        <String CONTENT="of the eyes are somewhat raised. The face is less oval in form, and the nose"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l6" HPOS="1358" VPOS="1625" WIDTH="3533" HEIGHT="100" BASELINE="1362 1695 4891 1683" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1362 1695 1362 1725 4887 1720 4891 1683 4883 1625 1358 1625 1362 1695"/>
+                        </Shape>
+                        <String CONTENT="is shorter: generally the forms of the Eskimo masks approach more closely"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l7" HPOS="1358" VPOS="1716" WIDTH="3525" HEIGHT="142" BASELINE="1362 1808 4883 1820" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1362 1808 1358 1833 1383 1854 1387 1854 1391 1854 1395 1854 1533 1833 1566 1854 1570 1854 1575 1854 1579 1854 1770 1833 1816 1854 1820 1854 1825 1854 2062 1833 2733 1858 2737 1858 3029 1837 4875 1854 4883 1820 4879 1754 4558 1754 4491 1725 4487 1725 4483 1725 4066 1745 3937 1725 3933 1725 3929 1725 3879 1750 3708 1720 3704 1720 3700 1720 3616 1745 3395 1720 3391 1720 3191 1741 3137 1720 3133 1720 3129 1720 3125 1720 3075 1745 3025 1720 3020 1720 3016 1720 3012 1720 2945 1745 2866 1720 2862 1720 2858 1720 2700 1745 2533 1716 2529 1716 2525 1716 2520 1716 2487 1741 2454 1716 2450 1716 2445 1716 2441 1716 2437 1716 2387 1737 2308 1716 2304 1716 2300 1716 2295 1716 2291 1716 2250 1741 2104 1716 2100 1716 2095 1716 2091 1716 2058 1741 2008 1716 2004 1716 2000 1716 1470 1741 1433 1716 1429 1716 1425 1716 1420 1716 1416 1716 1362 1737 1362 1808"/>
+                        </Shape>
+                        <String CONTENT="the type which is called “Mongolian” than those of the Koryak. Fig. 37, c,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l8" HPOS="1358" VPOS="1845" WIDTH="3537" HEIGHT="117" BASELINE="1362 1933 4895 1925" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1362 1933 1362 1962 4891 1954 4895 1925 4887 1866 3429 1845 3425 1845 1358 1870 1362 1933"/>
+                        </Shape>
+                        <String CONTENT="represents the inner side of one of these masks, and shows that they are just"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l9" HPOS="1358" VPOS="1962" WIDTH="2212" HEIGHT="129" BASELINE="1362 2041 3570 2050" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1362 2041 1358 2075 1370 2087 1370 2091 1375 2091 1379 2091 1383 2091 3566 2079 3570 2050 3566 1991 3462 1966 3458 1966 3300 1987 3229 1966 3225 1966 2850 1966 2845 1966 2841 1966 2795 1991 2604 1991 2583 1970 2583 1966 2579 1966 2575 1966 2570 1966 2566 1966 2504 1987 2166 1987 2145 1966 2145 1962 2141 1962 2137 1962 2133 1962 2129 1962 2037 1983 1916 1962 1912 1962 1908 1962 1829 1983 1787 1962 1783 1962 1779 1962 1775 1962 1733 1983 1662 1962 1658 1962 1654 1962 1362 1979 1362 2041"/>
+                        </Shape>
+                        <String CONTENT="as little hollowed out as those of Koryak make."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l10" HPOS="1579" VPOS="2079" WIDTH="3316" HEIGHT="121" BASELINE="1583 2166 4895 2158" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1583 2166 1583 2200 4891 2195 4895 2158 4891 2104 4820 2079 4816 2079 4812 2079 4808 2079 4762 2100 4629 2079 4625 2079 4620 2079 4616 2079 4583 2100 4495 2079 4491 2079 4487 2079 4483 2079 4437 2104 4204 2104 4170 2079 4166 2079 4162 2079 4158 2079 4154 2079 4112 2100 4016 2079 4012 2079 4008 2079 3958 2100 3783 2079 3779 2079 3775 2079 3704 2100 3516 2079 3512 2079 3233 2104 3141 2083 3137 2083 3133 2083 3129 2083 3075 2104 2825 2083 2820 2083 2620 2104 2400 2083 2395 2083 2262 2104 2129 2083 2125 2083 2120 2083 2045 2104 1945 2083 1941 2083 1937 2083 1883 2104 1816 2083 1812 2083 1808 2083 1579 2095 1583 2166"/>
+                        </Shape>
+                        <String CONTENT="While in the village of Paren the wearing of masks is practised only"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l11" HPOS="1362" VPOS="2229" WIDTH="3533" HEIGHT="100" BASELINE="1362 2287 4895 2287" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1362 2287 1362 2329 4895 2329 4895 2287 4895 2229 1362 2229 1362 2287"/>
+                        </Shape>
+                        <String CONTENT="during the first winter month after the new moon, in the settlements of northern"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l12" HPOS="2691" VPOS="2320" WIDTH="2204" HEIGHT="121" BASELINE="2691 2408 4895 2408" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2691 2408 2691 2441 4895 2441 4895 2408 4895 2345 4800 2320 4795 2320 4791 2320 4787 2320 4733 2345 4587 2320 4445 2320 4441 2320 4437 2320 4433 2320 4391 2345 4341 2320 4337 2320 4333 2320 4329 2320 4233 2350 4070 2350 4016 2320 4012 2320 4008 2320 3837 2350 3654 2350 3629 2325 3629 2320 3625 2320 3620 2320 3616 2320 3612 2320 3558 2345 3470 2320 3466 2320 3462 2320 3458 2320 3420 2341 3379 2320 3375 2320 3370 2320 3366 2320 3362 2320 3362 2325 3337 2350 3158 2350 3125 2320 3120 2320 3116 2320 3112 2320 3108 2320 3054 2345 2983 2320 2979 2320 2975 2320 2970 2320 2966 2320 2925 2345 2783 2320 2779 2320 2691 2337 2691 2408"/>
+                        </Shape>
+                        <String CONTENT="Kamchatka and in those of Baron Korff Bay the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l13" HPOS="2687" VPOS="2445" WIDTH="2208" HEIGHT="125" BASELINE="2691 2533 4895 2520" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2691 2533 2691 2570 4891 2554 4895 2520 4887 2466 4179 2445 4175 2445 4170 2445 4166 2445 4141 2466 3620 2450 3616 2450 2687 2475 2691 2533"/>
+                        </Shape>
+                        <String CONTENT="young people, according to Mr. Bogoras, amuse"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l14" HPOS="2691" VPOS="2566" WIDTH="2154" HEIGHT="117" BASELINE="2691 2650 4845 2650" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2691 2650 2691 2683 4845 2683 4845 2650 4845 2591 3779 2566 3775 2566 3770 2566 3708 2587 3612 2566 3608 2566 3404 2587 3291 2566 3287 2566 3091 2587 3008 2566 3004 2566 3000 2566 2795 2587 2745 2566 2741 2566 2737 2566 2733 2566 2691 2587 2691 2650"/>
+                        </Shape>
+                        <String CONTENT="themselves with masks during the entire winter."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l15" HPOS="2904" VPOS="2687" WIDTH="1991" HEIGHT="108" BASELINE="2904 2766 4895 2766" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2904 2766 2904 2795 4895 2795 4895 2766 4895 2708 4808 2687 4804 2687 4800 2687 4795 2687 4733 2708 4700 2687 4695 2687 4691 2687 4687 2687 4683 2687 4629 2708 4437 2687 4433 2687 4279 2712 3962 2712 3925 2687 3920 2687 3916 2687 3912 2687 3908 2687 3850 2712 3454 2712 3391 2687 3387 2687 3383 2687 3379 2687 3312 2708 3008 2687 3004 2687 2904 2704 2904 2766"/>
+                        </Shape>
+                        <String CONTENT="New masks are made every fall; and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l16" HPOS="2691" VPOS="2829" WIDTH="2204" HEIGHT="91" BASELINE="2691 2887 4895 2887" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2691 2887 2691 2920 4895 2920 4895 2887 4895 2829 2691 2829 2691 2887"/>
+                        </Shape>
+                        <String CONTENT="old ones, which are no longer needed, are thrown"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l17" HPOS="2687" VPOS="2929" WIDTH="2146" HEIGHT="129" BASELINE="2691 3012 4833 3004" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2691 3012 2691 3037 3445 3058 3450 3058 3454 3058 3458 3058 3483 3037 3554 3058 3558 3058 3562 3058 3762 3033 3941 3054 3945 3054 3950 3054 4016 3033 4283 3033 4312 3054 4316 3054 4320 3054 4325 3054 4483 3033 4720 3054 4725 3054 4829 3029 4833 3004 4825 2929 2970 2929 2966 2929 2687 2950 2691 3012"/>
+                        </Shape>
+                        <String CONTENT="away in a lonely place away from the village.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l18" HPOS="2904" VPOS="3066" WIDTH="1987" HEIGHT="100" BASELINE="2904 3129 4891 3129" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2904 3129 2904 3158 4887 3166 4891 3129 4891 3070 2904 3066 2904 3129"/>
+                        </Shape>
+                        <String CONTENT="I did not see grass or wooden masks among"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l19" HPOS="2683" VPOS="3158" WIDTH="2212" HEIGHT="137" BASELINE="2687 3250 4895 3237" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2687 3250 2687 3279 3558 3295 3562 3295 3941 3275 4116 3295 4120 3295 4125 3295 4129 3295 4162 3270 4454 3270 4479 3291 4483 3291 4487 3291 4491 3291 4495 3291 4550 3270 4570 3287 4570 3291 4575 3291 4579 3291 4583 3295 4858 3295 4858 3291 4862 3291 4866 3291 4895 3266 4895 3237 4887 3179 4579 3158 4575 3158 4441 3179 4395 3158 4391 3158 4387 3158 4258 3179 4200 3158 4195 3158 4191 3158 4187 3158 4183 3158 4141 3183 3845 3162 3841 3162 3837 3162 3770 3183 3712 3162 3708 3162 3704 3162 3700 3162 3695 3162 3695 3166 3679 3183 3629 3162 3625 3162 3620 3162 3487 3183 3420 3162 3416 3162 3412 3162 3408 3162 3329 3187 2904 3166 2900 3166 2795 3187 2737 3166 2733 3166 2729 3166 2725 3166 2683 3183 2687 3250"/>
+                        </Shape>
+                        <String CONTENT="the Reindeer Koryak.² I only found a leather"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l20" HPOS="2691" VPOS="3283" WIDTH="2209" HEIGHT="117" BASELINE="2691 3366 4900 3366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2691 3366 2691 3400 4900 3400 4900 3366 4900 3308 4400 3283 4395 3283 4270 3304 4200 3283 4195 3283 4191 3283 4187 3283 4183 3283 4162 3304 4104 3283 4100 3283 4095 3283 4091 3283 4050 3304 3979 3283 3975 3283 3970 3283 3866 3304 3816 3283 3812 3283 3808 3283 3804 3283 3800 3283 3770 3308 3395 3308 3320 3283 3316 3283 3312 3283 3170 3304 3000 3283 2995 3283 2991 3283 2933 3304 2883 3283 2879 3283 2875 3283 2691 3304 2691 3366"/>
+                        </Shape>
+                        <String CONTENT="mask (Fig. 38) among the Reindeer Koryak on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l21" HPOS="2687" VPOS="3400" WIDTH="2213" HEIGHT="120" BASELINE="2691 3491 4900 3483" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2691 3491 2691 3520 4895 3512 4900 3483 4891 3425 4491 3425 4441 3400 4437 3400 4433 3400 4304 3420 4254 3400 4250 3400 4245 3400 4241 3400 4191 3420 4095 3400 4091 3400 3866 3420 3816 3400 3812 3400 3808 3400 3804 3400 3800 3400 3766 3425 2891 3404 2887 3404 2791 3425 2741 3404 2737 3404 2733 3404 2729 3404 2725 3404 2687 3420 2691 3491"/>
+                        </Shape>
+                        <String CONTENT="the Tilkhai River; but they said that it was not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l22" HPOS="2687" VPOS="3529" WIDTH="2213" HEIGHT="108" BASELINE="2691 3612 4900 3604" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2691 3612 2691 3637 4895 3629 4900 3604 4891 3541 2862 3529 2858 3529 2687 3550 2691 3612"/>
+                        </Shape>
+                        <String CONTENT="used in any ceremony. It represents a cannibal"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l23" HPOS="2687" VPOS="3641" WIDTH="2213" HEIGHT="117" BASELINE="2691 3733 4900 3720" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2691 3733 2691 3758 4895 3745 4900 3720 4891 3666 4625 3641 4620 3641 4454 3662 4379 3641 4375 3641 4370 3641 4366 3641 4325 3662 4225 3641 4220 3641 4216 3641 4137 3666 3950 3645 3945 3645 3941 3645 3937 3645 3908 3670 3612 3670 3583 3645 3579 3645 3575 3645 3570 3645 3412 3670 3162 3650 3158 3650 2687 3666 2691 3733"/>
+                        </Shape>
+                        <String CONTENT="kala. Women put on such masks in order to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l24" HPOS="2691" VPOS="3762" WIDTH="854" HEIGHT="113" BASELINE="2695 3850 3545 3841" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2695 3850 2695 3875 3545 3866 3545 3841 3537 3787 3204 3762 3200 3762 3195 3762 3108 3787 3004 3766 3000 3766 2995 3766 2991 3766 2962 3791 2691 3791 2695 3850"/>
+                        </Shape>
+                        <String CONTENT="scare the children."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l25" HPOS="2908" VPOS="3904" WIDTH="1979" HEIGHT="91" BASELINE="2912 3970 4887 3962" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2912 3970 2912 3995 4883 3987 4887 3962 4879 3904 2908 3904 2912 3970"/>
+                        </Shape>
+                        <String CONTENT="FESTIVALS OF THE REINDEER KORYAK. —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l26" HPOS="2691" VPOS="4000" WIDTH="2213" HEIGHT="116" BASELINE="2695 4091 4904 4083" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2695 4091 2695 4116 4904 4108 4904 4083 4900 4025 4850 4000 4845 4000 4841 4000 4837 4000 4775 4020 4129 4000 4125 4000 4120 4000 4037 4020 3987 4000 3983 4000 3979 4000 3975 4000 3908 4020 3800 4000 3795 4000 3791 4000 3720 4025 3187 4004 3183 4004 3070 4025 3012 4004 3008 4004 3004 4004 2845 4025 2720 4004 2716 4004 2712 4004 2708 4004 2708 4008 2691 4020 2695 4091"/>
+                        </Shape>
+                        <String CONTENT="Since the time I spent with the Reindeer Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l27" HPOS="2691" VPOS="4125" WIDTH="2204" HEIGHT="120" BASELINE="2695 4212 4895 4204" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2695 4212 2695 4241 4887 4245 4895 4204 4887 4141 2733 4125 2729 4125 2725 4125 2720 4125 2691 4137 2695 4212"/>
+                        </Shape>
+                        <String CONTENT="did not coincide with the season of their festivities,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l28" HPOS="2691" VPOS="4237" WIDTH="2209" HEIGHT="125" BASELINE="2695 4333 4900 4320" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2695 4333 2695 4362 4895 4350 4900 4320 4891 4262 4770 4237 4766 4237 4762 4237 4708 4258 4337 4237 4333 4237 4329 4237 4287 4258 4241 4237 4237 4237 4233 4237 4229 4237 4133 4262 3750 4241 3745 4241 3741 4241 3683 4262 3633 4241 3629 4241 3625 4241 3620 4241 3616 4241 3616 4245 3595 4266 3341 4266 2712 4245 2708 4245 2704 4245 2700 4245 2700 4250 2695 4250 2691 4250 2695 4333"/>
+                        </Shape>
+                        <String CONTENT="I had to be contented with such verbal information"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l29" HPOS="2687" VPOS="4358" WIDTH="2213" HEIGHT="121" BASELINE="2691 4450 4900 4437" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2691 4450 2691 4479 4895 4466 4900 4437 4891 4379 4475 4358 4470 4358 4341 4379 4287 4358 4283 4358 4279 4358 4150 4383 4100 4362 4095 4362 4091 4362 3745 4383 3641 4362 3637 4362 3633 4362 3629 4362 3629 4366 3608 4383 2837 4366 2833 4366 2687 4387 2691 4450"/>
+                        </Shape>
+                        <String CONTENT="as I was able to get from the Koryak. The main"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l30" HPOS="2691" VPOS="4504" WIDTH="2204" HEIGHT="100" BASELINE="2691 4566 4895 4566" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2691 4566 2691 4604 4895 4604 4895 4566 4895 4504 2691 4504 2691 4566"/>
+                        </Shape>
+                        <String CONTENT="festivals of the Reindeer Koryak are the following."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l31" HPOS="2908" VPOS="4600" WIDTH="2000" HEIGHT="116" BASELINE="2912 4687 4908 4679" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2912 4687 2912 4716 4904 4708 4908 4679 4900 4625 4725 4600 4720 4600 4716 4600 4670 4620 4641 4600 4637 4600 4633 4600 4629 4600 4625 4600 4579 4620 4504 4600 4500 4600 4495 4600 4391 4620 4308 4600 4304 4600 4158 4600 4154 4600 4150 4600 4145 4600 4145 4604 4125 4620 3750 4604 3745 4604 3741 4604 3737 4604 3737 4608 3716 4625 3637 4604 3633 4604 3629 4604 3208 4625 2954 4604 2950 4604 2945 4604 2941 4604 2908 4620 2912 4687"/>
+                        </Shape>
+                        <String CONTENT="Ceremony on the Return of the Herd from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l32" HPOS="2691" VPOS="4716" WIDTH="2213" HEIGHT="138" BASELINE="2695 4812 4904 4800" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2695 4812 2695 4837 3737 4833 3816 4854 3820 4854 3825 4854 3937 4833 4108 4854 4112 4854 4291 4850 4295 4850 4300 4850 4300 4845 4320 4829 4595 4850 4600 4850 4604 4850 4608 4850 4633 4833 4650 4845 4650 4850 4654 4850 4658 4850 4662 4854 4850 4854 4850 4850 4854 4850 4904 4825 4904 4800 4900 4745 4800 4716 4795 4716 4791 4716 4787 4716 4737 4741 4716 4720 4716 4716 4712 4716 4708 4716 4704 4716 4562 4741 4537 4720 4537 4716 4533 4716 4529 4716 4525 4716 4520 4716 4466 4737 4416 4716 4412 4716 4408 4716 4404 4716 4308 4741 4204 4716 4200 4716 4195 4716 4191 4716 4187 4716 4154 4745 4108 4720 4104 4720 4100 4720 4095 4720 4029 4745 3737 4720 3733 4720 3729 4720 3725 4720 3725 4725 3700 4750 3362 4750 3325 4725 3320 4725 3316 4725 3312 4725 3308 4725 3258 4750 3208 4725 3204 4725 3200 4725 3079 4750 2725 4725 2720 4725 2716 4725 2712 4725 2712 4729 2691 4745 2695 4812"/>
+                        </Shape>
+                        <String CONTENT="Summer Pastures. — The majority of the Rein-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l33" HPOS="2691" VPOS="4841" WIDTH="2213" HEIGHT="117" BASELINE="2695 4925 4904 4916" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2695 4925 2695 4958 4900 4950 4904 4916 4895 4862 3795 4841 3791 4841 3787 4841 3783 4841 3783 4845 3779 4845 3766 4862 2733 4845 2729 4845 2725 4845 2720 4845 2691 4858 2695 4925"/>
+                        </Shape>
+                        <String CONTENT="deer Koryak send their herds, with their sons or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l34" HPOS="2687" VPOS="4962" WIDTH="2221" HEIGHT="117" BASELINE="2691 5050 4908 5041" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2691 5050 2691 5079 4904 5070 4908 5041 4900 4983 3795 4962 3791 4962 3787 4962 3708 4983 2708 4966 2704 4966 2700 4966 2695 4966 2695 4970 2691 4970 2687 4970 2691 5050"/>
+                        </Shape>
+                        <String CONTENT="herdsmen, to the mountains; and they themselves"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l35" HPOS="2695" VPOS="5104" WIDTH="2209" HEIGHT="91" BASELINE="2700 5166 4904 5158" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2700 5166 2700 5195 4900 5187 4904 5158 4883 5104 2695 5108 2700 5166"/>
+                        </Shape>
+                        <String CONTENT="remain near some river to fish or to go to sea."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l36" HPOS="2704" VPOS="5220" WIDTH="2204" HEIGHT="96" BASELINE="2708 5287 4908 5279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2708 5287 2708 5316 4904 5308 4908 5279 4900 5220 2704 5220 2708 5287"/>
+                        </Shape>
+                        <String CONTENT="When the first snow covers the ground, the herds-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l37" HPOS="2700" VPOS="5320" WIDTH="2195" HEIGHT="117" BASELINE="2704 5408 4895 5400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2704 5408 2704 5437 4891 5429 4895 5400 4887 5345 4529 5320 4525 5320 4520 5320 4516 5320 4516 5325 4495 5345 4070 5345 4016 5320 4012 5320 4008 5320 4004 5320 4000 5320 3970 5341 3891 5325 3887 5325 3558 5345 3504 5325 3500 5325 3495 5325 3395 5345 3345 5325 3341 5325 3337 5325 3333 5325 3254 5345 3183 5325 3179 5325 3175 5325 3170 5325 3120 5345 3008 5325 3004 5325 2700 5350 2704 5408"/>
+                        </Shape>
+                        <String CONTENT="men with the herd return to the summer dwelling."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l38" HPOS="1366" VPOS="5437" WIDTH="3542" HEIGHT="125" BASELINE="1366 5533 4908 5520" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 5450 1366 5533 1366 5562 4904 5550 4908 5520 4900 5462 4637 5437 4633 5437 4629 5437 4625 5437 4591 5462 4395 5462 4345 5437 4341 5437 4337 5437 4241 5458 4179 5437 4175 5437 4170 5437 4166 5437 4091 5458 4025 5437 4020 5437 4016 5437 4012 5437 3958 5458 3845 5437 3841 5437 3633 5462 3566 5441 3562 5441 3558 5441 3208 5462 3175 5441 3170 5441 3166 5441 2895 5441 2891 5441 2887 5441 2841 5462 2641 5441 2637 5441 2633 5441 2541 5466 2512 5445 2508 5445 2504 5445 2500 5445 2495 5445 2437 5470 2091 5470 1987 5445 1983 5445 1979 5445 1975 5445 1937 5470 1520 5470 1429 5450 1404 5450"/>
+                        </Shape>
+                        <String CONTENT="As soon as the approach of the herd is noticed, the fire in the house is put"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l39" HPOS="1366" VPOS="5562" WIDTH="3525" HEIGHT="121" BASELINE="1370 5650 4891 5637" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1370 5650 1370 5683 4887 5670 4891 5637 4883 5575 2579 5562 2575 5562 2570 5562 2512 5583 1720 5566 1716 5566 1366 5587 1370 5650"/>
+                        </Shape>
+                        <String CONTENT="out, and a new fire is made outside the house with the sacred fire-board, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l40" HPOS="1366" VPOS="5679" WIDTH="3525" HEIGHT="121" BASELINE="1366 5766 4891 5758" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1366 5766 1366 5800 4887 5791 4891 5758 4879 5691 4237 5700 4179 5679 4175 5679 4170 5679 4166 5679 4087 5700 3958 5679 3954 5679 3845 5700 3562 5679 3558 5679 3433 5700 3312 5679 3308 5679 3304 5679 3300 5679 3266 5700 2925 5683 2920 5683 2916 5683 2841 5704 2729 5683 2725 5683 2625 5704 2595 5683 2591 5683 2587 5683 2304 5683 2300 5683 2295 5683 2233 5704 2070 5683 2066 5683 1858 5704 1791 5683 1787 5683 1783 5683 1658 5704 1558 5683 1554 5683 1383 5708 1366 5766"/>
+                        </Shape>
+                        <String CONTENT="a pile of wood is ignited with the new fire. Burning brands are then laid"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l41" HPOS="1587" VPOS="5954" WIDTH="3321" HEIGHT="87" BASELINE="1587 6008 4908 6008" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1587 6008 1587 6041 4908 6041 4908 6008 4908 5954 1587 5954 1587 6008"/>
+                        </Shape>
+                        <String CONTENT="¹ It is worth while to note here, that, after the religious ceremonies which used to take place in December,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l42" HPOS="1366" VPOS="6033" WIDTH="3534" HEIGHT="92" BASELINE="1366 6091 4900 6083" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1366 6091 1366 6125 4895 6116 4900 6083 4887 6033 1370 6037 1366 6091"/>
+                        </Shape>
+                        <String CONTENT="the Aleutians broke and threw into the sea the charms which they had used during the ceremonies, and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l43" HPOS="1366" VPOS="6120" WIDTH="3542" HEIGHT="92" BASELINE="1366 6183 4908 6175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1366 6183 1366 6212 4908 6208 4908 6175 4895 6120 1387 6125 1366 6183"/>
+                        </Shape>
+                        <String CONTENT="masks worn by their men and women; and that every year they made new charms and new masks (Dall, p. 139)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-118_l44" HPOS="1591" VPOS="6200" WIDTH="2121" HEIGHT="95" BASELINE="1595 6254 3712 6262" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1595 6254 1591 6287 3704 6295 3712 6262 3708 6208 1595 6200 1595 6254"/>
+                        </Shape>
+                        <String CONTENT="² With the exception of the Alutora Reindeer Koryak (see p. 81)."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

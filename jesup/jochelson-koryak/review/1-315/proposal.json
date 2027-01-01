@@ -1,0 +1,202 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "271",
+   "note": "After the 1 there is a small round dot at baseline and a short dash below it; both look like specks of ink, not type. The folio reads 271.",
+   "class": "artifact"
+  },
+  "2": {
+   "text": "Emeˊmqut, on his way home, stopped at Čan˙aˊi-ñaˊut’s tent. She came",
+   "native": "Emeˊmqut Čan˙aˊi-ñaˊut’s",
+   "resolved": "ˊ = U+02CA | Č = C+U+030C | ˙ = U+02D9 | ñ = n+U+0303",
+   "as_typed": "{Eme'mqut}, on his way home, stopped at {C^an*a'i-n~a'ut}’s tent. She came"
+  },
+  "3": {
+   "text": "out to meet him, and asked him where her husband was. “Your husband"
+  },
+  "4": {
+   "text": "has married another woman,” answered Emeˊmqut. But Čan˙aˊi-ñaˊut replied,",
+   "native": "Emeˊmqut Čan˙aˊi-ñaˊut",
+   "resolved": "ˊ = U+02CA | Č = C+U+030C | ˙ = U+02D9 | ñ = n+U+0303",
+   "as_typed": "has married another woman,” answered {Eme'mqut}. But {C^an*a'i-n~a'ut} replied,"
+  },
+  "5": {
+   "text": "“It is not true, you are deceiving me.” — “Yes, it is true,” said Emeˊmqut:",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "“It is not true, you are deceiving me.” — “Yes, it is true,” said {Eme'mqut}:"
+  },
+  "6": {
+   "text": "“your husband married Strong-One’s sister, Driftwood-Woman.” Then Čan˙aˊi-",
+   "native": "Čan˙aˊi-",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA",
+   "second": {
+    "94": {
+     "read": "Čan˙aˊi-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Čan˙aˊiñaˊut": "scan prints Čan˙aˊi- with hyphen at end of line 6, continuing ñaˊut at start of line 7"
+   }
+  },
+  "7": {
+   "text": "ñaˊut believed him, and said, “Well, since he is married, it cannot be helped.",
+   "native": "ñaˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "8": {
+   "text": "Let him bring his second wife home: she shall be my friend.” Then Emeˊmqut",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "Let him bring his second wife home: she shall be my friend.” Then {Eme'mqut}"
+  },
+  "9": {
+   "text": "returned home."
+  },
+  "10": {
+   "text": "Twilight-Man did not come back for a long time. Meanwhile Čan˙aˊi-ñaˊut",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "11": {
+   "text": "came to be pregnant, and the time of her confinement was approaching. One"
+  },
+  "12": {
+   "text": "day she went to draw water at an ice-hole, and right there she was delivered"
+  },
+  "13": {
+   "text": "of a daughter. She thought, “Some people might say, ‘Čan˙aˊi-ñaˊut bore a",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "of a daughter. She thought, “Some people might say, ‘{C^an*a'i-n~a'ut} bore a"
+  },
+  "14": {
+   "text": "child without having a husband.’ I had better hide it.” She hid the girl in"
+  },
+  "15": {
+   "text": "one of the beads which she wore around her neck. She took some water"
+  },
+  "16": {
+   "text": "home. Her mother-in-law looked at her, and asked, “What has changed your"
+  },
+  "17": {
+   "text": "looks so?” She answered, “I was carrying water, and all of a sudden I felt"
+  },
+  "18": {
+   "text": "a sharp pain in my stomach.”"
+  },
+  "19": {
+   "text": "Yiñeˊa-ñeˊut was all the time planning to visit Čan˙aˊi-ñaˊut. Once she",
+   "native": "Yiñeˊa-ñeˊut Čan˙aˊi-ñaˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | Č = C+U+030C | ˙ = U+02D9",
+   "as_typed": "{Yin~e'a-n~e'ut} was all the time planning to visit {C^an*a'i-n~a'ut}. Once she"
+  },
+  "20": {
+   "text": "said to her family, “I am going to see my sister.” Her father-in-law, Frost-"
+  },
+  "21": {
+   "text": "Man’s father, remarked, “Well, she is going to her sister’s, and will tell her"
+  },
+  "22": {
+   "text": "all sorts of stories: maybe something bad will result from it.” But Yiñeˊa-ñeˊut",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "all sorts of stories: maybe something bad will result from it.” But {Yin~e'a-n~e'ut}"
+  },
+  "23": {
+   "text": "paid no attention to her father-in-law’s words, and went to visit her sister."
+  },
+  "24": {
+   "text": "Čan˙aˊi-ñaˊut came out to meet her sister, who said, “I think you are not",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "{C^an*a'i-n~a'ut} came out to meet her sister, who said, “I think you are not"
+  },
+  "25": {
+   "text": "cheerful because your husband has married another woman.” — “No, never"
+  },
+  "26": {
+   "text": "mind, let him marry,” answered Čan˙aˊi-ñaˊut. Both sisters went into the tent.",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "mind, let him marry,” answered {C^an*a'i-n~a'ut}. Both sisters went into the tent."
+  },
+  "27": {
+   "text": "Twilight-Man’s mother hung a kettle of meat over the hearth to prepare a"
+  },
+  "28": {
+   "text": "meal for the guest; but Yiñeˊa-ñeˊut laughed at the old woman, and said,",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "meal for the guest; but {Yin~e'a-n~e'ut} laughed at the old woman, and said,"
+  },
+  "29": {
+   "text": "“Now you are eating of our reindeer: probably, since your son married another"
+  },
+  "30": {
+   "text": "woman, he will soon bring home a larger herd.” To her sister she said, “Put"
+  },
+  "31": {
+   "text": "up your sleeping-tent,¹ and we will talk over matters in there.” Čan˙aˊi-ñaˊut",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "up your sleeping-tent,¹ and we will talk over matters in there.” {C^an*a'i-n~a'ut}"
+  },
+  "32": {
+   "text": "put up her sleeping-tent. The sisters entered and began to talk. Finally"
+  },
+  "33": {
+   "text": "Yiñeˊa-ñeˊut said to her sister, “If I were you, I should go back to my brothers.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "{Yin~e'a-n~e'ut} said to her sister, “If I were you, I should go back to my brothers."
+  },
+  "34": {
+   "text": "I have no children, either: I also am going to leave my husband.” After"
+  },
+  "35": {
+   "text": "that, Yiñeˊa-ñeˊut returned.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "that, {Yin~e'a-n~e'ut} returned."
+  },
+  "36": {
+   "text": "When Čan˙aˊi-ñaˊut came out of the sleeping-tent, the old woman looked",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "When {C^an*a'i-n~a'ut} came out of the sleeping-tent, the old woman looked"
+  },
+  "37": {
+   "text": "at her, and saw a change in the expression of her face. Čan˙aˊi-ñaˊut took",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "at her, and saw a change in the expression of her face. {C^an*a'i-n~a'ut} took"
+  },
+  "38": {
+   "text": "out some meat from the kettle. Heretofore she had taken care of the old"
+  },
+  "39": {
+   "text": "woman and had given her the best pieces, but now she gave her the poorest"
+  },
+  "40": {
+   "text": "piece. Then she went outside, brought in a seal-skin bag, put some meat and"
+  },
+  "41": {
+   "text": "fat into it, and started for Lower Village, where her husband was married."
+  },
+  "42": {
+   "text": "¹ The Koryak erect a small tent, made of reindeer-skins, inside the house, for each married woman or"
+  },
+  "43": {
+   "text": "grown-up girl."
+  }
+ }
+}

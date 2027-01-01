@@ -1,0 +1,169 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "224"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "continued to live as before. Čan˙aˊi-ñaˊut was given to Wolf-Man in marriage.",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "continued to live as before. {C^an*a'i-n~a'ut} was given to Wolf-Man in marriage."
+  },
+  "3": {
+   "text": "Frost-Man and Wolf-Man took their wives home. Then they called upon"
+  },
+  "4": {
+   "text": "one another."
+  },
+  "5": {
+   "text": "Mouse-Woman remained single. She killed her little brother for having"
+  },
+  "6": {
+   "text": "betrayed her to Frost-Man."
+  },
+  "7": {
+   "text": "Told by Navaquˊt, a Maritime Koryak woman, in the",
+   "native": "Navaquˊt",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "Told by {?Navaqu't}, a Maritime Koryak woman, in the"
+  },
+  "8": {
+   "text": "village of Kuel, February, 1901."
+  },
+  "9": {
+   "text": "65. Big-Raven’s Visit to the Reindeer-Breeders."
+  },
+  "10": {
+   "text": "It was at the time when Big-Raven (Quikɪnn˙aˊqu) lived. His sons went",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "Quikɪnn˙aˊqu": "Big-Raven"
+   },
+   "as_typed": "It was at the time when Big-Raven ({Quiki_nn*a'qu}) lived. His sons went"
+  },
+  "11": {
+   "text": "fishing up the river. Big-Raven’s provisions had given out. He said to his"
+  },
+  "12": {
+   "text": "wife Mitiˊ, “Give me my boots. I will drive over to the camp of the Rein-",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "wife {Miti'}, “Give me my boots. I will drive over to the camp of the Rein-"
+  },
+  "13": {
+   "text": "deer people for some meat.” He dressed himself, and called his reindeer."
+  },
+  "14": {
+   "text": "All sorts of beasts came running to him, — bears, wolves, wild reindeer, and"
+  },
+  "15": {
+   "text": "others. He would strike every one of them over the nose, and say, “I did"
+  },
+  "16": {
+   "text": "not call you.” They all ran away. Finally the mice came. Big-Raven allowed"
+  },
+  "17": {
+   "text": "them to stay. He hitched them to a large sledge, and drove off to the camp"
+  },
+  "18": {
+   "text": "of the Reindeer people, who laughed at him, saying, “Big-Raven has hitched"
+  },
+  "19": {
+   "text": "mice to a large sledge.” Then they loaded his sledge with meat, fat, and"
+  },
+  "20": {
+   "text": "other provisions; they also put skins there and entire tents of reindeer-skins."
+  },
+  "21": {
+   "text": "“Now let us see how you drive,” said the Reindeer people, laughing. Big-"
+  },
+  "22": {
+   "text": "Raven whipped the mice, and they went off flying. The Reindeer people"
+  },
+  "23": {
+   "text": "pursued him with their reindeer, but they could not overtake him. Big-Raven"
+  },
+  "24": {
+   "text": "came home, and released the mice."
+  },
+  "25": {
+   "text": "When Big-Raven’s sons came home from fishing, Big-Raven scratched"
+  },
+  "26": {
+   "text": "his nose until it bled, and said to them, “I am going to die now. Do not"
+  },
+  "27": {
+   "text": "burn me on the funeral pile, but put me into an empty underground house,"
+  },
+  "28": {
+   "text": "and put some roe, dried fish, fat, and various roots with me.” Thereupon"
+  },
+  "29": {
+   "text": "Big-Raven made believe that he was dead. His sons put him into an empty"
+  },
+  "30": {
+   "text": "underground house, and left all kinds of food with him. When they had gone"
+  },
+  "31": {
+   "text": "out, Big-Raven got up and pounded the roots, roe, and fat together. After"
+  },
+  "32": {
+   "text": "a little while his sons looked into the house, and saw that their father was"
+  },
+  "33": {
+   "text": "making a pudding. They went away, and told their mother about it. She"
+  },
+  "34": {
+   "text": "said to them, “Get me a ptarmigan.” Her sons brought her a ptarmigan."
+  },
+  "35": {
+   "text": "She plucked its feathers and down, cut off her breasts and attached them to"
+  },
+  "36": {
+   "text": "the ptarmigan, and said to it, “Go to the old man, and scare him.” The"
+  },
+  "37": {
+   "text": "ptarmigan went to the house where Big-Raven was, and began to sing. Big-"
+  },
+  "38": {
+   "text": "Raven was frightened, ascended the stairs, and went running to his wife . . .",
+   "as_printed": {
+    "wife . . .": "the scan shows three spaced periods after wife"
+   },
+   "second": {
+    "93": {
+     "read": "wife . . .",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "92": {
+     "read": "wife . .",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "95": {
+     "read": ". . .",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "(Unfinished.)"
+  },
+  "40": {
+   "text": "Told by Navaquˊt, a Maritime Koryak woman, in the",
+   "native": "Navaquˊt",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "Told by {?Navaqu't}, a Maritime Koryak woman, in the"
+  },
+  "41": {
+   "text": "village of Kuel, March, 1901."
+  }
+ }
+}

@@ -1,0 +1,9 @@
+{"ref": "1-274",
+ "reviewed": {"file": "mz/zones/koryak-1-274.xml", "bands_sha256": "6feca74630993f0ca16d05a6c6384bfa643e76e6d2481ae7cf48f0bb28466018",
+              "lines_sha256": "d7f6ee0a64b1440e05b848fe809db9f8a89d5667cd2c5ab325f132692ff46743"},
+ "bands": 9,
+ "edits": [
+   {"op": "absorb", "line": 43, "into": "above", "why": "line 43 'of Mikino, Jan. 10, 1901.' is the second line of the 'Told by' attribution; the convention puts 'Told by ...' and its second line in one MainZone-Other band of its own, and it lies outside every band"}
+ ],
+ "notes": [],
+ "questions": []}

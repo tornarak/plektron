@@ -1,0 +1,157 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "388"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "mouth of Gishiga River; and only at high tide are the steamer-tugs able to"
+  },
+  "3": {
+   "text": "enter the mouth of the river."
+  },
+  "4": {
+   "text": "When a strong wind is blowing, steamers cannot lie at anchor, and,"
+  },
+  "5": {
+   "text": "since storms are of frequent occurrence in the Okhotsk Sea, it often happens"
+  },
+  "6": {
+   "text": "that steamers are compelled to stand off for a week, without being able to"
+  },
+  "7": {
+   "text": "cast anchor. Once for two weeks a government steamer (until 1900, only"
+  },
+  "8": {
+   "text": "once a year did a government steamer call at Gishiga) was unable to approach"
+  },
+  "9": {
+   "text": "the mouth of the Gishiga; and, to avoid greater loss of time, she steamed"
+  },
+  "10": {
+   "text": "farther north, to the Anadyr, without having discharged her cargo in Gishiga,"
+  },
+  "11": {
+   "text": "and thus the inhabitants of Gishiga were left without provisions for the winter."
+  },
+  "12": {
+   "text": "In former times, Penshina Bay, when its waters still swarmed with whales,"
+  },
+  "13": {
+   "text": "was frequented by American whaling-schooners, which anchored near the"
+  },
+  "14": {
+   "text": "Koryak villages. Even now American whaling-schooners enter Penshina Bay"
+  },
+  "15": {
+   "text": "from time to time; but steamers have not yet visited it. So far its depth"
+  },
+  "16": {
+   "text": "has been little sounded. In 1897 the steamer “Kotik,” belonging to the Kotik"
+  },
+  "17": {
+   "text": "Company,¹ made an attempt to cast anchor near the Kamenskoye settlement;"
+  },
+  "18": {
+   "text": "but, the mouth of the river proving to be full of rocks, the attempt had to"
+  },
+  "19": {
+   "text": "be given up. However, in 1895-96 the Russian schooner “Siberia” succeeded"
+  },
+  "20": {
+   "text": "in coming close to the village and unloading its cargo.²"
+  },
+  "21": {
+   "text": "I arrived in Gishiga at the end of August, 1900, on the steamer"
+  },
+  "22": {
+   "text": "“Khabarovsk” of the Russian Volunteer Fleet. In order to avoid loss of time,"
+  },
+  "23": {
+   "text": "I wished to get to the Maritime Koryak of Penshina Bay before the opening"
+  },
+  "24": {
+   "text": "of winter travel. In the summer, communication with the Koryak villages",
+   "second": {
+    "55": {
+     "read": "communication",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "is interrupted. I wanted to avail myself of the steamer “Progress” of the"
+  },
+  "26": {
+   "text": "Russian-American Gold-Mining Company, which was then about to leave"
+  },
+  "27": {
+   "text": "Gishiga for Vladivostok. I applied to Mr. Shockley, the American engineer"
+  },
+  "28": {
+   "text": "in charge of that expedition, for passage with them, for myself and my"
+  },
+  "29": {
+   "text": "companions, over to the Itkana Koryak in Penshina Bay, on their way to"
+  },
+  "30": {
+   "text": "Vladivostok. Unfortunately he did not grant my request, for the captain of"
+  },
+  "31": {
+   "text": "the steamer thought it too risky to venture into a bay which had not been"
+  },
+  "32": {
+   "text": "surveyed."
+  },
+  "33": {
+   "text": "Baron Korff’s Bay, in Bering Sea, is about thirty-five miles long. It is deep,"
+  },
+  "34": {
+   "text": "and has several harbors suitable for steamers. There are a few other accessible"
+  },
+  "35": {
+   "text": "bays in Bering Sea, such as the one at the mouth of Karagha River, sixteen"
+  },
+  "36": {
+   "text": "miles long, and another one, called False Bay, on the western shore of Karagha"
+  },
+  "37": {
+   "text": "Island, which is often visited by American schooners for walrus-hunting.³"
+  },
+  "38": {
+   "text": "RIVERS AND LAKES. — All those rivers of the Koryak territory which"
+  },
+  "39": {
+   "text": "flow from the Stanovoi Ridge, its spurs, or the Kamchatka Ridge, are short"
+  },
+  "40": {
+   "text": "¹ The Russian word kotik (Котикъ) means “sea-bear” (Otario ursina L.). ² See Slunin, I, p. 155.",
+   "as_printed": {
+    "Котикъ": "the word is Russian, printed throughout in Cyrillic type (К о т и к ъ); initial is Cyrillic К, not the Latin K the draft wrote"
+   },
+   "second": {
+    "30": {
+     "read": "(Котикъ)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "³ In August, 1897, Karagha Harbor and False Bay were visited by the British man-of-war H. M. S. “Linnet”"
+  },
+  "42": {
+   "text": "see G. E. H. Barrett-Hamilton and H. O. Jones, A Visit to Karaginski Island, Kamchatka, in The Geographical",
+   "note": "no opening parenthesis printed before see; the note's parenthesis closes on line 43 after 299).",
+   "class": "print"
+  },
+  "43": {
+   "text": "Journal of the Royal Geographical Society, London, September, 1898, pp. 280-299)."
+  }
+ }
+}

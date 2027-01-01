@@ -1,0 +1,314 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "428"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "he had charged one ruble per brick. At that time, tea was cheaper than"
+  },
+  "3": {
+   "text": "usual; but the Chukchee was utterly unable to understand the merchant’s"
+  },
+  "4": {
+   "text": "calculations."
+  },
+  "5": {
+   "text": "The Koryak have no standard for the expression of relations of space."
+  },
+  "6": {
+   "text": "The distance between certain points is computed in terms of time. Thus,"
+  },
+  "7": {
+   "text": "for instance, the distance between Paren and Gishiga (about 100 miles, accord-"
+  },
+  "8": {
+   "text": "ing to the estimate of Russians) is spoken of as a trip, on good driving-dogs,"
+  },
+  "9": {
+   "text": "lasting two days, or requiring one stop for the night. The conception of"
+  },
+  "10": {
+   "text": "distance is in this case only a relative one. A camp of Reindeer Koryak"
+  },
+  "11": {
+   "text": "which is moving rather slowly requires six or seven days for this trip."
+  },
+  "12": {
+   "text": "Neither have the Koryak a scale of lineal measures. They use the finger-"
+  },
+  "13": {
+   "text": "reach as a unit, but only for measuring thongs."
+  },
+  "14": {
+   "text": "SEASONS. — The year is divided into twelve lunar months (yaˊᴀḷñɪn, “the",
+   "native": "yaˊᴀḷñɪn",
+   "resolved": "ˊ = U+02CA | ᴀ = U+1D00 | ḷ = l+U+0323 | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "yaˊᴀḷñɪn": "the moon"
+   },
+   "second": {
+    "85": {
+     "read": "(yaˊᴀḷñɪn,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "moon”). The first month begins at the time of the winter solstice, and"
+  },
+  "16": {
+   "text": "corresponds to our month of December. The Koryak are very little troubled"
+  },
+  "17": {
+   "text": "by the fact that in the interval between two winter solstices an extra new"
+  },
+  "18": {
+   "text": "moon may occur. Some months have different names in different places; but"
+  },
+  "19": {
+   "text": "the names of the months most commonly used are as follows: —"
+  },
+  "20": {
+   "text": "1. Čaq-iᵋˊvɪh-yaˊaḷñɪn (“cold winds’ month”) or Iᵋviw-yaˊaḷñɪn (“snow-storms’ month”).",
+   "native": "Čaq-iᵋˊvɪh-yaˊaḷñɪn Iᵋviw-yaˊaḷñɪn",
+   "resolved": "Č = C+U+030C | ᵋ = U+1D4B | ˊ = U+02CA | ɪ = U+026A | ḷ = l+U+0323 | ñ = n+U+0303",
+   "meaning": {
+    "Čaq-iᵋˊvɪh-yaˊaḷñɪn": "cold winds’ month",
+    "Iᵋviw-yaˊaḷñɪn": "snow-storms’ month"
+   },
+   "second": {
+    "14": {
+     "read": "Čaq-iᵋˊvɪh-yaˊaḷñɪn",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "64": {
+     "read": "or Iᵋviw-yaˊaḷñɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "2. Yaˊyawuča-yaˊaḷñɪn (“[growing] of the reindeer’s spinal sinew month”).",
+   "native": "Yaˊyawuča-yaˊaḷñɪn",
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ḷ = l+U+0323 | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "Yaˊyawuča-yaˊaḷñɪn": "[growing] of the reindeer’s spinal sinew month"
+   },
+   "second": {
+    "16": {
+     "read": "Yaˊyawuča-yaˊaḷñɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "3. Tenmɪtalooˊ-yaˊaḷñɪn (“false-making-udder month”) or Qoyaˊ-looča-yaˊaḷñɪn (“reindeer-",
+   "native": "Tenmɪtalooˊ-yaˊaḷñɪn Qoyaˊ-looča-yaˊaḷñɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ḷ = l+U+0323 | ñ = n+U+0303 | č = c+U+030C",
+   "meaning": {
+    "Tenmɪtalooˊ-yaˊaḷñɪn": "false-making-udder month",
+    "Qoyaˊ-looča-yaˊaḷñɪn": "reindeer-udder month"
+   },
+   "second": {
+    "26": {
+     "read": "Tenmɪtalooˊ-yaˊaḷñɪn (“false-making-udder",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "81": {
+     "read": "Qoyaˊ-looča-yaˊaḷñɪn (“reindeer-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "udder month”). Mr. Bogoras¹ cites for the third and fourth Koryak months names signi-"
+  },
+  "24": {
+   "text": "fying “false reindeer-birth month” and “genuine reindeer-birth month.” The first name"
+  },
+  "25": {
+   "text": "apparently corresponds to the name of the month signifying “false-udder month.”",
+   "second": {
+    "95": {
+     "read": "month.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "4. Qoyaˊ-wya-yaˊaḷñɪn (“reindeer-does’ calving month”). This month is called “calving",
+   "native": "Qoyaˊ-wya-yaˊaḷñɪn",
+   "resolved": "ˊ = U+02CA | ḷ = l+U+0323 | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "Qoyaˊ-wya-yaˊaḷñɪn": "reindeer-does calving month"
+   },
+   "second": {
+    "14": {
+     "read": "Qoyaˊ-wya-yaˊaḷñɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "month” by the Chukchee also."
+  },
+  "28": {
+   "text": "5. Imɪl-yaˊaḷñɪn (“water month”).",
+   "native": "Imɪl-yaˊaḷñɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ḷ = l+U+0323 | ñ = n+U+0303",
+   "meaning": {
+    "Imɪl-yaˊaḷñɪn": "water month"
+   },
+   "second": {
+    "87": {
+     "read": "month”).",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "29": {
+     "read": "5. Imɪl-yaˊaḷñɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "6. Anoˊ-yaˊaḷñɪn (“first summer month”).",
+   "native": "Anoˊ-yaˊaḷñɪn",
+   "resolved": "ˊ = U+02CA | ḷ = l+U+0323 | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "Anoˊ-yaˊaḷñɪn": "first summer month"
+   },
+   "second": {
+    "23": {
+     "read": "Anoˊ-yaˊaḷñɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "7. Araˊ-yaˊaḷñɪn (“second summer month”).",
+   "native": "Araˊ-yaˊaḷñɪn",
+   "resolved": "ˊ = U+02CA | ḷ = l+U+0323 | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "Araˊ-yaˊaḷñɪn": "second summer month"
+   },
+   "second": {
+    "20": {
+     "read": "7. Araˊ-yaˊaḷñɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "8. Čeipi-yaˊaḷñɪn (“reddening [of leaves] month”).",
+   "native": "Čeipi-yaˊaḷñɪn",
+   "resolved": "Č = C+U+030C | ˊ = U+02CA | ḷ = l+U+0323 | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "Čeipi-yaˊaḷñɪn": "reddening [of leaves] month"
+   },
+   "second": {
+    "20": {
+     "read": "Čeipi-yaˊaḷñɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "9. Yɪña-kyčñ-yaˊaḷñɪn (“pairing season of the reindeer-bucks month”) or Em-ɪčvi-yaˊaḷñɪn",
+   "native": "Yɪña-kyčñ-yaˊaḷñɪn Em-ɪčvi-yaˊaḷñɪn",
+   "resolved": "ɪ = U+026A | ñ = n+U+0303 | č = c+U+030C | ˊ = U+02CA | ḷ = l+U+0323",
+   "meaning": {
+    "Yɪña-kyčñ-yaˊaḷñɪn": "pairing season of the reindeer-bucks month",
+    "Em-ɪčvi-yaˊaḷñɪn": "empty [bare] twigs’ month"
+   },
+   "second": {
+    "13": {
+     "read": "Yɪña-kyčñ-yaˊaḷñɪn",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "90": {
+     "read": "Em-ɪčvi-yaˊaḷñɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "33": {
+   "text": "(“empty [bare] twigs’ month”)."
+  },
+  "34": {
+   "text": "10. Heˊtɪhe-yaˊaḷñɪn (“autumn’s month”).",
+   "native": "Heˊtɪhe-yaˊaḷñɪn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ḷ = l+U+0323 | ñ = n+U+0303",
+   "meaning": {
+    "Heˊtɪhe-yaˊaḷñɪn": "autumn’s month"
+   },
+   "second": {
+    "44": {
+     "read": "Heˊtɪhe-yaˊaḷñɪn (“autumn’s",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "11. Kiteˊp-aiña-yaˊaḷñɪn (“rutting-season of mountain-sheep month”).",
+   "native": "Kiteˊp-aiña-yaˊaḷñɪn",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ḷ = l+U+0323 | ɪ = U+026A",
+   "meaning": {
+    "Kiteˊp-aiña-yaˊaḷñɪn": "rutting-season of mountain-sheep month"
+   },
+   "second": {
+    "20": {
+     "read": "Kiteˊp-aiña-yaˊaḷñɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "12. Ḷɪg̣unˊ-ḷeut-yaˊaḷñɪn (“itself head month,” “month of the head itself”).",
+   "native": "Ḷɪg̣unˊ-ḷeut-yaˊaḷñɪn",
+   "resolved": "Ḷ = L+U+0323 | ɪ = U+026A | g̣ = g+U+0323 | ˊ = U+02CA | ḷ = l+U+0323 | ñ = n+U+0303",
+   "meaning": {
+    "Ḷɪg̣unˊ-ḷeut-yaˊaḷñɪn": "itself head month, month of the head itself"
+   },
+   "second": {
+    "18": {
+     "read": "Ḷɪg̣unˊ-ḷeut-yaˊaḷñɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "These names of the months are used not only by the Reindeer, but by"
+  },
+  "38": {
+   "text": "the Maritime Koryak as well, though the latter, however, do not know them"
+  },
+  "39": {
+   "text": "quite as well. No matter how many times I inquired of the Maritime Koryak"
+  },
+  "40": {
+   "text": "the names of the months, they invariably got mixed up."
+  },
+  "41": {
+   "text": "LANGUAGE. — Mr. Bogoras’ linguistical researches have proved that the"
+  },
+  "42": {
+   "text": "languages of the Chukchee, Koryak, and Kamchadal, are but branches of one"
+  },
+  "43": {
+   "text": "linguistic family."
+  },
+  "44": {
+   "text": "The Koryak language may be subdivided into four main dialects, —"
+  },
+  "45": {
+   "text": "¹ Bogoras, The Chukchee, Vol. VII of this series, p. 51."
+  }
+ }
+}

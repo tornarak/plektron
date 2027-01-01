@@ -1,0 +1,198 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "438"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "According to official statistics (1850), there were fifty-four families, or"
+  },
+  "3": {
+   "text": "300 persons (156 men, 144 women), in the Paren clans. Patkanov’s enumer-"
+  },
+  "4": {
+   "text": "ation (1897) is 247 persons (110 men, 137 women);¹ and, according to my"
+  },
+  "5": {
+   "text": "own census (1901), 199 persons lived in their own settlements, 11 lived with"
+  },
+  "6": {
+   "text": "the Itkana people, and they lost 24 in the measles epidemic of 1900. From"
+  },
+  "7": {
+   "text": "these data we may draw the conclusion that the Paren people are also"
+  },
+  "8": {
+   "text": "decreasing in number."
+  },
+  "9": {
+   "text": "9-16. The so-called “Kamenski people” (Каменцы) live in the following"
+  },
+  "10": {
+   "text": "settlements: Mikino (Meˊs˙-ken), Shestakovo (Leˊñleñčan), Yagach, Levatɪ,",
+   "native": "Meˊs˙-ken Leˊñleñčan Levatɪ",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | č = c+U+030C | ɪ = U+026A",
+   "as_typed": "settlements: Mikino ({?Me's*-ken}), Shestakovo ({?Le'n~len~c^an}), Yagach, {?Levati_},"
+  },
+  "11": {
+   "text": "Yarnochek, Kamenskoye (Vaˊikenan), Talovka (Xes˙-xeˊn), and Maˊmeč (Russian",
+   "native": "Vaˊikenan Xes˙-xeˊn Maˊmeč",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | č = c+U+030C",
+   "as_typed": "Yarnochek, Kamenskoye ({Va'ikenan}), Talovka ({?Xes*-xe'n}), and {?Ma'mec^} (Russian"
+  },
+  "12": {
+   "text": "Мамечи). They are divided officially into three clans, — First, Second, and"
+  },
+  "13": {
+   "text": "Third Kamenskoye Clans (Первый, Второй и Третій Каменскій родъ). The",
+   "as_printed": {
+    "Второй": "Cyrillic В at head, as printed",
+    "Третій": "Cyrillic Т at head, as printed"
+   },
+   "second": {
+    "51": {
+     "read": "Второй",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "65": {
+     "read": "Третій",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "14": {
+   "text": "Third Kamenskoye Clan is in some official documents called the “Yagach Clan”"
+  },
+  "15": {
+   "text": "(Ягачинскій родъ), and is so registered in the census of 1897. Outside of the",
+   "second": {
+    "77": {
+     "read": "1897.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "settlements enumerated above, three families of Kamentsi live in the Rekinniki"
+  },
+  "17": {
+   "text": "settlement."
+  },
+  "18": {
+   "text": "According to official data of 1850, the Kamentsi numbered 437 persons"
+  },
+  "19": {
+   "text": "(242 men, 195 women), or sixty-seven families; the census of 1897 gives"
+  },
+  "20": {
+   "text": "431 persons (202 men, 229 women); and from my own data (1901) there"
+  },
+  "21": {
+   "text": "were 317 persons (153 men, 164 women). According to information gathered"
+  },
+  "22": {
+   "text": "by myself, 65 persons died of measles in 1900."
+  },
+  "23": {
+   "text": "All these settlements are situated on the seashore. Shestakovo, Kamen-"
+  },
+  "24": {
+   "text": "skoye, and Talovka are at the mouths of the rivers Shestakovka (Egač),",
+   "native": "Egač",
+   "resolved": "č = c+U+030C",
+   "as_typed": "skoye, and Talovka are at the mouths of the rivers Shestakovka ({?Egac^}),",
+   "as_printed": {
+    "Egač": "no acute, only c with caron"
+   },
+   "second": {
+    "94": {
+     "read": "(Egač),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "Penshina (Maˊg̣ɪtkɪn-veˊyem), and Talovka (Xes˙-xe-veˊyem). All these set-",
+   "native": "Maˊg̣ɪtkɪn-veˊyem Xes˙-xe-veˊyem",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ˙ = U+02D9",
+   "as_typed": "Penshina ({?Ma'g.i_tki_n-ve'yem}), and Talovka ({?Xes*-xe-ve'yem}). All these set-"
+  },
+  "26": {
+   "text": "tlements of the Kamenski people are permanent; that is, they live there summer"
+  },
+  "27": {
+   "text": "and winter."
+  },
+  "28": {
+   "text": "Migration from one settlement to another occurs quite frequently, on"
+  },
+  "29": {
+   "text": "account of change of season, requirements of the hunt, or for family reasons,",
+   "note": "speck below baseline between 'family' and 'reasons'",
+   "class": "artifact"
+  },
+  "30": {
+   "text": "so that the population of the settlements is changeable. Moreover, some"
+  },
+  "31": {
+   "text": "families of the Kamentsi have, during the summer hunting-season, summer"
+  },
+  "32": {
+   "text": "underground houses on the seashore, outside of their permanent dwelling-"
+  },
+  "33": {
+   "text": "places; but they have no particular names. The Kamenskoye settlement is"
+  },
+  "34": {
+   "text": "always the most populous. To give an idea of the relative number of inhabi-"
+  },
+  "35": {
+   "text": "tants in the settlements of the Kamentsi, I will give the number of people"
+  },
+  "36": {
+   "text": "in each at the time of my census-taking."
+  },
+  "37": {
+   "text": "Mikino had 28 inhabitants; Shestakovo, 18; Yagach,² 21; Yarnochek,"
+  },
+  "38": {
+   "text": "22; Levatɪ, 24; Kamenskoye, 162; Talovka, 42; Maˊmeč, 25; Rekinniki, 15.³",
+   "native": "Levatɪ Maˊmeč",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C",
+   "as_typed": "22; {?Levati_}, 24; Kamenskoye, 162; Talovka, 42; {?Ma'mec^}, 25; Rekinniki, 15.³"
+  },
+  "39": {
+   "text": "¹ Not including the 31 nomadic people (see p. 434)."
+  },
+  "40": {
+   "text": "² The village Yagach (Koryak Egaˊč) is also the name of the river on which Shestakovo lies. The route",
+   "native": "Egaˊč",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "language": {
+    "Egaˊč": "kpy"
+   },
+   "as_typed": "² The village Yagach (Koryak {Ega'c^}) is also the name of the river on which Shestakovo lies. The route"
+  },
+  "41": {
+   "text": "between Shestakovo and Kamenskoye, leading over the Kamenski Ridge, turns away from the seashore. The villages"
+  },
+  "42": {
+   "text": "Yagach, Yarnochek, and Levatɪ are situated on the bold rocky shore between the mouths of Shestakovka (Egaˊč)",
+   "native": "Levatɪ Egaˊč",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C",
+   "as_typed": "Yagach, Yarnochek, and {?Levati_} are situated on the bold rocky shore between the mouths of Shestakovka ({Ega'c^})"
+  },
+  "43": {
+   "text": "and Penshina Rivers, and therefore are not visited by travellers."
+  },
+  "44": {
+   "text": "³ See Fig. 251."
+  }
+ }
+}

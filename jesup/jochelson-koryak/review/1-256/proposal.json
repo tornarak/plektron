@@ -1,0 +1,162 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "212"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "body notified Ptarmigan-Man, saying, “Broad-soled-One is going to devour"
+  },
+  "3": {
+   "text": "your whole herd.” Ptarmigan-Man replied, “I do not care if he does: maybe"
+  },
+  "4": {
+   "text": "he needs it.” Soon after that he went out and told the dead reindeer to fly"
+  },
+  "5": {
+   "text": "away to the willow-bushes. They all became ptarmigan, and flew away to"
+  },
+  "6": {
+   "text": "the bushes. Then Broad-soled-One felt ashamed; and at night-time, when"
+  },
+  "7": {
+   "text": "everybody had gone to bed, he took his wife and went back to his camp,"
+  },
+  "8": {
+   "text": "and since then he has ceased visiting Big-Raven. Ptarmigan-Man and his wife"
+  },
+  "9": {
+   "text": "often came with reindeer to visit Big-Raven. That’s all."
+  },
+  "10": {
+   "text": "Told by Amaˊaqen, a Maritime Koryak woman, in the",
+   "native": "Amaˊaqen",
+   "resolved": "ˊ = U+02CA"
+  },
+  "11": {
+   "text": "village of Big Itkana, Feb. 17, 1901."
+  },
+  "12": {
+   "text": "56. How the Kamak Woman caught Children."
+  },
+  "13": {
+   "text": "Once upon a time a number of boys went out to play with their sleds."
+  },
+  "14": {
+   "text": "They went to the slope of a hill and began to coast. Finally they said, “Now,"
+  },
+  "15": {
+   "text": "that’s enough, let us slide down for the last time.” They slid down, and"
+  },
+  "16": {
+   "text": "unexpectedly struck the roof of a kamak’s house. The kamak’s wife (kamaˊ-",
+   "native": "kamaˊ-",
+   "resolved": "ˊ = U+02CA"
+  },
+  "17": {
+   "text": "keña) said to her husband, “Go up and see what that noise means.” He",
+   "native": "keña",
+   "resolved": "ñ = n+U+0303",
+   "meaning": {
+    "keña": "kamak’s wife"
+   }
+  },
+  "18": {
+   "text": "went out, looked at the tips of his shoes, and returned into the house, saying"
+  },
+  "19": {
+   "text": "to his wife, “There is nothing outside; only the magpies are there.” The old"
+  },
+  "20": {
+   "text": "woman sent out a wooden pole. It went out, looked at the sky, and came"
+  },
+  "21": {
+   "text": "back with the same answer, saying that only magpies were outside."
+  },
+  "22": {
+   "text": "Now, the old woman did not want to send her husband and the pole"
+  },
+  "23": {
+   "text": "out again. She spread her fur coat in the middle of the house, let herself"
+  },
+  "24": {
+   "text": "down on it, and shook her lice upon it. But she could not catch the lice,"
+  },
+  "25": {
+   "text": "because the children looked in at the entrance-hole in the roof and kept out"
+  },
+  "26": {
+   "text": "the daylight. Every time the old woman looked up, the children would turn"
+  },
+  "27": {
+   "text": "quickly from the opening. The old woman then resumed her search, and at"
+  },
+  "28": {
+   "text": "once the children came back to the opening and kept out the light."
+  },
+  "29": {
+   "text": "Thus it went on for some time. Finally the kamak’s wife got angry and"
+  },
+  "30": {
+   "text": "cut off her nose, saying, “You are always in my light!” Then she put it into"
+  },
+  "31": {
+   "text": "her mouth and ate it up. But this did not do any good: it was as dark as"
+  },
+  "32": {
+   "text": "before. Then she turned suddenly to the hole in the roof, and there noticed"
+  },
+  "33": {
+   "text": "the boys peeping in, before they had time to run away. “Aha!” said the"
+  },
+  "34": {
+   "text": "kamak’s wife to her husband, “human flesh (oyaˊmyañ) has come to us of its",
+   "native": "oyaˊmyañ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "oyaˊmyañ": "human flesh"
+   }
+  },
+  "35": {
+   "text": "own accord.” But to the children she said, “Come down!” The son of the"
+  },
+  "36": {
+   "text": "chief¹ (eˊyɪm) came down first. The other children followed him, so that the",
+   "native": "eˊyɪm",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "eˊyɪm": "chief"
+   }
+  },
+  "37": {
+   "text": "house was filled with them."
+  },
+  "38": {
+   "text": "The kamak said to his wife, “Let us go and cut willow-branches in the"
+  },
+  "39": {
+   "text": "woods and eat the bark, then we shall eat up the boys.” Before they went"
+  },
+  "40": {
+   "text": "¹ The chief’s name was Big-Raven (Quikɪnn˙aˊqu); and his son’s, Emeˊmqut.",
+   "native": "Quikɪnn˙aˊqu Emeˊmqut",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "Quikɪnn˙aˊqu": "Big-Raven",
+    "Emeˊmqut": "his son’s"
+   },
+   "second": {
+    "55": {
+     "read": "(Quikɪnn˙aˊqu);",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-353.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-353.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-353" HPOS="1148" VPOS="1165" WIDTH="3577" HEIGHT="5387"><TextLine ID="mz_2-353_l2" HPOS="2349" VPOS="1191" WIDTH="1214" HEIGHT="109" BASELINE="2349 1261 3563 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2349 1213 2349 1261 2349 1300 3563 1300 3563 1261 3563 1191 2367 1191 2349 1213"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-353_l1" HPOS="4517" VPOS="1165" WIDTH="208" HEIGHT="139" BASELINE="4517 1248 4725 1248" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4560 1170 4534 1170 4517 1178 4517 1248 4517 1274 4634 1304 4638 1304 4643 1304 4725 1274 4725 1248 4725 1187 4595 1165 4560 1170"/>
+                        </Shape>
+                        <String CONTENT="687"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-353_l3" HPOS="1179" VPOS="1373" WIDTH="3537" HEIGHT="143" BASELINE="1183 1464 4716 1451" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 1425 1183 1464 1183 1495 2397 1490 2479 1512 2484 1512 2488 1512 2978 1490 3034 1512 3039 1512 3043 1516 3463 1516 3463 1512 3654 1486 3706 1508 3710 1508 3715 1508 3871 1486 4114 1508 4118 1508 4712 1486 4716 1451 4708 1395 3567 1373 3563 1373 3559 1373 3554 1373 3524 1395 2635 1378 2631 1378 1196 1404 1179 1425"/>
+                        </Shape>
+                        <String CONTENT="women even use Russian pencils for that purpose), and the figure is then"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-353_l4" HPOS="1174" VPOS="1495" WIDTH="3542" HEIGHT="138" BASELINE="1179 1586 4716 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 1551 1179 1586 1179 1612 2475 1612 2731 1633 2735 1633 2739 1633 2744 1633 2778 1612 2843 1633 2848 1633 2852 1633 3359 1629 3364 1629 3368 1629 3394 1607 3446 1629 3450 1629 3455 1629 3754 1607 4010 1629 4014 1629 4018 1629 4062 1607 4673 1629 4677 1629 4682 1629 4686 1629 4716 1603 4716 1577 4708 1521 3854 1495 3849 1495 3671 1516 3559 1495 3554 1495 3329 1516 3277 1495 3273 1495 3268 1495 3130 1516 3056 1495 3052 1495 3047 1495 2783 1499 2778 1499 2774 1499 2748 1521 2687 1499 2683 1499 2679 1499 1998 1521 1872 1499 1868 1499 1864 1499 1794 1521 1669 1499 1664 1499 1183 1525 1174 1551"/>
+                        </Shape>
+                        <String CONTENT="cut out with the woman’s knife, following the outline. Fig. 203, c, shows"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-353_l5" HPOS="1179" VPOS="1629" WIDTH="3529" HEIGHT="125" BASELINE="1179 1698 4708 1698" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 1698 1179 1737 4703 1754 4708 1698 4708 1638 1179 1629 1179 1698"/>
+                        </Shape>
+                        <String CONTENT="how the conventionalized plant is sewed into the strip of white fur of a young"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-353_l6" HPOS="1153" VPOS="4446" WIDTH="3559" HEIGHT="125" BASELINE="1157 4537 4712 4524" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4317 4450 4274 4450 4265 4450 4226 4463 4179 4450 4144 4450 4101 4450 4092 4450 4023 4463 3984 4450 3971 4450 3927 4450 3914 4450 3871 4463 3797 4446 3797 4446 3754 4446 3750 4446 3697 4463 3637 4446 3624 4446 3589 4446 3502 4467 2761 4446 2757 4446 2622 4467 2341 4446 2336 4446 2332 4446 2328 4446 2302 4472 2219 4450 2215 4450 2210 4450 1972 4472 1786 4450 1781 4450 1777 4450 1699 4472 1595 4450 1591 4450 1586 4450 1582 4450 1547 4472 1252 4450 1248 4450 1244 4450 1153 4476 1157 4537 1157 4571 4708 4558 4712 4524 4703 4467 4348 4467 4322 4450 4317 4450"/>
+                        </Shape>
+                        <String CONTENT="reindeer, in place of the figures, which were cut out in the described manner"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-353_l7" HPOS="1157" VPOS="4567" WIDTH="1305" HEIGHT="130" BASELINE="1161 4658 2462 4649" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 4658 1161 4684 2453 4697 2462 4649 2453 4589 1807 4567 1803 4567 1157 4589 1161 4658"/>
+                        </Shape>
+                        <String CONTENT="by means of the pattern (b)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-353_l8" HPOS="1382" VPOS="4701" WIDTH="3339" HEIGHT="126" BASELINE="1387 4779 4721 4766" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 4779 1387 4805 1534 4827 1539 4827 1747 4805 1777 4827 1781 4827 1786 4827 1790 4827 1916 4805 1994 4827 1998 4827 2002 4827 2445 4805 2479 4827 2484 4827 2488 4827 2492 4827 2731 4801 3013 4801 3039 4823 3043 4823 3047 4823 3052 4823 3169 4801 3381 4823 3385 4823 3390 4823 3433 4801 3502 4823 3507 4823 3511 4823 3515 4823 3611 4797 3932 4818 3936 4818 4049 4797 4161 4818 4166 4818 4170 4818 4218 4797 4244 4818 4248 4818 4252 4818 4257 4823 4552 4823 4552 4818 4556 4818 4560 4818 4586 4797 4673 4818 4677 4818 4682 4818 4686 4818 4690 4818 4721 4792 4721 4766 4712 4701 1382 4701 1387 4779"/>
+                        </Shape>
+                        <String CONTENT="Fig. 204 represents a piece of a fur strip for trimming the bottom of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-353_l9" HPOS="1153" VPOS="4818" WIDTH="3550" HEIGHT="122" BASELINE="1157 4883 4703 4892" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4883 1153 4922 1174 4940 1179 4940 1183 4940 1187 4940 4699 4927 4703 4892 4695 4818 1157 4818 1157 4883"/>
+                        </Shape>
+                        <String CONTENT="an overcoat. The ornamental figures are a mixture of ancient animal and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-353_l10" HPOS="1157" VPOS="6066" WIDTH="3555" HEIGHT="117" BASELINE="1157 6127 4712 6127" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 6127 1157 6170 2284 6157 2406 6179 2410 6179 2596 6157 2739 6179 2744 6179 3186 6157 3763 6179 3767 6179 3771 6179 3776 6179 3806 6157 4187 6157 4218 6179 4222 6179 4226 6179 4231 6183 4669 6183 4669 6179 4673 6179 4677 6179 4712 6157 4712 6127 4712 6066 1157 6066 1157 6127"/>
+                        </Shape>
+                        <String CONTENT="plant ornaments. One figure represents a dog running, with its tail turned"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-353_l11" HPOS="1148" VPOS="6162" WIDTH="3551" HEIGHT="134" BASELINE="1153 6244 4699 6240" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 6244 1153 6274 2661 6296 2666 6296 2670 6296 2674 6296 2709 6274 3247 6274 3433 6296 3437 6296 3541 6274 3780 6296 3784 6296 3789 6296 3854 6274 4296 6296 4300 6296 4304 6296 4356 6274 4491 6296 4495 6296 4500 6296 4543 6274 4643 6296 4647 6296 4651 6296 4699 6270 4699 6240 4690 6183 1447 6162 1443 6162 1148 6183 1153 6244"/>
+                        </Shape>
+                        <String CONTENT="upward and its tongue hanging out. The other figure represents the sil-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-353_l12" HPOS="1148" VPOS="6274" WIDTH="3547" HEIGHT="126" BASELINE="1153 6357 4695 6370" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 6357 1148 6387 4686 6400 4695 6370 4695 6305 4656 6283 4651 6283 4647 6283 4643 6283 4517 6305 4430 6283 4426 6283 4421 6283 4417 6283 4339 6305 4209 6283 4205 6283 3979 6305 3858 6283 3854 6283 3520 6300 3489 6279 3485 6279 3481 6279 3476 6279 3472 6279 3416 6300 3385 6279 3381 6279 3377 6279 3372 6279 3368 6279 3299 6305 3069 6305 3034 6279 3030 6279 3026 6279 3021 6279 2913 6300 2726 6279 2722 6279 2497 6305 2341 6305 2293 6274 2289 6274 2284 6274 2280 6274 2137 6296 1859 6274 1855 6274 1851 6274 1790 6296 1651 6274 1647 6274 1643 6274 1565 6296 1153 6287 1153 6357"/>
+                        </Shape>
+                        <String CONTENT="houette of a horse with a saddle, and a pack behind the saddle. In this"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-353_l13" HPOS="1148" VPOS="6456" WIDTH="1596" HEIGHT="96" BASELINE="1153 6517 2744 6508" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 6517 1153 6552 2744 6543 2744 6508 2731 6456 1148 6461 1153 6517"/>
+                        </Shape>
+                        <String CONTENT="87—JESUP NORTH PACIFIC EXPED., VOL. VI, PART 2."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

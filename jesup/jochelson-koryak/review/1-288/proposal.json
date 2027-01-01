@@ -1,0 +1,198 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "244"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "harpoon from the seal, and the latter dived into the deep, and brought back"
+  },
+  "3": {
+   "text": "some seal-meat. Toˊñel ate until he had enough. The waves carried him",
+   "native": "Toˊñel",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "some seal-meat. {?To'n~el} ate until he had enough. The waves carried him"
+  },
+  "4": {
+   "text": "farther. He threw a whaling-harpoon into the sea, and it caught a whale."
+  },
+  "5": {
+   "text": "Toˊñel drew it to himself, and the Whale asked him, “Where do you come",
+   "native": "Toˊñel",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "{?To'n~el} drew it to himself, and the Whale asked him, “Where do you come"
+  },
+  "6": {
+   "text": "from?” He answered, “My wife gave me fly-agaric to eat, put me into this"
+  },
+  "7": {
+   "text": "bag, and threw me into the river: now carry me to my parents.” The Whale"
+  },
+  "8": {
+   "text": "dived into the deep, emerged again after a while, and said, “Sit down on my"
+  },
+  "9": {
+   "text": "back.” He swam off, and brought him to the shore, near the place where"
+  },
+  "10": {
+   "text": "his parents lived."
+  },
+  "11": {
+   "text": "Yiñeˊa-ñeˊut, after having rid herself of her husband, went back to her",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "{Yin~e'a-n~e'ut}, after having rid herself of her husband, went back to her"
+  },
+  "12": {
+   "text": "parents. Toˊñel did not stay long at home, but took a spear and went to",
+   "native": "Toˊñel",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "parents. {?To'n~el} did not stay long at home, but took a spear and went to"
+  },
+  "13": {
+   "text": "Big-Raven’s (Quikɪnn˙aˊqu) house with the intention of killing his wife. As",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "Quikɪnn˙aˊqu": "Big-Raven"
+   },
+   "as_typed": "Big-Raven’s ({Quiki_nn*a'qu}) house with the intention of killing his wife. As"
+  },
+  "14": {
+   "text": "soon as he arrived, he descended into the dwelling, and beheld his wife sitting"
+  },
+  "15": {
+   "text": "on the floor and nursing her boy. He killed her by stabbing her in the heart"
+  },
+  "16": {
+   "text": "with his spear. Then he went out again and returned to his parents. Mitiˊ",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "with his spear. Then he went out again and returned to his parents. {Miti'}"
+  },
+  "17": {
+   "text": "took charge of the boy, and Emeˊmqut carried the body of his sister over to",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "took charge of the boy, and {Eme'mqut} carried the body of his sister over to"
+  },
+  "18": {
+   "text": "the place where they burned their dead. There she was burned."
+  },
+  "19": {
+   "text": "Self-created grew up. He hunted wild reindeer. Once he came back from"
+  },
+  "20": {
+   "text": "his hunt and brought a reindeer. Mitiˊ saw him, and began to cry. “Mother,”",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "his hunt and brought a reindeer. {Miti'} saw him, and began to cry. “Mother,”"
+  },
+  "21": {
+   "text": "said Self-created, “why do you cry?” He believed Mitiˊ to be his mother.",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "said Self-created, “why do you cry?” He believed {Miti'} to be his mother."
+  },
+  "22": {
+   "text": "“I am not your mother, I am your grandmother,” answered Mitiˊ. “Your",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "“I am not your mother, I am your grandmother,” answered {Miti'}. “Your"
+  },
+  "23": {
+   "text": "father killed your mother.” Then he became enraged, and said, “I am going"
+  },
+  "24": {
+   "text": "to kill father.” Emeˊmqut wanted to keep him back, but Self-created would",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "to kill father.” {Eme'mqut} wanted to keep him back, but Self-created would"
+  },
+  "25": {
+   "text": "not listen to him. Then Emeˊmqut said, “Let us go together.” Self-created",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "not listen to him. Then {Eme'mqut} said, “Let us go together.” Self-created"
+  },
+  "26": {
+   "text": "did not consent to this, either. “I am going alone,” said he. He took his"
+  },
+  "27": {
+   "text": "spear and went to his father’s house. When he arrived, he shouted, “Come"
+  },
+  "28": {
+   "text": "out!” As soon as Toˊñel appeared, Self-created buried his spear in his heart,",
+   "native": "Toˊñel",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "out!” As soon as {?To'n~el} appeared, Self-created buried his spear in his heart,"
+  },
+  "29": {
+   "text": "and killed him: then he returned to Mitiˊ. Soon Toˊñel’s relatives came out",
+   "native": "Mitiˊ Toˊñel’s",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "and killed him: then he returned to {Miti'}. Soon {?To'n~el}’s relatives came out"
+  },
+  "30": {
+   "text": "of the house. They discovered his body, and conveyed it to the burning-place."
+  },
+  "31": {
+   "text": "After the corpse had been burned, both Yiñeˊa-ñeˊut and Toˊñel arose from",
+   "native": "Yiñeˊa-ñeˊut Toˊñel",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "After the corpse had been burned, both {Yin~e'a-n~e'ut} and {?To'n~el} arose from"
+  },
+  "32": {
+   "text": "the ashes of the funeral-pile. They went to Toˊñel’s father, and they lived",
+   "native": "Toˊñel’s",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "the ashes of the funeral-pile. They went to {?To'n~el}’s father, and they lived"
+  },
+  "33": {
+   "text": "together. Toˊñel’s relatives said, “Live here, and do not go hunting any",
+   "native": "Toˊñel’s",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "together. {?To'n~el}’s relatives said, “Live here, and do not go hunting any"
+  },
+  "34": {
+   "text": "more, that nothing may happen to you again.” Thus they lived and brought"
+  },
+  "35": {
+   "text": "forth many children. That’s all."
+  },
+  "36": {
+   "text": "Told by Aˊyu-ñaˊut, a Maritime Koryak woman in the",
+   "native": "Aˊyu-ñaˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "Told by {?A'yu-n~a'ut}, a Maritime Koryak woman in the"
+  },
+  "37": {
+   "text": "village of Kamenskoye, Nov. 5, 1900."
+  },
+  "38": {
+   "text": "78. Big-Raven and the Kamaks.",
+   "native": "Kamaks",
+   "as_typed": "78. Big-Raven and the {Kamaks}."
+  },
+  "39": {
+   "text": "Big-Raven (Quikɪnn˙aˊqu) went sliding down a slope. He slid down several",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "Quikɪnn˙aˊqu": "Big-Raven"
+   },
+   "as_typed": "Big-Raven ({Quiki_nn*a'qu}) went sliding down a slope. He slid down several"
+  },
+  "40": {
+   "text": "times, until finally he landed on the roof of a kamak dwelling, and fell into",
+   "native": "kamak",
+   "as_typed": "times, until finally he landed on the roof of a {kamak} dwelling, and fell into"
+  }
+ }
+}

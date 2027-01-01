@@ -1,0 +1,371 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-144.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-2-144.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-144" HPOS="1218" VPOS="1841" WIDTH="3559" HEIGHT="4689"><TextLine ID="mz_2-144_l1" HPOS="2397" VPOS="1841" WIDTH="1222" HEIGHT="121" BASELINE="2397 1936 3619 1936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3611 1858 3580 1850 3567 1850 3524 1850 3481 1845 3437 1845 3394 1845 3351 1845 3312 1841 2397 1858 2397 1936 2397 1962 3619 1962 3619 1936 3619 1915 3611 1858"/>
+                        </Shape>
+                        <String CONTENT="VI. — DOG-BREEDING."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l2" HPOS="1456" VPOS="2101" WIDTH="3295" HEIGHT="113" BASELINE="1460 2179 4751 2162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4664 2127 4621 2127 4578 2123 4534 2123 4491 2123 4447 2119 4404 2119 4361 2114 4317 2114 4274 2110 4231 2110 4187 2106 4144 2106 4101 2101 4057 2101 1456 2101 1460 2179 1460 2214 4747 2197 4751 2162 4703 2127 4664 2127"/>
+                        </Shape>
+                        <String CONTENT="THE BEGINNINGS OF DOG-DRIVING, AND ITS FORMER AND PRESENT EXTENT. —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l3" HPOS="1235" VPOS="2227" WIDTH="3520" HEIGHT="100" BASELINE="1239 2296 4755 2288" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 2296 1239 2327 4751 2327 4755 2288 4747 2227 1235 2227 1239 2296"/>
+                        </Shape>
+                        <String CONTENT="No doubt the dog was domesticated long before it was used for driving."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l4" HPOS="1231" VPOS="2331" WIDTH="3546" HEIGHT="126" BASELINE="1235 2413 4777 2405" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 2413 1235 2444 4725 2457 4729 2457 4734 2457 4777 2431 4777 2405 4768 2331 1274 2331 1270 2331 1265 2331 1261 2331 1231 2344 1235 2413"/>
+                        </Shape>
+                        <String CONTENT="According to a tradition recorded by me in the village Itkana, the use of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l5" HPOS="1226" VPOS="2452" WIDTH="3547" HEIGHT="135" BASELINE="1231 2530 4773 2522" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2530 1231 2565 2986 2587 2991 2587 2995 2587 3000 2587 3030 2561 3125 2582 3130 2582 3316 2561 4174 2561 4222 2582 4226 2582 4231 2582 4768 2556 4773 2522 4764 2470 1265 2452 1261 2452 1257 2452 1252 2452 1226 2465 1231 2530"/>
+                        </Shape>
+                        <String CONTENT="dogs for driving, among the Koryak, began as follows. Once upon a time"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l6" HPOS="1226" VPOS="2565" WIDTH="3538" HEIGHT="121" BASELINE="1231 2652 4764 2639" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2652 1231 2686 4760 2673 4764 2639 4755 2587 3619 2565 3615 2565 3403 2587 2510 2569 2505 2569 2397 2591 1565 2574 1560 2574 1226 2595 1231 2652"/>
+                        </Shape>
+                        <String CONTENT="some children who were playing with a dog tied it to a wooden chamber-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l7" HPOS="1231" VPOS="2682" WIDTH="3533" HEIGHT="126" BASELINE="1235 2773 4764 2764" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 2773 1235 2803 4755 2808 4764 2764 4760 2708 4669 2682 4664 2682 4660 2682 4656 2682 4591 2704 4122 2682 4118 2682 4005 2704 3979 2682 3975 2682 3971 2682 3750 2682 3745 2682 3741 2682 3736 2682 3706 2708 3511 2708 3437 2682 3433 2682 3429 2682 3424 2682 3364 2704 3316 2682 3312 2682 3307 2682 2991 2708 2960 2686 2956 2686 2952 2686 2947 2686 2943 2686 2891 2708 2843 2686 2839 2686 2835 2686 2830 2686 2783 2708 2536 2686 2531 2686 2388 2708 2328 2686 2323 2686 2319 2686 2180 2708 2059 2686 2054 2686 1946 2708 1920 2686 1916 2686 1911 2686 1586 2686 1582 2686 1578 2686 1534 2708 1473 2686 1469 2686 1465 2686 1231 2712 1235 2773"/>
+                        </Shape>
+                        <String CONTENT="vessel (očaˊlyo). The dog dragged the vessel along. “Ah,” said the people,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l8" HPOS="1239" VPOS="2816" WIDTH="3529" HEIGHT="109" BASELINE="1244 2894 4768 2881" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 2894 1244 2925 4764 2912 4768 2881 4760 2825 1239 2816 1244 2894"/>
+                        </Shape>
+                        <String CONTENT="“it can draw!” and they hitched the dog to a sled.¹ This tradition points to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l9" HPOS="1222" VPOS="2925" WIDTH="3546" HEIGHT="121" BASELINE="1226 3011 4768 3003" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 3011 1226 3046 4764 3037 4768 3003 4760 2946 3021 2925 3017 2925 2887 2946 1265 2929 1261 2929 1257 2929 1252 2929 1222 2942 1226 3011"/>
+                        </Shape>
+                        <String CONTENT="the fact that in the memory of Koryak now living a reminiscence has been"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l10" HPOS="1222" VPOS="3046" WIDTH="3542" HEIGHT="134" BASELINE="1226 3133 4764 3124" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 3133 1226 3180 4760 3167 4764 3124 4755 3068 3030 3046 3026 3046 3021 3046 3017 3046 2978 3068 1625 3050 1621 3050 1222 3072 1226 3133"/>
+                        </Shape>
+                        <String CONTENT="preserved of the time when the dog, though already a domesticated animal,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l11" HPOS="1231" VPOS="3167" WIDTH="1812" HEIGHT="139" BASELINE="1235 3254 3043 3245" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3254 1235 3284 1933 3306 1937 3306 2063 3284 2822 3302 2826 3302 3039 3276 3043 3245 3030 3167 1231 3193 1235 3254"/>
+                        </Shape>
+                        <String CONTENT="was not employed for driving-purposes.²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l12" HPOS="1443" VPOS="3302" WIDTH="3325" HEIGHT="112" BASELINE="1447 3375 4768 3362" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 3375 1447 3405 4725 3414 4729 3414 4734 3414 4738 3414 4768 3392 4768 3362 4755 3302 1443 3310 1447 3375"/>
+                        </Shape>
+                        <String CONTENT="According to the statements of early travellers and writers, like Marco"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l13" HPOS="1226" VPOS="3423" WIDTH="3538" HEIGHT="104" BASELINE="1231 3496 4764 3483" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 3496 1231 3527 4760 3514 4764 3483 4755 3423 1226 3423 1231 3496"/>
+                        </Shape>
+                        <String CONTENT="Polo and Witsen, dog-driving in western Siberia was formerly employed much"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l14" HPOS="1222" VPOS="3518" WIDTH="3542" HEIGHT="130" BASELINE="1226 3618 4764 3600" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 3618 1226 3648 4760 3635 4764 3600 4755 3544 4591 3518 4586 3518 4582 3518 4578 3518 4547 3544 4192 3544 4135 3518 4131 3518 4127 3518 4122 3518 4118 3518 4083 3544 3832 3544 3342 3522 3338 3522 3073 3544 3000 3522 2995 3522 2991 3522 2986 3522 2982 3522 2939 3548 2210 3527 2206 3527 2202 3527 2197 3527 2163 3548 2067 3531 2063 3531 1894 3553 1248 3531 1244 3531 1239 3531 1235 3531 1235 3535 1222 3544 1226 3618"/>
+                        </Shape>
+                        <String CONTENT="farther to the south than it is now. As stated by Witsen, at the time when"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l15" HPOS="1226" VPOS="3657" WIDTH="3538" HEIGHT="108" BASELINE="1231 3735 4764 3717" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 3735 1231 3765 4760 3756 4764 3717 4751 3657 1226 3661 1231 3735"/>
+                        </Shape>
+                        <String CONTENT="he wrote (1785) there were no horses in the northern parts of the Yenisei"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l16" HPOS="1222" VPOS="3765" WIDTH="3542" HEIGHT="121" BASELINE="1226 3852 4764 3843" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 3852 1226 3886 4760 3878 4764 3843 4755 3787 2995 3765 2991 3765 2986 3765 2982 3765 2956 3787 1261 3769 1257 3769 1252 3769 1248 3769 1222 3782 1226 3852"/>
+                        </Shape>
+                        <String CONTENT="district, but only dogs; and even near Tomsk horses were used in summer for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l17" HPOS="1226" VPOS="3908" WIDTH="3538" HEIGHT="113" BASELINE="1226 3969 4764 3969" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 3969 1226 3995 1473 4021 1478 4021 1612 3999 1955 4021 1959 4021 2089 3999 2995 3999 3034 4021 3039 4021 3043 4021 3047 4021 3182 3999 3667 3999 3758 4021 3763 4021 3767 4021 4760 3995 4764 3969 4760 3908 1226 3908 1226 3969"/>
+                        </Shape>
+                        <String CONTENT="driving, and dogs in winter.³ Later on, the horse supplanted the Siberian"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l18" HPOS="1226" VPOS="4029" WIDTH="3538" HEIGHT="96" BASELINE="1226 4090 4764 4090" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4090 1226 4125 4760 4125 4764 4090 4760 4029 1226 4029 1226 4090"/>
+                        </Shape>
+                        <String CONTENT="driving-dog, and in the extreme north it found its competitor in the Arctic"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l19" HPOS="1226" VPOS="4125" WIDTH="3534" HEIGHT="130" BASELINE="1226 4212 4760 4212" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4212 1226 4242 4755 4255 4760 4212 4760 4151 4634 4125 4630 4125 4417 4147 3650 4125 3645 4125 3641 4125 3637 4125 3606 4147 3554 4125 3550 4125 3546 4125 3541 4125 3455 4147 3368 4125 3364 4125 3359 4125 3242 4147 3177 4125 3173 4125 3169 4125 3052 4147 2995 4125 2991 4125 2986 4125 2861 4147 2661 4125 2657 4125 2653 4125 2648 4125 2614 4147 2553 4125 2549 4125 2544 4125 2540 4125 2536 4125 2505 4147 2423 4125 2419 4125 2414 4125 2410 4125 2345 4147 2289 4125 2284 4125 2280 4125 1790 4147 1712 4125 1708 4125 1703 4125 1513 4147 1335 4125 1330 4125 1226 4147 1226 4212"/>
+                        </Shape>
+                        <String CONTENT="reindeer. In more southerly latitudes the dog has held its place as a driving"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l20" HPOS="1218" VPOS="4238" WIDTH="3542" HEIGHT="130" BASELINE="1222 4333 4760 4320" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 4311 1222 4333 1222 4363 4751 4368 4760 4320 4751 4264 4630 4238 4625 4238 4621 4238 4565 4259 4235 4238 4231 4238 4226 4238 4166 4259 4101 4238 4096 4238 4092 4238 4088 4238 4005 4259 3949 4238 3945 4238 3940 4238 3936 4238 3893 4259 3650 4238 3645 4238 3641 4238 3567 4268 3008 4268 2947 4242 2943 4242 2939 4242 2726 4264 2618 4242 2614 4242 2609 4242 2540 4264 2471 4242 2466 4242 2462 4242 2228 4268 2158 4246 2154 4246 2150 4246 1816 4268 1491 4246 1486 4246 1482 4246 1478 4246 1443 4268 1374 4246 1369 4246 1365 4246 1235 4268 1218 4311"/>
+                        </Shape>
+                        <String CONTENT="and draught animal only in the southeastern part of Siberia, in Kamchatka,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l21" HPOS="1218" VPOS="4368" WIDTH="3542" HEIGHT="138" BASELINE="1222 4454 4760 4437" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4454 1222 4485 1573 4506 1578 4506 1799 4485 2137 4502 2141 4502 2145 4502 2150 4502 2180 4480 4755 4480 4760 4437 4751 4381 2106 4368 2102 4368 2098 4368 2002 4389 1417 4372 1413 4372 1218 4394 1222 4454"/>
+                        </Shape>
+                        <String CONTENT="on Saghalin Island, and in the Amur region. In the well-known expedition"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l22" HPOS="1218" VPOS="4493" WIDTH="3542" HEIGHT="122" BASELINE="1222 4576 4760 4563" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4576 1222 4606 4751 4615 4760 4563 4751 4506 1261 4493 1257 4493 1252 4493 1248 4493 1218 4506 1222 4576"/>
+                        </Shape>
+                        <String CONTENT="to the Yugra country in 1499 the Russian Army was accompanied, according"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l23" HPOS="1222" VPOS="4597" WIDTH="3533" HEIGHT="130" BASELINE="1226 4697 4755 4680" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4697 1226 4727 4751 4719 4755 4680 4751 4623 4677 4597 4673 4597 4669 4597 4664 4597 4660 4597 4630 4619 4478 4597 4473 4597 4469 4597 4465 4597 4430 4623 4018 4623 3966 4597 3962 4597 3958 4597 3953 4597 3862 4623 3325 4602 3320 4602 3316 4602 3255 4623 3199 4602 3195 4602 3190 4602 3186 4602 3121 4623 2995 4602 2991 4602 2856 4628 2245 4606 2241 4606 2024 4632 1929 4610 1924 4610 1920 4610 1803 4632 1391 4610 1387 4610 1382 4610 1335 4632 1265 4610 1261 4610 1257 4610 1252 4610 1248 4610 1222 4628 1226 4697"/>
+                        </Shape>
+                        <String CONTENT="to Lehrberg, by hundreds of dog-sledges.⁴ The same writer states that in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l24" HPOS="1222" VPOS="4727" WIDTH="3538" HEIGHT="113" BASELINE="1226 4814 4760 4805" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4814 1226 4840 4755 4836 4760 4805 4751 4745 1257 4727 1252 4727 1248 4727 1244 4727 1222 4740 1226 4814"/>
+                        </Shape>
+                        <String CONTENT="former times dog-driving was in use west of the Ural Mountains in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l25" HPOS="1222" VPOS="4840" WIDTH="3533" HEIGHT="139" BASELINE="1226 4935 4755 4927" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4935 1226 4979 4751 4979 4755 4927 4747 4866 4630 4840 4625 4840 4621 4840 4569 4862 4278 4840 4274 4840 4148 4862 4096 4840 4092 4840 4088 4840 4083 4840 4079 4840 4044 4866 3802 4866 3684 4840 3680 4840 3676 4840 3619 4862 3554 4840 3550 4840 3546 4840 3541 4840 3494 4862 3355 4840 3351 4840 3346 4840 3342 4840 3303 4862 1877 4844 1872 4844 1868 4844 1816 4866 1742 4849 1738 4849 1734 4849 1222 4870 1226 4935"/>
+                        </Shape>
+                        <String CONTENT="government of Perm. Middendorf supposes that in Europe the driving-dog"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l26" HPOS="1231" VPOS="4979" WIDTH="3524" HEIGHT="125" BASELINE="1235 5039 4755 5048" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5039 1231 5070 1322 5100 1326 5100 1330 5100 1335 5100 1421 5078 1526 5100 1530 5100 2705 5078 3039 5104 3043 5104 4751 5078 4755 5048 4751 4987 1235 4979 1235 5039"/>
+                        </Shape>
+                        <String CONTENT="was superseded by the horse in antiquity, probably in prehistoric times. He"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l27" HPOS="1434" VPOS="5213" WIDTH="3334" HEIGHT="91" BASELINE="1434 5265 4768 5265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 5265 1434 5304 4768 5304 4768 5265 4768 5213 1434 5213 1434 5265"/>
+                        </Shape>
+                        <String CONTENT="¹ Steller (p. 133) quotes the tradition of the Kamchadal, according to which their creator Kutka did not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l28" HPOS="1218" VPOS="5291" WIDTH="1383" HEIGHT="86" BASELINE="1222 5351 2601 5343" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 5351 1222 5377 2601 5373 2601 5343 2588 5291 1218 5295 1222 5351"/>
+                        </Shape>
+                        <String CONTENT="hitch up dogs, but dragged the sled himself."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l29" HPOS="1426" VPOS="5369" WIDTH="3338" HEIGHT="95" BASELINE="1430 5429 4764 5421" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 5429 1430 5464 4760 5455 4764 5421 4751 5369 1426 5373 1430 5429"/>
+                        </Shape>
+                        <String CONTENT="² It is interesting to note that in Koryak mythology reindeer-driving as a sign of wealth is contrasted with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l30" HPOS="1231" VPOS="5451" WIDTH="3524" HEIGHT="104" BASELINE="1235 5516 4755 5503" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5516 1235 5555 4751 5551 4755 5503 4742 5451 1231 5460 1235 5516"/>
+                        </Shape>
+                        <String CONTENT="going afoot as an indication of poverty (see Part 1, pp. 253, 281, 283), but not with dog-driving. In my judgment,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l31" HPOS="1235" VPOS="5525" WIDTH="3520" HEIGHT="99" BASELINE="1235 5581 4755 5590" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5581 1235 5624 4751 5624 4755 5590 4751 5533 1235 5525 1235 5581"/>
+                        </Shape>
+                        <String CONTENT="it cannot be inferred from this that the Koryak dog was not used for driving until after the reindeer had been"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l32" HPOS="1231" VPOS="5616" WIDTH="3529" HEIGHT="91" BASELINE="1231 5672 4760 5672" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 5672 1231 5707 4760 5707 4760 5672 4760 5616 1231 5616 1231 5672"/>
+                        </Shape>
+                        <String CONTENT="tamed. In the first place, the dog is the most ancient domesticated animal, and, besides, it was very easy to teach"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l33" HPOS="1235" VPOS="5694" WIDTH="3529" HEIGHT="91" BASELINE="1235 5746 4764 5746" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5746 1235 5785 4764 5785 4764 5746 4764 5694 1235 5694 1235 5746"/>
+                        </Shape>
+                        <String CONTENT="it to draw a sled; in the second place, primitive imagination, as well as the most modern, employs extreme"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l34" HPOS="1231" VPOS="5776" WIDTH="3533" HEIGHT="91" BASELINE="1231 5828 4764 5828" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 5828 1231 5867 4764 5867 4764 5828 4764 5776 1231 5776 1231 5828"/>
+                        </Shape>
+                        <String CONTENT="situations to enhance contrast, unwittingly or purposely disregarding intermediate conditions that do not bring out"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l35" HPOS="1235" VPOS="5858" WIDTH="3520" HEIGHT="87" BASELINE="1235 5910 4755 5910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5910 1235 5945 4755 5945 4755 5910 4755 5858 1235 5858 1235 5910"/>
+                        </Shape>
+                        <String CONTENT="the contrast so well. In one myth (see Part 1, p. 210) Big-Grandfather asks his daughters to give him some soup"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l36" HPOS="1235" VPOS="5936" WIDTH="3529" HEIGHT="91" BASELINE="1235 5988 4764 5988" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5988 1235 6027 4764 6027 4764 5988 4764 5936 1235 5936 1235 5988"/>
+                        </Shape>
+                        <String CONTENT="for feeding the dogs. He goes out and calls the dogs, and the reindeer which have carried off the Fog-Man turn"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l37" HPOS="1231" VPOS="6014" WIDTH="3537" HEIGHT="91" BASELINE="1231 6071 4768 6071" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 6071 1231 6105 4764 6105 4768 6071 4760 6014 1231 6014 1231 6071"/>
+                        </Shape>
+                        <String CONTENT="into dogs and run back to the trough with their sled. From this myth it may be concluded that the creator of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l38" HPOS="1231" VPOS="6084" WIDTH="1755" HEIGHT="104" BASELINE="1235 6144 2986 6157" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 6144 1231 6175 2978 6188 2986 6157 2982 6097 1235 6084 1235 6144"/>
+                        </Shape>
+                        <String CONTENT="the Koryak world is conceived of as having driving-dogs."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l39" HPOS="1434" VPOS="6166" WIDTH="885" HEIGHT="100" BASELINE="1439 6222 2319 6231" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1439 6222 1434 6253 2310 6266 2319 6231 2315 6175 1439 6166 1439 6222"/>
+                        </Shape>
+                        <String CONTENT="³ See Middendorf, II, p. 520."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l40" HPOS="1439" VPOS="6240" WIDTH="3325" HEIGHT="108" BASELINE="1443 6296 4764 6309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1443 6296 1439 6335 4755 6348 4764 6309 4764 6248 1443 6240 1443 6296"/>
+                        </Shape>
+                        <String CONTENT="⁴ See Lehrberg, Untersuchungen zur älteren Geschichte Russlands: I. Ueber das Yugrische Land (St. Peters-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l41" HPOS="1226" VPOS="6335" WIDTH="599" HEIGHT="95" BASELINE="1226 6391 1825 6391" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 6391 1226 6430 1825 6430 1825 6391 1825 6335 1226 6335 1226 6391"/>
+                        </Shape>
+                        <String CONTENT="burg, 1816), p. 17."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-144_l42" HPOS="2887" VPOS="6417" WIDTH="225" HEIGHT="113" BASELINE="2887 6491 3112 6491" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2887 6491 2887 6530 3112 6530 3112 6491 3112 6417 2887 6417 2887 6491"/>
+                        </Shape>
+                        <String CONTENT="[502]"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,11 @@
+{"ref": "2-071",
+ "reviewed": {"file": "mz/zones/koryak-2-071.xml",
+              "bands_sha256": "6ba579cdbbcc1cf12f65c40f0de002b8c9875e76b79b6df5eff9d8b31a42b259",
+              "lines_sha256": "5e7b8862ae8335502437d946d2f6639eda3fad19de9ac663ddc5ec177ba972e7"},
+ "bands": 9,
+ "edits": [
+   {"op": "split", "line": 24, "label": "MainZone-P",
+    "why": "line 24 opens a new numbered paragraph '43. Timlat is not mentioned...' at hpos 1382 against body margin 1170 (~210 px indent); band 6 runs paragraphs 42 and 43 together and must split at 24"}
+ ],
+ "notes": [],
+ "questions": []}

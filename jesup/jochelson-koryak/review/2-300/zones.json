@@ -1,0 +1,51 @@
+{
+  "ref": "2-300",
+  "reviewed": {
+    "file": "mz/zones/koryak-2-300.xml",
+    "bands_sha256": "19d7ec166f4e468141bd180af147916970f8255625594ca6b1bec1dddabcce75",
+    "lines_sha256": "58f37470227c50da4c0b683ceec0eddee5b63c1819de237e2858ce627a4d3098"
+  },
+  "bands": 9,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 3,
+      "label": "MainZone-P",
+      "why": "line 17 'Baskets or bags' starts at hpos 3936, ~110 px in from the column margin (hpos 3819-3832 of lines 16, 18-20): a paragraph opening beside the figure, MainZone-P"
+    },
+    {
+      "op": "merge",
+      "band": 4,
+      "why": "line 21 'ter are waterproof.' finishes the paragraph opened at line 17; band 4 holds only that line, with no loose lines between it and band 3, so it joins band 3"
+    },
+    {
+      "op": "relabel",
+      "band": 5,
+      "label": "MainZone-P",
+      "why": "line 22 'Fig. 159 repre-' starts at hpos 3932, ~110 px in from the column margin (hpos 3819-3828 of lines 21, 23-24): a paragraph opening beside the figure, MainZone-P"
+    },
+    {
+      "op": "merge",
+      "band": 6,
+      "why": "line 24 'woven sack made' continues the sentence begun at line 22; bands 5 and 6 are adjacent with no loose lines, so they are one paragraph band"
+    },
+    {
+      "op": "merge",
+      "band": 7,
+      "why": "line 34 'the bottom of the' is the next line of the paragraph opened at line 22; band 7 holds only that line, no loose lines, so it joins the band above"
+    },
+    {
+      "op": "merge",
+      "band": 8,
+      "why": "line 35 'sack are fastened' continues the same paragraph (beside the figure); band 8 begins mid-paragraph with no indent and no loose lines, so it joins the band above, which then runs to line 41"
+    },
+    {
+      "op": "split",
+      "line": 39,
+      "label": "MainZone-Continued",
+      "why": "line 39 'a stretcher. At the end...' returns to the full measure (hpos 1200 vs 3819-3823 for lines 35-38) below the figure: text running on under a figure is a band of its own, MainZone-Continued, even mid-sentence"
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

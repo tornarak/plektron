@@ -1,0 +1,264 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "18"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "All the tales about Big-Raven belong to the cycle of raven myths which"
+  },
+  "3": {
+   "text": "are popular on the American as well as on the Asiatic shores of the North"
+  },
+  "4": {
+   "text": "Pacific Ocean. But while the Kuˊrkɪl of the Chukchee, and the Raven of the",
+   "native": "Kuˊrkɪl",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "language": {
+    "Kuˊrkɪl": "ckt"
+   },
+   "second": {
+    "44": {
+     "read": "Kuˊrkɪl",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "North American Indians, play a part only in their mythology, particularly in"
+  },
+  "6": {
+   "text": "the myths relating to the creation of the world, and have no connection with"
+  },
+  "7": {
+   "text": "religious observances, Big-Raven (Quikɪnn˙aˊqu) plays an important part in the",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "Quikɪnn˙aˊqu": "Big-Raven"
+   }
+  },
+  "8": {
+   "text": "religious observances of the Koryak. Steller calls the Kamchadal Kuˊtka “the",
+   "native": "Kuˊtka",
+   "resolved": "ˊ = U+02CA",
+   "language": {
+    "Kuˊtka": "itl"
+   },
+   "meaning": {
+    "Kuˊtka": "the greatest deity of the Kamchadal, who created the world and every living being"
+   },
+   "second": {
+    "89": {
+     "read": "Kuˊtka “the",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "greatest deity of the Kamchadal, who created the world and every living"
+  },
+  "10": {
+   "text": "being.”¹ Like the heroes of the other raven myths, Big-Raven of the Koryak"
+  },
+  "11": {
+   "text": "appears merely as the transformer of the world. Everything in the world had"
+  },
+  "12": {
+   "text": "existed before he appeared. His creative activity consisted in revealing things"
+  },
+  "13": {
+   "text": "heretofore concealed, and turning some things into others; and, since every-"
+  },
+  "14": {
+   "text": "thing in nature is regarded by the Koryak as animated, he only changed the"
+  },
+  "15": {
+   "text": "form of the animated substance. Some things he brought down ready made"
+  },
+  "16": {
+   "text": "to our earth from the Supreme Being in heaven. Big-Raven appears as the"
+  },
+  "17": {
+   "text": "first man, the father and protector of the Koryak; but at the same time he"
+  },
+  "18": {
+   "text": "is a powerful shaman and a supernatural being. His name figures in all"
+  },
+  "19": {
+   "text": "incantations. These are either prayers addressed to him, or, in cases of treating"
+  },
+  "20": {
+   "text": "the sick, dramatic representations of myths relating how Big-Raven treated his"
+  },
+  "21": {
+   "text": "own children, the patient personifying one of Big-Raven’s children. His pres-"
+  },
+  "22": {
+   "text": "ence is presupposed in pronouncing the incantation, and sick people are"
+  },
+  "23": {
+   "text": "treated by means of his name. In the same manner he is supposed to be"
+  },
+  "24": {
+   "text": "present at every shamanistic ceremony. When the shamans of the Maritime"
+  },
+  "25": {
+   "text": "Koryak commence their incantations, they say, “There, Big-Raven is coming!”"
+  },
+  "26": {
+   "text": "The Reindeer Koryak told me that during shamanistic ceremonies a raven"
+  },
+  "27": {
+   "text": "or a sea-gull comes flying into the house, and that the host will then say,"
+  },
+  "28": {
+   "text": "“Slaughter a reindeer, Big-Raven is coming!” I had no opportunity to witness"
+  },
+  "29": {
+   "text": "personally any sacrificial offering to Big-Raven; but at the fawn festival,² which"
+  },
+  "30": {
+   "text": "is now observed only by the Reindeer Koryak of the Palpal Mountains, the"
+  },
+  "31": {
+   "text": "antlers piled up during the festival constitute a sacrifice to Big-Raven."
+  },
+  "32": {
+   "text": "The name Tenantoˊmwᴀn,³ but not his other two names, is always used",
+   "native": "Tenantoˊmwᴀn",
+   "resolved": "ˊ = U+02CA | ᴀ = U+1D00"
+  },
+  "33": {
+   "text": "in incantations, as will be seen later on from the texts which I succeeded in"
+  },
+  "34": {
+   "text": "recording. His wife appears under one name only, Mitiˊ.",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "35": {
+   "text": "In some of the myths we meet, together with Big-Raven (Quikɪnn˙aˊqu),",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "Quikɪnn˙aˊqu": "Big-Raven"
+   }
+  },
+  "36": {
+   "text": "who turns into a raven only when putting on a raven’s coat, the real raven"
+  },
+  "37": {
+   "text": "(vaˊlvᴇ, “raven;” or Valvaˊmtɪlaᵋn,⁴ “Raven-Man”) as a representative of birds",
+   "native": "vaˊlvᴇ Valvaˊmtɪlaᵋn",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ɪ = U+026A | ᵋ = U+1D4B",
+   "meaning": {
+    "vaˊlvᴇ": "raven",
+    "Valvaˊmtɪlaᵋn": "Raven-Man"
+   },
+   "second": {
+    "5": {
+     "read": "(vaˊlvᴇ,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "38": {
+   "text": "¹ Steller, p. 253. But on p. 255 he says, “If it is at all permissible to speak of any kind of a god, we"
+  },
+  "39": {
+   "text": "do not find any description of his nature, faculties, or deeds, though there is a name for him, in the Kamchadal"
+  },
+  "40": {
+   "text": "language. They, the Kamchadals, call him Dūstechtschitsch.” This is evidently the Supreme Being of the",
+   "native": "Dūstechtschitsch",
+   "resolved": "ū = u+U+0304",
+   "language": {
+    "Dūstechtschitsch": "itl"
+   },
+   "doubt": {
+    "Dūstechtschitsch": "mark over u is a solid bar; may be a filled-in diaeresis (ü)"
+   },
+   "second": {
+    "48": {
+     "read": "Dūstechtschitsch.”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "49": {
+     "read": "Dūstechtschitsch.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "Kamchadal, corresponding to the supreme benevolent deity of the Koryak. Unfortunately, Steller does not give"
+  },
+  "42": {
+   "text": "any further information about that deity. At the present time the Kamchadal call the Christian God by the"
+  },
+  "43": {
+   "text": "name Dusteˊqčič.",
+   "native": "Dusteˊqčič",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "language": {
+    "Dusteˊqčič": "itl"
+   },
+   "second": {
+    "65": {
+     "read": "Dusteˊqčič.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "44": {
+   "text": "² See Chapter V, The Fawn Festival.",
+   "second": {
+    "86": {
+     "read": "Festival.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "87": {
+     "read": "Festival.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "45": {
+   "text": "³ Chukchee, Têˊnantoˊmg̣ɪn.",
+   "native": "Têˊnantoˊmg̣ɪn",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A",
+   "language": {
+    "Têˊnantoˊmg̣ɪn": "ckt"
+   },
+   "second": {
+    "73": {
+     "read": "Têˊnantoˊmg̣ɪn.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "46": {
+   "text": "⁴ The ending-laᵋn means “man.”",
+   "native": "laᵋn",
+   "resolved": "ᵋ = U+1D4B",
+   "meaning": {
+    "laᵋn": "man"
+   },
+   "as_printed": {
+    "laᵋn": "printed tight in ending-laᵋn"
+   },
+   "second": {
+    "50": {
+     "read": "The ending-laᵋn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

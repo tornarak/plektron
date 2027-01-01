@@ -1,0 +1,204 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "432"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "not know the names of the clans. On a part of the Reindeer Koryak, as"
+  },
+  "3": {
+   "text": "we shall see later on, no tribute has been levied as yet, and they have not"
+  },
+  "4": {
+   "text": "been given any clan-name."
+  },
+  "5": {
+   "text": "The number of Koryak, Reindeer as well as Maritime, may be gathered"
+  },
+  "6": {
+   "text": "from old official data, from those of the 1897 census, and from data collected"
+  },
+  "7": {
+   "text": "by Mr. Bogoras and myself. The old official data — reprinted from year"
+  },
+  "8": {
+   "text": "to year in the government reports, almost without change — relate to those"
+  },
+  "9": {
+   "text": "groups only which were assessed for tribute, and the numbers there given"
+  },
+  "10": {
+   "text": "are less than the actual numbers."
+  },
+  "11": {
+   "text": "The statistics of the census of 1897 are more reliable.¹ This census"
+  },
+  "12": {
+   "text": "was supposed to be taken on the same day over the entire empire; but in"
+  },
+  "13": {
+   "text": "the sparsely settled districts of Siberia the enumerators spent several weeks"
+  },
+  "14": {
+   "text": "covering each territory. Some of the remote places — for instance, the"
+  },
+  "15": {
+   "text": "northern part of the Palpal, or the centre of the Parapol Dol — were never"
+  },
+  "16": {
+   "text": "visited by enumerators, but they obtained their information second-hand."
+  },
+  "17": {
+   "text": "Nevertheless, the data of the census of 1897 are very nearly correct. The"
+  },
+  "18": {
+   "text": "census bulletins of 1897 relating to northern Siberia have been worked up"
+  },
+  "19": {
+   "text": "at the Central Statistical Bureau of the Ministry of the Interior in St. Peters-"
+  },
+  "20": {
+   "text": "burg by S. K. Patkanov, the first editor of that Bureau; but the results have"
+  },
+  "21": {
+   "text": "not been published as yet. Mr. Patkanov,² however, has published a brief"
+  },
+  "22": {
+   "text": "summary, based on the census, of the statistical and geographical data of the"
+  },
+  "23": {
+   "text": "palæasiatic tribes, among which are the Koryak. I shall quote further from"
+  },
+  "24": {
+   "text": "these data under the name of Patkanov. Mr. Patkanov also had the kindness,"
+  },
+  "25": {
+   "text": "at my request, to send me from his material more detailed statistical data"
+  },
+  "26": {
+   "text": "on the Koryak, of which also I shall make use."
+  },
+  "27": {
+   "text": "The data collected by Mr. Bogoras and myself refer merely to those"
+  },
+  "28": {
+   "text": "places which we visited personally, and will serve in verifying statistics relating"
+  },
+  "29": {
+   "text": "to certain groups only."
+  },
+  "30": {
+   "text": "We must distinguish the following groups of Reindeer Koryak."
+  },
+  "31": {
+   "text": "Gishiga District. — 1. The Koryak of the Taigonos Peninsula (Taigonoˊ-",
+   "native": "Taigonoˊ-",
+   "resolved": "ˊ = U+02CA"
+  },
+  "32": {
+   "text": "talu, i. e., “the people of Taigonos”). They spend the winter seasons along",
+   "native": "talu",
+   "meaning": {
+    "talu": "“the people of Taigonos”"
+   }
+  },
+  "33": {
+   "text": "the valleys of the rivers Topolovka (Makaˊlᴀᵋnu-veˊyem³), Kilimadja (Kɪliˊ-",
+   "native": "Makaˊlᴀᵋnu-veˊyem Kɪliˊ-",
+   "resolved": "ᴀ = U+1D00 | ᵋ = U+1D4B | ɪ = U+026A | ˊ = U+02CA",
+   "meaning": {
+    "Makaˊlᴀᵋnu-veˊyem": "“River of the poplar people”"
+   },
+   "breakdown": {
+    "Makaˊlᴀᵋnu-veˊyem": "from maˊkan (“poplar”)"
+   }
+  },
+  "34": {
+   "text": "mačwon-veˊyem), Matuga (Maˊtukan-veˊyem), Chaibuga (Poyeˊm-yaᵋn-veˊyem),",
+   "native": "mačwon-veˊyem Maˊtukan-veˊyem Poyeˊm-yaᵋn-veˊyem",
+   "resolved": "č = c+U+030C | ᵋ = U+1D4B | ˊ = U+02CA",
+   "second": {
+    "26": {
+     "read": "Matuga",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "and Avekova (ɪḷāˊtaña-veˊyem⁴). Three or four families only roam in winter",
+   "native": "ɪḷāˊtaña-veˊyem",
+   "resolved": "ɪ = U+026A | ḷ = l+U+0323 | ā = a+U+0304 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "36": {
+   "text": "along the valley of the Gishiga River (Wuiˊvo-veˊyem⁵). In summer they",
+   "native": "Wuiˊvo-veˊyem",
+   "resolved": "ˊ = U+02CA"
+  },
+  "37": {
+   "text": "ascend the mountains where these rivers have their sources. For the purpose"
+  },
+  "38": {
+   "text": "¹ This census was the first general enumeration of the people of the Russian Empire, not for purposes of"
+  },
+  "39": {
+   "text": "taxation, but for statistical purposes only."
+  },
+  "40": {
+   "text": "² See Part I, list of authorities quoted, p. 10."
+  },
+  "41": {
+   "text": "³ “River of the poplar people,” from maˊkan (“poplar”); the Russian word “topol” (тополь) also means",
+   "native": "maˊkan",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "maˊkan": "“poplar”"
+   },
+   "second": {
+    "85": {
+     "read": "(тополь)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "42": {
+   "text": "“poplar.” The banks of this river abound in poplar-groves."
+  },
+  "43": {
+   "text": "⁴ ɪḷāˊtaña means “eye-woman.”",
+   "native": "ɪḷāˊtaña",
+   "resolved": "ɪ = U+026A | ḷ = l+U+0323 | ā = a+U+0304 | ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "ɪḷāˊtaña": "“eye-woman”"
+   },
+   "second": {
+    "20": {
+     "read": "⁴ ɪḷāˊtaña",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "44": {
+   "text": "⁵ Wuˊivo formerly meant a fortified settlement, later on it was applied to Russian fortresses and also to",
+   "native": "Wuˊivo",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Wuˊivo": "formerly meant a fortified settlement"
+   }
+  },
+  "45": {
+   "text": "Russian houses. Wuˊivon is now the Koryak name of the town of Gishiginsk.",
+   "native": "Wuˊivon",
+   "resolved": "ˊ = U+02CA",
+   "language": {
+    "Wuˊivon": "krk"
+   }
+  }
+ }
+}

@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-115.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-115.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-115" HPOS="1258" VPOS="1058" WIDTH="3546" HEIGHT="5233"><TextLine ID="mz_1-115_l1" HPOS="2395" VPOS="1058" WIDTH="1217" HEIGHT="108" BASELINE="2395 1133 3612 1125" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2395 1108 2395 1133 2395 1166 3608 1158 3612 1125 3600 1058 2425 1058 2395 1108"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_1-115-1080" HPOS="4648" VPOS="1080" WIDTH="92" HEIGHT="90" BASELINE="4648 1170 4740 1170"><Shape><Polygon POINTS="4648 1080 4740 1080 4740 1170 4648 1170"/></Shape><String HPOS="4648" VPOS="1080" WIDTH="92" HEIGHT="90" CONTENT="83"/></TextLine><TextLine ID="mz_1-115_l2" HPOS="1258" VPOS="1258" WIDTH="3512" HEIGHT="117" BASELINE="1262 1350 4770 1341" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2133 1266 2104 1266 2054 1283 1920 1266 1883 1266 1841 1266 1800 1266 1462 1283 1329 1266 1300 1266 1258 1304 1262 1350 1262 1375 4766 1366 4770 1341 4762 1283 4233 1258 4229 1258 4225 1258 4220 1258 4187 1283 3858 1283 3804 1258 3800 1258 3795 1258 3658 1279 3529 1258 3525 1258 3520 1258 3437 1279 3383 1258 3379 1258 3375 1258 3370 1258 3320 1279 3258 1258 3254 1258 3250 1258 3012 1283 2983 1262 2979 1262 2975 1262 2970 1262 2966 1262 2900 1283 2820 1262 2816 1262 2812 1262 2450 1283 2350 1262 2345 1262 2237 1283 2150 1266 2133 1266"/>
+                        </Shape>
+                        <String CONTENT="thus representing the characteristic form of the Koryak nose. The groove"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-115_l3" HPOS="1258" VPOS="1395" WIDTH="3512" HEIGHT="105" BASELINE="1258 1466 4770 1466" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1258 1466 1258 1500 4770 1500 4770 1466 4770 1408 1258 1395 1258 1466"/>
+                        </Shape>
+                        <String CONTENT="between the lips apparently represents the teeth, two lines on the cheeks"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-115_l4" HPOS="1275" VPOS="1504" WIDTH="3462" HEIGHT="137" BASELINE="1275 1587 4116 1587 4495 1608 4737 1595" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1275 1587 1275 1629 4220 1616 4395 1637 4400 1637 4404 1637 4441 1616 4466 1637 4470 1637 4475 1637 4479 1641 4733 1641 4737 1595 4720 1504 4662 1525 4237 1504 4233 1504 4229 1504 4225 1504 4195 1529 3570 1529 3491 1504 3487 1504 3483 1504 3291 1525 3104 1504 3100 1504 2437 1525 2254 1504 2250 1504 2120 1525 1970 1504 1966 1504 1687 1525 1658 1504 1654 1504 1650 1504 1645 1504 1275 1525 1275 1587"/>
+                        </Shape>
+                        <String CONTENT="represent tattooing. The eyes are straight, and not narrow. Fig. 35, d,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-115_l5" HPOS="1275" VPOS="5925" WIDTH="3529" HEIGHT="120" BASELINE="1279 6020 4804 6008" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1279 6020 1279 6045 4804 6045 4804 6008 4795 5950 3816 5925 3812 5925 3716 5945 3637 5925 3633 5925 3629 5925 3625 5925 3620 5925 3583 5950 2758 5929 2754 5929 2750 5929 2683 5950 2458 5929 2454 5929 2450 5929 2379 5954 2050 5933 2045 5933 1741 5954 1675 5933 1670 5933 1666 5933 1275 5958 1279 6020"/>
+                        </Shape>
+                        <String CONTENT="represents a mask of a similar character. The masks shown in Fig. 35, a-c,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-115_l6" HPOS="1283" VPOS="6066" WIDTH="3521" HEIGHT="121" BASELINE="1287 6137 4804 6125" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4791 6066 1283 6066 1287 6137 1287 6162 2162 6187 2166 6187 2170 6187 2216 6162 2600 6162 2679 6183 2683 6183 2687 6183 2800 6162 3429 6162 3550 6183 3554 6183 3750 6162 3879 6179 3883 6179 3887 6179 3891 6179 3916 6158 3966 6179 3970 6179 3975 6179 4179 6158 4245 6179 4250 6179 4254 6179 4587 6158 4770 6175 4775 6175 4779 6175 4783 6175 4804 6154 4804 6125 4800 6100 4791 6066"/>
+                        </Shape>
+                        <String CONTENT="have small openings for the eyes and mouth. Eyebrows, upper lip, and chin"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-115_l7" HPOS="1291" VPOS="6162" WIDTH="3496" HEIGHT="129" BASELINE="1295 6254 3345 6250 3704 6266 4787 6245" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 6254 1295 6287 4783 6291 4787 6245 4783 6187 4691 6162 4687 6162 4683 6162 4679 6162 4675 6162 4633 6191 3991 6191 3937 6166 3933 6166 3929 6166 3925 6166 3920 6166 3883 6195 3545 6195 3379 6166 3375 6166 3370 6166 3312 6191 3237 6166 3233 6166 3229 6166 3225 6166 3220 6166 3183 6191 2937 6170 2933 6170 2929 6170 2925 6170 2883 6200 2662 6200 2562 6170 2558 6170 2554 6170 2350 6191 2270 6170 2266 6170 2262 6170 2129 6200 2045 6175 2041 6175 2037 6175 1862 6200 1829 6175 1825 6175 1820 6175 1595 6175 1591 6175 1291 6200 1295 6254"/>
+                        </Shape>
+                        <String CONTENT="are painted with coal. The one shown in Fig. 35, c, has a cross on the"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,15 @@
+{
+ "ref": "2-417",
+ "reviewed": {
+  "file": "mz/zones/koryak-2-417.xml",
+  "bands_sha256": "becb644f195ae062e7b698ad4cd1db5c56c0f95659c9903259dcb740524aa32d",
+  "lines_sha256": "4b20e46aa30429e2e22024f52a64b341abdb27529b6f14897d8335a99cf04118"
+ },
+ "bands": 9,
+ "edits": [
+  {"op": "merge", "band": 6,
+   "why": "Band 5 holds only line 30, which is indented (hpos 1391 vs 1179–1183) and so opens the paragraph (MainZone-P); lines 31–39 are its continuation, all flush at hpos 1179–1183, so the machine's cut between line 30 and line 31 splits one paragraph. Lines 30–39 are one MainZone-P band."}
+ ],
+ "notes": [],
+ "questions": []
+}

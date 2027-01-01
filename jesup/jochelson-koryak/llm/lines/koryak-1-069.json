@@ -1,0 +1,3 @@
+{"page": [6000, 7500], "fixes": [
+  {"op": "box", "line": [4525, 1120, 4566, 1233], "to": [4460, 1110, 4660, 1240], "note": "line 1 is the printed folio '49'; its box is 41 px wide (4525-4566) and holds only the '4', leaving the '9' in no line. The conventions put right a page number whose box cuts it, so box it whole with edges on bare paper.", "by": "model:deepseek-v4p1-flash-1214"}
+]}

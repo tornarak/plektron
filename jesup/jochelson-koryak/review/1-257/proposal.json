@@ -1,0 +1,162 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "213"
+  },
+  "2": {
+   "text": "to the woods, they bundled the children into a fur coat, took them outside,"
+  },
+  "3": {
+   "text": "and said to a tall tree that was standing there, “Bend down your head!”"
+  },
+  "4": {
+   "text": "The tree bent down, and the kamak’s wife hung up the coat with the children",
+   "native": "kamak’s"
+  },
+  "5": {
+   "text": "in it. Then the kamaks went to the woods, ate willow-bark, and made",
+   "native": "kamaks",
+   "second": {
+    "64": {
+     "read": "ate˙",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "some spits."
+  },
+  "7": {
+   "text": "During their absence the children heard a noise, and asked, “Who is"
+  },
+  "8": {
+   "text": "down there?” — “It is I,” answered Hare (Miˊlut). The children said, “We",
+   "native": "Miˊlut",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Miˊlut": "Hare"
+   }
+  },
+  "9": {
+   "text": "do not hope ever to see our fathers: you are happy, running about free, and"
+  },
+  "10": {
+   "text": "you can see them.” Hare answered, “My fur coat, I am sorry to say, is very"
+  },
+  "11": {
+   "text": "poor, I cannot take you along,” and ran away. After a while the children"
+  },
+  "12": {
+   "text": "again heard some one running about near the foot of the tree. They made"
+  },
+  "13": {
+   "text": "a hole in the fur coat and saw Fox (Yāˊyol). They called to her, “Go and",
+   "native": "Yāˊyol",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+   "meaning": {
+    "Yāˊyol": "Fox"
+   }
+  },
+  "14": {
+   "text": "see our fathers!” Fox asked them what they were doing on the tree. The"
+  },
+  "15": {
+   "text": "children replied, “The kamak’s wife has wrapped us up in her fur coat, and",
+   "native": "kamak’s"
+  },
+  "16": {
+   "text": "has hung us up on this tree. Soon she will come back from the woods, and"
+  },
+  "17": {
+   "text": "will eat us up.” Fox took the children down and set them free. Then she"
+  },
+  "18": {
+   "text": "sent some to fetch alder, others for stone-pine,¹ and still others for stones and"
+  },
+  "19": {
+   "text": "sod. They brought alder, pine, stones, and sod. Fox made the children tear"
+  },
+  "20": {
+   "text": "off the bark from the alder, and grind the pine with the stones and sod: she"
+  },
+  "21": {
+   "text": "added water to it, and crushed it all up in a mortar. Then she put it all"
+  },
+  "22": {
+   "text": "into the fur coat and hung it back upon the tree. Fox led the children away,"
+  },
+  "23": {
+   "text": "taking care to obliterate their tracks with her tail."
+  },
+  "24": {
+   "text": "In the woods the kamak’s wife said to her husband, “My mind is uneasy,",
+   "native": "kamak’s"
+  },
+  "25": {
+   "text": "the children at home may have done something.” They went back to their"
+  },
+  "26": {
+   "text": "house, looked for the fur coat, and believed they saw the children moving"
+  },
+  "27": {
+   "text": "in it. The kamak shot his arrows at it, and they struck the mortar. At",
+   "native": "kamak"
+  },
+  "28": {
+   "text": "once a red fluid flowed from the latter. The kamak’s wife said to her hus-",
+   "native": "kamak’s"
+  },
+  "29": {
+   "text": "band, “You aimed splendidly, you have killed them.” Then she took the bow,"
+  },
+  "30": {
+   "text": "bared her right arm, and shot an arrow, which made a hole in the other end"
+  },
+  "31": {
+   "text": "of the mortar. Then a black liquid began to flow from the stone-pine. “I"
+  },
+  "32": {
+   "text": "made a still better hit than you,” said the kamak’s wife.",
+   "native": "kamak’s"
+  },
+  "33": {
+   "text": "They took down the fur coat, opened it, and found only the mortar,"
+  },
+  "34": {
+   "text": "alder, stones, stone-pine, and sod. When the kamak’s wife saw that the",
+   "native": "kamak’s"
+  },
+  "35": {
+   "text": "children had disappeared, she turned upon her husband, and chased him about"
+  },
+  "36": {
+   "text": "the house with a stick, repeating all the time, “It is your fault! You wanted"
+  },
+  "37": {
+   "text": "to go to the woods to eat willow-bark.” She beat him until he fell down,"
+  },
+  "38": {
+   "text": "and then she ran in pursuit of the children."
+  },
+  "39": {
+   "text": "She reached the house of Fox. Fox crushed some stone-pine in a mortar,"
+  },
+  "40": {
+   "text": "added water to it, and prepared a black paint, with which she painted her"
+  },
+  "41": {
+   "text": "face. Then she sat down. She had the children in her bosom. The kamak’s",
+   "native": "kamak’s"
+  },
+  "42": {
+   "text": "¹ Pinus pumila Pall."
+  }
+ }
+}

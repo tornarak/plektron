@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-088_l9…mz_1-088_l32 on 1-088. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-088` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-088" first="mz_1-088_l9" last="mz_1-088_l32" seen="0ce9987210" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">Mitiˊin</seg> <seg xml:id="w2">kɪmiˊyñɪn</seg> <seg xml:id="w3">nag̣ɪˊtkataḷetqeñ.</seg> <seg xml:id="w4">Vāˊyuk</seg> <seg xml:id="w5">Tenantoˊmwᴀnen</seg> <seg xml:id="w6">kɪmiˊyñɪn</seg></l>
+    <l><seg corresp="#w1">Mitiˊ’s</seg> <seg corresp="#w2">son</seg> <seg corresp="#w3">(with) legs ill.</seg> <seg corresp="#w4">Then</seg> <seg corresp="#w5">Creator’s</seg> <seg corresp="#w6">son</seg></l>
+    <l><seg xml:id="w7">nag̣ɪtkaˊyan.</seg> <seg xml:id="w8">“Ñaˊvɪsqat,</seg> <seg xml:id="w9">qreˊtg̣ɪn</seg> <seg xml:id="w10">welv-iˊsan,</seg> <seg xml:id="w11">walva-očaˊmñin.”</seg> <seg xml:id="w12">Vāˊyuk</seg></l>
+    <l><seg corresp="#w7">legs (ill).</seg> <seg corresp="#w8">“Wife,</seg> <seg corresp="#w9">fetch</seg> <seg corresp="#w10">raven’s coat,</seg> <seg corresp="#w11">raven’s staff.”</seg> <seg corresp="#w12">Then</seg></l>
+    <l><seg xml:id="w13">g̣antoˊlen,</seg> <seg xml:id="w14">eiˊyen</seg> <seg xml:id="w15">oˊmiñ</seg> <seg xml:id="w16">ninenčičeˊtqin.</seg> <seg xml:id="w17">Vāˊyuk</seg> <seg xml:id="w18">čiˊñei</seg> <seg xml:id="w19">es˙g̣atg̣ɪsñeˊte,</seg> <seg xml:id="w20">vāˊyuk</seg></l>
+    <l><seg corresp="#w13">went out,</seg> <seg corresp="#w14">sky</seg> <seg corresp="#w15">always</seg> <seg corresp="#w16">looked.</seg> <seg corresp="#w17">Then</seg> <seg corresp="#w18">flew</seg> <seg corresp="#w19">to sunrise,</seg> <seg corresp="#w20">then</seg></l>
+    <l><seg xml:id="w21">tĭn˙uˊpnäqu</seg> <seg xml:id="w22">venviyeˊun.</seg> <seg xml:id="w23">Es˙g̣aˊtg̣ɪsñɪk</seg> <seg xml:id="w24">vāˊyuk</seg> <seg xml:id="w25">g̣ayoˊlen</seg> <seg xml:id="w26">tĭn˙uˊpnäqum,</seg> <seg xml:id="w27">g̣añvoˊlen</seg></l>
+    <l><seg corresp="#w21">big mountain</seg> <seg corresp="#w22">clearly saw.</seg> <seg corresp="#w23">On the sunrise side</seg> <seg corresp="#w24">then</seg> <seg corresp="#w25">reached</seg> <seg corresp="#w26">big mountain,</seg> <seg corresp="#w27">started</seg></l>
+    <l><seg xml:id="w28">čatapog̣eˊng̣ɪk</seg> <seg xml:id="w29">tɪn˙uˊpnäquk,</seg> <seg xml:id="w30">vāˊyuk</seg> <seg xml:id="w31">g̣ataˊpyalen</seg> <seg xml:id="w32">g̣ɪsg̣oˊḷalqak.</seg> <seg xml:id="w33">Ennēˊn</seg> <seg xml:id="w34">väᵋayeˊmkɪn</seg></l>
+    <l><seg corresp="#w28">(to) ascend</seg> <seg corresp="#w29">big mountain,</seg> <seg corresp="#w30">then</seg> <seg corresp="#w31">came up</seg> <seg corresp="#w32">to (the) very top.</seg> <seg corresp="#w33">One</seg> <seg corresp="#w34">assembly of</seg></l>
+    <l><seg corresp="#w34">grasses</seg></l>
+    <l><seg xml:id="w35">nappaˊtqen.</seg> <seg xml:id="w36">Väᵋaˊykinin</seg> <seg xml:id="w37">oˊmiñ</seg> <seg xml:id="w38">yalñaˊg̣ɪsnɵ</seg> <seg xml:id="w39">g̣ayɪkɪˊsñɪlanɵ,</seg> <seg xml:id="w40">oˊmɪñ</seg> <seg xml:id="w41">čačopatkalaˊtke.</seg></l>
+    <l><seg corresp="#w35">standing.</seg> <seg corresp="#w36">Of grass</seg> <seg corresp="#w37">all</seg> <seg corresp="#w38">joints</seg> <seg corresp="#w39">with mouths,</seg> <seg corresp="#w40">all</seg> <seg corresp="#w41">chewing.</seg></l>
+    <l><seg xml:id="w42">“Tuˊyu</seg> <seg xml:id="w43">čeˊqäk</seg> <seg xml:id="w44">nayavañvolaˊknatɪk?”</seg> <seg xml:id="w45">“Muˊyu</seg> <seg xml:id="w46">g̣ɪtkataloˊ.</seg> <seg xml:id="w47">Mosg̣ɪnan</seg> <seg xml:id="w48">kaˊlau</seg></l>
+    <l><seg corresp="#w42">“You</seg> <seg corresp="#w43">what for</seg> <seg corresp="#w44">used are?”</seg> <seg corresp="#w45">“We</seg> <seg corresp="#w46">with leg-pain.</seg> <seg corresp="#w47">We</seg> <seg corresp="#w48">kalau</seg></l>
+    <l><seg xml:id="w49">mɪtkonoˊmvonnan.”</seg> <seg xml:id="w50">Ñaˊnen</seg> <seg xml:id="w51">väᵋaˊyemkɪn</seg> <seg xml:id="w52">ninepyiˊqin,</seg> <seg xml:id="w53">nenanyaˊitatqen,</seg> <seg xml:id="w54">meˊno</seg></l>
+    <l><seg corresp="#w49">eat.”</seg> <seg corresp="#w50">That</seg> <seg corresp="#w51">assembly of grasses</seg> <seg corresp="#w52">pulled out,</seg> <seg corresp="#w53">carried home,</seg> <seg corresp="#w54">where</seg></l>
+    <l><seg xml:id="w55">kɪ˙miˊyñɪnin</seg> <seg xml:id="w56">g̣ɪtkaˊlg̣ɪn</seg> <seg xml:id="w57">nanenaˊta</seg> <seg xml:id="w58">nenapɪn˙aˊn˙aqen.</seg> <seg xml:id="w59">Oˊmɪñ</seg> <seg xml:id="w60">kaˊlau</seg> <seg xml:id="w61">väᵋaˊya</seg></l>
+    <l><seg corresp="#w55">son’s</seg> <seg corresp="#w56">leg</seg> <seg corresp="#w57">therewith</seg> <seg corresp="#w58">bound.</seg> <seg corresp="#w59">All</seg> <seg corresp="#w60">kalau</seg> <seg corresp="#w61">(by the)</seg></l>
+    <l><seg corresp="#w61">grass</seg></l>
+    <l><seg xml:id="w62">kuˊnñunenau,</seg> <seg xml:id="w63">oˊmɪñ</seg> <seg xml:id="w64">g̣ɪtkalqaˊtɪḷau</seg> <seg xml:id="w65">kaˊlau</seg> <seg xml:id="w66">kuˊnñunenau.</seg> <seg xml:id="w67">Vāˊyuk</seg> <seg xml:id="w68">g̣emeˊḷeuḷin,</seg></l>
+    <l><seg corresp="#w62">eaten,</seg> <seg corresp="#w63">all</seg> <seg corresp="#w64">upon legs coming</seg> <seg corresp="#w65">kalau</seg> <seg corresp="#w66">eaten.</seg> <seg corresp="#w67">Then</seg> <seg corresp="#w68">recovered,</seg></l>
+    <l><seg xml:id="w69">gaᴇnqäᴇuˊlin</seg> <seg xml:id="w70">g̣ɪtkataˊlɪk</seg> <seg xml:id="w71">g̣eˊmg̣e-kyeˊvik</seg> <seg xml:id="w72">ayiˊkvan.</seg> <seg xml:id="w73">G̣emeˊḷeuḷin.</seg></l>
+    <l><seg corresp="#w69">ceased</seg> <seg corresp="#w70">leg suffer</seg> <seg corresp="#w71">at every awakening</seg> <seg corresp="#w72">anew.</seg> <seg corresp="#w73">Recovered.</seg></l>
+  </lg>
+</patch>

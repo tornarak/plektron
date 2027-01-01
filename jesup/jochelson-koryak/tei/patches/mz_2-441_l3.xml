@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="2-441" first="mz_2-441_l3" last="mz_2-441_l198" seen="b62debe570" status="proposed" by="model:claude-opus-5-6" note="A ruled table of exports in four columns: item, total cost in rubles, average cost in rubles and in kopeks. Two rows of headings, the first cell of each empty in print; Average Cost stands over two columns, and the sum at the foot runs across the three.">
+  <table>
+    <head>EXPORTS FROM GISHIGINSK AND BARON KORFF’S BAY.</head>
+    <row role="label"><cell/> <cell>TOTAL
+Cost.</cell> <cell cols="2">AVERAGE
+Cost.</cell></row>
+    <row role="label"><cell/> <cell>Rubles.</cell> <cell>Rubles.</cell> <cell>Kopeks.¹</cell></row>
+    <row><cell>1. Sables (85 skins)</cell> <cell>1825</cell> <cell>21</cell> <cell>47</cell></row>
+    <row><cell>2. Red foxes (1743 skins)</cell> <cell>8460</cell> <cell>4</cell> <cell>86</cell></row>
+    <row><cell>3. Gray foxes (122 skins)</cell> <cell>1524</cell> <cell>12</cell> <cell>49</cell></row>
+    <row><cell>4. White Arctic foxes, adults (525 skins)</cell> <cell>1535</cell> <cell>2</cell> <cell>92</cell></row>
+    <row><cell>5. White Arctic foxes, cubs (332 skins)</cell> <cell>347</cell> <cell>1</cell> <cell>4</cell></row>
+    <row><cell>6. Blue Arctic foxes (4 skins)</cell> <cell>48</cell> <cell>12</cell> <cell>—</cell></row>
+    <row><cell>7. Fox-paws (1350 pieces)</cell> <cell>338</cell> <cell>—</cell> <cell>21</cell></row>
+    <row><cell>8. Squirrels (28,230 skins)</cell> <cell>5635</cell> <cell>—</cell> <cell>20</cell></row>
+    <row><cell>9. Squirrel-tails (6 pounds)</cell> <cell>18</cell> <cell>3</cell> <cell>—</cell></row>
+    <row><cell>10. Black bears (380 skins)</cell> <cell>4848</cell> <cell>12</cell> <cell>76</cell></row>
+    <row><cell>11. White bears (4 skins)</cell> <cell>200</cell> <cell>50</cell> <cell>—</cell></row>
+    <row><cell>12. Wolves (120 skins)</cell> <cell>576</cell> <cell>4</cell> <cell>60</cell></row>
+    <row><cell>13. Otters (14 skins)</cell> <cell>150</cell> <cell>10</cell> <cell>71</cell></row>
+    <row><cell>14. Beavers (69 skins)²</cell> <cell>957</cell> <cell>13</cell> <cell>90</cell></row>
+    <row><cell>15. Ermines (124 skins)</cell> <cell>24</cell> <cell>—</cell> <cell>19</cell></row>
+    <row><cell>16. Marmots (105 skins)</cell> <cell>78</cell> <cell>—</cell> <cell>74</cell></row>
+    <row><cell>17. Spring fawn-skins (1810)</cell> <cell>7694</cell> <cell>—</cell> <cell>42</cell></row>
+    <row><cell>18. Fall fawn-skins (10,520)</cell> <cell>15370</cell> <cell>1</cell> <cell>46</cell></row>
+    <row><cell>19. Summer skins (1350)</cell> <cell>930</cell> <cell>—</cell> <cell>69</cell></row>
+    <row><cell>20. Winter skins of adult reindeer (650)</cell> <cell>456</cell> <cell>—</cell> <cell>70</cell></row>
+    <row><cell>21. Dressed reindeer-skins (1555)</cell> <cell>1555</cell> <cell>1</cell> <cell>—</cell></row>
+    <row><cell>22. Reindeer-feet skins (3000 pieces)</cell> <cell>150</cell> <cell>—</cell> <cell>5</cell></row>
+    <row><cell>23. Rugs of Reindeer-fur (10 pieces)</cell> <cell>140</cell> <cell>14</cell> <cell>—</cell></row>
+    <row><cell>24. Coats of reindeer-fur (76)</cell> <cell>650</cell> <cell>8</cell> <cell>55</cell></row>
+    <row><cell>25. Coats of reindeer-leather (41)</cell> <cell>123</cell> <cell>3</cell> <cell>—</cell></row>
+    <row><cell>26. Gloves of reindeer-leather (22 pairs)</cell> <cell>22</cell> <cell>1</cell> <cell>—</cell></row>
+    <row><cell>27. Boots of reindeer-fur (254 pieces)</cell> <cell>708</cell> <cell>2</cell> <cell>9</cell></row>
+    <row><cell>28. Spotted-seal skins (98 pieces)</cell> <cell>147</cell> <cell>1</cell> <cell>50</cell></row>
+    <row><cell>29. Thong-seal thongs (1450 sashen³)</cell> <cell>145</cell> <cell>—</cell> <cell>10</cell></row>
+    <row><cell>30. Whalebone (82 puds⁴)</cell> <cell>328</cell> <cell>4</cell> <cell>—</cell></row>
+    <row><cell>31. Walrus-tusks (25 puds⁴)</cell> <cell>620</cell> <cell>24</cell> <cell>80</cell></row>
+    <row><cell>32. Mammoth-bone (25 puds)</cell> <cell>500</cell> <cell>20</cell> <cell>—</cell></row>
+    <row><cell>Total exports</cell> <cell cols="3">56,831 rubles.</cell></row>
+  </table>
+</patch>

@@ -1,0 +1,483 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-423.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-1-423.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-423" HPOS="1291" VPOS="1008" WIDTH="3546" HEIGHT="5242"><TextLine ID="mz_1-423_l1" HPOS="2458" VPOS="1008" WIDTH="1217" HEIGHT="104" BASELINE="2458 1075 3675 1075" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3666 1029 3629 1008 2458 1008 2458 1075 2458 1112 3675 1112 3675 1075 3675 1008 3666 1008 3666 1029"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l2" HPOS="4625" VPOS="1020" WIDTH="175" HEIGHT="130" BASELINE="4629 1100 4800 1091" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4750 1029 4729 1020 4641 1025 4625 1045 4629 1100 4629 1129 4700 1150 4704 1150 4708 1150 4712 1150 4800 1120 4800 1091 4787 1033 4750 1029"/>
+                        </Shape>
+                        <String CONTENT="379"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l3" HPOS="1308" VPOS="1212" WIDTH="3517" HEIGHT="108" BASELINE="1308 1287 1562 1270 4825 1275" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 1212 1345 1212 1308 1212 1308 1287 1308 1320 4820 1304 4825 1275 4820 1212 1429 1212 1387 1212"/>
+                        </Shape>
+                        <String CONTENT="57. Little Bird-Man and Kala-Woman have a contest in enduring intense heat. Little Bird-Man"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l4" HPOS="1541" VPOS="1304" WIDTH="950" HEIGHT="112" BASELINE="1545 1362 2491 1370" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1545 1362 1541 1387 2087 1416 2091 1416 2487 1395 2491 1370 2487 1312 1545 1304 1545 1362"/>
+                        </Shape>
+                        <String CONTENT="wins by trickery (p. 172)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l5" HPOS="1454" VPOS="1395" WIDTH="3371" HEIGHT="100" BASELINE="1454 1462 4825 1462" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1454 1462 1454 1491 4820 1495 4825 1462 4825 1408 1454 1395 1454 1462"/>
+                        </Shape>
+                        <String CONTENT="Big-Raven receives the kalau as guests, seats them on the cross-beam, closes the smoke-hole,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l6" HPOS="1537" VPOS="1491" WIDTH="2904" HEIGHT="96" BASELINE="1541 1550 4441 1562" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1541 1550 1537 1575 4433 1587 4441 1562 4437 1504 1541 1491 1541 1550"/>
+                        </Shape>
+                        <String CONTENT="and produces an intense heat. The kalau implore him to let them off (p. 149)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l7" HPOS="1625" VPOS="1591" WIDTH="3204" HEIGHT="88" BASELINE="1625 1645 4829 1645" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1625 1645 1625 1679 4829 1679 4829 1645 4829 1591 1625 1591 1625 1645"/>
+                        </Shape>
+                        <String CONTENT="Coast of Northern British Columbia. — A visitor’s endurance is tried with a hot sweat-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l8" HPOS="1545" VPOS="1683" WIDTH="3275" HEIGHT="92" BASELINE="1545 1741 4820 1741" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1545 1741 1545 1775 4816 1775 4820 1741 4816 1687 1545 1683 1545 1741"/>
+                        </Shape>
+                        <String CONTENT="bath, which is heated more than usual for that purpose (BOAS, Bella Coola Indians, p. 79)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l9" HPOS="1625" VPOS="1779" WIDTH="3200" HEIGHT="87" BASELINE="1625 1833 4825 1833" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1625 1833 1625 1866 4825 1866 4825 1833 4825 1779 1625 1779 1625 1833"/>
+                        </Shape>
+                        <String CONTENT="Coast of Washington. — Bluejay and his comrades are challenged to stay in a hot sweat-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l10" HPOS="1545" VPOS="1866" WIDTH="3280" HEIGHT="96" BASELINE="1545 1929 4825 1929" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1545 1929 1545 1962 4825 1962 4825 1929 4825 1870 1545 1866 1545 1929"/>
+                        </Shape>
+                        <String CONTENT="house with some of the village people. They accept, and win by strategy (FARRAND, Qui-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l11" HPOS="1541" VPOS="1958" WIDTH="821" HEIGHT="96" BASELINE="1545 2016 2362 2025" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1545 2016 1541 2045 2354 2054 2362 2025 2358 1966 1545 1958 1545 2016"/>
+                        </Shape>
+                        <String CONTENT="nault Indians, p. 114)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l12" HPOS="1616" VPOS="2054" WIDTH="3213" HEIGHT="91" BASELINE="1620 2116 4829 2108" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1620 2116 1620 2145 4825 2137 4829 2108 4816 2054 1616 2058 1620 2116"/>
+                        </Shape>
+                        <String CONTENT="Bluejay and supernatural beings have a contest in enduring intense heat. Bluejay wins"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l13" HPOS="1541" VPOS="2129" WIDTH="1500" HEIGHT="116" BASELINE="1545 2212 3041 2204" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1545 2212 1545 2245 3037 2245 3041 2204 3033 2150 2287 2129 2283 2129 2279 2129 2275 2129 2237 2154 1541 2154 1545 2212"/>
+                        </Shape>
+                        <String CONTENT="by trickery (BOAS, Chinook Texts, p. 58)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l14" HPOS="1616" VPOS="2241" WIDTH="3204" HEIGHT="100" BASELINE="1620 2300 4820 2291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1620 2300 1620 2337 4812 2341 4820 2291 4808 2241 1616 2245 1620 2300"/>
+                        </Shape>
+                        <String CONTENT="Athapascan. — Sun puts a boy into an iron sweat-house, and heats it very hot (FARRAND,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l15" HPOS="1554" VPOS="2341" WIDTH="904" HEIGHT="84" BASELINE="1554 2395 2458 2395" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1554 2395 1554 2420 2454 2425 2458 2395 2458 2341 1554 2341 1554 2395"/>
+                        </Shape>
+                        <String CONTENT="Chilcotin Indians, p. 25)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l16" HPOS="1312" VPOS="2425" WIDTH="3025" HEIGHT="100" BASELINE="1312 2483 4337 2491" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1354 2429 1312 2479 1312 2483 1312 2525 4333 2516 4337 2491 4337 2433 1358 2425 1354 2429"/>
+                        </Shape>
+                        <String CONTENT="58. Big-Raven’s daughters make a whale and swim off in it (pp. 21, 232, see Fig. 1)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l17" HPOS="1450" VPOS="2512" WIDTH="3141" HEIGHT="104" BASELINE="1450 2583 4591 2583" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1450 2583 1450 2616 4591 2616 4591 2583 4591 2525 1450 2512 1450 2583"/>
+                        </Shape>
+                        <String CONTENT="Emeˊmqut and Envious-One enter an iron dog-salmon and launch upon the sea (p. 163)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l18" HPOS="1445" VPOS="2616" WIDTH="2246" HEIGHT="92" BASELINE="1445 2670 3691 2670" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1445 2670 1445 2708 3691 2708 3691 2670 3691 2616 1445 2616 1445 2670"/>
+                        </Shape>
+                        <String CONTENT="Emeˊmqut makes a wooden whale and swims off in it (p. 286)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l19" HPOS="1441" VPOS="2704" WIDTH="2721" HEIGHT="91" BASELINE="1445 2762 4162 2770" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1445 2762 1441 2787 4154 2795 4162 2770 4158 2712 1445 2704 1445 2762"/>
+                        </Shape>
+                        <String CONTENT="Kutq’s daughters find a whale, enter its body, and float on the sea (p. 337)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l20" HPOS="1620" VPOS="2804" WIDTH="3213" HEIGHT="87" BASELINE="1620 2858 4833 2858" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4829 2804 1620 2804 1620 2858 1620 2891 4833 2891 4833 2858 4833 2812 4829 2804"/>
+                        </Shape>
+                        <String CONTENT="Coast of Southern British Columbia. — One or several persons enter a whale, which takes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l21" HPOS="1541" VPOS="2891" WIDTH="1600" HEIGHT="92" BASELINE="1545 2945 3141 2954" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1545 2945 1541 2975 3133 2983 3141 2954 3137 2900 1545 2891 1545 2945"/>
+                        </Shape>
+                        <String CONTENT="them home (BOAS, Indianische Sagen, p. 89)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l22" HPOS="1304" VPOS="2983" WIDTH="3529" HEIGHT="104" BASELINE="1308 3054 4833 3041" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 3000 1308 3054 1308 3087 4833 3066 4833 3041 4820 2983 1308 2991 1304 3000"/>
+                        </Shape>
+                        <String CONTENT="59. Big-Raven puts out the light in the house of the kamaks by throwing snow on it, and in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l23" HPOS="1541" VPOS="3083" WIDTH="1671" HEIGHT="87" BASELINE="1541 3141 3212 3141" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1541 3141 1541 3170 3212 3170 3212 3141 3212 3083 1541 3083 1541 3141"/>
+                        </Shape>
+                        <String CONTENT="darkness he carries off their daughter (p. 210)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l24" HPOS="1616" VPOS="3170" WIDTH="3209" HEIGHT="96" BASELINE="1620 3233 4825 3225" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1620 3233 1620 3262 4816 3266 4825 3225 4812 3170 1616 3175 1620 3233"/>
+                        </Shape>
+                        <String CONTENT="Coasts of Northern and Southern British Columbia. — The Mink, or some other hero,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l25" HPOS="1537" VPOS="3262" WIDTH="3288" HEIGHT="104" BASELINE="1541 3329 4825 3316" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1541 3329 1541 3366 4820 3345 4825 3316 4812 3262 1537 3270 1541 3329"/>
+                        </Shape>
+                        <String CONTENT="pours water over the fire in order to carry off a woman in the ensuing darkness (BOAS‘"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l26" HPOS="1545" VPOS="3362" WIDTH="1463" HEIGHT="92" BASELINE="1545 3416 3008 3416" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1545 3416 1545 3454 3008 3454 3008 3416 3008 3362 1545 3362 1545 3416"/>
+                        </Shape>
+                        <String CONTENT="Indianische Sagen, pp. 43, 56, 260, 300)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l27" HPOS="1291" VPOS="3445" WIDTH="3538" HEIGHT="96" BASELINE="1295 3512 4829 3500" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 3512 1295 3541 4829 3533 4829 3500 4816 3445 1291 3454 1295 3512"/>
+                        </Shape>
+                        <String CONTENT="60. Big-Raven brings food home in a miraculous way: wood and ice which he carries turn into"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l28" HPOS="1537" VPOS="3545" WIDTH="3292" HEIGHT="92" BASELINE="1541 3604 4829 3595" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1541 3604 1541 3637 4825 3629 4829 3595 4816 3545 1537 3550 1541 3604"/>
+                        </Shape>
+                        <String CONTENT="fish and seal-fat. His daughter Yiñeˊa-ñeˊut, whom he sends for food, is unable to procure"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l29" HPOS="1537" VPOS="3637" WIDTH="663" HEIGHT="113" BASELINE="1541 3695 2200 3704" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1541 3695 1537 3720 1620 3745 1625 3745 1629 3745 1862 3729 1887 3750 1891 3750 1895 3750 1900 3750 2195 3729 2200 3704 2195 3645 1541 3637 1541 3695"/>
+                        </Shape>
+                        <String CONTENT="anything (p. 231)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l30" HPOS="1441" VPOS="3729" WIDTH="3388" HEIGHT="100" BASELINE="1445 3791 4829 3783" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1441 3775 1445 3791 1445 3829 4825 3829 4829 3783 4816 3729 1454 3729 1441 3775"/>
+                        </Shape>
+                        <String CONTENT="Big-Raven transforms ice into whale-meat, then steams himself in a ditch; and when he rises,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l31" HPOS="1541" VPOS="3829" WIDTH="3288" HEIGHT="87" BASELINE="1541 3883 4829 3883" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1541 3883 1541 3916 4829 3916 4829 3883 4829 3829 1541 3829 1541 3883"/>
+                        </Shape>
+                        <String CONTENT="roast meat of four bears appears, which he gives to the son of the Fox to take home. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l32" HPOS="1541" VPOS="3920" WIDTH="3288" HEIGHT="92" BASELINE="1541 3979 4829 3979" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1541 3979 1541 4012 4829 4012 4829 3979 4829 3920 1541 3920 1541 3979"/>
+                        </Shape>
+                        <String CONTENT="Fox wishes to imitate him, but is unable to do so. When he begins to heap coals around"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l33" HPOS="1541" VPOS="4012" WIDTH="1554" HEIGHT="96" BASELINE="1541 4070 3095 4070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1541 4070 1541 4100 3091 4108 3095 4070 3095 4012 1541 4012 1541 4070"/>
+                        </Shape>
+                        <String CONTENT="himself, he burns himself to death (p. 315)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l34" HPOS="1612" VPOS="4083" WIDTH="3217" HEIGHT="117" BASELINE="1616 4162 4829 4154" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1616 4162 1616 4195 4820 4200 4829 4154 4820 4104 3233 4083 3229 4083 3120 4104 1662 4087 1658 4087 1654 4087 1612 4104 1616 4162"/>
+                        </Shape>
+                        <String CONTENT="Coasts of Northern and Southern British Columbia. — Raven, or some other transformer,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l35" HPOS="1541" VPOS="4191" WIDTH="3288" HEIGHT="96" BASELINE="1545 4245 4829 4258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1545 4245 1541 4275 4820 4287 4829 4258 4825 4204 1545 4191 1545 4245"/>
+                        </Shape>
+                        <String CONTENT="wishes to imitate a person who treats his guests in a miraculous way, but is unable to do so"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l36" HPOS="1537" VPOS="4287" WIDTH="2138" HEIGHT="96" BASELINE="1541 4341 3675 4350" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1541 4341 1537 4375 3666 4383 3675 4350 3670 4295 1541 4287 1541 4341"/>
+                        </Shape>
+                        <String CONTENT="(BOAS, Indianische Sagen, pp. 76, 106, 177, 245, 300, 302)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l37" HPOS="1612" VPOS="4379" WIDTH="2442" HEIGHT="91" BASELINE="1616 4441 4054 4450" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1616 4441 1612 4462 4045 4470 4054 4450 4050 4387 1616 4379 1616 4441"/>
+                        </Shape>
+                        <String CONTENT="Txäˊmsem fails to imitate his host (BOAS, Tsimshian Texts, p. 49)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l38" HPOS="1612" VPOS="4475" WIDTH="3221" HEIGHT="95" BASELINE="1616 4533 4833 4525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1616 4533 1616 4570 4829 4562 4833 4525 4820 4475 1612 4479 1616 4533"/>
+                        </Shape>
+                        <String CONTENT="Algonquin. — Woodpecker and Moose treat Manabozho by procuring food in a miraculous"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l39" HPOS="1537" VPOS="4566" WIDTH="3292" HEIGHT="92" BASELINE="1541 4629 4829 4620" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1541 4629 1541 4658 4825 4650 4829 4620 4816 4566 1537 4570 1541 4629"/>
+                        </Shape>
+                        <String CONTENT="way. Moose cuts out some flesh from his wife’s body, and roasts it for his guest. His"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l40" HPOS="1541" VPOS="4654" WIDTH="3288" HEIGHT="96" BASELINE="1545 4712 4829 4720" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1545 4712 1541 4741 4820 4750 4829 4720 4825 4662 1545 4654 1545 4712"/>
+                        </Shape>
+                        <String CONTENT="wife’s wound heals immediately. When Manabozho invites Woodpecker and Moose to his"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l41" HPOS="1545" VPOS="4754" WIDTH="3288" HEIGHT="96" BASELINE="1545 4816 4833 4816" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1545 4816 1545 4850 4833 4850 4833 4816 4833 4762 1545 4754 1545 4816"/>
+                        </Shape>
+                        <String CONTENT="house, he is unable to treat them in the same manner. When he cuts the flesh from his"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l42" HPOS="1541" VPOS="4845" WIDTH="2067" HEIGHT="96" BASELINE="1545 4904 3608 4916" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1545 4904 1541 4929 3600 4941 3608 4916 3604 4858 1545 4845 1545 4904"/>
+                        </Shape>
+                        <String CONTENT="wife, she screams and dies (SCHOOLCRAFT, pp. 43 et seq.)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l43" HPOS="1620" VPOS="4950" WIDTH="3209" HEIGHT="87" BASELINE="1620 5004 4829 5004" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1620 5004 1620 5037 4825 5037 4829 5004 4825 4950 1620 4950 1620 5004"/>
+                        </Shape>
+                        <String CONTENT="Athapascan. — Raven fails to imitate the host in procuring berries and salmon-eggs by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l44" HPOS="1541" VPOS="5041" WIDTH="1796" HEIGHT="88" BASELINE="1541 5095 3337 5095" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1541 5095 1541 5129 3337 5129 3337 5095 3337 5041 1541 5041 1541 5095"/>
+                        </Shape>
+                        <String CONTENT="use of magic (FARRAND, Chilcotin Indians, p. 18)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l45" HPOS="1620" VPOS="5125" WIDTH="3213" HEIGHT="100" BASELINE="1625 5183 4833 5175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1625 5183 1625 5225 4829 5216 4833 5175 4820 5125 1620 5129 1625 5183"/>
+                        </Shape>
+                        <String CONTENT="Coast of Washington. — Bluejay fails to imitate hosts in providing food by magical means"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l46" HPOS="1541" VPOS="5229" WIDTH="1467" HEIGHT="91" BASELINE="1541 5283 3008 5283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1541 5283 1541 5320 3008 5320 3008 5283 3008 5229 1541 5229 1541 5283"/>
+                        </Shape>
+                        <String CONTENT="(FARRAND, Quinault Indians, pp. 85-91)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l47" HPOS="1616" VPOS="5312" WIDTH="3221" HEIGHT="96" BASELINE="1620 5375 4837 5366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4825 5345 4816 5312 1616 5316 1620 5375 1620 5408 4833 5400 4837 5366 4829 5345 4825 5345"/>
+                        </Shape>
+                        <String CONTENT="Bluejay fails to imitate his host in procuring meat in a miraculous way (BOAS, Chinook"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l48" HPOS="1550" VPOS="5404" WIDTH="537" HEIGHT="100" BASELINE="1554 5458 2087 5470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1554 5458 1550 5491 2079 5504 2087 5470 2087 5416 1554 5404 1554 5458"/>
+                        </Shape>
+                        <String CONTENT="Texts, p. 177)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l49" HPOS="1616" VPOS="5500" WIDTH="3217" HEIGHT="95" BASELINE="1620 5562 4833 5554" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1620 5562 1620 5595 4829 5591 4833 5554 4820 5500 1616 5504 1620 5562"/>
+                        </Shape>
+                        <String CONTENT="Ponca. — Ictinike fails to imitate the host in procuring meat in a miraculous way (DORSEY,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l50" HPOS="1550" VPOS="5591" WIDTH="1108" HEIGHT="100" BASELINE="1554 5650 2658 5662" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1554 5650 1550 5679 2650 5691 2658 5662 2654 5604 1554 5591 1554 5650"/>
+                        </Shape>
+                        <String CONTENT="The Cegiha Language, p. 557)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l51" HPOS="1616" VPOS="5683" WIDTH="3217" HEIGHT="100" BASELINE="1620 5750 4833 5737" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1620 5750 1620 5783 4829 5783 4833 5737 4820 5683 1616 5691 1620 5750"/>
+                        </Shape>
+                        <String CONTENT="Navaho. — Coyote fails to imitate Porcupine and Wolf in the same way (MATTHEWS,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l52" HPOS="1541" VPOS="5779" WIDTH="871" HEIGHT="96" BASELINE="1545 5837 2412 5845" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1545 5837 1541 5866 2404 5875 2412 5845 2408 5787 1545 5779 1545 5837"/>
+                        </Shape>
+                        <String CONTENT="Navaho Legends, p. 87)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l53" HPOS="1616" VPOS="5870" WIDTH="3217" HEIGHT="96" BASELINE="1620 5933 4833 5925" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1620 5933 1620 5966 4829 5962 4833 5925 4820 5870 1616 5875 1620 5933"/>
+                        </Shape>
+                        <String CONTENT="Micmac. — The same episode is told about the Rabbit (RAND, Legends of the Micmac,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l54" HPOS="1545" VPOS="5979" WIDTH="530" HEIGHT="87" BASELINE="1545 6033 2075 6033" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1545 6033 1545 6066 2075 6062 2075 6033 2075 5979 1545 5979 1545 6033"/>
+                        </Shape>
+                        <String CONTENT="pp. 300, 302)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l55" HPOS="1295" VPOS="6058" WIDTH="3542" HEIGHT="100" BASELINE="1300 6116 4837 6108" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 6104 1300 6116 1300 6158 4837 6150 4837 6108 4825 6058 1320 6062 1295 6104"/>
+                        </Shape>
+                        <String CONTENT="61. Big-Raven takes his reflection in the water for a woman, throws presents at her, and then throws"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-423_l56" HPOS="1537" VPOS="6154" WIDTH="1333" HEIGHT="96" BASELINE="1541 6216 2870 6208" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1541 6216 1541 6250 2870 6245 2870 6208 2858 6154 1537 6158 1541 6216"/>
+                        </Shape>
+                        <String CONTENT="himself into the river (pp. 264, 326)."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

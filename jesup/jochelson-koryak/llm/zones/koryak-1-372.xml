@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-372.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness zones accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/koryak-1-372.xml; in.bands_sha256: 0cbfc13fd5589b478203dfeb8230966aa813d6fe154ded1fc5f0e247c668a879; in.bands_by: harness zones predict --decode dp; in.verdict: review/1-372/zones.json; in.verdict_sha256: 014970a299dbe1a67c5236c09175dfebc11e3ce606137166c63b87db4d59bba6; in.verdict_by: model:deepseek-v4p1-flash-1214</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="RunningTitleZone" DESCRIPTION="block type RunningTitleZone"/>
+    <OtherTag ID="BT2" LABEL="MainZone-Continued" DESCRIPTION="block type MainZone-Continued"/>
+    <OtherTag ID="BT3" LABEL="MainZone-P" DESCRIPTION="block type MainZone-P"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="1300" VPOS="1000" WIDTH="3534" HEIGHT="200" ID="dp_1-372_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1300 1000 4834 1000 4834 1200 1300 1200"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1300" VPOS="1250" WIDTH="3534" HEIGHT="233" ID="dp_1-372_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1300 1250 4834 1250 4834 1483 1300 1483"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1300" VPOS="1483" WIDTH="3534" HEIGHT="747" ID="dp_1-372_003" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="1300 1483 4834 1483 4834 2230 1300 2230"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1300" VPOS="2230" WIDTH="3534" HEIGHT="596" ID="dp_1-372_004" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="1300 2230 4834 2230 4834 2826 1300 2826"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1300" VPOS="2826" WIDTH="3534" HEIGHT="482" ID="dp_1-372_005" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="1300 2826 4834 2826 4834 3308 1300 3308"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1300" VPOS="3308" WIDTH="3534" HEIGHT="240" ID="dp_1-372_006" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="1300 3308 4834 3308 4834 3548 1300 3548"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1300" VPOS="3548" WIDTH="3534" HEIGHT="360" ID="dp_1-372_007" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="1300 3548 4834 3548 4834 3908 1300 3908"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1300" VPOS="3908" WIDTH="3534" HEIGHT="240" ID="dp_1-372_008" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="1300 3908 4834 3908 4834 4148 1300 4148"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1300" VPOS="4148" WIDTH="3534" HEIGHT="838" ID="dp_1-372_009" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="1300 4148 4834 4148 4834 4986 1300 4986"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1300" VPOS="4986" WIDTH="3534" HEIGHT="598" ID="dp_1-372_010" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="1300 4986 4834 4986 4834 5584 1300 5584"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1300" VPOS="5584" WIDTH="3534" HEIGHT="716" ID="dp_1-372_011" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="1300 5584 4834 5584 4834 6300 1300 6300"/>
+          </Shape>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

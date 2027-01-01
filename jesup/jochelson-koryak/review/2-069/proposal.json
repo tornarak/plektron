@@ -1,0 +1,308 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "441"
+  },
+  "2": {
+   "text": "Under the name of “Kerek” are quoted in the census of 1897 only the"
+  },
+  "3": {
+   "text": "inhabitants of the five northern Kerek villages, apparently numbered by"
+  },
+  "4": {
+   "text": "Ankudinov, mentioned above. There were twenty-four families, or 102 persons"
+  },
+  "5": {
+   "text": "(52 men, 50 women).¹ They are placed in the territory of the Anadyr"
+  },
+  "6": {
+   "text": "district. The inhabitants of the Kerek village Ilpi (Russian Khatyrka, Хатырка)²",
+   "as_printed": {
+    "Хатырка": "Cyrillic Хатырка as printed"
+   },
+   "second": {
+    "93": {
+     "read": "Хатырка)²",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "94": {
+     "read": "Хатырка)²",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "are counted as belonging to the Khatyrka clan of Koryak, and the inhabitants"
+  },
+  "8": {
+   "text": "of the Kerek village Kavačat on Cape Anannon as belonging to the Kovacha",
+   "native": "Kavačat",
+   "resolved": "č = c+U+030C",
+   "second": {
+    "34": {
+     "read": "Kavačat on",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "Clan of Koryak. All other Kerek villages visited by Mr. Bogoras were not"
+  },
+  "10": {
+   "text": "enumerated by the census of 1897."
+  },
+  "11": {
+   "text": "Thus we have in the northeastern part of the Gishiga district, according"
+  },
+  "12": {
+   "text": "to the census of 1897, three “clans” of Maritime Koryak, in which, as we"
+  },
+  "13": {
+   "text": "have seen, was included also a part of the Kerek. These three clans are³ —"
+  },
+  "14": {
+   "text": "The Khatyrka Clan (Хатырскій родъ), showing 66 persons (35 men,",
+   "as_printed": {
+    "родъ": "Cyrillic родъ as printed"
+   },
+   "second": {
+    "49": {
+     "read": "родъ),",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "51": {
+     "read": "родъ),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "31 women) living in the villages of Khatyrk (Ilpi) and Kovacha (Ковача,",
+   "misprint": {
+    "Khatyrk": "Khatyrka"
+   }
+  },
+  "16": {
+   "text": "evidently the Kerek Kavačat) on the river Opuka,⁴ — 44 persons in the",
+   "native": "Kavačat",
+   "resolved": "č = c+U+030C",
+   "second": {
+    "34": {
+     "read": "Kavačat)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "former village, and 22 in the latter."
+  },
+  "18": {
+   "text": "The Kovacha Clan (Ковачинскій родъ), showing 104 persons (54 men, 50"
+  },
+  "19": {
+   "text": "women) living in the villages of Kovacha⁴ (apparently the Kerek Kavaˊčat)",
+   "native": "Kavaˊčat",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "second": {
+    "93": {
+     "read": "Kavaˊčat)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "20": {
+   "text": "and Khatyrka (Ilpi), — 91 persons in the former village, and 13 in the latter."
+  },
+  "21": {
+   "text": "The Pokhacha Clan (Похачинскій родъ), showing 178 persons (90 men,"
+  },
+  "22": {
+   "text": "88 women), — living in the villages of Pokhacha (evidently Paqač of the Koryak)",
+   "native": "Paqač",
+   "resolved": "č = c+U+030C",
+   "language": {
+    "Paqač": "kpy"
+   },
+   "second": {
+    "78": {
+     "read": "Paqač",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "on the river Pokhacha (Poqač), 71 persons; of Pokhacha⁵ on the river Opuka,",
+   "native": "Poqač",
+   "resolved": "č = c+U+030C",
+   "second": {
+    "34": {
+     "read": "(Poqač), 71",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "24": {
+   "text": "47 persons; of Khailino (Qaˊyɪlɪn), 60 persons. Thus, according to the census",
+   "native": "Qaˊyɪlɪn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A"
+  },
+  "25": {
+   "text": "of 1897, the total number of inhabitants of the five northern Kerek villages —"
+  },
+  "26": {
+   "text": "of the villages of Ilpi (Khatyrka) and Kavaˊčat (which are placed by Mr. Bogo-",
+   "native": "Kavaˊčat",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "second": {
+    "55": {
+     "read": "Kavaˊčat",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "ras also among the Kerek settlements), and of the Opuka, Paqač, and Qaˊyɪlɪn",
+   "native": "Paqač Qaˊyɪlɪn",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ɪ = U+026A",
+   "second": {
+    "79": {
+     "read": "Paqač,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "Koryak — is 450 persons. If we add to this figure the number of inhabitants",
+   "second": {
+    "92": {
+     "read": "inhabitants",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "of the Kerek settlements (evidently the settlements Yagnon, Ukɪlᴀn, Mečivnen,",
+   "native": "Ukɪlᴀn Mečivnen",
+   "resolved": "ɪ = U+026A | ᴀ = U+1D00 | č = c+U+030C",
+   "second": {
+    "88": {
+     "read": "Ukɪlᴀn, Mečivnen,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "Tapan, Vaimentahɪn, and Tapatahɪn), not numbered by the census of 1897,",
+   "native": "Vaimentahɪn Tapatahɪn",
+   "resolved": "ɪ = U+026A",
+   "second": {
+    "18": {
+     "read": "Vaimentahɪn,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "41": {
+     "read": "Tapatahɪn),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "but visited by Mr. Bogoras, namely 150 persons, we receive the total of 600"
+  },
+  "32": {
+   "text": "persons, which total is lower than the figure 644 of the Bogoras census"
+  },
+  "33": {
+   "text": "mentioned above. In view of the fact that the census of 1897 was made"
+  },
+  "34": {
+   "text": "before the last epidemic of measles (1900) ravaged the country, we way draw",
+   "misprint": {
+    "way": "may"
+   }
+  },
+  "35": {
+   "text": "the conclusion that the official data concerning the Kerek and the Koryak of"
+  },
+  "36": {
+   "text": "Opuka, Poqač, and Qaˊyɪlɪn, are incomplete. Besides, the official designation",
+   "native": "Poqač Qaˊyɪlɪn",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ɪ = U+026A",
+   "second": {
+    "13": {
+     "read": "Poqač,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "of the settlements is confused."
+  },
+  "38": {
+   "text": "The so-called Alutor Koryak (in Russian Olutortsi, Олюторцы) inhabit the",
+   "as_printed": {
+    "Олюторцы": "Cyrillic Олюторцы as printed"
+   },
+   "second": {
+    "76": {
+     "read": "Олюторцы)",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "77": {
+     "read": "Олюторцы)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "¹ See Patkanov, p. 18. ² For the name “Khatyrka” see Part I, explanatory note to the map.",
+   "second": {
+    "24": {
+     "read": "p. 18. ²",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "³ According to written information of Mr. Patkanov."
+  },
+  "41": {
+   "text": "⁴ According to Mr. Bogoras, the Kerek village Kavačat does not lie on the Opuka River (see map, Part I).",
+   "native": "Kavačat",
+   "resolved": "č = c+U+030C",
+   "second": {
+    "47": {
+     "read": "Kavačat",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "42": {
+   "text": "In the census of 1897 two villages named Kovacha are enumerated."
+  },
+  "43": {
+   "text": "⁵ According to Mr. Bogoras, there is no such village on the Opuka River. The Opuka village at the mouth"
+  },
+  "44": {
+   "text": "of the river is evidently the one meant. It may also be noted here that the village Čimiˊtqa, on the Opuka River,",
+   "native": "Čimiˊtqa",
+   "resolved": "Č = C+U+030C | ˊ = U+02CA",
+   "second": {
+    "78": {
+     "read": "Čimiˊtqa,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "45": {
+   "text": "indicated by Mr. Bogoras, is not mentioned in the census of 1897."
+  }
+ }
+}

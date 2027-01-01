@@ -1,0 +1,347 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-150.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-150.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-150" HPOS="1209" VPOS="1178" WIDTH="3620" HEIGHT="5274"><TextLine ID="mz_2-150_l1" HPOS="1252" VPOS="1178" WIDTH="200" HEIGHT="113" BASELINE="1257 1256 1452 1248" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 1256 1257 1291 1452 1278 1452 1248 1439 1178 1252 1183 1257 1256"/>
+                        </Shape>
+                        <String CONTENT="508"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l2" HPOS="2410" VPOS="1196" WIDTH="1201" HEIGHT="104" BASELINE="2410 1265 3611 1265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3598 1196 2436 1196 2410 1217 2410 1265 2410 1300 3611 1295 3611 1265 3611 1200 3598 1196"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l3" HPOS="1239" VPOS="1373" WIDTH="3529" HEIGHT="122" BASELINE="1244 1469 4768 1460" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4708 1382 4664 1382 4647 1382 4521 1399 4083 1399 4049 1373 4044 1373 4040 1373 4036 1373 4031 1373 3984 1395 3901 1373 3897 1373 3893 1373 3771 1395 3611 1373 3606 1373 3502 1395 3394 1373 3390 1373 2986 1399 2956 1378 2952 1378 2947 1378 2943 1378 2939 1378 2887 1399 2861 1378 2856 1378 2852 1378 2848 1378 2601 1399 2518 1378 2514 1378 2510 1378 2505 1378 2445 1399 2106 1378 2102 1378 2098 1378 2033 1399 1942 1378 1937 1378 1933 1378 1239 1391 1244 1469 1244 1495 4764 1490 4768 1460 4764 1395 4738 1382 4708 1382"/>
+                        </Shape>
+                        <String CONTENT="invention of the harness described here as the East Siberian type, which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l4" HPOS="1239" VPOS="1503" WIDTH="3534" HEIGHT="113" BASELINE="1244 1586 4773 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 1586 1244 1616 4768 1607 4773 1577 4760 1503 1239 1512 1244 1586"/>
+                        </Shape>
+                        <String CONTENT="is used at present by the Koryak, belong? We do not know the type of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l5" HPOS="1239" VPOS="1633" WIDTH="3529" HEIGHT="104" BASELINE="1239 1702 4768 1702" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 1702 1239 1737 4768 1737 4768 1702 4768 1642 1239 1633 1239 1702"/>
+                        </Shape>
+                        <String CONTENT="harness used in olden times by the Koryak and Chukchee. It is likewise"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l6" HPOS="1244" VPOS="1763" WIDTH="3524" HEIGHT="95" BASELINE="1244 1824 4768 1824" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 1824 1244 1858 4768 1858 4768 1824 4768 1763 1244 1763 1244 1824"/>
+                        </Shape>
+                        <String CONTENT="unknown what type was used by the Yukaghir who lived between the Lena"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l7" HPOS="1235" VPOS="1854" WIDTH="3533" HEIGHT="139" BASELINE="1239 1941 4768 1932" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 1941 1239 1971 1890 1993 1894 1993 2054 1971 4764 1971 4768 1932 4760 1876 3004 1854 3000 1854 2995 1854 2952 1876 1374 1858 1369 1858 1235 1880 1239 1941"/>
+                        </Shape>
+                        <String CONTENT="and the Kolyma Rivers. I am inclined to think that the primary East"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l8" HPOS="1239" VPOS="1997" WIDTH="3516" HEIGHT="100" BASELINE="1239 2062 4755 2062" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 2062 1239 2097 4755 2097 4755 2062 4755 2001 1239 1997 1239 2062"/>
+                        </Shape>
+                        <String CONTENT="Siberian dog-harness i. e., that of the native dog-breeders of East Siberia —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l9" HPOS="1235" VPOS="2097" WIDTH="3538" HEIGHT="121" BASELINE="1235 2184 4773 2184" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 2184 1235 2218 4768 2218 4773 2184 4768 2123 4634 2097 4630 2097 4625 2097 4565 2119 4404 2097 4400 2097 4395 2097 4348 2119 4304 2097 4300 2097 4296 2097 4170 2119 4096 2097 4092 2097 4088 2097 4083 2097 4036 2119 3828 2097 3823 2097 3628 2119 3576 2097 3572 2097 3567 2097 3563 2097 3559 2097 3524 2119 3368 2097 3364 2097 3242 2119 3195 2097 3190 2097 3186 2097 3182 2097 3177 2097 3143 2119 3095 2097 3091 2097 3086 2097 2895 2119 2848 2097 2843 2097 2839 2097 2705 2119 2601 2097 2596 2097 2592 2097 2549 2119 2328 2097 2323 2097 2319 2097 2267 2119 2206 2097 2202 2097 2197 2097 2193 2097 2137 2119 2067 2097 2063 2097 2059 2097 2054 2097 2050 2097 2015 2123 1816 2123 1755 2097 1751 2097 1747 2097 1742 2097 1669 2119 1643 2097 1638 2097 1634 2097 1439 2097 1434 2097 1235 2119 1235 2184"/>
+                        </Shape>
+                        <String CONTENT="consisted of one single bight like that of the Gilyak or Kamchadal, but that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l10" HPOS="1231" VPOS="2210" WIDTH="3533" HEIGHT="143" BASELINE="1235 2305 4764 2292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 2305 1235 2340 4729 2353 4734 2353 4738 2353 4742 2353 4764 2331 4764 2292 4760 2236 4699 2210 4695 2210 4690 2210 4686 2210 4682 2210 4643 2231 3997 2210 3992 2210 3988 2210 3927 2231 3875 2210 3871 2210 3867 2210 3862 2210 3797 2231 3736 2210 3732 2210 3728 2210 3723 2210 3719 2210 3689 2231 3112 2214 3108 2214 2982 2236 2874 2214 2869 2214 2865 2214 2817 2236 2674 2214 2670 2214 2453 2236 2419 2214 2414 2214 2410 2214 2406 2214 2401 2214 2397 2214 2349 2240 1439 2218 1434 2218 1430 2218 1387 2240 1270 2218 1265 2218 1261 2218 1257 2218 1231 2236 1235 2305"/>
+                        </Shape>
+                        <String CONTENT="the Russian immigrants changed it by adding to the single bight back-bands"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l11" HPOS="1222" VPOS="3340" WIDTH="3546" HEIGHT="130" BASELINE="1226 3431 4768 3440" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4738 3375 4695 3375 4651 3375 4608 3375 4565 3375 4521 3375 4478 3375 4434 3375 4391 3375 4348 3375 4304 3371 4261 3371 4218 3371 4174 3371 4131 3371 4127 3371 4088 3371 4044 3371 4001 3371 3958 3371 3914 3371 3893 3366 3880 3371 3849 3366 3828 3366 3784 3366 3741 3366 3697 3366 3654 3366 3611 3366 3598 3366 3567 3371 3554 3366 3524 3366 3481 3366 3437 3362 3433 3362 3390 3371 3364 3362 3351 3362 3307 3362 3264 3362 3221 3362 3186 3362 3099 3371 2934 3358 2917 3358 2874 3358 2830 3358 2787 3358 2744 3358 2731 3358 2709 3366 1846 3349 1833 3349 1790 3349 1747 3349 1703 3349 1664 3345 1634 3345 1630 3345 1625 3345 1621 3345 1591 3366 1539 3345 1534 3345 1530 3345 1426 3366 1226 3340 1226 3431 1222 3462 4760 3470 4768 3440 4768 3375 4738 3366 4738 3375"/>
+                        </Shape>
+                        <String CONTENT="and a belly-band, and that the natives afterwards adopted from the Russians the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l12" HPOS="1222" VPOS="3479" WIDTH="3538" HEIGHT="121" BASELINE="1226 3544 4760 3566" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4751 3496 1226 3479 1226 3544 1222 3579 4751 3600 4760 3566 4755 3527 4751 3496"/>
+                        </Shape>
+                        <String CONTENT="harness modified in that way. The following considerations support this hypothesis."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l13" HPOS="1443" VPOS="3600" WIDTH="3312" HEIGHT="122" BASELINE="1447 3670 4755 3687" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 3670 1443 3700 4747 3722 4755 3687 4751 3622 1447 3600 1447 3670"/>
+                        </Shape>
+                        <String CONTENT="The East Siberian dog-harness, with its cross back-straps and belly-band,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l14" HPOS="1222" VPOS="3730" WIDTH="3538" HEIGHT="117" BASELINE="1226 3791 4760 3800" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 3791 1222 3817 3004 3847 3008 3847 4755 3826 4760 3800 4755 3739 1226 3730 1226 3791"/>
+                        </Shape>
+                        <String CONTENT="recalls as I stated before, the back-straps and belly-band employed in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l15" HPOS="1222" VPOS="3843" WIDTH="3538" HEIGHT="108" BASELINE="1226 3912 4760 3921" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 3912 1222 3943 4751 3951 4760 3921 4755 3856 1226 3843 1226 3912"/>
+                        </Shape>
+                        <String CONTENT="Russian horse-harness;¹ the Kamchadal have adopted the East Siberian harness"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l16" HPOS="1218" VPOS="3956" WIDTH="3537" HEIGHT="117" BASELINE="1222 4034 4755 4047" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4034 1218 4060 4747 4073 4755 4047 4751 3982 3611 3982 3585 3956 3580 3956 3576 3956 3572 3956 1222 3964 1222 4034"/>
+                        </Shape>
+                        <String CONTENT="from the Russians; and the Russians, not only all over eastern Siberia, but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l17" HPOS="1218" VPOS="4086" WIDTH="3533" HEIGHT="121" BASELINE="1222 4151 4751 4164" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4151 1218 4177 1261 4203 1265 4203 1270 4207 4747 4207 4751 4164 4747 4099 1222 4086 1222 4151"/>
+                        </Shape>
+                        <String CONTENT="even on the Amur River,² employ this harness, evidently imported by them,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l18" HPOS="1218" VPOS="4186" WIDTH="3542" HEIGHT="147" BASELINE="1222 4268 4760 4281" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4268 1218 4303 1239 4320 1244 4320 1248 4320 1252 4320 1656 4303 1764 4324 1768 4324 1773 4324 1855 4303 2171 4324 2176 4324 2388 4303 2419 4329 2423 4329 2427 4329 2432 4329 2644 4307 3489 4329 3494 4329 3498 4329 3550 4307 3611 4333 3615 4333 3619 4333 4755 4307 4760 4281 4760 4220 4695 4194 4690 4194 4686 4194 4682 4194 4599 4216 4547 4194 4543 4194 4539 4194 3611 4216 3377 4190 3372 4190 2406 4212 2315 4186 2310 4186 2306 4186 1222 4203 1222 4268"/>
+                        </Shape>
+                        <String CONTENT="and not that of Gilyak type. That the Yakut, according to Middendorf’s"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l19" HPOS="1218" VPOS="4329" WIDTH="3537" HEIGHT="112" BASELINE="1222 4389 4755 4402" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4389 1218 4415 1313 4441 1317 4441 1322 4441 4751 4428 4755 4402 4751 4329 1222 4329 1222 4389"/>
+                        </Shape>
+                        <String CONTENT="statement, called the East Siberian type the Yakut harness, does not at all"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l20" HPOS="1218" VPOS="4450" WIDTH="3537" HEIGHT="117" BASELINE="1222 4511 4755 4524" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4511 1218 4537 1300 4563 1304 4563 1309 4563 2124 4545 2401 4567 2406 4567 4751 4550 4755 4524 4751 4459 1222 4450 1222 4511"/>
+                        </Shape>
+                        <String CONTENT="argue that it was actually invented by the Yakut, the northern branch of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l21" HPOS="1222" VPOS="4563" WIDTH="3529" HEIGHT="130" BASELINE="1226 4628 4751 4641" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4628 1222 4658 1252 4680 1257 4680 1261 4680 1265 4680 1937 4662 2033 4684 2037 4684 2041 4684 2562 4667 2679 4688 2683 4688 2687 4688 2778 4667 2943 4688 2947 4688 2952 4688 3013 4667 3385 4667 4703 4693 4708 4693 4712 4693 4716 4693 4747 4667 4751 4641 4742 4563 1226 4563 1226 4628"/>
+                        </Shape>
+                        <String CONTENT="whom became dog-breeders very late. Their word for “dog-harness” (aˊlyk)³"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l22" HPOS="1235" VPOS="4671" WIDTH="3594" HEIGHT="126" BASELINE="1239 4753 4829 4758" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4816 4697 1309 4697 1244 4671 1239 4753 1235 4788 4820 4797 4829 4758 4825 4701 4816 4697"/>
+                        </Shape>
+                        <String CONTENT="is not a Yakut word, but the Russians of various Siberian localities designate"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l23" HPOS="1218" VPOS="4797" WIDTH="1361" HEIGHT="125" BASELINE="1222 4862 2579 4879" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4862 1218 4896 1235 4914 1235 4918 1239 4918 1244 4918 1248 4918 1408 4896 1560 4922 1565 4922 2575 4905 2579 4879 2579 4818 1222 4797 1222 4862"/>
+                        </Shape>
+                        <String CONTENT="the dog-harness by this term."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l24" HPOS="1439" VPOS="4918" WIDTH="3316" HEIGHT="113" BASELINE="1443 4987 4755 5000" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1443 4987 1439 5018 4747 5031 4755 5000 4751 4935 1443 4918 1443 4987"/>
+                        </Shape>
+                        <String CONTENT="I think that the Eskimo harness too, with three bights, is an improved"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l25" HPOS="1218" VPOS="5057" WIDTH="3533" HEIGHT="95" BASELINE="1218 5117 4751 5117" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5117 1218 5152 4751 5152 4751 5117 4751 5057 1218 5057 1218 5117"/>
+                        </Shape>
+                        <String CONTENT="type developed from the single-bight harness. The latter can be easily cast"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l26" HPOS="1213" VPOS="5169" WIDTH="3538" HEIGHT="117" BASELINE="1218 5230 4751 5243" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 5230 1213 5256 2397 5286 2401 5286 4747 5269 4751 5243 4747 5182 1218 5169 1218 5230"/>
+                        </Shape>
+                        <String CONTENT="off by the dog, or it slipps off⁴ — a great inconvenience — in driving over"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l27" HPOS="1218" VPOS="5373" WIDTH="3529" HEIGHT="113" BASELINE="1222 5429 4747 5451" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 5429 1218 5464 4738 5486 4747 5451 4742 5395 1222 5373 1222 5429"/>
+                        </Shape>
+                        <String CONTENT="wodurch sie die grösste Zugkraft entwickeln können” (see Dittmar, Reisen in Kamtschatka in den Jahren 1851-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l28" HPOS="1222" VPOS="5468" WIDTH="425" HEIGHT="96" BASELINE="1222 5525 1647 5525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 5525 1222 5555 1643 5564 1647 5525 1647 5468 1222 5468 1222 5525"/>
+                        </Shape>
+                        <String CONTENT="1855, p. 161)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l29" HPOS="1426" VPOS="5538" WIDTH="3325" HEIGHT="104" BASELINE="1430 5594 4751 5607" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 5594 1426 5629 4742 5642 4751 5607 4747 5551 1430 5538 1430 5594"/>
+                        </Shape>
+                        <String CONTENT="¹ It is interesting to add here that the West European dog-harness for pulling carts is of the East Siberian"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l30" HPOS="1222" VPOS="5624" WIDTH="3525" HEIGHT="96" BASELINE="1226 5681 4747 5689" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5681 1222 5711 4738 5720 4747 5689 4742 5633 1226 5624 1226 5681"/>
+                        </Shape>
+                        <String CONTENT="type; i. e., the type is, as I suppose, of Russian origin. The only difference between the West European and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l31" HPOS="1218" VPOS="5698" WIDTH="3524" HEIGHT="108" BASELINE="1222 5754 4742 5776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 5754 1218 5785 4734 5806 4742 5776 4738 5720 1222 5698 1222 5754"/>
+                        </Shape>
+                        <String CONTENT="East Siberian dog-harness lies in their back parts. While the East Siberian dog-harness ends with one trace, which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l32" HPOS="1222" VPOS="5780" WIDTH="3525" HEIGHT="100" BASELINE="1226 5837 4747 5850" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5837 1222 5867 4738 5880 4747 5850 4742 5793 1226 5780 1226 5837"/>
+                        </Shape>
+                        <String CONTENT="is fastened to the main line, the West European dog-harness ends in two traces, — one on each side, — which are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l33" HPOS="1222" VPOS="5854" WIDTH="3525" HEIGHT="108" BASELINE="1226 5910 4747 5928" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5910 1222 5945 4738 5962 4747 5928 4742 5871 1226 5854 1226 5910"/>
+                        </Shape>
+                        <String CONTENT="fastened to the ends of a whiffletree, as in a double horse-harness. The shape of the back part, and the manner of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l34" HPOS="1218" VPOS="5932" WIDTH="3529" HEIGHT="113" BASELINE="1222 5988 4747 6010" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 5941 1222 5988 1218 6023 4738 6045 4747 6010 4742 5954 1235 5932 1222 5941"/>
+                        </Shape>
+                        <String CONTENT="attachment to the main line, are another inconvenience of the East Siberian dog-harness; for the dog must run"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l35" HPOS="1218" VPOS="6014" WIDTH="2718" HEIGHT="109" BASELINE="1222 6071 3936 6088" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 6071 1218 6105 3927 6123 3936 6088 3932 6032 1222 6014 1222 6071"/>
+                        </Shape>
+                        <String CONTENT="somewhat obliquely in order to draw with the chest, and this fatigues the dog extremely."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l36" HPOS="1417" VPOS="6088" WIDTH="828" HEIGHT="113" BASELINE="1421 6144 2245 6166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1421 6144 1417 6175 2236 6201 2245 6166 2241 6110 1421 6088 1421 6144"/>
+                        </Shape>
+                        <String CONTENT="² See Schrenck, II, p. 173."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l37" HPOS="1430" VPOS="6170" WIDTH="2337" HEIGHT="104" BASELINE="1434 6231 3767 6244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 6231 1430 6261 3758 6274 3767 6244 3763 6188 1434 6170 1434 6231"/>
+                        </Shape>
+                        <String CONTENT="³ See Footnote 2, p. 505, alyggaˊ = alyk + ga; -ga is the possessive suffix."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l38" HPOS="1421" VPOS="6248" WIDTH="3330" HEIGHT="117" BASELINE="1426 6309 4751 6331" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1426 6309 1421 6344 4742 6365 4751 6331 4751 6274 1426 6248 1426 6309"/>
+                        </Shape>
+                        <String CONTENT="⁴ It may be noted here, that, according to Dittmar’s description, the former Kamchadal single looped dog-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-150_l39" HPOS="1209" VPOS="6326" WIDTH="3529" HEIGHT="126" BASELINE="1213 6391 4738 6417" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 6391 1209 6426 4729 6452 4738 6417 4734 6361 1213 6326 1213 6391"/>
+                        </Shape>
+                        <String CONTENT="harness was also prevented from slipping off by fastening the breast-piece to the dog-collar (see p. 507, Footnote 3)."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

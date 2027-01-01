@@ -1,0 +1,9 @@
+{"ref": "1-364",
+ "reviewed": {"file": "mz/zones/koryak-1-364.xml", "bands_sha256": "6130f2b3e052ffcf1c3c57db712b414051a82d7bc4cb1f1776d4573f3f463e54",
+              "lines_sha256": "7a4c3e09fb7e9219f343b909880088faafad76d307bdb7de5881e72f8fd2e120"},
+ "bands": 9,
+ "edits": [
+   {"op": "split", "line": 34, "label": "MainZone-P", "why": "line 34 ('After a while Big-Raven was better') is indented ~55 px where line 33 is flush to the margin: a new paragraph begins inside band 9, so the band splits there and both parts are MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

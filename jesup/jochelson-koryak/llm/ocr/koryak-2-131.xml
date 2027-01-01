@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-131.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-131.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-131" HPOS="1166" VPOS="1152" WIDTH="3572" HEIGHT="5261"><TextLine ID="mz_2-131_l2" HPOS="2354" VPOS="1174" WIDTH="1218" HEIGHT="104" BASELINE="2354 1239 3572 1239" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3567 1174 2354 1174 2354 1239 2354 1278 3572 1278 3572 1239 3572 1183 3567 1174"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l1" HPOS="4534" VPOS="1152" WIDTH="200" HEIGHT="122" BASELINE="4539 1243 4734 1235" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4708 1183 4664 1170 4621 1161 4599 1152 4534 1178 4539 1243 4539 1274 4734 1269 4734 1235 4729 1191 4708 1183"/>
+                        </Shape>
+                        <String CONTENT="489"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l3" HPOS="1187" VPOS="1356" WIDTH="3551" HEIGHT="117" BASELINE="1187 1438 4738 1438" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 1356 1491 1356 1430 1378 1300 1360 1274 1365 1231 1365 1222 1365 1187 1378 1187 1438 1187 1473 4738 1473 4738 1438 4738 1378 4669 1356 4664 1356 4660 1356 4547 1378 4430 1356 4426 1356 4421 1356 4369 1378 4335 1356 4330 1356 4326 1356 4322 1356 4161 1378 3156 1356 3151 1356 2895 1378 2787 1356 2783 1356 2778 1356 2718 1378 2627 1356 2622 1356 2618 1356 2505 1378 2250 1356 2245 1356 2067 1378 1903 1356 1898 1356 1894 1356 1803 1378 1500 1356 1495 1356"/>
+                        </Shape>
+                        <String CONTENT="short leather thong. When all the required reindeer are secured in this"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l4" HPOS="1187" VPOS="1490" WIDTH="2272" HEIGHT="113" BASELINE="1192 1551 3459 1564" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 1551 1187 1586 1200 1599 1200 1603 1205 1603 1209 1603 1213 1603 3455 1590 3459 1564 3455 1503 1192 1490 1192 1551"/>
+                        </Shape>
+                        <String CONTENT="manner, the watchers drive the herd to one side."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l5" HPOS="1408" VPOS="1612" WIDTH="3321" HEIGHT="121" BASELINE="1413 1681 4729 1672" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1413 1681 1413 1711 1859 1711 1942 1733 1946 1733 1950 1733 1955 1733 1959 1733 1989 1711 4725 1711 4729 1672 4721 1612 1408 1612 1413 1681"/>
+                        </Shape>
+                        <String CONTENT="The tied-up reindeer remain behind until they are entirely separated"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l6" HPOS="1196" VPOS="1715" WIDTH="3499" HEIGHT="130" BASELINE="1200 1802 4695 1798" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1802 1200 1832 4686 1845 4695 1798 4677 1715 4630 1737 4088 1715 4083 1715 3945 1737 3888 1715 3884 1715 3880 1715 3667 1737 3615 1715 3611 1715 3606 1715 3602 1715 3554 1737 3468 1715 3463 1715 3459 1715 3455 1715 3403 1737 3169 1715 3164 1715 3160 1715 3156 1715 3125 1741 2882 1741 2713 1715 2709 1715 2705 1715 2618 1737 2388 1715 2384 1715 2267 1737 1994 1715 1989 1715 1842 1737 1690 1715 1686 1715 1682 1715 1617 1737 1504 1715 1500 1715 1495 1715 1404 1737 1222 1715 1218 1715 1213 1715 1209 1715 1209 1720 1196 1728 1200 1802"/>
+                        </Shape>
+                        <String CONTENT="from the free reindeer. Then they are driven back to the old pasture. I"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l7" HPOS="1187" VPOS="1845" WIDTH="3551" HEIGHT="109" BASELINE="1187 1923 4738 1923" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 1923 1187 1954 4738 1954 4738 1923 4734 1845 1187 1858 1187 1923"/>
+                        </Shape>
+                        <String CONTENT="once witnessed the separation of a large herd, and saw what an amount of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l8" HPOS="1183" VPOS="1971" WIDTH="3542" HEIGHT="117" BASELINE="1187 2036 4725 2045" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2036 1183 2067 1213 2088 1218 2088 1222 2088 1226 2088 4721 2071 4725 2045 4721 1980 1187 1971 1187 2036"/>
+                        </Shape>
+                        <String CONTENT="trouble this primitive method of surrounding the herd with people gives."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l9" HPOS="1183" VPOS="2097" WIDTH="3546" HEIGHT="100" BASELINE="1187 2162 4729 2153" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2162 1187 2197 4725 2197 4729 2153 4721 2097 1183 2097 1187 2162"/>
+                        </Shape>
+                        <String CONTENT="Refractory reindeer break through the chain constantly, and lead away the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l10" HPOS="1179" VPOS="2192" WIDTH="3546" HEIGHT="122" BASELINE="1183 2283 4725 2275" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2283 1183 2314 4721 2314 4725 2275 4712 2210 4335 2214 4291 2192 4287 2192 4283 2192 4278 2192 4235 2214 4192 2192 4187 2192 4183 2192 4179 2192 4174 2192 4144 2218 3862 2218 3806 2192 3802 2192 3797 2192 3793 2192 3789 2192 3758 2218 3485 2218 3390 2192 3385 2192 3381 2192 3377 2192 3307 2214 3160 2192 3156 2192 3151 2192 3108 2214 2796 2197 2791 2197 2583 2218 2501 2197 2497 2197 2492 2197 2488 2197 2484 2197 2453 2218 2375 2197 2371 2197 2367 2197 2362 2197 2280 2218 2115 2197 2111 2197 2106 2197 2020 2218 1994 2197 1989 2197 1985 2197 1777 2197 1773 2197 1768 2197 1716 2218 1491 2197 1486 2197 1179 2223 1183 2283"/>
+                        </Shape>
+                        <String CONTENT="rest of the herd. The fleeing reindeer then have to be rounded up, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l11" HPOS="1179" VPOS="2314" WIDTH="3550" HEIGHT="121" BASELINE="1183 2405 4729 2396" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2405 1183 2435 4725 2435 4729 2396 4725 2340 4643 2314 4638 2314 4634 2314 4630 2314 4625 2314 4591 2335 3424 2314 3420 2314 3186 2335 3021 2314 3017 2314 2826 2340 2731 2318 2726 2318 2722 2318 2718 2318 2644 2340 2614 2318 2609 2318 2605 2318 2601 2318 2388 2340 2128 2318 2124 2318 1933 2340 1807 2318 1803 2318 1608 2340 1530 2318 1526 2318 1521 2318 1179 2344 1183 2405"/>
+                        </Shape>
+                        <String CONTENT="returned to the enclosure. If the herd is not large, the enclosure is made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l12" HPOS="1183" VPOS="2435" WIDTH="1626" HEIGHT="130" BASELINE="1187 2513 2809 2522" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2513 1183 2548 1205 2565 1209 2565 1213 2565 1218 2565 2804 2552 2809 2522 2809 2461 2739 2435 2735 2435 2731 2435 2397 2457 2154 2435 2150 2435 1187 2448 1187 2513"/>
+                        </Shape>
+                        <String CONTENT="of sledges arranged in a semicircle."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l13" HPOS="1404" VPOS="2561" WIDTH="3325" HEIGHT="125" BASELINE="1408 2634 4729 2643" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 2634 1404 2665 1434 2686 1439 2686 1443 2686 1447 2686 4725 2673 4729 2643 4725 2578 1408 2561 1408 2634"/>
+                        </Shape>
+                        <String CONTENT="The Yakut reindeer-breeders have regular enclosures, made of poles,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l14" HPOS="1179" VPOS="2673" WIDTH="3550" HEIGHT="117" BASELINE="1183 2764 4729 2756" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2764 1183 2790 4725 2786 4729 2756 4721 2699 4612 2673 4608 2673 4500 2695 4157 2673 4153 2673 4148 2673 4101 2699 3784 2699 3663 2673 3658 2673 3502 2695 3346 2673 3342 2673 3338 2673 3251 2695 3151 2673 3147 2673 3143 2673 3069 2695 2995 2673 2991 2673 2986 2673 2982 2673 2978 2673 2943 2699 2887 2678 2882 2678 2878 2678 2874 2678 2817 2699 2141 2678 2137 2678 2015 2699 1721 2678 1716 2678 1712 2678 1669 2699 1478 2678 1473 2678 1469 2678 1465 2678 1434 2704 1179 2704 1183 2764"/>
+                        </Shape>
+                        <String CONTENT="near their houses. The enclosure is in the shape of a rectangle, the sides"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l15" HPOS="1187" VPOS="2821" WIDTH="3529" HEIGHT="95" BASELINE="1187 2881 4716 2881" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2881 1187 2907 4712 2916 4716 2881 4716 2821 1187 2821 1187 2881"/>
+                        </Shape>
+                        <String CONTENT="of which form high fences, so that the reindeer cannot jump over them."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l16" HPOS="1187" VPOS="2920" WIDTH="3534" HEIGHT="135" BASELINE="1192 2994 4721 3003" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 2994 1187 3024 3216 3055 3221 3055 4716 3033 4721 3003 4716 2942 1192 2920 1192 2994"/>
+                        </Shape>
+                        <String CONTENT="The rectangle is approached at one corner by a long passage, continuing one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l17" HPOS="1179" VPOS="3050" WIDTH="3542" HEIGHT="117" BASELINE="1183 3111 4721 3120" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3111 1179 3146 1205 3163 1209 3163 1213 3163 1218 3163 2926 3146 2973 3167 2978 3167 2982 3167 4716 3146 4721 3120 4716 3059 1183 3050 1183 3111"/>
+                        </Shape>
+                        <String CONTENT="of the short sides of the rectangle, through which the reindeer are driven."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l18" HPOS="1174" VPOS="3167" WIDTH="3551" HEIGHT="100" BASELINE="1179 3232 4725 3241" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 3232 1174 3258 4716 3267 4725 3241 4721 3180 1179 3167 1179 3232"/>
+                        </Shape>
+                        <String CONTENT="Inside the enclosure, the herdsmen very seldom make use of the lasso, but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l19" HPOS="1174" VPOS="3276" WIDTH="3551" HEIGHT="116" BASELINE="1174 3362 4725 3362" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 3362 1174 3392 4725 3392 4725 3362 4725 3302 4556 3276 4552 3276 3802 3297 3498 3276 3494 3276 3320 3297 3255 3276 3251 3276 3247 3276 3242 3276 3238 3276 3208 3297 3117 3276 3112 3276 3108 3276 2973 3297 2722 3276 2718 3276 2713 3276 2709 3276 2679 3297 2505 3276 2501 3276 2497 3276 2427 3297 2310 3276 2306 3276 2193 3297 1924 3276 1920 3276 1781 3297 1612 3276 1608 3276 1604 3276 1599 3276 1560 3302 1174 3302 1174 3362"/>
+                        </Shape>
+                        <String CONTENT="capture their reindeer with their hands. Such enclosures are to be found at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l20" HPOS="1170" VPOS="3388" WIDTH="3555" HEIGHT="143" BASELINE="1174 3483 4725 3470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 3483 1174 3509 1552 3509 1621 3531 1625 3531 1630 3531 1829 3509 1916 3531 1920 3531 1924 3531 2414 3505 3026 3527 3030 3527 3034 3527 3117 3505 3329 3527 3333 3531 3511 3531 3511 3527 3515 3527 3520 3527 3563 3501 3719 3522 3723 3522 4721 3505 4725 3470 4716 3414 4408 3414 4374 3388 4369 3388 4365 3388 4361 3388 4356 3388 4291 3410 4265 3388 4261 3388 4257 3388 4252 3388 4248 3388 4244 3388 4213 3414 3815 3414 3654 3388 3650 3388 3528 3414 2826 3392 2822 3392 2817 3392 2761 3414 2653 3392 2648 3392 2644 3392 2640 3392 2609 3414 2540 3392 2536 3392 2531 3392 2527 3392 2471 3414 2228 3397 2223 3397 2076 3418 1400 3397 1395 3397 1391 3397 1335 3418 1231 3397 1226 3397 1222 3397 1170 3418 1174 3483"/>
+                        </Shape>
+                        <String CONTENT="all the polar post-stations of the Yakut territory. Whenever reindeer are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l21" HPOS="1166" VPOS="3514" WIDTH="3559" HEIGHT="138" BASELINE="1170 3605 4725 3596" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 3605 1170 3626 1296 3652 1300 3652 1447 3631 2826 3652 2830 3652 3008 3626 3780 3626 3841 3648 3845 3648 3849 3648 3854 3648 3858 3648 3893 3626 3945 3648 3949 3648 3953 3648 4274 3626 4304 3648 4309 3648 4313 3648 4317 3652 4500 3652 4500 3648 4504 3648 4508 3648 4543 3626 4677 3648 4682 3648 4686 3648 4690 3648 4725 3622 4725 3596 4716 3535 3073 3514 3069 3514 2770 3535 1378 3518 1374 3518 1166 3540 1170 3605"/>
+                        </Shape>
+                        <String CONTENT="required to carry mail or passengers, the entire herd is brought from the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l22" HPOS="1170" VPOS="3635" WIDTH="3551" HEIGHT="134" BASELINE="1174 3726 4721 3717" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 3726 1174 3769 4690 3769 4690 3765 4695 3765 4699 3765 4721 3743 4721 3717 4712 3657 2965 3635 2960 3635 2956 3635 2908 3657 1343 3639 1339 3639 1170 3661 1174 3726"/>
+                        </Shape>
+                        <String CONTENT="pastures inside the enclosure, and, after the necessary reindeer have been"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l23" HPOS="1170" VPOS="3769" WIDTH="1370" HEIGHT="117" BASELINE="1174 3830 2540 3839" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 3830 1170 3869 1187 3882 1192 3882 1196 3882 1200 3882 1777 3865 1864 3886 1868 3886 1872 3886 2536 3865 2540 3839 2536 3778 1174 3769 1174 3830"/>
+                        </Shape>
+                        <String CONTENT="selected, the herd is set free."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l24" HPOS="1391" VPOS="3882" WIDTH="3325" HEIGHT="108" BASELINE="1395 3951 4716 3960" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 3951 1391 3982 4708 3990 4716 3960 4712 3895 1395 3882 1395 3951"/>
+                        </Shape>
+                        <String CONTENT="The size of reindeer-herds among the Koryak is, in my opinion, greatly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l25" HPOS="1170" VPOS="4021" WIDTH="3542" HEIGHT="108" BASELINE="1170 4077 4712 4077" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4077 1170 4103 1322 4129 1326 4129 1729 4108 1816 4129 1820 4129 1825 4129 1829 4129 1911 4108 3117 4129 3121 4129 3329 4108 3684 4108 3750 4129 3754 4129 3758 4129 3901 4108 4057 4129 4062 4129 4066 4129 4144 4108 4708 4112 4712 4077 4712 4021 1170 4021 1170 4077"/>
+                        </Shape>
+                        <String CONTENT="exaggerated by some writers. For example, Slunin says that the Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l26" HPOS="1166" VPOS="4134" WIDTH="3546" HEIGHT="99" BASELINE="1170 4199 4712 4190" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4199 1170 4233 4708 4233 4712 4190 4703 4134 1166 4134 1170 4199"/>
+                        </Shape>
+                        <String CONTENT="herds number from ten to eighteen thousand head.¹ I had an opportunity"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l27" HPOS="1170" VPOS="4255" WIDTH="3542" HEIGHT="100" BASELINE="1170 4316 4712 4316" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4316 1170 4355 4712 4355 4712 4316 4712 4255 1170 4255 1170 4316"/>
+                        </Shape>
+                        <String CONTENT="of seeing some of the herds mentioned by Slunin, and our figures are greatly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l28" HPOS="1170" VPOS="4350" WIDTH="3542" HEIGHT="135" BASELINE="1174 4433 4712 4441" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 4433 1170 4467 1192 4485 1196 4485 1200 4485 1205 4485 4708 4472 4712 4441 4708 4381 4560 4355 4556 4355 4447 4376 4174 4355 4170 4355 4166 4355 4161 4355 4131 4381 3741 4381 3637 4355 3632 4355 3307 4376 3099 4355 3095 4355 3091 4355 3039 4376 2804 4350 2800 4350 2687 4372 2575 4350 2570 4350 2566 4350 2501 4372 2102 4350 2098 4350 2093 4350 2033 4372 1916 4350 1911 4350 1907 4350 1816 4376 1552 4376 1517 4350 1513 4350 1508 4350 1504 4350 1500 4350 1439 4372 1174 4372 1174 4433"/>
+                        </Shape>
+                        <String CONTENT="at variance. For instance, the Koryak Kulo, according to my information,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l29" HPOS="1170" VPOS="4489" WIDTH="3546" HEIGHT="104" BASELINE="1170 4558 4716 4558" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4558 1170 4593 4716 4593 4716 4558 4716 4498 1170 4489 1170 4558"/>
+                        </Shape>
+                        <String CONTENT="had a herd of not more than three thousand reindeer; while, according to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l30" HPOS="1166" VPOS="4589" WIDTH="1703" HEIGHT="121" BASELINE="1170 4680 2869 4671" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4680 1170 4710 2865 4701 2869 4671 2865 4615 2817 4589 2813 4589 2809 4589 2804 4589 2800 4589 2765 4615 2527 4615 2479 4589 2475 4589 2471 4589 2289 4610 2141 4589 2137 4589 2132 4589 2128 4589 2098 4610 2050 4589 2046 4589 2041 4589 2037 4589 1937 4615 1872 4593 1868 4593 1864 4593 1460 4615 1187 4593 1183 4593 1179 4593 1174 4593 1174 4597 1170 4597 1166 4597 1170 4680"/>
+                        </Shape>
+                        <String CONTENT="Slunin, it numbered fifteen thousand."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l31" HPOS="1378" VPOS="4714" WIDTH="3338" HEIGHT="117" BASELINE="1382 4801 4716 4792" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 4801 1382 4831 4712 4823 4716 4792 4708 4732 1413 4714 1408 4714 1404 4714 1400 4714 1378 4727 1382 4801"/>
+                        </Shape>
+                        <String CONTENT="On my way from the Gishiga to the Kolyma River I spent two days in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l32" HPOS="1170" VPOS="4857" WIDTH="3546" HEIGHT="91" BASELINE="1170 4918 4716 4918" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4918 1170 4948 4716 4948 4716 4918 4716 4857 1170 4857 1170 4918"/>
+                        </Shape>
+                        <String CONTENT="the camp of a wealthy Tungus by the name of Abraham, whose herd was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l33" HPOS="1174" VPOS="4953" WIDTH="3538" HEIGHT="117" BASELINE="1174 5039 4712 5039" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5039 1174 5070 4708 5070 4712 5039 4712 4979 4660 4953 4656 4953 4651 4953 4647 4953 4569 4974 4504 4953 4500 4953 4495 4953 4491 4953 4430 4974 4309 4953 4304 4953 4300 4953 4239 4974 3919 4953 3914 4953 3910 4953 3906 4953 3871 4979 3671 4979 3606 4953 3602 4953 3598 4953 3593 4953 3502 4974 3390 4953 3385 4953 3381 4953 3307 4974 3221 4953 3216 4953 3212 4953 3208 4953 3203 4953 3173 4974 3121 4953 3117 4953 3112 4953 2856 4974 2796 4953 2791 4953 2787 4953 2596 4974 2380 4953 2375 4953 2371 4953 2367 4953 2332 4979 2111 4979 2037 4953 2033 4953 2028 4953 2024 4953 1976 4974 1851 4953 1846 4953 1842 4953 1777 4974 1669 4953 1664 4953 1660 4953 1656 4953 1630 4974 1578 4953 1573 4953 1569 4953 1413 4974 1309 4953 1304 4953 1174 4974 1174 5039"/>
+                        </Shape>
+                        <String CONTENT="estimated by Slunin at eighteen thousand head.² I myself saw that herd."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l34" HPOS="1170" VPOS="5078" WIDTH="3542" HEIGHT="109" BASELINE="1174 5148 4712 5156" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5148 1170 5178 4703 5187 4712 5156 4708 5096 1174 5078 1174 5148"/>
+                        </Shape>
+                        <String CONTENT="It was not very large, and I was told that there were eight hundred reindeer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l35" HPOS="1170" VPOS="5200" WIDTH="3542" HEIGHT="121" BASELINE="1174 5269 4712 5278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5269 1170 5295 1218 5321 1222 5321 1226 5321 4708 5304 4712 5278 4708 5217 1174 5200 1174 5269"/>
+                        </Shape>
+                        <String CONTENT="in it. It is quite possible that not all of Abraham’s reindeer were there, but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l36" HPOS="1166" VPOS="5308" WIDTH="3546" HEIGHT="134" BASELINE="1170 5390 4712 5399" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5390 1166 5416 1226 5442 1231 5442 1235 5442 4708 5425 4712 5399 4708 5338 4586 5312 4582 5312 4578 5312 4504 5334 4404 5312 4400 5312 4395 5312 4330 5334 4278 5312 4274 5312 4270 5312 3398 5334 3303 5312 3299 5312 3294 5312 3290 5312 3229 5334 3017 5312 3013 5312 3008 5312 2939 5334 2726 5308 2722 5308 2718 5308 2640 5330 2553 5308 2549 5308 2544 5308 2540 5308 2466 5334 2245 5334 2215 5308 2210 5308 2206 5308 2202 5308 1170 5325 1170 5390"/>
+                        </Shape>
+                        <String CONTENT="that part of the herd was elsewhere. Even if we were to multiply by five"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l37" HPOS="1170" VPOS="5455" WIDTH="3538" HEIGHT="96" BASELINE="1170 5516 4708 5516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5516 1170 5551 4703 5551 4708 5516 4699 5455 1170 5455 1170 5516"/>
+                        </Shape>
+                        <String CONTENT="the number that was given to us, we should get only four thousand, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l38" HPOS="1170" VPOS="5577" WIDTH="3538" HEIGHT="91" BASELINE="1170 5633 4708 5633" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5633 1170 5668 4703 5668 4708 5633 4703 5577 1170 5577 1170 5633"/>
+                        </Shape>
+                        <String CONTENT="even that number is too large for the herd of a Tungus breeder in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l39" HPOS="1166" VPOS="5685" WIDTH="3537" HEIGHT="121" BASELINE="1170 5746 4703 5754" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5746 1166 5780 1209 5802 1213 5802 1218 5802 2895 5785 2930 5806 2934 5806 2939 5806 2943 5806 4699 5785 4703 5754 4699 5685 1170 5685 1170 5746"/>
+                        </Shape>
+                        <String CONTENT="Gishiga district. In the district of Verkhoyansk I knew a Tungus who had"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l40" HPOS="1361" VPOS="5871" WIDTH="3355" HEIGHT="135" BASELINE="1365 5967 4716 5975" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 5967 1361 5997 4708 6006 4716 5975 4712 5919 1595 5915 1547 5876 1543 5876 1539 5876 1365 5871 1365 5967"/>
+                        </Shape>
+                        <String CONTENT="¹ See Slunin, I, p. 634. Krasheninnikoff (II, p. 208) also gives improbable figures concerning the numbers"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l41" HPOS="1166" VPOS="5988" WIDTH="3542" HEIGHT="100" BASELINE="1170 6045 4708 6053" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 6045 1166 6079 4699 6088 4708 6053 4703 5997 1170 5988 1170 6045"/>
+                        </Shape>
+                        <String CONTENT="of Koryak reindeer. He says that rich Koryak have from ten to thirty thousand reindeer, and more. The elder"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l42" HPOS="1170" VPOS="6071" WIDTH="3538" HEIGHT="99" BASELINE="1174 6127 4708 6140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 6127 1170 6157 4699 6170 4708 6140 4703 6084 1174 6071 1174 6127"/>
+                        </Shape>
+                        <String CONTENT="Etel Sopliskoff had nearly a hundred thousand head. Kennan (p. 195) gives similar incredible figures. He asserts"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l43" HPOS="1166" VPOS="6149" WIDTH="3537" HEIGHT="104" BASELINE="1170 6205 4703 6214" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 6205 1166 6244 4695 6253 4703 6214 4699 6157 1170 6149 1170 6205"/>
+                        </Shape>
+                        <String CONTENT="that the Reindeer Koryak of northern Kamchatka have herds of from eight thousand to twelve thousand head, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l44" HPOS="1166" VPOS="6240" WIDTH="1292" HEIGHT="95" BASELINE="1166 6296 2458 6296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 6296 1166 6335 2458 6335 2458 6296 2458 6240 1166 6240 1166 6296"/>
+                        </Shape>
+                        <String CONTENT="one of them had thirty thousand reindeer."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-131_l45" HPOS="1365" VPOS="6305" WIDTH="616" HEIGHT="108" BASELINE="1369 6361 1981 6374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 6361 1365 6400 1972 6413 1981 6374 1976 6318 1369 6305 1369 6361"/>
+                        </Shape>
+                        <String CONTENT="² Slunin, I, p. 634."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

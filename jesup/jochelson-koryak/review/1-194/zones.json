@@ -1,0 +1,19 @@
+{
+  "ref": "1-194",
+  "reviewed": {
+    "file": "mz/zones/koryak-1-194.xml",
+    "bands_sha256": "cad4a6f2a3935c819b008202eecad023fbfeff58090cbb4d18430ef8e52f7052",
+    "lines_sha256": "cfb61659a348bebcdf667eef07d8135881973b24ec08be2c6dc4ffd7e6b22281"
+  },
+  "bands": 11,
+  "edits": [
+    {
+      "op": "split",
+      "line": 31,
+      "label": "MainZone-P",
+      "why": "line 31 'K\\u00edlu\\u2019 caused the kalat to fall asleep...' has hpos 1700 against the band's flush margin 1475-1479 (lines 25-30, 32-35) and the zoom shows bare paper before 'K\\u00edlu\\u2019': a paragraph start, so the band splits there into a new MainZone-P"
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

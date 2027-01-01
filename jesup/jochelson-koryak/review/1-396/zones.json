@@ -1,0 +1,11 @@
+{"ref": "1-396",
+ "reviewed": {"file": "mz/zones/koryak-1-396.xml",
+              "bands_sha256": "cdf8375b2803236c9832f7849153fbcdb66cceca164d7dcd83e4807c05cd7e96",
+              "lines_sha256": "594cc83150b68dd0ba0774b3a1c1529c0ffa90726d15d726a9af494578957bce"},
+ "bands": 7,
+ "edits": [
+   {"op": "split", "line": 34, "label": "MainZone-P",
+    "why": "line 34 ('TYPES OF KORYAK TALES. — In order to facilitate...') is indented (hpos 1429 against the 1204-1216 margin): a new paragraph start. Its small-caps heading is closed by a stop and a dash and runs into the paragraph, so by convention it is that paragraph's own first line in MainZone-P; lines 26-33 are the previous paragraph and stay as band 6."}
+ ],
+ "notes": [],
+ "questions": []}

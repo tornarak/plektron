@@ -1,0 +1,6 @@
+{"ref":"2-371",
+ "reviewed":{"file":"mz/zones/koryak-2-371.xml","bands_sha256":"c406a2c7f3fdfcc4991138d2c7125e85b8bf9d7ab451c0e39a25c5b2760d9588","lines_sha256":"89636b874ecf8f300f4947030dc222cb7d6117f48794b0f97f93927dd100c309"},
+ "bands":3,
+ "edits":[{"op":"merge","band":3,"why":"band 3 is empty (holds no line) and overlaps only the lower edge of line 43; it is a spurious continuation of the body band above, which ends on line 43"}],
+ "notes":[],
+ "questions":[]}

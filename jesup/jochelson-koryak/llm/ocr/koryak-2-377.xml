@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-377.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-377.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-377" HPOS="1161" VPOS="1200" WIDTH="3564" HEIGHT="5369"><TextLine ID="mz_2-377_l2" HPOS="2354" VPOS="1204" WIDTH="1205" HEIGHT="109" BASELINE="2354 1278 3559 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3524 1204 2384 1204 2354 1256 2354 1278 2354 1313 3554 1304 3559 1269 3546 1217 3524 1204"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-377_l1" HPOS="4526" VPOS="1200" WIDTH="164" HEIGHT="108" BASELINE="4534 1278 4690 1265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4656 1200 4612 1204 4569 1204 4526 1209 4534 1278 4534 1308 4690 1300 4690 1265 4677 1200 4656 1200"/>
+                        </Shape>
+                        <String CONTENT="711"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-377_l3" HPOS="1192" VPOS="1386" WIDTH="3533" HEIGHT="143" BASELINE="1196 1477 4725 1464" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4703 1412 4699 1404 4361 1399 4356 1404 4313 1404 4270 1404 4226 1404 4183 1399 4140 1399 4096 1399 4057 1395 4018 1395 4010 1395 3966 1395 3953 1391 3554 1386 3550 1386 3546 1386 3541 1386 3515 1408 2258 1399 2232 1404 2189 1404 2145 1404 2102 1404 2059 1404 2015 1399 2011 1399 1972 1399 1929 1399 1885 1399 1842 1399 1829 1395 1261 1395 1257 1395 1252 1395 1192 1417 1196 1477 1196 1508 2076 1529 2080 1529 4725 1499 4725 1464 4716 1408 4703 1404 4703 1412"/>
+                        </Shape>
+                        <String CONTENT="whipping is merely arranged on the outside in such a way that two succes-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-377_l4" HPOS="1192" VPOS="1534" WIDTH="3524" HEIGHT="95" BASELINE="1192 1594 4716 1594" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 1594 1192 1629 4716 1629 4716 1594 4716 1534 1192 1534 1192 1594"/>
+                        </Shape>
+                        <String CONTENT="sive lines of nettle-thread are followed by two successive lines of grass whip-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-377_l5" HPOS="1192" VPOS="1629" WIDTH="3524" HEIGHT="138" BASELINE="1196 1720 4716 1711" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 1720 1196 1767 4712 1750 4716 1711 4712 1655 4651 1629 4647 1629 4643 1629 4638 1629 4586 1655 4053 1655 4005 1629 4001 1629 3997 1629 3992 1629 3988 1629 3958 1655 3567 1655 3385 1629 3381 1629 3377 1629 3320 1651 3251 1629 3247 1629 3242 1629 3069 1651 2960 1629 2956 1629 2952 1629 2947 1629 2917 1655 1530 1633 1526 1633 1413 1655 1252 1633 1248 1633 1244 1633 1192 1655 1196 1720"/>
+                        </Shape>
+                        <String CONTENT="ping. Horizontal bands, such as are shown in Figs. 230 and 232, are made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-377_l6" HPOS="1166" VPOS="5945" WIDTH="3550" HEIGHT="108" BASELINE="1170 6014 4716 6027" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 6014 1166 6040 4708 6053 4716 6027 4712 5962 1170 5945 1170 6014"/>
+                        </Shape>
+                        <String CONTENT="in a different manner. A grass coil is inserted, which is overlaid on the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-377_l7" HPOS="1161" VPOS="6049" WIDTH="3542" HEIGHT="139" BASELINE="1166 6131 4703 6149" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 6131 1161 6157 1205 6183 1209 6183 1213 6183 1976 6166 2046 6188 2050 6188 2054 6188 4699 6175 4703 6149 4703 6088 4651 6062 4647 6062 4643 6062 4040 6084 3988 6062 3984 6062 3979 6062 3975 6062 3971 6062 3936 6084 3815 6058 3580 6058 3576 6058 3572 6058 3567 6058 3541 6079 3472 6058 3468 6058 3463 6058 3459 6058 3398 6079 3355 6058 3351 6058 3346 6058 2869 6075 2839 6053 2835 6053 2830 6053 2826 6053 2822 6053 2735 6075 2627 6053 2622 6053 2484 6075 2189 6053 2184 6053 1738 6071 1708 6049 1703 6049 1699 6049 1695 6049 1166 6066 1166 6131"/>
+                        </Shape>
+                        <String CONTENT="outside with one continuous strip of grass which is dyed black. This coil is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-377_l8" HPOS="1161" VPOS="6192" WIDTH="3538" HEIGHT="113" BASELINE="1166 6253 4699 6261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 6253 1161 6279 1265 6305 1270 6305 4695 6292 4699 6261 4695 6201 1166 6192 1166 6253"/>
+                        </Shape>
+                        <String CONTENT="not whipped by the close stitch, like the other coils of the basket, but is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-377_l9" HPOS="1166" VPOS="6309" WIDTH="3537" HEIGHT="113" BASELINE="1170 6370 4703 6383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 6370 1166 6409 4695 6422 4703 6383 4699 6309 1170 6309 1170 6370"/>
+                        </Shape>
+                        <String CONTENT="sewed to the preceding coil by a very loose stitch made of nettle-thread dyed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-377_l10" HPOS="1161" VPOS="6465" WIDTH="1583" HEIGHT="104" BASELINE="1166 6521 2744 6530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 6521 1161 6560 2735 6569 2744 6530 2739 6474 1166 6465 1166 6521"/>
+                        </Shape>
+                        <String CONTENT="90—JESUP NORTH PACIFIC EXPED., VOL. VI, PART 2."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

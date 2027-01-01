@@ -1,0 +1,10 @@
+{"ref": "1-045",
+ "reviewed": {"file": "mz/zones/koryak-1-045.xml", "bands_sha256": "bd5e52c734d35c093601de6bbe466d107dec87f1db888b8ac3adf14415abbd4d",
+              "lines_sha256": "548c971dc3fce05078d6af4098d0c08b89c31c9e6942422fa6ac33ae3c0069ee"},
+ "bands": 6,
+ "edits": [
+   {"op": "box-line", "line": 1, "x0": 4375, "y0": 1070, "x1": 4510, "y1": 1200,
+    "why": "the printed folio is '27' but line 1's box (hpos 4395, width 38) holds only the '2'; the '7' at ~x 4444-4486 is in no line, and the convention says a page number its box cuts is put right"}
+ ],
+ "notes": [],
+ "questions": []}

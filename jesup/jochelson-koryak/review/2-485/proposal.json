@@ -1,0 +1,618 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "LIST OF KORYAK AND ALLIED NAMES."
+  },
+  "1": {
+   "text": "⁂ For page references to the text, when not given in this list, see Index, under the English"
+  },
+  "2": {
+   "text": "equivalent, which is here enclosed in parentheses following the foreign word. Entire entries in"
+  },
+  "3": {
+   "text": "parentheses are of either Chukchee or Kamchadal origin."
+  },
+  "4": {
+   "text": "Ačeˊpin, man’s name, 123.",
+   "native": "Ačeˊpin",
+   "resolved": "č = c+U+030C | ˊ = U+02CA"
+  },
+  "5": {
+   "text": "Ačičen˙aˊqu (Big-Grandfather).",
+   "native": "Ačičen˙aˊqu",
+   "meaning": {
+    "Ačičen˙aˊqu": "Big-Grandfather"
+   },
+   "resolved": "č = c+U+030C | ˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "6": {
+   "text": "Aˊime-ñeˊut (Ice-Hole-Woman).",
+   "native": "Aˊime-ñeˊut",
+   "meaning": {
+    "Aˊime-ñeˊut": "Ice-Hole-Woman"
+   },
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "7": {
+   "text": "Aˊinqo, man’s name, 774.",
+   "native": "Aˊinqo",
+   "resolved": "ˊ = U+02CA"
+  },
+  "8": {
+   "text": "Amaˊaqen, woman’s name, 209, 210, 212.",
+   "native": "Amaˊaqen",
+   "resolved": "ˊ = U+02CA"
+  },
+  "9": {
+   "text": "Amiˊḷḷu, mythological name, 310.",
+   "native": "Amiˊḷḷu",
+   "resolved": "ˊ = U+02CA | ḷ = l+U+0323",
+   "as_printed": {
+    "Amiˊḷḷu": "a dotted i; the tale, 1-354, prints ɪ"
+   }
+  },
+  "10": {
+   "text": "Amkaˊvvi, name of mask, 82.",
+   "native": "Amkaˊvvi",
+   "resolved": "ˊ = U+02CA"
+  },
+  "11": {
+   "text": "(Amleˊi, grandson of the Kamchadal Raven, 22.)",
+   "native": "Amleˊi",
+   "resolved": "ˊ = U+02CA"
+  },
+  "12": {
+   "text": "Aˊna. See Index, under Xeˊllu.",
+   "native": "Aˊna Xeˊllu",
+   "resolved": "ˊ = U+02CA"
+  },
+  "13": {
+   "text": "An˙aˊrukča-ñaˊut, daughter of Big-Raven, 21, 312,",
+   "native": "An˙aˊrukča-ñaˊut",
+   "resolved": "˙ = U+02D9 | ˊ = U+02CA | č = c+U+030C | ñ = n+U+0303"
+  },
+  "14": {
+   "text": "333, 334, 335."
+  },
+  "15": {
+   "text": "Añayɪˊmtɪlaᵋn (Star-Man).",
+   "native": "Añayɪˊmtɪlaᵋn",
+   "meaning": {
+    "Añayɪˊmtɪlaᵋn": "Star-Man"
+   },
+   "resolved": "ñ = n+U+0303 | ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B"
+  },
+  "16": {
+   "text": "Annaˊmayat (Frost-Man).",
+   "native": "Annaˊmayat",
+   "meaning": {
+    "Annaˊmayat": "Frost-Man"
+   },
+   "resolved": "ˊ = U+02CA"
+  },
+  "17": {
+   "text": "Annon, Kerek village, 440.",
+   "native": "Annon"
+  },
+  "18": {
+   "text": "Añqaˊken-etɪˊnvɪlaᵋn (master of the sea).",
+   "native": "Añqaˊken-etɪˊnvɪlaᵋn",
+   "meaning": {
+    "Añqaˊken-etɪˊnvɪlaᵋn": "master of the sea"
+   },
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B"
+  },
+  "19": {
+   "text": "Añqalaᵋn (maritime dweller).",
+   "native": "Añqalaᵋn",
+   "meaning": {
+    "Añqalaᵋn": "maritime dweller"
+   },
+   "resolved": "ñ = n+U+0303 | ᵋ = U+1D4B"
+  },
+  "20": {
+   "text": "Aˊñqa-ñaˊut (Sea-Woman).",
+   "native": "Aˊñqa-ñaˊut",
+   "meaning": {
+    "Aˊñqa-ñaˊut": "Sea-Woman"
+   },
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_printed": {
+    "Aˊñqa-ñaˊut": "both n carry a tilde on the scan"
+   }
+  },
+  "21": {
+   "text": "Aˊn˙qiw (Strong-One).",
+   "native": "Aˊn˙qiw",
+   "meaning": {
+    "Aˊn˙qiw": "Strong-One"
+   },
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9"
+  },
+  "22": {
+   "text": "Anyapel (Spider-Woman).",
+   "native": "Anyapel",
+   "meaning": {
+    "Anyapel": "Spider-Woman"
+   }
+  },
+  "23": {
+   "text": "Anyapilaqu (little grandmother).",
+   "native": "Anyapilaqu",
+   "meaning": {
+    "Anyapilaqu": "little grandmother"
+   }
+  },
+  "24": {
+   "text": "Apaˊpel (grandfather).",
+   "native": "Apaˊpel",
+   "meaning": {
+    "Apaˊpel": "grandfather"
+   },
+   "resolved": "ˊ = U+02CA"
+  },
+  "25": {
+   "text": "Apigaˊmtɪlaᵋn (Paroquet-Auk-Man).",
+   "native": "Apigaˊmtɪlaᵋn",
+   "meaning": {
+    "Apigaˊmtɪlaᵋn": "Paroquet-Auk-Man"
+   },
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B"
+  },
+  "26": {
+   "text": "Apkaˊwka (Able-to-do-Everything).",
+   "native": "Apkaˊwka",
+   "meaning": {
+    "Apkaˊwka": "Able-to-do-Everything"
+   },
+   "resolved": "ˊ = U+02CA"
+  },
+  "27": {
+   "text": "Aˊqan, name of woman, 266.",
+   "native": "Aˊqan",
+   "resolved": "ˊ = U+02CA"
+  },
+  "28": {
+   "text": "Aˊrɪ-ñaˊut (Wry-Mouth-Woman).",
+   "native": "Aˊrɪ-ñaˊut",
+   "meaning": {
+    "Aˊrɪ-ñaˊut": "Wry-Mouth-Woman"
+   },
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303"
+  },
+  "29": {
+   "text": "Atal or Etel, Koryak name for the Yukaghir, 418.",
+   "native": "Atal Etel",
+   "language": {
+    "Atal": "krk",
+    "Etel": "krk"
+   },
+   "meaning": {
+    "Atal": "Koryak name for the Yukaghir",
+    "Etel": "Koryak name for the Yukaghir"
+   }
+  },
+  "30": {
+   "text": "Aᵋtanvalaᵋn (Dog-Man).",
+   "native": "Aᵋtanvalaᵋn",
+   "meaning": {
+    "Aᵋtanvalaᵋn": "Dog-Man"
+   },
+   "resolved": "ᵋ = U+1D4B",
+   "as_printed": {
+    "Aᵋtanvalaᵋn": "no stress mark on this line, raised open e after A and after the second a"
+   }
+  },
+  "31": {
+   "text": "Aten˙aˊut, kamak’s daughter 246, 363.",
+   "native": "Aten˙aˊut kamak’s",
+   "resolved": "˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "32": {
+   "text": "Athap or Hathope, mythological name of Wolf,",
+   "native": "Athap Hathope",
+   "meaning": {
+    "Athap": "mythological name of Wolf",
+    "Hathope": "mythological name of Wolf"
+   }
+  },
+  "33": {
+   "text": "223, 277, 280."
+  },
+  "34": {
+   "text": "Attaˊgen, mythological name, 273.",
+   "native": "Attaˊgen",
+   "resolved": "ˊ = U+02CA"
+  },
+  "35": {
+   "text": "Avi, Aˊvva, Aˊvvi (Crab).",
+   "native": "Avi Aˊvva Aˊvvi",
+   "meaning": {
+    "Avi": "Crab",
+    "Aˊvva": "Crab",
+    "Aˊvvi": "Crab"
+   },
+   "resolved": "ˊ = U+02CA"
+  },
+  "36": {
+   "text": "Aˊvvač, woman’s name, 159, 161, 164.",
+   "native": "Aˊvvač",
+   "resolved": "ˊ = U+02CA | č = c+U+030C"
+  },
+  "37": {
+   "text": "Aˊwye-qlaˊul (Gormandizer).",
+   "native": "Aˊwye-qlaˊul",
+   "meaning": {
+    "Aˊwye-qlaˊul": "Gormandizer"
+   },
+   "doubt": {
+    "Aˊwye-qlaˊul": "Aˊwye-qlaˊuḷ"
+   },
+   "note": "a slanted blob under the gap between u and l, left of the l's middle; taken as a speck, may be a dot under l",
+   "class": "artifact",
+   "resolved": "ˊ = U+02CA"
+  },
+  "38": {
+   "text": "Äyanuˊmlixčax (Blackberry).",
+   "native": "Äyanuˊmlixčax",
+   "meaning": {
+    "Äyanuˊmlixčax": "Blackberry"
+   },
+   "resolved": "Ä = A+U+0308 | ˊ = U+02CA | č = c+U+030C"
+  },
+  "39": {
+   "text": "Ayaˊtto, woman’s name, 198.",
+   "native": "Ayaˊtto",
+   "resolved": "ˊ = U+02CA"
+  },
+  "40": {
+   "text": "Aˊyu-ñaˊut, woman’s name, 244, 246, 248, 250.",
+   "native": "Aˊyu-ñaˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "41": {
+   "text": "Čaičan˙aˊqu (Great-Cold).",
+   "native": "Čaičan˙aˊqu",
+   "meaning": {
+    "Čaičan˙aˊqu": "Great-Cold"
+   },
+   "resolved": "Č = C+U+030C | č = c+U+030C | ˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "42": {
+   "text": "Čan˙aˊi-ñaˊut. See Index.",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "43": {
+   "text": "Čan˙aˊvile, mythological name, 174.",
+   "native": "Čan˙aˊvile",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "44": {
+   "text": "Caqhɪˊčñɪn, Yaqhɪˊčñɪn (Something-Existing).",
+   "native": "Caqhɪˊčñɪn Yaqhɪˊčñɪn",
+   "meaning": {
+    "Caqhɪˊčñɪn": "Something-Existing",
+    "Yaqhɪˊčñɪn": "Something-Existing"
+   },
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ñ = n+U+0303",
+   "as_printed": {
+    "Yaqhɪˊčñɪn": "Y, both small capital i undotted, stress before č"
+   }
+  },
+  "45": {
+   "text": "Čeˊipɪ-ñeˊut (Yellow-Woman).",
+   "native": "Čeˊipɪ-ñeˊut",
+   "meaning": {
+    "Čeˊipɪ-ñeˊut": "Yellow-Woman"
+   },
+   "resolved": "Č = C+U+030C | ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303"
+  },
+  "46": {
+   "text": "Cᴇquˊl, man’s name, 617.",
+   "native": "Cᴇquˊl",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA",
+   "as_printed": {
+    "Cᴇquˊl": "no caron on the C, plain at 600 dpi; 2-281 prints Č"
+   }
+  },
+  "47": {
+   "text": "(Chāˊchy̆, wife of the Kamchadal Raven, 21, 341.)",
+   "native": "Chāˊchy̆",
+   "doubt": {
+    "Chāˊchy̆": "Chāˊchy̌"
+   },
+   "as_printed": {
+    "Chāˊchy̆": "the mark over y is a rounded cup with ball ends, a breve, at 4x"
+   },
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA | y̆ = y+U+0306"
+  },
+  "48": {
+   "text": "(Chana, Kamchadal name of the constellation",
+   "native": "Chana",
+   "language": {
+    "Chana": "itl"
+   },
+   "meaning": {
+    "Chana": "constellation Great Bear"
+   }
+  },
+  "49": {
+   "text": "Great Bear, 21.)"
+  },
+  "50": {
+   "text": "(Ciciˊlxan, name of Mitiˊ’s brother [Kamchadal],",
+   "native": "Ciciˊlxan Mitiˊ’s",
+   "language": {
+    "Ciciˊlxan": "itl"
+   },
+   "resolved": "ˊ = U+02CA"
+  },
+  "51": {
+   "text": "334.)"
+  },
+  "52": {
+   "text": "Čɪhɪˊḷḷɪ Kamakn˙aˊqu (Big-Kamak-who-turns-",
+   "native": "Čɪhɪˊḷḷɪ Kamakn˙aˊqu",
+   "meaning": {
+    "Čɪhɪˊḷḷɪ Kamakn˙aˊqu": "Big-Kamak-who-turns-Himself-Inside-Out"
+   },
+   "resolved": "Č = C+U+030C | ɪ = U+026A | ˊ = U+02CA | ḷ = l+U+0323 | ˙ = U+02D9"
+  },
+  "53": {
+   "text": "Himself-Inside-Out)."
+  },
+  "54": {
+   "text": "Čijiˊl-Kutq, son of Raven, 333.",
+   "native": "Čijiˊl-Kutq",
+   "resolved": "Č = C+U+030C | ˊ = U+02CA"
+  },
+  "55": {
+   "text": "Čiˊlqačil (pudding).",
+   "native": "Čiˊlqačil",
+   "meaning": {
+    "Čiˊlqačil": "pudding"
+   },
+   "resolved": "Č = C+U+030C | ˊ = U+02CA | č = c+U+030C"
+  },
+  "56": {
+   "text": "Čimiˊtka, village, 440.",
+   "native": "Čimiˊtka",
+   "resolved": "Č = C+U+030C | ˊ = U+02CA",
+   "as_printed": {
+    "Čimiˊtka": "the letter before the last a is k, with ascender and no descender"
+   }
+  },
+  "57": {
+   "text": "Čɪˊpa-ñaˊut (Stone-Hammer-Woman).",
+   "native": "Čɪˊpa-ñaˊut",
+   "meaning": {
+    "Čɪˊpa-ñaˊut": "Stone-Hammer-Woman"
+   },
+   "resolved": "Č = C+U+030C | ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "58": {
+   "text": "Čɪpeˊmtilaᵋnu (Stone-Hammer-Men).",
+   "native": "Čɪpeˊmtilaᵋnu",
+   "meaning": {
+    "Čɪpeˊmtilaᵋnu": "Stone-Hammer-Men"
+   },
+   "resolved": "Č = C+U+030C | ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B"
+  },
+  "59": {
+   "text": "(Deselkut, name of the Kamchadal Raven, 21.)",
+   "native": "Deselkut"
+  },
+  "60": {
+   "text": "Egač, fortification, 794.",
+   "native": "Egač",
+   "resolved": "č = c+U+030C"
+  },
+  "61": {
+   "text": "Egač (Shestakovka) River.",
+   "native": "Egač",
+   "resolved": "č = c+U+030C"
+  },
+  "62": {
+   "text": "Eᵋˊg̣ɪḷñin, usual name of bear.",
+   "native": "Eᵋˊg̣ɪḷñin",
+   "meaning": {
+    "Eᵋˊg̣ɪḷñin": "usual name of bear"
+   },
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ḷ = l+U+0323 | ñ = n+U+0303",
+   "as_printed": {
+    "Eᵋˊg̣ɪḷñin": "the last i has its dot; dots under g and l"
+   }
+  },
+  "63": {
+   "text": "Eᵋhɪˊmtɪlaᵋn, Umyaˊilhɪn (Wolf-Man).",
+   "native": "Eᵋhɪˊmtɪlaᵋn Umyaˊilhɪn",
+   "meaning": {
+    "Eᵋhɪˊmtɪlaᵋn": "Wolf-Man",
+    "Umyaˊilhɪn": "Wolf-Man"
+   },
+   "resolved": "ᵋ = U+1D4B | ɪ = U+026A | ˊ = U+02CA",
+   "as_printed": {
+    "Umyaˊilhɪn": "the i after the stress has its dot"
+   }
+  },
+  "64": {
+   "text": "Eiˊg̣elin, man’s name, 102.",
+   "native": "Eiˊg̣elin",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323"
+  },
+  "65": {
+   "text": "Eˊig̣e-ñeˊut (Stinking-Woman).",
+   "native": "Eˊig̣e-ñeˊut",
+   "meaning": {
+    "Eˊig̣e-ñeˊut": "Stinking-Woman"
+   },
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ñ = n+U+0303",
+   "as_printed": {
+    "Eˊig̣e-ñeˊut": "a round dot sits centred under g"
+   }
+  },
+  "66": {
+   "text": "Eˊigexmɪt, Koryak name, 739.",
+   "native": "Eˊigexmɪt",
+   "language": {
+    "Eˊigexmɪt": "krk"
+   },
+   "resolved": "ˊ = U+02CA | ɪ = U+026A"
+  },
+  "67": {
+   "text": "Eˊig̣ival (Nayakhan) village.",
+   "native": "Eˊig̣ival",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323",
+   "as_printed": {
+    "Eˊig̣ival": "the i after g has its dot; dot under g"
+   }
+  },
+  "68": {
+   "text": "Elpiˊnku (One-who-jumps-over-the-Snow).",
+   "native": "Elpiˊnku",
+   "meaning": {
+    "Elpiˊnku": "One-who-jumps-over-the-Snow"
+   },
+   "resolved": "ˊ = U+02CA"
+  },
+  "69": {
+   "text": "ᴇlviˊ-ñaˊut (Wild-Reindeer-Woman).",
+   "native": "ᴇlviˊ-ñaˊut",
+   "meaning": {
+    "ᴇlviˊ-ñaˊut": "Wild-Reindeer-Woman"
+   },
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "70": {
+   "text": "Elwaˊaña, woman’s name, 258-260.",
+   "native": "Elwaˊaña",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_printed": {
+    "Elwaˊaña": "the E is a full-height capital"
+   }
+  },
+  "71": {
+   "text": "Emeˊmqut. See Index.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "72": {
+   "text": "Eˊme-ñeˊut, name of a kala’s daughter, 29.",
+   "native": "Eˊme-ñeˊut kala’s",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "73": {
+   "text": "Enalvaˊtheñin (feeding of the fire), 98.",
+   "native": "Enalvaˊtheñin",
+   "meaning": {
+    "Enalvaˊtheñin": "feeding of the fire"
+   },
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "74": {
+   "text": "En˙aˊyɪs-Kaˊmak-lōᵋ (The-Searching-Kamak-",
+   "native": "En˙aˊyɪs-Kaˊmak-lōᵋ",
+   "meaning": {
+    "En˙aˊyɪs-Kaˊmak-lōᵋ": "The-Searching-Kamak-Face"
+   },
+   "resolved": "˙ = U+02D9 | ˊ = U+02CA | ɪ = U+026A | ō = o+U+0304 | ᵋ = U+1D4B"
+  },
+  "75": {
+   "text": "Face)."
+  },
+  "76": {
+   "text": "ᴇneˊm-ñeˊut (Fish-Woman).",
+   "native": "ᴇneˊm-ñeˊut",
+   "meaning": {
+    "ᴇneˊm-ñeˊut": "Fish-Woman"
+   },
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "77": {
+   "text": "ᴇneˊmtɪlaᵋn (Dog-Salmon-Man, Fish-Man).",
+   "native": "ᴇneˊmtɪlaᵋn",
+   "meaning": {
+    "ᴇneˊmtɪlaᵋn": "Dog-Salmon-Man, Fish-Man"
+   },
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B"
+  },
+  "78": {
+   "text": "ᴇneˊmtɪlaᵋnu (Fish-Men).",
+   "native": "ᴇneˊmtɪlaᵋnu",
+   "meaning": {
+    "ᴇneˊmtɪlaᵋnu": "Fish-Men"
+   },
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B"
+  },
+  "79": {
+   "text": "Eˊñeñ, shaman’s spirit and the Christian God,",
+   "native": "Eˊñeñ",
+   "meaning": {
+    "Eˊñeñ": "shaman’s spirit and the Christian God"
+   },
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "80": {
+   "text": "47, 49, 51, 52, 118."
+  },
+  "81": {
+   "text": "Eñnaˊnenak or Ñeˊnenqal (the other side), under-",
+   "native": "Eñnaˊnenak Ñeˊnenqal",
+   "meaning": {
+    "Eñnaˊnenak": "the other side",
+    "Ñeˊnenqal": "the other side"
+   },
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | Ñ = N+U+0303"
+  },
+  "82": {
+   "text": "ground world."
+  },
+  "83": {
+   "text": "ᴇnñelenaiˊten (lower world), 147.",
+   "native": "ᴇnñelenaiˊten",
+   "meaning": {
+    "ᴇnñelenaiˊten": "lower world"
+   },
+   "resolved": "ᴇ = U+1D07 | ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "84": {
+   "text": "Eˊtɪn (owner or master).",
+   "native": "Eˊtɪn",
+   "meaning": {
+    "Eˊtɪn": "owner or master"
+   },
+   "resolved": "ˊ = U+02CA | ɪ = U+026A"
+  },
+  "85": {
+   "text": "Eˊtɪn (The-Master).",
+   "native": "Eˊtɪn",
+   "meaning": {
+    "Eˊtɪn": "The-Master"
+   },
+   "resolved": "ˊ = U+02CA | ɪ = U+026A"
+  },
+  "86": {
+   "text": "Euˊña, woman’s name, 227.",
+   "native": "Euˊña",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "87": {
+   "text": "Euvɪˊnpet, man’s name, 120, 423, 424.",
+   "native": "Euvɪˊnpet",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA"
+  },
+  "88": {
+   "text": "Eviˊkalaᵋn, mythological name, 134.",
+   "native": "Eviˊkalaᵋn",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B"
+  },
+  "89": {
+   "text": "[813]"
+  }
+ }
+}

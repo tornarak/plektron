@@ -1,0 +1,10 @@
+{"ref": "1-180",
+ "reviewed": {"file": "mz/zones/koryak-1-180.xml", "bands_sha256": "0b3b00b7f7bf405eb479474edb17109376cee4de204f77f611c6eb342b6f8575",
+              "lines_sha256": "2b43280d3a1d511ca39651f290026e4e83e496a71e654c1dfc7d14fad6f352bd"},
+ "bands": 8,
+ "edits": [
+   {"op": "add-line", "x0": 1510, "y0": 1056, "x1": 1756, "y1": 1144,
+    "why": "the unlined ink at the head of the page is the folio 136, left of line 0 (x 2612-3837); the convention says a page number in no line is put right, and it falls inside RunningTitleZone band 1 (y 1000-1183)"}
+ ],
+ "notes": [],
+ "questions": []}

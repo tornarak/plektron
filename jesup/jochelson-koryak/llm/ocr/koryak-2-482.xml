@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-482.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-482.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-482" HPOS="1200" VPOS="1165" WIDTH="3564" HEIGHT="5239"><TextLine ID="mz_2-482_l1" HPOS="1226" VPOS="1174" WIDTH="221" HEIGHT="108" BASELINE="1226 1230 1447 1230" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1443 1174 1226 1174 1226 1230 1226 1261 1257 1282 1261 1282 1265 1282 1270 1282 1447 1256 1447 1230 1447 1196 1443 1174"/>
+                        </Shape>
+                        <String CONTENT="810"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l2" HPOS="2388" VPOS="1165" WIDTH="1210" HEIGHT="113" BASELINE="2393 1235 3598 1243" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3563 1178 3550 1170 2423 1165 2393 1183 2393 1235 2388 1278 3593 1278 3598 1243 3593 1191 3563 1178"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l3" HPOS="1218" VPOS="1360" WIDTH="3542" HEIGHT="122" BASELINE="1222 1451 4760 1443" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4729 1404 4686 1404 4643 1399 4599 1399 4556 1395 4513 1395 4469 1391 4426 1391 4382 1391 4339 1386 4296 1386 4252 1382 4209 1382 4166 1378 4122 1378 4079 1378 4036 1373 3992 1373 3949 1369 3906 1369 3862 1365 3819 1365 3793 1360 3719 1360 3715 1360 3710 1360 3654 1382 3472 1360 3468 1360 3463 1360 3459 1360 3424 1386 3186 1386 3004 1360 3000 1360 2995 1360 2921 1386 2748 1365 2744 1365 2354 1386 2241 1365 2236 1365 2232 1365 2158 1386 2076 1365 2072 1365 2067 1365 2063 1365 2007 1386 1677 1365 1673 1365 1669 1365 1664 1365 1630 1386 1257 1369 1252 1369 1248 1369 1244 1369 1218 1382 1218 1395 1222 1451 1222 1482 4755 1477 4760 1443 4751 1404 4729 1404"/>
+                        </Shape>
+                        <String CONTENT="turages. Besides, in the days when might was right, herds were often taken"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l4" HPOS="1222" VPOS="1499" WIDTH="3542" HEIGHT="100" BASELINE="1222 1568 4764 1568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 1521 1222 1568 1222 1599 4764 1599 4764 1568 4764 1508 1235 1499 1222 1521"/>
+                        </Shape>
+                        <String CONTENT="by force through direct attack of the herd-owner: they had to be always"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l5" HPOS="1222" VPOS="1616" WIDTH="3542" HEIGHT="99" BASELINE="1226 1681 4764 1689" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 1681 1222 1707 4755 1715 4764 1689 4760 1625 1226 1616 1226 1681"/>
+                        </Shape>
+                        <String CONTENT="watched, arms in hand. The Reindeer Chukchee, in their invasions of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l6" HPOS="1222" VPOS="1737" WIDTH="3542" HEIGHT="104" BASELINE="1222 1806 4764 1806" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 1806 1222 1841 4764 1841 4764 1806 4764 1746 1222 1737 1222 1806"/>
+                        </Shape>
+                        <String CONTENT="Koryak Reindeer camps, would ultimately reach the sea and attack the set-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l7" HPOS="1222" VPOS="1841" WIDTH="3538" HEIGHT="117" BASELINE="1222 1923 4760 1923" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 1923 1222 1958 4755 1958 4760 1923 4755 1867 4291 1841 4287 1841 4187 1863 4135 1841 4131 1841 4127 1841 4122 1841 4118 1841 4088 1863 4036 1841 4031 1841 4027 1841 3763 1863 3641 1841 3637 1841 3403 1863 3342 1841 3338 1841 3333 1841 3099 1863 2934 1841 2930 1841 2804 1863 2752 1841 2748 1841 2744 1841 2605 1863 2484 1841 2479 1841 2354 1863 2197 1841 2193 1841 2189 1841 2145 1863 2028 1841 2024 1841 1911 1863 1851 1841 1846 1841 1842 1841 1838 1841 1794 1863 1738 1841 1734 1841 1729 1841 1725 1841 1669 1867 1343 1867 1278 1841 1274 1841 1270 1841 1265 1841 1222 1863 1222 1923"/>
+                        </Shape>
+                        <String CONTENT="tlements of the Maritime Koryak. The northern villages of the Kerek are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l8" HPOS="1213" VPOS="1962" WIDTH="3538" HEIGHT="131" BASELINE="1218 2040 4751 2054" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 2040 1213 2071 1235 2088 1239 2088 1244 2088 1248 2093 4747 2093 4751 2054 4747 1988 3637 1988 3576 1962 3572 1962 3567 1962 1218 1971 1218 2040"/>
+                        </Shape>
+                        <String CONTENT="still subject to oppression by the Reindeer Chukchee, who, as the Koryak,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l9" HPOS="1218" VPOS="2084" WIDTH="3017" HEIGHT="117" BASELINE="1218 2166 4235 2166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 2166 1218 2201 4235 2201 4235 2166 4235 2110 4075 2110 4049 2084 4044 2084 4040 2084 4036 2084 4031 2084 3971 2106 3780 2084 3776 2084 3771 2084 3710 2106 3563 2084 3559 2084 3091 2106 3034 2084 3030 2084 3026 2084 3021 2084 2947 2110 2544 2110 2263 2084 2258 2084 2154 2106 2128 2084 2124 2084 2119 2084 1881 2084 1877 2084 1872 2084 1825 2106 1721 2084 1716 2084 1712 2084 1643 2106 1586 2084 1582 2084 1578 2084 1447 2106 1296 2084 1291 2084 1287 2084 1218 2106 1218 2166"/>
+                        </Shape>
+                        <String CONTENT="often rob the Kerek of their stores, and exact service from them."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l10" HPOS="1439" VPOS="2210" WIDTH="3321" HEIGHT="108" BASELINE="1439 2288 4760 2288" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1439 2288 1439 2318 4760 2318 4760 2288 4760 2227 1439 2210 1439 2288"/>
+                        </Shape>
+                        <String CONTENT="We have some traditions recording wars between the Kamchadal and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l11" HPOS="1209" VPOS="2318" WIDTH="3551" HEIGHT="117" BASELINE="1213 2409 4760 2400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2409 1213 2435 4755 2426 4760 2400 4751 2344 4504 2318 4500 2318 4300 2340 4218 2318 4213 2318 4209 2318 4205 2318 4200 2318 4166 2344 3784 2344 3693 2318 3689 2318 3684 2318 3680 2318 3589 2340 3533 2318 3528 2318 3524 2318 2956 2344 2874 2322 2869 2322 2865 2322 2861 2322 2800 2344 1916 2322 1911 2322 1786 2344 1760 2322 1755 2322 1751 2322 1443 2322 1439 2322 1434 2322 1374 2344 1252 2322 1248 2322 1244 2322 1239 2322 1209 2340 1213 2409"/>
+                        </Shape>
+                        <String CONTENT="the Koryak. Without doubt, such wars occured often, as well as lesser"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l12" HPOS="1213" VPOS="2457" WIDTH="3542" HEIGHT="99" BASELINE="1218 2517 4755 2526" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 2517 1213 2548 4747 2556 4755 2526 4751 2465 1218 2457 1218 2517"/>
+                        </Shape>
+                        <String CONTENT="feuds between the various groups of each of these two peoples; but what may"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l13" HPOS="1218" VPOS="2574" WIDTH="3537" HEIGHT="108" BASELINE="1218 2647 4755 2647" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 2647 1218 2682 4751 2682 4755 2647 4751 2587 1218 2574 1218 2647"/>
+                        </Shape>
+                        <String CONTENT="be concluded from the traditions is, that no such antagonism existed between"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l14" HPOS="1218" VPOS="2704" WIDTH="3542" HEIGHT="95" BASELINE="1218 2769 4760 2769" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 2769 1218 2799 4760 2799 4760 2769 4760 2704 1218 2704 1218 2769"/>
+                        </Shape>
+                        <String CONTENT="the Kamchadal and the Koryak as between the latter and the Chukchee and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l15" HPOS="1226" VPOS="2799" WIDTH="3529" HEIGHT="117" BASELINE="1226 2886 4755 2886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 2886 1226 2916 4755 2916 4755 2886 4755 2825 4560 2799 4556 2799 4552 2799 4482 2821 4252 2799 4248 2799 4244 2799 4200 2821 4066 2799 4062 2799 4057 2799 4001 2821 3832 2799 3828 2799 3823 2799 3767 2821 3641 2799 3637 2799 3632 2799 3572 2821 3429 2799 3424 2799 3420 2799 3377 2821 3333 2799 3329 2799 3325 2799 3320 2799 3242 2821 3186 2799 3182 2799 3177 2799 2978 2821 2783 2799 2778 2799 2774 2799 2726 2821 2635 2799 2631 2799 2627 2799 2484 2825 2310 2825 2280 2799 2276 2799 2271 2799 2267 2799 2093 2821 1937 2799 1933 2799 1751 2821 1226 2803 1226 2886"/>
+                        </Shape>
+                        <String CONTENT="Yukaghir. This could possibly be explained by the fact that in northern"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l16" HPOS="1218" VPOS="2933" WIDTH="3533" HEIGHT="109" BASELINE="1218 3003 4751 3003" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 3003 1218 3042 4751 3042 4751 3003 4751 2942 1218 2933 1218 3003"/>
+                        </Shape>
+                        <String CONTENT="Kamchatka the settlements of the Maritime Koryak are in direct contact with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l17" HPOS="1209" VPOS="3055" WIDTH="3538" HEIGHT="108" BASELINE="1213 3115 4747 3128" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 3115 1209 3146 1231 3163 1235 3163 1239 3163 1244 3163 4742 3154 4747 3128 4742 3068 1213 3055 1213 3115"/>
+                        </Shape>
+                        <String CONTENT="the settlements of the Kamchadal. It would have been hard to draw an"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l18" HPOS="1213" VPOS="3185" WIDTH="3542" HEIGHT="91" BASELINE="1213 3241 4755 3241" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 3241 1213 3276 4755 3276 4755 3241 4755 3185 1213 3185 1213 3241"/>
+                        </Shape>
+                        <String CONTENT="ethnographic line between these settlements Marriages between the peoples"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l19" HPOS="1209" VPOS="3297" WIDTH="3334" HEIGHT="113" BASELINE="1213 3358 4543 3371" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 3358 1209 3384 1317 3410 1322 3410 4539 3397 4543 3371 4539 3310 1213 3297 1213 3358"/>
+                        </Shape>
+                        <String CONTENT="were common, and the border region was populated by a mixed people."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l20" HPOS="1434" VPOS="3397" WIDTH="3317" HEIGHT="130" BASELINE="1439 3475 4751 3488" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1439 3475 1434 3505 1465 3527 1469 3527 1473 3527 1478 3527 4747 3518 4751 3488 4747 3423 3745 3423 3650 3397 3645 3397 3641 3397 1439 3405 1439 3475"/>
+                        </Shape>
+                        <String CONTENT="The Kamchadal obtained from the Reindeer Koryak, through barter,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l21" HPOS="1205" VPOS="3535" WIDTH="3550" HEIGHT="113" BASELINE="1209 3596 4755 3605" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3596 1205 3631 1231 3648 1235 3648 1239 3648 1244 3648 4751 3631 4755 3605 4751 3544 1209 3535 1209 3596"/>
+                        </Shape>
+                        <String CONTENT="hides for clothing, and these trading-relations were peaceful. In olden times"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l22" HPOS="1213" VPOS="3661" WIDTH="3534" HEIGHT="100" BASELINE="1213 3726 4747 3726" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 3726 1213 3761 4747 3761 4747 3726 4747 3661 1213 3661 1213 3726"/>
+                        </Shape>
+                        <String CONTENT="the Reindeer Koryak did not advance in Kamchatka farther south than Tighil."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l23" HPOS="1218" VPOS="3761" WIDTH="3533" HEIGHT="112" BASELINE="1218 3843 4751 3843" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 3843 1218 3873 4751 3873 4751 3843 4751 3787 4283 3787 4252 3761 4248 3761 4244 3761 4239 3761 4235 3761 4174 3782 3949 3761 3945 3761 3940 3761 3862 3782 3754 3761 3472 3761 3468 3761 3463 3761 3459 3761 3429 3782 3260 3761 3004 3761 3000 3761 2995 3761 2991 3761 2965 3782 2839 3761 2835 3761 2830 3761 2765 3782 2709 3761 2705 3761 2700 3761 2696 3761 2605 3782 1218 3769 1218 3843"/>
+                        </Shape>
+                        <String CONTENT="The subsequent movement of the Reindeer Koryak along the western"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l24" HPOS="1205" VPOS="3873" WIDTH="3542" HEIGHT="135" BASELINE="1209 3956 4747 3964" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3956 1205 3982 1270 4008 1274 4008 1278 4008 4742 3990 4747 3964 4742 3904 3771 3878 3767 3878 3763 3878 3715 3904 3390 3904 3229 3878 3225 3878 3221 3878 3216 3878 3182 3899 3134 3878 3130 3878 3125 3878 3121 3878 3052 3899 2921 3873 2917 3873 2757 3895 2544 3873 2540 3873 2423 3895 2276 3873 2271 3873 2085 3895 1942 3873 1937 3873 1933 3873 1838 3895 1721 3873 1716 3873 1712 3873 1660 3895 1612 3873 1608 3873 1604 3873 1209 3891 1209 3956"/>
+                        </Shape>
+                        <String CONTENT="slope of the Kamchatka ridge southward led to complaints from the Kam-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l25" HPOS="1205" VPOS="3995" WIDTH="3542" HEIGHT="121" BASELINE="1209 4086 4747 4077" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4086 1209 4116 4742 4108 4747 4077 4738 4016 2978 3995 2973 3995 2969 3995 2926 4016 1261 3999 1257 3999 1252 3999 1205 4016 1209 4086"/>
+                        </Shape>
+                        <String CONTENT="chadal, who accused the reindeer-breeders of driving away their game-animals"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l26" HPOS="1205" VPOS="4134" WIDTH="3542" HEIGHT="112" BASELINE="1209 4194 4747 4203" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4194 1205 4225 1235 4246 1239 4246 1244 4246 1248 4246 4742 4233 4747 4203 4742 4142 1209 4134 1209 4194"/>
+                        </Shape>
+                        <String CONTENT="or of killing them out of the hunting-season. To regulate these conditions,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l27" HPOS="1209" VPOS="4259" WIDTH="3533" HEIGHT="100" BASELINE="1209 4320 4742 4320" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4320 1209 4359 4742 4359 4742 4320 4742 4259 1209 4259 1209 4320"/>
+                        </Shape>
+                        <String CONTENT="the Russian authorities require from the Reindeer Koryak, that whenever they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l28" HPOS="1209" VPOS="4381" WIDTH="3538" HEIGHT="99" BASELINE="1209 4441 4747 4441" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4441 1209 4480 4742 4472 4747 4441 4742 4381 1209 4381 1209 4441"/>
+                        </Shape>
+                        <String CONTENT="pass to the Kamchadal territory, they shall secure the consent of the neigh-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l29" HPOS="1205" VPOS="4472" WIDTH="3542" HEIGHT="134" BASELINE="1209 4554 4747 4563" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4554 1205 4584 1235 4606 1239 4606 1244 4606 1248 4606 4742 4589 4747 4563 4742 4502 4573 4476 4569 4476 4456 4498 4369 4476 4365 4476 4361 4476 4356 4476 4291 4498 4127 4476 4122 4476 4118 4476 4049 4498 3932 4476 3927 4476 3923 4476 3832 4498 3554 4476 3550 4476 3442 4498 3368 4476 3364 4476 3359 4476 3186 4498 3134 4476 3130 4476 3125 4476 3121 4476 3047 4498 2978 4472 2973 4472 2969 4472 2752 4493 2674 4472 2670 4472 2666 4472 2661 4472 2566 4498 2315 4498 2276 4472 2271 4472 2267 4472 2263 4472 2128 4493 2059 4472 2054 4472 2050 4472 1924 4493 1846 4472 1842 4472 1838 4472 1833 4472 1790 4493 1625 4472 1621 4472 1617 4472 1552 4493 1391 4472 1387 4472 1209 4485 1209 4554"/>
+                        </Shape>
+                        <String CONTENT="boring Kamchadal villages and abstain from hunting earlier than the Kam-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l30" HPOS="1200" VPOS="4610" WIDTH="3542" HEIGHT="100" BASELINE="1205 4675 4742 4684" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4675 1200 4701 4734 4710 4742 4684 4738 4619 1205 4610 1205 4675"/>
+                        </Shape>
+                        <String CONTENT="chadal hunters. On the other hand, the Kamchadal derive benefits from the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l31" HPOS="1205" VPOS="4727" WIDTH="3546" HEIGHT="104" BASELINE="1205 4797 4751 4797" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4797 1205 4831 4751 4831 4751 4797 4747 4727 1205 4736 1205 4797"/>
+                        </Shape>
+                        <String CONTENT="close proximity of the Reindeer Koryak; for, outside of the advantages of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l32" HPOS="1200" VPOS="4844" WIDTH="3538" HEIGHT="113" BASELINE="1205 4922 4738 4914" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4922 1205 4957 4734 4957 4738 4914 4725 4844 1200 4853 1205 4922"/>
+                        </Shape>
+                        <String CONTENT="barter, the Koryak kill reindeer for the Kamchadal in times of famine. Still"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l33" HPOS="1209" VPOS="4979" WIDTH="3126" HEIGHT="95" BASELINE="1209 5035 4335 5035" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5035 1209 5074 4335 5074 4335 5035 4335 4979 1209 4979 1209 5035"/>
+                        </Shape>
+                        <String CONTENT="the Koryak are not admitted to the valley of the Kamchatka River."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l34" HPOS="1434" VPOS="5070" WIDTH="3308" HEIGHT="138" BASELINE="1434 5156 4742 5156" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 5156 1434 5187 2453 5187 2622 5208 2627 5208 2809 5187 3086 5208 3091 5208 3095 5208 3099 5208 3130 5187 3264 5208 3268 5208 4556 5187 4604 5208 4608 5208 4612 5208 4742 5182 4742 5156 4742 5096 4651 5070 4647 5070 4643 5070 4638 5070 4565 5096 4439 5070 4434 5070 4205 5096 3940 5096 3910 5070 3906 5070 3901 5070 3897 5070 3893 5070 3802 5091 3767 5070 3763 5070 3758 5070 3754 5070 3750 5070 3745 5070 3710 5100 3580 5100 3537 5070 3533 5070 3528 5070 3524 5070 3407 5096 3316 5070 3312 5070 3173 5070 3169 5070 3164 5070 3160 5070 3130 5096 3034 5070 3030 5070 3026 5070 3021 5070 2965 5100 2800 5100 2765 5070 2761 5070 2757 5070 2752 5070 2748 5070 2661 5096 2544 5070 2540 5070 2536 5070 2436 5096 2319 5070 2315 5070 2310 5070 2258 5096 2215 5070 2210 5070 2206 5070 2202 5070 2197 5070 2115 5100 1955 5100 1898 5070 1894 5070 1890 5070 1682 5096 1434 5078 1434 5156"/>
+                        </Shape>
+                        <String CONTENT="The relations of the Koryak to the Yukaghir and Tungus will be dis-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l35" HPOS="1200" VPOS="5191" WIDTH="3547" HEIGHT="134" BASELINE="1205 5273 4747 5282" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5273 1200 5299 1231 5321 1235 5321 1239 5321 1244 5321 2921 5304 2991 5325 2995 5325 3000 5325 4742 5304 4747 5282 4742 5221 4560 5195 4556 5195 4005 5217 3689 5195 3684 5195 3550 5217 3420 5195 3416 5195 3411 5195 3359 5217 3138 5195 3134 5195 3130 5195 3065 5217 2978 5191 2973 5191 2969 5191 2965 5191 2913 5217 2692 5217 2661 5191 2657 5191 2653 5191 2648 5191 2466 5213 2336 5191 2332 5191 2328 5191 2254 5213 2145 5191 2141 5191 2137 5191 2076 5213 1998 5191 1994 5191 1989 5191 1205 5208 1205 5273"/>
+                        </Shape>
+                        <String CONTENT="cussed more fully in the work on the Yukaghir. Besides, the Koryak at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l36" HPOS="1200" VPOS="5308" WIDTH="3542" HEIGHT="152" BASELINE="1205 5403 4742 5390" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5403 1205 5460 1543 5429 1907 5455 1911 5455 1916 5455 1920 5455 1959 5429 2141 5447 2145 5447 2731 5425 3017 5451 3021 5451 3255 5425 3455 5451 3459 5451 3463 5451 3468 5451 3498 5425 3537 5447 3541 5447 3546 5447 3767 5421 3858 5442 3862 5442 3867 5442 4101 5421 4174 5447 4179 5447 4183 5451 4456 5451 4456 5447 4460 5447 4526 5421 4565 5447 4569 5447 4573 5447 4578 5447 4738 5416 4742 5390 4734 5330 3563 5308 3559 5308 3554 5308 3550 5308 3520 5330 2566 5312 2562 5312 1200 5338 1205 5403"/>
+                        </Shape>
+                        <String CONTENT="present scarcely ever meet the Yukaghir. Only those of the Reindeer Ko-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l37" HPOS="1200" VPOS="5434" WIDTH="3538" HEIGHT="117" BASELINE="1205 5520 4738 5512" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5520 1205 5551 4734 5542 4738 5512 4729 5455 3017 5434 3013 5434 3008 5434 2960 5455 1343 5438 1339 5438 1200 5460 1205 5520"/>
+                        </Shape>
+                        <String CONTENT="ryak who during the winter traverse the Stanovoi Mountains to the valleys"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l38" HPOS="1205" VPOS="5568" WIDTH="3533" HEIGHT="100" BASELINE="1209 5629 4738 5637" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5629 1205 5659 4729 5668 4738 5637 4734 5577 1209 5568 1209 5629"/>
+                        </Shape>
+                        <String CONTENT="of the Korkodon and the Omolon Rivers, come in contact with the Korko-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l39" HPOS="1200" VPOS="5685" WIDTH="3538" HEIGHT="117" BASELINE="1205 5750 4738 5759" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5750 1200 5780 1231 5802 1235 5802 1239 5802 1244 5802 4734 5785 4738 5759 4734 5685 1205 5685 1205 5750"/>
+                        </Shape>
+                        <String CONTENT="don Yukaghir. Their relations with the Yukaghir are rather of a beneficial"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l40" HPOS="1205" VPOS="5819" WIDTH="3529" HEIGHT="109" BASELINE="1205 5871 4734 5871" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5871 1205 5902 2180 5928 2184 5928 2380 5906 2761 5928 2765 5928 2978 5906 3203 5928 3208 5928 3385 5906 3429 5928 3433 5928 3437 5928 3442 5928 3533 5906 3624 5928 3628 5928 3632 5928 4734 5906 4734 5871 4734 5819 1205 5819 1205 5871"/>
+                        </Shape>
+                        <String CONTENT="character. The Yukaghir are too poor to carry on regular barter. Generally"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l41" HPOS="1200" VPOS="5928" WIDTH="3534" HEIGHT="104" BASELINE="1205 5997 4734 5984" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5997 1205 6032 4729 6019 4734 5984 4721 5928 1200 5936 1205 5997"/>
+                        </Shape>
+                        <String CONTENT="they induce the reindeer-owners to give them some hides and a little deer-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l42" HPOS="1200" VPOS="6032" WIDTH="3542" HEIGHT="130" BASELINE="1205 6118 4742 6110" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 6118 1205 6144 4703 6162 4708 6162 4712 6162 4716 6162 4742 6140 4742 6110 4734 6053 2973 6032 2969 6032 2965 6032 2921 6053 1408 6036 1404 6036 1200 6058 1205 6118"/>
+                        </Shape>
+                        <String CONTENT="meat for nothing. The Tungus, who before the advent of the Russians, were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l43" HPOS="1205" VPOS="6149" WIDTH="3533" HEIGHT="138" BASELINE="1209 6235 4738 6227" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 6235 1209 6261 2865 6287 2869 6287 2874 6287 2878 6287 2908 6266 4096 6283 4101 6283 4105 6283 4148 6261 4222 6283 4226 6283 4231 6283 4235 6283 4287 6261 4408 6283 4413 6283 4417 6283 4473 6261 4647 6283 4651 6283 4656 6283 4738 6253 4738 6227 4729 6170 3320 6149 3316 6149 1205 6175 1209 6235"/>
+                        </Shape>
+                        <String CONTENT="constantly at war with the Koryak, began, after the subjection of the coun-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-482_l44" HPOS="1205" VPOS="6274" WIDTH="3529" HEIGHT="130" BASELINE="1209 6357 4734 6348" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 6357 1209 6387 4682 6404 4686 6404 4690 6404 4734 6378 4734 6348 4725 6292 1239 6274 1235 6274 1231 6274 1226 6274 1205 6287 1209 6357"/>
+                        </Shape>
+                        <String CONTENT="try by Russia, to penetrate the unoccupied localities in the Koryak terri-"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

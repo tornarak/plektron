@@ -1,0 +1,10 @@
+{"ref": "1-053",
+ "reviewed": {"file": "mz/zones/koryak-1-053.xml", "bands_sha256": "5898b8a6a6f09f32d9d27637133311b4749d8c6ec45aa65447b50b9499220e08",
+              "lines_sha256": "eaf657cf0aec291d78fa7c3573987ed1cea8fcf1681d0f6203b8cbe99f22cc57"},
+ "bands": 5,
+ "edits": [
+   {"op": "box-line", "line": 1, "x0": 4360, "y0": 1030, "x1": 4520, "y1": 1175,
+    "why": "line 1's box (hpos 4408, width 75) reads only '3', but the page prints '35' about 93 px wide (measured at 4x zoom); the '5' falls outside the box and is in no line. The running-head convention says a page number its box cuts is put right: one box round the whole '35', edges on bare paper."}
+ ],
+ "notes": [],
+ "questions": []}

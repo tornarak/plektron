@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-371.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-371.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-371" HPOS="1135" VPOS="1191" WIDTH="3555" HEIGHT="5231"><TextLine ID="mz_2-371_l1" HPOS="2310" VPOS="1200" WIDTH="1214" HEIGHT="104" BASELINE="2315 1261 3524 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3485 1200 3442 1200 3398 1200 3355 1200 3312 1200 3268 1200 3225 1200 3182 1200 3138 1200 3095 1200 3052 1200 3008 1200 2965 1200 2921 1200 2878 1200 2835 1200 2791 1200 2748 1200 2705 1200 2661 1200 2618 1200 2575 1200 2531 1200 2488 1200 2445 1200 2401 1200 2358 1200 2319 1222 2315 1261 2310 1300 3515 1304 3524 1269 3515 1235 3485 1200"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l2" HPOS="4482" VPOS="1191" WIDTH="195" HEIGHT="122" BASELINE="4491 1274 4677 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4660 1217 4612 1204 4578 1191 4486 1196 4482 1204 4491 1274 4491 1304 4673 1313 4677 1261 4664 1217 4660 1217"/>
+                        </Shape>
+                        <String CONTENT="705"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l3" HPOS="1153" VPOS="1386" WIDTH="3533" HEIGHT="117" BASELINE="1153 1473 4686 1473" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2041 1386 2037 1386 1911 1408 1786 1391 1760 1395 1716 1395 1712 1395 1699 1408 1669 1395 1630 1395 1586 1395 1556 1395 1482 1408 1456 1399 1456 1399 1413 1399 1369 1399 1365 1399 1339 1408 1313 1404 1283 1404 1239 1404 1196 1404 1161 1404 1153 1408 1153 1473 1153 1503 4686 1503 4686 1473 4686 1412 4513 1386 4508 1386 4504 1386 4439 1408 3806 1386 3802 1386 3671 1408 3546 1386 3541 1386 3390 1408 3320 1386 3316 1386 3312 1386 3307 1386 3303 1386 3268 1408 3164 1386 3160 1386 2960 1408 2852 1386 2848 1386 2735 1408 2679 1386 2674 1386 2670 1386 2393 1408 2210 1386 2206 1386 2202 1386 2111 1408 2046 1386 2041 1386"/>
+                        </Shape>
+                        <String CONTENT="thread and hair of reindeer and other animals. The zigzags do not form"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l4" HPOS="1153" VPOS="1508" WIDTH="3537" HEIGHT="117" BASELINE="1157 1594 4690 1586" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 1594 1157 1625 4686 1616 4690 1586 4682 1529 2921 1508 2917 1508 2913 1508 2908 1508 2878 1529 1205 1512 1200 1512 1196 1512 1153 1529 1157 1594"/>
+                        </Shape>
+                        <String CONTENT="sharp angles, but a wavy figure. It is of interest to note that some of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l5" HPOS="1148" VPOS="1620" WIDTH="3538" HEIGHT="126" BASELINE="1153 1715 4686 1702" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 1715 1153 1746 4682 1737 4686 1702 4682 1646 4608 1620 4604 1620 4599 1620 4595 1620 4556 1642 4530 1620 4526 1620 4521 1620 4517 1620 4361 1642 4317 1620 4313 1620 4309 1620 4304 1620 4300 1620 4270 1646 3871 1646 3702 1620 3697 1620 3450 1646 3325 1625 3320 1625 3316 1625 3273 1646 2878 1625 2874 1625 2869 1625 2796 1646 2770 1625 2765 1625 2761 1625 2349 1625 2345 1625 2223 1655 2033 1655 2002 1629 1998 1629 1994 1629 1989 1629 1890 1651 1816 1629 1812 1629 1807 1629 1803 1629 1738 1651 1669 1629 1664 1629 1660 1629 1656 1629 1573 1651 1235 1629 1231 1629 1148 1646 1153 1715"/>
+                        </Shape>
+                        <String CONTENT="lines on the hood are embroidered with glass beads, which are not found in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l6" HPOS="1148" VPOS="1741" WIDTH="3538" HEIGHT="126" BASELINE="1153 1837 4686 1824" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 1837 1153 1867 4682 1854 4686 1824 4677 1763 3602 1741 3598 1741 3593 1741 3498 1763 1313 1750 1309 1750 1148 1772 1153 1837"/>
+                        </Shape>
+                        <String CONTENT="ancient ornaments, being an article with which the Koryak became familiar"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l7" HPOS="1148" VPOS="1871" WIDTH="3538" HEIGHT="135" BASELINE="1153 1954 4686 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 1954 1153 1984 1452 2006 1456 2006 1460 2006 1521 1980 2492 1980 2722 2001 2726 2001 3173 1980 3459 2001 3463 2001 3468 2001 3472 2001 3511 1975 3637 1997 3641 1997 3745 1975 3936 1997 3940 1997 4682 1975 4686 1941 4677 1880 1192 1871 1187 1871 1183 1871 1179 1871 1148 1884 1153 1954"/>
+                        </Shape>
+                        <String CONTENT="through the Russians or the Tungus. The women very conservatively avoid"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l8" HPOS="1153" VPOS="1988" WIDTH="3533" HEIGHT="118" BASELINE="1157 2075 4686 2062" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2075 1157 2106 4682 2097 4686 2062 4677 2006 2332 1988 2328 1988 1929 2010 1257 1993 1252 1993 1153 2014 1157 2075"/>
+                        </Shape>
+                        <String CONTENT="using beads in ornamenting articles having any relation to the cult. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l9" HPOS="1157" VPOS="2132" WIDTH="3533" HEIGHT="91" BASELINE="1157 2192 4690 2192" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2192 1157 2223 4690 2223 4690 2192 4690 2132 1157 2132 1157 2192"/>
+                        </Shape>
+                        <String CONTENT="dark, wide, vertical strips set into the white fur on the front part of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l10" HPOS="1153" VPOS="2227" WIDTH="3533" HEIGHT="147" BASELINE="1157 2314 4686 2301" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2314 1157 2374 1478 2348 1894 2348 1963 2370 1968 2370 1972 2370 2341 2344 2770 2366 2774 2366 3299 2344 3407 2366 3411 2366 3541 2340 4040 2340 4088 2361 4092 2361 4096 2366 4643 2366 4643 2361 4647 2361 4651 2361 4686 2335 4686 2301 4677 2244 2332 2227 2328 2227 2323 2227 2232 2249 1179 2231 1174 2231 1170 2231 1166 2231 1166 2236 1153 2244 1157 2314"/>
+                        </Shape>
+                        <String CONTENT="funeral coat are pieces of fur of a young seal dyed red. The tassels of hair"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l11" HPOS="1153" VPOS="2344" WIDTH="1192" HEIGHT="117" BASELINE="1157 2431 2345 2422" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2431 1157 2461 2341 2452 2345 2422 2336 2366 1777 2344 1773 2344 1768 2344 1703 2366 1300 2348 1296 2348 1153 2370 1157 2431"/>
+                        </Shape>
+                        <String CONTENT="under the embroidery are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l12" HPOS="1148" VPOS="2461" WIDTH="1201" HEIGHT="121" BASELINE="1153 2552 2349 2543" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 2552 1153 2582 2345 2574 2349 2543 2341 2483 1933 2461 1929 2461 1924 2461 1920 2461 1881 2487 1504 2487 1456 2465 1452 2465 1447 2465 1443 2465 1404 2487 1387 2470 1387 2465 1382 2465 1378 2465 1196 2465 1192 2465 1187 2465 1148 2483 1153 2552"/>
+                        </Shape>
+                        <String CONTENT="dyed the same color. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l13" HPOS="1153" VPOS="2608" WIDTH="1201" HEIGHT="100" BASELINE="1153 2669 2354 2669" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 2669 1153 2708 2354 2708 2354 2669 2354 2608 1153 2608 1153 2669"/>
+                        </Shape>
+                        <String CONTENT="dark vertical stripes appear"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l14" HPOS="1148" VPOS="2708" WIDTH="1206" HEIGHT="113" BASELINE="1153 2790 2354 2782" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 2790 1153 2821 2349 2812 2354 2782 2345 2725 1291 2708 1287 2708 1148 2730 1153 2790"/>
+                        </Shape>
+                        <String CONTENT="to be the inner side of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l15" HPOS="1148" VPOS="2829" WIDTH="1206" HEIGHT="130" BASELINE="1153 2912 2354 2899" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 2912 1153 2938 1543 2959 1547 2959 1955 2933 2319 2951 2323 2951 2328 2951 2332 2951 2354 2929 2354 2899 2345 2842 1200 2829 1196 2829 1192 2829 1148 2847 1153 2912"/>
+                        </Shape>
+                        <String CONTENT="skin of reindeer. On the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l16" HPOS="1148" VPOS="2951" WIDTH="1201" HEIGHT="112" BASELINE="1153 3033 2349 3016" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3033 1153 3063 2345 3046 2349 3016 2341 2959 1166 2951 1161 2951 1157 2951 1153 2951 1153 2955 1148 2955 1153 3033"/>
+                        </Shape>
+                        <String CONTENT="inside of the coat the rein-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l17" HPOS="1148" VPOS="3081" WIDTH="1201" HEIGHT="104" BASELINE="1153 3150 2349 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3150 1153 3185 2345 3172 2349 3137 2336 3081 1148 3089 1153 3150"/>
+                        </Shape>
+                        <String CONTENT="deer-hair cut short may be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l18" HPOS="1144" VPOS="3176" WIDTH="1205" HEIGHT="143" BASELINE="1148 3271 2349 3254" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 3271 1148 3293 1326 3319 1330 3319 1452 3293 1669 3315 1673 3315 1677 3315 1682 3315 1682 3310 1703 3293 1933 3310 1937 3310 1942 3310 1989 3289 2037 3310 2041 3310 2046 3310 2197 3284 2323 3306 2328 3306 2332 3306 2336 3306 2336 3302 2341 3302 2349 3289 2349 3254 2336 3180 2167 3198 2050 3176 2046 3176 2041 3176 1937 3202 1916 3185 1916 3180 1911 3180 1907 3180 1760 3180 1755 3180 1751 3180 1747 3180 1747 3185 1742 3185 1725 3206 1504 3185 1500 3185 1495 3185 1434 3215 1144 3215 1148 3271"/>
+                        </Shape>
+                        <String CONTENT="seen. The flesh side of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l19" HPOS="1148" VPOS="3297" WIDTH="1188" HEIGHT="139" BASELINE="1153 3392 2336 3379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3392 1153 3418 1482 3436 1486 3436 1734 3414 1916 3436 1920 3436 1924 3436 1929 3436 1968 3410 2050 3431 2054 3431 2059 3431 2332 3405 2336 3379 2328 3323 2102 3297 2098 3297 1972 3319 1946 3297 1942 3297 1937 3297 1933 3297 1929 3297 1924 3297 1890 3323 1621 3302 1617 3302 1612 3302 1608 3302 1608 3306 1586 3323 1408 3306 1404 3306 1257 3328 1196 3306 1192 3306 1187 3306 1183 3306 1179 3306 1148 3323 1153 3392"/>
+                        </Shape>
+                        <String CONTENT="the skin is dyed red, —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l20" HPOS="1153" VPOS="3423" WIDTH="1196" HEIGHT="117" BASELINE="1157 3514 2349 3505" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3514 1157 3540 2345 3531 2349 3505 2345 3449 2297 3423 2293 3423 2289 3423 2089 3444 1885 3423 1881 3423 1734 3453 1252 3453 1205 3427 1200 3427 1196 3427 1192 3427 1153 3440 1157 3514"/>
+                        </Shape>
+                        <String CONTENT="in some cases light red,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l21" HPOS="1153" VPOS="3566" WIDTH="1192" HEIGHT="112" BASELINE="1157 3631 2345 3622" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3631 1157 3657 1725 3678 1729 3678 1734 3678 1799 3652 1972 3674 1976 3674 2341 3648 2345 3622 2336 3566 1153 3566 1157 3631"/>
+                        </Shape>
+                        <String CONTENT="in most cases very dark."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l22" HPOS="1157" VPOS="3661" WIDTH="1192" HEIGHT="134" BASELINE="1161 3752 2349 3743" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3752 1161 3774 1747 3795 1751 3795 1755 3795 1812 3774 2315 3791 2319 3791 2323 3791 2328 3791 2349 3769 2349 3743 2341 3687 2046 3687 1994 3661 1989 3661 1985 3661 1851 3683 1799 3661 1794 3661 1790 3661 1786 3661 1716 3683 1157 3683 1161 3752"/>
+                        </Shape>
+                        <String CONTENT="These vertical stripes are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l23" HPOS="1148" VPOS="3804" WIDTH="1197" HEIGHT="91" BASELINE="1153 3865 2345 3856" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3865 1153 3895 2341 3886 2345 3856 2332 3804 1148 3808 1153 3865"/>
+                        </Shape>
+                        <String CONTENT="set with nine rows of tas-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l24" HPOS="1148" VPOS="3904" WIDTH="1197" HEIGHT="112" BASELINE="1148 3986 2345 3986" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 3986 1148 4016 2345 4016 2345 3986 2345 3925 2302 3904 2297 3904 2293 3904 1495 3925 1400 3904 1395 3904 1391 3904 1387 3904 1322 3925 1257 3904 1252 3904 1248 3904 1148 3925 1148 3986"/>
+                        </Shape>
+                        <String CONTENT="sels (the middle one with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l25" HPOS="1153" VPOS="4047" WIDTH="1196" HEIGHT="95" BASELINE="1153 4108 2349 4108" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 4108 1153 4142 2349 4142 2349 4108 2349 4047 1153 4047 1153 4108"/>
+                        </Shape>
+                        <String CONTENT="twelve), partly made of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l26" HPOS="1148" VPOS="4138" WIDTH="1193" HEIGHT="147" BASELINE="1153 4233 2341 4220" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 4233 1153 4264 1482 4264 1534 4285 1539 4285 1543 4285 1547 4285 1617 4259 1773 4281 1777 4281 1781 4281 1786 4281 1786 4277 1807 4259 2297 4277 2302 4277 2306 4277 2310 4277 2341 4251 2341 4220 2332 4160 1959 4138 1955 4138 1950 4138 1946 4138 1916 4164 1148 4164 1153 4233"/>
+                        </Shape>
+                        <String CONTENT="hair of young seal, partly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l27" HPOS="1144" VPOS="4255" WIDTH="1201" HEIGHT="143" BASELINE="1148 4355 2345 4342" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4355 1148 4385 1942 4398 1946 4398 2341 4372 2345 4342 2341 4281 2267 4255 2263 4255 2258 4255 2254 4255 2250 4255 2215 4277 1881 4259 1877 4259 1872 4259 1868 4259 1838 4281 1547 4259 1543 4259 1539 4259 1465 4285 1174 4264 1170 4264 1166 4264 1161 4264 1161 4268 1144 4281 1148 4355"/>
+                        </Shape>
+                        <String CONTENT="(on the middle stripes) made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l28" HPOS="1144" VPOS="4376" WIDTH="1197" HEIGHT="126" BASELINE="1144 4472 2341 4459" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 4472 1144 4502 2336 4489 2341 4459 2332 4402 2202 4376 2197 4376 2193 4376 2189 4376 2189 4381 2167 4402 2015 4402 1968 4376 1963 4376 1959 4376 1955 4376 1950 4376 1916 4402 1634 4381 1630 4381 1625 4381 1569 4402 1547 4381 1543 4381 1539 4381 1534 4381 1530 4381 1465 4407 1222 4385 1218 4385 1213 4385 1166 4398 1144 4472"/>
+                        </Shape>
+                        <String CONTENT="of crewel. Under the strips"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l29" HPOS="1144" VPOS="4506" WIDTH="1197" HEIGHT="135" BASELINE="1144 4589 2341 4580" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 4589 1144 4619 1734 4641 1738 4641 1742 4641 1833 4615 1985 4636 1989 4636 2336 4610 2341 4580 2332 4524 1218 4506 1213 4506 1209 4506 1166 4519 1144 4589"/>
+                        </Shape>
+                        <String CONTENT="of embroidery, fringe con-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l30" HPOS="1144" VPOS="4623" WIDTH="1197" HEIGHT="139" BASELINE="1148 4710 2341 4697" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4710 1148 4740 1430 4762 1434 4762 1439 4762 1443 4762 1443 4758 1465 4736 1638 4736 1773 4758 1777 4758 1781 4758 1786 4758 1786 4753 1807 4736 1911 4753 1916 4753 2141 4732 2302 4753 2306 4753 2310 4753 2315 4753 2341 4727 2341 4697 2332 4641 1569 4623 1565 4623 1560 4623 1508 4645 1196 4628 1192 4628 1187 4628 1144 4645 1148 4710"/>
+                        </Shape>
+                        <String CONTENT="sisting of red tassels and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l31" HPOS="1144" VPOS="4749" WIDTH="1197" HEIGHT="134" BASELINE="1148 4831 2341 4814" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4831 1148 4862 1361 4883 1365 4883 1369 4883 1460 4857 1794 4875 1799 4875 1903 4853 1963 4875 1968 4875 1972 4875 1976 4875 2041 4849 2067 4870 2072 4870 2076 4870 2080 4875 2310 4875 2310 4870 2315 4870 2319 4870 2319 4866 2341 4844 2341 4814 2332 4758 1439 4749 1434 4749 1144 4771 1148 4831"/>
+                        </Shape>
+                        <String CONTENT="caught-in strips is sewed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l32" HPOS="1144" VPOS="4862" WIDTH="1197" HEIGHT="134" BASELINE="1148 4948 2341 4935" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4948 1148 4974 1673 4996 1677 4996 1682 4996 1738 4970 1764 4996 1768 4996 1773 4996 1777 4996 1942 4966 2085 4992 2089 4992 2336 4966 2341 4935 2328 4862 1144 4892 1148 4948"/>
+                        </Shape>
+                        <String CONTENT="on. Along the strip of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l33" HPOS="1148" VPOS="4983" WIDTH="1197" HEIGHT="117" BASELINE="1153 5070 2345 5061" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5070 1153 5100 2341 5091 2345 5061 2336 5005 1742 4983 1738 4983 1734 4983 1690 5005 1278 4987 1274 4987 1148 5009 1153 5070"/>
+                        </Shape>
+                        <String CONTENT="embroidery just over the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l34" HPOS="1148" VPOS="5104" WIDTH="3529" HEIGHT="113" BASELINE="1153 5182 4677 5191" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5182 1148 5213 4669 5217 4677 5191 4673 5113 1153 5104 1153 5182"/>
+                        </Shape>
+                        <String CONTENT="lowest row of vertical dark stripes, the fringe consists of alternate red and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l35" HPOS="1144" VPOS="5226" WIDTH="3538" HEIGHT="125" BASELINE="1148 5299 4682 5308" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5299 1144 5334 1166 5351 1170 5351 1174 5351 1179 5351 4677 5334 4682 5308 4677 5247 1148 5226 1148 5299"/>
+                        </Shape>
+                        <String CONTENT="blue parts, which do not correspond to the lower vertical strips. The tassels"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l36" HPOS="1144" VPOS="5360" WIDTH="3533" HEIGHT="95" BASELINE="1148 5421 4677 5429" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5421 1144 5447 4669 5455 4677 5429 4673 5369 1148 5360 1148 5421"/>
+                        </Shape>
+                        <String CONTENT="under the lowest vertical strip are so arranged that there are five under the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l37" HPOS="1148" VPOS="5464" WIDTH="3534" HEIGHT="117" BASELINE="1148 5546 4682 5546" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5546 1148 5581 4682 5581 4682 5546 4682 5490 4131 5490 4101 5464 4096 5464 4092 5464 4088 5464 4083 5464 4023 5486 3919 5464 3914 5464 3732 5486 3645 5464 3641 5464 3637 5464 3632 5464 3580 5486 3342 5464 3338 5464 3234 5486 2978 5464 2973 5464 2969 5464 2904 5486 2523 5464 2518 5464 2514 5464 2445 5486 2371 5464 2367 5464 2362 5464 2184 5486 2054 5464 2050 5464 1911 5486 1807 5464 1803 5464 1556 5486 1148 5473 1148 5546"/>
+                        </Shape>
+                        <String CONTENT="broader middle strip, while there are three under each of the four narrower"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l38" HPOS="1135" VPOS="5598" WIDTH="3538" HEIGHT="113" BASELINE="1140 5663 4673 5672" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 5663 1135 5694 1161 5711 1166 5711 1170 5711 1174 5711 4669 5707 4673 5672 4673 5607 1140 5598 1140 5663"/>
+                        </Shape>
+                        <String CONTENT="strips which are found on each side of the front of the coat. In addition,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l39" HPOS="1140" VPOS="5698" WIDTH="3537" HEIGHT="117" BASELINE="1144 5780 4677 5789" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 5780 1140 5806 4669 5815 4677 5789 4673 5728 4552 5702 4547 5702 4417 5724 4365 5702 4361 5702 4356 5702 4027 5724 3923 5702 3919 5702 3914 5702 3845 5724 3572 5702 3567 5702 3563 5702 3559 5702 3528 5728 3151 5728 2991 5702 2986 5702 2982 5702 2913 5724 2848 5698 2843 5698 2839 5698 2835 5698 2774 5720 2644 5698 2640 5698 2635 5698 2544 5720 2453 5698 2449 5698 2445 5698 2202 5720 2085 5698 2080 5698 2076 5698 2007 5720 1916 5698 1911 5698 1907 5698 1903 5698 1855 5720 1673 5698 1669 5698 1664 5698 1608 5724 1257 5724 1226 5698 1222 5698 1218 5698 1213 5698 1209 5698 1170 5707 1144 5780"/>
+                        </Shape>
+                        <String CONTENT="there are three in the middle of each white space. Under the second stripe"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l40" HPOS="1140" VPOS="5824" WIDTH="3533" HEIGHT="117" BASELINE="1140 5910 4673 5910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 5910 1140 5941 4673 5941 4673 5910 4673 5850 4421 5824 4417 5824 4413 5824 4348 5845 3763 5824 3758 5824 3754 5824 3663 5845 3611 5824 3606 5824 3602 5824 3476 5845 3416 5824 3411 5824 3407 5824 3403 5824 3338 5845 3216 5824 3212 5824 2861 5845 2783 5824 2778 5824 2774 5824 2770 5824 2692 5845 2588 5824 2583 5824 2579 5824 2575 5824 2540 5845 2484 5824 2479 5824 2475 5824 2111 5845 2024 5824 2020 5824 2015 5824 1786 5845 1421 5824 1417 5824 1296 5845 1226 5824 1222 5824 1218 5824 1213 5824 1140 5845 1140 5910"/>
+                        </Shape>
+                        <String CONTENT="of embroidery running around the sleeve, under the shoulder, the tassels are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l41" HPOS="1135" VPOS="5958" WIDTH="3547" HEIGHT="113" BASELINE="1140 6019 4682 6027" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 6019 1135 6045 1209 6071 1213 6071 1218 6071 4677 6053 4682 6027 4682 5967 1140 5958 1140 6019"/>
+                        </Shape>
+                        <String CONTENT="red and light green. The embroidery between the single stripes on the front"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l42" HPOS="1144" VPOS="6075" WIDTH="3529" HEIGHT="104" BASELINE="1148 6140 4673 6149" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 6140 1144 6170 4664 6179 4673 6149 4669 6084 1148 6075 1148 6140"/>
+                        </Shape>
+                        <String CONTENT="consists of black and white checkers, and rectangles consisting of three stripes,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l43" HPOS="1140" VPOS="6196" WIDTH="3537" HEIGHT="100" BASELINE="1144 6257 4677 6266" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 6257 1140 6287 4669 6296 4677 6266 4673 6205 1166 6196 1144 6257"/>
+                        </Shape>
+                        <String CONTENT="in which either the outer stripes are of a reddish to yellowish tinge, and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-371_l44" HPOS="1144" VPOS="6326" WIDTH="3533" HEIGHT="96" BASELINE="1144 6383 4677 6383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 6383 1144 6422 4677 6422 4677 6383 4677 6326 1161 6326 1144 6383"/>
+                        </Shape>
+                        <String CONTENT="inner some bluish or violet color, or vice versâ. There does not seem to be"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

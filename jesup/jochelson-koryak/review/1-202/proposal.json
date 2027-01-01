@@ -1,0 +1,215 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "158",
+   "second": {
+    "50": {
+     "read": "158",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "out from fright, I fell asleep; and in the morning, when I woke up, I had a"
+  },
+  "3": {
+   "text": "husband.”"
+  },
+  "4": {
+   "text": "“Enough! Now I know how it happened,” said Kĭluˊ, and went into the",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "“Enough! Now I know how it happened,” said {Ki)lu'}, and went into the"
+  },
+  "5": {
+   "text": "house. Outside they slaughtered reindeer, and Illaˊ called to his sister Kĭluˊ,",
+   "native": "Illaˊ Kĭluˊ",
+   "resolved": "ˊ = U+02CA | ĭ = i+U+0306",
+   "as_typed": "house. Outside they slaughtered reindeer, and {Illa'} called to his sister {Ki)lu'},"
+  },
+  "6": {
+   "text": "“Come on, help us to carve and put away the reindeer.” She replied, “Why"
+  },
+  "7": {
+   "text": "should I help you? I shall go to the summer house and get married there.”"
+  },
+  "8": {
+   "text": "Then she said to her father, Great-Cold (Maiˊñi-čaˊičan),¹ “Send me to the",
+   "native": "Maiˊñi-čaˊičan",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | č = c+U+030C",
+   "meaning": {
+    "Maiˊñi-čaˊičan": "Great-Cold"
+   }
+  },
+  "9": {
+   "text": "summer house.” Her father replied, “How can I send you? Don’t you see"
+  },
+  "10": {
+   "text": "how much work we have here to do?” — “Why should I carve another"
+  },
+  "11": {
+   "text": "person’s reindeer?” she said. “I will go there, then I shall be able to carve"
+  },
+  "12": {
+   "text": "and put away my own reindeer later on. — Creator, send me to the summer"
+  },
+  "13": {
+   "text": "house.” — “Well, if you wish to go, do so,” said Creator. Kĭlu went to the",
+   "native": "Kĭlu",
+   "resolved": "ĭ = i+U+0306",
+   "doubt": {
+    "Kĭlu": "may be Kĭluˊ (no stress mark printed)"
+   },
+   "as_printed": {
+    "Kĭlu": "no stress mark printed after u"
+   },
+   "second": {
+    "81": {
+     "read": "Kĭlu",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "14": {
+   "text": "summer house, and staid there over night. In the evening she suddenly saw"
+  },
+  "15": {
+   "text": "a flame coming through the opening of the roof and from the porch. Kĭluˊ",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "a flame coming through the opening of the roof and from the porch. {Ki)lu'}"
+  },
+  "16": {
+   "text": "took stones from the hearth and threw them into the flame. Then the flame"
+  },
+  "17": {
+   "text": "disappeared, and sea-water poured in. Kĭluˊ struck the water with sticks until",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "disappeared, and sea-water poured in. {Ki)lu'} struck the water with sticks until"
+  },
+  "18": {
+   "text": "she got tired and fell asleep."
+  },
+  "19": {
+   "text": "In the morning a young man woke her, and said, “Get up, you bad girl,"
+  },
+  "20": {
+   "text": "and go home!” She arose, and discovered a young man lying there. His"
+  },
+  "21": {
+   "text": "body was covered with wounds. He was even nicer-looking than Yiñeˊa-ñeˊut’s",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "body was covered with wounds. He was even nicer-looking than {Yin~e'a-n~e'ut}’s"
+  },
+  "22": {
+   "text": "husband. He was also a Sun-Man. She said to him, “Marry me and go"
+  },
+  "23": {
+   "text": "home, there you will recover from your wounds.” While she was saying so,"
+  },
+  "24": {
+   "text": "she noticed that there was no one in the house. The youth had disappeared.",
+   "note": "small ink dot between house. and The; not keyed",
+   "class": "artifact"
+  },
+  "25": {
+   "text": "She was ashamed to show herself at home, so she went into the porch, and"
+  },
+  "26": {
+   "text": "from wrath and vexation she bit her own body. In this way she completely"
+  },
+  "27": {
+   "text": "consumed herself, so that only her bones were left."
+  },
+  "28": {
+   "text": "After some time, Creator said to his sister Xeˊllu, “Go and look for your",
+   "native": "Xeˊllu",
+   "resolved": "ˊ = U+02CA"
+  },
+  "29": {
+   "text": "daughter. What has become of her?” Xeˊllu went to the summer house, and",
+   "native": "Xeˊllu",
+   "resolved": "ˊ = U+02CA"
+  },
+  "30": {
+   "text": "found her daughter’s bones in the porch. She put them into a grass bag,"
+  },
+  "31": {
+   "text": "and took them home; but she did not take the bones into the house. She"
+  },
+  "32": {
+   "text": "put them into a seal-skin bag, which she placed on the storehouse platform.²"
+  },
+  "33": {
+   "text": "Once Envious-One (Nɪpaiˊvatɪčñɪn), talking to other Reindeer people, said,",
+   "native": "Nɪpaiˊvatɪčñɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ñ = n+U+0303",
+   "meaning": {
+    "Nɪpaiˊvatɪčñɪn": "Envious-One"
+   },
+   "as_typed": "Once Envious-One ({Ni_pai'vati_c^n~i_n}), talking to other Reindeer people, said,"
+  },
+  "34": {
+   "text": "“Creator’s niece, Kĭluˊ, is a very pretty girl. Let us go and serve for her.",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "“Creator’s niece, {Ki)lu'}, is a very pretty girl. Let us go and serve for her.",
+   "second": {
+    "18": {
+     "read": "niece,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "Perhaps they will give her to one of us.” The Reindeer people went to"
+  },
+  "36": {
+   "text": "Creator’s, and served there. They were told, “We have no Kĭluˊ. She is",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "Creator’s, and served there. They were told, “We have no {Ki)lu'}. She is"
+  },
+  "37": {
+   "text": "lost.” Still they continued to serve. Once the suitors went fishing. They"
+  },
+  "38": {
+   "text": "caught plenty of fish, and took it home. Then they cut off the fish-heads,"
+  },
+  "39": {
+   "text": "went up on the platform of the storehouse, and ate the raw heads there. Illaˊ",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "went up on the platform of the storehouse, and ate the raw heads there. {Illa'}"
+  },
+  "40": {
+   "text": "was with them. One of the suitors, Fog-Man (Yɪñaˊmtɪlaᵋn), took out the",
+   "native": "Yɪñaˊmtɪlaᵋn",
+   "resolved": "ɪ = U+026A | ñ = n+U+0303 | ˊ = U+02CA | ᵋ = U+1D4B",
+   "meaning": {
+    "Yɪñaˊmtɪlaᵋn": "Fog-Man"
+   },
+   "as_typed": "was with them. One of the suitors, Fog-Man ({Yi_n~a'mti_lae_1n}), took out the"
+  },
+  "41": {
+   "text": "eyes from the head of a fish, and said, “Who will eat these eyes?” Suddenly"
+  },
+  "42": {
+   "text": "¹ Or Čaičan˙aˊqu.",
+   "native": "Čaičan˙aˊqu",
+   "resolved": "Č = C+U+030C | č = c+U+030C | ˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "43": {
+   "text": "² The storehouses of the Koryak are built on a platform raised on posts."
+  }
+ }
+}

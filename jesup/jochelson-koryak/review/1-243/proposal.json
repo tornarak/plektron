@@ -1,0 +1,162 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "199"
+  },
+  "2": {
+   "text": "Then Gull-Man sang again, “Who will marry my sister?” Then Raven-"
+  },
+  "3": {
+   "text": "Man (Valvaˊmtɪlaᵋn) came flying along, and cried, “Kho, kho, kho! I will",
+   "native": "Valvaˊmtɪlaᵋn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B"
+  },
+  "4": {
+   "text": "take her.” But Gull-Man replied, “No, I shall not give you my sister, you"
+  },
+  "5": {
+   "text": "may leave her somewhere in front of the houses while you are picking up all"
+  },
+  "6": {
+   "text": "kinds of human refuse.” Raven-Man flew off."
+  },
+  "7": {
+   "text": "Gull-Man began to sing again, “Who will marry my sister?” Then Cor-"
+  },
+  "8": {
+   "text": "morant-Man¹ (Ivveluˊmtɪlaᵋn) came flying along, and cried, “Ull-lau, lau, lau!",
+   "native": "Ivveluˊmtɪlaᵋn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B"
+  },
+  "9": {
+   "text": "I will take her.” — “No,” answered Gull-Man, “I shall not give you my sister,"
+  },
+  "10": {
+   "text": "you may drop her from a cliff into the sea.” Cormorant-Man flew away."
+  },
+  "11": {
+   "text": "Then Gull-Man began to sing again, “Who will take my sister?” Paroquet-"
+  },
+  "12": {
+   "text": "Auk-Man² (Apigaˊmtɪlaᵋn) came flying along, and said, “O-go, go, go! I will",
+   "native": "Apigaˊmtɪlaᵋn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B",
+   "doubt": {
+    "Apigaˊmtɪlaᵋn": "Apig̣aˊmtɪlaᵋn"
+   },
+   "second": {
+    "22": {
+     "read": "(Apigaˊmtɪlaᵋn)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "take her.” Gull-Man gave him his sister. Auk-Man flew home with his wife,"
+  },
+  "14": {
+   "text": "alighted with her on a sea-cliff, and took her into his cave."
+  },
+  "15": {
+   "text": "Soon Auk-Man flew away to the sea to fish, and left his wife at home."
+  },
+  "16": {
+   "text": "While he was absent, Gull-Woman went out of the cave, beheld the sunlight"
+  },
+  "17": {
+   "text": "on the cliff, and began to sing, “The sun used to shine upon my father’s"
+  },
+  "18": {
+   "text": "cliffs, and now we live in a cave without light.” Her mother-in-law shouted"
+  },
+  "19": {
+   "text": "from the cave, “Stop singing!” but Gull-Woman did not listen to her. She"
+  },
+  "20": {
+   "text": "climbed upon the cliff, threw herself down, and was killed. Her husband"
+  },
+  "21": {
+   "text": "came, and found his wife lying dead on the ground."
+  },
+  "22": {
+   "text": "Gull-Man went to the seashore, and found his sister dead. Then he sang,"
+  },
+  "23": {
+   "text": "“Get up! Let us go up the river to fish there.” Magpie-Man came flying along,"
+  },
+  "24": {
+   "text": "and cried, “Oo, ki, ki, ki! I told you that I would marry your sister. She"
+  },
+  "25": {
+   "text": "must have been stealing, and therefore has been thrown down the cliff.” —"
+  },
+  "26": {
+   "text": "“No,” answered Gull-Man, “my sister is not a thief. She killed herself.”"
+  },
+  "27": {
+   "text": "Then Raven-Man came flying along, and screeched, “Kho, kho, kho, kho!"
+  },
+  "28": {
+   "text": "I told you to give your sister in marriage to me. She must have been stealing,"
+  },
+  "29": {
+   "text": "and therefore has been thrown down the cliff.” — “You lie!” shouted Gull-Man."
+  },
+  "30": {
+   "text": "“My sister is not a thief.” Gull-Man and Raven-Man began to quarrel. Raven-"
+  },
+  "31": {
+   "text": "Man said, “This is not your land. You are not able to stay here in winter:"
+  },
+  "32": {
+   "text": "you fly away.” Gull-Man replied, “It is true, you stay here all winter, but"
+  },
+  "33": {
+   "text": "what do you live upon? Dog-meat!” Raven-Man rejoined, “We stay here"
+  },
+  "34": {
+   "text": "through the winter, and live on fresh and frozen fish.” — “You are a liar!”"
+  },
+  "35": {
+   "text": "Gull-Man said. What kind of fresh fish is there in the winter, when all the"
+  },
+  "36": {
+   "text": "rivers are frozen? You live on dog-meat, and pick up excrement.”"
+  },
+  "37": {
+   "text": "Raven-Man began to cry, and flew home. Crying, he went to his mother,"
+  },
+  "38": {
+   "text": "Raven-Woman (Veˊsve-ñeˊut), who asked him, “Why are you crying?” He",
+   "native": "Veˊsve-ñeˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "39": {
+   "text": "replied, “Gull-Man said, ‘You stay here all winter, and live on dog-meat and"
+  },
+  "40": {
+   "text": "excrement.’” Raven-Woman said to her daughter, “It must have been Magpie-"
+  },
+  "41": {
+   "text": "Woman (Vakɪˊthɪ-ñaˊut) who said it. Go and call her.” The sister of Raven-",
+   "native": "Vakɪˊthɪ-ñaˊut",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "42": {
+   "text": "Man went to Magpie-Woman, and said, “My mother wants to see you.”"
+  },
+  "43": {
+   "text": "¹ Phalacrocorax pelagicus."
+  },
+  "44": {
+   "text": "² Phaleris psittaculus Pall."
+  }
+ }
+}

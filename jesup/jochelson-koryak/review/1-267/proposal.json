@@ -1,0 +1,185 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "223"
+  },
+  "2": {
+   "text": "began to louse him. Not far from them there was a settlement of Mouse"
+  },
+  "3": {
+   "text": "people. Mouse-Woman (Pipɪˊqča-ñaˊut) came out of her underground house,",
+   "native": "Pipɪˊqča-ñaˊut",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ñ = n+U+0303",
+   "meaning": {
+    "Pipɪˊqča-ñaˊut": "Mouse-Woman"
+   }
+  },
+  "4": {
+   "text": "beheld Yiñeˊa-ñeˊut lying with her husband, and envied her. She returned",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "5": {
+   "text": "home, and said to her mother, “Give birth to some brothers for me.” The"
+  },
+  "6": {
+   "text": "old Mouse gave birth then and there, and brought forth several little male"
+  },
+  "7": {
+   "text": "Mouse children. She asked her daughter, “How many did I give birth to?”"
+  },
+  "8": {
+   "text": "Her daughter replied, “Plenty, that will do now.” She took one of her little"
+  },
+  "9": {
+   "text": "brothers, whom they called Young-Mouse-Man (Qai-pipɪˊqɪlñɪn), carried him",
+   "native": "Qai-pipɪˊqɪlñɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Qai-pipɪˊqɪlñɪn": "Young-Mouse-Man"
+   }
+  },
+  "10": {
+   "text": "outside, and said to him, “Go, enter Frost-Man’s anus, and, no matter how"
+  },
+  "11": {
+   "text": "many shamans try to cure him, do not go out until they call me to cure him.”"
+  },
+  "12": {
+   "text": "The little Mouse went, got into Frost-Man’s anus, and he immediately became"
+  },
+  "13": {
+   "text": "sick. Then he said to his wife, “Go home to your father’s house, and I will"
+  },
+  "14": {
+   "text": "go to mine.” Frost-Man went to his father’s house and went to bed. His"
+  },
+  "15": {
+   "text": "father invited all kinds of shamans, but none of them was able to cure him."
+  },
+  "16": {
+   "text": "Finally they called Wolf-Man (Eᵋhɪˊmtɪlaᵋn). He began his incantations, then",
+   "native": "Eᵋhɪˊmtɪlaᵋn",
+   "resolved": "ᵋ = U+1D4B | ɪ = U+026A | ˊ = U+02CA",
+   "meaning": {
+    "Eᵋhɪˊmtɪlaᵋn": "Wolf-Man"
+   },
+   "note": "small raised speck after the period",
+   "class": "artifact"
+  },
+  "17": {
+   "text": "he stopped, and said, “I cannot cure him. Call Running-over-the-Grass’s"
+  },
+  "18": {
+   "text": "(Poinaˊqu) daughter, Mouse-Woman. She will surely cure him.” Then they",
+   "native": "Poinaˊqu",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Poinaˊqu": "Running-over-the-Grass"
+   }
+  },
+  "19": {
+   "text": "called her. She came and began to treat him. She beat the drum, and sang,"
+  },
+  "20": {
+   "text": "“I, your sister, have come. Come out.” The little Mouse came out forthwith"
+  },
+  "21": {
+   "text": "from Frost-Man’s anus. Mouse-Woman put him into her sleeve, and said, “I"
+  },
+  "22": {
+   "text": "am going outside now.” She went out, let the little Mouse free, and said,"
+  },
+  "23": {
+   "text": "“There is our house: go there.” She returned to Frost-Man’s tent, and saw"
+  },
+  "24": {
+   "text": "that he was up and quite well. His relatives said to Mouse-Woman, “You"
+  },
+  "25": {
+   "text": "are a real shaman. Nobody could cure him, and you did.” And Frost-Man"
+  },
+  "26": {
+   "text": "said to her, “You have cured me, and in return I will marry you.” They went"
+  },
+  "27": {
+   "text": "together to her father, Running-over-the-Grass, and settled down to live there."
+  },
+  "28": {
+   "text": "At that time, Athap¹ came to Big-Raven (Quikɪnn˙aˊqu), and began to",
+   "native": "Athap Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "Athap": "A story-name of the wolf.",
+    "Quikɪnn˙aˊqu": "Big-Raven"
+   }
+  },
+  "29": {
+   "text": "serve for Yiñeˊa-ñeˊut; but she refused to marry him. One evening, Yiñeˊa-",
+   "native": "Yiñeˊa-ñeˊut Yiñeˊa-",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "second": {
+    "94": {
+     "read": "Yiñeˊa-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Yiñeˊañeˊut": "scan prints Yiñeˊa- at line end, continuing ñeˊut on next line"
+   }
+  },
+  "30": {
+   "text": "ñeˊut went outside, and noticed that smoke was coming out from Running-",
+   "native": "ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "31": {
+   "text": "over-the-Grass’s underground grass house. She thought to herself, “I will go"
+  },
+  "32": {
+   "text": "and see why they have a fire so late.” She went, looked into the house, and"
+  },
+  "33": {
+   "text": "saw that her husband was lying with Mouse-Woman. At that time a little"
+  },
+  "34": {
+   "text": "Mouse jumped upon Frost-Man, and teased him, saying, “Why did your head"
+  },
+  "35": {
+   "text": "turn bald?” Then the Mouse himself added, “Because I was inside of you,"
+  },
+  "36": {
+   "text": "in your intestines.” Frost-Man became angry, and said to Mouse-Woman, “I"
+  },
+  "37": {
+   "text": "will forsake you now. It was you yourself who let the little Mouse into me"
+  },
+  "38": {
+   "text": "to make me ill.”"
+  },
+  "39": {
+   "text": "Yiñeˊa-ñeˊut had heard all they said, and ran home. Frost-Man followed",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "40": {
+   "text": "right after her. She scolded him, but he tried to defend himself: “I married"
+  },
+  "41": {
+   "text": "her because no one could cure me, and she did. Now that I have found out"
+  },
+  "42": {
+   "text": "that she caused my illness, I have deserted her, and returned to you.” They"
+  },
+  "43": {
+   "text": "¹ A story-name of the wolf."
+  }
+ }
+}

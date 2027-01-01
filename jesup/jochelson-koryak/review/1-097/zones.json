@@ -1,0 +1,21 @@
+{
+  "ref": "1-097",
+  "reviewed": {
+    "file": "mz/zones/koryak-1-097.xml",
+    "bands_sha256": "1e1d0d764450ca3d47ba3c3ad2c4bb9b8302f0630bcf081a8f216d3ca7a81e24",
+    "lines_sha256": "9a6c3b690340dc76866fda6e1834202e2caabff3306a555d3d4a57d469fa08bf"
+  },
+  "bands": 4,
+  "edits": [
+    {
+      "op": "add-line",
+      "x0": 4622,
+      "y0": 1130,
+      "x1": 4708,
+      "y1": 1202,
+      "why": "unlined ink at the right of the running head is the folio '71' (page number), in no line: the convention puts a page number in no line right, giving it a box; its vertical centre (1166) falls in band 1 (RunningTitleZone, 1067-1250), beside line 0 'JOCHELSON, THE KORYAK.'"
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

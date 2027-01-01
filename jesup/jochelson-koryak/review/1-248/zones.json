@@ -1,0 +1,18 @@
+{
+  "ref": "1-248",
+  "reviewed": {
+    "file": "mz/zones/koryak-1-248.xml",
+    "bands_sha256": "6f4ef86cef08a3607987f0b0f4464f5e07838d3240dbe842bd552b01711471fd",
+    "lines_sha256": "4b95dfedf4a04963ec9d6ca90c6ebdc00fc9f3a7e85b8bee63988dec25d9436e"
+  },
+  "bands": 9,
+  "edits": [
+    {
+      "op": "merge",
+      "band": 7,
+      "why": "line 35 is flush at the left margin and completes the sentence from line 34 ('with his brothers'), so it continues the paragraph opened at indented line 20 (band 6); it is not a MainZone-P paragraph start."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

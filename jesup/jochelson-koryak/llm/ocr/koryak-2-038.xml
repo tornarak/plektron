@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-038.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-038.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-038" HPOS="1239" VPOS="1148" WIDTH="3560" HEIGHT="5239"><TextLine ID="mz_2-038_l1" HPOS="1265" VPOS="1152" WIDTH="191" HEIGHT="91" BASELINE="1270 1222 1456 1213" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 1222 1270 1243 1456 1239 1456 1213 1443 1152 1265 1157 1270 1222"/>
+                        </Shape>
+                        <String CONTENT="412"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l2" HPOS="2423" VPOS="1148" WIDTH="1201" HEIGHT="108" BASELINE="2423 1217 3624 1217" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3550 1148 3507 1148 3463 1148 3420 1148 3377 1148 3333 1148 3290 1148 3247 1148 3203 1148 3160 1148 3117 1148 3073 1148 3030 1148 2986 1148 2943 1148 2900 1148 2856 1148 2813 1148 2770 1148 2726 1148 2683 1148 2640 1148 2596 1148 2553 1148 2510 1148 2466 1148 2423 1161 2423 1217 2423 1256 3624 1252 3624 1217 3624 1148 3593 1148 3550 1148"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l3" HPOS="1252" VPOS="1330" WIDTH="3534" HEIGHT="126" BASELINE="1257 1421 4786 1412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4764 1365 4721 1365 4677 1360 4634 1360 4591 1356 4547 1356 4504 1352 4460 1352 4417 1352 4374 1347 4330 1347 4309 1343 3177 1330 3173 1330 3008 1356 1252 1356 1257 1421 1257 1456 4781 1447 4786 1412 4777 1365 4764 1365"/>
+                        </Shape>
+                        <String CONTENT="Maˊmeč; and he gave me the impression of being a Russian-Koryak half-blood."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l4" HPOS="1252" VPOS="1451" WIDTH="3538" HEIGHT="126" BASELINE="1257 1542 4790 1529" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 1542 1257 1577 4786 1564 4790 1529 4781 1473 3984 1451 3979 1451 3602 1477 1252 1477 1257 1542"/>
+                        </Shape>
+                        <String CONTENT="I heard that the Alutor people have a more abundant growth of hair on their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l5" HPOS="1248" VPOS="1564" WIDTH="3529" HEIGHT="134" BASELINE="1252 1664 4777 1646" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 1664 1252 1698 4773 1681 4777 1646 4764 1573 3958 1586 3910 1564 3906 1564 3901 1564 3897 1564 3893 1564 3862 1594 3489 1594 3372 1568 3368 1568 3364 1568 3294 1590 3229 1568 3225 1568 3221 1568 3216 1568 3212 1568 3182 1590 3013 1568 3008 1568 3004 1568 2952 1594 2631 1573 2627 1573 2622 1573 2618 1573 2588 1599 2397 1599 2323 1573 2319 1573 2315 1573 2310 1573 2306 1573 2276 1594 2085 1577 2080 1577 2076 1577 2033 1599 1283 1577 1278 1577 1274 1577 1270 1577 1248 1590 1252 1664"/>
+                        </Shape>
+                        <String CONTENT="faces; but those whom I saw did not differ in this respect from other Koryak.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l6" HPOS="1465" VPOS="1689" WIDTH="3325" HEIGHT="122" BASELINE="1469 1785 4790 1772" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1469 1785 1469 1811 4786 1798 4790 1772 4781 1711 3728 1689 3723 1689 3719 1689 3671 1711 2700 1694 2696 1694 2527 1720 1465 1720 1469 1785"/>
+                        </Shape>
+                        <String CONTENT="It is quite impossible to define the shades of color of the skin without"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l7" HPOS="1244" VPOS="1806" WIDTH="3546" HEIGHT="126" BASELINE="1248 1906 4790 1889" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 1906 1248 1932 4786 1919 4790 1889 4777 1828 4265 1828 4153 1806 4148 1806 4144 1806 4075 1828 3459 1811 3455 1811 3450 1811 3446 1811 3416 1837 3182 1837 3008 1811 3004 1811 3000 1811 2917 1837 2141 1815 2137 1815 2132 1815 2128 1815 2102 1841 2063 1819 2059 1819 2054 1819 1413 1841 1291 1819 1287 1819 1283 1819 1244 1837 1248 1906"/>
+                        </Shape>
+                        <String CONTENT="the assistance of chromatic tables, which we did not have with us; so we"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l8" HPOS="1248" VPOS="1936" WIDTH="2189" HEIGHT="135" BASELINE="1252 2023 3437 2014" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 2023 1252 2049 1539 2071 1543 2071 1755 2049 1816 2071 1820 2071 1825 2071 2080 2049 2154 2071 2158 2071 2163 2071 2349 2045 2505 2067 2510 2067 2514 2067 2583 2045 2817 2045 2839 2062 2839 2067 2843 2067 2848 2067 2852 2067 3433 2045 3437 2014 3429 1958 2484 1936 2479 1936 1248 1962 1252 2023"/>
+                        </Shape>
+                        <String CONTENT="can speak on this point only in a general way."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l9" HPOS="1473" VPOS="2058" WIDTH="3326" HEIGHT="130" BASELINE="1478 2145 4799 2123" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1478 2145 1478 2171 2757 2188 2761 2188 2765 2188 2830 2166 3450 2184 3455 2184 3615 2162 4127 2179 4131 2179 4794 2153 4799 2123 4786 2058 1473 2067 1478 2145"/>
+                        </Shape>
+                        <String CONTENT="The characteristic coloring of the Koryak skin is of the bronze scale of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l10" HPOS="1248" VPOS="2175" WIDTH="3542" HEIGHT="117" BASELINE="1252 2262 4790 2249" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 2262 1252 2292 4786 2279 4790 2249 4781 2192 2432 2175 2427 2175 2423 2175 2419 2175 2388 2197 1291 2179 1287 2179 1283 2179 1278 2179 1248 2192 1252 2262"/>
+                        </Shape>
+                        <String CONTENT="tints, ranging from light brown to copper-red and dull brown, and is darker"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l11" HPOS="1248" VPOS="2296" WIDTH="3533" HEIGHT="113" BASELINE="1252 2379 4781 2370" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 2379 1252 2409 4777 2400 4781 2370 4773 2314 1439 2296 1434 2296 1248 2318 1252 2379"/>
+                        </Shape>
+                        <String CONTENT="on the exposed parts. The skin of the women is of a somewhat lighter shade."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l12" HPOS="1248" VPOS="2409" WIDTH="3542" HEIGHT="121" BASELINE="1252 2500 4790 2487" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 2500 1252 2530 4786 2517 4790 2487 4781 2431 3750 2409 3745 2409 3463 2435 1248 2435 1252 2500"/>
+                        </Shape>
+                        <String CONTENT="It is easy to distinguish between the color of skin of the Koryak and that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l13" HPOS="1244" VPOS="2526" WIDTH="3546" HEIGHT="121" BASELINE="1248 2617 4790 2608" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 2617 1248 2647 4786 2639 4790 2608 4781 2552 4192 2526 4187 2526 4183 2526 4092 2548 4049 2526 4044 2526 4040 2526 3906 2548 3776 2526 3771 2526 3767 2526 3676 2548 3554 2526 3550 2526 3546 2526 3541 2526 3511 2552 3320 2552 3056 2526 3052 2526 3047 2526 3043 2526 3008 2552 2921 2530 2917 2530 2913 2530 2908 2530 2861 2552 2809 2530 2804 2530 2800 2530 2796 2530 2748 2552 2284 2530 2280 2530 2180 2552 2124 2530 2119 2530 2115 2530 2011 2552 1708 2530 1703 2530 1539 2552 1335 2530 1330 2530 1326 2530 1244 2556 1248 2617"/>
+                        </Shape>
+                        <String CONTENT="of his neighbors, the Tungus and the Russians. The Koryak skin seems to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l14" HPOS="1248" VPOS="2656" WIDTH="3542" HEIGHT="117" BASELINE="1252 2743 4790 2725" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 2743 1252 2773 4786 2756 4790 2725 4781 2669 2137 2656 2132 2656 1248 2682 1252 2743"/>
+                        </Shape>
+                        <String CONTENT="me to lack entirely the yellow pigment of the Tungus skin, as well as the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l15" HPOS="1244" VPOS="2769" WIDTH="3546" HEIGHT="143" BASELINE="1248 2860 4790 2847" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 2860 1248 2912 2427 2912 2427 2907 2544 2886 3524 2903 3528 2903 3758 2881 4677 2903 4682 2903 4786 2877 4790 2847 4781 2790 3637 2769 3632 2769 3628 2769 3624 2769 3593 2790 1361 2777 1356 2777 1244 2799 1248 2860"/>
+                        </Shape>
+                        <String CONTENT="pale white of the Russian. In comparison with the Koryak, the Tungus"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l16" HPOS="1244" VPOS="2916" WIDTH="1088" HEIGHT="95" BASELINE="1248 2981 2332 2972" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 2981 1248 3011 2328 3003 2332 2972 2319 2916 1244 2920 1248 2981"/>
+                        </Shape>
+                        <String CONTENT="appeared white to me."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l17" HPOS="1460" VPOS="3007" WIDTH="3326" HEIGHT="121" BASELINE="1465 3102 4786 3089" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1465 3102 1465 3128 4781 3115 4786 3089 4777 3029 3676 3007 3671 3007 3667 3007 3624 3029 2726 3011 2722 3011 1460 3033 1465 3102"/>
+                        </Shape>
+                        <String CONTENT="I observed an interesting illustration of this. In the summer of 1901"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l18" HPOS="1244" VPOS="3124" WIDTH="3550" HEIGHT="130" BASELINE="1248 3224 4794 3206" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 3224 1248 3254 4790 3237 4794 3206 4786 3146 3906 3124 3901 3124 3897 3124 3845 3146 3021 3128 3017 3128 3013 3128 2934 3150 2132 3133 2128 3133 1244 3154 1248 3224"/>
+                        </Shape>
+                        <String CONTENT="I was at the mouth of the Avekova River, where a few Koryak and Tungus"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l19" HPOS="1248" VPOS="3254" WIDTH="3546" HEIGHT="130" BASELINE="1252 3340 4794 3323" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 3340 1252 3366 3017 3384 3021 3384 3216 3362 4755 3375 4760 3375 4764 3375 4768 3375 4794 3353 4794 3323 4786 3267 2137 3254 2132 3254 1890 3276 1274 3258 1270 3258 1265 3258 1261 3258 1261 3263 1248 3271 1252 3340"/>
+                        </Shape>
+                        <String CONTENT="families were hunting and fishing. Once when I was present at a contest"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l20" HPOS="1248" VPOS="3366" WIDTH="3542" HEIGHT="126" BASELINE="1252 3462 4790 3444" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 3462 1252 3492 4786 3475 4790 3444 4781 3388 3936 3366 3932 3366 3927 3366 3867 3392 1248 3392 1252 3462"/>
+                        </Shape>
+                        <String CONTENT="between two boys, a Tungus and a Koryak, with their bodies stripped to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l21" HPOS="1248" VPOS="3496" WIDTH="3542" HEIGHT="135" BASELINE="1252 3583 4790 3561" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 3583 1252 3609 1504 3631 1508 3631 1513 3631 1517 3631 1547 3609 1777 3626 1781 3626 2228 3605 2336 3626 2341 3626 2345 3626 2349 3626 2380 3605 2536 3622 2540 3622 3199 3600 3281 3622 3286 3622 3290 3622 3294 3622 3377 3596 3520 3618 3524 3618 3632 3596 3914 3618 3919 3618 3923 3618 3979 3596 4070 3618 4075 3618 4079 3618 4330 3592 4374 3613 4378 3613 4382 3618 4738 3618 4738 3613 4742 3613 4790 3587 4790 3561 4781 3505 1972 3496 1968 3496 1963 3496 1907 3518 1382 3501 1378 3501 1248 3522 1252 3583"/>
+                        </Shape>
+                        <String CONTENT="waist, I was struck by the whiteness of the body of the Tungus boy com-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l22" HPOS="1244" VPOS="3596" WIDTH="3546" HEIGHT="152" BASELINE="1248 3704 4790 3678" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 3704 1248 3748 4786 3713 4790 3678 4781 3622 4369 3596 4365 3596 4361 3596 4356 3596 4326 3622 4079 3622 4040 3600 4036 3600 4031 3600 4027 3600 3875 3622 3823 3600 3819 3600 3815 3600 3810 3600 3758 3622 3645 3600 3641 3600 3637 3600 3541 3626 3424 3605 3420 3605 3416 3605 3411 3605 3381 3631 3099 3631 3047 3605 3043 3605 3039 3605 3034 3605 3030 3605 2986 3631 2575 3609 2570 3609 1981 3635 1838 3613 1833 3613 1829 3613 1825 3613 1781 3639 1473 3618 1469 3618 1244 3644 1248 3704"/>
+                        </Shape>
+                        <String CONTENT="pared with that of the Koryak. The photograph which I took then illustrates"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l23" HPOS="1244" VPOS="3726" WIDTH="1998" HEIGHT="134" BASELINE="1248 3813 3242 3821" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 3813 1244 3847 1261 3860 1265 3860 1270 3860 1274 3860 3238 3847 3242 3821 3242 3752 3208 3730 3203 3730 3199 3730 3195 3730 3095 3752 2991 3730 2986 3730 2583 3752 2375 3730 2371 3730 2267 3752 2189 3726 2184 3726 2180 3726 2176 3726 2171 3726 2141 3748 2102 3726 2098 3726 2093 3726 2089 3726 2002 3752 1647 3752 1625 3730 1625 3726 1621 3726 1617 3726 1612 3726 1248 3743 1248 3813"/>
+                        </Shape>
+                        <String CONTENT="this difference well (see Plate XVIII, Fig. 2)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l24" HPOS="1460" VPOS="3852" WIDTH="3330" HEIGHT="117" BASELINE="1465 3934 4790 3925" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1465 3934 1465 3969 4786 3969 4790 3925 4781 3869 1486 3852 1482 3852 1478 3852 1473 3852 1473 3856 1460 3865 1465 3934"/>
+                        </Shape>
+                        <String CONTENT="I was often struck by the light color of the skin of the Tungus (at least,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l25" HPOS="1244" VPOS="3969" WIDTH="3546" HEIGHT="125" BASELINE="1248 4060 4790 4042" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 4060 1248 4094 4786 4077 4790 4042 4781 3986 3017 3969 3013 3969 2882 3990 1287 3977 1283 3977 1278 3977 1274 3977 1244 3990 1248 4060"/>
+                        </Shape>
+                        <String CONTENT="the northern members of the tribes with whom I came in contact), particularly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l26" HPOS="1244" VPOS="4086" WIDTH="3546" HEIGHT="121" BASELINE="1248 4177 4790 4160" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 4177 1248 4207 4786 4190 4790 4160 4781 4103 3026 4086 3021 4086 3017 4086 3013 4086 2986 4108 2150 4090 2145 4090 2141 4090 2076 4112 1330 4094 1326 4094 1322 4094 1244 4116 1248 4177"/>
+                        </Shape>
+                        <String CONTENT="of their women and children. When I examined their skin closer, and com-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l27" HPOS="1248" VPOS="4212" WIDTH="3546" HEIGHT="147" BASELINE="1252 4303 4794 4281" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 4303 1252 4359 1408 4329 2848 4324 2969 4346 2973 4346 2978 4346 3021 4324 3047 4346 3052 4346 3056 4346 3060 4350 3290 4350 3290 4346 3468 4320 4690 4337 4695 4337 4699 4337 4794 4311 4794 4281 4786 4220 1985 4212 1981 4212 1976 4212 1907 4233 1478 4216 1473 4216 1248 4238 1252 4303"/>
+                        </Shape>
+                        <String CONTENT="pared it with mine or with that of my European fellow-travellers, I discovered"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l28" HPOS="1244" VPOS="4324" WIDTH="3542" HEIGHT="126" BASELINE="1248 4415 4786 4402" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 4415 1248 4450 4781 4450 4786 4402 4777 4346 3606 4324 3602 4324 3598 4324 3520 4346 2692 4329 2687 4329 2414 4350 1296 4333 1291 4333 1287 4333 1244 4350 1248 4415"/>
+                        </Shape>
+                        <String CONTENT="that the Tungus skin is actually a light yellow (the color of a lemon-rind),"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l29" HPOS="1244" VPOS="4441" WIDTH="3542" HEIGHT="126" BASELINE="1248 4541 4786 4524" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 4541 1248 4567 4781 4554 4786 4524 4777 4467 4656 4441 4651 4441 4647 4441 4569 4463 4439 4441 4434 4441 4430 4441 4426 4441 4391 4467 4114 4467 3906 4441 3901 4441 3897 4441 3893 4441 3862 4467 3663 4446 3658 4446 3247 4467 3112 4446 3108 4446 3104 4446 3008 4472 2930 4450 2926 4450 2921 4450 2917 4450 2852 4472 2644 4450 2640 4450 2492 4472 2197 4450 2193 4450 2189 4450 2184 4450 2154 4472 1998 4454 1994 4454 1244 4480 1248 4541"/>
+                        </Shape>
+                        <String CONTENT="or even somewhat lighter, while the skin of northern Europeans is of a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l30" HPOS="1244" VPOS="4563" WIDTH="1469" HEIGHT="130" BASELINE="1248 4662 2713 4649" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 4662 1248 4693 2713 4675 2713 4649 2705 4589 2254 4563 2250 4563 2245 4563 2241 4563 2206 4589 1261 4571 1257 4571 1252 4571 1248 4571 1248 4576 1244 4576 1248 4662"/>
+                        </Shape>
+                        <String CONTENT="bluish-milky or rosy-white color."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l31" HPOS="1469" VPOS="4706" WIDTH="3325" HEIGHT="125" BASELINE="1473 4779 4794 4762" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1473 4779 1473 4831 1669 4805 1911 4827 1916 4827 2531 4801 3125 4818 3130 4818 3255 4797 3455 4797 3481 4818 3485 4818 3489 4818 3494 4818 3845 4797 3888 4818 3893 4818 3897 4818 4196 4792 4742 4814 4747 4814 4751 4814 4755 4814 4794 4788 4794 4762 4786 4706 1469 4706 1473 4779"/>
+                        </Shape>
+                        <String CONTENT="The bright-red cheeks so often seen on young Tungus women are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l32" HPOS="1239" VPOS="4814" WIDTH="3551" HEIGHT="130" BASELINE="1244 4905 4790 4883" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 4905 1244 4944 4786 4909 4790 4883 4781 4823 1950 4814 1946 4814 1239 4840 1244 4905"/>
+                        </Shape>
+                        <String CONTENT="particularly misleading as to the character of their complexion. The greater"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l33" HPOS="1239" VPOS="4935" WIDTH="3551" HEIGHT="130" BASELINE="1244 5022 4790 5000" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 5022 1244 5065 4786 5031 4790 5000 4781 4935 2024 4935 2020 4935 1859 4957 1413 4940 1408 4940 1239 4961 1244 5022"/>
+                        </Shape>
+                        <String CONTENT="part of the northern Tungus seen by me were of a dark-yellow or dull"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l34" HPOS="1244" VPOS="5065" WIDTH="542" HEIGHT="117" BASELINE="1248 5126 1786 5139" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 5126 1244 5165 1270 5182 1274 5182 1278 5182 1283 5182 1781 5169 1786 5139 1781 5078 1248 5065 1248 5126"/>
+                        </Shape>
+                        <String CONTENT="earthy hue."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l35" HPOS="1469" VPOS="5182" WIDTH="3325" HEIGHT="100" BASELINE="1473 5252 4794 5239" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1473 5252 1473 5282 4790 5273 4794 5239 4786 5182 1469 5182 1473 5252"/>
+                        </Shape>
+                        <String CONTENT="The above description of the color of the Koryak skin is as accurate as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l36" HPOS="1239" VPOS="5282" WIDTH="2289" HEIGHT="121" BASELINE="1244 5373 3528 5364" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 5373 1244 5403 3524 5395 3528 5364 3520 5304 3312 5282 3307 5282 3303 5282 3221 5304 3169 5282 3164 5282 3160 5282 3156 5282 3065 5304 2973 5282 2969 5282 2965 5282 2817 5304 2765 5282 2761 5282 2757 5282 2752 5282 2748 5282 2718 5308 2544 5308 2436 5282 2432 5282 2427 5282 2358 5308 2276 5286 2271 5286 2267 5286 2263 5286 2258 5286 2228 5308 2076 5286 2072 5286 1829 5308 1677 5286 1673 5286 1443 5308 1382 5286 1378 5286 1374 5286 1369 5286 1326 5308 1274 5286 1270 5286 1265 5286 1261 5286 1257 5286 1239 5295 1244 5373"/>
+                        </Shape>
+                        <String CONTENT="it is possible to give it without the aid of tables."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l37" HPOS="1469" VPOS="5421" WIDTH="3321" HEIGHT="104" BASELINE="1473 5490 4790 5481" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1473 5490 1473 5525 4786 5520 4790 5481 4777 5421 1469 5421 1473 5490"/>
+                        </Shape>
+                        <String CONTENT="The tribes with whom some branches of the Koryak formerly intermarried,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l38" HPOS="1244" VPOS="5525" WIDTH="3542" HEIGHT="125" BASELINE="1248 5616 4786 5598" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 5616 1248 5650 4781 5642 4786 5598 4777 5542 3065 5525 3060 5525 2085 5551 1387 5533 1382 5533 1244 5555 1248 5616"/>
+                        </Shape>
+                        <String CONTENT="and do even at present, are the Chukchee, Kamchadal, Tungus, Russians,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l39" HPOS="1257" VPOS="5659" WIDTH="3533" HEIGHT="108" BASELINE="1261 5737 4790 5720" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 5737 1261 5767 4786 5750 4790 5720 4781 5659 1257 5659 1261 5737"/>
+                        </Shape>
+                        <String CONTENT="Yakut, Chuvantzy, and Yukaghir. The Reindeer Koryak of the Palpal, at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l40" HPOS="1248" VPOS="5772" WIDTH="3542" HEIGHT="117" BASELINE="1252 5858 4790 5841" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 5858 1252 5889 4786 5871 4790 5841 4781 5780 1291 5772 1287 5772 1283 5772 1278 5772 1248 5785 1252 5858"/>
+                        </Shape>
+                        <String CONTENT="the southern border of the Chukchee territory, intermarry mainly with the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l41" HPOS="1244" VPOS="5880" WIDTH="3546" HEIGHT="139" BASELINE="1248 5980 4790 5958" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 5980 1248 6006 2622 6019 2627 6019 2969 5997 3047 6019 3052 6019 3056 6019 3173 5997 3333 6019 3338 6019 4257 5988 4716 6010 4721 6010 4725 6010 4790 5984 4790 5958 4781 5897 3372 5880 3368 5880 3364 5880 3359 5880 3329 5902 2674 5884 2670 5884 2666 5884 2661 5884 2661 5889 2640 5906 1283 5893 1278 5893 1274 5893 1270 5893 1244 5906 1248 5980"/>
+                        </Shape>
+                        <String CONTENT="Chukchee. In northern Kamchatka the Maritime Koryak have long inter-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l42" HPOS="1452" VPOS="6036" WIDTH="3338" HEIGHT="104" BASELINE="1456 6105 4790 6088" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 6105 1456 6140 4786 6123 4790 6088 4777 6036 1452 6049 1456 6105"/>
+                        </Shape>
+                        <String CONTENT="¹ It is of interest to note that the conqueror of Kamchatka, Atlassoff, in his report, characterized the Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l43" HPOS="1252" VPOS="6123" WIDTH="3538" HEIGHT="91" BASELINE="1257 6183 4790 6175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 6183 1257 6214 4790 6209 4790 6175 4777 6123 1252 6127 1257 6183"/>
+                        </Shape>
+                        <String CONTENT="as a bearded people. Barrett-Hamilton and Jones (A Visit to Karaginski Island, Kamchatka [Geographical Journal,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l44" HPOS="1252" VPOS="6196" WIDTH="3534" HEIGHT="109" BASELINE="1257 6266 4786 6248" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 6266 1257 6305 4781 6292 4786 6248 4773 6196 1252 6209 1257 6266"/>
+                        </Shape>
+                        <String CONTENT="London, 1898, Vol. XII, p. 290]) tell that some of the men of the Karagha village were bearded, and they regard"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-038_l45" HPOS="1252" VPOS="6292" WIDTH="1401" HEIGHT="95" BASELINE="1252 6344 2653 6344" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 6344 1252 6387 2653 6387 2653 6344 2653 6292 1252 6292 1252 6344"/>
+                        </Shape>
+                        <String CONTENT="this as due to a mixture with Russian blood."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

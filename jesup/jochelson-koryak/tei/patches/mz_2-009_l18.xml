@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="2-009" first="mz_2-009_l18" last="corr_2-009-4398-4070" seen="60bbfea4eb" status="proposed" by="model:claude-opus-5-6" note="Monthly mean temperatures at Gishiginsk: month, 1901, 1902, against dot leaders; the last row, under a rule, is the annual mean.">
+  <table>
+    <row role="label"><cell/><cell>1901.</cell><cell>1902.</cell></row>
+    <row><cell>January</cell><cell>—26.0</cell><cell>—22.8</cell></row>
+    <row><cell>February</cell><cell>—22.1</cell><cell>—27.6</cell></row>
+    <row><cell>March</cell><cell>—16.2</cell><cell>—17.9</cell></row>
+    <row><cell>April</cell><cell>— 4.4</cell><cell>— 9.6</cell></row>
+    <row><cell>May</cell><cell>1.7</cell><cell>0.1</cell></row>
+    <row><cell>June</cell><cell>7.8</cell><cell>9.4</cell></row>
+    <row><cell>July</cell><cell>13.2</cell><cell>12.1</cell></row>
+    <row><cell>August</cell><cell>12.0</cell><cell>10.6</cell></row>
+    <row><cell>September</cell><cell>4.0</cell><cell>3.0</cell></row>
+    <row><cell>October</cell><cell>— 4.5</cell><cell>—11.1</cell></row>
+    <row><cell>November</cell><cell>—14.1</cell><cell>—19.1</cell></row>
+    <row><cell>December</cell><cell>—14.9</cell><cell>—23.8</cell></row>
+    <row><cell>Mean annual temperature</cell><cell>— 5.2</cell><cell>— 8.0</cell></row>
+  </table>
+</patch>

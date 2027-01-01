@@ -1,0 +1,251 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "30"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "turned inside out as soon as he began to laugh, and who is considered a"
+  },
+  "3": {
+   "text": "ludicrous figure."
+  },
+  "4": {
+   "text": "Although, on the whole, the word “kala” denotes all powers harmful to",
+   "native": "kala",
+   "meaning": {
+    "kala": "all powers harmful to man, and all that is evil in nature"
+   }
+  },
+  "5": {
+   "text": "man, and all that is evil in nature, there are numbers of objects and beings"
+  },
+  "6": {
+   "text": "known under the name of “kalak” or “kamak” that do not belong to the",
+   "native": "kalak kamak"
+  },
+  "7": {
+   "text": "class of evil spirits. Thus, the guardian spirits of the Koryak shamans, and"
+  },
+  "8": {
+   "text": "some varieties of guardians of the village, of the family, or of individuals, are"
+  },
+  "9": {
+   "text": "called by this name. These will be discussed later on.¹"
+  },
+  "10": {
+   "text": "“OWNERS” AND OTHER SUPERNATURAL BEINGS. — Another class of super-"
+  },
+  "11": {
+   "text": "natural beings are known as Owners or Masters (Eˊtɪn). They represent the",
+   "native": "Eˊtɪn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "Eˊtɪn": "Owners or Masters"
+   },
+   "as_typed": "natural beings are known as Owners or Masters ({?E'ti_n}). They represent the"
+  },
+  "12": {
+   "text": "idea of a more or less powerful being who is the “owner” of an object, who"
+  },
+  "13": {
+   "text": "resides in the object. Among the Koryak the conception is not well developed."
+  },
+  "14": {
+   "text": "It seems to me that this conception belongs to a stage of religious conscious-"
+  },
+  "15": {
+   "text": "ness higher than that of the Koryak, among whom it is not yet differentiated"
+  },
+  "16": {
+   "text": "from a lower animistic view of nature. The conception of “masters” residing,"
+  },
+  "17": {
+   "text": "under the name of inua (“its man”), within things, or phenomena of nature,",
+   "native": "inua",
+   "meaning": {
+    "inua": "its man"
+   },
+   "language": {
+    "inua": "ypk"
+   }
+  },
+  "18": {
+   "text": "is quite clear among the Eskimo, is well developed with the Yukaghir (they"
+  },
+  "19": {
+   "text": "call their “owners” poˊgil), and is especially developed among the Siberian",
+   "native": "poˊgil",
+   "resolved": "ˊ = U+02CA",
+   "doubt": {
+    "poˊgil": "poˊg̣il (g with dot below)"
+   },
+   "meaning": {
+    "poˊgil": "owners"
+   },
+   "language": {
+    "poˊgil": "yux"
+   },
+   "as_typed": "call their “owners” {?po'gil}), and is especially developed among the Siberian",
+   "second": {
+    "30": {
+     "read": "poˊgil),",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "32": {
+     "read": "poˊgil),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "20": {
+   "text": "tribes with typical Asiatic culture. Among the Yakut the “masters” are called"
+  },
+  "21": {
+   "text": "iˊčči; and the word eˊcen or iˊčin is used in the same sense among the Buryat.",
+   "native": "iˊčči eˊcen iˊčin",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "meaning": {
+    "iˊčči": "masters",
+    "eˊcen": "same sense",
+    "iˊčin": "same sense"
+   },
+   "language": {
+    "iˊčči": "sah"
+   },
+   "as_typed": "{?i'c^c^i}; and the word {?e'cen} or {?i'c^in} is used in the same sense among the Buryat."
+  },
+  "22": {
+   "text": "According to the idea prevalent among all these tribes, every object — or at"
+  },
+  "23": {
+   "text": "least every important natural object — has a spirit-owner residing within it."
+  },
+  "24": {
+   "text": "I have been unable to observe a clear conception of this kind among the"
+  },
+  "25": {
+   "text": "Koryak."
+  },
+  "26": {
+   "text": "The following data are characteristic of the notions of the Koryak: —"
+  },
+  "27": {
+   "text": "One Reindeer Koryak from the Taigonos Peninsula, who had gone to"
+  },
+  "28": {
+   "text": "the seashore in the beginning of summer to hunt seals and to fish, offered a"
+  },
+  "29": {
+   "text": "reindeer as a sacrifice to the sea. The Koryak for “sea” is aˊñqa; and for",
+   "native": "aˊñqa",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "aˊñqa": "sea"
+   },
+   "language": {
+    "aˊñqa": "kpy"
+   },
+   "as_typed": "reindeer as a sacrifice to the sea. The Koryak for “sea” is {?a'n~qa}; and for",
+   "as_printed": {
+    "aˊñqa": "aˊñqa, no final n"
+   },
+   "second": {
+    "84": {
+     "read": "aˊñqa;",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "“master of the sea,” añqaˊken-etɪˊnvɪlaᵋn. I asked him whether he offered his",
+   "native": "añqaˊken-etɪˊnvɪlaᵋn",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ᵋ = U+1D4B",
+   "meaning": {
+    "añqaˊken-etɪˊnvɪlaᵋn": "master of the sea"
+   },
+   "language": {
+    "añqaˊken-etɪˊnvɪlaᵋn": "kpy"
+   },
+   "as_typed": "“master of the sea,” {an~qa'ken-eti_'nvi_lae_1n}. I asked him whether he offered his"
+  },
+  "31": {
+   "text": "sacrifice to the sea, or to the master of the sea. He did not understand the"
+  },
+  "32": {
+   "text": "question at first. Apparently he had never thought about it, and very likely"
+  },
+  "33": {
+   "text": "the two conceptions were confused in his mind. After a little while, however,"
+  },
+  "34": {
+   "text": "he replied, “I don’t know. We say, ‘sea’ and ‘owner of the sea:’ it is just"
+  },
+  "35": {
+   "text": "the same.” At the same time I was told by the Koryak of other places that",
+   "second": {
+    "96": {
+     "read": "that",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "the owner of the sea is a woman; while others considered the sea itself as a"
+  },
+  "37": {
+   "text": "woman. The Crab (Tokoˊyoto) is considered to be the deity of the sea, along",
+   "native": "Tokoˊyoto",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Tokoˊyoto": "The Crab"
+   },
+   "as_typed": "woman. The Crab ({?Toko'yoto}) is considered to be the deity of the sea, along"
+  },
+  "38": {
+   "text": "the North Pacific coast; and, according to Mr. Bogoras, the Koryak of Kamchatka"
+  },
+  "39": {
+   "text": "consider the crab Aˊvvi as such.²",
+   "native": "Aˊvvi",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Aˊvvi": "the crab"
+   },
+   "language": {
+    "Aˊvvi": "kpy"
+   },
+   "as_typed": "consider the crab {?A'vvi} as such.²"
+  },
+  "40": {
+   "text": "I have received similar incoherent replies when inquiring about the so-"
+  },
+  "41": {
+   "text": "called apaˊpel (from aˊpa, “father” in the Kamenskoye dialect, “grandfather”",
+   "native": "apaˊpel aˊpa",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "aˊpa": "“father” in the Kamenskoye dialect, “grandfather” in the Paren dialect"
+   },
+   "breakdown": {
+    "apaˊpel": "from aˊpa"
+   },
+   "as_typed": "called {apa'pel} (from {a'pa}, “father” in the Kamenskoye dialect, “grandfather”"
+  },
+  "42": {
+   "text": "in the Paren dialect). Certain hills, capes, and cliffs are called by this name."
+  },
+  "43": {
+   "text": "¹ See p. 36."
+  },
+  "44": {
+   "text": "² See Tale 134."
+  }
+ }
+}

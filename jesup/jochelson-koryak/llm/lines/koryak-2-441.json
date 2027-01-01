@@ -192,5 +192,9 @@
   {"op": "add", "box": [4470, 4945, 4660, 5040], "id": "corr_2-441-4945-4470", "by": "model:claude-sonnet-5-6"},
   {"op": "add", "box": [4470, 5052, 4660, 5145], "id": "corr_2-441-5052-4470", "by": "model:claude-sonnet-5-6"},
   {"op": "add", "box": [4470, 5265, 4660, 5360], "id": "corr_2-441-5265-4470", "by": "model:claude-sonnet-5-6"},
-  {"op": "add", "box": [4470, 5485, 4660, 5580], "id": "corr_2-441-5485", "by": "model:claude-sonnet-5-6"}
+  {"op": "add", "box": [4470, 5485, 4660, 5580], "id": "corr_2-441-5485", "by": "model:claude-sonnet-5-6"},
+  {"op": "box", "line": [1404, 2587, 3690, 2708], "to": [1235, 2587, 3690, 2708], "note": "the row's number, 5., was outside the box", "by": "model:claude-opus-5-6"},
+  {"op": "move", "line": [3789, 1802, 4023, 1893], "before": [4231, 1694, 4595, 1789], "note": "scan: Total Cost. is one heading of two lines", "by": "model:claude-opus-5-6"},
+  {"op": "move", "line": [4150, 2285, 4335, 2385], "before": [4500, 2270, 4625, 2392], "note": "scan: 4 rubles stand left of 86 kopeks", "by": "model:claude-opus-5-6"},
+  {"op": "move", "line": [4150, 5160, 4335, 5255], "before": [4517, 5152, 4595, 5256], "note": "scan: the dash for rubles stands left of 10 kopeks", "by": "model:claude-opus-5-6"}
 ]}

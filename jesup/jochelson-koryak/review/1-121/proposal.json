@@ -1,0 +1,171 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "89"
+  },
+  "2": {
+   "text": "On the day when the bear is equipped for the home journey, the Maritime"
+  },
+  "3": {
+   "text": "Koryak prepare puddings for it, travelling-provisions, just as has been described"
+  },
+  "4": {
+   "text": "in connection with the whale festival. They plait a grass bag, and put the"
+  },
+  "5": {
+   "text": "puddings into it. The Reindeer Koryak slaughter a reindeer for the bear,"
+  },
+  "6": {
+   "text": "cook all the meat, and pack it in a grass bag. The bear-skin is filled with"
+  },
+  "7": {
+   "text": "grass, taken out and carried around the house, following the course of the"
+  },
+  "8": {
+   "text": "sun, and then sent away in the direction of the rising sun. The fact that"
+  },
+  "9": {
+   "text": "the bear is sent toward morning dawn indicates that the Koryak consider the"
+  },
+  "10": {
+   "text": "spirit of the bear as benevolent. The stuffed bear and the bag are put on"
+  },
+  "11": {
+   "text": "the platform of the storehouse; and after a few days the skin is taken back"
+  },
+  "12": {
+   "text": "to be tanned, and the puddings are eaten."
+  },
+  "13": {
+   "text": "The Wolf Festival. — After having killed a wolf, the Maritime Koryak"
+  },
+  "14": {
+   "text": "take off its skin, together with the head, just as they proceed with the bear;"
+  },
+  "15": {
+   "text": "then they place near the hearth a pointed stick, and tie an arrow, called"
+  },
+  "16": {
+   "text": "iᵋˊlhun or eᵋˊḷg̣oi, to it, or drive the arrow into the ground at its butt-end.¹",
+   "native": "iᵋˊlhun eᵋˊḷg̣oi",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | ḷ = l+U+0323 | g̣ = g+U+0323",
+   "as_typed": "{?ie_1'lhun} or {?ee_1'l.g.oi}, to it, or drive the arrow into the ground at its butt-end.¹",
+   "second": {
+    "4": {
+     "read": "iᵋˊlhun",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "19": {
+     "read": "eᵋˊḷg̣oi,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "One of the men puts on the wolf’s skin and walks around the hearth, while"
+  },
+  "18": {
+   "text": "another member of the family beats the drum. The wolf festival is called"
+  },
+  "19": {
+   "text": "eᵋḷhōˊg̣ɪčñɪn; that is, “wolf-stick festival.”",
+   "native": "eᵋḷhōˊg̣ɪčñɪn",
+   "resolved": "ᵋ = U+1D4B | ḷ = l+U+0323 | ō = o+U+0304 | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | č = c+U+030C | ñ = n+U+0303",
+   "meaning": {
+    "eᵋḷhōˊg̣ɪčñɪn": "“wolf-stick festival.”"
+   },
+   "as_typed": "{?ee_1l.ho='g.i_c^n~i_n}; that is, “wolf-stick festival.”",
+   "second": {
+    "14": {
+     "read": "eᵋḷhōˊg̣ɪčñɪn;",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "20": {
+   "text": "The meaning of this ceremony is obscure. I have been unable to get"
+  },
+  "21": {
+   "text": "any explanation from the Koryak with reference to it. “Our forefathers did"
+  },
+  "22": {
+   "text": "this way,” is all they say. I have found no direct indications of the existence"
+  },
+  "23": {
+   "text": "of totemism among the Koryak; but the wearing of the skin of the wolf and"
+  },
+  "24": {
+   "text": "of the bear during these festivals may be compared to certain features of"
+  },
+  "25": {
+   "text": "totemistic festivals, in which some members of the family or clan represent"
+  },
+  "26": {
+   "text": "the totem by putting on its skin."
+  },
+  "27": {
+   "text": "The wolf festival differs from the bear festival in the absence of the"
+  },
+  "28": {
+   "text": "equipment for the home journey. The reason is this, that the bear is sent"
+  },
+  "29": {
+   "text": "home with much ceremony, to secure successful bear-hunting in the future,"
+  },
+  "30": {
+   "text": "bear’s meat being considered a delicacy, while the festival serves at the same"
+  },
+  "31": {
+   "text": "time to protect the people from the wrath of the slain animal and its relatives."
+  },
+  "32": {
+   "text": "The wolf, on the other hand, does not serve as food, but is only a danger"
+  },
+  "33": {
+   "text": "to the traveller in the desert. He is dangerous, not in his visible, animal"
+  },
+  "34": {
+   "text": "state, — for the northern wolves, as a rule, are afraid of men, — but in his"
+  },
+  "35": {
+   "text": "invisible, anthropomorphic form. According to the Koryak conception, the"
+  },
+  "36": {
+   "text": "wolf is a rich reindeer-owner and the powerful master of the tundra. A traveller"
+  },
+  "37": {
+   "text": "who has lost his way may stray into a settlement of wolves, and become their"
+  },
+  "38": {
+   "text": "prey. The wolves avenge themselves particularly on those that hunt them.²"
+  },
+  "39": {
+   "text": "The Reindeer Koryak have still more reason to fear wolves, since their herds"
+  },
+  "40": {
+   "text": "are always exposed to their dangerous attacks. According to the conception"
+  },
+  "41": {
+   "text": "of the Reindeer Koryak, the wolf is a powerful shaman, and he is regarded"
+  },
+  "42": {
+   "text": "as an evil spirit hostile to the reindeer, and roaming all over the earth. In"
+  },
+  "43": {
+   "text": "¹ See p. 43."
+  },
+  "44": {
+   "text": "² Tale 84."
+  },
+  "45": {
+   "text": "12—JESUP NORTH PACIFIC EXPED., VOL. VI."
+  }
+ }
+}

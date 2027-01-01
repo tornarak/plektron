@@ -1,0 +1,16 @@
+{
+  "ref": "2-148",
+  "reviewed": {
+    "file": "mz/zones/koryak-2-148.xml",
+    "bands_sha256": "c9052c6daeb83817eb7d22f6803d2f3959cad5389640363c12e697e4be27f2db",
+    "lines_sha256": "6f24a147a803735256e43aafe4dc24172a1735acdd481602cb5a720e0e6e7584"
+  },
+  "bands": 4,
+  "edits": [
+    {"op": "split", "line": 31, "label": "MainZone-P", "why": "line 31 ('4. The Amur Harness. —') starts at x=1421, indented ~225 px like line 7: the run-in heading and dash open the paragraph's own first line, a new MainZone-P; lines 7-30 are a different paragraph."},
+    {"op": "split", "line": 24, "label": "MainZone-Continued", "why": "line 24 ('shoulders, but mainly with its chest.') resumes the sentence of line 23 below the figure and at x=1196 is flush, no opening indent: the text that goes on after a figure is a band of its own, MainZone-Continued, even in mid-sentence."},
+    {"op": "split", "line": 8, "label": "MainZone-Continued", "why": "line 8 ('as follows: ...') begins the short-measure text set beside the figure (x=2700 against 1196 full measure) and is not indented, continuing the paragraph from line 7: text beside a figure is one band, MainZone-Continued."}
+  ],
+  "notes": [],
+  "questions": []
+}

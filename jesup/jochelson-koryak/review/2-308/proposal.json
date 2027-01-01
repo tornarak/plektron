@@ -1,0 +1,188 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "642"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "expedition, expresses views in harmony with Professor Koganei’s.¹ Of the"
+  },
+  "3": {
+   "text": "recent works devoted to this question, one of especial interest is Professor"
+  },
+  "4": {
+   "text": "Koganei’s excellent article, “Ueber die Urbewohner Japans.”²",
+   "second": {
+    "92": {
+     "read": "Japans.”²",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "I can touch upon this question only so far as it bears upon pottery."
+  },
+  "6": {
+   "text": "On the one hand, remnants of primitive pottery have been discovered on"
+  },
+  "7": {
+   "text": "the Chukchee Peninsula, in Baron Korff’s Bay,³ in Kamchatka, on the coasts"
+  },
+  "8": {
+   "text": "of the Okhotsk Sea and its bays, on the Kurilian Islands, at the mouth of"
+  },
+  "9": {
+   "text": "the Amur, on the islands Saghalin and Yezo; on the other hand, the Eskimo"
+  },
+  "10": {
+   "text": "of northwestern America even now make clay pots, and have left traces of"
+  },
+  "11": {
+   "text": "this art which existed among them in the past.⁴",
+   "second": {
+    "93": {
+     "read": "past.⁴",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "Whether pottery was known to the Aleut, we do not know as yet."
+  },
+  "13": {
+   "text": "Veniaminoff says that the clay vessels he saw among the Aleut had been"
+  },
+  "14": {
+   "text": "obtained by them from the Russians.⁵ In the description of the articles found"
+  },
+  "15": {
+   "text": "by Dall⁶ in the grave caves of the Aleut, we find no remains of clay vessels;"
+  },
+  "16": {
+   "text": "but until archæological investigations have been undertaken in the Aleutian"
+  },
+  "17": {
+   "text": "Islands, it cannot be asserted that pottery was unknown to the Aleut."
+  },
+  "18": {
+   "text": "Judging by the results of our expedition, the Indians of the North Pacific"
+  },
+  "19": {
+   "text": "coast never had pottery.⁷",
+   "second": {
+    "82": {
+     "read": "pottery.⁷",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "20": {
+   "text": "Territorially speaking, we have thus found, so far, that pottery in its"
+  },
+  "21": {
+   "text": "primitive stage was widespread on the northern coasts of the Pacific Ocean"
+  },
+  "22": {
+   "text": "from the islands of Japan around almost to the coast strip of southern Alaska."
+  },
+  "23": {
+   "text": "¹ See Berthold Laufer, Die Angeblichen Urvölker von Yezo und Sakhalin (Centralblatt für Anthropologie,"
+  },
+  "24": {
+   "text": "Ethnologie und Urgeschichte, Jena, 1900, Band V, Heft 6)."
+  },
+  "25": {
+   "text": "² Mittheilungen der deutschen Gesellschaft für Natur- und Völkerkunde Ostasiens, Tokio, 1903, IX, pp. 297--330.",
+   "second": {
+    "96": {
+     "read": "297--330.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "³ Bogoras (The Chukchee, Vol. VII of this series, p. 186) says that certain potsherds found by him in the"
+  },
+  "27": {
+   "text": "ancient “jaw-bone houses” are thinner than the above-mentioned clay lamps and kettles, and point to another type"
+  },
+  "28": {
+   "text": "of clay pots in the past."
+  },
+  "29": {
+   "text": "⁴ Thus we have Baron Wrangell’s statements of the beginnings of the nineteenth century, that the Eskimo in"
+  },
+  "30": {
+   "text": "Alaska made pots (Wrangell, Statist. und ethnog. Nachrichten über die Russischen Besitzungen an der Nordwestküste"
+  },
+  "31": {
+   "text": "von Amerika, St. Petersburg, 1839, p. 147); Dall’s information concerning the seventies of the last century (Dall, Alaska"
+  },
+  "32": {
+   "text": "and its Resources, London, 1870, p. 218) and the present-day information of Nelson (Nelson, The Eskimo about"
+  },
+  "33": {
+   "text": "Bering Strait, pp. 201, 202). Concerning the inhabitants of the island Kadyak, we possess the following information,"
+  },
+  "34": {
+   "text": "dating from the beginning of the last century: “From clay they make fire-pots, in which they melt whale fat."
+  },
+  "35": {
+   "text": "Formerly they could also bake pots, but now this art is lost, possibly for the reason that they found our kettles"
+  },
+  "36": {
+   "text": "more convenient” (see Voyages to America of the Naval Officers, Khvostoff and Davydoff, St. Petersburg, 1812,"
+  },
+  "37": {
+   "text": "Vol. II, p. 104). Krasheninnikoff (II, p. 305) states that the Konyag of Kadyak cooked meat in clay pots. At"
+  },
+  "38": {
+   "text": "the end of the last century Murdoch found on Point Barrow fragments of pottery which, according to him, existed"
+  },
+  "39": {
+   "text": "earlier than iron kettles (Murdoch, pp. 91, 92). G. B. Gordon, in his Notes on the Western Eskimo (Transactions"
+  },
+  "40": {
+   "text": "of the Department of Archæology, University of Pennsylvania, 1906, Vol. II, Part I, p. 83), based on data collected"
+  },
+  "41": {
+   "text": "by the expedition sent to Alaska in the summer of 1905 by the Museum of the University of Pennsylvania, states"
+  },
+  "42": {
+   "text": "that at present the art of pottery has died out among the western Eskimo, but the older people still remember the"
+  },
+  "43": {
+   "text": "time when lamps and cooking-vessels were made of clay. Plates XXIII and XXIV of the same paper show different"
+  },
+  "44": {
+   "text": "types of clay vessels of the western Eskimo."
+  },
+  "45": {
+   "text": "⁵ Veniaminoff, Notes on the Unalashka District, Part II, p. 239."
+  },
+  "46": {
+   "text": "⁶ Dall, On the Remains of Prehistoric Man obtained from Caves in the Catherine Archipelago, Alaska Terri-"
+  },
+  "47": {
+   "text": "tory and especially from the Caves of the Aleutian Islands (Smithsonian Contributions to Knowledge, 1878, Vol. XXII)."
+  },
+  "48": {
+   "text": "⁷ This conclusion is based on the results of the excavations made by Mr. Smith at the mouth of the Fraser"
+  },
+  "49": {
+   "text": "River, in the southern part of Vancouver Island, and on the coast of Washington; but it would be very important"
+  },
+  "50": {
+   "text": "to extend the archæologic investigations also to other parts of the coast-line between the Alaskan Eskimo and"
+  },
+  "51": {
+   "text": "Columbia River and the interior Athapascans, in order to draw a final conclusion."
+  }
+ }
+}

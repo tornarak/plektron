@@ -1,0 +1,179 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-363.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-363.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-363" HPOS="1187" VPOS="1178" WIDTH="3564" HEIGHT="5231"><TextLine ID="mz_2-363_l2" HPOS="2384" VPOS="1191" WIDTH="1209" HEIGHT="104" BASELINE="2384 1261 3593 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2384 1261 2384 1295 3593 1291 3593 1261 3593 1191 2384 1191 2384 1261"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-363_l1" HPOS="4556" VPOS="1178" WIDTH="160" HEIGHT="117" BASELINE="4560 1256 4716 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4643 1178 4599 1178 4560 1178 4556 1178 4560 1256 4560 1291 4708 1295 4716 1252 4708 1183 4673 1178 4643 1178"/>
+                        </Shape>
+                        <String CONTENT="697"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-363_l3" HPOS="1218" VPOS="1378" WIDTH="3524" HEIGHT="112" BASELINE="1218 1460 4742 1460" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1703 1378 1699 1378 1695 1378 1664 1404 1426 1404 1317 1382 1304 1382 1274 1382 1218 1399 1218 1460 1218 1490 4742 1490 4742 1460 4742 1399 4699 1378 4695 1378 4690 1378 4565 1399 4469 1378 4465 1378 4460 1378 4326 1399 3984 1378 3979 1378 3975 1378 3893 1399 3815 1378 3810 1378 3806 1378 3463 1399 3338 1378 3333 1378 3329 1378 3255 1399 3099 1378 3095 1378 2973 1399 2861 1378 2856 1378 2644 1399 2570 1378 2566 1378 2562 1378 2289 1399 2150 1378 2145 1378 2141 1378 2137 1378 2098 1404 1825 1404 1708 1378 1703 1378"/>
+                        </Shape>
+                        <String CONTENT="with, on the one side a red, on the other side a purple, flower. The fol-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-363_l4" HPOS="1218" VPOS="1503" WIDTH="3533" HEIGHT="113" BASELINE="1218 1581 4751 1581" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 1581 1218 1616 4751 1616 4751 1581 4751 1503 1218 1503 1218 1581"/>
+                        </Shape>
+                        <String CONTENT="lowing fields of central flower with double leaf are, on the right-hand side of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-363_l5" HPOS="1218" VPOS="1638" WIDTH="3524" HEIGHT="95" BASELINE="1218 1698 4742 1698" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 1698 1218 1733 4742 1733 4742 1698 4742 1638 1218 1638 1218 1698"/>
+                        </Shape>
+                        <String CONTENT="the coat, a central blue and lateral purple background, on which the flower"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-363_l6" HPOS="1209" VPOS="1728" WIDTH="3529" HEIGHT="135" BASELINE="1213 1815 4738 1828" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 1815 1209 1841 4729 1863 4738 1828 4734 1763 4595 1737 4591 1737 4135 1759 4027 1737 4023 1737 3476 1754 3394 1733 3390 1733 3385 1733 3381 1733 3316 1754 3247 1733 3242 1733 3238 1733 3234 1733 3169 1754 2592 1733 2588 1733 2445 1754 2388 1728 2384 1728 2380 1728 2258 1750 2202 1728 2197 1728 2193 1728 2067 1750 1959 1728 1955 1728 1820 1750 1695 1728 1690 1728 1582 1750 1504 1728 1500 1728 1495 1728 1491 1728 1447 1750 1213 1746 1213 1815"/>
+                        </Shape>
+                        <String CONTENT="is embroidered in red with yellow outline, the leaves with light greenish-blue,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-363_l7" HPOS="1209" VPOS="1880" WIDTH="3533" HEIGHT="91" BASELINE="1209 1941 4742 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 1941 1209 1971 4742 1971 4742 1941 4742 1880 1209 1880 1209 1941"/>
+                        </Shape>
+                        <String CONTENT="and red veins. On the left-hand side the central background is black, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-363_l8" HPOS="1209" VPOS="1984" WIDTH="3529" HEIGHT="117" BASELINE="1213 2054 4738 2062" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2054 1209 2080 4729 2101 4738 2062 4734 1997 1213 1984 1213 2054"/>
+                        </Shape>
+                        <String CONTENT="lateral background blue, on which the flower is embroidered in fawn-color,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-363_l9" HPOS="1200" VPOS="2097" WIDTH="3538" HEIGHT="139" BASELINE="1205 2184 4738 2171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 2184 1205 2214 2089 2236 2093 2236 2098 2236 2184 2214 2718 2231 2722 2231 3277 2210 3541 2231 3546 2231 3550 2231 3554 2231 3580 2210 4686 2227 4690 2227 4695 2227 4699 2227 4738 2201 4738 2171 4729 2114 2380 2097 2375 2097 2223 2119 1244 2101 1239 2101 1235 2101 1231 2101 1200 2114 1205 2184"/>
+                        </Shape>
+                        <String CONTENT="the leaves in bright red with greenish-blue veins; i. e., the reverse arrange-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-363_l10" HPOS="1213" VPOS="2240" WIDTH="3529" HEIGHT="100" BASELINE="1213 2301 4742 2301" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2301 1213 2340 4742 2340 4742 2301 4742 2240 1213 2240 1213 2301"/>
+                        </Shape>
+                        <String CONTENT="ment of those on the right side. On the whole, it would seem that in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-363_l11" HPOS="1187" VPOS="5451" WIDTH="3542" HEIGHT="126" BASELINE="1192 5516 4729 5542" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4699 5525 4669 5477 4118 5460 4096 5460 4053 5460 4010 5460 3975 5455 3671 5473 3576 5455 3576 5455 3533 5455 3489 5455 3446 5455 3403 5455 3359 5455 3316 5455 3277 5451 1192 5451 1192 5516 1187 5551 1222 5572 1226 5572 1231 5572 4721 5577 4729 5542 4729 5481 4699 5477 4699 5525"/>
+                        </Shape>
+                        <String CONTENT="color-scheme, yellow and pink and intermediate tints are almost equivalent,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-363_l12" HPOS="1196" VPOS="5577" WIDTH="2978" HEIGHT="125" BASELINE="1200 5637 4174 5659" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 5637 1196 5668 1348 5694 1352 5694 1716 5676 2479 5702 2484 5702 4170 5689 4174 5659 4170 5598 1200 5577 1200 5637"/>
+                        </Shape>
+                        <String CONTENT="while blue and purple and intermediate tints are also equivalent."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-363_l13" HPOS="1404" VPOS="5698" WIDTH="3325" HEIGHT="134" BASELINE="1408 5763 4729 5780" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 5763 1404 5789 1690 5815 1695 5815 2171 5802 2236 5824 2241 5824 2245 5824 2965 5802 4513 5832 4517 5832 4725 5806 4729 5780 4725 5720 1408 5698 1408 5763"/>
+                        </Shape>
+                        <String CONTENT="In the fur coat 70/6131 a break in the continuity of the design along the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-363_l14" HPOS="1196" VPOS="5811" WIDTH="3529" HEIGHT="134" BASELINE="1196 5880 4725 5902" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5880 1196 5910 1851 5910 1898 5932 1903 5932 1907 5932 2497 5915 2609 5936 2614 5936 3242 5919 3320 5941 3325 5941 3329 5941 3845 5923 4018 5945 4023 5945 4721 5923 4725 5902 4721 5841 1196 5811 1196 5880"/>
+                        </Shape>
+                        <String CONTENT="lower border occurs under the left arm. The narrow white strip of skin"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-363_l15" HPOS="1196" VPOS="5945" WIDTH="3529" HEIGHT="117" BASELINE="1200 6010 4725 6019" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 6010 1196 6032 1877 6058 1881 6058 2861 6040 2991 6062 2995 6062 4721 6040 4725 6019 4721 5954 1200 5945 1200 6010"/>
+                        </Shape>
+                        <String CONTENT="which forms the upper edge of the border alone is continued. All the other"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-363_l16" HPOS="1192" VPOS="6062" WIDTH="3524" HEIGHT="126" BASELINE="1196 6123 4716 6140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 6123 1192 6153 1222 6175 1226 6175 1231 6175 1235 6175 2826 6162 3854 6188 3858 6188 4712 6166 4716 6140 4712 6079 1196 6062 1196 6123"/>
+                        </Shape>
+                        <String CONTENT="designs are replaced by a single piece of reindeer-skin, which is set in."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-363_l17" HPOS="1192" VPOS="6179" WIDTH="3529" HEIGHT="113" BASELINE="1196 6244 4721 6257" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 6218 1196 6244 1192 6279 4712 6292 4721 6257 4716 6196 1213 6179 1196 6218"/>
+                        </Shape>
+                        <String CONTENT="Besides this, one element of the embroidered design is replaced by a piece"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-363_l18" HPOS="1196" VPOS="6283" WIDTH="733" HEIGHT="126" BASELINE="1196 6365 1929 6365" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 6322 1196 6365 1196 6404 1924 6409 1929 6365 1929 6309 1539 6283 1534 6283 1530 6283 1526 6283 1504 6305 1439 6283 1434 6283 1430 6283 1426 6283 1339 6305 1283 6283 1278 6283 1274 6283 1270 6283 1205 6300 1196 6322"/>
+                        </Shape>
+                        <String CONTENT="of reindeer-skin."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

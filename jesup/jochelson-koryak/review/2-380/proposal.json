@@ -1,0 +1,69 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "714"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "Fig. 234 represents a large ornamented rug, the principal designs of"
+  },
+  "3": {
+   "text": "which are familiar to us from the decoration of funeral dress. It is intended"
+  },
+  "4": {
+   "text": "to be symmetrical around the central vertical row of squares. The upper four"
+  },
+  "5": {
+   "text": "horizontal rows are perfectly symmetrical. Numbering the rows as indicated"
+  },
+  "6": {
+   "text": "on the figure, it seems probable that 10 e and 9 f have been exchanged by"
+  },
+  "7": {
+   "text": "mistake, because with this change the following lines would also be symmet-"
+  },
+  "8": {
+   "text": "rical. Considering all circles, and all other squares exhibiting the same type,"
+  },
+  "9": {
+   "text": "as equivalent, the only other irregularity appears in the bottom row, where",
+   "note": "a small dot at the baseline between the comma and 'the' is an ink speck, smaller than the type's period, not printed punctuation",
+   "class": "artifact"
+  },
+  "10": {
+   "text": "5 m ought to have been a circle design, in order to correspond to the rest"
+  },
+  "11": {
+   "text": "of the arrangement. Some of the circles have strips of dyed skin instead of"
+  },
+  "12": {
+   "text": "dark fur. These are particularly the four corner squares (1 a, m; 11, a, m);",
+   "second": {
+    "84": {
+     "read": "m;",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "1, e, i; 3, c, g; 6, b, f, j; 7 m; 9, c, g; 11, e, i. Certain indications of"
+  },
+  "14": {
+   "text": "regularity may be noticed in the use of the framed checker designs 2 k, 3 j,",
+   "note": "a small dot at the baseline between '2' and the italic 'k' is an ink speck, smaller than the type's period, not printed punctuation",
+   "class": "artifact",
+   "second": {
+    "98": {
+     "read": "3 j,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

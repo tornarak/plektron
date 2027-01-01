@@ -1,0 +1,9 @@
+{"ref": "2-098",
+ "reviewed": {"file": "mz/zones/koryak-2-098.xml", "bands_sha256": "6befabacc3f22753975d675948efcb84a5d376299a0bb68cebb4b41cea1b731c",
+              "lines_sha256": "4a1c536907f8a975dc712bafe8e5ab9b14b05e359bffd3f34790392ab2c2bd8d"},
+ "bands": 8,
+ "edits": [
+   {"op": "split", "line": 9, "label": "MainZone-P", "why": "line 9 'Farther to the south' is set in ~220 px from the margin (hpos 1421 vs 1196-1205, zoom 9.0): a paragraph start, so the band splits here and the new band is MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,192 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "14",
+   "note": "small dot to the right of the folio, at baseline but detached; not type",
+   "class": "artifact"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "and was sent by the government to carry on geographical and geological"
+  },
+  "3": {
+   "text": "explorations. While on his way, he gathered some ethnographical material,"
+  },
+  "4": {
+   "text": "and wrote a separate article on the Koryak,¹ which was of great interest be-"
+  },
+  "5": {
+   "text": "cause of the lack of all other information. In regard to the Koryak religion,"
+  },
+  "6": {
+   "text": "he informs us that they worship the good god by the name Apaˊpel;² whereas",
+   "native": "Apaˊpel",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "83": {
+     "read": "Apaˊpel;²",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "apaˊpel means “grandfather,” and the Koryak apply it to their sacred rocks,",
+   "native": "apaˊpel",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "apaˊpel": "grandfather"
+   }
+  },
+  "8": {
+   "text": "hills, capes, to all of which sacrifices are offered."
+  },
+  "9": {
+   "text": "Baron von Maydell (1868-70), an official attached to the Yakut governor,"
+  },
+  "10": {
+   "text": "was sent to investigate the question whether the Chukchee could be induced"
+  },
+  "11": {
+   "text": "to submit to Russian rule. While on his way, he accumulated a great deal"
+  },
+  "12": {
+   "text": "of new geographical data, which constitute the principal subject-matter of his"
+  },
+  "13": {
+   "text": "work. A considerable part of his report is devoted to a superficial and"
+  },
+  "14": {
+   "text": "incidental description of the tribes with which he came in contact, and of"
+  },
+  "15": {
+   "text": "their economic life. In his historical account concerning the conflicts of the"
+  },
+  "16": {
+   "text": "Russians with the Chukchee he devotes some space to the Koryak. He relates"
+  },
+  "17": {
+   "text": "the impressions produced upon him while passing through Koryak villages"
+  },
+  "18": {
+   "text": "and camps; but his account contains no material relating to the religion of"
+  },
+  "19": {
+   "text": "the people. His method of ethnographical investigation may well be under-"
+  },
+  "20": {
+   "text": "stood from the following fact, which he, by the way, sets forth in his own"
+  },
+  "21": {
+   "text": "praise.³ On his arrival at the Koryak village Shestakova (Leñleˊñčan), on",
+   "native": "Leñleˊñčan",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | č = c+U+030C",
+   "second": {
+    "87": {
+     "read": "(Leñleˊñčan),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "the river Shestakovka (Egaˊč River), he found that the Koryak consider it",
+   "native": "Egaˊč",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "second": {
+    "34": {
+     "read": "(Egaˊč",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "a sin to enter the underground house in winter through the closed summer"
+  },
+  "24": {
+   "text": "entrance. He considered it, however, inconsistent with the dignity of an official"
+  },
+  "25": {
+   "text": "to crawl down into the house through the upper smoke-hole,⁴ and commanded"
+  },
+  "26": {
+   "text": "his cossacks to break through the lower entrance of the house with axes."
+  },
+  "27": {
+   "text": "Then the host asked him not to injure the house, and he himself opened"
+  },
+  "28": {
+   "text": "the lower entrance."
+  },
+  "29": {
+   "text": "Dr. N. V. Slunin, a surgeon in the navy, was a member of the expedition"
+  },
+  "30": {
+   "text": "(1896-98) sent out by the government in charge of Prof. K. I. Bogdanovich,"
+  },
+  "31": {
+   "text": "a mining-engineer, for the purpose of investigating the natural resources of the"
+  },
+  "32": {
+   "text": "Okhotsk-Kamchatka region. His work on that region is mainly a compilation,"
+  },
+  "33": {
+   "text": "but it affords an excellent body of information on the history, statistics, economic"
+  },
+  "34": {
+   "text": "life, and natural history of the country. He has borrowed a great part of his"
+  },
+  "35": {
+   "text": "ethnographical information, without critical examination, from Krasheninnikoff"
+  },
+  "36": {
+   "text": "and Steller, and it is therefore antiquated. Slunin, for instance, has reprinted⁵"
+  },
+  "37": {
+   "text": "¹ Dittmar, Die Koräken (see List of authorities quoted, p. 4).",
+   "native": "Koräken",
+   "resolved": "ä = a+U+0308",
+   "second": {
+    "9": {
+     "read": "Dittmar,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "10": {
+     "read": "Dittmar,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "38": {
+   "text": "² Ibid., p. 30."
+  },
+  "39": {
+   "text": "³ Maydell, I, p. 237."
+  },
+  "40": {
+   "text": "⁴ This refers to the underground buildings of the Maritime Koryak. Their houses consist of two parts, —"
+  },
+  "41": {
+   "text": "a large living-room and a narrow porch. In the summer they enter the house through the entrance-door. During"
+  },
+  "42": {
+   "text": "the winter this door is boarded up; and the opening in the roof which lets the smoke out serves as an entrance."
+  },
+  "43": {
+   "text": "The roof of the porch, from which a door leads into the living-room, also has a round opening, which is closed"
+  },
+  "44": {
+   "text": "with a cork-shaped plug. When there is a fire on the hearth of the living-room, the plug is taken out from"
+  },
+  "45": {
+   "text": "the opening in the roof of the porch for a draught."
+  },
+  "46": {
+   "text": "⁵ Slunin, I, pp. 399, 401."
+  }
+ }
+}

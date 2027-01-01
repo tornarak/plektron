@@ -1,0 +1,177 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "265"
+  },
+  "2": {
+   "text": "89. Emeˊmqut’s Whale Festival.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "3": {
+   "text": "It was at the time when Emeˊmqut lived. He always went whale-hunting",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "4": {
+   "text": "in his skin boat. Once he killed a whale. The whale was taken to the"
+  },
+  "5": {
+   "text": "village, and Emeˊmqut ordered his men to call all the neighbors to the festival.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "6": {
+   "text": "The Foxes, the Ravens, and the Magpies also came to celebrate the festival."
+  },
+  "7": {
+   "text": "Emeˊmqut said to Magpie-Woman (Vakɪˊthɪ-ñaˊut), “Dance.” She answered,",
+   "native": "Emeˊmqut Vakɪˊthɪ-ñaˊut",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303"
+  },
+  "8": {
+   "text": "“I cannot dance, and do not know what to sing while dancing.” But she"
+  },
+  "9": {
+   "text": "danced just the same, and sang, “Mother said, ‘Peck a hole with your"
+  },
+  "10": {
+   "text": "beak in the bottom of the food-bags, and you will eat all their contents. If",
+   "second": {
+    "55": {
+     "read": "you",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "11": {
+   "text": "you begin to eat at the opening of the bag, you will have to leave some of"
+  },
+  "12": {
+   "text": "the food.’” — “Ah!” said Yiñeˊa-ñeˊut, “this is the reason that we find our",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "13": {
+   "text": "bags empty, and with holes in their bottoms, when we come to get them after"
+  },
+  "14": {
+   "text": "we have left them outside. It is you who are doing this.” Magpie-Woman"
+  },
+  "15": {
+   "text": "felt ashamed, took wing, and flew away."
+  },
+  "16": {
+   "text": "After that, Emeˊmqut said to Magpie-Man (Vakɪˊthɪmtɪlaᵋn), “Now it is",
+   "native": "Emeˊmqut Vakɪˊthɪmtɪlaᵋn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B"
+  },
+  "17": {
+   "text": "your turn to dance.” Magpie-Man answered, “How shall I dance, and how"
+  },
+  "18": {
+   "text": "shall I sing? Wa, ki, ki, ki, ki!” Then he sang, “I went under the store-"
+  },
+  "19": {
+   "text": "houses with my three-toed feet, and stole provisions.”"
+  },
+  "20": {
+   "text": "After Magpie-Man had finished, Fox-Woman (Yayoˊča-ñaˊut), intoxicated",
+   "native": "Yayoˊča-ñaˊut",
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ñ = n+U+0303"
+  },
+  "21": {
+   "text": "from eating fly-agaric, began to sing, “I forgot my knife at home. My son"
+  },
+  "22": {
+   "text": "Mocker [Kothaˊño] put it away at home, and therefore I forgot it.”",
+   "native": "Kothaˊño",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "23": {
+   "text": "Then Raven-Woman (Veˊsve-ñeˊut) sang, “Ko, ko, ko, ko! my cousins",
+   "native": "Veˊsve-ñeˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "24": {
+   "text": "were standing on the prows of the skin boats, and we were glad when they"
+  },
+  "25": {
+   "text": "caught something, for they threw some pieces from their hunt to us also.”"
+  },
+  "26": {
+   "text": "Emeˊmqut said, “I must go out to defecate.” He went outdoors, looked under",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "27": {
+   "text": "the little storehouse, and saw the Magpies sitting there. One of them said"
+  },
+  "28": {
+   "text": "to another one, “Sing like Emeˊmqut.” Then the Magpie sang, “Reindeer-",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "29": {
+   "text": "excrement, dog-excrement!” Emeˊmqut cried, “Why do you lie? When do",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "30": {
+   "text": "we eat dog-excrement? We do not even eat reindeer-excrement when we kill"
+  },
+  "31": {
+   "text": "a reindeer.” The Magpies were abashed at Emeˊmqut’s words, and flew away,",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "32": {
+   "text": "while Emeˊmqut went back into the house.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "33": {
+   "text": "Yiñeˊa-ñeˊut said, “Somebody shall help me skin a dog.” — “I will help",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "34": {
+   "text": "you,” said Raven-Woman. Both women went outdoors and skinned the dog."
+  },
+  "35": {
+   "text": "Yiñeˊa-ñeˊut had turned away for a minute, and Raven-Woman quickly pecked",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "36": {
+   "text": "out one eye of the dog, and ate it. Yiñeˊa-ñeˊut looked, and said, “Where",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "37": {
+   "text": "is the dog’s eye? Did you eat it?” — “Where was the eye?” asked the"
+  },
+  "38": {
+   "text": "Raven-Woman, pointing first to the dog’s leg, then to its belly, “was it here?”"
+  },
+  "39": {
+   "text": "She did not want it to be known that she had eaten of the dog. They"
+  },
+  "40": {
+   "text": "stripped off the skin, and went into the house. The festival of sending the"
+  },
+  "41": {
+   "text": "whale home was over. The Reindeer Koryak made ready to leave, and were"
+  },
+  "42": {
+   "text": "34—JESUP NORTH PACIFIC EXPED., VOL. VI."
+  }
+ }
+}

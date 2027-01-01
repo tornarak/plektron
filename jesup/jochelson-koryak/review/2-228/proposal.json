@@ -1,0 +1,171 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "574"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK.",
+   "note": "small ink speck above the gap between THE and KORYAK",
+   "class": "artifact"
+  },
+  "2": {
+   "text": "In settlements where dog-salmon is the main supply, this species of smelt is"
+  },
+  "3": {
+   "text": "eaten by men only in the years when no dog-salmon has been caught. In"
+  },
+  "4": {
+   "text": "years when there is plenty of dog-salmon, it is used only for making a soup"
+  },
+  "5": {
+   "text": "for the dogs."
+  },
+  "6": {
+   "text": "Sea-mammals, mainly seals, occupy a prominent place in the household"
+  },
+  "7": {
+   "text": "of the Maritime Koryak; but since the supplies do not hold out long, meat"
+  },
+  "8": {
+   "text": "of sea-mammals is not eaten often. Towards spring, hardly any storehouse"
+  },
+  "9": {
+   "text": "contains meat of sea-mammals. In summer and autumn their meat, parti-"
+  },
+  "10": {
+   "text": "cularly that of young ones, is consumed in large quantities, and considered"
+  },
+  "11": {
+   "text": "a more toothsome food than fish."
+  },
+  "12": {
+   "text": "The meat of seals and other sea-mammals is principally eaten boiled."
+  },
+  "13": {
+   "text": "There is reason to think that in former times meat was cooked in clay pots."
+  },
+  "14": {
+   "text": "Late in autumn, when the killed seals freeze, the Koryak preserve them"
+  },
+  "15": {
+   "text": "entire, if not wanted for immediate consumption. At other times they are"
+  },
+  "16": {
+   "text": "cut up right after the hunt, lest they decay. The blubber is cut into pieces"
+  },
+  "17": {
+   "text": "and tried out. Until cold weather sets in, the oil is kept in bags made of"
+  },
+  "18": {
+   "text": "a seal’s stomach or of bladders. For this purpose a wooden pipe is inserted"
+  },
+  "19": {
+   "text": "in the opening of the bladder or bag. It serves as a neck to the soft"
+  },
+  "20": {
+   "text": "bottle, and is closed with a wooden or bone stopper, the edges of the bladder"
+  },
+  "21": {
+   "text": "or stomach being fastened tight to the pipe with a sinew thread. In winter,"
+  },
+  "22": {
+   "text": "seal-oil is frozen and cut with a knife as needed. The meat of gutted seals"
+  },
+  "23": {
+   "text": "is cut into small pieces and placed in the storehouse in troughs or buckets,"
+  },
+  "24": {
+   "text": "where it is preserved until cooking time. Seal-meat is sometimes dried in"
+  },
+  "25": {
+   "text": "the sun in summer. It is cut into thin slices and hung up on the poles of"
+  },
+  "26": {
+   "text": "drying-frames, or it is spread out on the ground. On journeys, seal-meat is"
+  },
+  "27": {
+   "text": "also eaten raw, cut with a knife into small slices."
+  },
+  "28": {
+   "text": "The meat of the white whale, on account of its taste, is prized more"
+  },
+  "29": {
+   "text": "highly than seal-meat, and its oil is particularly well liked. The white-whale"
+  },
+  "30": {
+   "text": "oil is entirely free from the unpleasant smell of seal-oil. A single white"
+  },
+  "31": {
+   "text": "whale yields between six hundred and twelve hundred pounds, or more, of"
+  },
+  "32": {
+   "text": "a light-colored oil, which congeals at 4° or 5° C. The fried skin of the",
+   "second": {
+    "64": {
+     "read": "5°",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "33": {
+   "text": "white whale, too, is considered a dainty."
+  },
+  "34": {
+   "text": "In Bering-Sea the meat of walrus and sea-lions is highly valued; but"
+  },
+  "35": {
+   "text": "both animals are becoming more and more scarce, owing to their pursuit by"
+  },
+  "36": {
+   "text": "poaching schooners. Walrus used to be particularly numerous in Karagha"
+  },
+  "37": {
+   "text": "Bay and in the coves of Karagha Island. Even now, Koryak hunters, not"
+  },
+  "38": {
+   "text": "only from the villages of Qareˊnɪn and Kičhɪn, but also from Alut, undertake",
+   "native": "Qareˊnɪn Kičhɪn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | č = c+U+030C",
+   "doubt": {
+    "Kičhɪn": "final letter is printed as a small capital N (N-shape at x-height), not a lowercase n; keyed n"
+   },
+   "as_printed": {
+    "Qareˊnɪn": "no tilde over the n; the scan prints plain n",
+    "Kičhɪn": "no stress mark; final letter printed as a small capital N"
+   },
+   "second": {
+    "39": {
+     "read": "of Qareˊnɪn",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "55": {
+     "read": "Kičhɪɴ,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "56": {
+     "read": "Kičhɪɴ,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "walrussing-expedition to Karagha Island in summer in their skin boats."
+  },
+  "40": {
+   "text": "The reindeer is the source of the principal foodsupply of the Reindeer"
+  },
+  "41": {
+   "text": "Koryak. The marrow, kidney, liver, gristle, and tendons of the legs, which"
+  },
+  "42": {
+   "text": "are torn off with the teeth, are eaten raw, after the reindeer is killed. The"
+  },
+  "43": {
+   "text": "marrow is treated as a dainty. It is obtained by breaking the bone with a"
+  }
+ }
+}

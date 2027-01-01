@@ -1,0 +1,173 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "808"
+  },
+  "1": {
+   "text": "JOCHESLON, THE KORYAK.",
+   "misprint": {
+    "JOCHESLON": "JOCHELSON"
+   }
+  },
+  "2": {
+   "text": "making free use of the transportation facilities of the Russian settlers and the"
+  },
+  "3": {
+   "text": "natives, in their capacity as priests.¹"
+  },
+  "4": {
+   "text": "Without going into a discussion of questions of a purely religious charac-"
+  },
+  "5": {
+   "text": "ter, it must be said that the priests would have been in a position to promote"
+  },
+  "6": {
+   "text": "the cultural mission, had better men been selected, and had their subsidies"
+  },
+  "7": {
+   "text": "from the Government or private missionary societies been large enough to"
+  },
+  "8": {
+   "text": "prevent them from becoming a burden to the local population."
+  },
+  "9": {
+   "text": "THE AMERICANS. — Of the representatives of other civilized nations,"
+  },
+  "10": {
+   "text": "the Koryak know but the name “Americans,” — American whalers. The"
+  },
+  "11": {
+   "text": "carving shown in Fig. 173, p. 655, representing the captain of an American,"
+  },
+  "12": {
+   "text": "whaling-ship, testifies to the fact that the Koryak are acquainted with Ameri-"
+  },
+  "13": {
+   "text": "can seamen. It is hard to fix the date when American traders first appeared"
+  },
+  "14": {
+   "text": "in Koryak waters; certain it is, that as far back as the first half of the nine-"
+  },
+  "15": {
+   "text": "teenth century American whaling-ships hunted for whales and other sea-animals"
+  },
+  "16": {
+   "text": "in many places on the Okhotsk and Bering Seas. They entered into relations"
+  },
+  "17": {
+   "text": "with the Koryak, and carried on barter with them. The Gulf of Baron Korff,"
+  },
+  "18": {
+   "text": "the island of Karagha, and Penshina Bay, were among the places visited by"
+  },
+  "19": {
+   "text": "American schooners. At present such visits are less frequent, owing to the"
+  },
+  "20": {
+   "text": "decrease of the number of sea-animals in these regions. From its earliest"
+  },
+  "21": {
+   "text": "days and up to the present time the American hunt of sea-animals in these"
+  },
+  "22": {
+   "text": "waters has been carried on as contraband; but, owing to the absence of coast"
+  },
+  "23": {
+   "text": "defences, the hunt of sea-animals, as well as the barter with the Koryak,"
+  },
+  "24": {
+   "text": "continue undisturbed. The Koryak themselves are sympathetically disposed"
+  },
+  "25": {
+   "text": "towards American seamen. These men from beyond the sea demand no"
+  },
+  "26": {
+   "text": "tribute, want no free services; on the contrary, they themselves perform ser-"
+  },
+  "27": {
+   "text": "vices for the Koryak (see p. 550). The American articles which they offer"
+  },
+  "28": {
+   "text": "in exchange for reindeer hides and furs are cheaper and of better quality"
+  },
+  "29": {
+   "text": "than the articles brought by the Russian merchants. The elder of the Tai-"
+  },
+  "30": {
+   "text": "gonos Koryak once asked me this question: “Tiyk-eˊyɪm (Sun Chief; that is,",
+   "native": "Tiyk-eˊyɪm",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "Tiyk-eˊyɪm": "Sun Chief"
+   }
+  },
+  "31": {
+   "text": "the Czar) is so powerful; why are his workers inferior to those of the Ameri-"
+  },
+  "32": {
+   "text": "can eˊyim (chief)? The guns, cords, and clothes received from the Americans",
+   "native": "eˊyim",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "eˊyim": "chief"
+   },
+   "as_printed": {
+    "eˊyim": "dotted i as printed (no small-capital ɪ); the book spells it eˊyɪm on 1-256"
+   },
+   "second": {
+    "8": {
+     "read": "eˊyim",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "33": {
+   "text": "are of better quality than the Russian ones.” The alcoholic liquors which the"
+  },
+  "34": {
+   "text": "American traders carry along with other good things are also highly appre-"
+  },
+  "35": {
+   "text": "ciated by the Koryak. There were cases however, when the crews of Ameri-"
+  },
+  "36": {
+   "text": "can schooners entered Koryak villages with other than amicable intentions."
+  },
+  "37": {
+   "text": "In connection with one visit of American sailors to Koryak villages, there is"
+  },
+  "38": {
+   "text": "in the Archives of the Gishigia district Administration an interesting “case”"
+  },
+  "39": {
+   "text": "(No. 578) referring to the year 1856. The heading reads, “The case of the"
+  },
+  "40": {
+   "text": "robbery of the Kamenskoye and Levatɪ Koryak by men of unknown nation-",
+   "native": "Levatɪ",
+   "resolved": "ɪ = U+026A",
+   "doubt": {
+    "Levatɪ": "small raised stroke above the e => may be ˊ stress (Leˊvatɪ) or a speck"
+   },
+   "second": {
+    "48": {
+     "read": "Lévatɪ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "ality who arrived on ships” In substance it was the following: —"
+  },
+  "42": {
+   "text": "Early in the winter of the year 1856 some Koryak from Kamenskoye"
+  },
+  "43": {
+   "text": "¹ From records in the Gishiginsk Archives."
+  }
+ }
+}

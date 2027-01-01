@@ -1,0 +1,185 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "25"
+  },
+  "2": {
+   "text": "of the chief¹ of the Reindeer Koryak on the Taigonos Peninsula. One"
+  },
+  "3": {
+   "text": "morning, as soon as dawn was visible in the east, he called the herdsmen"
+  },
+  "4": {
+   "text": "who were sleeping near our tent, and, pointing to the east, said, “The-One-"
+  },
+  "5": {
+   "text": "on-High has woke up: it is time for us to get up too.” Such occasional"
+  },
+  "6": {
+   "text": "expressions lead to a much better insight into the ideas of primitive man"
+  },
+  "7": {
+   "text": "about cosmogony than questions, which are usually put in such a way that"
+  },
+  "8": {
+   "text": "they necessarily suggest the reply."
+  },
+  "9": {
+   "text": "What are the relations of the people to this deity? They are based"
+  },
+  "10": {
+   "text": "rather on a sense of gratitude and the desire to secure his good-will than on"
+  },
+  "11": {
+   "text": "fear. Gratitude is expressed in the offering of sacrifices; but the latter are"
+  },
+  "12": {
+   "text": "also offered in advance to secure future prosperity, or as atonement for trans-"
+  },
+  "13": {
+   "text": "gressions of taboos."
+  },
+  "14": {
+   "text": "All thoughts of the Koryak are concentrated upon the procuring of food,"
+  },
+  "15": {
+   "text": "the hunting of sea and land animals, picking berries and roots, and the safe-"
+  },
+  "16": {
+   "text": "keeping of the herds. All these things are in abundance as long as The-One-"
+  },
+  "17": {
+   "text": "on-High looks down upon earth; but no sooner does he turn away than"
+  },
+  "18": {
+   "text": "disorder reigns. In Tale 9 Big-Raven becomes unsuccessful in his hunt when"
+  },
+  "19": {
+   "text": "Universe (Ñaˊiñɪnen) has gone to sleep. Failure to offer customary sacrifices",
+   "native": "Ñaˊiñɪnen",
+   "resolved": "Ñ = N+U+0303 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A",
+   "as_typed": "Universe ({N~a'in~i_nen}) has gone to sleep. Failure to offer customary sacrifices"
+  },
+  "20": {
+   "text": "may also lead to disaster. In Tale 111 young Earth-Maker (Tanuˊta), the",
+   "native": "Tanuˊta",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "may also lead to disaster. In Tale 111 young Earth-Maker ({Tanu'ta}), the"
+  },
+  "21": {
+   "text": "husband of Yiñeˊa-ñeˊut, Big-Raven’s daughter, fails to sacrifice reindeer to",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "husband of {Yin~e'a-n~e'ut}, Big-Raven’s daughter, fails to sacrifice reindeer to"
+  },
+  "22": {
+   "text": "Supervisor’s (Inaˊhɪtelaᵋn) son Cloud-Man (Yaˊhalaᵋn), as is customary to do",
+   "native": "Inaˊhɪtelaᵋn Yaˊhalaᵋn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B",
+   "as_typed": "Supervisor’s ({?Ina'hi_telae_1n}) son Cloud-Man ({Ya'halae_1n}), as is customary to do",
+   "as_printed": {
+    "Inaˊhɪtelaᵋn": "ɪ has no dot and flat serifs, a small capital I, not i"
+   },
+   "second": {
+    "26": {
+     "read": "(Inaˊhɪtelaᵋn)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "at a wedding; and in consequence Supervisor pushes Yiñeˊa-ñeˊut to the very",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "at a wedding; and in consequence Supervisor pushes {Yin~e'a-n~e'ut} to the very"
+  },
+  "24": {
+   "text": "edge of the hearth, owing to which she is roasted by the fire, and wastes"
+  },
+  "25": {
+   "text": "away. Of course, it must be understood here that it is her soul which was"
+  },
+  "26": {
+   "text": "close to the fire, for Yiñeˊa-ñeˊut herself was not at the edge of the hearth",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "close to the fire, for {Yin~e'a-n~e'ut} herself was not at the edge of the hearth"
+  },
+  "27": {
+   "text": "at all."
+  },
+  "28": {
+   "text": "The notions as to the direct interference of the Supreme Being with"
+  },
+  "29": {
+   "text": "worldly affairs are very confused. Men seem to be left to their own resources"
+  },
+  "30": {
+   "text": "in their struggle with evil spirits, diseases, and death: they appeal for help"
+  },
+  "31": {
+   "text": "to Big-Raven, to protecting spirits, and to amulets."
+  },
+  "32": {
+   "text": "The abode of the Supreme Being is identified with the world beyond the"
+  },
+  "33": {
+   "text": "clouds, the sky, “the heaven village” inhabited by the people of the sky"
+  },
+  "34": {
+   "text": "(Iˊye-nɪmyɪˊsaᵋn, “inhabitants of the heaven village”), who possess reindeer,",
+   "native": "Iˊye-nɪmyɪˊsaᵋn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B",
+   "as_typed": "({?I'ye-ni_myi_'sae_1n}, “inhabitants of the heaven village”), who possess reindeer,"
+  },
+  "35": {
+   "text": "and resemble the people our world, of the earth.",
+   "misprint": {
+    "people our": "people of our"
+   }
+  },
+  "36": {
+   "text": "The wife of the Supreme Being is called Supervisor-Woman (Lap-ñaˊut,",
+   "native": "Lap-ñaˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "The wife of the Supreme Being is called Supervisor-Woman ({?Lap-n~a'ut},"
+  },
+  "37": {
+   "text": "literally “the woman who looks or supervises”).² In Tale 9 she is called"
+  },
+  "38": {
+   "text": "Rain-Woman or Dampness-Woman (Iˊleña or Iˊle-ñeˊut). According to other",
+   "native": "Iˊleña Iˊle-ñeˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "Rain-Woman or Dampness-Woman ({?I'len~a} or {?I'le-n~e'ut}). According to other"
+  },
+  "39": {
+   "text": "notes collected by me, the sea itself figures as the wife of The-One-on-High,"
+  },
+  "40": {
+   "text": "and her name is Sea-Woman (Aˊnqa-ñaˊut).",
+   "native": "Aˊnqa-ñaˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "and her name is Sea-Woman ({?A'nqa-n~a'ut})."
+  },
+  "41": {
+   "text": "¹ That is, the chief elected by the natives, or appointed by the government, who is responsible for the"
+  },
+  "42": {
+   "text": "payment of tribute to the Russian Government."
+  },
+  "43": {
+   "text": "² See Tale 114."
+  },
+  "44": {
+   "text": "4—JESUP NORTH PACIFIC EXPED., VOL. VI."
+  }
+ }
+}

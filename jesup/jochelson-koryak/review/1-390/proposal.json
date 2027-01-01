@@ -1,0 +1,213 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "346"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "belonging to the North Pacific cycle of myths are characterized by elementary"
+  },
+  "3": {
+   "text": "simplicity. Verbosity and eloquence are altogether absent, and the language"
+  },
+  "4": {
+   "text": "is marked by meagreness of epithets. The tales consist of episodes following one"
+  },
+  "5": {
+   "text": "after another, and contain simple accounts of successive actions or states of the"
+  },
+  "6": {
+   "text": "heroes. Only a few of the Chukchee legends, such as the tale about Elendi,¹",
+   "second": {
+    "94": {
+     "read": "Elendi,¹",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "approach in style the epic models of a more highly developed folk-lore."
+  },
+  "8": {
+   "text": "In order to give an idea of the difference in style between the Koryak"
+  },
+  "9": {
+   "text": "tales and those of the Mongol-Turks, I shall give here extracts from the legends"
+  },
+  "10": {
+   "text": "of the latter."
+  },
+  "11": {
+   "text": "“Khan Guzhir drove to the blue sea, turned into a golden birch, which grows there, throwing"
+  },
+  "12": {
+   "text": "a cool shade upon the sea by its curly leaves” (from the Buryat tale about Khan-Guzhir).²"
+  },
+  "13": {
+   "text": "Here are two specimens from Yakut tales, collected by Khudyakoff, who"
+  },
+  "14": {
+   "text": "recorded the Yakut text and made a literal translation. In the poem called"
+  },
+  "15": {
+   "text": "“The White Youth” (Uruˊñ Uoḷaˊn), the appearance of a beautiful fairy, who",
+   "native": "Uruˊñ Uoḷaˊn",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ḷ = l+U+0323",
+   "meaning": {
+    "Uruˊñ Uoḷaˊn": "The White Youth"
+   }
+  },
+  "16": {
+   "text": "asks the White Youth, a knight of divine (ayiˊ) origin, for protection against the",
+   "native": "ayiˊ",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "ayiˊ": "divine"
+   }
+  },
+  "17": {
+   "text": "encroachments of a powerful hero of devilish (abasyˊ) origin, is thus described:³ —",
+   "native": "abasyˊ",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "abasyˊ": "devilish"
+   }
+  },
+  "18": {
+   "text": "“Just when he was falling asleep, between sleep and waking, he heard above him a voice,"
+  },
+  "19": {
+   "text": "gentle and kind, — the voice of a woman whispering, like the sound of the light breeze which rustles"
+  },
+  "20": {
+   "text": "in the leaves of the poplar-trees up the river.”",
+   "second": {
+    "92": {
+     "read": "river.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "Such exalted language and such poetical similes could not have originated"
+  },
+  "22": {
+   "text": "in the polar region, where the. Yakut live at present. Another part of the",
+   "misprint": {
+    "the.": "the"
+   }
+  },
+  "23": {
+   "text": "same poem is worth quoting.⁴ It is erotic in character; but, in spite of its utter"
+  },
+  "24": {
+   "text": "frankness, it is clothed in a poetical form, and is not at all like the coarse"
+  },
+  "25": {
+   "text": "and lewd passages of the corresponding erotic episodes of the Pacific coast."
+  },
+  "26": {
+   "text": "A monster of devilish origin appeals to the White Youth, requesting him to"
+  },
+  "27": {
+   "text": "assist him in getting possession of the beautiful woman: —"
+  },
+  "28": {
+   "text": "“‘We shall ride very fast, very hastily, very speedily,’ says the monster. ‘Go and make the",
+   "second": {
+    "2": {
+     "read": "“‘We",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "bed softer for the mistress, for the lady. To-night I have a mind to go to my mistress, to take her,"
+  },
+  "30": {
+   "text": "the clean one, to wet her, the transparent one. Lad, untie her night-dress, with four rings and a"
+  },
+  "31": {
+   "text": "seam in the middle; strip off her soft reindeer-skin dress, with eight hooks and a seam at the groins."
+  },
+  "32": {
+   "text": "And then, from under the hem, the shameful part of the body will sparkle, the distinguished part"
+  },
+  "33": {
+   "text": "of the body will shine. Look out! don’t lust after it, don’t envy! That is mine, thy master’s. Art"
+  },
+  "34": {
+   "text": "thou quick in letting down women’s drawers? Art thou prompt in tearing off their leggings? . . .",
+   "as_printed": {
+    ". . .": "three spaced periods printed after the question mark"
+   },
+   "second": {
+    "97": {
+     "read": ". . .",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "91": {
+     "read": "leggings? . . .",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "96": {
+     "read": ". . .",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "Oh! I, so wasted and emaciated, shall I have a chance to enjoy it? Thou, I suppose, wilt support"
+  },
+  "36": {
+   "text": "and help me, and wilt even push me! Dost thou hear? Well, then, go on!’"
+  },
+  "37": {
+   "text": "“Upon this the man grew terribly angry, awfully wrathful; the blood rushed to his cheeks,"
+  },
+  "38": {
+   "text": "and smoking hot became the blood of his nose. His daring thought came leaping from his side; his"
+  },
+  "39": {
+   "text": "boastful thought came flying from the nape of his neck; his proud thought arrived, smoking like a"
+  },
+  "40": {
+   "text": "blue cloud. Then he commenced to speak in his wrath, like the sound of a rifle-shot:"
+  },
+  "41": {
+   "text": "“‘What insulting words! what a venom of mouth! what a caustic beak! foulness of the lips"
+  },
+  "42": {
+   "text": "of such a piece of nothingness! the lowest of eaters,⁵ profligate among the devils! a devil from the"
+  },
+  "43": {
+   "text": "¹ Bogoras, Chukchee Materials, pp. 339-353."
+  },
+  "44": {
+   "text": "² Khangaloff and Satoplaeff, p. 70."
+  },
+  "45": {
+   "text": "³ Khudyakoff, p. 161."
+  },
+  "46": {
+   "text": "⁴ Ibid., p. 158."
+  },
+  "47": {
+   "text": "⁵ The evil spirits abasylaˊr are called in the Yakut myths simply “eaters,” on account of their being",
+   "native": "abasylaˊr",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "abasylaˊr": "evil spirits"
+   }
+  },
+  "48": {
+   "text": "cannibals and soul-eaters."
+  }
+ }
+}

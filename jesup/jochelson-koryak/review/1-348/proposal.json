@@ -1,0 +1,198 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "304"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "113. Transformation of River-Man into a Woman."
+  },
+  "3": {
+   "text": "Once upon a time Illaˊ said, “I will turn into a woman.” He and Yiñeˊa-",
+   "native": "Illaˊ Yiñeˊa-",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "second": {
+    "94": {
+     "read": "Yiñeˊa-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Yiñeˊañeˊut": "scan shows Yiñeˊa- at line end (hyphen printed), continuing ñeˊut on the next line"
+   }
+  },
+  "4": {
+   "text": "ñeˊut did needlework together. One day she sent him up the river to Root-",
+   "native": "ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "5": {
+   "text": "Man’s (Tatqaˊhɪčñɪn) to ask for a dog-skin with which to trim her coat.",
+   "native": "Tatqaˊhɪčñɪn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | č = c+U+030C | ñ = n+U+0303",
+   "meaning": {
+    "Tatqaˊhɪčñɪn": "Root-Man’s"
+   }
+  },
+  "6": {
+   "text": "Yiñeˊa-ñeˊut took off her suit of reindeer-skin, and dressed Illaˊ in it. Then",
+   "native": "Yiñeˊa-ñeˊut Illaˊ",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "7": {
+   "text": "she looked at him and said, “No, they will recognize you.” She dressed him"
+  },
+  "8": {
+   "text": "in another suit, looked at him again, and said, “Now they will not recognize"
+  },
+  "9": {
+   "text": "you, and even I should take you for a woman.”"
+  },
+  "10": {
+   "text": "Illaˊ left. He came in sight of Root-Man’s house. Just at that moment,",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "11": {
+   "text": "Root-Man’s son, River-Man (Veyeˊmɪlaᵋn), arrived from the forest with wood,",
+   "native": "Veyeˊmɪlaᵋn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B",
+   "meaning": {
+    "Veyeˊmɪlaᵋn": "River-Man"
+   }
+  },
+  "12": {
+   "text": "and entered the underground house. His wife asked him, “Who is that coming"
+  },
+  "13": {
+   "text": "out there?” He answered, “Illaˊ is coming, the same one who turned into a",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "14": {
+   "text": "woman. What do you want of him?” — “Nothing,” answered River-Man’s"
+  },
+  "15": {
+   "text": "wife. “He is our guest: why did you not invite him into the house?” She"
+  },
+  "16": {
+   "text": "went and called Illaˊ into the house. He came in. After River-Man’s wife",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "17": {
+   "text": "had given him to eat, she asked, “What did you come for?” — “Yiñeˊa-ñeˊut",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "18": {
+   "text": "sent me to ask you for a dog-skin to trim a coat,” answered Illaˊ. She gave",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "19": {
+   "text": "Illaˊ a dog-skin and said, “Stay here over night, you may take the skin home",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "20": {
+   "text": "to-morrow. It is too late to return.” River-Man’s wife gave him to eat, and,"
+  },
+  "21": {
+   "text": "when they were going to bed, she showed him a place near River-Man. Her"
+  },
+  "22": {
+   "text": "husband, however, would not lie down near Illaˊ. He said, “You may sleep",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "23": {
+   "text": "alone here: I will lie down at another place, because I am afraid I might"
+  },
+  "24": {
+   "text": "become a woman too.” River-Man lay down at the opposite end of the house."
+  },
+  "25": {
+   "text": "Illaˊ thought, “As soon as River-Man saw me, he recognized me, and now he",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "26": {
+   "text": "does not want to lie down side of me. I will cause him to become a woman.”"
+  },
+  "27": {
+   "text": "At night, when all were asleep, Illaˊ stepped up to River-Man and threw him-",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "28": {
+   "text": "self upon him as he would upon a woman. River-Man tried to throw him"
+  },
+  "29": {
+   "text": "off, but he could not keep him away. Finally River-Man gave him such a"
+  },
+  "30": {
+   "text": "kick that it sent him flying against the house-ladder. Illaˊ took his bag and",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "31": {
+   "text": "the dog-skin, and started home at night."
+  },
+  "32": {
+   "text": "When he arrived, Yiñeˊa-ñeˊut asked him, “Did they recognize you?” —",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "33": {
+   "text": "“Yes, they did. River-Man recognized me.” Then she took him into the"
+  },
+  "34": {
+   "text": "storehouse, took out a man’s suit of clothes, and dressed him in it. “Cease"
+  },
+  "35": {
+   "text": "being a woman; wear man’s clothes,” said Yiñeˊa-ñeˊut. “Now go up to",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "36": {
+   "text": "Thunder-Man [Kihiˊg̣ilaᵋn] and get a wife for yourself there.” Illaˊ became a",
+   "native": "Kihiˊg̣ilaᵋn Illaˊ",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ᵋ = U+1D4B",
+   "meaning": {
+    "Kihiˊg̣ilaᵋn": "Thunder-Man"
+   }
+  },
+  "37": {
+   "text": "man again. Yiñeˊa-ñeˊut shot an arrow to the sky, which made a path that",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "38": {
+   "text": "Illaˊ ascended. Yiñeˊa-ñeˊut returned into the house.",
+   "native": "Illaˊ Yiñeˊa-ñeˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "39": {
+   "text": "The next day River-Man went again to the forest for wood. He tied"
+  },
+  "40": {
+   "text": "his bundle with a strap, carried it on his shoulders, and the strap snapped."
+  },
+  "41": {
+   "text": "He looked down and saw that the straps of his trousers were breaking. He",
+   "second": {
+    "89": {
+     "read": "breaki□g.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

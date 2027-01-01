@@ -1,0 +1,11 @@
+{"ref": "1-115",
+ "reviewed": {"file": "mz/zones/koryak-1-115.xml",
+              "bands_sha256": "1cc38e3bbc2607b7997d65ac6c95f499593947f7baf1ebb368d7423e697e2632",
+              "lines_sha256": "6f12e6ad95e037506e8fd0b005da28418be907070813a8bff860a69ddacb374c"},
+ "bands": 3,
+ "edits": [
+   {"op": "add-line", "x0": 4648, "y0": 1080, "x1": 4740, "y1": 1170,
+    "why": "the folio '83' printed at the right margin of the running-head row is in no line and sits outside line 0's box (which ends at x 3612); the convention puts a page number that is in no line right, and its unlined row is the whole of '83'"}
+ ],
+ "notes": [],
+ "questions": []}

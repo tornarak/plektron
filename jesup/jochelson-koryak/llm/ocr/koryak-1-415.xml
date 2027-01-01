@@ -1,0 +1,475 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-415.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-1-415.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-415" HPOS="1283" VPOS="1037" WIDTH="3537" HEIGHT="5258"><TextLine ID="mz_1-415_l1" HPOS="2441" VPOS="1037" WIDTH="1213" HEIGHT="104" BASELINE="2441 1108 3654 1108" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3650 1062 3616 1037 2441 1037 2441 1108 2441 1141 3654 1137 3654 1108 3650 1087 3650 1062"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l2" HPOS="4633" VPOS="1041" WIDTH="133" HEIGHT="129" BASELINE="4633 1125 4766 1125" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4633 1125 4633 1170 4766 1150 4766 1125 4762 1041 4633 1041 4633 1125"/>
+                        </Shape>
+                        <String CONTENT="371"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l3" HPOS="1575" VPOS="1245" WIDTH="3229" HEIGHT="96" BASELINE="1575 1300 4804 1300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1575 1300 1575 1341 4804 1341 4804 1300 4804 1245 1575 1245 1575 1300"/>
+                        </Shape>
+                        <String CONTENT="Coast of Southern British Columbia. — Raven makes wooden fish, and they come to life"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l4" HPOS="1487" VPOS="1337" WIDTH="1233" HEIGHT="96" BASELINE="1491 1395 2720 1404" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 1395 1487 1425 2712 1433 2720 1404 2716 1345 1491 1337 1491 1395"/>
+                        </Shape>
+                        <String CONTENT="(BOAS, Indianische Sagen, p. 174)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l5" HPOS="1570" VPOS="1433" WIDTH="3238" HEIGHT="96" BASELINE="1570 1491 4808 1491" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1570 1491 1570 1529 4808 1529 4808 1491 4808 1433 1570 1433 1570 1491"/>
+                        </Shape>
+                        <String CONTENT="Coast of Northern British Columbia. — A carved squirrel comes to life (BOAS, Tsimshian"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l6" HPOS="1508" VPOS="1520" WIDTH="508" HEIGHT="100" BASELINE="1512 1583 2016 1587" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1512 1583 1508 1620 2012 1620 2016 1587 2012 1529 1512 1520 1512 1583"/>
+                        </Shape>
+                        <String CONTENT="Texts, p. 231)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l7" HPOS="1566" VPOS="1620" WIDTH="3238" HEIGHT="92" BASELINE="1566 1679 4804 1679" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1566 1679 1566 1712 4804 1712 4804 1679 4804 1625 1566 1620 1566 1679"/>
+                        </Shape>
+                        <String CONTENT="Raven makes wooden fish, and they come to life (BOAS, Indianische Sagen, pp. 209, 242)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l8" HPOS="1566" VPOS="1708" WIDTH="3238" HEIGHT="92" BASELINE="1570 1766 4804 1775" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1570 1766 1566 1791 4795 1800 4804 1775 4800 1716 1570 1708 1570 1766"/>
+                        </Shape>
+                        <String CONTENT="Central Eskimo. — A man is busy chopping chips from a piece of wood. The chips are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l9" HPOS="1487" VPOS="1808" WIDTH="2025" HEIGHT="92" BASELINE="1487 1866 3512 1866" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 1866 1487 1900 3512 1900 3512 1866 3512 1808 1487 1808 1487 1866"/>
+                        </Shape>
+                        <String CONTENT="transformed into salmon (BOAS, Central Eskimo, p. 617)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l10" HPOS="1562" VPOS="1883" WIDTH="3246" HEIGHT="108" BASELINE="1566 1958 4808 1950" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1566 1958 1566 1991 4804 1983 4808 1950 4800 1900 1625 1883 1620 1883 1616 1883 1562 1904 1566 1958"/>
+                        </Shape>
+                        <String CONTENT="Athapascan. — A boy, with the aid of magic, turns a drawing of a horse into a real horse"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l11" HPOS="1495" VPOS="1991" WIDTH="1305" HEIGHT="92" BASELINE="1500 2050 2800 2054" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 2050 1495 2083 2795 2079 2800 2054 2795 1995 1500 1991 1500 2050"/>
+                        </Shape>
+                        <String CONTENT="(FARRAND, Chilcotin Indians, p. 42)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l12" HPOS="1562" VPOS="2083" WIDTH="3250" HEIGHT="92" BASELINE="1566 2145 4812 2137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1566 2145 1566 2175 4812 2166 4812 2137 4800 2083 1562 2087 1566 2145"/>
+                        </Shape>
+                        <String CONTENT="Coast of Washington. — Grouse makes a wooden seal and sends it to sea (FARRAND, Quinault"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l13" HPOS="1487" VPOS="2175" WIDTH="608" HEIGHT="95" BASELINE="1491 2233 2095 2241" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 2233 1487 2262 2087 2270 2095 2241 2091 2183 1491 2175 1491 2233"/>
+                        </Shape>
+                        <String CONTENT="Indians, p. 102)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l14" HPOS="1295" VPOS="2266" WIDTH="2442" HEIGHT="96" BASELINE="1300 2329 3737 2337" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1341 2270 1300 2279 1300 2329 1295 2362 3733 2362 3737 2337 3733 2275 1350 2266 1341 2270"/>
+                        </Shape>
+                        <String CONTENT="7. Yiñeˊa-ñeˊut sees from heaven what is going on on earth (p. 307)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l15" HPOS="1387" VPOS="2358" WIDTH="2788" HEIGHT="96" BASELINE="1391 2416 4175 2425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 2416 1387 2445 4166 2454 4175 2425 4170 2366 1391 2358 1391 2416"/>
+                        </Shape>
+                        <String CONTENT="Earth-Maker looks down on the earth through an opening in the sky (p. 301)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l16" HPOS="1566" VPOS="2462" WIDTH="3242" HEIGHT="88" BASELINE="1566 2516 4808 2516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1566 2516 1566 2550 4808 2550 4808 2516 4808 2462 1566 2462 1566 2516"/>
+                        </Shape>
+                        <String CONTENT="Mongol-Turk. — Geser’s wife sees through a window in the sky what is going on on the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l17" HPOS="1479" VPOS="2537" WIDTH="1537" HEIGHT="108" BASELINE="1483 2616 3016 2608" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 2616 1483 2645 3012 2641 3016 2608 3008 2554 1612 2537 1608 2537 1479 2558 1483 2616"/>
+                        </Shape>
+                        <String CONTENT="earth (POTANIN, Voyage of 1884-86, p. 11)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l18" HPOS="1570" VPOS="2637" WIDTH="3234" HEIGHT="100" BASELINE="1575 2704 4804 2691" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1575 2704 1575 2737 4800 2729 4804 2691 4791 2637 1570 2645 1575 2704"/>
+                        </Shape>
+                        <String CONTENT="Coast of Southern British Columbia. — Two sisters see the earth through a hole in heaven"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l19" HPOS="1479" VPOS="2716" WIDTH="1196" HEIGHT="117" BASELINE="1483 2800 2675 2791" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 2800 1483 2833 2670 2825 2675 2791 2666 2737 2091 2716 2087 2716 2083 2716 2079 2716 2050 2737 1508 2720 1504 2720 1500 2720 1495 2720 1479 2729 1483 2800"/>
+                        </Shape>
+                        <String CONTENT="(BOAS, Indianische Sagen, p. 62)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l20" HPOS="1562" VPOS="2825" WIDTH="3246" HEIGHT="91" BASELINE="1566 2883 4808 2891" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1566 2883 1562 2908 4800 2916 4808 2891 4804 2833 1566 2825 1566 2883"/>
+                        </Shape>
+                        <String CONTENT="Coast of Northern British Columbia. — The hole in the floor of the house of the heaven"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l21" HPOS="1479" VPOS="2916" WIDTH="2179" HEIGHT="117" BASELINE="1483 2975 3658 2987" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 2975 1479 3012 1508 3029 1512 3029 1516 3029 1520 3029 2066 3012 2208 3033 2212 3033 3654 3016 3658 2987 3654 2929 1483 2916 1483 2975"/>
+                        </Shape>
+                        <String CONTENT="chief (Ibid., pp. 237, 279; BOAS, Bella Coola Indians, p. 83)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l22" HPOS="1570" VPOS="3020" WIDTH="2871" HEIGHT="92" BASELINE="1570 3079 4441 3079" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1570 3079 1570 3112 4441 3112 4441 3079 4441 3020 1570 3020 1570 3079"/>
+                        </Shape>
+                        <String CONTENT="Cumberland Sound. — The hole in the sky (BOAS, Baffin-Land Eskimo, p. 339)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l23" HPOS="1570" VPOS="3116" WIDTH="1446" HEIGHT="88" BASELINE="1570 3170 3016 3170" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1570 3170 1570 3204 3016 3204 3016 3170 3016 3116 1570 3116 1570 3170"/>
+                        </Shape>
+                        <String CONTENT="Greenland. — The same (RINK, p. 468)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l24" HPOS="1558" VPOS="3204" WIDTH="3254" HEIGHT="91" BASELINE="1562 3266 4812 3258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1562 3266 1562 3295 4808 3287 4812 3258 4800 3204 1558 3208 1562 3266"/>
+                        </Shape>
+                        <String CONTENT="Athapascan. — Two sisters, removed by stars into the sky, look through the holes and see"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l25" HPOS="1487" VPOS="3300" WIDTH="2608" HEIGHT="91" BASELINE="1491 3358 4095 3354" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 3358 1491 3387 4087 3391 4095 3354 4083 3300 1487 3300 1491 3358"/>
+                        </Shape>
+                        <String CONTENT="what is going on on the earth (BOAS, Traditions of the Ts’ets’āˊut, p. 39)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l26" HPOS="1283" VPOS="3387" WIDTH="3529" HEIGHT="113" BASELINE="1287 3445 4812 3437" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1283 3416 1287 3445 1287 3500 4808 3475 4812 3437 4800 3387 1308 3391 1283 3416"/>
+                        </Shape>
+                        <String CONTENT="8. A man becomes a cannibal, and devours all the inhabitants of the village, and his relatives"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l27" HPOS="1483" VPOS="3495" WIDTH="542" HEIGHT="88" BASELINE="1483 3550 2025 3550" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 3550 1483 3583 2025 3583 2025 3550 2025 3495 1483 3495 1483 3550"/>
+                        </Shape>
+                        <String CONTENT="(pp. 295, 302)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l28" HPOS="1566" VPOS="3579" WIDTH="2288" HEIGHT="91" BASELINE="1566 3637 3854 3637" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1566 3637 1566 3670 3854 3670 3854 3637 3854 3579 1566 3579 1566 3637"/>
+                        </Shape>
+                        <String CONTENT="Mongol-Turk. — Child-monster in the Kirghis tale (see p. 351)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l29" HPOS="1558" VPOS="3662" WIDTH="3254" HEIGHT="100" BASELINE="1562 3729 4812 3716" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1562 3729 1562 3762 4808 3750 4812 3716 4800 3662 1558 3670 1562 3729"/>
+                        </Shape>
+                        <String CONTENT="Coast of Southern British Columbia. — Cannibal kills all the people except his uncle, who"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l30" HPOS="1487" VPOS="3766" WIDTH="1583" HEIGHT="92" BASELINE="1487 3820 3070 3820" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 3820 1487 3858 3070 3858 3070 3820 3070 3766 1487 3766 1487 3820"/>
+                        </Shape>
+                        <String CONTENT="kills him (BOAS, Indianische Sagen, p. 164)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l31" HPOS="1566" VPOS="3854" WIDTH="3246" HEIGHT="96" BASELINE="1570 3916 4812 3908" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1570 3916 1570 3950 4808 3941 4812 3908 4800 3854 1566 3858 1570 3916"/>
+                        </Shape>
+                        <String CONTENT="Cumberland Sound. — A man becomes a cannibal, and kills all the people of the village"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l32" HPOS="1479" VPOS="3929" WIDTH="1321" HEIGHT="112" BASELINE="1483 4012 2800 4004" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 4012 1483 4041 2800 4037 2800 4004 2791 3950 2166 3929 2162 3929 2158 3929 2154 3929 2125 3950 1512 3933 1508 3933 1504 3933 1500 3933 1479 3945 1483 4012"/>
+                        </Shape>
+                        <String CONTENT="(BOAS, Baffin-Land Eskimo, p. 258)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l33" HPOS="1566" VPOS="4037" WIDTH="1600" HEIGHT="96" BASELINE="1570 4095 3166 4104" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1570 4095 1566 4125 3158 4133 3166 4104 3162 4045 1570 4037 1570 4095"/>
+                        </Shape>
+                        <String CONTENT="Greenland. — Child-monster (RINK, p. 258)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l34" HPOS="2708" VPOS="4179" WIDTH="692" HEIGHT="116" BASELINE="2712 4262 3400 4254" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2712 4262 2712 4295 3395 4287 3400 4254 3391 4200 3054 4179 3050 4179 3045 4179 2979 4200 2725 4183 2720 4183 2716 4183 2712 4183 2712 4187 2708 4187 2712 4262"/>
+                        </Shape>
+                        <String CONTENT="INDIAN ELEMENTS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l35" HPOS="1283" VPOS="4333" WIDTH="3529" HEIGHT="96" BASELINE="1287 4400 4812 4387" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 4400 1287 4429 4808 4416 4812 4387 4800 4333 1283 4341 1287 4400"/>
+                        </Shape>
+                        <String CONTENT="1. In a shaman contest, one shaman woman calls the reindeer to the roof of the house, the other"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l36" HPOS="1483" VPOS="4429" WIDTH="1596" HEIGHT="96" BASELINE="1487 4491 3079 4483" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 4491 1487 4520 3070 4525 3079 4483 3066 4429 1483 4433 1487 4491"/>
+                        </Shape>
+                        <String CONTENT="brings the sea into the house (pp. 140, 218)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l37" HPOS="1562" VPOS="4516" WIDTH="3246" HEIGHT="92" BASELINE="1566 4579 4808 4587" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1566 4579 1562 4600 4800 4608 4808 4587 4804 4525 1566 4516 1566 4579"/>
+                        </Shape>
+                        <String CONTENT="Coast of Southern British Columbia. — Water fills the house (BOAS, Indianische Sagen, p. 95)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l38" HPOS="1566" VPOS="4616" WIDTH="3071" HEIGHT="92" BASELINE="1566 4675 4637 4675" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1566 4675 1566 4708 4637 4708 4637 4675 4637 4616 1566 4616 1566 4675"/>
+                        </Shape>
+                        <String CONTENT="The thunder-bird causes the water in the sea to rise, and fill the house (Ibid., p. 134)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l39" HPOS="1287" VPOS="4704" WIDTH="3525" HEIGHT="100" BASELINE="1291 4770 4812 4758" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 4750 1291 4770 1291 4804 4808 4791 4812 4758 4800 4704 1295 4712 1287 4750"/>
+                        </Shape>
+                        <String CONTENT="2. To punish the Seals, who mal-treated his daughter, Big-Raven conceals all the sea-water, and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l40" HPOS="1487" VPOS="4791" WIDTH="3321" HEIGHT="104" BASELINE="1491 4858 4808 4850" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 4858 1491 4895 4804 4887 4808 4850 4795 4791 1487 4800 1491 4858"/>
+                        </Shape>
+                        <String CONTENT="bottom of the sea dries up. When the guilty Seals are dead, he lets the water out again, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l41" HPOS="1483" VPOS="4891" WIDTH="1517" HEIGHT="92" BASELINE="1487 4950 3000 4958" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 4950 1483 4975 2991 4983 3000 4958 2995 4900 1487 4891 1487 4950"/>
+                        </Shape>
+                        <String CONTENT="the rest of the sea-animals revive (p. 154)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l42" HPOS="1562" VPOS="4975" WIDTH="3250" HEIGHT="108" BASELINE="1566 5050 4812 5029" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1566 5050 1566 5083 4808 5062 4812 5029 4800 4975 1562 4991 1566 5050"/>
+                        </Shape>
+                        <String CONTENT="Coast of Northern British Columbia. — Lôg̣ôbolaˊ causes the water to be lost (BOAS, Tsim-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l43" HPOS="1487" VPOS="5083" WIDTH="713" HEIGHT="92" BASELINE="1487 5137 2200 5137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 5137 1487 5170 2195 5175 2200 5137 2200 5083 1487 5083 1487 5137"/>
+                        </Shape>
+                        <String CONTENT="shian Texts, p. 18)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l44" HPOS="1291" VPOS="5166" WIDTH="3525" HEIGHT="113" BASELINE="1295 5241 4816 5225" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 5191 1295 5241 1295 5279 4816 5250 4816 5225 4804 5166 1304 5179 1291 5191"/>
+                        </Shape>
+                        <String CONTENT="3. Dogs, in the absence of their master (Big-Raven’s family), put on embroidered coats, sing, beat"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l45" HPOS="1487" VPOS="5262" WIDTH="892" HEIGHT="96" BASELINE="1491 5320 2379 5333" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 5320 1487 5345 2370 5358 2379 5333 2375 5275 1491 5262 1491 5320"/>
+                        </Shape>
+                        <String CONTENT="the drums, etc. (p. 127)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l46" HPOS="1566" VPOS="5350" WIDTH="3246" HEIGHT="100" BASELINE="1570 5416 4812 5404" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1570 5416 1570 5450 4808 5437 4812 5404 4800 5350 1566 5358 1570 5416"/>
+                        </Shape>
+                        <String CONTENT="Coasts of Northern and Southern British Columbia. — Tales about the children of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l47" HPOS="1487" VPOS="5450" WIDTH="3321" HEIGHT="100" BASELINE="1491 5512 4808 5500" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 5512 1491 5550 4804 5537 4808 5500 4795 5450 1487 5458 1491 5512"/>
+                        </Shape>
+                        <String CONTENT="woman and a dog, who take off their dog-skins in their mother’s absence, and assume a human"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l48" HPOS="1487" VPOS="5529" WIDTH="2321" HEIGHT="112" BASELINE="1491 5612 3808 5604" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 5612 1491 5641 3804 5633 3808 5604 3800 5550 2645 5529 2641 5529 2637 5529 2591 5550 1933 5533 1929 5533 1487 5554 1491 5612"/>
+                        </Shape>
+                        <String CONTENT="appearance (BOAS, Indianische Sagen, pp. 25, 93, 114, 132, 263)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l49" HPOS="1566" VPOS="5637" WIDTH="2134" HEIGHT="92" BASELINE="1570 5700 3700 5691" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1570 5700 1570 5729 3695 5725 3700 5691 3687 5637 1566 5641 1570 5700"/>
+                        </Shape>
+                        <String CONTENT="Coast of Alaska. — Tale of dog-children (KRAUSE, p. 259)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l50" HPOS="1575" VPOS="5737" WIDTH="3245" HEIGHT="88" BASELINE="1575 5795 4820 5795" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1575 5795 1575 5825 4820 5825 4820 5795 4820 5737 1575 5737 1575 5795"/>
+                        </Shape>
+                        <String CONTENT="Athapascan. — The same episode (FARRAND, Chilcotin Indians, p. 9; PETITOT, p. 314;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l51" HPOS="1495" VPOS="5820" WIDTH="1500" HEIGHT="96" BASELINE="1500 5883 2995 5891" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 5883 1495 5908 2987 5916 2995 5891 2991 5829 1500 5820 1500 5883"/>
+                        </Shape>
+                        <String CONTENT="BOAS, Traditions of the Ts’ets’āˊut, p. 37)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l52" HPOS="1570" VPOS="5912" WIDTH="3246" HEIGHT="100" BASELINE="1575 5983 4816 5970" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1575 5983 1575 6012 4812 6004 4816 5970 4804 5912 1570 5920 1575 5983"/>
+                        </Shape>
+                        <String CONTENT="Coast of Washington. — Story of dog-children (FARRAND, Quinault Indians, p. 127; BOAS,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l53" HPOS="1500" VPOS="6016" WIDTH="1933" HEIGHT="88" BASELINE="1500 6070 3433 6070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 6070 1500 6100 3429 6104 3433 6070 3433 6016 1500 6016 1500 6070"/>
+                        </Shape>
+                        <String CONTENT="Kathlamet Texts, p. 155; BOAS, Chinook Texts, p. 17)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l54" HPOS="1295" VPOS="6075" WIDTH="3521" HEIGHT="133" BASELINE="1300 6170 4816 6150" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1337 6129 1295 6158 1300 6170 1300 6208 4812 6187 4816 6150 4808 6095 4112 6075 4108 6075 4104 6075 4016 6095 2050 6087 2045 6087 1354 6112 1337 6129"/>
+                        </Shape>
+                        <String CONTENT="4. Big-Raven is caught on a hook baited with meat. Straining with all his might, he snaps the line"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-415_l55" HPOS="1491" VPOS="6204" WIDTH="2075" HEIGHT="91" BASELINE="1491 6258 3566 6258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 6258 1491 6295 3566 6295 3566 6258 3566 6204 1491 6204 1491 6258"/>
+                        </Shape>
+                        <String CONTENT="and carries off the hook, which sticks in his jaw (p. 318)."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

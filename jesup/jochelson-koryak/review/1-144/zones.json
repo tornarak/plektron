@@ -1,0 +1,9 @@
+{"ref": "1-144",
+ "reviewed": {"file": "mz/zones/koryak-1-144.xml", "bands_sha256": "a3cf8a1fb3bd70616eef2bc43691c6112ae1bdd84fed9538b3ccffda5b9469f9",
+              "lines_sha256": "aa609cef0b06906c5bd4d2acf9178c581d7168fba51b05dd8341ce35c651ab94"},
+ "bands": 5,
+ "edits": [
+   {"op": "split", "line": 30, "label": "MainZone-P", "why": "line 30 'Often death' is set in ~70 px from the margin (zoom 30@0): a paragraph start, so the band splits there; the part above keeps MainZone-P from line 14"}
+ ],
+ "notes": [],
+ "questions": []}

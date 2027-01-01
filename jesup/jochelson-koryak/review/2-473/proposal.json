@@ -1,0 +1,185 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "801"
+  },
+  "2": {
+   "text": "Sable (superior quality) 10.00",
+   "second": {
+    "76": {
+     "read": "10.00",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "Sable (inferior quality) 8.00",
+   "second": {
+    "76": {
+     "read": "8.00",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "White fox 1.50",
+   "second": {
+    "71": {
+     "read": "1.50",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "Wolf 2.50",
+   "second": {
+    "77": {
+     "read": "2.50",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "Red fox 2.00",
+   "second": {
+    "66": {
+     "read": "2.00",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "Cross-fox 8.00",
+   "second": {
+    "50": {
+     "read": "Cross-fox 8.00",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "Ermine 0.08¹",
+   "second": {
+    "50": {
+     "read": "Ermine. 0.08¹",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "The Itkana Koryak, who hunt fur-bearing animals very little, bring to"
+  },
+  "10": {
+   "text": "Gishiginsk the skins of ground-seals, and bundles of thongs cut out of skins"
+  },
+  "11": {
+   "text": "of ground-seals. Twenty-eight of them are tax-payers, their total tribute"
+  },
+  "12": {
+   "text": "amounting to 32 rubles 20 kopeks. To cover that sum, their elder delivers"
+  },
+  "13": {
+   "text": "to Gishiginsk ten ground-seal skins and six bundles of thongs. In the open"
+  },
+  "14": {
+   "text": "market the skins alone would amount to 60 rubles, 6 rubles apiece."
+  },
+  "15": {
+   "text": "THE PRESENT RELATIONS OF THE RUSSIANS AND THE KORYAK. — The"
+  },
+  "16": {
+   "text": "military conquest by Russia, of that part of Siberia where agriculture is im-"
+  },
+  "17": {
+   "text": "possible, could not call forth a voluntary agricultural colonization. The first"
+  },
+  "18": {
+   "text": "Russian invaders were all hunters and soldiers. In the course of time they"
+  },
+  "19": {
+   "text": "were joined by forced immigrants and exiled criminals. The colonial policy"
+  },
+  "20": {
+   "text": "was in the beginning nothing but a means of reaching the Siberian peltry"
+  },
+  "21": {
+   "text": "resources. The central Government was in the majority of cases benevolently"
+  },
+  "22": {
+   "text": "inclined towards the natives. The local administrations were often instructed"
+  },
+  "23": {
+   "text": "to be lenient in gathering tribute, and not to insult the natives; but these"
+  },
+  "24": {
+   "text": "benevolent intentions could not be harmonized with the actual situation, where"
+  },
+  "25": {
+   "text": "tribute had to be extorted from natives who were often unable to pay it."
+  },
+  "26": {
+   "text": "In order to comply with the requirements of the official agents, the native"
+  },
+  "27": {
+   "text": "had to neglect the material needs of his family, and concentrate his entire"
+  },
+  "28": {
+   "text": "energy on the hunt for fur-animals. Besides, the agents robbed the natives"
+  },
+  "29": {
+   "text": "to their own advantage, committed violence, tortured and enslaved the men,"
+  },
+  "30": {
+   "text": "carried away their women and children; and when the natives revolted, the"
+  },
+  "31": {
+   "text": "agents claimed that the natives had arisen against the Czar’s power."
+  },
+  "32": {
+   "text": "Then the Government would send military parties to suppress the revolt"
+  },
+  "33": {
+   "text": "and to punish the guilty. Of course, Russia did not act any worse than did"
+  },
+  "34": {
+   "text": "many other nations regarding their colonial “possessions.” Even now, the"
+  },
+  "35": {
+   "text": "African negroes, for instance, revolt because the white intruders rob them of"
+  },
+  "36": {
+   "text": "their land and of the natural products of their country, meanwhile burdening"
+  },
+  "37": {
+   "text": "them with taxes to support the same Administration which suppresses them."
+  },
+  "38": {
+   "text": "In one respect the Russians were superior to other European colonizers, for"
+  },
+  "39": {
+   "text": "they exhibited only to a moderate degree the consciousness of racial superior-"
+  },
+  "40": {
+   "text": "ity over the natives, which other white peoples possess in a very exaggerated"
+  },
+  "41": {
+   "text": "degree. The Siberian natives were not treated with contempt. When the"
+  },
+  "42": {
+   "text": "greed of the Russian was satisfied or did not come to the foreground, the"
+  },
+  "43": {
+   "text": "conqueror and the conquered would easily come to terms. On the whole,"
+  },
+  "44": {
+   "text": "¹ For the local market-price of the skins here mentioned, see p. 775."
+  }
+ }
+}

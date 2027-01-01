@@ -1,0 +1,427 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-390.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-1-390.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-390" HPOS="1237" VPOS="1025" WIDTH="3567" HEIGHT="5270"><TextLine ID="mz_1-390_l2" HPOS="1250" VPOS="1033" WIDTH="195" HEIGHT="133" BASELINE="1258 1129 1445 1120" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1258 1129 1258 1145 1345 1166 1350 1166 1354 1166 1445 1141 1445 1120 1433 1033 1250 1045 1258 1129"/>
+                        </Shape>
+                        <String CONTENT="346"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l1" HPOS="2379" VPOS="1025" WIDTH="1221" HEIGHT="112" BASELINE="2383 1100 3600 1108" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3591 1050 3554 1029 2400 1025 2383 1033 2383 1100 2379 1133 3591 1137 3600 1108 3595 1095 3591 1050"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l3" HPOS="1237" VPOS="1245" WIDTH="3533" HEIGHT="121" BASELINE="1241 1316 4770 1325" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4737 1262 4695 1262 4654 1258 4612 1258 4604 1254 1241 1245 1241 1316 1237 1350 1262 1366 1266 1366 1270 1366 1275 1366 4766 1350 4770 1325 4766 1262 4737 1262"/>
+                        </Shape>
+                        <String CONTENT="belonging to the North Pacific cycle of myths are characterized by elementary"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l4" HPOS="1241" VPOS="1354" WIDTH="3538" HEIGHT="121" BASELINE="1245 1445 4779 1437" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 1445 1245 1475 4775 1466 4779 1437 4770 1379 4425 1379 4375 1354 4370 1354 4366 1354 4262 1375 4216 1354 4212 1354 4208 1354 4204 1354 4150 1375 4104 1354 4100 1354 4095 1354 4091 1354 4087 1354 4058 1379 3720 1379 3662 1354 3658 1354 3654 1354 3479 1375 3420 1354 3416 1354 3412 1354 3283 1375 3170 1354 3166 1354 2983 1379 1783 1358 1779 1358 1666 1379 1300 1358 1295 1358 1291 1358 1241 1379 1245 1445"/>
+                        </Shape>
+                        <String CONTENT="simplicity. Verbosity and eloquence are altogether absent, and the language"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l5" HPOS="1237" VPOS="1470" WIDTH="3542" HEIGHT="125" BASELINE="1241 1566 4779 1554" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1241 1566 1241 1595 4775 1583 4779 1554 4770 1495 4212 1470 4208 1470 4204 1470 4116 1491 4058 1470 4054 1470 4050 1470 4045 1470 3958 1491 3916 1470 3912 1470 3908 1470 3904 1470 3841 1491 3775 1470 3770 1470 3766 1470 3637 1491 3608 1470 3604 1470 3600 1470 3595 1470 3591 1470 3541 1495 2450 1475 2445 1475 2441 1475 2387 1504 1837 1504 1758 1479 1754 1479 1750 1479 1237 1495 1241 1566"/>
+                        </Shape>
+                        <String CONTENT="is marked by meagreness of epithets. The tales consist of episodes following one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l6" HPOS="1241" VPOS="1625" WIDTH="3542" HEIGHT="91" BASELINE="1241 1683 4783 1683" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1241 1683 1241 1716 4779 1716 4783 1683 4779 1625 1241 1625 1241 1683"/>
+                        </Shape>
+                        <String CONTENT="after another, and contain simple accounts of successive actions or states of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l7" HPOS="1237" VPOS="1720" WIDTH="3533" HEIGHT="113" BASELINE="1241 1804 4770 1791" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1241 1804 1241 1833 4766 1820 4770 1791 4758 1720 1237 1733 1241 1804"/>
+                        </Shape>
+                        <String CONTENT="heroes. Only a few of the Chukchee legends, such as the tale about Elendi,¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l8" HPOS="1237" VPOS="1833" WIDTH="3300" HEIGHT="121" BASELINE="1241 1929 4537 1920" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1241 1929 1241 1954 4533 1945 4537 1920 4529 1858 4350 1833 4345 1833 4341 1833 4295 1854 4270 1833 4266 1833 4262 1833 4258 1833 3733 1854 3679 1833 3675 1833 3670 1833 3666 1833 3591 1854 3333 1833 3329 1833 3325 1833 3320 1833 3291 1858 2958 1858 2891 1833 2887 1833 2883 1833 2879 1833 2829 1858 2637 1837 2633 1837 2433 1858 2358 1837 2354 1837 2350 1837 2162 1858 2108 1837 2104 1837 2100 1837 2095 1837 2025 1858 1950 1837 1945 1837 1941 1837 1779 1858 1700 1837 1695 1837 1691 1837 1687 1837 1683 1837 1654 1858 1591 1837 1587 1837 1583 1837 1579 1837 1575 1837 1545 1862 1237 1862 1241 1929"/>
+                        </Shape>
+                        <String CONTENT="approach in style the epic models of a more highly developed folk-lore."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l9" HPOS="1458" VPOS="1954" WIDTH="3325" HEIGHT="116" BASELINE="1462 2045 4783 2037" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 2045 1462 2070 4779 2062 4783 2037 4779 1979 4725 1954 4720 1954 4716 1954 4712 1954 4658 1975 4504 1954 4500 1954 4400 1975 4295 1954 4291 1954 4287 1954 4229 1979 3900 1979 3870 1954 3866 1954 3862 1954 3858 1954 3854 1954 3804 1975 3750 1954 3745 1954 3741 1954 3600 1975 3487 1954 3483 1954 3479 1954 3420 1975 3154 1954 3150 1954 2995 1979 2879 1958 2875 1958 2691 1979 2541 1958 2537 1958 2420 1979 2158 1958 2154 1958 2150 1958 2066 1979 1787 1958 1783 1958 1458 1970 1462 2045"/>
+                        </Shape>
+                        <String CONTENT="In order to give an idea of the difference in style between the Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l10" HPOS="1237" VPOS="2070" WIDTH="3546" HEIGHT="130" BASELINE="1241 2166 4783 2154" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1241 2166 1241 2200 4779 2187 4783 2154 4779 2095 4708 2070 4704 2070 4700 2070 4695 2070 4691 2070 4658 2095 4495 2095 4466 2070 4462 2070 4458 2070 4454 2070 4450 2070 4408 2091 4066 2070 4062 2070 4058 2070 4054 2070 4025 2095 3595 2095 3479 2075 3475 2075 3470 2075 3420 2095 3141 2075 3137 2075 3133 2075 3091 2095 3045 2075 3041 2075 3037 2075 3033 2075 3029 2075 2995 2095 2920 2075 2916 2075 2912 2075 2908 2075 2854 2095 2541 2075 2537 2075 2533 2075 2441 2095 2020 2079 2016 2079 2012 2079 1962 2100 1337 2079 1333 2079 1329 2079 1237 2104 1241 2166"/>
+                        </Shape>
+                        <String CONTENT="tales and those of the Mongol-Turks, I shall give here extracts from the legends"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l11" HPOS="1241" VPOS="2212" WIDTH="613" HEIGHT="100" BASELINE="1245 2275 1854 2283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 2275 1241 2304 1845 2312 1854 2283 1850 2220 1245 2212 1245 2275"/>
+                        </Shape>
+                        <String CONTENT="of the latter."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l12" HPOS="1445" VPOS="2370" WIDTH="3346" HEIGHT="100" BASELINE="1450 2429 4791 2441" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1450 2429 1445 2458 4783 2470 4791 2441 4791 2383 1450 2370 1450 2429"/>
+                        </Shape>
+                        <String CONTENT="“Khan Guzhir drove to the blue sea, turned into a golden birch, which grows there, throwing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l13" HPOS="1241" VPOS="2462" WIDTH="3221" HEIGHT="104" BASELINE="1245 2533 4462 2520" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 2533 1245 2566 4458 2554 4462 2520 4450 2462 1241 2475 1245 2533"/>
+                        </Shape>
+                        <String CONTENT="a cool shade upon the sea by its curly leaves” (from the Buryat tale about Khan-Guzhir).²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l14" HPOS="1450" VPOS="2600" WIDTH="3333" HEIGHT="137" BASELINE="1454 2700 4783 2683" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1454 2700 1454 2729 3945 2737 3950 2737 3954 2737 3958 2737 3991 2716 4779 2716 4783 2683 4775 2625 4666 2600 4662 2600 4658 2600 4654 2600 4625 2620 4483 2600 4479 2600 4475 2600 4395 2620 4362 2600 4358 2600 4354 2600 4350 2600 4345 2600 4279 2620 4233 2600 4229 2600 4225 2600 4220 2600 4141 2620 4016 2600 4012 2600 4008 2600 3941 2625 3550 2604 3545 2604 3325 2625 3262 2604 3258 2604 3254 2604 3062 2629 3012 2608 3008 2608 3004 2608 2420 2629 2308 2608 2304 2608 2125 2633 1475 2612 1470 2612 1466 2612 1462 2612 1462 2616 1450 2625 1454 2700"/>
+                        </Shape>
+                        <String CONTENT="Here are two specimens from Yakut tales, collected by Khudyakoff, who"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l15" HPOS="1241" VPOS="2733" WIDTH="3542" HEIGHT="112" BASELINE="1245 2812 4783 2804" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 2812 1245 2845 4779 2837 4783 2804 4775 2741 1500 2733 1495 2733 1241 2754 1245 2812"/>
+                        </Shape>
+                        <String CONTENT="recorded the Yakut text and made a literal translation. In the poem called"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l16" HPOS="1258" VPOS="2841" WIDTH="3529" HEIGHT="138" BASELINE="1262 2925 4787 2933" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1262 2925 1258 2954 1329 2979 1333 2979 1337 2979 4783 2962 4787 2933 4770 2866 4133 2845 4129 2845 3958 2866 3908 2845 3904 2845 3900 2845 3779 2866 3737 2845 3733 2845 3729 2845 3725 2845 3720 2845 3691 2870 3033 2870 3000 2841 2995 2841 2991 2841 2987 2841 2983 2841 2929 2862 2845 2841 2841 2841 2837 2841 1262 2858 1262 2925"/>
+                        </Shape>
+                        <String CONTENT="“The White Youth” (Uruˊñ Uoḷaˊn), the appearance of a beautiful fairy, who"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l17" HPOS="1245" VPOS="2962" WIDTH="3542" HEIGHT="142" BASELINE="1250 3062 4787 3050" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 3062 1250 3104 4783 3079 4787 3050 4762 2983 4679 2962 4675 2962 4670 2962 4666 2962 4612 2991 4200 2991 4145 2962 4141 2962 4137 2962 4133 2962 4129 2962 4091 2991 3770 2991 3716 2962 3712 2962 3708 2962 3704 2962 3595 2987 3475 2966 3470 2966 3466 2966 3462 2966 3425 2991 3320 2966 3316 2966 3312 2966 3037 2991 3000 2966 2995 2966 2991 2966 2779 2966 2775 2966 2770 2966 2683 2991 2616 2966 2612 2966 2425 2966 2420 2966 2416 2966 2354 3000 2250 3000 2212 2970 2208 2970 2204 2970 2200 2970 2087 2991 1970 2970 1966 2970 1962 2970 1958 2970 1925 2991 1662 2970 1658 2970 1654 2970 1650 2970 1625 2991 1516 2970 1512 2970 1508 2970 1450 2995 1358 2970 1354 2970 1350 2970 1345 2970 1245 3000 1250 3062"/>
+                        </Shape>
+                        <String CONTENT="asks the White Youth, a knight of divine (ayiˊ) origin, for protection against the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l18" HPOS="1245" VPOS="3091" WIDTH="3534" HEIGHT="121" BASELINE="1250 3179 4779 3166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 3179 1250 3212 4775 3200 4779 3166 4770 3108 2425 3091 2420 3091 1245 3116 1250 3179"/>
+                        </Shape>
+                        <String CONTENT="encroachments of a powerful hero of devilish (abasyˊ) origin, is thus described:³ —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l19" HPOS="1445" VPOS="3266" WIDTH="3338" HEIGHT="96" BASELINE="1450 3325 4783 3333" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1450 3325 1445 3354 4775 3362 4783 3333 4779 3275 1450 3266 1450 3325"/>
+                        </Shape>
+                        <String CONTENT="“Just when he was falling asleep, between sleep and waking, he heard above him a voice,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l20" HPOS="1245" VPOS="3366" WIDTH="3538" HEIGHT="100" BASELINE="1250 3429 4783 3420" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 3429 1250 3466 4779 3454 4783 3420 4770 3366 1245 3370 1250 3429"/>
+                        </Shape>
+                        <String CONTENT="gentle and kind, — the voice of a woman whispering, like the sound of the light breeze which rustles"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l21" HPOS="1245" VPOS="3450" WIDTH="1630" HEIGHT="104" BASELINE="1250 3520 2875 3512" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 3520 1250 3554 2870 3545 2875 3512 2862 3450 1245 3462 1250 3520"/>
+                        </Shape>
+                        <String CONTENT="in the leaves of the poplar-trees up the river.”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l22" HPOS="1458" VPOS="3616" WIDTH="3329" HEIGHT="100" BASELINE="1458 3679 4787 3679" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1458 3679 1458 3716 4787 3716 4787 3679 4775 3616 1458 3616 1458 3679"/>
+                        </Shape>
+                        <String CONTENT="Such exalted language and such poetical similes could not have originated"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l23" HPOS="1245" VPOS="3737" WIDTH="3538" HEIGHT="96" BASELINE="1250 3800 4783 3791" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 3800 1250 3833 4779 3825 4783 3791 4775 3737 1245 3737 1250 3800"/>
+                        </Shape>
+                        <String CONTENT="in the polar region, where the. Yakut live at present. Another part of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l24" HPOS="1245" VPOS="3841" WIDTH="3542" HEIGHT="117" BASELINE="1250 3929 4787 3912" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 3929 1250 3958 4783 3941 4787 3912 4762 3850 2129 3841 2125 3841 1245 3866 1250 3929"/>
+                        </Shape>
+                        <String CONTENT="same poem is worth quoting.⁴ It is erotic in character; but, in spite of its utter"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l25" HPOS="1245" VPOS="3954" WIDTH="3542" HEIGHT="121" BASELINE="1250 4045 4787 4037" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 4045 1250 4075 4783 4066 4787 4037 4766 3975 4000 3954 3995 3954 3991 3954 3945 3979 3570 3979 3420 3954 3416 3954 3208 3975 3025 3954 3020 3954 3016 3954 3012 3954 2987 3975 2820 3958 2816 3958 2812 3958 2737 3979 1433 3958 1429 3958 1425 3958 1375 3979 1279 3958 1275 3958 1270 3958 1266 3958 1245 3975 1250 4045"/>
+                        </Shape>
+                        <String CONTENT="frankness, it is clothed in a poetical form, and is not at all like the coarse"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l26" HPOS="1245" VPOS="4075" WIDTH="3542" HEIGHT="120" BASELINE="1250 4166 4787 4158" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 4166 1250 4195 4783 4187 4787 4158 4762 4095 3562 4075 3558 4075 3416 4095 3350 4075 3345 4075 3341 4075 3075 4095 3016 4075 3012 4075 3008 4075 2837 4100 1391 4079 1387 4079 1245 4104 1250 4166"/>
+                        </Shape>
+                        <String CONTENT="and lewd passages of the corresponding erotic episodes of the Pacific coast."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l27" HPOS="1258" VPOS="4195" WIDTH="3529" HEIGHT="117" BASELINE="1258 4279 4787 4279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1258 4279 1258 4312 4787 4312 4787 4279 4770 4216 4545 4195 4541 4195 4429 4216 4304 4195 4300 4195 4295 4195 4204 4216 3308 4195 3304 4195 3208 4216 3154 4195 3150 4195 3145 4195 3141 4195 3137 4195 3108 4220 2925 4220 2866 4195 2862 4195 2858 4195 2854 4195 2808 4220 2550 4220 2404 4195 2400 4195 2270 4216 2241 4195 2237 4195 2233 4195 1879 4195 1875 4195 1870 4195 1816 4220 1358 4220 1312 4195 1308 4195 1304 4195 1300 4195 1258 4216 1258 4279"/>
+                        </Shape>
+                        <String CONTENT="A monster of devilish origin appeals to the White Youth, requesting him to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l28" HPOS="1250" VPOS="4320" WIDTH="2733" HEIGHT="113" BASELINE="1254 4400 3983 4391" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 4400 1254 4433 3979 4425 3983 4391 3975 4337 1387 4320 1383 4320 1250 4341 1254 4400"/>
+                        </Shape>
+                        <String CONTENT="assist him in getting possession of the beautiful woman: —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l29" HPOS="1454" VPOS="4483" WIDTH="3337" HEIGHT="117" BASELINE="1458 4537 4791 4554" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1458 4537 1454 4570 1558 4595 1562 4595 2250 4579 2283 4600 2287 4600 2291 4600 2295 4600 4787 4587 4791 4554 4787 4500 1458 4483 1458 4537"/>
+                        </Shape>
+                        <String CONTENT="“‘We shall ride very fast, very hastily, very speedily,’ says the monster. ‘Go and make the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l30" HPOS="1258" VPOS="4595" WIDTH="3529" HEIGHT="92" BASELINE="1258 4654 4787 4654" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1258 4654 1258 4687 4787 4687 4787 4654 4766 4595 1258 4595 1258 4654"/>
+                        </Shape>
+                        <String CONTENT="bed softer for the mistress, for the lady. To-night I have a mind to go to my mistress, to take her,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l31" HPOS="1254" VPOS="4687" WIDTH="3533" HEIGHT="88" BASELINE="1258 4750 4787 4741" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1258 4750 1258 4775 4783 4766 4787 4741 4762 4687 1254 4691 1258 4750"/>
+                        </Shape>
+                        <String CONTENT="the clean one, to wet her, the transparent one. Lad, untie her night-dress, with four rings and a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l32" HPOS="1254" VPOS="4779" WIDTH="3533" HEIGHT="96" BASELINE="1258 4841 4787 4833" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1258 4841 1258 4875 4783 4866 4787 4833 4766 4779 1254 4783 1258 4841"/>
+                        </Shape>
+                        <String CONTENT="seam in the middle; strip off her soft reindeer-skin dress, with eight hooks and a seam at the groins."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l33" HPOS="1258" VPOS="4870" WIDTH="3537" HEIGHT="96" BASELINE="1262 4933 4795 4925" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1262 4933 1262 4966 4791 4958 4795 4925 4770 4870 1258 4875 1262 4933"/>
+                        </Shape>
+                        <String CONTENT="And then, from under the hem, the shameful part of the body will sparkle, the distinguished part"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l34" HPOS="1262" VPOS="4970" WIDTH="3529" HEIGHT="88" BASELINE="1262 5025 4791 5025" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1262 5025 1262 5058 4791 5058 4791 5025 4791 4970 1262 4970 1262 5025"/>
+                        </Shape>
+                        <String CONTENT="of the body will shine. Look out! don’t lust after it, don’t envy! That is mine, thy master’s. Art"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l35" HPOS="1262" VPOS="5062" WIDTH="3529" HEIGHT="88" BASELINE="1262 5116 4791 5116" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1262 5116 1262 5150 4791 5150 4791 5116 4791 5062 1262 5062 1262 5116"/>
+                        </Shape>
+                        <String CONTENT="thou quick in letting down women’s drawers? Art thou prompt in tearing off their leggings? . . ."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l36" HPOS="1258" VPOS="5150" WIDTH="3537" HEIGHT="95" BASELINE="1262 5212 4795 5204" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1262 5212 1262 5245 4791 5237 4795 5204 4770 5150 1258 5154 1262 5212"/>
+                        </Shape>
+                        <String CONTENT="Oh! I, so wasted and emaciated, shall I have a chance to enjoy it? Thou, I suppose, wilt support"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l37" HPOS="1258" VPOS="5229" WIDTH="2750" HEIGHT="108" BASELINE="1262 5308 4008 5300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1262 5308 1262 5337 4004 5329 4008 5300 3995 5229 1258 5250 1262 5308"/>
+                        </Shape>
+                        <String CONTENT="and help me, and wilt even push me! Dost thou hear? Well, then, go on!’"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l38" HPOS="1462" VPOS="5337" WIDTH="3329" HEIGHT="96" BASELINE="1466 5395 4791 5387" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1466 5395 1466 5429 4783 5433 4791 5387 4779 5337 1462 5341 1466 5395"/>
+                        </Shape>
+                        <String CONTENT="“Upon this the man grew terribly angry, awfully wrathful; the blood rushed to his cheeks,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l39" HPOS="1262" VPOS="5429" WIDTH="3533" HEIGHT="100" BASELINE="1266 5495 4795 5483" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1266 5495 1266 5529 4791 5516 4795 5483 4775 5429 1262 5437 1266 5495"/>
+                        </Shape>
+                        <String CONTENT="and smoking hot became the blood of his nose. His daring thought came leaping from his side; his"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l40" HPOS="1270" VPOS="5525" WIDTH="3525" HEIGHT="95" BASELINE="1270 5583 4795 5583" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 5583 1270 5620 4795 5620 4795 5583 4779 5525 1270 5525 1270 5583"/>
+                        </Shape>
+                        <String CONTENT="boastful thought came flying from the nape of his neck; his proud thought arrived, smoking like a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l41" HPOS="1266" VPOS="5616" WIDTH="3104" HEIGHT="92" BASELINE="1270 5679 4370 5670" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 5679 1270 5708 4366 5704 4370 5670 4358 5616 1266 5620 1270 5679"/>
+                        </Shape>
+                        <String CONTENT="blue cloud. Then he commenced to speak in his wrath, like the sound of a rifle-shot:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l42" HPOS="1470" VPOS="5700" WIDTH="3330" HEIGHT="100" BASELINE="1475 5754 4800 5766" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 5754 1470 5787 4791 5800 4800 5766 4800 5712 1475 5700 1475 5754"/>
+                        </Shape>
+                        <String CONTENT="“‘What insulting words! what a venom of mouth! what a caustic beak! foulness of the lips"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l43" HPOS="1266" VPOS="5804" WIDTH="3534" HEIGHT="91" BASELINE="1270 5866 4800 5858" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 5866 1270 5895 4800 5887 4800 5858 4787 5804 1266 5808 1270 5866"/>
+                        </Shape>
+                        <String CONTENT="of such a piece of nothingness! the lowest of eaters,⁵ profligate among the devils! a devil from the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l45" HPOS="1483" VPOS="5941" WIDTH="1417" HEIGHT="92" BASELINE="1487 6000 2900 6008" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 6000 1483 6025 2891 6033 2900 6008 2895 5950 1487 5941 1487 6000"/>
+                        </Shape>
+                        <String CONTENT="¹ Bogoras, Chukchee Materials, pp. 339-353."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l44" HPOS="3441" VPOS="5941" WIDTH="1121" HEIGHT="92" BASELINE="3445 5995 4562 6004" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3445 5995 3441 6025 4554 6033 4562 6004 4558 5950 3445 5941 3445 5995"/>
+                        </Shape>
+                        <String CONTENT="² Khangaloff and Satoplaeff, p. 70."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l46" HPOS="1483" VPOS="6025" WIDTH="712" HEIGHT="108" BASELINE="1487 6079 2195 6087" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 6079 1483 6104 1891 6133 1895 6133 2191 6112 2195 6087 2191 6033 1487 6025 1487 6079"/>
+                        </Shape>
+                        <String CONTENT="³ Khudyakoff, p. 161."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l47" HPOS="2875" VPOS="6025" WIDTH="500" HEIGHT="87" BASELINE="2879 6083 3375 6087" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2879 6083 2875 6108 3366 6112 3375 6087 3370 6029 2879 6025 2879 6083"/>
+                        </Shape>
+                        <String CONTENT="⁴ Ibid., p. 158."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l48" HPOS="1487" VPOS="6104" WIDTH="3317" HEIGHT="100" BASELINE="1491 6162 4804 6175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 6162 1487 6191 4795 6204 4804 6175 4800 6116 1491 6104 1491 6162"/>
+                        </Shape>
+                        <String CONTENT="⁵ The evil spirits abasylaˊr are called in the Yakut myths simply “eaters,” on account of their being"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-390_l49" HPOS="1270" VPOS="6204" WIDTH="817" HEIGHT="91" BASELINE="1270 6254 2087 6254" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 6254 1270 6295 2087 6295 2087 6254 2087 6204 1270 6204 1270 6254"/>
+                        </Shape>
+                        <String CONTENT="cannibals and soul-eaters."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

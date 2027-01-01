@@ -1,0 +1,186 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "145"
+  },
+  "2": {
+   "text": "11. Emeˊmqut and Worm-Man.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "6": {
+     "read": "II.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "It was at the time when Creator (Tenantoˊmwᴀn) lived. His son Emeˊmqut",
+   "native": "Tenantoˊmwᴀn Emeˊmqut",
+   "resolved": "ˊ = U+02CA | ᴀ = U+1D00",
+   "meaning": {
+    "Tenantoˊmwᴀn": "Creator"
+   }
+  },
+  "4": {
+   "text": "married Grass-Woman (Veᵋˊai). They had no children. Emeˊmqut used to go",
+   "native": "Veᵋˊai Emeˊmqut",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA",
+   "meaning": {
+    "Veᵋˊai": "Grass-Woman"
+   }
+  },
+  "5": {
+   "text": "hunting, and had such good luck, that he would always bring reindeer home,"
+  },
+  "6": {
+   "text": "as though he had found them killed quite near their house."
+  },
+  "7": {
+   "text": "Once upon a time Emeˊmqut said to his father, “I shall move with my",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "8": {
+   "text": "wife over yonder: there is a good hunting-place.” — “Very well,” replied",
+   "resolved": "á = a+U+0301",
+   "second": {
+    "38": {
+     "read": "is á",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "Creator. Emeˊmqut and his wife moved. Then they put up their tent, and",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "10": {
+   "text": "settled down to live there. One morning Emeˊmqut went out hunting. Suddenly",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "11": {
+   "text": "Grass-Woman heard a voice from outside, saying, “Grass-Woman, come out!”"
+  },
+  "12": {
+   "text": "She said, “I will not come out.” Then a man came in, took Grass-Woman"
+  },
+  "13": {
+   "text": "by her hair-braids, dragged her outside, and carried her away to his house."
+  },
+  "14": {
+   "text": "Emeˊmqut came back from hunting, and, not finding his wife, went to his",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "15": {
+   "text": "father, and said to him, “My wife has disappeared.” Thereupon he harnessed"
+  },
+  "16": {
+   "text": "his reindeer, and drove from camp to camp, searching for her in every place;"
+  },
+  "17": {
+   "text": "but no one knew what had become of her. One day, while on his way to"
+  },
+  "18": {
+   "text": "his hunting-place, he sat down on the grass to rest. Suddenly he noticed that"
+  },
+  "19": {
+   "text": "a ground-spider was crawling over his body. He took it and threw it aside,"
+  },
+  "20": {
+   "text": "saying, “Have you not room enough on the ground, that you crawl over me?”"
+  },
+  "21": {
+   "text": "All of a sudden the ground-spider became an old woman. “You have thrown"
+  },
+  "22": {
+   "text": "me away, and I wished to tell you who had taken your wife.” Emeˊmqut",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "23": {
+   "text": "said, “Well, tell me who did it.” — “You will not find her if you keep driving"
+  },
+  "24": {
+   "text": "around here. Worm-Man (Leg̣uˊmtilaᵋn) has taken your wife. If a man has",
+   "native": "Leg̣uˊmtilaᵋn",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ᵋ = U+1D4B",
+   "meaning": {
+    "Leg̣uˊmtilaᵋn": "Worm-Man"
+   }
+  },
+  "25": {
+   "text": "a pretty wife, Worm-Man takes her away; and whoever tries to pursue him is"
+  },
+  "26": {
+   "text": "killed by him. He lives on an island in the sea. If you want to seek him,"
+  },
+  "27": {
+   "text": "you have to go there. You will cross a sea, which is always hot. Then you"
+  },
+  "28": {
+   "text": "will have to climb a high red-hot mountain.”"
+  },
+  "29": {
+   "text": "Emeˊmqut ran to his father’s house, and said, “I know now who has",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "30": {
+   "text": "taken my wife. I am going to bring her back.” But Creator said, “Don’t"
+  },
+  "31": {
+   "text": "go! You will not return alive.” — “I will go, just the same,” answered"
+  },
+  "32": {
+   "text": "Emeˊmqut, “even if I meet my death. I feel lonesome without my wife: let",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "33": {
+   "text": "them rather kill me.”"
+  },
+  "34": {
+   "text": "“If that is so, go,” said Creator. He gave him an iron boat, saying,"
+  },
+  "35": {
+   "text": "“In this boat you can cross the hot sea.” Then he gave him two iron mice,"
+  },
+  "36": {
+   "text": "an iron sledge, and an iron harness, and said, “With these you will be able"
+  },
+  "37": {
+   "text": "to ascend the red-hot mountain. After you have crossed the sea, you will"
+  },
+  "38": {
+   "text": "come to the settlement of the Ant people (Tag̣ayaˊmtilaᵋnu): stay with them",
+   "native": "Tag̣ayaˊmtilaᵋnu",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ᵋ = U+1D4B",
+   "meaning": {
+    "Tag̣ayaˊmtilaᵋnu": "Ant people"
+   }
+  },
+  "39": {
+   "text": "for a few days. Annoy their girls and women. Throw yourself upon them,"
+  },
+  "40": {
+   "text": "don’t give them any rest. When the Ant people ask you to leave their women"
+  },
+  "41": {
+   "text": "alone, and to let them sleep, say to them, ‘Worm-Man has taken away my"
+  },
+  "42": {
+   "text": "19—JESUP NORTH PACIFIC EXPED., VOL. VI."
+  }
+ }
+}

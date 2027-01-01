@@ -1,0 +1,262 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "373"
+  },
+  "2": {
+   "text": "Coast of Northern British Columbia. — An old man has a pail of fresh water while there"
+  },
+  "3": {
+   "text": "is no water on earth as yet. It is hidden in the ground, beneath the roots of the trees."
+  },
+  "4": {
+   "text": "Raven drinks the water, and then lets it fall by drops, wherefrom lakes and rivers are formed"
+  },
+  "5": {
+   "text": "(Ibid., p. 209)."
+  },
+  "6": {
+   "text": "Raven steals water from a chief (Ibid., p. 232)."
+  },
+  "7": {
+   "text": "Txäˊmsem, by strategy, takes all the water from a chief, and flies away. The water runs",
+   "native": "Txäˊmsem",
+   "resolved": "ä = a+U+0308 | ˊ = U+02CA",
+   "as_typed": "{Txa:'msem}, by strategy, takes all the water from a chief, and flies away. The water runs"
+  },
+  "8": {
+   "text": "out of his blanket, and forms rivers (BOAS, Tsimshian Texts, p. 26)."
+  },
+  "9": {
+   "text": "Coast of Alaska. — Raven steals the fresh water from the eagle Kanūk (BOAS, Indianische",
+   "native": "Kanūk",
+   "resolved": "ū = u+U+0304"
+  },
+  "10": {
+   "text": "Sagen, p. 313; KRAUSE, p. 259)."
+  },
+  "11": {
+   "text": "12. Big-Raven makes a man out of his wiping-rag (p. 218)."
+  },
+  "12": {
+   "text": "Big-Raven’s excrement turns into a woman (p. 316)."
+  },
+  "13": {
+   "text": "Coast of Southern British Columbia. — Mink makes a man out of his excrement (BOAS,"
+  },
+  "14": {
+   "text": "Indianische Sagen, p. 159)."
+  },
+  "15": {
+   "text": "A girls turns her excrement into a bird (Ibid., p. 38).",
+   "misprint": {
+    "girls": "girl"
+   }
+  },
+  "16": {
+   "text": "Athapascan. — Raven turns excrement into canoes and men (FARRAND, Chilcotin Indians,"
+  },
+  "17": {
+   "text": "pp. 16, 17)."
+  },
+  "18": {
+   "text": "13. A shaman is given the daughter of a sick man whom he cured, or a girl whom he cured or"
+  },
+  "19": {
+   "text": "revived, for his wife (pp. 239, 248, 277)."
+  },
+  "20": {
+   "text": "A woman shaman is married to a man whom she cured (p. 223)."
+  },
+  "21": {
+   "text": "Coast of Northern and Southern British Columbia. — A shaman, for curing a woman, is"
+  },
+  "22": {
+   "text": "given her daughter in marriage (BOAS, Indianische Sagen, pp. 149, 190, 238, 255)."
+  },
+  "23": {
+   "text": "Ts’ak˙ cures a chief’s daughter, and she gives herself to him in marriage (BOAS, Tsimshian",
+   "native": "Ts’ak",
+   "note": "raised dot/speck after Ts’ak, not keyed",
+   "class": "artifact",
+   "resolved": "˙ = U+02D9",
+   "as_printed": {
+    "Ts’ak˙": "an apostrophe after s, a raised dot after k"
+   }
+  },
+  "24": {
+   "text": "Texts, p. 125)."
+  },
+  "25": {
+   "text": "14. In order to get Emeˊmqut’s wives, Illaˊ tries to kill him. He calls him into the forest to take",
+   "native": "Emeˊmqut’s Illaˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "14. In order to get {Eme'mqut}’s wives, {Illa'} tries to kill him. He calls him into the forest to take"
+  },
+  "26": {
+   "text": "the gum out of a larch-tree, causes the tree to fall upon him, and thus kills him. When he"
+  },
+  "27": {
+   "text": "comes home, he finds Emeˊmqut sitting with his wives (p. 147).",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "comes home, he finds {Eme'mqut} sitting with his wives (p. 147)."
+  },
+  "28": {
+   "text": "Coasts of Northern and Southern British Columbia. — Gyīˊi’s father-in-law, who kills all",
+   "native": "Gyīˊi’s",
+   "resolved": "ī = i+U+0304 | ˊ = U+02CA",
+   "as_typed": "Coasts of Northern and Southern British Columbia. — {?Gyi='i}’s father-in-law, who kills all",
+   "second": {
+    "63": {
+     "read": "Gyīˊi’s",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Gyīˊi": "the second i has a dot and no bar"
+   }
+  },
+  "29": {
+   "text": "of his daughter’s suitors, tries to kill him also. He asks his assistance in splitting a cedar-log,"
+  },
+  "30": {
+   "text": "drives his wedge into the tree, lets his hammer fall into the crack, and asks Gyīˊi to get it.",
+   "native": "Gyīˊi",
+   "resolved": "ī = i+U+0304 | ˊ = U+02CA",
+   "as_typed": "drives his wedge into the tree, lets his hammer fall into the crack, and asks {?Gyi='i} to get it.",
+   "second": {
+    "85": {
+     "read": "Gyīˊi",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "When he obeys, his father-in-law pulls out the wedge, and Gyīˊi is apparently crushed, and",
+   "native": "Gyīˊi",
+   "resolved": "ī = i+U+0304 | ˊ = U+02CA",
+   "as_typed": "When he obeys, his father-in-law pulls out the wedge, and {?Gyi='i} is apparently crushed, and",
+   "second": {
+    "67": {
+     "read": "Gyīˊi is",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "his blood flows out; but when his father-in-law reaches the canoe, he finds Gyīˊi in the prow",
+   "native": "Gyīˊi",
+   "resolved": "ī = i+U+0304 | ˊ = U+02CA",
+   "as_typed": "his blood flows out; but when his father-in-law reaches the canoe, he finds {?Gyi='i} in the prow",
+   "second": {
+    "84": {
+     "read": "Gyīˊi",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "33": {
+   "text": "(BOAS, Indianische Sagen, p. 137)."
+  },
+  "34": {
+   "text": "For the same episode see Ibid., pp. 39, 67, 70, 118, 198."
+  },
+  "35": {
+   "text": "Coast of Alaska. — For the same episode see KRAUSE, p. 256.",
+   "second": {
+    "4": {
+     "read": "Coast",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "Coast of Washington. — For a similar episode see BOAS, Chinook Texts, p. 34."
+  },
+  "37": {
+   "text": "15. Emeˊmqut wishes to marry the daughter of the Sun, who kills all her suitors. His father dis-",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "15. {Eme'mqut} wishes to marry the daughter of the Sun, who kills all her suitors. His father dis-"
+  },
+  "38": {
+   "text": "suades him at first, but finally advises him to stop, on his way, at the house of his sisters,"
+  },
+  "39": {
+   "text": "who advise him what to do (p. 162)."
+  },
+  "40": {
+   "text": "Coast of Southern British Columbia. — Gyīˊi wishes to marry the daughter of one of the",
+   "native": "Gyīˊi",
+   "resolved": "ī = i+U+0304 | ˊ = U+02CA",
+   "as_typed": "Coast of Southern British Columbia. — {?Gyi='i} wishes to marry the daughter of one of the",
+   "second": {
+    "47": {
+     "read": "Gyīˊi",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "ancestors of the Nimkish tribe, who kills all her suitors. His father dissuades him at first,"
+  },
+  "42": {
+   "text": "but finally advises him to stop, on his way, at the camp of his aunts, who tell him how to"
+  },
+  "43": {
+   "text": "act (BOAS, Indianische Sagen, p. 135)."
+  },
+  "44": {
+   "text": "16. A magpie comes flying to the kamaks with news from their daughter, and sits on the chimney.",
+   "native": "kamaks",
+   "as_typed": "16. A magpie comes flying to the {kamaks} with news from their daughter, and sits on the chimney."
+  },
+  "45": {
+   "text": "They wish to throw something at it; but it says, “I have come with news from your daughter”"
+  },
+  "46": {
+   "text": "(p. 173)."
+  },
+  "47": {
+   "text": "A ground-spider crawls over Emeˊmqut’s body. He throws it down, saying, “Can’t you find",
+   "native": "Emeˊmqut’s",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "A ground-spider crawls over {Eme'mqut}’s body. He throws it down, saying, “Can’t you find"
+  },
+  "48": {
+   "text": "another place?” But the spider, turning into an old woman, replies, “Thou art wrong in"
+  },
+  "49": {
+   "text": "throwing me: I have brought news for thee” (p. 145)."
+  },
+  "50": {
+   "text": "A ground-spider crawls over Yiñeˊa-ñeˊut. She throws it on the ground, and says, “Have you",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "A ground-spider crawls over {Yin~e'a-n~e'ut}. She throws it on the ground, and says, “Have you"
+  },
+  "51": {
+   "text": "no other place to crawl about!” But the spider, turning into an old woman, says, “I have"
+  },
+  "52": {
+   "text": "come with news for you” (p. 125)."
+  },
+  "53": {
+   "text": "Coast of Southern British Columbia. — A deserted woman sends Raven with some food"
+  },
+  "54": {
+   "text": "to her grandmother. The grandmother takes a stone to throw at the raven; but the latter"
+  },
+  "55": {
+   "text": "says, “Don’t do that! thy grand-daughter sends me” (BOAS, Indianische Sagen, p. 133)."
+  }
+ }
+}

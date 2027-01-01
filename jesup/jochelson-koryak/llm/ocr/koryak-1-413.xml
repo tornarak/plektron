@@ -1,0 +1,475 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-413.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-1-413.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-413" HPOS="1250" VPOS="1025" WIDTH="3566" HEIGHT="5408"><TextLine ID="mz_1-413_l1" HPOS="2379" VPOS="1033" WIDTH="1221" HEIGHT="108" BASELINE="2383 1104 3600 1112" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3591 1062 3558 1037 2383 1033 2383 1104 2379 1133 3591 1141 3600 1112 3595 1062 3591 1062"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l2" HPOS="4566" VPOS="1025" WIDTH="192" HEIGHT="141" BASELINE="4570 1120 4758 1112" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4691 1033 4658 1025 4658 1025 4654 1025 4604 1037 4566 1087 4570 1120 4570 1150 4720 1166 4725 1166 4729 1166 4733 1166 4758 1145 4758 1112 4754 1050 4704 1033 4691 1033"/>
+                        </Shape>
+                        <String CONTENT="369"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l3" HPOS="1525" VPOS="1229" WIDTH="3241" HEIGHT="112" BASELINE="1529 1308 4766 1300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1529 1308 1529 1341 4762 1333 4766 1300 4758 1245 1575 1229 1570 1229 1566 1229 1525 1245 1529 1308"/>
+                        </Shape>
+                        <String CONTENT="Coasts of Northern and Southern British Columbia. — Two-headed snake (BOAS, Indianische"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l4" HPOS="1445" VPOS="1341" WIDTH="1171" HEIGHT="113" BASELINE="1450 1395 2616 1408" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1450 1395 1445 1425 1533 1450 1537 1450 1541 1450 1829 1433 1862 1454 1866 1454 1870 1454 1875 1454 2612 1437 2616 1408 2612 1354 1450 1341 1450 1395"/>
+                        </Shape>
+                        <String CONTENT="Sagen, pp. 41, 58, 81, 195, 271)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l5" HPOS="1529" VPOS="1437" WIDTH="2933" HEIGHT="92" BASELINE="1529 1495 4462 1495" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1529 1495 1529 1529 4462 1529 4462 1495 4462 1437 1529 1437 1529 1495"/>
+                        </Shape>
+                        <String CONTENT="Coast of Washington. — A two-headed boy (FARRAND, Quinault Indians, p. 124)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l6" HPOS="1508" VPOS="1529" WIDTH="1908" HEIGHT="96" BASELINE="1512 1591 3416 1587" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1512 1591 1512 1625 3412 1620 3416 1587 3404 1529 1508 1529 1512 1591"/>
+                        </Shape>
+                        <String CONTENT="A two-headed swan (BOAS, Kathlamet Texts, p. 107)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l7" HPOS="1250" VPOS="1625" WIDTH="3512" HEIGHT="91" BASELINE="1250 1679 4762 1679" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4750 1625 1270 1625 1250 1650 1250 1679 1250 1716 4762 1716 4762 1679 4762 1658 4750 1625"/>
+                        </Shape>
+                        <String CONTENT="8. In order to restore a dead person to life, reindeer-blood is poured over his head (pp. 130, 228,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l8" HPOS="1454" VPOS="1725" WIDTH="946" HEIGHT="87" BASELINE="1454 1779 2400 1779" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1454 1779 1454 1812 2400 1812 2400 1779 2400 1725 1454 1725 1454 1779"/>
+                        </Shape>
+                        <String CONTENT="229, 230; see also p. 351)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l9" HPOS="1525" VPOS="1804" WIDTH="3241" HEIGHT="96" BASELINE="1529 1866 4766 1858" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1529 1866 1529 1900 4762 1891 4766 1858 4754 1804 1525 1808 1529 1866"/>
+                        </Shape>
+                        <String CONTENT="European. — Water of life used as a means of bringing dead persons and bones back to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l10" HPOS="1445" VPOS="1900" WIDTH="1338" HEIGHT="95" BASELINE="1450 1962 2783 1954" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1450 1962 1450 1995 2779 1987 2783 1954 2770 1900 1445 1904 1450 1962"/>
+                        </Shape>
+                        <String CONTENT="life is found in many European tales."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l11" HPOS="1529" VPOS="1987" WIDTH="3225" HEIGHT="96" BASELINE="1533 2050 4754 2058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1533 2050 1529 2079 4745 2083 4754 2058 4750 1995 1533 1987 1533 2050"/>
+                        </Shape>
+                        <String CONTENT="Mongol-Turk. — Three bottles of water of life occur in a Yakut tale (KHUDYAKOFF, p. 127)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l12" HPOS="1529" VPOS="2079" WIDTH="3233" HEIGHT="104" BASELINE="1533 2150 4762 2137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1533 2150 1533 2183 4758 2175 4762 2137 4750 2079 1529 2087 1533 2150"/>
+                        </Shape>
+                        <String CONTENT="In one Buryat tale a heroine finds water of life on a high mountain (KHANGALOFF and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l13" HPOS="1450" VPOS="2166" WIDTH="716" HEIGHT="113" BASELINE="1454 2245 2166 2241" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1454 2245 1454 2279 2162 2275 2166 2241 2158 2187 1470 2166 1466 2166 1462 2166 1458 2166 1458 2170 1454 2170 1450 2170 1454 2245"/>
+                        </Shape>
+                        <String CONTENT="SATOPLAEFF, p. 37)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l14" HPOS="1529" VPOS="2270" WIDTH="3229" HEIGHT="96" BASELINE="1533 2333 4758 2325" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1533 2333 1533 2366 4754 2358 4758 2325 4745 2270 1529 2270 1533 2333"/>
+                        </Shape>
+                        <String CONTENT="Water of life is mentioned in a Tangut variant of Geser (POTANIN, Voyage of 1884-86, II, p. 22)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l15" HPOS="1525" VPOS="2362" WIDTH="3241" HEIGHT="96" BASELINE="1529 2429 4766 2416" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1529 2429 1529 2458 4762 2445 4766 2416 4754 2362 1525 2370 1529 2429"/>
+                        </Shape>
+                        <String CONTENT="Ostyak. — The heroes of Ostyak tales find water of life in the underground world (PAT-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l16" HPOS="1454" VPOS="2454" WIDTH="3312" HEIGHT="96" BASELINE="1454 2512 4766 2520" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1454 2512 1454 2550 4762 2550 4766 2520 4762 2462 1454 2454 1454 2512"/>
+                        </Shape>
+                        <String CONTENT="KANOV, The Type of an Ostyak Hero according to the Ostyak Epic Tales and Heroic Stories,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l17" HPOS="1445" VPOS="2554" WIDTH="1017" HEIGHT="91" BASELINE="1450 2612 2462 2620" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1450 2612 1445 2637 2454 2645 2462 2620 2458 2562 1450 2554 1450 2612"/>
+                        </Shape>
+                        <String CONTENT="St. Petersburg, 1891, p. 51)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l18" HPOS="1529" VPOS="2620" WIDTH="2916" HEIGHT="117" BASELINE="1533 2708 4445 2695" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1533 2708 1533 2737 4441 2729 4445 2695 4437 2641 3475 2620 3470 2620 3466 2620 3387 2641 1575 2629 1570 2629 1566 2629 1529 2645 1533 2708"/>
+                        </Shape>
+                        <String CONTENT="Chukchee. — Bladders with water of life (BOGORAS, Chukchee Materials, p. XXIV)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l19" HPOS="1533" VPOS="2741" WIDTH="3283" HEIGHT="92" BASELINE="1533 2800 4816 2800" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1533 2800 1533 2829 4812 2833 4816 2800 4816 2741 1533 2741 1533 2800"/>
+                        </Shape>
+                        <String CONTENT="Coast of Northern British Columbia. — See BOAS, Indianische Sagen, pp. 161, 192, 196,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l20" HPOS="1450" VPOS="2829" WIDTH="554" HEIGHT="100" BASELINE="1454 2887 2004 2900" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1454 2887 1450 2916 1995 2929 2004 2900 2000 2841 1454 2829 1454 2887"/>
+                        </Shape>
+                        <String CONTENT="206, 236, 255)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l21" HPOS="1262" VPOS="2925" WIDTH="2975" HEIGHT="104" BASELINE="1262 2995 2045 2979 4237 2983" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 2945 1275 2966 1262 2995 1262 3029 4233 3012 4237 2983 4233 2925 1316 2925 1300 2945"/>
+                        </Shape>
+                        <String CONTENT="9. An old man hides Emeˊmqut in his belt when the cannibal kalau come (p. 129)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l22" HPOS="1525" VPOS="3004" WIDTH="3245" HEIGHT="108" BASELINE="1529 3083 4770 3070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1529 3083 1529 3112 4766 3100 4770 3070 4762 3016 1566 3004 1562 3004 1558 3004 1554 3004 1525 3020 1529 3083"/>
+                        </Shape>
+                        <String CONTENT="Mongol-Turk. — The protector of a hero hides him in his pocket while fighting with a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l23" HPOS="1445" VPOS="3108" WIDTH="2013" HEIGHT="96" BASELINE="1450 3166 3458 3175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1450 3166 1445 3195 3450 3204 3458 3175 3454 3116 1450 3108 1450 3166"/>
+                        </Shape>
+                        <String CONTENT="monster (POTANIN, Voyage of 1884-86, II, pp. 115, 116)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l24" HPOS="1525" VPOS="3204" WIDTH="3245" HEIGHT="100" BASELINE="1529 3266 4770 3258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1529 3266 1529 3304 4766 3295 4770 3258 4758 3204 1525 3208 1529 3266"/>
+                        </Shape>
+                        <String CONTENT="Athapascan. — The good-natured giant puts a man in his slate knife-scabbard (PETITOT, p. 136)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l25" HPOS="2200" VPOS="3408" WIDTH="1637" HEIGHT="92" BASELINE="2200 3462 3837 3462" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2200 3462 2200 3500 3837 3500 3837 3462 3837 3408 2200 3408 2200 3462"/>
+                        </Shape>
+                        <String CONTENT="ESKIMO, INDIAN, AND OLD-WORLD ELEMENTS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l26" HPOS="1258" VPOS="3575" WIDTH="2746" HEIGHT="91" BASELINE="1262 3641 4004 3633" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1425 3583 1383 3587 1341 3591 1300 3595 1258 3600 1262 3641 1262 3666 4004 3658 4004 3633 3991 3575 1429 3579 1425 3583"/>
+                        </Shape>
+                        <String CONTENT="1. Raven-Man orders several pairs of boots for a journey to the sky (p. 250)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l27" HPOS="1525" VPOS="3650" WIDTH="3250" HEIGHT="112" BASELINE="1529 3733 4775 3720" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1529 3733 1529 3762 4770 3750 4775 3720 4766 3666 2608 3650 2604 3650 2600 3650 2525 3670 1575 3654 1570 3654 1566 3654 1525 3670 1529 3733"/>
+                        </Shape>
+                        <String CONTENT="Coast of Washington. — A chief has many pairs of moccasins and leggings made, and walks"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l28" HPOS="1450" VPOS="3766" WIDTH="2054" HEIGHT="88" BASELINE="1450 3820 3504 3820" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1450 3820 1450 3850 3500 3854 3504 3820 3504 3766 1450 3766 1450 3820"/>
+                        </Shape>
+                        <String CONTENT="eastward to visit the Sun (BOAS, Kathlamet Texts, p. 26)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l29" HPOS="1529" VPOS="3850" WIDTH="3246" HEIGHT="100" BASELINE="1533 3916 4775 3904" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1533 3916 1533 3950 4770 3937 4775 3904 4762 3850 1529 3858 1533 3916"/>
+                        </Shape>
+                        <String CONTENT="Coast of Southern British Columbia. — A girl makes several blankets and boots for the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l30" HPOS="1450" VPOS="3958" WIDTH="1891" HEIGHT="92" BASELINE="1450 4012 3341 4012" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1450 4012 1450 4050 3341 4041 3341 4012 3341 3958 1450 3958 1450 4012"/>
+                        </Shape>
+                        <String CONTENT="journey to the Sun (BOAS, Indianische Sagen, p. 15)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l31" HPOS="1537" VPOS="4050" WIDTH="2413" HEIGHT="87" BASELINE="1537 4104 3950 4104" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1537 4104 1537 4137 3950 4137 3950 4104 3950 4050 1537 4050 1537 4104"/>
+                        </Shape>
+                        <String CONTENT="A man makes a hundred pairs of boots for a journey (Ibid., p. 41)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l32" HPOS="1529" VPOS="4129" WIDTH="3246" HEIGHT="100" BASELINE="1533 4195 4775 4183" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1533 4195 1533 4229 4770 4216 4775 4183 4762 4129 1529 4137 1533 4195"/>
+                        </Shape>
+                        <String CONTENT="Eskimo, Cumberland Sound. — Kiviuq asks his wife to make him several pairs of new mit-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l33" HPOS="1450" VPOS="4233" WIDTH="2025" HEIGHT="92" BASELINE="1450 4287 3475 4287" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1450 4287 1450 4320 3470 4325 3475 4287 3475 4233 1450 4233 1450 4287"/>
+                        </Shape>
+                        <String CONTENT="tens for his journey (BOAS, Baffin-Land Eskimo, p. 185)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l34" HPOS="1529" VPOS="4312" WIDTH="3246" HEIGHT="104" BASELINE="1533 4383 4775 4366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1533 4383 1533 4416 4770 4400 4775 4366 4762 4312 1529 4325 1533 4383"/>
+                        </Shape>
+                        <String CONTENT="Eskimo, Greenland. — A woman packs up a bundle of boots as well as several pairs of new"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l35" HPOS="1445" VPOS="4416" WIDTH="1250" HEIGHT="92" BASELINE="1450 4479 2695 4470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1450 4479 1450 4508 2691 4500 2695 4470 2683 4416 1445 4420 1450 4479"/>
+                        </Shape>
+                        <String CONTENT="soles for a journey (RINK, p. 209)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l36" HPOS="1533" VPOS="4504" WIDTH="3100" HEIGHT="96" BASELINE="1537 4570 4633 4562" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1537 4570 1537 4600 4629 4591 4633 4562 4620 4504 1533 4508 1537 4570"/>
+                        </Shape>
+                        <String CONTENT="Mongol-Turk. — In a Kirghis tale the traveller orders iron boots (POTANIN, II, p. 42)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l37" HPOS="1533" VPOS="4600" WIDTH="3242" HEIGHT="91" BASELINE="1537 4658 4775 4650" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1537 4658 1537 4691 4770 4687 4775 4650 4762 4600 1533 4604 1537 4658"/>
+                        </Shape>
+                        <String CONTENT="European. — The passage of a hero who orders three pairs of iron boots, three iron hats,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l38" HPOS="1450" VPOS="4687" WIDTH="3329" HEIGHT="100" BASELINE="1454 4750 4779 4741" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1454 4750 1454 4787 4775 4779 4779 4741 4766 4687 1450 4691 1454 4750"/>
+                        </Shape>
+                        <String CONTENT="and three iron staffs, when starting in search of his wife or bride, is wide-spread in Old-World"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l39" HPOS="1450" VPOS="4787" WIDTH="1425" HEIGHT="96" BASELINE="1454 4850 2875 4841" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1454 4850 1454 4883 2870 4875 2875 4841 2862 4787 1450 4791 1454 4850"/>
+                        </Shape>
+                        <String CONTENT="tales (BOGORAS, Anthropologist, p. 613)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l40" HPOS="1254" VPOS="4870" WIDTH="2787" HEIGHT="100" BASELINE="1258 4950 4041 4933" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 4904 1291 4883 1254 4883 1258 4950 1258 4970 4041 4958 4041 4933 4029 4870 1304 4883 1295 4904"/>
+                        </Shape>
+                        <String CONTENT="2. Some ornaments are thrown backward in order to detain pursuers (p. 219)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l41" HPOS="1354" VPOS="4966" WIDTH="2916" HEIGHT="104" BASELINE="1358 5033 4270 5020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1358 5033 1358 5070 4266 5058 4270 5020 4258 4966 1354 4975 1358 5033"/>
+                        </Shape>
+                        <String CONTENT="Kutka defecates all kinds of berries in order to detain pursuers (STELLER, p. 263)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l42" HPOS="1354" VPOS="5058" WIDTH="3333" HEIGHT="100" BASELINE="1358 5133 4687 5116" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1358 5133 1358 5158 4683 5145 4687 5116 4675 5058 1354 5066 1358 5133"/>
+                        </Shape>
+                        <String CONTENT="Emeˊmqut throws some berries into the boat of his pursuers in order to detain them (p. 286)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l43" HPOS="1533" VPOS="5154" WIDTH="3242" HEIGHT="96" BASELINE="1537 5220 4775 5208" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1537 5220 1537 5250 4770 5237 4775 5208 4762 5154 1533 5162 1537 5220"/>
+                        </Shape>
+                        <String CONTENT="Coast of Northern British Columbia. — The pursuer is detained by throwing in his way"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l44" HPOS="1445" VPOS="5250" WIDTH="2467" HEIGHT="91" BASELINE="1450 5316 3912 5304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1450 5316 1450 5341 3912 5337 3912 5304 3900 5250 1445 5258 1450 5316"/>
+                        </Shape>
+                        <String CONTENT="some things belonging to his child (BOAS, Indianische Sagen, p. 210)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l45" HPOS="1533" VPOS="5337" WIDTH="3250" HEIGHT="104" BASELINE="1537 5408 4783 5395" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1537 5408 1537 5441 4779 5429 4783 5395 4770 5337 1533 5350 1537 5408"/>
+                        </Shape>
+                        <String CONTENT="Stars pursue fugitives, who throw away tobacco, paint, and sling-stones. The Stars stop and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l46" HPOS="1454" VPOS="5420" WIDTH="1750" HEIGHT="121" BASELINE="1458 5504 3204 5495" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1458 5504 1458 5541 3200 5525 3204 5495 3195 5441 2350 5420 2345 5420 2341 5420 2337 5420 2312 5441 1554 5425 1550 5425 1454 5445 1458 5504"/>
+                        </Shape>
+                        <String CONTENT="paint their faces (BOAS, Tsimshian Texts, p. 92)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l47" HPOS="1533" VPOS="5533" WIDTH="1458" HEIGHT="92" BASELINE="1537 5595 2991 5587" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1537 5595 1537 5625 2987 5616 2991 5587 2979 5533 1533 5537 1537 5595"/>
+                        </Shape>
+                        <String CONTENT="Also widely known on the Great Plains."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l48" HPOS="1545" VPOS="5616" WIDTH="3242" HEIGHT="100" BASELINE="1550 5683 4787 5670" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1550 5683 1550 5716 4783 5704 4787 5670 4775 5616 1545 5625 1550 5683"/>
+                        </Shape>
+                        <String CONTENT="West Coast of Hudson Bay. — The father of a girl who is being pursued by her husband"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l49" HPOS="1454" VPOS="5700" WIDTH="3333" HEIGHT="116" BASELINE="1458 5783 4787 5762" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1458 5783 1458 5816 4783 5795 4787 5762 4754 5700 1454 5725 1458 5783"/>
+                        </Shape>
+                        <String CONTENT="tells her to throw backward various things in order to delay the pursuit (BOAS, Baffin-Land"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l50" HPOS="1462" VPOS="5816" WIDTH="600" HEIGHT="96" BASELINE="1462 5870 2062 5870" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 5870 1462 5912 2062 5912 2062 5870 2062 5816 1462 5816 1462 5870"/>
+                        </Shape>
+                        <String CONTENT="Eskimo, p. 318)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l51" HPOS="1541" VPOS="5895" WIDTH="3246" HEIGHT="121" BASELINE="1545 5962 4787 5945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1545 5962 1545 6016 4783 5983 4787 5945 4775 5895 1541 5908 1545 5962"/>
+                        </Shape>
+                        <String CONTENT="Cumberland Sound. — A man pursued by a monster makes a great many berries by means"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l52" HPOS="1458" VPOS="5995" WIDTH="2871" HEIGHT="96" BASELINE="1462 6062 4329 6050" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 6062 1462 6091 4325 6083 4329 6050 4316 5995 1458 6004 1462 6062"/>
+                        </Shape>
+                        <String CONTENT="of sorcery. The monster sees them, stops and eats a great many (Ibid., p. 177)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l53" HPOS="1537" VPOS="6079" WIDTH="3246" HEIGHT="108" BASELINE="1541 6150 4783 6129" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1541 6150 1541 6187 4783 6166 4783 6129 4770 6079 1537 6095 1541 6150"/>
+                        </Shape>
+                        <String CONTENT="Greenland. — A girl pursued by her husband, the Whale, throws backward parts of her"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l54" HPOS="1454" VPOS="6162" WIDTH="1929" HEIGHT="117" BASELINE="1458 6250 3383 6237" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1458 6250 1458 6279 3383 6266 3383 6237 3375 6183 2745 6162 2741 6162 2737 6162 2733 6162 2704 6183 1512 6170 1508 6170 1504 6170 1454 6187 1458 6250"/>
+                        </Shape>
+                        <String CONTENT="clothing in order to detain the Whale (RINK, p. 128)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-413_l55" HPOS="1258" VPOS="6337" WIDTH="1367" HEIGHT="96" BASELINE="1262 6404 2625 6391" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2608 6337 1291 6345 1258 6379 1262 6404 1262 6433 2620 6425 2625 6391 2620 6379 2608 6337"/>
+                        </Shape>
+                        <String CONTENT="47—JESUP NORTH PACIFIC EXPED., VOL. VI."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

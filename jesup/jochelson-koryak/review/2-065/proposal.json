@@ -1,0 +1,197 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "437"
+  },
+  "2": {
+   "text": "2-4. The first Koryak settlements on the western shore of Penshina"
+  },
+  "3": {
+   "text": "Bay are found on Cape Itkana, where there are three settlements, — Little"
+  },
+  "4": {
+   "text": "Itkana (Neniˊyig̣ičun), Middle Itkana (Osg̣iˊnčo), and Big Itkana (ɪtkanu). Little",
+   "native": "Neniˊyig̣ičun Osg̣iˊnčo ɪtkanu",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | č = c+U+030C"
+  },
+  "5": {
+   "text": "Itkana is situated thirteen miles and a half from Middle Itkana, and the latter"
+  },
+  "6": {
+   "text": "thirty miles from Big Itkana. I mention these settlements together, as they"
+  },
+  "7": {
+   "text": "constitute officially the single “Itkana Clan” (Итканскій родъ). Besides, families"
+  },
+  "8": {
+   "text": "often move from one settlement to another. During my winter sojourn there,"
+  },
+  "9": {
+   "text": "all the inhabitants of Middle Itkana moved over to their relatives in Big"
+  },
+  "10": {
+   "text": "Itkana. Three families who lived permanently in Middle Itkana were afraid, after"
+  },
+  "11": {
+   "text": "the epidemic of measles in 1900, to stay at the settlement in such small numbers."
+  },
+  "12": {
+   "text": "According to statistics of 1886, the three settlements consisted of eighteen"
+  },
+  "13": {
+   "text": "families, or 157 persons (63 men, 94 women); according to Patkanov (1897),"
+  },
+  "14": {
+   "text": "there were 155 persons (65 men, 90 women); while, according to my own"
+  },
+  "15": {
+   "text": "figures (1901), there were fifteen families, or 117 persons (59 men, 58 women)."
+  },
+  "16": {
+   "text": "Besides these 117 Itkana people, there lived among them, in the winter of"
+  },
+  "17": {
+   "text": "1901, 11 Koryak from Paren. In 1900 they lost 32 persons (7 men, 25"
+  },
+  "18": {
+   "text": "women) from measles. Of the above total figure of 1901, 93 persons lived"
+  },
+  "19": {
+   "text": "in Big Itkana, and 35 in Little Itkana. If the enumeration of 1886 and of"
+  },
+  "20": {
+   "text": "the census are correct, then the people of Itkana are decreasing in number"
+  },
+  "21": {
+   "text": "but I should state here that the Itkana people, from their size, constitution,"
+  },
+  "22": {
+   "text": "and appearance, gave me the impression of being physically the best represent-"
+  },
+  "23": {
+   "text": "atives among the Koryak that I saw."
+  },
+  "24": {
+   "text": "5-8. Four settlements — Paren (Poˊitɪn), Kuel, Khaimchiki, and Tɪlgovo",
+   "native": "Poˊitɪn Tɪlgovo",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "as_printed": {
+    "Poˊitɪn": "acute printed after o"
+   },
+   "second": {
+    "49": {
+     "read": "(Poˊitɪn),",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "3": {
+     "read": "5-8.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "— form one group of Maritime Koryak, known under the name of “Paren"
+  },
+  "26": {
+   "text": "people” (Паренцы). Officially they form at present three clans, — First,"
+  },
+  "27": {
+   "text": "Second, and Third Paren Clans (Первый, Второй, и Третій Паренскій родъ).",
+   "as_printed": {
+    "Второй": "й with breve printed",
+    "Третій": "і and й with breve printed"
+   },
+   "second": {
+    "58": {
+     "read": "Второй, и",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "72": {
+     "read": "Третій",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "59": {
+     "read": "Второй, и",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "In the 1897 census they were divided into two clans, — First and Second;¹",
+   "second": {
+    "94": {
+     "read": "Second;¹",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "but in 1900 I found among them three elders (two in Kuel and one in Paren)"
+  },
+  "30": {
+   "text": "who collected tribute."
+  },
+  "31": {
+   "text": "Of the above four settlements, Paren and Tɪlqovo are winter settlements;",
+   "native": "Tɪlqovo",
+   "resolved": "ɪ = U+026A"
+  },
+  "32": {
+   "text": "Khaimchiki, a summer settlement; and Kuel, a permanent village."
+  },
+  "33": {
+   "text": "Paren (Poˊitɪn), the larger winter settlement, is situated on the bank of",
+   "native": "Poˊitɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "as_printed": {
+    "Poˊitɪn": "acute printed after o"
+   },
+   "second": {
+    "14": {
+     "read": "(Poˊitɪn),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "the Paren River (Poˊitu-veˊyem), about thirteen miles from its mouth. In",
+   "native": "Poˊitu-veˊyem",
+   "resolved": "ˊ = U+02CA"
+  },
+  "35": {
+   "text": "summer most of the inhabitants live near the mouth of the river, in the"
+  },
+  "36": {
+   "text": "summer settlement Khaimchiki; but a part of them stay in Kuel."
+  },
+  "37": {
+   "text": "Kuel, near the mouth of a small river of the same name, is situated on"
+  },
+  "38": {
+   "text": "the seashore, about ten miles north of Paren."
+  },
+  "39": {
+   "text": "Tɪlqovo had in 1900-01 one house, where a family from Kuel lived",
+   "native": "Tɪlqovo",
+   "resolved": "ɪ = U+026A"
+  },
+  "40": {
+   "text": "during the winter. Some winters there are two houses here. It is on the"
+  },
+  "41": {
+   "text": "Tɪlqai River, a little over fourteen miles from the sea.",
+   "native": "Tɪlqai",
+   "resolved": "ɪ = U+026A"
+  },
+  "42": {
+   "text": "¹ According to Patkanov’s written information."
+  }
+ }
+}

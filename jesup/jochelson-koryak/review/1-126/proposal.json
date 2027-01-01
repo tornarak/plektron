@@ -1,0 +1,199 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "94"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "to the kala face toward the setting sun.¹ The kalau come from this side.",
+   "native": "kala kalau"
+  },
+  "3": {
+   "text": "They sleep during the day, and after sunset go out hunting human beings."
+  },
+  "4": {
+   "text": "But at the same time I was told of kalau which come from the direction of",
+   "native": "kalau"
+  },
+  "5": {
+   "text": "Kamchatka, or from the east. Other kalau live in a subterranean kingdom.",
+   "native": "kalau kalau"
+  },
+  "6": {
+   "text": "The blood from the wounds of animals sacrificed to the Supreme Being is"
+  },
+  "7": {
+   "text": "sprinkled on the ground as an offering to them."
+  },
+  "8": {
+   "text": "Sacrificial animals are killed by being stabbed in the heart with a spear."
+  },
+  "9": {
+   "text": "Dogs are killed in the following manner. One man holds a strap which is"
+  },
+  "10": {
+   "text": "tied to the dog’s neck; and another one stands back of the dog, holding it"
+  },
+  "11": {
+   "text": "by a strap which encircles the hind part near the hind legs. The animal is"
+  },
+  "12": {
+   "text": "thus held, unable to move. Frequently the dog does not suspect what is going"
+  },
+  "13": {
+   "text": "to happen, wags its tail, and fawns upon the man in front, thinking that he"
+  },
+  "14": {
+   "text": "is playing with it, or that he is about to hitch it to a sledge. A third man,"
+  },
+  "15": {
+   "text": "who stands to the left of the dog, suddenly thrusts a spear into its heart"
+  },
+  "16": {
+   "text": "(Plate VII, Fig. 2). It is considered a good sign if the dog is quiet before"
+  },
+  "17": {
+   "text": "the blow, and does not resist. A long spear is therefore used, and not a"
+  },
+  "18": {
+   "text": "knife, so that the animal may not be frightened. An unsuccessful blow is"
+  },
+  "19": {
+   "text": "regarded as a bad sign. The men who are holding the dog pull the strap"
+  },
+  "20": {
+   "text": "taut while the animal is writhing in convulsions, then they let it drop on its"
+  },
+  "21": {
+   "text": "right side. In some places two men hold with their hands the dog that is to"
+  },
+  "22": {
+   "text": "be killed; they lift it in the air, and a third one stabs it with a spear. An"
+  },
+  "23": {
+   "text": "unsuccessful blow is regarded as a sign that the deity does not wish to accept"
+  },
+  "24": {
+   "text": "the sacrifice: therefore the striking of the blow is intrusted to an experienced"
+  },
+  "25": {
+   "text": "and skilful man. I recall, that, in the settlement of Paren, an excited young"
+  },
+  "26": {
+   "text": "Koryak came running to me with a deep bite on his leg. He had held by"
+  },
+  "27": {
+   "text": "its head a dog that was to be sacrificed. The old man who was to kill the"
+  },
+  "28": {
+   "text": "dog did not hit the heart at the first stroke; and before he was able to strike"
+  },
+  "29": {
+   "text": "the second deadly blow, the dog managed to bite the leg of the Koryak who"
+  },
+  "30": {
+   "text": "was holding its head. This sacrifice, which was offered on the occasion of"
+  },
+  "31": {
+   "text": "the illness of a boy, was looked upon as not accepted by the deity; and"
+  },
+  "32": {
+   "text": "another sacrifice was required, if the boy was to recover. The dogs killed as"
+  },
+  "33": {
+   "text": "an offering to the Supreme Being are hung on a post, the upper pointed end"
+  },
+  "34": {
+   "text": "¹ The creative deities of the Yakut are also supposed to reside in the east; and the chief of the upper"
+  },
+  "35": {
+   "text": "evil spirits, Great-Lord (Uluˊ Toyoˊn), occupies the western part of the sky. Among the Altai people (Potanin,",
+   "native": "Uluˊ Toyoˊn",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Uluˊ Toyoˊn": "Great-Lord"
+   },
+   "second": {
+    "29": {
+     "read": "(Uluˊ Toyoˊn),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "IV, p. 79) the skins of animals sacrificed to the benevolent deity (Uˊlgen˙) are placed head eastward; while the",
+   "native": "Uˊlgen˙",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+   "second": {
+    "63": {
+     "read": "(Uˊlgen˙)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "skins of animals sacrificed to the chief of the evil spirits (Yeˊrlik) are placed head westward. The same is true",
+   "native": "Yeˊrlik",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "57": {
+     "read": "(Yeˊrlik)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "38": {
+   "text": "among the Samoyed. When they stab a reindeer in sacrifice to the benevolent deity Nuˊma, they put the killed",
+   "native": "Nuˊma",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "78": {
+     "read": "Nuˊma,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "animal head toward the east; but when the animal is sacrificed to the malevolent deity Av-Vesaka, head toward"
+  },
+  "40": {
+   "text": "the west. After eating the meat of the sacrificed reindeer, they put the head on a post, turning it toward east"
+  },
+  "41": {
+   "text": "or west according to the deity to whom the offering is made (Potanin, IV, p. 697). Among the Buryat, on the"
+  },
+  "42": {
+   "text": "contrary, the benevolent Teñrii occupy the western part of the sky; and the evil Teñrii the eastern (Agapitoff",
+   "native": "Teñrii Teñrii",
+   "resolved": "ñ = n+U+0303",
+   "second": {
+    "20": {
+     "read": "benevolent Teñrii",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "74": {
+     "read": "the evil Teñrii the",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "43": {
+   "text": "and Khangaloff, p. 4). It is interesting to note, in this connection, that the Bella Coola Indians place the"
+  },
+  "44": {
+   "text": "evil in the west, and the good in the east. They regard the earth as an island swimming in the boundless"
+  },
+  "45": {
+   "text": "ocean, and believe that when the mythical giant moves our earth westward, we have epidemics; when he moves"
+  },
+  "46": {
+   "text": "it eastward, all sickness disappears (Boas, Bella Coola Indians, p. 37)."
+  }
+ }
+}

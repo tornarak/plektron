@@ -1,0 +1,277 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "475"
+  },
+  "2": {
+   "text": "names for the wild (oˊlgolu) and the domesticated (qoyaˊñɪ) reindeer,¹ as if the",
+   "native": "oˊlgolu qoyaˊñɪ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "oˊlgolu": "the wild",
+    "qoyaˊñɪ": "the domesticated"
+   },
+   "doubt": {
+    "oˊlgolu": "may be oˊlg̣olu; no dot under g visible at 4x"
+   },
+   "second": {
+    "29": {
+     "read": "(oˊlgolu)",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "68": {
+     "read": "(qoyaˊñɪ)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "origin of the domesticated reindeer from the wild had entirely disappeared"
+  },
+  "4": {
+   "text": "from the memory of the reindeer-breeders. Thus, it is interesting to note"
+  },
+  "5": {
+   "text": "that the stories of the reindeer produced by heroes from holes in the ground"
+  },
+  "6": {
+   "text": "are related by the Eskimo and the Indians in connection with the caribou;²"
+  },
+  "7": {
+   "text": "while the Koryak tell the same tales about the domesticated reindeer."
+  },
+  "8": {
+   "text": "It is likewise of interest that in Chukchee mythology we find the domesti-"
+  },
+  "9": {
+   "text": "cated and the wild reindeer identified. One of the Chukchee incantations³ for"
+  },
+  "10": {
+   "text": "attracting wild bucks to a domesticated herd is called “The Buck Incantation,”"
+  },
+  "11": {
+   "text": "or “Incantation for converting Wild Reindeer into Domesticated Ones” (Qaalvaˊt-",
+   "native": "Qaalvaˊt-",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "93": {
+     "read": "(Qaalvaˊt-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "eˊwg̣an, Kɪrñat-eˊwg̣an euˊrɪm). Furthermore, one of the Chukchee myths",
+   "native": "eˊwg̣an Kɪrñat-eˊwg̣an euˊrɪm",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ñ = n+U+0303",
+   "second": {
+    "22": {
+     "read": "eˊwg̣an, Kɪrñat-eˊwg̣an euˊrɪm).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "contains the following story as to the origin of reindeer-breeding.⁴"
+  },
+  "14": {
+   "text": "“Old Creator, having taken on the image of a raven, flew up to the Supreme Deity (Añañ-",
+   "native": "Añañ-",
+   "resolved": "ñ = n+U+0303",
+   "second": {
+    "96": {
+     "read": "(Añañ-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "Vaˊɪrg̣ɪn) and asked him for reindeer for the people. The Deity gave him wild reindeer. The",
+   "native": "Vaˊɪrg̣ɪn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323",
+   "second": {
+    "5": {
+     "read": "Vaˊɪrg̣ɪn)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "Creator brought them down to earth. The people met the reindeer with cries, which frightened"
+  },
+  "17": {
+   "text": "them and caused them to disperse over the tundra. The Creator again went up to heaven and"
+  },
+  "18": {
+   "text": "brought down to earth other reindeer, which remained with the people.’"
+  },
+  "19": {
+   "text": "According to the Koryak myths, Big-Raven, their ancestor, owned domes-"
+  },
+  "20": {
+   "text": "ticated reindeer. Yet he is represented rather as a Maritime hunter; and"
+  },
+  "21": {
+   "text": "the real Reindeer people — the Chukchee and the Tungus, as well as the"
+  },
+  "22": {
+   "text": "Koryak reindeer-breeders — are pictured as people strange to him, of low"
+  },
+  "23": {
+   "text": "intelligence, and most frequently hostile to him. This divergence between"
+  },
+  "24": {
+   "text": "Reindeer and Maritime inhabitants is even more strikingly illustrated in the"
+  },
+  "25": {
+   "text": "Chukchee myths, in which ancient Chukchee life is depicted in an exclusively"
+  },
+  "26": {
+   "text": "maritime aspect."
+  },
+  "27": {
+   "text": "DRAUGHT AND RIDING REINDEER. — The Koryak, like the Chukchee, use"
+  },
+  "28": {
+   "text": "their reindeer exclusively in harness, and even consider it a sin to ride them."
+  },
+  "29": {
+   "text": "In summer the herdsmen themselves not only walk from one pasture to"
+  },
+  "30": {
+   "text": "another, but even carry with them their belongings. Only in localities where"
+  },
+  "31": {
+   "text": "the Chukchee and the Koryak live in close proximity to the Tungus, inter-"
+  },
+  "32": {
+   "text": "marry with them, and interbreed their reindeer in order to make them tamer,"
+  },
+  "33": {
+   "text": "do they ride their reindeer, and then principally in the summer, when it is"
+  },
+  "34": {
+   "text": "impossible to use sledges, owing to the swamps. Such is the custom of the"
+  },
+  "35": {
+   "text": "Koryak on the Varkhalam and Gishiga Rivers, and of the Chukchee near the"
+  },
+  "36": {
+   "text": "Indighirka River."
+  },
+  "37": {
+   "text": "According to the accounts of Lehrberg, cited by Hahn and Keller, the"
+  },
+  "38": {
+   "text": "¹ Thus, the Yukaghir call the domesticated reindeer “āˊče,” and the wild, “toˊlou;” the Tungus call the",
+   "native": "āˊče toˊlou",
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ā = a+U+0304",
+   "meaning": {
+    "āˊče": "the domesticated reindeer",
+    "toˊlou": "the wild"
+   },
+   "language": {
+    "āˊče": "yux",
+    "toˊlou": "yux"
+   },
+   "second": {
+    "54": {
+     "read": "“āˊče,”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "76": {
+     "read": "“toˊlou;”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "domesticated reindeer “oˊron,” and the wild, “buyuˊn;” and the Yakut call the domesticated reindeer “tabaˊ,” and",
+   "native": "oˊron buyuˊn tabaˊ",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "oˊron": "the domesticated reindeer",
+    "buyuˊn": "the wild",
+    "tabaˊ": "the domesticated reindeer"
+   },
+   "language": {
+    "oˊron": "evn",
+    "buyuˊn": "evn",
+    "tabaˊ": "sah"
+   },
+   "second": {
+    "23": {
+     "read": "“oˊron,”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "44": {
+     "read": "“buyuˊn;”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "93": {
+     "read": "“tabaˊ,”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "the wild, “men˙aˊx.” The Yakut have another name for the wild reindeer, namely, “tabaˊ-kɪl.” “Kɪl” means “a wild",
+   "native": "men˙aˊx tabaˊ-kɪl Kɪl",
+   "resolved": "˙ = U+02D9 | ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "men˙aˊx": "the wild",
+    "tabaˊ-kɪl": "another name for the wild reindeer",
+    "Kɪl": "a wild animal"
+   },
+   "language": {
+    "men˙aˊx": "sah",
+    "tabaˊ-kɪl": "sah",
+    "Kɪl": "sah"
+   },
+   "second": {
+    "13": {
+     "read": "“men˙aˊx.”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "79": {
+     "read": "“tabaˊ-kɪl.” “Kɪl”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "animal.” This name is probably a translation from the Russian дикій олень.",
+   "doubt": {
+    "дикій": "dot-like mark above the и; may be і; final letter may be и"
+   },
+   "second": {
+    "87": {
+     "read": "дикій",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "42": {
+   "text": "² See Part I, pp. 143, 164, 187, 367."
+  },
+  "43": {
+   "text": "³ Bogoras, Chukchee Materials, p. 2."
+  },
+  "44": {
+   "text": "⁴ Ibid., p. 168.",
+   "second": {
+    "25": {
+     "read": "⁴ Ibid.,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

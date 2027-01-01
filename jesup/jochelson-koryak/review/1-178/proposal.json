@@ -1,0 +1,247 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "134"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "cousin, “Go and see what it was that knocked against the roof of our house.”"
+  },
+  "3": {
+   "text": "He went, saw the girl lying there, and at once began to lap her with his"
+  },
+  "4": {
+   "text": "tongue. He intended to eat her up, and did not return to the house for quite"
+  },
+  "5": {
+   "text": "a while. Then his cousin, whose name was Eviˊkalaᵋn, went out, looked at",
+   "native": "Eviˊkalaᵋn",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B",
+   "doubt": {
+    "Eviˊkalaᵋn": "raised vowel could be ᵉ (U+1D49) instead of ᵋ"
+   },
+   "second": {
+    "63": {
+     "read": "Eviˊkalaᵋn,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "the girl, and pushed away the cannibal, saying, “Don’t touch her. We will"
+  },
+  "7": {
+   "text": "rather both of us marry her.” The cannibal consented. They brought Yiñeˊa-",
+   "native": "Yiñeˊa-",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "second": {
+    "94": {
+     "read": "Yiñeˊa-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Yiñeˊañeˊut": "scan prints Yiñeˊa- at end of line 7 and ñeˊut at head of line 8, hyphen printed"
+   }
+  },
+  "8": {
+   "text": "ñeˊut to her senses, and lived with her. But the cannibal still desired to eat",
+   "native": "ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "9": {
+   "text": "her. Every time the three went to bed, he would attempt to lap her; but"
+  },
+  "10": {
+   "text": "Eviˊkalaᵋn always restrained him.",
+   "native": "Eviˊkalaᵋn",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B",
+   "doubt": {
+    "Eviˊkalaᵋn": "raised vowel could be ᵉ (U+1D49) instead of ᵋ"
+   },
+   "second": {
+    "15": {
+     "read": "Eviˊkalaᵋn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "11": {
+   "text": "One day the two cousins went away hunting. Before leaving, Eviˊkalaᵋn",
+   "native": "Eviˊkalaᵋn",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B",
+   "doubt": {
+    "Eviˊkalaᵋn": "raised vowel could be ᵉ (U+1D49) instead of ᵋ"
+   },
+   "second": {
+    "92": {
+     "read": "Eviˊkalaᵋn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "said to Yiñeˊa-ñeˊut, “Each of us has a mother, and both are cannibal women.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "13": {
+   "text": "If they should come here during our absence, hide yourself, else they will"
+  },
+  "14": {
+   "text": "eat you.”"
+  },
+  "15": {
+   "text": "They went away. After they had left, Yiñeˊa-ñeˊut went out, and heard",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "16": {
+   "text": "the voices of women. One of them said, “If my son has killed a man, he"
+  },
+  "17": {
+   "text": "surely will have left some flesh for me.” — “My son does not eat any human"
+  },
+  "18": {
+   "text": "flesh,” said the other, “and I shall find nothing.” — “I will divide with you"
+  },
+  "19": {
+   "text": "if I find any human flesh.”"
+  },
+  "20": {
+   "text": "Yiñeˊa-ñeˊut went into the house. There was a large stone in the house.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "21": {
+   "text": "She entered it, and hid in it. When the women entered the house, they said,"
+  },
+  "22": {
+   "text": "“It smells of a human being here.” They searched everywhere, and the scent"
+  },
+  "23": {
+   "text": "led them to the stone. They bit it, but were unable to bite through. Finally"
+  },
+  "24": {
+   "text": "they left and returned home."
+  },
+  "25": {
+   "text": "When her husbands came, Yiñeˊa-ñeˊut told them that their mothers had",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "26": {
+   "text": "been there, and had come pretty near eating her. Eviˊkalaᵋn said to his cousin,",
+   "native": "Eviˊkalaᵋn",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B",
+   "doubt": {
+    "Eviˊkalaᵋn": "raised vowel could be ᵉ (U+1D49) instead of ᵋ"
+   },
+   "second": {
+    "68": {
+     "read": "Eviˊkalaᵋn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "“Go and bring some reindeer. We will drive our wife to our mothers’. We"
+  },
+  "28": {
+   "text": "will let them know that she is our wife.” The cannibal brought the reindeer;"
+  },
+  "29": {
+   "text": "and the two cousins took their wife to their mothers, and said to them, “This"
+  },
+  "30": {
+   "text": "is our wife.” — “Then she must have been in the stone,” they said. “Had"
+  },
+  "31": {
+   "text": "we known that, we should not have touched her: it is a shame to eat one’s"
+  },
+  "32": {
+   "text": "own daughter-in-law.” They staid with their mothers. Soon a son was born",
+   "as_printed": {
+    "staid": "old spelling, printed staid"
+   },
+   "second": {
+    "41": {
+     "read": "staid",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "33": {
+   "text": "to Yiñeˊa-ñeˊut. She said to Eviˊkalaᵋn, “If it were not that my other husband",
+   "native": "Yiñeˊa-ñeˊut Eviˊkalaᵋn",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ᵋ = U+1D4B",
+   "doubt": {
+    "Eviˊkalaᵋn": "raised vowel could be ᵉ (U+1D49) instead of ᵋ"
+   },
+   "second": {
+    "43": {
+     "read": "Eviˊkalaᵋn,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "is a cannibal, I should have asked you to take me to my father’s village; but"
+  },
+  "35": {
+   "text": "I am afraid that he may eat some one there.” — “Let us go,” said Eviˊkalaᵋn.",
+   "native": "Eviˊkalaᵋn",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B",
+   "doubt": {
+    "Eviˊkalaᵋn": "raised vowel could be ᵉ (U+1D49) instead of ᵋ"
+   },
+   "second": {
+    "92": {
+     "read": "Eviˊkalaᵋn.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "“If cousin should touch any one there, I will kill him. I will cause him to"
+  },
+  "37": {
+   "text": "die a cruel death.”"
+  },
+  "38": {
+   "text": "They started off. When they arrived at Creator’s house, the cannibal"
+  },
+  "39": {
+   "text": "went up to all the people to lap them; but Eviˊkalaᵋn restrained him. At",
+   "native": "Eviˊkalaᵋn",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B",
+   "doubt": {
+    "Eviˊkalaᵋn": "raised vowel could be ᵉ (U+1D49) instead of ᵋ"
+   },
+   "second": {
+    "66": {
+     "read": "Eviˊkalaᵋn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "night, when every one had gone to bed, Creator heard some one approaching"
+  },
+  "41": {
+   "text": "stealthily. It was the cannibal. Creator ordered him to go to bed, and not"
+  },
+  "42": {
+   "text": "to touch people."
+  },
+  "43": {
+   "text": "On the next day Creator prepared a seal-stomach; and at night, after"
+  }
+ }
+}

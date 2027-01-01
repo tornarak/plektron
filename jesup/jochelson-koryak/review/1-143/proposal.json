@@ -1,0 +1,199 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "101"
+  },
+  "2": {
+   "text": "After confinement, the woman is regarded as unclean for a month. During"
+  },
+  "3": {
+   "text": "this time she must not take off her shoes in a strange house, nor should she"
+  },
+  "4": {
+   "text": "bare her feet in her own house in the presence of strangers. For a year"
+  },
+  "5": {
+   "text": "following confinement, she is expected to observe the following food taboos."
+  },
+  "6": {
+   "text": "She must not partake of ringed seal, white whale, fresh fish, or raw thong-"
+  },
+  "7": {
+   "text": "seal. She is forbidden to eat whale-meat in the fall, but may do so in the winter."
+  },
+  "8": {
+   "text": "She may eat the boiled meat of a thong-seal caught in the river, but not if"
+  },
+  "9": {
+   "text": "it be caught in the sea. A woman, after confinement, is permitted to eat"
+  },
+  "10": {
+   "text": "reindeer-meat in any shape or form. There is no doubt that these taboos are"
+  },
+  "11": {
+   "text": "intended to prevent the unclean woman from coming in contact with animals"
+  },
+  "12": {
+   "text": "that serve as the source of subsistence of the tribe; but it is a striking fact"
+  },
+  "13": {
+   "text": "that the taboos are observed in reference to sea-animals only. Other taboos"
+  },
+  "14": {
+   "text": "are for the protection of the child. Children in general, and the new-born in"
+  },
+  "15": {
+   "text": "particular, are, more than grown-up people, subject to the danger of becoming"
+  },
+  "16": {
+   "text": "the victims of the kalau. Children’s souls are very shy and inexperienced.",
+   "native": "kalau",
+   "as_typed": "the victims of the {kalau}. Children’s souls are very shy and inexperienced."
+  },
+  "17": {
+   "text": "The least fright may cause them to leave the body, and, after they have once"
+  },
+  "18": {
+   "text": "left, they are unable to find the entrance that leads back into the body. They"
+  },
+  "19": {
+   "text": "are also apt to lose their way. Therefore during the entire winter the new-"
+  },
+  "20": {
+   "text": "born child must not be taken out of the house, where it is under the protection"
+  },
+  "21": {
+   "text": "of the family guardians. In case of absolute necessity, the mother must keep"
+  },
+  "22": {
+   "text": "it in her bosom under her coat, and must not take it out when in a strange"
+  },
+  "23": {
+   "text": "house. Only after the spring equinox may the child be taken out of the house"
+  },
+  "24": {
+   "text": "in safety. The after-birth is put in a bag and hung on a pole some distance"
+  },
+  "25": {
+   "text": "away from the village (Plate XII, Fig. 2, opp. p. 97)."
+  },
+  "26": {
+   "text": "DEATH. — As with all other primitive people, death does not appear to"
+  },
+  "27": {
+   "text": "the Koryak as a natural process, — most people are killed by the kalau, —",
+   "native": "kalau",
+   "as_typed": "the Koryak as a natural process, — most people are killed by the {kalau}, —"
+  },
+  "28": {
+   "text": "but it happens that the Supreme Being and other supernatural beings may"
+  },
+  "29": {
+   "text": "bring about the death of man as a punishment for an infraction of a taboo,"
+  },
+  "30": {
+   "text": "or for a failure to offer sacrifice. Shamans frequently inflict death upon men."
+  },
+  "31": {
+   "text": "On the other hand, there is a tradition according to which it was Big-Raven"
+  },
+  "32": {
+   "text": "(Quikɪnn˙aˊqu) that caused people to die.",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "Quikɪnn˙aˊqu": "Big-Raven"
+   },
+   "as_typed": "({Quiki_nn*a'qu}) that caused people to die."
+  },
+  "33": {
+   "text": "The soul (uyiˊčit), or, to be more exact, the chief soul, of the man,",
+   "native": "uyiˊčit",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "meaning": {
+    "uyiˊčit": "soul"
+   },
+   "as_typed": "The soul ({?uyi'c^it}), or, to be more exact, the chief soul, of the man,",
+   "second": {
+    "20": {
+     "read": "(uyiˊčit),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "frightened by the attack of the kalau upon it, deserts the body, and rises to",
+   "native": "kalau",
+   "as_typed": "frightened by the attack of the {kalau} upon it, deserts the body, and rises to"
+  },
+  "35": {
+   "text": "the Supreme Being. According to some tales, the kala himself pulls the soul",
+   "native": "kala",
+   "as_printed": {
+    "kala": "kala"
+   },
+   "as_typed": "the Supreme Being. According to some tales, the {kala} himself pulls the soul",
+   "second": {
+    "67": {
+     "read": "kala",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "out of the human body, and sets it free to go off to the sky, in order to"
+  },
+  "37": {
+   "text": "possess himself of the body or of the other souls of the deceased."
+  },
+  "38": {
+   "text": "Though a man cannot live without a soul, there is apparently some other"
+  },
+  "39": {
+   "text": "vital principle, or a secondary soul. I did not learn its name, and heard"
+  },
+  "40": {
+   "text": "nothing definite relating to this accessory soul; but some vital principle¹ is",
+   "second": {
+    "98": {
+     "read": "is",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "¹ Mr. Bogoras says of the Chukchee (Chukchee Materials, p. 17), that they have five or six souls (uwɪˊrit).",
+   "native": "uwɪˊrit",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "meaning": {
+    "uwɪˊrit": "souls"
+   },
+   "language": {
+    "uwɪˊrit": "ckt"
+   },
+   "as_typed": "¹ Mr. Bogoras says of the Chukchee (Chukchee Materials, p. 17), that they have five or six souls ({?uwi_'rit}).",
+   "second": {
+    "95": {
+     "read": "six souls (uwɪˊrit).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "42": {
+   "text": "Many North American Indians believe that man has two or more souls, while the Yukaghir believe that he has"
+  },
+  "43": {
+   "text": "three. As to the Yukaghir, I admit that the conception of these souls has been borrowed by them from the"
+  },
+  "44": {
+   "text": "Yakut, with whom each of the three souls has a name of its own."
+  }
+ }
+}

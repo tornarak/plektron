@@ -1,0 +1,9 @@
+{"ref": "2-051",
+ "reviewed": {"file": "mz/zones/koryak-2-051.xml", "bands_sha256": "4da5b422d1b65fb624b83bb1885c845a0a50419ab75a363df93b9dadff94d7c8",
+              "lines_sha256": "e637f2ccd9e121b8cf5dc7ce5f05187bc72434a9b78832d53f67da42695f880d"},
+ "bands": 6,
+ "edits": [
+   {"op": "split", "line": 37, "label": "MainZone-P", "why": "line 37 'Now, the distance...' is set in: hpos 1395 against body 1174 (~220 px indent), opening a new paragraph inside band 4, which is MainZone-P; the part above keeps MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

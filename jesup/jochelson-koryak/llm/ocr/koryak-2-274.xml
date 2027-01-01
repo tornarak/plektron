@@ -1,0 +1,179 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-274.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-2-274.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-274" HPOS="1196" VPOS="1152" WIDTH="3542" HEIGHT="5257"><TextLine ID="mz_2-274_l1" HPOS="1200" VPOS="1152" WIDTH="221" HEIGHT="130" BASELINE="1205 1235 1421 1226" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1187 1205 1235 1205 1261 1304 1282 1309 1282 1313 1282 1421 1252 1421 1226 1413 1170 1235 1152 1200 1187"/>
+                        </Shape>
+                        <String CONTENT="610"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-274_l2" HPOS="2358" VPOS="1170" WIDTH="1209" HEIGHT="112" BASELINE="2358 1248 3567 1235" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3541 1170 2384 1174 2358 1230 2358 1248 2358 1282 3563 1269 3567 1235 3554 1174 3541 1170"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-274_l3" HPOS="1408" VPOS="1356" WIDTH="3308" HEIGHT="121" BASELINE="1413 1447 4716 1443" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1413 1447 1413 1477 4712 1473 4716 1443 4708 1378 1434 1356 1430 1356 1426 1356 1421 1356 1421 1360 1408 1369 1413 1447"/>
+                        </Shape>
+                        <String CONTENT="Nowhere among the Koryak did I find polished axes for wood-chopping."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-274_l4" HPOS="1205" VPOS="1490" WIDTH="3516" HEIGHT="109" BASELINE="1209 1573 4721 1560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4716 1529 4699 1495 1205 1490 1209 1573 1209 1599 4716 1586 4721 1560 4716 1534 4716 1529"/>
+                        </Shape>
+                        <String CONTENT="The chipped hatchets mentioned above could not have served this purpose."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-274_l5" HPOS="1209" VPOS="1607" WIDTH="3512" HEIGHT="117" BASELINE="1213 1689 4721 1681" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 1689 1213 1724 4716 1707 4721 1681 4712 1620 1209 1607 1213 1689"/>
+                        </Shape>
+                        <String CONTENT="I found a polished stone axe among the Yukaghir on the Kolyma tundra."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-274_l6" HPOS="1205" VPOS="1711" WIDTH="3511" HEIGHT="139" BASELINE="1209 1811 4716 1798" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 1811 1209 1841 4708 1850 4716 1798 4708 1737 4547 1711 4543 1711 4539 1711 4486 1733 4456 1711 4452 1711 4447 1711 4443 1711 4248 1733 4218 1711 4213 1711 4209 1711 4205 1711 4200 1711 4196 1711 4161 1737 3893 1737 3836 1711 3832 1711 3828 1711 3723 1733 3680 1711 3676 1711 3671 1711 3537 1741 3359 1741 3329 1715 3325 1715 3320 1715 3316 1715 3169 1741 2973 1741 2943 1715 2939 1715 2934 1715 2930 1715 2926 1715 2835 1737 2692 1715 2687 1715 2341 1741 2306 1720 2302 1720 2297 1720 2293 1720 2184 1741 2089 1720 2085 1720 2080 1720 2076 1720 2024 1741 1868 1720 1864 1720 1859 1720 1799 1746 1582 1746 1552 1720 1547 1720 1543 1720 1539 1720 1205 1733 1209 1811"/>
+                        </Shape>
+                        <String CONTENT="Steller¹ says that the Kamchadal used to polish stone implements by grinding"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-274_l7" HPOS="1196" VPOS="1845" WIDTH="3529" HEIGHT="113" BASELINE="1200 1928 4725 1915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1928 1200 1958 4721 1945 4725 1915 4716 1850 1235 1845 1231 1845 1226 1845 1222 1845 1196 1858 1200 1928"/>
+                        </Shape>
+                        <String CONTENT="them on stones. Dittmar² speaks of Kamchadal stone axes with polished"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-274_l8" HPOS="1196" VPOS="1954" WIDTH="3529" HEIGHT="165" BASELINE="1200 2045 4725 2036" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2045 1200 2119 1378 2119 1382 2119 1530 2071 1656 2093 1660 2093 1664 2093 1712 2071 2184 2093 2189 2093 2193 2093 2197 2093 2223 2071 2315 2097 2319 2097 2323 2101 2544 2101 2544 2097 2549 2097 2553 2097 2583 2075 2757 2097 2761 2097 2765 2097 2770 2097 2800 2075 2874 2110 2878 2110 2882 2110 2887 2110 2982 2071 3173 2114 3177 2114 3182 2114 3355 2071 3845 2071 3971 2114 3975 2114 3979 2114 3984 2114 4040 2088 4096 2114 4101 2114 4105 2114 4452 2075 4686 2093 4690 2093 4695 2093 4699 2093 4725 2071 4725 2036 4716 1980 4465 1980 4434 1954 4430 1954 4426 1954 4421 1954 4417 1954 4369 1975 4300 1954 4296 1954 4291 1954 4140 1980 3858 1980 3828 1954 3823 1954 3819 1954 3815 1954 3810 1954 3758 1975 3693 1954 3689 1954 3684 1954 3576 1980 3338 1980 3307 1954 3303 1954 3299 1954 3294 1954 3134 1975 3008 1954 3004 1954 3000 1954 2995 1954 2952 1980 2878 1958 2874 1958 2869 1958 2865 1958 2809 1980 2657 1958 2653 1958 2648 1958 2592 1980 2406 1958 2401 1958 2397 1958 2310 1980 2284 1958 2280 1958 2276 1958 2271 1958 2267 1958 2210 1980 2063 1958 2059 1958 1196 1971 1200 2045"/>
+                        </Shape>
+                        <String CONTENT="blades. It is hard to believe that the Koryak never had any polished stone"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-274_l9" HPOS="1196" VPOS="5429" WIDTH="3542" HEIGHT="122" BASELINE="1200 5516 4738 5507" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5455 1200 5516 1200 5551 4734 5542 4738 5507 4729 5442 1552 5429 1547 5429 1196 5451 1196 5455"/>
+                        </Shape>
+                        <String CONTENT="axes. However, for wood-working, they made more use of bone wedges and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-274_l10" HPOS="1196" VPOS="5546" WIDTH="828" HEIGHT="122" BASELINE="1200 5629 2024 5637" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 5629 1196 5659 2015 5668 2024 5637 2020 5577 1864 5551 1859 5551 1643 5572 1569 5546 1565 5546 1560 5546 1556 5546 1504 5568 1417 5546 1413 5546 1408 5546 1200 5564 1200 5629"/>
+                        </Shape>
+                        <String CONTENT="of the bone adze."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-274_l11" HPOS="1408" VPOS="5672" WIDTH="3330" HEIGHT="130" BASELINE="1413 5754 4738 5746" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1413 5754 1413 5780 3052 5802 3056 5802 3316 5780 4699 5798 4703 5798 4708 5798 4712 5798 4738 5776 4738 5746 4729 5685 1456 5672 1452 5672 1447 5672 1408 5689 1413 5754"/>
+                        </Shape>
+                        <String CONTENT="Among the stone objects for household use should also be mentioned"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-274_l12" HPOS="1200" VPOS="5785" WIDTH="3534" HEIGHT="121" BASELINE="1205 5871 4734 5863" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5871 1205 5906 4729 5897 4734 5863 4725 5806 2969 5785 2965 5785 2960 5785 2913 5806 1244 5789 1239 5789 1235 5789 1231 5789 1200 5802 1205 5871"/>
+                        </Shape>
+                        <String CONTENT="the stone lamps spoken of before³ and the head-piece of the fire-drill.⁴ Stone"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-274_l13" HPOS="1196" VPOS="5923" WIDTH="3538" HEIGHT="113" BASELINE="1200 5997 4734 5980" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 5997 1200 6032 4699 6036 4703 6036 4708 6036 4712 6036 4734 6014 4734 5980 4721 5923 1196 5928 1200 5997"/>
+                        </Shape>
+                        <String CONTENT="lamps are made; for the most part, of sandstone bowlders, in the upper side"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-274_l14" HPOS="1200" VPOS="6023" WIDTH="3525" HEIGHT="126" BASELINE="1205 6118 4725 6105" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 6118 1205 6149 4721 6140 4725 6105 4721 6049 4621 6023 4617 6023 4612 6023 4608 6023 4526 6045 3880 6023 3875 6023 3754 6045 3585 6023 3580 6023 3576 6023 3524 6049 2536 6027 2531 6027 2527 6027 2484 6049 1955 6032 1950 6032 1643 6053 1612 6032 1608 6032 1604 6032 1274 6032 1270 6032 1265 6032 1200 6053 1205 6118"/>
+                        </Shape>
+                        <String CONTENT="of which a cavity for the oil is made by means of an adze or chisel. For"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-274_l15" HPOS="1400" VPOS="6227" WIDTH="563" HEIGHT="112" BASELINE="1404 6283 1963 6292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 6283 1400 6309 1682 6339 1686 6339 1959 6318 1963 6292 1959 6235 1404 6227 1404 6283"/>
+                        </Shape>
+                        <String CONTENT="¹ Steller, p. 319."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-274_l16" HPOS="2471" VPOS="6227" WIDTH="585" HEIGHT="117" BASELINE="2475 6283 3056 6292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2475 6283 2471 6313 2765 6344 2770 6344 3052 6322 3056 6292 3052 6235 2475 6227 2475 6283"/>
+                        </Shape>
+                        <String CONTENT="² Dittmar, p. 214."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-274_l17" HPOS="3567" VPOS="6231" WIDTH="707" HEIGHT="91" BASELINE="3567 6283 4274 6283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3567 6283 3567 6322 4274 6322 4274 6283 4274 6231 3567 6231 3567 6283"/>
+                        </Shape>
+                        <String CONTENT="³ See Fig. 99, p. 566."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-274_l18" HPOS="1404" VPOS="6305" WIDTH="941" HEIGHT="104" BASELINE="1408 6361 2345 6374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 6361 1404 6396 2336 6409 2345 6374 2345 6318 1408 6305 1408 6361"/>
+                        </Shape>
+                        <String CONTENT="⁴ See Part I, Fig. 2, e, p. 33."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,59 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "to confine my studies of the Koryak to a more or less fixed locality, thus"
+  },
+  "3": {
+   "text": "avoiding unnecessary waste of time in making long and frequent trips over"
+  },
+  "4": {
+   "text": "their vast territory."
+  },
+  "5": {
+   "text": "This method of investigation proved advantageous both in gathering"
+  },
+  "6": {
+   "text": "information and in making collections. It should be said, however, that I had"
+  },
+  "7": {
+   "text": "opportunities to meet some individuals from the regions which I had not"
+  },
+  "8": {
+   "text": "visited, and I utilized them as much as I could in obtaining information."
+  },
+  "9": {
+   "text": "Besides, the localities which I investigated are more interesting than other"
+  },
+  "10": {
+   "text": "parts of the Koryak region in having the best preserved ancient customs and"
+  },
+  "11": {
+   "text": "traditions."
+  },
+  "12": {
+   "text": "The photographs reproduced here were taken by Mrs. Jochelson and myself,"
+  },
+  "13": {
+   "text": "and the drawings were ‘made by Mr. Rudolf Weber.",
+   "as_printed": {
+    "‘made": "a raised single quote printed before made"
+   },
+   "second": {
+    "51": {
+     "read": "‘made",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "0": {
+   "text": "2"
+  }
+ }
+}

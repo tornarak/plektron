@@ -1,0 +1,381 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "II. — SUPERNATURAL BEINGS."
+  },
+  "1": {
+   "text": "THE TRANSFORMER OF THE WORLD AND THE ANCESTOR OF THE KORYAK. —"
+  },
+  "2": {
+   "text": "Big-Raven (Quikɪnn˙aˊqu, or Kutkinn˙aˊku) is looked upon by the Koryak as",
+   "native": "Quikɪnn˙aˊqu Kutkinn˙aˊku",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "Quikɪnn˙aˊqu": "Big-Raven",
+    "Kutkinn˙aˊku": "Big-Raven"
+   },
+   "second": {
+    "47": {
+     "read": "Kutkinn˙aˊku)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "the founder of the world. The termination-n˙aku is the augmentative form of",
+   "native": "termination-n˙aku",
+   "resolved": "˙ = U+02D9",
+   "meaning": {
+    "termination-n˙aku": "augmentative form"
+   },
+   "second": {
+    "51": {
+     "read": "termination-n˙aku",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "the mythical name of the raven (Kuˊtqi, Quiˊkɪy, Kuˊskɪl, or Quiˊkɪl¹). In some",
+   "native": "Kuˊtqi Quiˊkɪy Kuˊskɪl Quiˊkɪl",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "Kuˊtqi": "mythical name of the raven",
+    "Quiˊkɪy": "mythical name of the raven",
+    "Kuˊskɪl": "mythical name of the raven",
+    "Quiˊkɪl": "mythical name of the raven"
+   },
+   "second": {
+    "56": {
+     "read": "(Kuˊtqi, Quiˊkɪy, Kuˊskɪl, or",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "83": {
+     "read": "Quiˊkɪl¹). In",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "myths he is designated as Raven-Big-Quiˊkɪl (Vaˊlvam-Quikɪnn˙aˊqu). The",
+   "native": "Raven-Big-Quiˊkɪl Vaˊlvam-Quikɪnn˙aˊqu",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ˙ = U+02D9",
+   "meaning": {
+    "Vaˊlvam-Quikɪnn˙aˊqu": "Raven-Big-Quiˊkɪl"
+   },
+   "second": {
+    "65": {
+     "read": "Raven-Big-Quiˊkɪl (Vaˊlvam-Quikɪnn˙aˊqu).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "Kamchadal call him Kutq.² Krasheninnikoff writes this word Kuˊtkhu (Russian,",
+   "native": "Kutq Kuˊtkhu",
+   "resolved": "ˊ = U+02CA",
+   "language": {
+    "Kutq": "itl"
+   },
+   "second": {
+    "82": {
+     "read": "Kuˊtkhu",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "Куˊтху);³ and Steller, Kuˊtka or Kutga.⁴ The Chukchee call him Kuˊrkɪl.²",
+   "native": "Куˊтху Kuˊtka Kutga Kuˊrkɪl",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "language": {
+    "Kuˊrkɪl": "ckt"
+   },
+   "second": {
+    "7": {
+     "read": "Куˊтху);³ an",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "36": {
+     "read": "Kuˊtka or",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "50": {
+     "read": "Kutga.⁴",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "93": {
+     "read": "Kuˊrkɪl.²",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "The Maritime Koryak of the western shore of Penshina Bay call Big-"
+  },
+  "9": {
+   "text": "Raven also Big-Grandfather (Ačičen˙aˊqu⁵), as may be seen from the myths",
+   "native": "Ačičen˙aˊqu",
+   "resolved": "č = c+U+030C | ˙ = U+02D9 | ˊ = U+02CA",
+   "language": {
+    "Ačičen˙aˊqu": "kpy"
+   },
+   "meaning": {
+    "Ačičen˙aˊqu": "Big-Grandfather"
+   },
+   "breakdown": {
+    "Ačičen˙aˊqu": "Ačiˊče “grandfather;” — n˙aqu, augmentative form"
+   }
+  },
+  "10": {
+   "text": "recorded at the villages of Itkana, Kuel, and Paren; while the Reindeer Koryak",
+   "as_printed": {
+    "Koryak": "Koryak"
+   },
+   "second": {
+    "96": {
+     "read": "Koryak",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "11": {
+   "text": "of the Taigonos Peninsula call him Creator (Tenantoˊmwᴀn), as is evidenced",
+   "native": "Tenantoˊmwᴀn",
+   "resolved": "ˊ = U+02CA | ᴀ = U+1D00",
+   "language": {
+    "Tenantoˊmwᴀn": "kpy"
+   },
+   "meaning": {
+    "Tenantoˊmwᴀn": "Creator"
+   }
+  },
+  "12": {
+   "text": "by the myths recorded on the Taigonos Peninsula. The last two names,"
+  },
+  "13": {
+   "text": "however, Ačičen˙aˊqu and Tenantoˊmwᴀn, are well known to the Koryak of",
+   "native": "Ačičen˙aˊqu Tenantoˊmwᴀn",
+   "resolved": "č = c+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ᴀ = U+1D00"
+  },
+  "14": {
+   "text": "other localities. The identity of Creator with Big-Raven (Quikɪnn˙aˊqu) and",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "Quikɪnn˙aˊqu": "Big-Raven"
+   }
+  },
+  "15": {
+   "text": "with Big-Grandfather (Ačičen˙aˊqu) is also recognized by the Taigonos Koryak,",
+   "native": "Ačičen˙aˊqu",
+   "resolved": "č = c+U+030C | ˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "Ačičen˙aˊqu": "Big-Grandfather"
+   }
+  },
+  "16": {
+   "text": "in some of whose tales the last two names are also found. On the other"
+  },
+  "17": {
+   "text": "hand, we find in texts recorded in other localities, sometimes the name Big-"
+  },
+  "18": {
+   "text": "Raven, then Creator or Big-Grandfather; and sometimes in the same tale we"
+  },
+  "19": {
+   "text": "meet with two names.⁶"
+  },
+  "20": {
+   "text": "It may be pointed out here that the Chukchee make a distinction between"
+  },
+  "21": {
+   "text": "Raven (Kuˊrkɪl) and Creator. The former appears as a companion and assistant",
+   "native": "Kuˊrkɪl",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "language": {
+    "Kuˊrkɪl": "ckt"
+   },
+   "meaning": {
+    "Kuˊrkɪl": "Raven"
+   },
+   "second": {
+    "13": {
+     "read": "(Kuˊrkɪl)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "of Creator when creating the world. The latter is considered as a benevolent"
+  },
+  "23": {
+   "text": "deity of an indefinite character, living on the zenith, and is identified with"
+  },
+  "24": {
+   "text": "another benevolent deity, Outer-One, World⁷ (Ñaˊiñɪnen; Chukchee, Ñaˊrñɪnen),",
+   "native": "Ñaˊiñɪnen Ñaˊrñɪnen",
+   "resolved": "Ñ = N+U+0303 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A",
+   "language": {
+    "Ñaˊrñɪnen": "ckt"
+   },
+   "meaning": {
+    "Ñaˊiñɪnen": "Outer-One, World",
+    "Ñaˊrñɪnen": "Outer-One, World"
+   },
+   "second": {
+    "52": {
+     "read": "World⁷",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "64": {
+     "read": "(Ñaˊiñɪnen;",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "92": {
+     "read": "Ñaˊrñɪnen),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "which, as will be seen farther on, is considered by the Koryak to be one of"
+  },
+  "26": {
+   "text": "the names for the Supreme Being.⁸",
+   "second": {
+    "89": {
+     "read": "Being.⁸",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "In one of the Chukchee myths related by Mr. Bogoras,⁹ “Creator” him-",
+   "second": {
+    "71": {
+     "read": "Bogoras,⁹",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "self turns into a raven and ascends to heaven, in order to get reindeer for"
+  },
+  "29": {
+   "text": "men from the Supreme Being; but this myth looks very much like an adap-"
+  },
+  "30": {
+   "text": "tation from the Koryak. Mr. Bogoras states, however, that in shamanistic"
+  },
+  "31": {
+   "text": "incantations, Raven is sometimes called “the outer garment of the Creator.”¹⁰",
+   "second": {
+    "92": {
+     "read": "Creator.”¹⁰",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "This passage is in full accord with the Koryak conception of the Creator, or"
+  },
+  "33": {
+   "text": "the Big-Raven, who turns into a raven when putting on a raven’s coat."
+  },
+  "34": {
+   "text": "¹ In ordinary language the word for “raven” is vaˊlvᴇ. The names for Big-Raven and other mythical",
+   "native": "vaˊlvᴇ",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07",
+   "meaning": {
+    "vaˊlvᴇ": "raven"
+   },
+   "second": {
+    "52": {
+     "read": "vaˊlvᴇ.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "beings are written here as pronounced in the various Koryak dialects."
+  },
+  "36": {
+   "text": "² Bogoras, Anthropologist, p. 637."
+  },
+  "37": {
+   "text": "³ Krasheninnikoff, II, p. 100."
+  },
+  "38": {
+   "text": "⁴ Steller, p. 253."
+  },
+  "39": {
+   "text": "⁵ Ačiˊče. “grandfather;” — n˙aqu, augmentative form.",
+   "native": "Ačiˊče n˙aqu",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ˙ = U+02D9",
+   "meaning": {
+    "Ačiˊče": "grandfather",
+    "n˙aqu": "augmentative form"
+   },
+   "second": {
+    "10": {
+     "read": "⁵ Ačiˊče.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "70": {
+     "read": "n˙aqu, augmentative",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "⁶ Tales 6, 49, 125."
+  },
+  "41": {
+   "text": "⁷ Bogoras, Brief Report, p. 30; Anthropologist, p. 587; Chukchee Materials, p. viii.",
+   "second": {
+    "1": {
+     "read": "7",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "42": {
+   "text": "⁸ See p. 24.",
+   "second": {
+    "4": {
+     "read": "8 See",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "43": {
+   "text": "⁹ Bogoras, Chukchee Materials, p. 168 (Tale 57).",
+   "second": {
+    "1": {
+     "read": "9",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "44": {
+   "text": "¹⁰ Bogoras, Anthropologist, p. 640.",
+   "second": {
+    "4": {
+     "read": "10",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "45": {
+   "text": "[17]"
+  },
+  "46": {
+   "text": "3—JESUP NORTH PACIFIC EXPED., VOL. VI."
+  }
+ }
+}

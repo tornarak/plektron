@@ -1,0 +1,210 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "19"
+  },
+  "2": {
+   "text": "of that species, — a droll and contemptible personage, who feeds on dog"
+  },
+  "3": {
+   "text": "carcasses and excrement, and has nothing in common with the cult. The"
+  },
+  "4": {
+   "text": "Koryak do not consider it a sin to kill a raven. The raven, nevertheless,"
+  },
+  "5": {
+   "text": "plays some part in their cosmogony. He swallowed the sun,¹ and Big-Raven’s"
+  },
+  "6": {
+   "text": "daughter got it out from his mouth, whereupon she killed him. This suggests"
+  },
+  "7": {
+   "text": "the tale of the liberation of the sun told by the Indians of the North Pacific"
+  },
+  "8": {
+   "text": "coast. In another tale² the raven and the sea-gull appear as shamans, bringing"
+  },
+  "9": {
+   "text": "Emeˊmqut, the son of Big-Raven, back to life several times, after he had been",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "10": {
+   "text": "killed by an invincible giant who keeps his heart hidden in a box."
+  },
+  "11": {
+   "text": "There are many contradictory accounts of the origin of Big-Raven. Ac-"
+  },
+  "12": {
+   "text": "cording to information given by a Koryak from Opuˊka, the Supreme Being",
+   "native": "Opuˊka",
+   "resolved": "ˊ = U+02CA"
+  },
+  "13": {
+   "text": "was once sharpening his knife in heaven, and a piece of dust from the grind-"
+  },
+  "14": {
+   "text": "stone fell down to earth and turned into a man, and that man was Big-Raven."
+  },
+  "15": {
+   "text": "Many Koryak say that they do not know where Big-Raven came from, but"
+  },
+  "16": {
+   "text": "that in olden times the people knew it. Others say that the Supreme Being"
+  },
+  "17": {
+   "text": "created him, and sent him down to establish order on earth. According to"
+  },
+  "18": {
+   "text": "one tale,³ Big-Raven grew up all alone, having been left in the house by his"
+  },
+  "19": {
+   "text": "father, Self-created (Tomwoˊg̣et), when quite a little boy. When he grew up,",
+   "native": "Tomwoˊg̣et",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323",
+   "meaning": {
+    "Tomwoˊg̣et": "Self-created"
+   }
+  },
+  "20": {
+   "text": "and commenced to go out hunting, he once happened to run up against a"
+  },
+  "21": {
+   "text": "house in which a girl, Mitiˊ by name, lived. She had been deserted when a",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "22": {
+   "text": "little girl by her father, Twilight-Man (G̣iˊthilɪlaᵋn), and had grown up alone.",
+   "native": "G̣iˊthilɪlaᵋn",
+   "resolved": "G̣ = G+U+0323 | ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B",
+   "meaning": {
+    "G̣iˊthilɪlaᵋn": "Twilight-Man"
+   }
+  },
+  "23": {
+   "text": "Big-Raven married her, and the Koryak are their descendants."
+  },
+  "24": {
+   "text": "Almost all of the recorded Koryak myths, with very few exceptions,⁴"
+  },
+  "25": {
+   "text": "deal with the life, travels, adventures, and tricks of Big-Raven, his children,"
+  },
+  "26": {
+   "text": "and other relatives. In this respect the Koryak mythology is very similar to"
+  },
+  "27": {
+   "text": "the transformer myths of the Tlingit relating to the raven Yēlch⁵ or Yētl.⁶",
+   "resolved": "ē = e+U+0304",
+   "second": {
+    "82": {
+     "read": "Yēlch⁵",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "96": {
+     "read": "Yētl.⁸",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "Struck with the ridiculous and disrespectful character of the tales about"
+  },
+  "29": {
+   "text": "“Kuˊtka” in Kamchadal mythology, Steller calls the Kamchadal “geborene",
+   "native": "Kuˊtka",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "6": {
+     "read": "“Kuˊtka” in",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "Gotteslästerer,”⁷ and considers such an attitude toward the gods an anomalous",
+   "resolved": "ä = a+U+0308",
+   "second": {
+    "11": {
+     "read": "Gotteslästerer,”⁷",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "exception. But the myths of the civilized peoples of antiquity, as well as those"
+  },
+  "32": {
+   "text": "of other primitive tribes that have been collected since, prove that in point"
+  },
+  "33": {
+   "text": "of coarseness the crude imagination of the Kamchadal does not stand alone."
+  },
+  "34": {
+   "text": "Indecent tales are, nevertheless, especially characteristic of the inhabitants of"
+  },
+  "35": {
+   "text": "both shores of the North Pacific; and their obscene character constitutes one"
+  },
+  "36": {
+   "text": "of the points of resemblance between Koryak and American mythology."
+  },
+  "37": {
+   "text": "Big-Raven and his wife Mitiˊ play all sorts of indecent tricks just for their",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "38": {
+   "text": "amusement. They turn their sexual organs into dogs and people, and then"
+  },
+  "39": {
+   "text": "set them back again in their places.⁸ Mitiˊ takes her anus and puts it in place",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "41": {
+     "read": "places.⁸",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "¹ See Tale 82."
+  },
+  "41": {
+   "text": "² See Tale 67."
+  },
+  "42": {
+   "text": "³ Tale 20."
+  },
+  "43": {
+   "text": "⁴ Tales 27, 36, 44, 47, 97, 99."
+  },
+  "44": {
+   "text": "⁵ Krause, pp. 253-282."
+  },
+  "45": {
+   "text": "⁶ Boas, Indianische Sagen, pp. 311-328."
+  },
+  "46": {
+   "text": "⁷ Steller, p. 253."
+  },
+  "47": {
+   "text": "⁸ Tales 7, 25, 31.",
+   "second": {
+    "3": {
+     "read": "8",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

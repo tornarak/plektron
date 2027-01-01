@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-066.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-066.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-066" HPOS="1222" VPOS="1170" WIDTH="3555" HEIGHT="5291"><TextLine ID="mz_2-066_l2" HPOS="1257" VPOS="1170" WIDTH="199" HEIGHT="147" BASELINE="1261 1269 1456 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 1269 1261 1295 1352 1317 1356 1317 1361 1317 1456 1287 1456 1261 1452 1196 1391 1170 1387 1170 1382 1170 1378 1170 1257 1200 1261 1269"/>
+                        </Shape>
+                        <String CONTENT="438"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l1" HPOS="2410" VPOS="1191" WIDTH="1209" HEIGHT="109" BASELINE="2414 1265 3619 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3580 1191 2410 1196 2414 1265 2414 1300 3615 1291 3619 1256 3606 1204 3580 1191"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l3" HPOS="1460" VPOS="1373" WIDTH="3317" HEIGHT="139" BASELINE="1465 1473 4777 1460" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4755 1404 4712 1404 4669 1399 4625 1399 4582 1399 4539 1399 4530 1395 4495 1395 4452 1395 4408 1391 4365 1391 4322 1391 4278 1386 4252 1386 4101 1395 4053 1378 4018 1378 3971 1395 3854 1373 3849 1373 3641 1399 2635 1378 2631 1378 2484 1404 2423 1382 2419 1382 2414 1382 1937 1404 1508 1382 1504 1382 1500 1382 1495 1382 1460 1399 1465 1473 1465 1499 3667 1512 3671 1512 3780 1490 4773 1490 4777 1460 4768 1404 4755 1404"/>
+                        </Shape>
+                        <String CONTENT="According to official statistics (1850), there were fifty-four families, or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l4" HPOS="1252" VPOS="1516" WIDTH="3525" HEIGHT="117" BASELINE="1257 1594 4777 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 1594 1257 1633 4712 1633 4712 1629 4716 1629 4777 1603 4777 1577 4764 1516 1252 1529 1257 1594"/>
+                        </Shape>
+                        <String CONTENT="300 persons (156 men, 144 women), in the Paren clans. Patkanov’s enumer-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l5" HPOS="1244" VPOS="1620" WIDTH="3529" HEIGHT="143" BASELINE="1248 1715 4773 1702" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 1715 1248 1741 1807 1763 1812 1763 2015 1741 2150 1763 2154 1763 2158 1763 2163 1763 2197 1741 2267 1763 2271 1763 2276 1763 2557 1737 2614 1759 2618 1759 2622 1759 2627 1759 2692 1737 3034 1759 3039 1759 3043 1759 3091 1737 3160 1759 3164 1759 3169 1759 3286 1737 4768 1737 4773 1702 4764 1642 3615 1620 3611 1620 3606 1620 3559 1642 1330 1629 1326 1629 1322 1629 1244 1651 1248 1715"/>
+                        </Shape>
+                        <String CONTENT="ation (1897) is 247 persons (110 men, 137 women);¹ and, according to my"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l6" HPOS="1244" VPOS="1741" WIDTH="3529" HEIGHT="122" BASELINE="1248 1828 4773 1819" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 1828 1248 1863 4768 1854 4773 1819 4764 1763 3008 1741 3004 1741 1244 1767 1248 1828"/>
+                        </Shape>
+                        <String CONTENT="own census (1901), 199 persons lived in their own settlements, 11 lived with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l7" HPOS="1244" VPOS="1863" WIDTH="3529" HEIGHT="117" BASELINE="1248 1945 4773 1936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 1945 1248 1980 4768 1971 4773 1936 4764 1880 1287 1863 1283 1863 1278 1863 1274 1863 1244 1876 1248 1945"/>
+                        </Shape>
+                        <String CONTENT="the Itkana people, and they lost 24 in the measles epidemic of 1900. From"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l8" HPOS="1244" VPOS="1984" WIDTH="3529" HEIGHT="113" BASELINE="1244 2067 4773 2067" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 2067 1244 2097 4773 2097 4773 2067 4773 2010 4664 1984 4660 1984 4656 1984 4578 2006 3719 1984 3715 1984 3710 1984 3650 2006 3541 1984 3537 1984 3533 1984 3455 2006 3299 1984 3294 1984 3290 1984 3208 2006 2952 1984 2947 1984 2700 2006 2588 1984 2583 1984 2579 1984 2488 2006 2302 1984 2297 1984 2293 1984 2289 1984 2258 2010 1747 2010 1591 1984 1586 1984 1443 2006 1296 1984 1291 1984 1287 1984 1244 2006 1244 2067"/>
+                        </Shape>
+                        <String CONTENT="these data we may draw the conclusion that the Paren people are also"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l9" HPOS="1239" VPOS="2119" WIDTH="1015" HEIGHT="99" BASELINE="1244 2179 2254 2188" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 2179 1239 2210 2245 2218 2254 2188 2250 2127 1244 2119 1244 2179"/>
+                        </Shape>
+                        <String CONTENT="decreasing in number."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l10" HPOS="1465" VPOS="2240" WIDTH="3308" HEIGHT="108" BASELINE="1465 2305 4773 2305" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1465 2305 1465 2348 4773 2348 4773 2305 4773 2240 1465 2240 1465 2305"/>
+                        </Shape>
+                        <String CONTENT="9-16. The so-called “Kamenski people” (Каменцы) live in the following"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l11" HPOS="1239" VPOS="2335" WIDTH="3525" HEIGHT="130" BASELINE="1244 2422 4764 2431" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 2422 1239 2448 4755 2465 4764 2431 4760 2366 3407 2340 3403 2340 3398 2340 3394 2340 3364 2366 3160 2366 2913 2335 2908 2335 2800 2357 2705 2335 2700 2335 2696 2335 2592 2357 2566 2335 2562 2335 2557 2335 2553 2335 1244 2353 1244 2422"/>
+                        </Shape>
+                        <String CONTENT="settlements: Mikino (Meˊs˙-ken), Shestakovo (Leˊñleñčan), Yagach, Levatɪ,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l12" HPOS="1252" VPOS="2465" WIDTH="3516" HEIGHT="117" BASELINE="1257 2543 4768 2535" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2543 1257 2582 4764 2574 4768 2535 4760 2474 1252 2465 1257 2543"/>
+                        </Shape>
+                        <String CONTENT="Yarnochek, Kamenskoye (Vaˊikenan), Talovka (Xes˙-xeˊn), and Maˊmeč (Russian"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l13" HPOS="1239" VPOS="2574" WIDTH="3529" HEIGHT="125" BASELINE="1244 2665 4768 2656" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 2665 1244 2699 4764 2691 4768 2656 4764 2591 4734 2574 4729 2574 4725 2574 4721 2574 4534 2595 4500 2574 4495 2574 4491 2574 4486 2574 4296 2595 4231 2574 4226 2574 4222 2574 4044 2595 3932 2574 3927 2574 3923 2574 3919 2574 3888 2600 3593 2600 3528 2574 3524 2574 3520 2574 3342 2595 3247 2574 3242 2574 3238 2574 3234 2574 3147 2595 3004 2574 3000 2574 2995 2574 2991 2574 2960 2600 2891 2578 2887 2578 2882 2578 2601 2600 2540 2578 2536 2578 2531 2578 1239 2595 1244 2665"/>
+                        </Shape>
+                        <String CONTENT="Мамечи). They are divided officially into three clans, — First, Second, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l14" HPOS="1244" VPOS="2691" WIDTH="3524" HEIGHT="151" BASELINE="1248 2790 4768 2777" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 2790 1248 2821 2046 2842 2050 2842 2419 2816 2497 2838 2501 2838 2505 2838 4764 2812 4768 2777 4760 2717 4591 2691 4586 2691 4443 2712 4413 2691 4408 2691 4404 2691 4400 2691 4395 2691 4391 2691 4361 2717 3841 2717 3776 2691 3771 2691 3767 2691 3572 2717 3476 2695 3472 2695 3468 2695 3463 2695 3385 2721 3047 2721 2986 2695 2982 2695 2978 2695 2973 2695 2895 2717 2596 2695 2592 2695 2380 2721 2289 2699 2284 2699 2280 2699 2163 2725 1972 2725 1942 2699 1937 2699 1933 2699 1929 2699 1924 2699 1872 2721 1660 2699 1656 2699 1244 2712 1248 2790"/>
+                        </Shape>
+                        <String CONTENT="Third Kamenskoye Clans (Первый, Второй и Третій Каменскій родъ). The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l15" HPOS="1244" VPOS="2825" WIDTH="3520" HEIGHT="113" BASELINE="1248 2907 4764 2899" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 2907 1248 2938 4760 2929 4764 2899 4751 2825 1244 2834 1248 2907"/>
+                        </Shape>
+                        <String CONTENT="Third Kamenskoye Clan is in some official documents called the “Yagach Clan”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l16" HPOS="1231" VPOS="2933" WIDTH="3542" HEIGHT="126" BASELINE="1235 3029 4773 3016" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3029 1235 3059 4768 3046 4773 3016 4764 2959 4660 2933 4656 2933 4651 2933 4612 2955 4586 2933 4582 2933 4578 2933 4573 2933 4569 2933 4521 2955 4140 2933 4135 2933 4131 2933 4127 2933 4096 2959 3923 2959 3849 2933 3845 2933 3841 2933 3836 2933 3776 2955 3715 2933 3710 2933 3706 2933 3563 2959 2696 2938 2692 2938 2406 2964 2341 2942 2336 2942 2332 2942 1768 2964 1738 2942 1734 2942 1729 2942 1270 2942 1265 2942 1261 2942 1257 2942 1231 2955 1235 3029"/>
+                        </Shape>
+                        <String CONTENT="(Ягачинскій родъ), and is so registered in the census of 1897. Outside of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l17" HPOS="1231" VPOS="3055" WIDTH="3542" HEIGHT="130" BASELINE="1235 3150 4773 3141" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3150 1235 3185 4768 3176 4773 3141 4764 3076 3056 3055 3052 3055 3047 3055 2991 3076 1400 3059 1395 3059 1231 3081 1235 3150"/>
+                        </Shape>
+                        <String CONTENT="settlements enumerated above, three families of Kamentsi live in the Rekinniki"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l18" HPOS="1235" VPOS="3206" WIDTH="499" HEIGHT="100" BASELINE="1235 3263 1734 3263" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3263 1235 3306 1734 3306 1734 3263 1734 3206 1235 3206 1235 3263"/>
+                        </Shape>
+                        <String CONTENT="settlement."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l19" HPOS="1452" VPOS="3293" WIDTH="3325" HEIGHT="125" BASELINE="1456 3388 4777 3379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 3388 1456 3418 4773 3410 4777 3379 4768 3319 4183 3319 4144 3293 4140 3293 4135 3293 4131 3293 3975 3315 3923 3293 3919 3293 3914 3293 3706 3315 3663 3293 3658 3293 3654 3293 3403 3315 3281 3293 3277 3293 3273 3293 3221 3315 3121 3293 3117 3293 3112 3293 3108 3293 3073 3319 2900 3297 2895 3297 2891 3297 2813 3319 2770 3297 2765 3297 2761 3297 2614 3319 2462 3297 2458 3297 2453 3297 2449 3297 2419 3319 2393 3297 2388 3297 2384 3297 2167 3297 2163 3297 1916 3319 1500 3297 1495 3297 1491 3297 1486 3297 1452 3315 1456 3388"/>
+                        </Shape>
+                        <String CONTENT="According to official data of 1850, the Kamentsi numbered 437 persons"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l20" HPOS="1231" VPOS="3423" WIDTH="3537" HEIGHT="138" BASELINE="1231 3518 4768 3496" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 3518 1231 3540 1261 3561 1265 3561 1270 3561 1274 3561 1447 3540 1929 3561 1933 3561 1937 3561 1942 3561 1976 3535 2371 3557 2375 3557 2380 3557 2384 3557 2414 3535 3507 3548 3511 3548 3515 3548 3567 3527 3693 3548 3697 3548 3702 3548 3763 3527 3789 3548 3793 3548 3797 3548 3802 3553 4049 3553 4049 3548 4053 3548 4057 3548 4083 3522 4122 3544 4127 3544 4131 3544 4135 3544 4222 3522 4265 3544 4270 3544 4274 3544 4768 3522 4768 3496 4760 3436 2644 3423 2640 3423 2635 3423 2592 3444 1252 3431 1248 3431 1244 3431 1231 3518"/>
+                        </Shape>
+                        <String CONTENT="(242 men, 195 women), or sixty-seven families; the census of 1897 gives"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l21" HPOS="1235" VPOS="3535" WIDTH="3533" HEIGHT="152" BASELINE="1239 3639 4768 3613" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 3639 1239 3665 1456 3665 1504 3687 1508 3687 1513 3687 1517 3687 1521 3687 1552 3661 1825 3661 1885 3683 1890 3683 1894 3683 1898 3683 1955 3661 2328 3683 2332 3683 2462 3657 2523 3678 2527 3678 2531 3678 2536 3678 2588 3657 2995 3678 3000 3678 3004 3678 3008 3678 3052 3652 4764 3652 4768 3613 4760 3557 4213 3535 4209 3535 4205 3535 4200 3535 4166 3557 1868 3553 1864 3553 1469 3574 1287 3557 1283 3557 1278 3557 1235 3574 1239 3639"/>
+                        </Shape>
+                        <String CONTENT="431 persons (202 men, 229 women); and from my own data (1901) there"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l22" HPOS="1235" VPOS="3674" WIDTH="3533" HEIGHT="104" BASELINE="1239 3743 4768 3735" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 3743 1239 3778 4764 3769 4768 3735 4755 3674 1235 3683 1239 3743"/>
+                        </Shape>
+                        <String CONTENT="were 317 persons (153 men, 164 women). According to information gathered"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l23" HPOS="1239" VPOS="3795" WIDTH="2190" HEIGHT="100" BASELINE="1239 3865 3429 3865" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 3865 1239 3895 3429 3895 3429 3865 3429 3804 1239 3795 1239 3865"/>
+                        </Shape>
+                        <String CONTENT="by myself, 65 persons died of measles in 1900."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l24" HPOS="1439" VPOS="3895" WIDTH="3329" HEIGHT="117" BASELINE="1443 3986 4768 3977" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1443 3986 1443 4012 4764 4008 4768 3977 4760 3921 4417 3895 4413 3895 4408 3895 4404 3895 4378 3921 4174 3921 4127 3895 4122 3895 4118 3895 3962 3917 3858 3895 3854 3895 3715 3917 3524 3895 3520 3895 3312 3917 3203 3895 3199 3895 3021 3921 2969 3899 2965 3899 2960 3899 2410 3921 2037 3899 2033 3899 1881 3921 1682 3899 1677 3899 1673 3899 1669 3899 1638 3921 1500 3899 1495 3899 1491 3899 1439 3921 1443 3986"/>
+                        </Shape>
+                        <String CONTENT="All these settlements are situated on the seashore. Shestakovo, Kamen-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l25" HPOS="1226" VPOS="4021" WIDTH="3534" HEIGHT="126" BASELINE="1226 4108 4760 4108" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4108 1226 4129 4755 4147 4760 4108 4760 4042 4699 4021 4695 4021 4456 4021 4452 4021 4447 4021 4443 4021 4417 4042 4291 4021 4287 4021 4283 4021 4213 4042 4144 4021 4140 4021 4135 4021 2739 4042 2618 4021 2614 4021 2609 4021 2605 4021 2575 4047 2180 4047 1825 4021 1820 4021 1816 4021 1812 4021 1786 4042 1729 4021 1725 4021 1721 4021 1395 4042 1287 4021 1283 4021 1278 4021 1226 4042 1226 4108"/>
+                        </Shape>
+                        <String CONTENT="skoye, and Talovka are at the mouths of the rivers Shestakovka (Egač),"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l26" HPOS="1231" VPOS="4134" WIDTH="3533" HEIGHT="121" BASELINE="1231 4229 4764 4220" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 4229 1231 4255 4760 4246 4764 4220 4755 4160 4140 4134 4135 4134 3953 4155 3923 4134 3919 4134 3914 4134 3910 4134 3793 4155 3719 4134 3715 4134 3710 4134 3398 4155 3255 4134 3251 4134 3247 4134 3164 4155 3078 4134 3073 4134 3069 4134 3065 4134 3060 4134 3030 4155 1712 4138 1708 4138 1703 4138 1625 4160 1265 4138 1261 4138 1231 4229"/>
+                        </Shape>
+                        <String CONTENT="Penshina (Maˊg̣ɪtkɪn-veˊyem), and Talovka (Xes˙-xe-veˊyem). All these set-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l27" HPOS="1231" VPOS="4259" WIDTH="3533" HEIGHT="122" BASELINE="1231 4342 4764 4333" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 4342 1231 4381 4760 4372 4764 4333 4755 4277 1270 4259 1265 4259 1261 4259 1257 4259 1231 4342"/>
+                        </Shape>
+                        <String CONTENT="tlements of the Kamenski people are permanent; that is, they live there summer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l28" HPOS="1222" VPOS="4381" WIDTH="542" HEIGHT="112" BASELINE="1226 4467 1764 4459" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4467 1226 4493 1764 4485 1764 4459 1755 4402 1521 4381 1517 4381 1222 4407 1226 4467"/>
+                        </Shape>
+                        <String CONTENT="and winter."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l29" HPOS="1447" VPOS="4515" WIDTH="3313" HEIGHT="100" BASELINE="1452 4584 4760 4576" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1452 4584 1452 4615 4755 4606 4760 4576 4751 4519 1447 4515 1452 4584"/>
+                        </Shape>
+                        <String CONTENT="Migration from one settlement to another occurs quite frequently, on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l30" HPOS="1226" VPOS="4645" WIDTH="3534" HEIGHT="95" BASELINE="1226 4706 4760 4706" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4706 1226 4736 4755 4740 4760 4706 4760 4645 1226 4645 1226 4706"/>
+                        </Shape>
+                        <String CONTENT="account of change of season, requirements of the hunt, or for family reasons,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l31" HPOS="1226" VPOS="4762" WIDTH="3534" HEIGHT="91" BASELINE="1226 4823 4760 4823" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4823 1226 4853 4760 4853 4760 4823 4760 4762 1226 4762 1226 4823"/>
+                        </Shape>
+                        <String CONTENT="so that the population of the settlements is changeable. Moreover, some"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l32" HPOS="1222" VPOS="4862" WIDTH="3538" HEIGHT="112" BASELINE="1226 4944 4760 4935" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4944 1226 4974 4755 4966 4760 4935 4751 4879 1257 4862 1252 4862 1248 4862 1244 4862 1222 4875 1226 4944"/>
+                        </Shape>
+                        <String CONTENT="families of the Kamentsi have, during the summer hunting-season, summer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l33" HPOS="1231" VPOS="5005" WIDTH="3524" HEIGHT="91" BASELINE="1231 5061 4755 5061" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 5061 1231 5096 4755 5096 4755 5061 4755 5005 1248 5005 1231 5061"/>
+                        </Shape>
+                        <String CONTENT="underground houses on the seashore, outside of their permanent dwelling-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l34" HPOS="1226" VPOS="5122" WIDTH="3534" HEIGHT="104" BASELINE="1226 5182 4760 5182" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5182 1226 5226 4760 5208 4760 5182 4760 5122 1226 5122 1226 5182"/>
+                        </Shape>
+                        <String CONTENT="places; but they have no particular names. The Kamenskoye settlement is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l35" HPOS="1222" VPOS="5217" WIDTH="3533" HEIGHT="117" BASELINE="1222 5304 4755 5304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 5304 1222 5334 4755 5334 4755 5304 4755 5239 4703 5217 4699 5217 4695 5217 4322 5239 4166 5217 4161 5217 3550 5239 3359 5217 3355 5217 3242 5239 3073 5217 3069 5217 2891 5239 2757 5217 2752 5217 2748 5217 2653 5239 2531 5217 2527 5217 2401 5239 2228 5217 2223 5217 1716 5239 1608 5217 1604 5217 1439 5239 1291 5217 1287 5217 1283 5217 1248 5226 1222 5304"/>
+                        </Shape>
+                        <String CONTENT="always the most populous. To give an idea of the relative number of inhabi-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l36" HPOS="1222" VPOS="5334" WIDTH="3538" HEIGHT="121" BASELINE="1226 5425 4760 5416" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5425 1226 5455 4755 5447 4760 5416 4751 5356 3112 5334 3108 5334 2947 5356 1513 5338 1508 5338 1222 5360 1226 5425"/>
+                        </Shape>
+                        <String CONTENT="tants in the settlements of the Kamentsi, I will give the number of people"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l37" HPOS="1222" VPOS="5455" WIDTH="1869" HEIGHT="122" BASELINE="1226 5546 3091 5533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5546 1226 5572 3082 5577 3091 5533 3082 5477 2865 5455 2861 5455 1222 5481 1226 5546"/>
+                        </Shape>
+                        <String CONTENT="in each at the time of my census-taking."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l38" HPOS="1447" VPOS="5572" WIDTH="3308" HEIGHT="126" BASELINE="1447 5663 4755 5663" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 5663 1447 5689 4751 5698 4755 5663 4755 5594 4673 5572 4669 5572 4664 5572 4660 5572 4617 5594 4569 5572 4565 5572 4560 5572 4556 5572 4552 5572 4517 5594 4317 5572 4313 5572 4209 5598 4023 5598 3997 5572 3992 5572 3988 5572 3984 5572 3845 5594 3684 5572 3680 5572 3676 5572 3580 5594 3481 5572 3476 5572 3472 5572 3394 5598 3143 5598 3112 5572 3108 5572 3104 5572 3099 5572 2973 5594 2895 5572 2891 5572 2887 5572 2882 5572 2787 5594 2488 5572 2484 5572 2367 5594 2341 5572 2336 5572 2332 5572 2328 5572 2206 5594 2154 5572 2150 5572 2145 5572 2141 5572 2063 5594 1985 5572 1981 5572 1976 5572 1972 5572 1924 5594 1859 5572 1855 5572 1851 5572 1846 5572 1799 5594 1656 5572 1651 5572 1447 5585 1447 5663"/>
+                        </Shape>
+                        <String CONTENT="Mikino had 28 inhabitants; Shestakovo, 18; Yagach,² 21; Yarnochek,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l39" HPOS="1231" VPOS="5698" WIDTH="3516" HEIGHT="121" BASELINE="1231 5785 4747 5776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 5785 1231 5819 4742 5811 4747 5776 4738 5702 1447 5698 1443 5698 1239 5720 1231 5785"/>
+                        </Shape>
+                        <String CONTENT="22; Levatɪ, 24; Kamenskoye, 162; Talovka, 42; Maˊmeč, 25; Rekinniki, 15.³"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l40" HPOS="1426" VPOS="5941" WIDTH="1621" HEIGHT="95" BASELINE="1430 5997 3047 6010" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 5997 1426 6023 3039 6036 3047 6010 3043 5954 1430 5941 1430 5997"/>
+                        </Shape>
+                        <String CONTENT="¹ Not including the 31 nomadic people (see p. 434)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l41" HPOS="1434" VPOS="6019" WIDTH="3326" HEIGHT="95" BASELINE="1439 6075 4760 6084" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1439 6075 1434 6105 4751 6114 4760 6084 4755 6027 1439 6019 1439 6075"/>
+                        </Shape>
+                        <String CONTENT="² The village Yagach (Koryak Egaˊč) is also the name of the river on which Shestakovo lies. The route"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l42" HPOS="1226" VPOS="6110" WIDTH="3529" HEIGHT="91" BASELINE="1226 6162 4755 6162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4738 6162 4708 6110 1226 6110 1226 6162 1226 6201 4755 6201 4755 6162 4755 6110 4747 6110 4738 6162"/>
+                        </Shape>
+                        <String CONTENT="between Shestakovo and Kamenskoye, leading over the Kamenski Ridge, turns away from the seashore. The villages"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l43" HPOS="1231" VPOS="6179" WIDTH="3520" HEIGHT="100" BASELINE="1235 6235 4751 6244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4747 6235 4716 6183 1235 6179 1235 6235 1231 6270 4742 6279 4751 6244 4747 6205 4747 6235"/>
+                        </Shape>
+                        <String CONTENT="Yagach, Yarnochek, and Levatɪ are situated on the bold rocky shore between the mouths of Shestakovka (Egaˊč)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l44" HPOS="1231" VPOS="6270" WIDTH="1955" HEIGHT="95" BASELINE="1231 6326 3186 6326" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 6326 1231 6365 3186 6365 3186 6326 3186 6270 1257 6270 1231 6326"/>
+                        </Shape>
+                        <String CONTENT="and Penshina Rivers, and therefore are not visited by travellers."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-066_l45" HPOS="1430" VPOS="6339" WIDTH="494" HEIGHT="122" BASELINE="1434 6396 1924 6404" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 6396 1430 6430 1478 6456 1482 6456 1486 6456 1617 6435 1686 6461 1690 6461 1695 6461 1920 6435 1924 6404 1920 6348 1434 6339 1434 6396"/>
+                        </Shape>
+                        <String CONTENT="³ See Fig. 251."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

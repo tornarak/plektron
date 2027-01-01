@@ -1,0 +1,411 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-393.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-393.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-393" HPOS="1183" VPOS="1161" WIDTH="3559" HEIGHT="5386"><TextLine ID="mz_2-393_l2" HPOS="2388" VPOS="1170" WIDTH="1223" HEIGHT="108" BASELINE="2388 1239 3611 1239" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2388 1239 2388 1278 3611 1278 3611 1239 3611 1170 2388 1170 2388 1239"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l1" HPOS="4543" VPOS="1161" WIDTH="152" HEIGHT="117" BASELINE="4552 1243 4695 1235" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4677 1183 4634 1178 4586 1170 4560 1161 4543 1161 4552 1243 4552 1278 4695 1274 4695 1235 4682 1183 4677 1183"/>
+                        </Shape>
+                        <String CONTENT="727"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l3" HPOS="1196" VPOS="1352" WIDTH="3546" HEIGHT="125" BASELINE="1200 1447 4742 1434" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 1391 1200 1447 1200 1477 4738 1464 4742 1434 4734 1373 3559 1352 3554 1352 3550 1352 3481 1373 1300 1360 1296 1360 1200 1382 1196 1391"/>
+                        </Shape>
+                        <String CONTENT="subjects. They do not in any way differ from ordinary drawings, specimens"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l4" HPOS="1200" VPOS="1495" WIDTH="3538" HEIGHT="95" BASELINE="1205 1560 4738 1551" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 1560 1205 1590 4734 1581 4738 1551 4725 1495 1200 1499 1205 1560"/>
+                        </Shape>
+                        <String CONTENT="of which are reproduced here. They have the same defects, and are also"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l5" HPOS="1196" VPOS="1590" WIDTH="3542" HEIGHT="125" BASELINE="1200 1689 4738 1676" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1689 1200 1715 4734 1702 4738 1676 4734 1616 4634 1590 4630 1590 4625 1590 4621 1590 4573 1612 4408 1590 4404 1590 4400 1590 4395 1590 4356 1616 3936 1616 3880 1590 3875 1590 3871 1590 3680 1612 3563 1590 3559 1590 3554 1590 3502 1616 3333 1594 3329 1594 2605 1616 2380 1594 2375 1594 2371 1594 2293 1620 2223 1599 2219 1599 2215 1599 2210 1599 2137 1620 1682 1599 1677 1599 1547 1620 1348 1599 1343 1599 1196 1625 1200 1689"/>
+                        </Shape>
+                        <String CONTENT="realistic. Somewhat fanciful is a drawing of the spider-crab, representing the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l6" HPOS="1205" VPOS="1715" WIDTH="3537" HEIGHT="117" BASELINE="1205 1802 4742 1802" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 1802 1205 1832 4738 1832 4742 1802 4738 1741 4088 1715 4083 1715 3966 1737 3901 1715 3897 1715 3893 1715 3784 1737 3736 1715 3732 1715 3728 1715 3723 1715 3650 1737 3559 1715 3554 1715 3550 1715 3546 1715 3485 1737 3429 1715 3424 1715 3420 1715 3082 1737 2865 1715 2861 1715 2856 1715 2800 1737 2739 1715 2735 1715 2731 1715 2501 1737 2245 1715 2241 1715 2236 1715 2141 1737 1976 1715 1972 1715 1968 1715 1881 1737 1855 1715 1851 1715 1846 1715 1617 1715 1612 1715 1460 1737 1395 1715 1391 1715 1387 1715 1205 1737 1205 1802"/>
+                        </Shape>
+                        <String CONTENT="marine deity.¹ The drawings of circles around the heads of the Supreme"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l7" HPOS="1196" VPOS="1837" WIDTH="3542" HEIGHT="121" BASELINE="1200 1923 4738 1910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1923 1200 1958 4734 1954 4738 1910 4729 1850 1222 1837 1218 1837 1213 1837 1209 1837 1209 1841 1196 1850 1200 1923"/>
+                        </Shape>
+                        <String CONTENT="Deity, his wife and son,² and the beams radiating from the heads of the first two,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l8" HPOS="1192" VPOS="1962" WIDTH="3546" HEIGHT="113" BASELINE="1196 2045 4738 2032" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2045 1196 2075 4734 2062 4738 2032 4729 1971 1504 1962 1500 1962 1192 1984 1196 2045"/>
+                        </Shape>
+                        <String CONTENT="seem to be an imitation of the circles and rays representing the halos around"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l9" HPOS="1196" VPOS="2080" WIDTH="3538" HEIGHT="117" BASELINE="1200 2166 4734 2153" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2166 1200 2197 4729 2184 4734 2153 4725 2093 1239 2080 1235 2080 1231 2080 1226 2080 1196 2093 1200 2166"/>
+                        </Shape>
+                        <String CONTENT="the heads in orthodox icons, which the artist had no doubt seen in Russian"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l10" HPOS="1196" VPOS="2197" WIDTH="2835" HEIGHT="112" BASELINE="1200 2283 4031 2275" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2283 1200 2309 4027 2301 4031 2275 4023 2214 1218 2197 1213 2197 1209 2197 1205 2197 1205 2201 1200 2201 1196 2201 1200 2283"/>
+                        </Shape>
+                        <String CONTENT="houses on more than one occasion on his trips to Gishiginsk."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l11" HPOS="1421" VPOS="2309" WIDTH="3317" HEIGHT="126" BASELINE="1426 2400 4738 2392" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1426 2400 1426 2426 4729 2435 4738 2392 4729 2335 4378 2335 4348 2309 4343 2309 4339 2309 4335 2309 4330 2309 4278 2331 4205 2309 4200 2309 4196 2309 4192 2309 4148 2331 3736 2309 3732 2309 3728 2309 3676 2331 3619 2309 3615 2309 3611 2309 3342 2331 3190 2309 3186 2309 3182 2309 3069 2335 2900 2314 2895 2314 2765 2335 2713 2314 2709 2314 2705 2314 2700 2314 2640 2335 2588 2314 2583 2314 2579 2314 2575 2314 2518 2335 2458 2314 2453 2314 2449 2314 2445 2314 2371 2335 2245 2314 2241 2314 2067 2335 1421 2327 1426 2400"/>
+                        </Shape>
+                        <String CONTENT="WRITING. — Although I found no pictographic letters on bark among"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l12" HPOS="1196" VPOS="2426" WIDTH="3542" HEIGHT="148" BASELINE="1200 2526 4738 2509" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2526 1200 2552 1760 2574 1764 2574 1768 2574 1773 2574 1803 2552 3234 2565 3238 2565 3242 2565 3247 2565 3277 2543 3489 2543 3524 2565 3528 2565 3533 2565 3537 2569 3849 2569 3849 2565 3962 2543 4734 2543 4738 2509 4729 2452 4261 2426 4257 2426 4252 2426 4170 2448 4118 2426 4114 2426 4109 2426 3906 2448 3858 2426 3854 2426 3849 2426 3845 2426 3732 2452 3333 2431 3329 2431 3325 2431 3320 2431 3286 2457 2943 2457 2882 2435 2878 2435 2874 2435 2219 2457 2145 2435 2141 2435 2137 2435 2011 2461 1417 2439 1413 2439 1408 2439 1356 2461 1239 2439 1235 2439 1231 2439 1226 2439 1196 2457 1200 2526"/>
+                        </Shape>
+                        <String CONTENT="the Koryak, — such as are found among the Yukaghir, and which serve"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l13" HPOS="1200" VPOS="2569" WIDTH="3521" HEIGHT="113" BASELINE="1205 2643 4721 2626" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 2643 1205 2673 3836 2682 3841 2682 3845 2682 3914 2660 4716 2660 4721 2626 4708 2569 1200 2582 1205 2643"/>
+                        </Shape>
+                        <String CONTENT="with them as a means of communication between people at a distance, —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l14" HPOS="1200" VPOS="2691" WIDTH="3542" HEIGHT="121" BASELINE="1205 2764 4742 2751" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 2764 1205 2812 1365 2790 3554 2803 3559 2803 3563 2803 3650 2782 4738 2782 4742 2751 4729 2691 1200 2699 1205 2764"/>
+                        </Shape>
+                        <String CONTENT="yet the memoranda and commercial notes used by the Koryak traders are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l15" HPOS="1200" VPOS="2812" WIDTH="3529" HEIGHT="100" BASELINE="1205 2881 4729 2873" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 2881 1205 2912 4725 2903 4729 2873 4716 2812 1200 2816 1205 2881"/>
+                        </Shape>
+                        <String CONTENT="curious specimens of a primitive writing of a somewhat pictographic nature."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l16" HPOS="1205" VPOS="2907" WIDTH="3537" HEIGHT="135" BASELINE="1209 3003 4742 2990" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3003 1209 3029 4703 3042 4708 3042 4712 3042 4716 3042 4742 3020 4742 2990 4734 2933 4036 2907 4031 2907 3910 2929 3793 2907 3789 2907 3784 2907 3780 2907 3750 2929 3533 2912 3528 2912 3524 2912 3459 2933 3234 2912 3229 2912 3225 2912 3182 2933 3138 2912 3134 2912 3130 2912 3125 2912 3030 2933 2744 2912 2384 2912 2380 2912 2375 2912 2371 2912 2328 2938 2254 2916 2250 2916 2245 2916 2241 2916 2180 2938 2033 2916 2028 2916 1846 2938 1768 2916 1764 2916 1760 2916 1205 2929 1209 3003"/>
+                        </Shape>
+                        <String CONTENT="The Koryak traders in Kamenskoye and in northern Kamchatka purchase"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l17" HPOS="1200" VPOS="3055" WIDTH="3534" HEIGHT="95" BASELINE="1200 3115 4734 3115" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 3115 1200 3150 4734 3150 4734 3115 4734 3055 1200 3055 1200 3115"/>
+                        </Shape>
+                        <String CONTENT="from Russian merchants pencils and paper or memorandum-books, in which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l18" HPOS="1196" VPOS="3159" WIDTH="3542" HEIGHT="112" BASELINE="1200 3241 4738 3228" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 3241 1200 3271 4734 3258 4738 3228 4729 3172 1239 3159 1235 3159 1231 3159 1226 3159 1196 3172 1200 3241"/>
+                        </Shape>
+                        <String CONTENT="they score their purchases and sales, denoting the articles by means of real-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l19" HPOS="1192" VPOS="3284" WIDTH="1768" HEIGHT="108" BASELINE="1196 3362 2960 3349" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 3362 1196 3392 2956 3379 2960 3349 2947 3284 1192 3293 1196 3362"/>
+                        </Shape>
+                        <String CONTENT="istic or conventionalized reproductions."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l20" HPOS="1404" VPOS="3388" WIDTH="3334" HEIGHT="143" BASELINE="1408 3483 4738 3470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 3483 1408 3509 1803 3531 1807 3531 1916 3509 2020 3531 2024 3531 2028 3531 2124 3509 2258 3531 2263 3531 2540 3505 2926 3527 2930 3527 4148 3501 4179 3522 4183 3522 4187 3522 4192 3527 4686 3527 4686 3522 4690 3522 4738 3496 4738 3470 4729 3410 3936 3388 3932 3388 3554 3414 1404 3414 1408 3483"/>
+                        </Shape>
+                        <String CONTENT="Figs. 248-250 represent three specimens of such records of Qačiˊlqut, a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l21" HPOS="1192" VPOS="3505" WIDTH="3546" HEIGHT="121" BASELINE="1196 3600 4738 3587" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 3600 1196 3626 4734 3613 4738 3587 4729 3531 4036 3505 4031 3505 3468 3535 3182 3535 3151 3509 3147 3509 3143 3509 3138 3509 3134 3509 3060 3531 2865 3509 2861 3509 2726 3531 2458 3509 2453 3509 2210 3535 2180 3514 2176 3514 2171 3514 2167 3514 1933 3535 1786 3514 1781 3514 1192 3527 1196 3600"/>
+                        </Shape>
+                        <String CONTENT="Koryak trader of Kamenskoye. Fig. 248 represents a record in his memo-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l22" HPOS="1192" VPOS="3622" WIDTH="3546" HEIGHT="130" BASELINE="1196 3722 4738 3709" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 3722 1196 3752 4734 3739 4738 3709 4729 3648 3854 3622 3849 3622 3845 3622 3784 3644 3702 3622 3697 3622 3693 3622 3689 3622 3598 3644 3563 3622 3559 3622 3554 3622 3550 3622 3546 3622 3541 3622 3507 3648 3459 3626 3455 3626 3450 3626 3446 3626 3394 3648 2826 3626 2822 3626 2614 3648 2401 3626 2397 3626 2393 3626 2306 3652 1378 3631 1374 3631 1192 3657 1196 3722"/>
+                        </Shape>
+                        <String CONTENT="randum-book of goods received at a fair from the clerk of a Gishiginsk merchant"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l23" HPOS="1196" VPOS="3748" WIDTH="3538" HEIGHT="138" BASELINE="1200 3839 4734 3826" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 3839 1200 3865 2137 3886 2141 3886 2145 3886 2202 3865 2484 3882 2488 3882 3082 3860 3260 3882 3264 3882 3268 3882 3316 3860 3489 3882 3494 3882 3632 3856 3667 3878 3671 3878 3676 3878 3680 3878 3684 3878 3736 3856 3784 3878 3789 3878 3793 3878 3992 3856 4460 3878 4465 3878 4469 3878 4513 3856 4669 3878 4673 3878 4677 3878 4734 3852 4734 3826 4725 3769 3554 3748 3550 3748 3546 3748 3541 3748 3511 3769 1274 3756 1270 3756 1265 3756 1196 3778 1200 3839"/>
+                        </Shape>
+                        <String CONTENT="with whom he keeps an open account. Fig. 249 is a copy of a letter con-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l24" HPOS="1196" VPOS="3869" WIDTH="3533" HEIGHT="117" BASELINE="1196 3956 4729 3956" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 3956 1196 3986 4729 3986 4729 3956 4729 3895 2202 3869 2197 3869 2193 3869 2132 3891 1907 3869 1903 3869 1790 3891 1664 3869 1660 3869 1656 3869 1651 3869 1621 3895 1447 3895 1300 3869 1296 3869 1196 3891 1196 3956"/>
+                        </Shape>
+                        <String CONTENT="taining a list of furs forwarded by Qačiˊlqut to the merchant. Fig. 250 rep-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l25" HPOS="1192" VPOS="4012" WIDTH="3537" HEIGHT="100" BASELINE="1192 4073 4729 4073" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 4073 1192 4112 4725 4112 4729 4073 4725 4012 1192 4012 1192 4073"/>
+                        </Shape>
+                        <String CONTENT="resents a list of goods which he furnished me for our ethnographical collection."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l26" HPOS="1417" VPOS="4116" WIDTH="3321" HEIGHT="113" BASELINE="1417 4190 4738 4190" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1417 4190 1417 4229 4738 4229 4738 4190 4734 4116 1417 4121 1417 4190"/>
+                        </Shape>
+                        <String CONTENT="The system of records used by Qačiˊlqut consists of a representation of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l27" HPOS="1187" VPOS="4233" WIDTH="3542" HEIGHT="113" BASELINE="1192 4316 4729 4307" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 4316 1192 4346 4725 4337 4729 4307 4721 4242 1231 4233 1226 4233 1222 4233 1218 4233 1187 4246 1192 4316"/>
+                        </Shape>
+                        <String CONTENT="the articles, in real or conventionalized form, on one side of a long line, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l28" HPOS="1187" VPOS="4346" WIDTH="3542" HEIGHT="121" BASELINE="1192 4437 4729 4424" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 4437 1192 4467 4725 4454 4729 4424 4721 4368 3550 4346 3546 4346 3541 4346 3537 4346 3511 4368 1270 4355 1265 4355 1261 4355 1187 4376 1192 4437"/>
+                        </Shape>
+                        <String CONTENT="of special numeral signs on the other. Qačiˊlqut, however, does not adhere"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l29" HPOS="1187" VPOS="4463" WIDTH="3538" HEIGHT="126" BASELINE="1192 4558 4725 4545" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 4558 1192 4589 4721 4584 4725 4545 4716 4480 4361 4463 4356 4463 4140 4485 4088 4463 4083 4463 4079 4463 3858 4485 3793 4463 3789 4463 3784 4463 3780 4463 3776 4463 3741 4485 3684 4463 3680 4463 3676 4463 3671 4463 3667 4463 3637 4485 3277 4467 3273 4467 3104 4489 3008 4467 3004 4467 3000 4467 2869 4489 2787 4467 2783 4467 2778 4467 2362 4493 2267 4472 2263 4472 2258 4472 2254 4472 2210 4493 2080 4472 2076 4472 2072 4472 2007 4493 1751 4472 1747 4472 1578 4493 1226 4476 1222 4476 1218 4476 1213 4476 1187 4489 1192 4558"/>
+                        </Shape>
+                        <String CONTENT="to one particular side in representing the articles or their number. The bill"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l30" HPOS="1192" VPOS="4589" WIDTH="3537" HEIGHT="121" BASELINE="1196 4680 4729 4671" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4680 1196 4710 4725 4701 4729 4671 4721 4610 2960 4589 2956 4589 2952 4589 2882 4610 1278 4593 1274 4593 1270 4593 1192 4615 1196 4680"/>
+                        </Shape>
+                        <String CONTENT="which he presented to me (Fig. 250) differs somewhat from his ordinary notes."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l31" HPOS="1192" VPOS="4706" WIDTH="3537" HEIGHT="121" BASELINE="1196 4801 4729 4788" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4801 1196 4827 4725 4818 4729 4788 4721 4727 3702 4706 3697 4706 3541 4732 1192 4732 1196 4801"/>
+                        </Shape>
+                        <String CONTENT="His system of sign-figures puzzled me somewhat at first. To my question"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l32" HPOS="1187" VPOS="4823" WIDTH="3529" HEIGHT="121" BASELINE="1192 4914 4716 4905" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 4914 1192 4940 4708 4944 4716 4905 4703 4831 3611 4844 3507 4823 3502 4823 3498 4823 3494 4823 3459 4844 3368 4823 3364 4823 3359 4823 3355 4823 3290 4844 3112 4823 3108 4823 2908 4849 2536 4827 2531 4827 2414 4849 2236 4827 2232 4827 2228 4827 2171 4849 2145 4827 2141 4827 2137 4827 1773 4827 1768 4827 1764 4827 1699 4849 1591 4827 1586 4827 1187 4853 1192 4914"/>
+                        </Shape>
+                        <String CONTENT="as to who invented them, Qačiˊlqut replied, “I know myself.” Later on I"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l33" HPOS="1187" VPOS="4961" WIDTH="3534" HEIGHT="100" BASELINE="1192 5022 4721 5031" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5022 1187 5052 4712 5061 4721 5031 4716 4970 1192 4961 1192 5022"/>
+                        </Shape>
+                        <String CONTENT="found in the archives of the natives on the Kolyma River receipts of Russian"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l34" HPOS="1187" VPOS="5065" WIDTH="3538" HEIGHT="117" BASELINE="1192 5152 4725 5143" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5152 1192 5182 4721 5174 4725 5143 4716 5083 1274 5065 1270 5065 1265 5065 1187 5087 1192 5152"/>
+                        </Shape>
+                        <String CONTENT="officials of the eighteenth and the beginning of the nineteenth centuries. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l35" HPOS="1183" VPOS="5195" WIDTH="3542" HEIGHT="109" BASELINE="1187 5273 4725 5260" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5273 1187 5304 4721 5295 4725 5260 4712 5195 1183 5208 1187 5273"/>
+                        </Shape>
+                        <String CONTENT="receipts testified as to the payment of tribute in furs by the native chiefs, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l36" HPOS="1187" VPOS="5308" WIDTH="3538" HEIGHT="113" BASELINE="1192 5395 4725 5386" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5395 1192 5421 4721 5416 4725 5386 4716 5325 1231 5308 1226 5308 1222 5308 1218 5308 1187 5321 1192 5395"/>
+                        </Shape>
+                        <String CONTENT="the number of fur skins or rubles received as tax was indicated by Russian"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l37" HPOS="1187" VPOS="5425" WIDTH="3542" HEIGHT="121" BASELINE="1187 5512 4729 5512" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5512 1187 5546 4729 5546 4729 5512 4729 5451 4625 5425 4621 5425 4617 5425 4556 5447 4456 5425 4452 5425 4447 5425 4382 5447 4304 5425 4300 5425 4296 5425 4192 5447 4148 5425 4144 5425 4140 5425 3962 5447 3745 5425 3515 5425 3511 5425 3507 5425 3502 5425 3476 5447 3364 5425 3359 5425 3182 5451 2696 5451 2631 5425 2627 5425 2622 5425 2432 5451 2015 5451 1985 5425 1981 5425 1976 5425 1972 5425 1968 5425 1911 5447 1812 5425 1807 5425 1803 5425 1734 5447 1682 5425 1677 5425 1673 5425 1565 5447 1187 5442 1187 5512"/>
+                        </Shape>
+                        <String CONTENT="letters and also by means of the system used by Qačiˊlqut, evidently for the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l38" HPOS="1183" VPOS="5559" WIDTH="3542" HEIGHT="100" BASELINE="1187 5624 4725 5633" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5624 1183 5650 4716 5659 4725 5633 4721 5568 1187 5559 1187 5624"/>
+                        </Shape>
+                        <String CONTENT="benefit of the illiterate natives. It consisted of a simplification of the Roman"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l39" HPOS="1187" VPOS="5663" WIDTH="3534" HEIGHT="126" BASELINE="1192 5754 4721 5746" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5754 1192 5785 4712 5789 4721 5746 4712 5685 3078 5663 3073 5663 2904 5685 1604 5668 1599 5668 1187 5689 1192 5754"/>
+                        </Shape>
+                        <String CONTENT="system of numeration, being reduced to three signs only,³ — I (one), X (ten),"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l40" HPOS="1183" VPOS="5780" WIDTH="3542" HEIGHT="122" BASELINE="1187 5876 4725 5867" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5876 1187 5902 4721 5893 4725 5867 4716 5806 4552 5780 4547 5780 4322 5802 4291 5780 4287 5780 4283 5780 4278 5780 4274 5780 4200 5802 4131 5780 4127 5780 4122 5780 4118 5780 4114 5780 4083 5806 3615 5806 3463 5780 3459 5780 3455 5780 3398 5802 3338 5780 3333 5780 3329 5780 3125 5802 3056 5780 3052 5780 3047 5780 2882 5802 2731 5785 2726 5785 2722 5785 2718 5785 2687 5806 1712 5785 1708 5785 1560 5806 1434 5785 1430 5785 1426 5785 1421 5785 1395 5806 1339 5785 1335 5785 1330 5785 1183 5811 1187 5876"/>
+                        </Shape>
+                        <String CONTENT="and X enclosed in a circle (one hundred), as in Fig. 249, 4. Such receipts"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l41" HPOS="1187" VPOS="5902" WIDTH="3534" HEIGHT="121" BASELINE="1192 5993 4721 5984" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5993 1192 6023 4716 6019 4721 5984 4712 5923 3056 5902 3052 5902 2817 5923 1469 5906 1465 5906 1187 5928 1192 5993"/>
+                        </Shape>
+                        <String CONTENT="were found also in the archives by Mr. Bogoras. In one, dated 1823, given"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l42" HPOS="1369" VPOS="6066" WIDTH="907" HEIGHT="117" BASELINE="1374 6123 2276 6136" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1374 6123 1369 6149 1456 6175 1460 6175 1465 6175 1963 6162 1998 6183 2002 6183 2007 6183 2011 6183 2271 6162 2276 6136 2271 6079 1374 6066 1374 6123"/>
+                        </Shape>
+                        <String CONTENT="¹ See Part I, Fig. 1, p. 20."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l43" HPOS="2939" VPOS="6071" WIDTH="871" HEIGHT="112" BASELINE="2943 6127 3810 6136" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2943 6127 2939 6153 3117 6179 3121 6179 3364 6162 3385 6179 3385 6183 3390 6183 3394 6183 3398 6183 3806 6162 3810 6136 3806 6079 2943 6071 2943 6127"/>
+                        </Shape>
+                        <String CONTENT="² Ibid., Figs. 40, 41, p. 93."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l44" HPOS="1387" VPOS="6149" WIDTH="3338" HEIGHT="99" BASELINE="1391 6205 4725 6214" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 6205 1387 6235 4716 6248 4725 6214 4721 6157 1391 6149 1391 6205"/>
+                        </Shape>
+                        <String CONTENT="³ It is of interest to remember that the ancient Egyptian numeration consisted of only four signs; namely,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l45" HPOS="1187" VPOS="6231" WIDTH="3538" HEIGHT="95" BASELINE="1192 6287 4725 6296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 6287 1187 6318 4716 6326 4725 6296 4721 6240 1192 6231 1192 6287"/>
+                        </Shape>
+                        <String CONTENT="for 1, 10, 100, and 1000. In composing large numbers, they were used in the same manner as Qačiˊlqut uses his"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l46" HPOS="1183" VPOS="6313" WIDTH="2684" HEIGHT="100" BASELINE="1187 6370 3867 6378" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 6370 1183 6404 3858 6413 3867 6378 3862 6322 1187 6313 1187 6370"/>
+                        </Shape>
+                        <String CONTENT="three signs, — by means of repetition (see Tylor, Anthropology, London, 1904, p. 313)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-393_l47" HPOS="1183" VPOS="6448" WIDTH="1604" HEIGHT="99" BASELINE="1187 6513 2787 6504" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 6513 1187 6547 2787 6539 2787 6504 2774 6448 1183 6452 1187 6513"/>
+                        </Shape>
+                        <String CONTENT="92—JESUP NORTH PACIFIC EXPED., VOL. VI., PART 2."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

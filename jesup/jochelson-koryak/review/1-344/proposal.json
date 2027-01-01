@@ -1,0 +1,246 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "300"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "among them?” The child did not point out any of them. Then Kĭluˊ brought",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "among them?” The child did not point out any of them. Then {?Ki)lu'} brought"
+  },
+  "3": {
+   "text": "out the trough with the dog in it. As soon as she uncovered the trough,"
+  },
+  "4": {
+   "text": "Emeˊmqut recognized it as his dog. After the sending-home festival of the",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "{Eme'mqut} recognized it as his dog. After the sending-home festival of the"
+  },
+  "5": {
+   "text": "whale was over, the guests departed."
+  },
+  "6": {
+   "text": "For some time Big-Raven’s family lived alone. One evening somebody"
+  },
+  "7": {
+   "text": "drove up on a reindeer-sledge. Emeˊmqut went out to meet him, and saw",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "drove up on a reindeer-sledge. {Eme'mqut} went out to meet him, and saw"
+  },
+  "8": {
+   "text": "that the newly arrived stranger was very young-looking, quite like a boy."
+  },
+  "9": {
+   "text": "His name was Earth-Maker (Tanuˊta).¹ Emeˊmqut said to him, “You must",
+   "native": "Tanuˊta Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "His name was Earth-Maker ({?Tanu'ta}).¹ {Eme'mqut} said to him, “You must",
+   "second": {
+    "44": {
+     "read": "(Tanuˊta).¹",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "have come to look for your son?” — “Yes,” answered Earth-Maker, “I have"
+  },
+  "11": {
+   "text": "come to see him. I was ashamed to come in human form and woo Yiñeˊa-",
+   "native": "Yiñeˊa-",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "come to see him. I was ashamed to come in human form and woo {?Yin~e'a-}",
+   "as_printed": {
+    "Yiñeˊa-": "Yiñeˊa-",
+    "Yiñeˊañeˊut": "Yiñeˊa-"
+   },
+   "second": {
+    "94": {
+     "read": "Yiñeˊa-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "ñeˊut. Therefore I turned into the marrow of a reindeer-leg. She ate me,",
+   "native": "ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "{?n~e'ut}. Therefore I turned into the marrow of a reindeer-leg. She ate me,"
+  },
+  "13": {
+   "text": "and became with child.”"
+  },
+  "14": {
+   "text": "Earth-Maker entered the house, staid over night, and in the morning went",
+   "as_printed": {
+    "staid": "staid"
+   },
+   "second": {
+    "46": {
+     "read": "staid",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "off home with Yiñeˊa-ñeˊut on a long train of reindeer-sledges. Big-Raven",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "16": {
+   "text": "gave him a part of his own reindeer-herd. When Earth-Maker drove up to"
+  },
+  "17": {
+   "text": "his house, his relatives came out to see who had arrived, and, beholding Yiñeˊa-",
+   "native": "Yiñeˊa-",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "his house, his relatives came out to see who had arrived, and, beholding {?Yin~e'a-}"
+  },
+  "18": {
+   "text": "ñeˊut with a child, said, “That woman gave birth without a husband.” Yiñeˊa-",
+   "native": "ñeˊut Yiñeˊa-",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "{?n~e'ut} with a child, said, “That woman gave birth without a husband.” {?Yin~e'a-}"
+  },
+  "19": {
+   "text": "ñeˊut felt ashamed, and turned into stone. Earth-Maker, seeing this, thought,",
+   "native": "ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "{?n~e'ut} felt ashamed, and turned into stone. Earth-Maker, seeing this, thought,"
+  },
+  "20": {
+   "text": "“Yiñeˊa-ñeˊut is now dead. I shall go back, and return the reindeer to Big-",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "“{Yin~e'a-n~e'ut} is now dead. I shall go back, and return the reindeer to Big-"
+  },
+  "21": {
+   "text": "Raven.” He did not even enter his house, but went back at once. He arrived"
+  },
+  "22": {
+   "text": "at Big-Raven’s house, and suddenly saw Yiñeˊa-ñeˊut there. “You are here!",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "at Big-Raven’s house, and suddenly saw {Yin~e'a-n~e'ut} there. “You are here!"
+  },
+  "23": {
+   "text": "and I thought you were dead.” — “I was ashamed before your relatives,”"
+  },
+  "24": {
+   "text": "answered Yiñeˊa-ñeˊut. “Therefore I turned into a stone, and came here alone.”",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "answered {Yin~e'a-n~e'ut}. “Therefore I turned into a stone, and came here alone.”"
+  },
+  "25": {
+   "text": "On the following day they drove off again. As they drove up to Earth-"
+  },
+  "26": {
+   "text": "Maker’s house, they saw the stone still standing there. Yiñeˊa-ñeˊut kicked it,",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "Maker’s house, they saw the stone still standing there. {Yin~e'a-n~e'ut} kicked it,"
+  },
+  "27": {
+   "text": "and another Yiñeˊa-ñeˊut stood there. She gave her in marriage to Frost-Man.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "and another {Yin~e'a-n~e'ut} stood there. She gave her in marriage to Frost-Man."
+  },
+  "28": {
+   "text": "From that time on, Yiñeˊa-ñeˊut’s health began to give way. Earth-Maker",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "From that time on, {Yin~e'a-n~e'ut}’s health began to give way. Earth-Maker",
+   "second": {
+    "36": {
+     "read": "Yiñeˊa-ñeˊut’s",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "attended to her, gave up looking after the reindeer, and neglected his herds."
+  },
+  "30": {
+   "text": "One day Earth-Maker went out and stumbled against a big snowdrift."
+  },
+  "31": {
+   "text": "He looked around, and saw the entrance to an underground house. He"
+  },
+  "32": {
+   "text": "peeped in, and beheld a young man walking up and down. It was Cloud-"
+  },
+  "33": {
+   "text": "Man (Yaˊhalaᵋn). Cloud-Man shouted to him, “Earth-Maker, is that you?” —",
+   "native": "Yaˊhalaᵋn",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B",
+   "second": {
+    "14": {
+     "read": "(Yaˊhalaᵋn).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "“Yes, it is I,” answered Earth-Maker. “Come in,” said Cloud-Man. Earth-"
+  },
+  "35": {
+   "text": "Maker descended, and saw an old man and an old woman there. They were"
+  },
+  "36": {
+   "text": "in bed asleep. The old man was Supervisor (Inaˊhitelaᵋn), the father of Cloud-",
+   "native": "Inaˊhitelaᵋn",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B",
+   "second": {
+    "63": {
+     "read": "(Inaˊhitelaᵋn),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "Man. Cloud-Man asked Earth-Maker, “What do you think? Why is your"
+  },
+  "38": {
+   "text": "wife’s health giving way?” — “I do not know,” answered Earth-Maker. “Her"
+  },
+  "39": {
+   "text": "health is declining,” continued Cloud-Man, “because you did not kill the double-"
+  },
+  "40": {
+   "text": "headed reindeer from your father’s herd when you brought your young wife"
+  },
+  "41": {
+   "text": "into your house. Just look at the fire on the hearth, and see how my father"
+  },
+  "42": {
+   "text": "pushes your wife into it.” He looked, and really saw his wife sitting on stones"
+  },
+  "43": {
+   "text": "¹ Tanuˊta means literally “he made the earth.”",
+   "native": "Tanuˊta",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Tanuˊta": "he made the earth."
+   },
+   "as_typed": "¹ {?Tanu'ta} means literally “he made the earth.”",
+   "second": {
+    "10": {
+     "read": "¹ Tanuˊta",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

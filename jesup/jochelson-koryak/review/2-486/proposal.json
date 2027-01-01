@@ -1,0 +1,826 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "814"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "Ewpɪčō, man’s name, 751.",
+   "native": "Ewpɪčō",
+   "as_typed": "{?Ewpi_c^o=}, man’s name, 751.",
+   "resolved": "ɪ = U+026A | č = c+U+030C | ō = o+U+0304",
+   "as_printed": {
+    "Ewpɪčō": "a caron on the c, plain at 600 dpi; 2-417 prints none"
+   }
+  },
+  "3": {
+   "text": "Eˊyɪm (chief).",
+   "native": "Eˊyɪm",
+   "meaning": {
+    "Eˊyɪm": "chief"
+   },
+   "as_typed": "{?E'yi_m} (chief).",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A"
+  },
+  "4": {
+   "text": "G̣aˊna. See Index, under Xeˊllu.",
+   "native": "G̣aˊna Xeˊllu",
+   "as_typed": "{?G.a'na}. See Index, under {?Xe'llu}.",
+   "resolved": "G̣ = G+U+0323 | ˊ = U+02CA"
+  },
+  "5": {
+   "text": "G̣iˊčg̣ič, g̣eˊčg̣ei (Chukchee, g̣ɪˊrg̣ir), sacred fire-",
+   "native": "G̣iˊčg̣ič g̣eˊčg̣ei g̣ɪˊrg̣ir",
+   "language": {
+    "g̣ɪˊrg̣ir": "ckt"
+   },
+   "meaning": {
+    "G̣iˊčg̣ič": "sacred fire-board"
+   },
+   "as_typed": "{?G.i'c^g.ic^}, {?g.e'c^g.ei} (Chukchee, {?g.i_'rg.ir}), sacred fire-",
+   "resolved": "G̣ = G+U+0323 | g̣ = g+U+0323 | č = c+U+030C | ɪ = U+026A | ˊ = U+02CA"
+  },
+  "6": {
+   "text": "board, q. v. in Index."
+  },
+  "7": {
+   "text": "G̣ɪˊčholaᵋn (The-One-on-High).",
+   "native": "G̣ɪˊčholaᵋn",
+   "meaning": {
+    "G̣ɪˊčholaᵋn": "The-One-on-High"
+   },
+   "as_typed": "{?G.i_'c^holae_1n} (The-One-on-High).",
+   "resolved": "G̣ = G+U+0323 | ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ᵋ = U+1D4B"
+  },
+  "8": {
+   "text": "G̣ɪˊčhol-etɪˊnvɪlaᵋn (The-Master-on-High).",
+   "native": "G̣ɪˊčhol-etɪˊnvɪlaᵋn",
+   "meaning": {
+    "G̣ɪˊčhol-etɪˊnvɪlaᵋn": "The-Master-on-High"
+   },
+   "as_typed": "{?G.i_'c^hol-eti_'nvi_lae_1n} (The-Master-on-High).",
+   "resolved": "G̣ = G+U+0323 | ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ᵋ = U+1D4B",
+   "as_printed": {
+    "G̣ɪˊčhol-etɪˊnvɪlaᵋn": "stress stands after the first ɪ, none after the o"
+   }
+  },
+  "9": {
+   "text": "G̣ɪnaˊgɪtelaᵋn (Overseer or Supervisor).",
+   "native": "G̣ɪnaˊgɪtelaᵋn",
+   "meaning": {
+    "G̣ɪnaˊgɪtelaᵋn": "Overseer or Supervisor"
+   },
+   "as_typed": "{?G.i_na'gi_telae_1n} (Overseer or Supervisor).",
+   "resolved": "G̣ = G+U+0323 | ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B"
+  },
+  "10": {
+   "text": "G̣iˊthilɪlaᵋn (Twilight-Man).",
+   "native": "G̣iˊthilɪlaᵋn",
+   "meaning": {
+    "G̣iˊthilɪlaᵋn": "Twilight-Man"
+   },
+   "as_typed": "{?G.i'thili_lae_1n} (Twilight-Man).",
+   "resolved": "G̣ = G+U+0323 | ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B"
+  },
+  "11": {
+   "text": "Hačhatahɪn, Kerek village, 440.",
+   "native": "Hačhatahɪn",
+   "as_typed": "{?Hac^hatahi_n}, Kerek village, 440.",
+   "resolved": "č = c+U+030C | ɪ = U+026A"
+  },
+  "12": {
+   "text": "Haˊna. See Index, under Xeˊllu.",
+   "native": "Haˊna Xeˊllu",
+   "as_typed": "{?Ha'na}. See Index, under {?Xe'llu}.",
+   "resolved": "ˊ = U+02CA"
+  },
+  "13": {
+   "text": "Hathope or Athap. See Athap.",
+   "native": "Hathope Athap Athap"
+  },
+  "14": {
+   "text": "Ičiˊme-ñeˊut. See Index.",
+   "native": "Ičiˊme-ñeˊut",
+   "as_typed": "{?Ic^i'me-n~e'ut}. See Index.",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "15": {
+   "text": "Iklāˊ-ñaˊut (Mould-Woman).",
+   "native": "Iklāˊ-ñaˊut",
+   "meaning": {
+    "Iklāˊ-ñaˊut": "Mould-Woman"
+   },
+   "as_typed": "{?Ikla='-n~a'ut} (Mould-Woman).",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_printed": {
+    "Iklāˊ-ñaˊut": "macron on the a and a stress after it, and a stress after the second a"
+   }
+  },
+  "16": {
+   "text": "Ikleˊmtɪlaᵋn (Little-Charm-Man).",
+   "native": "Ikleˊmtɪlaᵋn",
+   "meaning": {
+    "Ikleˊmtɪlaᵋn": "Little-Charm-Man"
+   },
+   "as_typed": "{?Ikle'mti_lae_1n} (Little-Charm-Man).",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B"
+  },
+  "17": {
+   "text": "Iklōˊ (sing. iˊkla), guardians of skin boat, 42, 288.",
+   "native": "Iklōˊ iˊkla",
+   "meaning": {
+    "Iklōˊ": "guardians of skin boat"
+   },
+   "as_typed": "{?Iklo='} (sing. {?i'kla}), guardians of skin boat, 42, 288.",
+   "resolved": "ō = o+U+0304 | ˊ = U+02CA"
+  },
+  "18": {
+   "text": "Iḷaˊkamtɪlaᵋn (Sculpin-Man).",
+   "native": "Iḷaˊkamtɪlaᵋn",
+   "meaning": {
+    "Iḷaˊkamtɪlaᵋn": "Sculpin-Man"
+   },
+   "as_typed": "{?Il.a'kamti_lae_1n} (Sculpin-Man).",
+   "resolved": "ḷ = l+U+0323 | ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B"
+  },
+  "19": {
+   "text": "Iˊla-ñaˊut (Marmot-Woman).",
+   "native": "Iˊla-ñaˊut",
+   "meaning": {
+    "Iˊla-ñaˊut": "Marmot-Woman"
+   },
+   "as_typed": "{?I'la-n~a'ut} (Marmot-Woman).",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "20": {
+   "text": "Iˊleña, Iˊle-ñeut (Rain-Woman, Dampness-Wo-",
+   "native": "Iˊleña Iˊle-ñeut",
+   "meaning": {
+    "Iˊleña": "Rain-Woman, Dampness-Woman"
+   },
+   "as_typed": "{?I'len~a}, {?I'le-n~eut} (Rain-Woman, Dampness-Wo-",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_printed": {
+    "Iˊle-ñeut": "no stress after the second e"
+   }
+  },
+  "21": {
+   "text": "man)."
+  },
+  "22": {
+   "text": "Iᵋlhun, sacrificial arrow, 43.",
+   "native": "Iᵋlhun",
+   "meaning": {
+    "Iᵋlhun": "sacrificial arrow"
+   },
+   "as_typed": "{?Ie_1lhun}, sacrificial arrow, 43.",
+   "resolved": "ᵋ = U+1D4B",
+   "doubt": {
+    "Iᵋlhun": "Iᵋˊlhun: a small blob joined to the upper right of the l may be a damaged stress mark"
+   },
+   "as_printed": {
+    "Iᵋlhun": "no clear stress stroke between the raised open e and the l, only a blob on the l"
+   }
+  },
+  "23": {
+   "text": "Iḷɪˊḷɪn-ñeˊut, mythological name, 174, 175.",
+   "native": "Iḷɪˊḷɪn-ñeˊut",
+   "as_typed": "{?Il.i_'l.i_n-n~e'ut}, mythological name, 174, 175.",
+   "resolved": "ḷ = l+U+0323 | ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "24": {
+   "text": "(Ilkxum, wife of the Kamchadal Raven [Krashe-",
+   "native": "Ilkxum"
+  },
+  "25": {
+   "text": "ninnikoff], 22.)"
+  },
+  "26": {
+   "text": "Illaˊ. See Index.",
+   "native": "Illaˊ",
+   "as_typed": "{?Illa'}. See Index.",
+   "resolved": "ˊ = U+02CA"
+  },
+  "27": {
+   "text": "Ilpi, Kerek village, 440.",
+   "native": "Ilpi"
+  },
+  "28": {
+   "text": "Imčaˊnam-ñaˊut (Ermine-Woman).",
+   "native": "Imčaˊnam-ñaˊut",
+   "meaning": {
+    "Imčaˊnam-ñaˊut": "Ermine-Woman"
+   },
+   "as_typed": "{?Imc^a'nam-n~a'ut} (Ermine-Woman).",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "29": {
+   "text": "Imčaˊnamtɪlaᵋn (Ermine-Man).",
+   "native": "Imčaˊnamtɪlaᵋn",
+   "meaning": {
+    "Imčaˊnamtɪlaᵋn": "Ermine-Man"
+   },
+   "as_typed": "{?Imc^a'namti_lae_1n} (Ermine-Man).",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B"
+  },
+  "30": {
+   "text": "Iˊmlelɪn (Abundant-in-Water).",
+   "native": "Iˊmlelɪn",
+   "meaning": {
+    "Iˊmlelɪn": "Abundant-in-Water"
+   },
+   "as_typed": "{?I'mleli_n} (Abundant-in-Water).",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A"
+  },
+  "31": {
+   "text": "Iˊmlelɪn-ñeˊut (Abundant-in-Water-Woman).",
+   "native": "Iˊmlelɪn-ñeˊut",
+   "meaning": {
+    "Iˊmlelɪn-ñeˊut": "Abundant-in-Water-Woman"
+   },
+   "as_typed": "{?I'mleli_n-n~e'ut} (Abundant-in-Water-Woman).",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303"
+  },
+  "32": {
+   "text": "Inaˊhɪtelaᵋn (Overseer or Supervisor).",
+   "native": "Inaˊhɪtelaᵋn",
+   "meaning": {
+    "Inaˊhɪtelaᵋn": "Overseer or Supervisor"
+   },
+   "as_typed": "{?Ina'hi_telae_1n} (Overseer or Supervisor).",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B"
+  },
+  "33": {
+   "text": "Inaˊtɪplɪn, animal promised for sacrifice, 92.",
+   "native": "Inaˊtɪplɪn",
+   "meaning": {
+    "Inaˊtɪplɪn": "animal promised for sacrifice"
+   },
+   "as_typed": "{?Ina'ti_pli_n}, animal promised for sacrifice, 92.",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A"
+  },
+  "34": {
+   "text": "Ineˊnǰulanu, protectors, 40.",
+   "native": "Ineˊnǰulanu",
+   "meaning": {
+    "Ineˊnǰulanu": "protectors"
+   },
+   "as_typed": "{?Ine'nj^ulanu}, protectors, 40.",
+   "resolved": "ˊ = U+02CA | ǰ = j+U+030C"
+  },
+  "35": {
+   "text": "ɪˊn˙pa-ñaˊut (Old-Woman).",
+   "native": "ɪˊn˙pa-ñaˊut",
+   "meaning": {
+    "ɪˊn˙pa-ñaˊut": "Old-Woman"
+   },
+   "as_typed": "{?i_'n*pa-n~a'ut} (Old-Woman).",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303"
+  },
+  "36": {
+   "text": "Iˊrir-veᵋˊay-ñeˊwut (Withered-Grass-Woman).",
+   "native": "Iˊrir-veᵋˊay-ñeˊwut",
+   "meaning": {
+    "Iˊrir-veᵋˊay-ñeˊwut": "Withered-Grass-Woman"
+   },
+   "as_typed": "{?I'rir-vee_1'ay-n~e'wut} (Withered-Grass-Woman).",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | ñ = n+U+0303"
+  },
+  "37": {
+   "text": "(ɪrkaᵋˊlaul [Chukchee], man transformed into",
+   "native": "ɪrkaᵋˊlaul",
+   "language": {
+    "ɪrkaᵋˊlaul": "ckt"
+   },
+   "meaning": {
+    "ɪrkaᵋˊlaul": "man transformed into woman"
+   },
+   "as_typed": "({?i_rkae_1'laul} [Chukchee], man transformed into",
+   "resolved": "ɪ = U+026A | ᵋ = U+1D4B | ˊ = U+02CA",
+   "as_printed": {
+    "ɪrkaᵋˊlaul": "one word with no hyphen, no stress after the second a"
+   }
+  },
+  "38": {
+   "text": "woman, 52, 755.)"
+  },
+  "39": {
+   "text": "Ituˊmtɪlaᵋn (Goose-Man).",
+   "native": "Ituˊmtɪlaᵋn",
+   "meaning": {
+    "Ituˊmtɪlaᵋn": "Goose-Man"
+   },
+   "as_typed": "{?Itu'mti_lae_1n} (Goose-Man).",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B"
+  },
+  "40": {
+   "text": "Iˊvelqut, man’s name, 423.",
+   "native": "Iˊvelqut",
+   "as_typed": "{?I'velqut}, man’s name, 423.",
+   "resolved": "ˊ = U+02CA"
+  },
+  "41": {
+   "text": "Ivveluˊmtɪlaᵋn (Cormorant-Man).",
+   "native": "Ivveluˊmtɪlaᵋn",
+   "meaning": {
+    "Ivveluˊmtɪlaᵋn": "Cormorant-Man"
+   },
+   "as_typed": "{?Ivvelu'mti_lae_1n} (Cormorant-Man).",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B"
+  },
+  "42": {
+   "text": "Iˊye-nɪmyɪˊsaᵋn (Inhabitants-of-the-Heaven-Vil-",
+   "native": "Iˊye-nɪmyɪˊsaᵋn",
+   "meaning": {
+    "Iˊye-nɪmyɪˊsaᵋn": "Inhabitants-of-the-Heaven-Village"
+   },
+   "as_typed": "{?I'ye-ni_myi_'sae_1n} (Inhabitants-of-the-Heaven-Vil-",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B"
+  },
+  "43": {
+   "text": "lage), 25."
+  },
+  "44": {
+   "text": "Kaˊiñɪ-viˊlu (Bear’s-Ear).",
+   "native": "Kaˊiñɪ-viˊlu",
+   "meaning": {
+    "Kaˊiñɪ-viˊlu": "Bear’s-Ear"
+   },
+   "as_typed": "{?Ka'in~i_-vi'lu} (Bear’s-Ear).",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A"
+  },
+  "45": {
+   "text": "Kala (dual, kalat; pl. kalau), evil spirit. See",
+   "native": "Kala kalat kalau",
+   "meaning": {
+    "Kala": "evil spirit"
+   }
+  },
+  "46": {
+   "text": "Index."
+  },
+  "47": {
+   "text": "Kalak. See Index.",
+   "native": "Kalak"
+  },
+  "48": {
+   "text": "Kala-ñaˊut (Kala-Woman).",
+   "native": "Kala-ñaˊut",
+   "meaning": {
+    "Kala-ñaˊut": "Kala-Woman"
+   },
+   "as_typed": "{?Kala-n~a'ut} (Kala-Woman).",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "49": {
+   "text": "Kaliˊla-ñaˊut (Many-colored-Woman).",
+   "native": "Kaliˊla-ñaˊut",
+   "meaning": {
+    "Kaliˊla-ñaˊut": "Many-colored-Woman"
+   },
+   "as_typed": "{?Kali'la-n~a'ut} (Many-colored-Woman).",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "50": {
+   "text": "Kaˊmak, man’s name, 230.",
+   "native": "Kaˊmak",
+   "as_typed": "{?Ka'mak}, man’s name, 230.",
+   "resolved": "ˊ = U+02CA"
+  },
+  "51": {
+   "text": "Kamaˊkeña (Kamak-Woman).",
+   "native": "Kamaˊkeña",
+   "meaning": {
+    "Kamaˊkeña": "Kamak-Woman"
+   },
+   "as_typed": "{?Kama'ken~a} (Kamak-Woman).",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "52": {
+   "text": "Kamakn˙aˊqu (Big-Kamak).",
+   "native": "Kamakn˙aˊqu",
+   "meaning": {
+    "Kamakn˙aˊqu": "Big-Kamak"
+   },
+   "as_typed": "{?Kamakn*a'qu} (Big-Kamak).",
+   "resolved": "˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "53": {
+   "text": "Kaˊmmake, man’s name, 20, 21, 116, 284.",
+   "native": "Kaˊmmake",
+   "as_typed": "{?Ka'mmake}, man’s name, 20, 21, 116, 284.",
+   "resolved": "ˊ = U+02CA"
+  },
+  "54": {
+   "text": "Kavačat, Kerek village, 440, 441.",
+   "native": "Kavačat",
+   "as_typed": "{?Kavac^at}, Kerek village, 440, 441.",
+   "resolved": "č = c+U+030C"
+  },
+  "55": {
+   "text": "Keinɪˊmtɪlaᵋn (Bear-Man).",
+   "native": "Keinɪˊmtɪlaᵋn",
+   "meaning": {
+    "Keinɪˊmtɪlaᵋn": "Bear-Man"
+   },
+   "as_typed": "{?Keini_'mti_lae_1n} (Bear-Man).",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B",
+   "as_printed": {
+    "Keinɪˊmtɪlaᵋn": "plain n, no tilde over it"
+   }
+  },
+  "56": {
+   "text": "(Kele [pl. kelet] Chukchee evil spirit, 27, 36,",
+   "native": "Kele kelet",
+   "language": {
+    "Kele": "ckt"
+   },
+   "meaning": {
+    "Kele": "evil spirit"
+   }
+  },
+  "57": {
+   "text": "342.)"
+  },
+  "58": {
+   "text": "Keliˊut-kihɪmtɪlaᵋn (Woodpecker-Man).",
+   "native": "Keliˊut-kihɪmtɪlaᵋn",
+   "meaning": {
+    "Keliˊut-kihɪmtɪlaᵋn": "Woodpecker-Man"
+   },
+   "as_typed": "{?Keli'ut-kihi_mti_lae_1n} (Woodpecker-Man).",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B"
+  },
+  "59": {
+   "text": "Keliˊutki-ñeˊut (Woodpecker-Woman).",
+   "native": "Keliˊutki-ñeˊut",
+   "meaning": {
+    "Keliˊutki-ñeˊut": "Woodpecker-Woman"
+   },
+   "as_typed": "{?Keli'utki-n~e'ut} (Woodpecker-Woman).",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "60": {
+   "text": "Keˊmličun (Beetles).",
+   "native": "Keˊmličun",
+   "meaning": {
+    "Keˊmličun": "Beetles"
+   },
+   "as_typed": "{?Ke'mlic^un} (Beetles).",
+   "resolved": "ˊ = U+02CA | č = c+U+030C"
+  },
+  "61": {
+   "text": "Keˊñiun, Kerek village, 440.",
+   "native": "Keˊñiun",
+   "as_typed": "{?Ke'n~iun}, Kerek village, 440.",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "62": {
+   "text": "Khatyrka, Kerek village, 441. See Ilpi.",
+   "native": "Khatyrka Ilpi",
+   "as_printed": {
+    "Khatyrka": "a y with its descender, not a small capital i"
+   }
+  },
+  "63": {
+   "text": "Kɪčiˊme-ñeˊut (Kidney-Woman).",
+   "native": "Kɪčiˊme-ñeˊut",
+   "meaning": {
+    "Kɪčiˊme-ñeˊut": "Kidney-Woman"
+   },
+   "as_typed": "{?Ki_c^i'me-n~e'ut} (Kidney-Woman).",
+   "resolved": "ɪ = U+026A | č = c+U+030C | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "64": {
+   "text": "Kig̣ɪgičin˙aˊku, son of Big-Raven, 21.",
+   "native": "Kig̣ɪgičin˙aˊku",
+   "as_typed": "{?Kig.i_gic^in*a'ku}, son of Big-Raven, 21.",
+   "resolved": "g̣ = g+U+0323 | ɪ = U+026A | č = c+U+030C | ˙ = U+02D9 | ˊ = U+02CA",
+   "as_printed": {
+    "Kig̣ɪgičin˙aˊku": "dot under the first g only, none under the second"
+   }
+  },
+  "65": {
+   "text": "Kihiˊg̣ilaᵋn (Thunder-Man).",
+   "native": "Kihiˊg̣ilaᵋn",
+   "meaning": {
+    "Kihiˊg̣ilaᵋn": "Thunder-Man"
+   },
+   "as_typed": "{?Kihi'g.ilae_1n} (Thunder-Man).",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ᵋ = U+1D4B"
+  },
+  "66": {
+   "text": "Kɪhɪhɪčɪn˙aˊxu, son of Big-Raven, 21, 313, 314.",
+   "native": "Kɪhɪhɪčɪn˙aˊxu",
+   "as_typed": "{?Ki_hi_hi_c^i_n*a'xu}, son of Big-Raven, 21, 313, 314.",
+   "resolved": "ɪ = U+026A | č = c+U+030C | ˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "67": {
+   "text": "Kihiˊḷḷu, mythological name, 310.",
+   "native": "Kihiˊḷḷu",
+   "as_typed": "{?Kihi'l.l.u}, mythological name, 310.",
+   "resolved": "ˊ = U+02CA | ḷ = l+U+0323",
+   "as_printed": {
+    "Kihiˊḷḷu": "both i dotted; the tale, 1-354, prints ɪ twice"
+   }
+  },
+  "68": {
+   "text": "Kĭluˊ. See Index.",
+   "native": "Kĭluˊ",
+   "as_typed": "{?Ki)lu'}. See Index.",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA"
+  },
+  "69": {
+   "text": "Kĭlu, woman’s name, 216.",
+   "native": "Kĭlu",
+   "as_typed": "{?Ki)lu}, woman’s name, 216.",
+   "resolved": "ĭ = i+U+0306"
+  },
+  "70": {
+   "text": "Kĭluˊkeña, woman’s name, 70, 75.",
+   "native": "Kĭluˊkeña",
+   "as_typed": "{?Ki)lu'ken~a}, woman’s name, 70, 75.",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_printed": {
+    "Kĭluˊkeña": "dotted i with a breve over it"
+   }
+  },
+  "71": {
+   "text": "Kiˊlvei, fawn festival, 87.",
+   "native": "Kiˊlvei",
+   "meaning": {
+    "Kiˊlvei": "fawn festival"
+   },
+   "as_typed": "{?Ki'lvei}, fawn festival, 87.",
+   "resolved": "ˊ = U+02CA"
+  },
+  "72": {
+   "text": "Kɪteˊpɪmtɪlaᵋn (Mountain-Sheep-Man).",
+   "native": "Kɪteˊpɪmtɪlaᵋn",
+   "meaning": {
+    "Kɪteˊpɪmtɪlaᵋn": "Mountain-Sheep-Man"
+   },
+   "as_typed": "{?Ki_te'pi_mti_lae_1n} (Mountain-Sheep-Man).",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B"
+  },
+  "73": {
+   "text": "Kɪtɪˊhɪmtɪlaᵋn (Wind-Man).",
+   "native": "Kɪtɪˊhɪmtɪlaᵋn",
+   "meaning": {
+    "Kɪtɪˊhɪmtɪlaᵋn": "Wind-Man"
+   },
+   "as_typed": "{?Ki_ti_'hi_mti_lae_1n} (Wind-Man).",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B"
+  },
+  "74": {
+   "text": "Kɪtɪˊnynaku, son of Big-Raven, 21.",
+   "native": "Kɪtɪˊnynaku",
+   "as_typed": "{?Ki_ti_'nynaku}, son of Big-Raven, 21.",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA"
+  },
+  "75": {
+   "text": "Kɪtɪy-nɪˊmyisaᵋn (Wind people).",
+   "native": "Kɪtɪy-nɪˊmyisaᵋn",
+   "meaning": {
+    "Kɪtɪy-nɪˊmyisaᵋn": "Wind people"
+   },
+   "as_typed": "{?Ki_ti_y-ni_'myisae_1n} (Wind people).",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B"
+  },
+  "76": {
+   "text": "Kiˊuña, woman’s name, 200, 203-205, 207.",
+   "native": "Kiˊuña",
+   "as_typed": "{?Ki'un~a}, woman’s name, 200, 203-205, 207.",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "77": {
+   "text": "Kɪyaˊučñɪn, man’s name, 617.",
+   "native": "Kɪyaˊučñɪn",
+   "as_typed": "{?Ki_ya'uc^n~i_n}, man’s name, 617.",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ñ = n+U+0303"
+  },
+  "78": {
+   "text": "(Koeˊkčuč [Kamchadal], men dressed in women’s",
+   "native": "Koeˊkčuč",
+   "language": {
+    "Koeˊkčuč": "itl"
+   },
+   "meaning": {
+    "Koeˊkčuč": "men dressed in women’s clothes"
+   },
+   "as_typed": "({?Koe'kc^uc^} [Kamchadal], men dressed in women’s",
+   "resolved": "ˊ = U+02CA | č = c+U+030C"
+  },
+  "79": {
+   "text": "clothes, 48, 53, 754.)"
+  },
+  "80": {
+   "text": "Kothaˊño (Mocker).",
+   "native": "Kothaˊño",
+   "meaning": {
+    "Kothaˊño": "Mocker"
+   },
+   "as_typed": "{?Kotha'n~o} (Mocker).",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "81": {
+   "text": "Kotxamaˊmtilqaᵋn, son of Big-Raven, 334.",
+   "native": "Kotxamaˊmtilqaᵋn",
+   "as_typed": "{?Kotxama'mtilqae_1n}, son of Big-Raven, 334.",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B"
+  },
+  "82": {
+   "text": "Kučāˊñin, woman’s name, 140, 141, 143, 144,",
+   "native": "Kučāˊñin",
+   "as_typed": "{?Kuc^a='n~in}, woman’s name, 140, 141, 143, 144,",
+   "resolved": "č = c+U+030C | ā = a+U+0304 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "83": {
+   "text": "146, 149, 150, 152, 154, 156, 157."
+  },
+  "84": {
+   "text": "Kuloˊ, name of a rich herd-owner, 489.",
+   "native": "Kuloˊ",
+   "as_typed": "{?Kulo'}, name of a rich herd-owner, 489.",
+   "resolved": "ˊ = U+02CA"
+  },
+  "85": {
+   "text": "(Kuˊrkɪl, Chukchee name for mythical Raven,",
+   "native": "Kuˊrkɪl",
+   "language": {
+    "Kuˊrkɪl": "ckt"
+   },
+   "meaning": {
+    "Kuˊrkɪl": "mythical Raven"
+   },
+   "as_typed": "({?Ku'rki_l}, Chukchee name for mythical Raven,",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A"
+  },
+  "86": {
+   "text": "17, 18.) See Index, under Raven."
+  },
+  "87": {
+   "text": "Kuskɪl (Raven), 17.",
+   "native": "Kuskɪl",
+   "meaning": {
+    "Kuskɪl": "Raven"
+   },
+   "as_typed": "{?Kuski_l} (Raven), 17.",
+   "resolved": "ɪ = U+026A",
+   "as_printed": {
+    "Kuskɪl": "no stress mark after the u"
+   }
+  },
+  "88": {
+   "text": "Kuthaˊnu, son of Big-Raven, 21.",
+   "native": "Kuthaˊnu",
+   "as_typed": "{?Kutha'nu}, son of Big-Raven, 21.",
+   "resolved": "ˊ = U+02CA"
+  },
+  "89": {
+   "text": "Kuˊthukut (spider).",
+   "native": "Kuˊthukut",
+   "meaning": {
+    "Kuˊthukut": "spider"
+   },
+   "as_typed": "{?Ku'thukut} (spider).",
+   "resolved": "ˊ = U+02CA"
+  },
+  "90": {
+   "text": "(Kutka or Kutga, Kamchadal name of the Raven,",
+   "native": "Kutka Kutga",
+   "language": {
+    "Kutka": "itl",
+    "Kutga": "itl"
+   },
+   "meaning": {
+    "Kutka": "Raven",
+    "Kutga": "Raven"
+   }
+  },
+  "91": {
+   "text": "17-19, 352.)"
+  },
+  "92": {
+   "text": "(Kuˊtkhu, Kamchadal mythical name of Raven",
+   "native": "Kuˊtkhu",
+   "language": {
+    "Kuˊtkhu": "itl"
+   },
+   "meaning": {
+    "Kuˊtkhu": "Raven"
+   },
+   "as_typed": "({?Ku'tkhu}, Kamchadal mythical name of Raven",
+   "resolved": "ˊ = U+02CA"
+  },
+  "93": {
+   "text": "[Krasheninnikoff], 13, 17, 22.)"
+  },
+  "94": {
+   "text": "Kutkinn˙aˊku (Big-Raven).",
+   "native": "Kutkinn˙aˊku",
+   "meaning": {
+    "Kutkinn˙aˊku": "Big-Raven"
+   },
+   "as_typed": "{?Kutkinn*a'ku} (Big-Raven).",
+   "resolved": "˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "95": {
+   "text": "(Kutq, Kamchadal name for the mythical Raven,",
+   "native": "Kutq",
+   "language": {
+    "Kutq": "itl"
+   },
+   "meaning": {
+    "Kutq": "mythical Raven"
+   }
+  },
+  "96": {
+   "text": "17, 23, 342.)"
+  },
+  "97": {
+   "text": "Kuˊtqi (Raven), 17.",
+   "native": "Kuˊtqi",
+   "meaning": {
+    "Kuˊtqi": "Raven"
+   },
+   "as_typed": "{?Ku'tqi} (Raven), 17.",
+   "resolved": "ˊ = U+02CA"
+  },
+  "98": {
+   "text": "Laˊki, sister of Mitiˊ, 334.",
+   "native": "Laˊki Mitiˊ",
+   "as_typed": "{?La'ki}, sister of {?Miti'}, 334.",
+   "resolved": "ˊ = U+02CA"
+  },
+  "99": {
+   "text": "ʟ̣aḷuˊ, man’s name, 68.",
+   "native": "ʟ̣aḷuˊ",
+   "as_typed": "{?l_.al.u'}, man’s name, 68.",
+   "resolved": "ʟ̣ = U+029F+U+0323 | ḷ = l+U+0323 | ˊ = U+02CA",
+   "as_printed": {
+    "ʟ̣aḷuˊ": "first letter is a small capital L as low as the a, dotted below"
+   }
+  },
+  "100": {
+   "text": "Lap-ñaˊut (Supervisor-Woman).",
+   "native": "Lap-ñaˊut",
+   "meaning": {
+    "Lap-ñaˊut": "Supervisor-Woman"
+   },
+   "as_typed": "{?Lap-n~a'ut} (Supervisor-Woman).",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "101": {
+   "text": "Lauˊte (sacrificial sedge-grass).",
+   "native": "Lauˊte",
+   "meaning": {
+    "Lauˊte": "sacrificial sedge-grass"
+   },
+   "as_typed": "{?Lau'te} (sacrificial sedge-grass).",
+   "resolved": "ˊ = U+02CA",
+   "as_printed": {
+    "Lauˊte": "no dot under the L"
+   }
+  },
+  "102": {
+   "text": "Laˊwa, mythological name, 290.",
+   "native": "Laˊwa",
+   "as_typed": "{?La'wa}, mythological name, 290.",
+   "resolved": "ˊ = U+02CA",
+   "as_printed": {
+    "Laˊwa": "no dot under the L"
+   }
+  },
+  "103": {
+   "text": "ʟ̣axḷaˊña-ñaˊut (Ptarmigan-Woman).",
+   "native": "ʟ̣axḷaˊña-ñaˊut",
+   "meaning": {
+    "ʟ̣axḷaˊña-ñaˊut": "Ptarmigan-Woman"
+   },
+   "as_typed": "{?l_.axl.a'n~a-n~a'ut} (Ptarmigan-Woman).",
+   "resolved": "ʟ̣ = U+029F+U+0323 | ḷ = l+U+0323 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_printed": {
+    "ʟ̣axḷaˊña-ñaˊut": "first letter is a small capital L as low as the a, dotted below"
+   }
+  },
+  "104": {
+   "text": "ʟ̣axḷaˊñelaᵋn (Ptarmigan-Man).",
+   "native": "ʟ̣axḷaˊñelaᵋn",
+   "meaning": {
+    "ʟ̣axḷaˊñelaᵋn": "Ptarmigan-Man"
+   },
+   "as_typed": "{?l_.axl.a'n~elae_1n} (Ptarmigan-Man).",
+   "resolved": "ʟ̣ = U+029F+U+0323 | ḷ = l+U+0323 | ˊ = U+02CA | ñ = n+U+0303 | ᵋ = U+1D4B",
+   "as_printed": {
+    "ʟ̣axḷaˊñelaᵋn": "first letter is a small capital L as low as the a, dotted below"
+   }
+  }
+ }
+}

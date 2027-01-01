@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-047.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-047.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-047" HPOS="1127" VPOS="1196" WIDTH="3559" HEIGHT="5239"><TextLine ID="mz_2-047_l1" HPOS="2284" VPOS="1196" WIDTH="1218" HEIGHT="104" BASELINE="2284 1261 3502 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3498 1209 3476 1196 2284 1196 2284 1261 2284 1300 3502 1300 3502 1261 3502 1209 3498 1209"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l2" HPOS="4456" VPOS="1200" WIDTH="204" HEIGHT="108" BASELINE="4456 1261 4660 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4456 1209 4456 1261 4456 1291 4482 1308 4486 1308 4491 1308 4495 1308 4660 1282 4660 1261 4660 1200 4465 1200 4456 1209"/>
+                        </Shape>
+                        <String CONTENT="419"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l3" HPOS="1127" VPOS="1373" WIDTH="3533" HEIGHT="139" BASELINE="1131 1469 4660 1456" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 1382 1161 1382 1157 1382 1127 1399 1131 1469 1131 1495 1946 1512 1950 1512 2739 1490 3108 1512 3112 1512 3117 1512 3121 1512 3151 1490 3342 1490 3381 1512 3385 1512 3390 1512 3394 1512 3593 1486 3663 1508 3667 1508 3671 1508 4656 1486 4660 1456 4656 1399 4595 1373 4591 1373 4586 1373 4343 1395 3424 1378 3420 1378 3416 1378 3359 1399 2306 1378 2302 1378 2297 1378 2293 1378 2250 1404 2150 1382 2145 1382 2141 1382 2072 1404 2024 1382 2020 1382 2015 1382 1842 1404 1465 1382 1460 1382 1296 1404 1170 1382 1166 1382"/>
+                        </Shape>
+                        <String CONTENT="the settlements of the Maritime Koryak, we often came across syphilitic"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l4" HPOS="1131" VPOS="1516" WIDTH="3529" HEIGHT="117" BASELINE="1135 1590 4660 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 1590 1135 1633 4656 1603 4660 1577 4647 1516 1131 1525 1135 1590"/>
+                        </Shape>
+                        <String CONTENT="patients; but all the cases were either in the tertiary stage or were instances"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l5" HPOS="1135" VPOS="1612" WIDTH="3525" HEIGHT="142" BASELINE="1140 1694 4660 1702" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 1694 1135 1728 1161 1750 1166 1750 1170 1750 1174 1750 1179 1750 1252 1728 1313 1750 1317 1750 1322 1750 2761 1728 2904 1754 2908 1754 3091 1733 3442 1754 3446 1754 3450 1754 3537 1733 3593 1754 3598 1754 3602 1754 3606 1754 3689 1733 4231 1754 4235 1754 4656 1728 4660 1702 4656 1642 4534 1616 3923 1616 3919 1616 3914 1616 3849 1638 3758 1616 3754 1616 3750 1616 3745 1616 3667 1638 3567 1616 3563 1616 3450 1638 3338 1616 3333 1616 3329 1616 3260 1638 3199 1616 3195 1616 3190 1616 2904 1638 2843 1612 2839 1612 2835 1612 2830 1612 2748 1633 2635 1612 2631 1612 2627 1612 2566 1633 2341 1612 2336 1612 2332 1612 2236 1633 2080 1612 2076 1612 1920 1638 1604 1638 1569 1612 1565 1612 1560 1612 1556 1612 1552 1612 1486 1633 1317 1612 1313 1612 1140 1629 1140 1694"/>
+                        </Shape>
+                        <String CONTENT="of hereditary syphilis. From the Report of 1884, by the district physician"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l6" HPOS="1140" VPOS="1737" WIDTH="2636" HEIGHT="117" BASELINE="1140 1819 3776 1819" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 1819 1140 1854 3776 1854 3776 1819 3776 1763 3485 1763 3446 1737 3442 1737 3437 1737 3433 1737 3429 1737 3377 1759 3225 1737 3221 1737 3216 1737 3125 1759 2913 1737 2908 1737 2904 1737 2861 1759 2726 1737 2722 1737 2718 1737 2627 1759 2592 1737 2588 1737 2583 1737 2579 1737 2432 1759 2319 1737 2315 1737 2310 1737 2250 1759 2080 1737 2076 1737 1963 1763 1773 1763 1751 1741 1751 1737 1747 1737 1742 1737 1738 1737 1734 1737 1690 1759 1669 1737 1664 1737 1660 1737 1656 1737 1651 1737 1604 1759 1552 1737 1547 1737 1543 1737 1140 1754 1140 1819"/>
+                        </Shape>
+                        <String CONTENT="Uspenski, I have taken the following interesting data: —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l7" HPOS="1343" VPOS="1871" WIDTH="3317" HEIGHT="122" BASELINE="1348 1936 4660 1945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1348 1936 1343 1962 1400 1988 1404 1988 1408 1988 2830 1971 3039 1993 3043 1993 4656 1971 4660 1945 4656 1880 1348 1871 1348 1936"/>
+                        </Shape>
+                        <String CONTENT="Syphilis developed, particularly during the seventies of the last century,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l8" HPOS="1131" VPOS="1971" WIDTH="3533" HEIGHT="122" BASELINE="1135 2067 4664 2058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 2067 1135 2093 4660 2084 4664 2058 4656 1988 3528 1971 3524 1971 3251 1993 3156 1971 3151 1971 3147 1971 3143 1971 3138 1971 3108 1997 2670 1997 2566 1975 2562 1975 2449 1997 2328 1975 2323 1975 2189 1997 1924 1975 1920 1975 1916 1975 1829 1997 1521 1975 1517 1975 1513 1975 1434 1997 1335 1975 1330 1975 1326 1975 1235 1997 1161 1975 1157 1975 1153 1975 1148 1975 1144 1975 1144 1980 1131 1988 1135 2067"/>
+                        </Shape>
+                        <String CONTENT="in the Gishiga district. The Government then established a special hospital"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l9" HPOS="1135" VPOS="2088" WIDTH="3525" HEIGHT="126" BASELINE="1140 2184 4660 2171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 2184 1140 2214 4656 2205 4660 2171 4656 2110 4617 2088 4612 2088 4608 2088 4604 2088 4599 2088 4552 2114 3962 2114 3849 2088 3845 2088 3841 2088 3836 2088 3806 2114 3463 2114 3346 2093 3342 2093 3338 2093 3281 2114 3112 2093 3108 2093 3104 2093 3030 2114 2913 2093 2908 2093 2904 2093 2843 2114 2011 2097 2007 2097 2002 2097 1998 2097 1972 2119 1859 2097 1855 2097 1851 2097 1799 2119 1478 2097 1473 2097 1287 2119 1161 2097 1157 2097 1153 2097 1148 2097 1148 2101 1135 2110 1140 2184"/>
+                        </Shape>
+                        <String CONTENT="for syphilitics in Gishiginsk, where the Koryak went readily to be treated."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l10" HPOS="1135" VPOS="2236" WIDTH="3195" HEIGHT="99" BASELINE="1140 2305 4330 2296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 2305 1140 2335 4326 2327 4330 2296 4322 2236 1135 2236 1140 2305"/>
+                        </Shape>
+                        <String CONTENT="In 1880 this hospital was closed, and syphilis spread more virulently."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l11" HPOS="1348" VPOS="2327" WIDTH="3321" HEIGHT="138" BASELINE="1352 2426 4669 2409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1352 2426 1352 2452 3828 2465 3832 2465 4148 2444 4630 2461 4634 2461 4638 2461 4643 2461 4669 2439 4669 2409 4660 2353 4374 2353 4335 2327 4330 2327 4326 2327 4322 2327 4127 2348 4079 2327 4075 2327 4070 2327 3927 2348 3841 2327 3836 2327 3832 2327 3828 2327 3823 2327 3780 2353 3212 2331 3208 2331 3203 2331 3147 2353 3086 2331 3082 2331 3078 2331 3073 2331 3000 2361 2709 2361 2661 2335 2657 2335 2653 2335 2648 2335 2553 2357 2367 2335 2362 2335 2358 2335 2297 2357 2180 2335 2176 2335 2171 2335 2167 2335 2132 2361 1955 2340 1950 2340 1348 2353 1352 2426"/>
+                        </Shape>
+                        <String CONTENT="Dr. Uspenski, on his inspection tour of 1884 over the Koryak settlements"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l12" HPOS="1140" VPOS="2457" WIDTH="3524" HEIGHT="121" BASELINE="1140 2543 4664 2543" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 2543 1140 2574 4660 2578 4664 2543 4664 2483 4539 2457 4534 2457 4270 2478 2206 2457 2202 2457 2098 2478 1872 2457 1868 2457 1864 2457 1859 2457 1820 2483 1374 2483 1218 2457 1213 2457 1209 2457 1140 2478 1140 2543"/>
+                        </Shape>
+                        <String CONTENT="of the western shores of Penshina Bay, found in 91 houses 42 persons suffering"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l13" HPOS="1135" VPOS="2582" WIDTH="3529" HEIGHT="135" BASELINE="1140 2665 4664 2647" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 2665 1140 2695 1773 2717 1777 2717 1781 2717 1786 2717 1816 2695 2150 2712 2154 2712 2158 2712 2163 2712 2193 2691 2553 2712 2557 2712 2835 2691 4660 2691 4664 2647 4651 2582 1135 2600 1140 2665"/>
+                        </Shape>
+                        <String CONTENT="from syphilis; among the Taigonos Koryak, 19 infected in 9 camps; and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l14" HPOS="1135" VPOS="2691" WIDTH="3525" HEIGHT="143" BASELINE="1140 2786 4660 2773" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 2786 1140 2812 1430 2834 1434 2834 1439 2834 1443 2834 1478 2812 4656 2812 4660 2773 4651 2717 4101 2717 4036 2691 4031 2691 4027 2691 4023 2691 3979 2712 3936 2691 3932 2691 3927 2691 3784 2712 3723 2691 3719 2691 3715 2691 3710 2691 3667 2712 3494 2691 3489 2691 3485 2691 3481 2691 3450 2717 3338 2695 3333 2695 3030 2717 2666 2695 2661 2695 2540 2717 2475 2695 2471 2695 2466 2695 2206 2699 2202 2699 2197 2699 2167 2721 1543 2699 1539 2699 1534 2699 1530 2699 1495 2725 1135 2725 1140 2786"/>
+                        </Shape>
+                        <String CONTENT="among the Reindeer Koryak of Opuka on the Palpal, 16 in 10 camps."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l15" HPOS="1140" VPOS="2816" WIDTH="3524" HEIGHT="122" BASELINE="1144 2903 4664 2886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2903 1144 2938 4660 2925 4664 2886 4656 2829 2046 2816 2041 2816 2037 2816 2033 2816 2007 2838 1179 2821 1174 2821 1170 2821 1166 2821 1140 2834 1144 2903"/>
+                        </Shape>
+                        <String CONTENT="Among the Alutor Koryak he did not find a single case: so that little nook"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l16" HPOS="1135" VPOS="2938" WIDTH="2402" HEIGHT="117" BASELINE="1140 3020 3537 3011" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 3020 1140 3050 3528 3055 3537 3011 3528 2955 1339 2938 1335 2938 1135 2959 1140 3020"/>
+                        </Shape>
+                        <String CONTENT="on the Pacific had not been touched by the disease."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l17" HPOS="1361" VPOS="3068" WIDTH="3312" HEIGHT="104" BASELINE="1361 3141 4673 3141" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1361 3141 1361 3167 4664 3172 4673 3141 4669 3081 1361 3068 1361 3141"/>
+                        </Shape>
+                        <String CONTENT="The idea is prevalent among the Russians, for some reason or other,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l18" HPOS="1135" VPOS="3176" WIDTH="3547" HEIGHT="117" BASELINE="1140 3263 4682 3250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 3263 1140 3293 4677 3280 4682 3250 4673 3176 2336 3176 2332 3176 2197 3198 1174 3180 1170 3180 1166 3180 1161 3180 1135 3193 1140 3263"/>
+                        </Shape>
+                        <String CONTENT="that the presence of syphilis among the Koryak is due to the sailors of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l19" HPOS="1148" VPOS="3289" WIDTH="3529" HEIGHT="138" BASELINE="1148 3371 4677 3379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 3371 1148 3405 2874 3405 3000 3427 3004 3427 4673 3405 4677 3379 4673 3319 4552 3293 4339 3293 4335 3293 4330 3293 4326 3293 4300 3315 4200 3293 4196 3293 4014 3315 3984 3293 3979 3293 3975 3293 3971 3293 2986 3315 2956 3293 2952 3293 2947 3293 2943 3293 2631 3310 2596 3289 2592 3289 2588 3289 2583 3289 2406 3310 2258 3289 2254 3289 2250 3289 2189 3315 1916 3315 1868 3289 1864 3289 1859 3289 1855 3289 1781 3310 1738 3289 1734 3289 1729 3289 1725 3289 1673 3310 1421 3289 1417 3289 1413 3289 1408 3289 1378 3310 1209 3289 1205 3289 1200 3289 1148 3306 1148 3371"/>
+                        </Shape>
+                        <String CONTENT="American whaling-vessels. This was the opinion of the chief of the Gishiga"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l20" HPOS="1135" VPOS="3410" WIDTH="3547" HEIGHT="117" BASELINE="1140 3501 4682 3492" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 3501 1140 3527 4677 3518 4682 3492 4669 3414 3047 3431 2952 3410 2947 3410 2943 3410 2939 3410 2934 3410 2895 3436 2744 3414 2739 3414 2735 3414 2653 3436 2445 3414 2440 3414 2254 3436 2141 3414 2137 3414 2132 3414 2063 3436 1846 3414 1842 3414 1838 3414 1764 3436 1699 3414 1695 3414 1690 3414 1552 3436 1521 3414 1517 3414 1513 3414 1187 3414 1183 3414 1179 3414 1174 3414 1135 3431 1140 3501"/>
+                        </Shape>
+                        <String CONTENT="district¹ and of Dr. Uspenski in the above-mentioned report. In support of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l21" HPOS="1144" VPOS="3557" WIDTH="3533" HEIGHT="95" BASELINE="1144 3618 4677 3618" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 3618 1144 3652 4677 3652 4677 3618 4677 3557 1144 3557 1144 3618"/>
+                        </Shape>
+                        <String CONTENT="this opinion, Dr. Uspenski pointed out that, while he found among the Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l22" HPOS="1144" VPOS="3652" WIDTH="3533" HEIGHT="122" BASELINE="1148 3739 4677 3730" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 3739 1148 3774 4673 3765 4677 3730 4669 3674 2960 3652 2956 3652 2479 3674 1400 3657 1395 3657 1144 3678 1148 3739"/>
+                        </Shape>
+                        <String CONTENT="near Gishiga numerous cases of syphilis in its contagious stage, on a wholesale"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l23" HPOS="1144" VPOS="3769" WIDTH="3538" HEIGHT="126" BASELINE="1148 3865 4682 3847" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 3865 1148 3895 4677 3878 4682 3847 4673 3787 2969 3769 2965 3769 2960 3769 2904 3791 1382 3778 1378 3778 1144 3800 1148 3865"/>
+                        </Shape>
+                        <String CONTENT="examination of the cossacks and their families of Gishiga he discovered that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l24" HPOS="1148" VPOS="3917" WIDTH="3534" HEIGHT="95" BASELINE="1148 3977 4682 3977" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 3977 1148 4012 4682 4012 4682 3977 4682 3917 1148 3917 1148 3977"/>
+                        </Shape>
+                        <String CONTENT="five persons out of a hundred showed traces of former venereal disease, but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l25" HPOS="1153" VPOS="4038" WIDTH="1430" HEIGHT="91" BASELINE="1153 4094 2583 4094" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 4094 1153 4129 2583 4129 2583 4094 2583 4038 1153 4038 1153 4094"/>
+                        </Shape>
+                        <String CONTENT="not one of its contagious form."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l26" HPOS="1365" VPOS="4134" WIDTH="3321" HEIGHT="117" BASELINE="1365 4216 4686 4216" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 4216 1365 4251 4686 4251 4686 4216 4686 4160 4395 4134 4391 4134 4387 4134 4313 4155 4261 4134 4257 4134 3940 4134 3936 4134 3932 4134 3927 4134 3901 4155 3815 4134 3810 4134 3806 4134 3802 4134 3736 4155 3546 4134 3541 4134 3537 4134 3463 4160 3164 4160 3130 4134 3125 4134 3121 4134 3117 4134 2973 4155 2479 4134 2475 4134 2471 4134 2410 4160 2059 4160 2028 4134 2024 4134 2020 4134 2015 4134 2011 4134 1933 4155 1816 4134 1812 4134 1365 4147 1365 4216"/>
+                        </Shape>
+                        <String CONTENT="Dr. Slunin also says that some settlements along the Okhotsk Sea, as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l27" HPOS="1157" VPOS="4259" WIDTH="3525" HEIGHT="113" BASELINE="1161 4333 4682 4324" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 4333 1161 4372 4677 4363 4682 4324 4673 4268 1157 4259 1161 4333"/>
+                        </Shape>
+                        <String CONTENT="Yamsk (Russianized Koryak) and Arman (Tungus), which were often visited"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l28" HPOS="1148" VPOS="4389" WIDTH="3529" HEIGHT="100" BASELINE="1153 4454 4677 4441" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 4454 1153 4489 4673 4480 4677 4441 4669 4389 1148 4389 1153 4454"/>
+                        </Shape>
+                        <String CONTENT="by American whalers, have a bad reputation.² George Kennan also is of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l29" HPOS="1153" VPOS="4498" WIDTH="3533" HEIGHT="112" BASELINE="1153 4576 4686 4576" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 4576 1153 4610 4686 4610 4686 4576 4682 4498 1153 4511 1153 4576"/>
+                        </Shape>
+                        <String CONTENT="opinion that the American whalers have imported syphilis to the Koryak of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l30" HPOS="1148" VPOS="4623" WIDTH="3538" HEIGHT="117" BASELINE="1153 4688 4686 4697" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 4688 1148 4723 1174 4740 1179 4740 1183 4740 1187 4740 4682 4723 4686 4697 4682 4628 1153 4623 1153 4688"/>
+                        </Shape>
+                        <String CONTENT="Penshina Bay.³ However, I do not believe that the Koryak are exceptional"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l31" HPOS="1144" VPOS="4749" WIDTH="3538" HEIGHT="117" BASELINE="1148 4810 4682 4818" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4810 1144 4844 1170 4862 1174 4862 1179 4862 1183 4862 2835 4840 2917 4862 2921 4862 2926 4862 4118 4844 4443 4866 4447 4866 4677 4840 4682 4818 4677 4758 1148 4749 1148 4810"/>
+                        </Shape>
+                        <String CONTENT="among the Siberian tribes. All the tribes of northeastern Siberia, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l32" HPOS="1148" VPOS="4853" WIDTH="3534" HEIGHT="117" BASELINE="1153 4935 4682 4927" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 4935 1153 4970 4677 4961 4682 4927 4673 4870 1183 4853 1179 4853 1174 4853 1170 4853 1148 4866 1153 4935"/>
+                        </Shape>
+                        <String CONTENT="Chukchee and Kamchadal among them, contracted syphilis from the Russians"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l33" HPOS="1157" VPOS="4979" WIDTH="3525" HEIGHT="112" BASELINE="1157 5057 4682 5057" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5057 1157 5091 4682 5091 4682 5057 4682 4996 1157 4979 1157 5057"/>
+                        </Shape>
+                        <String CONTENT="long before the appearance of American whalers in Bering and Okhotsk Seas."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l34" HPOS="1153" VPOS="5104" WIDTH="3529" HEIGHT="104" BASELINE="1157 5178 4682 5169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5178 1157 5208 4677 5204 4682 5169 4673 5109 1153 5104 1157 5178"/>
+                        </Shape>
+                        <String CONTENT="It is known, for instance, that among the Kamchadal syphilis was particularly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l35" HPOS="1161" VPOS="5234" WIDTH="3525" HEIGHT="117" BASELINE="1161 5291 4686 5291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 5291 1161 5321 1395 5347 1400 5347 1664 5325 2510 5325 2540 5347 2544 5347 2549 5347 2553 5347 2666 5325 2774 5347 2778 5351 2973 5351 2973 5347 2978 5347 2982 5347 3013 5325 3628 5347 3632 5347 3637 5347 3719 5325 3832 5347 3836 5347 4686 5321 4686 5291 4686 5234 1161 5234 1161 5291"/>
+                        </Shape>
+                        <String CONTENT="widespread after the arrival (in 1799) of an infantry regiment under the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l36" HPOS="1153" VPOS="5330" WIDTH="2419" HEIGHT="112" BASELINE="1157 5403 3572 5412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 5403 1153 5434 3563 5442 3572 5412 3563 5330 1157 5338 1157 5403"/>
+                        </Shape>
+                        <String CONTENT="command of Major-General Somoff at Petropavlovsk.⁴"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l37" HPOS="1374" VPOS="5455" WIDTH="3312" HEIGHT="109" BASELINE="1378 5525 4686 5533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 5525 1374 5555 4677 5564 4686 5533 4682 5473 1378 5455 1378 5525"/>
+                        </Shape>
+                        <String CONTENT="There is another interesting feature in connection with the appearance"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l38" HPOS="1148" VPOS="5585" WIDTH="3534" HEIGHT="117" BASELINE="1153 5646 4682 5655" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5646 1148 5681 1192 5702 1196 5702 1200 5702 4677 5694 4682 5655 4677 5594 1153 5585 1153 5646"/>
+                        </Shape>
+                        <String CONTENT="of syphilis among the Koryak. As we shall see later, in the chapter treating"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l39" HPOS="1361" VPOS="5863" WIDTH="2133" HEIGHT="91" BASELINE="1361 5915 3494 5915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1361 5915 1361 5954 3494 5954 3494 5915 3494 5863 1361 5863 1361 5915"/>
+                        </Shape>
+                        <String CONTENT="¹ See Government Archives of the Gishiga District, 1884, Case 1094."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l40" HPOS="1361" VPOS="5928" WIDTH="594" HEIGHT="108" BASELINE="1365 5984 1955 6001" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 5984 1361 6014 1946 6036 1955 6001 1950 5945 1365 5928 1365 5984"/>
+                        </Shape>
+                        <String CONTENT="² Slunin, I, p. 522."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l41" HPOS="1356" VPOS="6014" WIDTH="1700" HEIGHT="96" BASELINE="1361 6071 3056 6084" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1361 6071 1356 6097 3047 6110 3056 6084 3052 6027 1361 6014 1361 6071"/>
+                        </Shape>
+                        <String CONTENT="³ Kennan, Tent-Life in Siberia (London, 1870), p. 233."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l42" HPOS="1361" VPOS="6088" WIDTH="3325" HEIGHT="100" BASELINE="1365 6144 4686 6157" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 6144 1361 6175 4677 6188 4686 6157 4682 6101 1365 6088 1365 6144"/>
+                        </Shape>
+                        <String CONTENT="⁴ After the first visits to Petropavlovsk by foreign vessels, — namely, by the English expedition under"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l43" HPOS="1157" VPOS="6170" WIDTH="3520" HEIGHT="100" BASELINE="1161 6227 4677 6235" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 6227 1157 6261 4669 6270 4677 6235 4673 6179 1161 6170 1161 6227"/>
+                        </Shape>
+                        <String CONTENT="Captain Cook, who had been killed not long before the visit, and by the expedition of the French navigator La"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l44" HPOS="1166" VPOS="6261" WIDTH="3511" HEIGHT="96" BASELINE="1166 6313 4677 6313" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4651 6261 1166 6261 1166 6313 1166 6352 4673 6357 4677 6313 4677 6296 4651 6261"/>
+                        </Shape>
+                        <String CONTENT="Pérouse, — the Russian Government thought it necessary to put the port of Petropavlovsk under military"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-047_l45" HPOS="1157" VPOS="6335" WIDTH="460" HEIGHT="100" BASELINE="1161 6396 1617 6387" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 6396 1161 6435 1612 6430 1617 6387 1604 6335 1157 6339 1161 6396"/>
+                        </Shape>
+                        <String CONTENT="administration."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

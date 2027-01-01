@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-315.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-315.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-315" HPOS="1109" VPOS="1178" WIDTH="3590" HEIGHT="5261"><TextLine ID="mz_2-315_l1" HPOS="2315" VPOS="1200" WIDTH="1213" HEIGHT="108" BASELINE="2319 1269 3528 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3485 1200 3442 1200 3398 1200 3355 1200 3312 1200 3268 1200 3225 1200 3182 1200 3138 1200 3095 1200 3052 1200 3008 1200 2965 1200 2921 1200 2908 1200 2336 1200 2315 1209 2319 1269 2319 1308 3524 1300 3528 1261 3515 1222 3485 1200"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l2" HPOS="4486" VPOS="1178" WIDTH="196" HEIGHT="143" BASELINE="4491 1261 4682 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4664 1204 4621 1196 4578 1187 4539 1178 4526 1183 4491 1230 4491 1261 4486 1282 4582 1321 4586 1321 4591 1321 4595 1321 4677 1291 4682 1269 4682 1209 4664 1204"/>
+                        </Shape>
+                        <String CONTENT="649"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l3" HPOS="1148" VPOS="1399" WIDTH="3551" HEIGHT="104" BASELINE="1148 1469 4699 1469" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 1469 1148 1503 4699 1503 4699 1469 4695 1399 1148 1404 1148 1469"/>
+                        </Shape>
+                        <String CONTENT="Chukchee. Although some samples of Indian art among the collections of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l4" HPOS="1144" VPOS="1499" WIDTH="3542" HEIGHT="126" BASELINE="1148 1594 4686 1586" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 1594 1148 1625 4682 1616 4686 1586 4677 1525 4330 1499 4326 1499 4153 1521 4075 1499 4070 1499 4066 1499 3836 1521 3793 1499 3789 1499 3784 1499 3780 1499 3776 1499 3745 1521 3693 1499 3689 1499 3684 1499 3680 1499 3611 1521 3559 1499 3554 1499 3550 1499 3546 1499 3489 1521 2787 1503 2783 1503 2778 1503 2774 1503 2748 1525 2696 1503 2692 1503 2687 1503 2510 1525 2310 1503 2306 1503 2037 1525 1816 1503 1812 1503 1807 1503 1738 1525 1400 1503 1395 1503 1261 1525 1205 1503 1200 1503 1196 1503 1192 1503 1144 1525 1148 1594"/>
+                        </Shape>
+                        <String CONTENT="the Amerian Museum of Natural History are proof of the ability of Indian"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l5" HPOS="1140" VPOS="1633" WIDTH="3550" HEIGHT="113" BASELINE="1144 1715 4690 1702" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 1715 1144 1746 4686 1733 4690 1702 4682 1642 1261 1633 1257 1633 1140 1655 1144 1715"/>
+                        </Shape>
+                        <String CONTENT="artists to give their carvings quite a realistic and artistic expression of animal"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l6" HPOS="1148" VPOS="1750" WIDTH="3538" HEIGHT="117" BASELINE="1153 1832 4686 1819" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 1832 1153 1867 4682 1854 4686 1819 4677 1763 1174 1750 1170 1750 1166 1750 1161 1750 1161 1754 1148 1763 1153 1832"/>
+                        </Shape>
+                        <String CONTENT="forms,¹ yet the general tendency of the Indian art of carving is purely sym-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l7" HPOS="1153" VPOS="1867" WIDTH="3542" HEIGHT="117" BASELINE="1153 1954 4695 1954" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 1954 1153 1984 4695 1984 4695 1954 4695 1893 4586 1867 4582 1867 4400 1893 4088 1893 4040 1867 4036 1867 4031 1867 3875 1889 3602 1867 3598 1867 3593 1867 3533 1893 3186 1893 3156 1867 3151 1867 3147 1867 3143 1867 3138 1867 3078 1889 2739 1867 2735 1867 2731 1867 2661 1889 2614 1867 2609 1867 2605 1867 2449 1889 2232 1867 2228 1867 2002 1889 1950 1867 1946 1867 1942 1867 1820 1889 1647 1867 1643 1867 1153 1876 1153 1954"/>
+                        </Shape>
+                        <String CONTENT="bolic, aiming principally at bringing out the most characteristic parts of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l8" HPOS="1153" VPOS="1997" WIDTH="3537" HEIGHT="109" BASELINE="1153 2071 4690 2071" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 2071 1153 2106 4686 2106 4690 2071 4686 2010 1153 1997 1153 2071"/>
+                        </Shape>
+                        <String CONTENT="body of the animal at the expense of its other parts, and of a realistic pres-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l9" HPOS="1144" VPOS="2119" WIDTH="1591" HEIGHT="112" BASELINE="1148 2179 2735 2192" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 2179 1144 2218 1161 2231 1166 2231 1170 2231 1174 2231 2731 2223 2735 2192 2731 2132 1148 2119 1148 2179"/>
+                        </Shape>
+                        <String CONTENT="entation of the animal as a whole."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l10" HPOS="1369" VPOS="2236" WIDTH="3321" HEIGHT="108" BASELINE="1369 2309 4690 2309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 2309 1369 2344 4690 2344 4690 2309 4690 2249 1369 2236 1369 2309"/>
+                        </Shape>
+                        <String CONTENT="The carvings of the western neighbors of the Koryak, the Tungus and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l11" HPOS="1140" VPOS="2361" WIDTH="3542" HEIGHT="113" BASELINE="1144 2422 4682 2431" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2422 1140 2457 1166 2474 1170 2474 1174 2474 1179 2474 4677 2457 4682 2431 4677 2370 1144 2361 1144 2422"/>
+                        </Shape>
+                        <String CONTENT="the Yakut, can in no wise be compared with their own. The former lack"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l12" HPOS="1135" VPOS="2461" WIDTH="3547" HEIGHT="134" BASELINE="1140 2548 4682 2556" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 2548 1135 2578 1161 2595 1166 2595 1170 2595 1174 2595 4677 2578 4682 2556 4677 2491 3919 2465 3914 2465 3745 2487 3680 2465 3676 2465 3671 2465 3667 2465 3593 2487 3494 2465 3489 2465 3312 2487 3255 2465 3251 2465 3247 2465 3242 2465 3164 2487 3091 2465 3086 2465 3082 2465 2952 2487 2778 2461 2774 2461 2657 2487 2302 2487 2250 2461 2245 2461 2241 2461 1140 2478 1140 2548"/>
+                        </Shape>
+                        <String CONTENT="all artistic merit. Taking as a fair sample the collection of Yakut carvings"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l13" HPOS="1135" VPOS="2600" WIDTH="3547" HEIGHT="117" BASELINE="1140 2660 4682 2669" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 2660 1135 2695 1166 2717 1170 2717 1174 2717 1179 2717 4677 2699 4682 2669 4677 2608 1140 2600 1140 2660"/>
+                        </Shape>
+                        <String CONTENT="obtained by me, consisting of figures of animals or human beings made from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l14" HPOS="1140" VPOS="2708" WIDTH="3542" HEIGHT="117" BASELINE="1144 2790 4682 2782" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2790 1144 2825 4677 2816 4682 2782 4673 2721 1521 2708 1517 2708 1140 2730 1144 2790"/>
+                        </Shape>
+                        <String CONTENT="mammoth-tusks, we find it to consist of rigid figures having only an outward"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l15" HPOS="1135" VPOS="2847" WIDTH="3547" HEIGHT="95" BASELINE="1135 2907 4682 2907" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 2907 1135 2942 4682 2942 4682 2907 4677 2847 1135 2847 1135 2907"/>
+                        </Shape>
+                        <String CONTENT="resemblance to men and animals. The artist was unable to put life and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l16" HPOS="1135" VPOS="2972" WIDTH="3547" HEIGHT="91" BASELINE="1135 3033 4682 3033" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3033 1135 3063 4682 3063 4682 3033 4682 2972 1135 2972 1135 3033"/>
+                        </Shape>
+                        <String CONTENT="motion into them. It is seldom that any of the Yakut can carve even such"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l17" HPOS="1131" VPOS="3068" WIDTH="3546" HEIGHT="117" BASELINE="1135 3154 4677 3146" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3154 1135 3185 4673 3176 4677 3146 4669 3085 1304 3068 1300 3068 1131 3089 1135 3154"/>
+                        </Shape>
+                        <String CONTENT="crude figures. Near Yakutsk, for instance, two or three Yakut are known to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l18" HPOS="1135" VPOS="3211" WIDTH="3547" HEIGHT="91" BASELINE="1135 3271 4682 3271" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3271 1135 3302 4682 3302 4682 3271 4682 3211 1135 3211 1135 3271"/>
+                        </Shape>
+                        <String CONTENT="turn out open-work from mammoth-ivory. They also turn out rigid realistic"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l19" HPOS="1135" VPOS="3328" WIDTH="3542" HEIGHT="112" BASELINE="1135 3388 4677 3388" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3388 1135 3414 1395 3440 1400 3440 1521 3418 2856 3440 2861 3440 2982 3418 3225 3440 3229 3440 3234 3440 3316 3418 3923 3418 3953 3440 3958 3440 3962 3440 3966 3440 4144 3418 4339 3440 4343 3440 4348 3440 4434 3418 4612 3440 4617 3440 4621 3440 4677 3414 4677 3388 4677 3328 1135 3328 1135 3388"/>
+                        </Shape>
+                        <String CONTENT="carvings of the kind I am describing. They make combs and boxes from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l20" HPOS="1135" VPOS="3453" WIDTH="3542" HEIGHT="91" BASELINE="1135 3514 4677 3514" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3514 1135 3544 4677 3544 4677 3514 4677 3453 1135 3453 1135 3514"/>
+                        </Shape>
+                        <String CONTENT="mammoth-ivory, ornamented with open-work carving. Yet these articles are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l21" HPOS="1135" VPOS="3570" WIDTH="3542" HEIGHT="95" BASELINE="1135 3635 4677 3635" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3635 1135 3661 4673 3665 4677 3635 4677 3570 1135 3570 1135 3635"/>
+                        </Shape>
+                        <String CONTENT="rather products of mechanical art, made to meet the demand of the Russians,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l22" HPOS="1135" VPOS="3665" WIDTH="1505" HEIGHT="113" BASELINE="1135 3748 2640 3748" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3748 1135 3778 2640 3778 2640 3748 2640 3691 2015 3665 2011 3665 2007 3665 2002 3665 2002 3670 1981 3691 1825 3691 1764 3665 1760 3665 1755 3665 1651 3687 1556 3665 1552 3665 1547 3665 1239 3687 1187 3665 1183 3665 1179 3665 1174 3665 1135 3683 1135 3748"/>
+                        </Shape>
+                        <String CONTENT="than works of art for art’s sake."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l23" HPOS="1356" VPOS="3791" WIDTH="3321" HEIGHT="113" BASELINE="1356 3869 4677 3869" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1356 3869 1356 3904 4677 3904 4677 3869 4677 3804 1356 3791 1356 3869"/>
+                        </Shape>
+                        <String CONTENT="The art of the Yakut, principally their decorative art, is of purely Central"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l24" HPOS="1131" VPOS="3921" WIDTH="3542" HEIGHT="113" BASELINE="1135 3982 4673 3990" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3982 1131 4016 1153 4034 1157 4034 1161 4034 1166 4034 4669 4016 4673 3990 4669 3930 1135 3921 1135 3982"/>
+                        </Shape>
+                        <String CONTENT="Asiatic, Chinese, or Russian origin, and consists of curves, spirals, and con-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l25" HPOS="1135" VPOS="4047" WIDTH="3538" HEIGHT="95" BASELINE="1135 4108 4673 4108" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4108 1135 4142 4669 4142 4673 4108 4669 4047 1135 4047 1135 4108"/>
+                        </Shape>
+                        <String CONTENT="ventionalized animals and plants. Only the enormous wooden kumiss goblets"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l26" HPOS="1127" VPOS="4142" WIDTH="3542" HEIGHT="130" BASELINE="1127 4229 4669 4229" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 4229 1127 4259 4664 4272 4669 4229 4669 4168 4517 4142 4513 4142 4508 4142 4504 4142 4473 4164 4421 4142 4417 4142 4413 4142 4408 4142 4361 4164 3684 4142 3680 4142 3463 4164 3368 4142 3364 4142 3359 4142 3216 4164 3160 4142 3156 4142 3151 4142 2947 4164 2752 4142 2748 4142 2744 4142 2674 4164 2406 4142 2401 4142 2397 4142 2310 4164 2258 4142 2254 4142 2250 4142 2245 4142 2167 4164 1994 4142 1989 4142 1773 4164 1682 4142 1677 4142 1673 4142 1669 4142 1664 4142 1634 4168 1339 4168 1283 4142 1278 4142 1274 4142 1127 4164 1127 4229"/>
+                        </Shape>
+                        <String CONTENT="and cups, from which the Yakut drink, and make sacrificial libations during"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l27" HPOS="1122" VPOS="4259" WIDTH="3547" HEIGHT="122" BASELINE="1127 4342 4669 4350" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 4342 1122 4372 4660 4381 4669 4350 4664 4290 4239 4290 4209 4264 4205 4264 4200 4264 4196 4264 2492 4281 2453 4259 2449 4259 2445 4259 2440 4259 1127 4277 1127 4342"/>
+                        </Shape>
+                        <String CONTENT="the religious kumiss festivals, are supplied with primitive technical ornamen-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l28" HPOS="1118" VPOS="4376" WIDTH="2705" HEIGHT="148" BASELINE="1122 4472 3823 4459" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4472 1122 4502 1790 4524 1794 4524 1799 4524 1842 4502 1924 4524 1929 4524 1933 4524 1937 4524 1942 4524 1942 4519 1963 4502 2848 4515 2852 4515 3130 4493 3407 4515 3411 4515 3416 4515 3420 4515 3455 4493 3767 4515 3771 4515 3776 4515 3823 4489 3823 4459 3810 4385 3039 4398 2991 4376 2986 4376 2982 4376 2978 4376 2973 4376 2947 4398 2895 4381 2891 4381 2887 4381 2882 4381 2826 4407 2462 4407 2189 4381 2184 4381 2180 4381 2093 4402 2037 4381 2033 4381 2028 4381 2024 4381 2020 4381 1985 4407 1851 4385 1846 4385 1738 4407 1469 4385 1465 4385 1460 4385 1391 4407 1257 4385 1252 4385 1118 4411 1122 4472"/>
+                        </Shape>
+                        <String CONTENT="tation, judging by the Yakut names of the carved figures.²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l29" HPOS="1348" VPOS="4502" WIDTH="3325" HEIGHT="117" BASELINE="1348 4589 4673 4589" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1348 4589 1348 4619 4673 4619 4673 4589 4673 4519 4643 4502 4638 4502 4634 4502 4630 4502 4625 4502 4582 4524 4539 4502 4534 4502 4530 4502 4526 4502 4430 4524 4257 4502 4252 4502 4040 4524 3971 4502 3966 4502 3962 4502 3958 4502 3901 4524 3823 4502 3819 4502 3815 4502 3810 4502 3763 4524 3559 4502 3554 4502 3442 4528 3216 4528 3190 4502 3186 4502 3182 4502 3177 4502 3173 4502 3125 4524 3095 4502 3091 4502 3086 4502 2904 4502 2900 4502 2895 4502 2891 4502 2861 4528 2661 4528 2635 4502 2631 4502 2627 4502 2622 4502 2466 4524 2423 4502 2419 4502 2414 4502 2197 4524 2089 4502 2085 4502 2080 4502 2011 4524 1348 4515 1348 4589"/>
+                        </Shape>
+                        <String CONTENT="When we speak of Koryak or Chukchee carvings, it should be added"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l30" HPOS="1122" VPOS="4619" WIDTH="3542" HEIGHT="143" BASELINE="1127 4710 4664 4701" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 4710 1127 4740 2739 4762 2744 4762 3099 4736 3806 4736 3845 4758 3849 4758 3854 4758 3858 4758 4660 4736 4664 4701 4656 4645 4304 4619 4300 4619 4153 4641 4118 4619 4114 4619 4109 4619 4105 4619 3958 4641 3845 4619 3841 4619 3702 4641 3641 4619 3637 4619 3632 4619 3628 4619 3624 4619 3593 4641 3407 4619 3403 4619 3398 4619 3316 4641 3195 4619 3190 4619 3065 4641 2982 4619 2978 4619 2973 4619 2969 4619 2874 4645 2783 4623 2778 4623 2774 4623 2770 4623 2696 4645 2115 4623 2111 4623 2106 4623 2054 4645 1946 4623 1942 4623 1751 4645 1625 4623 1621 4623 1326 4645 1166 4623 1161 4623 1157 4623 1153 4623 1122 4641 1127 4710"/>
+                        </Shape>
+                        <String CONTENT="that we refer to the Maritime people only. The Reindeer Koryak, with very"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l31" HPOS="1122" VPOS="4745" WIDTH="3547" HEIGHT="112" BASELINE="1122 4827 4669 4827" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4827 1122 4857 4669 4857 4669 4827 4669 4771 4539 4745 4534 4745 4530 4745 4469 4766 4361 4745 4356 4745 4352 4745 4291 4766 4010 4745 4005 4745 4001 4745 3949 4766 3372 4745 3368 4745 3364 4745 3359 4745 3329 4771 3060 4771 2913 4745 2908 4745 2904 4745 2848 4766 2787 4745 2783 4745 2778 4745 2774 4745 2705 4766 2401 4745 2397 4745 2393 4745 2388 4745 2358 4771 2102 4771 1894 4745 1890 4745 1885 4745 1807 4766 1630 4745 1625 4745 1304 4766 1157 4745 1153 4745 1148 4745 1144 4745 1122 4758 1122 4827"/>
+                        </Shape>
+                        <String CONTENT="few exceptions, have not developed that art. This is not due to the fact"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l32" HPOS="1127" VPOS="4888" WIDTH="3542" HEIGHT="91" BASELINE="1127 4944 4669 4944" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 4944 1127 4979 4669 4979 4669 4944 4669 4888 1127 4888 1127 4944"/>
+                        </Shape>
+                        <String CONTENT="that the reindeer-breeders have no æsthetic tastes, but to their lack of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l33" HPOS="1118" VPOS="4996" WIDTH="3546" HEIGHT="121" BASELINE="1122 5057 4664 5065" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5057 1118 5087 1348 5113 1352 5113 2700 5096 2895 5117 2900 5117 4660 5096 4664 5065 4660 5005 1122 4996 1122 5057"/>
+                        </Shape>
+                        <String CONTENT="necessary leisure. The Maritime Koryak, on the contrary, spend the winter"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l34" HPOS="1122" VPOS="5126" WIDTH="3538" HEIGHT="95" BASELINE="1122 5182 4660 5182" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5182 1122 5221 4656 5221 4660 5182 4656 5126 1122 5126 1122 5182"/>
+                        </Shape>
+                        <String CONTENT="almost idly in a more or less warm house, and have sufficient time to indulge"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l35" HPOS="1118" VPOS="5230" WIDTH="3542" HEIGHT="104" BASELINE="1122 5299 4660 5308" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5299 1118 5325 4651 5334 4660 5308 4656 5247 1122 5230 1122 5299"/>
+                        </Shape>
+                        <String CONTENT="in the pleasure derived from the art of carving. The same reason may be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l36" HPOS="1118" VPOS="5369" WIDTH="3542" HEIGHT="108" BASELINE="1118 5425 4660 5425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 5425 1118 5455 1755 5455 1838 5477 1842 5477 1846 5477 2080 5455 2245 5477 2250 5477 2254 5477 2336 5455 2497 5477 2501 5477 2505 5477 2592 5455 3156 5477 3160 5477 3390 5455 3802 5477 3806 5477 3919 5455 4660 5455 4660 5425 4660 5369 1118 5369 1118 5425"/>
+                        </Shape>
+                        <String CONTENT="advanced to explain why only the men engage in carving: the women are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l37" HPOS="1118" VPOS="5486" WIDTH="3542" HEIGHT="95" BASELINE="1118 5546 4660 5546" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 5546 1118 5581 4660 5581 4660 5546 4660 5486 1118 5486 1118 5546"/>
+                        </Shape>
+                        <String CONTENT="too busy with the household, and apply their æsthetic taste to the ornamen-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l38" HPOS="1114" VPOS="5577" WIDTH="1044" HEIGHT="130" BASELINE="1118 5668 2158 5655" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 5668 1118 5694 2132 5707 2137 5707 2141 5707 2145 5707 2145 5702 2150 5702 2158 5689 2158 5655 2150 5598 1491 5577 1486 5577 1482 5577 1430 5603 1148 5581 1144 5581 1140 5581 1135 5581 1114 5598 1118 5668"/>
+                        </Shape>
+                        <String CONTENT="tation of their dresses."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l39" HPOS="1335" VPOS="5715" WIDTH="3325" HEIGHT="126" BASELINE="1339 5789 4660 5776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4647 5715 1335 5715 1339 5789 1343 5841 1391 5819 2232 5837 2236 5837 2531 5815 4656 5815 4660 5776 4656 5754 4647 5715"/>
+                        </Shape>
+                        <String CONTENT="It is worth noting, that, among the Koryak carvings, we seldom find"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l40" HPOS="1109" VPOS="5815" WIDTH="3547" HEIGHT="117" BASELINE="1114 5906 4656 5897" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 5906 1114 5932 4651 5923 4656 5897 4647 5841 4244 5815 4239 5815 4131 5837 4079 5815 4075 5815 4070 5815 4066 5815 4062 5815 4031 5841 3689 5841 3602 5815 3598 5815 3593 5815 3203 5837 3026 5815 3021 5815 3017 5815 2952 5837 2887 5815 2882 5815 2878 5815 2874 5815 2869 5815 2835 5841 1144 5819 1140 5819 1135 5819 1131 5819 1109 5837 1114 5906"/>
+                        </Shape>
+                        <String CONTENT="figures of reindeer, and the few we do find are poorly executed. The con-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l41" HPOS="1114" VPOS="5949" WIDTH="3542" HEIGHT="113" BASELINE="1118 6014 4656 6027" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 6014 1114 6045 4647 6062 4656 6027 4651 5962 1118 5949 1118 6014"/>
+                        </Shape>
+                        <String CONTENT="clusion might be drawn from this, that fondness for carving developed among"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l42" HPOS="1309" VPOS="6166" WIDTH="3338" HEIGHT="108" BASELINE="1313 6222 4647 6244" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1313 6222 1309 6253 4638 6274 4647 6244 4643 6188 1313 6166 1313 6222"/>
+                        </Shape>
+                        <String CONTENT="¹ See Boas, Decorative Art of the Indians of the North Pacific Coast (Bull. Am. Mus. Nat. Hist., IX, p. 125)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l43" HPOS="1313" VPOS="6248" WIDTH="3330" HEIGHT="109" BASELINE="1317 6305 4643 6313" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1317 6305 1313 6344 4634 6357 4643 6313 4638 6257 1317 6248 1317 6305"/>
+                        </Shape>
+                        <String CONTENT="² See Jochelson, Kumiss Festivals of the Yakut and the Decoration of Kumiss Vessels (Boas Anniversary"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-315_l44" HPOS="1114" VPOS="6326" WIDTH="1517" HEIGHT="113" BASELINE="1118 6387 2631 6404" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 6387 1114 6422 2622 6439 2631 6404 2631 6344 1118 6326 1118 6387"/>
+                        </Shape>
+                        <String CONTENT="Volume, New-York, Stechert, 1906, pp. 257--271)."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

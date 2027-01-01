@@ -1,0 +1,182 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "156",
+   "second": {
+    "50": {
+     "read": "156",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "He said to Strong-One, “Here are reindeer for you, and here is water and"
+  },
+  "3": {
+   "text": "moss for them.” Strong-One went back in his boat to his own country. From"
+  },
+  "4": {
+   "text": "time to time he went to visit Creator. That’s all."
+  },
+  "5": {
+   "text": "Told by Kučāˊñin, a Reindeer Koryak woman, in camp",
+   "native": "Kučāˊñin",
+   "resolved": "č = c+U+030C | ā = a+U+0304 | ˊ = U+02CA | ñ = n+U+0303",
+   "doubt": {
+    "Kučāˊñin": "a-diacritic may be diaeresis (ä)"
+   },
+   "second": {
+    "24": {
+     "read": "by Kučāˊñin, a",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "on Chaibuga River, April, 1901."
+  },
+  "7": {
+   "text": "18. The Bear People."
+  },
+  "8": {
+   "text": "Creator (Tenantoˊmwᴀn) lived alone with his family. His sister Haˊna",
+   "native": "Tenantoˊmwᴀn Haˊna",
+   "resolved": "ˊ = U+02CA | ᴀ = U+1D00",
+   "meaning": {
+    "Tenantoˊmwᴀn": "Creator"
+   }
+  },
+  "9": {
+   "text": "also lived with him. Creator’s daughter Yiñeˊa-ñeˊut used to sew at night.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "10": {
+   "text": "She would not go to bed until sunrise. Once she kept on sewing until morning;"
+  },
+  "11": {
+   "text": "and when day came, she went outside. Suddenly she noticed a spark flying"
+  },
+  "12": {
+   "text": "near the edge of the forest. Heretofore she had never seen sparks there."
+  },
+  "13": {
+   "text": "“I shall go and see what it is,” she thought. She went, and found an under-"
+  },
+  "14": {
+   "text": "ground house. She entered, and saw a girl sitting there. She was black."
+  },
+  "15": {
+   "text": "The girl said, “Don’t talk loud: my brothers are asleep. They are cross;"
+  },
+  "16": {
+   "text": "and, if they wake up, you will have trouble.” Yiñeˊa-ñeˊut sat in the house",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "17": {
+   "text": "a little while. The girl gave her something to eat, and she went home. As"
+  },
+  "18": {
+   "text": "soon as she was gone, the girl struck her sleeping brothers over their legs,"
+  },
+  "19": {
+   "text": "and said, “While you were sleeping here, a girl was walking over your legs,"
+  },
+  "20": {
+   "text": "and you never heard anything.” Her brothers jumped up, and the oldest of"
+  },
+  "21": {
+   "text": "them said, “Give me a polar-bear skin.” They gave him the skin, and he"
+  },
+  "22": {
+   "text": "put it on. He turned into a polar bear, and ran in pursuit of Yiñeˊa-ñeˊut.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "23": {
+   "text": "Illaˊ saw that a bear was chasing after Yiñeˊa-ñeˊut, and shouted to",
+   "native": "Illaˊ Yiñeˊa-ñeˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "24": {
+   "text": "Emeˊmqut, “Go and save your sister from the bear!” Emeˊmqut came out,",
+   "native": "Emeˊmqut Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "25": {
+   "text": "took up an iron lance, ran after the bear, and killed it. When they pulled"
+  },
+  "26": {
+   "text": "off its skin, a nice-looking young man came out, and he married Yiñeˊa-ñeˊut.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "27": {
+   "text": "Kĭluˊ was envious of her cousin Yiñeˊa-ñeˊut, and wished to do the same",
+   "native": "Kĭluˊ Yiñeˊa-ñeˊut",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "28": {
+   "text": "as her cousin had done. She also did not sleep all night, and kept sewing"
+  },
+  "29": {
+   "text": "until morning. At sunrise she went out, and noticed the sparks that were"
+  },
+  "30": {
+   "text": "coming from the underground house at the edge of the forest. She went into"
+  },
+  "31": {
+   "text": "the house, and saw a girl, who said to her, “Don’t talk loud: my brothers"
+  },
+  "32": {
+   "text": "are cross.” She sat there a little while. The girl gave her food, and then"
+  },
+  "33": {
+   "text": "she went home. As soon as Kĭluˊ walked out, the girl woke up her brothers,",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA"
+  },
+  "34": {
+   "text": "and said to them, “Get up! A girl was again here; but I do not know"
+  },
+  "35": {
+   "text": "whether she is a human being or a kala. Let our dog-bear loose!” They",
+   "native": "kala"
+  },
+  "36": {
+   "text": "let loose their bear, which was black, and served them as a dog. Seeing"
+  },
+  "37": {
+   "text": "that a bear was pursuing Kĭluˊ, Emeˊmqut shouted to Illaˊ, “Go and save",
+   "native": "Kĭluˊ Emeˊmqut Illaˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA"
+  },
+  "38": {
+   "text": "your sister!” Illaˊ came out with a bone lance, and stabbed the bear. Kĭluˊ",
+   "native": "Illaˊ Kĭluˊ",
+   "resolved": "ˊ = U+02CA | ĭ = i+U+0306"
+  },
+  "39": {
+   "text": "expected that a suitor for her would come out of the bear; but they skinned"
+  },
+  "40": {
+   "text": "it, and nobody appeared. Yiñeˊa-ñeˊut’s husband said, “My brothers have let",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "second": {
+    "42": {
+     "read": "Yiñeˊa-ñeˊut’s",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

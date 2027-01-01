@@ -1,0 +1,177 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "630"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "are gathered in autumn. This plant grows on sloping sandy river-banks, and"
+  },
+  "3": {
+   "text": "often reaches the height of a man. The women cut it down with knives,"
+  },
+  "4": {
+   "text": "and carry it in sheaves to the villages. The grass is twisted into braids"
+  },
+  "5": {
+   "text": "(Fig. 153, a), and bunches of these are hung on sticks in the storehouse."
+  },
+  "6": {
+   "text": "The outer bark of the edible willow-herb¹ (Epilobium angustifolium) is"
+  },
+  "7": {
+   "text": "used for technical purposes. The pith is taken"
+  },
+  "8": {
+   "text": "out and used as food. Thread is twisted"
+  },
+  "9": {
+   "text": "from the bark in the same way as from nettle."
+  },
+  "10": {
+   "text": "The winter supplies of willow-herb are gathered"
+  },
+  "11": {
+   "text": "also in the fall, and are preserved in bunches"
+  },
+  "12": {
+   "text": "(Fig. 153, b):",
+   "as_printed": {
+    "(Fig. 153, b):": "a colon after the parenthesis"
+   },
+   "second": {
+    "50": {
+     "read": "(Fig. 153, b):",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "89": {
+     "read": "b):",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "The Koryak must have used nettle for"
+  },
+  "14": {
+   "text": "weaving before meeting with the Russians."
+  },
+  "15": {
+   "text": "From certain passages in Dittmar’s² book on"
+  },
+  "16": {
+   "text": "Kamchatka, the conclusion might be drawn"
+  },
+  "17": {
+   "text": "that the Russians had taught the Kamchadal"
+  },
+  "18": {
+   "text": "how to treat nettle for textile purposes; but"
+  },
+  "19": {
+   "text": "Krasheninnikoff and Steller, who wrote of"
+  },
+  "20": {
+   "text": "Kamchatka nearly a century before Dittmar,"
+  },
+  "21": {
+   "text": "speak of the use of nettle for nets and bas-"
+  },
+  "22": {
+   "text": "kets as a long-known industry of the Kam-"
+  },
+  "23": {
+   "text": "chadal.³"
+  },
+  "24": {
+   "text": "The Koryak women gather nettles also in"
+  },
+  "25": {
+   "text": "autumn, after the end of the fishing-season,"
+  },
+  "26": {
+   "text": "tie it into bunches, and hang it under the"
+  },
+  "27": {
+   "text": "storehouses to dry. In winter they work their"
+  },
+  "28": {
+   "text": "yarn. With their teeth they pull off the soft"
+  },
+  "29": {
+   "text": "fibres from the hard woody nettle-stems, pound"
+  },
+  "30": {
+   "text": "them with a stick until the fibres come apart,"
+  },
+  "31": {
+   "text": "and then twist these in the same way as they"
+  },
+  "32": {
+   "text": "do sinew-thread."
+  },
+  "33": {
+   "text": "I have already spoken of the use of sinew-"
+  },
+  "34": {
+   "text": "thread in sewing. For basket and bag weaving"
+  },
+  "35": {
+   "text": "or netting, strands are made of from four to six fibres, which are twisted"
+  },
+  "36": {
+   "text": "together. The spinning of the thread for weaving from these plant and sinew"
+  },
+  "37": {
+   "text": "¹ See p. 578."
+  },
+  "38": {
+   "text": "² Dittmar, Travel in Kamtschatka, pp. 160, 164, 363. It is quite possible that what Dittmar says does not"
+  },
+  "39": {
+   "text": "refer to the preparation of nettle by the Kamchadal in general, but to the endeavors of Zavoyko, Governor of"
+  },
+  "40": {
+   "text": "Kamchatka, to accustom them to an improved method of treatment by means of spinning-wheel and weaver’s loom."
+  },
+  "41": {
+   "text": "But from the passages referred to in Dittmar it is not quite clear that he wanted to speak only of improvements",
+   "second": {
+    "94": {
+     "read": "of improvements",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "42": {
+   "text": "in the Kamchadal method of manufacture. I do not know whether the better method introduced by the Russians",
+   "second": {
+    "95": {
+     "read": "Russians",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "43": {
+   "text": "has been preserved among the Kamchadal, but the Koryak employ even now the most primitive method of prepara-"
+  },
+  "44": {
+   "text": "tion of nettle."
+  },
+  "45": {
+   "text": "³ See Steller, pp. 83, 317; Krasheninnikoff, I, p. 332.",
+   "second": {
+    "83": {
+     "read": "innikoff, I, p. 332.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

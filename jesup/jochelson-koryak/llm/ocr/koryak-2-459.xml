@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-459.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-459.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-459" HPOS="1183" VPOS="1165" WIDTH="3555" HEIGHT="5252"><TextLine ID="mz_2-459_l1" HPOS="2354" VPOS="1183" WIDTH="1209" HEIGHT="108" BASELINE="2358 1256 3563 1248" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2358 1256 2358 1291 3559 1282 3563 1248 3550 1183 2354 1187 2358 1256"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l2" HPOS="4526" VPOS="1165" WIDTH="160" HEIGHT="130" BASELINE="4530 1256 4686 1248" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4656 1187 4608 1178 4569 1165 4543 1174 4526 1187 4530 1256 4530 1295 4686 1282 4686 1248 4682 1196 4656 1187"/>
+                        </Shape>
+                        <String CONTENT="787"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l3" HPOS="1192" VPOS="1386" WIDTH="3524" HEIGHT="104" BASELINE="1192 1456 4716 1456" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 1456 1192 1490 4716 1490 4716 1456 4716 1395 1192 1386 1192 1456"/>
+                        </Shape>
+                        <String CONTENT="Thus the dependence of Kamchatka on the Anadyr route was brought to a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l4" HPOS="1183" VPOS="1495" WIDTH="3533" HEIGHT="117" BASELINE="1187 1577 4716 1568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 1577 1187 1612 4712 1603 4716 1568 4708 1512 1239 1495 1235 1495 1231 1495 1183 1512 1187 1577"/>
+                        </Shape>
+                        <String CONTENT="close, and communication between the peninsula and Yakutsk was henceforth"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l5" HPOS="1187" VPOS="1612" WIDTH="1813" HEIGHT="134" BASELINE="1187 1698 3000 1698" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 1698 1187 1720 1257 1746 1261 1746 1265 1746 1517 1724 1959 1746 1963 1746 1968 1746 2037 1724 2111 1746 2115 1746 2119 1746 2124 1746 2197 1724 2336 1746 2341 1746 2345 1746 2419 1724 3000 1724 3000 1698 3000 1633 2930 1612 2926 1612 2921 1612 2189 1633 2080 1612 2076 1612 2072 1612 2024 1633 1946 1612 1942 1612 1937 1612 1933 1612 1868 1633 1734 1612 1729 1612 1725 1612 1721 1612 1721 1616 1699 1638 1526 1638 1478 1612 1473 1612 1469 1612 1465 1612 1421 1633 1378 1612 1374 1612 1369 1612 1187 1633 1187 1698"/>
+                        </Shape>
+                        <String CONTENT="carried on directly by way of Okhotsk."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l6" HPOS="1404" VPOS="1746" WIDTH="3317" HEIGHT="104" BASELINE="1404 1819 4721 1819" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 1819 1404 1850 4721 1850 4721 1819 4721 1759 1404 1746 1404 1819"/>
+                        </Shape>
+                        <String CONTENT="The discovery of a sea-route to Kamchatka gave an impetus to geo-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l7" HPOS="1183" VPOS="1850" WIDTH="3538" HEIGHT="134" BASELINE="1187 1945 4721 1936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 1945 1187 1984 4716 1984 4721 1936 4712 1871 2995 1850 2991 1850 2986 1850 2943 1871 1391 1854 1387 1854 1183 1876 1187 1945"/>
+                        </Shape>
+                        <String CONTENT="graphical explorations in Bering Sea. In 1726 the first expedition of Bering"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l8" HPOS="1187" VPOS="1971" WIDTH="3529" HEIGHT="117" BASELINE="1192 2058 4716 2049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 2058 1192 2088 4712 2084 4716 2049 4708 1993 2995 1971 2991 1971 2830 1993 1556 1975 1552 1975 1187 1997 1192 2058"/>
+                        </Shape>
+                        <String CONTENT="was undertaken, followed by a second in 1737-45. In the interval between"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l9" HPOS="1187" VPOS="2114" WIDTH="3529" HEIGHT="96" BASELINE="1187 2179 4716 2179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2179 1187 2210 4716 2210 4716 2179 4716 2114 1187 2114 1187 2179"/>
+                        </Shape>
+                        <String CONTENT="these expeditions, which were scientific in character and had no direct relation"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l10" HPOS="1183" VPOS="2201" WIDTH="3408" HEIGHT="126" BASELINE="1187 2283 4591 2296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2283 1183 2314 4582 2327 4591 2296 4591 2236 4543 2210 4539 2210 4534 2210 4530 2210 4447 2231 4395 2210 4391 2210 4387 2210 4144 2231 4027 2210 4023 2210 4018 2210 3971 2231 3901 2210 3897 2210 3893 2210 3888 2210 3884 2210 3854 2236 3602 2236 3368 2205 3364 2205 3359 2205 3303 2227 2939 2205 2934 2205 2783 2227 2731 2205 2726 2205 2722 2205 2718 2205 2648 2227 2601 2205 2596 2205 2592 2205 2462 2227 2310 2201 2306 2201 2302 2201 2219 2223 2054 2201 2050 2201 2046 2201 1985 2223 1838 2201 1833 2201 1716 2223 1656 2201 1651 2201 1647 2201 1643 2201 1638 2201 1604 2223 1382 2201 1378 2201 1187 2218 1187 2283"/>
+                        </Shape>
+                        <String CONTENT="to the Administration of Kamchatka, the Kamchadal were finally subdued."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l11" HPOS="1400" VPOS="2344" WIDTH="3321" HEIGHT="117" BASELINE="1404 2409 4721 2418" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 2409 1400 2444 1421 2461 1426 2461 1430 2461 1434 2461 4716 2444 4721 2418 4716 2357 1404 2344 1404 2409"/>
+                        </Shape>
+                        <String CONTENT="During the same period, military operations were carried on against"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l12" HPOS="1183" VPOS="2448" WIDTH="3525" HEIGHT="117" BASELINE="1187 2535 4708 2530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2535 1187 2565 4703 2565 4708 2530 4695 2461 3780 2470 3723 2448 3719 2448 3715 2448 3710 2448 3628 2470 3502 2448 3498 2448 3494 2448 3489 2448 3459 2474 3078 2474 3017 2448 3013 2448 3008 2448 2891 2470 2670 2448 2666 2448 2501 2470 2098 2448 2093 2448 2089 2448 2028 2470 1963 2448 1959 2448 1955 2448 1764 2470 1734 2448 1729 2448 1725 2448 1426 2448 1421 2448 1417 2448 1339 2470 1235 2448 1231 2448 1226 2448 1222 2448 1183 2465 1187 2535"/>
+                        </Shape>
+                        <String CONTENT="the Koryak and Chukchee. Thus, in 1720, Kharitonov, a boyar-son,¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l13" HPOS="1187" VPOS="2595" WIDTH="3534" HEIGHT="91" BASELINE="1187 2656 4721 2656" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2656 1187 2686 4721 2686 4721 2656 4721 2595 1187 2595 1187 2656"/>
+                        </Shape>
+                        <String CONTENT="started out from Kamchatka with sixty Cossacks and cannons to punish the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l14" HPOS="1187" VPOS="2691" WIDTH="3534" HEIGHT="130" BASELINE="1187 2777 4721 2777" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2777 1187 2821 4721 2803 4721 2777 4721 2717 4508 2691 4504 2691 4378 2712 4335 2691 4330 2691 4326 2691 4322 2691 4231 2712 4140 2691 4135 2691 4131 2691 3945 2712 3411 2691 3407 2691 3281 2712 3186 2691 3182 2691 3177 2691 3173 2691 3169 2691 3130 2717 2800 2717 2731 2691 2726 2691 2722 2691 2718 2691 2657 2712 2553 2691 2549 2691 2427 2712 2245 2691 2241 2691 2236 2691 2189 2712 2085 2691 2080 2691 1933 2712 1604 2691 1599 2691 1491 2712 1413 2691 1408 2691 1404 2691 1187 2712 1187 2777"/>
+                        </Shape>
+                        <String CONTENT="people of Pallan, who had refused to pay the tribute. The Pallantsi did not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l15" HPOS="1187" VPOS="2834" WIDTH="3525" HEIGHT="108" BASELINE="1187 2894 4712 2894" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2894 1187 2925 4708 2942 4712 2894 4712 2834 1187 2834 1187 2894"/>
+                        </Shape>
+                        <String CONTENT="offer resistance, and received the Cossacks with pretended humility. During"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l16" HPOS="1187" VPOS="2929" WIDTH="3529" HEIGHT="117" BASELINE="1187 3016 4716 3016" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3016 1187 3046 4716 3046 4716 3016 4716 2955 3927 2929 3923 2929 3810 2951 3758 2929 3754 2929 3750 2929 3624 2951 3485 2929 3481 2929 3355 2951 3290 2929 3286 2929 3281 2929 3177 2951 3108 2929 3104 2929 3099 2929 2973 2951 2913 2929 2908 2929 2904 2929 2900 2929 2895 2929 2865 2955 2601 2955 2449 2929 2445 2929 2440 2929 2375 2951 2189 2929 2184 2929 2180 2929 2176 2929 2145 2955 1907 2955 1734 2929 1729 2929 1725 2929 1638 2951 1469 2929 1465 2929 1296 2951 1244 2929 1239 2929 1235 2929 1231 2929 1187 2951 1187 3016"/>
+                        </Shape>
+                        <String CONTENT="the night, however, they fell upon the sleeping Cossacks, killed Kharitonov"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l17" HPOS="1187" VPOS="3050" WIDTH="3534" HEIGHT="117" BASELINE="1187 3137 4721 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3137 1187 3167 4721 3167 4721 3137 4721 3076 4513 3050 4508 3050 4395 3072 3611 3050 3606 3050 3602 3050 3598 3050 3567 3072 3416 3050 3411 3050 3151 3072 3086 3050 3082 3050 3078 3050 3073 3050 3000 3076 2575 3076 2393 3050 2388 3050 2384 3050 2319 3072 2197 3050 2193 3050 2067 3072 1963 3050 1959 3050 1955 3050 1950 3050 1920 3072 1699 3050 1695 3050 1690 3050 1612 3072 1486 3050 1482 3050 1478 3050 1395 3072 1335 3050 1330 3050 1326 3050 1187 3072 1187 3137"/>
+                        </Shape>
+                        <String CONTENT="and nine Cossacks with their spears, and wounded fourteen. The survivors"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l18" HPOS="1183" VPOS="3167" WIDTH="3538" HEIGHT="130" BASELINE="1187 3258 4721 3250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3258 1187 3297 4716 3276 4721 3250 4712 3189 2952 3167 2947 3167 2826 3189 1300 3172 1296 3172 1183 3193 1187 3258"/>
+                        </Shape>
+                        <String CONTENT="gained the upper hand of their assailants, and avenged the death of their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l19" HPOS="1192" VPOS="3315" WIDTH="3529" HEIGHT="90" BASELINE="1192 3375 4721 3375" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3375 1192 3405 4721 3405 4721 3375 4721 3315 1192 3315 1192 3375"/>
+                        </Shape>
+                        <String CONTENT="comrades by annihilating the entire village. At about the same time another"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l20" HPOS="1192" VPOS="3405" WIDTH="3529" HEIGHT="122" BASELINE="1192 3496 4721 3496" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3496 1192 3527 4721 3527 4721 3496 4721 3431 4539 3431 4508 3405 4504 3405 4500 3405 4495 3405 4491 3405 4395 3427 4278 3405 4274 3405 4270 3405 4226 3427 4079 3405 4075 3405 4070 3405 3975 3427 3364 3405 3359 3405 3355 3405 3351 3405 3320 3431 2800 3431 2770 3405 2765 3405 2761 3405 2562 3405 2557 3405 2410 3427 2223 3405 2219 3405 2093 3427 1976 3405 1972 3405 1968 3405 1898 3427 1829 3405 1825 3405 1820 3405 1816 3405 1812 3405 1790 3427 1764 3405 1760 3405 1755 3405 1543 3405 1539 3405 1534 3405 1456 3427 1252 3405 1248 3405 1244 3405 1192 3427 1192 3496"/>
+                        </Shape>
+                        <String CONTENT="chief official in Kamchatka, Triffonov, was subjugating the Koryak villages"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l21" HPOS="1192" VPOS="3535" WIDTH="3529" HEIGHT="109" BASELINE="1196 3605 4721 3613" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 3605 1192 3635 4712 3644 4721 3613 4716 3553 1196 3535 1196 3605"/>
+                        </Shape>
+                        <String CONTENT="Poqač, Oklansk, and Kamenskoye; but the most important military expedition"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l22" HPOS="1192" VPOS="3652" WIDTH="3533" HEIGHT="109" BASELINE="1196 3726 4725 3735" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 3726 1192 3752 4716 3761 4725 3735 4716 3652 1196 3661 1196 3726"/>
+                        </Shape>
+                        <String CONTENT="was formed in 1727, in accordance with an imperial ukaz, the Cossack chief"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l23" HPOS="1192" VPOS="3761" WIDTH="3529" HEIGHT="121" BASELINE="1196 3843 4721 3852" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 3843 1192 3873 4712 3882 4721 3852 4716 3791 3862 3765 3858 3765 3854 3765 3776 3787 3684 3765 3680 3765 3676 3765 3671 3765 3580 3787 3520 3765 3515 3765 3511 3765 3507 3765 3502 3765 3468 3787 3424 3765 3420 3765 3416 3765 3411 3765 3351 3787 3303 3765 3299 3765 3294 3765 3290 3765 3234 3787 3108 3765 3104 3765 3004 3787 2965 3761 2960 3761 2956 3761 2952 3761 2947 3761 2856 3787 2510 3787 2462 3761 2458 3761 2453 3761 2449 3761 2401 3782 2267 3761 2263 3761 2258 3761 2206 3782 2176 3761 2171 3761 2167 3761 2163 3761 1998 3782 1955 3761 1950 3761 1946 3761 1942 3761 1890 3782 1734 3761 1729 3761 1725 3761 1630 3787 1369 3787 1339 3761 1335 3761 1330 3761 1326 3761 1196 3778 1196 3843"/>
+                        </Shape>
+                        <String CONTENT="Afanassy Shestakoff being in command. He had for his first-lieutenant Cap-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l24" HPOS="1187" VPOS="3904" WIDTH="3521" HEIGHT="112" BASELINE="1192 3964 4708 3973" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3964 1187 3990 1300 4016 1304 4016 4703 4003 4708 3973 4703 3912 1192 3904 1192 3964"/>
+                        </Shape>
+                        <String CONTENT="tain Pavlutsky, who was famous for his courage and administrative ability."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l25" HPOS="1192" VPOS="3999" WIDTH="3520" HEIGHT="143" BASELINE="1196 4081 4712 4094" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4081 1192 4116 1213 4134 1218 4134 1222 4134 1226 4138 1547 4138 1547 4134 1552 4134 1556 4134 1582 4112 1612 4134 1617 4134 1621 4134 1625 4134 1777 4112 2206 4134 2210 4134 2215 4134 2271 4112 2393 4138 2397 4138 2401 4138 2488 4116 2770 4138 2774 4138 2778 4138 2869 4116 3962 4142 3966 4142 3971 4142 3975 4142 4001 4121 4079 4142 4083 4142 4088 4142 4092 4142 4153 4121 4413 4142 4417 4142 4421 4142 4473 4121 4703 4121 4712 4094 4712 4029 4677 4008 4673 4008 4669 4008 4664 4008 4504 4029 4265 4008 4261 4008 4257 4008 4192 4029 4161 4008 4157 4008 4153 4008 4148 4008 3619 4029 3424 4003 3420 4003 3416 4003 3364 4025 2566 4003 2562 4003 2375 4025 2345 3999 2341 3999 2336 3999 2332 3999 2328 3999 2267 4021 2154 3999 2150 3999 1196 4012 1196 4081"/>
+                        </Shape>
+                        <String CONTENT="Having left Yakutsk, they divided into two parties. One of them, with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l26" HPOS="1192" VPOS="4142" WIDTH="3529" HEIGHT="104" BASELINE="1192 4212 4721 4212" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 4212 1192 4246 4721 4246 4721 4212 4721 4151 1192 4142 1192 4212"/>
+                        </Shape>
+                        <String CONTENT="Pavlutsky in command, proceeded northward by way of Nishne-Kolymsk to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l27" HPOS="1192" VPOS="4268" WIDTH="3520" HEIGHT="100" BASELINE="1192 4329 4712 4329" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 4329 1192 4368 4712 4368 4712 4329 4712 4268 1192 4268 1192 4329"/>
+                        </Shape>
+                        <String CONTENT="the Anadyr; the other, under Shestakoff himself, moved eastward to Okhotsk."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l28" HPOS="1187" VPOS="4381" WIDTH="3534" HEIGHT="99" BASELINE="1192 4446 4721 4454" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 4446 1187 4472 4712 4480 4721 4454 4716 4385 1192 4381 1192 4446"/>
+                        </Shape>
+                        <String CONTENT="Shestakoff had about four hundred Cossacks and a number of sailors, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l29" HPOS="1192" VPOS="4485" WIDTH="2107" HEIGHT="117" BASELINE="1192 4567 3299 4567" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 4567 1192 4602 3299 4602 3299 4567 3299 4511 3164 4485 3160 4485 3047 4506 3021 4485 3017 4485 3013 4485 3008 4485 2809 4506 2739 4485 2735 4485 2731 4485 2726 4485 2661 4511 2254 4511 2202 4485 2197 4485 2193 4485 2189 4485 2119 4506 2007 4485 2002 4485 1998 4485 1942 4506 1803 4485 1799 4485 1530 4506 1478 4485 1473 4485 1469 4485 1465 4485 1460 4485 1460 4489 1439 4506 1382 4485 1378 4485 1374 4485 1192 4506 1192 4567"/>
+                        </Shape>
+                        <String CONTENT="carried materials for the construction of ships."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l30" HPOS="1408" VPOS="4606" WIDTH="3317" HEIGHT="117" BASELINE="1408 4693 4725 4693" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 4693 1408 4723 4725 4723 4725 4693 4725 4632 4539 4632 4513 4606 4508 4606 4504 4606 4500 4606 4495 4606 4447 4632 4218 4632 4192 4606 4187 4606 4183 4606 4179 4606 4174 4606 4079 4628 3893 4606 3888 4606 3771 4628 3494 4606 3489 4606 3182 4628 3060 4606 3056 4606 2891 4628 2865 4606 2861 4606 2856 4606 2562 4606 2557 4606 2553 4606 2549 4606 2518 4632 2267 4632 2236 4606 2232 4606 2228 4606 2223 4606 2219 4606 2128 4628 1408 4619 1408 4693"/>
+                        </Shape>
+                        <String CONTENT="In the autumn of 1729, Shestakoff boarded his two ships and started out"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l31" HPOS="1183" VPOS="4740" WIDTH="3538" HEIGHT="113" BASELINE="1187 4801 4721 4810" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4801 1183 4836 1209 4853 1213 4853 1218 4853 1222 4853 4716 4836 4721 4810 4716 4749 1187 4740 1187 4801"/>
+                        </Shape>
+                        <String CONTENT="from Okhotsk northward, without awaiting the arrival of all his men. As"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l32" HPOS="1187" VPOS="4862" WIDTH="3529" HEIGHT="112" BASELINE="1192 4922 4716 4931" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 4922 1187 4953 1213 4970 1218 4970 1222 4970 1226 4970 2934 4953 2960 4974 2965 4974 2969 4974 2973 4974 4712 4953 4716 4931 4712 4870 1192 4862 1192 4922"/>
+                        </Shape>
+                        <String CONTENT="the season was advanced, he could travel by sea only to Tauysk. From"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l33" HPOS="1187" VPOS="4974" WIDTH="3534" HEIGHT="104" BASELINE="1192 5035 4721 5048" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5035 1187 5065 4712 5078 4721 5048 4716 4983 1192 4974 1192 5035"/>
+                        </Shape>
+                        <String CONTENT="there he continued his course northward on sledges. He successfully traversed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l34" HPOS="1187" VPOS="5091" WIDTH="3529" HEIGHT="122" BASELINE="1192 5156 4716 5174" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5156 1187 5191 1213 5208 1218 5208 1222 5208 1226 5213 4712 5213 4716 5174 4712 5109 1192 5091 1192 5156"/>
+                        </Shape>
+                        <String CONTENT="the thinly populated strip of coast between Tauysk and the Gishiga River,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l35" HPOS="1183" VPOS="5191" WIDTH="3538" HEIGHT="126" BASELINE="1187 5278 4721 5291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5278 1183 5304 4712 5317 4721 5291 4716 5230 4153 5204 4148 5204 4144 5204 4075 5230 3819 5230 3789 5204 3784 5204 3780 5204 3776 5204 3420 5221 3346 5200 3342 5200 3338 5200 3333 5200 3247 5221 2856 5200 2852 5200 2848 5200 2761 5221 2705 5200 2700 5200 2696 5200 2692 5200 2687 5200 2653 5226 2423 5226 2367 5195 2362 5195 2358 5195 2245 5217 1660 5195 1656 5195 1513 5217 1187 5191 1187 5278"/>
+                        </Shape>
+                        <String CONTENT="inflicting inhuman atrocities on the Koryak, who refused, or rather were not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l36" HPOS="1187" VPOS="5338" WIDTH="3529" HEIGHT="113" BASELINE="1192 5399 4716 5412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5399 1187 5429 1213 5451 1218 5451 1222 5451 1226 5451 1447 5429 1552 5451 1556 5451 1560 5451 1565 5451 1591 5429 1630 5451 1634 5451 1638 5451 1833 5429 2371 5451 2375 5451 4712 5447 4716 5412 4712 5351 1192 5338 1192 5399"/>
+                        </Shape>
+                        <String CONTENT="able, to pay their tribute in furs. On penetrating farther northeastward,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l37" HPOS="1187" VPOS="5460" WIDTH="3534" HEIGHT="99" BASELINE="1187 5529 4721 5529" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5529 1187 5559 4721 5559 4721 5529 4721 5468 1187 5460 1187 5529"/>
+                        </Shape>
+                        <String CONTENT="however, he soon discovered that he would not be able to cope with the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l38" HPOS="1187" VPOS="5564" WIDTH="3538" HEIGHT="134" BASELINE="1187 5646 4725 5646" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5646 1187 5672 1304 5698 1309 5698 1439 5676 1664 5698 1669 5698 1829 5676 2054 5698 2059 5698 2063 5698 2158 5676 4682 5698 4686 5698 4690 5698 4695 5698 4725 5672 4725 5646 4721 5590 4192 5590 4161 5564 4157 5564 4153 5564 4148 5564 4144 5564 4092 5585 4044 5564 4040 5564 4036 5564 4031 5564 3936 5585 3710 5564 3706 5564 3585 5585 3494 5564 3489 5564 3485 5564 3290 5585 3112 5564 3108 5564 3104 5564 3013 5585 2908 5564 2904 5564 2900 5564 2835 5585 2804 5564 2800 5564 2796 5564 2791 5564 2787 5564 2692 5585 2471 5564 2466 5564 2462 5564 2388 5585 2258 5564 2254 5564 2250 5564 2176 5585 1976 5564 1972 5564 1968 5564 1877 5585 1187 5577 1187 5646"/>
+                        </Shape>
+                        <String CONTENT="large villages along the shore of the Bay of Penshina, and the numerous"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l39" HPOS="1196" VPOS="5681" WIDTH="3529" HEIGHT="117" BASELINE="1196 5767 4725 5767" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5767 1196 5798 4725 5798 4725 5767 4725 5707 4560 5681 4556 5681 4456 5702 4400 5681 4395 5681 4391 5681 4283 5702 4174 5681 4170 5681 4166 5681 4118 5702 3962 5681 3958 5681 3953 5681 3949 5681 3919 5702 3888 5681 3884 5681 3880 5681 3875 5681 3871 5681 3815 5707 3320 5707 3286 5681 3281 5681 3277 5681 3273 5681 3268 5681 3199 5702 3138 5681 3134 5681 3130 5681 3125 5681 3069 5702 3017 5681 3013 5681 3008 5681 2822 5702 2718 5681 2713 5681 2570 5702 2423 5681 2137 5681 2132 5681 2128 5681 2124 5681 2093 5702 1933 5681 1929 5681 1196 5689 1196 5767"/>
+                        </Shape>
+                        <String CONTENT="bands of Reindeer Koryak. His original plan was to subdue the Maritime"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l40" HPOS="1192" VPOS="5793" WIDTH="3524" HEIGHT="135" BASELINE="1196 5880 4716 5893" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5880 1192 5906 4708 5928 4716 5893 4712 5828 4560 5802 4556 5802 4552 5802 4500 5824 4369 5802 4365 5802 4027 5824 3658 5802 3654 5802 3650 5802 3563 5824 3476 5798 3472 5798 3468 5798 3463 5798 3411 5819 3368 5798 3364 5798 3359 5798 3190 5819 3078 5798 3073 5798 3069 5798 3004 5819 2934 5798 2930 5798 2926 5798 2921 5798 2917 5798 2882 5819 2544 5798 2540 5798 2536 5798 2449 5819 2371 5793 2367 5793 2362 5793 2197 5815 2015 5793 2011 5793 2007 5793 1924 5815 1812 5793 1807 5793 1803 5793 1751 5815 1695 5793 1690 5793 1686 5793 1682 5793 1612 5815 1491 5793 1486 5793 1482 5793 1430 5815 1196 5806 1196 5880"/>
+                        </Shape>
+                        <String CONTENT="Koryak of the Bay of Penshina and the Reindeer Koryak of the interior;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l41" HPOS="1187" VPOS="5936" WIDTH="3534" HEIGHT="122" BASELINE="1192 5997 4721 6006" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5997 1187 6027 1651 6053 1656 6053 2917 6036 3082 6058 3086 6058 4716 6036 4721 6006 4716 5945 1192 5936 1192 5997"/>
+                        </Shape>
+                        <String CONTENT="then to operate against the Alutor Koryak; and from there to proceed to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l42" HPOS="1391" VPOS="6144" WIDTH="3338" HEIGHT="113" BASELINE="1395 6201 4729 6222" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 6201 1391 6235 4721 6257 4729 6222 4725 6166 1395 6144 1395 6201"/>
+                        </Shape>
+                        <String CONTENT="¹ The “boyare” (sing. boyarin) constituted the highest class of the Russian aristocracy forming the council of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l43" HPOS="1187" VPOS="6235" WIDTH="3551" HEIGHT="96" BASELINE="1192 6292 4738 6300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 6292 1187 6322 4729 6331 4738 6300 4738 6240 1192 6235 1192 6292"/>
+                        </Shape>
+                        <String CONTENT="the Czars of the period before Peter the Great. “Boyar-sons” or “boyar-children” formed a lower class of the no-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-459_l44" HPOS="1187" VPOS="6318" WIDTH="3213" HEIGHT="99" BASELINE="1192 6374 4400 6383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 6374 1187 6409 4391 6417 4400 6383 4395 6326 1192 6318 1192 6374"/>
+                        </Shape>
+                        <String CONTENT="bility. They were chiefly descendants of the “boyare,” who had not attained the rank of the boyar class."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

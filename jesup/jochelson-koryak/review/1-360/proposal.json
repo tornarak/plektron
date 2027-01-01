@@ -1,0 +1,187 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "316"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "120. Big-Raven and the Stone-Pine Cone.*",
+   "second": {
+    "92": {
+     "read": "Cone.*",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "Big-Raven (Qutkɪnn˙aˊqu) went to the woods, and, finding a stone-pine",
+   "native": "Qutkɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "Qutkɪnn˙aˊqu": "Big-Raven"
+   },
+   "as_printed": {
+    "Qutkɪnn˙aˊqu": "the scan shows t, not i"
+   },
+   "second": {
+    "24": {
+     "read": "(Qutkɪnn˙aˊqu)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "cone, pounded it with a stone. “Hɪk añañaˊ! hɪk añañaˊ!”¹ Out of the cone",
+   "native": "Hɪk añañaˊ hɪk añañaˊ",
+   "resolved": "ɪ = U+026A | ñ = n+U+0303 | ˊ = U+02CA",
+   "second": {
+    "72": {
+     "read": "añañaˊ!”¹",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "came a girl with a head like a copper teapot. Big-Raven said, “Oh! what"
+  },
+  "6": {
+   "text": "a pretty little girl!” — “Do you say that I am pretty? Mamma says, ‘Come"
+  },
+  "7": {
+   "text": "into the house.’” The house was a twisted stone-pine, and the sleeping-room"
+  },
+  "8": {
+   "text": "was in the hollow of the bough. He entered the house. “I am very hungry.” —",
+   "second": {
+    "75": {
+     "read": "“I am",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "“Open the old woman’s abdomen.” He opened it and looked in. Behold! it"
+  },
+  "10": {
+   "text": "was full of the meat of a mountain-sheep, all nice and fat. He fell to eating,"
+  },
+  "11": {
+   "text": "choked himself, and died. That’s all."
+  },
+  "12": {
+   "text": "Told in the village of Tɪˊḷḷɪran.",
+   "native": "Tɪˊḷḷɪran",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ḷ = l+U+0323"
+  },
+  "13": {
+   "text": "121. Big-Raven and Excrement-Woman.*",
+   "second": {
+    "76": {
+     "read": "Excrement-Woman.*",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "14": {
+   "text": "Big-Raven (Qutkɪnn˙aˊqu) went to peel alder-bark. While working, he",
+   "native": "Qutkɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "Qutkɪnn˙aˊqu": "Big-Raven"
+   },
+   "as_printed": {
+    "Qutkɪnn˙aˊqu": "the scan shows t, not i"
+   },
+   "second": {
+    "25": {
+     "read": "(Qutkɪnn˙aˊqu)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "wanted to ease himself: so he sat down, and excreted three pieces, — one"
+  },
+  "16": {
+   "text": "large and two small ones. “Oh!” he said, “a bear-mother with two cubs is"
+  },
+  "17": {
+   "text": "pursuing me.” He cried to the people of his house, “There! a she-bear is"
+  },
+  "18": {
+   "text": "pursuing me. Bring weapons for defence!” One brought a spear; another,"
+  },
+  "19": {
+   "text": "a rifle. “Where is the she-bear?” But there was only a piece of excrement."
+  },
+  "20": {
+   "text": "Next morning Big-Raven went again to get alder-bark, and again he"
+  },
+  "21": {
+   "text": "wanted to defecate. This time he excreted only one large, thick piece. “There!”"
+  },
+  "22": {
+   "text": "he said, “I gave birth to a nice, pretty woman. I will take her for my wife.” —"
+  },
+  "23": {
+   "text": "“Mitiˊ!” cried he. “What is the matter?” — “I have a nice young woman,",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "24": {
+   "text": "and I am going to take her for my wife.” — “Better let Emeˊmqut take her.” —",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "25": {
+   "text": "“No, no! I will take her myself, because she is very pretty.” — “All right!"
+  },
+  "26": {
+   "text": "take her.”"
+  },
+  "27": {
+   "text": "He put the excrement-woman on his sledge. On the way he kept turning"
+  },
+  "28": {
+   "text": "to her, and every now and then kissing her on her mouth. When he reached"
+  },
+  "29": {
+   "text": "home, he shouted to his wife, “Make the house clean. I have brought my"
+  },
+  "30": {
+   "text": "young bride!” Then he grew angry, and cried, “Why has the house such a"
+  },
+  "31": {
+   "text": "bad smell? How can my wife live here? Ugh! what a stench! I had best"
+  },
+  "32": {
+   "text": "take her to the reindeer-breeders.”"
+  },
+  "33": {
+   "text": "He brought from the storehouse the best of meat, and gave it to the"
+  },
+  "34": {
+   "text": "excrement-woman. Then he took her into the house. She began to melt;"
+  },
+  "35": {
+   "text": "and the smell in the house grew still more offensive. “This is your children’s"
+  },
+  "36": {
+   "text": "doings! They are dirtying the house all over. Put them out of here!”"
+  },
+  "37": {
+   "text": "Mitiˊ looked more closely, and saw that the woman was made of excrement.",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "38": {
+   "text": "¹ Interjection."
+  }
+ }
+}

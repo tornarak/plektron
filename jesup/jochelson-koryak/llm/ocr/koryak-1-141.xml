@@ -1,0 +1,172 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-141.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-141.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-rows">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>rows joined, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: rule; step: harness lines predict; label: rows joined; version: 1; in.lines_found: 24; in.words_missed: 1; in.lines_joined: 16</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-141" HPOS="1300" VPOS="1054" WIDTH="3529" HEIGHT="2225"><TextLine ID="mz_1-141_l1" HPOS="2441" VPOS="1054" WIDTH="2338" HEIGHT="129" BASELINE="2445 1133 3666 1120 4708 1150 4779 1141" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3659 1096 3650 1054 2462 1062 2441 1079 2445 1133 2445 1162 3666 1150 3666 1120 3662 1112 3660 1102 4701 1108 4708 1150 4708 1183 4779 1183 4779 1141 4762 1062 4737 1062 4695 1070 4700 1102 3659 1096"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK. 99"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-141_l2" HPOS="1533" VPOS="1250" WIDTH="2137" HEIGHT="145" BASELINE="1537 1333 3670 1341" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1537 1333 1533 1362 1808 1391 1812 1395 2466 1395 2466 1391 2591 1370 2804 1395 2808 1395 2812 1395 2858 1375 3087 1395 3091 1395 3666 1370 3670 1341 3658 1254 3604 1275 3558 1254 3554 1254 3550 1254 2808 1275 2754 1254 2750 1254 2745 1254 2741 1254 2679 1275 2608 1250 2604 1250 2600 1250 2595 1250 2512 1270 2400 1250 2395 1250 2266 1270 2145 1250 2141 1250 2037 1275 1716 1275 1695 1254 1695 1250 1691 1250 1687 1250 1683 1250 1537 1266 1537 1333"/>
+                        </Shape>
+                        <String CONTENT="“Wuˊtɪna g̣ɪñkɪnaˊyit, tiˊtkɪtit, aᵋttaˊpil tᴇˊñtɪñin.”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-141_l3" HPOS="1641" VPOS="1375" WIDTH="2038" HEIGHT="112" BASELINE="1645 1437 2483 1441 2558 1441 3679 1437" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2481 1409 2479 1387 1645 1383 1645 1437 1641 1454 1695 1483 1700 1483 1704 1487 1825 1487 1825 1483 1829 1483 1833 1483 1833 1479 1858 1458 2400 1483 2404 1483 2408 1483 2479 1454 2483 1441 2481 1415 2556 1415 2558 1441 2558 1466 3195 1487 3200 1487 3204 1487 3208 1487 3208 1483 3229 1466 3320 1487 3325 1487 3675 1462 3679 1437 3666 1375 2554 1387 2556 1409 2481 1409"/>
+                        </Shape>
+                        <String CONTENT="“This in thy side, Sun, a little dog (I) delivered.”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-141_l4" HPOS="1516" VPOS="1516" WIDTH="3300" HEIGHT="150" BASELINE="1520 1620 4816 1604" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4808 1575 4770 1520 4758 1516 4754 1516 4750 1516 4745 1516 4658 1545 4337 1545 4270 1516 4266 1516 4262 1516 3975 1545 3920 1520 3916 1520 3912 1520 3908 1520 3812 1550 3595 1550 3529 1520 3525 1520 3520 1520 3516 1520 3454 1545 3387 1520 3383 1520 3379 1520 3091 1554 2995 1554 2962 1525 2958 1525 2954 1525 2616 1525 2612 1525 2608 1525 2604 1525 2575 1550 2508 1525 2504 1525 2500 1525 2337 1550 2208 1529 2204 1529 2200 1529 2195 1529 2162 1554 2066 1529 2062 1529 2058 1529 2054 1529 1983 1554 1912 1529 1908 1529 1904 1529 1900 1529 1833 1550 1787 1529 1783 1529 1779 1529 1654 1554 1516 1541 1520 1620 1520 1645 1925 1666 1929 1666 4816 1633 4816 1604 4812 1545 4808 1541 4808 1575"/>
+                        </Shape>
+                        <String CONTENT="In Kuel, the Koryak Qaiviˊlok smeared the guardian of the nets with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-141_l5" HPOS="1300" VPOS="1645" WIDTH="2625" HEIGHT="121" BASELINE="1304 1733 3925 1725" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 1733 1304 1766 3920 1758 3925 1725 3916 1670 3645 1645 3641 1645 3525 1666 3491 1645 3487 1645 3483 1645 3479 1645 3475 1645 3470 1645 3445 1670 3270 1670 3183 1645 3179 1645 3175 1645 2954 1666 2904 1645 2900 1645 2895 1645 2891 1645 2825 1666 2783 1645 2779 1645 2775 1645 2675 1666 2625 1645 2620 1645 2616 1645 2612 1645 2608 1645 2608 1650 2604 1650 2587 1670 2545 1650 2541 1650 2537 1650 1741 1670 1720 1654 1720 1650 1716 1650 1712 1650 1504 1650 1500 1650 1495 1650 1408 1670 1354 1650 1350 1650 1345 1650 1341 1650 1337 1650 1300 1670 1304 1733"/>
+                        </Shape>
+                        <String CONTENT="the blubber of a seal which he had caught, and said, —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-141_l6" HPOS="1537" VPOS="1837" WIDTH="2033" HEIGHT="117" BASELINE="1537 1920 3570 1920" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1537 1920 1537 1954 3570 1954 3570 1920 3566 1837 1537 1850 1537 1920"/>
+                        </Shape>
+                        <String CONTENT="“Qakɪntatvaˊtɪtkɪn qoˊnpɪñ eᵋnaˊan mɪtčɪˊnyɪt.”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-141_l7" HPOS="1783" VPOS="1954" WIDTH="1858" HEIGHT="112" BASELINE="1787 2016 2179 2020 2404 2020 2737 2020 2791 2020 3641 2012" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2177 1988 2175 1962 1787 1954 1787 2016 1783 2041 1825 2062 1829 2062 1833 2062 2175 2041 2179 2020 2177 1994 2404 1996 2404 2020 2404 2037 2562 2066 2566 2066 2737 2037 2737 2020 2737 2003 2790 2005 2791 2020 2791 2041 3045 2041 3141 2066 3145 2066 3150 2066 3516 2062 3637 2033 3641 2012 3629 1962 2787 1966 2789 1999 2737 1997 2737 1970 2404 1970 2404 1990 2177 1988"/>
+                        </Shape>
+                        <String CONTENT="“Give luck always thus (I) will proceed.”¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-141_l8" HPOS="1525" VPOS="2100" WIDTH="3300" HEIGHT="120" BASELINE="1529 2195 4825 2187" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1529 2195 1529 2220 4820 2212 4825 2187 4816 2125 4620 2100 4616 2100 4612 2100 4566 2125 4066 2125 4020 2100 4016 2100 4012 2100 3270 2120 3208 2100 3204 2100 3200 2100 3195 2100 3191 2100 3166 2125 3125 2104 3120 2104 3116 2104 3112 2104 3066 2125 3041 2104 3037 2104 3033 2104 3029 2104 3025 2104 2945 2125 2845 2104 2841 2104 2837 2104 2787 2125 2762 2104 2758 2104 2754 2104 2750 2104 2745 2104 2675 2125 2620 2104 2616 2104 2612 2104 2425 2125 2350 2104 2345 2104 2341 2104 1525 2112 1529 2195"/>
+                        </Shape>
+                        <String CONTENT="When the official chief of the Reindeer people of Taigonos went down"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-141_l9" HPOS="1304" VPOS="2225" WIDTH="3516" HEIGHT="141" BASELINE="1308 2320 4820 2308" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1308 2320 1308 2366 4816 2354 4820 2308 4812 2250 4691 2225 4687 2225 4683 2225 4591 2245 4258 2225 4254 2225 3983 2245 3800 2225 3795 2225 3625 2250 3591 2229 3587 2229 3583 2229 3579 2229 2145 2254 1479 2233 1475 2233 1304 2258 1308 2320"/>
+                        </Shape>
+                        <String CONTENT="to the sea in the summer to hunt seals, he killed a reindeer, and, addressing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-141_l10" HPOS="1304" VPOS="2350" WIDTH="779" HEIGHT="112" BASELINE="1308 2433 2083 2425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1308 2433 1308 2462 2079 2458 2083 2425 2075 2375 1800 2350 1795 2350 1458 2375 1329 2354 1325 2354 1320 2354 1316 2354 1316 2358 1312 2358 1304 2362 1308 2433"/>
+                        </Shape>
+                        <String CONTENT="the sea, said, —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-141_l11" HPOS="1550" VPOS="2533" WIDTH="3229" HEIGHT="121" BASELINE="1550 2616 4779 2616" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1550 2616 1550 2654 4779 2654 4779 2616 4779 2550 1550 2533 1550 2616"/>
+                        </Shape>
+                        <String CONTENT="“Añqaiˊtɪñ qoyāˊña, aᵋˊḷḷai ha g̣ɪˊčᴇ. Alaˊpka g̣ɪˊmma yaq yakyulaˊitɪn?”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-141_l12" HPOS="1541" VPOS="2650" WIDTH="3075" HEIGHT="112" BASELINE="1545 2720 2675 2716 2691 2716 3158 2720 3241 2720 3533 2712 3756 2736 3812 2736 3987 2716 4616 2704" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2668 2687 2662 2662 1541 2662 1545 2720 1545 2741 2400 2762 2404 2762 2408 2762 2495 2741 2612 2762 2616 2762 2620 2762 2675 2737 2675 2716 2670 2693 2691 2693 2691 2716 2687 2741 2708 2758 2712 2758 2716 2758 2720 2758 3154 2733 3158 2720 3156 2692 3239 2691 3241 2720 3241 2737 3533 2733 3533 2712 3529 2697 3756 2707 3756 2744 3812 2744 3812 2708 3987 2710 3987 2716 3987 2733 4108 2758 4112 2758 4116 2758 4120 2758 4120 2754 4125 2754 4141 2729 4287 2729 4395 2754 4400 2754 4404 2754 4562 2750 4566 2750 4570 2750 4616 2720 4616 2704 4604 2650 3983 2662 3986 2704 3812 2702 3812 2666 3756 2666 3756 2701 3528 2691 3520 2658 3237 2662 3239 2685 3155 2686 3154 2666 2691 2662 2691 2687 2668 2687"/>
+                        </Shape>
+                        <String CONTENT="“(To the) sea (a) reindeer, Oh, yet thou. (If) not I how for life?”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-141_l13" HPOS="2433" VPOS="2733" WIDTH="1100" HEIGHT="96" BASELINE="2433 2787 2683 2787 3270 2787 3533 2787" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2683 2757 2683 2733 2433 2733 2433 2787 2433 2820 2679 2829 2683 2787 2683 2763 3270 2765 3270 2787 3270 2820 3533 2820 3533 2787 3533 2737 3270 2737 3270 2759 2683 2757"/>
+                        </Shape>
+                        <String CONTENT="mother, lookest"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-141_l14" HPOS="1308" VPOS="2870" WIDTH="3521" HEIGHT="142" BASELINE="1312 2962 4829 2954" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1312 2962 1312 2991 3062 3012 3066 3012 3070 3012 3125 2991 4825 2991 4829 2954 4820 2895 4500 2895 4462 2870 4458 2870 4454 2870 4450 2870 4445 2870 4395 2891 4354 2870 4350 2870 4345 2870 4341 2870 4279 2895 4104 2895 4075 2870 4070 2870 4066 2870 4062 2870 3875 2891 3825 2870 3820 2870 3816 2870 3716 2891 3433 2870 3429 2870 3312 2891 3162 2870 3158 2870 3154 2870 3058 2900 2387 2900 2350 2875 2345 2875 2341 2875 2337 2875 2216 2895 2062 2875 2058 2875 1308 2887 1312 2962"/>
+                        </Shape>
+                        <String CONTENT="In free translation this prayer means, “To the sea (I offer) a reindeer; yet"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-141_l15" HPOS="1304" VPOS="2991" WIDTH="2954" HEIGHT="142" BASELINE="1308 3083 4258 3070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1308 3083 1308 3112 1825 3133 1829 3133 4254 3104 4258 3070 4245 2991 4145 3012 4079 2991 4075 2991 4070 2991 3837 3012 3654 2991 3650 2991 3445 3012 3395 2991 3391 2991 3387 2991 3383 2991 3312 3012 3283 2991 3279 2991 3275 2991 3270 2991 3266 2991 3212 3016 3158 2995 3154 2995 3150 2995 3145 2995 3091 3016 2795 2995 2791 2995 2579 3016 2554 2995 2550 2995 2545 2995 2362 2995 2358 2995 2354 2995 2279 3020 1345 3000 1341 3000 1337 3000 1333 3000 1304 3016 1308 3083"/>
+                        </Shape>
+                        <String CONTENT="thou art our mother. If thou wilt not look, how shall we live?”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-141_l16" HPOS="2787" VPOS="3191" WIDTH="567" HEIGHT="88" BASELINE="2787 3241 3354 3241" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2787 3241 2787 3279 3354 3279 3354 3241 3354 3191 2787 3191 2787 3241"/>
+                        </Shape>
+                        <String CONTENT="¹ That is, smear."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

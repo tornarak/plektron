@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="2-356" first="mz_2-356_l17" last="mz_2-356_l19" seen="3c951185dd" status="proposed" by="model:claude-opus-5-6" note="One displayed row of widths, Centre. over the two middle ones and Under arm. under the fourth from either end.">
+  <table>
+    <row><cell/><cell/><cell/><cell/><cell/><cell/><cell/><cell cols="2">Centre.</cell><cell/><cell/><cell/><cell/><cell/><cell/><cell/></row>
+    <row><cell>cm.</cell><cell>8</cell><cell>12</cell><cell>8</cell><cell>17</cell><cell>12.5</cell><cell>22</cell><cell>9</cell><cell>9</cell><cell>22</cell><cell>12</cell><cell>17</cell><cell>8</cell><cell>11</cell><cell>8</cell><cell>cm.</cell></row>
+    <row><cell/><cell/><cell/><cell cols="3">Under arm.</cell><cell/><cell/><cell/><cell/><cell cols="3">Under arm.</cell><cell/><cell/><cell/></row>
+  </table>
+</patch>

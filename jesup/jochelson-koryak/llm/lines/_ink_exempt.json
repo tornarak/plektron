@@ -1,5 +1,35 @@
 {
  "_about": "Bands of ink that a human has ruled are not a dropped line, in a zone or beside one. Three dispositions: without `covered_by` the ruling says the ink is not type — a printed rule, a footnote separator, a smudge the zoning covers. With `covered_by: N` it says the ink IS type and IS keyed, in line N, whose box strangled it; a clipped folio is the standing case. With `untranscribed` it says the ink IS type and is deliberately NOT keyed, and `x0`/`x1` name its column: the Chukchi column of a parallel text (`1-203`). Each carries the reason it was ruled so, and each is scoped to its own band: exempting a whole page would hide the next dropped line on it. A matched band still reports, flagged `exempted` and carrying its note. This is the *line* layer; a ruling made during zoning lives in gt/zones/_ink_exempt.json. Keyed PP-NNN. On a page in no text yet a line is named by its box, `line`, not its number.",
+ "1-039": [
+  {
+   "x0": 966,
+   "y0": 1695,
+   "x1": 995,
+   "y1": 1775,
+   "note": "smudge/speck in the left margin beside line 6; ink that is no type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ],
+ "1-168": [
+  {
+   "x0": 2904,
+   "y0": 5491,
+   "x1": 3437,
+   "y1": 5579,
+   "note": "the six dots are the dotted leader after Anadyr in the table, printed decoration rather than text.",
+   "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ],
+ "1-293": [
+  {
+   "x0": 1316,
+   "y0": 2012,
+   "x1": 1362,
+   "y1": 2095,
+   "note": "smudge/fleck on bare paper before the indented paragraph that opens at line 9, no type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ],
  "1-385": [
   {
    "x0": 3216,
@@ -60,6 +90,14 @@
    "by": "model:claude-sonnet-5-6"
   },
   {
+   "y0": 2398,
+   "y1": 2438,
+   "note": "the table's printed rules, no type; every cell of the table was set beside the scan",
+   "x0": 2991,
+   "x1": 3031,
+   "by": "model:claude-opus-5-6"
+  },
+  {
    "x0": 2088,
    "y0": 2496,
    "x1": 3935,
@@ -74,6 +112,50 @@
    "y1": 4243,
    "note": "printed column rule of the table, no type",
    "by": "model:claude-sonnet-5-6"
+  }
+ ],
+ "2-073": [
+  {
+   "y0": 3830,
+   "y1": 3870,
+   "note": "the table's printed rules, no type; every cell of the table was set beside the scan",
+   "x0": 3074,
+   "x1": 3114,
+   "by": "model:claude-opus-5-6"
+  },
+  {
+   "y0": 4103,
+   "y1": 4143,
+   "note": "the table's printed rules, no type; every cell of the table was set beside the scan",
+   "x0": 2969,
+   "x1": 3009,
+   "by": "model:claude-opus-5-6"
+  },
+  {
+   "y0": 4483,
+   "y1": 4523,
+   "note": "the table's printed rules, no type; every cell of the table was set beside the scan",
+   "x0": 3268,
+   "x1": 3308,
+   "by": "model:claude-opus-5-6"
+  },
+  {
+   "y0": 4874,
+   "y1": 4914,
+   "note": "the table's printed rules, no type; every cell of the table was set beside the scan",
+   "x0": 2866,
+   "x1": 2906,
+   "by": "model:claude-opus-5-6"
+  }
+ ],
+ "2-092": [
+  {
+   "x0": 4400,
+   "y0": 2708,
+   "x1": 4486,
+   "y1": 2790,
+   "note": "smudge in the right margin of the line 13 row, no type",
+   "by": "model:deepseek-v4p1-flash-1214"
   }
  ],
  "2-168": [
@@ -110,6 +192,16 @@
    "by": "model:claude-sonnet-5-6"
   }
  ],
+ "2-264": [
+  {
+   "x0": 3430,
+   "y0": 6220,
+   "x1": 3630,
+   "y1": 6325,
+   "note": "a tiny isolated speck of printer's dirt between footnote 2 and footnote 3, with no letterform, no baseline and no OCR text: ink that is no type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ],
  "2-425": [
   {
    "x0": 2465,
@@ -118,6 +210,530 @@
    "y1": 6028,
    "note": "a printed brace, not type to be read",
    "by": "model:claude-sonnet-5-6"
+  }
+ ],
+ "2-438": [
+  {
+   "x0": 3497,
+   "y0": 6318,
+   "x1": 4789,
+   "y1": 6372,
+   "note": "the footnote separator rule (with a diagonal stray stroke crossing it) printed between line 42 and the foot note: a printed rule, no type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ],
+ "2-441": [
+  {
+   "y0": 3201,
+   "y1": 3241,
+   "note": "the table's printed rules, no type; every cell of the table was set beside the scan",
+   "x0": 3737,
+   "x1": 3777,
+   "by": "model:claude-opus-5-6"
+  }
+ ],
+ "2-485": [
+  {
+   "x0": 2210,
+   "y0": 2383,
+   "x1": 2960,
+   "y1": 2545,
+   "note": "fragment of the printed vertical rule between the two columns; not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2332,
+   "y0": 2546,
+   "x1": 2959,
+   "y1": 2656,
+   "note": "fragment of the printed vertical rule between the two columns; not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2700,
+   "y0": 2661,
+   "x1": 2962,
+   "y1": 2916,
+   "note": "fragment of the printed vertical rule between the two columns; not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "y0": 2661,
+   "y1": 2916,
+   "note": "the printed rule between the two columns and specks beside it; every entry has its box",
+   "x0": 2133,
+   "x1": 2962,
+   "by": "model:claude-opus-5-6"
+  },
+  {
+   "x0": 2915,
+   "y0": 2940,
+   "x1": 2965,
+   "y1": 3111,
+   "note": "fragment of the printed vertical rule between the two columns; not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "y0": 2940,
+   "y1": 3111,
+   "note": "the printed rule between the two columns and specks beside it; every entry has its box",
+   "x0": 2280,
+   "x1": 2965,
+   "by": "model:claude-opus-5-6"
+  },
+  {
+   "x0": 2358,
+   "y0": 3151,
+   "x1": 2966,
+   "y1": 3234,
+   "note": "fragment of the printed vertical rule between the two columns; not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 1845,
+   "y0": 3270,
+   "x1": 2968,
+   "y1": 3365,
+   "note": "fragment of the printed vertical rule between the two columns; not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2139,
+   "y0": 3443,
+   "x1": 2970,
+   "y1": 3509,
+   "note": "fragment of the printed vertical rule between the two columns; not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2235,
+   "y0": 3533,
+   "x1": 2970,
+   "y1": 3576,
+   "note": "fragment of the printed vertical rule between the two columns; not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2241,
+   "y0": 3577,
+   "x1": 2971,
+   "y1": 3655,
+   "note": "fragment of the printed vertical rule between the two columns; not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2664,
+   "y0": 3684,
+   "x1": 3069,
+   "y1": 3764,
+   "note": "fragment of the printed vertical rule between the two columns; not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2169,
+   "y0": 3866,
+   "x1": 2976,
+   "y1": 3960,
+   "note": "fragment of the printed vertical rule between the two columns; not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2227,
+   "y0": 4054,
+   "x1": 2977,
+   "y1": 4159,
+   "note": "fragment of the printed vertical rule between the two columns; not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2091,
+   "y0": 4288,
+   "x1": 2978,
+   "y1": 4340,
+   "note": "fragment of the printed vertical rule between the two columns; not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2520,
+   "y0": 4343,
+   "x1": 2979,
+   "y1": 4401,
+   "note": "fragment of the printed vertical rule between the two columns; not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2115,
+   "y0": 4722,
+   "x1": 2986,
+   "y1": 5494,
+   "note": "fragment of the printed vertical rule between the two columns; not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2910,
+   "y0": 5566,
+   "x1": 3014,
+   "y1": 6457,
+   "note": "fragment of the printed vertical rule between the two columns; not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "y0": 5566,
+   "y1": 6457,
+   "note": "the printed rule between the two columns and specks beside it; every entry has its box",
+   "x0": 2021,
+   "x1": 3014,
+   "by": "model:claude-opus-5-6"
+  }
+ ],
+ "2-486": [
+  {
+   "y0": 1453,
+   "y1": 1920,
+   "note": "the printed rule between the two columns and specks beside it; every entry has its box",
+   "x0": 3018,
+   "x1": 3026,
+   "by": "model:claude-opus-5-6"
+  },
+  {
+   "y0": 1924,
+   "y1": 2042,
+   "note": "the printed rule between the two columns and specks beside it; every entry has its box",
+   "x0": 3016,
+   "x1": 3022,
+   "by": "model:claude-opus-5-6"
+  },
+  {
+   "x0": 2680,
+   "y0": 2043,
+   "x1": 3021,
+   "y1": 6142,
+   "note": "printed vertical rule in the gutter between the two index columns, ink that is no type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2704,
+   "y0": 6176,
+   "x1": 3000,
+   "y1": 6467,
+   "note": "continued foot of the printed vertical column rule, ink that is no type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ],
+ "2-487": [
+  {
+   "x0": 2920,
+   "y0": 1445,
+   "x1": 2955,
+   "y1": 6465,
+   "note": "a thin continuous printed vertical rule between the two columns, level with the first body row (line 3) to the last (line 103): a rule, not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "y0": 1563,
+   "y1": 6177,
+   "note": "the printed rule between the two columns and specks beside it; every entry has its box",
+   "x0": 1992,
+   "x1": 2944,
+   "by": "model:claude-opus-5-6"
+  }
+ ],
+ "2-488": [
+  {
+   "x0": 2188,
+   "y0": 1447,
+   "x1": 3021,
+   "y1": 1536,
+   "note": "printed vertical rule between the two index columns (with stray specks), not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2880,
+   "y0": 1542,
+   "x1": 3022,
+   "y1": 1790,
+   "note": "printed vertical rule between the two index columns (with stray specks), not type; clipped left of line 6 box (ends 2874)",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2336,
+   "y0": 1542,
+   "x1": 2880,
+   "y1": 1603,
+   "note": "rest of the printed column rule and specks, on bare paper between lines 4 and 6",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "y0": 1542,
+   "y1": 1790,
+   "note": "the printed rule between the two columns and specks beside it; every entry has its box",
+   "x0": 2214,
+   "x1": 3022,
+   "by": "model:claude-opus-5-6"
+  },
+  {
+   "x0": 2236,
+   "y0": 1724,
+   "x1": 2880,
+   "y1": 1790,
+   "note": "rest of the printed column rule and specks, on bare paper below line 6",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2216,
+   "y0": 1801,
+   "x1": 3023,
+   "y1": 1973,
+   "note": "printed vertical rule between the two index columns (with stray specks), not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2971,
+   "y0": 1986,
+   "x1": 3025,
+   "y1": 2282,
+   "note": "printed vertical rule between the two index columns (with stray specks), not type; clipped left of line 15 box (ends 2965)",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2657,
+   "y0": 1986,
+   "x1": 2971,
+   "y1": 2071,
+   "note": "rest of the printed column rule and specks, on bare paper right of line 13 and above line 15",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "y0": 1986,
+   "y1": 2282,
+   "note": "the printed rule between the two columns and specks beside it; every entry has its box",
+   "x0": 2101,
+   "x1": 3025,
+   "by": "model:claude-opus-5-6"
+  },
+  {
+   "x0": 2101,
+   "y0": 2179,
+   "x1": 2971,
+   "y1": 2253,
+   "note": "rest of the printed column rule and specks, on bare paper between lines 15 and 19",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2158,
+   "y0": 2257,
+   "x1": 2971,
+   "y1": 2282,
+   "note": "rest of the printed column rule and specks, on bare paper right of line 19",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2247,
+   "y0": 2322,
+   "x1": 3027,
+   "y1": 2386,
+   "note": "printed vertical rule between the two index columns (with stray specks), not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2235,
+   "y0": 2387,
+   "x1": 3028,
+   "y1": 2430,
+   "note": "printed vertical rule between the two index columns (with stray specks), not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2975,
+   "y0": 2493,
+   "x1": 3030,
+   "y1": 2568,
+   "note": "printed vertical rule between the two index columns (with stray specks), not type; clipped left of line 23 box (ends 2969)",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "y0": 2493,
+   "y1": 2568,
+   "note": "the printed rule between the two columns and specks beside it; every entry has its box",
+   "x0": 2288,
+   "x1": 3030,
+   "by": "model:claude-opus-5-6"
+  },
+  {
+   "x0": 2288,
+   "y0": 2556,
+   "x1": 2975,
+   "y1": 2568,
+   "note": "rest of the printed column rule and specks, on bare paper below line 23",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 1955,
+   "y0": 2569,
+   "x1": 3031,
+   "y1": 2710,
+   "note": "printed vertical rule between the two index columns (with stray specks), not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2313,
+   "y0": 2765,
+   "x1": 3033,
+   "y1": 2841,
+   "note": "printed vertical rule between the two index columns (with stray specks), not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2610,
+   "y0": 2904,
+   "x1": 3035,
+   "y1": 2966,
+   "note": "printed vertical rule between the two index columns (with stray specks), not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2405,
+   "y0": 3045,
+   "x1": 3037,
+   "y1": 3138,
+   "note": "printed vertical rule between the two index columns (with stray specks), not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "y0": 3273,
+   "y1": 3315,
+   "note": "the printed rule between the two columns and specks beside it; every entry has its box",
+   "x0": 3033,
+   "x1": 3039,
+   "by": "model:claude-opus-5-6"
+  },
+  {
+   "x0": 2362,
+   "y0": 3526,
+   "x1": 3041,
+   "y1": 3578,
+   "note": "printed vertical rule between the two index columns (with stray specks), not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "y0": 3770,
+   "y1": 3823,
+   "note": "the printed rule between the two columns and specks beside it; every entry has its box",
+   "x0": 3037,
+   "x1": 3042,
+   "by": "model:claude-opus-5-6"
+  },
+  {
+   "x0": 2253,
+   "y0": 3977,
+   "x1": 3050,
+   "y1": 4410,
+   "note": "printed vertical rule between the two index columns (with stray specks), not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 3001,
+   "y0": 4456,
+   "x1": 3052,
+   "y1": 4604,
+   "note": "printed vertical rule between the two index columns (with stray specks), not type; clipped left of line 63 box (ends 2995)",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2451,
+   "y0": 4456,
+   "x1": 3001,
+   "y1": 4485,
+   "note": "rest of the printed column rule and specks, on bare paper above line 63",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "y0": 4456,
+   "y1": 4604,
+   "note": "the printed rule between the two columns and specks beside it; every entry has its box",
+   "x0": 2451,
+   "x1": 3052,
+   "by": "model:claude-opus-5-6"
+  },
+  {
+   "x0": 2451,
+   "y0": 4597,
+   "x1": 3001,
+   "y1": 4604,
+   "note": "rest of the printed column rule and specks, on bare paper below line 63",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2579,
+   "y0": 4607,
+   "x1": 3094,
+   "y1": 5013,
+   "note": "printed vertical rule between the two index columns (with stray specks), not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2354,
+   "y0": 5041,
+   "x1": 3058,
+   "y1": 5426,
+   "note": "printed vertical rule between the two index columns (with stray specks), not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2470,
+   "y0": 5470,
+   "x1": 3059,
+   "y1": 5626,
+   "note": "printed vertical rule between the two index columns (with stray specks), not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2504,
+   "y0": 5664,
+   "x1": 3062,
+   "y1": 5876,
+   "note": "printed vertical rule between the two index columns (with stray specks), not type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 3010,
+   "y0": 5881,
+   "x1": 3063,
+   "y1": 6202,
+   "note": "printed vertical rule between the two index columns (with stray specks), not type; clipped left of line 95 box (ends 3004)",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2336,
+   "y0": 5881,
+   "x1": 3010,
+   "y1": 5980,
+   "note": "rest of the printed column rule and specks, on bare paper right of line 93 and above line 95",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "y0": 5881,
+   "y1": 6202,
+   "note": "the printed rule between the two columns and specks beside it; every entry has its box",
+   "x0": 2231,
+   "x1": 3063,
+   "by": "model:claude-opus-5-6"
+  },
+  {
+   "x0": 2231,
+   "y0": 6088,
+   "x1": 3010,
+   "y1": 6166,
+   "note": "rest of the printed column rule and specks, on bare paper between lines 95 and 99",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "y0": 6214,
+   "y1": 6453,
+   "note": "the printed rule between the two columns and specks beside it; every entry has its box",
+   "x0": 3058,
+   "x1": 3066,
+   "by": "model:claude-opus-5-6"
   }
  ]
 }

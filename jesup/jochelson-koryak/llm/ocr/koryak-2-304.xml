@@ -1,0 +1,179 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-304.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-304.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-304" HPOS="1226" VPOS="1196" WIDTH="3542" HEIGHT="5260"><TextLine ID="mz_2-304_l1" HPOS="1257" VPOS="1196" WIDTH="186" HEIGHT="121" BASELINE="1257 1265 1443 1265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 1209 1387 1196 1257 1196 1257 1265 1257 1291 1313 1317 1317 1317 1322 1317 1443 1291 1443 1265 1443 1213 1430 1209"/>
+                        </Shape>
+                        <String CONTENT="638"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-304_l2" HPOS="2401" VPOS="1200" WIDTH="1201" HEIGHT="113" BASELINE="2401 1269 3602 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3572 1209 3541 1200 2401 1200 2401 1269 2401 1313 3602 1304 3602 1269 3602 1217 3572 1209"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-304_l3" HPOS="1235" VPOS="1391" WIDTH="3533" HEIGHT="117" BASELINE="1239 1473 4768 1464" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4747 1412 4738 1404 1291 1391 1287 1391 1283 1391 1235 1408 1239 1473 1239 1508 4764 1499 4768 1464 4760 1417 4747 1412"/>
+                        </Shape>
+                        <String CONTENT="shallow pits with small embankments, and resemble the remains of under-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-304_l4" HPOS="1244" VPOS="1503" WIDTH="3520" HEIGHT="143" BASELINE="1248 1594 4764 1586" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 1594 1248 1646 1573 1625 2518 1642 2523 1642 4760 1616 4764 1586 4755 1529 3936 1503 3932 1503 3927 1503 3845 1525 3784 1503 3780 1503 3776 1503 3663 1525 3472 1503 3468 1503 3463 1503 3377 1525 3255 1503 3251 1503 3247 1503 3242 1503 3208 1525 3017 1503 3013 1503 3008 1503 3004 1503 2978 1525 2865 1508 2861 1508 2856 1508 2783 1529 2705 1508 2700 1508 2696 1508 2692 1508 2640 1529 2219 1508 2215 1508 2210 1508 2206 1508 2176 1534 1916 1534 1638 1508 1634 1508 1630 1508 1625 1508 1595 1529 1534 1508 1530 1508 1526 1508 1244 1534 1248 1594"/>
+                        </Shape>
+                        <String CONTENT="ground dwellings on Yezo, as described by Dr. Grimm.¹ Grimm calls atten-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-304_l5" HPOS="1235" VPOS="1633" WIDTH="3533" HEIGHT="113" BASELINE="1239 1715 4768 1707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 1715 1239 1746 4764 1746 4768 1707 4760 1646 1274 1633 1270 1633 1265 1633 1261 1633 1235 1646 1239 1715"/>
+                        </Shape>
+                        <String CONTENT="tion to the charred posts found in his excavations. In some pits I also found"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-304_l6" HPOS="1239" VPOS="1750" WIDTH="3525" HEIGHT="139" BASELINE="1244 1837 4764 1828" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 1837 1244 1889 1434 1867 1651 1867 1686 1889 1690 1889 1695 1889 1699 1889 1916 1867 2618 1889 2622 1889 2627 1889 2700 1867 2830 1889 2835 1889 3186 1863 3854 1863 3884 1884 3888 1884 3893 1884 3897 1884 4760 1863 4764 1828 4755 1767 1278 1750 1274 1750 1270 1750 1265 1750 1239 1763 1244 1837"/>
+                        </Shape>
+                        <String CONTENT="that the posts which evidently supported the roof were completely charred."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-304_l7" HPOS="1248" VPOS="1880" WIDTH="3516" HEIGHT="121" BASELINE="1252 1954 4764 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 1954 1252 1988 4725 2001 4729 2001 4734 2001 4738 2001 4764 1980 4764 1941 4755 1884 1248 1880 1252 1954"/>
+                        </Shape>
+                        <String CONTENT="The Koryak explained this by stating that the Russian conquerors or other"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-304_l8" HPOS="1235" VPOS="5135" WIDTH="3529" HEIGHT="95" BASELINE="1235 5195 4764 5195" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4747 5152 4729 5135 1235 5135 1235 5195 1235 5230 4764 5230 4764 5195 4764 5135 4747 5135 4747 5152"/>
+                        </Shape>
+                        <String CONTENT="foes had set fire to these dwellings, — a practice quite frequent in antiquity"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-304_l9" HPOS="1239" VPOS="5252" WIDTH="3135" HEIGHT="95" BASELINE="1239 5312 4374 5312" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 5312 1239 5347 4369 5347 4374 5312 4369 5252 1239 5252 1239 5312"/>
+                        </Shape>
+                        <String CONTENT="when those besieged in the underground house would not surrender."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-304_l10" HPOS="1452" VPOS="5364" WIDTH="3308" HEIGHT="100" BASELINE="1456 5438 4760 5429" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 5438 1456 5464 4755 5455 4760 5429 4751 5373 1452 5364 1456 5438"/>
+                        </Shape>
+                        <String CONTENT="Much to my regret, I was unable to carry on systematic excavations."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-304_l11" HPOS="1235" VPOS="5477" WIDTH="3520" HEIGHT="126" BASELINE="1239 5551 4755 5559" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 5551 1235 5581 1278 5603 1283 5603 1287 5603 4751 5590 4755 5559 4751 5494 1239 5477 1239 5551"/>
+                        </Shape>
+                        <String CONTENT="The method of my travels precluded a long stay in those regions. Besides,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-304_l12" HPOS="1239" VPOS="5590" WIDTH="3521" HEIGHT="117" BASELINE="1244 5672 4760 5663" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 5672 1244 5707 4755 5698 4760 5663 4747 5590 1239 5598 1244 5672"/>
+                        </Shape>
+                        <String CONTENT="it was in the month of July, when the soil was still frozen to the depth of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-304_l13" HPOS="1235" VPOS="5733" WIDTH="3520" HEIGHT="95" BASELINE="1235 5789 4755 5789" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5789 1235 5828 4755 5828 4755 5789 4755 5733 1235 5733 1235 5789"/>
+                        </Shape>
+                        <String CONTENT="one foot; so that digging was impossible, and the ground had to be broken"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-304_l14" HPOS="1231" VPOS="5845" WIDTH="3520" HEIGHT="109" BASELINE="1235 5906 4751 5915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5906 1231 5936 4742 5954 4751 5915 4747 5854 1235 5845 1235 5906"/>
+                        </Shape>
+                        <String CONTENT="with an axe. Therefore no amount of precaution could prevent the breaking"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-304_l15" HPOS="1235" VPOS="5962" WIDTH="3516" HEIGHT="109" BASELINE="1239 6023 4751 6036" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 6023 1235 6053 4742 6071 4751 6036 4747 5975 1239 5962 1239 6023"/>
+                        </Shape>
+                        <String CONTENT="of the articles found. Being unable to make regular and extensive excavations,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-304_l16" HPOS="1248" VPOS="6075" WIDTH="3516" HEIGHT="130" BASELINE="1252 6153 4764 6144" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 6153 1252 6188 2592 6205 2596 6205 2601 6205 2653 6183 2757 6205 2761 6205 2765 6205 2770 6205 2800 6183 2956 6201 2960 6201 2965 6201 3013 6179 3741 6179 3962 6201 3966 6201 3971 6201 4031 6179 4109 6201 4114 6201 4118 6201 4122 6201 4192 6179 4274 6201 4278 6201 4283 6201 4287 6201 4361 6179 4387 6201 4391 6201 4395 6201 4400 6205 4582 6205 4582 6201 4586 6201 4634 6179 4712 6201 4716 6201 4721 6201 4725 6201 4729 6201 4764 6175 4764 6144 4755 6075 1248 6075 1252 6153"/>
+                        </Shape>
+                        <String CONTENT="I confined myself to digging up the centres of the holes in the hope of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-304_l17" HPOS="1434" VPOS="6266" WIDTH="3326" HEIGHT="99" BASELINE="1439 6322 4760 6331" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1439 6322 1434 6357 4751 6365 4760 6331 4755 6274 1439 6266 1439 6322"/>
+                        </Shape>
+                        <String CONTENT="¹ Grimm, Beitrag zur Kenntniss der Koropokguru auf Yezo u. Bemerkungen über die Shilkotan-Aino (Mittei-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-304_l18" HPOS="1226" VPOS="6348" WIDTH="3386" HEIGHT="108" BASELINE="1231 6409 4612 6422" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 6409 1226 6443 4604 6456 4612 6422 4608 6361 1231 6348 1231 6409"/>
+                        </Shape>
+                        <String CONTENT="lungen der deutschen Gesellschaft für Natur- und Völkerkunde Ostasiens in Tokio, 1892, Band V, pp. 369-373)."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

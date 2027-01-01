@@ -1,0 +1,117 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "569"
+  },
+  "2": {
+   "text": "A stone bone-breaking set is one of the indispensable belongings of every"
+  },
+  "3": {
+   "text": "household. It consists of a large stone slab or anvil, called ɪḷñoˊñɪn (“board-",
+   "native": "ɪḷñoˊñɪn",
+   "resolved": "ɪ = U+026A | ḷ = l+U+0323 | ñ = n+U+0303 | ˊ = U+02CA",
+   "meaning": {
+    "ɪḷñoˊñɪn": "board-stone"
+   },
+   "second": {
+    "83": {
+     "read": "ɪḷñoˊñɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "stone”) and a stone pestle (cipēˊiñɪn) or hammer. Both are selected from",
+   "native": "cipēˊiñɪn",
+   "resolved": "ē = e+U+0304 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "cipēˊiñɪn": "stone pestle or hammer"
+   },
+   "second": {
+    "45": {
+     "read": "(cipēˊiñɪn)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "among the water-worn pebbles on the banks of rivers. The Koryak them-"
+  },
+  "6": {
+   "text": "selves do not work them into shape. The board-stone must have one smooth,"
+  },
+  "7": {
+   "text": "even surface; and the hammer, an oblong shape, round at the ends. Two"
+  },
+  "8": {
+   "text": "hammers are shown in Fig. 102. On the board-stone, bones are crushed with"
+  },
+  "9": {
+   "text": "the hammer to extract the marrow or to boil out the tallow for lighting;"
+  },
+  "10": {
+   "text": "hard dried fish is softened on it or pounded with berries; roots are pounded"
+  },
+  "11": {
+   "text": "for cooking gruel and for making puddings; and meat with fat is pounded"
+  },
+  "12": {
+   "text": "for cutlets.¹",
+   "second": {
+    "65": {
+     "read": "for cutlets.¹",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "Edible herbs, chiefly willow-herb (Epilobium angustifolium), are chopped"
+  },
+  "14": {
+   "text": "on the stone anvil by means of stone hatchets. Two of these are shown in"
+  },
+  "15": {
+   "text": "Fig. 103. The cutting-edge is sharpened by chipping, just like the edges of"
+  },
+  "16": {
+   "text": "stone arrows and knives.² The handle of the hatchet a is made of a willow"
+  },
+  "17": {
+   "text": "rod split in two and bent double, the hatchet being set between the two bent"
+  },
+  "18": {
+   "text": "halves, the free ends of which are tied together with thongs. Another method"
+  },
+  "19": {
+   "text": "of hafting is shown in b. The wooden handle is placed on one side of the"
+  },
+  "20": {
+   "text": "hatchet, while on the other a short stick is applied, the ends of which are"
+  },
+  "21": {
+   "text": "tied firmly to the handle. The grooved stone axe is held firmly between the"
+  },
+  "22": {
+   "text": "two sticks."
+  },
+  "23": {
+   "text": "The Koryak drink much water. They often get up in the night to take"
+  },
+  "24": {
+   "text": "a drink of cold water, of which they always have a supply in wooden or"
+  },
+  "25": {
+   "text": "¹ See p. 578."
+  },
+  "26": {
+   "text": "² See Chapter X."
+  }
+ }
+}

@@ -1,0 +1,252 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "298"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK.",
+   "note": "small stray ink dot between the comma and THE",
+   "class": "artifact"
+  },
+  "2": {
+   "text": "She did not know whose houses were there. Finally a woman came out, saw"
+  },
+  "3": {
+   "text": "Yiñeˊa-ñeˊut lying on the ground, and returned into the house.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "{Yin~e'a-n~e'ut} lying on the ground, and returned into the house."
+  },
+  "4": {
+   "text": "About that time the people in Lower Village also killed a whale, and"
+  },
+  "5": {
+   "text": "also performed shamanistic incantations at night. There was another Emeˊmqut",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "6": {
+   "text": "among them, who fell asleep while practising shamanism at night. The woman"
+  },
+  "7": {
+   "text": "who had found Yiñeˊa-ñeˊut came in and called this Emeˊmqut. “Get up!” said",
+   "native": "Yiñeˊa-ñeˊut Emeˊmqut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "who had found {Yin~e'a-n~e'ut} came in and called this {Eme'mqut}. “Get up!” said"
+  },
+  "8": {
+   "text": "she, “Yiñeˊa-ñeˊut, Big-Raven’s daughter, has arrived.” Emeˊmqut arose, went",
+   "native": "Yiñeˊa-ñeˊut Emeˊmqut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "she, “{Yin~e'a-n~e'ut}, Big-Raven’s daughter, has arrived.” {Eme'mqut} arose, went"
+  },
+  "9": {
+   "text": "outdoors, and hid. His sister, Abundant-in-Water-Woman (Iˊmlelɪn-ñeˊut), car-",
+   "native": "Iˊmlelɪn-ñeˊut",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303"
+  },
+  "10": {
+   "text": "ried out some clothes for Yiñeˊa-ñeˊut, dressed her, and led her into the house.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "ried out some clothes for {Yin~e'a-n~e'ut}, dressed her, and led her into the house."
+  },
+  "11": {
+   "text": "At Big-Raven’s the people were up; and, seeing that Yiñeˊa-ñeˊut had",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "At Big-Raven’s the people were up; and, seeing that {Yin~e'a-n~e'ut} had"
+  },
+  "12": {
+   "text": "disappeared, they looked for her. Illaˊ and Emeˊmqut of our world went to",
+   "native": "Illaˊ Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "disappeared, they looked for her. {Illa'} and {Eme'mqut} of our world went to"
+  },
+  "13": {
+   "text": "Lower Village and found her there. They entered the house, and said, “We"
+  },
+  "14": {
+   "text": "came after you, Yiñeˊa-ñeˊut.” They took her away. In Lower Village Yiñeˊa-",
+   "native": "Yiñeˊa-ñeˊut Yiñeˊa-",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "came after you, {Yin~e'a-n~e'ut}.” They took her away. In Lower Village Yiñeˊa-",
+   "second": {
+    "94": {
+     "read": "Yiñeˊa-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Yiñeˊañeˊut": "scan prints Yiñeˊa- with hyphen at end of line 14, continuing ñeˊut on line 15"
+   }
+  },
+  "15": {
+   "text": "ñeˊut did not say that she had been married.",
+   "native": "ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "16": {
+   "text": "No sooner had they taken Yiñeˊa-ñeˊut away than Emeˊmqut of Lower",
+   "native": "Yiñeˊa-ñeˊut Emeˊmqut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "No sooner had they taken {Yin~e'a-n~e'ut} away than {Eme'mqut} of Lower"
+  },
+  "17": {
+   "text": "Village, who had kept in hiding, entered the house. His sister, Abundant-in-"
+  },
+  "18": {
+   "text": "Water-Woman, said, “Where have you been? Yiñeˊa-ñeˊut was here. You",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "Water-Woman, said, “Where have you been? {Yin~e'a-n~e'ut} was here. You"
+  },
+  "19": {
+   "text": "might have taken her, but now she has been carried back.” Emeˊmqut an-",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "might have taken her, but now she has been carried back.” {Eme'mqut} an-"
+  },
+  "20": {
+   "text": "swered, “She is married already” (he knew it because he was a shaman)."
+  },
+  "21": {
+   "text": "Then he asked his sister, “Did you give her any clothes?” — “Yes, I did,”"
+  },
+  "22": {
+   "text": "said the sister. “Well, then, let us go to Big-Raven’s,” said Emeˊmqut; “let",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "said the sister. “Well, then, let us go to Big-Raven’s,” said {Eme'mqut}; “let"
+  },
+  "23": {
+   "text": "us take the clothes back.”¹ Then they left."
+  },
+  "24": {
+   "text": "When they approached Big-Raven’s house, Yiñeˊa-ñeˊut was beating the",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "When they approached Big-Raven’s house, {Yin~e'a-n~e'ut} was beating the"
+  },
+  "25": {
+   "text": "drum, and practising shamanism. All the people went outdoors to meet the"
+  },
+  "26": {
+   "text": "new-comers, leaving Yiñeˊa-ñeˊut in the house. Then she threw away her",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "new-comers, leaving {Yin~e'a-n~e'ut} in the house. Then she threw away her"
+  },
+  "27": {
+   "text": "drum, and ran out with her sister Čan˙aˊi-ñaˊut to meet Emeˊmqut of Lower",
+   "native": "Čan˙aˊi-ñaˊut Emeˊmqut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "drum, and ran out with her sister {C^an*a'i-n~a'ut} to meet {Eme'mqut} of Lower"
+  },
+  "28": {
+   "text": "Village and his sister. The guests went into the house. Yiñeˊa-ñeˊut, who",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "Village and his sister. The guests went into the house. {Yin~e'a-n~e'ut}, who"
+  },
+  "29": {
+   "text": "up to that time had always practised shamanism, and taken no part in house-",
+   "second": {
+    "42": {
+     "read": "practised",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "keeping, now bustled about. She prepared the meal for the guests.",
+   "second": {
+    "36": {
+     "read": "about.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "37": {
+     "read": "about.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "On the same evening the younger son of Big-Raven, Big-Light (Qeskɪˊ-",
+   "native": "Qeskɪˊ-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "second": {
+    "9": {
+     "read": "On the same",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Qeskɪˊn˙aˊqu": "scan prints Qeskɪˊ- with acute after ɪ at end of line 31, continuing n˙aˊqu on line 32"
+   }
+  },
+  "32": {
+   "text": "n˙aˊqu), came from Root-Man’s (Tatqaˊhɪčñɪn) camp. “What news do you",
+   "native": "n˙aˊqu Tatqaˊhɪčñɪn",
+   "resolved": "˙ = U+02D9 | ˊ = U+02CA | ɪ = U+026A | Č = C+U+030C | ñ = n+U+0303"
+  },
+  "33": {
+   "text": "bring?” asked Big-Raven. Big-Light pulled out of his bosom a few agaric"
+  },
+  "34": {
+   "text": "fungi, offered them to his father as a present, and said, “A daughter has been"
+  },
+  "35": {
+   "text": "born to me.” To this Big-Raven replied, “Take along some reindeer, and"
+  },
+  "36": {
+   "text": "use them for your guests at the women’s feast.”²",
+   "second": {
+    "91": {
+     "read": "feast.”²",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "On the following morning Čan˙aˊi-ñaˊut went to Big-Light’s to attend the",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "On the following morning {C^an*a'i-n~a'ut} went to Big-Light’s to attend the"
+  },
+  "38": {
+   "text": "birth festival; and Emeˊmqut of Lower Village said to his sister, “You may",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "birth festival; and {Eme'mqut} of Lower Village said to his sister, “You may"
+  },
+  "39": {
+   "text": "go home. I will remain here, and woo Čan˙aˊi-ñaˊut.”",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "go home. I will remain here, and woo {C^an*a'i-n~a'ut}.”"
+  },
+  "40": {
+   "text": "She started off. Soon Emeˊmqut of Lower Village married Čan˙aˊi-ñaˊut,",
+   "native": "Emeˊmqut Čan˙aˊi-ñaˊut",
+   "resolved": "ˊ = U+02CA | Č = C+U+030C | ˙ = U+02D9 | ñ = n+U+0303",
+   "as_typed": "She started off. Soon {Eme'mqut} of Lower Village married {C^an*a'i-n~a'ut},"
+  },
+  "41": {
+   "text": "and took her home. There they killed a whale at that time, arranged a feast,"
+  },
+  "42": {
+   "text": "¹ By saying this, Emeˊmqut indirectly expressed a desire to go and woo Yiñeˊa-ñeˊut’s sister.",
+   "native": "Emeˊmqut Yiñeˊa-ñeˊut’s",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "¹ By saying this, {Eme'mqut} indirectly expressed a desire to go and woo {Yin~e'a-n~e'ut}’s sister."
+  },
+  "43": {
+   "text": "² The feast after confinement is celebrated in the tent of the mother, and is only for women."
+  }
+ }
+}

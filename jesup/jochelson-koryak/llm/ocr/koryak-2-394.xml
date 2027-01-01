@@ -1,0 +1,419 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-394.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-2-394.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-394" HPOS="1209" VPOS="1157" WIDTH="3555" HEIGHT="5252"><TextLine ID="mz_2-394_l2" HPOS="1235" VPOS="1157" WIDTH="199" HEIGHT="112" BASELINE="1235 1226 1434 1226" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 1226 1235 1269 1434 1248 1434 1226 1434 1157 1235 1157 1235 1226"/>
+                        </Shape>
+                        <String CONTENT="728"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l1" HPOS="2336" VPOS="1157" WIDTH="1257" HEIGHT="104" BASELINE="2341 1226 3593 1217" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3550 1161 3533 1157 2336 1161 2341 1226 2341 1261 3589 1252 3593 1217 3589 1209 3550 1161"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l3" HPOS="1209" VPOS="1339" WIDTH="3551" HEIGHT="130" BASELINE="1213 1438 4760 1425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4721 1365 4677 1360 4634 1360 4591 1360 4547 1356 4504 1356 4482 1352 2393 1339 2388 1339 2384 1339 2336 1360 1391 1343 1387 1343 1218 1365 1209 1417 1213 1438 1213 1469 4755 1469 4760 1425 4751 1365 4721 1365"/>
+                        </Shape>
+                        <String CONTENT="to the elder of the Omotski Yukaghir Clan by the chief of the Kolyma district,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l4" HPOS="1213" VPOS="1469" WIDTH="3547" HEIGHT="117" BASELINE="1218 1555 4760 1538" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 1555 1218 1586 4755 1568 4760 1538 4751 1473 1257 1469 1252 1469 1248 1469 1244 1469 1213 1482 1218 1555"/>
+                        </Shape>
+                        <String CONTENT="the following signs were used: X (one ruble), □ (ten rubles), ⊛ (a hundred"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l5" HPOS="1209" VPOS="1573" WIDTH="3551" HEIGHT="151" BASELINE="1213 1676 4760 1659" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4742 1594 3871 1573 3867 1573 3862 1573 3810 1599 3164 1577 3160 1577 3034 1599 2991 1577 2986 1577 2982 1577 2978 1577 2973 1577 2939 1603 2913 1581 2908 1581 2904 1581 2900 1581 2895 1581 2817 1603 2393 1581 2388 1581 2271 1603 2132 1581 2128 1581 2124 1581 2119 1581 2085 1607 1317 1586 1313 1586 1309 1586 1209 1612 1213 1676 1213 1702 2076 1724 2080 1724 2297 1698 2960 1715 2965 1715 3377 1694 3528 1715 3533 1715 3650 1694 3867 1715 3871 1715 4226 1689 4313 1711 4317 1711 4322 1711 4595 1689 4630 1711 4634 1711 4638 1711 4643 1711 4755 1685 4760 1659 4755 1629 4742 1594"/>
+                        </Shape>
+                        <String CONTENT="rubles), and I (kopeks). The use of the three signs by Qačiˊlqut can be ex-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l6" HPOS="1213" VPOS="1707" WIDTH="3547" HEIGHT="138" BASELINE="1218 1798 4760 1776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 1798 1218 1845 4755 1811 4760 1776 4751 1715 1924 1707 1920 1707 1916 1707 1851 1728 1274 1711 1270 1711 1265 1711 1213 1728 1218 1798"/>
+                        </Shape>
+                        <String CONTENT="plained as an imitation of the old Russian signs by Qačiˊlqut’s ancestors. At"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l7" HPOS="1218" VPOS="1824" WIDTH="3537" HEIGHT="138" BASELINE="1222 1915 4755 1902" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4738 1837 2406 1824 2401 1824 2397 1824 2393 1824 2367 1845 1608 1828 1604 1828 1218 1850 1222 1915 1222 1962 2492 1936 3390 1954 3394 1954 3580 1932 4747 1949 4755 1902 4751 1893 4738 1837"/>
+                        </Shape>
+                        <String CONTENT="present Russian officials do not use these signs in their receipts. Following"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l8" HPOS="1218" VPOS="1932" WIDTH="3537" HEIGHT="152" BASELINE="1222 2032 4755 2010" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 2032 1222 2067 2315 2084 2319 2084 4755 2049 4755 2010 4747 1954 4148 1932 4144 1932 4031 1954 3342 1936 3338 1936 3333 1936 3286 1962 1218 1962 1222 2032"/>
+                        </Shape>
+                        <String CONTENT="is a more detailed explanation of the use of the three signs, based on the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l9" HPOS="1213" VPOS="2062" WIDTH="1431" HEIGHT="126" BASELINE="1213 2149 2644 2149" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2149 1213 2188 2644 2188 2644 2149 2644 2080 2622 2062 2618 2062 2614 2062 2609 2062 2158 2084 1877 2062 1872 2062 1868 2062 1864 2062 1842 2084 1794 2062 1790 2062 1786 2062 1781 2062 1729 2088 1213 2088 1213 2149"/>
+                        </Shape>
+                        <String CONTENT="statements of Qačiˊlqut himself."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l10" HPOS="1213" VPOS="2275" WIDTH="1591" HEIGHT="99" BASELINE="1213 2335 2804 2335" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2335 1213 2374 2804 2374 2804 2335 2804 2275 1213 2275 1213 2335"/>
+                        </Shape>
+                        <String CONTENT="Record from Memorandum-Book (Fig. 248)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l11" HPOS="1382" VPOS="2405" WIDTH="1934" HEIGHT="95" BASELINE="1387 2470 3316 2461" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 2470 1387 2500 3312 2491 3316 2461 3303 2405 1382 2409 1387 2470"/>
+                        </Shape>
+                        <String CONTENT="1. One iron pot. The pot is represented by a circle."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l12" HPOS="1382" VPOS="2530" WIDTH="2593" HEIGHT="100" BASELINE="1387 2591 3975 2604" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 2591 1382 2621 3966 2630 3975 2604 3971 2543 1387 2530 1387 2591"/>
+                        </Shape>
+                        <String CONTENT="2. Two tea-kettles. The tea-kettle is represented by a circle with a beak,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l13" HPOS="1573" VPOS="2630" WIDTH="2402" HEIGHT="108" BASELINE="1578 2686 3975 2695" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1578 2686 1573 2721 1595 2738 1599 2738 1604 2738 1608 2738 3971 2721 3975 2695 3971 2639 1578 2630 1578 2686"/>
+                        </Shape>
+                        <String CONTENT="the latter representing the spout. A little arc on the top stands"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l14" HPOS="1573" VPOS="2730" WIDTH="546" HEIGHT="91" BASELINE="1573 2782 2119 2782" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1573 2782 1573 2816 2115 2821 2119 2782 2119 2730 1573 2730 1573 2782"/>
+                        </Shape>
+                        <String CONTENT="for the handle."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l15" HPOS="1382" VPOS="2855" WIDTH="2597" HEIGHT="100" BASELINE="1387 2929 1656 2912 3979 2916" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 2929 1382 2955 3975 2942 3979 2916 3975 2855 1387 2855 1387 2929"/>
+                        </Shape>
+                        <String CONTENT="3. Twenty-five pounds and a half of leaf-tobacco. The tobacco is repre-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l16" HPOS="1573" VPOS="2946" WIDTH="2406" HEIGHT="96" BASELINE="1578 3016 3979 3003" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1578 3016 1578 3042 3979 3029 3979 3003 3966 2946 1573 2955 1578 3016"/>
+                        </Shape>
+                        <String CONTENT="sented by a bunch of leaves, and the fraction one-half is indicated"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l17" HPOS="1582" VPOS="3046" WIDTH="2393" HEIGHT="91" BASELINE="1582 3102 3975 3102" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1582 3102 1582 3137 3975 3137 3975 3102 3975 3046 1582 3046 1582 3102"/>
+                        </Shape>
+                        <String CONTENT="by a dot. This arithmetical sign I have not found in the receipts"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l18" HPOS="1573" VPOS="3141" WIDTH="2398" HEIGHT="109" BASELINE="1573 3193 3971 3193" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1573 3193 1573 3224 2007 3250 2011 3250 2323 3228 2406 3250 2410 3250 2414 3250 2419 3250 2423 3250 2453 3228 2674 3250 2679 3250 2991 3228 3849 3250 3854 3250 3971 3224 3971 3193 3971 3141 1573 3141 1573 3193"/>
+                        </Shape>
+                        <String CONTENT="of the tax-gatherers of the eighteenth century. It is Qačiˊlqut’s"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l19" HPOS="1569" VPOS="3232" WIDTH="563" HEIGHT="91" BASELINE="1569 3289 2132 3289" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1569 3289 1569 3323 2132 3323 2132 3289 2132 3232 1569 3232 1569 3289"/>
+                        </Shape>
+                        <String CONTENT="own invention."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l20" HPOS="1391" VPOS="3345" WIDTH="2484" HEIGHT="117" BASELINE="1395 3431 3875 3414" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 3431 1395 3462 3871 3444 3875 3414 3867 3358 2011 3345 2007 3345 1391 3371 1395 3431"/>
+                        </Shape>
+                        <String CONTENT="4. One large knife. The knife is represented by a long vertical line."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l21" HPOS="1391" VPOS="3457" WIDTH="2588" HEIGHT="109" BASELINE="1395 3522 3979 3514" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 3522 1395 3566 3975 3540 3979 3514 3966 3457 1391 3462 1395 3522"/>
+                        </Shape>
+                        <String CONTENT="5. Two small belt-knives. The knife is represented by a vertical line"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l22" HPOS="1578" VPOS="3553" WIDTH="2401" HEIGHT="91" BASELINE="1578 3609 3979 3609" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1578 3609 1578 3644 3979 3644 3979 3609 3979 3553 1578 3553 1578 3609"/>
+                        </Shape>
+                        <String CONTENT="smaller than the preceding one. In this memorandum, Qačiˊlqut"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l23" HPOS="1578" VPOS="3644" WIDTH="2397" HEIGHT="95" BASELINE="1578 3700 3975 3700" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1578 3700 1578 3739 3975 3739 3975 3700 3975 3644 1578 3644 1578 3700"/>
+                        </Shape>
+                        <String CONTENT="has departed somewhat from his system by denoting the number 2"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l24" HPOS="1569" VPOS="3730" WIDTH="2076" HEIGHT="113" BASELINE="1573 3791 3645 3800" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1573 3791 1569 3826 1595 3843 1599 3843 1604 3843 1608 3843 3641 3826 3645 3800 3641 3739 1573 3730 1573 3791"/>
+                        </Shape>
+                        <String CONTENT="twice, — once graphically, and again by numerical signs."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l25" HPOS="1382" VPOS="3873" WIDTH="2597" HEIGHT="91" BASELINE="1382 3930 3979 3930" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 3930 1382 3960 3975 3964 3979 3930 3979 3873 1382 3873 1382 3930"/>
+                        </Shape>
+                        <String CONTENT="6. Twenty pounds of wheat-flour. The flour is indicated by a black ring,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l26" HPOS="1578" VPOS="3964" WIDTH="1304" HEIGHT="91" BASELINE="1578 4021 2882 4021" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1578 4021 1578 4051 2878 4055 2882 4021 2882 3964 1578 3964 1578 4021"/>
+                        </Shape>
+                        <String CONTENT="which stands for a full bag of flour."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l27" HPOS="1378" VPOS="4094" WIDTH="2606" HEIGHT="96" BASELINE="1382 4160 3984 4151" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 4160 1382 4190 3979 4181 3984 4151 3971 4094 1378 4099 1382 4160"/>
+                        </Shape>
+                        <String CONTENT="7. Six papers of needles. The paper is indicated by a rectangle, which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l28" HPOS="1573" VPOS="4194" WIDTH="1374" HEIGHT="87" BASELINE="1573 4251 2947 4251" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1573 4251 1573 4281 2947 4281 2947 4251 2947 4194 1573 4194 1573 4251"/>
+                        </Shape>
+                        <String CONTENT="stands for a paper filled with needles."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l29" HPOS="1382" VPOS="4324" WIDTH="2597" HEIGHT="91" BASELINE="1382 4385 3979 4385" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 4385 1382 4415 3979 4415 3979 4385 3979 4324 1382 4324 1382 4385"/>
+                        </Shape>
+                        <String CONTENT="8. Fifty large needles. The place for indicating the object is left blank,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l30" HPOS="1586" VPOS="4420" WIDTH="2398" HEIGHT="86" BASELINE="1586 4476 3984 4476" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1586 4476 1586 4506 3984 4506 3984 4476 3984 4420 1586 4420 1586 4476"/>
+                        </Shape>
+                        <String CONTENT="which is equivalent to “ditto;” but under the numeral signs there"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l31" HPOS="1578" VPOS="4506" WIDTH="2401" HEIGHT="96" BASELINE="1582 4571 3979 4563" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1582 4571 1582 4602 3975 4593 3979 4563 3966 4506 1578 4511 1582 4571"/>
+                        </Shape>
+                        <String CONTENT="is a long horizontal line, which signifies that the needles are of a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l32" HPOS="1578" VPOS="4606" WIDTH="411" HEIGHT="91" BASELINE="1578 4662 1989 4662" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1578 4662 1578 4697 1989 4697 1989 4662 1989 4606 1578 4606 1578 4662"/>
+                        </Shape>
+                        <String CONTENT="larger size."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l33" HPOS="1378" VPOS="4732" WIDTH="2606" HEIGHT="95" BASELINE="1382 4805 1586 4788 3984 4792" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 4805 1378 4827 3979 4818 3984 4792 3979 4732 1382 4732 1382 4805"/>
+                        </Shape>
+                        <String CONTENT="9. Calico prints for one shirt. The calico is represented by a horizontal"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l34" HPOS="1582" VPOS="4831" WIDTH="2397" HEIGHT="91" BASELINE="1582 4888 3979 4888" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1582 4888 1582 4922 3979 4922 3979 4888 3979 4831 1582 4831 1582 4888"/>
+                        </Shape>
+                        <String CONTENT="line, which stands for a strip of cloth cut off from a bolt of goods."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l35" HPOS="1348" VPOS="4961" WIDTH="2636" HEIGHT="91" BASELINE="1348 5018 3984 5018" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1348 5018 1348 5052 3984 5052 3984 5018 3984 4961 1348 4961 1348 5018"/>
+                        </Shape>
+                        <String CONTENT="10. One woollen shawl. The shawl is represented by a rectangle with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l36" HPOS="1578" VPOS="5057" WIDTH="711" HEIGHT="91" BASELINE="1578 5113 2289 5113" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1578 5113 1578 5148 2289 5148 2289 5113 2289 5057 1578 5057 1578 5113"/>
+                        </Shape>
+                        <String CONTENT="fringe on the sides."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l37" HPOS="1343" VPOS="5161" WIDTH="2641" HEIGHT="117" BASELINE="1348 5247 3984 5234" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1348 5247 1348 5278 3979 5265 3984 5234 3975 5182 3138 5161 3134 5161 3130 5161 3047 5182 1526 5169 1521 5169 1343 5191 1348 5247"/>
+                        </Shape>
+                        <String CONTENT="11. One tablecloth. The tablecloth is indicated in the same way as the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l38" HPOS="1569" VPOS="5278" WIDTH="256" HEIGHT="91" BASELINE="1573 5338 1825 5330" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1573 5338 1573 5369 1825 5364 1825 5330 1812 5278 1569 5282 1573 5338"/>
+                        </Shape>
+                        <String CONTENT="shawl."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l39" HPOS="1348" VPOS="5416" WIDTH="2636" HEIGHT="91" BASELINE="1348 5473 3984 5473" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1348 5473 1348 5507 3984 5507 3984 5473 3984 5416 1348 5416 1348 5473"/>
+                        </Shape>
+                        <String CONTENT="12. One scarf. The scarf is represented by a horizontal line with a fringe"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l40" HPOS="1578" VPOS="5512" WIDTH="433" HEIGHT="86" BASELINE="1578 5568 2011 5568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1578 5568 1578 5598 2011 5598 2011 5568 2011 5512 1578 5512 1578 5568"/>
+                        </Shape>
+                        <String CONTENT="at the end."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l41" HPOS="1352" VPOS="5633" WIDTH="2632" HEIGHT="113" BASELINE="1356 5702 3984 5689" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1356 5702 1356 5728 2223 5746 2228 5746 2774 5724 2904 5746 2908 5746 3060 5724 3091 5746 3095 5746 3099 5746 3104 5746 3221 5720 3281 5741 3286 5741 3290 5746 3953 5746 3953 5741 3958 5741 3962 5741 3962 5737 3984 5715 3984 5689 3971 5633 1352 5642 1356 5702"/>
+                        </Shape>
+                        <String CONTENT="13. Three arshins¹ of red cloth for a shirt.² The cloth, like the calico"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l42" HPOS="1573" VPOS="5728" WIDTH="2402" HEIGHT="96" BASELINE="1578 5793 3975 5785" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1578 5793 1578 5824 3971 5815 3975 5785 3962 5728 1573 5733 1578 5793"/>
+                        </Shape>
+                        <String CONTENT="(No. 9), is represented by a horizontal but longer line. The color"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l43" HPOS="1573" VPOS="5819" WIDTH="2402" HEIGHT="96" BASELINE="1578 5876 3975 5884" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1578 5876 1573 5906 3966 5915 3975 5884 3971 5828 1578 5819 1578 5876"/>
+                        </Shape>
+                        <String CONTENT="of the cloth is left to be implied, since the outside shirt is made by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l44" HPOS="1573" VPOS="5915" WIDTH="1114" HEIGHT="99" BASELINE="1578 5980 2687 5971" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1578 5980 1578 6014 2683 6014 2687 5971 2674 5915 1573 5919 1578 5980"/>
+                        </Shape>
+                        <String CONTENT="rich Koryak only of red cloth."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l45" HPOS="1339" VPOS="6032" WIDTH="3425" HEIGHT="130" BASELINE="1343 6118 4764 6110" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4742 6049 3069 6032 3065 6032 3060 6032 3056 6032 3056 6036 3034 6053 1513 6036 1508 6036 1339 6058 1343 6118 1343 6144 4725 6162 4729 6162 4734 6162 4738 6162 4764 6140 4764 6110 4760 6084 4742 6049"/>
+                        </Shape>
+                        <String CONTENT="14. Two plates. The plate is indicated by a ring, but of a smaller size than that for the pot"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l46" HPOS="1578" VPOS="6149" WIDTH="450" HEIGHT="86" BASELINE="1578 6205 2028 6205" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1578 6205 1578 6235 2028 6235 2028 6205 2028 6149 1578 6149 1578 6205"/>
+                        </Shape>
+                        <String CONTENT="(see No 1)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l47" HPOS="1395" VPOS="6292" WIDTH="1622" HEIGHT="91" BASELINE="1395 6344 3017 6344" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 6344 1395 6383 3017 6383 3017 6344 3017 6292 1395 6292 1395 6344"/>
+                        </Shape>
+                        <String CONTENT="¹ An arshin is equivalent to two feet and a third."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-394_l48" HPOS="3446" VPOS="6296" WIDTH="559" HEIGHT="113" BASELINE="3450 6352 4005 6348" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3450 6352 3450 6370 3758 6404 3763 6409 3962 6409 3962 6404 3966 6404 3971 6404 4005 6374 4005 6348 3992 6296 3446 6296 3450 6352"/>
+                        </Shape>
+                        <String CONTENT="² See p. 593."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,467 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-409.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-1-409.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-409" HPOS="1325" VPOS="1000" WIDTH="3520" HEIGHT="5254"><TextLine ID="mz_1-409_l1" HPOS="2475" VPOS="1000" WIDTH="1237" HEIGHT="108" BASELINE="2475 1066 3712 1066" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3683 1000 3641 1000 3600 1000 3558 1000 3516 1000 3475 1000 2504 1000 2475 1033 2475 1066 2475 1108 3712 1108 3712 1066 3708 1045 3683 1000"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l2" HPOS="4658" VPOS="1012" WIDTH="162" HEIGHT="113" BASELINE="4658 1087 4820 1087" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4783 1012 4658 1012 4658 1087 4658 1125 4820 1116 4820 1087 4820 1012 4783 1012"/>
+                        </Shape>
+                        <String CONTENT="365"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l3" HPOS="1645" VPOS="1200" WIDTH="3192" HEIGHT="104" BASELINE="1650 1262 4837 1275" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1650 1262 1645 1291 4829 1304 4837 1275 4833 1212 1650 1200 1650 1262"/>
+                        </Shape>
+                        <String CONTENT="West Coast of Hudson Bay. — The same episode. The cannibal’s wife makes a figure, filling"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l4" HPOS="1562" VPOS="1308" WIDTH="1383" HEIGHT="87" BASELINE="1562 1366 2945 1366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1562 1366 1562 1395 2945 1395 2945 1366 2945 1308 1562 1308 1562 1366"/>
+                        </Shape>
+                        <String CONTENT="her clothing with moss (Ibid., p. 312)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l5" HPOS="1641" VPOS="1395" WIDTH="1738" HEIGHT="92" BASELINE="1645 1454 3379 1445" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1645 1454 1645 1487 3375 1479 3379 1445 3366 1395 1641 1400 1645 1454"/>
+                        </Shape>
+                        <String CONTENT="Greenland. — The same episode (RINK, p. 106)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l6" HPOS="1366" VPOS="1491" WIDTH="3471" HEIGHT="92" BASELINE="1366 1545 4837 1545" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1366 1545 1366 1583 4833 1583 4837 1545 4833 1491 1395 1491 1366 1545"/>
+                        </Shape>
+                        <String CONTENT="8. Big-Grandfather, sliding down a slope, falls into a house of kamaks. They are about to eat him."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l7" HPOS="1562" VPOS="1583" WIDTH="3271" HEIGHT="100" BASELINE="1566 1645 4833 1637" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1566 1645 1566 1675 4825 1683 4833 1637 4820 1583 1562 1587 1566 1645"/>
+                        </Shape>
+                        <String CONTENT="He asks to be allowed to go outside to urinate. The kamaks, after tying him to a long strap,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l8" HPOS="1554" VPOS="1670" WIDTH="3271" HEIGHT="109" BASELINE="1558 1729 4825 1737" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1558 1729 1554 1758 1570 1775 1570 1779 1575 1779 1579 1779 1583 1779 4820 1762 4825 1737 4820 1679 1558 1670 1558 1729"/>
+                        </Shape>
+                        <String CONTENT="let him go out. Big-Grandfather places logs over the entrance-opening, unties the strap by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l9" HPOS="1566" VPOS="1775" WIDTH="3267" HEIGHT="87" BASELINE="1566 1833 4833 1833" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1566 1833 1566 1862 4833 1862 4833 1833 4833 1775 1566 1775 1566 1833"/>
+                        </Shape>
+                        <String CONTENT="which the kamaks hold him, and fastens it to the logs, telling them, “I am going home."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l10" HPOS="1558" VPOS="1862" WIDTH="3200" HEIGHT="92" BASELINE="1562 1925 4758 1920" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1562 1925 1562 1954 4754 1950 4758 1920 4745 1862 1558 1862 1562 1925"/>
+                        </Shape>
+                        <String CONTENT="Speak in my place. When I get home, tell them that I have finished urinating” (p. 206)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l11" HPOS="1650" VPOS="1958" WIDTH="3187" HEIGHT="87" BASELINE="1650 2016 4837 2016" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1650 2016 1650 2045 4837 2045 4837 2016 4837 1958 1650 1958 1650 2016"/>
+                        </Shape>
+                        <String CONTENT="West Coast of Hudson Bay. — One of three girls carried away by a Whale becomes able"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l12" HPOS="1562" VPOS="2050" WIDTH="3279" HEIGHT="91" BASELINE="1562 2108 4841 2108" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1562 2108 1562 2141 4841 2141 4841 2108 4841 2050 1562 2050 1562 2108"/>
+                        </Shape>
+                        <String CONTENT="to live in water or on land. One day her father and brother come in their boat to an island."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l13" HPOS="1566" VPOS="2141" WIDTH="3267" HEIGHT="92" BASELINE="1570 2204 4833 2195" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1570 2204 1570 2233 4829 2229 4833 2195 4825 2141 1566 2141 1570 2204"/>
+                        </Shape>
+                        <String CONTENT="The girl, seeing them coming, tells her husband that she wishes to go to the island. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l14" HPOS="1562" VPOS="2233" WIDTH="3271" HEIGHT="100" BASELINE="1566 2295 4833 2287" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1566 2295 1566 2325 4825 2333 4833 2287 4820 2233 1562 2233 1566 2295"/>
+                        </Shape>
+                        <String CONTENT="Whale, afraid that he may lose her, does not let her go until he fastens a line around her,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l15" HPOS="1562" VPOS="2325" WIDTH="3275" HEIGHT="95" BASELINE="1566 2387 4837 2379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1566 2387 1566 2420 4833 2416 4837 2379 4825 2325 1562 2329 1566 2387"/>
+                        </Shape>
+                        <String CONTENT="one end of which he holds. After she reaches the island, she takes off the line and ties it"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l16" HPOS="1558" VPOS="2420" WIDTH="3275" HEIGHT="92" BASELINE="1562 2483 4833 2475" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1562 2483 1562 2512 4829 2504 4833 2475 4820 2420 1558 2425 1562 2483"/>
+                        </Shape>
+                        <String CONTENT="to one of her buckles, to which her father has given the power of speech, and it answers the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l17" HPOS="1562" VPOS="2516" WIDTH="2150" HEIGHT="92" BASELINE="1562 2575 3712 2575" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1562 2575 1562 2608 3712 2608 3712 2575 3712 2516 1562 2516 1562 2575"/>
+                        </Shape>
+                        <String CONTENT="shoutings of the Whale (BOAS, Baffin-Land Eskimo, p. 317)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l18" HPOS="1375" VPOS="2608" WIDTH="3458" HEIGHT="100" BASELINE="1375 2670 4833 2670" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1375 2625 1375 2670 1375 2708 4833 2695 4833 2670 4833 2608 1400 2608 1375 2625"/>
+                        </Shape>
+                        <String CONTENT="9. Emeˊmqut rescues his sister, who was married in a Seal settlement and was ill treated (p. 153)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l19" HPOS="1637" VPOS="2695" WIDTH="3196" HEIGHT="92" BASELINE="1641 2754 4833 2762" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1641 2754 1637 2779 4825 2787 4833 2762 4829 2704 1641 2695 1641 2754"/>
+                        </Shape>
+                        <String CONTENT="Greenland. — Brothers rescue their sister, who was married to a Whale, and kept by him"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l20" HPOS="1558" VPOS="2787" WIDTH="1437" HEIGHT="92" BASELINE="1562 2845 2995 2854" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1562 2845 1558 2870 2987 2879 2995 2854 2991 2795 1562 2787 1562 2845"/>
+                        </Shape>
+                        <String CONTENT="at the bottom of the sea (RINK, p. 127)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l21" HPOS="1325" VPOS="2883" WIDTH="3516" HEIGHT="92" BASELINE="1329 2950 4841 2941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1329 2950 1329 2975 4837 2966 4841 2941 4829 2883 1325 2887 1329 2950"/>
+                        </Shape>
+                        <String CONTENT="10. Yɪˊtčum swallows two pieces of whale-meat, and feels that he is with child. He cannot be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l22" HPOS="1554" VPOS="2970" WIDTH="3279" HEIGHT="96" BASELINE="1558 3033 4833 3041" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1558 3033 1554 3058 4825 3066 4833 3041 4829 2979 1558 2970 1558 3033"/>
+                        </Shape>
+                        <String CONTENT="delivered of the child, so his sister Kĭluˊ cuts out his stomach, removes a pair of twins, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l23" HPOS="1554" VPOS="3054" WIDTH="1462" HEIGHT="112" BASELINE="1558 3137 3016 3129" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1558 3137 1558 3166 3012 3158 3016 3129 3008 3075 2304 3054 2300 3054 2295 3054 2291 3054 2262 3075 1745 3058 1741 3058 1554 3079 1558 3137"/>
+                        </Shape>
+                        <String CONTENT="puts his stomach back in place (p. 324)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l24" HPOS="1637" VPOS="3162" WIDTH="3204" HEIGHT="92" BASELINE="1641 3229 4841 3220" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1641 3229 1641 3254 4841 3245 4841 3220 4829 3162 1637 3166 1641 3229"/>
+                        </Shape>
+                        <String CONTENT="Greenland. — A man swallows a fish and becomes pregnant. A skilful old woman discovers"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l25" HPOS="1566" VPOS="3262" WIDTH="3271" HEIGHT="92" BASELINE="1566 3320 4837 3320" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1566 3320 1566 3345 4833 3354 4837 3320 4837 3262 1566 3262 1566 3320"/>
+                        </Shape>
+                        <String CONTENT="a charm which helps to deliver him of a fine little daughter (RINK, p. 444. Rink, however,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l26" HPOS="1558" VPOS="3333" WIDTH="2204" HEIGHT="112" BASELINE="1562 3412 3762 3404" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1562 3412 1562 3445 3758 3445 3762 3404 3754 3350 1579 3333 1575 3333 1570 3333 1566 3333 1566 3337 1562 3337 1558 3337 1562 3412"/>
+                        </Shape>
+                        <String CONTENT="is in doubt whether this episode is of genuine Eskimo origin)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l27" HPOS="1329" VPOS="3450" WIDTH="3362" HEIGHT="87" BASELINE="1329 3508 4691 3508" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1329 3495 1329 3508 1329 3537 4691 3537 4691 3508 4691 3450 1370 3450 1329 3495"/>
+                        </Shape>
+                        <String CONTENT="11. A kamak-woman advises the kamak to kill Big-Raven by stabbing him in his ear (p. 236)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l28" HPOS="1454" VPOS="3520" WIDTH="2591" HEIGHT="113" BASELINE="1458 3600 4045 3591" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1458 3600 1458 3633 4041 3633 4045 3591 4037 3537 1479 3520 1475 3520 1470 3520 1466 3520 1466 3525 1454 3533 1458 3600"/>
+                        </Shape>
+                        <String CONTENT="Ikleˊmtɪlaᵋn kills a dog by thrusting a pointed stick into its ear (p. 220)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l29" HPOS="1641" VPOS="3633" WIDTH="3196" HEIGHT="96" BASELINE="1641 3687 4837 3687" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1641 3687 1641 3720 4833 3729 4837 3687 4837 3633 1641 3633 1641 3687"/>
+                        </Shape>
+                        <String CONTENT="Cumberland Sound. — An old woman, pretending to louse her daughter, kills her by driving"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l30" HPOS="1558" VPOS="3725" WIDTH="2108" HEIGHT="91" BASELINE="1558 3783 3666 3783" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1558 3783 1558 3816 3666 3816 3666 3783 3666 3725 1558 3725 1558 3783"/>
+                        </Shape>
+                        <String CONTENT="a peg through her ear (BOAS, Baffin-Land Eskimo, p. 185)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l31" HPOS="1325" VPOS="3812" WIDTH="3266" HEIGHT="96" BASELINE="1329 3870 4591 3879" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1329 3858 1329 3870 1325 3900 4583 3908 4591 3879 4587 3820 1345 3812 1329 3858"/>
+                        </Shape>
+                        <String CONTENT="12. Big-Raven defecates, and wipes himself with a rag, which he turns into a man (p. 218)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l32" HPOS="1466" VPOS="3904" WIDTH="2863" HEIGHT="112" BASELINE="1466 3962 4329 3970" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1466 3962 1466 3995 2829 3995 3079 4016 3083 4016 4325 3995 4329 3970 4325 3912 1466 3904 1466 3962"/>
+                        </Shape>
+                        <String CONTENT="Big-Raven makes of his privates men who sing, “We are grandfather’s” (p. 178)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l33" HPOS="1466" VPOS="4000" WIDTH="3371" HEIGHT="100" BASELINE="1466 4066 4837 4066" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1466 4066 1466 4100 4837 4100 4837 4066 4837 4004 1466 4000 1466 4066"/>
+                        </Shape>
+                        <String CONTENT="Mitiˊ cuts off her privates, breast, and buttocks, and tells them to become human beings (p. 168)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l34" HPOS="1462" VPOS="4087" WIDTH="2592" HEIGHT="100" BASELINE="1466 4145 4054 4162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1466 4145 1462 4175 4045 4187 4054 4162 4050 4104 1466 4087 1466 4145"/>
+                        </Shape>
+                        <String CONTENT="Mitiˊ and creator cut off their privates, and make dogs of them (p. 139)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l35" HPOS="1458" VPOS="4187" WIDTH="2325" HEIGHT="108" BASELINE="1462 4250 3783 4241" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 4250 1462 4275 2212 4295 2216 4295 3783 4270 3783 4241 3770 4187 1458 4191 1462 4250"/>
+                        </Shape>
+                        <String CONTENT="Creator cuts off his penis and sends it to get a harpoon (p. 165)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l36" HPOS="1654" VPOS="4283" WIDTH="3187" HEIGHT="92" BASELINE="1654 4341 4841 4341" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1654 4341 1654 4375 4841 4375 4841 4341 4841 4283 1654 4283 1654 4341"/>
+                        </Shape>
+                        <String CONTENT="West Coast of Hudson Bay. — An old woman transforms her privates into a sledge. Then"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l37" HPOS="1554" VPOS="4375" WIDTH="3283" HEIGHT="91" BASELINE="1558 4433 4837 4425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1558 4433 1558 4466 4833 4458 4837 4425 4825 4375 1554 4379 1558 4433"/>
+                        </Shape>
+                        <String CONTENT="she defecates, and wipes herself with snow. By throwing on the ground the pieces of snow"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l38" HPOS="1562" VPOS="4470" WIDTH="3279" HEIGHT="88" BASELINE="1562 4525 4841 4525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1562 4525 1562 4558 4841 4558 4841 4525 4841 4470 1562 4470 1562 4525"/>
+                        </Shape>
+                        <String CONTENT="with which she wipes herself, she transforms them into dogs. The old woman transforms"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l39" HPOS="1558" VPOS="4562" WIDTH="3275" HEIGHT="92" BASELINE="1558 4616 4833 4616" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1558 4616 1558 4654 4829 4654 4833 4616 4829 4562 1558 4562 1558 4616"/>
+                        </Shape>
+                        <String CONTENT="herself into a man, and marries a girl. One day a man asks the girl who made the dog-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l40" HPOS="1554" VPOS="4650" WIDTH="2958" HEIGHT="95" BASELINE="1558 4708 4512 4716" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1558 4708 1554 4737 4504 4745 4512 4716 4508 4658 1558 4650 1558 4708"/>
+                        </Shape>
+                        <String CONTENT="sledge. She answers, “Grandmother made it” (BOAS, Baffin-Land Eskimo, p. 324)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l41" HPOS="2508" VPOS="4850" WIDTH="1154" HEIGHT="95" BASELINE="2512 4912 3662 4904" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2512 4912 2512 4945 3658 4937 3662 4904 3650 4850 2508 4854 2512 4912"/>
+                        </Shape>
+                        <String CONTENT="ESKIMO AND INDIAN ELEMENTS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l42" HPOS="1375" VPOS="5041" WIDTH="2804" HEIGHT="88" BASELINE="1375 5100 4179 5100" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4166 5050 4154 5041 1387 5041 1375 5045 1375 5100 1375 5129 4179 5129 4179 5100 4179 5062 4166 5050"/>
+                        </Shape>
+                        <String CONTENT="1. Mitiˊ cuts off her vulva, roasts it, and gives it to Big-Raven to eat (p. 180)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l43" HPOS="1466" VPOS="5129" WIDTH="2113" HEIGHT="96" BASELINE="1470 5195 3579 5187" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1470 5195 1470 5225 3579 5225 3579 5187 3566 5129 1466 5133 1470 5195"/>
+                        </Shape>
+                        <String CONTENT="Big-Raven cuts off his penis, and boils it for Mitiˊ (p. 180)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l44" HPOS="1645" VPOS="5229" WIDTH="3200" HEIGHT="91" BASELINE="1645 5283 4845 5283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1645 5283 1645 5320 4845 5320 4845 5283 4845 5229 1645 5229 1645 5283"/>
+                        </Shape>
+                        <String CONTENT="Cumberland Sound. — Fox’s husband cuts off her lover’s penis, boils it, and gives it to his"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l45" HPOS="1562" VPOS="5320" WIDTH="1483" HEIGHT="92" BASELINE="1566 5379 3045 5375" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1566 5379 1566 5412 3041 5408 3045 5375 3033 5320 1562 5320 1566 5379"/>
+                        </Shape>
+                        <String CONTENT="wife (BOAS, Baffin-Land Eskimo, p. 223)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l46" HPOS="1645" VPOS="5416" WIDTH="3200" HEIGHT="88" BASELINE="1645 5470 4845 5470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4833 5416 1645 5416 1645 5470 1645 5504 4845 5504 4845 5470 4845 5462 4833 5416"/>
+                        </Shape>
+                        <String CONTENT="Athapascan. — Two brothers cut off the membrum virile of their wives’ lover, chop and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l47" HPOS="1562" VPOS="5508" WIDTH="2988" HEIGHT="92" BASELINE="1562 5566 4550 5566" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1562 5566 1562 5600 4550 5600 4550 5566 4550 5508 1562 5508 1562 5566"/>
+                        </Shape>
+                        <String CONTENT="boil it, and give it to their wives to eat (BOAS, Traditions of the Ts’ets’āˊut, p. 260)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l48" HPOS="1645" VPOS="5591" WIDTH="3196" HEIGHT="96" BASELINE="1650 5650 4841 5658" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1650 5650 1645 5679 4833 5687 4841 5658 4837 5600 1650 5591 1650 5650"/>
+                        </Shape>
+                        <String CONTENT="Coast of Northern British Columbia. — Ts’ak˙ finds his grandmother asleep, cuts out her"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l49" HPOS="1566" VPOS="5695" WIDTH="2696" HEIGHT="88" BASELINE="1566 5750 4262 5750" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1566 5750 1566 5779 4258 5783 4262 5750 4262 5695 1566 5695 1566 5750"/>
+                        </Shape>
+                        <String CONTENT="vulva, roasts it, and gives it to her to eat (BOAS, Tsimshian Texts, p. 121)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l50" HPOS="1641" VPOS="5766" WIDTH="3200" HEIGHT="109" BASELINE="1645 5845 4841 5833" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4829 5779 2708 5766 2704 5766 2700 5766 2658 5787 1687 5770 1683 5770 1679 5770 1641 5787 1645 5845 1645 5875 4837 5862 4841 5833 4837 5820 4829 5779"/>
+                        </Shape>
+                        <String CONTENT="Coast of Southern British Columbia. — Qāˊix, the mink, cuts off a piece of his grand-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l51" HPOS="1570" VPOS="5875" WIDTH="2980" HEIGHT="95" BASELINE="1575 5933 4550 5945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1575 5933 1570 5962 4541 5970 4550 5945 4545 5887 1575 5875 1575 5933"/>
+                        </Shape>
+                        <String CONTENT="mother’s vulva, and uses it as bait in catching fish (BOAS, Indianische Sagen, p. 74)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l52" HPOS="1370" VPOS="5970" WIDTH="3475" HEIGHT="92" BASELINE="1375 6033 4845 6025" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1412 6000 1370 6020 1375 6033 1375 6062 4845 6054 4845 6025 4833 5970 1437 5975 1412 6000"/>
+                        </Shape>
+                        <String CONTENT="2. A kala comes to punish the young people of a village, who play constantly, and do not give"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l53" HPOS="1566" VPOS="6062" WIDTH="3267" HEIGHT="96" BASELINE="1570 6125 4833 6116" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1570 6125 1570 6158 4833 6154 4833 6116 4820 6062 1566 6066 1570 6125"/>
+                        </Shape>
+                        <String CONTENT="the old people any rest. Most of the inhabitants of the village are killed by the kala. Only"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-409_l54" HPOS="1562" VPOS="6154" WIDTH="1646" HEIGHT="100" BASELINE="1566 6212 3208 6220" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1566 6212 1562 6245 3200 6254 3208 6220 3204 6162 1566 6154 1566 6212"/>
+                        </Shape>
+                        <String CONTENT="one old woman and her boy are left (p. 191)."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

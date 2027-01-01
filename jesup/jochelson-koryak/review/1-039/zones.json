@@ -1,0 +1,26 @@
+{
+  "ref": "1-039",
+  "reviewed": {
+    "file": "mz/zones/koryak-1-039.xml",
+    "bands_sha256": "b0ffde42893504e45d4f83e3565087eef8a677045dd194171d1f6a38a60b778d",
+    "lines_sha256": "14c414315e970834d2f8680672311709d7019bdaf74740e01d5622c2153a5b3f"
+  },
+  "bands": 6,
+  "edits": [
+    {
+      "op": "drop-line",
+      "line": 5,
+      "why": "line 5 is a 29x80 px speck in the left margin at x=966, left of the text margin (1029); it is no printed character, so its number is on no printed line"
+    },
+    {
+      "op": "omit",
+      "x0": 966,
+      "y0": 1695,
+      "x1": 995,
+      "y1": 1775,
+      "why": "smudge/speck in the left margin beside line 6; ink that is no type"
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

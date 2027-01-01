@@ -1,0 +1,403 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-217.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-2-217.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-217" HPOS="1140" VPOS="1191" WIDTH="3581" HEIGHT="5374"><TextLine ID="mz_2-217_l1" HPOS="2332" VPOS="1200" WIDTH="1218" HEIGHT="108" BASELINE="2332 1269 3550 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3546 1204 3502 1200 3459 1200 3416 1200 3372 1200 3329 1200 3286 1200 3242 1200 3199 1200 3156 1200 3112 1200 3069 1200 3026 1200 2982 1200 2939 1200 2895 1200 2852 1200 2809 1200 2765 1200 2722 1200 2679 1200 2635 1200 2592 1200 2549 1200 2505 1200 2462 1200 2419 1200 2375 1200 2332 1200 2332 1269 2332 1308 3550 1308 3550 1269 3550 1213 3546 1204"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l2" HPOS="4521" VPOS="1191" WIDTH="165" HEIGHT="117" BASELINE="4530 1278 4686 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4656 1209 4608 1196 4586 1191 4521 1191 4530 1278 4530 1308 4686 1295 4686 1269 4673 1209 4656 1209"/>
+                        </Shape>
+                        <String CONTENT="567"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l3" HPOS="1170" VPOS="1386" WIDTH="3542" HEIGHT="126" BASELINE="1170 1473 4712 1473" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 1473 1170 1499 4708 1512 4712 1473 4712 1412 4582 1386 4578 1386 4439 1408 4378 1386 4374 1386 4369 1386 4365 1386 4300 1408 4118 1386 4114 1386 3958 1408 3173 1386 3169 1386 3164 1386 3160 1386 3134 1408 3078 1386 3073 1386 3069 1386 2796 1408 2579 1386 2575 1386 2462 1408 2388 1386 2384 1386 2380 1386 1994 1408 1760 1386 1755 1386 1552 1408 1209 1386 1205 1386 1200 1386 1196 1386 1170 1404 1170 1473"/>
+                        </Shape>
+                        <String CONTENT="Chukchee. They are replaced by round iron frying-pans without handles,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l4" HPOS="1170" VPOS="1529" WIDTH="3551" HEIGHT="96" BASELINE="1170 1590 4721 1590" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 1590 1170 1625 4721 1625 4721 1590 4721 1529 1170 1529 1170 1590"/>
+                        </Shape>
+                        <String CONTENT="which are imported by Russian merchants. The Maritime Koryak relate that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l5" HPOS="1166" VPOS="1620" WIDTH="3533" HEIGHT="143" BASELINE="1170 1715 4699 1702" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 1715 1170 1741 1920 1741 2102 1763 2106 1763 2111 1763 2115 1763 2150 1741 2874 1759 2878 1759 2882 1759 2943 1737 3190 1759 3195 1759 3199 1759 3203 1759 3229 1737 3255 1759 3260 1759 3264 1759 3268 1763 3450 1763 3450 1759 3619 1733 4153 1733 4183 1754 4187 1754 4192 1754 4196 1759 4651 1759 4651 1754 4656 1754 4660 1754 4699 1728 4699 1702 4682 1620 4625 1642 4408 1620 4404 1620 4287 1642 4231 1620 4226 1620 4222 1620 4218 1620 4213 1620 4183 1646 3893 1646 3832 1620 3828 1620 3823 1620 3715 1642 3645 1620 3641 1620 3637 1620 3632 1620 3563 1642 3528 1620 3524 1620 3520 1620 3515 1620 3511 1620 3507 1620 3472 1642 3286 1625 3281 1625 3277 1625 3273 1625 3242 1646 2761 1625 2757 1625 2752 1625 2661 1646 2579 1625 2575 1625 2570 1625 2419 1646 2232 1629 2228 1629 2223 1629 2219 1629 2184 1651 1998 1629 1994 1629 1989 1629 1924 1651 1712 1629 1708 1629 1703 1629 1625 1651 1482 1629 1478 1629 1166 1646 1170 1715"/>
+                        </Shape>
+                        <String CONTENT="in olden times they also made clay lamps (sāˊyek, “earthen or clay lamp:”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l6" HPOS="1166" VPOS="1741" WIDTH="3546" HEIGHT="143" BASELINE="1170 1837 4712 1824" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 1837 1170 1863 1552 1884 1556 1884 1560 1884 1565 1884 1595 1863 2102 1863 2319 1884 2323 1884 2328 1884 2332 1884 2362 1858 2826 1880 2830 1880 2835 1880 2887 1858 3082 1880 3086 1880 3528 1854 3719 1876 3723 1876 3858 1854 4109 1854 4140 1876 4144 1876 4148 1876 4153 1876 4708 1854 4712 1824 4708 1767 4608 1741 4604 1741 4599 1741 4595 1741 4547 1763 4400 1741 4395 1741 4391 1741 4387 1741 4356 1767 4096 1767 3979 1741 3975 1741 3524 1767 3450 1746 3446 1746 3442 1746 3437 1746 3385 1767 3208 1746 3203 1746 3099 1767 2982 1746 2978 1746 2973 1746 2882 1767 2804 1746 2800 1746 2796 1746 2640 1767 2592 1746 2588 1746 2583 1746 2419 1767 2150 1750 2145 1750 2141 1750 2137 1750 2106 1772 1192 1750 1187 1750 1183 1750 1179 1750 1179 1754 1166 1763 1170 1837"/>
+                        </Shape>
+                        <String CONTENT="from sā, “earth or clay;” and ᴇˊek, “lamp”) such as are still used by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l7" HPOS="1161" VPOS="1858" WIDTH="3551" HEIGHT="126" BASELINE="1166 1958 4712 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 1958 1166 1984 4708 1975 4712 1941 4703 1884 4547 1858 4543 1858 4539 1858 4534 1858 4500 1880 4179 1858 4174 1858 4170 1858 4166 1858 4131 1884 3819 1884 3728 1863 3723 1863 3719 1863 3715 1863 3671 1884 3151 1863 3147 1863 3143 1863 3065 1884 2960 1863 2956 1863 2952 1863 2947 1863 2913 1889 2050 1867 2046 1867 1885 1893 1855 1871 1851 1871 1846 1871 1842 1871 1608 1893 1196 1871 1192 1871 1187 1871 1183 1871 1161 1884 1166 1958"/>
+                        </Shape>
+                        <String CONTENT="Chukchee and Eskimo; but among the finds made in excavating ancient"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l8" HPOS="1166" VPOS="1984" WIDTH="3546" HEIGHT="117" BASELINE="1170 2075 4712 2067" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 2075 1170 2101 4708 2093 4712 2067 4703 2010 4417 1984 4413 1984 4408 1984 4339 2006 3489 1984 3485 1984 3481 1984 3476 1984 3437 2010 2934 2010 1313 1988 1309 1988 1166 2014 1170 2075"/>
+                        </Shape>
+                        <String CONTENT="underground houses, I did not come across a single clay lamp. In one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l9" HPOS="1166" VPOS="2101" WIDTH="3546" HEIGHT="122" BASELINE="1170 2197 4712 2188" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 2197 1170 2223 4708 2214 4712 2188 4703 2127 4500 2101 4495 2101 4001 2123 3893 2101 3888 2101 3884 2101 3823 2123 3455 2101 3450 2101 3446 2101 3372 2123 3247 2101 3242 2101 3004 2123 2943 2101 2939 2101 2934 2101 2757 2127 2622 2106 2618 2106 2614 2106 2523 2127 2423 2106 2419 2106 2315 2132 2063 2132 2028 2106 2024 2106 2020 2106 2015 2106 2011 2106 1946 2127 1838 2106 1833 2106 1166 2123 1170 2197"/>
+                        </Shape>
+                        <String CONTENT="house I found a lamp made of a whale-vertebra (yuˊñɪtemᴇˊek, i. e., “of bone"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l10" HPOS="1166" VPOS="2240" WIDTH="2198" HEIGHT="121" BASELINE="1170 2301 3364 2309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 2301 1166 2340 1187 2357 1192 2357 1196 2357 1200 2357 1205 2357 1283 2335 1330 2357 1335 2357 1339 2357 2245 2335 2323 2361 2328 2361 2332 2361 3359 2340 3364 2309 3359 2249 1170 2240 1170 2301"/>
+                        </Shape>
+                        <String CONTENT="of whale lamp”). It is represented in Fig. 100."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l11" HPOS="1382" VPOS="2335" WIDTH="3330" HEIGHT="152" BASELINE="1387 2431 4712 2418" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 2431 1387 2465 1820 2487 1825 2487 4708 2461 4712 2418 4703 2357 3602 2335 3598 2335 3593 2335 3589 2335 3550 2357 2644 2340 2640 2340 1382 2361 1387 2431"/>
+                        </Shape>
+                        <String CONTENT="The lamp of the Maritime Koryak serves for lighting exclusively. Wood"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l12" HPOS="1161" VPOS="2470" WIDTH="1708" HEIGHT="130" BASELINE="1166 2552 2869 2539" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 2552 1166 2582 2059 2600 2063 2600 2865 2574 2869 2539 2861 2483 1179 2470 1174 2470 1170 2470 1166 2470 1166 2474 1161 2474 1166 2552"/>
+                        </Shape>
+                        <String CONTENT="is used for heating and cooking. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l13" HPOS="1166" VPOS="2582" WIDTH="1695" HEIGHT="139" BASELINE="1170 2669 2861 2656" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 2669 1170 2699 1534 2699 1612 2721 1617 2721 1621 2721 1625 2721 1734 2695 2033 2695 2059 2717 2063 2717 2067 2717 2072 2721 2250 2721 2250 2717 2510 2691 2544 2712 2549 2712 2553 2712 2557 2717 2813 2717 2813 2712 2817 2712 2822 2712 2861 2686 2861 2656 2848 2582 1166 2604 1170 2669"/>
+                        </Shape>
+                        <String CONTENT="hearth has been described before.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l14" HPOS="1161" VPOS="2721" WIDTH="1713" HEIGHT="117" BASELINE="1166 2790 2874 2777" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 2790 1166 2816 1586 2838 1591 2838 1595 2838 1599 2838 1630 2816 1764 2834 1768 2834 1773 2834 1777 2834 1777 2829 1799 2812 1894 2834 1898 2834 2020 2812 2098 2834 2102 2834 2106 2834 2111 2834 2197 2812 2276 2834 2280 2834 2284 2834 2869 2808 2874 2777 2861 2721 1161 2730 1166 2790"/>
+                        </Shape>
+                        <String CONTENT="Driftwood is cut in summer and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l15" HPOS="1161" VPOS="2842" WIDTH="1713" HEIGHT="117" BASELINE="1161 2912 2874 2899" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 2912 1161 2933 1673 2959 1677 2959 1682 2959 1734 2933 2276 2955 2280 2955 2284 2955 2289 2955 2289 2951 2293 2951 2310 2929 2423 2951 2427 2951 2592 2929 2848 2951 2852 2951 2856 2951 2861 2951 2861 2946 2865 2946 2874 2933 2874 2899 2861 2842 1179 2851 1161 2912"/>
+                        </Shape>
+                        <String CONTENT="autumn for use as fuel. The wood"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l16" HPOS="1161" VPOS="2946" WIDTH="1704" HEIGHT="117" BASELINE="1161 3029 2865 3029" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3029 1161 3063 2865 3063 2865 3029 2865 2972 1963 2946 1959 2946 1955 2946 1911 2968 1786 2946 1781 2946 1777 2946 1695 2968 1543 2946 1539 2946 1534 2946 1486 2968 1400 2946 1395 2946 1391 2946 1252 2968 1192 2946 1161 3029"/>
+                        </Shape>
+                        <String CONTENT="is split into thin billets 50 cm. or 75"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l17" HPOS="1153" VPOS="3068" WIDTH="1712" HEIGHT="138" BASELINE="1157 3150 2865 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3150 1157 3176 1612 3206 1617 3206 1621 3206 1625 3206 1625 3202 1656 3176 1933 3193 1937 3193 1942 3193 2002 3172 2028 3193 2028 3198 2033 3198 2037 3198 2041 3202 2176 3202 2176 3198 2180 3198 2293 3167 2440 3193 2445 3193 2449 3193 2514 3167 2540 3193 2540 3198 2544 3198 2549 3198 2553 3202 2830 3202 2830 3198 2835 3198 2839 3198 2839 3193 2865 3167 2865 3137 2856 3085 1764 3068 1760 3068 1755 3068 1712 3089 1395 3072 1391 3072 1153 3094 1157 3150"/>
+                        </Shape>
+                        <String CONTENT="cm. long, which catch fire quickly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l18" HPOS="1153" VPOS="3180" WIDTH="1716" HEIGHT="122" BASELINE="1157 3276 2869 3263" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3276 1157 3302 2865 3289 2869 3263 2865 3202 2826 3180 2822 3180 2817 3180 2813 3180 2809 3180 2809 3185 2787 3206 2549 3206 2492 3180 2488 3180 2484 3180 2479 3180 2475 3180 2453 3202 2388 3180 2384 3180 2380 3180 2375 3180 2371 3180 2371 3185 2349 3202 2189 3185 2184 3185 1981 3206 1868 3185 1864 3185 1699 3211 1400 3189 1395 3189 1391 3189 1387 3189 1361 3211 1304 3189 1300 3189 1296 3189 1153 3215 1157 3276"/>
+                        </Shape>
+                        <String CONTENT="and do not smoke much. It is stored"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l19" HPOS="1153" VPOS="3302" WIDTH="1721" HEIGHT="121" BASELINE="1153 3397 2874 3384" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3397 1153 3423 2869 3410 2874 3384 2865 3323 2293 3302 2289 3302 2284 3302 2280 3302 2254 3323 1911 3306 1907 3306 1170 3332 1153 3397"/>
+                        </Shape>
+                        <String CONTENT="away on the roof of the house.² The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l20" HPOS="1153" VPOS="3427" WIDTH="1712" HEIGHT="113" BASELINE="1157 3514 2865 3501" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3514 1157 3540 2861 3535 2865 3501 2856 3444 1738 3427 1734 3427 1595 3449 1174 3431 1170 3431 1166 3431 1161 3431 1161 3436 1157 3436 1153 3436 1157 3514"/>
+                        </Shape>
+                        <String CONTENT="fire is started twice every day, — in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l21" HPOS="1153" VPOS="3544" WIDTH="1721" HEIGHT="134" BASELINE="1157 3631 2874 3622" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3631 1157 3657 1760 3678 1764 3678 1768 3678 1825 3657 1851 3678 1855 3678 1859 3678 1864 3678 1868 3678 1955 3657 2289 3674 2293 3674 2297 3674 2302 3674 2302 3670 2323 3652 2488 3674 2492 3674 2497 3674 2562 3652 2644 3674 2648 3674 2653 3674 2657 3674 2700 3652 2835 3674 2839 3674 2843 3674 2848 3674 2874 3648 2874 3622 2865 3566 2046 3544 2041 3544 2037 3544 2033 3544 1998 3566 1200 3548 1196 3548 1192 3548 1153 3566 1157 3631"/>
+                        </Shape>
+                        <String CONTENT="the morning, on rising; and in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l22" HPOS="1153" VPOS="3683" WIDTH="1716" HEIGHT="121" BASELINE="1157 3743 2869 3752" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3743 1153 3774 1187 3800 1192 3800 1196 3800 1200 3800 1885 3774 1911 3795 1911 3800 1916 3800 1920 3800 1924 3800 2358 3778 2540 3804 2544 3804 2549 3804 2553 3804 2553 3800 2579 3778 2865 3778 2869 3752 2865 3691 1157 3683 1157 3743"/>
+                        </Shape>
+                        <String CONTENT="evening, before going to bed, — at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l23" HPOS="1153" VPOS="3774" WIDTH="3555" HEIGHT="138" BASELINE="1157 3860 4708 3882" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4669 3826 4625 3826 4582 3821 4539 3821 4495 3817 4452 3817 4408 3817 4395 3813 4395 3817 4387 3813 4365 3813 4322 3813 4278 3808 4270 3808 4248 3817 3906 3817 3819 3791 3815 3791 3810 3791 3806 3791 3723 3813 3602 3791 3598 3791 3593 3791 3528 3813 3403 3791 3398 3791 3104 3808 3034 3787 3030 3787 3026 3787 2631 3808 2501 3782 2497 3782 1868 3804 1794 3778 1790 3778 1786 3778 1257 3800 1161 3774 1157 3860 1153 3895 1179 3912 1183 3912 1187 3912 1192 3912 4703 3908 4708 3882 4703 3826 4669 3826"/>
+                        </Shape>
+                        <String CONTENT="the time of the two principal meals. The morning fire also warms the house"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l24" HPOS="1153" VPOS="3904" WIDTH="3555" HEIGHT="134" BASELINE="1157 3986 4708 3999" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3986 1153 4016 1174 4034 1179 4034 1183 4034 1187 4034 2015 4016 2345 4038 2349 4038 4703 4021 4708 3999 4708 3938 4599 3912 4595 3912 4591 3912 4539 3934 4083 3912 4079 3912 3962 3934 3758 3912 3754 3912 3628 3934 3528 3908 3524 3908 3520 3908 3515 3908 3511 3908 3476 3930 3390 3908 3385 3908 3381 3908 2943 3930 2830 3908 2826 3908 2822 3908 2761 3930 2640 3908 2635 3908 2631 3908 2570 3930 2445 3908 2440 3908 2436 3908 2371 3930 2263 3904 2258 3904 2254 3904 1157 3921 1157 3986"/>
+                        </Shape>
+                        <String CONTENT="for the day, the evening fire for the night. In the middle of the day the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l25" HPOS="1153" VPOS="4042" WIDTH="3550" HEIGHT="113" BASELINE="1157 4108 4703 4121" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4108 1153 4138 1174 4155 1179 4155 1183 4155 1187 4155 4699 4142 4703 4121 4703 4055 1157 4042 1157 4108"/>
+                        </Shape>
+                        <String CONTENT="fire is rarely started. In general, the sedentary Koryak are saving of their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l26" HPOS="1148" VPOS="4142" WIDTH="3560" HEIGHT="135" BASELINE="1153 4225 4708 4242" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 4225 1148 4255 1170 4272 1174 4272 1179 4272 1183 4272 1838 4255 2050 4277 2054 4277 4703 4264 4708 4242 4703 4177 3888 4177 3819 4151 3815 4151 3810 4151 2943 4168 2791 4147 2787 4147 2076 4164 2046 4142 2041 4142 2037 4142 2033 4142 1174 4160 1153 4225"/>
+                        </Shape>
+                        <String CONTENT="fuel, even in settlements where there is no lack of wood. If guests arrive"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l27" HPOS="1148" VPOS="4285" WIDTH="3182" HEIGHT="109" BASELINE="1153 4346 4330 4355" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 4346 1148 4376 1174 4394 1179 4394 1183 4394 1187 4394 4326 4376 4330 4355 4326 4294 1174 4285 1153 4346"/>
+                        </Shape>
+                        <String CONTENT="during the day, a fire is made to make tea and to warm the house."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l28" HPOS="1378" VPOS="4389" WIDTH="3330" HEIGHT="130" BASELINE="1382 4467 4708 4476" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 4467 1378 4493 1482 4519 1486 4519 4703 4502 4708 4476 4703 4411 1382 4389 1382 4467"/>
+                        </Shape>
+                        <String CONTENT="To a certain degree, the lamp of the Reindeer Koryak heats the sleeping-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l29" HPOS="1144" VPOS="4524" WIDTH="3555" HEIGHT="99" BASELINE="1148 4589 4699 4597" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4589 1144 4615 4690 4623 4699 4597 4695 4532 1148 4524 1148 4589"/>
+                        </Shape>
+                        <String CONTENT="tent in which it burns; but food and tea are prepared on the hearth, in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l30" HPOS="1148" VPOS="4628" WIDTH="3551" HEIGHT="130" BASELINE="1153 4710 4699 4719" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 4710 1148 4736 1179 4758 1183 4758 1187 4758 1192 4758 4695 4740 4699 4719 4695 4654 2904 4628 2900 4628 1174 4645 1153 4710"/>
+                        </Shape>
+                        <String CONTENT="outer tent.³ I have never seen food heated over the lamp in the sleeping-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l31" HPOS="1148" VPOS="4745" WIDTH="3547" HEIGHT="130" BASELINE="1153 4827 4695 4836" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 4827 1148 4857 1174 4875 1179 4875 1183 4875 1187 4875 4690 4862 4695 4836 4690 4771 2471 4745 2466 4745 1174 4762 1153 4827"/>
+                        </Shape>
+                        <String CONTENT="tent. Tea and boiled food are served by the women in the sleeping-tent."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l32" HPOS="1161" VPOS="4862" WIDTH="3534" HEIGHT="134" BASELINE="1166 4948 4695 4957" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 4948 1161 4974 4686 4996 4695 4957 4690 4892 4465 4866 4460 4866 4456 4866 4404 4888 4322 4866 4317 4866 4313 4866 4309 4866 4252 4888 4062 4866 4057 4866 4053 4866 3975 4892 3563 4892 3515 4866 3511 4866 3507 4866 3502 4866 3429 4888 3130 4866 3125 4866 3000 4888 2930 4862 2926 4862 2618 4862 2614 4862 2609 4862 2605 4862 2575 4883 2544 4862 2540 4862 2536 4862 2531 4862 2393 4883 2158 4862 2154 4862 2150 4862 2080 4883 2002 4862 1998 4862 1994 4862 1989 4862 1937 4883 1768 4862 1764 4862 1760 4862 1708 4883 1166 4870 1166 4948"/>
+                        </Shape>
+                        <String CONTENT="This, more than the lamp, aids in heating the sleeping-room. Over the lamp,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l33" HPOS="1148" VPOS="5005" WIDTH="3547" HEIGHT="117" BASELINE="1153 5065 4695 5074" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5065 1148 5100 1174 5117 1179 5117 1183 5117 1187 5122 4690 5122 4695 5074 4690 5009 1174 5005 1153 5065"/>
+                        </Shape>
+                        <String CONTENT="however, wet footwear and mittens are hung to dry; but generally the drying"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l34" HPOS="1148" VPOS="5100" WIDTH="3547" HEIGHT="134" BASELINE="1153 5182 4695 5195" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5182 1148 5208 4686 5234 4695 5195 4690 5130 3515 5130 3446 5104 3442 5104 3437 5104 2336 5122 2258 5100 2254 5100 2250 5100 1174 5117 1153 5182"/>
+                        </Shape>
+                        <String CONTENT="of wet clothes is done in front of the hearth in the outer tent, or by freezing"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l35" HPOS="1148" VPOS="5221" WIDTH="3551" HEIGHT="117" BASELINE="1153 5304 4699 5312" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5304 1148 5330 4690 5338 4699 5312 4695 5252 4560 5226 4556 5226 4552 5226 4491 5247 3927 5226 3923 5226 3784 5247 3719 5226 3715 5226 3710 5226 3420 5247 3264 5226 3260 5226 3255 5226 3251 5226 3221 5247 3156 5226 3151 5226 3147 5226 2952 5247 2869 5221 2865 5221 2861 5221 2856 5221 2796 5243 2713 5221 2709 5221 2705 5221 2484 5243 2332 5221 2328 5221 1174 5239 1153 5304"/>
+                        </Shape>
+                        <String CONTENT="them out of doors, beating off the ice, and then warming them by the fire."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l36" HPOS="1369" VPOS="5360" WIDTH="3330" HEIGHT="104" BASELINE="1369 5429 4699 5429" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 5429 1369 5464 4699 5464 4699 5429 4699 5369 1369 5360 1369 5429"/>
+                        </Shape>
+                        <String CONTENT="Properly speaking, the Koryak have no furniture whatever. The favorite"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l37" HPOS="1153" VPOS="5481" WIDTH="3542" HEIGHT="109" BASELINE="1153 5546 4695 5555" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5546 1153 5590 4690 5581 4695 5555 4690 5490 1161 5481 1153 5546"/>
+                        </Shape>
+                        <String CONTENT="position is sitting on the ground or on skins, with legs either crossed Turkish"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l38" HPOS="1148" VPOS="5581" WIDTH="3547" HEIGHT="126" BASELINE="1153 5668 4695 5681" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5668 1148 5689 4686 5707 4695 5681 4690 5611 3303 5585 3299 5585 2371 5603 2028 5581 2024 5581 1174 5598 1153 5668"/>
+                        </Shape>
+                        <String CONTENT="fashion or stretched out, or crouching. In the houses of the Maritime Koryak,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l39" HPOS="1153" VPOS="5698" WIDTH="3546" HEIGHT="126" BASELINE="1153 5793 4699 5785" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5793 1153 5824 4695 5815 4699 5785 4686 5707 3658 5720 3611 5698 3606 5698 3602 5698 3398 5720 3333 5698 3329 5698 3325 5698 3186 5720 3117 5698 3112 5698 3108 5698 3008 5720 2943 5698 2939 5698 2934 5698 2930 5698 2926 5698 2891 5724 2748 5702 2744 5702 2739 5702 2648 5724 2427 5702 2423 5702 2419 5702 2341 5724 2167 5702 2163 5702 2033 5724 1998 5702 1994 5702 1989 5702 1621 5702 1617 5702 1612 5702 1530 5724 1369 5702 1365 5702 1361 5702 1300 5724 1200 5702 1196 5702 1192 5702 1187 5702 1179 5702 1153 5793"/>
+                        </Shape>
+                        <String CONTENT="the low thresholds which divide the sleeping-places from the middle part of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l40" HPOS="1153" VPOS="5850" WIDTH="3542" HEIGHT="91" BASELINE="1153 5910 4695 5910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5910 1153 5941 4695 5941 4695 5910 4695 5850 1174 5850 1153 5910"/>
+                        </Shape>
+                        <String CONTENT="the house are always used as seats; and in the outer tents of the Reindeer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l41" HPOS="1144" VPOS="5945" WIDTH="3555" HEIGHT="139" BASELINE="1148 6032 4699 6023" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 6032 1148 6058 1326 6084 1330 6084 1504 6062 1924 6084 1929 6084 2683 6062 2913 6084 2917 6084 3047 6058 3177 6079 3182 6079 3186 6079 3242 6058 3789 6079 3793 6079 3949 6058 3997 6079 4001 6079 4005 6079 4127 6058 4153 6079 4157 6079 4161 6079 4166 6079 4313 6058 4521 6079 4526 6079 4530 6079 4534 6079 4569 6058 4660 6079 4664 6079 4669 6079 4673 6079 4677 6079 4699 6058 4699 6023 4686 5945 1144 5962 1148 6032"/>
+                        </Shape>
+                        <String CONTENT="Koryak the sledges, which are brought in, and on which lie the bags of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l42" HPOS="1144" VPOS="6088" WIDTH="1834" HEIGHT="100" BASELINE="1144 6149 2978 6149" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 6149 1144 6188 2978 6179 2978 6149 2978 6088 1144 6088 1144 6149"/>
+                        </Shape>
+                        <String CONTENT="provisions, are utilized for this purpose."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l43" HPOS="1335" VPOS="6326" WIDTH="511" HEIGHT="113" BASELINE="1339 6383 1846 6391" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 6383 1335 6404 1421 6435 1426 6435 1647 6439 1651 6439 1842 6409 1846 6391 1846 6335 1339 6326 1339 6383"/>
+                        </Shape>
+                        <String CONTENT="¹ See p. 458."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l45" HPOS="2397" VPOS="6331" WIDTH="503" HEIGHT="112" BASELINE="2401 6387 2900 6391" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2401 6387 2397 6404 2609 6439 2614 6443 2843 6443 2843 6439 2848 6439 2852 6439 2895 6409 2900 6391 2895 6335 2401 6331 2401 6387"/>
+                        </Shape>
+                        <String CONTENT="² See p. 459."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l44" HPOS="3541" VPOS="6326" WIDTH="460" HEIGHT="117" BASELINE="3546 6383 4001 6391" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3546 6383 3541 6413 3771 6443 3776 6443 3997 6422 4001 6391 3997 6335 3546 6326 3546 6383"/>
+                        </Shape>
+                        <String CONTENT="³ See p. 450."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-217_l46" HPOS="1140" VPOS="6465" WIDTH="1591" HEIGHT="100" BASELINE="1144 6530 2731 6521" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 6530 1144 6565 2731 6556 2731 6521 2718 6465 1140 6469 1144 6530"/>
+                        </Shape>
+                        <String CONTENT="72—JESUP NORTH PACIFIC EXPED., VOL. VI, PART 2."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

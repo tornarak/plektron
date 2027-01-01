@@ -1,0 +1,10 @@
+{"ref": "1-325",
+ "reviewed": {"file": "mz/zones/koryak-1-325.xml", "bands_sha256": "80d5c98b7019878851c24f0196cedd3166374a7a89f798817d888f03f2206475",
+              "lines_sha256": "6fdbe4558b6ad4e25262923ff3339046b2e9e04e70469a3383e94e4e420857e8"},
+ "bands": 8,
+ "edits": [
+   {"op": "split", "line": 33, "label": "MainZone-P",
+    "why": "line 33 opens with an indent (zoomed: 'At that' set in ~70 px from the margin left by line 32 'Cloud-Man accompanied them.'): a new paragraph start, MainZone-P, inside band 6 which runs line 26's indented paragraph ('Big-Raven, with his family...') straight on through it."}
+ ],
+ "notes": [],
+ "questions": []}

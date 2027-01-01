@@ -26,9 +26,20 @@ editor's says so.
   Only a page number that is in no line, or that its box cuts, is put right (proposed; *The Chukchee*
   has two, *The Eskimo of Siberia* one).
 - **Text that goes on under a figure set across the page is a band of its own**, `MainZone-Continued`,
-  even in the middle of a sentence. Beside a figure, it is one band (*The Chukchee* as the editor
+  even in the middle of a sentence. Beside a figure a paragraph is not cut where the column
+  narrows or widens, and **one that opens there still has its own band** (*The Chukchee* as the editor
   keyed it: 71 such bands, and 12 that run across a figure).
+- **An indent is measured, not remembered**: `lines list` gives each line's `hpos`. A line flush with
+  the next opens no paragraph, whatever the sense (1-251, 2-456).
 - **Notes that share a printed row** stay as the machine numbered them, a line each or one (proposed).
+
+- **A heading in small capitals that runs into its paragraph**, closed by a stop and a dash
+  (`FISHING. — As fish is the principal food`), is the paragraph's own first line, in its
+  `MainZone-P`, even where the heading fills that line (2-144).
+- **A quotation set in smaller type is `MainZone-Other`**, in one band whatever is set in within it (1-390).
+  `MainZone-Quote` is declared and not used: the editor withdrew it from *The Chukchee*.
+- **Of two marks at the foot the upper is read first.** Where the numbers have them the other way
+  about, `move-line` (2-001).
 
 ## What the machine gets wrong here
 
@@ -36,3 +47,10 @@ editor's says so.
 - It takes `EXPLANATORY NOTE.` (1-427) for a running title. The running title is
   `JOCHELSON, THE KORYAK.` with the page number, and a page that opens a chapter has none.
 - A title at the head of the text in large type may stand partly outside its band (1-019).
+- **It misses "Told by …" at the foot of a page**, or bands half of it (1-234, 1-231, 1-352), or takes it
+  for the signature (1-370) or in one band with the page's number (1-353). Look below the last
+  paragraph of every tale.
+- A tale's title may be labelled `MainZone-P` (1-234).
+- **Beside a figure, where the lines are short, it cuts one paragraph into several bands** and
+  leaves lines between them in none (2-216, 2-350, 2-368).
+- A speck in the margin before a paragraph's first line can hide its indent (1-377).

@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-389.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-1-389.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-389" HPOS="1283" VPOS="1050" WIDTH="3546" HEIGHT="5404"><TextLine ID="mz_1-389_l1" HPOS="2441" VPOS="1050" WIDTH="1225" HEIGHT="108" BASELINE="2441 1120 3666 1120" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3650 1050 2441 1050 2441 1120 2441 1158 3666 1158 3666 1120 3662 1108 3650 1050"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l2" HPOS="4616" VPOS="1058" WIDTH="196" HEIGHT="108" BASELINE="4620 1150 4812 1141" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4783 1087 4741 1079 4700 1070 4658 1058 4616 1070 4620 1150 4620 1166 4812 1162 4812 1141 4804 1091 4783 1087"/>
+                        </Shape>
+                        <String CONTENT="345"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l3" HPOS="1287" VPOS="1262" WIDTH="3533" HEIGHT="117" BASELINE="1291 1329 4820 1337" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 1329 1287 1354 1462 1379 1466 1379 4816 1362 4820 1337 4816 1270 1291 1262 1291 1329"/>
+                        </Shape>
+                        <String CONTENT="compare the Koryak myths with the Eskimo-Indian traditions, I shall attempt"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l4" HPOS="1295" VPOS="1391" WIDTH="3525" HEIGHT="96" BASELINE="1295 1454 4820 1454" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 1454 1295 1487 4820 1487 4820 1454 4820 1391 1295 1391 1295 1454"/>
+                        </Shape>
+                        <String CONTENT="to point out in what respect the Koryak myths differ from those of the Mongol-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l5" HPOS="1300" VPOS="1487" WIDTH="3516" HEIGHT="121" BASELINE="1300 1570 4816 1570" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 1570 1300 1608 4816 1608 4816 1570 4816 1512 4525 1512 4495 1487 4491 1487 4487 1487 4483 1487 4479 1487 4429 1508 4270 1487 4266 1487 4262 1487 4187 1508 4054 1487 4050 1487 4045 1487 4000 1508 3958 1487 3954 1487 3950 1487 3754 1508 3704 1487 3700 1487 3695 1487 3595 1508 3495 1487 3491 1487 3487 1487 3433 1508 1300 1495 1300 1570"/>
+                        </Shape>
+                        <String CONTENT="Turk. I select the Mongol-Turk from among the Ural-Altaic tribes, because"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l6" HPOS="1291" VPOS="1616" WIDTH="3517" HEIGHT="109" BASELINE="1291 1687 4808 1687" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 1687 1291 1720 4804 1725 4808 1687 4804 1616 1291 1629 1291 1687"/>
+                        </Shape>
+                        <String CONTENT="they are the nearest neighbors of the Koryak. Besides, the material which I"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l7" HPOS="1291" VPOS="1729" WIDTH="3525" HEIGHT="116" BASELINE="1291 1812 4816 1812" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 1812 1291 1845 4816 1845 4816 1812 4816 1750 4750 1729 4745 1729 4741 1729 4595 1750 4462 1729 4458 1729 4454 1729 4362 1750 4204 1729 4200 1729 4195 1729 4137 1750 4112 1729 4108 1729 4104 1729 4100 1729 4095 1729 4041 1750 3920 1729 3916 1729 3912 1729 3833 1750 3779 1729 3775 1729 3770 1729 3766 1729 3683 1750 3545 1729 3541 1729 3537 1729 3475 1750 3333 1729 3329 1729 3220 1750 3133 1729 3129 1729 3125 1729 3120 1729 3058 1754 2804 1754 2758 1729 2754 1729 2750 1729 2629 1754 2370 1754 2337 1729 2333 1729 2329 1729 2325 1729 2320 1729 2237 1750 2191 1729 2187 1729 2183 1729 2179 1729 2108 1750 1937 1729 1933 1729 1929 1729 1837 1750 1291 1737 1291 1812"/>
+                        </Shape>
+                        <String CONTENT="had at my disposal when working up the Koryak collection belonged mainly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l8" HPOS="1291" VPOS="1845" WIDTH="3529" HEIGHT="121" BASELINE="1291 1933 4820 1933" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 1933 1291 1966 4820 1966 4820 1933 4820 1866 4762 1845 4758 1845 4754 1845 4750 1845 4695 1866 4529 1845 4525 1845 4408 1866 4283 1845 4279 1845 4275 1845 4225 1866 3983 1845 3979 1845 3975 1845 3970 1845 3941 1870 3758 1870 3712 1845 3708 1845 3704 1845 3700 1845 3695 1845 3666 1866 3537 1845 3533 1845 3408 1866 3362 1845 3358 1845 3354 1845 3350 1845 3345 1845 3316 1870 3033 1870 2987 1845 2983 1845 2979 1845 2975 1845 2929 1870 2512 1870 2454 1845 2450 1845 2445 1845 2441 1845 2437 1845 2408 1866 2270 1845 2266 1845 2262 1845 2200 1866 2154 1845 2150 1845 2145 1845 2141 1845 2137 1845 2104 1866 1929 1845 1925 1845 1770 1866 1629 1845 1625 1845 1620 1845 1575 1866 1479 1845 1475 1845 1291 1866 1291 1933"/>
+                        </Shape>
+                        <String CONTENT="to the Mongol-Turk folk-lore, or, rather, to the folk-lore of Siberian Mongol-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l9" HPOS="1291" VPOS="1970" WIDTH="3529" HEIGHT="113" BASELINE="1295 2045 4820 2054" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 2045 1291 2075 4812 2083 4820 2054 4816 1979 1295 1970 1295 2045"/>
+                        </Shape>
+                        <String CONTENT="Turks. Though this folk-lore has so far been little studied, sufficient material"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l10" HPOS="1283" VPOS="2095" WIDTH="3529" HEIGHT="130" BASELINE="1287 2162 4812 2175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 2162 1283 2187 1366 2216 1370 2216 1375 2216 1379 2216 1470 2195 1595 2216 1600 2216 2300 2195 2525 2220 2529 2225 3033 2225 3033 2220 3037 2220 3041 2220 3075 2200 4366 2225 4370 2225 4808 2204 4812 2175 4808 2112 1287 2095 1287 2162"/>
+                        </Shape>
+                        <String CONTENT="has been collected. The publications which I used while working up my"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l11" HPOS="1287" VPOS="2225" WIDTH="2721" HEIGHT="100" BASELINE="1291 2287 4008 2300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 2287 1287 2312 4000 2325 4008 2300 4004 2237 1291 2225 1291 2287"/>
+                        </Shape>
+                        <String CONTENT="material are enumerated in the list of authorities, pp. 3-11."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l12" HPOS="1495" VPOS="2325" WIDTH="3321" HEIGHT="137" BASELINE="1500 2412 4816 2404" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 2412 1500 2441 1858 2462 1862 2462 1866 2462 1870 2462 1900 2441 4812 2441 4816 2404 4808 2350 4616 2350 4587 2325 4583 2325 4579 2325 4575 2325 4570 2325 4512 2345 4391 2325 4387 2325 4383 2325 4329 2350 3820 2350 3791 2325 3787 2325 3783 2325 3779 2325 3775 2325 3712 2350 3404 2350 3370 2325 3366 2325 3362 2325 3358 2325 3087 2350 2920 2329 2916 2329 2912 2329 2854 2350 2750 2329 2745 2329 2741 2329 2654 2350 2366 2329 2362 2329 1495 2341 1500 2412"/>
+                        </Shape>
+                        <String CONTENT="Potanin, the well-known Russian traveller, — who supports the theory"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l13" HPOS="1287" VPOS="2470" WIDTH="3529" HEIGHT="96" BASELINE="1287 2533 4816 2533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 2533 1287 2566 4816 2566 4816 2533 4816 2470 1287 2470 1287 2533"/>
+                        </Shape>
+                        <String CONTENT="that some topics of Russian legends and tales, and of all Western legends in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l14" HPOS="1291" VPOS="2570" WIDTH="3525" HEIGHT="121" BASELINE="1291 2654 4816 2654" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 2654 1291 2691 4816 2683 4816 2654 4816 2595 3829 2570 3825 2570 3820 2570 3816 2570 3783 2595 3220 2595 3166 2570 3162 2570 3158 2570 3154 2570 3150 2570 3120 2591 2945 2570 2941 2570 2787 2591 2654 2570 2650 2570 2645 2570 2591 2591 2316 2570 2312 2570 2170 2591 1941 2570 1937 2570 1933 2570 1929 2570 1900 2595 1666 2595 1587 2570 1583 2570 1579 2570 1291 2591 1291 2654"/>
+                        </Shape>
+                        <String CONTENT="general, were borrowed from Mongol-Turk sources, — finds much in common"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l15" HPOS="1291" VPOS="2700" WIDTH="3529" HEIGHT="108" BASELINE="1291 2770 4820 2770" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 2770 1291 2808 4820 2808 4820 2770 4820 2712 1291 2700 1291 2770"/>
+                        </Shape>
+                        <String CONTENT="in the shamanistic beliefs, ceremonies, and legends current over the vast expanse"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l16" HPOS="1287" VPOS="2820" WIDTH="3533" HEIGHT="100" BASELINE="1291 2883 4820 2891" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 2883 1287 2912 4812 2920 4820 2891 4816 2829 1291 2820 1291 2883"/>
+                        </Shape>
+                        <String CONTENT="of land extending from the Altai Mountains to the Verkhoyansk Ridge on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l17" HPOS="1291" VPOS="2933" WIDTH="3534" HEIGHT="112" BASELINE="1291 3012 4825 3012" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 3012 1291 3045 4825 3045 4825 3012 4825 2954 4762 2933 4758 2933 4754 2933 4616 2954 4150 2933 4145 2933 4141 2933 4137 2933 4108 2958 3908 2958 3841 2933 3837 2933 3833 2933 3829 2933 3745 2954 3645 2933 3641 2933 3637 2933 3633 2933 3600 2958 3287 2958 3104 2933 3100 2933 3095 2933 3041 2958 2725 2958 2533 2933 2529 2933 2304 2954 2183 2933 2179 2933 1983 2954 1912 2933 1908 2933 1904 2933 1695 2954 1562 2933 1558 2933 1554 2933 1550 2933 1512 2958 1291 2958 1291 3012"/>
+                        </Shape>
+                        <String CONTENT="one side, and to the southern parts of European Russia on the other. He"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l18" HPOS="1283" VPOS="3045" WIDTH="3537" HEIGHT="121" BASELINE="1287 3133 4820 3125" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 3133 1287 3166 4816 3158 4820 3125 4816 3070 4750 3045 4745 3045 4741 3045 4737 3045 4687 3066 4241 3045 4237 3045 4233 3045 4229 3045 4200 3070 3879 3070 3720 3045 3716 3045 3595 3066 3541 3045 3537 3045 3533 3045 3341 3066 3283 3045 3279 3045 3275 3045 3270 3045 3266 3045 3233 3066 3183 3045 3179 3045 3175 3045 3045 3070 2945 3050 2941 3050 1816 3070 1645 3050 1641 3050 1637 3050 1570 3070 1320 3050 1316 3050 1312 3050 1308 3050 1283 3062 1287 3133"/>
+                        </Shape>
+                        <String CONTENT="thinks that common cults prevailed, and legends of the same kind were in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l19" HPOS="1287" VPOS="3183" WIDTH="3538" HEIGHT="100" BASELINE="1291 3241 4825 3250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 3241 1287 3275 4816 3283 4825 3250 4820 3191 1291 3183 1291 3241"/>
+                        </Shape>
+                        <String CONTENT="vogue, over this whole area;¹ and, indeed, the Yakut who inhabit the extreme"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l20" HPOS="1291" VPOS="3304" WIDTH="3534" HEIGHT="104" BASELINE="1291 3370 4825 3370" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 3370 1291 3408 4825 3408 4825 3370 4820 3304 1291 3308 1291 3370"/>
+                        </Shape>
+                        <String CONTENT="northeastern portion of that district, and who at present constitute an isolated"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l21" HPOS="1287" VPOS="3404" WIDTH="3538" HEIGHT="121" BASELINE="1291 3495 4825 3487" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 3495 1291 3525 4820 3516 4825 3487 4816 3429 4641 3404 4637 3404 4633 3404 4583 3425 4504 3404 4500 3404 4495 3404 4370 3429 4175 3429 4145 3404 4141 3404 4137 3404 4133 3404 4129 3404 4083 3429 3587 3429 3554 3404 3550 3404 3545 3404 3541 3404 3537 3404 3495 3425 3312 3404 3308 3404 3191 3425 3137 3404 3133 3404 3129 3404 3125 3404 3045 3429 2900 3408 2895 3408 2891 3408 2841 3429 2650 3408 2645 3408 2641 3408 2595 3429 2450 3408 2445 3408 2329 3429 2262 3408 2258 3408 2254 3408 1287 3416 1291 3495"/>
+                        </Shape>
+                        <String CONTENT="branch of the Turkish tribes, have legends which bear traces of an origin from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l22" HPOS="1287" VPOS="3529" WIDTH="3538" HEIGHT="116" BASELINE="1287 3616 4825 3616" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 3616 1287 3645 4825 3645 4825 3616 4825 3554 4700 3529 4695 3529 4691 3529 4604 3550 4579 3529 4575 3529 4570 3529 4566 3529 4562 3529 4508 3550 3945 3529 3941 3529 3775 3550 3725 3529 3720 3529 3716 3529 3712 3529 3708 3529 3675 3550 3637 3529 3633 3529 3629 3529 3625 3529 3575 3550 3525 3529 3520 3529 3516 3529 3512 3529 3508 3529 3470 3554 3250 3554 3195 3529 3191 3529 3187 3529 3008 3550 2945 3529 2941 3529 2937 3529 2933 3529 2841 3550 2666 3529 2662 3529 2525 3550 2475 3529 2470 3529 2466 3529 2462 3529 2383 3550 2200 3529 2195 3529 2191 3529 2129 3554 1775 3554 1520 3529 1516 3529 1512 3529 1433 3550 1337 3529 1333 3529 1329 3529 1287 3550 1287 3616"/>
+                        </Shape>
+                        <String CONTENT="the folk-lore created by the civilization of central Asia, which had reached a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l23" HPOS="1287" VPOS="3662" WIDTH="2696" HEIGHT="117" BASELINE="1291 3725 3983 3737" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 3725 1287 3754 1466 3779 1470 3779 3979 3766 3983 3737 3979 3675 1291 3662 1291 3725"/>
+                        </Shape>
+                        <String CONTENT="comparatively high state of development in early antiquity."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l24" HPOS="1495" VPOS="3762" WIDTH="3330" HEIGHT="125" BASELINE="1500 3845 4825 3854" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 3845 1495 3875 4816 3887 4825 3854 4820 3791 4700 3766 4695 3766 3858 3787 3620 3766 3616 3766 3504 3787 3370 3766 3366 3766 3187 3787 3150 3762 3145 3762 3141 3762 3137 3762 3133 3762 3087 3783 3004 3762 3000 3762 2995 3762 2991 3762 2945 3787 2691 3787 2662 3762 2658 3762 2654 3762 2650 3762 2645 3762 2604 3783 2558 3762 2554 3762 2550 3762 2545 3762 2500 3783 2475 3762 2470 3762 2466 3762 2462 3762 2458 3762 2420 3783 2387 3762 2383 3762 2379 3762 2375 3762 2370 3762 2325 3787 1920 3787 1895 3762 1891 3762 1887 3762 1883 3762 1879 3762 1875 3762 1841 3783 1758 3762 1754 3762 1750 3762 1500 3779 1500 3845"/>
+                        </Shape>
+                        <String CONTENT="I will give here a brief characterization of the folk-lore of the tribes living"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l25" HPOS="1283" VPOS="3891" WIDTH="3537" HEIGHT="117" BASELINE="1287 3975 4820 3966" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 3975 1287 4008 4816 4000 4820 3966 4812 3895 1591 3891 1587 3891 1283 3912 1287 3975"/>
+                        </Shape>
+                        <String CONTENT="nearest to the Koryak, confining myself principally to the Turkish Yakut and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l26" HPOS="1287" VPOS="4004" WIDTH="3542" HEIGHT="121" BASELINE="1291 4095 4829 4087" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 4095 1291 4125 4825 4116 4829 4087 4820 4029 4720 4004 4716 4004 4712 4004 4670 4025 4641 4004 4637 4004 4633 4004 4629 4004 4625 4004 4575 4025 3833 4004 3829 4004 3654 4025 3600 4004 3595 4004 3591 4004 3587 4004 3583 4004 3554 4025 3425 4004 3420 4004 3416 4004 3341 4025 3316 4004 3312 4004 3308 4004 3304 4004 3300 4004 3241 4025 3195 4004 3191 4004 3187 4004 3054 4029 2991 4008 2987 4008 2983 4008 2979 4008 2933 4029 1791 4008 1787 4008 1687 4029 1491 4008 1487 4008 1483 4008 1441 4029 1333 4008 1329 4008 1325 4008 1320 4008 1287 4025 1291 4095"/>
+                        </Shape>
+                        <String CONTENT="the Mongol Buryat. We shall see that their folk-lore differs from that of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l27" HPOS="1283" VPOS="4125" WIDTH="3542" HEIGHT="120" BASELINE="1287 4216 4825 4208" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 4216 1287 4245 4820 4237 4825 4208 4816 4150 4275 4125 4270 4125 4175 4145 4141 4125 4137 4125 4133 4125 4129 4125 4125 4125 4079 4150 3845 4150 3791 4125 3787 4125 3783 4125 3779 4125 3700 4145 3650 4125 3645 4125 3641 4125 3637 4125 3633 4125 3600 4150 3387 4150 3329 4125 3325 4125 3320 4125 3204 4145 3083 4125 3079 4125 3075 4125 3070 4125 3041 4150 2812 4129 2808 4129 2620 4154 2362 4154 2333 4129 2329 4129 2325 4129 2320 4129 2316 4129 2254 4150 2183 4129 2179 4129 2175 4129 2170 4129 2108 4150 2079 4129 2075 4129 2070 4129 2066 4129 1283 4145 1287 4216"/>
+                        </Shape>
+                        <String CONTENT="Pacific coast both in form and ideas. The former is due to the higher stage"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l28" HPOS="1287" VPOS="4245" WIDTH="3542" HEIGHT="134" BASELINE="1291 4325 4829 4333" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 4325 1287 4358 1312 4375 1316 4375 1320 4375 1325 4375 2962 4358 3075 4379 3079 4379 4825 4358 4829 4333 4829 4275 4737 4250 4733 4250 4729 4250 4587 4270 3829 4250 3825 4250 3666 4270 3529 4250 3525 4250 3520 4250 3433 4270 3379 4250 3375 4250 3370 4250 3366 4250 3316 4270 3262 4250 3258 4250 3254 4250 3062 4270 2900 4245 2895 4245 2679 4266 2516 4245 2512 4245 2391 4266 2275 4245 2270 4245 2266 4245 2204 4266 2158 4245 2154 4245 2150 4245 2145 4245 2079 4270 1729 4270 1691 4245 1687 4245 1683 4245 1679 4245 1675 4245 1616 4266 1508 4245 1504 4245 1291 4262 1291 4325"/>
+                        </Shape>
+                        <String CONTENT="of development of the tribes which created the Mongol-Turk folk-lore. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l29" HPOS="1287" VPOS="4370" WIDTH="3538" HEIGHT="113" BASELINE="1287 4454 4825 4454" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 4454 1287 4483 4825 4483 4825 4454 4825 4395 4650 4370 4645 4370 4391 4391 4341 4370 4337 4370 4333 4370 4195 4391 3962 4370 3762 4370 3758 4370 3754 4370 3750 4370 3720 4391 3595 4370 3591 4370 3587 4370 3533 4391 3487 4370 3483 4370 3479 4370 3475 4370 3391 4395 3075 4395 3029 4370 3025 4370 3020 4370 3016 4370 2954 4391 2808 4370 2804 4370 2800 4370 2737 4391 2570 4370 2566 4370 2562 4370 2495 4391 2329 4370 2325 4370 2320 4370 2258 4391 2133 4370 2129 4370 2125 4370 2066 4391 1287 4383 1287 4454"/>
+                        </Shape>
+                        <String CONTENT="latter points to the fact that the elements of the folk-lore originated in a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l30" HPOS="1291" VPOS="4487" WIDTH="734" HEIGHT="121" BASELINE="1291 4570 2025 4570" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 4570 1291 4608 2025 4608 2025 4570 2025 4512 1337 4487 1333 4487 1329 4487 1291 4504 1291 4570"/>
+                        </Shape>
+                        <String CONTENT="different region."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l31" HPOS="1500" VPOS="4604" WIDTH="3329" HEIGHT="121" BASELINE="1500 4691 4829 4691" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 4691 1500 4725 4829 4725 4829 4691 4829 4620 4200 4604 4195 4604 4033 4625 3904 4604 3900 4604 3895 4604 3808 4625 3666 4604 3662 4604 3495 4625 3450 4604 3445 4604 3441 4604 3437 4604 3433 4604 3404 4629 3166 4629 3120 4604 3116 4604 3112 4604 3108 4604 3104 4604 3070 4629 2816 4629 2675 4604 2670 4604 2425 4625 2379 4604 2375 4604 2370 4604 2366 4604 2362 4604 2333 4629 2054 4629 1995 4604 1991 4604 1987 4604 1983 4604 1979 4604 1950 4629 1762 4629 1733 4604 1729 4604 1725 4604 1541 4604 1537 4604 1533 4604 1529 4604 1500 4620 1500 4691"/>
+                        </Shape>
+                        <String CONTENT="Of the various products of the creative genius of the Mongol-Turk, I shall"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l32" HPOS="1283" VPOS="4733" WIDTH="3546" HEIGHT="112" BASELINE="1287 4812 4829 4804" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 4812 1287 4845 4825 4837 4829 4804 4820 4750 1383 4733 1379 4733 1283 4754 1287 4812"/>
+                        </Shape>
+                        <String CONTENT="select those which seem most important for purposes of comparison, — their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l33" HPOS="1283" VPOS="4845" WIDTH="3546" HEIGHT="134" BASELINE="1287 4925 4829 4933" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 4925 1283 4962 1308 4979 1312 4979 1316 4979 1320 4979 4825 4962 4829 4933 4829 4875 4741 4850 4737 4850 4733 4850 4370 4870 4200 4850 3895 4850 3891 4850 3887 4850 3883 4850 3854 4870 3775 4850 3770 4850 3766 4850 3595 4870 3300 4850 3295 4850 3291 4850 3233 4870 3154 4850 3150 4850 3145 4850 3141 4850 3083 4870 2712 4870 2679 4845 2675 4845 2670 4845 2666 4845 2454 4866 2266 4845 2262 4845 2258 4845 2195 4870 1979 4870 1950 4845 1945 4845 1941 4845 1937 4845 1816 4866 1629 4845 1625 4845 1620 4845 1558 4866 1287 4862 1287 4925"/>
+                        </Shape>
+                        <String CONTENT="hero-tales. The motives which prompt the heroes of the legends to undertake"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l34" HPOS="1287" VPOS="4975" WIDTH="3533" HEIGHT="112" BASELINE="1291 5054 4820 5045" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 5054 1291 5087 4816 5079 4820 5045 4812 4991 1325 4975 1320 4975 1316 4975 1312 4975 1287 4987 1291 5054"/>
+                        </Shape>
+                        <String CONTENT="their wanderings, or to perform certain actions, are common human motives, —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l35" HPOS="1291" VPOS="5116" WIDTH="3538" HEIGHT="88" BASELINE="1291 5170 4829 5170" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 5170 1291 5204 4829 5204 4829 5170 4829 5116 1291 5116 1291 5170"/>
+                        </Shape>
+                        <String CONTENT="the going in quest of a bride or in search of a sister, a contest between"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l36" HPOS="1283" VPOS="5204" WIDTH="3537" HEIGHT="125" BASELINE="1287 5295 4820 5283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 5295 1287 5329 4816 5329 4820 5283 4812 5225 3708 5204 3704 5204 3562 5229 1283 5229 1287 5295"/>
+                        </Shape>
+                        <String CONTENT="heroes, or simply valiant deeds prompted by the desire of the hero to display"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l37" HPOS="1283" VPOS="5325" WIDTH="3546" HEIGHT="120" BASELINE="1287 5416 4829 5404" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 5416 1287 5445 4825 5437 4829 5404 4825 5350 4775 5325 4770 5325 4766 5325 4762 5325 4683 5350 4137 5350 4033 5325 4029 5325 4025 5325 3950 5345 3883 5325 3879 5325 3875 5325 3870 5325 3825 5345 3683 5325 3679 5325 3525 5350 3433 5329 3429 5329 3425 5329 2750 5350 2591 5329 2587 5329 2420 5354 2279 5333 2275 5333 2270 5333 2195 5354 1800 5333 1795 5333 1675 5354 1650 5333 1645 5333 1641 5333 1362 5333 1358 5333 1354 5333 1283 5358 1287 5416"/>
+                        </Shape>
+                        <String CONTENT="strength. Though the conditions of life of the Yakut in the extreme north"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l38" HPOS="1287" VPOS="5454" WIDTH="3538" HEIGHT="129" BASELINE="1291 5533 4825 5525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 5533 1291 5562 2750 5583 2754 5583 2758 5583 2762 5583 2795 5562 3029 5579 3033 5579 3037 5579 3041 5579 3062 5558 3141 5579 3145 5579 3150 5579 3345 5558 3941 5579 3945 5579 3950 5579 4016 5558 4304 5579 4308 5579 4820 5558 4825 5525 4816 5470 1495 5454 1491 5454 1287 5475 1291 5533"/>
+                        </Shape>
+                        <String CONTENT="must have had a deteriorating effect upon their culture, which presumably"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l39" HPOS="1287" VPOS="5570" WIDTH="3542" HEIGHT="113" BASELINE="1291 5650 4829 5641" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 5650 1291 5683 4825 5675 4829 5641 4820 5587 1391 5570 1387 5570 1287 5591 1291 5650"/>
+                        </Shape>
+                        <String CONTENT="originated in a country situated farther south, their hero-tales (oḷonxoˊ), in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l40" HPOS="1291" VPOS="5712" WIDTH="3538" HEIGHT="92" BASELINE="1291 5770 4829 5770" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 5770 1291 5804 4829 5804 4829 5770 4829 5712 1291 5712 1291 5770"/>
+                        </Shape>
+                        <String CONTENT="their elevated style and poetic flight, rise sometimes to the height of epic"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l41" HPOS="1287" VPOS="5812" WIDTH="3538" HEIGHT="125" BASELINE="1291 5900 4825 5883" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 5900 1291 5937 4820 5916 4825 5883 4816 5825 2220 5812 2216 5812 1287 5837 1291 5900"/>
+                        </Shape>
+                        <String CONTENT="poems of the West. We find in them descriptions of nature serving as a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l42" HPOS="1287" VPOS="5937" WIDTH="3542" HEIGHT="108" BASELINE="1291 6016 4829 6004" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 6016 1291 6045 4825 6033 4829 6004 4816 5937 1287 5941 1291 6016"/>
+                        </Shape>
+                        <String CONTENT="background to the actions of the heroes, poetical similes and metaphors, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l43" HPOS="1287" VPOS="6045" WIDTH="3542" HEIGHT="134" BASELINE="1291 6133 4829 6125" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 6133 1291 6162 4295 6179 4300 6179 4829 6154 4829 6125 4820 6066 3095 6045 3091 6045 3087 6045 3083 6045 3045 6066 1562 6050 1558 6050 1287 6070 1291 6133"/>
+                        </Shape>
+                        <String CONTENT="a wealth of epithets applied to the description of objects and persons. The tales"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l44" HPOS="2183" VPOS="6208" WIDTH="1750" HEIGHT="117" BASELINE="2187 6262 3933 6270" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2187 6262 2183 6291 3133 6325 3137 6325 3375 6304 3887 6325 3891 6325 3895 6325 3900 6325 3929 6300 3933 6270 3929 6216 2187 6208 2187 6262"/>
+                        </Shape>
+                        <String CONTENT="¹ Potanin, Voyage of 1884-86, II, p. ix (Introductory)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-389_l45" HPOS="1291" VPOS="6358" WIDTH="1363" HEIGHT="96" BASELINE="1295 6420 2654 6408" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 6420 1295 6454 2650 6450 2654 6408 2641 6358 1291 6366 1295 6420"/>
+                        </Shape>
+                        <String CONTENT="44—JESUP NORTH PACIFIC EXPED., VOL. VI."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

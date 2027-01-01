@@ -1,0 +1,24 @@
+{
+  "ref": "2-233",
+  "reviewed": {
+    "file": "mz/zones/koryak-2-233.xml",
+    "bands_sha256": "68c761a4254eddde02a31f8abdb9594f3ecafc254c700d533206e967a1baf468",
+    "lines_sha256": "c7e281ef975a7ec194348a6072191954d094b64725ba664f321977e5c300ebde"
+  },
+  "bands": 9,
+  "edits": [
+    {
+      "op": "merge",
+      "band": 9,
+      "why": "Line 40 ('natives at cost price.') is flush and completes the paragraph begun with the indented line 38; band 9 starts mid-paragraph, contradicting the MainZone-P description requiring an indented first line."
+    },
+    {
+      "op": "split",
+      "line": 41,
+      "label": "MainZone-P",
+      "why": "Line 41 ('The Koryak are very fond...') is indented ~70 px and opens a new paragraph, so it must begin a MainZone-P band rather than continue the band from line 38."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

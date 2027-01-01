@@ -1,0 +1,185 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "507"
+  },
+  "2": {
+   "text": "Saghalin, the Gilyak, and the representatives of Tungus tribes on the Amur"
+  },
+  "3": {
+   "text": "River, who have learned dog-driving from the Gilyak.¹"
+  },
+  "4": {
+   "text": "5. The Ancient Kamchadal Harness. — The modern Kamchadal dog-"
+  },
+  "5": {
+   "text": "harness (Fig. 69), named “oblique harness” by Bogoras, differs from the usual"
+  },
+  "6": {
+   "text": "East Siberian type in that it is shorter, has only one"
+  },
+  "7": {
+   "text": "band across the back, and has no belly-band;² but,"
+  },
+  "8": {
+   "text": "judging from Krasheninnikoff’s (1733-43) and Dittmar’s"
+  },
+  "9": {
+   "text": "(1851-55) description, the Kamchadal of their times"
+  },
+  "10": {
+   "text": "used for harnessing dogs simple collars or loops like"
+  },
+  "11": {
+   "text": "those of the Gilyak, without cross-straps; but the"
+  },
+  "12": {
+   "text": "manner of putting them on was like that of the Yakut"
+  },
+  "13": {
+   "text": "reindeer-collars,³ which on the right-hand animal are"
+  },
+  "14": {
+   "text": "put over the head and the left fore-leg, so that it pulls"
+  },
+  "15": {
+   "text": "with the right shoulder and in part with the chest,"
+  },
+  "16": {
+   "text": "while the left-hand animal has its head and right fore-"
+  },
+  "17": {
+   "text": "leg in the collar, and pulls with its left shoulder."
+  },
+  "18": {
+   "text": "I find that among the five types of dog-harness"
+  },
+  "19": {
+   "text": "here mentioned, that of the Eskimo is most effective."
+  },
+  "20": {
+   "text": "Next to it, the most practical is the ancient Kamchadal"
+  },
+  "21": {
+   "text": "harness, which, in simplicity, even surpasses that of"
+  },
+  "22": {
+   "text": "the Eskimo. The East Siberian harness occupies an"
+  },
+  "23": {
+   "text": "intermediate place between the Eskimo and the Amur"
+  },
+  "24": {
+   "text": "types, the former of which requires the dog to pull with"
+  },
+  "25": {
+   "text": "the chest, the latter with the neck. The Amur and"
+  },
+  "26": {
+   "text": "the west Siberian harnesses are burdensome for the dog,"
+  },
+  "27": {
+   "text": "each in its own way. The former also prevents fast"
+  },
+  "28": {
+   "text": "driving; the latter is a torture to the dog when drawing"
+  },
+  "29": {
+   "text": "a load."
+  },
+  "30": {
+   "text": "The question now arises, to which tribe does the"
+  },
+  "31": {
+   "text": "¹ Schrenck, II, p. 175."
+  },
+  "32": {
+   "text": "² See Bogoras, The Chukchee, Vol. VII of this series, Fig. 25, a, p. 108; also Tushov, “Along the Western"
+  },
+  "33": {
+   "text": "Shore of Kamchatka” (Memoirs of the Imperial Russian Geographical Society, Vol. XXXVII, No. 2, St. Petersburg,",
+   "second": {
+    "81": {
+     "read": "No. 2,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "1906, pp. 77, 78; Figs. 12, 13)."
+  },
+  "35": {
+   "text": "³ See before, p. 487, and Krasheninnikoff, II, p. 79. I will here translate Krasheninnikoff’s own words, as"
+  },
+  "36": {
+   "text": "his obsolete Russian and his inexact expressions, coupled with the absence of illustrations, may lead to misunder-"
+  },
+  "37": {
+   "text": "standings: “The loops (collars) are made of broad straps, soft and folded double, which are put on the dogs over"
+  },
+  "38": {
+   "text": "the shoulder-blade, — over the left shoulder-blade of the right-hand dog and the right shoulder-blade of the left-"
+  },
+  "39": {
+   "text": "hand dog.” This means that the left shoulder of the right-hand dog is in the loop, and it pulls with its right"
+  },
+  "40": {
+   "text": "shoulder, and vice versâ in the case of the left-hand dog. That this description must be understood exactly in this",
+   "resolved": "â = a+U+0302"
+  },
+  "41": {
+   "text": "way, may be seen from the passage in which Krasheninnikoff describes the Koryak harness of a pair of reindeer:"
+  },
+  "42": {
+   "text": "“The loops by which the reindeer pull are like those of dogs: they are put on both reindeer over their right"
+  },
+  "43": {
+   "text": "shoulder-blades” (Krasheninnikoff, II, p. 210); i. e., both reindeer pull with their left shoulders, as I have described"
+  },
+  "44": {
+   "text": "before (p. 486). Dittmar’s description is much clearer. He says, “Jeder Hund trägt nämlich beständig einen festen",
+   "resolved": "ä = a+U+0308",
+   "second": {
+    "78": {
+     "read": "trägt nämlich beständig",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "45": {
+   "text": "ledernen Halsriemen mit einem daran hängenden Haken und alle Enden der Anspannriemen verlaufen in eine weite",
+   "resolved": "ä = a+U+0308",
+   "note": "ink blot hanging from the crossbar of the H in 'Haken'",
+   "class": "artifact",
+   "misprint": {
+    "weite": "weite,"
+   },
+   "second": {
+    "37": {
+     "read": "daran hängenden",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "46": {
+   "text": "lose Schlinge durch die der Kopf und ein Vorderbein des Hundes gesteckt werden, während die Haken der Hals-",
+   "resolved": "ä = a+U+0308",
+   "second": {
+    "78": {
+     "read": "während",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "47": {
+   "text": "riemen in die Wiederhaken der Schlingen eingreifen. Die Hunde ziehen also mit dem Nacken und der Brust,"
+  }
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "251",
+   "doubt": {
+    "251": "last glyph is a bare vertical stem with top and bottom serifs, may be capital I"
+   },
+   "second": {
+    "50": {
+     "read": "251",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "2": {
+   "text": "to stop the snowstorm: the sky is all broken.” — “Enough! I see that you"
+  },
+  "3": {
+   "text": "are not the one who can accomplish this task.” — “I will try,” said Little-"
+  },
+  "4": {
+   "text": "Bird-Man. “Well,” said Big-Raven, “we will prepare provisions for your"
+  },
+  "5": {
+   "text": "journey.” But Little-Bird-Man replied, “I do not want anything. Just give"
+  },
+  "6": {
+   "text": "me a pail-cover, a shovel, and reindeer-guts.” They gave him everything he"
+  },
+  "7": {
+   "text": "asked for, and he flew up to the sky, right to the spot where it was pierced."
+  },
+  "8": {
+   "text": "He tried to cover the hole with the lid of the bucket, but it was too small."
+  },
+  "9": {
+   "text": "Little-Bird-Man put the guts around the cover and stopped up the hole tem-"
+  },
+  "10": {
+   "text": "porarily. Then he returned to Big-Raven. “The cover is too small,” he said."
+  },
+  "11": {
+   "text": "“There is a crack left, through which the wind may still blow, though not so"
+  },
+  "12": {
+   "text": "violently as before.” They gave him a large lid, and again he started off to"
+  },
+  "13": {
+   "text": "the sky. He flew up, changed the lid, pushed the guts around the rim, and"
+  },
+  "14": {
+   "text": "covered it over with snow, which he piled on with his shovel. Then he flew"
+  },
+  "15": {
+   "text": "back to Big-Raven."
+  },
+  "16": {
+   "text": "The storm had stopped completely. “Well,” said Big-Raven, “I will give"
+  },
+  "17": {
+   "text": "you reindeer to go to your people.” But Little-Bird-Man replied, “We do not"
+  },
+  "18": {
+   "text": "need any reindeer: we will walk.” Off they went. When they came to a"
+  },
+  "19": {
+   "text": "river, Little-Bird-Man said to his wife, “Sit down on my back, I will carry"
+  },
+  "20": {
+   "text": "you across.” She replied, “You are too small, I shall crush you.” — “No,”"
+  },
+  "21": {
+   "text": "he responded, “I can easily carry you across, you will not crush me.” As"
+  },
+  "22": {
+   "text": "soon as Yiñeˊa-ñeˊut sat upon Little-Bird-Man, he was completely crushed, and",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "soon as {Yin~e'a-n~e'ut} sat upon Little-Bird-Man, he was completely crushed, and"
+  },
+  "23": {
+   "text": "lay there dead. Yiñeˊa-ñeˊut put her husband’s body upon the palm of her",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "lay there dead. {Yin~e'a-n~e'ut} put her husband’s body upon the palm of her"
+  },
+  "24": {
+   "text": "hand, and sat down under the shade of a stone-pine tree. She sat there for"
+  },
+  "25": {
+   "text": "a long time. At last she began to cry, and said, “I shall die of starvation,"
+  },
+  "26": {
+   "text": "my husband is dead.” Suddenly she heard a voice behind, saying, “Why are"
+  },
+  "27": {
+   "text": "you crying? Here I am, your husband.” She turned back, and beheld a"
+  },
+  "28": {
+   "text": "young, powerful man. Near by there was also a tent, and a herd of reindeer"
+  },
+  "29": {
+   "text": "were in the pasture. The reindeer had silver antlers and silver hoofs. She"
+  },
+  "30": {
+   "text": "said to the man, “You are lying. Here is my husband, he is dead.” He"
+  },
+  "31": {
+   "text": "answered, however, “This is only the shape that I assumed in order to serve"
+  },
+  "32": {
+   "text": "your father for your sake. Now you see me in my true shape. Here are"
+  },
+  "33": {
+   "text": "my relatives too. I purposely let myself be killed, that I might appear in my"
+  },
+  "34": {
+   "text": "true shape, and to bring my reindeer over here.” She trusted him, and followed"
+  },
+  "35": {
+   "text": "him into his tent. Everything in the tent was made of iron, — posts, sledges,"
+  },
+  "36": {
+   "text": "and snow-shoes. Soon she gave birth to a son named Self-created (Tomwoˊg̣et),",
+   "native": "Tomwoˊg̣et",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA",
+   "meaning": {
+    "Tomwoˊg̣et": "Self-created"
+   },
+   "as_typed": "and snow-shoes. Soon she gave birth to a son named Self-created ({?Tomwo'g.et}),"
+  },
+  "37": {
+   "text": "who had iron teeth, which, when he laughed, emitted sparks."
+  },
+  "38": {
+   "text": "Once Little-Bird-Man said to his wife, “I want to drive you over to your"
+  },
+  "39": {
+   "text": "father. Your parents, no doubt, think, ‘Our daughter left our house on foot,"
+  },
+  "40": {
+   "text": "and we do not know whether she is alive or not.’ Let them see how you"
+  },
+  "41": {
+   "text": "are getting along.” They prepared plenty of meat-paste for the journey,"
+  },
+  "42": {
+   "text": "extracted an ample supply of marrow from the bones, and got ready to go."
+  },
+  "43": {
+   "text": "When they reached Big-Raven’s house, the people shouted from inside, “Little-"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{"ref": "1-413",
+ "reviewed": {"file": "mz/zones/koryak-1-413.xml",
+              "bands_sha256": "3e611eb402c6d0a314faa2f7ed2014cd8369e5baab2c9538ab4ed52ce9e90f5f",
+              "lines_sha256": "b6bd7c4009cacedc7d693429ab660beea172f7193739a7a61b79d52467159341"},
+ "bands": 5,
+ "edits": [
+   {"op": "merge", "band": 3,
+    "why": "line 24 'ESKIMO, INDIAN, AND OLD-WORLD ELEMENTS.' is a heading over the List of Episodes that follows; the Koryak convention makes the List of Episodes one MainZone-Other band a page under its headings, and a heading over a list sits in the list's band"},
+   {"op": "merge", "band": 4,
+    "why": "lines 25-53 are the continuation of the same List of Episodes (entries 1. and 2. with the hanging numbers); that list is one MainZone-Other band a page, and no entry in it is a paragraph, so it joins the band above"}
+ ],
+ "notes": [],
+ "questions": []}

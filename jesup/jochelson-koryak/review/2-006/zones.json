@@ -1,0 +1,10 @@
+{"ref": "2-006",
+ "reviewed": {"file": "mz/zones/koryak-2-006.xml", "bands_sha256": "2c6fce3bcf2b405d4151bf1007504f6c2158067e29f492028ae06f4981ed95d1",
+              "lines_sha256": "aa8a8c30db085688a54c4cb6481bdb3780be9882db1a09b56bb0ecb0672da133"},
+ "bands": 7,
+ "edits": [
+   {"op": "split", "line": 38, "label": "MainZone-P",
+    "why": "line 38 (hpos 1378) is set in from the margin (lines 34-37 at hpos ~1166): it opens a new paragraph with the small-caps heading 'RIVERS AND LAKES. —' running into its text, which by the convention is the paragraph's own first line in its MainZone-P; band 6 wrongly runs lines 33-39 as one paragraph"}
+ ],
+ "notes": [],
+ "questions": []}

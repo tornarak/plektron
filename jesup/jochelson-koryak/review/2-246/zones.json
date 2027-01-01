@@ -1,0 +1,13 @@
+{"ref": "2-246",
+ "reviewed": {"file": "mz/zones/koryak-2-246.xml", "bands_sha256": "31604203f7d9c160bea968e8c431fe7befb6a8819dd2cdccf117b1b4e725ce23",
+              "lines_sha256": "6afdaf7a211034cf5aa999764fd197880f842fa1951506c9f0f707106dc974f4"},
+ "bands": 5,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "lines 8-30 are all in the narrow column beside the figure (hpos 3455, width ~1335): the convention makes the text beside a figure one band, so the machine's cut at line 21 and the loose line 20 between bands 2 and 3 belong in one band"},
+   {"op": "merge", "band": 4, "why": "band 4 is the single line 30 of the same beside-figure column (hpos 3463, width 1331); 'beside a figure, it is one band'"},
+   {"op": "merge", "band": 5, "why": "line 31 (hpos 3455, width 1335) is the last line of the beside-figure column, continuing the sentence from line 30, so it joins the column's band; merge takes band 4's MainZone-Continued label, which is right: line 31 is flush and mid-sentence, and the machine's MainZone-P contradicts the scan"},
+   {"op": "split", "line": 32, "label": "MainZone-Continued", "why": "at line 32 the measure returns to full width (hpos 1252, width 3534) where the figure ends: the text below the figure is a band of its own, MainZone-Continued, flush and continuing the sentence from line 31"},
+   {"op": "split", "line": 8, "label": "MainZone-Continued", "why": "at line 8 the measure changes from full width (lines 2-7, hpos ~1255, width ~3533) to the column beside the figure (hpos 3455, width 1339): the text above the figure and the text beside it are separate bands, both MainZone-Continued"}
+ ],
+ "notes": [],
+ "questions": []}

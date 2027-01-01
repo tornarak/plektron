@@ -1,0 +1,167 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "footnotes": {
+  "note": "Line 13 ends with a raised six-pointed asterisk (*) after 'Harpoon-Line.' whose note is not on this page (presumably on the following page); line 9's raised 1 is answered by the note at line 37."
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "285"
+  },
+  "2": {
+   "text": "mouth.” They said to one girl, “Open your mouth!” She opened her mouth,"
+  },
+  "3": {
+   "text": "and they tried to place the tooth; but there was no room for it. The tooth"
+  },
+  "4": {
+   "text": "did not fit the mouth of any of the small girls. Then Ermine-Woman said"
+  },
+  "5": {
+   "text": "to the sick girl, “Try this tooth!” and the tooth fitted into the socket in her"
+  },
+  "6": {
+   "text": "mouth. Ermine-Woman said, “She has been pilfering the provisions in the"
+  },
+  "7": {
+   "text": "porch. What shall be done to her?” Then the mother of the girl scolded"
+  },
+  "8": {
+   "text": "her, saying, “It is best for you to die. Go and strangle yourself with a forked"
+  },
+  "9": {
+   "text": "willow-twig!”¹ She came back, however, saying, “I was unable to strangle"
+  },
+  "10": {
+   "text": "myself.” Her mother scolded her again, saying, “Go away from here!” She"
+  },
+  "11": {
+   "text": "went away again, and at last died. That’s all."
+  },
+  "12": {
+   "text": "Told in the maritime village Kamenskoye."
+  },
+  "13": {
+   "text": "98. How a Small Kamak was transformed into a Harpoon-Line.*",
+   "second": {
+    "88": {
+     "read": "Harpoon-Line.*",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "14": {
+   "text": "A small kamak said to his mother, “I am hungry.” She replied, “Go to"
+  },
+  "15": {
+   "text": "the storeroom behind the sleeping-room (yɪˊñun) and take something.” He",
+   "native": "yɪˊñun",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "the storeroom behind the sleeping-room ({?yi_'n~un}) and take something.” He",
+   "second": {
+    "60": {
+     "read": "(yɪˊñun)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "said, “I do not want to. I will go to Big-Raven’s (Quikɪnn˙aˊqu) house.”",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "as_typed": "said, “I do not want to. I will go to Big-Raven’s ({Quiki_nn*a'qu}) house.”"
+  },
+  "17": {
+   "text": "The mother said, “Do not do it! It will be your death. You will be caught"
+  },
+  "18": {
+   "text": "in a snare. Better go to the porch and take something to eat from there.”"
+  },
+  "19": {
+   "text": "He answered, “I do not want to. Those provisions taste of the porch.”"
+  },
+  "20": {
+   "text": "Big-Raven spread a snare before the entrance of his elevated storehouse."
+  },
+  "21": {
+   "text": "The small kamak ran to the storehouse, and was caught in the snare. He cried"
+  },
+  "22": {
+   "text": "and blubbered, “Oh, oh! I am caught! I am caught!” Big-Raven said, “I"
+  },
+  "23": {
+   "text": "have a mind to go and look after my little snare.” He came to the store-"
+  },
+  "24": {
+   "text": "house, and wanted to enter, but stumbled over someting lying in the way.",
+   "misprint": {
+    "someting": "something"
+   }
+  },
+  "25": {
+   "text": "“What is it?” — “It is I! I am caught!” The small kamak was crying,"
+  },
+  "26": {
+   "text": "and brushing off the tears with his little fist. “Leave off blubbering! I will"
+  },
+  "27": {
+   "text": "take you to Mitiˊ.” He took him home. “Mitiˊ, dance in honor of this small",
+   "native": "Mitiˊ Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "take you to {Miti'}.” He took him home. “{Miti'}, dance in honor of this small"
+  },
+  "28": {
+   "text": "kamak!” Mitiˊ began to dance, saying, “We have a small ka-ma-ma-mak!",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "kamak!” {Miti'} began to dance, saying, “We have a small ka-ma-ma-mak!"
+  },
+  "29": {
+   "text": "We have a small ka-ma-ma-mak!” Big-Raven said, “You dance in the wrong"
+  },
+  "30": {
+   "text": "way. — Come on, Haˊna! dance in honor of the small kamak!” Haˊna began",
+   "native": "Haˊna Haˊna",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "way. — Come on, {?Ha'na}! dance in honor of the small kamak!” {?Ha'na} began"
+  },
+  "31": {
+   "text": "to dance, singing, “We have a small ma-ka-kak! We have a small ma-ka-"
+  },
+  "32": {
+   "text": "ka-kak!” — “That is the way to dance,” said Big-Raven. He took the kamak"
+  },
+  "33": {
+   "text": "into the house, and asked him, “What shall we make of you, a cover for the"
+  },
+  "34": {
+   "text": "roof-hole?” — “No,” said the kamak. “If I am made into a cover for the"
+  },
+  "35": {
+   "text": "roof-hole, I shall feel smoky, I shall feel cold.” — “Then we will make you"
+  },
+  "36": {
+   "text": "into a plug for the vent-hole.” — “No,” said the kamak. “If you make me"
+  },
+  "37": {
+   "text": "¹ The natives believe that mice actually commit suicide by strangling themselves in a forked willow-twig."
+  },
+  "38": {
+   "text": "This is believed to happen especially in the autumn, when the human root-diggers rob many nests of their"
+  },
+  "39": {
+   "text": "winter stores. The small owner then ends his life from despondency. At the same time the natives say that"
+  },
+  "40": {
+   "text": "the polar owl sometimes puts dead mice into the forked boughs of the bushes of the tundra. This seems nearer"
+  },
+  "41": {
+   "text": "the truth."
+  }
+ }
+}

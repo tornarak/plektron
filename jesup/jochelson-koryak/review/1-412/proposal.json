@@ -1,0 +1,243 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "368"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "4. Raven enters the carcass of a whale, and after its belly is ripped open, he comes out (p. 339)."
+  },
+  "3": {
+   "text": "Yiñeˊa-ñeˊut, after being swallowed by a kamak, cuts open his belly and comes out (p. 292).",
+   "native": "Yiñeˊa-ñeˊut kamak",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "{Yin~e'a-n~e'ut}, after being swallowed by a {kamak}, cuts open his belly and comes out (p. 292)."
+  },
+  "4": {
+   "text": "Big-Raven turns into a reindeer-carcass. A wolf swallows him. He tears out the wolf’s heart"
+  },
+  "5": {
+   "text": "and comes out (p. 322)."
+  },
+  "6": {
+   "text": "A similar episode (p. 309)."
+  },
+  "7": {
+   "text": "Gull-Woman and Cormorant-Woman, after being swallowed by kamaks, cut open their bellies and"
+  },
+  "8": {
+   "text": "come out (p. 287)."
+  },
+  "9": {
+   "text": "Mongol-Turk. — Bird-Monster swallows Geser, the hero of a Mongol-Turk poem. Once"
+  },
+  "10": {
+   "text": "inside the bird, he seizes his heart and kills him (POTANIN, Voyage of 1884-86, II, p. 41).",
+   "as_printed": {
+    "Voyage": "italic capital V, not Y"
+   },
+   "second": {
+    "70": {
+     "read": "Voyage",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "65": {
+     "read": "(Potanin, Voyage",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "11": {
+   "text": "Interior of Southern British Columbia. — The Elk swallows Tlēˊesa with his raft, and the",
+   "native": "Tlēˊesa",
+   "resolved": "ē = e+U+0304 | ˊ = U+02CA",
+   "as_typed": "Interior of Southern British Columbia. — The Elk swallows {?Tle='esa} with his raft, and the",
+   "second": {
+    "69": {
+     "read": "Tlēˊesa",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "latter cuts out the Elk’s heart (BOAS, Indianische Sagen, p. 3)."
+  },
+  "13": {
+   "text": "Coast of Southern British Columbia. — The Whale swallows Kwôˊteath with raft and brothers,",
+   "native": "Kwôˊteath",
+   "resolved": "ô = o+U+0302 | ˊ = U+02CA",
+   "as_typed": "Coast of Southern British Columbia. — The Whale swallows {?Kwo+'teath} with raft and brothers,",
+   "second": {
+    "68": {
+     "read": "Kwôˊteath",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "14": {
+   "text": "and they cut out the Whale’s heart (BOAS, Indianische Sagen, p. 101)."
+  },
+  "15": {
+   "text": "The Raven and the Mink enter the Whale and kill it (Ibid., p. 171)."
+  },
+  "16": {
+   "text": "Coast of Northern British Columbia. — Grisly-Bear snuffs in Tsak˙. He kills the Bear by",
+   "resolved": "˙ = U+02D9"
+  },
+  "17": {
+   "text": "starting a fire in his stomach (BOAS, Tsimshian Texts, p. 118)."
+  },
+  "18": {
+   "text": "Coast of Washington. — A monster swallows a youth, who cuts out his heart (BOAS, Kath-"
+  },
+  "19": {
+   "text": "lamet Texts, p. 65)."
+  },
+  "20": {
+   "text": "Coast of Alaska. — The Raven induces the Whale to swallow him, pecks his heart, and"
+  },
+  "21": {
+   "text": "kills him (BOAS, Indianische Sagen, p. 316)."
+  },
+  "22": {
+   "text": "Algonquin. — King-fish swallows Manabozho with his canoe. He kills the fish by attacking"
+  },
+  "23": {
+   "text": "its heart (SCHOOLCRAFT)."
+  },
+  "24": {
+   "text": "Athapascan. — Beaver swallows ʟendix˙tcux, who kills it by cutting and roasting its heart",
+   "native": "ʟendix˙tcux",
+   "resolved": "ʟ = U+029F | ˙ = U+02D9",
+   "as_typed": "Athapascan. — Beaver swallows {?l_endix*tcux}, who kills it by cutting and roasting its heart",
+   "second": {
+    "40": {
+     "read": "ʟendix˙tcux,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "(FARRAND, Chilcotin Indians, p. 13)."
+  },
+  "26": {
+   "text": "5. The Foxes are cooking meat. Big-Raven is hungry. He flies about the Foxes’ house, eats the greasy"
+  },
+  "27": {
+   "text": "part of the ladder, and swallows the lamp. With a piece of meat the Fox baits a hook and"
+  },
+  "28": {
+   "text": "throws it upward. Big-Raven swallows it. The line snaps, the hook remaining in his jaw. Big-"
+  },
+  "29": {
+   "text": "Raven flies away to the wilderness, and, finding a Wolf, says to him, “Let us have a vomiting-"
+  },
+  "30": {
+   "text": "match.” He begins to vomit, and soon vomits up the lamp, the ladder, and the hook (p. 318)."
+  },
+  "31": {
+   "text": "Mongol-Turk. — Fox, after eating much ox-fat, meets a Wolf, and says, “Let us have a"
+  },
+  "32": {
+   "text": "vomiting-match, and see who will vomit fat.” They begin the match, but only the Fox vomits"
+  },
+  "33": {
+   "text": "fat (POTANIN, IV, p. 553)."
+  },
+  "34": {
+   "text": "Interior of Southern British Columbia. — A similar vomiting-match between Coyote and the"
+  },
+  "35": {
+   "text": "Cannibal Owl (BOAS, Indianische Sagen, p. 9; see also BOAS, Mythology of the Navaho, p. 372).",
+   "as_printed": {
+    "BOAS": "small capitals B plus OAS"
+   },
+   "second": {
+    "17": {
+     "read": "Owl (Boas,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "6. Triton-Man’s heart is hidden in his tent, in a box. Emeˊmqut can kill him only after finding his",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "6. Triton-Man’s heart is hidden in his tent, in a box. {Eme'mqut} can kill him only after finding his"
+  },
+  "37": {
+   "text": "heart and destroying it (p. 230)."
+  },
+  "38": {
+   "text": "The story of a giant who was invulnerable and immortal because he had put his heart or"
+  },
+  "39": {
+   "text": "soul in a safe place, is world-wide (JEVONS, p. 17).",
+   "as_printed": {
+    "JEVONS": "small capitals J plus EVONS"
+   },
+   "second": {
+    "77": {
+     "read": "(Jevons,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "Mongol-Turk. — A monster-woman cannot be killed until her “soul,” which has the form"
+  },
+  "41": {
+   "text": "of a snake hidden in an iron box, is burned (KHUDYAKOFF, pp. 127, 128)."
+  },
+  "42": {
+   "text": "Coast of Northern British Columbia. — The hero hides his soul in order to avoid being"
+  },
+  "43": {
+   "text": "killed (BOAS, Indianische Sagen, p. 245)."
+  },
+  "44": {
+   "text": "Coast of Oregon. — A woman-monster cannot be killed until her heart, hidden in her hat,"
+  },
+  "45": {
+   "text": "is torn out and thrown into the sea (BOAS, Traditions of Tillamook Indians, Journal of American"
+  },
+  "46": {
+   "text": "Folk-Lore, Vol. XI, p. 38)."
+  },
+  "47": {
+   "text": "Athapascan. — The Bear-Woman holds her “life” hidden in a basket. She falls down dead"
+  },
+  "48": {
+   "text": "after the basket is shot through (FARRAND, Chilcotin Indians, p. 22)."
+  },
+  "49": {
+   "text": "Micmac. — A similar episode (RAND, Legends of the Micmacs, p. 245)."
+  },
+  "50": {
+   "text": "7. The five-headed kamak (p. 323).",
+   "native": "kamak",
+   "as_typed": "7. The five-headed {kamak} (p. 323)."
+  },
+  "51": {
+   "text": "The double-headed reindeer of Earth-Maker (p. 300)."
+  },
+  "52": {
+   "text": "Mongol-Turk. — Among the many-headed monsters of the Old World may be mentioned"
+  },
+  "53": {
+   "text": "the fifty-eight-headed monster (KHANGALOFF and SATOPLAEFF, p. 66), the iron seven-headed"
+  },
+  "54": {
+   "text": "strong man (KHUDYAKOFF, p. 187), and the twenty-five-headed snake (KHANGALOFF and SATO-"
+  },
+  "55": {
+   "text": "PLAEFF, p. 70)."
+  }
+ }
+}

@@ -1,0 +1,331 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-306.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-306.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-306" HPOS="1222" VPOS="1161" WIDTH="3590" HEIGHT="5269"><TextLine ID="mz_2-306_l1" HPOS="1235" VPOS="1161" WIDTH="212" HEIGHT="143" BASELINE="1239 1239 1447 1248" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1326 1165 1283 1161 1239 1174 1239 1239 1235 1265 1339 1304 1343 1304 1348 1304 1352 1304 1443 1274 1447 1248 1447 1187 1361 1165 1326 1165"/>
+                        </Shape>
+                        <String CONTENT="640"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l2" HPOS="2397" VPOS="1187" WIDTH="1209" HEIGHT="104" BASELINE="2397 1252 3606 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2397 1252 2397 1291 3606 1287 3606 1252 3606 1187 2397 1187 2397 1252"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l3" HPOS="1231" VPOS="1360" WIDTH="3542" HEIGHT="126" BASELINE="1235 1460 4773 1451" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4742 1365 4708 1365 4690 1382 4621 1365 4612 1365 4578 1365 4556 1382 4417 1365 4395 1365 4365 1360 4218 1382 4174 1360 4170 1360 4166 1360 4161 1360 4157 1360 4127 1386 3923 1386 3875 1360 3871 1360 3867 1360 3862 1360 3810 1382 3763 1360 3758 1360 3754 1360 3750 1360 3689 1382 3563 1360 3559 1360 3554 1360 3463 1382 3372 1360 3368 1360 3364 1360 3359 1360 3294 1382 3225 1360 3221 1360 3216 1360 3212 1360 3156 1382 3095 1360 3091 1360 3086 1360 3082 1360 2995 1386 2960 1365 2956 1365 2952 1365 2947 1365 2943 1365 2900 1386 2809 1365 2804 1365 2800 1365 2427 1386 2341 1365 2336 1365 2332 1365 2328 1365 2284 1386 2219 1365 2215 1365 2210 1365 2106 1386 1911 1365 1907 1365 1777 1386 1721 1365 1716 1365 1712 1365 1582 1386 1460 1365 1456 1365 1339 1386 1291 1365 1287 1365 1283 1365 1278 1365 1231 1386 1235 1460 1235 1486 4768 1477 4773 1451 4768 1382 4742 1360 4742 1365"/>
+                        </Shape>
+                        <String CONTENT="the Koryak. True, Steller and Krasheninnikoff³ visited them after they had"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l4" HPOS="1235" VPOS="1503" WIDTH="3533" HEIGHT="104" BASELINE="1235 1577 4768 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 1577 1235 1607 4768 1607 4768 1577 4768 1516 1235 1503 1235 1577"/>
+                        </Shape>
+                        <String CONTENT="been considerably influenced by Russian culture; but, in speaking of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l5" HPOS="1222" VPOS="1607" WIDTH="3546" HEIGHT="121" BASELINE="1226 1698 4768 1689" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 1698 1226 1728 4764 1720 4768 1689 4760 1629 3125 1607 3121 1607 2986 1629 1387 1612 1382 1612 1222 1633 1226 1698"/>
+                        </Shape>
+                        <String CONTENT="ancient Kamchadal method of cooking food, they mention only boiling in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l6" HPOS="1231" VPOS="1754" WIDTH="3542" HEIGHT="91" BASELINE="1231 1815 4773 1815" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 1815 1231 1845 4773 1845 4773 1815 4773 1754 1231 1754 1231 1815"/>
+                        </Shape>
+                        <String CONTENT="wooden troughs by means of red-hot stones, and there is nowhere in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l7" HPOS="1231" VPOS="1867" WIDTH="3542" HEIGHT="117" BASELINE="1235 1928 4773 1936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 1928 1231 1958 1261 1980 1265 1980 1270 1980 1274 1980 2934 1962 3004 1984 3008 1984 3013 1984 4768 1962 4773 1936 4768 1876 1235 1867 1235 1928"/>
+                        </Shape>
+                        <String CONTENT="writings of these authors a reference to clay vessels. Schrenck considers the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l8" HPOS="1226" VPOS="1971" WIDTH="2454" HEIGHT="117" BASELINE="1231 2054 3680 2045" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 2014 1231 2054 1231 2088 3676 2080 3680 2045 3671 1971 1287 1971 1283 1971 1278 1971 1239 1984 1226 2014"/>
+                        </Shape>
+                        <String CONTENT="absence of pottery among the Kamchadal as proved.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l9" HPOS="1460" VPOS="2088" WIDTH="3317" HEIGHT="122" BASELINE="1460 2175 4777 2175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1460 2175 1460 2210 4777 2205 4777 2175 4777 2114 4630 2088 4625 2088 4521 2110 4387 2088 4382 2088 4378 2088 4296 2110 4057 2088 4053 2088 4049 2088 3979 2110 3906 2088 3901 2088 3897 2088 3736 2110 3702 2088 3697 2088 3693 2088 3689 2088 3580 2110 3485 2088 3481 2088 3476 2088 3472 2088 3411 2110 3260 2088 3255 2088 3251 2088 3195 2110 3160 2088 3156 2088 3151 2088 3147 2088 2908 2110 2800 2088 2796 2088 2622 2110 1460 2093 1460 2175"/>
+                        </Shape>
+                        <String CONTENT="I have found accounts which stated that the Koryak also used red-hot"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l10" HPOS="1226" VPOS="2214" WIDTH="3542" HEIGHT="108" BASELINE="1231 2296 4768 2288" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2296 1231 2322 4764 2314 4768 2288 4760 2231 1300 2214 1296 2214 1291 2214 1226 2236 1231 2296"/>
+                        </Shape>
+                        <String CONTENT="stones for boiling. However, in these statements I do not see any contra-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l11" HPOS="1226" VPOS="2344" WIDTH="3538" HEIGHT="117" BASELINE="1231 2405 4764 2418" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2405 1226 2435 1257 2457 1261 2457 1265 2457 1270 2461 4760 2461 4764 2418 4760 2357 1231 2344 1231 2405"/>
+                        </Shape>
+                        <String CONTENT="diction to the fact that there are traces of the existence of pottery among"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l12" HPOS="1226" VPOS="2465" WIDTH="3542" HEIGHT="104" BASELINE="1231 2526 4768 2535" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2526 1226 2561 4760 2569 4768 2535 4764 2474 1231 2465 1231 2526"/>
+                        </Shape>
+                        <String CONTENT="them. The latter, to my mind, seems a later invention than boiling by means"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l13" HPOS="3004" VPOS="2591" WIDTH="1764" HEIGHT="95" BASELINE="3004 2647 4768 2647" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3004 2647 3004 2686 4768 2686 4768 2647 4768 2591 3004 2591 3004 2647"/>
+                        </Shape>
+                        <String CONTENT="of red-hot stones; but, even after the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l14" HPOS="3004" VPOS="2708" WIDTH="1769" HEIGHT="100" BASELINE="3008 2777 4773 2769" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3008 2777 3008 2808 4768 2799 4773 2769 4760 2708 3004 2708 3008 2777"/>
+                        </Shape>
+                        <String CONTENT="invention of pottery, cooking by means"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l15" HPOS="3004" VPOS="2825" WIDTH="1760" HEIGHT="100" BASELINE="3008 2886 4764 2894" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3008 2886 3004 2916 4755 2925 4764 2894 4760 2834 3008 2825 3008 2886"/>
+                        </Shape>
+                        <String CONTENT="of red-hot stones might have continued."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l16" HPOS="3160" VPOS="2955" WIDTH="1652" HEIGHT="91" BASELINE="3160 3016 4812 3016" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3160 3016 3160 3042 4807 3046 4812 3016 4812 2955 3160 2955 3160 3016"/>
+                        </Shape>
+                        <String CONTENT="But as iron kettles were acquired,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l17" HPOS="2995" VPOS="3046" WIDTH="1769" HEIGHT="134" BASELINE="3000 3133 4764 3124" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2995 3120 3000 3133 3000 3163 4729 3180 4734 3180 4738 3180 4742 3180 4742 3176 4764 3154 4764 3124 4755 3068 3875 3046 3871 3046 3867 3046 3780 3068 3043 3050 3039 3050 3034 3050 3004 3063 2995 3120"/>
+                        </Shape>
+                        <String CONTENT="the manufacture of clay pots probably"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l18" HPOS="3004" VPOS="3176" WIDTH="1773" HEIGHT="108" BASELINE="3004 3250 4777 3250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3004 3232 3004 3250 3004 3284 4777 3284 4777 3250 4773 3176 3017 3189 3004 3232"/>
+                        </Shape>
+                        <String CONTENT="disappeared earlier than the custom of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l19" HPOS="3004" VPOS="3306" WIDTH="1760" HEIGHT="99" BASELINE="3008 3371 4764 3362" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3004 3328 3008 3371 3008 3405 4760 3397 4764 3362 4755 3306 3017 3306 3004 3328"/>
+                        </Shape>
+                        <String CONTENT="boiling with stones in troughs, as may"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l20" HPOS="3004" VPOS="3427" WIDTH="1764" HEIGHT="117" BASELINE="3008 3492 4768 3479" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3008 3492 3008 3522 3286 3522 3329 3544 3333 3544 3338 3544 3784 3518 3966 3540 3971 3540 3975 3540 4049 3518 4174 3540 4179 3540 4183 3540 4252 3514 4313 3535 4317 3535 4322 3535 4460 3514 4721 3535 4725 3535 4729 3535 4734 3535 4768 3509 4768 3479 4760 3427 3004 3427 3008 3492"/>
+                        </Shape>
+                        <String CONTENT="have been the case with the Kam-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l21" HPOS="1235" VPOS="4606" WIDTH="3546" HEIGHT="152" BASELINE="1239 4697 4781 4684" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4747 4628 4703 4628 4660 4628 4617 4628 4573 4628 4530 4628 4486 4628 4443 4628 4400 4623 4356 4623 4313 4623 4270 4623 4226 4623 4183 4623 4140 4623 4096 4623 4053 4623 4010 4619 3966 4619 3923 4619 3880 4619 3836 4619 3793 4619 3750 4619 3706 4619 3663 4619 3619 4615 3602 4615 3576 4615 3533 4615 3489 4615 3446 4615 3403 4615 3359 4615 3316 4615 3273 4615 3242 4610 3017 4610 3013 4610 2969 4610 2926 4610 2882 4610 2869 4606 2432 4606 2427 4606 2423 4606 2419 4606 2393 4628 1296 4610 1291 4610 1287 4610 1235 4632 1239 4697 1239 4758 1573 4723 1855 4745 1859 4745 2076 4723 2345 4753 2349 4753 2354 4753 2358 4753 2401 4723 3320 4740 3325 4740 3329 4740 3420 4719 3524 4749 3528 4749 3533 4749 3728 4714 3819 4745 3823 4745 3828 4745 3832 4745 3901 4714 4313 4745 4317 4745 4322 4745 4378 4714 4404 4736 4408 4736 4413 4736 4417 4736 4591 4714 4738 4736 4742 4736 4747 4736 4751 4736 4781 4710 4781 4684 4773 4628 4747 4628"/>
+                        </Shape>
+                        <String CONTENT="chadal. Witsen² states, based on information given by Cossacks, that the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l22" HPOS="1235" VPOS="4732" WIDTH="3542" HEIGHT="112" BASELINE="1239 4814 4777 4801" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 4814 1239 4844 4773 4836 4777 4801 4764 4732 1235 4745 1239 4814"/>
+                        </Shape>
+                        <String CONTENT="Kamchadal used to make clay vessels. In an old underground Kamchadal"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l23" HPOS="1235" VPOS="4840" WIDTH="3538" HEIGHT="126" BASELINE="1239 4940 4773 4927" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 4940 1239 4966 4768 4953 4773 4927 4764 4866 4660 4840 4656 4840 4105 4862 3819 4840 3815 4840 3810 4840 3806 4840 3767 4862 3186 4844 3182 4844 3177 4844 3173 4844 3138 4870 2856 4870 2791 4844 2787 4844 2783 4844 2778 4844 2726 4866 2640 4844 2635 4844 2631 4844 2510 4866 2445 4844 2440 4844 2436 4844 2432 4844 2427 4844 2401 4870 2371 4849 2367 4849 2362 4849 2358 4849 1569 4870 1287 4849 1283 4849 1278 4849 1274 4849 1235 4866 1239 4940"/>
+                        </Shape>
+                        <String CONTENT="dwelling, Dittmar found “small clay vessels” of most primitive workmanship."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l24" HPOS="1257" VPOS="4974" WIDTH="3520" HEIGHT="113" BASELINE="1257 5048 4777 5048" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 5048 1257 5078 4773 5087 4777 5048 4777 4987 1257 4974 1257 5048"/>
+                        </Shape>
+                        <String CONTENT="“The clay crumbled under the hands, it had evidently been badly (if at all)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l25" HPOS="1239" VPOS="5078" WIDTH="3538" HEIGHT="148" BASELINE="1244 5178 4777 5161" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 5178 1244 5204 1768 5226 1773 5226 1777 5226 1838 5204 2072 5221 2076 5221 2722 5200 2852 5221 2856 5221 3013 5195 3732 5195 3789 5217 3793 5217 3797 5217 3992 5191 4729 5213 4734 5213 4738 5213 4742 5213 4777 5187 4777 5161 4768 5104 4005 5078 4001 5078 3997 5078 3936 5100 3901 5078 3897 5078 3893 5078 3888 5078 3745 5104 3654 5083 3650 5083 3645 5083 3537 5109 1239 5109 1244 5178"/>
+                        </Shape>
+                        <String CONTENT="baked,” says Dittmar. As the pots were saturated with blubber, Dittmar"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l26" HPOS="1239" VPOS="5195" WIDTH="3538" HEIGHT="130" BASELINE="1244 5295 4777 5278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 5295 1244 5325 4773 5308 4777 5278 4773 5221 4716 5195 4712 5195 4708 5195 4595 5217 4335 5195 4330 5195 4326 5195 4322 5195 4291 5221 4027 5221 3897 5195 3893 5195 3888 5195 3884 5195 3849 5226 3563 5226 3515 5200 3511 5200 3507 5200 3502 5200 3498 5200 3468 5226 3134 5226 3060 5200 3056 5200 3052 5200 3047 5200 2965 5226 2393 5204 2388 5204 2384 5204 2297 5226 2154 5204 2150 5204 2145 5204 2141 5204 2111 5230 2020 5208 2015 5208 2011 5208 1669 5230 1595 5208 1591 5208 1586 5208 1582 5208 1521 5230 1283 5208 1278 5208 1274 5208 1270 5208 1239 5226 1244 5295"/>
+                        </Shape>
+                        <String CONTENT="thinks it possible that they had been lamps, and not cooking-pots;³ but this"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l27" HPOS="1239" VPOS="5321" WIDTH="3542" HEIGHT="121" BASELINE="1244 5412 4781 5403" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 5412 1244 5442 4777 5434 4781 5403 4777 5347 4686 5321 4682 5321 4677 5321 4491 5343 4378 5321 4374 5321 3936 5343 3750 5321 3745 5321 3429 5343 3312 5321 3307 5321 3303 5321 3242 5343 3182 5321 3177 5321 3173 5321 3000 5347 2804 5325 2800 5325 2796 5325 2735 5347 2132 5325 2128 5325 2002 5347 1890 5325 1885 5325 1881 5325 1877 5325 1846 5351 1578 5351 1365 5325 1361 5325 1239 5351 1244 5412"/>
+                        </Shape>
+                        <String CONTENT="opinion may be offset by the shape and size, especially the depth, of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l28" HPOS="1244" VPOS="5451" WIDTH="3537" HEIGHT="134" BASELINE="1248 5538 4781 5520" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 5538 1248 5585 4777 5551 4781 5520 4773 5455 1378 5451 1374 5451 1244 5473 1248 5538"/>
+                        </Shape>
+                        <String CONTENT="pots found.⁴ Besides, in another passage, Dittmar quotes the tale of an old"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l29" HPOS="1244" VPOS="5585" WIDTH="3542" HEIGHT="113" BASELINE="1248 5650 4786 5642" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 5650 1248 5681 4573 5698 4578 5698 4786 5672 4786 5642 4777 5585 1244 5585 1248 5650"/>
+                        </Shape>
+                        <String CONTENT="Kamchadal who brought to him the stone implements that he had dug out"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l31" HPOS="1452" VPOS="5863" WIDTH="732" HEIGHT="82" BASELINE="1452 5915 2184 5915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1452 5915 1452 5945 2184 5945 2184 5915 2184 5863 1452 5863 1452 5915"/>
+                        </Shape>
+                        <String CONTENT="¹ Schrenck, II, p. 140."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l30" HPOS="2696" VPOS="5854" WIDTH="1682" HEIGHT="91" BASELINE="2696 5910 4378 5910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2696 5910 2696 5945 4378 5945 4378 5910 4378 5854 2696 5854 2696 5910"/>
+                        </Shape>
+                        <String CONTENT="² See Witsen, Noord en Oost Tartarye, 1705, p. 673."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l32" HPOS="1452" VPOS="5932" WIDTH="685" HEIGHT="91" BASELINE="1456 5988 2137 5997" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 5988 1452 6014 2128 6023 2137 5997 2132 5941 1456 5932 1456 5988"/>
+                        </Shape>
+                        <String CONTENT="³ See Dittmar, p. 213."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l33" HPOS="1447" VPOS="6010" WIDTH="3334" HEIGHT="95" BASELINE="1452 6071 4781 6062" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1452 6071 1452 6105 4777 6097 4781 6062 4768 6010 1447 6014 1452 6071"/>
+                        </Shape>
+                        <String CONTENT="⁴ Dittmar gives the following measurements of the pots: upper diameter, 12 cm.; lower, 10 cm.; maximum"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l34" HPOS="1248" VPOS="6088" WIDTH="3533" HEIGHT="100" BASELINE="1252 6153 4781 6140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 6153 1252 6188 4777 6175 4781 6140 4768 6088 1248 6097 1252 6153"/>
+                        </Shape>
+                        <String CONTENT="width, 14 cm.; depth, 10 cm. This vessel, therefore, had an aperture smaller in diameter than the middle part, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l35" HPOS="1248" VPOS="6170" WIDTH="3529" HEIGHT="100" BASELINE="1252 6231 4777 6222" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 6231 1252 6266 4768 6270 4777 6222 4764 6170 1248 6175 1252 6231"/>
+                        </Shape>
+                        <String CONTENT="its bottom was still smaller than the aperture. Clay lamps are of different shape (see Bogoras, The Chukchee,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l36" HPOS="1248" VPOS="6244" WIDTH="3529" HEIGHT="104" BASELINE="1252 6313 4777 6296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 6313 1252 6348 4773 6339 4777 6296 4764 6244 1248 6257 1252 6313"/>
+                        </Shape>
+                        <String CONTENT="Vol. VII of this series, Figs. 102, 103, pp. 185, 186; Nelson, Plate XXVIII). Nelson gives 2¾ inches (i. e., less than"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-306_l37" HPOS="1244" VPOS="6331" WIDTH="3303" HEIGHT="99" BASELINE="1248 6391 4547 6383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 6391 1248 6430 4547 6417 4547 6383 4534 6331 1244 6335 1248 6391"/>
+                        </Shape>
+                        <String CONTENT="7 cm.) as the depth of two lamps (Nelson, p. 64). The Koryak stone lamps (see p. 566) are 4-6 cm. deep."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

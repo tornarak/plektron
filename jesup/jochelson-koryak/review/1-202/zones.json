@@ -1,0 +1,12 @@
+{"ref": "1-202",
+ "reviewed": {"file": "mz/zones/koryak-1-202.xml",
+              "bands_sha256": "edf9f0d0383c63e46c915989aba72b6467a0a07b93e64924302676995f757ed2",
+              "lines_sha256": "213353d2c8a070805ecbf4a3463d7e5651334402ec95b7f93e5e28f9eb6b956c"},
+ "bands": 5,
+ "edits": [
+   {"op": "split", "line": 28, "label": "MainZone-P", "why": "line 28 opens a new paragraph indented ~220 px (hpos 1612 vs margin 1391): 'After some time, Creator said...'"},
+   {"op": "split", "line": 33, "label": "MainZone-P", "why": "line 33 opens a new paragraph indented ~220 px (hpos 1612 vs margin 1395): 'Once Envious-One...'"},
+   {"op": "box-line", "line": 0, "x0": 1420, "y0": 1050, "x1": 1650, "y1": 1175, "why": "line 0's box holds only '15' (x 1420-1495) of the folio '158'; the last digit '8' at x 1507-1578 is in no line (the unlined row), so the box is drawn round the whole folio, edges on bare paper"}
+ ],
+ "notes": [],
+ "questions": []}

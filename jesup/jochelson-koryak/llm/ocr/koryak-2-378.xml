@@ -1,0 +1,195 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-378.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-378.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-378" HPOS="1196" VPOS="1191" WIDTH="3564" HEIGHT="5226"><TextLine ID="mz_2-378_l1" HPOS="1231" VPOS="1191" WIDTH="173" HEIGHT="117" BASELINE="1235 1269 1404 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 1269 1235 1308 1400 1287 1404 1261 1391 1191 1231 1196 1235 1269"/>
+                        </Shape>
+                        <String CONTENT="712"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-378_l2" HPOS="2384" VPOS="1200" WIDTH="1209" HEIGHT="104" BASELINE="2384 1269 3593 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2384 1269 2384 1304 3593 1300 3593 1269 3593 1200 2384 1200 2384 1269"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-378_l3" HPOS="1209" VPOS="1391" WIDTH="3551" HEIGHT="130" BASELINE="1213 1473 4760 1464" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 1473 1213 1495 2614 1521 2618 1521 2622 1521 2679 1499 2900 1516 2904 1516 3130 1495 3320 1516 3325 1516 3429 1495 3567 1516 3572 1516 3897 1495 3932 1516 3936 1516 3940 1516 3945 1516 3949 1516 4031 1495 4096 1516 4101 1516 4105 1521 4578 1521 4578 1516 4582 1516 4625 1495 4708 1516 4712 1516 4716 1516 4721 1516 4725 1516 4760 1490 4760 1464 4747 1391 1209 1399 1213 1473"/>
+                        </Shape>
+                        <String CONTENT="black. This stitch is identical with the stitch employed in the bottoms of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-378_l4" HPOS="1209" VPOS="1521" WIDTH="3546" HEIGHT="99" BASELINE="1213 1590 4755 1581" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 1590 1213 1620 4751 1616 4755 1581 4747 1521 1209 1521 1213 1590"/>
+                        </Shape>
+                        <String CONTENT="baskets. A fourth method is applied in a few Kamchadal baskets; horizontal"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-378_l5" HPOS="1205" VPOS="1642" WIDTH="3546" HEIGHT="121" BASELINE="1209 1711 4751 1702" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 1711 1209 1741 2770 1763 2774 1763 2778 1763 2783 1763 2817 1741 4747 1741 4751 1702 4738 1642 1205 1642 1209 1711"/>
+                        </Shape>
+                        <String CONTENT="bands being made by overlaying an ordinary whipped coil with grass dyed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-378_l6" HPOS="1205" VPOS="1741" WIDTH="3537" HEIGHT="122" BASELINE="1209 1832 4742 1824" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 1832 1209 1858 4734 1863 4742 1824 4738 1767 4638 1741 4634 1741 4630 1741 4625 1741 4621 1741 4586 1763 4430 1741 4426 1741 4187 1763 3984 1741 3979 1741 3975 1741 3923 1763 3867 1741 3862 1741 3858 1741 3854 1741 3806 1763 3615 1741 3611 1741 3485 1763 3312 1741 3307 1741 3303 1741 3299 1741 3273 1763 3203 1741 3199 1741 3195 1741 3034 1763 2978 1741 2973 1741 2969 1741 2848 1767 2744 1746 2739 1746 2735 1746 2687 1767 2644 1746 2640 1746 2635 1746 2250 1767 2115 1746 2111 1746 2106 1746 2050 1767 1989 1746 1985 1746 1981 1746 1820 1767 1690 1746 1686 1746 1408 1767 1335 1746 1330 1746 1326 1746 1205 1772 1209 1832"/>
+                        </Shape>
+                        <String CONTENT="red, or with red, blue, or black strips of cloth. This is held in place by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-378_l7" HPOS="1205" VPOS="1863" WIDTH="3542" HEIGHT="130" BASELINE="1209 1954 4747 1945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 1954 1209 1993 4742 1975 4747 1945 4738 1884 2991 1863 2986 1863 2982 1863 2978 1863 2943 1884 1395 1867 1391 1867 1205 1889 1209 1954"/>
+                        </Shape>
+                        <String CONTENT="passing every third or fourth stitch over the strip, which is thus woven on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-378_l8" HPOS="1226" VPOS="1988" WIDTH="3512" HEIGHT="113" BASELINE="1226 2062 4738 2067" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 2062 1226 2101 4734 2101 4738 2067 4729 1988 1226 1997 1226 2062"/>
+                        </Shape>
+                        <String CONTENT="the coil (see Fig. 233). Various forms of checker-work, zigzag bands, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-378_l9" HPOS="1205" VPOS="2119" WIDTH="3546" HEIGHT="121" BASELINE="1209 2188 4751 2179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 2188 1209 2218 2436 2240 2440 2240 2579 2218 2817 2240 2822 2240 3134 2214 3776 2214 3858 2236 3862 2236 3867 2236 3975 2214 4261 2236 4265 2236 4270 2236 4330 2214 4404 2236 4408 2236 4413 2236 4417 2236 4421 2236 4452 2214 4478 2236 4482 2236 4486 2236 4491 2240 4721 2240 4721 2236 4725 2236 4729 2236 4751 2214 4751 2179 4738 2119 1205 2127 1209 2188"/>
+                        </Shape>
+                        <String CONTENT="rectangles, are the principal figures that are found. The covers of round"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-378_l10" HPOS="1209" VPOS="2240" WIDTH="3529" HEIGHT="117" BASELINE="1209 2309 4738 2309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 2309 1209 2340 4734 2357 4738 2309 4738 2249 1209 2240 1209 2309"/>
+                        </Shape>
+                        <String CONTENT="baskets often bear designs forming rosettes. In one basket Fig. 230, b),"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-378_l11" HPOS="1209" VPOS="2344" WIDTH="2675" HEIGHT="117" BASELINE="1213 2426 3884 2418" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2426 1213 2461 3880 2461 3884 2418 3875 2361 1235 2344 1231 2344 1226 2344 1222 2344 1222 2348 1209 2357 1213 2426"/>
+                        </Shape>
+                        <String CONTENT="figures are found which evidently represent human beings."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-378_l12" HPOS="1413" VPOS="5347" WIDTH="3329" HEIGHT="113" BASELINE="1417 5416 4742 5434" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1417 5416 1413 5442 4734 5460 4742 5434 4738 5369 1417 5347 1417 5416"/>
+                        </Shape>
+                        <String CONTENT="DECORATION OF RUGS MADE OF REINDEER-SKINS. — It is doubtful whether"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-378_l13" HPOS="1196" VPOS="5473" WIDTH="3546" HEIGHT="121" BASELINE="1200 5533 4742 5555" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 5533 1196 5564 1226 5585 1231 5585 1235 5585 1239 5585 1846 5568 1924 5590 1929 5590 1933 5590 2341 5572 2618 5594 2622 5594 4738 5581 4742 5555 4738 5494 1200 5473 1200 5533"/>
+                        </Shape>
+                        <String CONTENT="this art was developed among the Koryak women previous to their contact"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-378_l14" HPOS="1205" VPOS="5594" WIDTH="3529" HEIGHT="108" BASELINE="1209 5655 4734 5676" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5655 1205 5681 4725 5702 4734 5676 4729 5616 1209 5594 1209 5655"/>
+                        </Shape>
+                        <String CONTENT="with the Russians. At present it has developed into a domestic industry."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-378_l15" HPOS="1200" VPOS="5698" WIDTH="3534" HEIGHT="130" BASELINE="1205 5772 4734 5793" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5772 1200 5806 1226 5824 1231 5824 1235 5824 1239 5824 1747 5806 1911 5828 1916 5828 4729 5819 4734 5793 4729 5733 1205 5698 1205 5772"/>
+                        </Shape>
+                        <String CONTENT="Koryak fur rugs are carried by traders far and wide. They may be seen on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-378_l16" HPOS="1200" VPOS="5819" WIDTH="3534" HEIGHT="130" BASELINE="1205 5893 4734 5915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5893 1200 5923 4725 5949 4734 5915 4729 5850 3845 5824 3841 5824 3390 5841 3325 5819 3320 5819 3316 5819 1205 5824 1205 5893"/>
+                        </Shape>
+                        <String CONTENT="the walls or floors and among the furniture of Russians living at Petropavlovsk,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-378_l17" HPOS="1200" VPOS="5949" WIDTH="3538" HEIGHT="109" BASELINE="1205 6014 4738 6032" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 6014 1200 6040 4729 6058 4738 6032 4734 5967 1205 5949 1205 6014"/>
+                        </Shape>
+                        <String CONTENT="Okhotsk, Yakutsk, and Vladivostok. In Irkutsk their price is ten times as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-378_l18" HPOS="1196" VPOS="6049" WIDTH="3529" HEIGHT="147" BASELINE="1200 6136 4725 6157" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 6084 1200 6136 1196 6157 1274 6183 1278 6183 1283 6183 1725 6166 4716 6196 4725 6157 4725 6092 4643 6066 4638 6066 4634 6066 4031 6088 3992 6062 3988 6062 3984 6062 3979 6062 3342 6084 3299 6058 3294 6058 3290 6058 3286 6058 3169 6079 3013 6058 3008 6058 2826 6079 2527 6053 2523 6053 2518 6053 2449 6075 2150 6053 2145 6053 2141 6053 2093 6075 1764 6049 1760 6049 1755 6049 1699 6071 1213 6062 1200 6084"/>
+                        </Shape>
+                        <String CONTENT="high as at home. Among the rich Yakut, Koryak rugs of fine workmanship,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-378_l19" HPOS="1196" VPOS="6192" WIDTH="3551" HEIGHT="108" BASELINE="1200 6253 4747 6266" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 6253 1196 6287 4738 6300 4747 6266 4742 6205 1200 6192 1200 6253"/>
+                        </Shape>
+                        <String CONTENT="made of skins of young reindeer, sometimes take the place of the crude rugs."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-378_l20" HPOS="1200" VPOS="6287" WIDTH="2289" HEIGHT="130" BASELINE="1205 6370 3489 6387" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 6370 1200 6400 3481 6417 3489 6387 3485 6326 3355 6300 3351 6300 2575 6318 2553 6300 2553 6296 2549 6296 2544 6296 2540 6296 2397 6318 2354 6292 2349 6292 2345 6292 2341 6292 2336 6292 2293 6313 2011 6292 2007 6292 2002 6292 1920 6313 1864 6292 1859 6292 1855 6292 1851 6292 1803 6313 1530 6313 1508 6292 1508 6287 1504 6287 1500 6287 1495 6287 1205 6305 1205 6370"/>
+                        </Shape>
+                        <String CONTENT="of Yakut production made of cow or horse hides."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

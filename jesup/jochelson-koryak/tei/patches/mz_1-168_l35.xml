@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-168" first="mz_1-168_l35" last="mz_1-168_l51" seen="71ca5b1840" status="proposed" by="model:claude-opus-5-6" note="table of baptized and pagan Koryak by district: district against dot leaders, two columns of figures; no heading printed over the districts">
+  <table>
+    <row role="label"><cell/><cell>Christians.</cell><cell>Pagans.</cell></row>
+    <row><cell>Gishiga</cell><cell>1416</cell><cell>3018</cell></row>
+    <row><cell>Petropavlovsk</cell><cell>1727</cell><cell>948</cell></row>
+    <row><cell>Okhotsk</cell><cell>244</cell><cell>0</cell></row>
+    <row><cell>Anadyr</cell><cell>0</cell><cell>177</cell></row>
+  </table>
+</patch>

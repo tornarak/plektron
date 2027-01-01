@@ -1,0 +1,483 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-408.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-1-408.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-408" HPOS="1212" VPOS="1012" WIDTH="3542" HEIGHT="5267"><TextLine ID="mz_1-408_l2" HPOS="1225" VPOS="1012" WIDTH="204" HEIGHT="150" BASELINE="1229 1100 1429 1108" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1229 1100 1225 1141 1379 1162 1383 1162 1387 1162 1391 1162 1425 1137 1429 1108 1429 1041 1350 1012 1345 1012 1341 1012 1229 1033 1229 1100"/>
+                        </Shape>
+                        <String CONTENT="364"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l1" HPOS="2366" VPOS="1025" WIDTH="1217" HEIGHT="108" BASELINE="2366 1100 3583 1091" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3529 1025 2391 1025 2366 1054 2366 1100 2366 1133 3579 1125 3583 1091 3566 1058 3529 1025"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l3" HPOS="1500" VPOS="1233" WIDTH="3241" HEIGHT="92" BASELINE="1504 1291 4741 1300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4708 1250 4666 1250 4625 1245 4583 1245 4541 1245 4500 1241 4458 1241 4450 1237 1504 1233 1504 1291 1500 1316 4733 1325 4741 1300 4737 1250 4708 1250"/>
+                        </Shape>
+                        <String CONTENT="West Coast of Hudson Bay. — A great number of foxes come to an old woman. She"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l4" HPOS="1416" VPOS="1329" WIDTH="3325" HEIGHT="100" BASELINE="1420 1395 4741 1387" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 1395 1420 1429 4737 1420 4741 1387 4729 1329 1416 1333 1420 1395"/>
+                        </Shape>
+                        <String CONTENT="invites them in; and when the whole house is full, she shuts the door and kills them all with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l5" HPOS="1416" VPOS="1425" WIDTH="800" HEIGHT="95" BASELINE="1420 1483 2216 1491" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 1483 1416 1512 2208 1520 2216 1491 2212 1433 1420 1425 1420 1483"/>
+                        </Shape>
+                        <String CONTENT="a stick (Ibid., p. 324)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l6" HPOS="1216" VPOS="1516" WIDTH="3350" HEIGHT="92" BASELINE="1220 1583 4566 1570" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1220 1583 1220 1608 4566 1600 4566 1570 4554 1516 1216 1525 1220 1583"/>
+                        </Shape>
+                        <String CONTENT="2. Big-Raven, on his return from heaven, finds his infant son grown up and married (p. 280)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l7" HPOS="1491" VPOS="1612" WIDTH="3254" HEIGHT="92" BASELINE="1495 1670 4745 1662" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 1670 1495 1704 4741 1695 4745 1662 4733 1612 1491 1616 1495 1670"/>
+                        </Shape>
+                        <String CONTENT="Greenland. — Giviak, on his return from his travels, finds his infant son grown up and a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l8" HPOS="1412" VPOS="1687" WIDTH="1004" HEIGHT="125" BASELINE="1416 1770 2416 1762" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 1770 1416 1812 2412 1795 2416 1762 2408 1708 1912 1687 1908 1687 1904 1687 1900 1687 1870 1708 1566 1691 1562 1691 1412 1712 1416 1770"/>
+                        </Shape>
+                        <String CONTENT="good hunter (RINK, p. 157)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l9" HPOS="1504" VPOS="1804" WIDTH="3246" HEIGHT="87" BASELINE="1504 1858 4750 1858" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 1858 1504 1891 4750 1891 4750 1858 4750 1804 1504 1804 1504 1858"/>
+                        </Shape>
+                        <String CONTENT="Cumberland Sound. — Kiviak, on his return from travel, finds all his children grown up"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l10" HPOS="1412" VPOS="1895" WIDTH="1300" HEIGHT="92" BASELINE="1412 1954 2712 1954" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1412 1954 1412 1987 2712 1987 2712 1954 2712 1895 1412 1895 1412 1954"/>
+                        </Shape>
+                        <String CONTENT="(BOAS, Baffin-Land Eskimo, p. 185)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l11" HPOS="1495" VPOS="1962" WIDTH="2542" HEIGHT="113" BASELINE="1500 2050 4037 2041" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 2050 1500 2075 4033 2066 4037 2041 4029 1983 2787 1962 2783 1962 2779 1962 2737 1983 1541 1966 1537 1966 1533 1966 1495 1983 1500 2050"/>
+                        </Shape>
+                        <String CONTENT="Central Eskimo. — The same episode (BOAS, Central Eskimo, p. 623)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l12" HPOS="1495" VPOS="2083" WIDTH="1946" HEIGHT="96" BASELINE="1495 2137 3441 2137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 2137 1495 2166 3437 2179 3441 2137 3441 2083 1495 2083 1495 2137"/>
+                        </Shape>
+                        <String CONTENT="Smith Sound. — The same episode (KROEBER, p. 177)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l13" HPOS="1225" VPOS="2154" WIDTH="3520" HEIGHT="125" BASELINE="1229 2237 4745 2220" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1225 2208 1229 2237 1229 2279 4745 2250 4745 2220 4737 2166 2112 2154 2108 2154 1879 2175 1333 2158 1329 2158 1245 2175 1225 2208"/>
+                        </Shape>
+                        <String CONTENT="3. Emeˊmqut, son of Big-Raven, marries Fox-Woman. One time, while he is combing her hair, she"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l14" HPOS="1412" VPOS="2262" WIDTH="3333" HEIGHT="92" BASELINE="1416 2325 4745 2316" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 2325 1416 2354 4741 2345 4745 2316 4733 2262 1412 2266 1416 2325"/>
+                        </Shape>
+                        <String CONTENT="says to him, “Step back! You smell like a Raven.” One day, Envious-One, who courted"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l15" HPOS="1412" VPOS="2345" WIDTH="3321" HEIGHT="105" BASELINE="1416 2416 4733 2408" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 2416 1416 2450 4729 2441 4733 2408 4720 2345 1412 2358 1416 2416"/>
+                        </Shape>
+                        <String CONTENT="Fox-Woman, but without success, says aloud, “What a strong smell this Fox-Woman has!”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l16" HPOS="1408" VPOS="2454" WIDTH="2562" HEIGHT="91" BASELINE="1412 2516 3970 2508" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1412 2516 1412 2545 3966 2541 3970 2508 3958 2454 1408 2458 1412 2516"/>
+                        </Shape>
+                        <String CONTENT="She takes offence at his words, and runs away from the house (p. 313)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l17" HPOS="1491" VPOS="2541" WIDTH="3254" HEIGHT="96" BASELINE="1495 2604 4745 2591" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 2604 1495 2637 4741 2625 4745 2591 4733 2541 1491 2550 1495 2604"/>
+                        </Shape>
+                        <String CONTENT="Cumberland Sound. — A man who is married to a Fox-Woman exchanges wives with the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l18" HPOS="1416" VPOS="2637" WIDTH="3329" HEIGHT="92" BASELINE="1420 2700 4745 2691" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 2700 1420 2729 4741 2720 4745 2691 4733 2637 1416 2637 1420 2700"/>
+                        </Shape>
+                        <String CONTENT="Raven; but the Fox-Woman does not allow the Raven to touch her. He grows angry, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l19" HPOS="1416" VPOS="2729" WIDTH="3321" HEIGHT="100" BASELINE="1420 2791 4737 2783" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 2791 1420 2825 4729 2829 4737 2783 4725 2729 1416 2733 1420 2791"/>
+                        </Shape>
+                        <String CONTENT="says, “What a bad smell there is!” The man finds that the Raven-wife smells bad, and shouts,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l20" HPOS="1420" VPOS="2820" WIDTH="2284" HEIGHT="100" BASELINE="1420 2883 3704 2883" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 2883 1420 2912 3700 2920 3704 2883 3700 2820 1420 2825 1420 2883"/>
+                        </Shape>
+                        <String CONTENT="“Oh, how bad you smell!” (BOAS, Baffin-Land Eskimo, p. 225.)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l21" HPOS="1216" VPOS="2916" WIDTH="3329" HEIGHT="96" BASELINE="1220 2983 4545 2975" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1216 2925 1220 2983 1220 3012 4541 3004 4545 2975 4533 2916 1216 2920 1216 2925"/>
+                        </Shape>
+                        <String CONTENT="4. A kala-woman cuts off her nose, thinking that it obscures the light (Koryak Tale, p. 212)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l22" HPOS="1312" VPOS="3012" WIDTH="2104" HEIGHT="96" BASELINE="1316 3075 3416 3070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1316 3075 1316 3108 3412 3108 3416 3070 3404 3012 1312 3012 1316 3075"/>
+                        </Shape>
+                        <String CONTENT="The same is told of Kutq’s wife (Kamchadal Tale, p. 331)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l23" HPOS="1491" VPOS="3087" WIDTH="3254" HEIGHT="108" BASELINE="1495 3166 4745 3158" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 3166 1495 3195 4741 3187 4745 3158 4737 3104 1541 3087 1537 3087 1533 3087 1491 3104 1495 3166"/>
+                        </Shape>
+                        <String CONTENT="Cumberland Sound. — Aiˊsivang cuts off one of her eyebrows, thinking it darkens the hut"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l24" HPOS="1404" VPOS="3179" WIDTH="1308" HEIGHT="116" BASELINE="1408 3266 2712 3258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 3266 1408 3295 2708 3287 2712 3258 2704 3200 2083 3179 2079 3179 2075 3179 2016 3200 1441 3183 1437 3183 1433 3183 1429 3183 1404 3195 1408 3266"/>
+                        </Shape>
+                        <String CONTENT="(BOAS, Baffin-Land Eskimo, p. 193)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l25" HPOS="1491" VPOS="3295" WIDTH="2988" HEIGHT="88" BASELINE="1491 3350 4479 3350" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 3350 1491 3383 4479 3383 4479 3350 4479 3295 1491 3295 1491 3350"/>
+                        </Shape>
+                        <String CONTENT="Central Eskimo. — The same episode is in Kiviak (BOAS, Central Eskimo, p. 624)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l26" HPOS="1216" VPOS="3379" WIDTH="3525" HEIGHT="108" BASELINE="1220 3450 4741 3437" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1220 3450 1220 3487 4741 3462 4741 3437 4729 3379 1216 3387 1220 3450"/>
+                        </Shape>
+                        <String CONTENT="5. Creator, with family and herd, flees from an attack of Reindeer people over the ice of the sea."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l27" HPOS="1416" VPOS="3475" WIDTH="3325" HEIGHT="95" BASELINE="1416 3533 4741 3533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 3533 1416 3570 4741 3570 4741 3533 4737 3475 1416 3475 1416 3533"/>
+                        </Shape>
+                        <String CONTENT="When the pursuers near the shore, Creator puts a bit of snow in his mouth, spits it out behind"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l28" HPOS="1408" VPOS="3570" WIDTH="1971" HEIGHT="92" BASELINE="1412 3633 3379 3625" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1412 3633 1412 3662 3375 3654 3379 3625 3366 3570 1408 3575 1412 3633"/>
+                        </Shape>
+                        <String CONTENT="him, and the sea-ice melts away at the shores (p. 170)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l29" HPOS="1487" VPOS="3658" WIDTH="3254" HEIGHT="100" BASELINE="1491 3725 4741 3712" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 3725 1491 3758 4737 3745 4741 3712 4729 3658 1487 3666 1491 3725"/>
+                        </Shape>
+                        <String CONTENT="Cumberland Sound. — An old woman, with her daughter and grandson, flees from her pur-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l30" HPOS="1412" VPOS="3750" WIDTH="3325" HEIGHT="104" BASELINE="1416 3820 4737 3800" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 3820 1416 3850 4066 3854 4070 3854 4075 3854 4079 3854 4108 3833 4733 3833 4737 3800 4725 3750 1412 3766 1416 3820"/>
+                        </Shape>
+                        <String CONTENT="suers over the sea-ice. When the dogs of the pursuers come near, the old woman raises her"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l31" HPOS="1408" VPOS="3841" WIDTH="3333" HEIGHT="104" BASELINE="1412 3912 4741 3895" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1412 3912 1412 3945 4737 3929 4741 3895 4729 3841 1408 3850 1412 3912"/>
+                        </Shape>
+                        <String CONTENT="bare hand, and extends her little finger, which she moves as though she were drawing a line"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l32" HPOS="1408" VPOS="3937" WIDTH="3333" HEIGHT="100" BASELINE="1412 4004 4741 3991" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1412 4004 1412 4037 4737 4025 4741 3991 4729 3937 1408 3945 1412 4004"/>
+                        </Shape>
+                        <String CONTENT="between the two sledges. As she moves it, the ice breaks and drifts away, and they are safe"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l33" HPOS="1408" VPOS="4037" WIDTH="2012" HEIGHT="92" BASELINE="1412 4100 3420 4091" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1412 4100 1412 4129 3416 4120 3420 4091 3408 4037 1408 4041 1412 4100"/>
+                        </Shape>
+                        <String CONTENT="from their pursuers (BOAS, Baffin-Land Eskimo, p. 192)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l34" HPOS="1487" VPOS="4125" WIDTH="3258" HEIGHT="100" BASELINE="1491 4191 4745 4175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4737 4154 4733 4125 1487 4137 1491 4191 1491 4225 4741 4208 4745 4175 4741 4166 4737 4154"/>
+                        </Shape>
+                        <String CONTENT="Central Eskimo. — An old woman draws a line over the ice, with her first finger, across"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l35" HPOS="1408" VPOS="4216" WIDTH="3012" HEIGHT="100" BASELINE="1412 4283 4420 4270" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1412 4283 1412 4316 4416 4304 4420 4270 4408 4216 1408 4225 1412 4283"/>
+                        </Shape>
+                        <String CONTENT="the path of pursuers: the ice breaks and drifts away (BOAS, Central Eskimo, p. 619)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l36" HPOS="1212" VPOS="4308" WIDTH="3525" HEIGHT="100" BASELINE="1216 4379 4737 4362" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1212 4350 1216 4379 1216 4408 4737 4395 4737 4362 4725 4308 1233 4320 1212 4350"/>
+                        </Shape>
+                        <String CONTENT="6. Emeˊmqut, pursued by a kala, turns into a raven, and carries his wife and children across a river."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l37" HPOS="1412" VPOS="4404" WIDTH="3333" HEIGHT="100" BASELINE="1416 4466 4745 4454" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 4466 1416 4504 4741 4491 4745 4454 4733 4404 1412 4412 1416 4466"/>
+                        </Shape>
+                        <String CONTENT="The kala asks the speaking-dogs of Emeˊmqut how he crossed. The dogs reply that Emeˊmqut"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l38" HPOS="1408" VPOS="4500" WIDTH="3333" HEIGHT="91" BASELINE="1412 4562 4741 4554" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1412 4562 1412 4591 4737 4583 4741 4554 4729 4500 1408 4504 1412 4562"/>
+                        </Shape>
+                        <String CONTENT="drank all the water of the river, walked across to the opposite bank, and spat it out again."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l39" HPOS="1412" VPOS="4579" WIDTH="2242" HEIGHT="108" BASELINE="1416 4658 3654 4654" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 4658 1416 4687 3650 4683 3654 4654 3645 4600 1429 4579 1425 4579 1420 4579 1416 4579 1416 4583 1412 4583 1416 4658"/>
+                        </Shape>
+                        <String CONTENT="The kala drinks the water, and drinks until he bursts (p. 141)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l40" HPOS="1487" VPOS="4679" WIDTH="3263" HEIGHT="100" BASELINE="1491 4750 4750 4737" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 4750 1491 4779 4750 4766 4750 4737 4737 4679 1487 4691 1491 4750"/>
+                        </Shape>
+                        <String CONTENT="Cumberland Sound. — A man pursued by the cannibal Nareya makes a river by means of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l41" HPOS="1408" VPOS="4775" WIDTH="3333" HEIGHT="104" BASELINE="1412 4845 4741 4825" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1412 4845 1412 4879 4737 4858 4741 4825 4729 4775 1408 4791 1412 4845"/>
+                        </Shape>
+                        <String CONTENT="sorcery. Nareya reaches the river, and, seeing the man on the other side, asks him, “How"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l42" HPOS="1412" VPOS="4866" WIDTH="3329" HEIGHT="100" BASELINE="1416 4937 4741 4920" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 4937 1416 4966 4737 4950 4741 4920 4729 4866 1412 4879 1416 4937"/>
+                        </Shape>
+                        <String CONTENT="did you cross?” The man replies, “I drank all the water until I was able to wade through"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l43" HPOS="1408" VPOS="4958" WIDTH="3333" HEIGHT="108" BASELINE="1412 5033 4741 5012" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1412 5033 1412 5066 4737 5045 4741 5012 4729 4958 1408 4975 1412 5033"/>
+                        </Shape>
+                        <String CONTENT="the river.” Then Nareya lies down and begins to drink, and he almost empties the river; but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l44" HPOS="1412" VPOS="5066" WIDTH="3188" HEIGHT="88" BASELINE="1412 5120 4600 5120" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1412 5120 1412 5154 4600 5154 4600 5120 4600 5066 1412 5066 1412 5120"/>
+                        </Shape>
+                        <String CONTENT="his stomach becomes so full, that he bursts and dies (BOAS, Baffin-Land Eskimo, p. 177)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l45" HPOS="1220" VPOS="5150" WIDTH="3521" HEIGHT="104" BASELINE="1225 5220 4741 5204" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4733 5183 4729 5150 1245 5162 1220 5195 1225 5220 1225 5254 4741 5237 4741 5204 4737 5187 4733 5183"/>
+                        </Shape>
+                        <String CONTENT="7. Some boys are caught by a kala-woman, and hung in her fur coat on a tree. A Fox-Woman,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l46" HPOS="1412" VPOS="5245" WIDTH="3333" HEIGHT="109" BASELINE="1416 5308 4745 5295" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 5308 1416 5354 4741 5329 4745 5295 4733 5245 1412 5254 1416 5308"/>
+                        </Shape>
+                        <String CONTENT="passing by, saves them by letting down the coat, and filling it instead with sod, moss, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l47" HPOS="1412" VPOS="5337" WIDTH="3329" HEIGHT="96" BASELINE="1416 5400 4741 5387" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 5400 1416 5433 4737 5420 4741 5387 4729 5337 1412 5345 1416 5400"/>
+                        </Shape>
+                        <String CONTENT="alder-bark. The kamak-woman and the kamak, arriving later on, shoot their arrows to kill the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l48" HPOS="1412" VPOS="5429" WIDTH="3275" HEIGHT="100" BASELINE="1416 5500 4687 5483" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 5500 1416 5529 4683 5512 4687 5483 4675 5429 1412 5433 1416 5500"/>
+                        </Shape>
+                        <String CONTENT="boys; when they let down the coat, they find moss, bark, and sod, instead of flesh (p. 212)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l49" HPOS="1325" VPOS="5520" WIDTH="3420" HEIGHT="105" BASELINE="1329 5587 4745 5570" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1329 5587 1329 5625 4741 5608 4745 5570 4733 5520 1325 5520 1329 5587"/>
+                        </Shape>
+                        <String CONTENT="In another tale the kala-woman catches mice and puts them in her breeches, and the Fox fills"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l50" HPOS="1416" VPOS="5620" WIDTH="1179" HEIGHT="96" BASELINE="1420 5683 2595 5675" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 5683 1420 5716 2591 5708 2595 5675 2583 5620 1416 5625 1420 5683"/>
+                        </Shape>
+                        <String CONTENT="them instead with moss (p. 181)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l51" HPOS="1325" VPOS="5708" WIDTH="3429" HEIGHT="100" BASELINE="1329 5775 4754 5762" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1325 5708 1329 5775 1329 5808 4750 5795 4754 5762 4745 5708 1325 5708 1325 5708"/>
+                        </Shape>
+                        <String CONTENT="In the tale of the Kamchadal, Mitiˊ, Kutq’s wife, hangs some mice in a little bag on a tree, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l52" HPOS="1412" VPOS="5804" WIDTH="1779" HEIGHT="91" BASELINE="1416 5862 3191 5870" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 5862 1412 5887 3183 5895 3191 5870 3187 5812 1416 5804 1416 5862"/>
+                        </Shape>
+                        <String CONTENT="the Fox saves them in the same manner (p. 331)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l53" HPOS="1491" VPOS="5891" WIDTH="3263" HEIGHT="117" BASELINE="1495 5962 4754 5945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 5962 1495 6008 4750 5979 4754 5945 4741 5891 1491 5904 1495 5962"/>
+                        </Shape>
+                        <String CONTENT="Cumberland Sound. — The wife of a cannibal is afraid that he may want to eat her, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l54" HPOS="1416" VPOS="5983" WIDTH="3325" HEIGHT="117" BASELINE="1420 6058 4741 6037" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 6058 1420 6100 4737 6070 4741 6037 4729 5983 1416 6000 1420 6058"/>
+                        </Shape>
+                        <String CONTENT="prepares to escape. She makes a figure by filling her clothing with heather, and hides herself."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l55" HPOS="1420" VPOS="6079" WIDTH="3325" HEIGHT="104" BASELINE="1425 6150 4745 6129" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1425 6150 1425 6183 4745 6162 4745 6129 4733 6079 1420 6091 1425 6150"/>
+                        </Shape>
+                        <String CONTENT="The cannibal comes back from hunting, stabs the figure, and discovers that it is nothing but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-408_l56" HPOS="1420" VPOS="6183" WIDTH="2284" HEIGHT="96" BASELINE="1420 6241 3704 6241" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 6241 1420 6279 3704 6279 3704 6241 3704 6183 1420 6183 1420 6241"/>
+                        </Shape>
+                        <String CONTENT="clothing filled with heather (BOAS, Baffin-Land Eskimo, p. 194)."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

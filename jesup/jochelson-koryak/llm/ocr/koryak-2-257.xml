@@ -1,0 +1,403 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-257.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-257.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-257" HPOS="1079" VPOS="1235" WIDTH="3551" HEIGHT="5382"><TextLine ID="mz_2-257_l1" HPOS="2254" VPOS="1243" WIDTH="1218" HEIGHT="109" BASELINE="2258 1317 3472 1308" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3455 1243 2276 1248 2254 1278 2258 1317 2258 1352 3468 1343 3472 1308 3459 1243 3455 1243"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l2" HPOS="4430" VPOS="1235" WIDTH="169" HEIGHT="117" BASELINE="4439 1321 4599 1313" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4439 1321 4439 1352 4595 1352 4599 1313 4586 1235 4430 1239 4439 1321"/>
+                        </Shape>
+                        <String CONTENT="599"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l3" HPOS="1096" VPOS="1430" WIDTH="3516" HEIGHT="117" BASELINE="1101 1521 4612 1512" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 1434 1174 1434 1096 1456 1101 1521 1101 1547 4608 1542 4612 1512 4604 1451 2908 1430 2904 1430 2900 1430 2843 1451 1183 1434 1179 1434"/>
+                        </Shape>
+                        <String CONTENT="winter, boys wear dog-skin coats (see the elder boy on Plate XXXIII, Fig. 1)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l4" HPOS="1096" VPOS="1560" WIDTH="3525" HEIGHT="112" BASELINE="1101 1638 4621 1625" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1101 1638 1101 1672 4617 1664 4621 1625 4608 1560 1096 1573 1101 1638"/>
+                        </Shape>
+                        <String CONTENT="Summer clothing of dog-skin is always saturated with fish and seal oil, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l5" HPOS="1101" VPOS="1694" WIDTH="1088" HEIGHT="95" BASELINE="1101 1759 2189 1759" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1101 1759 1101 1789 2189 1789 2189 1759 2189 1698 1101 1694 1101 1759"/>
+                        </Shape>
+                        <String CONTENT="is dirty in the extreme."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l6" HPOS="1309" VPOS="1811" WIDTH="3316" HEIGHT="99" BASELINE="1313 1876 4625 1867" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1313 1876 1313 1910 4621 1902 4625 1867 4617 1811 1309 1811 1313 1876"/>
+                        </Shape>
+                        <String CONTENT="I have never seen a Koryak wearing a seal-skin coat, which is used by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l7" HPOS="1092" VPOS="1915" WIDTH="3538" HEIGHT="139" BASELINE="1096 1997 4630 1988" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4612 1928 1135 1915 1131 1915 1127 1915 1122 1915 1092 1928 1096 1997 1096 2054 1261 2027 2193 2049 2197 2049 2432 2027 2540 2049 2544 2049 2869 2023 4586 2040 4591 2040 4595 2040 4599 2040 4630 2019 4630 1988 4625 1980 4612 1928"/>
+                        </Shape>
+                        <String CONTENT="the Eskimo as a waterproof garment. I think that the absence of seal-skin"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l8" HPOS="1096" VPOS="2032" WIDTH="3529" HEIGHT="117" BASELINE="1101 2119 4625 2106" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1101 2119 1101 2149 4621 2140 4625 2106 4617 2049 2332 2032 2328 2032 2323 2032 2263 2054 1270 2036 1265 2036 1096 2058 1101 2119"/>
+                        </Shape>
+                        <String CONTENT="coats for summer wear is due to the insufficient quantity of seal-skins, which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l9" HPOS="1092" VPOS="2153" WIDTH="3525" HEIGHT="117" BASELINE="1096 2240 4617 2223" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1096 2240 1096 2270 4612 2253 4617 2223 4604 2153 1894 2175 1500 2158 1495 2158 1092 2179 1096 2240"/>
+                        </Shape>
+                        <String CONTENT="are required in great numbers both for the household and for exchange.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l10" HPOS="1096" VPOS="2266" WIDTH="3529" HEIGHT="147" BASELINE="1101 2357 4625 2344" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1101 2357 1101 2413 1504 2392 3351 2405 3355 2405 3541 2383 4621 2383 4625 2344 4617 2288 3502 2266 3498 2266 3494 2266 3437 2288 2761 2270 2757 2270 1096 2292 1101 2357"/>
+                        </Shape>
+                        <String CONTENT="Likewise I have never seen any clothing made of bird-skins and of seal-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l11" HPOS="1101" VPOS="2409" WIDTH="1435" HEIGHT="100" BASELINE="1101 2478 2536 2478" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1101 2478 1101 2509 2536 2509 2536 2478 2536 2418 1101 2409 1101 2478"/>
+                        </Shape>
+                        <String CONTENT="intestines, which they say was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l12" HPOS="1096" VPOS="2530" WIDTH="967" HEIGHT="96" BASELINE="1101 2595 2063 2587" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1101 2595 1101 2626 2063 2617 2063 2587 2050 2530 1096 2535 1101 2595"/>
+                        </Shape>
+                        <String CONTENT="worn in olden times."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l13" HPOS="1309" VPOS="2634" WIDTH="1227" HEIGHT="113" BASELINE="1313 2721 2536 2712" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1313 2721 1313 2747 2531 2743 2536 2712 2527 2656 2050 2634 2046 2634 1309 2656 1313 2721"/>
+                        </Shape>
+                        <String CONTENT="In summer and autumn,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l14" HPOS="1088" VPOS="2743" WIDTH="1448" HEIGHT="130" BASELINE="1092 2842 2536 2825" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1092 2842 1092 2873 2531 2855 2536 2825 2527 2764 2223 2743 2219 2743 2215 2743 2132 2769 1885 2747 1881 2747 1400 2777 1144 2756 1140 2756 1135 2756 1088 2773 1092 2842"/>
+                        </Shape>
+                        <String CONTENT="shirts made of winter reindeer-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l15" HPOS="1088" VPOS="2868" WIDTH="1452" HEIGHT="117" BASELINE="1092 2959 2540 2951" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1092 2959 1092 2985 2540 2977 2540 2951 2531 2894 2388 2894 2367 2873 2367 2868 2362 2868 2358 2868 2354 2868 2002 2890 1885 2868 1881 2868 1734 2894 1664 2873 1660 2873 1656 2873 1326 2894 1148 2873 1144 2873 1140 2873 1088 2894 1092 2959"/>
+                        </Shape>
+                        <String CONTENT="skins with shorn fur, and others"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l16" HPOS="1092" VPOS="2998" WIDTH="1444" HEIGHT="113" BASELINE="1096 3081 2536 3068" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1096 3081 1096 3111 2531 3098 2536 3068 2527 3011 1166 2998 1161 2998 1157 2998 1092 3020 1096 3081"/>
+                        </Shape>
+                        <String CONTENT="of summer skins of grown rein-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l17" HPOS="1096" VPOS="3111" WIDTH="1440" HEIGHT="117" BASELINE="1096 3193 2536 3193" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1096 3193 1096 3228 2536 3228 2536 3193 2536 3133 2276 3111 2271 3111 2154 3133 2093 3111 2089 3111 2085 3111 2080 3111 2076 3111 2076 3115 2054 3137 1682 3137 1634 3111 1630 3111 1625 3111 1621 3111 1530 3133 1430 3111 1426 3111 1213 3133 1148 3111 1144 3111 1140 3111 1135 3111 1096 3128 1096 3193"/>
+                        </Shape>
+                        <String CONTENT="deer with short new fur, killed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l18" HPOS="1092" VPOS="3224" WIDTH="1444" HEIGHT="142" BASELINE="1096 3323 2536 3310" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1096 3323 1096 3366 2210 3340 2501 3358 2505 3358 2510 3358 2514 3358 2536 3336 2536 3310 2527 3250 2310 3224 2306 3224 2124 3245 2054 3224 2050 3224 2046 3224 2041 3224 1937 3250 1630 3228 1625 3228 1621 3228 1560 3254 1114 3232 1109 3232 1105 3232 1101 3232 1101 3237 1096 3237 1092 3237 1096 3323"/>
+                        </Shape>
+                        <String CONTENT="just after the shedding of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l19" HPOS="1096" VPOS="3345" WIDTH="1435" HEIGHT="143" BASELINE="1101 3440 2531 3423" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1101 3440 1101 3466 1296 3488 1300 3488 1304 3488 1309 3488 1309 3483 1330 3466 1660 3483 1664 3483 1669 3483 1751 3462 2527 3462 2531 3423 2523 3371 2176 3345 2171 3345 2167 3345 2163 3345 2163 3349 2158 3349 2141 3371 1096 3371 1101 3440"/>
+                        </Shape>
+                        <String CONTENT="hair, are also worn. Women"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l20" HPOS="1101" VPOS="3496" WIDTH="1430" HEIGHT="91" BASELINE="1101 3557 2531 3557" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1101 3557 1101 3583 2527 3587 2531 3557 2531 3496 1101 3496 1101 3557"/>
+                        </Shape>
+                        <String CONTENT="wear coats made of such skins,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l21" HPOS="1092" VPOS="3583" WIDTH="1448" HEIGHT="139" BASELINE="1096 3678 2540 3670" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1096 3678 1096 3704 1118 3722 1122 3722 1127 3722 1131 3722 1261 3700 1391 3722 1395 3722 1530 3700 1582 3722 1586 3722 1591 3722 1768 3700 1942 3717 1946 3717 1950 3717 1998 3696 2505 3717 2510 3717 2514 3717 2518 3717 2518 3713 2540 3687 2540 3670 2536 3613 2462 3583 2458 3583 2453 3583 2449 3583 2341 3609 2106 3583 2102 3583 2098 3583 2093 3583 2093 3587 2067 3613 1807 3613 1695 3587 1690 3587 1686 3587 1508 3613 1482 3592 1482 3587 1478 3587 1473 3587 1469 3587 1465 3587 1408 3609 1335 3587 1330 3587 1326 3587 1322 3587 1239 3613 1144 3587 1140 3587 1135 3587 1131 3587 1127 3587 1092 3609 1096 3678"/>
+                        </Shape>
+                        <String CONTENT="the flesh side out. This side"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l22" HPOS="1096" VPOS="3704" WIDTH="1435" HEIGHT="143" BASELINE="1101 3800 2531 3787" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1101 3800 1101 3821 1361 3847 1365 3847 1369 3847 1456 3821 1816 3843 1820 3843 1825 3843 1885 3817 1942 3843 1946 3843 1950 3843 2111 3813 2206 3839 2210 3839 2215 3839 2527 3817 2531 3787 2523 3730 2202 3704 2197 3704 2193 3704 2119 3726 2072 3704 2067 3704 2063 3704 2059 3704 2054 3704 2054 3709 2050 3709 2033 3730 1573 3709 1569 3709 1565 3709 1508 3735 1439 3713 1434 3713 1430 3713 1096 3730 1101 3800"/>
+                        </Shape>
+                        <String CONTENT="is well dressed, and dyed a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l23" HPOS="1088" VPOS="3839" WIDTH="1448" HEIGHT="104" BASELINE="1092 3917 2536 3908" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1092 3917 1092 3943 2531 3934 2536 3908 2523 3839 1088 3852 1092 3917"/>
+                        </Shape>
+                        <String CONTENT="cinnamon color, and adorned"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l24" HPOS="1096" VPOS="3951" WIDTH="1440" HEIGHT="135" BASELINE="1096 4034 2536 4034" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1096 4034 1096 4060 1127 4081 1131 4081 1135 4081 1140 4086 1291 4086 1291 4081 1296 4081 1300 4081 1300 4077 1322 4060 1404 4081 1408 4081 1413 4086 1612 4086 1612 4081 1617 4081 1621 4081 1621 4077 1643 4060 1725 4081 1729 4081 1734 4081 1738 4081 1820 4060 1994 4081 1998 4081 2536 4064 2536 4034 2536 3977 1955 3951 1950 3951 1842 3973 1781 3951 1777 3951 1773 3951 1578 3973 1508 3951 1504 3951 1500 3951 1296 3973 1187 3951 1183 3951 1179 3951 1096 3973 1096 4034"/>
+                        </Shape>
+                        <String CONTENT="with strips of white leather,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l25" HPOS="1088" VPOS="4060" WIDTH="1448" HEIGHT="130" BASELINE="1092 4160 2536 4142" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1092 4160 1092 4190 2536 4173 2536 4142 2531 4081 2497 4060 2492 4060 2488 4060 2484 4060 2479 4060 2475 4060 2475 4064 2453 4081 2250 4060 2245 4060 2241 4060 2167 4086 2137 4064 2132 4064 2128 4064 2124 4064 1903 4086 1833 4064 1829 4064 1825 4064 1820 4064 1816 4064 1790 4090 1751 4068 1747 4068 1742 4068 1625 4090 1452 4068 1447 4068 1443 4068 1339 4094 1122 4077 1118 4077 1114 4077 1109 4077 1088 4090 1092 4160"/>
+                        </Shape>
+                        <String CONTENT="tufts of hair, circles embroidered"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l26" HPOS="1088" VPOS="4194" WIDTH="1443" HEIGHT="135" BASELINE="1092 4277 2531 4264" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1092 4277 1092 4303 1560 4329 1565 4329 1569 4329 1677 4298 1924 4324 1929 4324 1933 4324 1937 4324 1937 4320 1963 4298 2037 4320 2041 4320 2046 4320 2210 4294 2484 4320 2488 4320 2492 4320 2497 4320 2531 4290 2531 4264 2523 4207 1105 4194 1101 4194 1096 4194 1092 4194 1092 4199 1088 4199 1092 4277"/>
+                        </Shape>
+                        <String CONTENT="in appliqué-work, and other"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l27" HPOS="1088" VPOS="4303" WIDTH="1448" HEIGHT="134" BASELINE="1092 4402 2536 4385" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1092 4402 1092 4424 2167 4437 2171 4437 2336 4415 2510 4433 2514 4433 2518 4433 2523 4433 2523 4428 2527 4428 2536 4415 2536 4385 2531 4329 2432 4303 2427 4303 2423 4303 2419 4303 2371 4324 1937 4307 1933 4307 1799 4333 1452 4311 1447 4311 1088 4342 1092 4402"/>
+                        </Shape>
+                        <String CONTENT="embellishments. At home the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l28" HPOS="1092" VPOS="4428" WIDTH="1439" HEIGHT="117" BASELINE="1096 4515 2531 4506" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1096 4515 1096 4545 2527 4537 2531 4506 2523 4450 1825 4428 1820 4428 1092 4450 1096 4515"/>
+                        </Shape>
+                        <String CONTENT="Maritime Koryak women wear"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l29" HPOS="1088" VPOS="4550" WIDTH="1443" HEIGHT="121" BASELINE="1092 4641 2531 4623" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1092 4641 1092 4671 2527 4654 2531 4623 2523 4567 1820 4550 1816 4550 1812 4550 1807 4550 1807 4554 1803 4554 1790 4571 1231 4558 1226 4558 1088 4580 1092 4641"/>
+                        </Shape>
+                        <String CONTENT="such coats even in winter. Dan-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l30" HPOS="1088" VPOS="4671" WIDTH="1448" HEIGHT="121" BASELINE="1092 4762 2536 4749" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1092 4762 1092 4792 2536 4779 2536 4749 2527 4688 1569 4671 1565 4671 1560 4671 1556 4671 1556 4675 1552 4675 1539 4693 1144 4675 1140 4675 1135 4675 1088 4693 1092 4762"/>
+                        </Shape>
+                        <String CONTENT="cing-coats (mɪˊlau-ɪˊsān) are made"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l31" HPOS="1092" VPOS="4814" WIDTH="1435" HEIGHT="113" BASELINE="1096 4879 2527 4870" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1096 4879 1096 4901 1144 4927 1148 4927 1153 4927 1157 4927 1231 4901 1534 4922 1539 4922 1708 4901 1773 4922 1777 4922 1781 4922 2033 4896 2228 4922 2232 4922 2236 4922 2302 4896 2488 4922 2492 4922 2497 4922 2501 4922 2501 4918 2527 4892 2527 4870 2514 4814 1092 4818 1096 4879"/>
+                        </Shape>
+                        <String CONTENT="up in the same way, only"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l32" HPOS="1088" VPOS="4927" WIDTH="1439" HEIGHT="104" BASELINE="1092 4996 2527 4983" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1092 4996 1092 5031 2523 5018 2527 4983 2514 4927 1088 4935 1092 4996"/>
+                        </Shape>
+                        <String CONTENT="they are more elaborately deco-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l33" HPOS="1088" VPOS="5031" WIDTH="3529" HEIGHT="117" BASELINE="1092 5109 4617 5100" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1092 5109 1092 5148 4612 5139 4617 5100 4604 5031 1088 5048 1092 5109"/>
+                        </Shape>
+                        <String CONTENT="rated than the ordinary garments.² The dancing-coats of men have no hoods.³"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l34" HPOS="1304" VPOS="5152" WIDTH="3321" HEIGHT="113" BASELINE="1309 5234 4625 5226" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1309 5234 1309 5265 4621 5256 4625 5226 4617 5169 1348 5152 1343 5152 1339 5152 1335 5152 1304 5165 1309 5234"/>
+                        </Shape>
+                        <String CONTENT="Summer Trousers and Combination-Suit. — In midsummer, men wear"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l35" HPOS="1083" VPOS="5260" WIDTH="3542" HEIGHT="126" BASELINE="1088 5356 4625 5343" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4604 5278 3719 5260 3715 5260 3710 5260 3645 5282 3589 5260 3585 5260 3580 5260 3576 5260 3520 5286 3039 5286 2991 5265 2986 5265 2982 5265 2882 5286 2809 5265 2804 5265 2800 5265 2579 5286 2410 5265 2406 5265 2401 5265 2397 5265 2362 5286 1833 5269 1829 5269 1656 5291 1573 5269 1569 5269 1565 5269 1560 5269 1513 5295 1083 5295 1088 5356 1088 5386 4621 5373 4625 5343 4621 5334 4604 5278"/>
+                        </Shape>
+                        <String CONTENT="trousers of curried leather (Fig. 126), the pattern of which does not differ"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l36" HPOS="1088" VPOS="5386" WIDTH="3537" HEIGHT="121" BASELINE="1092 5477 4625 5460" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1092 5477 1092 5507 4621 5494 4625 5460 4617 5386 2865 5386 2861 5386 2735 5408 2028 5390 2024 5390 2020 5390 1955 5412 1114 5395 1109 5395 1105 5395 1101 5395 1101 5399 1088 5408 1092 5477"/>
+                        </Shape>
+                        <String CONTENT="from that of the winter trousers; while women wear a combination-suit of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l37" HPOS="1083" VPOS="5503" WIDTH="3542" HEIGHT="121" BASELINE="1088 5598 4625 5585" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1088 5598 1088 5624 4621 5616 4625 5585 4621 5529 4560 5503 4556 5503 4552 5503 4547 5503 4478 5525 4157 5503 4153 5503 3984 5525 3914 5503 3910 5503 3906 5503 3680 5525 3628 5503 3624 5503 3619 5503 3615 5503 3546 5525 3498 5503 3494 5503 3489 5503 3485 5503 3433 5529 3390 5507 3385 5507 3381 5507 2908 5529 2657 5507 2653 5507 2648 5507 2588 5529 2414 5507 2410 5507 2406 5507 2401 5507 2371 5533 1083 5533 1088 5598"/>
+                        </Shape>
+                        <String CONTENT="leather under their coats. The leather of which both men’s and women’s"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l38" HPOS="1083" VPOS="5637" WIDTH="3538" HEIGHT="109" BASELINE="1088 5720 4621 5707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1088 5720 1088 5746 4617 5741 4621 5707 4608 5637 1083 5655 1088 5720"/>
+                        </Shape>
+                        <String CONTENT="summer trousers are made is either ordinary, soft-dressed, or curried and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l39" HPOS="1083" VPOS="5741" WIDTH="3538" HEIGHT="126" BASELINE="1088 5841 4621 5824" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1088 5841 1088 5867 4617 5858 4621 5824 4612 5767 4018 5741 4014 5741 4010 5741 3953 5763 3893 5741 3888 5741 3884 5741 3645 5767 3260 5746 3255 5746 3251 5746 3182 5767 3121 5746 3117 5746 3112 5746 3108 5746 3052 5767 2223 5750 2219 5750 2076 5772 1972 5750 1968 5750 1963 5750 1885 5776 1270 5754 1265 5754 1083 5780 1088 5841"/>
+                        </Shape>
+                        <String CONTENT="smoked reindeer-skin. The latter is used for waterproof clothing worn"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l40" HPOS="1092" VPOS="5893" WIDTH="3529" HEIGHT="113" BASELINE="1092 5949 4621 5949" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1092 5949 1092 5980 1313 6006 1317 6006 1430 5984 1868 6006 1872 6006 2280 5984 2640 6006 2644 6006 2900 5984 3715 6006 3719 6006 3723 6006 3776 5984 4617 5988 4621 5949 4621 5893 1092 5893 1092 5949"/>
+                        </Shape>
+                        <String CONTENT="during the fishing-season. Waterproof trousers for men, made of seal-skin,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l41" HPOS="1291" VPOS="6136" WIDTH="3339" HEIGHT="95" BASELINE="1296 6196 4630 6188" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1296 6196 1296 6231 4630 6222 4630 6188 4617 6136 1291 6140 1296 6196"/>
+                        </Shape>
+                        <String CONTENT="¹ According to Tale 21 (Part I, p. 162), clothing made of seal-skins is regarded by the Koryak as that of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l42" HPOS="1088" VPOS="6222" WIDTH="3537" HEIGHT="96" BASELINE="1092 6287 4625 6274" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1092 6287 1092 6318 4625 6305 4625 6274 4612 6222 1088 6231 1092 6287"/>
+                        </Shape>
+                        <String CONTENT="poor people. From this it may be inferred that seal-skin clothing was used in olden times, when the reindeer was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l43" HPOS="1088" VPOS="6309" WIDTH="542" HEIGHT="91" BASELINE="1088 6365 1630 6365" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1088 6365 1088 6400 1630 6400 1630 6365 1630 6309 1088 6309 1088 6365"/>
+                        </Shape>
+                        <String CONTENT="not domesticated."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l44" HPOS="1287" VPOS="6378" WIDTH="928" HEIGHT="113" BASELINE="1291 6435 2215 6443" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 6435 1287 6461 1777 6491 1781 6491 2210 6469 2215 6443 2210 6387 1291 6378 1291 6435"/>
+                        </Shape>
+                        <String CONTENT="² See Part I, Fig. 27, p. 68."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l45" HPOS="2930" VPOS="6378" WIDTH="754" HEIGHT="113" BASELINE="2934 6439 3684 6435" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2934 6439 2934 6469 3567 6491 3572 6491 3684 6465 3684 6435 3671 6378 2930 6378 2934 6439"/>
+                        </Shape>
+                        <String CONTENT="³ Ibid., Plate I, Fig. 1."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-257_l46" HPOS="1079" VPOS="6513" WIDTH="1587" HEIGHT="104" BASELINE="1083 6582 2666 6573" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1083 6582 1083 6617 2666 6608 2666 6573 2653 6513 1079 6517 1083 6582"/>
+                        </Shape>
+                        <String CONTENT="76—JESUP NORTH PACIFIC EXPED., VOL. VI. PART 2."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

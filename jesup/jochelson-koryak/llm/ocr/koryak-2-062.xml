@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-062.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-062.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-062" HPOS="1226" VPOS="1174" WIDTH="3564" HEIGHT="5252"><TextLine ID="mz_2-062_l2" HPOS="1239" VPOS="1174" WIDTH="213" HEIGHT="134" BASELINE="1239 1261 1452 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 1261 1239 1287 1270 1308 1274 1308 1278 1308 1283 1308 1452 1282 1452 1261 1452 1200 1291 1174 1287 1174 1283 1174 1239 1196 1239 1261"/>
+                        </Shape>
+                        <String CONTENT="434"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l1" HPOS="2393" VPOS="1178" WIDTH="1209" HEIGHT="113" BASELINE="2397 1248 3602 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3572 1183 2397 1178 2397 1248 2393 1291 3598 1291 3602 1256 3598 1209 3572 1183"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l3" HPOS="1231" VPOS="1365" WIDTH="3537" HEIGHT="138" BASELINE="1235 1460 4768 1447" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4742 1404 4699 1404 4656 1399 4612 1399 4569 1395 4526 1395 4482 1391 4439 1391 4395 1386 4352 1386 4309 1386 4265 1382 4222 1382 4179 1378 4135 1378 4096 1373 4062 1373 4049 1373 4044 1369 3602 1365 3598 1365 3463 1386 2514 1369 2510 1369 2345 1391 1265 1373 1261 1373 1257 1373 1252 1373 1231 1386 1235 1460 1235 1486 2310 1503 2315 1503 3082 1482 3125 1503 3130 1503 3134 1503 3273 1482 3407 1503 3411 1503 3416 1503 3476 1482 3567 1503 3572 1503 3576 1503 3780 1477 3958 1499 3962 1499 4101 1477 4166 1499 4170 1499 4174 1499 4313 1477 4356 1499 4361 1499 4365 1503 4729 1503 4729 1499 4734 1499 4738 1499 4768 1473 4768 1447 4760 1404 4742 1404"/>
+                        </Shape>
+                        <String CONTENT="figure is below their actual number. On the Palpal Ridge the Reindeer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l4" HPOS="1235" VPOS="1508" WIDTH="3529" HEIGHT="121" BASELINE="1235 1573 4764 1573" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 1573 1235 1603 1404 1629 1408 1629 1591 1607 2154 1607 2184 1629 2189 1629 2193 1629 2197 1629 2436 1607 2635 1629 2640 1629 2874 1607 3004 1629 3008 1629 4486 1607 4721 1629 4725 1629 4729 1629 4734 1629 4764 1607 4764 1573 4764 1516 1235 1508 1235 1573"/>
+                        </Shape>
+                        <String CONTENT="Koryak move from place to place together with the Chukchee, and many"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l5" HPOS="1226" VPOS="1625" WIDTH="1500" HEIGHT="121" BASELINE="1231 1698 2726 1685" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 1698 1231 1728 2124 1746 2128 1746 2132 1746 2137 1746 2137 1741 2158 1724 2722 1724 2726 1685 2713 1625 1226 1633 1231 1698"/>
+                        </Shape>
+                        <String CONTENT="of them do not pay any tribute."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l6" HPOS="1452" VPOS="1724" WIDTH="3321" HEIGHT="143" BASELINE="1456 1824 4773 1815" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 1824 1456 1845 3104 1867 3108 1867 3112 1867 3164 1845 4734 1863 4738 1863 4742 1863 4747 1863 4773 1841 4773 1815 4768 1746 4742 1724 4738 1724 4734 1724 4729 1724 4725 1724 4721 1724 4682 1750 4504 1750 4478 1724 4473 1724 4469 1724 4465 1724 4460 1724 4391 1746 4291 1724 4287 1724 4283 1724 4235 1746 2852 1728 2848 1728 2843 1728 2839 1728 2813 1750 2679 1728 2674 1728 1803 1750 1625 1728 1621 1728 1452 1754 1456 1824"/>
+                        </Shape>
+                        <String CONTENT="4. The group of the Gishiga district, wandering chiefly upon the Parapol"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l7" HPOS="1226" VPOS="1845" WIDTH="3538" HEIGHT="122" BASELINE="1231 1941 4764 1932" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 1941 1231 1967 4760 1962 4764 1932 4755 1871 4651 1845 4647 1845 4643 1845 4638 1845 4608 1867 4491 1845 4486 1845 4482 1845 4400 1867 4369 1845 4365 1845 4361 1845 4356 1845 4352 1845 4348 1845 4309 1871 3927 1871 3871 1845 3867 1845 3862 1845 3763 1867 3671 1845 3667 1845 3663 1845 3658 1845 3606 1867 3420 1845 3416 1845 3268 1867 3143 1845 3138 1845 2991 1871 2965 1850 2960 1850 2956 1850 2952 1850 2947 1850 2887 1871 2497 1850 2492 1850 2488 1850 2432 1871 2354 1850 2349 1850 2345 1850 2341 1850 2267 1871 2193 1850 2189 1850 2184 1850 2180 1850 2106 1871 2041 1850 2037 1850 2033 1850 1898 1871 1599 1850 1595 1850 1226 1867 1231 1941"/>
+                        </Shape>
+                        <String CONTENT="Dol (Парапольскій Долъ), between the rivers Talovka, Lesna, and Vɪvnik."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l8" HPOS="1244" VPOS="1971" WIDTH="3524" HEIGHT="117" BASELINE="1244 2058 4768 2058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 2058 1244 2088 4768 2088 4768 2058 4768 1997 4495 1971 4491 1971 4374 1993 4218 1971 4213 1971 4209 1971 4157 1997 3723 1997 3693 1971 3689 1971 3684 1971 3680 1971 3416 1993 3359 1971 3355 1971 3351 1971 3225 1993 3099 1971 3095 1971 3091 1971 3021 1993 2939 1971 2934 1971 2930 1971 2744 1993 2562 1971 2557 1971 2193 1993 1244 1980 1244 2058"/>
+                        </Shape>
+                        <String CONTENT="This group is not recognized at all in the old official reports. According to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l9" HPOS="1235" VPOS="2106" WIDTH="3533" HEIGHT="108" BASELINE="1235 2179 4768 2179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 2179 1235 2214 4768 2214 4768 2179 4768 2114 1235 2106 1235 2179"/>
+                        </Shape>
+                        <String CONTENT="information gathered by me at second-hand, there are over sixty families in it."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l10" HPOS="1231" VPOS="2205" WIDTH="3537" HEIGHT="122" BASELINE="1235 2296 4768 2288" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 2296 1235 2327 4764 2318 4768 2288 4760 2231 4656 2205 4651 2205 4647 2205 4608 2227 4578 2205 4573 2205 4569 2205 4565 2205 4560 2205 4508 2227 4387 2205 4382 2205 4378 2205 4326 2227 4179 2205 4174 2205 4170 2205 4075 2227 3914 2205 3910 2205 3455 2227 3000 2205 2995 2205 2861 2231 2774 2210 2770 2210 2765 2210 2609 2231 2414 2210 2410 2210 2406 2210 2341 2231 2276 2210 2271 2210 2267 2210 2263 2210 2197 2231 2007 2210 2002 2210 1998 2210 1937 2231 1231 2227 1235 2296"/>
+                        </Shape>
+                        <String CONTENT="Patkanov says (p. 20) that, with reference to 566 Reindeer Koryak of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l11" HPOS="1231" VPOS="2353" WIDTH="3537" HEIGHT="95" BASELINE="1231 2413 4768 2413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2413 1231 2448 4764 2448 4768 2413 4764 2353 1231 2353 1231 2413"/>
+                        </Shape>
+                        <String CONTENT="Gishiga district, there is no indication in the census as to the clan to which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l12" HPOS="1226" VPOS="2452" WIDTH="3542" HEIGHT="135" BASELINE="1231 2535 4768 2526" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2535 1231 2565 1820 2587 1825 2587 1829 2587 1833 2587 1864 2565 2739 2565 2874 2587 2878 2587 3056 2561 3624 2582 3628 2582 3632 2582 3710 2561 3914 2582 3919 2582 4764 2561 4768 2526 4760 2470 1265 2452 1261 2452 1257 2452 1252 2452 1226 2465 1231 2535"/>
+                        </Shape>
+                        <String CONTENT="they belong; but he does not say in what locality these 566 persons are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l13" HPOS="1226" VPOS="2582" WIDTH="3542" HEIGHT="126" BASELINE="1231 2643 4768 2656" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2643 1226 2678 1257 2699 1261 2699 1265 2699 1270 2704 1578 2704 1578 2699 1582 2699 1586 2699 1612 2678 1729 2699 1734 2699 1738 2699 1816 2678 2176 2699 2180 2699 2184 2699 2232 2678 2839 2704 2843 2704 2848 2704 2934 2682 3459 2704 3463 2704 3802 2686 3984 2708 3988 2708 4764 2682 4768 2656 4764 2595 1231 2582 1231 2643"/>
+                        </Shape>
+                        <String CONTENT="entered. It is likely that these may be the Koryak of the group here men-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l14" HPOS="1226" VPOS="2686" WIDTH="356" HEIGHT="113" BASELINE="1231 2773 1582 2764" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2773 1231 2799 1578 2795 1582 2764 1573 2691 1278 2686 1274 2686 1270 2686 1226 2704 1231 2773"/>
+                        </Shape>
+                        <String CONTENT="tioned.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l15" HPOS="1443" VPOS="2808" WIDTH="3330" HEIGHT="117" BASELINE="1443 2894 4773 2894" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1443 2894 1443 2925 4773 2925 4773 2894 4773 2829 4686 2808 4682 2808 4677 2808 4673 2808 4621 2829 4348 2808 4343 2808 4339 2808 4287 2829 4001 2808 3997 2808 3880 2829 3515 2808 3511 2808 3507 2808 3446 2829 3381 2808 3377 2808 3372 2808 3368 2808 3277 2829 3182 2808 3177 2808 3173 2808 3013 2829 2813 2808 2809 2808 1443 2821 1443 2894"/>
+                        </Shape>
+                        <String CONTENT="In this connection it should be mentioned, that, according to data gath-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l16" HPOS="1226" VPOS="2955" WIDTH="3542" HEIGHT="113" BASELINE="1226 3016 4768 3016" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 3016 1226 3037 1539 3063 1543 3063 1547 3063 1630 3042 2553 3063 2557 3063 2696 3042 2874 3063 2878 3068 3121 3068 3121 3063 3125 3063 3130 3063 3160 3042 3684 3042 3719 3063 3723 3063 3728 3063 3732 3063 3736 3063 3832 3042 4135 3063 4140 3068 4140 3063 4443 3042 4578 3063 4582 3063 4768 3037 4768 3016 4768 2955 1226 2955 1226 3016"/>
+                        </Shape>
+                        <String CONTENT="ered by me from the Gishiga archives, there was up to 1850 a Vetvei-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l17" HPOS="1235" VPOS="3046" WIDTH="3542" HEIGHT="121" BASELINE="1235 3137 4777 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3137 1235 3167 4777 3167 4777 3137 4777 3072 4599 3046 4595 3046 4591 3046 4547 3068 3693 3046 3689 3046 3684 3046 3598 3068 3494 3046 3489 3046 3485 3046 3424 3068 3312 3046 3307 3046 3303 3046 3216 3068 3169 3046 3164 3046 3160 3046 2774 3068 2718 3046 2713 3046 2709 3046 2579 3068 2449 3046 2445 3046 2297 3068 2254 3046 2250 3046 1907 3046 1903 3046 1716 3068 1651 3046 1647 3046 1643 3046 1452 3068 1287 3046 1283 3046 1278 3046 1235 3068 1235 3137"/>
+                        </Shape>
+                        <String CONTENT="Alutor clan of Reindeer Koryak assessed with fur-tribute (yasak); but since"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l18" HPOS="1235" VPOS="3180" WIDTH="3546" HEIGHT="104" BASELINE="1235 3254 4781 3254" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3254 1235 3284 4781 3284 4781 3254 4777 3180 1235 3189 1235 3254"/>
+                        </Shape>
+                        <String CONTENT="that year no tribute has been returned from them. In 1859, at the time of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l19" HPOS="1231" VPOS="3284" WIDTH="3546" HEIGHT="121" BASELINE="1235 3375 4777 3366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3375 1235 3405 4773 3397 4777 3366 4773 3310 4673 3284 4669 3284 4664 3284 4660 3284 4612 3306 3632 3284 3628 3284 3624 3284 3554 3306 3455 3284 3450 3284 3346 3306 3286 3284 3281 3284 3277 3284 2995 3310 2080 3289 2076 3289 2072 3289 2067 3289 2033 3315 1690 3315 1612 3289 1608 3289 1604 3289 1395 3310 1274 3289 1270 3289 1265 3289 1261 3289 1231 3306 1235 3375"/>
+                        </Shape>
+                        <String CONTENT="the tenth census “revision” (ревизская сказка), the Russian census taken for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l20" HPOS="1231" VPOS="3423" WIDTH="3546" HEIGHT="104" BASELINE="1235 3488 4777 3496" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3488 1231 3514 4768 3527 4777 3496 4773 3431 1235 3423 1235 3488"/>
+                        </Shape>
+                        <String CONTENT="fiscal purposes, for purposes of assessment), no trace of this clan could be found,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l21" HPOS="1231" VPOS="3531" WIDTH="3533" HEIGHT="130" BASELINE="1235 3605 4764 3613" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3605 1231 3639 1252 3657 1257 3657 1261 3657 1265 3657 1430 3635 1486 3657 1491 3657 1495 3657 1963 3635 2978 3635 3073 3661 3078 3661 3082 3661 3450 3639 4755 3644 4764 3613 4755 3531 1235 3540 1235 3605"/>
+                        </Shape>
+                        <String CONTENT="and at present it is not mentioned anywhere.² In the archives of 1873 I"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l22" HPOS="1226" VPOS="3661" WIDTH="3551" HEIGHT="117" BASELINE="1231 3726 4777 3735" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 3726 1226 3761 1252 3778 1257 3778 1261 3778 1265 3778 4773 3761 4777 3735 4773 3670 1231 3661 1231 3726"/>
+                        </Shape>
+                        <String CONTENT="again came across an inquiry, by the provincial Administration, about this"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l23" HPOS="1231" VPOS="3761" WIDTH="3542" HEIGHT="121" BASELINE="1235 3847 4773 3856" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3847 1231 3873 4764 3882 4773 3856 4768 3791 4651 3765 4647 3765 4369 3787 4335 3765 4330 3765 4326 3765 3949 3765 3945 3765 3828 3787 3780 3765 3776 3765 3771 3765 3667 3787 3554 3765 3550 3765 3437 3787 3372 3765 3368 3765 3364 3765 3359 3765 3355 3765 3320 3787 3203 3765 3199 3765 3008 3787 2952 3761 2947 3761 2943 3761 2939 3761 2861 3782 2683 3761 2679 3761 2674 3761 2614 3782 2484 3761 2479 3761 1235 3778 1235 3847"/>
+                        </Shape>
+                        <String CONTENT="clan of the Reindeer Koryak. In reply to this inquiry, the chief of the Gishiga"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l24" HPOS="1231" VPOS="3895" WIDTH="3542" HEIGHT="117" BASELINE="1235 3964 4773 3977" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3964 1231 3990 4764 4012 4773 3977 4768 3908 1235 3895 1235 3964"/>
+                        </Shape>
+                        <String CONTENT="district reported that the Koryak of this clan had gone to the Reindeer Koryak,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l25" HPOS="1235" VPOS="4003" WIDTH="3546" HEIGHT="118" BASELINE="1235 4090 4781 4090" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 4090 1235 4121 4781 4121 4781 4090 4781 4025 4725 4003 4721 4003 4716 4003 4712 4003 4669 4025 4556 4003 4552 4003 4547 4003 4495 4025 3619 4003 3615 4003 3468 4025 3342 4003 3338 4003 3186 4025 2930 4003 2926 4003 2921 4003 2830 4025 2778 4003 2774 4003 2770 4003 2765 4003 2674 4025 2609 4003 2605 4003 2601 4003 2445 4025 2228 4003 2223 4003 2219 4003 2145 4025 2054 4003 2050 4003 2046 4003 2041 4003 1989 4025 1933 4003 1929 4003 1924 4003 1807 4025 1781 4003 1777 4003 1773 4003 1517 4003 1513 4003 1508 4003 1504 4003 1473 4029 1235 4029 1235 4090"/>
+                        </Shape>
+                        <String CONTENT="near Tighil, of the Petropavlovsk district. The chief of the Petropavlovsk"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l26" HPOS="1235" VPOS="4151" WIDTH="3546" HEIGHT="91" BASELINE="1235 4212 4781 4212" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 4212 1235 4242 4781 4242 4781 4212 4781 4151 1235 4151 1235 4212"/>
+                        </Shape>
+                        <String CONTENT="district, in his turn, reported that the clan in question had moved back to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l27" HPOS="1231" VPOS="4246" WIDTH="3550" HEIGHT="117" BASELINE="1231 4329 4781 4329" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 4329 1231 4363 4781 4363 4781 4329 4781 4268 4708 4246 4703 4246 4699 4246 4695 4246 4638 4268 4578 4246 4573 4246 4569 4246 4565 4246 4513 4268 3446 4246 3442 4246 3329 4268 3203 4246 3199 4246 2765 4268 2614 4246 2609 4246 2605 4246 2510 4268 2293 4246 2289 4246 2145 4268 1872 4246 1868 4246 1864 4246 1773 4268 1469 4246 1465 4246 1460 4246 1382 4268 1283 4246 1278 4246 1274 4246 1231 4268 1231 4329"/>
+                        </Shape>
+                        <String CONTENT="the Gishiga district. Since then no mention of this clan has been made in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l28" HPOS="1231" VPOS="4359" WIDTH="598" HEIGHT="121" BASELINE="1235 4450 1829 4441" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 4450 1235 4480 1829 4472 1829 4441 1820 4385 1565 4359 1560 4359 1556 4359 1482 4385 1278 4363 1274 4363 1270 4363 1265 4363 1231 4381 1235 4450"/>
+                        </Shape>
+                        <String CONTENT="the archives."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l29" HPOS="1456" VPOS="4480" WIDTH="3330" HEIGHT="122" BASELINE="1456 4567 4786 4567" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 4567 1456 4602 4786 4602 4786 4567 4786 4498 4760 4480 4755 4480 4751 4480 4747 4480 4742 4480 4738 4480 4699 4506 4183 4506 4101 4480 4096 4480 4092 4480 3888 4502 3728 4480 3537 4480 3533 4480 3528 4480 3524 4480 3498 4502 3381 4480 3377 4480 3372 4480 3320 4502 3294 4480 3290 4480 3286 4480 3281 4480 3277 4480 3203 4506 2813 4506 2783 4480 2778 4480 2774 4480 2770 4480 2765 4480 2705 4502 2570 4480 2566 4480 2449 4502 2302 4480 2297 4480 1456 4493 1456 4567"/>
+                        </Shape>
+                        <String CONTENT="Besides the Reindeer Koryak proper of the Gishiga district, enumerated"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l30" HPOS="1231" VPOS="4602" WIDTH="3546" HEIGHT="130" BASELINE="1235 4693 4777 4684" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 4693 1235 4719 4768 4732 4777 4684 4768 4628 4647 4602 4643 4602 4638 4602 4595 4623 4092 4602 4088 4602 3910 4623 3641 4602 3637 4602 3632 4602 3628 4602 3598 4623 3446 4602 3442 4602 3437 4602 3385 4623 3299 4602 3294 4602 3290 4602 3286 4602 3238 4628 2921 4628 2705 4606 2700 4606 2696 4606 2622 4628 2401 4606 2397 4606 1231 4623 1235 4693"/>
+                        </Shape>
+                        <String CONTENT="in the above four divisions, there are small detachments of Koryak, who,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l31" HPOS="1235" VPOS="4740" WIDTH="3542" HEIGHT="100" BASELINE="1239 4805 4777 4814" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 4805 1235 4831 4768 4840 4777 4814 4773 4749 1239 4740 1239 4805"/>
+                        </Shape>
+                        <String CONTENT="though wandering with reindeer, do not constitute independent reindeer groups."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l32" HPOS="1244" VPOS="4849" WIDTH="3537" HEIGHT="108" BASELINE="1248 4918 4781 4927" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 4918 1244 4948 4773 4957 4781 4927 4777 4866 1248 4849 1248 4918"/>
+                        </Shape>
+                        <String CONTENT="The families of these detachments are connected by family ties with the in-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l33" HPOS="1239" VPOS="4961" WIDTH="3542" HEIGHT="122" BASELINE="1239 5048 4781 5048" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 5048 1239 5083 4781 5083 4781 5048 4781 4983 4725 4961 4721 4961 4716 4961 4534 4987 4239 4987 4209 4961 4205 4961 4200 4961 4196 4961 4192 4961 4135 4983 3992 4961 3988 4961 3884 4983 3745 4961 3741 4961 3628 4983 3580 4961 3576 4961 3572 4961 3455 4983 3372 4961 3368 4961 3364 4961 3195 4987 3000 4987 2965 4961 2960 4961 2956 4961 2952 4961 2817 4983 2696 4961 2692 4961 2523 4983 2367 4961 2362 4961 2258 4987 1833 4987 1799 4961 1794 4961 1790 4961 1786 4961 1781 4961 1695 4983 1239 4979 1239 5048"/>
+                        </Shape>
+                        <String CONTENT="habitants of one or another of the villages of the Maritime Koryak near which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l34" HPOS="1235" VPOS="5096" WIDTH="3542" HEIGHT="117" BASELINE="1239 5156 4777 5165" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 5156 1235 5191 1265 5213 1270 5213 1274 5213 1278 5213 4773 5195 4777 5165 4773 5104 1239 5096 1239 5156"/>
+                        </Shape>
+                        <String CONTENT="they wander and with which they form an administrative unit. Frequently"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l35" HPOS="1239" VPOS="5226" WIDTH="3542" HEIGHT="91" BASELINE="1239 5282 4781 5282" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 5282 1239 5317 4781 5317 4781 5282 4781 5226 1239 5226 1239 5282"/>
+                        </Shape>
+                        <String CONTENT="one part of the family lives in the settlement, while another part wanders"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l36" HPOS="1235" VPOS="5334" WIDTH="3546" HEIGHT="121" BASELINE="1239 5399 4781 5408" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 5399 1235 5425 1278 5451 1283 5451 1287 5451 2640 5434 3013 5455 3017 5455 4777 5434 4781 5408 4773 5334 1239 5334 1239 5399"/>
+                        </Shape>
+                        <String CONTENT="with the herd; or a family wandering with reindeer will have in its herd"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l37" HPOS="1235" VPOS="5464" WIDTH="3551" HEIGHT="95" BASELINE="1235 5525 4786 5525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5525 1235 5559 4786 5559 4786 5525 4786 5464 1235 5464 1235 5525"/>
+                        </Shape>
+                        <String CONTENT="reindeer belonging to relatives living permanently in a settlement. We find"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l38" HPOS="1235" VPOS="5555" WIDTH="3555" HEIGHT="147" BASELINE="1239 5650 4790 5637" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 5650 1239 5702 1413 5681 2414 5698 2419 5698 2570 5676 3533 5694 3537 5694 3667 5672 4786 5672 4790 5637 4755 5555 4755 5555 4751 5555 4747 5555 4742 5555 4738 5555 4708 5581 4460 5581 4430 5555 4426 5555 4421 5555 4417 5555 4274 5577 4239 5555 4235 5555 4231 5555 4226 5555 4023 5577 3958 5555 3953 5555 3949 5555 3945 5555 3880 5577 3832 5555 3828 5555 3823 5555 3819 5555 3745 5577 3541 5559 3537 5559 3533 5559 3468 5581 3416 5559 3411 5559 3407 5559 3281 5581 3169 5559 3164 5559 3017 5581 2921 5559 2917 5559 2913 5559 2696 5581 2618 5559 2614 5559 2609 5559 2605 5559 2562 5581 2479 5559 2475 5559 2471 5559 2271 5585 1495 5564 1491 5564 1486 5564 1417 5585 1278 5564 1274 5564 1270 5564 1265 5564 1235 5581 1239 5650"/>
+                        </Shape>
+                        <String CONTENT="this class of Reindeer people in northern Kamchatka and along the shores of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l39" HPOS="1235" VPOS="5702" WIDTH="3551" HEIGHT="100" BASELINE="1239 5772 4786 5763" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 5772 1239 5802 4781 5793 4786 5763 4777 5702 1235 5702 1239 5772"/>
+                        </Shape>
+                        <String CONTENT="Bering Sea. Mr. Patkanov informs me, however, that, according to the census"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l40" HPOS="1235" VPOS="5806" WIDTH="3546" HEIGHT="113" BASELINE="1239 5889 4781 5880" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 5889 1239 5919 4777 5915 4781 5880 4773 5824 1309 5806 1304 5806 1300 5806 1235 5828 1239 5889"/>
+                        </Shape>
+                        <String CONTENT="of 1897, 31 Reindeer people (16 men, 15 women) who wander in the valley"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l41" HPOS="1452" VPOS="6001" WIDTH="3329" HEIGHT="91" BASELINE="1456 6058 4781 6062" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 6058 1452 6088 4773 6092 4781 6062 4777 6006 1456 6001 1456 6058"/>
+                        </Shape>
+                        <String CONTENT="¹ According to written statements of Mr. Patkanov, the total number of Reindeer Koryak of the Gishiga"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l42" HPOS="1244" VPOS="6075" WIDTH="3537" HEIGHT="100" BASELINE="1248 6131 4781 6140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 6131 1244 6166 4773 6175 4781 6140 4777 6084 1248 6075 1248 6131"/>
+                        </Shape>
+                        <String CONTENT="district which do not belong to any officially recognized clan is 590 persons (324 men, 266 women). They wander"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l43" HPOS="1244" VPOS="6170" WIDTH="1829" HEIGHT="91" BASELINE="1244 6227 3073 6227" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 6227 1244 6253 3069 6261 3073 6227 3073 6170 1244 6170 1244 6227"/>
+                        </Shape>
+                        <String CONTENT="in different localities of the northeastern part of the district."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l44" HPOS="1447" VPOS="6235" WIDTH="3343" HEIGHT="104" BASELINE="1452 6292 4790 6300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4773 6240 1452 6235 1452 6292 1447 6331 4781 6339 4790 6300 4786 6287 4773 6240"/>
+                        </Shape>
+                        <String CONTENT="² Mr. Patkanov mentions in his written information a Vetvei clan (Ветвейскій родъ) consisting of 21 persons"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-062_l45" HPOS="1239" VPOS="6331" WIDTH="2203" HEIGHT="95" BASELINE="1239 6383 3442 6383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 6383 1239 6426 3442 6426 3442 6383 3442 6331 1239 6331 1239 6383"/>
+                        </Shape>
+                        <String CONTENT="(8 men, 13 women), but its wandering-place is designated as unknown."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

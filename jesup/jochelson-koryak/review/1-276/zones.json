@@ -1,0 +1,18 @@
+{"ref": "1-276",
+ "reviewed": {"file": "mz/zones/koryak-1-276.xml", "bands_sha256": "295f227af993d9a5153020ca978e841d33b6f95aa1c275906eb5fc89a356ed94",
+              "lines_sha256": "7362da29911d2b06d871f71052370491521aa04b42f2a77783a2123644617a13"},
+ "bands": 10,
+ "edits": [
+   {"op": "split", "line": 8, "label": "MainZone-Other",
+    "why": "line 8 is the tale title '69. Big-Raven's Daughters and the Wooden Whale.', a MainZone-Other band of its own; the machine merged it into the band with the 'Told by' lines 6-7 above"},
+   {"op": "split", "line": 26, "label": "MainZone-Other",
+    "why": "line 26 is the tale title '70. Big-Raven and Young-Kala.', a MainZone-Other band of its own; the machine merged it into the band with the 'Told by' lines 24-25 above"},
+   {"op": "split", "line": 36, "label": "MainZone-Other",
+    "why": "line 36 is the tale title '71. Eme'mqut and Little-Charm-Man.', a MainZone-Other band of its own; the machine merged it into the band with the 'Told by' lines 34-35 above"},
+   {"op": "box-line", "line": 0, "x0": 1487, "y0": 1054, "x1": 1640, "y1": 1179,
+    "why": "lines 0 and 1 are two boxes over the single printed folio '232' (line 0 hpos 1487 width 63, line 1 hpos 1562 width 58, same baseline): one box round the whole folio"},
+   {"op": "drop-line", "line": 1,
+    "why": "second box on the printed folio '232' already boxed whole by line 0"}
+ ],
+ "notes": [],
+ "questions": []}

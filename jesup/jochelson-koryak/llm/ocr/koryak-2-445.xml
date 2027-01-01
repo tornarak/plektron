@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-445.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-445.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-445" HPOS="1192" VPOS="1178" WIDTH="3555" HEIGHT="5244"><TextLine ID="mz_2-445_l1" HPOS="2354" VPOS="1183" WIDTH="1213" HEIGHT="104" BASELINE="2354 1248 3567 1248" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3533 1183 2380 1183 2354 1191 2354 1248 2354 1287 3567 1287 3567 1248 3567 1196 3533 1183"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l2" HPOS="4530" VPOS="1178" WIDTH="169" HEIGHT="117" BASELINE="4534 1265 4699 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4660 1187 4634 1178 4530 1183 4530 1187 4534 1265 4534 1291 4695 1295 4699 1256 4686 1191 4660 1187"/>
+                        </Shape>
+                        <String CONTENT="779"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l3" HPOS="1205" VPOS="1382" WIDTH="3524" HEIGHT="104" BASELINE="1205 1451 4729 1451" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 1451 1205 1486 4729 1486 4729 1451 4729 1391 1205 1382 1205 1451"/>
+                        </Shape>
+                        <String CONTENT="Talovka one route leads by way of Rekɪnnok to Kamchatka, another by way"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l4" HPOS="1192" VPOS="1490" WIDTH="3537" HEIGHT="117" BASELINE="1196 1577 4729 1568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 1577 1196 1607 4725 1599 4729 1568 4721 1503 1278 1490 1274 1490 1270 1490 1192 1512 1196 1577"/>
+                        </Shape>
+                        <String CONTENT="of Vetvey to Qayɪlɪn. From Qayɪlɪn one route leads to the Opuka River, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l5" HPOS="1192" VPOS="1603" WIDTH="3537" HEIGHT="121" BASELINE="1196 1698 4729 1685" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 1698 1196 1724 4725 1715 4729 1685 4721 1629 4062 1603 4057 1603 4053 1603 4001 1629 3693 1629 3585 1603 3580 1603 3576 1603 3572 1603 3537 1629 2622 1607 2618 1607 2445 1629 2375 1607 2371 1607 2367 1607 2002 1633 1391 1612 1387 1612 1192 1638 1196 1698"/>
+                        </Shape>
+                        <String CONTENT="another by way of Vɪvnɪk to Kamchatka. Along the most of these courses"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l6" HPOS="1196" VPOS="1728" WIDTH="3533" HEIGHT="117" BASELINE="1196 1815 4729 1815" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 1815 1196 1845 4729 1845 4729 1815 4729 1754 4625 1728 4621 1728 4617 1728 4556 1750 4417 1728 4213 1728 4209 1728 4205 1728 4200 1728 4170 1750 3979 1728 3975 1728 3971 1728 3880 1750 3789 1728 3784 1728 3780 1728 3559 1754 3255 1754 3208 1728 3203 1728 3199 1728 3021 1750 2817 1728 2813 1728 2809 1728 2748 1750 2683 1728 2679 1728 2674 1728 2492 1754 1929 1754 1898 1728 1894 1728 1890 1728 1885 1728 1196 1741 1196 1815"/>
+                        </Shape>
+                        <String CONTENT="lies the official route over which the mail is transported. From Gishiga the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l7" HPOS="1200" VPOS="1850" WIDTH="3529" HEIGHT="121" BASELINE="1200 1936 4729 1936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1936 1200 1962 4725 1971 4729 1936 4729 1871 4656 1850 4651 1850 4270 1850 4265 1850 4261 1850 4209 1871 3481 1850 3476 1850 3164 1871 3086 1850 3082 1850 3078 1850 2908 1871 2843 1850 2839 1850 2835 1850 2830 1850 2826 1850 2796 1871 2635 1850 2631 1850 2349 1871 2271 1850 2267 1850 2263 1850 2137 1871 1994 1850 1989 1850 1985 1850 1981 1850 1950 1876 1439 1876 1348 1850 1343 1850 1339 1850 1200 1871 1200 1936"/>
+                        </Shape>
+                        <String CONTENT="mails are sent to three places and back again, — to Yakutsk by way of Okhotsk,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l8" HPOS="1196" VPOS="1962" WIDTH="3529" HEIGHT="126" BASELINE="1200 2058 4725 2045" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2058 1200 2088 4721 2084 4725 2045 4716 1984 3550 1962 3546 1962 3541 1962 3463 1984 2458 1967 2453 1967 2449 1967 2362 1988 1348 1971 1343 1971 1196 1993 1200 2058"/>
+                        </Shape>
+                        <String CONTENT="to Petropavlovsk by way of Kamenskoye, and to Markova on the Anadyr by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l9" HPOS="1200" VPOS="2084" WIDTH="3529" HEIGHT="117" BASELINE="1205 2171 4729 2162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 2171 1205 2201 4725 2197 4729 2162 4721 2106 3095 2084 3091 2084 2952 2106 1517 2088 1513 2088 1200 2110 1205 2171"/>
+                        </Shape>
+                        <String CONTENT="way of Shestakovo and the Russian settlement Penshinsk. Three mails are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l10" HPOS="1192" VPOS="2205" WIDTH="3537" HEIGHT="122" BASELINE="1196 2292 4729 2283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2292 1196 2327 4725 2318 4729 2283 4721 2227 3138 2205 3134 2205 2874 2227 1460 2210 1456 2210 1192 2231 1196 2292"/>
+                        </Shape>
+                        <String CONTENT="sent during the year from Gishiginsk to each of these three points, and as many"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l11" HPOS="1196" VPOS="2327" WIDTH="3533" HEIGHT="125" BASELINE="1196 2413 4729 2413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2413 1196 2439 4725 2452 4729 2413 4729 2353 4569 2327 4565 2327 4560 2327 4465 2348 4313 2327 4309 2327 4209 2348 4131 2327 4127 2327 4122 2327 4118 2327 4070 2353 3624 2353 3541 2327 3537 2327 3533 2327 3342 2348 3177 2327 3173 2327 3039 2348 2978 2327 2973 2327 2969 2327 2965 2327 2960 2327 2930 2348 2601 2327 2596 2327 2592 2327 2518 2348 2445 2327 2440 2327 2436 2327 2432 2327 2427 2327 2397 2348 2202 2327 2197 2327 2193 2327 2145 2353 1773 2353 1686 2327 1682 2327 1677 2327 1196 2348 1196 2413"/>
+                        </Shape>
+                        <String CONTENT="return mails are received in Gishiginsk. The mails are sent in November,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l12" HPOS="1196" VPOS="2470" WIDTH="3533" HEIGHT="108" BASELINE="1196 2535 4729 2535" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2535 1196 2578 4729 2574 4729 2535 4729 2470 1196 2470 1196 2535"/>
+                        </Shape>
+                        <String CONTENT="January, and April respectively. They are despatched on two or three sledges,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l13" HPOS="1200" VPOS="2591" WIDTH="3538" HEIGHT="95" BASELINE="1200 2652 4738 2652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2652 1200 2686 4734 2686 4738 2652 4734 2591 1200 2591 1200 2652"/>
+                        </Shape>
+                        <String CONTENT="one of which is occupied by the Cossack letter-carrier. As a rule, the mail is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l14" HPOS="1196" VPOS="2682" WIDTH="3542" HEIGHT="134" BASELINE="1200 2764 4738 2773" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2764 1196 2799 1222 2816 1226 2816 1231 2816 1235 2816 4734 2799 4738 2773 4738 2712 4682 2686 4677 2686 4673 2686 4669 2686 4608 2708 4573 2686 4569 2686 4565 2686 4560 2686 4556 2686 4495 2708 4408 2686 4404 2686 4400 2686 3541 2708 3511 2686 3507 2686 3502 2686 3260 2686 3255 2686 3069 2708 2839 2682 2835 2682 2830 2682 2774 2704 2354 2682 2349 2682 2345 2682 2297 2704 2111 2682 2106 2682 2102 2682 2054 2704 2020 2682 2015 2682 2011 2682 2007 2682 2002 2682 1950 2704 1807 2682 1803 2682 1799 2682 1755 2704 1599 2682 1595 2682 1591 2682 1586 2682 1552 2704 1508 2682 1504 2682 1500 2682 1495 2682 1452 2704 1404 2682 1400 2682 1395 2682 1200 2699 1200 2764"/>
+                        </Shape>
+                        <String CONTENT="carried by dog-sledge; but over the Parapol Dol to North Kamchatka it is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l15" HPOS="1192" VPOS="2803" WIDTH="3542" HEIGHT="117" BASELINE="1196 2894 4734 2886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2894 1196 2920 4729 2912 4734 2886 4725 2829 4573 2803 4569 2803 4565 2803 4486 2825 4157 2803 4153 2803 3953 2825 3906 2803 3901 2803 3897 2803 3706 2825 3628 2803 3624 2803 3619 2803 3468 2825 3437 2803 3433 2803 3429 2803 3065 2803 3060 2803 2865 2829 2778 2808 2774 2808 2770 2808 2575 2829 1651 2808 1647 2808 1439 2829 1278 2808 1274 2808 1270 2808 1192 2834 1196 2894"/>
+                        </Shape>
+                        <String CONTENT="often carried by the reindeer of the local Koryak. In each settlement, Rus-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l16" HPOS="1192" VPOS="2925" WIDTH="3550" HEIGHT="138" BASELINE="1196 3016 4742 3007" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 3016 1196 3042 2206 3063 2210 3063 2215 3063 2219 3063 2250 3042 2579 3042 2843 3063 2848 3063 3043 3037 3182 3059 3186 3059 3533 3037 4408 3059 4413 3059 4417 3059 4508 3037 4695 3059 4699 3059 4703 3059 4708 3059 4742 3033 4742 3007 4734 2951 4578 2925 4573 2925 4569 2925 4513 2946 4252 2925 4248 2925 4140 2946 4092 2925 4088 2925 4083 2925 3897 2946 3802 2925 3797 2925 3793 2925 3789 2925 3784 2925 3754 2951 3524 2951 3117 2925 3112 2925 3108 2925 3039 2946 2973 2925 2969 2925 2965 2925 2960 2925 2887 2951 1578 2929 1573 2929 1391 2951 1252 2929 1248 2929 1244 2929 1192 2951 1196 3016"/>
+                        </Shape>
+                        <String CONTENT="sian or Koryak, lying on the route, the dog-teams are changed. Some time"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l17" HPOS="1196" VPOS="3046" WIDTH="3542" HEIGHT="134" BASELINE="1200 3137 4738 3124" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 3137 1200 3163 2505 3180 2510 3180 2973 3159 3238 3180 3242 3180 3390 3159 3537 3176 3541 3176 3546 3176 3550 3176 3576 3154 4062 3154 4140 3176 4144 3176 4148 3176 4153 3176 4157 3176 4183 3154 4209 3176 4213 3176 4218 3176 4222 3176 4734 3154 4738 3124 4729 3063 2380 3046 2375 3046 1196 3072 1200 3137"/>
+                        </Shape>
+                        <String CONTENT="ago the inhabitants of villages had to transport the mails free of charge; but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l18" HPOS="1196" VPOS="3163" WIDTH="3538" HEIGHT="117" BASELINE="1200 3254 4734 3245" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 3254 1200 3280 4729 3276 4734 3245 4725 3185 2965 3163 2960 3163 2956 3163 2904 3185 1283 3167 1278 3167 1274 3167 1196 3189 1200 3254"/>
+                        </Shape>
+                        <String CONTENT="of late the Government has fixed a fee of three kopeks per verst¹ for each"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l19" HPOS="1200" VPOS="3280" WIDTH="3534" HEIGHT="143" BASELINE="1205 3375 4734 3366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3375 1205 3401 2960 3423 2965 3423 3225 3397 3537 3418 3541 3418 3658 3397 4209 3397 4257 3418 4261 3418 4265 3418 4569 3397 4664 3418 4669 3418 4673 3418 4677 3418 4734 3392 4734 3366 4729 3306 4677 3280 4673 3280 4669 3280 4664 3280 4599 3302 4426 3280 4421 3280 4291 3302 4248 3280 4244 3280 4239 3280 4235 3280 4231 3280 4205 3302 4166 3280 4161 3280 4157 3280 3997 3302 3932 3280 3927 3280 3923 3280 3919 3280 3914 3280 3884 3306 3550 3306 3485 3280 3481 3280 3476 3280 3355 3302 3303 3280 3299 3280 3294 3280 3099 3302 3039 3280 3034 3280 3030 3280 2904 3306 2705 3284 2700 3284 2562 3306 2484 3284 2479 3284 2475 3284 2471 3284 2419 3306 1920 3284 1916 3284 1812 3306 1638 3284 1634 3284 1486 3306 1257 3284 1252 3284 1248 3284 1200 3306 1205 3375"/>
+                        </Shape>
+                        <String CONTENT="sledge. The elder of each village gathers the dogs contributed by the vil-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l20" HPOS="1205" VPOS="3418" WIDTH="3524" HEIGHT="104" BASELINE="1205 3492 4729 3492" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3492 1205 3522 4729 3522 4729 3492 4729 3431 1205 3418 1205 3492"/>
+                        </Shape>
+                        <String CONTENT="lagers, receives the official fees and distributes them among the inhabitants."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l21" HPOS="1209" VPOS="3535" WIDTH="3538" HEIGHT="109" BASELINE="1209 3605 4747 3605" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3605 1209 3644 4742 3644 4747 3605 4738 3535 1209 3535 1209 3605"/>
+                        </Shape>
+                        <String CONTENT="The elders come for their pay to Gishiginsk, or receive it from the district chief"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l22" HPOS="1200" VPOS="3644" WIDTH="3538" HEIGHT="117" BASELINE="1205 3730 4738 3722" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3730 1205 3761 4734 3752 4738 3722 4729 3665 2969 3644 2965 3644 2960 3644 2917 3665 1374 3648 1369 3648 1200 3670 1205 3730"/>
+                        </Shape>
+                        <String CONTENT="or his assistant when one of them makes the round of the district. The dis-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l23" HPOS="1205" VPOS="3761" WIDTH="3533" HEIGHT="121" BASELINE="1209 3852 4738 3843" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 3852 1209 3882 4734 3873 4738 3843 4729 3782 3112 3761 3108 3761 2960 3782 1508 3765 1504 3765 1205 3787 1209 3852"/>
+                        </Shape>
+                        <String CONTENT="tance from Gishiginsk to Yakutsk is equal to 2975 versts; from Gishiginsk to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l24" HPOS="1200" VPOS="3899" WIDTH="3534" HEIGHT="117" BASELINE="1205 3964 4734 3973" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 3964 1200 3999 1222 4016 1226 4016 1231 4016 1235 4016 4729 4003 4734 3973 4729 3908 1205 3899 1205 3964"/>
+                        </Shape>
+                        <String CONTENT="Petropavlovsk, 2061 versts; and from Gishiginsk to Markova on the Anadyr,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l25" HPOS="1209" VPOS="4029" WIDTH="525" HEIGHT="100" BASELINE="1209 4090 1734 4090" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4090 1209 4129 1734 4116 1734 4090 1734 4029 1209 4029 1209 4090"/>
+                        </Shape>
+                        <String CONTENT="700 versts."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l26" HPOS="1413" VPOS="4138" WIDTH="3325" HEIGHT="104" BASELINE="1417 4212 4738 4199" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1417 4212 1417 4242 4734 4229 4738 4199 4725 4138 1413 4142 1417 4212"/>
+                        </Shape>
+                        <String CONTENT="In summer, communication between Gishiginsk and the interior ceases"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l27" HPOS="1200" VPOS="4246" WIDTH="3529" HEIGHT="117" BASELINE="1205 4333 4729 4324" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4333 1205 4363 4725 4355 4729 4324 4721 4264 1261 4246 1257 4246 1252 4246 1200 4264 1205 4333"/>
+                        </Shape>
+                        <String CONTENT="almost completely. Neighboring settlements or camps are reached by walking."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l28" HPOS="1209" VPOS="4372" WIDTH="3533" HEIGHT="121" BASELINE="1213 4441 4742 4450" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 4441 1209 4472 1239 4493 1244 4493 1248 4493 1252 4493 4738 4476 4742 4450 4738 4385 1213 4372 1213 4441"/>
+                        </Shape>
+                        <String CONTENT="The Maritime Koryak use skin boats, in addition. Until the year 1900, there"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l29" HPOS="1200" VPOS="4480" WIDTH="3542" HEIGHT="122" BASELINE="1205 4576 4742 4563" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 4576 1205 4602 4738 4589 4742 4563 4734 4506 4395 4480 4391 4480 4387 4480 4382 4480 4348 4506 3728 4506 3619 4480 3615 4480 3611 4480 3550 4506 3429 4485 3424 4485 3216 4506 2978 4485 2973 4485 2969 4485 2921 4506 2609 4485 2605 4485 2601 4485 2549 4506 2384 4485 2380 4485 2375 4485 2276 4511 2210 4489 2206 4489 2202 4489 1890 4511 1764 4489 1760 4489 1755 4489 1699 4511 1669 4489 1664 4489 1660 4489 1656 4489 1651 4489 1569 4511 1543 4489 1539 4489 1534 4489 1339 4489 1335 4489 1200 4515 1205 4576"/>
+                        </Shape>
+                        <String CONTENT="arrived at the mouth of the Gishiga River during the summer one Govern-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l30" HPOS="1205" VPOS="4610" WIDTH="3533" HEIGHT="109" BASELINE="1209 4693 4738 4684" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4693 1209 4719 4734 4714 4738 4684 4729 4628 1421 4610 1417 4610 1205 4632 1209 4693"/>
+                        </Shape>
+                        <String CONTENT="ment steamer from Vladivostok, not counting two trading-steamers. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l31" HPOS="1209" VPOS="4749" WIDTH="3533" HEIGHT="91" BASELINE="1209 4805 4742 4805" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4805 1209 4840 4742 4840 4742 4805 4742 4749 1209 4749 1209 4805"/>
+                        </Shape>
+                        <String CONTENT="Government hired a steamer of the voluntary fleet. In 1900 the Government"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l32" HPOS="1209" VPOS="4866" WIDTH="3533" HEIGHT="95" BASELINE="1209 4927 4742 4927" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 4927 1209 4961 4742 4961 4742 4927 4742 4866 1209 4866 1209 4927"/>
+                        </Shape>
+                        <String CONTENT="entered into an agreement with the steamship company of the East Chinese"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l33" HPOS="1213" VPOS="4979" WIDTH="3529" HEIGHT="99" BASELINE="1213 5048 4742 5048" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4734 4983 1213 4979 1213 5048 1213 5078 4742 5078 4742 5048 4742 5039 4734 4983"/>
+                        </Shape>
+                        <String CONTENT="Railway, calling for four cruisers to northern waters up to the mouth of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l34" HPOS="1209" VPOS="5078" WIDTH="3529" HEIGHT="126" BASELINE="1213 5161 4738 5169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 5161 1209 5187 4729 5204 4738 5169 4734 5109 4543 5083 4539 5083 4400 5104 4283 5083 4070 5083 4066 5083 4062 5083 4057 5083 4031 5104 3940 5083 3936 5083 3932 5083 3741 5104 3663 5083 3658 5083 3654 5083 3546 5104 3290 5083 3286 5083 3281 5083 3216 5104 2726 5104 2692 5078 2687 5078 2683 5078 2679 5078 2492 5104 2002 5104 1972 5078 1968 5078 1963 5078 1959 5078 1955 5078 1898 5100 1838 5078 1833 5078 1829 5078 1213 5096 1213 5161"/>
+                        </Shape>
+                        <String CONTENT="Anadyr. All the steamers had to stop at the mouth of the Gishiga River;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l35" HPOS="1205" VPOS="5217" WIDTH="3533" HEIGHT="108" BASELINE="1209 5282 4738 5291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5282 1205 5308 4729 5325 4738 5291 4734 5226 1209 5217 1209 5282"/>
+                        </Shape>
+                        <String CONTENT="and the steamer of the second cruise, at Baron Korff’s Bay in addition. During"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l36" HPOS="1205" VPOS="5338" WIDTH="3533" HEIGHT="109" BASELINE="1209 5403 4738 5412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5403 1205 5429 4729 5447 4738 5412 4734 5347 1209 5338 1209 5403"/>
+                        </Shape>
+                        <String CONTENT="the period 1900-02 these cruises were made regularly; but with the opening"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l37" HPOS="1200" VPOS="5455" WIDTH="3542" HEIGHT="117" BASELINE="1205 5520 4742 5529" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5520 1200 5546 1244 5572 1248 5572 1252 5572 4738 5555 4742 5529 4742 5464 1205 5455 1205 5520"/>
+                        </Shape>
+                        <String CONTENT="of the Japanese war, they were stopped entirely, and I do not know in what"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l38" HPOS="1200" VPOS="5564" WIDTH="2515" HEIGHT="112" BASELINE="1205 5650 3715 5642" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5650 1205 5676 3710 5668 3715 5642 3706 5585 2453 5564 2449 5564 2445 5564 2375 5585 1231 5568 1226 5568 1222 5568 1218 5568 1200 5581 1205 5650"/>
+                        </Shape>
+                        <String CONTENT="form they were renewed after the conclusion of peace."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l39" HPOS="1430" VPOS="5672" WIDTH="3312" HEIGHT="139" BASELINE="1434 5772 4742 5754" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 5772 1434 5802 3910 5811 3914 5811 3919 5811 3923 5811 3962 5789 4738 5789 4742 5754 4734 5698 4504 5672 4500 5672 4495 5672 4491 5672 4456 5698 4265 5698 4226 5672 4222 5672 4218 5672 4213 5672 4079 5694 4044 5672 4040 5672 4036 5672 4031 5672 3897 5698 3771 5676 3767 5676 3763 5676 3710 5702 3528 5702 3498 5676 3494 5676 3489 5676 3485 5676 3039 5702 2969 5681 2965 5681 2960 5681 2956 5681 2895 5702 2427 5681 2423 5681 2315 5702 1430 5698 1434 5772"/>
+                        </Shape>
+                        <String CONTENT="There is no direct winter route from Okhotsk south to the Amur River"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l40" HPOS="1205" VPOS="5798" WIDTH="3537" HEIGHT="121" BASELINE="1209 5889 4742 5880" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5889 1209 5919 4738 5910 4742 5880 4734 5819 2973 5798 2969 5798 2965 5798 2960 5798 2930 5819 1348 5802 1343 5802 1205 5824 1209 5889"/>
+                        </Shape>
+                        <String CONTENT="and to Vladivostok. This almost precludes all winter communication between"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l41" HPOS="1209" VPOS="5915" WIDTH="3533" HEIGHT="125" BASELINE="1213 6006 4742 5997" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 6006 1213 6040 4738 6032 4742 5997 4734 5936 2978 5915 2973 5915 2969 5915 2921 5936 1248 5919 1244 5919 1239 5919 1235 5919 1209 5932 1213 6006"/>
+                        </Shape>
+                        <String CONTENT="Gishiginsk, Markova, and Petropavlovsk, with Vladivostok, the last-named place"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l42" HPOS="1209" VPOS="6058" WIDTH="3529" HEIGHT="99" BASELINE="1213 6123 4738 6118" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 6123 1213 6157 4734 6153 4738 6118 4729 6062 1209 6058 1213 6123"/>
+                        </Shape>
+                        <String CONTENT="being the seat of the Governor, to whom the Gishiga, Anadyr, and Kamchatka"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l43" HPOS="1213" VPOS="6183" WIDTH="3529" HEIGHT="96" BASELINE="1213 6240 4742 6240" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 6240 1213 6279 4742 6279 4742 6240 4742 6183 1213 6183 1213 6240"/>
+                        </Shape>
+                        <String CONTENT="districts are subject. The only practical winter route between these places"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-445_l44" HPOS="2210" VPOS="6318" WIDTH="1570" HEIGHT="104" BASELINE="2210 6378 3780 6378" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2210 6378 2210 6422 3780 6422 3780 6378 3780 6326 2210 6318 2210 6378"/>
+                        </Shape>
+                        <String CONTENT="¹ A verst is equivalent to 0.663 of an English mile."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

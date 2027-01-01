@@ -1,0 +1,199 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "371"
+  },
+  "2": {
+   "text": "Coast of Southern British Columbia. — Raven makes wooden fish, and they come to life"
+  },
+  "3": {
+   "text": "(BOAS, Indianische Sagen, p. 174)."
+  },
+  "4": {
+   "text": "Coast of Northern British Columbia. — A carved squirrel comes to life (BOAS, Tsimshian"
+  },
+  "5": {
+   "text": "Texts, p. 231)."
+  },
+  "6": {
+   "text": "Raven makes wooden fish, and they come to life (BOAS, Indianische Sagen, pp. 209, 242)."
+  },
+  "7": {
+   "text": "Central Eskimo. — A man is busy chopping chips from a piece of wood. The chips are"
+  },
+  "8": {
+   "text": "transformed into salmon (BOAS, Central Eskimo, p. 617)."
+  },
+  "9": {
+   "text": "Athapascan. — A boy, with the aid of magic, turns a drawing of a horse into a real horse"
+  },
+  "10": {
+   "text": "(FARRAND, Chilcotin Indians, p. 42)."
+  },
+  "11": {
+   "text": "Coast of Washington. — Grouse makes a wooden seal and sends it to sea (FARRAND, Quinault",
+   "second": {
+    "95": {
+     "read": "Quinault",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "Indians, p. 102)."
+  },
+  "13": {
+   "text": "7. Yiñeˊa-ñeˊut sees from heaven what is going on on earth (p. 307).",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "14": {
+   "text": "Earth-Maker looks down on the earth through an opening in the sky (p. 301)."
+  },
+  "15": {
+   "text": "Mongol-Turk. — Geser’s wife sees through a window in the sky what is going on on the"
+  },
+  "16": {
+   "text": "earth (POTANIN, Voyage of 1884-86, p. 11)."
+  },
+  "17": {
+   "text": "Coast of Southern British Columbia. — Two sisters see the earth through a hole in heaven"
+  },
+  "18": {
+   "text": "(BOAS, Indianische Sagen, p. 62)."
+  },
+  "19": {
+   "text": "Coast of Northern British Columbia. — The hole in the floor of the house of the heaven"
+  },
+  "20": {
+   "text": "chief (Ibid., pp. 237, 279; BOAS, Bella Coola Indians, p. 83)."
+  },
+  "21": {
+   "text": "Cumberland Sound. — The hole in the sky (BOAS, Baffin-Land Eskimo, p. 339)."
+  },
+  "22": {
+   "text": "Greenland. — The same (RINK, p. 468)."
+  },
+  "23": {
+   "text": "Athapascan. — Two sisters, removed by stars into the sky, look through the holes and see"
+  },
+  "24": {
+   "text": "what is going on on the earth (BOAS, Traditions of the Ts’ets’āˊut, p. 39).",
+   "native": "Ts’ets’āˊut",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+   "second": {
+    "81": {
+     "read": "the Ts’ets’āˊut, p.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "8. A man becomes a cannibal, and devours all the inhabitants of the village, and his relatives"
+  },
+  "26": {
+   "text": "(pp. 295, 302)."
+  },
+  "27": {
+   "text": "Mongol-Turk. — Child-monster in the Kirghis tale (see p. 351)."
+  },
+  "28": {
+   "text": "Coast of Southern British Columbia. — Cannibal kills all the people except his uncle, who"
+  },
+  "29": {
+   "text": "kills him (BOAS, Indianische Sagen, p. 164)."
+  },
+  "30": {
+   "text": "Cumberland Sound. — A man becomes a cannibal, and kills all the people of the village"
+  },
+  "31": {
+   "text": "(BOAS, Baffin-Land Eskimo, p. 258)."
+  },
+  "32": {
+   "text": "Greenland. — Child-monster (RINK, p. 258)."
+  },
+  "33": {
+   "text": "INDIAN ELEMENTS."
+  },
+  "34": {
+   "text": "1. In a shaman contest, one shaman woman calls the reindeer to the roof of the house, the other"
+  },
+  "35": {
+   "text": "brings the sea into the house (pp. 140, 218)."
+  },
+  "36": {
+   "text": "Coast of Southern British Columbia. — Water fills the house (BOAS, Indianische Sagen, p. 95)."
+  },
+  "37": {
+   "text": "The thunder-bird causes the water in the sea to rise, and fill the house (Ibid., p. 134)."
+  },
+  "38": {
+   "text": "2. To punish the Seals, who mal-treated his daughter, Big-Raven conceals all the sea-water, and the"
+  },
+  "39": {
+   "text": "bottom of the sea dries up. When the guilty Seals are dead, he lets the water out again, and"
+  },
+  "40": {
+   "text": "the rest of the sea-animals revive (p. 154)."
+  },
+  "41": {
+   "text": "Coast of Northern British Columbia. — Lôg̣ôbolaˊ causes the water to be lost (BOAS, Tsim-",
+   "native": "Lôg̣ôbolaˊ",
+   "resolved": "ô = o+U+0302 | g̣ = g+U+0323 | ˊ = U+02CA",
+   "second": {
+    "48": {
+     "read": "— Lôg̣ôbolaˊ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "42": {
+   "text": "shian Texts, p. 18)."
+  },
+  "43": {
+   "text": "3. Dogs, in the absence of their master (Big-Raven’s family), put on embroidered coats, sing, beat"
+  },
+  "44": {
+   "text": "the drums, etc. (p. 127)."
+  },
+  "45": {
+   "text": "Coasts of Northern and Southern British Columbia. — Tales about the children of the"
+  },
+  "46": {
+   "text": "woman and a dog, who take off their dog-skins in their mother’s absence, and assume a human"
+  },
+  "47": {
+   "text": "appearance (BOAS, Indianische Sagen, pp. 25, 93, 114, 132, 263)."
+  },
+  "48": {
+   "text": "Coast of Alaska. — Tale of dog-children (KRAUSE, p. 259)."
+  },
+  "49": {
+   "text": "Athapascan. — The same episode (FARRAND, Chilcotin Indians, p. 9; PETITOT, p. 314;"
+  },
+  "50": {
+   "text": "BOAS, Traditions of the Ts’ets’āˊut, p. 37).",
+   "native": "Ts’ets’āˊut",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA"
+  },
+  "51": {
+   "text": "Coast of Washington. — Story of dog-children (FARRAND, Quinault Indians, p. 127; BOAS,"
+  },
+  "52": {
+   "text": "Kathlamet Texts, p. 155; BOAS, Chinook Texts, p. 17)."
+  },
+  "53": {
+   "text": "4. Big-Raven is caught on a hook baited with meat. Straining with all his might, he snaps the line"
+  },
+  "54": {
+   "text": "and carries off the hook, which sticks in his jaw (p. 318)."
+  }
+ }
+}

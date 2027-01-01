@@ -1,0 +1,127 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "PART I. — RELIGION AND MYTHS."
+  },
+  "1": {
+   "text": "I. — HISTORICAL REMARKS."
+  },
+  "2": {
+   "text": "The Koryak have remained until now the least known of all the tribes"
+  },
+  "3": {
+   "text": "of Siberia. So far no one has made a special study of them. Steller, Krashe-"
+  },
+  "4": {
+   "text": "ninnikoff, Dittmar, Baron von Maydell, and Slunin refer to them more or"
+  },
+  "5": {
+   "text": "less fully."
+  },
+  "6": {
+   "text": "The two travellers first mentioned¹ devoted themselves more than others"
+  },
+  "7": {
+   "text": "to the ethnographical description of the Kamchatka-Okhotsk region, mainly of"
+  },
+  "8": {
+   "text": "the Kamchadal. Up to the present time their descriptions furnish the only"
+  },
+  "9": {
+   "text": "trustworthy ethnographical material on Kamchatka; but the science of eth-"
+  },
+  "10": {
+   "text": "nography in the eighteenth century — i. e., at the time when those scientists"
+  },
+  "11": {
+   "text": "were making a study of the tribes of northeastern Asia — was in a rudi-"
+  },
+  "12": {
+   "text": "mentary state, and the methods applied by them can no longer be regarded"
+  },
+  "13": {
+   "text": "as satisfactory. Steller, for instance, in his book on the Kamchadal, says that"
+  },
+  "14": {
+   "text": "there are no special shamans, and that they have no special shamanistic garb"
+  },
+  "15": {
+   "text": "and no drums;² and at the same time his book contains three illustrations"
+  },
+  "16": {
+   "text": "representing front, back, and side views of a shaman dressed in ceremonial"
+  },
+  "17": {
+   "text": "garb, beating the drum and performing shamanistic rites. The illustrations"
+  },
+  "18": {
+   "text": "are clearly those of a Tungus shaman dressed in a coat with tassels, and"
+  },
+  "19": {
+   "text": "other paraphernalia characteristic of Tungus shamanism; but the legends to"
+  },
+  "20": {
+   "text": "the illustrations state that they represent a shaman of the Kamchadal.³ Krashe-"
+  },
+  "21": {
+   "text": "ninnikoff describes some exceedingly interesting ceremonies during the annual"
+  },
+  "22": {
+   "text": "fall festival of the Kamchadal, but fails to explain them in any way. Both Krashe-"
+  },
+  "23": {
+   "text": "ninnikoff and Steller, in describing Kamchatka, mention the Koryak; but the"
+  },
+  "24": {
+   "text": "authors’ information of the religious conceptions of the Koryak is meagre and"
+  },
+  "25": {
+   "text": "faulty, although there is no doubt that in the first half of the eighteenth"
+  },
+  "26": {
+   "text": "century a good deal of what has now disappeared was in existence. Of the"
+  },
+  "27": {
+   "text": "Reindeer Koryak, Krasheninnikoff tells us⁴ that they have no festivals, have"
+  },
+  "28": {
+   "text": "no conception of God, but only of devils;⁵ and, further, that the Maritime"
+  },
+  "29": {
+   "text": "Koryak worship as a deity “Kuˊtkhu” of the Kamchadal.",
+   "native": "Kuˊtkhu",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "58": {
+     "read": "“Kuˊtkhu”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "Dittmar visited the Koryak region in 1852. He was a mining engineer,"
+  },
+  "31": {
+   "text": "¹ They were members of the so-called “Kamchatka Expedition,” which lasted from 1733 to 1743."
+  },
+  "32": {
+   "text": "² Steller, p. 277."
+  },
+  "33": {
+   "text": "³ Ibid., Plates a-c, opp. p. 284."
+  },
+  "34": {
+   "text": "⁴ Krasheninnikoff, II, p. 217."
+  },
+  "35": {
+   "text": "⁵ Ibid., p. 214."
+  },
+  "36": {
+   "text": "[13]"
+  }
+ }
+}

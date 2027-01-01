@@ -1,0 +1,121 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "46 JOCHELSON, THE KORYAK.",
+   "as_printed": {
+    "KORYAK.": "period printed after KORYAK"
+   },
+   "second": {
+    "86": {
+     "read": "KORYAK.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "34": {
+     "read": "46 JOCHELSON, THE",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "1": {
+   "text": "It is worn around the neck. It consists of a thong braided together with"
+  },
+  "2": {
+   "text": "reindeer-hair, and beads strung on it. Sometimes a guardian representing a"
+  },
+  "3": {
+   "text": "human figure or some animal is appended to such an amulet (Fig. 17, b)."
+  },
+  "4": {
+   "text": "Tattooing, so far as it is not done as a matter of fashion, is also to be"
+  },
+  "5": {
+   "text": "classed with amulets. Aching parts of the body are tattooed in order to drive"
+  },
+  "6": {
+   "text": "away the pain. Tattooing is thus made to serve as an amulet or guardian."
+  },
+  "7": {
+   "text": "The design of the tattooing frequently represents a human figure. The method"
+  },
+  "8": {
+   "text": "of tattooing is the following. Pounded charcoal is mixed with oil. A thin"
+  },
+  "9": {
+   "text": "sinew thread twisted with a woman’s hair is blackened in it, and then, by"
+  },
+  "10": {
+   "text": "means of a fine needle, is drawn through the skin. This kind of tattooing is"
+  },
+  "11": {
+   "text": "called g̣etɪˊplɪn (“pierced”). It is practised on women as well as on men: while",
+   "native": "g̣etɪˊplɪn",
+   "resolved": "g̣ = g+U+0323 | ɪ = U+026A | ˊ = U+02CA",
+   "meaning": {
+    "g̣etɪˊplɪn": "pierced"
+   },
+   "second": {
+    "14": {
+     "read": "g̣etɪˊplɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "tattooing as an adornment is practised on women only, and is called lōᵋ-keˊle",
+   "native": "lōᵋ-keˊle",
+   "resolved": "ō = o+U+0304 | ᵋ = U+1D4B | ˊ = U+02CA",
+   "meaning": {
+    "lōᵋ-keˊle": "face-painting"
+   },
+   "doubt": {
+    "lōᵋ-keˊle": "superscript may be ᵉ (modifier letter small e) rather than ᵋ (modifier letter small open e)"
+   },
+   "second": {
+    "94": {
+     "read": "lōᵋ-keˊle",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "(“face-painting”). Some women tattoo the face as a charm against barrenness."
+  },
+  "14": {
+   "text": "The method of charming amulets and making incantations will be dis-"
+  },
+  "15": {
+   "text": "cussed more fully in the next chapter.¹"
+  },
+  "16": {
+   "text": "GENERAL REMARKS. — We have seen that the majority of the guardians"
+  },
+  "17": {
+   "text": "are family deities. Only the guardian of the habitation has a tendency to"
+  },
+  "18": {
+   "text": "become a village protectors. On the other hand, only amulets against diseases,"
+  },
+  "19": {
+   "text": "and a certain kind of tattooing, figure as guardians of individuals. All the"
+  },
+  "20": {
+   "text": "other guardians are closely connected with the household fireplace and the"
+  },
+  "21": {
+   "text": "welfare of the family. They cannot be transferred into a family of strangers;"
+  },
+  "22": {
+   "text": "but they may be temporarily engaged by one or another of the members of"
+  },
+  "23": {
+   "text": "the family."
+  },
+  "24": {
+   "text": "¹ See pp. 59-64."
+  }
+ }
+}

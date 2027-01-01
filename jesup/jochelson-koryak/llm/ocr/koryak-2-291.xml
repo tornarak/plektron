@@ -1,0 +1,283 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-291.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-291.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-291" HPOS="1105" VPOS="1118" WIDTH="3551" HEIGHT="5234"><TextLine ID="mz_2-291_l2" HPOS="2276" VPOS="1122" WIDTH="1209" HEIGHT="104" BASELINE="2276 1191 3485 1191" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3472 1122 2293 1122 2276 1131 2276 1191 2276 1226 3485 1226 3485 1191 3485 1126 3472 1122"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l1" HPOS="4434" VPOS="1118" WIDTH="196" HEIGHT="117" BASELINE="4434 1178 4630 1178" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4608 1131 4565 1122 4547 1118 4439 1118 4434 1122 4434 1178 4434 1204 4556 1235 4560 1235 4565 1235 4630 1204 4630 1178 4630 1139 4608 1131"/>
+                        </Shape>
+                        <String CONTENT="627"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l3" HPOS="1313" VPOS="1300" WIDTH="3325" HEIGHT="125" BASELINE="1317 1391 4638 1382" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4179 1300 4174 1300 4036 1321 3984 1300 3979 1300 3975 1300 3971 1300 3966 1300 3927 1326 3684 1326 3632 1300 3628 1300 3624 1300 3515 1321 3446 1300 3442 1300 3437 1300 3216 1321 3160 1300 3156 1300 3151 1300 3034 1321 2982 1300 2978 1300 2973 1300 2969 1300 2865 1326 2791 1304 2787 1304 2783 1304 2484 1326 2315 1304 2310 1304 2184 1326 2124 1304 2119 1304 2115 1304 1998 1326 1929 1304 1924 1304 1920 1304 1673 1326 1361 1304 1356 1304 1352 1304 1348 1304 1313 1321 1317 1391 1317 1425 4634 1417 4638 1382 4625 1317 4226 1321 4183 1300 4179 1300"/>
+                        </Shape>
+                        <String CONTENT="Of bone tools, the following, besides those already mentioned, are still"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l4" HPOS="1109" VPOS="1447" WIDTH="3529" HEIGHT="95" BASELINE="1114 1512 4638 1503" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 1512 1114 1542 4634 1534 4638 1503 4630 1447 1109 1447 1114 1512"/>
+                        </Shape>
+                        <String CONTENT="in use: an axe of bone of whale, with which bark is peeled from trees to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l5" HPOS="1109" VPOS="1551" WIDTH="3534" HEIGHT="130" BASELINE="1114 1638 4643 1625" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 1638 1114 1681 2358 1659 3437 1676 3442 1676 3611 1655 4604 1672 4608 1672 4612 1672 4617 1672 4643 1651 4643 1625 4634 1551 2289 1551 2284 1551 2085 1573 1244 1555 1239 1555 1109 1577 1114 1638"/>
+                        </Shape>
+                        <String CONTENT="get gum, and with which sods are cut for covering the walls and roofs of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l6" HPOS="1114" VPOS="1689" WIDTH="3524" HEIGHT="96" BASELINE="1114 1750 4638 1750" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 1750 1114 1785 4638 1785 4638 1750 4638 1689 1114 1689 1114 1750"/>
+                        </Shape>
+                        <String CONTENT="underground houses;¹ a marline-spike (Fig. 151), which is indispensable on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l7" HPOS="1105" VPOS="1798" WIDTH="3533" HEIGHT="104" BASELINE="1109 1863 4638 1871" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 1863 1105 1893 4630 1902 4638 1871 4630 1798 1109 1798 1109 1863"/>
+                        </Shape>
+                        <String CONTENT="account of the extended use of lashings; bone combs² for combing sacrificial"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l8" HPOS="1109" VPOS="1906" WIDTH="3529" HEIGHT="130" BASELINE="1114 1997 4638 1984" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 1997 1114 2036 4634 2014 4638 1984 4630 1928 3463 1906 3459 1906 3455 1906 3390 1928 2358 1910 2354 1910 1109 1936 1114 1997"/>
+                        </Shape>
+                        <String CONTENT="grass; and plant-stems for technical purposes. In the absence of iron, toggles"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l9" HPOS="1105" VPOS="2032" WIDTH="3533" HEIGHT="113" BASELINE="1109 2114 4638 2101" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 2114 1109 2145 4634 2136 4638 2101 4630 2045 1244 2032 1239 2032 1105 2054 1109 2114"/>
+                        </Shape>
+                        <String CONTENT="and swivels for the dog-harness are made even now of bone or antler. For"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l10" HPOS="1114" VPOS="3943" WIDTH="3537" HEIGHT="130" BASELINE="1118 4034 4651 4016" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 3977 1118 4034 1118 4060 3689 4073 3693 4073 4556 4068 4560 4068 4651 4042 4651 4016 4643 3956 2002 3943 1998 3943 1118 3969 1114 3977"/>
+                        </Shape>
+                        <String CONTENT="making bone swivels, a ring made of the bone of a mountain-sheep is placed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l11" HPOS="1114" VPOS="4073" WIDTH="3533" HEIGHT="108" BASELINE="1118 4151 4647 4138" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 4151 1118 4181 4643 4168 4647 4138 4634 4073 1114 4081 1118 4151"/>
+                        </Shape>
+                        <String CONTENT="in boiling water, in which it expands and softens. Through this is passed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l12" HPOS="1114" VPOS="4190" WIDTH="3529" HEIGHT="113" BASELINE="1118 4272 4643 4255" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 4272 1118 4303 4638 4290 4643 4255 4634 4199 1148 4190 1144 4190 1140 4190 1135 4190 1114 4203 1118 4272"/>
+                        </Shape>
+                        <String CONTENT="the small head of a bolt, usually cut out of a walrus-tusk. After drying, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l13" HPOS="1118" VPOS="4298" WIDTH="3525" HEIGHT="126" BASELINE="1122 4394 4643 4381" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4394 1122 4424 4638 4411 4643 4381 4634 4320 3468 4298 3463 4298 3459 4298 3411 4320 1170 4307 1166 4307 1161 4307 1118 4324 1122 4394"/>
+                        </Shape>
+                        <String CONTENT="ring contracts around the body of the bolt, and the head cannot come out."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l14" HPOS="1122" VPOS="4415" WIDTH="3404" HEIGHT="130" BASELINE="1127 4506 4526 4493" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 4506 1127 4545 4521 4532 4526 4493 4513 4415 1122 4433 1127 4506"/>
+                        </Shape>
+                        <String CONTENT="Finally may be mentioned the Koryak bone-scraper described by Bogoras.³"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l15" HPOS="1335" VPOS="4537" WIDTH="3312" HEIGHT="138" BASELINE="1339 4623 4647 4615" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 4623 1339 4654 2644 4654 2679 4675 2683 4675 2687 4675 2692 4675 2856 4654 2882 4675 2887 4675 2891 4675 2895 4675 3030 4649 3156 4671 3160 4671 4643 4649 4647 4615 4643 4563 4552 4537 4547 4537 4543 4537 4421 4563 3919 4563 3888 4537 3884 4537 3880 4537 3875 4537 3871 4537 3828 4558 3763 4537 3758 4537 3754 4537 3750 4537 3693 4558 3481 4537 3476 4537 3472 4537 3424 4558 3294 4537 3290 4537 2973 4563 2947 4541 2943 4541 2939 4541 2934 4541 2930 4541 2869 4563 2804 4541 2800 4541 2796 4541 2670 4567 2289 4567 2258 4541 2254 4541 2250 4541 2245 4541 1335 4554 1339 4623"/>
+                        </Shape>
+                        <String CONTENT="WOMAN’S TAILOR-WORK. — All the clothing is made by women. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l16" HPOS="1114" VPOS="4662" WIDTH="3537" HEIGHT="117" BASELINE="1118 4749 4651 4740" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 4749 1118 4779 4647 4771 4651 4740 4643 4684 3030 4662 3026 4662 2869 4684 1287 4667 1283 4667 1114 4688 1118 4749"/>
+                        </Shape>
+                        <String CONTENT="sewing for each family is done by the adult women, but girls from the age"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l17" HPOS="1114" VPOS="4779" WIDTH="3537" HEIGHT="122" BASELINE="1118 4870 4651 4857" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 4870 1118 4901 4647 4888 4651 4857 4643 4801 3485 4779 3481 4779 3476 4779 3472 4779 3442 4801 1187 4788 1183 4788 1179 4788 1114 4810 1118 4870"/>
+                        </Shape>
+                        <String CONTENT="of twelve or thirteen on assist their grown-up relatives. Among the tailor’s"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l18" HPOS="1114" VPOS="4909" WIDTH="3533" HEIGHT="113" BASELINE="1118 4992 4647 4970" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 4992 1118 5022 4643 5009 4647 4970 4638 4909 1153 4909 1148 4909 1144 4909 1140 4909 1114 4922 1118 4992"/>
+                        </Shape>
+                        <String CONTENT="tools, the woman’s knife has already been described.⁴ Next, the needle and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l19" HPOS="1114" VPOS="5018" WIDTH="3537" HEIGHT="121" BASELINE="1118 5109 4651 5096" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 5109 1118 5139 4647 5126 4651 5096 4643 5039 3502 5018 3498 5018 3494 5018 3446 5039 1248 5026 1244 5026 1114 5048 1118 5109"/>
+                        </Shape>
+                        <String CONTENT="cutting-board should be mentioned. At present only imported steel needles"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l20" HPOS="1114" VPOS="5135" WIDTH="3524" HEIGHT="125" BASELINE="1118 5230 4638 5217" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 5230 1118 5260 4634 5252 4638 5217 4630 5156 3658 5135 3654 5135 3455 5156 2536 5139 2531 5139 1114 5165 1118 5230"/>
+                        </Shape>
+                        <String CONTENT="are used. For sewing heavy skin clothing, only long thick needles are used."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l21" HPOS="1118" VPOS="5252" WIDTH="3529" HEIGHT="130" BASELINE="1122 5351 4647 5334" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5351 1122 5382 4643 5369 4647 5334 4638 5273 3767 5252 3763 5252 3758 5252 3684 5273 2002 5260 1998 5260 1994 5260 1946 5286 1118 5286 1122 5351"/>
+                        </Shape>
+                        <String CONTENT="Special preference is given by the women to sailor’s needles, with which they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l22" HPOS="1118" VPOS="5377" WIDTH="3529" HEIGHT="122" BASELINE="1122 5464 4647 5455" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5464 1122 5499 4643 5490 4647 5455 4638 5399 2891 5377 2887 5377 2882 5377 2878 5377 2852 5399 1387 5382 1382 5382 1118 5403 1122 5464"/>
+                        </Shape>
+                        <String CONTENT="can pierce more easily than with round needles the thick skins used in winter"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l23" HPOS="1114" VPOS="5516" WIDTH="3537" HEIGHT="121" BASELINE="1118 5585 4651 5572" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 5585 1118 5616 2171 5637 2176 5637 2410 5611 3342 5633 3346 5633 3351 5633 3411 5611 4491 5629 4495 5629 4647 5603 4651 5572 4638 5516 1114 5525 1118 5585"/>
+                        </Shape>
+                        <String CONTENT="for the inner sleeping-tents and the large outer tents. The cutting-boards"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l24" HPOS="1122" VPOS="5646" WIDTH="3525" HEIGHT="95" BASELINE="1122 5707 4647 5707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5707 1122 5737 4643 5741 4647 5707 4647 5646 1122 5646 1122 5707"/>
+                        </Shape>
+                        <String CONTENT="are made in different sizes. For the most part, they are plain alder, poplar,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l25" HPOS="1322" VPOS="5854" WIDTH="3334" HEIGHT="91" BASELINE="1326 5915 4656 5906" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1326 5915 1326 5945 4656 5936 4656 5906 4643 5854 1322 5858 1326 5915"/>
+                        </Shape>
+                        <String CONTENT="¹ It is curious to note that the bone axes that I have seen were mounted on a wooden handle, with the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l26" HPOS="1118" VPOS="5932" WIDTH="3529" HEIGHT="95" BASELINE="1122 5993 4647 5984" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5993 1122 6027 4643 6019 4647 5984 4634 5932 1118 5936 1122 5993"/>
+                        </Shape>
+                        <String CONTENT="edge of the blade parallel to the handle, like iron axes, and not like adzes, as was formerly done. Thus, in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l27" HPOS="1122" VPOS="6014" WIDTH="3529" HEIGHT="91" BASELINE="1127 6075 4651 6066" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 6075 1127 6105 4651 6097 4651 6066 4638 6014 1122 6019 1127 6075"/>
+                        </Shape>
+                        <String CONTENT="epoch of the transition from stone to metal is found not only the tendency to give metal tools the shape of tools of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l28" HPOS="1122" VPOS="6092" WIDTH="3404" HEIGHT="96" BASELINE="1127 6149 4526 6157" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 6149 1122 6183 4517 6188 4526 6157 4521 6101 1127 6092 1127 6149"/>
+                        </Shape>
+                        <String CONTENT="stone or bone, but also the contrary tendency to adopt for bone or stone tools the forms of imported iron tools."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l29" HPOS="1322" VPOS="6166" WIDTH="867" HEIGHT="100" BASELINE="1326 6222 2189 6231" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1326 6222 1322 6253 2180 6266 2189 6231 2184 6175 1326 6166 1326 6222"/>
+                        </Shape>
+                        <String CONTENT="² See Part I, Fig. 42, p. 97."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l30" HPOS="1322" VPOS="6257" WIDTH="2215" HEIGHT="95" BASELINE="1322 6309 3537 6309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1322 6309 1322 6352 3537 6352 3537 6309 3537 6257 1322 6257 1322 6309"/>
+                        </Shape>
+                        <String CONTENT="³ See Bogoras, The Chukchee, Vol. VII of this series, Fig. 147, p. 219."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-291_l31" HPOS="3923" VPOS="6257" WIDTH="455" HEIGHT="87" BASELINE="3923 6309 4378 6309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3923 6309 3923 6344 4378 6344 4378 6309 4378 6257 3923 6257 3923 6309"/>
+                        </Shape>
+                        <String CONTENT="⁴ See p. 621."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

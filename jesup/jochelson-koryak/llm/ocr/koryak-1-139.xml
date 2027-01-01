@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-139.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-139.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-139" HPOS="1279" VPOS="1054" WIDTH="3546" HEIGHT="5387"><TextLine ID="mz_1-139_l1" HPOS="2441" VPOS="1054" WIDTH="1221" HEIGHT="104" BASELINE="2441 1120 3662 1120" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3650 1058 3641 1054 2441 1054 2441 1120 2441 1158 3662 1158 3662 1120 3662 1116 3650 1058"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l2" HPOS="4687" VPOS="1070" WIDTH="46" HEIGHT="117" BASELINE="4687 1145 4733 1145" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4729 1083 4687 1070 4687 1145 4687 1187 4733 1179 4733 1145 4733 1083 4729 1083"/>
+                        </Shape>
+                        <String CONTENT="97"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l3" HPOS="1279" VPOS="1266" WIDTH="3529" HEIGHT="100" BASELINE="1279 1333 4808 1333" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1279 1333 1279 1366 4808 1366 4808 1333 4804 1266 1279 1270 1279 1333"/>
+                        </Shape>
+                        <String CONTENT="along the bank of the Paren River were stakes driven into the snow, with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l4" HPOS="1283" VPOS="1375" WIDTH="3529" HEIGHT="116" BASELINE="1287 1458 4812 1450" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 1458 1287 1491 4808 1483 4812 1450 4804 1379 1320 1375 1316 1375 1312 1375 1308 1375 1283 1387 1287 1458"/>
+                        </Shape>
+                        <String CONTENT="dogs hanging on them, their muzzles pointing upward and the ventral side of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l5" HPOS="1283" VPOS="1495" WIDTH="3525" HEIGHT="134" BASELINE="1283 1579 4808 1579" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1283 1579 1283 1604 1645 1629 1650 1629 1654 1629 1733 1608 1958 1629 1962 1629 2062 1608 2700 1608 2745 1629 2750 1629 2754 1629 2925 1608 3262 1608 3295 1629 3300 1629 3304 1629 3308 1629 4583 1608 4762 1629 4766 1629 4770 1629 4775 1629 4808 1608 4808 1579 4808 1520 4654 1495 4650 1495 4466 1516 3841 1495 3837 1495 3833 1495 3829 1495 3800 1520 3491 1520 3412 1495 3408 1495 3404 1495 3229 1516 3020 1495 3016 1495 2916 1516 2708 1495 2704 1495 2700 1495 2695 1495 2662 1516 2554 1495 2550 1495 2545 1495 2470 1516 2383 1495 2379 1495 2375 1495 2370 1495 2366 1495 2337 1520 1975 1520 1787 1495 1783 1495 1779 1495 1725 1516 1504 1495 1500 1495 1495 1495 1437 1516 1329 1495 1325 1495 1320 1495 1283 1512 1283 1579"/>
+                        </Shape>
+                        <String CONTENT="the body facing east. In the light of the spring sun, this long row of dog-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l6" HPOS="1279" VPOS="1608" WIDTH="3525" HEIGHT="121" BASELINE="1283 1700 4804 1691" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1283 1700 1283 1729 4800 1729 4804 1691 4795 1633 4616 1608 4612 1608 4487 1633 4083 1633 4037 1608 4033 1608 4029 1608 4025 1608 4020 1608 3991 1633 3766 1633 3550 1608 3545 1608 3354 1629 3254 1608 3250 1608 3133 1629 3045 1608 3041 1608 3037 1608 2912 1633 2866 1612 2862 1612 2858 1612 2075 1633 2041 1612 2037 1612 2033 1612 1800 1612 1795 1612 1679 1633 1466 1612 1462 1612 1279 1637 1283 1700"/>
+                        </Shape>
+                        <String CONTENT="sacrifices offered a queer and sad sight. Part of this row is represented on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l7" HPOS="1287" VPOS="1733" WIDTH="3521" HEIGHT="133" BASELINE="1287 1816 4808 1816" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 1816 1287 1841 1720 1866 1725 1866 1729 1866 1791 1845 1904 1866 1908 1866 2020 1845 3029 1845 3216 1866 3220 1866 4808 1845 4808 1816 4808 1758 4612 1733 4379 1733 4375 1733 4370 1733 4366 1733 4337 1754 4183 1733 4179 1733 4175 1733 4116 1754 4004 1733 4000 1733 3179 1754 3070 1733 3066 1733 3062 1733 3000 1754 2854 1733 2850 1733 2845 1733 2841 1733 2808 1758 2616 1758 2558 1733 2554 1733 2550 1733 2441 1754 2362 1733 2358 1733 2354 1733 2350 1733 2345 1733 2312 1754 2245 1733 2241 1733 2237 1733 2233 1733 2229 1733 2200 1758 1991 1758 1825 1733 1820 1733 1816 1733 1812 1733 1783 1758 1520 1758 1287 1733 1287 1816"/>
+                        </Shape>
+                        <String CONTENT="Plate VIII, Fig. 2. I found out that the greater part of the dogs had been"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l8" HPOS="1283" VPOS="1862" WIDTH="3525" HEIGHT="121" BASELINE="1287 1929 4808 1937" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 1929 1283 1958 3708 1983 3712 1983 4804 1962 4808 1937 4804 1870 1287 1862 1287 1929"/>
+                        </Shape>
+                        <String CONTENT="killed by the drivers of the sledges which I had hired, in gratitude for their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l9" HPOS="1283" VPOS="1987" WIDTH="3529" HEIGHT="100" BASELINE="1287 2050 4812 2058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 2050 1283 2079 4804 2087 4812 2058 4808 1995 1287 1987 1287 2050"/>
+                        </Shape>
+                        <String CONTENT="safe return from the Russian settlement Gishiginsk, and to guard their village"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l10" HPOS="1279" VPOS="2091" WIDTH="3533" HEIGHT="117" BASELINE="1283 2183 4812 2175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1283 2183 1283 2208 4808 2204 4812 2175 4804 2116 4629 2091 4625 2091 4620 2091 4570 2112 3487 2091 3483 2091 3041 2116 2887 2095 2883 2095 2345 2116 2195 2095 2191 2095 2187 2095 2095 2116 1954 2095 1950 2095 1816 2116 1687 2095 1683 2095 1679 2095 1620 2116 1445 2095 1441 2095 1279 2120 1283 2183"/>
+                        </Shape>
+                        <String CONTENT="against the spirit of measles, which a year previous had come to them from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l11" HPOS="1283" VPOS="2212" WIDTH="3529" HEIGHT="117" BASELINE="1283 2300 4812 2300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1283 2300 1283 2329 4812 2329 4812 2300 4812 2237 4687 2212 4683 2212 4570 2233 4462 2212 4458 2212 4454 2212 4395 2233 4287 2212 4283 2212 3333 2233 3279 2212 3275 2212 3270 2212 3104 2233 3004 2212 3000 2212 2833 2233 2687 2212 2683 2212 2679 2212 2675 2212 2641 2237 2233 2237 2112 2212 2108 2212 2104 2212 2100 2212 2066 2237 1712 2237 1520 2212 1516 2212 1512 2212 1508 2212 1475 2233 1333 2212 1329 2212 1325 2212 1283 2233 1283 2300"/>
+                        </Shape>
+                        <String CONTENT="that little town. Since every driver charged me but six rubles¹ for the drive"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l12" HPOS="1283" VPOS="2329" WIDTH="2758" HEIGHT="129" BASELINE="1287 2412 4041 2420" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 2412 1283 2437 1300 2454 1300 2458 1304 2458 1308 2458 1312 2458 4037 2441 4041 2420 4041 2354 4008 2333 4004 2333 4000 2333 3995 2333 3891 2354 3345 2333 3341 2333 3195 2354 3145 2333 3141 2333 3137 2333 3133 2333 3129 2333 3095 2358 2745 2358 2666 2329 2662 2329 2658 2329 2654 2329 2600 2354 2316 2354 2279 2329 2275 2329 2270 2329 2266 2329 2116 2354 1933 2354 1908 2329 1904 2329 1900 2329 1895 2329 1891 2329 1837 2350 1658 2329 1654 2329 1287 2345 1287 2412"/>
+                        </Shape>
+                        <String CONTENT="to Gishiga, the sacrifice cost him more than he had earned."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l13" HPOS="1487" VPOS="2475" WIDTH="3325" HEIGHT="91" BASELINE="1487 2533 4812 2533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 2533 1487 2566 4812 2566 4812 2533 4812 2475 1487 2475 1487 2533"/>
+                        </Shape>
+                        <String CONTENT="Of course, from their own point of view, the Koryak have just as much"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l14" HPOS="1279" VPOS="2570" WIDTH="3533" HEIGHT="117" BASELINE="1283 2662 4812 2654" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1283 2662 1283 2687 4808 2679 4812 2654 4804 2595 3245 2570 3241 2570 3129 2591 3050 2570 3045 2570 3041 2570 3037 2570 2937 2595 2816 2575 2812 2575 2808 2575 2737 2595 2637 2575 2633 2575 2295 2595 2108 2575 2104 2575 2100 2575 2037 2595 1858 2575 1854 2575 1654 2595 1587 2575 1583 2575 1579 2575 1575 2575 1520 2595 1329 2575 1325 2575 1320 2575 1316 2575 1279 2591 1283 2662"/>
+                        </Shape>
+                        <String CONTENT="right to sacrifice their dogs for the sake of their own welfare as we have to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l15" HPOS="1287" VPOS="2708" WIDTH="3525" HEIGHT="104" BASELINE="1287 2779 4812 2779" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 2779 1287 2812 4812 2812 4812 2779 4812 2716 1287 2708 1287 2779"/>
+                        </Shape>
+                        <String CONTENT="kill cattle to support our existence; but I never felt so sad on account of human"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l16" HPOS="1279" VPOS="2808" WIDTH="3533" HEIGHT="133" BASELINE="1283 2891 4812 2900" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1283 2891 1279 2920 1325 2941 1329 2941 1333 2941 4808 2925 4812 2900 4808 2837 4604 2812 4600 2812 2904 2829 2845 2808 2841 2808 2837 2808 2833 2808 2758 2829 2616 2808 2612 2808 2495 2833 2025 2833 1995 2808 1991 2808 1987 2808 1983 2808 1979 2808 1887 2833 1591 2833 1545 2808 1541 2808 1537 2808 1283 2825 1283 2891"/>
+                        </Shape>
+                        <String CONTENT="delusions as when, approaching the settlement, I suddenly saw several dozen"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l17" HPOS="1287" VPOS="2933" WIDTH="2363" HEIGHT="112" BASELINE="1287 3016 3650 3016" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 3016 1287 3045 3650 3045 3650 3016 3650 2958 3483 2958 3462 2937 3462 2933 3458 2933 3454 2933 3450 2933 3445 2933 3383 2954 2987 2933 2983 2933 2979 2933 2933 2954 2870 2933 2866 2933 2862 2933 2858 2933 2812 2954 2712 2933 2708 2933 2591 2954 2570 2937 2570 2933 2566 2933 2562 2933 2329 2933 2325 2933 2320 2933 2279 2954 2020 2933 2016 2933 2012 2933 2008 2933 2008 2937 1987 2958 1795 2958 1683 2933 1679 2933 1479 2954 1429 2933 1425 2933 1420 2933 1287 2954 1287 3016"/>
+                        </Shape>
+                        <String CONTENT="stakes with needlessly killed animals hung to them."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l18" HPOS="1491" VPOS="3045" WIDTH="3325" HEIGHT="138" BASELINE="1495 3137 4816 3129" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 3137 1495 3162 2379 3183 2383 3183 2629 3162 2795 3183 2800 3183 3116 3179 3120 3179 3125 3179 3162 3158 3616 3158 3654 3179 3658 3179 3662 3179 3666 3179 4812 3158 4816 3129 4812 3070 4716 3045 4712 3045 4708 3045 4704 3045 4658 3066 4383 3045 4379 3045 4375 3045 4370 3045 4341 3070 4075 3070 4029 3045 4025 3045 4020 3045 4016 3045 3933 3070 3454 3070 3304 3045 3300 3045 3295 3045 3233 3066 3187 3045 3183 3045 3179 3045 3175 3045 3170 3045 3137 3070 2562 3050 2558 3050 2325 3070 2191 3050 2187 3050 2075 3070 1958 3050 1954 3050 1950 3050 1870 3070 1800 3050 1795 3050 1791 3050 1787 3050 1733 3070 1529 3050 1525 3050 1520 3050 1516 3050 1491 3066 1495 3137"/>
+                        </Shape>
+                        <String CONTENT="Only in the village of Big Itkana had I an opportunity to witness the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l19" HPOS="1287" VPOS="3195" WIDTH="3529" HEIGHT="96" BASELINE="1287 3254 4816 3254" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 3254 1287 3291 4816 3291 4816 3254 4816 3195 1287 3195 1287 3254"/>
+                        </Shape>
+                        <String CONTENT="offering of bloody sacrifices to the kalaks representing guardians of the settle-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l20" HPOS="1291" VPOS="3291" WIDTH="2184" HEIGHT="142" BASELINE="1291 3379 3475 3379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 3379 1291 3408 1550 3408 1570 3425 1570 3429 1575 3429 1579 3429 1583 3429 1741 3408 1875 3429 1879 3429 1883 3429 1970 3408 2033 3429 2037 3429 2041 3429 2045 3429 2087 3408 2108 3429 2112 3429 2116 3429 2120 3429 2125 3429 2212 3408 2262 3429 2266 3429 2270 3433 2416 3433 2416 3429 2420 3429 2425 3429 2425 3425 2445 3408 2945 3408 3037 3429 3041 3429 3045 3429 3179 3408 3270 3429 3275 3429 3279 3429 3283 3429 3358 3408 3429 3429 3433 3429 3437 3429 3441 3429 3445 3429 3475 3408 3475 3379 3475 3312 3433 3291 3429 3291 3425 3291 3420 3291 3416 3291 3358 3316 3220 3291 3216 3291 2912 3316 2691 3291 2687 3291 2683 3291 2633 3316 2516 3291 2512 3291 2508 3291 2504 3291 2462 3320 1950 3320 1787 3291 1783 3291 1779 3291 1775 3291 1737 3316 1587 3291 1583 3291 1579 3291 1575 3291 1575 3295 1550 3320 1291 3320 1291 3379"/>
+                        </Shape>
+                        <String CONTENT="ment (see Fig. 4 p. 37; also Plate IX, Fig. 1)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l21" HPOS="1491" VPOS="3404" WIDTH="3325" HEIGHT="137" BASELINE="1495 3500 4816 3491" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 3500 1495 3529 4808 3541 4816 3491 4812 3429 4758 3404 4754 3404 4750 3404 4745 3404 4741 3404 4708 3425 4429 3404 4425 3404 4420 3404 4416 3404 4387 3429 4095 3429 4050 3404 4045 3404 4041 3404 4037 3404 3979 3425 3929 3404 3925 3404 3920 3404 3804 3425 3758 3404 3754 3404 3750 3404 3641 3425 3595 3404 3591 3404 3587 3404 3433 3425 3379 3404 3375 3404 3370 3404 3191 3425 3162 3404 3158 3404 3154 3404 3150 3404 2908 3429 2041 3408 2037 3408 1829 3429 1700 3408 1695 3408 1691 3408 1616 3429 1533 3408 1529 3408 1525 3408 1520 3408 1516 3408 1491 3425 1495 3500"/>
+                        </Shape>
+                        <String CONTENT="Sacrifices offered to the sacred hills and rocks (apaˊpel, “grandfathers”)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l22" HPOS="1295" VPOS="3558" WIDTH="2730" HEIGHT="87" BASELINE="1295 3616 4025 3616" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 3616 1295 3645 4025 3645 4025 3616 4025 3558 1295 3558 1295 3616"/>
+                        </Shape>
+                        <String CONTENT="— which are regarded as guardians of roads, and protectors"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l23" HPOS="1287" VPOS="3650" WIDTH="2733" HEIGHT="133" BASELINE="1291 3733 4020 3725" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 3733 1291 3762 2170 3783 2175 3783 3329 3758 3350 3775 3350 3779 3354 3779 3358 3779 3362 3783 3625 3783 3625 3779 3729 3758 3750 3775 3750 3779 3754 3779 3758 3779 3762 3783 3991 3783 3991 3779 3995 3779 4000 3779 4000 3775 4020 3754 4020 3725 4012 3670 2654 3650 2650 3650 2645 3650 2583 3670 1366 3654 1362 3654 1358 3654 1287 3675 1291 3733"/>
+                        </Shape>
+                        <String CONTENT="of hunting — are placed on their summits or slopes. These"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l24" HPOS="1287" VPOS="3766" WIDTH="2729" HEIGHT="134" BASELINE="1291 3854 4016 3862" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 3854 1287 3875 1395 3900 1400 3900 4012 3887 4016 3862 4012 3795 3812 3770 3808 3770 3120 3791 3045 3770 3041 3770 3037 3770 3033 3770 3029 3770 3029 3775 3008 3791 2800 3770 2795 3770 2791 3770 2729 3791 2654 3766 2650 3766 2645 3766 2537 3787 2433 3766 2429 3766 2425 3766 2337 3787 2191 3766 2187 3766 2070 3791 1758 3791 1712 3766 1708 3766 1704 3766 1700 3766 1695 3766 1662 3787 1550 3766 1545 3766 1541 3766 1500 3787 1291 3787 1291 3854"/>
+                        </Shape>
+                        <String CONTENT="may be dogs, or antlers of sacrificed reindeer. Plate XI, Fig. 2,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l25" HPOS="1287" VPOS="3895" WIDTH="2733" HEIGHT="117" BASELINE="1291 3983 4020 3975" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 3983 1291 4012 4016 4008 4020 3975 4012 3912 1316 3895 1312 3895 1308 3895 1304 3895 1287 3908 1291 3983"/>
+                        </Shape>
+                        <String CONTENT="(opp. p. 96), represents the sacred hill, situated on the seashore,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l26" HPOS="1287" VPOS="4008" WIDTH="2738" HEIGHT="117" BASELINE="1291 4095 4025 4087" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 4095 1291 4125 4020 4116 4025 4087 4016 4033 3608 4008 3604 4008 3600 4008 3595 4008 3595 4012 3575 4033 3429 4033 3366 4008 3362 4008 3358 4008 3354 4008 3287 4029 3154 4008 3150 4008 3037 4029 2983 4008 2979 4008 2975 4008 2970 4008 2912 4029 2837 4008 2833 4008 2829 4008 2716 4029 2662 4008 2658 4008 2654 4008 2341 4033 1350 4012 1345 4012 1341 4012 1287 4033 1291 4095"/>
+                        </Shape>
+                        <String CONTENT="close to the settlement of Mikino, in the direction of Kamen-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l27" HPOS="1291" VPOS="4154" WIDTH="2734" HEIGHT="91" BASELINE="1291 4216 4025 4216" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 4216 1291 4245 4025 4245 4025 4216 4025 4154 1291 4154 1291 4216"/>
+                        </Shape>
+                        <String CONTENT="skoye. One of my drivers told me that this “grandfather” was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l28" HPOS="1291" VPOS="4275" WIDTH="2734" HEIGHT="91" BASELINE="1291 4333 4025 4333" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 4333 1291 4366 4025 4366 4025 4333 4025 4275 1291 4275 1291 4333"/>
+                        </Shape>
+                        <String CONTENT="very favorable to him. Once, when passing by, he had thrown"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l29" HPOS="1291" VPOS="4370" WIDTH="2729" HEIGHT="134" BASELINE="1295 4458 4020 4450" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 4458 1295 4483 2020 4504 2025 4504 2029 4504 2033 4504 2033 4500 2054 4483 2725 4500 2729 4500 2733 4500 2737 4500 2737 4495 2758 4479 3358 4479 3437 4500 3441 4500 3445 4500 3558 4479 3662 4500 3666 4500 3670 4500 3675 4500 3708 4479 3987 4500 3991 4500 3995 4500 4000 4500 4000 4495 4020 4475 4020 4450 4012 4391 2779 4370 2775 4370 2570 4391 1720 4375 1716 4375 1291 4395 1295 4458"/>
+                        </Shape>
+                        <String CONTENT="a puppy to him, and on his way back he was met by a gray"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l30" HPOS="1287" VPOS="4500" WIDTH="2729" HEIGHT="104" BASELINE="1291 4562 4016 4575" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 4562 1287 4591 4008 4604 4016 4575 4012 4512 1291 4500 1291 4562"/>
+                        </Shape>
+                        <String CONTENT="fox which was running to him, and which he killed with a stick."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l31" HPOS="1500" VPOS="4625" WIDTH="2525" HEIGHT="95" BASELINE="1504 4687 4025 4695" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 4687 1500 4712 4016 4720 4025 4695 4020 4633 1504 4625 1504 4687"/>
+                        </Shape>
+                        <String CONTENT="BLOODLESS SACRIFICES. — Bloodless sacrifices in the form"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l32" HPOS="1283" VPOS="4729" WIDTH="2733" HEIGHT="125" BASELINE="1287 4816 4016 4812" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 4816 1287 4845 4008 4854 4016 4812 4008 4754 3312 4754 3258 4729 3254 4729 3250 4729 3245 4729 3241 4729 3212 4754 2750 4754 2725 4729 2720 4729 2716 4729 2504 4729 2500 4729 2495 4729 2441 4750 2145 4729 2141 4729 2137 4729 2133 4729 2108 4754 1858 4754 1833 4729 1829 4729 1825 4729 1595 4729 1591 4729 1587 4729 1512 4750 1366 4729 1362 4729 1358 4729 1283 4750 1287 4816"/>
+                        </Shape>
+                        <String CONTENT="of sacrificial grass, berries, blubber, meat, tobacco, tea, sugar,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l33" HPOS="1291" VPOS="4875" WIDTH="2734" HEIGHT="91" BASELINE="1291 4933 4025 4933" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 4933 1291 4966 4025 4966 4025 4933 4025 4875 1291 4875 1291 4933"/>
+                        </Shape>
+                        <String CONTENT="and other edibles, also of ornaments, are made to the fire, to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l34" HPOS="1291" VPOS="4991" WIDTH="2738" HEIGHT="109" BASELINE="1291 5050 4029 5050" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 5050 1291 5075 1416 5100 1420 5100 1425 5100 1429 5100 1462 5079 1837 5100 1841 5100 1845 5100 1895 5079 2329 5100 2333 5100 2704 5079 3504 5100 3508 5100 3620 5079 3816 5100 3820 5100 3825 5100 3829 5100 3858 5079 3991 5100 3995 5100 4000 5100 4004 5100 4029 5079 4029 5050 4029 4991 1291 4991 1291 5050"/>
+                        </Shape>
+                        <String CONTENT="the “owners,” to the dead, and to the kalak-idols. Only the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l35" HPOS="1300" VPOS="5104" WIDTH="2729" HEIGHT="104" BASELINE="1300 5166 4029 5179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 5166 1300 5208 4025 5204 4029 5179 4025 5116 1300 5104 1300 5166"/>
+                        </Shape>
+                        <String CONTENT="guardian of the settlement sometimes receives a dog-sacrifice."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l36" HPOS="1300" VPOS="5208" WIDTH="2733" HEIGHT="117" BASELINE="1300 5295 4033 5295" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 5295 1300 5325 4033 5325 4033 5295 4033 5233 3875 5233 3854 5212 3854 5208 3850 5208 3845 5208 3841 5208 3837 5208 3791 5229 3716 5208 3712 5208 3708 5208 3704 5208 3700 5208 3666 5233 3533 5233 3512 5212 3512 5208 3508 5208 3504 5208 3500 5208 3495 5208 3454 5229 3412 5208 3408 5208 3404 5208 3304 5233 2995 5233 2958 5208 2954 5208 2950 5208 2945 5208 2941 5208 2895 5229 2850 5208 2845 5208 2841 5208 2837 5208 2779 5229 2691 5208 2687 5208 2683 5208 2400 5229 2233 5208 2229 5208 2112 5229 1954 5208 1950 5208 1945 5208 1883 5229 1779 5208 1775 5208 1662 5229 1545 5208 1541 5208 1300 5220 1300 5295"/>
+                        </Shape>
+                        <String CONTENT="Besides this, the antlers of wild reindeer are piled up in front"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l37" HPOS="1295" VPOS="5329" WIDTH="2738" HEIGHT="116" BASELINE="1295 5412 4033 5412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 5412 1295 5445 4033 5445 4033 5412 4033 5354 3175 5329 3170 5329 3166 5329 3162 5329 3129 5354 2850 5354 2804 5329 2800 5329 2795 5329 2791 5329 2750 5350 2700 5329 2695 5329 2691 5329 2687 5329 2683 5329 2658 5354 2354 5354 2283 5329 2279 5329 2275 5329 2270 5329 2266 5329 2229 5354 1920 5354 1862 5329 1858 5329 1854 5329 1700 5350 1620 5329 1616 5329 1612 5329 1508 5350 1370 5329 1366 5329 1362 5329 1295 5350 1295 5412"/>
+                        </Shape>
+                        <String CONTENT="of it, since they are also regarded as sacrificial offerings (see"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l38" HPOS="1291" VPOS="5437" WIDTH="850" HEIGHT="146" BASELINE="1295 5533 2141 5525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 5533 1295 5554 1712 5583 1716 5583 1720 5583 1725 5583 1725 5579 1758 5554 1854 5579 1858 5579 1862 5579 2004 5554 2083 5579 2087 5579 2091 5579 2095 5579 2100 5579 2141 5550 2141 5525 2129 5437 1925 5462 1783 5437 1779 5437 1775 5437 1704 5466 1316 5441 1312 5441 1308 5441 1304 5441 1304 5445 1300 5445 1291 5454 1295 5533"/>
+                        </Shape>
+                        <String CONTENT="Plate XII, Fig. 1).²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l39" HPOS="1508" VPOS="5566" WIDTH="2529" HEIGHT="121" BASELINE="1508 5650 4037 5650" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 5650 1508 5687 4037 5687 4037 5650 4037 5591 3879 5566 3875 5566 3775 5587 3725 5566 3720 5566 3716 5566 3604 5587 3491 5566 3487 5566 3483 5566 3479 5566 3445 5591 3075 5591 3025 5566 3020 5566 3016 5566 3012 5566 2966 5591 2695 5591 2625 5566 2620 5566 2616 5566 2612 5566 2608 5566 2575 5587 2512 5566 2508 5566 2504 5566 2500 5566 2495 5566 2495 5570 2475 5591 2216 5591 2083 5566 2079 5566 1970 5587 1950 5570 1950 5566 1945 5566 1941 5566 1708 5566 1704 5566 1700 5566 1629 5587 1541 5566 1537 5566 1533 5566 1529 5566 1525 5566 1508 5579 1508 5650"/>
+                        </Shape>
+                        <String CONTENT="Sacrificial sedge-grass is in use only among the Maritime"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l40" HPOS="1291" VPOS="5683" WIDTH="3534" HEIGHT="133" BASELINE="1295 5766 4825 5775" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4570 5687 4566 5687 4562 5687 4345 5708 4275 5687 4270 5687 4266 5687 4262 5687 4200 5708 4025 5687 4020 5687 3891 5708 3741 5687 3737 5687 3733 5687 3691 5708 3641 5687 3637 5687 3633 5687 3629 5687 3579 5708 2887 5683 2883 5683 2716 5704 2583 5683 2579 5683 2425 5704 2358 5683 2354 5683 2350 5683 2345 5683 2287 5704 2245 5683 2241 5683 2237 5683 2233 5683 2170 5704 1295 5695 1295 5766 1291 5800 1316 5816 1320 5816 1325 5816 1329 5816 4820 5800 4825 5775 4825 5712 4604 5712 4575 5687 4570 5687"/>
+                        </Shape>
+                        <String CONTENT="Koryak. They comb it with a bidentate bone comb (see Fig. 42), which ren-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l41" HPOS="1291" VPOS="5825" WIDTH="3534" HEIGHT="108" BASELINE="1295 5887 4825 5895" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 5887 1291 5912 4816 5933 4825 5895 4820 5833 1295 5825 1295 5887"/>
+                        </Shape>
+                        <String CONTENT="ders it as soft as flax, and make wreaths and necklaces out of it. According"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l42" HPOS="1287" VPOS="5941" WIDTH="3533" HEIGHT="109" BASELINE="1291 6008 4820 6020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 6008 1287 6037 4812 6050 4820 6020 4816 5954 1291 5941 1291 6008"/>
+                        </Shape>
+                        <String CONTENT="to Kraheninnikoff, the Kamchadal used sacrificial grass for the same purpose."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l43" HPOS="1508" VPOS="6108" WIDTH="3312" HEIGHT="104" BASELINE="1512 6162 4820 6179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1512 6162 1508 6195 4812 6212 4820 6179 4816 6125 1512 6108 1512 6162"/>
+                        </Shape>
+                        <String CONTENT="¹ The distance between Paren and Gishiginsk is a hundred and fifty verst, or ninety-nine English miles."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l44" HPOS="1504" VPOS="6191" WIDTH="579" HEIGHT="96" BASELINE="1508 6245 2083 6258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 6245 1504 6275 2075 6287 2083 6258 2079 6204 1508 6191 1508 6245"/>
+                        </Shape>
+                        <String CONTENT="² See also p. 37."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-139_l45" HPOS="1295" VPOS="6345" WIDTH="1342" HEIGHT="96" BASELINE="1300 6408 2637 6400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 6408 1300 6441 2637 6437 2637 6400 2625 6345 1295 6350 1300 6408"/>
+                        </Shape>
+                        <String CONTENT="13—JESUP NORTH PACIFIC EXPED., VOL. VI."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

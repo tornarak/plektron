@@ -1,0 +1,157 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "491",
+   "second": {
+    "50": {
+     "read": "491",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "2": {
+   "text": "some of the characteristics of the Koryak. The herd, though, consists mostly"
+  },
+  "3": {
+   "text": "of reindeer trained as riding and pack animals, but they are not let out"
+  },
+  "4": {
+   "text": "by their owners. Like the Koryak, the Gishiga Tungus have not advanced"
+  },
+  "5": {
+   "text": "beyond barter. The poor Tungus, in exchange for squirrel-skins and other"
+  },
+  "6": {
+   "text": "products of the chase, receive from their rich fellow-tribesmen riding-reindeer,"
+  },
+  "7": {
+   "text": "meat, and skins for clothing. The reindeer-management of a wealthy Tungus"
+  },
+  "8": {
+   "text": "in the territory of Yakutsk resembles that of the Yakut reindeer-breeder."
+  },
+  "9": {
+   "text": "The type of the Yakut reindeer-management is the very opposite of that"
+  },
+  "10": {
+   "text": "of the Koryak. The profits from a Yakut herd are not derived from the"
+  },
+  "11": {
+   "text": "sale or barter of meat and reindeer-skins, but from the use of the animals"
+  },
+  "12": {
+   "text": "for transportation. The wealthy Yakut uses his reindeer for carrying mer-"
+  },
+  "13": {
+   "text": "chandise all over the northern part of the province of Yakutsk, taking furs"
+  },
+  "14": {
+   "text": "from the northern districts down to the Aldan River in the south, or to the"
+  },
+  "15": {
+   "text": "Lena River in the west (where steamers ply in summer). He takes contracts"
+  },
+  "16": {
+   "text": "for carrying the mail, and supplies the post-stations on the main and branch"
+  },
+  "17": {
+   "text": "roads with reindeer and drivers. The Koryak reindeer are not adapted to"
+  },
+  "18": {
+   "text": "such use. Besides, the Yakut population in the north is greater, trade is"
+  },
+  "19": {
+   "text": "more considerable, and intercourse between different parts of the territory is"
+  },
+  "20": {
+   "text": "livelier, than in the Koryak territory. In the latter the Russian merchants"
+  },
+  "21": {
+   "text": "use dogs almost exclusively in carrying their goods, and hire their drivers"
+  },
+  "22": {
+   "text": "mainly in Russian settlements."
+  },
+  "23": {
+   "text": "The Kolyma merchants tried to avoid the transportation of goods from"
+  },
+  "24": {
+   "text": "Yakutsk, or, by the recently opened trail, from Ola, by employing Chukchee"
+  },
+  "25": {
+   "text": "breeders with their reindeer-sledges to bring merchandise from Gishiga to"
+  },
+  "26": {
+   "text": "Kolymsk. Owing to their low standard of life, the Chukchee charge an"
+  },
+  "27": {
+   "text": "insignificant price; and this method has proved cheap, but unreliable and"
+  },
+  "28": {
+   "text": "slow.¹ The Chukchee made the trip in their usual fashion, travelling with"
+  },
+  "29": {
+   "text": "their families and herds, and making about seven miles a day, so that the"
+  },
+  "30": {
+   "text": "trip from Gishiga to Sredne Kolymsk took them about five months. The Yakut"
+  },
+  "31": {
+   "text": "reindeer would cover the same distance with the same freight in from twenty-"
+  },
+  "32": {
+   "text": "five to thirty days."
+  },
+  "33": {
+   "text": "Comparing further the two types of use of the reindeer, — that of the"
+  },
+  "34": {
+   "text": "Yakut and that of the Koryak, — we find that the respective uses made of"
+  },
+  "35": {
+   "text": "the herds generally determine the great differences between the methods of"
+  },
+  "36": {
+   "text": "training, composition, value, and profit from the herds."
+  },
+  "37": {
+   "text": "As already stated, the Yakut originally obtained their reindeer from the",
+   "note": "comma-shaped speck in the left margin just before the paragraph indent, outside the text",
+   "class": "artifact"
+  },
+  "38": {
+   "text": "Tungus, but they have greatly improved the Tungus breed. At present the"
+  },
+  "39": {
+   "text": "Yakut reindeer is larger not only than that of the Koryak-Chukchee, but"
+  },
+  "40": {
+   "text": "¹ The first year the Chukchee received from the merchant who hired them two bricks of tea (according to"
+  },
+  "41": {
+   "text": "Gishiga prices, fifty cents) for each sledge drawn by one reindeer for the entire distance from Gishiga to Sredne-"
+  },
+  "42": {
+   "text": "Kolymsk. Each sledge carried one package of brick-tea, weighing five and a half puds (about two hundred pounds)."
+  },
+  "43": {
+   "text": "For the same weight and distance, the Yakut would have charged five rubles per pud, or 27.50 rubles per sledge"
+  },
+  "44": {
+   "text": "(about $13.50).",
+   "second": {
+    "71": {
+     "read": "$13.50).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

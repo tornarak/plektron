@@ -1,0 +1,119 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "68"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "in their festive coats; and all welcome the whale, dancing around the fire that"
+  },
+  "3": {
+   "text": "is brought from the hearth, and is built up outside the house."
+  },
+  "4": {
+   "text": "A man’s embroidered dancing-coat is represented on Plate I, Fig. 2 (opp.",
+   "second": {
+    "80": {
+     "read": "ɪ,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "p. 48). Other parts of dancing-costumes are shown in Figs. 26 and 27."
+  },
+  "6": {
+   "text": "Fig. 26, a shows a doll made by the"
+  },
+  "7": {
+   "text": "Koryak Ḷaḷuˊ from the village of",
+   "native": "Ḷaḷuˊ",
+   "resolved": "Ḷ = L+U+0323 | ḷ = l+U+0323 | uˊ = u+U+02CA",
+   "second": {
+    "29": {
+     "read": "Ḷaḷuˊ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "Kamenskoye, and represents an old"
+  },
+  "9": {
+   "text": "man dressed in a dancing-costume,"
+  },
+  "10": {
+   "text": "and tied around with sacrificial",
+   "second": {
+    "37": {
+     "read": "around",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "11": {
+   "text": "grass; while Fig. 28, a reproduction"
+  },
+  "12": {
+   "text": "of a drawing by the old Koryak"
+  },
+  "13": {
+   "text": "Yulta of the village Kamenskoye,"
+  },
+  "14": {
+   "text": "represents a scene after the capture"
+  },
+  "15": {
+   "text": "of a whale. In the middle, the whale is lying on grass, one side carved. On"
+  },
+  "16": {
+   "text": "the right side of the whale a dog is being sacrificed. Two men are holding"
+  },
+  "17": {
+   "text": "it, — one by the head, the other by the hind part, — and a third is holding"
+  },
+  "18": {
+   "text": "a spear, ready to stab it. On the ground, near this group, is a dog already"
+  },
+  "19": {
+   "text": "slaughtered. Around this central group, men with knives in their hands, and"
+  },
+  "20": {
+   "text": "women, are dancing, forming almost a complete circle. On the upper and"
+  },
+  "21": {
+   "text": "lower parts of the illustration four places are shown at which grass is spread."
+  },
+  "22": {
+   "text": "Usually the straw-like stems of Elymus mollis are used for this purpose. Slices",
+   "second": {
+    "53": {
+     "read": "mollis are",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "21": {
+     "read": "straw-like",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "of whale-meat, represented by a number of vertical lines, are spread on the"
+  },
+  "24": {
+   "text": "grass; and people are standing near them. At the sides of the figure the"
+  },
+  "25": {
+   "text": "owners of the skin boat are seen spreading out the harpoon-lines which were"
+  },
+  "26": {
+   "text": "used in the capture of the whale, and which must be dried."
+  }
+ }
+}

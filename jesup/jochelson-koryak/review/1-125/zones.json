@@ -1,0 +1,10 @@
+{"ref": "1-125",
+ "reviewed": {"file": "mz/zones/koryak-1-125.xml", "bands_sha256": "0f8652b611338da79ebaef898e80d27d4a33de834f6f4bbd92c9c052451d290b",
+              "lines_sha256": "39918aeca81ad8fafeced22ca6a13c886e2eafca1bdf55dd5e38b0ec31b4d3cc"},
+ "bands": 3,
+ "edits": [
+   {"op": "add-line", "x0": 4686, "y0": 1102, "x1": 4780, "y1": 1170,
+    "why": "the folio 93 at the right of the running head is printed on no line (unlined row x 4686-4780, y 1102-1170); a page number in no line is to be put right"}
+ ],
+ "notes": [],
+ "questions": []}

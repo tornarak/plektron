@@ -1,0 +1,13 @@
+{"ref": "1-233",
+ "reviewed": {"file": "mz/zones/koryak-1-233.xml",
+              "bands_sha256": "73f42c60c638c791925de8a860b65b1162a9444d5773dc03ec020ed56e1c3271",
+              "lines_sha256": "6cd45fe41c6b342d7dd88ce535d7b20848d82002a862ac25e68254ad77a8e0e8"},
+ "bands": 4,
+ "edits": [
+   {"op": "split", "line": 27, "label": "MainZone-P",
+    "why": "line 27 'When Wolf learned…' is indented ~70 px from the measure: a new paragraph opens inside the band, so the band splits there (MainZone-P: a paragraph that begins on this page)."},
+   {"op": "absorb", "line": 41, "into": "above",
+    "why": "line 41 'on Topolovka River, April 18, 1901.' is the second line of the 'Told by …' attribution at band 4; the book's convention puts the second line with the first in one MainZone-Other band."}
+ ],
+ "notes": [],
+ "questions": []}

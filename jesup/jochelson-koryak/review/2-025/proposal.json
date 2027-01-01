@@ -1,0 +1,480 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "407"
+  },
+  "2": {
+   "text": "(evidently adapted from the Russian spelling of the name, корякъ), since that",
+   "native": "корякъ",
+   "second": {
+    "80": {
+     "read": "корякъ),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "spelling has been adopted in ethnology."
+  },
+  "4": {
+   "text": "The Koryak themselves have no common tribal name, unless we consider"
+  },
+  "5": {
+   "text": "the word voyeˊmtɪvolaᵋnu or voyeˊmtɪvolu (“people,” “men”) as a name. By",
+   "native": "voyeˊmtɪvolaᵋnu voyeˊmtɪvolu",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B",
+   "meaning": {
+    "voyeˊmtɪvolaᵋnu": "“people,” “men”",
+    "voyeˊmtɪvolu": "“people,” “men”"
+   },
+   "second": {
+    "23": {
+     "read": "voyeˊmtɪvolaᵋnu",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "47": {
+     "read": "voyeˊmtɪvolu",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "this term the Reindeer as well as the Maritime Koryak call themselves, and"
+  },
+  "7": {
+   "text": "it corresponds to the Chukchee oraˊwêlat (“men”). The Maritime Koryak call",
+   "native": "oraˊwêlat",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302",
+   "meaning": {
+    "oraˊwêlat": "“men”"
+   },
+   "language": {
+    "oraˊwêlat": "ckt"
+   },
+   "second": {
+    "48": {
+     "read": "oraˊwêlat",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "themselves, and are called by the Reindeer branch of their tribe, Nᴀˊmᴀḷaᵋn",
+   "native": "Nᴀˊmᴀḷaᵋn",
+   "resolved": "ᴀ = U+1D00 | ˊ = U+02CA | ḷ = l+U+0323 | ᵋ = U+1D4B",
+   "meaning": {
+    "Nᴀˊmᴀḷaᵋn": "an inhabitant of a settlement or village"
+   },
+   "second": {
+    "94": {
+     "read": "Nᴀˊmᴀḷȧᵋn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "(pl., Nᴀˊmᴀḷu), Nᴇˊmᴇlaᵋn (pl., Nᴇˊmᴇḷu), or Nɪˊmɪḷaᵋn (pl., Nɪˊmɪḷu), according",
+   "native": "Nᴀˊmᴀḷu Nᴇˊmᴇlaᵋn Nᴇˊmᴇḷu Nɪˊmɪḷaᵋn Nɪˊmɪḷu",
+   "resolved": "ᴀ = U+1D00 | ˊ = U+02CA | ḷ = l+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B | ɪ = U+026A",
+   "meaning": {
+    "Nᴀˊmᴀḷu": "an inhabitant of a settlement or village",
+    "Nᴇˊmᴇlaᵋn": "an inhabitant of a settlement or village",
+    "Nᴇˊmᴇḷu": "an inhabitant of a settlement or village",
+    "Nɪˊmɪḷaᵋn": "an inhabitant of a settlement or village",
+    "Nɪˊmɪḷu": "an inhabitant of a settlement or village"
+   },
+   "second": {
+    "19": {
+     "read": "Nᴀˊmᴀḷu), Nᴇˊmᴇlaᵋn",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "46": {
+     "read": "Nᴇˊmᴇḷu),",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "62": {
+     "read": "or Nɪˊmɪḷaᵋn",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "82": {
+     "read": "Nɪˊmɪḷu),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "to the different pronunciation of the Koryak dialects. These words signify"
+  },
+  "11": {
+   "text": "“an inhabitant of a settlement or village,” and are from nᴀˊmnᴀm, nᴇˊmnᴇm, or",
+   "native": "nᴀˊmnᴀm nᴇˊmnᴇm",
+   "resolved": "ᴀ = U+1D00 | ˊ = U+02CA | ᴇ = U+1D07",
+   "meaning": {
+    "nᴀˊmnᴀm": "habitation",
+    "nᴇˊmnᴇm": "habitation"
+   },
+   "second": {
+    "85": {
+     "read": "nᴀˊmnᴀm, nᴇˊmnᴇm,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "nɪˊmnɪm (“habitation”). The Maritime Koryak call themselves also Nᴇˊmnᴇmkin",
+   "native": "nɪˊmnɪm Nᴇˊmnᴇmkin",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ᴇ = U+1D07",
+   "meaning": {
+    "nɪˊmnɪm": "habitation"
+   },
+   "second": {
+    "5": {
+     "read": "nɪˊmnɪm",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "93": {
+     "read": "Nᴇˊmnᴇmkin",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "voyeˊmtɪvolaᵋn (“a man from a habitation”) or Aˊñqalaᵋn (“maritime dweller”),",
+   "native": "voyeˊmtɪvolaᵋn Aˊñqalaᵋn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B | ñ = n+U+0303",
+   "meaning": {
+    "voyeˊmtɪvolaᵋn": "a man from a habitation",
+    "Aˊñqalaᵋn": "maritime dweller"
+   },
+   "second": {
+    "9": {
+     "read": "voyeˊmtɪvolaᵋn",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "65": {
+     "read": "Aˊñqalaᵋn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Aˊñqalaᵋn": "a stress mark after the A, plain at 600 dpi; 2-095 prints the word without"
+   }
+  },
+  "14": {
+   "text": "from aˊñqa (“sea”).",
+   "native": "aˊñqa",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "aˊñqa": "sea"
+   },
+   "as_printed": {
+    "aˊñqa": "no final n; scan prints aˊñqa"
+   },
+   "second": {
+    "39": {
+     "read": "aˊñqa",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "According to Steller,¹ the Reindeer Koryak, the nearest neighbors of the"
+  },
+  "16": {
+   "text": "Kamchadal, called the latter Nāmălăn, “since they were dwellers of under-",
+   "native": "Nāmălăn",
+   "resolved": "ā = a+U+0304 | ă = a+U+0306",
+   "meaning": {
+    "Nāmălăn": "an inhabitant of a settlement"
+   },
+   "second": {
+    "44": {
+     "read": "Nāmălăn,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "45": {
+     "read": "Nāmălăn,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "ground houses.” But, as we have seen before, this name means simply “an"
+  },
+  "18": {
+   "text": "inhabitant of a settlement,” for it is evident that Steller’s spelling nāmălăn",
+   "native": "nāmălăn",
+   "resolved": "ā = a+U+0304 | ă = a+U+0306",
+   "meaning": {
+    "nāmălăn": "an inhabitant of a settlement"
+   },
+   "second": {
+    "95": {
+     "read": "nāmălăn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "corresponds to our nᴀˊmᴀḷaᵋn. According to Wrangell,² the ancient inhabitants",
+   "native": "nᴀˊmᴀḷaᵋn",
+   "resolved": "ᴀ = U+1D00 | ˊ = U+02CA | ḷ = l+U+0323 | ᵋ = U+1D4B",
+   "meaning": {
+    "nᴀˊmᴀḷaᵋn": "an inhabitant of a settlement"
+   },
+   "second": {
+    "31": {
+     "read": "nᴀˊmᴀḷaᵋn.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "20": {
+   "text": "of underground houses found by him on the Arctic shore were called by the"
+  },
+  "21": {
+   "text": "Chukchee Namollo or Onkilon; but these names also, it seems to me, are",
+   "native": "Namollo Onkilon",
+   "language": {
+    "Namollo": "ckt",
+    "Onkilon": "ckt"
+   },
+   "second": {
+    "17": {
+     "read": "Namollo",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "34": {
+     "read": "Onkilon;",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "but the incorrectly recorded Chukchee-Koryak words nᴀˊmᴀḷaᵋn and aˊñqalaᵋn,",
+   "native": "nᴀˊmᴀḷaᵋn aˊñqalaᵋn",
+   "resolved": "ᴀ = U+1D00 | ˊ = U+02CA | ḷ = l+U+0323 | ᵋ = U+1D4B | ñ = n+U+0303",
+   "meaning": {
+    "nᴀˊmᴀḷaᵋn": "an inhabitant of a settlement",
+    "aˊñqalaᵋn": "a maritime dweller"
+   },
+   "second": {
+    "74": {
+     "read": "nᴀˊmᴀḷaᵋn",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "93": {
+     "read": "aˊñqalaᵋn,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "signifying “an inhabitant of a settlement” and “a maritime dweller.”³",
+   "second": {
+    "92": {
+     "read": "dweller.”³",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "24": {
+   "text": "The Reindeer Koryak, like the Reindeer Chukchee, are called Čaˊuču",
+   "native": "Čaˊuču",
+   "resolved": "Č = C+U+030C | ˊ = U+02CA | č = c+U+030C",
+   "meaning": {
+    "Čaˊuču": "rich in reindeer"
+   },
+   "second": {
+    "95": {
+     "read": "Čaˊuču",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "(dual, Čaˊučenet; pl., Čaˊučenni). Krasheninnikoff’s assertion,⁴ indorsed since",
+   "native": "Čaˊučenet Čaˊučenni",
+   "resolved": "Č = C+U+030C | ˊ = U+02CA | č = c+U+030C",
+   "second": {
+    "15": {
+     "read": "Čaˊučenet;",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "36": {
+     "read": "Čaˊučenni).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "by other travellers, including Dr. Slunin,⁵ that the Maritime Koryak call"
+  },
+  "27": {
+   "text": "themselves Čaˊuču, and the Reindeer, Tumuˊgutu, is apparently based on a",
+   "native": "Čaˊuču Tumuˊgutu",
+   "resolved": "Č = C+U+030C | ˊ = U+02CA | č = c+U+030C",
+   "meaning": {
+    "Čaˊuču": "rich in reindeer"
+   },
+   "second": {
+    "57": {
+     "read": "Tumuˊgutu,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "20": {
+     "read": "Čaˊuču,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "misunderstanding; for čaˊuču means “rich in reindeer,”⁶ and tumuˊgutu (sing.,",
+   "native": "čaˊuču tumuˊgutu",
+   "resolved": "č = c+U+030C | ˊ = U+02CA",
+   "meaning": {
+    "čaˊuču": "rich in reindeer",
+    "tumuˊgutu": "“comrades,” and “kinsmen, relatives.”"
+   },
+   "second": {
+    "83": {
+     "read": "tumuˊgutu",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "32": {
+     "read": "čaˊuču",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "tuˊmgɪn), “comrades,” and “kinsmen, relatives.”",
+   "native": "tuˊmgɪn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "tuˊmgɪn": "“comrades,” and “kinsmen, relatives.”"
+   },
+   "second": {
+    "7": {
+     "read": "tuˊmgɪn),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "The Chukchee call the Koryak Taˊn˙ñɪtan; and the latter, in turn, call",
+   "native": "Taˊn˙ñɪtan",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ɪ = U+026A",
+   "language": {
+    "Taˊn˙ñɪtan": "ckt"
+   },
+   "second": {
+    "49": {
+     "read": "Taˊn˙ñɪtan;",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "the Chukchee by the same name, with the only difference that the Chukchee"
+  },
+  "32": {
+   "text": "form of the plural, Taˊn˙ñit,⁶ is used in the Koryak language as the dual.",
+   "native": "Taˊn˙ñit",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303",
+   "language": {
+    "Taˊn˙ñit": "kpy"
+   },
+   "second": {
+    "34": {
+     "read": "Taˊn˙ñit,⁶ is",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Taˊn˙ñit": "a dotted i, as printed; 1-362 prints ɪ"
+   }
+  },
+  "33": {
+   "text": "The Koryak plural would be Taˊn˙ñu. The Chukchee has no dual. Accord-",
+   "native": "Taˊn˙ñu",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303",
+   "language": {
+    "Taˊn˙ñu": "kpy"
+   },
+   "second": {
+    "45": {
+     "read": "be Taˊn˙ñu.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "ing to the explanation of the Koryak, taˊnñɪn means “a warrior.” It is curious",
+   "native": "taˊnñɪn",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "taˊnñɪn": "a warrior"
+   },
+   "language": {
+    "taˊnñɪn": "kpy"
+   },
+   "second": {
+    "53": {
+     "read": "taˊnñɪn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "¹ Steller, p. 240."
+  },
+  "36": {
+   "text": "² Wrangell, II, pp. 295, 333."
+  },
+  "37": {
+   "text": "³ From the fact that we find among the Eskimo of northwestern America the same kind of underground"
+  },
+  "38": {
+   "text": "houses as those the ruins of which have been found along the shore of the Arctic Ocean from Cape ErrI or",
+   "resolved": "I = U+0049"
+  },
+  "39": {
+   "text": "Shelagski to Bering Sea, Wrangell draws the conclusion that the former inhabitants of the Arctic shores were"
+  },
+  "40": {
+   "text": "Eskimo. On the same basis, Markham (On the Origin and Migrations of the Greenland Esquimaux, in The Journal"
+  },
+  "41": {
+   "text": "of the Royal Geographical Society, London, 1865, Vol. XXXV, pp. 87-99) draws his conclusion regarding the emi-"
+  },
+  "42": {
+   "text": "gration of the Eskimo from Asia to America. This supposition is quite as groundless as is the assumption that to"
+  },
+  "43": {
+   "text": "the Eskimo alone belong the names which are applied by the Chukchee, as well as by the Koryak, to people in"
+  },
+  "44": {
+   "text": "general living in permanent settlements. (See Chapter IV.)"
+  },
+  "45": {
+   "text": "⁴ Krasheninnikoff, II, p. 6."
+  },
+  "46": {
+   "text": "⁵ Slunin, I, p. 376."
+  },
+  "47": {
+   "text": "⁶ Bogoras, The Chukchee, Vol. VII, of this series, p. 11."
+  },
+  "48": {
+   "text": "52—JESUP NORTH PACIFIC EXPED., VOL. VI, PART 2."
+  }
+ }
+}

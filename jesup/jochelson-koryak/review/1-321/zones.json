@@ -1,0 +1,8 @@
+{"ref": "1-321",
+ "reviewed": {"file": "mz/zones/koryak-1-321.xml", "bands_sha256": "b49ad558fb0d682fd9e1a35844a0d914be973bbd1999ebc2435f5b5dd1827a3b", "lines_sha256": "e492ef338006f99bc628ec0f21f4b522ad2e8195c477e590e987f2b45d24c63d"},
+ "bands": 5,
+ "edits": [
+   {"op": "split", "line": 17, "label": "MainZone-P", "why": "line 17 is indented ~200 px (hpos 1400 vs 1200 for body lines) and opens 'One day Big-Raven said...', a new paragraph; band 3 ran lines 7-34 together as one MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,227 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-284.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-2-284.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-284" HPOS="1209" VPOS="1191" WIDTH="3551" HEIGHT="5244"><TextLine ID="mz_2-284_l1" HPOS="1235" VPOS="1191" WIDTH="217" HEIGHT="109" BASELINE="1235 1252 1452 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 1217 1235 1252 1235 1282 1257 1300 1261 1300 1265 1300 1270 1300 1452 1274 1452 1252 1452 1191 1252 1191 1235 1217"/>
+                        </Shape>
+                        <String CONTENT="620"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-284_l2" HPOS="2393" VPOS="1196" WIDTH="1209" HEIGHT="104" BASELINE="2393 1265 3602 1265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2393 1217 2393 1265 2393 1300 3602 1295 3602 1265 3602 1196 2419 1196 2393 1217"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-284_l3" HPOS="1452" VPOS="1391" WIDTH="3308" HEIGHT="121" BASELINE="1456 1473 4760 1464" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4747 1404 4703 1404 4660 1404 4617 1399 4573 1399 4530 1399 4521 1395 1452 1391 1456 1473 1456 1499 4751 1512 4760 1464 4751 1399 4747 1404"/>
+                        </Shape>
+                        <String CONTENT="Fig. 141 shows a man’s ordinary belt-knife, with a wooden sheath having"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-284_l4" HPOS="1226" VPOS="1495" WIDTH="3534" HEIGHT="125" BASELINE="1231 1590 4760 1581" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 1590 1231 1616 4751 1620 4760 1581 4751 1521 4582 1495 4578 1495 4573 1495 4569 1495 4539 1516 3758 1495 3754 1495 3750 1495 3702 1516 3520 1495 3515 1495 3390 1516 3320 1495 3316 1495 3312 1495 3307 1495 3303 1495 3273 1516 3229 1495 3225 1495 3221 1495 3216 1495 3125 1516 3069 1495 3065 1495 3060 1495 3056 1495 2982 1521 2549 1499 2544 1499 2154 1521 2089 1499 2085 1499 2080 1499 2076 1499 2072 1499 2037 1525 1838 1525 1777 1499 1773 1499 1768 1499 1599 1521 1447 1499 1443 1499 1439 1499 1361 1521 1283 1499 1278 1499 1274 1499 1270 1499 1265 1499 1226 1516 1231 1590"/>
+                        </Shape>
+                        <String CONTENT="tin rims and ears for suspending it on the belt. This knife, like all straight"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-284_l5" HPOS="1235" VPOS="1629" WIDTH="3520" HEIGHT="117" BASELINE="1235 1707 4755 1707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 1707 1235 1741 4751 1746 4755 1707 4755 1638 1235 1629 1235 1707"/>
+                        </Shape>
+                        <String CONTENT="knives, has a thick back. It is called “belt-knife” (itɪˊt-wal or yečeˊtwal), and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-284_l6" HPOS="1231" VPOS="1759" WIDTH="1422" HEIGHT="99" BASELINE="1235 1828 2653 1819" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 1828 1235 1858 2648 1850 2653 1819 2644 1759 1231 1759 1235 1828"/>
+                        </Shape>
+                        <String CONTENT="is used in eating, and for work-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-284_l7" HPOS="1226" VPOS="1854" WIDTH="1431" HEIGHT="126" BASELINE="1231 1949 2657 1936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 1949 1231 1980 2653 1967 2657 1936 2648 1876 2176 1854 2171 1854 2167 1854 2163 1854 2124 1880 1963 1858 1959 1858 1855 1880 1226 1880 1231 1949"/>
+                        </Shape>
+                        <String CONTENT="ing small wooden objects and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-284_l8" HPOS="1226" VPOS="1975" WIDTH="1431" HEIGHT="139" BASELINE="1231 2067 2657 2058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2067 1231 2088 1556 2114 1560 2114 1565 2114 1569 2114 1612 2088 1721 2110 1725 2110 1729 2110 1781 2088 2067 2106 2072 2106 2076 2106 2080 2106 2080 2101 2102 2084 2622 2110 2627 2110 2631 2110 2635 2110 2635 2106 2657 2084 2657 2058 2653 2001 2596 1975 2592 1975 2588 1975 1911 2001 1885 1980 1881 1980 1877 1980 1872 1980 1599 2001 1417 1980 1413 1980 1226 2006 1231 2067"/>
+                        </Shape>
+                        <String CONTENT="carvings in bone. With this"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-284_l9" HPOS="1226" VPOS="2097" WIDTH="1431" HEIGHT="126" BASELINE="1231 2188 2657 2179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2188 1231 2223 2653 2214 2657 2179 2648 2119 2167 2097 2163 2097 1226 2123 1231 2188"/>
+                        </Shape>
+                        <String CONTENT="same knife, sharpened to a keen"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-284_l10" HPOS="1226" VPOS="2218" WIDTH="1431" HEIGHT="117" BASELINE="1226 2305 2657 2305" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 2305 1226 2335 2657 2335 2657 2305 2657 2240 2566 2218 2562 2218 2557 2218 2553 2218 2497 2240 2479 2223 2479 2218 2475 2218 2471 2218 2466 2218 2358 2240 2163 2218 2158 2218 2154 2218 2150 2218 2115 2244 1781 2244 1734 2218 1729 2218 1725 2218 1721 2218 1716 2218 1682 2240 1621 2218 1617 2218 1612 2218 1608 2218 1565 2240 1521 2218 1517 2218 1513 2218 1508 2218 1443 2240 1317 2218 1313 2218 1309 2218 1226 2240 1226 2305"/>
+                        </Shape>
+                        <String CONTENT="edge, hair is cut or shaved,¹ the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-284_l11" HPOS="1222" VPOS="2357" WIDTH="1435" HEIGHT="100" BASELINE="1226 2426 2657 2418" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 2426 1226 2457 2653 2448 2657 2418 2648 2357 1222 2357 1226 2426"/>
+                        </Shape>
+                        <String CONTENT="hair on reindeer-skins designed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-284_l12" HPOS="1218" VPOS="2474" WIDTH="1435" HEIGHT="117" BASELINE="1222 2543 2653 2535" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 2543 1222 2569 1786 2591 1790 2591 1794 2591 1855 2569 1911 2591 1916 2591 1920 2591 1924 2591 1929 2591 1929 2587 1955 2565 2189 2565 2210 2582 2210 2587 2215 2587 2219 2587 2223 2591 2367 2591 2367 2587 2371 2587 2375 2587 2375 2582 2397 2565 2596 2587 2601 2587 2605 2587 2653 2561 2653 2535 2640 2474 1218 2478 1222 2543"/>
+                        </Shape>
+                        <String CONTENT="for clothing is cut and rein-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-284_l13" HPOS="1218" VPOS="2574" WIDTH="1435" HEIGHT="138" BASELINE="1222 2665 2653 2656" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 2665 1222 2691 1604 2712 1608 2712 1612 2712 1617 2712 1651 2691 2648 2691 2653 2656 2644 2595 2397 2574 2393 2574 2388 2574 2384 2574 2384 2578 2362 2600 2219 2600 2171 2574 2167 2574 2163 2574 2046 2595 2002 2574 1998 2574 1994 2574 1989 2574 1924 2600 1816 2578 1812 2578 1434 2600 1257 2578 1252 2578 1248 2578 1244 2578 1218 2595 1222 2665"/>
+                        </Shape>
+                        <String CONTENT="deer are stabbed when killed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-284_l14" HPOS="1218" VPOS="2695" WIDTH="1435" HEIGHT="130" BASELINE="1222 2786 2653 2777" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 2786 1222 2808 2627 2825 2631 2825 2635 2825 2640 2825 2640 2821 2644 2821 2653 2808 2653 2777 2644 2721 2111 2695 2106 2695 2102 2695 2098 2695 2098 2699 2076 2717 1430 2699 1426 2699 1421 2699 1361 2721 1244 2699 1239 2699 1235 2699 1231 2699 1231 2704 1226 2704 1218 2708 1222 2786"/>
+                        </Shape>
+                        <String CONTENT="for food and not intended as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-284_l15" HPOS="1226" VPOS="2816" WIDTH="1418" HEIGHT="139" BASELINE="1226 2903 2644 2903" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 2903 1226 2929 1491 2955 1495 2955 1638 2933 2640 2946 2644 2903 2644 2842 1734 2816 1729 2816 1725 2816 1721 2816 1721 2821 1699 2842 1504 2842 1434 2816 1430 2816 1426 2816 1421 2816 1417 2816 1382 2838 1309 2816 1304 2816 1300 2816 1296 2816 1226 2838 1226 2903"/>
+                        </Shape>
+                        <String CONTENT="offerings. With this knife, too,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-284_l16" HPOS="1231" VPOS="2959" WIDTH="1404" HEIGHT="100" BASELINE="1231 3024 2635 3024" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 3024 1231 3055 2631 3059 2635 3024 2635 2964 1231 2959 1231 3024"/>
+                        </Shape>
+                        <String CONTENT="fish is gutted for sun-drying."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-284_l17" HPOS="1231" VPOS="3063" WIDTH="1417" HEIGHT="113" BASELINE="1231 3146 2648 3146" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 3146 1231 3176 2648 3176 2648 3146 2648 3085 1231 3063 1231 3146"/>
+                        </Shape>
+                        <String CONTENT="Women usually carry it stuck"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-284_l18" HPOS="1218" VPOS="3198" WIDTH="1435" HEIGHT="117" BASELINE="1218 3263 2653 3263" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 3263 1218 3289 1890 3315 1894 3315 1998 3293 2609 3315 2614 3315 2618 3315 2622 3315 2653 3293 2653 3263 2653 3206 1218 3198 1218 3263"/>
+                        </Shape>
+                        <String CONTENT="into the boot-leg. In very rare"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-284_l19" HPOS="1226" VPOS="3328" WIDTH="1422" HEIGHT="108" BASELINE="1226 3384 2648 3384" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 3384 1226 3414 1248 3431 1252 3431 1257 3431 1261 3436 1439 3436 1439 3431 1443 3431 1447 3431 1473 3410 1621 3431 1625 3431 1630 3431 1634 3431 1664 3410 1838 3431 1842 3431 2648 3410 2648 3384 2648 3328 1226 3328 1226 3384"/>
+                        </Shape>
+                        <String CONTENT="cases do women carry such"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-284_l20" HPOS="1222" VPOS="3427" WIDTH="854" HEIGHT="113" BASELINE="1222 3501 2076 3501" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3501 1222 3535 2072 3540 2076 3501 2076 3440 1222 3427 1222 3501"/>
+                        </Shape>
+                        <String CONTENT="knives at the belt."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-284_l21" HPOS="1439" VPOS="3535" WIDTH="1214" HEIGHT="130" BASELINE="1439 3622 2653 3622" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1439 3622 1439 3657 2648 3665 2653 3622 2653 3561 1911 3535 1907 3535 1794 3557 1699 3535 1695 3535 1690 3535 1686 3535 1638 3557 1591 3535 1586 3535 1582 3535 1578 3535 1534 3557 1486 3535 1482 3535 1478 3535 1473 3535 1469 3535 1439 3553 1439 3622"/>
+                        </Shape>
+                        <String CONTENT="A knife of the same form,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-284_l22" HPOS="1209" VPOS="5954" WIDTH="3538" HEIGHT="108" BASELINE="1213 6032 4747 6019" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4725 5954 1209 5954 1213 6032 1213 6062 4742 6053 4747 6019 4738 5958 4725 5954"/>
+                        </Shape>
+                        <String CONTENT="but somewhat longer (including the haft, about 45 cm. in length), is called"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-284_l23" HPOS="1218" VPOS="6071" WIDTH="3529" HEIGHT="125" BASELINE="1222 6149 4747 6140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 6149 1222 6179 4708 6196 4712 6196 4716 6196 4721 6196 4747 6175 4747 6140 4738 6079 1218 6071 1222 6149"/>
+                        </Shape>
+                        <String CONTENT="“hip-knife” (yō-wal), because it is not carried on the belt, but is tied to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-284_l24" HPOS="2744" VPOS="6344" WIDTH="451" HEIGHT="91" BASELINE="2744 6396 3195 6396" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3190 6344 2744 6344 2744 6396 2744 6435 3195 6435 3195 6396 3195 6378 3190 6344"/>
+                        </Shape>
+                        <String CONTENT="¹ See p. 604."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

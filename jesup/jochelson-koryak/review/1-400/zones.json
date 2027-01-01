@@ -1,0 +1,9 @@
+{"ref": "1-400",
+ "reviewed": {"file": "mz/zones/koryak-1-400.xml", "bands_sha256": "4b733c8c76a31632b41379782acd7de2e903b62b250533e7eb40467c44348d79",
+              "lines_sha256": "a888d71e887efcb9326b866e2ed7cdb2b3760e8cfd199d541c3e439160dccafc"},
+ "bands": 6,
+ "edits": [
+   {"op": "merge", "band": 5, "why": "line 32 'social unit of the Koryak...' starts at the same left margin as line 31 (hpos 1191 vs 1191, no opening indent) and continues the sentence begun on line 30 ('The highest / social unit'): band 5 is mid-paragraph, so it joins band 4, which keeps MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

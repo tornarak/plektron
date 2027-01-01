@@ -1,0 +1,78 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "501"
+  },
+  "2": {
+   "text": "future investigators of the reindeer-breeding tribes will pay to this interesting"
+  },
+  "3": {
+   "text": "and important question the attention which it deserves."
+  },
+  "4": {
+   "text": "In connection with the question of the occurrence of cases of taming"
+  },
+  "5": {
+   "text": "wild reindeer, I will mention the account of a certain Yukaghir, quoted by"
+  },
+  "6": {
+   "text": "Bogoras,¹ concerning the taming of wolves, and of their use in harness"
+  },
+  "7": {
+   "text": "with dogs. I, too, have heard this story among the Yukaghir of the Lower"
+  },
+  "8": {
+   "text": "Kolyma, and, like Bogoras, I consider it a myth."
+  },
+  "9": {
+   "text": "I will give another example showing how a mythical episode may turn"
+  },
+  "10": {
+   "text": "into an account of a real event. We know from the Koryak myths that the"
+  },
+  "11": {
+   "text": "evil spirits (kalau) keep herds of mountain-sheep (Ovis nivikola Eschholtz) instead",
+   "native": "kalau",
+   "meaning": {
+    "kalau": "evil spirits"
+   }
+  },
+  "12": {
+   "text": "of reindeer.² Now, Dittmar tells as a real fact, which evidently he had heard"
+  },
+  "13": {
+   "text": "from the Kamchadal, that a group of Kamchadal from the river Moroshech-"
+  },
+  "14": {
+   "text": "naya, fled into the mountains in order to free themselves of the necessity of"
+  },
+  "15": {
+   "text": "paying fur-tribute, and that they wandered about there with a small herd of"
+  },
+  "16": {
+   "text": "mountainsheep tamed by them.³",
+   "second": {
+    "89": {
+     "read": "them.³",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "¹ Bogoras, The Chukchee, Vol. VII of this series, p. 101."
+  },
+  "18": {
+   "text": "² See Part I, p. 241."
+  },
+  "19": {
+   "text": "³ See Dittmar, Reisen in Kamtchatka, p. 413 (Russian translation, p. 356)."
+  }
+ }
+}

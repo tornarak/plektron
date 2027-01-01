@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-129.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-129.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-129" HPOS="1174" VPOS="1165" WIDTH="3577" HEIGHT="5391"><TextLine ID="mz_2-129_l1" HPOS="2354" VPOS="1187" WIDTH="1222" HEIGHT="108" BASELINE="2358 1261 3576 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3546 1187 2354 1191 2358 1261 2358 1295 3572 1287 3576 1252 3563 1191 3546 1187"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l2" HPOS="4539" VPOS="1165" WIDTH="182" HEIGHT="143" BASELINE="4543 1261 4721 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4712 1187 4669 1178 4621 1165 4608 1165 4539 1191 4543 1261 4543 1291 4690 1308 4695 1308 4699 1308 4703 1308 4703 1304 4708 1304 4721 1282 4721 1252 4716 1187 4712 1187"/>
+                        </Shape>
+                        <String CONTENT="487"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l3" HPOS="1200" VPOS="1391" WIDTH="3547" HEIGHT="121" BASELINE="1205 1451 4747 1460" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 1451 1200 1482 2978 1512 2982 1512 4742 1490 4747 1460 4742 1399 1205 1391 1205 1451"/>
+                        </Shape>
+                        <String CONTENT="side of the right reindeer respectively. These angles are joined, by means."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l4" HPOS="1200" VPOS="1512" WIDTH="3542" HEIGHT="100" BASELINE="1205 1573 4742 1581" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 1573 1200 1603 4734 1612 4742 1581 4738 1521 1205 1512 1205 1573"/>
+                        </Shape>
+                        <String CONTENT="of a wooden or bone clasp, to the ends of a leather line which passes loosely"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l5" HPOS="1200" VPOS="1638" WIDTH="3542" HEIGHT="99" BASELINE="1200 1698 4742 1698" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1698 1200 1728 4738 1737 4742 1698 4742 1638 1200 1638 1200 1698"/>
+                        </Shape>
+                        <String CONTENT="through the front arch of the sledge. The Koryak and the Chukchee use a."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l6" HPOS="1200" VPOS="1759" WIDTH="3542" HEIGHT="95" BASELINE="1200 1815 4742 1815" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1815 1200 1854 4742 1854 4742 1815 4742 1759 1200 1759 1200 1815"/>
+                        </Shape>
+                        <String CONTENT="separate line for each reindeer, both of which pass from their collars to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l7" HPOS="1196" VPOS="1850" WIDTH="3551" HEIGHT="121" BASELINE="1200 1941 4747 1932" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1941 1200 1971 4742 1967 4747 1932 4738 1876 4070 1850 4066 1850 3953 1871 3836 1850 3832 1850 3828 1850 3823 1850 3793 1876 3606 1876 3515 1850 3511 1850 3507 1850 3502 1850 3459 1871 3234 1850 3229 1850 3086 1871 3030 1850 3026 1850 3021 1850 3017 1850 2960 1876 2093 1854 2089 1854 2085 1854 2080 1854 2050 1880 1803 1880 1729 1854 1725 1854 1721 1854 1495 1876 1252 1854 1248 1854 1244 1854 1196 1876 1200 1941"/>
+                        </Shape>
+                        <String CONTENT="sledge, and are firmly attached to the sledge-front. The Yakut harness"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l8" HPOS="1200" VPOS="1975" WIDTH="1622" HEIGHT="131" BASELINE="1205 2058 2822 2049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 2058 1205 2088 2570 2106 2575 2106 2817 2080 2822 2049 2813 1993 1274 1975 1270 1975 1265 1975 1200 1997 1205 2058"/>
+                        </Shape>
+                        <String CONTENT="offers the following advantages: —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l9" HPOS="1417" VPOS="2110" WIDTH="3334" HEIGHT="104" BASELINE="1417 2179 4751 2179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1417 2179 1417 2214 4751 2214 4751 2179 4751 2119 1417 2110 1417 2179"/>
+                        </Shape>
+                        <String CONTENT="It compels both reindeer to pull alike. If one of them pulls with greater"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l10" HPOS="1196" VPOS="2210" WIDTH="3551" HEIGHT="125" BASELINE="1196 2301 4747 2292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2301 1196 2335 4742 2327 4747 2292 4738 2231 2978 2210 2973 2210 2969 2210 2917 2231 1504 2214 1500 2214 1205 2236 1196 2301"/>
+                        </Shape>
+                        <String CONTENT="strength, it will pull forward its end of the traces, and shorten the line of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l11" HPOS="1200" VPOS="2348" WIDTH="3547" HEIGHT="100" BASELINE="1205 2409 4747 2418" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 2409 1200 2439 4738 2448 4747 2418 4742 2357 1205 2348 1205 2409"/>
+                        </Shape>
+                        <String CONTENT="other reindeer, whose hind-legs will then be struck by the arch of the sledge."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l12" HPOS="1205" VPOS="2461" WIDTH="3542" HEIGHT="121" BASELINE="1209 2530 4747 2539" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 2530 1205 2561 1235 2582 1239 2582 1244 2582 1248 2582 4742 2565 4747 2539 4742 2478 1209 2461 1209 2530"/>
+                        </Shape>
+                        <String CONTENT="This forces the lazy reindeer to make an effort and pull at its end of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l13" HPOS="1196" VPOS="2569" WIDTH="3551" HEIGHT="135" BASELINE="1200 2652 4747 2660" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2652 1196 2678 1291 2704 1296 2704 1300 2704 4742 2686 4747 2660 4738 2574 4634 2595 3854 2574 3849 2574 3385 2595 3221 2574 3216 2574 3112 2595 2969 2569 2965 2569 2856 2591 2791 2569 2787 2569 2783 2569 2601 2595 2250 2595 2184 2569 2180 2569 2176 2569 2171 2569 2106 2591 2076 2569 2072 2569 2067 2569 2063 2569 1907 2591 1781 2569 1777 2569 1773 2569 1686 2591 1200 2591 1200 2652"/>
+                        </Shape>
+                        <String CONTENT="traces equally with its mate. This kind of harness requires the reindeer of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l14" HPOS="1200" VPOS="2717" WIDTH="3542" HEIGHT="112" BASELINE="1200 2777 4742 2777" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2777 1200 2808 2219 2808 2280 2829 2284 2829 2289 2829 2479 2808 2705 2829 2709 2829 2904 2808 4634 2829 4638 2829 4742 2803 4742 2777 4742 2717 1200 2717 1200 2777"/>
+                        </Shape>
+                        <String CONTENT="each team to be of equal strength. If the driver should not pay attention"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l15" HPOS="1196" VPOS="2829" WIDTH="3542" HEIGHT="100" BASELINE="1200 2894 4738 2903" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2894 1196 2920 4729 2929 4738 2903 4734 2838 1200 2829 1200 2894"/>
+                        </Shape>
+                        <String CONTENT="to this, the weaker reindeer would succumb. The stronger reindeer pulls out"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l16" HPOS="1196" VPOS="2929" WIDTH="3538" HEIGHT="130" BASELINE="1200 3011 4734 3024" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 3011 1196 3037 4725 3059 4734 3024 4729 2964 4460 2938 4456 2938 4452 2938 4374 2959 4296 2938 4291 2938 4287 2938 4283 2938 4200 2959 4148 2938 4144 2938 4140 2938 3975 2964 3563 2964 3507 2933 3502 2933 3498 2933 3247 2959 2904 2959 2874 2933 2869 2933 2865 2933 2861 2933 2856 2933 2791 2955 2518 2933 2514 2933 2510 2933 2440 2955 2332 2929 2328 2929 2323 2929 2319 2929 2254 2951 1200 2942 1200 3011"/>
+                        </Shape>
+                        <String CONTENT="its arm of the traces; but the weaker one, unable to cope with the former,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l17" HPOS="1192" VPOS="3068" WIDTH="3542" HEIGHT="112" BASELINE="1196 3128 4734 3141" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 3128 1192 3163 1218 3180 1222 3180 1226 3180 1231 3180 4729 3172 4734 3141 4729 3081 1218 3068 1196 3128"/>
+                        </Shape>
+                        <String CONTENT="becomes still weaker the farther they proceed, until finally it drops from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l18" HPOS="1192" VPOS="3172" WIDTH="3216" HEIGHT="121" BASELINE="1192 3258 4408 3258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3258 1192 3293 4408 3293 4408 3258 4408 3198 4183 3172 4179 3172 4062 3193 4014 3172 4010 3172 4005 3172 4001 3172 3958 3193 3745 3172 3741 3172 3736 3172 3732 3172 3702 3198 3511 3198 3442 3172 3437 3172 3433 3172 3429 3172 3377 3193 3268 3172 3264 3172 3151 3193 3065 3172 3060 3172 3056 3172 2826 3193 2722 3172 2718 3172 2713 3172 2653 3193 2553 3172 2549 3172 2145 3193 2041 3172 2037 3172 2033 3172 2028 3172 1994 3193 1799 3172 1794 3172 1664 3193 1313 3172 1309 3172 1192 3193 1192 3258"/>
+                        </Shape>
+                        <String CONTENT="exhaustion. This happens quite frequently with inexperienced drivers."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l19" HPOS="1413" VPOS="3293" WIDTH="3321" HEIGHT="134" BASELINE="1413 3375 4734 3375" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1413 3375 1413 3405 2276 3405 2414 3427 2419 3427 2917 3405 3130 3427 3134 3427 3242 3405 3823 3427 3828 3427 4023 3405 4174 3427 4179 3427 4734 3410 4734 3375 4734 3319 4482 3319 4447 3293 4443 3293 4439 3293 4434 3293 4430 3293 4374 3315 1413 3297 1413 3375"/>
+                        </Shape>
+                        <String CONTENT="When a train of freight-sledges using Yakut harnesses comes down a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l20" HPOS="1187" VPOS="3436" WIDTH="3555" HEIGHT="91" BASELINE="1187 3496 4742 3496" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3496 1187 3527 4742 3527 4742 3496 4742 3436 1196 3436 1187 3496"/>
+                        </Shape>
+                        <String CONTENT="mountain-slope, the reindeer can swerve to both sides, — the right reindeer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l21" HPOS="1192" VPOS="3531" WIDTH="3546" HEIGHT="117" BASELINE="1192 3618 4738 3618" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3618 1192 3648 4738 3648 4738 3618 4738 3557 3706 3531 3702 3531 3697 3531 3619 3553 3528 3531 3524 3531 3520 3531 3515 3531 3511 3531 3476 3553 3429 3531 3424 3531 3420 3531 3082 3553 2926 3531 2921 3531 2917 3531 2835 3553 2774 3531 2770 3531 2765 3531 2761 3531 2757 3531 2718 3557 2367 3557 2206 3531 2202 3531 2197 3531 2154 3553 2054 3531 2050 3531 2046 3531 2041 3531 2007 3553 1946 3531 1942 3531 1937 3531 1751 3553 1569 3531 1565 3531 1560 3531 1482 3553 1374 3531 1369 3531 1192 3553 1192 3618"/>
+                        </Shape>
+                        <String CONTENT="to the right, and the left one to the left, — and the sledges will come down"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l22" HPOS="1187" VPOS="3648" WIDTH="3547" HEIGHT="139" BASELINE="1192 3739 4734 3730" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3739 1192 3765 1291 3787 1296 3787 1300 3787 1304 3787 1335 3765 1963 3765 2102 3787 2106 3787 2627 3765 2956 3787 2960 3787 3173 3761 3494 3782 3498 3782 3628 3761 3719 3782 3723 3782 3728 3782 3884 3761 3997 3782 4001 3782 4179 3761 4209 3782 4213 3782 4218 3782 4222 3782 4226 3782 4300 3761 4352 3782 4356 3782 4361 3787 4686 3787 4686 3782 4690 3782 4695 3782 4734 3756 4734 3730 4725 3674 4278 3674 4239 3648 4235 3648 4231 3648 4226 3648 4222 3648 4218 3648 4187 3670 4122 3648 4118 3648 4114 3648 3936 3670 3702 3648 3697 3648 3693 3648 3637 3670 3580 3648 3576 3648 3572 3648 3151 3670 3043 3648 3039 3648 2913 3674 2861 3652 2856 3652 2852 3652 2635 3674 2414 3652 2410 3652 2250 3674 2128 3652 2124 3652 1885 3674 1187 3665 1192 3739"/>
+                        </Shape>
+                        <String CONTENT="by their own weight without striking the reindeer’s legs. This is very im-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l23" HPOS="1192" VPOS="3800" WIDTH="3542" HEIGHT="104" BASELINE="1192 3860 4734 3860" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3860 1192 3904 4734 3904 4734 3860 4734 3800 1192 3800 1192 3860"/>
+                        </Shape>
+                        <String CONTENT="portant in using teams of two reindeer. In coming down a mountain-slope,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l24" HPOS="1187" VPOS="3904" WIDTH="3547" HEIGHT="121" BASELINE="1192 3969 4734 3977" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3969 1187 3995 3125 4025 3130 4025 4729 4003 4734 3977 4734 3912 1192 3904 1192 3969"/>
+                        </Shape>
+                        <String CONTENT="the horizontal arch of the rear freight-sledge of the Yakut strikes the back"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l25" HPOS="1192" VPOS="4034" WIDTH="3546" HEIGHT="95" BASELINE="1192 4094 4738 4094" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 4094 1192 4129 4738 4129 4738 4094 4738 4034 1192 4034 1192 4094"/>
+                        </Shape>
+                        <String CONTENT="of the front sledge with great force, and would crush the legs of the reindeer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l26" HPOS="1183" VPOS="4121" WIDTH="3546" HEIGHT="138" BASELINE="1187 4203 4729 4220" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4203 1183 4238 1205 4255 1209 4255 1213 4255 1218 4255 1799 4238 2076 4259 2080 4259 4725 4246 4729 4220 4729 4155 4690 4134 4686 4134 4682 4134 4677 4134 4265 4155 4083 4134 4079 4134 3958 4155 3836 4129 3832 4129 3650 4151 3203 4129 3199 4129 3034 4151 2913 4125 2908 4125 2757 4151 2098 4151 2050 4121 2046 4121 2041 4121 2037 4121 1911 4147 1408 4147 1378 4121 1374 4121 1369 4121 1365 4121 1213 4138 1187 4203"/>
+                        </Shape>
+                        <String CONTENT="if they were unable to swerve to different sides. The Yakut reindeer of each"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l27" HPOS="1187" VPOS="4277" WIDTH="3542" HEIGHT="91" BASELINE="1187 4333 4729 4333" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4333 1187 4363 4725 4368 4729 4333 4729 4277 1205 4277 1187 4333"/>
+                        </Shape>
+                        <String CONTENT="succeeding sledge are tied separately, with a line about a metre long, to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l28" HPOS="1183" VPOS="4363" WIDTH="3546" HEIGHT="139" BASELINE="1187 4446 4729 4459" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4446 1183 4472 1300 4498 1304 4498 1976 4480 2371 4502 2375 4502 4725 4485 4729 4459 4729 4398 4638 4372 4634 4372 4630 4372 4625 4372 4556 4394 4473 4372 4469 4372 4465 4372 4460 4372 4387 4394 4213 4372 4209 4372 4040 4394 3953 4372 3949 4372 3945 4372 3940 4372 3880 4394 3689 4372 3684 4372 3680 4372 3611 4394 3229 4394 3173 4368 3169 4368 3164 4368 3160 4368 3078 4389 2995 4368 2991 4368 2986 4368 2757 4389 2531 4368 2527 4368 2375 4389 2341 4363 2336 4363 2332 4363 2328 4363 2158 4385 1885 4363 1881 4363 1877 4363 1816 4385 1773 4363 1768 4363 1764 4363 1760 4363 1682 4385 1604 4363 1599 4363 1595 4363 1591 4363 1539 4385 1209 4385 1187 4446"/>
+                        </Shape>
+                        <String CONTENT="rear end of the preceding sledge. The line passes from the halter. In the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l29" HPOS="1187" VPOS="4489" WIDTH="3542" HEIGHT="121" BASELINE="1187 4576 4729 4576" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4576 1187 4610 4729 4610 4729 4576 4729 4515 4513 4515 4482 4489 4478 4489 4473 4489 4469 4489 4287 4511 3923 4489 3919 4489 3914 4489 3910 4489 3875 4515 3546 4515 3481 4489 3476 4489 3472 4489 3286 4511 3190 4489 3186 4489 3182 4489 3177 4489 3104 4511 3043 4489 3039 4489 3034 4489 3030 4489 2973 4511 2748 4489 2744 4489 2739 4489 2696 4511 2423 4489 2419 4489 2414 4489 2354 4511 2250 4489 2245 4489 2141 4511 2115 4489 2111 4489 2106 4489 1812 4489 1807 4489 1803 4489 1742 4511 1638 4489 1634 4489 1630 4489 1586 4511 1526 4489 1521 4489 1517 4489 1205 4511 1187 4576"/>
+                        </Shape>
+                        <String CONTENT="case of the Koryak, the freight-sledge is drawn by one reindeer, which can"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l30" HPOS="1183" VPOS="4606" WIDTH="1860" HEIGHT="130" BASELINE="1187 4688 3043 4697" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4688 1183 4723 1200 4736 1205 4736 1209 4736 1213 4736 3039 4719 3043 4697 3039 4632 2002 4606 1998 4606 1209 4623 1187 4688"/>
+                        </Shape>
+                        <String CONTENT="swerve to the left when going downhill."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l31" HPOS="1408" VPOS="4732" WIDTH="3321" HEIGHT="130" BASELINE="1413 4805 4729 4814" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1413 4805 1408 4831 1569 4857 1573 4857 3034 4840 3216 4862 3221 4862 4725 4840 4729 4814 4725 4753 1413 4732 1413 4805"/>
+                        </Shape>
+                        <String CONTENT="The reindeer do not have to pull all the time with the same shoulder."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l32" HPOS="1187" VPOS="4866" WIDTH="3542" HEIGHT="117" BASELINE="1192 4927 4729 4935" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 4927 1187 4953 3160 4983 3164 4983 4725 4961 4729 4935 4725 4875 1192 4866 1192 4927"/>
+                        </Shape>
+                        <String CONTENT="As the Yakut always use two reindeer to a freight-sledge, the drivers fre-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l33" HPOS="1187" VPOS="4979" WIDTH="2892" HEIGHT="117" BASELINE="1192 5039 4079 5052" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5039 1187 5078 1209 5096 1213 5096 1218 5096 1222 5096 4075 5083 4079 5052 4079 4992 1192 4979 1192 5039"/>
+                        </Shape>
+                        <String CONTENT="quently change the reindeer from right to left, and vice versa."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l34" HPOS="1400" VPOS="5096" WIDTH="3334" HEIGHT="125" BASELINE="1404 5161 4734 5174" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 5161 1400 5191 2575 5221 2579 5221 4729 5204 4734 5174 4734 5113 1404 5096 1404 5161"/>
+                        </Shape>
+                        <String CONTENT="In the manner of guiding the movement of the reindeer, the Koryak-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l35" HPOS="1183" VPOS="5217" WIDTH="3542" HEIGHT="108" BASELINE="1187 5278 4725 5295" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5278 1183 5308 4716 5325 4725 5295 4721 5226 1196 5217 1187 5278"/>
+                        </Shape>
+                        <String CONTENT="Chukchee and the Yakut do not differ greatly. The reindeer is not directed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l36" HPOS="1187" VPOS="5317" WIDTH="3538" HEIGHT="138" BASELINE="1192 5399 4725 5421" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5399 1187 5425 1218 5447 1222 5447 1226 5447 1231 5447 1647 5429 1898 5451 1903 5455 4721 5455 4725 5421 4725 5360 4170 5334 4166 5334 4027 5356 3992 5330 3988 5330 3984 5330 3979 5330 3641 5351 3364 5330 3359 5330 3355 5330 3312 5351 3247 5325 3242 5325 3238 5325 3234 5325 3169 5347 3138 5325 3134 5325 3130 5325 3125 5325 2735 5347 2267 5321 2263 5321 1916 5343 1872 5317 1868 5317 1864 5317 1859 5317 1192 5334 1192 5399"/>
+                        </Shape>
+                        <String CONTENT="with the bridle. In the team-harness of the Yakut there is only one rein,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l37" HPOS="1187" VPOS="5460" WIDTH="3538" HEIGHT="121" BASELINE="1192 5525 4725 5533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5525 1187 5551 1643 5577 1647 5577 2895 5559 2973 5581 2978 5581 2982 5581 4721 5559 4725 5533 4725 5468 1192 5460 1192 5525"/>
+                        </Shape>
+                        <String CONTENT="which is attached to the halter of the reindeer on the right side. The Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l38" HPOS="1183" VPOS="5585" WIDTH="3542" HEIGHT="96" BASELINE="1187 5646 4725 5655" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5646 1183 5672 4716 5681 4725 5655 4721 5594 1209 5585 1187 5646"/>
+                        </Shape>
+                        <String CONTENT="employ two reins in their team-harness, — one for each reindeer. The reins"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l39" HPOS="1183" VPOS="5681" WIDTH="3538" HEIGHT="143" BASELINE="1187 5767 4721 5780" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5767 1183 5789 1452 5815 1456 5815 2332 5798 2497 5819 2501 5819 3394 5802 3658 5824 3663 5824 4716 5802 4721 5780 4716 5715 4157 5689 4153 5689 4148 5689 4057 5711 4010 5689 4005 5689 4001 5689 3997 5689 3914 5711 3828 5689 3823 5689 3819 5689 3815 5689 3767 5711 3611 5689 3606 5689 3602 5689 3541 5711 3468 5685 3463 5685 3459 5685 3455 5685 3394 5711 3199 5711 3164 5685 3160 5685 3156 5685 3151 5685 3147 5685 3060 5707 2956 5685 2952 5685 2947 5685 2861 5711 2583 5711 2553 5685 2549 5685 2544 5685 2540 5685 2085 5702 2041 5681 2037 5681 2033 5681 2028 5681 1968 5702 1937 5681 1933 5681 1929 5681 1924 5681 1521 5702 1456 5681 1452 5681 1447 5681 1443 5681 1391 5702 1343 5681 1339 5681 1335 5681 1209 5702 1187 5767"/>
+                        </Shape>
+                        <String CONTENT="end in knotted loops, which are slipped on the left hand of the driver."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l40" HPOS="1192" VPOS="5824" WIDTH="3529" HEIGHT="121" BASELINE="1196 5884 4721 5897" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5884 1192 5906 1235 5932 1239 5932 1244 5932 1699 5915 1734 5936 1738 5936 1742 5936 1747 5936 2310 5915 2371 5941 2375 5941 2380 5941 2384 5941 2479 5919 2796 5941 2800 5941 2804 5941 2809 5941 2843 5919 2900 5941 2904 5941 2908 5941 3437 5919 3789 5945 3793 5945 3797 5945 3884 5923 4049 5945 4053 5945 4716 5919 4721 5897 4716 5837 1218 5824 1196 5884"/>
+                        </Shape>
+                        <String CONTENT="To make the reindeer go to the right, it is necessary to pull the reins."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l41" HPOS="1187" VPOS="5932" WIDTH="3529" HEIGHT="130" BASELINE="1192 6006 4716 6019" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 6006 1187 6036 1213 6053 1218 6053 1222 6053 1226 6053 3446 6040 3533 6062 3537 6062 3541 6062 4712 6040 4716 6019 4716 5954 1192 5932 1192 6006"/>
+                        </Shape>
+                        <String CONTENT="However, it is principally the reindeer to the right that learns to change"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l42" HPOS="1183" VPOS="6058" WIDTH="3538" HEIGHT="112" BASELINE="1187 6118 4721 6136" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 6118 1183 6153 1209 6170 1213 6170 1218 6170 1222 6170 4716 6162 4721 6136 4716 6075 1209 6058 1187 6118"/>
+                        </Shape>
+                        <String CONTENT="the direction and to pull his mate along. The halters of both reindeer are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l43" HPOS="1183" VPOS="6166" WIDTH="3538" HEIGHT="126" BASELINE="1187 6240 4721 6253" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 6240 1183 6266 1335 6292 1339 6292 4716 6279 4721 6253 4716 6192 3598 6192 3546 6166 3541 6166 3537 6166 1209 6175 1187 6240"/>
+                        </Shape>
+                        <String CONTENT="connected by a line about half a metre long. To make the reindeer turn"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l44" HPOS="1183" VPOS="6296" WIDTH="3538" HEIGHT="121" BASELINE="1187 6357 4721 6370" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 6357 1183 6391 1690 6417 1695 6417 4716 6413 4721 6370 4716 6309 1209 6296 1187 6357"/>
+                        </Shape>
+                        <String CONTENT="to the left, the driver thrusts forward, along the side of the right reindeer,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-129_l45" HPOS="1174" VPOS="6452" WIDTH="1574" HEIGHT="104" BASELINE="1179 6513 2748 6521" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 6513 1174 6547 2739 6556 2748 6521 2744 6461 1179 6452 1179 6513"/>
+                        </Shape>
+                        <String CONTENT="62—JESUP NORTH PACIFIC EXPED., VOL. VI. PART 2."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

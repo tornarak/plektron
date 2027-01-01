@@ -1,0 +1,19 @@
+{
+  "ref": "2-208",
+  "reviewed": {
+    "file": "mz/zones/koryak-2-208.xml",
+    "bands_sha256": "8246668dfdeadd144397d191ce633a1c498c428753911dd92e7ff3d0e2d56941",
+    "lines_sha256": "59cc67cd65418ca1603423884511ab666e7d17a86707844e3a47174b33cc7c78"
+  },
+  "bands": 6,
+  "edits": [
+    {
+      "op": "split",
+      "line": 29,
+      "label": "MainZone-P",
+      "why": "line 29 opens a new paragraph: its head is set in at hpos 1452 while the flush margin is 1222 (~230 px indent), so it is a MainZone-P start inside band 4, whose upper part (line 26, also indented) keeps MainZone-P"
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

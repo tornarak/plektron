@@ -1,0 +1,29 @@
+{
+  "ref": "2-216",
+  "reviewed": {
+    "file": "mz/zones/koryak-2-216.xml",
+    "bands_sha256": "02d1f421af5e89a8b9aeaee507b4e7cc7e6109361caec20a115a13415a9b07ee",
+    "lines_sha256": "b55862d2cd50f375e9d4cd9958d74539370fc6d205dc4af0df4bc8c9f63125c3"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "bands 2 and 3 are one paragraph continuing beside the figure; the machine cut the short lines mid-paragraph between line 16 and line 17 (y=3155/3189), contrary to the convention that text beside a figure is one band"
+    },
+    {
+      "op": "merge",
+      "band": 4,
+      "why": "band 4's cut at line 28 (y=4455) falls inside the same paragraph and still inside the beside-figure run: line 28 'of wood. The lamp-stand of the' is in the narrow column (hpos 3216, width 1557) and continues the sentence from line 27, so it belongs to the same one band beside the figure"
+    },
+    {
+      "op": "split",
+      "line": 35,
+      "label": "MainZone-P",
+      "why": "line 35 'The Reindeer Koryak have the lamp' is indented (hpos 1456 against the margin 1231): a new paragraph opening, MainZone-P, where the machine's MainZone-P started at line 28 instead"
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

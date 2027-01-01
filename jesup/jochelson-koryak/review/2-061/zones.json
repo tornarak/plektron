@@ -1,0 +1,10 @@
+{"ref": "2-061",
+ "reviewed": {"file": "mz/zones/koryak-2-061.xml", "bands_sha256": "f1b8b3c795b65df3e5e5cf1dbabb8a4800e26ddcb4559fa761c1373b77f97f99",
+              "lines_sha256": "2f3bb06f17510bfca6654bc11dd9675bc600d3891979036a462225a2e8104b1c"},
+ "bands": 5,
+ "edits": [
+   {"op": "split", "line": 16, "label": "MainZone-P", "why": "line 16 (\"2. The three 'clans,'…\") is indented (hpos 1387 vs margin 1174; zoom shows the indent): it opens a new numbered paragraph inside band 3, so the band splits there and the new part is MainZone-P"},
+   {"op": "split", "line": 29, "label": "MainZone-P", "why": "line 29 (\"According to old official statistics…\") is indented (hpos 1374 vs margin ~1160; zoom shows the indent): it opens a new paragraph inside band 3, so the band splits there and the new part is MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

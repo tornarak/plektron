@@ -1,0 +1,170 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "515",
+   "second": {
+    "50": {
+     "read": "515",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "2": {
+   "text": "roomy sheds for the protection of dogs during snow-storms. These dog-ken-"
+  },
+  "3": {
+   "text": "nels are made of logs, and have roofs with two slopes covered over with bark"
+  },
+  "4": {
+   "text": "to keep the snow of winter and the rain of summer from getting in through"
+  },
+  "5": {
+   "text": "the chinks. The back of the kennel is formed by the wall of the house."
+  },
+  "6": {
+   "text": "The opposite side serves as an entrance. It is fenced off by a high threshold."
+  },
+  "7": {
+   "text": "The depth of the kennel varies from a metre to two metres, and its height"
+  },
+  "8": {
+   "text": "is about a metre. These kennels are mainly intended for bitches with puppies."
+  },
+  "9": {
+   "text": "Schrenck says of the Gilyak,¹ as Boas and Murdoch say of the Eskimo, that"
+  },
+  "10": {
+   "text": "they keep the puppies in the house.² Owing to the plan of construction of"
+  },
+  "11": {
+   "text": "the Koryak winter house, it would involve great difficulties to keep puppies"
+  },
+  "12": {
+   "text": "in the house; and for this reason they are not taken inside, notwithstanding"
+  },
+  "13": {
+   "text": "the great care bestowed by the Maritime Koryak upon their dogs.³"
+  },
+  "14": {
+   "text": "In the back part of the kennel, girls build a bed of dry grass for the"
+  },
+  "15": {
+   "text": "slut and her litter. Special nourishing food is cooked for the slut. Small or"
+  },
+  "16": {
+   "text": "even grown-up girls take the food to her by crawling into the kennel. They"
+  },
+  "17": {
+   "text": "see to it that the dog warms, feeds, and does no harm to the pups. Often"
+  },
+  "18": {
+   "text": "the sluts, especially if it is their first breed, display no affection for the pups,"
+  },
+  "19": {
+   "text": "and are inclined to desert them. When the pups grow up, the girls accustom"
+  },
+  "20": {
+   "text": "them to eat soup and finely minced fish from the trough. When the mother-"
+  },
+  "21": {
+   "text": "dog can no longer cover the growing pups with her body, or when she begins"
+  },
+  "22": {
+   "text": "to leave the kennel, the puppies warm one another by cuddling close together."
+  },
+  "23": {
+   "text": "Each pup endeavors to get to the middle. On very cold days they lie this"
+  },
+  "24": {
+   "text": "way for days at a time, except when being fed, and they squeal on account"
+  },
+  "25": {
+   "text": "of the cold. The pups are very timid. At the end of the second month",
+   "doubt": {
+    "month": "a comma may have printed there; scan shows only a tiny blob above the baseline, no comma strokes"
+   },
+   "second": {
+    "96": {
+     "read": "month",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "they venture on sunny days to crawl over the kennel threshold to see the"
+  },
+  "27": {
+   "text": "light of day; but at the merest approach of man or of a grown dog, they"
+  },
+  "28": {
+   "text": "run back to their lair. The threshold is made principally for the purpose of"
+  },
+  "29": {
+   "text": "confining the young puppies to the kennel."
+  },
+  "30": {
+   "text": "Steller thus describes the Kamchadal method of raising puppies and"
+  },
+  "31": {
+   "text": "training them for driving:⁴ “When the pups’ eyes were open, they were",
+   "second": {
+    "33": {
+     "read": "driving:⁴",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "placed with the bitch in a deep hole, that they might see neither men nor"
+  },
+  "33": {
+   "text": "animals, and there they were fed. After they had been weaned, they were"
+  },
+  "34": {
+   "text": "placed in another ditch. On reaching six months of age, they were harnessed"
+  },
+  "35": {
+   "text": "¹ Schrenck, II, p. 168."
+  },
+  "36": {
+   "text": "² See Murdoch, p. 358; Boas, Central Eskimo, p. 538."
+  },
+  "37": {
+   "text": "³ I take occasion here to draw attention to the statements made by Kennan (p. 225) concerning Koryak dogs,"
+  },
+  "38": {
+   "text": "and by Steller (p. 134) concerning Kamchadal dogs. Both authors state that they climb to the roofs of houses and"
+  },
+  "39": {
+   "text": "into storehouses erected on posts. According to Steller, the Kamchadal dogs climb up ladders and steal provisions"
+  },
+  "40": {
+   "text": "from storehouses; and Kennan relates that Koryak dogs will look into the opening from the roofs of underground"
+  },
+  "41": {
+   "text": "dwellings and during their scuffles will roll down into the kettles in which food is being cooked. On no occasion"
+  },
+  "42": {
+   "text": "have I seen Koryak dogs on house-roofs. They would climb over the roof of the anteroom and up the sloping"
+  },
+  "43": {
+   "text": "walls of the house, under the cover of the storm-roof, where they found shelter from the winds. I could not teach"
+  },
+  "44": {
+   "text": "a Koryak dog that I brought up myself to clamber from the roof of the ante-room to the house-roof by means of"
+  },
+  "45": {
+   "text": "the holes in the post which serves as a ladder."
+  },
+  "46": {
+   "text": "⁴ Steller, p. 138."
+  }
+ }
+}

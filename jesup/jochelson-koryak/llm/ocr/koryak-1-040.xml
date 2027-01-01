@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-040.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-040.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-040" HPOS="1466" VPOS="1083" WIDTH="3563" HEIGHT="5237"><TextLine ID="mz_1-040_l2" HPOS="1483" VPOS="1104" WIDTH="133" HEIGHT="87" BASELINE="1483 1166 1616 1166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 1166 1483 1191 1616 1191 1616 1166 1616 1104 1483 1104 1483 1166"/>
+                        </Shape>
+                        <String CONTENT="22"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l1" HPOS="2629" VPOS="1083" WIDTH="1225" HEIGHT="108" BASELINE="2633 1154 3854 1145" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2633 1154 2633 1191 3850 1183 3854 1145 3837 1083 2629 1087 2633 1154"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l3" HPOS="1466" VPOS="1275" WIDTH="3550" HEIGHT="133" BASELINE="1470 1375 5016 1358" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="5008 1312 4966 1312 4925 1308 4883 1308 4841 1308 4800 1304 4758 1304 4716 1300 4675 1300 4633 1295 4591 1295 4579 1295 4575 1300 4354 1300 4279 1283 4258 1283 4220 1279 4183 1295 4133 1275 4129 1275 4125 1275 4120 1275 4062 1300 3437 1279 3433 1279 3304 1300 3245 1279 3241 1279 3237 1279 3233 1279 3133 1308 2850 1308 2820 1283 2816 1283 2812 1283 2808 1283 1466 1300 1470 1375 1470 1408 5012 1391 5016 1358 5008 1312 5008 1312"/>
+                        </Shape>
+                        <String CONTENT="have been distorted by defective recording, Kuˊtkhu, his wife Ilkxum, his sister"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l4" HPOS="1466" VPOS="1395" WIDTH="3550" HEIGHT="134" BASELINE="1470 1500 5016 1483" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1470 1500 1470 1529 5012 1512 5016 1483 5008 1416 4312 1395 4308 1395 3454 1416 3304 1395 3300 1395 3295 1395 3291 1395 3258 1416 2870 1400 2866 1400 2704 1420 2616 1400 2612 1400 2608 1400 2604 1400 2558 1420 2512 1400 2508 1400 2504 1400 2500 1400 2433 1420 2370 1400 2366 1400 2362 1400 2245 1429 2025 1429 1991 1404 1987 1404 1983 1404 1979 1404 1466 1420 1470 1500"/>
+                        </Shape>
+                        <String CONTENT="Xuˊtlɪzič, his sons Sɪˊmskalin and Tiˊzil-Kuˊtkhu, and his daughter Siˊduku. Tiˊzil-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l5" HPOS="1466" VPOS="1516" WIDTH="3554" HEIGHT="129" BASELINE="1470 1616 5020 1604" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1470 1616 1470 1645 5016 1633 5020 1604 5012 1545 4891 1516 4887 1516 4883 1516 4879 1516 4841 1545 4733 1545 4695 1516 4691 1516 4687 1516 4683 1516 4679 1516 4675 1516 4629 1545 4454 1545 4375 1516 4370 1516 4366 1516 4250 1541 4191 1516 4187 1516 4183 1516 4045 1541 3995 1516 3991 1516 3987 1516 3829 1545 3775 1520 3770 1520 3766 1520 3583 1541 3537 1520 3533 1520 3529 1520 3525 1520 3520 1520 3487 1550 3195 1550 3158 1520 3154 1520 3150 1520 3145 1520 2854 1541 2729 1520 2725 1520 2720 1520 2641 1550 2512 1525 2508 1525 1466 1541 1470 1616"/>
+                        </Shape>
+                        <String CONTENT="Kuˊtkhu married Siˊduku. They had a son Amleˊi, and a daughter, who also"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l6" HPOS="1466" VPOS="1637" WIDTH="3550" HEIGHT="125" BASELINE="1470 1733 5016 1720" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1470 1733 1470 1762 5012 1750 5016 1720 5008 1662 4158 1637 4154 1637 4150 1637 4145 1637 4116 1662 3879 1662 3841 1637 3837 1637 3833 1637 3829 1637 3825 1637 3775 1662 2787 1641 2783 1641 2779 1641 2775 1641 2745 1666 1466 1666 1470 1733"/>
+                        </Shape>
+                        <String CONTENT="intermarried, and the Kamchadal are their descendants. Neither Steller nor"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l7" HPOS="1470" VPOS="1779" WIDTH="3325" HEIGHT="100" BASELINE="1475 1841 4795 1850" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 1841 1470 1870 4787 1879 4795 1850 4791 1787 1475 1779 1475 1841"/>
+                        </Shape>
+                        <String CONTENT="Krasheninnikoff give the meaning of any of the above-mentioned names."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l8" HPOS="1679" VPOS="1883" WIDTH="3337" HEIGHT="125" BASELINE="1679 1966 5016 1966" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1679 1966 1679 2000 5012 2008 5016 1966 5016 1908 3925 1883 3920 1883 3916 1883 3862 1908 3562 1908 3512 1883 3508 1883 3504 1883 3500 1883 3408 1904 3275 1883 3270 1883 3266 1883 3216 1904 3166 1883 3162 1883 3158 1883 3154 1883 3079 1904 2812 1883 2808 1883 2804 1883 2716 1904 2533 1883 2529 1883 2525 1883 2520 1883 2491 1904 2383 1883 2379 1883 2279 1904 2220 1883 2216 1883 2212 1883 2033 1904 1983 1883 1979 1883 1975 1883 1804 1904 1733 1883 1729 1883 1725 1883 1720 1883 1679 1904 1679 1966"/>
+                        </Shape>
+                        <String CONTENT="One-who-paints-his-Belly (Naˊñqa-kaˊle), the son of Big-Raven, is a strong"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l9" HPOS="1466" VPOS="2008" WIDTH="3554" HEIGHT="117" BASELINE="1470 2095 5020 2083" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1470 2095 1470 2125 5016 2112 5020 2083 5012 2025 2654 2008 2650 2008 2645 2008 2591 2029 1954 2012 1950 2012 1466 2033 1470 2095"/>
+                        </Shape>
+                        <String CONTENT="man or a hero who remains sitting at one place, and does nothing but paint"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l10" HPOS="1466" VPOS="2145" WIDTH="3554" HEIGHT="96" BASELINE="1470 2212 5020 2204" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1470 2212 1470 2241 5016 2233 5020 2204 5012 2145 1466 2145 1470 2212"/>
+                        </Shape>
+                        <String CONTENT="his belly. It is only after urgent entreaties on the part of his father that he"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l11" HPOS="1470" VPOS="2245" WIDTH="3430" HEIGHT="117" BASELINE="1475 2333 4900 2325" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 2333 1475 2362 4895 2354 4900 2325 4891 2266 3204 2245 3200 2245 3195 2245 3137 2266 1954 2250 1950 2250 1470 2270 1475 2333"/>
+                        </Shape>
+                        <String CONTENT="starts out in search of his brothers, who were killed by cannibal monsters."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l12" HPOS="1679" VPOS="2362" WIDTH="3341" HEIGHT="117" BASELINE="1683 2450 5020 2441" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1683 2450 1683 2479 5016 2470 5020 2441 5012 2387 4275 2362 4270 2362 4104 2383 3975 2362 3970 2362 3741 2383 3683 2362 3679 2362 3675 2362 3483 2383 3350 2362 3345 2362 3341 2362 3337 2362 3312 2387 3250 2366 3245 2366 3241 2366 3062 2387 3004 2366 3000 2366 2995 2366 1679 2383 1683 2450"/>
+                        </Shape>
+                        <String CONTENT="The tales relating to Big-Raven’s life and creative activity are just as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l13" HPOS="1466" VPOS="2483" WIDTH="3554" HEIGHT="117" BASELINE="1470 2570 5020 2562" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1470 2570 1470 2600 5016 2591 5020 2562 5012 2508 4712 2483 4708 2483 4512 2504 4462 2483 4458 2483 4454 2483 4291 2504 4237 2483 4233 2483 4229 2483 4225 2483 4162 2504 4120 2483 4116 2483 4112 2483 4108 2483 4062 2508 3320 2508 3250 2483 3245 2483 3241 2483 3062 2508 1770 2487 1766 2487 1466 2512 1470 2570"/>
+                        </Shape>
+                        <String CONTENT="contradictory as those which treat of his appearance on earth. According to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l14" HPOS="1470" VPOS="2604" WIDTH="3550" HEIGHT="116" BASELINE="1475 2691 5020 2683" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 2691 1475 2720 5016 2712 5020 2683 5012 2625 3245 2604 3241 2604 3137 2625 1833 2608 1829 2608 1470 2629 1475 2691"/>
+                        </Shape>
+                        <String CONTENT="some of them, not only the earth and all phenomena of nature, but animals"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l15" HPOS="1466" VPOS="2725" WIDTH="3554" HEIGHT="116" BASELINE="1470 2812 5020 2800" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1470 2812 1470 2841 5016 2829 5020 2800 5012 2741 2679 2725 2675 2725 2425 2745 1612 2729 1608 2729 1466 2750 1470 2812"/>
+                        </Shape>
+                        <String CONTENT="and even men, had existed before him. It is frequently told in the tales that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l16" HPOS="1466" VPOS="2841" WIDTH="3554" HEIGHT="121" BASELINE="1470 2933 5020 2925" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1470 2933 1470 2962 5016 2954 5020 2925 5012 2866 4275 2841 4270 2841 4266 2841 4179 2862 4112 2841 4108 2841 4104 2841 3820 2862 3716 2841 3712 2841 3708 2841 3637 2866 1466 2866 1470 2933"/>
+                        </Shape>
+                        <String CONTENT="Big-Raven lived alone, and that there were no other people; but then it turns"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l17" HPOS="1470" VPOS="2962" WIDTH="3546" HEIGHT="121" BASELINE="1475 3050 5016 3041" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 3050 1475 3083 5012 3083 5016 3041 5012 2987 4950 2962 4945 2962 4941 2962 4937 2962 4887 2983 3995 2962 3991 2962 3987 2962 3941 2983 3875 2962 3870 2962 3866 2962 3625 2983 3470 2962 3466 2962 3462 2962 3387 2983 2883 2966 2879 2966 2875 2966 2870 2966 2845 2987 2795 2966 2791 2966 2787 2966 2095 2987 1970 2966 1966 2966 1962 2966 1879 2987 1720 2966 1716 2966 1470 2991 1475 3050"/>
+                        </Shape>
+                        <String CONTENT="out that, far away from his habitation, other people live. For instance, in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l18" HPOS="1479" VPOS="3095" WIDTH="3541" HEIGHT="109" BASELINE="1483 3170 5020 3158" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 3170 1483 3204 5016 3191 5020 3158 5008 3095 1479 3095 1483 3170"/>
+                        </Shape>
+                        <String CONTENT="Tale 6 it is said that his neighbors were Chukchee, with whom he was engaged"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l19" HPOS="1475" VPOS="3208" WIDTH="3541" HEIGHT="121" BASELINE="1475 3291 5016 3291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 3291 1475 3316 5008 3329 5016 3291 5012 3233 4675 3233 4645 3208 4641 3208 4637 3208 4337 3208 4333 3208 4329 3208 4325 3208 4291 3229 3745 3208 3741 3208 3737 3208 3670 3229 3533 3208 3529 3208 3525 3208 3454 3229 3395 3208 3391 3208 3387 3208 3262 3229 3162 3208 3158 3208 2812 3229 2729 3208 2725 3208 2720 3208 2466 3233 2266 3233 2237 3208 2233 3208 2229 3208 2225 3208 2220 3208 2162 3229 2120 3208 2116 3208 2112 3208 2108 3208 2029 3229 1475 3220 1475 3291"/>
+                        </Shape>
+                        <String CONTENT="in warfare. It is apparently meant by this that there were no Koryak as yet,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l20" HPOS="1470" VPOS="3320" WIDTH="3546" HEIGHT="121" BASELINE="1475 3412 5016 3404" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 3412 1475 3441 5012 3433 5016 3404 5008 3345 4687 3320 4683 3320 4679 3320 4675 3320 4641 3345 4329 3345 4283 3320 4279 3320 4275 3320 4270 3320 4225 3341 4183 3320 4179 3320 4175 3320 4170 3320 4166 3320 4137 3341 4054 3320 4050 3320 4045 3320 3937 3341 3870 3320 3866 3320 3862 3320 3700 3341 3600 3320 3595 3320 3470 3341 3391 3320 3387 3320 3383 3320 3204 3345 3104 3325 3100 3325 3095 3325 3016 3345 2325 3325 2320 3325 2316 3325 2312 3325 2279 3350 2016 3350 1858 3325 1854 3325 1850 3325 1779 3345 1616 3325 1612 3325 1470 3350 1475 3412"/>
+                        </Shape>
+                        <String CONTENT="and in that sense Big-Raven was alone. In other tales, Reindeer people from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l21" HPOS="1470" VPOS="3445" WIDTH="3555" HEIGHT="117" BASELINE="1475 3533 5025 3525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 3533 1475 3562 5020 3554 5025 3525 5016 3466 3250 3445 3245 3445 3241 3445 3237 3445 3200 3466 1612 3450 1608 3450 1470 3470 1475 3533"/>
+                        </Shape>
+                        <String CONTENT="a distance are mentioned. This must be understood to mean that there were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l22" HPOS="1470" VPOS="3562" WIDTH="3555" HEIGHT="133" BASELINE="1475 3650 5025 3641" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 3650 1475 3675 2433 3695 2437 3695 2441 3695 2508 3675 2704 3695 2708 3695 2712 3695 2766 3675 2862 3695 2866 3695 2870 3695 2875 3695 2908 3675 4258 3691 4262 3691 4841 3670 4975 3691 4979 3691 4983 3691 4987 3691 5025 3666 5025 3641 5016 3587 4916 3562 4912 3562 4908 3562 4854 3583 3658 3562 3654 3562 3650 3562 3645 3562 3612 3587 3141 3587 3008 3566 3004 3566 3000 3566 2925 3587 2562 3566 2558 3566 2408 3587 2325 3566 2320 3566 2316 3566 2054 3587 1662 3566 1658 3566 1470 3591 1475 3650"/>
+                        </Shape>
+                        <String CONTENT="no Maritime people, who, by the way, are clearly distinguished from the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l23" HPOS="1479" VPOS="3700" WIDTH="3537" HEIGHT="104" BASELINE="1479 3766 5016 3766" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 3766 1479 3804 5016 3804 5016 3766 5016 3704 1479 3700 1479 3766"/>
+                        </Shape>
+                        <String CONTENT="Reindeer people; Big-Raven himself being always described as a Maritime settler."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l24" HPOS="1687" VPOS="3800" WIDTH="3329" HEIGHT="129" BASELINE="1691 3883 5016 3891" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1691 3883 1687 3908 1716 3929 1720 3929 1725 3929 1729 3929 5012 3925 5016 3891 5012 3829 4195 3804 4191 3804 4187 3804 4104 3825 4050 3804 4045 3804 4041 3804 4037 3804 3950 3825 3750 3804 3745 3804 3741 3804 3737 3804 3704 3829 3479 3829 3295 3800 3291 3800 3104 3825 2808 3825 2762 3800 2758 3800 2754 3800 1691 3816 1691 3883"/>
+                        </Shape>
+                        <String CONTENT="According to a tradition recorded by myself in the Itkana settlement,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l25" HPOS="1470" VPOS="3929" WIDTH="3550" HEIGHT="112" BASELINE="1475 4012 5020 4000" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 4012 1475 4041 5016 4033 5020 4000 5012 3933 1508 3929 1504 3929 1500 3929 1495 3929 1470 3941 1475 4012"/>
+                        </Shape>
+                        <String CONTENT="there were no other people when Big-Grandfather appeared on earth. Real"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l26" HPOS="1470" VPOS="4041" WIDTH="3550" HEIGHT="138" BASELINE="1475 4133 5020 4120" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 4133 1475 4158 1883 4179 1887 4179 2462 4158 2595 4179 2600 4179 2604 4179 2658 4154 3595 4175 3600 4175 3912 4150 4754 4170 4758 4170 4762 4170 4766 4170 4800 4150 4979 4170 4983 4170 4987 4170 4991 4170 5020 4145 5020 4120 5012 4062 3875 4041 3870 4041 3866 4041 3820 4062 3087 4045 3083 4045 1470 4070 1475 4133"/>
+                        </Shape>
+                        <String CONTENT="men appeared later on, or were the descendants of his children; while Big-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l27" HPOS="1475" VPOS="4187" WIDTH="3545" HEIGHT="92" BASELINE="1475 4250 5020 4250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 4250 1475 4279 5020 4279 5020 4250 5020 4187 1475 4187 1475 4250"/>
+                        </Shape>
+                        <String CONTENT="Grandfather lived with animals, birds, and phenomena of nature as though"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l28" HPOS="1475" VPOS="4287" WIDTH="3550" HEIGHT="113" BASELINE="1479 4366 5025 4358" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 4366 1479 4400 5020 4391 5025 4358 5016 4304 1512 4287 1508 4287 1504 4287 1500 4287 1475 4300 1479 4366"/>
+                        </Shape>
+                        <String CONTENT="they were human beings. He used to pay them visits, and received them at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l29" HPOS="1470" VPOS="4416" WIDTH="3546" HEIGHT="109" BASELINE="1475 4483 5016 4491" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 4483 1470 4508 5008 4525 5016 4491 5012 4425 1475 4416 1475 4483"/>
+                        </Shape>
+                        <String CONTENT="his house. According to other traditions, however, Big-Raven created mankind,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l30" HPOS="1470" VPOS="4520" WIDTH="3555" HEIGHT="117" BASELINE="1475 4608 5025 4600" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 4608 1475 4637 5020 4629 5025 4600 5016 4541 3250 4520 3245 4520 3241 4520 3187 4541 1570 4525 1566 4525 1470 4545 1475 4608"/>
+                        </Shape>
+                        <String CONTENT="reindeer, and other animals. As has been said before, however, this creative"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l31" HPOS="1470" VPOS="4637" WIDTH="3546" HEIGHT="125" BASELINE="1475 4729 5016 4716" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 4729 1475 4762 5012 4750 5016 4716 5008 4662 4845 4637 4841 4637 4675 4658 4625 4637 4620 4637 4616 4637 4612 4637 4562 4658 4516 4637 4512 4637 4508 4637 4504 4637 4500 4637 4470 4662 4195 4662 4066 4637 4062 4637 4058 4637 4054 4637 4016 4658 3554 4641 3550 4641 3545 4641 3458 4662 3395 4641 3391 4641 3387 4641 3266 4662 3137 4641 3133 4641 2775 4662 2662 4641 2658 4641 2654 4641 2650 4641 2620 4666 2508 4645 2504 4645 1816 4666 1608 4645 1604 4645 1470 4670 1475 4729"/>
+                        </Shape>
+                        <String CONTENT="activity entirely excludes the conception of calling new objects or beings into"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l32" HPOS="1475" VPOS="4787" WIDTH="3541" HEIGHT="100" BASELINE="1475 4850 5016 4850" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 4850 1475 4875 5008 4887 5016 4850 5012 4787 1475 4787 1475 4850"/>
+                        </Shape>
+                        <String CONTENT="existence, but simply means the change of things from one form into another,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l33" HPOS="1475" VPOS="4883" WIDTH="3545" HEIGHT="121" BASELINE="1475 4966 5020 4966" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 4966 1475 4995 5016 5004 5020 4966 5020 4908 4887 4883 4883 4883 4766 4904 2741 4883 2737 4883 2633 4904 2429 4883 2425 4883 2420 4883 2416 4883 2387 4908 2187 4908 2116 4883 2112 4883 2108 4883 2104 4883 2045 4904 1891 4883 1887 4883 1883 4883 1800 4904 1737 4883 1733 4883 1729 4883 1725 4883 1683 4904 1629 4883 1625 4883 1620 4883 1475 4904 1475 4966"/>
+                        </Shape>
+                        <String CONTENT="and the bringing to light of hitherto hidden objects. For instance, according"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l34" HPOS="1479" VPOS="5025" WIDTH="3541" HEIGHT="95" BASELINE="1479 5083 5020 5083" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 5083 1479 5120 5016 5120 5020 5083 5016 5025 1479 5025 1479 5083"/>
+                        </Shape>
+                        <String CONTENT="to some tales, Big-Raven pulls out the post to which dogs are tied, and herds"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l35" HPOS="1475" VPOS="5125" WIDTH="3545" HEIGHT="112" BASELINE="1479 5208 5020 5200" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 5208 1479 5237 5016 5229 5020 5200 5012 5141 1554 5125 1550 5125 1545 5125 1475 5145 1479 5208"/>
+                        </Shape>
+                        <String CONTENT="of domestic reindeer come out of the ground: in other tales he brings reindeer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l36" HPOS="1475" VPOS="5237" WIDTH="3545" HEIGHT="121" BASELINE="1479 5329 5020 5316" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 5329 1479 5358 5016 5350 5020 5316 5012 5262 4162 5237 4158 5237 3975 5258 3908 5237 3904 5237 3900 5237 3895 5237 3825 5262 2854 5241 2850 5241 2845 5241 2791 5262 2716 5241 2712 5241 2708 5241 2704 5241 2700 5241 2666 5262 2400 5245 2395 5245 2391 5245 2387 5245 2354 5266 1504 5245 1500 5245 1495 5245 1491 5245 1475 5258 1479 5329"/>
+                        </Shape>
+                        <String CONTENT="from the Supreme Being in heaven, or makes wooden reindeer and endows"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l37" HPOS="1475" VPOS="5354" WIDTH="3550" HEIGHT="125" BASELINE="1479 5450 5025 5437" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 5450 1479 5479 5020 5466 5025 5437 5016 5379 4841 5354 4837 5354 4833 5354 4829 5354 4800 5375 4733 5354 4729 5354 4725 5354 4720 5354 4679 5375 4375 5354 4370 5354 4133 5375 4008 5354 4004 5354 3750 5379 2741 5358 2737 5358 2733 5358 2645 5383 2487 5362 2483 5362 2129 5383 1991 5362 1987 5362 1983 5362 1979 5362 1954 5383 1833 5362 1829 5362 1704 5383 1525 5362 1520 5362 1516 5362 1512 5362 1475 5379 1479 5450"/>
+                        </Shape>
+                        <String CONTENT="them with life. Big-Raven introduced order on earth. He taught people how"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l38" HPOS="1479" VPOS="5479" WIDTH="3546" HEIGHT="129" BASELINE="1483 5558 5025 5566" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 5558 1479 5591 1500 5608 1504 5608 1508 5608 1512 5608 5020 5591 5025 5566 5025 5508 4937 5483 4933 5483 4929 5483 4925 5483 4858 5504 4812 5483 4808 5483 4804 5483 4616 5504 4529 5483 4525 5483 4520 5483 4516 5483 4441 5504 4345 5483 4341 5483 4116 5504 3854 5483 3850 5483 3845 5483 3779 5504 3675 5483 3670 5483 3666 5483 3595 5504 3404 5483 3400 5483 3395 5483 3329 5504 3037 5504 2966 5479 2962 5479 2958 5479 2954 5479 2891 5500 2812 5479 2808 5479 2804 5479 1483 5495 1483 5558"/>
+                        </Shape>
+                        <String CONTENT="to catch sea-animals and fish; he gave them the drum and the fire-drill; he"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l39" HPOS="1483" VPOS="5604" WIDTH="3542" HEIGHT="129" BASELINE="1487 5691 5025 5675" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 5691 1487 5733 5020 5712 5025 5675 5016 5616 2370 5604 2366 5604 2362 5604 2275 5625 1791 5608 1787 5608 1483 5629 1487 5691"/>
+                        </Shape>
+                        <String CONTENT="gave them protection from evil spirits, and incantations against diseases; but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l40" HPOS="1483" VPOS="5720" WIDTH="1933" HEIGHT="117" BASELINE="1487 5808 3416 5795" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 5808 1487 5837 3412 5829 3416 5795 3408 5737 2125 5720 2120 5720 2116 5720 2070 5745 1483 5745 1487 5808"/>
+                        </Shape>
+                        <String CONTENT="he also introduced death among mankind."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l41" HPOS="1695" VPOS="5833" WIDTH="3334" HEIGHT="125" BASELINE="1700 5929 5029 5920" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1700 5929 1700 5958 5025 5950 5029 5920 5020 5858 4816 5833 4812 5833 4808 5833 4804 5833 4775 5858 4583 5858 4537 5833 4533 5833 4529 5833 4525 5833 4437 5854 4350 5833 4345 5833 4341 5833 4337 5833 4279 5854 4229 5833 4225 5833 4220 5833 4216 5833 4145 5854 4095 5833 4091 5833 4087 5833 4083 5833 4025 5854 3908 5833 3904 5833 3795 5854 3745 5833 3741 5833 3737 5833 3633 5858 1695 5858 1700 5929"/>
+                        </Shape>
+                        <String CONTENT="It is unknown whither Big-Raven disappeared. He bade his descendants"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l42" HPOS="1479" VPOS="5979" WIDTH="3550" HEIGHT="108" BASELINE="1483 6050 5029 6041" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 6050 1483 6070 4991 6087 4995 6087 5000 6087 5004 6087 5029 6066 5029 6041 5020 5979 1479 5979 1483 6050"/>
+                        </Shape>
+                        <String CONTENT="burn their dead; but he ordered that after death his own body should be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l43" HPOS="1487" VPOS="6075" WIDTH="3529" HEIGHT="141" BASELINE="1491 6166 5016 6158" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 6166 1491 6216 3379 6195 4983 6212 4987 6212 4991 6212 4995 6212 5016 6191 5016 6158 5012 6100 4916 6075 4912 6075 4908 6075 3858 6095 3804 6075 3800 6075 3795 6075 3683 6095 3616 6075 3612 6075 3608 6075 3491 6095 3279 6075 3275 6075 3083 6100 3004 6079 3000 6079 2995 6079 1904 6100 1745 6079 1741 6079 1633 6100 1558 6079 1554 6079 1550 6079 1545 6079 1487 6100 1491 6166"/>
+                        </Shape>
+                        <String CONTENT="placed in a separate house, which should be closed up. This house and Big-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-040_l44" HPOS="1491" VPOS="6200" WIDTH="2459" HEIGHT="120" BASELINE="1491 6283 3950 6283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 6283 1491 6320 3950 6320 3950 6283 3950 6220 3883 6200 3879 6200 3875 6200 3870 6200 3812 6220 3733 6200 3729 6200 3725 6200 3720 6200 3670 6220 3587 6200 3583 6200 3579 6200 3475 6220 3350 6200 3345 6200 3341 6200 3254 6220 2791 6200 2787 6200 2783 6200 2737 6220 2720 6204 2720 6200 2716 6200 2712 6200 2708 6200 2704 6200 2654 6220 1491 6212 1491 6283"/>
+                        </Shape>
+                        <String CONTENT="Raven himself were turned into stone after his death."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

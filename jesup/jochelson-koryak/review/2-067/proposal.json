@@ -1,0 +1,220 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "439"
+  },
+  "2": {
+   "text": "All the Kamentsi are Pagans. In the Kamenskoye settlement there are"
+  },
+  "3": {
+   "text": "two persons who are nominally considered Christians, and in Maˊmeč and",
+   "native": "Maˊmeč",
+   "resolved": "ˊ = U+02CA | č = c+U+030C"
+  },
+  "4": {
+   "text": "Rekinniki there are three Christian families."
+  },
+  "5": {
+   "text": "The official clans are distributed as follows: —"
+  },
+  "6": {
+   "text": "The First Kamenskoye Clan (191 persons, census of 1897; and 139"
+  },
+  "7": {
+   "text": "persons of my census) live in the settlements Kamenskoye, Talovka, Maˊmeč,",
+   "native": "Maˊmeč",
+   "resolved": "ˊ = U+02CA | č = c+U+030C"
+  },
+  "8": {
+   "text": "and Rekinniki. The Second Kamenskoye Clan (81 persons, census of 1897;"
+  },
+  "9": {
+   "text": "and 69 persons of my census) live in the settlements Kamenskoye and Talovka."
+  },
+  "10": {
+   "text": "The Third Kamenskoye or Egač Clan (154 persons, census of 1897; and",
+   "native": "Egač",
+   "resolved": "č = c+U+030C",
+   "as_printed": {
+    "Egač": "no stress mark after a"
+   },
+   "second": {
+    "38": {
+     "read": "Egač",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "11": {
+   "text": "109 persons of my census) live in the settlements Kamenskoye, Levatɪ,",
+   "native": "Levatɪ",
+   "resolved": "ɪ = U+026A"
+  },
+  "12": {
+   "text": "Yarnochek, Egač, Shestakovo, and Mikino.",
+   "native": "Egač",
+   "resolved": "č = c+U+030C",
+   "as_printed": {
+    "Egač": "no stress mark after a"
+   },
+   "second": {
+    "32": {
+     "read": "Egač,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "The rest of the clans in the Gishiga district, on Penshina Bay, are —"
+  },
+  "14": {
+   "text": "17, 18. The inhabitants of the villages of Pustoretsk (Ewleˊwun) and",
+   "native": "Ewleˊwun",
+   "resolved": "ˊ = U+02CA"
+  },
+  "15": {
+   "text": "Rekinniki (Rekɪnnok), with the exception of 15 Kamentsi living at Rekinniki,",
+   "native": "Rekɪnnok",
+   "as_printed": {
+    "Rekɪnnok": "dotted i, no stress mark"
+   },
+   "second": {
+    "19": {
+     "read": "(Rekɪnnok),",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "20": {
+     "read": "(Rekɪnnok),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "resolved": "ɪ = U+026A"
+  },
+  "16": {
+   "text": "as pointed out above, constitute officially the Pustoretsk clan (Пусторѣцкій родъ)."
+  },
+  "17": {
+   "text": "According to the report of the chief of the Gishiga district of 1867,¹ there"
+  },
+  "18": {
+   "text": "were 110 persons (62 men, 48 women) in this clan. According to the census"
+  },
+  "19": {
+   "text": "of 1897,² the clan of Pustoretsk consisted of 99 sedentary persons (50 men,"
+  },
+  "20": {
+   "text": "49 women) living in the villages of Rekinniki and Pustoretsk, and of 63"
+  },
+  "21": {
+   "text": "persons (29 men, 34 women) wandering with reindeer over the tundra in the"
+  },
+  "22": {
+   "text": "vicinity of the villages here named. The enumeration of Bogoras (1901)",
+   "second": {
+    "95": {
+     "read": "(1901)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "shows for the village of Rekinniki 87 inhabitants (including 15 persons"
+  },
+  "24": {
+   "text": "belonging to the Kamentsi), for the village of Pustoretsk 54 persons, and"
+  },
+  "25": {
+   "text": "25 Reindeer people belonging to the village of Rekinniki. The majority of"
+  },
+  "26": {
+   "text": "Koryak of this clan have embraced Christianity."
+  },
+  "27": {
+   "text": "19. Podkaguirnoye (Pitkaˊhen) village, whose inhabitants constitute offi-",
+   "native": "Pitkaˊhen",
+   "resolved": "ˊ = U+02CA",
+   "as_printed": {
+    "Pitkaˊhen": "n with no tilde"
+   },
+   "second": {
+    "32": {
+     "read": "(Pitkaˊhen)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "cially a separate Podkaguir clan (Подкагирскій родъ), numbered, according to",
+   "as_printed": {
+    "Подкагирскій": "д with a descender, not л"
+   },
+   "second": {
+    "52": {
+     "read": "(Подкагирскій",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "the report of 1867 before mentioned, 65 persons (35 men, 30 women); the"
+  },
+  "30": {
+   "text": "census of 1897 shows 51 persons (28 men, 23 women), 34 of whom live in"
+  },
+  "31": {
+   "text": "the village, and 17 wander with reindeer. According to Mr. Bogoras (1901),"
+  },
+  "32": {
+   "text": "there were only 25 persons in the village. Apparently this clan is on the"
+  },
+  "33": {
+   "text": "decline. Unfortunately I have no information as to the number of people"
+  },
+  "34": {
+   "text": "who died during the epidemic of measles in 1900."
+  },
+  "35": {
+   "text": "In enumerating the settlements of Maritime Koryak of the Gishiga district",
+   "second": {
+    "93": {
+     "read": "district",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "along the shores of Bering Sea, I shall start from the most northern settlement"
+  },
+  "37": {
+   "text": "of the Kerek, and proceed southward."
+  },
+  "38": {
+   "text": "The official border-line between the Gishiga and Anadyr districts passes"
+  },
+  "39": {
+   "text": "through the Kerek territory. Before the visit of the Jesup Expedition, not a"
+  },
+  "40": {
+   "text": "¹ In the year 1867 the Administration of the Koryak of the clans Pustoretsk, Podkaguirsk, and of the villages."
+  },
+  "41": {
+   "text": "of the Alutor Koryak, was transferred from the chief of the Petropavlovsk district to that of the Gishiga district."
+  },
+  "42": {
+   "text": "Therefore I could not find in the archives of Gishiga earlier data concerning those clans."
+  },
+  "43": {
+   "text": "² Patkanov’s written information."
+  },
+  "44": {
+   "text": "56—JESUP NORTH PACIFIC EXPED., VOL. VI. PART 2."
+  }
+ }
+}

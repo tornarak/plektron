@@ -1,0 +1,9 @@
+{"ref": "2-323",
+ "reviewed": {"file": "mz/zones/koryak-2-323.xml", "bands_sha256": "f1f974ccfd65ce460a93be8674081427d7d83815b91c06054cf52f02e77e0b0d",
+              "lines_sha256": "459dae0c4949ce0c0d284598eee2c393cbcb50152b7a7370b3b80c84bf22f423"},
+ "bands": 6,
+ "edits": [
+   {"op": "split", "line": 27, "label": "MainZone-P", "why": "line 27 'Carvings representing Animals. — In the archæologic remains of the' has hpos 1369, set in ~210 px from the flush margin (~1161): it opens a paragraph, and a small-cap heading closed by a stop and dash is the paragraph's own first line, so the band splits here into a new MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

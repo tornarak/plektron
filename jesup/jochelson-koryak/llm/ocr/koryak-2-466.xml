@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-466.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-466.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-466" HPOS="1231" VPOS="1161" WIDTH="3550" HEIGHT="5230"><TextLine ID="mz_2-466_l2" HPOS="1244" VPOS="1165" WIDTH="208" HEIGHT="104" BASELINE="1252 1248 1452 1235" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 1165 1244 1174 1252 1248 1252 1269 1452 1261 1452 1235 1439 1165 1434 1165"/>
+                        </Shape>
+                        <String CONTENT="794"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l1" HPOS="2419" VPOS="1161" WIDTH="1205" HEIGHT="113" BASELINE="2423 1239 3624 1230" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2419 1178 2423 1239 2423 1274 3619 1265 3624 1230 3611 1161 2440 1165 2419 1178"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l3" HPOS="1239" VPOS="1373" WIDTH="3542" HEIGHT="100" BASELINE="1239 1443 4781 1443" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 1443 1239 1473 4781 1473 4781 1443 4781 1378 1239 1373 1239 1443"/>
+                        </Shape>
+                        <String CONTENT="he had sent to the Reindeer Koryak to demand reindeer for his campaign"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l4" HPOS="1244" VPOS="1499" WIDTH="3533" HEIGHT="100" BASELINE="1244 1560 4777 1560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 1560 1244 1586 4773 1599 4777 1560 4777 1499 1244 1499 1244 1560"/>
+                        </Shape>
+                        <String CONTENT="against the Chukchee were killed or returned empty-handed. Nevertheless,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l5" HPOS="1244" VPOS="1612" WIDTH="3533" HEIGHT="103" BASELINE="1244 1681 4777 1681" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 1681 1244 1715 4777 1715 4777 1681 4777 1616 1244 1612 1244 1681"/>
+                        </Shape>
+                        <String CONTENT="Pavlutsky himself did not attack the Koryak, but sent the officer Proshin with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l6" HPOS="1235" VPOS="1711" WIDTH="3546" HEIGHT="139" BASELINE="1239 1802 4781 1793" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 1802 1239 1828 2401 1850 2406 1850 2410 1850 2414 1850 2445 1828 3702 1845 3706 1845 3919 1824 4196 1845 4200 1845 4205 1845 4296 1824 4504 1845 4508 1845 4513 1845 4604 1824 4738 1845 4742 1845 4747 1845 4751 1845 4781 1819 4781 1793 4773 1733 3008 1711 3004 1711 3000 1711 2947 1733 1482 1715 1478 1715 1235 1737 1239 1802"/>
+                        </Shape>
+                        <String CONTENT="one hundred and twenty soldiers. At his approach, the Koryak raised the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l7" HPOS="1244" VPOS="1832" WIDTH="3537" HEIGHT="122" BASELINE="1244 1919 4781 1919" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 1919 1244 1954 4777 1954 4781 1919 4777 1858 4625 1832 4621 1832 4617 1832 4547 1854 4517 1832 4513 1832 4508 1832 4504 1832 4500 1832 4452 1854 4330 1832 4326 1832 4322 1832 4270 1854 3663 1832 3658 1832 3654 1832 3650 1832 3615 1854 3515 1832 3511 1832 3507 1832 3416 1854 3368 1832 3364 1832 3359 1832 3355 1832 3351 1832 3320 1858 3104 1858 2904 1832 2900 1832 2895 1832 2830 1854 2696 1832 2692 1832 2462 1854 2332 1832 2328 1832 2323 1832 2245 1854 2154 1832 2150 1832 2145 1832 2015 1854 1963 1832 1959 1832 1955 1832 1950 1832 1859 1854 1829 1832 1825 1832 1820 1832 1595 1832 1591 1832 1369 1854 1309 1832 1304 1832 1300 1832 1296 1832 1244 1854 1244 1919"/>
+                        </Shape>
+                        <String CONTENT="siege of Oklansk. Proshin continued his march, the Koryak retreating before"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l8" HPOS="1235" VPOS="1949" WIDTH="3546" HEIGHT="122" BASELINE="1239 2040 4781 2032" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 2040 1239 2071 4777 2062 4781 2032 4773 1971 3021 1949 3017 1949 3013 1949 2952 1975 1235 1975 1239 2040"/>
+                        </Shape>
+                        <String CONTENT="him. Finally he opened negotiations with them, and, satisfied by their promise"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l9" HPOS="1239" VPOS="2088" WIDTH="3538" HEIGHT="104" BASELINE="1244 2153 4777 2162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 2153 1239 2179 4768 2192 4777 2162 4773 2097 1244 2088 1244 2153"/>
+                        </Shape>
+                        <String CONTENT="to lay down their arms and to pay tribute in the future, returned to Anadyrsk,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l10" HPOS="1239" VPOS="2205" WIDTH="3538" HEIGHT="117" BASELINE="1244 2270 4777 2279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 2270 1239 2305 1261 2322 1265 2322 1270 2322 1274 2322 4773 2305 4777 2279 4773 2214 1244 2205 1244 2270"/>
+                        </Shape>
+                        <String CONTENT="having left re-enforcements in Oklansk. Pavlutsky, who returned to Anadyrsk"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l11" HPOS="1235" VPOS="2314" WIDTH="3542" HEIGHT="117" BASELINE="1239 2396 4777 2387" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 2396 1239 2431 4773 2422 4777 2387 4768 2331 1317 2314 1313 2314 1309 2314 1235 2335 1239 2396"/>
+                        </Shape>
+                        <String CONTENT="after his Chukchee campaign, towards the close of 1745, put Proshin under"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l12" HPOS="1239" VPOS="2457" WIDTH="3542" HEIGHT="91" BASELINE="1239 2517 4781 2517" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 2517 1239 2548 4781 2548 4781 2517 4781 2457 1239 2457 1239 2517"/>
+                        </Shape>
+                        <String CONTENT="arrest for his undetermined mode of action. Further events made it clear"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l13" HPOS="1235" VPOS="2548" WIDTH="3542" HEIGHT="121" BASELINE="1239 2639 4777 2630" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 2639 1239 2669 4773 2660 4777 2630 4768 2569 3138 2548 3134 2548 2943 2574 1235 2574 1239 2639"/>
+                        </Shape>
+                        <String CONTENT="how insincere the Koryak had been in their promises. The entire Okhotsk"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l14" HPOS="1239" VPOS="2695" WIDTH="3538" HEIGHT="95" BASELINE="1239 2756 4777 2756" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 2756 1239 2790 4773 2790 4777 2756 4773 2695 1239 2695 1239 2756"/>
+                        </Shape>
+                        <String CONTENT="coast remained in the hands of the insurgents, and the Oklansk fortress also"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l15" HPOS="1239" VPOS="2799" WIDTH="3542" HEIGHT="113" BASELINE="1239 2877 4781 2877" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 2877 1239 2912 4781 2912 4781 2877 4777 2799 1239 2812 1239 2877"/>
+                        </Shape>
+                        <String CONTENT="fell. To prevent the cannons and the powder from falling into the hands of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l16" HPOS="1239" VPOS="2938" WIDTH="3538" HEIGHT="91" BASELINE="1239 2998 4777 2998" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 2998 1239 3029 4773 3029 4777 2998 4773 2938 1239 2938 1239 2998"/>
+                        </Shape>
+                        <String CONTENT="the Koryak, the garrison interred them. Only four men of the garrison"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l17" HPOS="1235" VPOS="3033" WIDTH="3542" HEIGHT="117" BASELINE="1235 3115 4777 3115" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3115 1235 3150 4777 3150 4777 3115 4777 3059 4621 3033 4617 3033 4612 3033 4526 3055 4500 3033 4495 3033 4491 3033 4486 3033 4374 3055 3723 3033 3719 3033 3715 3033 3663 3059 3294 3059 3186 3033 3182 3033 3177 3033 3099 3055 3013 3033 3008 3033 3004 3033 3000 3033 2995 3033 2965 3059 2579 3059 2544 3033 2540 3033 2536 3033 2297 3033 2293 3033 2289 3033 2219 3055 2145 3033 2141 3033 2137 3033 2132 3033 2072 3055 1864 3033 1859 3033 1855 3033 1781 3055 1690 3033 1686 3033 1682 3033 1677 3033 1617 3055 1560 3033 1556 3033 1552 3033 1547 3033 1491 3055 1430 3033 1426 3033 1421 3033 1235 3055 1235 3115"/>
+                        </Shape>
+                        <String CONTENT="reached Anadyrsk in March, 1747. In the course of the same month Pav-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l18" HPOS="1235" VPOS="3141" WIDTH="2254" HEIGHT="126" BASELINE="1239 3241 3489 3228" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 3241 1239 3267 3485 3254 3489 3228 3481 3167 3043 3141 3039 3141 2913 3163 2878 3141 2874 3141 2869 3141 2865 3141 2861 3141 2770 3163 2744 3141 2739 3141 2735 3141 2731 3141 2726 3141 2644 3167 2471 3146 2466 3146 2354 3167 2310 3146 2306 3146 2302 3146 2145 3167 2076 3146 2072 3146 2067 3146 2063 3146 2059 3146 2033 3167 1994 3146 1989 3146 1985 3146 1981 3146 1976 3146 1976 3150 1972 3150 1959 3167 1920 3150 1916 3150 1911 3150 1526 3172 1257 3150 1252 3150 1248 3150 1244 3150 1244 3154 1239 3154 1235 3154 1239 3241"/>
+                        </Shape>
+                        <String CONTENT="lutsky was killed in a battle with the Chukchee."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l19" HPOS="1452" VPOS="3293" WIDTH="3321" HEIGHT="95" BASELINE="1452 3358 4773 3358" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1452 3358 1452 3388 4773 3388 4773 3358 4773 3293 1452 3293 1452 3358"/>
+                        </Shape>
+                        <String CONTENT="As indicated above, the Koryak uprising lasted almost until 1757. To"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l20" HPOS="1231" VPOS="3392" WIDTH="3542" HEIGHT="117" BASELINE="1235 3479 4773 3470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3479 1235 3509 4768 3501 4773 3470 4764 3401 1257 3392 1252 3392 1248 3392 1244 3392 1244 3397 1231 3405 1235 3479"/>
+                        </Shape>
+                        <String CONTENT="illustrate the methods of Koryak warfare and their determination in battle, I"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l21" HPOS="1239" VPOS="3509" WIDTH="3191" HEIGHT="117" BASELINE="1244 3596 4430 3592" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 3596 1244 3626 4426 3622 4430 3592 4421 3531 1326 3509 1322 3509 1317 3509 1239 3531 1244 3596"/>
+                        </Shape>
+                        <String CONTENT="will describe two or three more of the leading episodes of that fight."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l22" HPOS="1456" VPOS="3631" WIDTH="3321" HEIGHT="121" BASELINE="1456 3717 4777 3717" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 3717 1456 3752 4777 3752 4777 3717 4777 3652 4716 3631 4712 3631 4708 3631 4703 3631 4634 3657 4365 3657 4335 3631 4330 3631 4326 3631 4322 3631 4218 3652 4070 3631 4066 3631 4062 3631 3979 3652 3906 3631 3901 3631 3897 3631 3893 3631 3849 3652 3802 3631 3797 3631 3793 3631 3689 3652 3645 3631 3641 3631 3637 3631 3632 3631 3580 3652 3463 3631 3459 3631 3455 3631 3403 3652 3221 3631 3216 3631 3212 3631 3125 3652 3073 3631 3069 3631 3065 3631 2960 3657 2666 3657 2635 3631 2631 3631 2627 3631 2622 3631 2445 3652 1456 3648 1456 3717"/>
+                        </Shape>
+                        <String CONTENT="Pavlutsky’s successor, Kekerev, arrived at Anadyrsk in December, 1748,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l23" HPOS="1235" VPOS="3756" WIDTH="3533" HEIGHT="135" BASELINE="1239 3839 4768 3826" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 3839 1239 3869 1781 3869 1846 3891 1851 3891 1855 3891 2033 3869 2184 3891 2189 3891 2505 3886 2510 3886 2514 3886 2544 3865 2609 3886 2614 3886 2618 3886 2817 3865 3333 3865 3381 3886 3385 3886 3390 3886 3676 3860 4027 3882 4031 3882 4764 3865 4768 3826 4760 3769 1374 3756 1369 3756 1235 3778 1239 3839"/>
+                        </Shape>
+                        <String CONTENT="and on the 30th of January, 1749, started out against the Koryak. His party"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l24" HPOS="1235" VPOS="3865" WIDTH="3538" HEIGHT="121" BASELINE="1239 3956 4773 3947" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 3956 1239 3986 4768 3977 4773 3947 4764 3886 3004 3865 3000 3865 2878 3886 1439 3869 1434 3869 1235 3891 1239 3956"/>
+                        </Shape>
+                        <String CONTENT="consisted of 236 Cossacks, 88 Yukaghir, and 146 subjected Koryak, on whom"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l25" HPOS="1235" VPOS="3995" WIDTH="3546" HEIGHT="134" BASELINE="1235 4073 4781 4073" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 4073 1235 4099 2380 4125 2384 4129 2718 4129 2718 4125 2722 4125 2726 4125 2757 4103 4591 4125 4595 4125 4781 4099 4781 4073 4777 3995 1235 4008 1235 4073"/>
+                        </Shape>
+                        <String CONTENT="fell the burden of transporting both men and luggage. The Koryak, of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l26" HPOS="1235" VPOS="4108" WIDTH="3542" HEIGHT="117" BASELINE="1239 4194 4777 4186" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 4194 1239 4225 4773 4216 4777 4186 4768 4129 3095 4108 3091 4108 3086 4108 2991 4129 2033 4112 2028 4112 1235 4134 1239 4194"/>
+                        </Shape>
+                        <String CONTENT="course, were unreliable allies in a campaign against their own people. While"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l27" HPOS="1239" VPOS="4251" WIDTH="3542" HEIGHT="95" BASELINE="1239 4311 4781 4311" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 4311 1239 4346 4781 4346 4781 4311 4781 4251 1239 4251 1239 4311"/>
+                        </Shape>
+                        <String CONTENT="on the way, Kekerev learned from two captured Koryak that the chief of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l28" HPOS="1235" VPOS="4342" WIDTH="3542" HEIGHT="125" BASELINE="1239 4437 4777 4424" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 4437 1239 4467 4773 4454 4777 4424 4768 4368 4664 4342 4660 4342 4656 4342 4612 4363 4339 4342 4335 4342 4330 4342 4326 4342 4296 4368 4075 4368 3884 4342 3880 4342 3875 4342 3793 4363 3750 4342 3745 4342 3741 4342 3528 4368 3303 4346 3299 4346 3112 4368 3047 4346 3043 4346 3039 4346 2765 4368 2683 4346 2679 4346 2674 4346 2670 4346 2592 4372 1235 4372 1239 4437"/>
+                        </Shape>
+                        <String CONTENT="Reindeer Koryak, Tekietoga, was camping with a band of his people on the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l29" HPOS="1231" VPOS="4467" WIDTH="3542" HEIGHT="117" BASELINE="1235 4558 4773 4550" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 4558 1235 4584 4768 4580 4773 4550 4764 4489 3138 4467 3134 4467 2991 4493 1231 4493 1235 4558"/>
+                        </Shape>
+                        <String CONTENT="Paren River. Kekerev hurried there. Tekietoga, however, was warned in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l30" HPOS="1231" VPOS="4589" WIDTH="3537" HEIGHT="121" BASELINE="1235 4680 4768 4667" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 4680 1235 4710 4764 4697 4768 4667 4760 4606 2410 4589 2406 4589 2289 4610 1283 4593 1278 4593 1274 4593 1231 4610 1235 4680"/>
+                        </Shape>
+                        <String CONTENT="time, and, abandoning his tents and part of his herds, he fled with his men"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l31" HPOS="1235" VPOS="4706" WIDTH="3533" HEIGHT="117" BASELINE="1239 4797 4768 4788" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 4797 1239 4823 4764 4818 4768 4788 4764 4732 4664 4706 4660 4706 4656 4706 4552 4727 4421 4706 4417 4706 3684 4727 3654 4706 3650 4706 3645 4706 3416 4706 3411 4706 2991 4732 1621 4710 1617 4710 1612 4710 1547 4732 1434 4710 1430 4710 1235 4736 1239 4797"/>
+                        </Shape>
+                        <String CONTENT="to the Okhotsk Sea. A snow-storm prevented Kekerev from pursuing him"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l32" HPOS="1235" VPOS="4827" WIDTH="3542" HEIGHT="121" BASELINE="1239 4918 4777 4905" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 4918 1239 4948 4773 4935 4777 4905 4768 4844 2449 4827 2445 4827 2319 4849 1309 4831 1304 4831 1300 4831 1235 4853 1239 4918"/>
+                        </Shape>
+                        <String CONTENT="effectively, and he changed his course to the Kamenskoye fortification, where"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l33" HPOS="1235" VPOS="4961" WIDTH="3538" HEIGHT="104" BASELINE="1239 5031 4773 5022" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 5031 1239 5065 4768 5065 4773 5022 4760 4961 1235 4961 1239 5031"/>
+                        </Shape>
+                        <String CONTENT="Koryak warriors had gathered in great numbers. On the way he destroyed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l34" HPOS="1235" VPOS="5061" WIDTH="3533" HEIGHT="121" BASELINE="1239 5148 4768 5139" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 5148 1239 5182 4764 5174 4768 5139 4760 5083 3017 5061 3013 5061 3008 5061 3004 5061 2978 5083 1287 5065 1283 5065 1278 5065 1235 5083 1239 5148"/>
+                        </Shape>
+                        <String CONTENT="the fortification Egaˊč. The first assault on Kamenskoye failed, and Kekerev"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l35" HPOS="1235" VPOS="5200" WIDTH="3538" HEIGHT="108" BASELINE="1239 5273 4773 5260" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 5273 1239 5308 4768 5295 4773 5260 4760 5200 1235 5200 1239 5273"/>
+                        </Shape>
+                        <String CONTENT="himself sustained two arrow-wounds; nevertheless during the night the besieged"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l36" HPOS="1235" VPOS="5304" WIDTH="3542" HEIGHT="134" BASELINE="1239 5395 4777 5386" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 5395 1239 5438 4773 5412 4777 5386 4768 5330 4473 5304 4469 5304 4465 5304 4460 5304 4430 5330 4057 5330 4001 5304 3997 5304 3992 5304 3988 5304 3936 5330 3611 5330 3485 5304 3481 5304 3333 5325 3273 5304 3268 5304 3264 5304 3073 5325 3013 5304 3008 5304 3004 5304 2822 5330 1799 5308 1794 5308 1677 5330 1491 5308 1486 5308 1235 5334 1239 5395"/>
+                        </Shape>
+                        <String CONTENT="put their wives and children to death, and under cover of a storm fled to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l37" HPOS="1235" VPOS="5425" WIDTH="3533" HEIGHT="117" BASELINE="1239 5512 4768 5503" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 5512 1239 5542 4764 5538 4768 5503 4760 5447 3242 5425 3238 5425 2900 5447 1517 5429 1513 5429 1235 5451 1239 5512"/>
+                        </Shape>
+                        <String CONTENT="one of the inaccessible rocks which surrounded the fortress. There was only"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l38" HPOS="1235" VPOS="5551" WIDTH="3538" HEIGHT="112" BASELINE="1239 5633 4773 5624" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 5633 1239 5663 4768 5655 4773 5624 4764 5559 1504 5551 1500 5551 1235 5572 1239 5633"/>
+                        </Shape>
+                        <String CONTENT="one place where that rock could be reached, which was so steep that it could"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l39" HPOS="1235" VPOS="5689" WIDTH="3533" HEIGHT="96" BASELINE="1235 5750 4768 5750" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5750 1235 5780 4764 5785 4768 5750 4768 5689 1235 5689 1235 5750"/>
+                        </Shape>
+                        <String CONTENT="not be scaled without a rope-ladder and thongs. To take the rock by storm"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l40" HPOS="1231" VPOS="5780" WIDTH="3542" HEIGHT="143" BASELINE="1235 5871 4773 5858" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5871 1235 5902 2302 5919 2306 5919 2939 5897 3056 5919 3060 5919 3065 5919 3108 5897 3134 5919 3138 5919 3143 5919 3147 5923 3351 5923 3351 5919 3498 5897 3580 5919 3585 5919 3589 5919 3593 5919 3684 5893 3919 5915 3923 5915 4630 5893 4721 5915 4725 5915 4729 5915 4734 5915 4738 5915 4773 5889 4773 5858 4764 5802 3715 5780 3710 5780 3580 5802 2414 5785 2410 5785 2406 5785 2345 5811 1231 5811 1235 5871"/>
+                        </Shape>
+                        <String CONTENT="in the face of a stone-shower from the Koryak was hardly possible, and to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l41" HPOS="1231" VPOS="5906" WIDTH="3546" HEIGHT="117" BASELINE="1235 5997 4777 5984" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5997 1235 6023 4773 6010 4777 5984 4768 5923 2414 5906 2410 5906 2406 5906 2358 5928 1304 5910 1300 5910 1296 5910 1231 5932 1235 5997"/>
+                        </Shape>
+                        <String CONTENT="starve them out would have lasted too long. Hence Kekerev raised the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l42" HPOS="1231" VPOS="6027" WIDTH="3537" HEIGHT="135" BASELINE="1235 6110 4768 6101" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 6110 1235 6136 1352 6162 1356 6162 1482 6140 2978 6162 2982 6162 2986 6162 2991 6162 3021 6136 3251 6157 3255 6157 3359 6136 4656 6157 4660 6157 4664 6157 4768 6127 4768 6101 4760 6045 1287 6027 1283 6027 1278 6027 1231 6045 1235 6110"/>
+                        </Shape>
+                        <String CONTENT="siege and turned back to Anadyrsk, taking the promise from the Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l43" HPOS="1235" VPOS="6149" WIDTH="3538" HEIGHT="125" BASELINE="1239 6231 4773 6222" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 6231 1239 6257 4734 6274 4738 6274 4742 6274 4747 6274 4773 6253 4773 6222 4764 6166 1274 6149 1270 6149 1265 6149 1261 6149 1235 6162 1239 6231"/>
+                        </Shape>
+                        <String CONTENT="through whose territory he passed, that they would pay their tribute in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-466_l44" HPOS="1235" VPOS="6261" WIDTH="3529" HEIGHT="130" BASELINE="1239 6348 4764 6339" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 6348 1239 6383 4760 6391 4764 6339 4755 6283 3000 6261 2995 6261 2991 6261 2904 6283 1742 6266 1738 6266 1235 6287 1239 6348"/>
+                        </Shape>
+                        <String CONTENT="autumn. As usual, he had taken with him a number of Koryak prisoners,"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

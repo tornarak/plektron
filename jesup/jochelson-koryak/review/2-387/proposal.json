@@ -1,0 +1,96 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "721"
+  },
+  "2": {
+   "text": "the centre. Looking at this delicate and elaborate design, one would hardly"
+  },
+  "3": {
+   "text": "imagine that it was made of a fur mosaic sewed together with sinew-thread:"
+  },
+  "4": {
+   "text": "it looks more like a drawing sketched with a flexible brush. Inside of the"
+  },
+  "5": {
+   "text": "wreath we find the figure of a Tungus astride a reindeer. The execution of"
+  },
+  "6": {
+   "text": "the figures of the animal and the rider is wonderfully true to life. I suppose."
+  },
+  "7": {
+   "text": "that the human figure does not represent an adult Tungus, or it would be"
+  },
+  "8": {
+   "text": "considerably larger. It should be noted that the ornamentation of his cap",
+   "note": "small slanted ink speck at x-height after 'cap'; no punctuation printed",
+   "class": "artifact",
+   "second": {
+    "97": {
+     "read": "cap□",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "and of his cut-away coat, as well as that on his apron, boots, and trousers,"
+  },
+  "10": {
+   "text": "and also the tongue of the reindeer, are done in colored yarn. It is the"
+  },
+  "11": {
+   "text": "only rug that I have ever seen embroidered with yarn. A few leaves of the"
+  },
+  "12": {
+   "text": "flowers which appear in outline in the illustration are set in, being made of"
+  },
+  "13": {
+   "text": "pieces of skin of the same color as the background of the rug."
+  },
+  "14": {
+   "text": "Almost all the rugs have their patterns arranged in such a way that"
+  },
+  "15": {
+   "text": "one definite side must be considered as the lower side, around which the"
+  },
+  "16": {
+   "text": "arrangement of patterns is fairly symmetrical. This feature may be observed"
+  },
+  "17": {
+   "text": "in the arrangement of the patterns in Fig. 234, 236-238, 240. It may also"
+  },
+  "18": {
+   "text": "be noticed in specimen 70/2727. Here the middle is occupied by a double circle,",
+   "second": {
+    "34": {
+     "read": "en 70/2727. He",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "somewhat irregular in form, the centre of which is occupied by a cross of"
+  },
+  "20": {
+   "text": "leaves similar to design 1 in Fig. 212, and surrounded by a ring of eight"
+  },
+  "21": {
+   "text": "leaf-designs similar to the design in Fig. 213. The border of this rug is",
+   "note": "tiny ink speck at line end after 'is'; no comma printed",
+   "class": "artifact"
+  },
+  "22": {
+   "text": "formed above and below of four rectangular patches with diamond designs"
+  },
+  "23": {
+   "text": "(Fig. 241) alternating with five patches of dark skin of the same form and"
+  }
+ }
+}

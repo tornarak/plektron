@@ -1,0 +1,9 @@
+{"ref": "2-376",
+ "reviewed": {"file": "mz/zones/koryak-2-376.xml", "bands_sha256": "74e8bceaf0464183873a85a1708c4e8fd87917b9617cb89bb5f83884e881b757",
+              "lines_sha256": "fbdae85c69e52398ca6ad33a0e7964a565ae3d2702af6e9cc40b217d34e92391"},
+ "bands": 7,
+ "edits": [
+   {"op": "split", "line": 29, "label": "MainZone-P", "why": "line 29 starts at x≈1482 while the lines around it start at x≈1252 — a ~230 px opening indent: 'The ornamental designs on coiled basketry' begins a new paragraph inside band 6, so band 6 splits there."}
+ ],
+ "notes": [],
+ "questions": []}

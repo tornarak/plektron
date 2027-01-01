@@ -1,0 +1,9 @@
+{"ref": "2-140",
+ "reviewed": {"file": "mz/zones/koryak-2-140.xml", "bands_sha256": "a6206a09b25e13de8e7883f04b04d60017894ba13af15d03c6ed47e063c971c8",
+              "lines_sha256": "c268953caeee0faafd51042a482f8b13a717914e17f8c86303bc409ad023ac2c"},
+ "bands": 9,
+ "edits": [
+   {"op": "split", "line": 28, "label": "MainZone-P", "why": "line 28 'It has been said that…' is indented ~70 px (zoom 28@0): it opens a new paragraph after line 27 'the following remarks.', so band 7 holds two paragraphs"}
+ ],
+ "notes": [],
+ "questions": []}

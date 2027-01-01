@@ -1,0 +1,403 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-351.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-351.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-351" HPOS="1101" VPOS="1131" WIDTH="3572" HEIGHT="5265"><TextLine ID="mz_2-351_l2" HPOS="2267" VPOS="1152" WIDTH="1218" HEIGHT="113" BASELINE="2271 1230 3485 1222" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3442 1152 2267 1157 2267 1161 2271 1230 2271 1265 3481 1256 3485 1222 3472 1174 3442 1152"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l1" HPOS="4434" VPOS="1131" WIDTH="200" HEIGHT="138" BASELINE="4439 1209 4634 1217" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4612 1152 4569 1144 4526 1139 4495 1131 4473 1135 4439 1191 4439 1209 4434 1239 4552 1269 4556 1269 4560 1269 4630 1248 4634 1217 4634 1157 4612 1152"/>
+                        </Shape>
+                        <String CONTENT="685"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l3" HPOS="1101" VPOS="1343" WIDTH="3537" HEIGHT="121" BASELINE="1105 1434 4638 1425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1751 1352 1708 1356 1664 1356 1621 1360 1578 1360 1534 1365 1491 1365 1447 1369 1404 1369 1361 1369 1317 1373 1274 1373 1231 1378 1187 1378 1144 1382 1101 1382 1105 1434 1105 1464 4634 1456 4638 1425 4634 1395 4630 1365 2917 1343 2913 1343 2765 1365 1755 1352 1751 1352"/>
+                        </Shape>
+                        <String CONTENT="covered with more or less realistic designs, while the decoration of ordinary"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l4" HPOS="1101" VPOS="1469" WIDTH="3537" HEIGHT="130" BASELINE="1105 1555 4638 1547" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1105 1555 1105 1599 4634 1573 4638 1547 4630 1490 2869 1469 2865 1469 2861 1469 2800 1490 1456 1473 1452 1473 1101 1495 1105 1555"/>
+                        </Shape>
+                        <String CONTENT="garments represents geometrical motives. I have stated that the same"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l5" HPOS="1105" VPOS="1594" WIDTH="3538" HEIGHT="126" BASELINE="1109 1681 4643 1664" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 1681 1109 1720 4638 1689 4643 1664 4634 1603 1174 1594 1170 1594 1166 1594 1105 1616 1109 1681"/>
+                        </Shape>
+                        <String CONTENT="phenomenon occurs among the Yakut and Tungus in reference to the decor-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l6" HPOS="1105" VPOS="1702" WIDTH="3538" HEIGHT="135" BASELINE="1109 1798 4643 1785" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 1798 1109 1824 3459 1837 3463 1837 3632 1815 4638 1815 4643 1785 4634 1724 3554 1702 3550 1702 3424 1724 2393 1707 2388 1707 2263 1728 1205 1711 1200 1711 1196 1711 1105 1733 1109 1798"/>
+                        </Shape>
+                        <String CONTENT="ation of their shaman’s and ordinary wearing-apparel. We see the reverse"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l7" HPOS="1109" VPOS="1819" WIDTH="3534" HEIGHT="126" BASELINE="1114 1919 4643 1906" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 1919 1114 1945 4638 1936 4643 1906 4638 1845 4582 1819 4578 1819 4573 1819 4569 1819 4478 1841 4365 1819 4361 1819 4356 1819 4352 1819 4322 1845 3429 1845 2453 1824 2449 1824 2445 1824 2380 1845 2310 1824 2306 1824 2302 1824 2297 1824 2293 1824 2258 1845 1508 1828 1504 1828 1500 1828 1495 1828 1465 1854 1109 1854 1114 1919"/>
+                        </Shape>
+                        <String CONTENT="among the Koryak. Their funeral and dancing garments are covered with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l8" HPOS="1114" VPOS="1941" WIDTH="3529" HEIGHT="143" BASELINE="1118 2032 4643 2023" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2032 1118 2084 4638 2058 4643 2023 4634 1962 3177 1941 3173 1941 1114 1967 1118 2032"/>
+                        </Shape>
+                        <String CONTENT="geometrical designs, and realistic designs are found only among the decorative"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l9" HPOS="1114" VPOS="2067" WIDTH="1968" HEIGHT="134" BASELINE="1118 2153 3082 2145" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2153 1118 2179 1976 2201 1981 2201 1985 2201 1989 2201 1989 2197 2011 2179 2072 2197 2076 2197 2080 2197 2514 2175 2609 2197 2614 2197 2618 2197 2622 2197 2627 2197 2627 2192 2648 2175 2830 2175 3004 2197 3008 2197 3013 2197 3082 2171 3082 2145 3073 2088 2202 2067 2197 2067 2050 2088 1287 2071 1283 2071 1114 2093 1118 2153"/>
+                        </Shape>
+                        <String CONTENT="motives of ordinary coats and on fur rugs."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l10" HPOS="1330" VPOS="2201" WIDTH="3321" HEIGHT="100" BASELINE="1330 2270 4651 2270" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1330 2270 1330 2301 4651 2301 4651 2270 4651 2210 1330 2201 1330 2270"/>
+                        </Shape>
+                        <String CONTENT="In the ornamentation of funeral garments there is only one case of a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l11" HPOS="1109" VPOS="2305" WIDTH="3542" HEIGHT="117" BASELINE="1114 2396 4651 2383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 2396 1114 2422 4647 2409 4651 2383 4643 2322 2293 2305 2289 2305 2093 2327 1148 2309 1144 2309 1140 2309 1135 2309 1109 2322 1114 2396"/>
+                        </Shape>
+                        <String CONTENT="figure resembling a starfish,¹ and another resembling a frog. An ancient"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l12" HPOS="1114" VPOS="2431" WIDTH="3529" HEIGHT="112" BASELINE="1114 2509 4643 2509" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 2509 1114 2543 4643 2543 4643 2509 4638 2431 1114 2444 1114 2509"/>
+                        </Shape>
+                        <String CONTENT="Chukchee quiver has embroidered figures resembling the Russian letter Ж,²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l13" HPOS="1114" VPOS="2543" WIDTH="3537" HEIGHT="117" BASELINE="1118 2634 4651 2621" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2634 1118 2660 4647 2647 4651 2621 4643 2561 2380 2543 2375 2543 1920 2565 1205 2548 1200 2548 1196 2548 1114 2569 1118 2634"/>
+                        </Shape>
+                        <String CONTENT="which could be mistaken for a conventionalized frog. I point this out, be-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l14" HPOS="1114" VPOS="2656" WIDTH="3537" HEIGHT="152" BASELINE="1118 2756 4651 2738" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2756 1118 2786 1378 2808 1382 2808 1387 2808 1391 2808 1421 2786 1825 2786 1972 2808 1976 2808 2111 2782 2618 2782 2878 2803 2882 2803 3299 2777 3763 2799 3767 2799 4192 2773 4235 2795 4239 2795 4244 2795 4348 2773 4608 2795 4612 2795 4617 2795 4621 2795 4651 2769 4651 2738 4643 2682 4404 2656 4400 2656 4291 2678 4248 2656 4244 2656 4239 2656 4235 2656 4231 2656 4205 2678 4161 2656 4157 2656 4153 2656 4148 2656 4144 2656 4114 2682 3407 2682 3312 2660 3307 2660 3303 2660 3104 2682 2926 2660 2921 2660 2917 2660 2913 2660 2869 2686 2453 2665 2449 2665 2349 2686 2258 2665 2254 2665 2250 2665 2119 2686 2041 2665 2037 2665 2033 2665 1114 2695 1118 2756"/>
+                        </Shape>
+                        <String CONTENT="cause, in the Gilyak cult, the frog plays an important part, and its figure"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l15" HPOS="1114" VPOS="2782" WIDTH="3537" HEIGHT="134" BASELINE="1118 2877 4651 2864" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2877 1118 2903 3468 2916 3472 2916 4647 2890 4651 2864 4643 2799 2293 2782 2289 2782 2284 2782 2280 2782 2250 2803 1890 2786 1885 2786 1114 2808 1118 2877"/>
+                        </Shape>
+                        <String CONTENT="serves as an amulet.³ In Yukaghir mythology the frog is mentioned,⁴ but neither"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l16" HPOS="1114" VPOS="2894" WIDTH="3251" HEIGHT="130" BASELINE="1118 2998 4365 2981" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 2998 1118 3024 4361 3007 4365 2981 4348 2894 4300 2916 3789 2894 3784 2894 3541 2920 2978 2899 2973 2899 2722 2925 2657 2903 2653 2903 2648 2903 2297 2925 2184 2903 2180 2903 2176 2903 2102 2925 2028 2903 2024 2903 2020 2903 1825 2929 1755 2907 1751 2907 1452 2907 1447 2907 1443 2907 1439 2907 1404 2929 1296 2907 1291 2907 1287 2907 1218 2929 1144 2907 1140 2907 1135 2907 1131 2907 1127 2907 1127 2912 1114 2920 1118 2998"/>
+                        </Shape>
+                        <String CONTENT="in the Koryak nor in the Chukchee myths do we meet with the frog.⁵"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l17" HPOS="1339" VPOS="3037" WIDTH="3317" HEIGHT="104" BASELINE="1343 3111 4656 3102" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 3111 1343 3141 4651 3133 4656 3102 4643 3037 1339 3037 1343 3111"/>
+                        </Shape>
+                        <String CONTENT="This may be the proper place to say a few words as to the part played"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l18" HPOS="1114" VPOS="3137" WIDTH="3542" HEIGHT="143" BASELINE="1118 3237 4656 3219" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 3237 1118 3258 1421 3280 1426 3280 1617 3258 1929 3276 1933 3276 1937 3276 2007 3254 3377 3271 3381 3271 3385 3271 3429 3250 3455 3271 3459 3271 3463 3271 3468 3276 3758 3276 3758 3271 3971 3245 4053 3267 4057 3267 4062 3267 4066 3267 4140 3245 4200 3267 4205 3267 4209 3267 4651 3245 4656 3219 4647 3159 3888 3137 3884 3137 3758 3159 2887 3141 2882 3141 2878 3141 2874 3141 2843 3167 1114 3167 1118 3237"/>
+                        </Shape>
+                        <String CONTENT="by figures in the decorative art of the Koryak in general. If we are to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l19" HPOS="1114" VPOS="3263" WIDTH="3542" HEIGHT="116" BASELINE="1118 3349 4656 3336" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 3349 1118 3379 4651 3366 4656 3336 4647 3280 2432 3263 2427 3263 1114 3289 1118 3349"/>
+                        </Shape>
+                        <String CONTENT="assume that, in the case of all tribes, every ornament has, or had at one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l20" HPOS="1118" VPOS="3384" WIDTH="3538" HEIGHT="117" BASELINE="1122 3470 4656 3462" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3470 1122 3501 4651 3492 4656 3462 4647 3401 1170 3384 1166 3384 1161 3384 1118 3401 1122 3470"/>
+                        </Shape>
+                        <String CONTENT="time, a certain meaning, then I must confess that I have not succeeded in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l21" HPOS="1118" VPOS="3501" WIDTH="3538" HEIGHT="121" BASELINE="1122 3592 4656 3583" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3592 1122 3622 4651 3613 4656 3583 4647 3522 2887 3501 2882 3501 2761 3522 1157 3505 1153 3505 1148 3505 1144 3505 1118 3518 1122 3592"/>
+                        </Shape>
+                        <String CONTENT="finding the required explanations, either because the Koryak have forgotten"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l22" HPOS="1118" VPOS="3626" WIDTH="3542" HEIGHT="113" BASELINE="1122 3709 4660 3700" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3709 1122 3739 4656 3730 4660 3700 4651 3644 1161 3626 1157 3626 1153 3626 1148 3626 1118 3639 1122 3709"/>
+                        </Shape>
+                        <String CONTENT="the meaning of their ancient ornaments, or because the particular persons"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l23" HPOS="1118" VPOS="3739" WIDTH="3542" HEIGHT="126" BASELINE="1122 3830 4660 3821" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3830 1122 3865 4656 3865 4660 3821 4651 3761 2904 3739 2900 3739 2761 3761 1157 3743 1153 3743 1148 3743 1144 3743 1118 3756 1122 3830"/>
+                        </Shape>
+                        <String CONTENT="from whom I tried to obtain the explanations were not familiar with them,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l24" HPOS="1118" VPOS="3865" WIDTH="2653" HEIGHT="112" BASELINE="1122 3951 3771 3938" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 3951 1122 3977 3767 3964 3771 3938 3763 3878 1144 3865 1140 3865 1135 3865 1131 3865 1131 3869 1118 3878 1122 3951"/>
+                        </Shape>
+                        <String CONTENT="in which case the subject still remains to be investigated."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l25" HPOS="1339" VPOS="3995" WIDTH="3325" HEIGHT="104" BASELINE="1343 4068 4664 4060" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 4068 1343 4099 4660 4090 4664 4060 4651 3995 1339 3995 1343 4068"/>
+                        </Shape>
+                        <String CONTENT="I was able to ascertain that all ornamental designs on dresses, as well"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l26" HPOS="1118" VPOS="4094" WIDTH="3542" HEIGHT="135" BASELINE="1122 4194 4660 4177" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 4194 1122 4216 3763 4229 3767 4229 3771 4229 3841 4207 4625 4225 4630 4225 4634 4225 4638 4225 4660 4203 4660 4177 4656 4116 4621 4094 4617 4094 4612 4094 4608 4094 4604 4094 4539 4116 4122 4094 4118 4094 4114 4094 4070 4116 4027 4094 4023 4094 4018 4094 3845 4116 3780 4094 3776 4094 3771 4094 3598 4121 2302 4103 2297 4103 1994 4129 1521 4108 1517 4108 1513 4108 1443 4129 1322 4108 1317 4108 1118 4134 1122 4194"/>
+                        </Shape>
+                        <String CONTENT="as the tattooings, are called by the same name — kaˊli or keˊle — as is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l27" HPOS="1127" VPOS="4216" WIDTH="3533" HEIGHT="143" BASELINE="1131 4311 4660 4298" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4311 1131 4337 1989 4359 1994 4359 2119 4337 2748 4355 2752 4355 2757 4355 2761 4355 2791 4333 3004 4333 3186 4355 3190 4355 3195 4355 3199 4355 3229 4333 3273 4350 3277 4350 3281 4350 3810 4329 4374 4350 4378 4350 4382 4350 4452 4329 4565 4350 4569 4350 4573 4350 4660 4324 4660 4298 4651 4238 3481 4216 3476 4216 3255 4238 2358 4220 2354 4220 2349 4220 2297 4242 1300 4225 1296 4225 1127 4246 1131 4311"/>
+                        </Shape>
+                        <String CONTENT="used by the Koryak to designate, not only all kinds of drawings, but also"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l28" HPOS="1127" VPOS="4342" WIDTH="3529" HEIGHT="121" BASELINE="1131 4433 4656 4424" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4433 1131 4459 4647 4463 4656 4424 4647 4359 1170 4342 1166 4342 1161 4342 1157 4342 1127 4355 1131 4433"/>
+                        </Shape>
+                        <String CONTENT="the printing in books and Russian letters. Some Koryak said that simple,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l29" HPOS="1127" VPOS="4463" WIDTH="3511" HEIGHT="121" BASELINE="1131 4550 4638 4541" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4550 1131 4580 4630 4584 4638 4541 4625 4463 2579 4485 1166 4467 1161 4467 1157 4467 1153 4467 1127 4480 1131 4550"/>
+                        </Shape>
+                        <String CONTENT="double, and concentric circles represent the sun, the moon, or the stars. I"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l30" HPOS="1131" VPOS="4602" WIDTH="3533" HEIGHT="95" BASELINE="1135 4667 4664 4658" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4667 1135 4697 4660 4688 4664 4658 4651 4602 1131 4606 1135 4667"/>
+                        </Shape>
+                        <String CONTENT="was told on one occasion that zigzags represent mountains; on another, that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l31" HPOS="1135" VPOS="4727" WIDTH="3525" HEIGHT="109" BASELINE="1135 4788 4660 4788" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4788 1135 4818 1157 4836 1161 4836 1166 4836 1170 4836 1352 4814 1417 4836 1421 4836 1426 4836 1825 4814 4656 4823 4660 4788 4660 4727 1135 4727 1135 4788"/>
+                        </Shape>
+                        <String CONTENT="they represent waves. Cross-like figures are supposed to represent flying"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l32" HPOS="1131" VPOS="4827" WIDTH="3529" HEIGHT="108" BASELINE="1135 4905 4660 4896" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4905 1135 4935 4656 4927 4660 4896 4647 4827 1131 4836 1135 4905"/>
+                        </Shape>
+                        <String CONTENT="birds; but I was told that as a general rule the ornament had no special"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l33" HPOS="1127" VPOS="4940" WIDTH="3542" HEIGHT="143" BASELINE="1131 5026 4669 5018" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 5026 1131 5083 1669 5052 2978 5052 3264 5074 3268 5074 3273 5074 3277 5074 3312 5052 3810 5052 3992 5074 3997 5074 4001 5074 4005 5074 4036 5052 4664 5052 4669 5018 4660 4957 1187 4940 1183 4940 1179 4940 1127 4957 1131 5026"/>
+                        </Shape>
+                        <String CONTENT="significance. Even the information as to zigzags I obtained only after insistent"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l34" HPOS="1127" VPOS="5065" WIDTH="3537" HEIGHT="117" BASELINE="1131 5148 4664 5130" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 5117 1131 5148 1131 5182 4660 5165 4664 5130 4656 5070 1352 5065 1348 5065 1140 5087 1127 5117"/>
+                        </Shape>
+                        <String CONTENT="questioning, which may have stimulated the answer. The impression obtained"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l35" HPOS="1131" VPOS="5191" WIDTH="3533" HEIGHT="108" BASELINE="1135 5269 4664 5252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5269 1135 5299 4660 5286 4664 5252 4651 5191 1131 5195 1135 5269"/>
+                        </Shape>
+                        <String CONTENT="by me was, that the persons interrogated were considering their replies while"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l36" HPOS="1131" VPOS="5295" WIDTH="3533" HEIGHT="121" BASELINE="1135 5390 4664 5377" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5390 1135 5416 4660 5403 4664 5377 4656 5317 3580 5295 3576 5295 3424 5321 1131 5321 1135 5390"/>
+                        </Shape>
+                        <String CONTENT="being questioned. For that reason, I do not attach special importance to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l37" HPOS="1131" VPOS="5421" WIDTH="3533" HEIGHT="134" BASELINE="1135 5503 4664 5494" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5503 1135 5533 2835 5555 2839 5555 3073 5533 4578 5551 4582 5551 4586 5551 4664 5525 4664 5494 4656 5438 1174 5421 1170 5421 1166 5421 1161 5421 1131 5434 1135 5503"/>
+                        </Shape>
+                        <String CONTENT="their answers. It will be clearly apparent from what follows, that the women"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l38" HPOS="1343" VPOS="5650" WIDTH="1722" HEIGHT="96" BASELINE="1348 5707 3065 5715" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1348 5707 1343 5737 3056 5746 3065 5715 3060 5659 1348 5650 1348 5707"/>
+                        </Shape>
+                        <String CONTENT="¹ See woman’s funeral overcoat, Part I, Fig. 51, p. 108."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l39" HPOS="1339" VPOS="5728" WIDTH="1730" HEIGHT="104" BASELINE="1343 5785 3069 5802" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 5785 1339 5815 3060 5832 3069 5802 3069 5746 1343 5728 1343 5785"/>
+                        </Shape>
+                        <String CONTENT="² See Bogoras, Chukchee Material Life, Plate XI, Fig. 2."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l40" HPOS="1343" VPOS="5806" WIDTH="863" HEIGHT="100" BASELINE="1348 5863 2206 5876" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1348 5863 1343 5893 2197 5906 2206 5876 2202 5819 1348 5806 1348 5863"/>
+                        </Shape>
+                        <String CONTENT="³ See Schrenck, III, p. 750."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l41" HPOS="1335" VPOS="5876" WIDTH="1305" HEIGHT="112" BASELINE="1339 5945 2640 5958" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 5945 1335 5975 2631 5988 2640 5958 2635 5902 1339 5876 1339 5945"/>
+                        </Shape>
+                        <String CONTENT="⁴ See Jochelson, Yukaghir Materials, p. 5."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l42" HPOS="1348" VPOS="5975" WIDTH="3325" HEIGHT="96" BASELINE="1348 6027 4673 6027" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1348 6027 1348 6071 4673 6071 4673 6027 4673 5975 1348 5975 1348 6027"/>
+                        </Shape>
+                        <String CONTENT="⁵ Mr. Sternberg has called my attention to the resemblance of some figures in the Koryak-Chukchee decorative"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l43" HPOS="1140" VPOS="6049" WIDTH="3524" HEIGHT="95" BASELINE="1144 6110 4664 6101" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 6110 1144 6144 4660 6136 4664 6101 4651 6049 1140 6053 1144 6110"/>
+                        </Shape>
+                        <String CONTENT="art to Gilyak representations of the frog; but I have never seen a frog in the country of the Koryak. Neither"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l44" HPOS="1140" VPOS="6131" WIDTH="3529" HEIGHT="100" BASELINE="1144 6192 4669 6183" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 6192 1144 6231 4664 6222 4669 6183 4656 6131 1140 6136 1144 6192"/>
+                        </Shape>
+                        <String CONTENT="Krasheninnikoff (I, p. 492) nor Dittmar (Reisen in Kamtschatka, p. 345) found it in Kamchatka. If the ornament"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l45" HPOS="1140" VPOS="6214" WIDTH="3529" HEIGHT="95" BASELINE="1144 6274 4669 6266" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 6274 1144 6309 4669 6309 4669 6266 4656 6214 1140 6218 1144 6274"/>
+                        </Shape>
+                        <String CONTENT="in question really represents a frog, this pattern must have been adopted from the south. I should add, however,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-351_l46" HPOS="1144" VPOS="6296" WIDTH="3373" HEIGHT="100" BASELINE="1144 6348 4517 6348" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 6348 1144 6396 4517 6396 4517 6348 4517 6296 1144 6296 1144 6348"/>
+                        </Shape>
+                        <String CONTENT="that, according to Slunin’s assertions (see Slunin, I, p. 339), one species of frog has been found in Kamchatka."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

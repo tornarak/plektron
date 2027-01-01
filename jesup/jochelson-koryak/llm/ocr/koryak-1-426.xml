@@ -1,0 +1,147 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-426.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-426.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-426" HPOS="1225" VPOS="779" WIDTH="3529" HEIGHT="1350"><TextLine ID="mz_1-426_l1" HPOS="1241" VPOS="779" WIDTH="196" HEIGHT="133" BASELINE="1250 875 1437 866" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 875 1250 912 1437 891 1437 866 1429 800 1337 779 1333 779 1329 779 1241 804 1250 875"/>
+                        </Shape>
+                        <String CONTENT="382"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-426_l2" HPOS="2379" VPOS="795" WIDTH="1212" HEIGHT="109" BASELINE="2379 866 3591 866" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3587 866 3545 800 3504 800 3462 800 3420 800 3379 800 3337 795 3295 795 3254 795 3212 795 3170 795 3129 795 2404 795 2379 820 2379 866 2379 904 3591 900 3591 866 3591 795 3587 795 3587 866"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-426_l3" HPOS="1366" VPOS="983" WIDTH="2163" HEIGHT="117" BASELINE="1370 1054 3529 1070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2329 1004 2287 1004 2245 1004 2204 1004 2162 1004 2120 1004 2079 1004 2037 1004 1995 1004 1954 1004 1912 1004 1870 1004 1829 1004 1787 1004 1745 1000 1704 995 1666 991 1370 991 1370 1054 1366 1083 3520 1100 3529 1070 3525 1012 2450 983 2445 983 2333 983 2329 1004"/>
+                        </Shape>
+                        <String CONTENT="The same passage (BOAS and HUNT, Kwakiutl Texts, p. 45)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-426_l4" HPOS="1366" VPOS="1091" WIDTH="2209" HEIGHT="100" BASELINE="1370 1145 3575 1158" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1370 1145 1366 1179 3566 1191 3575 1158 3570 1104 1370 1091 1370 1145"/>
+                        </Shape>
+                        <String CONTENT="Similar episodes (BOAS, Indianische Sagen, pp. 162, 235, 282)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-426_l5" HPOS="1545" VPOS="1187" WIDTH="3180" HEIGHT="100" BASELINE="1550 1245 4725 1258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4716 1212 4675 1212 4633 1212 4591 1212 4550 1212 4508 1212 4466 1212 4425 1212 4383 1212 4341 1208 4300 1208 4258 1208 4216 1208 4175 1208 4133 1208 4091 1208 4050 1208 4008 1204 3966 1204 3925 1204 3883 1204 3841 1204 3800 1204 3758 1204 3716 1204 3675 1204 3666 1195 1550 1187 1550 1245 1545 1275 4716 1287 4725 1258 4720 1212 4716 1212"/>
+                        </Shape>
+                        <String CONTENT="Athapascan. — A man cuts off the head of his wife’s lover (FARRAND, Chilcotin Indians, p. 45)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-426_l6" HPOS="1225" VPOS="1266" WIDTH="1808" HEIGHT="113" BASELINE="1229 1350 3033 1341" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1229 1350 1229 1379 3033 1379 3033 1341 3025 1287 2254 1266 2250 1266 1225 1291 1229 1350"/>
+                        </Shape>
+                        <String CONTENT="74. The Fox takes off her privates to dry (p. 182)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-426_l7" HPOS="1550" VPOS="1375" WIDTH="3195" HEIGHT="95" BASELINE="1554 1437 4745 1429" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4733 1383 4733 1375 1550 1379 1554 1437 1554 1470 4741 1462 4745 1429 4741 1425 4733 1383"/>
+                        </Shape>
+                        <String CONTENT="Coast of Southern British Columbia. — In former times women could take off their privates"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-426_l8" HPOS="1458" VPOS="1466" WIDTH="1179" HEIGHT="96" BASELINE="1462 1525 2637 1533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 1525 1458 1554 2629 1562 2637 1533 2633 1475 1462 1466 1462 1525"/>
+                        </Shape>
+                        <String CONTENT="(BOAS, Indianische Sagen, p. 72)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-426_l9" HPOS="1545" VPOS="1566" WIDTH="3200" HEIGHT="92" BASELINE="1545 1620 4745 1620" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1545 1620 1545 1658 4745 1658 4745 1620 4745 1566 1545 1566 1545 1620"/>
+                        </Shape>
+                        <String CONTENT="Athapascan. — Raven persuades some women to take off their privates and hang them in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-426_l10" HPOS="1462" VPOS="1654" WIDTH="2996" HEIGHT="96" BASELINE="1466 1712 4458 1725" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1466 1712 1462 1737 4450 1750 4458 1725 4454 1666 1466 1654 1466 1712"/>
+                        </Shape>
+                        <String CONTENT="trees, after which he has intercourse with then (FARRAND, Chilcotin Indians, p. 19)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-426_l11" HPOS="1254" VPOS="1754" WIDTH="1266" HEIGHT="104" BASELINE="1254 1816 2520 1816" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 1816 1254 1858 2520 1845 2520 1816 2520 1758 1254 1754 1254 1816"/>
+                        </Shape>
+                        <String CONTENT="75. Creator eats excrement (p. 190)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-426_l12" HPOS="1362" VPOS="1837" WIDTH="3113" HEIGHT="100" BASELINE="1366 1895 4475 1904" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1366 1895 1362 1925 4466 1937 4475 1904 4470 1845 1366 1837 1366 1895"/>
+                        </Shape>
+                        <String CONTENT="Gull-Man says to Raven-Man, “You live on dog-meat and pick up excrement” (p. 199)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-426_l13" HPOS="1545" VPOS="1920" WIDTH="3209" HEIGHT="105" BASELINE="1550 1995 4754 1987" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4737 1933 1587 1920 1583 1920 1579 1920 1575 1920 1545 1933 1550 1995 1550 2025 4750 2020 4754 1987 4750 1970 4737 1933"/>
+                        </Shape>
+                        <String CONTENT="Coast of Northern British Columbia. — The raven Txäˊmsem eats the contents of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-426_l14" HPOS="1462" VPOS="2025" WIDTH="3129" HEIGHT="104" BASELINE="1466 2083 4591 2095" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4545 2091 4525 2033 1466 2025 1466 2083 1462 2116 4583 2129 4591 2095 4587 2083 4545 2091"/>
+                        </Shape>
+                        <String CONTENT="slave’s stomach. The slave says, “He eats excrement” (BOAS, Tsimshian Texts, p. 41)."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

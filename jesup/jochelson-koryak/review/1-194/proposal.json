@@ -1,0 +1,237 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "150"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "stones: we will cast a spell over them. If there are any other kalau here,",
+   "native": "kalau"
+  },
+  "3": {
+   "text": "they will also leave with us.”"
+  },
+  "4": {
+   "text": "Creator’s sons went to fetch stones. The kalau applied their magic to",
+   "native": "kalau"
+  },
+  "5": {
+   "text": "them. Then Creator’s sons brought some alder-branches, took out the kalau",
+   "native": "kalau"
+  },
+  "6": {
+   "text": "that had been discovered by means of the charmed stones, and let off those"
+  },
+  "7": {
+   "text": "who had been roasting inside the house."
+  },
+  "8": {
+   "text": "After the kalau left, Creator’s children recovered, and did not get sick",
+   "native": "kalau"
+  },
+  "9": {
+   "text": "again. Henceforth they lived comfortably. That’s all."
+  },
+  "10": {
+   "text": "Told by Kučāˊñin, a Reindeer Koryak woman, in camp",
+   "native": "Kučāˊñin",
+   "resolved": "č = c+U+030C | ā = a+U+0304 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "11": {
+   "text": "on the Chaibuga River, April, 1901."
+  },
+  "12": {
+   "text": "14. How the Kalau ceased to be Cannibals.",
+   "native": "Kalau"
+  },
+  "13": {
+   "text": "Kĭluˊ was a shaman. Emeˊmqut married her. Once he said to her, “Let",
+   "native": "Kĭluˊ Emeˊmqut",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "note": "small diagonal speck after 'her.' and before 'Once'",
+   "class": "artifact"
+  },
+  "14": {
+   "text": "us move away to hunt wild reindeer.” She replied, “We shall fare ill if we"
+  },
+  "15": {
+   "text": "do so.” — “Well,” said Emeˊmqut, “I want to move, just the same.” She",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "16": {
+   "text": "said, “Well, let us move, but listen to me: otherwise we shall have ill luck."
+  },
+  "17": {
+   "text": "If a reindeer-buck, bright like the fire, should run into our herd, do not kill him.”"
+  },
+  "18": {
+   "text": "They moved away, put up a tent, and Emeˊmqut let his herd loose. Soon",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "19": {
+   "text": "he came running to his wife, and said to her, “A reindeer-buck as bright as"
+  },
+  "20": {
+   "text": "fire has come into our herd. I shall kill him.” — “Don’t kill him!” Kĭluˊ",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "second": {
+    "96": {
+     "read": "Kĭluˊ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "replied. “This is the very reindeer that I told you about.” He insisted, saying,"
+  },
+  "22": {
+   "text": "“I shall kill him, just the same.” He went away and killed the reindeer, which"
+  },
+  "23": {
+   "text": "was as bright as fire."
+  },
+  "24": {
+   "text": "At night, when Emeˊmqut and his wife had gone to sleep, she heard",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "25": {
+   "text": "some footsteps. A kala and his wife were coming up to their tent. Suddenly",
+   "native": "kala",
+   "note": "small detached dot after 'Suddenly'",
+   "class": "artifact"
+  },
+  "26": {
+   "text": "they stopped, and said, “Emeˊmqut!” He answered to the call. Then the",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "42": {
+     "read": "“Enɪeˊmqut!”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "kalat¹ called. “Kĭluˊ!” She also answered. Then Kala-Woman (Kaˊla-ñaˊut)",
+   "native": "kalat Kĭluˊ Kala-Woman Kaˊla-ñaˊut",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Kaˊla-ñaˊut": "Kala-Woman"
+   },
+   "as_printed": {
+    "kalat": "final t, followed by footnote mark 1"
+   },
+   "second": {
+    "3": {
+     "read": "kalat¹",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "said, “You may be enjoying yourselves here now; but we shall eat you up"
+  },
+  "29": {
+   "text": "in the morning.” The kalat pitched their tent at the very entrance to Emeˊm-",
+   "native": "kalat Emeˊm-",
+   "resolved": "ˊ = U+02CA",
+   "as_printed": {
+    "kalat": "final t as printed"
+   },
+   "second": {
+    "31": {
+     "read": "kalat",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "qut’s tent, so that they should not be able to run away, and then went to bed.",
+   "native": "qut’s"
+  },
+  "31": {
+   "text": "Kĭluˊ caused the kalat to fall asleep for a few days. Emeˊmqut and Kĭluˊ",
+   "native": "Kĭluˊ kalat Emeˊmqut Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_printed": {
+    "kalat": "final t as printed"
+   },
+   "second": {
+    "27": {
+     "read": "kalat",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "had each a younger sister, who was with them in the tent. They left these"
+  },
+  "33": {
+   "text": "two little girls in the tent, while they themselves moved away with their rein-"
+  },
+  "34": {
+   "text": "deer. They thought, “When the kalat wake up, let them eat the little girls:",
+   "native": "kalat",
+   "as_printed": {
+    "kalat": "final t as printed"
+   },
+   "second": {
+    "43": {
+     "read": "kalat",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "then they will not pursue us, and we shall remain alive.”"
+  },
+  "36": {
+   "text": "After a few days the kalat woke up. Kala-Woman said to her husband,",
+   "native": "kalat Kala-Woman",
+   "as_printed": {
+    "kalat": "final t as printed"
+   },
+   "second": {
+    "35": {
+     "read": "kalat",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "“It seems, these people have run away.” They called them. Somebody"
+  },
+  "38": {
+   "text": "¹ The suffix for the plural in Koryak is u; for the dual, t; while in the Chukchee language, which has",
+   "native": "u t",
+   "meaning": {
+    "u": "suffix for the plural",
+    "t": "suffix for the dual"
+   },
+   "language": {
+    "u": "kpy",
+    "t": "kpy"
+   }
+  },
+  "39": {
+   "text": "no dual, the plural is formed by the suffix t.",
+   "native": "t",
+   "meaning": {
+    "t": "suffix for the plural"
+   },
+   "language": {
+    "t": "ckt"
+   }
+  }
+ }
+}

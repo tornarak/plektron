@@ -1,0 +1,214 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "258"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "see the light.” Then they took out the eyes of a dog and put them into"
+  },
+  "3": {
+   "text": "his empty sockets. He was unable to see; but as soon as a dog barked,"
+  },
+  "4": {
+   "text": "he would run out of the house. They took out the dog’s eyes, and put in"
+  },
+  "5": {
+   "text": "a reindeer’s eyes. Then, when the people drove the reindeer and they became"
+  },
+  "6": {
+   "text": "frightened, he would take fright too. They took out the deer’s eyes, and"
+  },
+  "7": {
+   "text": "Čan˙aˊi-ñaˊut put in real eyes. As soon as the Reindeer Koryak came to life,",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "8": {
+   "text": "they moved away to their homes."
+  },
+  "9": {
+   "text": "Čan˙aˊi-ñaˊut gave birth to many children, and named them after all her",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA | ñ = n+U+0303",
+   "second": {
+    "9": {
+     "read": "Čan˙aˊi-ñaˊut",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "relatives, — Big-Raven, Emeˊmqut, Mitiˊ, and others; so that there were two",
+   "native": "Emeˊmqut Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "11": {
+   "text": "Big-Ravens, two Emeˊmquts, two Mitis. Once some Ducks arrived and sat",
+   "native": "Emeˊmquts Mitis",
+   "resolved": "ˊ = U+02CA",
+   "as_printed": {
+    "Emeˊmquts": "Emeˊmqut + s printed",
+    "Mitis": "printed without the stress mark"
+   },
+   "doubt": {
+    "Mitis": "Mitiˊs — stress mark possibly omitted"
+   },
+   "second": {
+    "30": {
+     "read": "Emeˊmquts,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "48": {
+     "read": "Mitis.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "on the storehouse. Old Emeˊmqut aimed at them; and one of the Ducks said,",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "13": {
+   "text": "“You want to kill me, and I came to tell you that the Wolves want to come"
+  },
+  "14": {
+   "text": "and kill you.” He spared the Duck, which flew away; and Big-Raven, with"
+  },
+  "15": {
+   "text": "all the rest, again made their escape to the clouds. When the Wolves arrived,"
+  },
+  "16": {
+   "text": "they found only empty houses, and went away. Again Big-Raven, with all"
+  },
+  "17": {
+   "text": "his men, came down. The Wolves ceased to attack them. They said, “It"
+  },
+  "18": {
+   "text": "is just the same. If we kill them again, they will only revive afterward and"
+  },
+  "19": {
+   "text": "grow more numerous.” After that Big-Raven lived undisturbed. That’s all."
+  },
+  "20": {
+   "text": "Told by ᴇlwaˊaña (Wild-Reindeer-Woman) a Maritime Koryak",
+   "native": "ᴇlwaˊaña",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ᴇ = U+1D07",
+   "doubt": {
+    "ᴇlwaˊaña": "ᴇlwaˊaña — first E could be small capital ᴇ"
+   },
+   "second": {
+    "21": {
+     "read": "ᴇlwaˊaña",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "woman, in the village of Kamenskoye, November, 1900."
+  },
+  "22": {
+   "text": "85. Emeˊmqut and Triton-Man.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "23": {
+   "text": "Big-Raven (Quikɪnn˙aˊqu) lived alone with his wife and children. His son",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "24": {
+   "text": "Emeˊmqut was a very strong man, an athlete. The Triton-Man (Wāmɪnaˊm-",
+   "native": "Emeˊmqut Wāmɪnaˊm-",
+   "resolved": "ˊ = U+02CA | ā = a+U+0304 | ɪ = U+026A"
+  },
+  "25": {
+   "text": "tɪlaᵋn), who lived in the wilderness, said, “I will injure Emeˊmqut by means",
+   "native": "tɪlaᵋn Emeˊmqut",
+   "resolved": "ɪ = U+026A | ᵋ = U+1D4B | ˊ = U+02CA"
+  },
+  "26": {
+   "text": "of sorcery, and deprive him of his strength. He shall give birth to a son.”"
+  },
+  "27": {
+   "text": "And Emeˊmqut gave birth to a son. Emeˊmqut’s sister Yiñeˊa-ñeˊut lived",
+   "native": "Emeˊmqut Emeˊmqut’s Yiñeˊa-ñeˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "28": {
+   "text": "alone in the wilderness. Spider told her the news of Emeˊmqut having given",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "29": {
+   "text": "birth to a son. She asked him, “What shall we do now?” Spider replied,"
+  },
+  "30": {
+   "text": "“Triton-Man has a sister who also lives in the wilderness. Her name is"
+  },
+  "31": {
+   "text": "Triton-Woman (Waˊmɪne-ñeˊut). Go and kill her.” Yiñeˊa-ñeˊut went. She",
+   "native": "Waˊmɪne-ñeˊut Yiñeˊa-ñeˊut",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303"
+  },
+  "32": {
+   "text": "killed Triton-Woman. Then everything was as if nothing had happened to"
+  },
+  "33": {
+   "text": "Emeˊmqut. His son ceased to exist, and his power returned. After that, all",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "34": {
+   "text": "the Tritons migrated from their settlement to the mossy tundra, and Emeˊmqut",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "35": {
+   "text": "lived as before, enjoying great strength. That’s all."
+  },
+  "36": {
+   "text": "Told by ᴇlwaˊaña, a Maritime Koryak woman, in the",
+   "native": "ᴇlwaˊaña",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ᴇ = U+1D07",
+   "doubt": {
+    "ᴇlwaˊaña": "ᴇlwaˊaña — first E could be small capital ᴇ"
+   },
+   "second": {
+    "24": {
+     "read": "by ᴇlwaˊaña, a",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "25": {
+     "read": "by ᴇlwaˊaña, a",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "village of Kamenskoye, November, 1900."
+  },
+  "38": {
+   "text": "86. Magpie-Man’s Marriage with Yiñeˊa-ñeˊut.",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "39": {
+   "text": "Magpie-Man (Vakɪˊthɪmtɪlaᵋn) went to serve Big-Raven (Quikɪnn˙aˊqu) for",
+   "native": "Vakɪˊthɪmtɪlaᵋn Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B | ˙ = U+02D9"
+  },
+  "40": {
+   "text": "his daughter Yiñeˊa-ñeˊut. He married her. Magpie-Man said to his wife,",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  }
+ }
+}

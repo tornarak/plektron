@@ -1,0 +1,98 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "430"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "in the Gishiga district near the sources of the Gishiga and Varkhalam Rivers,"
+  },
+  "3": {
+   "text": "have acquired the Tungus language. According to the census of 1897, they"
+  },
+  "4": {
+   "text": "are 73 in number (41 men). Mr. Patkanov¹ polls them erroneously in the"
+  },
+  "5": {
+   "text": "Petropavlovsk district. This process of “Tungusianizing” a small part of the"
+  },
+  "6": {
+   "text": "Koryak has been going on for the last ten or twenty years, owing to their"
+  },
+  "7": {
+   "text": "intermarrying with the Tungus. On the other hand, the census mentions 17"
+  },
+  "8": {
+   "text": "Tungus who wander with the Koryak, and who have acquired Koryak as"
+  },
+  "9": {
+   "text": "their native language."
+  },
+  "10": {
+   "text": "Not only are the Koryak disinclined to learn foreign tongues, but, rather"
+  },
+  "11": {
+   "text": "than adopt Russian names, they prefer to make their own words for objects"
+  },
+  "12": {
+   "text": "imported by the Russians, or for those things of which they have learned but"
+  },
+  "13": {
+   "text": "recently. The Koryak names are usually characteristic of the person or"
+  },
+  "14": {
+   "text": "object, and frequently are aptly chosen. For instance, the chief of the district"
+  },
+  "15": {
+   "text": "is called by the Koryak Taˊxa-aˊyim (“fur-tribute chief”). The Paren people",
+   "native": "Taˊxa-aˊyim",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Taˊxa-aˊyim": "fur-tribute chief"
+   },
+   "second": {
+    "39": {
+     "read": "Taˊxa-aˊyim",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "called me Liˊmñɪlaˊyim (“tales chief”), because I recorded the tales; and the",
+   "native": "Liˊmñɪlaˊyim",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "Liˊmñɪlaˊyim": "tales chief"
+   },
+   "second": {
+    "20": {
+     "read": "Liˊmñɪlaˊyim",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "Taigonos people called me Lon-teˊnme-aˊyim (“face-measuring chief”).",
+   "native": "Lon-teˊnme-aˊyim",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Lon-teˊnme-aˊyim": "face-measuring chief"
+   },
+   "second": {
+    "50": {
+     "read": "Lon-teˊnme-aˊyim",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "¹ Patkanov, p. 21."
+  }
+ }
+}

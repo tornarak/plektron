@@ -1,0 +1,227 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-327.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-2-327.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-327" HPOS="1183" VPOS="1204" WIDTH="3555" HEIGHT="5287"><TextLine ID="mz_2-327_l2" HPOS="2349" VPOS="1230" WIDTH="1214" HEIGHT="113" BASELINE="2354 1304 3563 1295" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3537 1230 2349 1235 2354 1304 2354 1343 3559 1334 3563 1295 3550 1235 3537 1230"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-327_l1" HPOS="4513" VPOS="1204" WIDTH="199" HEIGHT="117" BASELINE="4513 1291 4712 1291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4686 1239 4643 1226 4608 1209 4560 1204 4556 1204 4552 1204 4543 1209 4513 1230 4513 1291 4513 1321 4712 1321 4712 1291 4712 1274 4686 1239"/>
+                        </Shape>
+                        <String CONTENT="661"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-327_l3" HPOS="1183" VPOS="1421" WIDTH="3538" HEIGHT="126" BASELINE="1187 1512 4721 1495" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2180 1421 2137 1421 2132 1421 2128 1421 2059 1443 1283 1425 1278 1425 1274 1425 1187 1447 1183 1451 1187 1512 1187 1542 4682 1547 4686 1547 4690 1547 4695 1547 4721 1525 4721 1495 4712 1421 2223 1421 2180 1421"/>
+                        </Shape>
+                        <String CONTENT="others. There are also wooden partridges with well-defined wings. Some of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-327_l4" HPOS="1183" VPOS="1538" WIDTH="3529" HEIGHT="126" BASELINE="1187 1633 4712 1620" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 1633 1187 1664 4708 1651 4712 1620 4703 1560 3550 1538 3546 1538 3541 1538 3481 1560 1226 1547 1222 1547 1218 1547 1213 1547 1183 1560 1187 1633"/>
+                        </Shape>
+                        <String CONTENT="the carvings representing birds are ornamented with black dots, like some"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-327_l5" HPOS="1187" VPOS="1655" WIDTH="3525" HEIGHT="125" BASELINE="1192 1750 4712 1737" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 1750 1192 1780 4708 1767 4712 1737 4703 1681 4430 1681 4382 1655 4378 1655 4374 1655 4161 1676 4101 1655 4096 1655 4092 1655 3914 1676 3858 1655 3854 1655 3849 1655 3684 1676 3619 1655 3615 1655 3611 1655 3385 1681 2488 1659 2484 1659 2479 1659 2410 1681 2367 1659 2362 1659 2358 1659 2354 1659 2349 1659 2315 1685 1187 1685 1192 1750"/>
+                        </Shape>
+                        <String CONTENT="Eskimo carvings of birds.¹ Turner mentions a collection of carvings of water-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-327_l6" HPOS="1183" VPOS="1772" WIDTH="3529" HEIGHT="134" BASELINE="1187 1871 4712 1854" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 1871 1187 1906 4708 1893 4712 1854 4708 1798 4625 1772 4621 1772 4617 1772 4612 1772 4608 1772 4582 1793 4556 1772 4552 1772 4547 1772 4543 1772 4304 1793 4222 1772 4218 1772 4213 1772 4209 1772 4127 1793 4001 1772 3997 1772 3819 1798 3164 1776 3160 1776 3156 1776 3104 1798 2726 1780 2722 1780 2609 1802 2553 1780 2549 1780 2544 1780 2540 1780 2453 1802 2336 1780 2332 1780 2328 1780 2323 1780 2293 1806 2119 1806 2072 1780 2067 1780 2063 1780 2059 1780 2054 1780 2015 1806 1833 1785 1829 1785 1825 1785 1760 1806 1673 1785 1669 1785 1664 1785 1183 1802 1187 1871"/>
+                        </Shape>
+                        <String CONTENT="birds made from ivory by the Eskimo of Hudson Bay, mainly identical in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-327_l7" HPOS="1183" VPOS="1893" WIDTH="3533" HEIGHT="139" BASELINE="1187 1997 4716 1980" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 1997 1187 2023 3828 2032 3832 2032 4712 2006 4716 1980 4708 1919 4079 1893 4075 1893 3906 1915 3849 1893 3845 1893 3841 1893 3836 1893 3832 1893 3806 1919 3776 1897 3771 1897 3767 1897 3763 1897 3104 1919 2982 1897 2978 1897 2973 1897 2969 1897 2934 1923 2410 1902 2406 1902 2180 1923 2067 1902 2063 1902 1877 1928 1222 1910 1218 1910 1213 1910 1209 1910 1183 1923 1187 1997"/>
+                        </Shape>
+                        <String CONTENT="type with the similar carvings of the Koryak and Chukchee, but not orna-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-327_l8" HPOS="1183" VPOS="2023" WIDTH="1335" HEIGHT="130" BASELINE="1187 2114 2518 2101" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2114 1187 2140 2471 2153 2475 2153 2479 2153 2484 2153 2518 2132 2518 2101 2505 2023 1183 2049 1187 2114"/>
+                        </Shape>
+                        <String CONTENT="mented with incised designs.²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-327_l9" HPOS="1400" VPOS="2132" WIDTH="3316" HEIGHT="156" BASELINE="1404 2231 4716 2214" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 2231 1404 2288 2445 2257 2722 2279 2726 2279 2731 2279 2735 2279 2765 2257 3624 2275 3628 2275 3632 2275 3697 2253 3823 2275 3828 2275 3832 2275 3836 2275 3867 2253 4218 2270 4222 2270 4447 2249 4473 2270 4478 2270 4482 2270 4486 2275 4682 2275 4682 2270 4686 2270 4690 2270 4716 2244 4716 2214 4708 2158 4148 2158 4083 2132 4079 2132 4075 2132 3875 2158 3247 2136 3242 2136 2362 2162 2232 2140 2228 2140 2028 2166 1447 2145 1443 2145 1439 2145 1434 2145 1400 2162 1404 2231"/>
+                        </Shape>
+                        <String CONTENT="According to Professor Boas, the Central Eskimo use carvings — some"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-327_l10" HPOS="1183" VPOS="2275" WIDTH="3529" HEIGHT="108" BASELINE="1187 2348 4712 2331" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2348 1187 2383 4712 2374 4712 2331 4699 2275 1183 2288 1187 2348"/>
+                        </Shape>
+                        <String CONTENT="representing birds, others men or women — in a game similar to dice, which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-327_l11" HPOS="1200" VPOS="4779" WIDTH="3529" HEIGHT="139" BASELINE="1200 4866 4729 4866" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4582 4784 4539 4784 4534 4784 4486 4801 4330 4784 4322 4784 4278 4784 4270 4784 4205 4801 3828 4779 3823 4779 3567 4801 3515 4779 3511 4779 3507 4779 3502 4779 3429 4801 3229 4779 3225 4779 3104 4801 3047 4779 3043 4779 3039 4779 3034 4779 3030 4779 2995 4801 2930 4779 2926 4779 2921 4779 2917 4779 2856 4801 2726 4779 2722 4779 2718 4779 2627 4801 2601 4779 2596 4779 2592 4779 2180 4779 2176 4779 1846 4801 1716 4779 1712 4779 1708 4779 1664 4801 1586 4779 1582 4779 1578 4779 1309 4801 1261 4779 1257 4779 1252 4779 1248 4779 1200 4801 1200 4866 1200 4892 1261 4918 1265 4918 1270 4918 1430 4896 1547 4918 1552 4918 1656 4896 1881 4918 1885 4918 2050 4896 4339 4896 4677 4918 4682 4918 4686 4918 4729 4892 4729 4866 4729 4805 4582 4784 4582 4784"/>
+                        </Shape>
+                        <String CONTENT="they call “images of birds.”³ Murdoch obtained a collection of carvings"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-327_l12" HPOS="1196" VPOS="4896" WIDTH="3533" HEIGHT="126" BASELINE="1200 4992 4729 4979" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 4992 1200 5022 4725 5013 4729 4979 4721 4918 3572 4896 3567 4896 3377 4918 2510 4901 2505 4901 2367 4922 1599 4905 1595 4905 1196 4927 1200 4992"/>
+                        </Shape>
+                        <String CONTENT="representing birds and a wolf from the Asiatic Eskimo at Plover Bay. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-327_l13" HPOS="1200" VPOS="5039" WIDTH="3534" HEIGHT="100" BASELINE="1205 5109 4734 5100" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5109 1205 5139 4729 5130 4734 5100 4721 5039 1200 5044 1205 5109"/>
+                        </Shape>
+                        <String CONTENT="carvings were supposed to be merely works of art, but Murdoch admits that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-327_l14" HPOS="1200" VPOS="5143" WIDTH="3529" HEIGHT="122" BASELINE="1205 5230 4729 5221" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5230 1205 5256 4721 5265 4729 5221 4721 5161 1244 5143 1239 5143 1235 5143 1231 5143 1200 5156 1205 5230"/>
+                        </Shape>
+                        <String CONTENT="the Asiatic Eskimo also use them for games.⁴ Turner, on the other hand,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-327_l15" HPOS="1200" VPOS="5256" WIDTH="3534" HEIGHT="121" BASELINE="1205 5351 4734 5343" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5351 1205 5377 4729 5369 4734 5343 4729 5282 4630 5256 4625 5256 4621 5256 4617 5256 4569 5278 4309 5256 4304 5256 4109 5278 3910 5256 3906 5256 3802 5278 3732 5256 3728 5256 3723 5256 3199 5278 3125 5256 3121 5256 3117 5256 2939 5282 2349 5260 2345 5260 2341 5260 2276 5282 2167 5260 2163 5260 2033 5282 1903 5260 1898 5260 1894 5260 1890 5260 1859 5282 1656 5260 1651 5260 1647 5260 1569 5282 1465 5260 1460 5260 1200 5286 1205 5351"/>
+                        </Shape>
+                        <String CONTENT="remarks about his collection of ivory carvings representing birds made by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-327_l16" HPOS="1209" VPOS="5395" WIDTH="3525" HEIGHT="104" BASELINE="1209 5464 4734 5464" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5464 1209 5499 4734 5499 4734 5464 4734 5403 1209 5395 1209 5464"/>
+                        </Shape>
+                        <String CONTENT="Labrador Eskimo, that he never heard of their being used in games.² Nor"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-327_l17" HPOS="1209" VPOS="5516" WIDTH="2918" HEIGHT="104" BASELINE="1209 5585 4127 5585" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5585 1209 5616 4122 5620 4127 5585 4127 5525 1209 5516 1209 5585"/>
+                        </Shape>
+                        <String CONTENT="have I ever heard of the Koryak using bird carvings in games."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-327_l18" HPOS="1430" VPOS="5620" WIDTH="3308" HEIGHT="117" BASELINE="1430 5707 4738 5707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 5707 1430 5737 4738 5737 4738 5707 4738 5642 4669 5620 4664 5620 4660 5620 4460 5642 4213 5620 4209 5620 4205 5620 4140 5642 3975 5620 3971 5620 3966 5620 3897 5642 3750 5620 3745 5620 3741 5620 3671 5646 3433 5646 3403 5620 3398 5620 3394 5620 3390 5620 3385 5620 3338 5642 2978 5620 2973 5620 2856 5642 2787 5620 2783 5620 2778 5620 2774 5620 2726 5642 2553 5620 2549 5620 2432 5642 2223 5620 2219 5620 2028 5642 1430 5629 1430 5707"/>
+                        </Shape>
+                        <String CONTENT="The nature of the carvings in Fig. 177, b, c, makes them less realistic"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-327_l19" HPOS="1205" VPOS="5763" WIDTH="3533" HEIGHT="95" BASELINE="1205 5824 4738 5824" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5824 1205 5858 4738 5858 4738 5824 4738 5763 1205 5763 1205 5824"/>
+                        </Shape>
+                        <String CONTENT="than the miniature carvings representing birds. The introduction of claws as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-327_l20" HPOS="1205" VPOS="5858" WIDTH="3529" HEIGHT="135" BASELINE="1209 5945 4734 5936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 5945 1209 5975 4682 5993 4686 5993 4690 5993 4734 5967 4734 5936 4725 5880 2969 5858 2965 5858 2960 5858 2956 5858 2917 5880 1426 5863 1421 5863 1205 5884 1209 5945"/>
+                        </Shape>
+                        <String CONTENT="a substitute for feet seems to me to be the first step in the process of con-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-327_l21" HPOS="1413" VPOS="6144" WIDTH="3052" HEIGHT="104" BASELINE="1417 6201 4465 6214" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1417 6201 1413 6235 4456 6248 4465 6214 4460 6157 1417 6144 1417 6201"/>
+                        </Shape>
+                        <String CONTENT="¹ See Boas, Central Eskimo, Fig. 522, p. 567; Nelson, Fig. 125, p 342; Murdoch, Fig. 364, p. 365."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-327_l22" HPOS="1413" VPOS="6222" WIDTH="1730" HEIGHT="104" BASELINE="1417 6279 3143 6287" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1417 6279 1413 6313 3134 6326 3143 6287 3138 6231 1417 6222 1417 6279"/>
+                        </Shape>
+                        <String CONTENT="² See Turner, The Hudson Bay Eskimo, Fig. 83, p. 260."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-327_l23" HPOS="1408" VPOS="6305" WIDTH="1557" HEIGHT="104" BASELINE="1413 6361 2965 6374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1413 6361 1408 6396 2956 6409 2965 6374 2960 6318 1413 6305 1413 6361"/>
+                        </Shape>
+                        <String CONTENT="³ See Boas, The Central Eskimo, Fig. 522, p. 567."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-327_l24" HPOS="1417" VPOS="6383" WIDTH="702" HEIGHT="108" BASELINE="1421 6439 2119 6452" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1421 6439 1417 6474 2111 6491 2119 6452 2115 6396 1421 6383 1421 6439"/>
+                        </Shape>
+                        <String CONTENT="⁴ See Murdoch, p. 365."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,182 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK. 43",
+   "second": {
+    "80": {
+     "read": "43",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "1": {
+   "text": "their summer dwellings, — the Maritime Koryak pray to the ladder not to"
+  },
+  "2": {
+   "text": "let any strangers or ill-meaning people enter the house. In the fall of 1900,"
+  },
+  "3": {
+   "text": "when I arrived at the winter village of Paren, it was deserted."
+  },
+  "4": {
+   "text": "The inhabitants were still in their summer houses. I wished to"
+  },
+  "5": {
+   "text": "inspect the winter houses; but my interpreter (a Russianized Koryak)"
+  },
+  "6": {
+   "text": "and Cossack were afraid to descend into them until I had gone"
+  },
+  "7": {
+   "text": "in and come back unmolested. From time to time the ladder is"
+  },
+  "8": {
+   "text": "smeared with seal-blubber and other fat."
+  },
+  "9": {
+   "text": "SACRED ARROWS. — Freqently an arrow, given as an offering",
+   "misprint": {
+    "Freqently": "Frequently"
+   }
+  },
+  "10": {
+   "text": "after a wolf has been killed, is found among the guardians of the"
+  },
+  "11": {
+   "text": "fireplace. Such an arrow (Iᵋˊlhun) is either driven into the ground",
+   "native": "Iᵋˊlhun",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA",
+   "meaning": {
+    "Iᵋˊlhun": "such an arrow"
+   },
+   "second": {
+    "44": {
+     "read": "(Iᵋˊlhun) is",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "at its butt-end, or it is tied to a pointed stick, which is driven"
+  },
+  "13": {
+   "text": "into the ground, near the hearth. One of these sacred arrows is"
+  },
+  "14": {
+   "text": "shown in Fig. 12. I obtained it in the Talovka settlement. It"
+  },
+  "15": {
+   "text": "was completely blackened from the soot of the hearth."
+  },
+  "16": {
+   "text": "THE SUN-WORM. — The doll shown in Fig. 13 represents"
+  },
+  "17": {
+   "text": "a guardian of women. It is hung up in the family sleeping-tent,"
+  },
+  "18": {
+   "text": "and protects lying-in women; and also prevents sterility. It is"
+  },
+  "19": {
+   "text": "called The-Vivifying-One (Yeyteleˊʟɪčɪčaᵋn). The women",
+   "native": "Yeyteleˊʟɪčɪčaᵋn",
+   "resolved": "ˊ = U+02CA | ʟ = U+029F | ɪ = U+026A | č = c+U+030C | ᵋ = U+1D4B",
+   "meaning": {
+    "Yeyteleˊʟɪčɪčaᵋn": "The-Vivifying-One"
+   },
+   "second": {
+    "64": {
+     "read": "(Yeyteleˊʟɪčɪčaᵋn).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "20": {
+   "text": "of the village of Kamenskoye, where I found this guardian,"
+  },
+  "21": {
+   "text": "told me that a “worm” is sewed up in it. This “worm”"
+  },
+  "22": {
+   "text": "is believed to fall down from the sky into the bag which"
+  },
+  "23": {
+   "text": "women carry on their backs while digging roots. It"
+  },
+  "24": {
+   "text": "then becomes the guardian of the woman into whose"
+  },
+  "25": {
+   "text": "bag it falls. They call it Sun-Worm (Tiyk-Eliˊg̣g̣i).",
+   "native": "Tiyk-Eliˊg̣g̣i",
+   "resolved": "ˊ = U+02CA | E = U+0045 | g̣ = g+U+0323",
+   "meaning": {
+    "Tiyk-Eliˊg̣g̣i": "Sun-Worm"
+   },
+   "note": "two stray dots (speck) in the gap to the right of the line, outside its box",
+   "class": "artifact",
+   "second": {
+    "85": {
+     "read": "(Tiyk-Eliˊg̣g̣i).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "think this belief may be explained by the fact that in",
+   "note": "line begins 'think'; no 'I' printed before it",
+   "class": "print"
+  },
+  "27": {
+   "text": "the spring caterpillars fall from the trees, and thus some-"
+  },
+  "28": {
+   "text": "times get into the baskets that women wear on the"
+  },
+  "29": {
+   "text": "back while walking in the woods, picking dry branches,"
+  },
+  "30": {
+   "text": "and digging up roots."
+  },
+  "31": {
+   "text": "SPECIAL HOUSE-GUARDIANS. — Some charms are"
+  },
+  "32": {
+   "text": "called House-Kamak-Face (Yayaˊ-kamak-lōᵋ), and represent",
+   "native": "Yayaˊ-kamak-lōᵋ",
+   "resolved": "ˊ = U+02CA | ō = o+U+0304 | ᵋ = U+1D4B",
+   "meaning": {
+    "Yayaˊ-kamak-lōᵋ": "House-Kamak-Face"
+   },
+   "second": {
+    "58": {
+     "read": "(Yayaˊ-kamak-lōᵋ),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "33": {
+   "text": "special house-guardians. Two of these are represented"
+  },
+  "34": {
+   "text": "in Fig. 14. The one marked a I got in the village of"
+  },
+  "35": {
+   "text": "Kuel, and the other in the village of Paren. As the"
+  },
+  "36": {
+   "text": "guardian of the house is regarded as the sacred board"
+  },
+  "37": {
+   "text": "of the fire-making implements, it would seem that House-Kamak-Face is a"
+  },
+  "38": {
+   "text": "supplementary protector of the dwelling, but not of the hearth. The guardian"
+  }
+ }
+}

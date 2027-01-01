@@ -1,0 +1,194 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "283",
+   "note": "speck above the 3",
+   "class": "artifact"
+  },
+  "2": {
+   "text": "and said, “You fool! you had a good husband, and you could not keep him."
+  },
+  "3": {
+   "text": "Let us go home.” Both women walked away."
+  },
+  "4": {
+   "text": "Leaving the herd, River-Woman went toward Big-Raven’s house. Yiñeˊa-",
+   "native": "Yiñeˊa-",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_printed": {
+    "Yiñeˊa-": "the hyphenated line-end part as it stands",
+    "Yiñeˊañeˊut": "printed as Yiñeˊa- at line end and ñeˊut on line 5"
+   },
+   "second": {
+    "94": {
+     "read": "Yiñeˊa-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "ñeˊut, and River-Woman’s daughter Grass-Woman, came out to meet her.",
+   "native": "ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "6": {
+   "text": "Grass-Woman said to her mother, “The couple that came to our house to"
+  },
+  "7": {
+   "text": "arrange a match between Emeˊmqut and myself were not really Big-Raven",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "8": {
+   "text": "and Mitiˊ, but their reindeer, who had assumed human form. Now Big-Raven",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "9": {
+   "text": "and Mitiˊ have come back from the sky, and have killed those reindeer as a",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "10": {
+   "text": "sacrifice. Emeˊmqut has become nice-looking. Drive back home and tell",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "11": {
+   "text": "father that I am rich now.”"
+  },
+  "12": {
+   "text": "River-Woman was conducted into the house, and was given food. When"
+  },
+  "13": {
+   "text": "she got ready to return home, Big-Raven said to his sons, “Give half of the"
+  },
+  "14": {
+   "text": "herd to Root-Man. Our herd is too large, and he has plenty of herdsmen."
+  },
+  "15": {
+   "text": "I will also give my daughter Čan˙aˊi-ñaˊut in marriage to his son.”",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | n˙ = n+U+02D9 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "16": {
+   "text": "They gave River-Woman half of the herd; and Emeˊmqut, with his wife",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "17": {
+   "text": "and sister, Čan˙aˊi-ñaˊut, accompanied her to Root-Man’s. On their way they",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | n˙ = n+U+02D9 | ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "18": {
+   "text": "overtook Root-Woman and Wild-Rye-Woman. The snow was deep, and they"
+  },
+  "19": {
+   "text": "were plodding along with difficulty, falling down every once in a while. River-"
+  },
+  "20": {
+   "text": "Woman saw them, and said to Emeˊmqut, “Let us give them a lift on our",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "21": {
+   "text": "sledges.” Emeˊmqut did not reply, but whipped up his reindeer. Thus they left",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "22": {
+   "text": "the women on the road. When Emeˊmqut was approaching Root-Man’s under-",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "23": {
+   "text": "ground house, Root-Woman’s little son went out to look, and called into the"
+  },
+  "24": {
+   "text": "house, “There comes mother driving up on Frost’s reindeer.” Root-Man imme-"
+  },
+  "25": {
+   "text": "diately went out to meet his sister. When the sledge had stopped, he asked,"
+  },
+  "26": {
+   "text": "“Who has come?” — “It is I,” answered his wife, River-Woman. “I have come"
+  },
+  "27": {
+   "text": "with Emeˊmqut and our daughter. Those who were here before, and arranged",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "28": {
+   "text": "the match with Emeˊmqut, were Big-Raven’s reindeer. The real Big-Raven has",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "29": {
+   "text": "just now come back from the sky with a large herd of reindeer. He gave us"
+  },
+  "30": {
+   "text": "half a herd, and is sending his daughter Čan˙aˊi-ñaˊut to be married to our",
+   "native": "Čan˙aˊi-ñaˊut",
+   "resolved": "Č = C+U+030C | n˙ = n+U+02D9 | ˊ = U+02CA | ñ = n+U+0303",
+   "second": {
+    "63": {
+     "read": "Čan˙aˊi-ñaˊut",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "son.” — “And where is sister?” asked Root-Man. “She is coming afoot with her"
+  },
+  "32": {
+   "text": "daughter,” answered River-Woman. We told Emeˊmqut to give them a lift,",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "33": {
+   "text": "but he only whipped up his reindeer.” — “Well, let them walk,” said Root-Man."
+  },
+  "34": {
+   "text": "Then they all went into the house. They killed some reindeer as a"
+  },
+  "35": {
+   "text": "sacrifice. Root-Woman and Wild-Rye-Woman did not arrive until after sunset."
+  },
+  "36": {
+   "text": "They stole into the house and sat down quietly behind the hearth. Root-"
+  },
+  "37": {
+   "text": "Woman’s son asked her, “Mother, when shall we kill some sacrificial reindeer?”"
+  },
+  "38": {
+   "text": "But she struck her son, and said, “Keep still!”"
+  },
+  "39": {
+   "text": "After some time, Emeˊmqut said to his father-in-law, “Let us all leave,",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "40": {
+   "text": "and return to our own place.” Then they all went back to Big-Raven’s house,"
+  },
+  "41": {
+   "text": "where they all lived together. That’s all."
+  },
+  "42": {
+   "text": "Told by Anne Qačiˊlqut, a Maritime Koryak woman, in",
+   "native": "Qačiˊlqut",
+   "resolved": "č = c+U+030C | ˊ = U+02CA"
+  },
+  "43": {
+   "text": "the village of Kamenskoye, Jan. 6, 1901."
+  }
+ }
+}

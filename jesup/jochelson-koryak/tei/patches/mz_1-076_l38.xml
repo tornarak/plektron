@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-076_l38…mz_1-076_l41 on 1-076. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-076` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-076" first="mz_1-076_l38" last="mz_1-076_l41" seen="b4e646e5b2" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">“G̣ɪˊča</seg> <seg xml:id="w2">iviˊhiᵋ</seg> <seg xml:id="w3">‘yaˊyai</seg> <seg xml:id="w4">g̣eteiˊkilɪn’</seg> <seg xml:id="w5">nɪmeˊleu</seg> <seg xml:id="w6">mɪnɪˊtvala</seg> <seg xml:id="w7">qoyaˊu</seg> <seg xml:id="w8">eviˊyɪke</seg> <seg xml:id="w9">ɪˊmɪñ</seg></l>
+    <l><seg corresp="#w1">“Thou</seg> <seg corresp="#w2">said,</seg> <seg corresp="#w3">‘drum</seg> <seg corresp="#w4">make’</seg> <seg corresp="#w5">well</seg> <seg corresp="#w6">(we) shall live</seg> <seg corresp="#w7">the reindeer</seg> <seg corresp="#w8">not dying</seg> <seg corresp="#w9">also</seg></l>
+    <l><seg xml:id="w10">yavaˊletɪn</seg> <seg xml:id="w11">kɪmiˊñu</seg> <seg xml:id="w12">nɪmeˊleu.”</seg></l>
+    <l><seg corresp="#w10">afterwards</seg> <seg corresp="#w11">children</seg> <seg corresp="#w12">well (let live).”</seg></l>
+  </lg>
+</patch>

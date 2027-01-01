@@ -1,0 +1,403 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-475.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-475.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-475" HPOS="1205" VPOS="1187" WIDTH="3563" HEIGHT="5252"><TextLine ID="mz_2-475_l2" HPOS="2375" VPOS="1200" WIDTH="1214" HEIGHT="108" BASELINE="2375 1269 3589 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3502 1200 3459 1200 3416 1200 3372 1200 3329 1200 3286 1200 3242 1200 3199 1200 3156 1200 3112 1200 3069 1200 3026 1200 2982 1200 2939 1200 2895 1200 2852 1200 2809 1200 2765 1200 2722 1200 2679 1200 2635 1200 2592 1200 2549 1200 2505 1200 2462 1200 2419 1200 2375 1200 2375 1269 2375 1308 3589 1308 3589 1269 3589 1200 3546 1200 3502 1200"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l1" HPOS="4539" VPOS="1187" WIDTH="199" HEIGHT="126" BASELINE="4543 1252 4738 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4721 1191 4543 1187 4543 1252 4539 1278 4656 1313 4660 1313 4664 1313 4669 1313 4734 1287 4738 1261 4734 1248 4721 1191"/>
+                        </Shape>
+                        <String CONTENT="803"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l3" HPOS="1205" VPOS="1391" WIDTH="3537" HEIGHT="117" BASELINE="1209 1477 4742 1464" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1552 1395 1508 1395 1465 1395 1421 1399 1378 1399 1335 1399 1291 1404 1248 1404 1209 1404 1205 1404 1209 1477 1209 1508 4738 1495 4742 1464 4734 1399 1586 1391 1552 1395"/>
+                        </Shape>
+                        <String CONTENT="for, which were generally granted by the chief, who was anxious to get rid"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l4" HPOS="1205" VPOS="1508" WIDTH="3537" HEIGHT="117" BASELINE="1209 1594 4742 1581" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 1594 1209 1625 4738 1612 4742 1581 4734 1525 2384 1508 2380 1508 2375 1508 2306 1529 1283 1512 1278 1512 1274 1512 1205 1534 1209 1594"/>
+                        </Shape>
+                        <String CONTENT="of his tiresome guests. The results of the barter were very favorable to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l5" HPOS="1205" VPOS="1629" WIDTH="3542" HEIGHT="117" BASELINE="1209 1711 4747 1702" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 1711 1209 1746 4742 1737 4747 1702 4738 1646 1244 1629 1239 1629 1235 1629 1231 1629 1205 1642 1209 1711"/>
+                        </Shape>
+                        <String CONTENT="Chukchee. They had. received presents which in value greatly exceeded their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l6" HPOS="1205" VPOS="1754" WIDTH="3537" HEIGHT="113" BASELINE="1209 1837 4742 1819" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 1837 1209 1867 4738 1858 4742 1819 4734 1754 1244 1754 1239 1754 1235 1754 1231 1754 1205 1767 1209 1837"/>
+                        </Shape>
+                        <String CONTENT="tribute; the hides meanwhile were ceremoniously stamped with the official"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l7" HPOS="1205" VPOS="1867" WIDTH="3542" HEIGHT="121" BASELINE="1209 1958 4747 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 1958 1209 1988 4742 1975 4747 1941 4734 1867 1682 1893 1348 1876 1343 1876 1205 1897 1209 1958"/>
+                        </Shape>
+                        <String CONTENT="seal and despatched to the Court Treasury in St. Petersburg as a token of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l8" HPOS="1205" VPOS="1980" WIDTH="3542" HEIGHT="121" BASELINE="1209 2075 4747 2062" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 2075 1209 2101 4742 2088 4747 2062 4738 2006 3997 1980 3992 1980 3988 1980 3897 2001 3745 1980 3741 1980 3736 1980 3676 2001 3247 1984 3242 1984 3238 1984 3234 1984 3203 2010 2917 2010 2761 1984 2757 1984 2631 2006 2540 1984 2536 1984 2531 1984 2527 1984 2445 2006 2393 1984 2388 1984 2384 1984 2236 2010 2076 1988 2072 1988 1656 2010 1244 1988 1239 1988 1235 1988 1231 1988 1205 2006 1209 2075"/>
+                        </Shape>
+                        <String CONTENT="Chukchee submissiveness.¹ In other cases, like that of the Yukaghir, — to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l9" HPOS="1209" VPOS="2127" WIDTH="3533" HEIGHT="96" BASELINE="1213 2197 4742 2188" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2197 1213 2223 4738 2218 4742 2188 4734 2127 1209 2127 1213 2197"/>
+                        </Shape>
+                        <String CONTENT="be treated in Vol. IX of this series, — even a very moderate tribute had a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l10" HPOS="1209" VPOS="2223" WIDTH="2146" HEIGHT="125" BASELINE="1213 2314 3355 2305" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2314 1213 2348 3351 2348 3355 2305 3351 2249 3273 2223 3268 2223 3264 2223 3260 2223 3186 2244 2882 2223 2878 2223 2874 2223 2869 2223 2835 2244 2783 2223 2778 2223 2774 2223 2661 2244 2531 2223 2527 2223 2523 2223 2479 2244 2414 2223 2410 2223 2406 2223 2223 2249 1239 2227 1235 2227 1231 2227 1226 2227 1226 2231 1209 2244 1213 2314"/>
+                        </Shape>
+                        <String CONTENT="fatal effect on the economic life of the people."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l11" HPOS="1426" VPOS="2340" WIDTH="3321" HEIGHT="125" BASELINE="1430 2435 4747 2418" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 2435 1430 2465 4742 2452 4747 2418 4738 2361 4105 2340 4101 2340 3901 2366 1426 2366 1430 2435"/>
+                        </Shape>
+                        <String CONTENT="In order to demonstrate to what extent the State expenditures for the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l12" HPOS="1209" VPOS="2483" WIDTH="3538" HEIGHT="104" BASELINE="1213 2552 4747 2539" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2552 1213 2587 4742 2574 4747 2539 4734 2483 1209 2491 1213 2552"/>
+                        </Shape>
+                        <String CONTENT="northeastern districts exceed the revenues, I shall present the data for the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l13" HPOS="1209" VPOS="2582" WIDTH="3542" HEIGHT="122" BASELINE="1213 2673 4751 2665" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2673 1213 2704 4747 2695 4751 2665 4742 2608 4617 2582 4612 2582 4608 2582 4547 2604 3463 2582 3459 2582 3355 2604 3247 2582 3242 2582 3238 2582 3164 2604 3039 2582 3034 2582 2787 2608 1248 2587 1244 2587 1239 2587 1235 2587 1209 2604 1213 2673"/>
+                        </Shape>
+                        <String CONTENT="Gishiga district. I have in my possession the official reports on that region"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l14" HPOS="1213" VPOS="2734" WIDTH="3538" HEIGHT="87" BASELINE="1213 2790 4751 2790" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2790 1213 2821 4747 2821 4751 2790 4747 2734 1213 2734 1213 2790"/>
+                        </Shape>
+                        <String CONTENT="for the year 1897. The total tribute for that year amounts to 1119 rubles"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l15" HPOS="1209" VPOS="2838" WIDTH="3542" HEIGHT="130" BASELINE="1213 2925 4751 2907" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 2925 1213 2946 1413 2968 1417 2968 1421 2968 1426 2968 1456 2946 2349 2964 2354 2964 2358 2964 2362 2964 2393 2942 2622 2942 2809 2964 2813 2964 2991 2938 3195 2959 3199 2959 3203 2959 3290 2938 4742 2938 4751 2907 4742 2838 1209 2838 1213 2925"/>
+                        </Shape>
+                        <String CONTENT="(364 rubles in currency, and 755 in furs), of which sum the Koryak paid"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l16" HPOS="1218" VPOS="2933" WIDTH="3529" HEIGHT="143" BASELINE="1222 3046 4747 3020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3046 1222 3076 4742 3059 4747 3020 4738 2959 4317 2959 4270 2933 4265 2933 4261 2933 4257 2933 4252 2933 4222 2955 3936 2938 3932 2938 3927 2938 3923 2938 3893 2964 3420 2964 3346 2942 3342 2942 3338 2942 3333 2942 3290 2964 3212 2942 3208 2942 3203 2942 3199 2942 3134 2964 2982 2942 2978 2942 2973 2942 2969 2942 2921 2968 2254 2951 2250 2951 2245 2951 2180 2972 2067 2951 2063 2951 2059 2951 2015 2972 1942 2951 1937 2951 1933 2951 1799 2977 1252 2959 1248 2959 1244 2959 1239 2959 1218 2972 1222 3046"/>
+                        </Shape>
+                        <String CONTENT="745 rubles, and the Tungus 374. The “voluntary contributions” made by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l17" HPOS="1209" VPOS="3063" WIDTH="3542" HEIGHT="122" BASELINE="1213 3150 4751 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1213 3150 1213 3185 4747 3172 4751 3137 4742 3081 2423 3063 2419 3063 2306 3085 1261 3068 1257 3068 1252 3068 1209 3085 1213 3150"/>
+                        </Shape>
+                        <String CONTENT="the Palpal Chukchee and Koryak at the Chukchee fair² amounted to another"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l18" HPOS="1222" VPOS="3176" WIDTH="3533" HEIGHT="143" BASELINE="1226 3284 4755 3258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 3284 1226 3319 4751 3293 4755 3258 4747 3202 4235 3202 4170 3176 4166 3176 4161 3176 4157 3176 4105 3202 4001 3180 3997 3180 3992 3180 3940 3202 3741 3185 3736 3185 3446 3206 2991 3185 2986 3185 2856 3211 2601 3189 2596 3189 1972 3215 1812 3193 1807 3193 1803 3193 1738 3219 1257 3198 1252 3198 1248 3198 1244 3198 1222 3211 1226 3284"/>
+                        </Shape>
+                        <String CONTENT="73 rubles. The natives regard the tribute as a present to the Czar. As we"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l19" HPOS="1213" VPOS="3302" WIDTH="3542" HEIGHT="121" BASELINE="1218 3397 4755 3379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 3397 1218 3423 4751 3410 4755 3379 4747 3323 4513 3302 4508 3302 1213 3323 1218 3397"/>
+                        </Shape>
+                        <String CONTENT="have seen, it does not go to the State Treasury. The revenues of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l20" HPOS="1222" VPOS="3418" WIDTH="3533" HEIGHT="122" BASELINE="1226 3514 4755 3505" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 3514 1226 3540 4751 3531 4755 3505 4747 3444 4382 3418 4378 3418 4374 3418 4369 3418 4343 3440 4300 3418 4296 3418 4291 3418 4287 3418 4283 3418 4252 3440 4170 3418 4166 3418 4161 3418 4157 3418 4153 3418 4118 3444 3867 3444 3706 3418 3702 3418 3697 3418 3606 3440 3580 3418 3576 3418 3572 3418 3385 3418 3381 3418 3130 3440 3078 3418 3073 3418 3069 3418 3065 3418 3060 3418 3030 3444 1222 3444 1226 3514"/>
+                        </Shape>
+                        <String CONTENT="Treasury from the district of Gishiginsk consisted of the so-called Zemstvo"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l21" HPOS="1213" VPOS="3544" WIDTH="3547" HEIGHT="117" BASELINE="1218 3635 4760 3626" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 3635 1218 3661 4755 3652 4760 3626 4751 3566 3125 3544 3121 3544 2978 3566 1460 3548 1456 3548 1213 3570 1218 3635"/>
+                        </Shape>
+                        <String CONTENT="taxes³ to the amount of 163 rubles, and taxes of merchants to the amount"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l22" HPOS="1218" VPOS="3670" WIDTH="3537" HEIGHT="130" BASELINE="1222 3752 4755 3739" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3752 1222 3778 1877 3800 1881 3800 1885 3800 1981 3778 2388 3795 2393 3795 2397 3795 2401 3795 2427 3774 2930 3774 2982 3795 2986 3795 2991 3795 3147 3774 3372 3795 3377 3795 3628 3769 3776 3791 3780 3791 3784 3791 3828 3769 3871 3791 3875 3791 3880 3791 4751 3774 4755 3739 4747 3683 1291 3670 1287 3670 1283 3670 1218 3691 1222 3752"/>
+                        </Shape>
+                        <String CONTENT="of 1606 rubles. I have not been able to obtain the exact figures of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l23" HPOS="1213" VPOS="3787" WIDTH="3542" HEIGHT="112" BASELINE="1218 3873 4755 3860" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 3873 1218 3899 4751 3886 4755 3860 4747 3804 2449 3787 2445 3787 1213 3813 1218 3873"/>
+                        </Shape>
+                        <String CONTENT="expenditures for the administration of the district, but I consider 40,000"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l24" HPOS="1218" VPOS="3908" WIDTH="3542" HEIGHT="108" BASELINE="1222 3990 4760 3982" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 3990 1222 4016 4755 4008 4760 3982 4751 3925 1322 3908 1317 3908 1218 3930 1222 3990"/>
+                        </Shape>
+                        <String CONTENT="rubles a conservative estimate. The maintenance of the district chief, his"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l25" HPOS="1222" VPOS="4051" WIDTH="3533" HEIGHT="87" BASELINE="1222 4108 4755 4108" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4108 1222 4138 4755 4138 4755 4108 4755 4051 1222 4051 1222 4108"/>
+                        </Shape>
+                        <String CONTENT="assistant, the secretary, and their offices, amounts to no less than 12,000"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l26" HPOS="1218" VPOS="4138" WIDTH="3537" HEIGHT="134" BASELINE="1222 4233 4755 4220" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4233 1222 4259 3572 4272 3576 4272 3771 4251 4751 4251 4755 4220 4747 4164 4604 4138 4599 4138 4456 4160 3897 4138 3893 4138 3559 4164 3446 4142 3442 4142 3437 4142 3385 4164 2930 4142 2926 4142 2921 4142 2835 4164 2635 4142 2631 4142 2271 4168 2128 4147 2124 4147 1504 4168 1326 4147 1322 4147 1317 4147 1218 4173 1222 4233"/>
+                        </Shape>
+                        <String CONTENT="rubles a year. The salary of the chief alone is 4500 rubles. Then follow"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l27" HPOS="1222" VPOS="4264" WIDTH="3538" HEIGHT="117" BASELINE="1222 4346 4760 4346" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4346 1222 4381 4755 4381 4760 4346 4755 4290 4560 4290 4530 4264 4526 4264 4521 4264 4517 4264 4413 4285 3346 4264 3342 4264 3221 4285 3099 4264 3095 4264 2965 4285 2904 4264 2900 4264 2895 4264 2891 4264 2887 4264 2861 4285 2817 4264 2813 4264 2527 4264 2523 4264 2518 4264 2453 4285 2384 4264 2380 4264 2375 4264 2250 4285 2184 4264 2180 4264 2176 4264 1955 4285 1898 4264 1894 4264 1890 4264 1716 4285 1656 4264 1651 4264 1647 4264 1643 4264 1599 4285 1539 4264 1534 4264 1530 4264 1330 4285 1278 4264 1274 4264 1270 4264 1265 4264 1222 4285 1222 4346"/>
+                        </Shape>
+                        <String CONTENT="the salaries of a priest in Gishiginsk, of a missionary, a physician, and two"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l28" HPOS="1222" VPOS="4385" WIDTH="3542" HEIGHT="117" BASELINE="1222 4467 4764 4467" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4467 1222 4502 4764 4502 4764 4467 4764 4407 4673 4385 4669 4385 4664 4385 4660 4385 4591 4407 4526 4385 4521 4385 4517 4385 4361 4407 3034 4385 3030 4385 3026 4385 2956 4407 2887 4385 2882 4385 2878 4385 2874 4385 2826 4407 2700 4385 2696 4385 2479 4407 2410 4385 2406 4385 2401 4385 2267 4407 2210 4385 2206 4385 2202 4385 2197 4385 2132 4411 1508 4411 1374 4385 1369 4385 1222 4407 1222 4467"/>
+                        </Shape>
+                        <String CONTENT="assistant surgeons, who also reside in Gishiginsk, and scarcely ever visit the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l29" HPOS="1222" VPOS="4498" WIDTH="3538" HEIGHT="143" BASELINE="1226 4593 4760 4580" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4593 1226 4619 1851 4641 1855 4641 2202 4619 2397 4641 2401 4641 2566 4615 3199 4636 3203 4636 3316 4615 3576 4632 3580 4632 3585 4632 3589 4632 3624 4610 4170 4632 4174 4632 4179 4632 4183 4632 4209 4610 4239 4632 4244 4632 4248 4632 4252 4632 4534 4610 4695 4632 4699 4632 4703 4632 4760 4606 4760 4580 4751 4524 4612 4498 4608 4498 4604 4498 4530 4519 4304 4498 4300 4498 4296 4498 4291 4498 4261 4524 3988 4524 3780 4498 3776 4498 3563 4524 3533 4502 3528 4502 3524 4502 3520 4502 3515 4502 3455 4524 3381 4502 3377 4502 3372 4502 3368 4502 3312 4524 3138 4502 3134 4502 3130 4502 3078 4524 2943 4502 2939 4502 2934 4502 2869 4524 2796 4502 2791 4502 2787 4502 2388 4528 2354 4506 2349 4506 2345 4506 2341 4506 2197 4528 2132 4506 2128 4506 2124 4506 1963 4528 1222 4524 1226 4593"/>
+                        </Shape>
+                        <String CONTENT="Koryak camps and villages.⁴ The last item is the maintenance of the Cos-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l30" HPOS="1218" VPOS="4623" WIDTH="3542" HEIGHT="122" BASELINE="1222 4714 4760 4701" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1222 4714 1222 4745 4755 4732 4760 4701 4751 4641 2414 4623 2410 4623 2406 4623 2401 4623 2375 4645 1369 4628 1365 4628 1218 4649 1222 4714"/>
+                        </Shape>
+                        <String CONTENT="sack detachment, which is the largest single expenditure in the budget for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l31" HPOS="1222" VPOS="4745" WIDTH="1522" HEIGHT="117" BASELINE="1226 4831 2744 4823" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 4831 1226 4862 2739 4853 2744 4823 2735 4762 1270 4745 1265 4745 1261 4745 1222 4762 1226 4831"/>
+                        </Shape>
+                        <String CONTENT="the administration of the district."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l32" HPOS="1439" VPOS="4862" WIDTH="3321" HEIGHT="117" BASELINE="1443 4953 4760 4944" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1443 4953 1443 4979 4755 4970 4760 4944 4751 4879 1491 4862 1486 4862 1482 4862 1439 4879 1443 4953"/>
+                        </Shape>
+                        <String CONTENT="A few words should be said regarding the Gishiginsk Cossacks. Although"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l33" HPOS="1226" VPOS="5009" WIDTH="3534" HEIGHT="95" BASELINE="1226 5070 4760 5070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5070 1226 5096 4755 5104 4760 5070 4760 5009 1226 5009 1226 5070"/>
+                        </Shape>
+                        <String CONTENT="these Cossacks are the descendants of the warriors who conquered Siberia,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l34" HPOS="1226" VPOS="5104" WIDTH="3538" HEIGHT="117" BASELINE="1231 5187 4764 5174" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 5187 1231 5221 4760 5208 4764 5174 4751 5104 1226 5126 1231 5187"/>
+                        </Shape>
+                        <String CONTENT="they are no longer military men, nor are they controlled by the Ministry of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l35" HPOS="1231" VPOS="5226" WIDTH="3529" HEIGHT="112" BASELINE="1235 5308 4760 5295" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5308 1235 5338 4755 5330 4760 5295 4747 5226 1231 5234 1235 5308"/>
+                        </Shape>
+                        <String CONTENT="War. Since 1822 they have been under the Ministry of the Interior, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l36" HPOS="1222" VPOS="5343" WIDTH="3542" HEIGHT="117" BASELINE="1226 5429 4764 5416" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5429 1226 5460 4760 5447 4764 5416 4755 5360 2406 5343 2401 5343 2397 5343 2393 5343 2362 5364 1586 5347 1582 5347 1222 5369 1226 5429"/>
+                        </Shape>
+                        <String CONTENT="are used by the district chief for police and messenger services. This archaic"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l37" HPOS="1222" VPOS="5464" WIDTH="3542" HEIGHT="117" BASELINE="1226 5551 4764 5542" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5551 1226 5581 4760 5572 4764 5542 4755 5481 1248 5464 1244 5464 1239 5464 1235 5464 1235 5468 1222 5477 1226 5551"/>
+                        </Shape>
+                        <String CONTENT="institution of a staff of civil Cossacks still survives in all the district towns"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l38" HPOS="1226" VPOS="5581" WIDTH="3538" HEIGHT="117" BASELINE="1226 5668 4764 5668" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 5668 1226 5698 4760 5698 4764 5668 4760 5607 4595 5581 4374 5581 4369 5581 4365 5581 4361 5581 4330 5603 3914 5581 3910 5581 3802 5603 3741 5581 3736 5581 3732 5581 3728 5581 3684 5603 3628 5581 3624 5581 3619 5581 3359 5603 3299 5581 3294 5581 3290 5581 3286 5581 3281 5581 3251 5607 2874 5607 2822 5581 2817 5581 2813 5581 2596 5603 2544 5581 2540 5581 2536 5581 2531 5581 2527 5581 2497 5603 2236 5581 2232 5581 2228 5581 2223 5581 2197 5603 2150 5581 2145 5581 2141 5581 1903 5603 1838 5581 1833 5581 1829 5581 1725 5603 1643 5581 1638 5581 1634 5581 1495 5603 1447 5581 1443 5581 1439 5581 1434 5581 1374 5603 1322 5581 1317 5581 1313 5581 1309 5581 1226 5603 1226 5668"/>
+                        </Shape>
+                        <String CONTENT="of the Province of Yakutsk, and among those of the Maritime Province"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l39" HPOS="1434" VPOS="5785" WIDTH="3334" HEIGHT="91" BASELINE="1434 5837 4768 5837" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 5837 1434 5876 4768 5876 4768 5837 4768 5785 1434 5785 1434 5837"/>
+                        </Shape>
+                        <String CONTENT="¹ Dr. S. I. Mitzkevich, the former physician of the Kolyma district, told me that during his visit to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l40" HPOS="1231" VPOS="5863" WIDTH="3529" HEIGHT="95" BASELINE="1235 5923 4760 5915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5923 1235 5958 4755 5949 4760 5915 4747 5863 1231 5867 1235 5923"/>
+                        </Shape>
+                        <String CONTENT="Anui fair in 1901, the chief of the district did not bring any presents for the Chukchee tribute-payers; and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l41" HPOS="1231" VPOS="5941" WIDTH="3529" HEIGHT="99" BASELINE="1235 6001 4760 5993" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 6001 1235 6040 4755 6032 4760 5993 4747 5941 1231 5945 1235 6001"/>
+                        </Shape>
+                        <String CONTENT="Chukchee of the Chukchee Peninsula, on being informed of this, requested the return to them of the tribute skins"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l42" HPOS="1231" VPOS="6023" WIDTH="1942" HEIGHT="91" BASELINE="1235 6079 3173 6088" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 6079 1231 6105 3164 6114 3173 6088 3169 6032 1235 6023 1235 6079"/>
+                        </Shape>
+                        <String CONTENT="which they had given to the chief. Their request was granted."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l43" HPOS="1439" VPOS="6105" WIDTH="412" HEIGHT="91" BASELINE="1439 6157 1851 6157" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1439 6157 1439 6192 1846 6196 1851 6157 1851 6105 1439 6105 1439 6157"/>
+                        </Shape>
+                        <String CONTENT="² See p. 776."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l44" HPOS="1439" VPOS="6183" WIDTH="3329" HEIGHT="96" BASELINE="1439 6240 4768 6240" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1439 6240 1439 6279 4768 6279 4768 6240 4768 6188 1439 6183 1439 6240"/>
+                        </Shape>
+                        <String CONTENT="³ Since 1893 the Maritime Koryak and other settled peoples had to pay, in addition to the tribute, taxes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l45" HPOS="1222" VPOS="6257" WIDTH="3434" HEIGHT="100" BASELINE="1226 6326 4656 6313" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1226 6326 1226 6357 4656 6344 4656 6313 4643 6257 1222 6266 1226 6326"/>
+                        </Shape>
+                        <String CONTENT="amounting to 4 kopeks per soul. These taxes were raised to cover local expenses, such as repairs of roads, etc."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-475_l46" HPOS="1430" VPOS="6331" WIDTH="2541" HEIGHT="108" BASELINE="1434 6387 3971 6400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1434 6387 1430 6426 3962 6439 3971 6400 3966 6344 1434 6331 1434 6387"/>
+                        </Shape>
+                        <String CONTENT="⁴ This was true at least of the medical staff during my stay in the Gishiga district."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

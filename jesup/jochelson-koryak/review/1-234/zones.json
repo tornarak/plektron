@@ -1,0 +1,12 @@
+{"ref": "1-234",
+ "reviewed": {"file": "mz/zones/koryak-1-234.xml", "bands_sha256": "0f0376cc4e557db95e3eaa174088a56100605e641ef6959d0dd1871f04bc63e3",
+              "lines_sha256": "c04bc5f47daa2f0cc5c25c145f445fb23cd0b61ff50015193ac720fb8df95512"},
+ "bands": 7,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other",
+    "why": "line 2 is the tale's title '42. How Creator saved his People during a Famine.', centred in large type; the convention makes a tale's title a MainZone-Other band of its own, not MainZone-P"},
+   {"op": "add", "y0": 6120, "y1": 6308, "label": "MainZone-Other",
+    "why": "unbanded lines 41-42 are 'Told by Tyˊkken, a Reindeer Koryak woman, in camp / on Topolovka River, April 18, 1901.', the attribution under the tale; the convention makes 'Told by ...' a MainZone-Other band of its own with its second line"}
+ ],
+ "notes": [],
+ "questions": []}

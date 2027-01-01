@@ -1,0 +1,147 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "389"
+  },
+  "2": {
+   "text": "and rapid. The mountain-ridges from which these rivers take their source"
+  },
+  "3": {
+   "text": "are not far from the seashore, which accounts for the steepness of the river-"
+  },
+  "4": {
+   "text": "valleys. The length of the large rivers varies from forty to two hundred"
+  },
+  "5": {
+   "text": "and fifty miles. Compared with the gigantic rivers flowing into the Arctic"
+  },
+  "6": {
+   "text": "Ocean west of the Stanovoi Ridge, these rivers appear as pygmies. Of their"
+  },
+  "7": {
+   "text": "rapidity one can judge from the fact that it is possible to row only seven"
+  },
+  "8": {
+   "text": "miles up the Gishiga River, which, next to the Penshina, is one of the largest"
+  },
+  "9": {
+   "text": "rivers of that region. Farther up the boat has to be towed."
+  },
+  "10": {
+   "text": "The Penshina is to a certain extent an exception in this respect. Not"
+  },
+  "11": {
+   "text": "only is it longer than all the other rivers of the Koryak territory, but in its"
+  },
+  "12": {
+   "text": "lower course it is more in the nature of a large river traversing a plain."
+  },
+  "13": {
+   "text": "In the eighteenth century the cossacks plied the Penshina River in boats, on"
+  },
+  "14": {
+   "text": "the way from Kamchatka to Oklansk¹ and farther to the north. Prior to"
+  },
+  "15": {
+   "text": "the advent of the Russians, there was a large village of Maritime Koryak"
+  },
+  "16": {
+   "text": "at the mouth of the Oklan River, the largest tributary of the Penshina."
+  },
+  "17": {
+   "text": "Fishing was the main industry of the inhabitants, and by it they subsisted."
+  },
+  "18": {
+   "text": "Almost all the rivers of the Koryak territory have cut their way through"
+  },
+  "19": {
+   "text": "the mountains. Piling up a rocky bed, they carry off in their rapid course",
+   "note": "small raised comma-shaped speck between 'bed,' and 'they'; artifact, not print",
+   "class": "artifact"
+  },
+  "20": {
+   "text": "the smaller fragments to the seashore, and either deposit them near the mouth"
+  },
+  "21": {
+   "text": "of the river, or form sand-bars near by in the sea. Although some of the"
+  },
+  "22": {
+   "text": "rivers flowing into Bering Sea — as, for instance, the Dranka and Karagha"
+  },
+  "23": {
+   "text": "Rivers — have in their upper course all the characteristics of mountain-"
+  },
+  "24": {
+   "text": "streams, when they reach the coastal tundra strip, they take a more quiet"
+  },
+  "25": {
+   "text": "course, owing to which the bay near the mouth of the Karagha River offers"
+  },
+  "26": {
+   "text": "a safe harbor."
+  },
+  "27": {
+   "text": "Especially in the rainy season, during the summer, and when the snow"
+  },
+  "28": {
+   "text": "is melting after the ice breaks up, the rivers are full and raging; but in dry"
+  },
+  "29": {
+   "text": "seasons they are quite shallow. In summer, when there are no rains, it is"
+  },
+  "30": {
+   "text": "possible to wade across the Gishiga River at a distance of only forty-five miles"
+  },
+  "31": {
+   "text": "from its mouth. Owing to these conditions, the rivers of the Koryak territory"
+  },
+  "32": {
+   "text": "cannot be depended upon as a means of communication between the various"
+  },
+  "33": {
+   "text": "branches of the tribe."
+  },
+  "34": {
+   "text": "The unusual force and height of the tides in the long and narrow"
+  },
+  "35": {
+   "text": "Gishiga and Penshina Bays of the Okhotsk Sea also tend to the formation"
+  },
+  "36": {
+   "text": "of sand-bars, and they are destructive to the coastal rocks. The rocky mouth"
+  },
+  "37": {
+   "text": "of the Penshina River near the village of Kamenskoye is blocked by large"
+  },
+  "38": {
+   "text": "bowlders and small rocky islands. Up to this time no one has made any"
+  },
+  "39": {
+   "text": "regular observations of the tides in the Okhotsk Sea; but, according to infor-",
+   "note": "small raised comma-shaped speck between 'Okhotsk' and 'Sea'; artifact, not print",
+   "class": "artifact"
+  },
+  "40": {
+   "text": "mation obtained from Russian seamen, the spring-tides and neap-tides in"
+  },
+  "41": {
+   "text": "¹ Oklansk (Окланскъ) was a fortified Russian settlement (see Chapter XIV) founded by the cossacks in 1690,"
+  },
+  "42": {
+   "text": "after the destruction of the Koryak village of the same name.",
+   "second": {
+    "25": {
+     "read": "the destructɪon of",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

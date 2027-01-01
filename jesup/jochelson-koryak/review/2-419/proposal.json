@@ -1,0 +1,157 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "753",
+   "note": "tiny speck to the right of the folio",
+   "class": "artifact"
+  },
+  "2": {
+   "text": "through levirate, was too old. In some cases the second wife, who was"
+  },
+  "3": {
+   "text": "obtained through levirate, is the younger of the two. Only in two cases did"
+  },
+  "4": {
+   "text": "I find that both wives had children, and in neither of these cases were levi-"
+  },
+  "5": {
+   "text": "rate customs involved. On the other hand, in three cases of men having"
+  },
+  "6": {
+   "text": "two wives, neither wife had children. Their barrenness, accordingly, must"
+  },
+  "7": {
+   "text": "be attributed to the husband. The only man with three wives whom I saw"
+  },
+  "8": {
+   "text": "was the elder of the Taigonos Reindeer Koryak.¹ He had children by his"
+  },
+  "9": {
+   "text": "first wife; but she became ill, evidently with hereditary syphilis, and her"
+  },
+  "10": {
+   "text": "face is so deformed that she covers it up whenever an outsider enters the"
+  },
+  "11": {
+   "text": "tent. His second wife is barren; and from the youngest, the third wife,"
+  },
+  "12": {
+   "text": "he has offspring. In one case, a young man who married an old woman,"
+  },
+  "13": {
+   "text": "his uncle’s widow, through levirate, took into his house a little girl, and"
+  },
+  "14": {
+   "text": "began to live with her after she had grown older. She seemed about sixteen"
+  },
+  "15": {
+   "text": "years old when I saw her, and she was pregnant at the time. Such mar-"
+  },
+  "16": {
+   "text": "riages with minors were more common in former times. Generally speaking,"
+  },
+  "17": {
+   "text": "girls marry when twenty years old, or even older."
+  },
+  "18": {
+   "text": "It is interesting to note that the greater number of monogamous mar-"
+  },
+  "19": {
+   "text": "riages among the Reindeer Koryak coincides with the greater number of men"
+  },
+  "20": {
+   "text": "as compared with women among them."
+  },
+  "21": {
+   "text": "The statistics of the official census for 1897 have been discussed before"
+  },
+  "22": {
+   "text": "(p. 445). I myself made a detailed census of the Maritime Koryak from the"
+  },
+  "23": {
+   "text": "village of Kamenskoye to the three Itkana villages, inclusive, and of the"
+  },
+  "24": {
+   "text": "Reindeer Koryak on the Taigonos Peninsula and along the Tɪlqai River.",
+   "native": "Tɪlqai",
+   "resolved": "ɪ = U+026A",
+   "second": {
+    "85": {
+     "read": "Tɪlqai",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "According to my count, there were 102 women to every 100 men among"
+  },
+  "26": {
+   "text": "the Maritime Koryak, and but 89 women to every 100 men among the"
+  },
+  "27": {
+   "text": "Reindeer Koryak. The ratio of women to men which I obtained among"
+  },
+  "28": {
+   "text": "the Maritime Koryak was identical with the one I found in the official census"
+  },
+  "29": {
+   "text": "of all the Maritime Koryak. But the percentage of women among the Rein-"
+  },
+  "30": {
+   "text": "deer Koryak which I obtained was even below the census of 1897, which"
+  },
+  "31": {
+   "text": "gives 90,8 females for each 100 males. This may possibly be explained"
+  },
+  "32": {
+   "text": "by the fact that I took the census after an epidemic of measles which had"
+  },
+  "33": {
+   "text": "carried off more women than men, and left many widowers."
+  },
+  "34": {
+   "text": "Judging from both myths and actual observation, it seems that the pre-"
+  },
+  "35": {
+   "text": "vailing form of marriage among the Koryak is monogamic, and that polygyny"
+  },
+  "36": {
+   "text": "kept up by the custom of levirate and the desire of having an offspring"
+  },
+  "37": {
+   "text": "when the first wife is barren. However, in certain traditions which I"
+  },
+  "38": {
+   "text": "heard, relating to a past by no means remote, stories are told of strong"
+  },
+  "39": {
+   "text": "men, who were good warriors and skilful hunters, and who had harems"
+  },
+  "40": {
+   "text": "of women taken by force from their fellow-tribesmen. A cavern on the rocky"
+  },
+  "41": {
+   "text": "coast of Penshina Bay was pointed out to me as the dwelling-place of such"
+  },
+  "42": {
+   "text": "¹ According to Dittmar, when he visited the Taigonos Peninsula, the elder had four wives (Dittmar, Die"
+  },
+  "43": {
+   "text": "Koräken, p. 25).",
+   "resolved": "ä = a+U+0308",
+   "second": {
+    "25": {
+     "read": "Koräken,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

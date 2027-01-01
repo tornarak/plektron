@@ -1,0 +1,426 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "21"
+  },
+  "2": {
+   "text": "explained his drawing as follows: Big-Raven maltreated his daughters Yiñeˊa-",
+   "native": "Yiñeˊa-",
+   "resolved": "ñ = n+U+0303 | eˊ = e+U+02CA",
+   "as_printed": {
+    "Yiñeˊa-": "line-end fragment of Yiñeˊa-ñeˊut; hyphen as printed",
+    "Yiñeˊañeˊut": "cross-line join of Yiñeˊa- + ñeˊut"
+   },
+   "second": {
+    "95": {
+     "read": "Yiñeˊa-",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "94": {
+     "read": "Yiñeˊa-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "ñeˊut and Čan˙aˊi-ñaˊut, giving them nothing to eat or to drink. They got",
+   "native": "ñeˊut Čan˙aˊi-ñaˊut",
+   "resolved": "ñ = n+U+0303 | eˊ = e+U+02CA | Č = C+U+030C | n˙ = n+U+02D9 | aˊ = a+U+02CA"
+  },
+  "4": {
+   "text": "angry with him, and decided to run away to their real father, Crab (Tokoˊyoto),",
+   "native": "Tokoˊyoto",
+   "resolved": "oˊ = o+U+02CA",
+   "meaning": {
+    "Tokoˊyoto": "Crab"
+   },
+   "note": "small speck above first o of Tokoˊyoto, taken as not type",
+   "class": "artifact",
+   "second": {
+    "92": {
+     "read": "(Tokoˊyoto),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "the master of the sea. They made a wooden whale, launched it upon the"
+  },
+  "6": {
+   "text": "sea, and boarded it. Then it turned into a real whale. They started off in it."
+  },
+  "7": {
+   "text": "Their brother Emeˊmqut, who happened to be on a rocky island hunting ducks,",
+   "native": "Emeˊmqut",
+   "resolved": "eˊ = e+U+02CA"
+  },
+  "8": {
+   "text": "saw the whale, and aimed at it; but the elder sister shouted to him from"
+  },
+  "9": {
+   "text": "within, and bow and arrows fell out of his hands. The sisters came to Crab,"
+  },
+  "10": {
+   "text": "and remained with him.¹ Kaˊmmake thus described the crab drawn by him:",
+   "native": "Kaˊmmake",
+   "resolved": "aˊ = a+U+02CA"
+  },
+  "11": {
+   "text": "“He has ten legs, each as long as a man’s arm, and without bones. He has"
+  },
+  "12": {
+   "text": "no trunk. His head is round, like a man’s, and has a beak like that of a"
+  },
+  "13": {
+   "text": "ptarmigan. He lives on the bottom of the sea.”"
+  },
+  "14": {
+   "text": "According to one tale, Big-Raven had seven sons and five daughters;"
+  },
+  "15": {
+   "text": "but the following names only are mentioned: the sons, Emeˊmqut,² Big-Light",
+   "native": "Emeˊmqut",
+   "resolved": "eˊ = e+U+02CA"
+  },
+  "16": {
+   "text": "(Qeskɪn˙aˊqu), One-who-paints-his-Belly (Naˊñqa-kaˊle), Bear’s-Ear (Kaˊiñɪ-viˊlu),",
+   "native": "Qeskɪn˙aˊqu Naˊñqa-kaˊle Kaˊiñɪ-viˊlu",
+   "resolved": "ɪ = U+026A | n˙ = n+U+02D9 | aˊ = a+U+02CA | ñ = n+U+0303 | iˊ = i+U+02CA",
+   "meaning": {
+    "Qeskɪn˙aˊqu": "Big-Light",
+    "Naˊñqa-kaˊle": "One-who-paints-his-Belly",
+    "Kaˊiñɪ-viˊlu": "Bear’s-Ear"
+   },
+   "second": {
+    "58": {
+     "read": "(Naˊñqa-kaˊle),",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "90": {
+     "read": "(Kaˊiñɪ-viˊlu),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "and in northern Kamchatka also Kɪhɪhɪčɪn˙aˊxu and Dawn-coming-out (Tñaˊnto);",
+   "native": "Kɪhɪhɪčɪn˙aˊxu Tñaˊnto",
+   "resolved": "ɪ = U+026A | n˙ = n+U+02D9 | aˊ = a+U+02CA | č = c+U+030C | ñ = n+U+0303",
+   "meaning": {
+    "Tñaˊnto": "Dawn-coming-out"
+   },
+   "second": {
+    "93": {
+     "read": "(Tñaˊnto);",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "and the daughters, Yiñeˊa-ñeˊut, Čan˙aˊi-ñaˊut, Ičiˊme-ñeˊut, and in northern",
+   "native": "Yiñeˊa-ñeˊut Čan˙aˊi-ñaˊut Ičiˊme-ñeˊut",
+   "resolved": "ñ = n+U+0303 | eˊ = e+U+02CA | Č = C+U+030C | n˙ = n+U+02D9 | aˊ = a+U+02CA | č = c+U+030C | iˊ = i+U+02CA"
+  },
+  "19": {
+   "text": "Kamchatka An˙aˊrukča-ñaˊut.³ Of all the children, Emeˊmqut and Yiñeˊa-ñeˊut",
+   "native": "An˙aˊrukča-ñaˊut Emeˊmqut Yiñeˊa-ñeˊut",
+   "resolved": "n˙ = n+U+02D9 | aˊ = a+U+02CA | č = c+U+030C | ñ = n+U+0303 | eˊ = e+U+02CA",
+   "second": {
+    "25": {
+     "read": "An˙aˊrukča-ñaˊut.³",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "20": {
+   "text": "play the most important part in the myths. Both of them are shamans."
+  },
+  "21": {
+   "text": "These two are constantly engaged in a struggle with the cannibal kalau.⁴",
+   "native": "kalau"
+  },
+  "22": {
+   "text": "Their travels are full of adventures. They conquer their powerful rivals, ascend"
+  },
+  "23": {
+   "text": "to heaven, or descend to the underground world. As told in Tale 9, Emeˊmqut,",
+   "native": "Emeˊmqut",
+   "resolved": "eˊ = e+U+02CA"
+  },
+  "24": {
+   "text": "together with his father, once put on a raven’s coat, and turned into a raven;"
+  },
+  "25": {
+   "text": "in Tales 8 and 136 Emeˊmqut himself turned into a raven; and in Tale 82",
+   "native": "Emeˊmqut",
+   "resolved": "eˊ = e+U+02CA"
+  },
+  "26": {
+   "text": "Yiñeˊa-ñeˊut set free the sun, which had been swallowed by Raven-Man. One",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | eˊ = e+U+02CA"
+  },
+  "27": {
+   "text": "of the stars of the Pleiades bears her name."
+  },
+  "28": {
+   "text": "Among the other relatives of Big-Raven and Mitiˊ are mentioned his",
+   "native": "Mitiˊ",
+   "resolved": "iˊ = i+U+02CA"
+  },
+  "29": {
+   "text": "brother Qaitakaˊlñɪn (Brother); his sister Aˊna (also pronounced Haˊna or",
+   "native": "Qaitakaˊlñɪn Aˊna Haˊna",
+   "resolved": "aˊ = a+U+02CA | ñ = n+U+0303 | ɪ = U+026A | Aˊ = A+U+02CA",
+   "meaning": {
+    "Qaitakaˊlñɪn": "Brother"
+   },
+   "as_printed": {
+    "Qaitakaˊlñɪn": "plain l, no dot below (as scan shows)",
+    "Aˊna": "prints n, not m (cf. Aˊma)"
+   },
+   "second": {
+    "19": {
+     "read": "Qaitakaˊlñɪn",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "61": {
+     "read": "Ạˊna",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "57": {
+     "read": "sister Ạˊna",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "G̣aˊna⁵), who is also called Xeˊllu; Great-Cold (Maiˊñi-čaˊičan or Čaičan˙aˊqu),",
+   "native": "G̣aˊna Xeˊllu Maiˊñi-čaˊičan Čaičan˙aˊqu",
+   "resolved": "G̣ = G+U+0323 | aˊ = a+U+02CA | eˊ = e+U+02CA | iˊ = i+U+02CA | ñ = n+U+0303 | č = c+U+030C | Č = C+U+030C | n˙ = n+U+02D9",
+   "meaning": {
+    "Maiˊñi-čaˊičan": "Great-Cold",
+    "Čaičan˙aˊqu": "Great-Cold"
+   },
+   "second": {
+    "5": {
+     "read": "G̣aˊna⁵),",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "69": {
+     "read": "(Maiˊñi-čaˊičan",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "her husband; and Mitiˊ’s brother, Little-Charm-Man (Ikleˊmtɪlaᵋn). Besides the",
+   "native": "Mitiˊ’s Ikleˊmtɪlaᵋn",
+   "resolved": "iˊ = i+U+02CA | eˊ = e+U+02CA | ɪ = U+026A | ᵋ = U+1D4B",
+   "meaning": {
+    "Ikleˊmtɪlaᵋn": "Little-Charm-Man"
+   }
+  },
+  "32": {
+   "text": "children of Big-Raven, an important part is played in the myths by Illaˊ and",
+   "native": "Illaˊ",
+   "resolved": "aˊ = a+U+02CA"
+  },
+  "33": {
+   "text": "Kĭluˊ, the son and daughter of G̣aˊna. White-Whale-Woman (Yiˊyi or Yiˊyi-",
+   "native": "Kĭluˊ G̣aˊna Yiˊyi Yiˊyi-",
+   "resolved": "ĭ = i+U+0306 | uˊ = u+U+02CA | G̣ = G+U+0323 | aˊ = a+U+02CA | iˊ = i+U+02CA",
+   "meaning": {
+    "Yiˊyi": "White-Whale-Woman",
+    "Yiˊyi-": "White-Whale-Woman"
+   },
+   "second": {
+    "47": {
+     "read": "G̣aˊna.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "82": {
+     "read": "(Yiˊyi",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "95": {
+     "read": "Yiˊyi-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Yiˊyi": "dotted i, stress after the first",
+    "Yiˊyiñeˊut": "printed Yiˊyi- at the line's end and ñeˊut on the next"
+   }
+  },
+  "34": {
+   "text": "ñeˊut) is mentioned as Kĭluˊ’s younger sister.⁶",
+   "native": "ñeˊut Kĭluˊ’s",
+   "resolved": "ñ = n+U+0303 | eˊ = e+U+02CA | ĭ = i+U+0306 | uˊ = u+U+02CA"
+  },
+  "35": {
+   "text": "Krasheninnikoff⁷ cites the following Kamchadal names, which apparently",
+   "second": {
+    "11": {
+     "read": "Krasheninnikoff⁷",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "¹ A story referring to a wooden whale is told also in Tale 69."
+  },
+  "37": {
+   "text": "² I have been unable to find out the meaning of this name."
+  },
+  "38": {
+   "text": "³ The ending — ñeˊut or — ñaˊut means “woman.”",
+   "native": "ñeˊut ñaˊut",
+   "resolved": "ñ = n+U+0303 | eˊ = e+U+02CA | aˊ = a+U+02CA",
+   "meaning": {
+    "ñeˊut": "woman",
+    "ñaˊut": "woman"
+   },
+   "breakdown": {
+    "ñeˊut": "ending",
+    "ñaˊut": "ending"
+   },
+   "as_printed": {
+    "ñaˊut": "prints t, not l (cf. Ñaˊul)"
+   },
+   "second": {
+    "62": {
+     "read": "ñaˊut",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "⁴ That is, malevolent beings. Kalau is the plural of kala (see p. 27).",
+   "native": "Kalau kala",
+   "meaning": {
+    "Kalau": "malevolent beings"
+   },
+   "breakdown": {
+    "Kalau": "plural of kala"
+   }
+  },
+  "40": {
+   "text": "⁵ Steller (p. 281) mentions “Chana” as the Kamchadal name of the constellation the Great Bear.",
+   "native": "Chana",
+   "language": {
+    "Chana": "itl"
+   },
+   "second": {
+    "33": {
+     "read": "“Chana”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "⁶ Tale 50. Mr. Bogoras (Anthropologist, p. 638) says that “the Chukchee tradition knows also the name"
+  },
+  "42": {
+   "text": "of Mitiˊ or Miti-ñe (ñe being abbreviated from ñeˊut, ‘woman”), the Raven’s wife,” and that the Koryak of",
+   "native": "Mitiˊ Miti-ñe ñe ñeˊut",
+   "resolved": "iˊ = i+U+02CA | ñ = n+U+0303 | eˊ = e+U+02CA",
+   "meaning": {
+    "ñeˊut": "woman"
+   },
+   "breakdown": {
+    "ñe": "abbreviated from ñeˊut"
+   },
+   "second": {
+    "16": {
+     "read": "or Miti-ñe (ñe",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Miti-ñe": "no stress mark in this form; Mitiˊ beside it has one"
+   }
+  },
+  "43": {
+   "text": "northern Kamchatka call Mitiˊ’s brother White-Whale-Man (Sisiˊsan), and the other sons of Quikɪnn˙aˊqu and",
+   "native": "Mitiˊ’s Sisiˊsan Quikɪnn˙aˊqu",
+   "resolved": "iˊ = i+U+02CA | aˊ = a+U+02CA | ɪ = U+026A | n˙ = n+U+02D9",
+   "meaning": {
+    "Sisiˊsan": "White-Whale-Man"
+   },
+   "language": {
+    "Sisiˊsan": "kpy"
+   },
+   "second": {
+    "58": {
+     "read": "(Sisiˊsan),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "44": {
+   "text": "Mitiˊ, Kig̣ɪg̣ičin˙aˊku, Kuthaˊnu, Kɪtɪˊnynaku, Vaˊla, and Mɪlpuˊtayan. Steller calls Big-Raven’s wife Chāˊchy̆ (p. 254),",
+   "native": "Mitiˊ Kig̣ɪg̣ičin˙aˊku Kuthaˊnu Kɪtɪˊnynaku Vaˊla Mɪlpuˊtayan Chāˊchy̆",
+   "resolved": "iˊ = i+U+02CA | ɪ = U+026A | g̣ = g+U+0323 | č = c+U+030C | n˙ = n+U+02D9 | aˊ = a+U+02CA | ɪˊ = ɪ+U+02CA | uˊ = u+U+02CA | ā = a+U+0304 | y̆ = y+U+0306 | ˊ = U+02CA | ˙ = U+02D9",
+   "doubt": {
+    "Kɪtɪˊnynaku": "first ɪ may be i",
+    "Mɪlpuˊtayan": "first ɪ may be i",
+    "Chāˊchy̆": "the mark over the y is broken: a breve, as a second reader saw it, or a caron?"
+   },
+   "as_printed": {
+    "Chāˊchy̆": "a with macron and acute after it",
+    "Vaˊla": "prints l, not v (cf. vaˊva)",
+    "Kig̣ɪg̣ičin˙aˊku": "a dot under both g; the list of names, 2-486, prints one under the first alone"
+   },
+   "language": {
+    "Kig̣ɪg̣ičin˙aˊku": "kpy",
+    "Kuthaˊnu": "kpy",
+    "Kɪtɪˊnynaku": "kpy",
+    "Vaˊla": "kpy",
+    "Mɪlpuˊtayan": "kpy"
+   },
+   "second": {
+    "88": {
+     "read": "wife Chāˊchy̆ (p.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "41": {
+     "read": "Vaˊla, and",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "32": {
+     "read": "Kɪtɪˊnynaku,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "53": {
+     "read": "and Mɪlpuˊtayan.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "16": {
+     "read": "Kig̣ɪg̣ičin˙aˊku, Kuthaˊnu,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "45": {
+   "text": "and his son Deselkut (p. 264).",
+   "native": "Deselkut",
+   "second": {
+    "53": {
+     "read": "Deselkut",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "46": {
+   "text": "⁷ Krasheninnikoff, II, pp. 100-107."
+  }
+ }
+}

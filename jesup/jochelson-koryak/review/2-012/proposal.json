@@ -1,0 +1,377 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "394"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "be perfectly dry, and to every pud of its original weight there was found a"
+  },
+  "3": {
+   "text": "shortage of four Russian pounds."
+  },
+  "4": {
+   "text": "The following table will give an idea of the changes of the barometric"
+  },
+  "5": {
+   "text": "pressure in Gishiginsk in 1901-02, according to the records of the Gishiginsk"
+  },
+  "6": {
+   "text": "Meteorological Station."
+  },
+  "7": {
+   "text": "1901."
+  },
+  "8": {
+   "text": "1902."
+  },
+  "9": {
+   "text": "Average",
+   "second": {
+    "50": {
+     "read": "Average",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "Max."
+  },
+  "11": {
+   "text": "Min."
+  },
+  "12": {
+   "text": "Average"
+  },
+  "13": {
+   "text": "Max."
+  },
+  "14": {
+   "text": "Min."
+  },
+  "15": {
+   "text": "January"
+  },
+  "16": {
+   "text": "759.5"
+  },
+  "17": {
+   "text": "769.0"
+  },
+  "18": {
+   "text": "742.3"
+  },
+  "19": {
+   "text": "754.1"
+  },
+  "20": {
+   "text": "764.3"
+  },
+  "21": {
+   "text": "741.9"
+  },
+  "22": {
+   "text": "February"
+  },
+  "23": {
+   "text": "62.9"
+  },
+  "24": {
+   "text": "84.2"
+  },
+  "25": {
+   "text": "39.2"
+  },
+  "26": {
+   "text": "56.3"
+  },
+  "27": {
+   "text": "65.0"
+  },
+  "28": {
+   "text": "37.6"
+  },
+  "29": {
+   "text": "March"
+  },
+  "30": {
+   "text": "62.3"
+  },
+  "31": {
+   "text": "72.3"
+  },
+  "32": {
+   "text": "52.7"
+  },
+  "33": {
+   "text": "57.7"
+  },
+  "34": {
+   "text": "67.2"
+  },
+  "35": {
+   "text": "40.8"
+  },
+  "36": {
+   "text": "April"
+  },
+  "37": {
+   "text": "62.4"
+  },
+  "38": {
+   "text": "76.9"
+  },
+  "39": {
+   "text": "43.7"
+  },
+  "40": {
+   "text": "56.5"
+  },
+  "41": {
+   "text": "76.2"
+  },
+  "42": {
+   "text": "31.3"
+  },
+  "43": {
+   "text": "May"
+  },
+  "44": {
+   "text": "61.6"
+  },
+  "45": {
+   "text": "73.5"
+  },
+  "46": {
+   "text": "51.5"
+  },
+  "47": {
+   "text": "55.8"
+  },
+  "48": {
+   "text": "63.8"
+  },
+  "49": {
+   "text": "39.6"
+  },
+  "50": {
+   "text": "June"
+  },
+  "51": {
+   "text": "57.4"
+  },
+  "52": {
+   "text": "67.8"
+  },
+  "53": {
+   "text": "49.4"
+  },
+  "54": {
+   "text": "56.7"
+  },
+  "55": {
+   "text": "61.2"
+  },
+  "56": {
+   "text": "51.0"
+  },
+  "57": {
+   "text": "July"
+  },
+  "58": {
+   "text": "54.5"
+  },
+  "59": {
+   "text": "66.0"
+  },
+  "60": {
+   "text": "45.9"
+  },
+  "61": {
+   "text": "54.4"
+  },
+  "62": {
+   "text": "59.1"
+  },
+  "63": {
+   "text": "48.0"
+  },
+  "64": {
+   "text": "August"
+  },
+  "65": {
+   "text": "55.0"
+  },
+  "66": {
+   "text": "62.2"
+  },
+  "67": {
+   "text": "49.5"
+  },
+  "68": {
+   "text": "54.8"
+  },
+  "69": {
+   "text": "64.6"
+  },
+  "70": {
+   "text": "49.0"
+  },
+  "71": {
+   "text": "September"
+  },
+  "72": {
+   "text": "54.5"
+  },
+  "73": {
+   "text": "62.5"
+  },
+  "74": {
+   "text": "28.0"
+  },
+  "75": {
+   "text": "53.0"
+  },
+  "76": {
+   "text": "61.7"
+  },
+  "77": {
+   "text": "37.2"
+  },
+  "78": {
+   "text": "October"
+  },
+  "79": {
+   "text": "56.5"
+  },
+  "80": {
+   "text": "71.2"
+  },
+  "81": {
+   "text": "35.0"
+  },
+  "82": {
+   "text": "52.7"
+  },
+  "83": {
+   "text": "62.8"
+  },
+  "84": {
+   "text": "35.6"
+  },
+  "85": {
+   "text": "November"
+  },
+  "86": {
+   "text": "53.5"
+  },
+  "87": {
+   "text": "67.0"
+  },
+  "88": {
+   "text": "30.2"
+  },
+  "89": {
+   "text": "52.6"
+  },
+  "90": {
+   "text": "66.7"
+  },
+  "91": {
+   "text": "37.4"
+  },
+  "92": {
+   "text": "December"
+  },
+  "93": {
+   "text": "54.5"
+  },
+  "94": {
+   "text": "74.5"
+  },
+  "95": {
+   "text": "27.3"
+  },
+  "96": {
+   "text": "57.7"
+  },
+  "97": {
+   "text": "77.0"
+  },
+  "98": {
+   "text": "25.8"
+  },
+  "99": {
+   "text": "Entire year"
+  },
+  "100": {
+   "text": "757.9"
+  },
+  "101": {
+   "text": "784.2"
+  },
+  "102": {
+   "text": "727.3"
+  },
+  "103": {
+   "text": "755.2"
+  },
+  "104": {
+   "text": "777.0"
+  },
+  "105": {
+   "text": "725.8"
+  },
+  "106": {
+   "text": "We see from this table that Gishiginsk is outside the sphere of the"
+  },
+  "107": {
+   "text": "anti-cyclone of northeastern Siberia, west of the Stanovoi Ridge, where we"
+  },
+  "108": {
+   "text": "observe a regular winter maximum and a summer minimum. In general, a"
+  },
+  "109": {
+   "text": "higher pressure is observed here during the spring months, beginning as"
+  },
+  "110": {
+   "text": "early as February, when the weather is settled and is more or less quiet;"
+  },
+  "111": {
+   "text": "and a lower pressure is observed in the fall and first winter months, when"
+  },
+  "112": {
+   "text": "the greatest number of snow-storms occurs. However, a sudden change of"
+  },
+  "113": {
+   "text": "pressure, depending upon the main winds, may occur at any time of the year."
+  },
+  "114": {
+   "text": "According to the observations of the Gishiginsk station during 1901,¹"
+  },
+  "115": {
+   "text": "the winds are as follows: north, 324 times; northeast, 268; south, 94;"
+  },
+  "116": {
+   "text": "southwest, 91; northwest, 46; east, 17; southeast, 11; west, 7; and calms,"
+  },
+  "117": {
+   "text": "196.² As will be seen, the greatest number of winds falls to the northern"
+  },
+  "118": {
+   "text": "¹ These observations are not complete for all the months of the years preceding 1901. For 1902 the obser-"
+  },
+  "119": {
+   "text": "vations were taken three times a day."
+  },
+  "120": {
+   "text": "² Annals of the Principal Physical Observatory of St. Petersburg, 1901."
+  }
+ }
+}

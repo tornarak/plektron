@@ -1,0 +1,11 @@
+{"ref": "1-226",
+ "reviewed": {"file": "mz/zones/koryak-1-226.xml",
+              "bands_sha256": "cf85c1762eabd1330f342ffccad2a4693aa5523a2836d5f2304b8be8c00211a8",
+              "lines_sha256": "1eab49481fb091639f2c4416da291ce472da6e4520495f189b1a1f9bc2c91681"},
+ "bands": 4,
+ "edits": [
+   {"op": "add", "y0": 6087, "y1": 6279, "label": "MainZone-Other",
+    "why": "lines 42-43 are the tale's \"Told by Yočigaˊvyñin, a Reindeer Koryak man, in camp / on Topolovka River, April 16, 1901.\" attribution, lying in no band; the convention gives \"Told by …\" a MainZone-Other band of its own, its second line with it, and the machine misses it at the foot of the page"}
+ ],
+ "notes": [],
+ "questions": []}

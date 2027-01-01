@@ -2,3 +2,6 @@
 {"action": "zoom", "zoom": 2, "only": "39@0,41@0,42@0,50@0", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[39, 1253, 5808, 1923, 5972], [41, 1257, 5899, 1927, 6063], [42, 1266, 5999, 1820, 6146], [50, 1262, 6081, 1932, 6254]], "reason": "table rows: unlined figures"}
 {"action": "zoom", "zoom": 2, "only": "49@0,49@100", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[49, 3109, 5990, 3380, 6163], [49, 3109, 5990, 3380, 6163]], "reason": "where the 28 and ditto lie"}
 {"action": "zoom", "zoom": 2, "only": "39@100,50@100", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[39, 2970, 5808, 3640, 5972], [50, 2971, 6081, 3649, 6254]], "reason": "does the box hold cm. and lbs."}
+{"action": "zoom", "zoom": 2, "only": "38", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[38, 2957, 5726, 4525, 5886]], "reason": "the draft has Sleage; does the print set Sledge"}
+{"action": "pairs", "images": 1, "boxes": [["2-127", 38, 3324, 5726, 3705, 5886, 4]], "labels": ["38"]}
+{"action": "pairs", "images": 1, "boxes": [["2-127", 38, 3324, 5726, 3705, 5886, 4]], "labels": ["38"]}

@@ -1,0 +1,9 @@
+{"ref": "1-365",
+ "reviewed": {"file": "mz/zones/koryak-1-365.xml", "bands_sha256": "a99f5ef12ceaaefada4f91f907d28b52d0a83e1a066966f5d17ed3a5e573e960",
+              "lines_sha256": "c4d8f4cc86874390d6c6da193f57cd21f04554b63602a90923074d7df83c897d"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 5, "label": "MainZone-Other", "why": "line 43 'Told in the village of Opuˊka.' is the tale's attribution at the foot, not a quire mark: the convention puts 'Told by …' under a tale in a MainZone-Other band of its own; the printer's signature is line 44 in band 6."}
+ ],
+ "notes": [],
+ "questions": []}

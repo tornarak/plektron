@@ -1,0 +1,200 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "177",
+   "note": "folio box ends after the second digit; the final 7 falls in the RunningTitleZone gap band",
+   "class": "layout",
+   "second": {
+    "50": {
+     "read": "177",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "2": {
+   "text": "under ground; but here they were assailed by the chamber-vessel, the dishes,"
+  },
+  "3": {
+   "text": "and other domestic articles. The kalau had to return. “It is impossible to",
+   "native": "kalau"
+  },
+  "4": {
+   "text": "approach them; let us go back,” they said."
+  },
+  "5": {
+   "text": "When they were gone, Creator said to Big-Light, “Take your wife over"
+  },
+  "6": {
+   "text": "to her parents.” Good-Kamak-Woman (Paˊl-kamaˊka-ñaˊut) — that was the",
+   "native": "Paˊl-kamaˊka-ñaˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "Paˊl-kamaˊka-ñaˊut": "Good-Kamak-Woman"
+   },
+   "second": {
+    "64": {
+     "read": "(Paˊl-kamaˊka-ñaˊut)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "name of Big-Light’s wife — said, “We must not go to my parents: they"
+  },
+  "8": {
+   "text": "might eat my husband.” But Creator said, “Never you mind. Go to them,"
+  },
+  "9": {
+   "text": "they will not eat him.”"
+  },
+  "10": {
+   "text": "The young people started off. When they drove up to the house of the"
+  },
+  "11": {
+   "text": "kalau, Big-Light shouted to them, “Come out and meet your daughter!” But",
+   "native": "kalau"
+  },
+  "12": {
+   "text": "the kalau replied, “We have no daughter. Creator stole her from us.” Then",
+   "native": "kalau"
+  },
+  "13": {
+   "text": "Good-Kamak-Woman herself looked into the house, and said to her mother,"
+  },
+  "14": {
+   "text": "“Here I am!” Then the kalau came out to meet her. Good-Kamak-Woman",
+   "native": "kalau"
+  },
+  "15": {
+   "text": "said to them, “Don’t eat my husband! Creator has sent you whale-blubber,"
+  },
+  "16": {
+   "text": "seal-blubber, and meat. Eat that.”"
+  },
+  "17": {
+   "text": "“All right,” they answered: “we shall not eat your husband.” Big-Light"
+  },
+  "18": {
+   "text": "and his wife staid for a time with the kalau, and returned to Creator. Later",
+   "native": "kalau"
+  },
+  "19": {
+   "text": "on Creator sent word to the kalau to come and live with him. “We will",
+   "native": "kalau"
+  },
+  "20": {
+   "text": "kill whales, and eat them together,” he said."
+  },
+  "21": {
+   "text": "The kalau went over to Creator’s, and settled there. Creator killed",
+   "native": "kalau"
+  },
+  "22": {
+   "text": "whales, and fed the kalau with blubber, and they gave up eating human",
+   "native": "kalau"
+  },
+  "23": {
+   "text": "beings. That’s all."
+  },
+  "24": {
+   "text": "Told by Tyˊkken, a Reindeer Koryak woman, in camp",
+   "native": "Tyˊkken",
+   "resolved": "ˊ = U+02CA"
+  },
+  "25": {
+   "text": "on Topolovka River, April, 1901."
+  },
+  "26": {
+   "text": "30. How One-who-paints-his-Belly killed the Kalau.",
+   "native": "Kalau"
+  },
+  "27": {
+   "text": "It was at the time when Creator (Tenantoˊmwᴀn) lived. His son Emeˊmqut",
+   "native": "Tenantoˊmwᴀn Emeˊmqut",
+   "resolved": "ˊ = U+02CA | ᴀ = U+1D00",
+   "meaning": {
+    "Tenantoˊmwᴀn": "Creator"
+   }
+  },
+  "28": {
+   "text": "made himself a new pair of snowshoes, and said, “I am going to try them.”"
+  },
+  "29": {
+   "text": "He put on his snowshoes and started. Suddenly he beheld a kala planing",
+   "native": "kala"
+  },
+  "30": {
+   "text": "sledge-runners with an adze. He said to Emeˊmqut, “Eh, a guest has come!”",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "31": {
+   "text": "Emeˊmqut answered, “Yes, a guest has come.” Then the kala said, “Turn",
+   "native": "Emeˊmqut kala",
+   "resolved": "ˊ = U+02CA"
+  },
+  "32": {
+   "text": "around, there is somebody driving reindeer.” Emeˊmqut looked back and said,",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "33": {
+   "text": "“Where?” At the same time the kala knocked him over the head, and killed",
+   "native": "kala"
+  },
+  "34": {
+   "text": "him. He dragged him home. Young-Kala (Qai-Kaˊla) saw his father, and",
+   "native": "Qai-Kaˊla",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Qai-Kaˊla": "Young-Kala"
+   },
+   "second": {
+    "62": {
+     "read": "(Qai-Kaˊla)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "shouted to his mother, “Go and meet father! he is carrying human flesh.”"
+  },
+  "36": {
+   "text": "They ate Emeˊmqut up.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "37": {
+   "text": "Creator said to his younger son, Big-Light (Qeskɪn˙aˊqu), “Go and look",
+   "native": "Qeskɪn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "Qeskɪn˙aˊqu": "Big-Light"
+   }
+  },
+  "38": {
+   "text": "for your brother, he is staying away so long.” Big-Light went. He came up"
+  },
+  "39": {
+   "text": "to the same kala. “Ah,” said the latter, “a guest has come!” — “I did not",
+   "native": "kala"
+  },
+  "40": {
+   "text": "come to pay a visit,” replied Big-Light. “I am looking for my brother.”"
+  },
+  "41": {
+   "text": "The kala said to him, “Turn around, there is somebody driving reindeer.”",
+   "native": "kala"
+  },
+  "42": {
+   "text": "23—JESUP NORTH PACIFIC EXPED., VOL. VI."
+  }
+ }
+}

@@ -1,0 +1,411 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-395.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-395.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-395" HPOS="1179" VPOS="1217" WIDTH="3542" HEIGHT="5235"><TextLine ID="mz_2-395_l1" HPOS="2332" VPOS="1217" WIDTH="1218" HEIGHT="113" BASELINE="2336 1300 3550 1287" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3502 1217 2332 1226 2336 1300 2336 1330 3550 1317 3550 1287 3537 1252 3502 1217"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l2" HPOS="4517" VPOS="1217" WIDTH="186" HEIGHT="109" BASELINE="4521 1300 4703 1291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4517 1226 4521 1300 4521 1326 4703 1317 4703 1291 4690 1217 4517 1222 4517 1226"/>
+                        </Shape>
+                        <String CONTENT="729"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l3" HPOS="1304" VPOS="1399" WIDTH="1414" HEIGHT="117" BASELINE="1309 1490 2718 1473" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1309 1490 1309 1516 2713 1503 2718 1473 2709 1417 2033 1399 2028 1399 2024 1399 2020 1399 1989 1421 1465 1408 1460 1408 1304 1430 1309 1490"/>
+                        </Shape>
+                        <String CONTENT="15. Three woollen shawls (see N°. 10)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l4" HPOS="1304" VPOS="1551" WIDTH="3417" HEIGHT="95" BASELINE="1309 1612 4721 1620" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1309 1612 1304 1642 4712 1646 4721 1620 4716 1560 1309 1551 1309 1612"/>
+                        </Shape>
+                        <String CONTENT="16. Four strings of beads. The string of beads is represented by a thread strung with beads,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l5" HPOS="1526" VPOS="1651" WIDTH="3095" HEIGHT="95" BASELINE="1530 1711 4621 1702" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1530 1711 1530 1746 4617 1737 4621 1702 4608 1651 1526 1655 1530 1711"/>
+                        </Shape>
+                        <String CONTENT="with the ends tied together; but the beads in the drawing have a rather strange form."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l6" HPOS="1304" VPOS="1785" WIDTH="3417" HEIGHT="95" BASELINE="1309 1854 4721 1841" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1309 1854 1309 1880 4716 1867 4721 1841 4708 1785 1304 1793 1309 1854"/>
+                        </Shape>
+                        <String CONTENT="17. Two brass chains for women’s hair-dressing. It is interesting that the links are repre-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l7" HPOS="1539" VPOS="1889" WIDTH="2930" HEIGHT="91" BASELINE="1539 1945 4469 1945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1539 1945 1539 1980 4469 1980 4469 1945 4469 1889 1539 1889 1539 1945"/>
+                        </Shape>
+                        <String CONTENT="sented by rings which do not pass through one another, but are joined by a line."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l8" HPOS="1291" VPOS="2010" WIDTH="3430" HEIGHT="100" BASELINE="1296 2075 4721 2062" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1296 2075 1296 2110 4716 2097 4721 2062 4708 2010 1291 2019 1296 2075"/>
+                        </Shape>
+                        <String CONTENT="18. Nine little bells. The bell is represented by a ring with a little tag above, which stands"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l9" HPOS="1530" VPOS="2110" WIDTH="954" HEIGHT="95" BASELINE="1530 2171 2484 2171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1530 2171 1530 2205 2484 2205 2484 2171 2484 2110 1530 2110 1530 2171"/>
+                        </Shape>
+                        <String CONTENT="for the handle of the bell."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l10" HPOS="1300" VPOS="2236" WIDTH="3226" HEIGHT="104" BASELINE="1304 2305 4526 2292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 2305 1304 2340 4521 2327 4526 2292 4513 2236 1300 2244 1304 2305"/>
+                        </Shape>
+                        <String CONTENT="19. Three iron dog-chains. The chain is represented as in No. 17, only of a larger size."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l11" HPOS="1296" VPOS="2370" WIDTH="516" HEIGHT="108" BASELINE="1300 2439 1812 2431" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 2439 1300 2465 1786 2478 1790 2478 1794 2478 1799 2478 1799 2474 1803 2474 1812 2461 1812 2431 1799 2370 1296 2374 1300 2439"/>
+                        </Shape>
+                        <String CONTENT="20. One belt."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l12" HPOS="1296" VPOS="2500" WIDTH="3425" HEIGHT="134" BASELINE="1300 2569 4721 2556" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 2569 1300 2634 1673 2600 1829 2630 1833 2630 1838 2630 1842 2630 1894 2600 2432 2617 2436 2617 2631 2595 2731 2626 2735 2626 2739 2626 3060 2595 3134 2626 3138 2626 3143 2626 3147 2626 3151 2626 3195 2595 3567 2613 3572 2613 4027 2591 4205 2621 4209 2621 4378 2595 4677 2613 4682 2613 4686 2613 4690 2613 4721 2587 4721 2556 4708 2500 1296 2509 1300 2569"/>
+                        </Shape>
+                        <String CONTENT="21. Three large belts. The belt is represented by a horizontal line like the piece of calico"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l13" HPOS="1526" VPOS="2582" WIDTH="1049" HEIGHT="117" BASELINE="1530 2669 2575 2660" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1530 2669 1530 2699 2570 2695 2575 2660 2566 2604 2080 2582 2076 2582 2072 2582 2067 2582 2033 2604 1565 2587 1560 2587 1556 2587 1552 2587 1526 2600 1530 2669"/>
+                        </Shape>
+                        <String CONTENT="(No. 9) or of cloth (No. 13)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l14" HPOS="1300" VPOS="2751" WIDTH="2293" HEIGHT="91" BASELINE="1300 2808 3593 2808" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1300 2808 1300 2842 3593 2842 3593 2808 3593 2751 1300 2751 1300 2808"/>
+                        </Shape>
+                        <String CONTENT="22. Twenty bricks of tea. The brick of tea is indicated by a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l15" HPOS="1526" VPOS="2842" WIDTH="585" HEIGHT="96" BASELINE="1530 2903 2111 2899" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1530 2903 1530 2938 2106 2933 2111 2899 2098 2842 1526 2842 1530 2903"/>
+                        </Shape>
+                        <String CONTENT="black rectangle."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l16" HPOS="1300" VPOS="2972" WIDTH="2293" HEIGHT="109" BASELINE="1304 3037 3593 3024" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 3037 1304 3063 2822 3081 2826 3081 3013 3059 3554 3076 3559 3076 3563 3076 3567 3076 3593 3055 3593 3024 3580 2972 1300 2981 1304 3037"/>
+                        </Shape>
+                        <String CONTENT="23. Six cups and saucers. Of two concentric circles, the one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l17" HPOS="1526" VPOS="3063" WIDTH="1916" HEIGHT="100" BASELINE="1530 3133 3442 3120" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1530 3133 1530 3163 3437 3150 3442 3120 3429 3063 1526 3072 1530 3133"/>
+                        </Shape>
+                        <String CONTENT="inside represents the cup, and the outside the saucer."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l18" HPOS="1300" VPOS="3193" WIDTH="2289" HEIGHT="117" BASELINE="1304 3267 3589 3250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 3267 1304 3293 2427 3310 2432 3310 2436 3310 2440 3310 2440 3306 2445 3306 2458 3289 3559 3302 3563 3302 3567 3302 3572 3302 3572 3297 3589 3276 3589 3250 3576 3193 1300 3206 1304 3267"/>
+                        </Shape>
+                        <String CONTENT="24. Sixteen buttons. Strangely, the buttons are represented, not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l19" HPOS="1526" VPOS="3289" WIDTH="2059" HEIGHT="95" BASELINE="1530 3358 3585 3345" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1530 3358 1530 3384 3580 3371 3585 3345 3572 3289 1526 3297 1530 3358"/>
+                        </Shape>
+                        <String CONTENT="by round dots, but by dashes. I suppose that the eye"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l20" HPOS="1521" VPOS="3379" WIDTH="2059" HEIGHT="117" BASELINE="1526 3449 3580 3431" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1526 3449 1526 3479 2293 3475 2315 3492 2315 3496 2319 3496 2323 3496 2328 3496 2739 3470 3030 3492 3034 3492 3039 3492 3130 3466 3221 3488 3225 3488 3229 3488 3576 3462 3580 3431 3567 3379 1521 3392 1526 3449"/>
+                        </Shape>
+                        <String CONTENT="of the writer of the bill did not distinguish clearly their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l21" HPOS="1521" VPOS="3470" WIDTH="386" HEIGHT="104" BASELINE="1526 3531 1907 3540" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1526 3531 1521 3566 1898 3574 1907 3540 1903 3479 1526 3470 1526 3531"/>
+                        </Shape>
+                        <String CONTENT="difference."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l22" HPOS="1291" VPOS="3605" WIDTH="2294" HEIGHT="99" BASELINE="1296 3674 3585 3661" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1296 3674 1296 3704 3580 3691 3585 3661 3572 3605 1291 3613 1296 3674"/>
+                        </Shape>
+                        <String CONTENT="25. One axe. The axe is represented rather conventionally by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l23" HPOS="1526" VPOS="3700" WIDTH="1105" HEIGHT="104" BASELINE="1530 3774 2631 3756" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1530 3774 1530 3804 2627 3800 2631 3756 2618 3700 1526 3713 1530 3774"/>
+                        </Shape>
+                        <String CONTENT="a sign resembling the letter P."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l24" HPOS="1287" VPOS="3830" WIDTH="2298" HEIGHT="95" BASELINE="1291 3899 3585 3886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 3899 1291 3925 3580 3912 3585 3886 3572 3830 1287 3839 1291 3899"/>
+                        </Shape>
+                        <String CONTENT="26. Three combs. The comb is indicated by a rhomboidal"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l25" HPOS="1521" VPOS="3925" WIDTH="2059" HEIGHT="100" BASELINE="1526 3990 3580 3977" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1526 3990 1526 4025 3576 4012 3580 3977 3567 3925 1521 3934 1526 3990"/>
+                        </Shape>
+                        <String CONTENT="figure, with dashes under the base representing the teeth."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l26" HPOS="1291" VPOS="4060" WIDTH="2294" HEIGHT="95" BASELINE="1296 4125 3585 4112" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1296 4125 1296 4155 3585 4142 3585 4112 3572 4060 1291 4068 1296 4125"/>
+                        </Shape>
+                        <String CONTENT="27. Eleven pounds of sugar. A little figure, which is neither a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l27" HPOS="1517" VPOS="4151" WIDTH="1907" HEIGHT="104" BASELINE="1521 4220 3424 4207" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1521 4220 1521 4255 3420 4242 3424 4207 3411 4151 1517 4160 1521 4220"/>
+                        </Shape>
+                        <String CONTENT="square nor a ring, represents a sawed piece of sugar."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l28" HPOS="1283" VPOS="4281" WIDTH="2297" HEIGHT="113" BASELINE="1287 4350 3580 4337" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 4350 1287 4381 3541 4394 3546 4394 3550 4394 3554 4394 3580 4372 3580 4337 3567 4281 1283 4290 1287 4350"/>
+                        </Shape>
+                        <String CONTENT="28. One frying-pan. The frying-pan is indicated by a ring and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l29" HPOS="1517" VPOS="4381" WIDTH="1513" HEIGHT="99" BASELINE="1521 4441 3030 4433" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1521 4441 1521 4480 3026 4472 3030 4433 3017 4381 1517 4385 1521 4441"/>
+                        </Shape>
+                        <String CONTENT="a dash, the latter representing the handle."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l30" HPOS="1179" VPOS="4576" WIDTH="1027" HEIGHT="112" BASELINE="1179 4636 2206 4636" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 4636 1179 4662 1239 4688 1244 4688 1248 4688 1252 4688 1343 4667 1387 4688 1391 4688 1395 4688 1400 4688 1452 4667 2163 4688 2167 4688 2171 4688 2176 4688 2206 4667 2206 4636 2206 4576 1179 4576 1179 4636"/>
+                        </Shape>
+                        <String CONTENT="Copy of a Letter (Fig. 249)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l31" HPOS="1330" VPOS="4693" WIDTH="2255" HEIGHT="112" BASELINE="1335 4766 3585 4749" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1335 4766 1335 4792 3008 4805 3013 4805 3017 4805 3112 4784 3524 4801 3528 4801 3533 4801 3585 4775 3585 4749 3572 4693 1330 4706 1335 4766"/>
+                        </Shape>
+                        <String CONTENT="1. Five sables. Why a sable is represented only by its hind-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l32" HPOS="1526" VPOS="4801" WIDTH="628" HEIGHT="87" BASELINE="1526 4857 2154 4857" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1526 4857 1526 4888 2154 4888 2154 4857 2154 4801 1526 4801 1526 4857"/>
+                        </Shape>
+                        <String CONTENT="legs is not clear."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l33" HPOS="1326" VPOS="4922" WIDTH="2254" HEIGHT="100" BASELINE="1330 4992 3580 4979" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1330 4992 1330 5022 3576 5009 3580 4979 3567 4922 1326 4931 1330 4992"/>
+                        </Shape>
+                        <String CONTENT="2. Twenty spring fawn-skins. The drawing represents a skin"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l34" HPOS="1526" VPOS="5022" WIDTH="2059" HEIGHT="91" BASELINE="1526 5078 3585 5078" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1526 5078 1526 5113 3585 5113 3585 5078 3585 5022 1526 5022 1526 5078"/>
+                        </Shape>
+                        <String CONTENT="taken from a new-born fawn. The side-lines represent"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l35" HPOS="1521" VPOS="5117" WIDTH="828" HEIGHT="91" BASELINE="1521 5174 2349 5174" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1521 5174 1521 5208 2349 5208 2349 5174 2349 5117 1521 5117 1521 5174"/>
+                        </Shape>
+                        <String CONTENT="the head and the feet."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l36" HPOS="1330" VPOS="5243" WIDTH="2255" HEIGHT="104" BASELINE="1335 5317 1521 5299 3585 5304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1335 5317 1330 5347 3580 5330 3585 5304 3580 5243 1335 5243 1335 5317"/>
+                        </Shape>
+                        <String CONTENT="3. Five fox-skins. The middle line represents the skin, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l37" HPOS="1513" VPOS="5338" WIDTH="984" HEIGHT="100" BASELINE="1517 5403 2497 5395" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1517 5403 1517 5438 2492 5438 2497 5395 2484 5338 1513 5343 1517 5403"/>
+                        </Shape>
+                        <String CONTENT="the side-lines the four legs."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l38" HPOS="1326" VPOS="5473" WIDTH="2259" HEIGHT="91" BASELINE="1330 5542 1998 5525 3585 5529" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1330 5542 1330 5564 3580 5559 3585 5529 3576 5473 1326 5473 1330 5542"/>
+                        </Shape>
+                        <String CONTENT="4. A hundred and fifty reindeer-fawn skins. The whole rein-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l39" HPOS="1521" VPOS="5564" WIDTH="2059" HEIGHT="95" BASELINE="1526 5629 3580 5620" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1526 5629 1526 5659 3576 5650 3580 5620 3567 5564 1521 5568 1526 5629"/>
+                        </Shape>
+                        <String CONTENT="deer-skin is represented by a rectangular figure, and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l40" HPOS="1517" VPOS="5659" WIDTH="2063" HEIGHT="91" BASELINE="1521 5720 3580 5711" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1521 5720 1521 5750 3576 5741 3580 5711 3567 5659 1517 5663 1521 5720"/>
+                        </Shape>
+                        <String CONTENT="skin from the legs by four dashes. The difference in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l41" HPOS="1526" VPOS="5754" WIDTH="2050" HEIGHT="91" BASELINE="1526 5811 3576 5811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1526 5811 1526 5845 3576 5841 3576 5811 3576 5754 1526 5754 1526 5811"/>
+                        </Shape>
+                        <String CONTENT="representation of the reindeer-skin and the fox-skin is due"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l42" HPOS="1526" VPOS="5850" WIDTH="2050" HEIGHT="86" BASELINE="1526 5906 3576 5906" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1526 5906 1526 5936 3576 5936 3576 5906 3576 5850 1526 5850 1526 5906"/>
+                        </Shape>
+                        <String CONTENT="to the fact that the fox-skin is taken off entire, and is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l43" HPOS="1521" VPOS="5936" WIDTH="2042" HEIGHT="100" BASELINE="1526 5997 3563 5988" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1526 5997 1526 6036 3559 6036 3563 5988 3550 5936 1521 5941 1526 5997"/>
+                        </Shape>
+                        <String CONTENT="round; while the skin of the reindeer, before being taken"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l44" HPOS="1521" VPOS="6027" WIDTH="3187" HEIGHT="96" BASELINE="1526 6088 4708 6079" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1526 6088 1526 6123 4708 6114 4708 6079 4695 6027 1521 6032 1526 6088"/>
+                        </Shape>
+                        <String CONTENT="off, is first cut, beginning at the lower lip, the entire length of the animal. The reindeer-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l45" HPOS="1517" VPOS="6118" WIDTH="1149" HEIGHT="100" BASELINE="1521 6188 2666 6175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1521 6188 1521 6218 2661 6209 2666 6175 2653 6118 1517 6127 1521 6188"/>
+                        </Shape>
+                        <String CONTENT="skin is therefore shown opened."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l46" HPOS="1326" VPOS="6257" WIDTH="3377" HEIGHT="108" BASELINE="1330 6326 4703 6313" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1330 6326 1330 6365 4699 6344 4703 6313 4690 6257 1326 6266 1330 6326"/>
+                        </Shape>
+                        <String CONTENT="5. Five bear-skins. The bear-skin is taken off in the same manner as the skin of a rein-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-395_l47" HPOS="1521" VPOS="6357" WIDTH="3182" HEIGHT="95" BASELINE="1521 6413 4703 6413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1521 6413 1521 6452 4703 6452 4703 6413 4690 6357 1521 6357 1521 6413"/>
+                        </Shape>
+                        <String CONTENT="deer, and it is therefore shown opened out. The paws are not indicated, being imma-"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

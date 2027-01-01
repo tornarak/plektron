@@ -1,0 +1,149 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "IV. — SHAMANISM AND INCANTATIONS."
+  },
+  "1": {
+   "text": "SHAMANISM."
+  },
+  "2": {
+   "text": "GENERAL REMARKS. — Shamanism may be defined as the art of influencing,"
+  },
+  "3": {
+   "text": "by the help of guardian spirits, the course of events. Among the Koryak we"
+  },
+  "4": {
+   "text": "may distinguish professional shamanism and family shamanism. Professional"
+  },
+  "5": {
+   "text": "shamans are those who are inspired by special spirits. Their opportunities for"
+  },
+  "6": {
+   "text": "displaying their powers are not limited to a certain group of people. The"
+  },
+  "7": {
+   "text": "more powerful they are, the wider is the circle in which they can practise"
+  },
+  "8": {
+   "text": "their art. Family shamanism is connected with the domestic hearth, whose"
+  },
+  "9": {
+   "text": "welfare is under its care. The family shaman has charge of the celebration"
+  },
+  "10": {
+   "text": "of family festivals, rites, sacrificial ceremonies, of the use of their charms and"
+  },
+  "11": {
+   "text": "amulets, and of their incantations. Some women possess, besides the knowledge"
+  },
+  "12": {
+   "text": "of incantations which are a family secret, that of a considerable number of"
+  },
+  "13": {
+   "text": "other incantations, which they make use of outside of the family circle for a"
+  },
+  "14": {
+   "text": "consideration."
+  },
+  "15": {
+   "text": "PROFESSIONAL SHAMANS. — The professional shaman is called eñeˊñalaᵋn",
+   "native": "eñeˊñalaᵋn",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ᵋ = U+1D4B",
+   "note": "small diagonal ink mark after the final n, beyond the word, reads as a speck not type",
+   "class": "artifact",
+   "second": {
+    "92": {
+     "read": "eñeˊñalaᵋn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "(that is, a man inspired by spirits), from eˊñeñ (“shaman’s spirit”).¹ Every",
+   "native": "eˊñeñ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "second": {
+    "60": {
+     "read": "eˊñeñ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "shaman has his own guardian spirits, that help him in his struggle with the"
+  },
+  "18": {
+   "text": "disease-inflicting kalau, in his rivalry with other shamans, and also in attacks",
+   "native": "kalau"
+  },
+  "19": {
+   "text": "upon his enemies. The shaman spirits usually appear in the form of animals"
+  },
+  "20": {
+   "text": "or birds. The most common guardian spirits are the wolf, the bear, the raven,"
+  },
+  "21": {
+   "text": "the sea-gull, and the eagle. Nobody can become a shaman of his own free"
+  },
+  "22": {
+   "text": "will. The spirits enter into any person they may choose, and force him to"
+  },
+  "23": {
+   "text": "become their servant. Those that become shamans are usually nervous young"
+  },
+  "24": {
+   "text": "men subject to hysterical fits, by means of which the spirits express their"
+  },
+  "25": {
+   "text": "demand that the young man should consecrate himself to the service of shamanism."
+  },
+  "26": {
+   "text": "I was told that people about to become shamans have fits of wild paroxysm"
+  },
+  "27": {
+   "text": "alternating with a condition of complete exhaustion. They will lie motionless"
+  },
+  "28": {
+   "text": "for two or three days without partaking of food or drink. Finally they retire"
+  },
+  "29": {
+   "text": "to the wilderness, where they spend their time enduring hunger and cold in"
+  },
+  "30": {
+   "text": "order to prepare themselves for their calling. There the spirits appear to"
+  },
+  "31": {
+   "text": "them in visible form, endow them with power, and instruct them. The second"
+  },
+  "32": {
+   "text": "of the two shamans of whom I shall speak below told me how the spirits"
+  },
+  "33": {
+   "text": "of the wolf, raven, bear, sea-gull, and plover, appeared to him in the desert,"
+  },
+  "34": {
+   "text": "— now in the form of men, now in that of animals, — and commanded him"
+  },
+  "35": {
+   "text": "to become a shaman, or to die."
+  },
+  "36": {
+   "text": "¹ At present the Koryak also term the Christian God and the images of the Orthodox Church eˊñeñ.",
+   "native": "eˊñeñ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "second": {
+    "96": {
+     "read": "Church eˊñeñ.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "[47]"
+  }
+ }
+}

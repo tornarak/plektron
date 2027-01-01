@@ -1,0 +1,554 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "775"
+  },
+  "2": {
+   "text": "EXPORTS FROM GISHIGINSK AND BARON KORFF’S BAY."
+  },
+  "3": {
+   "text": "TOTAL"
+  },
+  "5": {
+   "text": "AVERAGE"
+  },
+  "4": {
+   "text": "Cost.",
+   "as_printed": {
+    "Cost.": "Cost."
+   },
+   "second": {
+    "50": {
+     "read": "Cost.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "Cost.",
+   "second": {
+    "50": {
+     "read": "Cost.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "Rubles."
+  },
+  "8": {
+   "text": "Rubles."
+  },
+  "9": {
+   "text": "Kopeks.¹"
+  },
+  "10": {
+   "text": "1. Sables (85 skins)"
+  },
+  "11": {
+   "text": "1825"
+  },
+  "12": {
+   "text": "21"
+  },
+  "13": {
+   "text": "47"
+  },
+  "14": {
+   "text": "2. Red foxes (1743 skins)"
+  },
+  "15": {
+   "text": "8460"
+  },
+  "17": {
+   "text": "86"
+  },
+  "16": {
+   "text": "4"
+  },
+  "18": {
+   "text": "3. Gray foxes (122 skins)"
+  },
+  "19": {
+   "text": "1524"
+  },
+  "20": {
+   "text": "12",
+   "second": {
+    "50": {
+     "read": "12",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "49"
+  },
+  "22": {
+   "text": "4. White Arctic foxes, adults (525 skins)"
+  },
+  "23": {
+   "text": "1535"
+  },
+  "24": {
+   "text": "2"
+  },
+  "25": {
+   "text": "92"
+  },
+  "26": {
+   "text": "5. White Arctic foxes, cubs (332 skins)"
+  },
+  "27": {
+   "text": "347"
+  },
+  "28": {
+   "text": "1"
+  },
+  "29": {
+   "text": "4"
+  },
+  "30": {
+   "text": "6. Blue Arctic foxes (4 skins)"
+  },
+  "31": {
+   "text": "48"
+  },
+  "32": {
+   "text": "12"
+  },
+  "33": {
+   "text": "—"
+  },
+  "34": {
+   "text": "7. Fox-paws (1350 pieces)",
+   "second": {
+    "22": {
+     "read": "7. Fox-paws (1350 pieces)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "338"
+  },
+  "36": {
+   "text": "—"
+  },
+  "37": {
+   "text": "21"
+  },
+  "38": {
+   "text": "8. Squirrels (28,230 skins)"
+  },
+  "39": {
+   "text": "5635"
+  },
+  "40": {
+   "text": "—"
+  },
+  "41": {
+   "text": "20",
+   "second": {
+    "50": {
+     "read": "20",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "42": {
+   "text": "9. Squirrel-tails (6 pounds)"
+  },
+  "43": {
+   "text": "18"
+  },
+  "44": {
+   "text": "3"
+  },
+  "45": {
+   "text": "—"
+  },
+  "46": {
+   "text": "10. Black bears (380 skins)"
+  },
+  "47": {
+   "text": "4848"
+  },
+  "48": {
+   "text": "12",
+   "second": {
+    "50": {
+     "read": "12",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "49": {
+   "text": "76",
+   "second": {
+    "50": {
+     "read": "76",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "50": {
+   "text": "11. White bears (4 skins)"
+  },
+  "51": {
+   "text": "200"
+  },
+  "52": {
+   "text": "50",
+   "second": {
+    "50": {
+     "read": "50",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "53": {
+   "text": "—"
+  },
+  "54": {
+   "text": "12. Wolves (120 skins)",
+   "second": {
+    "86": {
+     "read": "",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "55": {
+   "text": "576"
+  },
+  "56": {
+   "text": "4"
+  },
+  "57": {
+   "text": "60",
+   "second": {
+    "50": {
+     "read": "60",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "58": {
+   "text": "13. Otters (14 skins)"
+  },
+  "59": {
+   "text": "150"
+  },
+  "60": {
+   "text": "10"
+  },
+  "61": {
+   "text": "71"
+  },
+  "62": {
+   "text": "14. Beavers (69 skins)²"
+  },
+  "63": {
+   "text": "957"
+  },
+  "64": {
+   "text": "13"
+  },
+  "65": {
+   "text": "90"
+  },
+  "66": {
+   "text": "15. Ermines (124 skins)",
+   "second": {
+    "24": {
+     "read": "15. Ermines (124 skins)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "67": {
+   "text": "24"
+  },
+  "68": {
+   "text": "—"
+  },
+  "69": {
+   "text": "19"
+  },
+  "70": {
+   "text": "16. Marmots (105 skins)"
+  },
+  "71": {
+   "text": "78"
+  },
+  "72": {
+   "text": "—"
+  },
+  "73": {
+   "text": "74"
+  },
+  "74": {
+   "text": "17. Spring fawn-skins (1810)",
+   "second": {
+    "18": {
+     "read": "17. Spring fawn-skins (181",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "75": {
+   "text": "7694"
+  },
+  "76": {
+   "text": "—"
+  },
+  "77": {
+   "text": "42"
+  },
+  "78": {
+   "text": "18. Fall fawn-skins (10,520)"
+  },
+  "79": {
+   "text": "15370"
+  },
+  "80": {
+   "text": "1",
+   "second": {
+    "50": {
+     "read": "1",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "81": {
+   "text": "46"
+  },
+  "82": {
+   "text": "19. Summer skins (1350)"
+  },
+  "83": {
+   "text": "930"
+  },
+  "84": {
+   "text": "—"
+  },
+  "85": {
+   "text": "69"
+  },
+  "86": {
+   "text": "20. Winter skins of adult reindeer (650)"
+  },
+  "87": {
+   "text": "456"
+  },
+  "88": {
+   "text": "—"
+  },
+  "89": {
+   "text": "70"
+  },
+  "90": {
+   "text": "21. Dressed reindeer-skins (1555)"
+  },
+  "91": {
+   "text": "1555"
+  },
+  "92": {
+   "text": "1"
+  },
+  "93": {
+   "text": "—"
+  },
+  "94": {
+   "text": "22. Reindeer-feet skins (3000 pieces)"
+  },
+  "95": {
+   "text": "150"
+  },
+  "96": {
+   "text": "—"
+  },
+  "97": {
+   "text": "5"
+  },
+  "98": {
+   "text": "23. Rugs of Reindeer-fur (10 pieces)"
+  },
+  "99": {
+   "text": "140"
+  },
+  "100": {
+   "text": "14",
+   "second": {
+    "50": {
+     "read": "14",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "101": {
+   "text": "—"
+  },
+  "102": {
+   "text": "24. Coats of reindeer-fur (76)"
+  },
+  "103": {
+   "text": "650"
+  },
+  "104": {
+   "text": "8"
+  },
+  "105": {
+   "text": "55"
+  },
+  "106": {
+   "text": "25. Coats of reindeer-leather (41)",
+   "second": {
+    "94": {
+     "read": "",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "107": {
+   "text": "123"
+  },
+  "108": {
+   "text": "3"
+  },
+  "109": {
+   "text": "—"
+  },
+  "110": {
+   "text": "26. Gloves of reindeer-leather (22 pairs)"
+  },
+  "111": {
+   "text": "22"
+  },
+  "112": {
+   "text": "1"
+  },
+  "113": {
+   "text": "—"
+  },
+  "114": {
+   "text": "27. Boots of reindeer-fur (254 pieces)"
+  },
+  "115": {
+   "text": "708"
+  },
+  "116": {
+   "text": "2"
+  },
+  "117": {
+   "text": "9"
+  },
+  "118": {
+   "text": "28. Spotted-seal skins (98 pieces)"
+  },
+  "119": {
+   "text": "147"
+  },
+  "120": {
+   "text": "1"
+  },
+  "121": {
+   "text": "50"
+  },
+  "122": {
+   "text": "29. Thong-seal thongs (1450 sashen³)"
+  },
+  "123": {
+   "text": "145"
+  },
+  "125": {
+   "text": "10"
+  },
+  "124": {
+   "text": "—"
+  },
+  "126": {
+   "text": "30. Whalebone (82 puds⁴)"
+  },
+  "127": {
+   "text": "328"
+  },
+  "128": {
+   "text": "4"
+  },
+  "129": {
+   "text": "—"
+  },
+  "130": {
+   "text": "31. Walrus-tusks (25 puds⁴)"
+  },
+  "131": {
+   "text": "620"
+  },
+  "132": {
+   "text": "24"
+  },
+  "133": {
+   "text": "80",
+   "second": {
+    "50": {
+     "read": "80",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "134": {
+   "text": "32. Mammoth-bone (25 puds)"
+  },
+  "135": {
+   "text": "500"
+  },
+  "136": {
+   "text": "20"
+  },
+  "137": {
+   "text": "—"
+  },
+  "138": {
+   "text": "Total exports 56,831 rubles."
+  },
+  "139": {
+   "text": "¹ A kopek is equivalent to about half a cent."
+  },
+  "140": {
+   "text": "² Beavers are not found in northeastern Siberia. Those exported were skins of Castor canadensis, and of"
+  },
+  "141": {
+   "text": "American origin. The Chukchee near Bering Strait acquire them from the American Eskimo through barter, and"
+  },
+  "142": {
+   "text": "sell them to the Russian traders of the Kolyma, Anadyr, and Gishiga districts."
+  },
+  "143": {
+   "text": "³ Sashen (сажень) is equivalent to 7 feet."
+  },
+  "144": {
+   "text": "⁴ A pud is equivalent to 40 Russian or 36 English pounds."
+  },
+  "145": {
+   "text": "98—JESUP NORTH PACIFIC EXPED., VOL. VI, PART 2.",
+   "as_printed": {
+    "PACIFIC": "PACIFIC"
+   },
+   "second": {
+    "39": {
+     "read": "PACIFIC",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

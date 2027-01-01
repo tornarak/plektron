@@ -1,0 +1,483 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-412.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-412.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-412" HPOS="1220" VPOS="1054" WIDTH="3534" HEIGHT="5279"><TextLine ID="mz_1-412_l2" HPOS="1233" VPOS="1054" WIDTH="192" HEIGHT="137" BASELINE="1233 1150 1425 1150" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1233 1150 1233 1191 1425 1175 1425 1150 1425 1079 1333 1054 1329 1054 1325 1054 1320 1054 1233 1079 1233 1150"/>
+                        </Shape>
+                        <String CONTENT="368"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l1" HPOS="2370" VPOS="1066" WIDTH="1213" HEIGHT="113" BASELINE="2375 1137 3583 1145" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3554 1070 2375 1066 2375 1137 2370 1179 3579 1179 3583 1145 3579 1087 3554 1070"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l3" HPOS="1220" VPOS="1283" WIDTH="3434" HEIGHT="92" BASELINE="1225 1350 3404 1337 4654 1354" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4641 1283 1220 1283 1225 1350 1225 1375 4654 1375 4654 1354 4645 1283 4641 1283"/>
+                        </Shape>
+                        <String CONTENT="4. Raven enters the carcass of a whale, and after its belly is ripped open, he comes out (p. 339)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l4" HPOS="1329" VPOS="1375" WIDTH="3275" HEIGHT="95" BASELINE="1329 1437 4604 1437" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1329 1437 1329 1470 4600 1470 4604 1437 4600 1379 1329 1375 1329 1437"/>
+                        </Shape>
+                        <String CONTENT="Yiñeˊa-ñeˊut, after being swallowed by a kamak, cuts open his belly and comes out (p. 292)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l5" HPOS="1320" VPOS="1470" WIDTH="3421" HEIGHT="96" BASELINE="1320 1533 4741 1533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1320 1533 1320 1566 4741 1566 4741 1533 4741 1475 1320 1470 1320 1533"/>
+                        </Shape>
+                        <String CONTENT="Big-Raven turns into a reindeer-carcass. A wolf swallows him. He tears out the wolf’s heart"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l6" HPOS="1420" VPOS="1570" WIDTH="871" HEIGHT="88" BASELINE="1420 1625 2291 1625" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 1625 1420 1658 2291 1658 2291 1625 2291 1570 1420 1570 1420 1625"/>
+                        </Shape>
+                        <String CONTENT="and comes out (p. 322)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l7" HPOS="1325" VPOS="1662" WIDTH="958" HEIGHT="88" BASELINE="1325 1716 2283 1716" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1325 1716 1325 1750 2283 1750 2283 1716 2283 1662 1325 1662 1325 1716"/>
+                        </Shape>
+                        <String CONTENT="A similar episode (p. 309)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l8" HPOS="1316" VPOS="1741" WIDTH="3429" HEIGHT="104" BASELINE="1320 1812 4745 1800" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1320 1812 1320 1845 4741 1837 4745 1800 4733 1741 1316 1750 1320 1812"/>
+                        </Shape>
+                        <String CONTENT="Gull-Woman and Cormorant-Woman, after being swallowed by kamaks, cut open their bellies and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l9" HPOS="1412" VPOS="1841" WIDTH="688" HEIGHT="92" BASELINE="1416 1900 2100 1908" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 1900 1412 1925 2091 1933 2100 1908 2095 1850 1416 1841 1416 1900"/>
+                        </Shape>
+                        <String CONTENT="come out (p. 287)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l10" HPOS="1491" VPOS="1920" WIDTH="3259" HEIGHT="117" BASELINE="1495 2000 4750 1991" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 2000 1495 2037 4745 2020 4750 1991 4741 1937 1537 1920 1533 1920 1529 1920 1491 1937 1495 2000"/>
+                        </Shape>
+                        <String CONTENT="Mongol-Turk. — Bird-Monster swallows Geser, the hero of a Mongol-Turk poem. Once"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l11" HPOS="1420" VPOS="2033" WIDTH="3188" HEIGHT="92" BASELINE="1420 2091 4608 2091" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 2091 1420 2125 4608 2125 4608 2091 4608 2033 1420 2033 1420 2091"/>
+                        </Shape>
+                        <String CONTENT="inside the bird, he seizes his heart and kills him (POTANIN, Voyage of 1884-86, II, p. 41)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l12" HPOS="1495" VPOS="2120" WIDTH="3250" HEIGHT="96" BASELINE="1500 2183 4745 2175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 2183 1500 2216 4741 2208 4745 2175 4733 2120 1495 2125 1500 2183"/>
+                        </Shape>
+                        <String CONTENT="Interior of Southern British Columbia. — The Elk swallows Tlēˊesa with his raft, and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l13" HPOS="1420" VPOS="2220" WIDTH="2217" HEIGHT="92" BASELINE="1420 2279 3637 2279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 2279 1420 2312 3637 2312 3637 2279 3637 2220 1420 2220 1420 2279"/>
+                        </Shape>
+                        <String CONTENT="latter cuts out the Elk’s heart (BOAS, Indianische Sagen, p. 3)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l14" HPOS="1500" VPOS="2304" WIDTH="3245" HEIGHT="100" BASELINE="1504 2366 4745 2375" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 2366 1500 2391 4737 2404 4745 2375 4741 2312 1504 2304 1504 2366"/>
+                        </Shape>
+                        <String CONTENT="Coast of Southern British Columbia. — The Whale swallows Kwôˊteath with raft and brothers,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l15" HPOS="1416" VPOS="2404" WIDTH="2500" HEIGHT="91" BASELINE="1420 2466 3916 2458" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 2466 1420 2495 3912 2491 3916 2458 3904 2404 1416 2408 1420 2466"/>
+                        </Shape>
+                        <String CONTENT="and they cut out the Whale’s heart (BOAS, Indianische Sagen, p. 101)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l16" HPOS="1504" VPOS="2504" WIDTH="2454" HEIGHT="87" BASELINE="1504 2562 3958 2562" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 2562 1504 2591 3958 2591 3958 2562 3958 2504 1504 2504 1504 2562"/>
+                        </Shape>
+                        <String CONTENT="The Raven and the Mink enter the Whale and kill it (Ibid., p. 171)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l17" HPOS="1500" VPOS="2587" WIDTH="3245" HEIGHT="96" BASELINE="1504 2650 4745 2641" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 2650 1504 2683 4741 2675 4745 2641 4733 2587 1500 2591 1504 2650"/>
+                        </Shape>
+                        <String CONTENT="Coast of Northern British Columbia. — Grisly-Bear snuffs in Tsak˙. He kills the Bear by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l18" HPOS="1412" VPOS="2679" WIDTH="2233" HEIGHT="100" BASELINE="1416 2750 3645 2737" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 2750 1416 2779 3641 2775 3645 2737 3633 2679 1412 2687 1416 2750"/>
+                        </Shape>
+                        <String CONTENT="starting a fire in his stomach (BOAS, Tsimshian Texts, p. 118)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l19" HPOS="1508" VPOS="2783" WIDTH="3242" HEIGHT="87" BASELINE="1508 2837 4750 2837" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1508 2837 1508 2870 4750 2870 4750 2837 4750 2783 1508 2783 1508 2837"/>
+                        </Shape>
+                        <String CONTENT="Coast of Washington. — A monster swallows a youth, who cuts out his heart (BOAS, Kath-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l20" HPOS="1420" VPOS="2879" WIDTH="700" HEIGHT="87" BASELINE="1420 2933 2120 2933" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 2933 1420 2966 2120 2966 2120 2933 2120 2879 1420 2879 1420 2933"/>
+                        </Shape>
+                        <String CONTENT="lamet Texts, p. 65)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l21" HPOS="1504" VPOS="2966" WIDTH="3246" HEIGHT="92" BASELINE="1504 3025 4750 3025" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 3025 1504 3058 4750 3058 4750 3025 4750 2966 1504 2966 1504 3025"/>
+                        </Shape>
+                        <String CONTENT="Coast of Alaska. — The Raven induces the Whale to swallow him, pecks his heart, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l22" HPOS="1420" VPOS="3062" WIDTH="1555" HEIGHT="92" BASELINE="1420 3116 2975 3116" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 3116 1420 3154 2975 3154 2975 3116 2975 3062 1420 3062 1420 3116"/>
+                        </Shape>
+                        <String CONTENT="kills him (BOAS, Indianische Sagen, p. 316)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l23" HPOS="1495" VPOS="3129" WIDTH="3255" HEIGHT="121" BASELINE="1500 3216 4750 3204" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 3216 1500 3250 4745 3250 4750 3204 4741 3150 3720 3129 3716 3129 3712 3129 3654 3150 1562 3137 1558 3137 1554 3137 1495 3158 1500 3216"/>
+                        </Shape>
+                        <String CONTENT="Algonquin. — King-fish swallows Manabozho with his canoe. He kills the fish by attacking"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l24" HPOS="1416" VPOS="3241" WIDTH="888" HEIGHT="96" BASELINE="1420 3295 2304 3304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 3295 1416 3329 2295 3337 2304 3304 2300 3250 1420 3241 1420 3295"/>
+                        </Shape>
+                        <String CONTENT="its heart (SCHOOLCRAFT)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l25" HPOS="1533" VPOS="3333" WIDTH="3221" HEIGHT="96" BASELINE="1537 3400 4754 3387" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1537 3400 1537 3429 4754 3416 4754 3387 4741 3333 1533 3341 1537 3400"/>
+                        </Shape>
+                        <String CONTENT="Athapascan. — Beaver swallows ʟendix˙tcux, who kills it by cutting and roasting its heart"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l26" HPOS="1412" VPOS="3429" WIDTH="1313" HEIGHT="96" BASELINE="1416 3495 2725 3487" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 3495 1416 3525 2720 3520 2725 3487 2712 3429 1412 3433 1416 3495"/>
+                        </Shape>
+                        <String CONTENT="(FARRAND, Chilcotin Indians, p. 13)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l27" HPOS="1241" VPOS="3520" WIDTH="3504" HEIGHT="113" BASELINE="1245 3591 4745 3579" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 3591 1245 3633 4745 3604 4745 3579 4733 3520 1241 3529 1245 3591"/>
+                        </Shape>
+                        <String CONTENT="5. The Foxes are cooking meat. Big-Raven is hungry. He flies about the Foxes’ house, eats the greasy"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l28" HPOS="1420" VPOS="3600" WIDTH="3325" HEIGHT="120" BASELINE="1425 3683 4745 3670" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1425 3683 1425 3720 4741 3704 4745 3670 4737 3616 2645 3600 2641 3600 1420 3625 1425 3683"/>
+                        </Shape>
+                        <String CONTENT="part of the ladder, and swallows the lamp. With a piece of meat the Fox baits a hook and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l29" HPOS="1429" VPOS="3712" WIDTH="3316" HEIGHT="92" BASELINE="1429 3770 4745 3770" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1429 3770 1429 3804 4745 3804 4745 3770 4745 3712 1429 3712 1429 3770"/>
+                        </Shape>
+                        <String CONTENT="throws it upward. Big-Raven swallows it. The line snaps, the hook remaining in his jaw. Big-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l30" HPOS="1420" VPOS="3804" WIDTH="3325" HEIGHT="96" BASELINE="1425 3866 4745 3858" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1425 3866 1425 3900 4741 3891 4745 3858 4733 3804 1420 3808 1425 3866"/>
+                        </Shape>
+                        <String CONTENT="Raven flies away to the wilderness, and, finding a Wolf, says to him, “Let us have a vomiting-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l31" HPOS="1420" VPOS="3879" WIDTH="3321" HEIGHT="112" BASELINE="1425 3962 4741 3954" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1425 3962 1425 3991 4737 3987 4741 3954 4733 3900 3237 3879 3233 3879 3070 3900 1600 3883 1595 3883 1420 3904 1425 3962"/>
+                        </Shape>
+                        <String CONTENT="match.” He begins to vomit, and soon vomits up the lamp, the ladder, and the hook (p. 318)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l32" HPOS="1500" VPOS="3995" WIDTH="3245" HEIGHT="88" BASELINE="1500 4050 4745 4050" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 4050 1500 4083 4745 4083 4745 4050 4745 3995 1500 3995 1500 4050"/>
+                        </Shape>
+                        <String CONTENT="Mongol-Turk. — Fox, after eating much ox-fat, meets a Wolf, and says, “Let us have a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l33" HPOS="1420" VPOS="4083" WIDTH="3330" HEIGHT="96" BASELINE="1425 4145 4750 4137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1425 4145 1425 4179 4745 4170 4750 4137 4737 4083 1420 4087 1425 4145"/>
+                        </Shape>
+                        <String CONTENT="vomiting-match, and see who will vomit fat.” They begin the match, but only the Fox vomits"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l34" HPOS="1425" VPOS="4183" WIDTH="933" HEIGHT="92" BASELINE="1425 4237 2358 4237" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1425 4237 1425 4275 2358 4275 2358 4237 2358 4183 1425 4183 1425 4237"/>
+                        </Shape>
+                        <String CONTENT="fat (POTANIN, IV, p. 553)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l35" HPOS="1495" VPOS="4266" WIDTH="3259" HEIGHT="96" BASELINE="1500 4333 4754 4320" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 4333 1500 4362 4750 4350 4754 4320 4741 4266 1495 4275 1500 4333"/>
+                        </Shape>
+                        <String CONTENT="Interior of Southern British Columbia. — A similar vomiting-match between Coyote and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l36" HPOS="1420" VPOS="4345" WIDTH="3321" HEIGHT="113" BASELINE="1425 4425 4741 4420" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1425 4425 1425 4458 4737 4454 4741 4420 4733 4366 1458 4345 1454 4345 1450 4345 1445 4345 1420 4358 1425 4425"/>
+                        </Shape>
+                        <String CONTENT="Cannibal Owl (BOAS, Indianische Sagen, p. 9; see also BOAS, Mythology of the Navaho, p. 372)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l37" HPOS="1225" VPOS="4454" WIDTH="3525" HEIGHT="100" BASELINE="1229 4516 4750 4508" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1225 4466 1229 4516 1229 4554 4745 4545 4750 4508 4737 4454 1229 4458 1225 4466"/>
+                        </Shape>
+                        <String CONTENT="6. Triton-Man’s heart is hidden in his tent, in a box. Emeˊmqut can kill him only after finding his"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l38" HPOS="1412" VPOS="4550" WIDTH="1158" HEIGHT="95" BASELINE="1416 4612 2570 4604" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 4612 1416 4645 2566 4637 2570 4604 2558 4550 1412 4554 1416 4612"/>
+                        </Shape>
+                        <String CONTENT="heart and destroying it (p. 230)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l39" HPOS="1500" VPOS="4637" WIDTH="3254" HEIGHT="100" BASELINE="1504 4708 4754 4695" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 4708 1504 4737 4750 4725 4754 4695 4741 4637 1500 4641 1504 4708"/>
+                        </Shape>
+                        <String CONTENT="The story of a giant who was invulnerable and immortal because he had put his heart or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l40" HPOS="1416" VPOS="4741" WIDTH="1813" HEIGHT="88" BASELINE="1416 4800 3229 4800" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 4800 1416 4829 3229 4829 3229 4800 3229 4741 1416 4741 1416 4800"/>
+                        </Shape>
+                        <String CONTENT="soul in a safe place, is world-wide (JEVONS, p. 17)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l41" HPOS="1495" VPOS="4820" WIDTH="3250" HEIGHT="105" BASELINE="1500 4891 4745 4875" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 4891 1500 4925 4741 4912 4745 4875 4733 4820 1495 4833 1500 4891"/>
+                        </Shape>
+                        <String CONTENT="Mongol-Turk. — A monster-woman cannot be killed until her “soul,” which has the form"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l42" HPOS="1420" VPOS="4925" WIDTH="2667" HEIGHT="91" BASELINE="1420 4979 4087 4979" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 4979 1420 5016 4087 5016 4087 4979 4087 4925 1420 4925 1420 4979"/>
+                        </Shape>
+                        <String CONTENT="of a snake hidden in an iron box, is burned (KHUDYAKOFF, pp. 127, 128)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l43" HPOS="1500" VPOS="5012" WIDTH="3254" HEIGHT="96" BASELINE="1504 5079 4754 5070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1504 5079 1504 5108 4750 5104 4754 5070 4741 5012 1500 5016 1504 5079"/>
+                        </Shape>
+                        <String CONTENT="Coast of Northern British Columbia. — The hero hides his soul in order to avoid being"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l44" HPOS="1420" VPOS="5104" WIDTH="1434" HEIGHT="100" BASELINE="1425 5162 2854 5175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1425 5162 1420 5191 2845 5204 2854 5175 2850 5116 1425 5104 1425 5162"/>
+                        </Shape>
+                        <String CONTENT="killed (BOAS, Indianische Sagen, p. 245)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l45" HPOS="1487" VPOS="5200" WIDTH="3263" HEIGHT="95" BASELINE="1491 5262 4750 5254" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 5262 1491 5295 4745 5295 4750 5254 4737 5200 1487 5204 1491 5262"/>
+                        </Shape>
+                        <String CONTENT="Coast of Oregon. — A woman-monster cannot be killed until her heart, hidden in her hat,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l46" HPOS="1420" VPOS="5287" WIDTH="3325" HEIGHT="108" BASELINE="1425 5358 4745 5341" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1425 5358 1425 5395 4741 5383 4745 5341 4733 5287 1420 5295 1425 5358"/>
+                        </Shape>
+                        <String CONTENT="is torn out and thrown into the sea (BOAS, Traditions of Tillamook Indians, Journal of American"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l47" HPOS="1416" VPOS="5370" WIDTH="975" HEIGHT="113" BASELINE="1420 5441 2391 5454" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 5441 1416 5470 2383 5483 2391 5454 2387 5395 2066 5370 2062 5370 1420 5379 1420 5441"/>
+                        </Shape>
+                        <String CONTENT="Folk-Lore, Vol. XI, p. 38)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l48" HPOS="1491" VPOS="5475" WIDTH="3263" HEIGHT="100" BASELINE="1495 5541 4754 5529" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 5541 1495 5575 4750 5562 4754 5529 4741 5475 1491 5483 1495 5541"/>
+                        </Shape>
+                        <String CONTENT="Athapascan. — The Bear-Woman holds her “life” hidden in a basket. She falls down dead"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l49" HPOS="1408" VPOS="5570" WIDTH="2475" HEIGHT="96" BASELINE="1412 5633 3883 5625" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1412 5633 1412 5666 3879 5658 3883 5625 3870 5570 1408 5575 1412 5633"/>
+                        </Shape>
+                        <String CONTENT="after the basket is shot through (FARRAND, Chilcotin Indians, p. 22)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l50" HPOS="1491" VPOS="5666" WIDTH="2554" HEIGHT="96" BASELINE="1495 5729 4045 5720" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 5729 1495 5762 4041 5754 4045 5720 4033 5666 1491 5670 1495 5729"/>
+                        </Shape>
+                        <String CONTENT="Micmac. — A similar episode (RAND, Legends of the Micmacs, p. 245)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l51" HPOS="1229" VPOS="5741" WIDTH="1254" HEIGHT="109" BASELINE="1229 5833 2483 5825" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1229 5804 1229 5833 1229 5850 2483 5850 2483 5825 2475 5762 1858 5741 1854 5741 1850 5741 1845 5741 1845 5745 1841 5745 1829 5766 1254 5766 1229 5804"/>
+                        </Shape>
+                        <String CONTENT="7. The five-headed kamak (p. 323)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l52" HPOS="1320" VPOS="5837" WIDTH="1892" HEIGHT="108" BASELINE="1325 5916 3212 5908" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1325 5916 1325 5945 3212 5937 3212 5908 3204 5854 1337 5837 1333 5837 1329 5837 1325 5837 1325 5841 1320 5841 1325 5916"/>
+                        </Shape>
+                        <String CONTENT="The double-headed reindeer of Earth-Maker (p. 300)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l53" HPOS="1495" VPOS="5941" WIDTH="3259" HEIGHT="100" BASELINE="1500 6008 4754 5995" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1500 6008 1500 6041 4750 6029 4754 5995 4741 5941 1495 5950 1500 6008"/>
+                        </Shape>
+                        <String CONTENT="Mongol-Turk. — Among the many-headed monsters of the Old World may be mentioned"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l54" HPOS="1416" VPOS="6037" WIDTH="3334" HEIGHT="100" BASELINE="1420 6100 4750 6087" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 6100 1420 6137 4745 6125 4750 6087 4737 6037 1416 6045 1420 6100"/>
+                        </Shape>
+                        <String CONTENT="the fifty-eight-headed monster (KHANGALOFF and SATOPLAEFF, p. 66), the iron seven-headed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l55" HPOS="1412" VPOS="6125" WIDTH="3338" HEIGHT="129" BASELINE="1416 6200 4750 6179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 6200 1416 6254 4745 6220 4750 6179 4737 6125 1412 6141 1416 6200"/>
+                        </Shape>
+                        <String CONTENT="strong man (KHUDYAKOFF, p. 187), and the twenty-five-headed snake (KHANGALOFF and SATO-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-412_l56" HPOS="1420" VPOS="6237" WIDTH="550" HEIGHT="96" BASELINE="1420 6291 1970 6291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 6291 1420 6333 1970 6333 1970 6291 1970 6237 1420 6237 1420 6291"/>
+                        </Shape>
+                        <String CONTENT="PLAEFF, p. 70)."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

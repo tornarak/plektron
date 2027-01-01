@@ -1,0 +1,11 @@
+{"ref": "2-438",
+ "reviewed": {"file": "mz/zones/koryak-2-438.xml",
+              "bands_sha256": "406e0393e21e6317c1cce47e7744220b967c5c321c8125e0189fd5041f0bd28e",
+              "lines_sha256": "66cb73a2610e8c902edee88288d5acad2efa4c4b44c2e673dbfa81e68f93111d"},
+ "bands": 6,
+ "edits": [
+   {"op": "omit", "x0": 3497, "y0": 6318, "x1": 4789, "y1": 6372,
+    "why": "the footnote separator rule (with a diagonal stray stroke crossing it) printed between line 42 and the foot note: a printed rule, no type"}
+ ],
+ "notes": [],
+ "questions": []}

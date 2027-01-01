@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="2-360" first="corr_2-360-2262" last="mz_2-360_l10" seen="02c184a5b9" status="proposed" by="model:claude-opus-5-6" note="diagram of a design sequence as two columns, Front and Back, their labels printed beneath; each run of figures is one cell, because the front's lower figures stand between the upper ones and share no column with them">
+  <table>
+    <row><cell>4 5 5 5 4 5 4 4</cell> <cell>5 4 6</cell></row>
+    <row><cell>2 1 1 2 1 1 2</cell> <cell>1 3 1</cell></row>
+    <row role="label"><cell>Front.</cell> <cell>Back.</cell></row>
+  </table>
+</patch>

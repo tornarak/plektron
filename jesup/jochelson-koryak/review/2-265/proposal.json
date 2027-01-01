@@ -1,0 +1,178 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "605"
+  },
+  "2": {
+   "text": "dazzling light reflected in spring by the snow-fields. The snow-goggles are"
+  },
+  "3": {
+   "text": "made of birch-bark or of wood, with a slit for the eyes.¹ In spring, protection"
+  },
+  "4": {
+   "text": "of the eyes is of particular importance to herdsmen, who are constantly in the"
+  },
+  "5": {
+   "text": "open air, and to drivers, who undertake to carry merchandise on dog-sledges."
+  },
+  "6": {
+   "text": "Snow-shoes are of two kinds. One kind are short, and are called"
+  },
+  "7": {
+   "text": "“crow-feet” (vᴇḷvɪ-yᴇg̣ɪt).² They consist of a willow frame plaited with a thong.",
+   "native": "vᴇḷvɪ-yᴇg̣ɪt",
+   "meaning": {
+    "vᴇḷvɪ-yᴇg̣ɪt": "crow-feet"
+   },
+   "second": {
+    "23": {
+     "read": "(vᴇḷvɪ-yᴇg̣ɪt).²",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "24": {
+     "read": "(vᴇḷvɪ-yᴇg̣ɪt).²",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "resolved": "ᴇ = U+1D07 | ḷ = l+U+0323 | ɪ = U+026A | g̣ = g+U+0323"
+  },
+  "8": {
+   "text": "Herdsmen and hunters wear these snow-shoes for walking over uneven ground"
+  },
+  "9": {
+   "text": "and hard snow. The other kind are long, and are called tĭ-yᴇgɪt.³ They are",
+   "native": "tĭ-yᴇgɪt",
+   "second": {
+    "80": {
+     "read": "tĩ-yᴇgɪt.³",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "81": {
+     "read": "tĩ-yᴇgɪt.³",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "doubt": {
+    "tĭ-yᴇgɪt": "the mark over the i is a worn wavy bar: ĭ, or ī?"
+   },
+   "resolved": "ĭ = i+U+0306 | ᴇ = U+1D07 | ɪ = U+026A"
+  },
+  "10": {
+   "text": "made of a thinly planed aspen board, with pointed ends and tip turned"
+  },
+  "11": {
+   "text": "upwards, and are lined underneath with the skin from reindeer-legs, the hair"
+  },
+  "12": {
+   "text": "running backward. These snow-shoes are suitable for level regions, and give"
+  },
+  "13": {
+   "text": "a good support on soft snow, thanks to their light weight and large surface",
+   "second": {
+    "94": {
+     "read": "surface",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "14": {
+   "text": "When “crow-feet” snow-shoes are used, the feet are frequently lifted as in"
+  },
+  "15": {
+   "text": "walking, while on long snow-shoes gliding alone is resorted to. The Eskimo"
+  },
+  "16": {
+   "text": "who, when hunting seal in winter, have to cross rough and hummocky ice,"
+  },
+  "17": {
+   "text": "employ snow-shoes similar to the Koryak “crow-feet;”⁴ while the long snow-"
+  },
+  "18": {
+   "text": "shoes are used more by hunters like the Tungus or Yukaghir, who hunt"
+  },
+  "19": {
+   "text": "wild animals in the forests or river-valleys covered with deep and soft snow."
+  },
+  "20": {
+   "text": "The Koryak, as a rule, do not make the long snow-shoes themselves,"
+  },
+  "21": {
+   "text": "but purchase them from the Tungus."
+  },
+  "22": {
+   "text": "The flesh side of the skin is fastened"
+  },
+  "23": {
+   "text": "with fish-glue under the wooden snow-"
+  },
+  "24": {
+   "text": "shoes. The edges of the skin are"
+  },
+  "25": {
+   "text": "turned over to the upper side."
+  },
+  "26": {
+   "text": "For smooth and slippery ice,"
+  },
+  "27": {
+   "text": "the Koryak tie iron creepers under"
+  },
+  "28": {
+   "text": "the soles of their shoes (Fig. 130)."
+  },
+  "29": {
+   "text": "In ancient times ice-creepers were"
+  },
+  "30": {
+   "text": "made of hard wood or bone."
+  },
+  "31": {
+   "text": "I rarely saw snow-staffs like"
+  },
+  "32": {
+   "text": "those of the Chukchee and Eskimo,"
+  },
+  "33": {
+   "text": "with attached ring. The Koryak"
+  },
+  "34": {
+   "text": "use more often ordinary willow rods, such as are employed in their walks from"
+  },
+  "35": {
+   "text": "village to village, from camp to camp, or in foot-races (see Plate XXXVIII, Fig. 1)."
+  },
+  "36": {
+   "text": "YOKES AND CARRYING-STRAPS. — For carrying loads when going afoot,"
+  },
+  "37": {
+   "text": "Koryak men use a wooden ḷᴇˊtel. It is usually made of alder or of willow,",
+   "native": "ḷᴇˊtel",
+   "resolved": "ḷ = l+U+0323 | ᴇ = U+1D07 | ˊ = U+02CA"
+  },
+  "38": {
+   "text": "and consists of a flat stick about 50 cm. long, planed, and somewhat bent so"
+  },
+  "39": {
+   "text": "as to fit the chest (Fig. 131), with notches at both ends for attaching the"
+  },
+  "40": {
+   "text": "¹ See Bogoras, The Chukchee, Vol. VII of this series, Fig. 192, a, b, p. 260."
+  },
+  "41": {
+   "text": "² Ibid, Fig. 193, b, p. 261."
+  },
+  "42": {
+   "text": "³ Ibid., Fig. 193, a, p. 261."
+  },
+  "43": {
+   "text": "⁴ See Nelson, pp. 212-214; Boas, Baffin-Land Eskimo, pp. 40, 41."
+  }
+ }
+}

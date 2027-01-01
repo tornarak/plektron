@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-085_l28…mz_1-085_l36 on 1-085. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-085` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-085" first="mz_1-085_l28" last="mz_1-085_l36" seen="a9da38c65a" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">Tenantoˊmwᴀnɪnak</seg> <seg xml:id="w2">enaˊn</seg> <seg xml:id="w3">činiˊn</seg> <seg xml:id="w4">lautɪtaˊlg̣ɪn</seg> <seg xml:id="w5">nenataiˊkɪñvoqen;</seg> <seg xml:id="w6">neˊlqatqen</seg></l>
+    <l><seg corresp="#w1">(By the) Creator</seg> <seg corresp="#w2">he</seg> <seg corresp="#w3">himself</seg> <seg corresp="#w4">headache</seg> <seg corresp="#w5">commences to make;</seg> <seg corresp="#w6">(he) goes</seg></l>
+    <l><seg xml:id="w7">notaiˊte</seg> <seg xml:id="w8">nenayoˊqenat</seg> <seg xml:id="w9">ñauˊg̣ɪsat.</seg> <seg xml:id="w10">Qutiˊninak</seg> <seg xml:id="w11">aaḷ</seg> <seg xml:id="w12">čɪnčaˊtkɪnin</seg> <seg xml:id="w13">qoliˊninak</seg> <seg xml:id="w14">peˊkuḷ</seg></l>
+    <l><seg corresp="#w7">in the wilder-</seg> <seg corresp="#w8">overtakes</seg> <seg corresp="#w9">two (all alone</seg> <seg corresp="#w10">One</seg> <seg corresp="#w11">axe</seg> <seg corresp="#w12">holds</seg> <seg corresp="#w13">one</seg> <seg corresp="#w14">woman’s</seg></l>
+    <l><seg corresp="#w7">ness</seg> <seg corresp="#w9">with wife).</seg> <seg corresp="#w14">knife</seg></l>
+    <l><seg xml:id="w15">čɪnčaˊtkɪnin.</seg> <seg xml:id="w16">ɪˊmɪñ</seg> <seg xml:id="w17">ñaˊčit</seg> <seg xml:id="w18">inalaˊxtathenat</seg> <seg xml:id="w19">nenanyaiˊtatqenat.</seg> <seg xml:id="w20">Ñavaˊkɪkin</seg> <seg xml:id="w21">ḷeˊut</seg></l>
+    <l><seg corresp="#w15">holds.</seg> <seg corresp="#w16">All</seg> <seg corresp="#w17">those</seg> <seg corresp="#w18">(he) led away</seg> <seg corresp="#w19">brought home.</seg> <seg corresp="#w20">Daughter’s</seg> <seg corresp="#w21">head</seg></l>
+    <l><seg xml:id="w22">qutiˊninak</seg> <seg xml:id="w23">aˊaḷa</seg> <seg xml:id="w24">nenaaḷaˊtkoñvoqen</seg> <seg xml:id="w25">qutiˊninak</seg> <seg xml:id="w26">vaḷaˊta</seg> <seg xml:id="w27">nenatiˊnpuqen.</seg> <seg xml:id="w28">Mitiˊ</seg></l>
+    <l><seg corresp="#w22">one</seg> <seg corresp="#w23">with axe</seg> <seg corresp="#w24">knocks</seg> <seg corresp="#w25">one</seg> <seg corresp="#w26">(with)knife</seg> <seg corresp="#w27">thrusts.</seg> <seg corresp="#w28">Mitiˊ</seg></l>
+  </lg>
+</patch>

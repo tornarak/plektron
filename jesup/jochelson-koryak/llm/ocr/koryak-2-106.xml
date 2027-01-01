@@ -1,0 +1,315 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-106.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-106.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-106" HPOS="1252" VPOS="1148" WIDTH="3568" HEIGHT="4264"><TextLine ID="mz_2-106_l1" HPOS="1291" VPOS="1148" WIDTH="200" HEIGHT="126" BASELINE="1300 1248 1491 1235" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1469 1161 1430 1148 1426 1148 1421 1148 1291 1178 1300 1248 1300 1274 1491 1265 1491 1235 1486 1191 1469 1161"/>
+                        </Shape>
+                        <String CONTENT="468"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l2" HPOS="2440" VPOS="1178" WIDTH="1210" HEIGHT="113" BASELINE="2445 1252 3650 1243" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3615 1178 2440 1183 2445 1252 2445 1291 3645 1282 3650 1243 3641 1200 3615 1178"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l3" HPOS="1495" VPOS="1391" WIDTH="3321" HEIGHT="99" BASELINE="1495 1456 4816 1456" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 1456 1495 1490 4816 1490 4816 1456 4816 1395 1495 1391 1495 1456"/>
+                        </Shape>
+                        <String CONTENT="In the above enumeration of settlements it is indicated which are occu-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l4" HPOS="1274" VPOS="1486" WIDTH="3542" HEIGHT="134" BASELINE="1278 1577 4816 1568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1278 1577 1278 1620 4812 1599 4816 1568 4812 1512 4712 1486 4708 1486 4703 1486 4699 1486 4647 1508 4413 1486 4408 1486 4404 1486 4400 1486 4365 1512 4014 1512 3958 1486 3953 1486 3949 1486 3945 1486 3888 1508 3862 1486 3858 1486 3854 1486 3667 1486 3663 1486 3658 1486 3654 1486 3619 1512 3143 1512 3073 1486 3069 1486 3065 1486 3060 1486 3056 1486 3030 1512 2969 1490 2965 1490 2960 1490 2232 1512 2020 1490 2015 1490 1898 1512 1807 1490 1803 1490 1799 1490 1794 1490 1747 1512 1656 1490 1651 1490 1647 1490 1521 1512 1356 1490 1352 1490 1348 1490 1274 1512 1278 1577"/>
+                        </Shape>
+                        <String CONTENT="pied only in winter, and which only in summer. With few exceptions, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l5" HPOS="1283" VPOS="1633" WIDTH="3533" HEIGHT="95" BASELINE="1283 1694 4816 1694" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1283 1694 1283 1728 4816 1728 4816 1694 4816 1633 1283 1633 1283 1694"/>
+                        </Shape>
+                        <String CONTENT="settlements of Maritime Koryak are situated near the mouth of a river or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l6" HPOS="1278" VPOS="1728" WIDTH="3538" HEIGHT="135" BASELINE="1283 1819 4816 1811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1283 1819 1283 1841 1565 1863 1569 1863 1573 1863 1578 1863 1608 1841 2102 1841 2167 1863 2171 1863 2176 1863 2180 1863 2258 1841 2458 1863 2462 1863 2466 1863 2523 1841 2575 1863 2579 1863 2583 1863 2588 1863 2648 1841 2926 1863 2930 1863 3112 1837 3247 1858 3251 1858 3390 1837 3541 1858 3546 1858 3715 1837 3862 1858 3867 1858 4027 1837 4079 1858 4083 1858 4088 1858 4812 1837 4816 1811 4812 1754 4712 1728 4708 1728 4703 1728 4699 1728 4651 1750 4604 1728 4599 1728 4595 1728 4591 1728 4513 1750 4352 1728 4348 1728 4343 1728 4287 1750 4235 1728 4231 1728 4226 1728 4222 1728 4153 1750 3932 1728 3927 1728 3793 1754 3381 1754 3351 1728 3346 1728 3342 1728 3073 1728 3069 1728 3065 1728 3008 1754 2895 1733 2891 1733 2648 1754 2306 1733 2302 1733 2297 1733 2228 1754 2141 1733 2137 1733 2132 1733 2128 1733 2085 1754 1959 1733 1955 1733 1799 1754 1690 1733 1686 1733 1682 1733 1608 1754 1534 1733 1530 1733 1526 1733 1278 1741 1283 1819"/>
+                        </Shape>
+                        <String CONTENT="brook, in order to have a supply of fresh water. The majority of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l7" HPOS="1278" VPOS="1876" WIDTH="2766" HEIGHT="91" BASELINE="1278 1936 4044 1936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1278 1936 1278 1967 4044 1967 4044 1936 4044 1876 1278 1876 1278 1936"/>
+                        </Shape>
+                        <String CONTENT="settlements are situated on the rocky coasts of the seashore."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l8" HPOS="1491" VPOS="1988" WIDTH="3329" HEIGHT="100" BASELINE="1491 2054 4820 2054" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 2054 1491 2088 4820 2088 4820 2054 4820 1993 1491 1988 1491 2054"/>
+                        </Shape>
+                        <String CONTENT="Plate XXII, Fig. 1, represents the steep rocks at the mouth of Penshina"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l9" HPOS="1278" VPOS="2097" WIDTH="3534" HEIGHT="113" BASELINE="1283 2171 4812 2179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1283 2171 1278 2201 4803 2210 4812 2179 4807 2110 1283 2097 1283 2171"/>
+                        </Shape>
+                        <String CONTENT="River, behind which the Kamenskoye settlement is concealed; while Plate XXIII,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l10" HPOS="1278" VPOS="2205" WIDTH="1735" HEIGHT="143" BASELINE="1283 2301 3013 2292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1283 2301 1283 2327 1591 2348 1595 2348 1599 2348 1690 2327 1768 2348 1773 2348 1777 2348 2093 2327 2128 2348 2132 2348 2137 2348 2141 2348 2319 2322 2570 2344 2575 2344 3008 2318 3013 2292 3004 2231 2822 2231 2791 2205 2787 2205 2783 2205 2778 2205 2670 2227 2583 2205 2579 2205 2575 2205 2128 2231 1278 2227 1283 2301"/>
+                        </Shape>
+                        <String CONTENT="Fig. 1, represents part of Big Itkana."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l11" HPOS="1495" VPOS="2340" WIDTH="3321" HEIGHT="108" BASELINE="1495 2413 4816 2413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 2413 1495 2448 4816 2448 4816 2413 4816 2348 1495 2340 1495 2413"/>
+                        </Shape>
+                        <String CONTENT="The Maritime Koryak of the Nayakhan settlement and the Russianized"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l12" HPOS="1278" VPOS="2461" WIDTH="3534" HEIGHT="108" BASELINE="1278 2530 4812 2530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1278 2530 1278 2569 4812 2569 4812 2530 4812 2465 1278 2461 1278 2530"/>
+                        </Shape>
+                        <String CONTENT="Koryak of the Okhotsk district have completely abandoned their underground"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l13" HPOS="1270" VPOS="2569" WIDTH="3546" HEIGHT="113" BASELINE="1274 2652 4816 2643" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 2652 1274 2682 4812 2673 4816 2643 4803 2569 1270 2587 1274 2652"/>
+                        </Shape>
+                        <String CONTENT="dwellings, and live in log-cabins like those of the Russians. The flat roof"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l14" HPOS="1274" VPOS="2712" WIDTH="3538" HEIGHT="96" BASELINE="1274 2773 4812 2773" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 2773 1274 2808 4807 2808 4812 2773 4807 2712 1274 2712 1274 2773"/>
+                        </Shape>
+                        <String CONTENT="of these houses is made of logs covered with earth, which lets in the summer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l15" HPOS="1270" VPOS="2803" WIDTH="3546" HEIGHT="139" BASELINE="1274 2894 4816 2886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 2894 1274 2920 2523 2942 2527 2942 2531 2942 2592 2920 2635 2942 2640 2942 2644 2942 2744 2920 2778 2942 2783 2942 2787 2942 2791 2942 2796 2942 2869 2920 2900 2942 2904 2942 2908 2942 2913 2942 3229 2938 3234 2938 3238 2938 3264 2916 3342 2938 3346 2938 3351 2938 3485 2916 3550 2938 3554 2938 3559 2938 3728 2916 3771 2938 3776 2938 3780 2938 3784 2938 3858 2916 3906 2938 3910 2938 3914 2938 4053 2916 4096 2938 4101 2938 4105 2938 4812 2916 4816 2886 4803 2812 4252 2825 4083 2803 4079 2803 4075 2803 3997 2825 3823 2803 3819 2803 3645 2825 3576 2803 3572 2803 3567 2803 3429 2825 3316 2803 3312 2803 3307 2803 3303 2803 3273 2825 2930 2808 2926 2808 2731 2829 2700 2808 2696 2808 2692 2808 2687 2808 2445 2829 2202 2808 2197 2808 2007 2829 1933 2808 1929 2808 1924 2808 1920 2808 1864 2829 1604 2808 1599 2808 1456 2829 1378 2808 1374 2808 1369 2808 1365 2808 1270 2834 1274 2894"/>
+                        </Shape>
+                        <String CONTENT="rain. Inside is a fireplace or a chimney like that of the Yakut, made of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l16" HPOS="1274" VPOS="2946" WIDTH="559" HEIGHT="100" BASELINE="1274 3016 1833 3016" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 3016 1274 3046 1833 3046 1833 3016 1833 2955 1274 2946 1274 3016"/>
+                        </Shape>
+                        <String CONTENT="beaten clay."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l17" HPOS="1486" VPOS="3063" WIDTH="3321" HEIGHT="100" BASELINE="1491 3133 4807 3124" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 3133 1491 3163 4803 3154 4807 3124 4799 3063 1486 3063 1491 3133"/>
+                        </Shape>
+                        <String CONTENT="The Koryak of northern Kamchatka who have embraced the Christian"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l18" HPOS="1261" VPOS="3159" WIDTH="3542" HEIGHT="130" BASELINE="1265 3258 4803 3245" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 3258 1265 3289 4799 3280 4803 3245 4794 3180 4669 3159 4664 3159 4530 3180 4469 3159 4465 3159 4460 3159 4270 3180 4226 3159 4222 3159 4218 3159 4213 3159 4209 3159 4179 3185 3663 3185 3628 3159 3624 3159 3619 3159 3615 3159 3611 3159 3606 3159 3563 3185 3437 3163 3433 3163 3429 3163 3381 3185 2874 3163 2869 3163 2713 3185 2536 3163 2531 3163 2527 3163 2488 3185 2445 3163 2440 3163 2436 3163 2141 3189 2046 3167 2041 3167 2037 3167 1738 3189 1521 3167 1517 3167 1513 3167 1508 3167 1478 3189 1296 3167 1291 3167 1287 3167 1283 3167 1261 3180 1265 3258"/>
+                        </Shape>
+                        <String CONTENT="faith have abandoned their former dwellings under the pressure of the Russian"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l19" HPOS="1265" VPOS="3310" WIDTH="3542" HEIGHT="95" BASELINE="1265 3375 4807 3375" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 3375 1265 3401 4803 3405 4807 3375 4807 3310 1265 3310 1265 3375"/>
+                        </Shape>
+                        <String CONTENT="Administration. Some of them live in log-cabins like those described above,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l20" HPOS="1265" VPOS="3427" WIDTH="3542" HEIGHT="95" BASELINE="1265 3492 4807 3492" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 3492 1265 3522 4807 3522 4807 3492 4803 3427 1265 3427 1265 3492"/>
+                        </Shape>
+                        <String CONTENT="and others live in houses of the Yakut type, which have been introduced"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l21" HPOS="1265" VPOS="3544" WIDTH="3538" HEIGHT="100" BASELINE="1265 3609 4803 3609" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 3609 1265 3644 4799 3644 4803 3609 4799 3548 1265 3544 1265 3609"/>
+                        </Shape>
+                        <String CONTENT="into Kamchatka by the Russians. This structure consists of a flat roof with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l22" HPOS="1261" VPOS="3661" WIDTH="3542" HEIGHT="117" BASELINE="1265 3722 4803 3730" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 3722 1261 3752 1326 3778 1330 3778 1335 3778 4799 3761 4803 3730 4799 3670 1265 3661 1265 3722"/>
+                        </Shape>
+                        <String CONTENT="four slanting walls, and reminds one of a truncated pyramid. The walls are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l23" HPOS="1261" VPOS="3791" WIDTH="3542" HEIGHT="91" BASELINE="1261 3852 4803 3852" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 3852 1261 3882 4803 3882 4803 3852 4803 3791 1261 3791 1261 3852"/>
+                        </Shape>
+                        <String CONTENT="coated with clay to keep in the heat. Instead of the Yakut fireplace in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l24" HPOS="1257" VPOS="3882" WIDTH="3546" HEIGHT="121" BASELINE="1261 3973 4803 3964" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 3973 1261 4003 4799 3995 4803 3964 4794 3908 4534 3908 4504 3882 4500 3882 4495 3882 4491 3882 4486 3882 4439 3904 4252 3882 4248 3882 4244 3882 4183 3908 3793 3908 3684 3882 3680 3882 3676 3882 3611 3904 3498 3882 3494 3882 3489 3882 3485 3882 3455 3908 3281 3908 3121 3882 3117 3882 3112 3882 3021 3908 2895 3886 2891 3886 2757 3908 2163 3886 2158 3886 2154 3886 2093 3912 1768 3912 1734 3886 1729 3886 1725 3886 1313 3886 1309 3886 1304 3886 1257 3908 1261 3973"/>
+                        </Shape>
+                        <String CONTENT="right-hand corner of the house, with a chimney for the escape of smoke, we"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l25" HPOS="1257" VPOS="4021" WIDTH="3303" HEIGHT="100" BASELINE="1261 4081 4560 4090" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 4081 1257 4112 4552 4121 4560 4090 4556 4025 1261 4021 1261 4081"/>
+                        </Shape>
+                        <String CONTENT="find a hearth in the middle of the house and a smoke-hole in the roof."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l26" HPOS="1473" VPOS="4125" WIDTH="3330" HEIGHT="117" BASELINE="1473 4212 4803 4212" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1473 4212 1473 4242 4803 4242 4803 4212 4803 4142 4755 4125 4751 4125 4747 4125 4742 4125 4738 4125 4708 4151 4434 4151 4365 4125 4361 4125 4356 4125 4352 4125 4274 4147 4174 4125 4170 4125 3962 4147 3901 4125 3897 4125 3893 4125 3888 4125 3841 4147 3789 4125 3784 4125 3780 4125 3776 4125 3728 4147 3706 4125 3702 4125 3697 4125 3489 4125 3485 4125 3481 4125 3437 4147 3385 4125 3381 4125 3377 4125 3372 4125 3294 4147 3173 4125 3169 4125 3065 4147 3013 4125 3008 4125 3004 4125 2796 4147 2635 4125 2631 4125 2627 4125 2579 4147 2518 4125 2514 4125 2510 4125 2388 4147 2332 4125 2328 4125 2323 4125 2319 4125 2271 4147 2215 4125 2210 4125 2206 4125 2093 4147 2037 4125 2033 4125 2028 4125 2024 4125 2020 4125 1985 4151 1721 4151 1517 4125 1513 4125 1508 4125 1504 4125 1473 4142 1473 4212"/>
+                        </Shape>
+                        <String CONTENT="Owing to the lack of timber, the Kerek build their semi-underground"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l27" HPOS="1257" VPOS="4264" WIDTH="3542" HEIGHT="99" BASELINE="1257 4333 4799 4333" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 4333 1257 4363 4799 4363 4799 4333 4799 4272 1257 4264 1257 4333"/>
+                        </Shape>
+                        <String CONTENT="houses without the storm-roof. Since the smoke-hole does not serve as a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l28" HPOS="1252" VPOS="4363" WIDTH="3542" HEIGHT="126" BASELINE="1257 4454 4794 4446" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 4454 1257 4480 4786 4489 4794 4446 4786 4385 3125 4363 3121 4363 3013 4385 1669 4368 1664 4368 1252 4389 1257 4454"/>
+                        </Shape>
+                        <String CONTENT="means of exit, they have no ladder with holes. The frame of the house,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l29" HPOS="1257" VPOS="4511" WIDTH="3542" HEIGHT="108" BASELINE="1257 4571 4799 4571" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 4571 1257 4619 4799 4597 4799 4571 4799 4511 1257 4511 1257 4571"/>
+                        </Shape>
+                        <String CONTENT="placed in a pit, consists of crooked stakes covered with earth. The inside is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l30" HPOS="1261" VPOS="4632" WIDTH="3538" HEIGHT="91" BASELINE="1261 4693 4799 4693" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 4693 1261 4723 4794 4723 4799 4693 4794 4632 1261 4632 1261 4693"/>
+                        </Shape>
+                        <String CONTENT="covered all around with pieces of skin. In winter, to secure more heat, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l31" HPOS="1257" VPOS="4740" WIDTH="3537" HEIGHT="104" BASELINE="1261 4805 4794 4814" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 4805 1257 4831 4786 4844 4794 4814 4790 4749 1261 4740 1261 4805"/>
+                        </Shape>
+                        <String CONTENT="dwellings are covered with a thick layer of snow. The entrance to the house,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l32" HPOS="1261" VPOS="4862" WIDTH="3533" HEIGHT="117" BASELINE="1261 4931 4794 4931" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 4931 1261 4953 1703 4979 1708 4979 1712 4979 1777 4957 1838 4979 1842 4979 1846 4979 1851 4979 1942 4957 2804 4979 2809 4979 2813 4979 2874 4957 2991 4979 2995 4979 3138 4957 3338 4979 3342 4979 3541 4957 3593 4979 3598 4979 3602 4979 3606 4979 3663 4957 3797 4979 3802 4979 4586 4957 4751 4979 4755 4979 4760 4979 4764 4979 4794 4957 4794 4931 4794 4870 1261 4862 1261 4931"/>
+                        </Shape>
+                        <String CONTENT="in summer as well as in winter, leads through a long, narrow hall. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l33" HPOS="1257" VPOS="4983" WIDTH="3537" HEIGHT="100" BASELINE="1257 5048 4794 5048" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 5048 1257 5083 4790 5083 4794 5048 4790 4987 1257 4983 1257 5048"/>
+                        </Shape>
+                        <String CONTENT="inner arrangement of the house is similar to that of other Koryak under-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l34" HPOS="1261" VPOS="5083" WIDTH="824" HEIGHT="143" BASELINE="1265 5169 2085 5161" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 5169 1265 5221 1747 5204 1989 5226 1994 5226 1998 5226 2085 5200 2085 5161 2072 5083 1261 5104 1265 5169"/>
+                        </Shape>
+                        <String CONTENT="ground dwellings.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-106_l35" HPOS="2119" VPOS="5312" WIDTH="1800" HEIGHT="100" BASELINE="2124 5373 3919 5369" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2124 5373 2124 5412 3914 5408 3919 5369 3906 5312 2119 5312 2124 5373"/>
+                        </Shape>
+                        <String CONTENT="¹ Bogoras, The Chukchee (Vol. VII of this series, p. 183)."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

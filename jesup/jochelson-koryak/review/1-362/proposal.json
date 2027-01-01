@@ -1,0 +1,153 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "footnotes": {
+  "note": "The asterisk after Fox-Man. on line 30 has its note on another page; no asterisk note is printed on this page. The ¹ note runs lines 38-39."
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "318"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "In the mean time the Fox people built a new house, and began to cook a"
+  },
+  "3": {
+   "text": "meal. Big-Raven saw it through the entrance-hole, and, taking a wooden hook,"
+  },
+  "4": {
+   "text": "tried to lift the kettle through the hole. Fox-Girl saw the theft, and struck"
+  },
+  "5": {
+   "text": "the hook with a stick. The kettle was overturned, and the broth scalded the"
+  },
+  "6": {
+   "text": "heads of Fox’s children. Then Fox-Man baited a hook with a piece of meat,"
+  },
+  "7": {
+   "text": "and threw the hook upwards. Big-Raven immediately swallowed it, and Fox-"
+  },
+  "8": {
+   "text": "Man dragged him down. Big-Raven struggled with all his might; and finally"
+  },
+  "9": {
+   "text": "his mouth was torn open, the line snapped, and the hook remained in his jaw."
+  },
+  "10": {
+   "text": "He flew away to the wilderness, and, finding a Wolf, said to him, “Let"
+  },
+  "11": {
+   "text": "us have a vomiting-match.” He began to vomit, and soon vomited out the"
+  },
+  "12": {
+   "text": "lamp, the ladder, and the hook. Then he said, “Now let us have some sleep.”"
+  },
+  "13": {
+   "text": "As soon as Wolf was asleep, Big-Raven tied to his tail all the things mentioned,"
+  },
+  "14": {
+   "text": "and cried, “The Taˊn˙ñɪt¹ are coming!” Wolf jumped up, and dragged away",
+   "native": "Taˊn˙ñɪt",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303 | ɪ = U+026A",
+   "meaning": {
+    "Taˊn˙ñɪt": "The Chukchee and the Koryak call each other by this name. Here it probably means the former."
+   },
+   "as_printed": {
+    "Taˊn˙ñɪt": "small capital ɪ, no dot"
+   }
+  },
+  "15": {
+   "text": "the ladder, the lamp, and the hook. The faster he ran, the louder was the"
+  },
+  "16": {
+   "text": "jingling of the lamp, which struck against the ladder."
+  },
+  "17": {
+   "text": "Big-Raven took Wolf’s stores of meat, and carried them home. He said"
+  },
+  "18": {
+   "text": "to his wife, “That is the produce of my hunt.” — “But why is it so stale"
+  },
+  "19": {
+   "text": "and mildewy? I suppose you stole it from somebody.” — “Nay, I am nimble."
+  },
+  "20": {
+   "text": "I will go and kill a mountain-sheep.”"
+  },
+  "21": {
+   "text": "The next day he came back, and said to his people, “I have killed a"
+  },
+  "22": {
+   "text": "sheep. Go and bring the meat to the house.” They went for the meat."
+  },
+  "23": {
+   "text": "“Look there!” he said. “That reddish spot on the rock yonder, that is the"
+  },
+  "24": {
+   "text": "skin;” but when they got nearer, it proved to be a streak of ochre. “Well,"
+  },
+  "25": {
+   "text": "then,” he said, “it is a little farther off. See, it shows red against that rock"
+  },
+  "26": {
+   "text": "yonder!” But again the red proved to be ochre. They could not find anything,"
+  },
+  "27": {
+   "text": "and finally said, “Let us go back. There is nothing to be found. We have"
+  },
+  "28": {
+   "text": "been fooled by Big-Raven, as usual.” They returned home. That’s all."
+  },
+  "29": {
+   "text": "Told in the village of Tɪˊḷḷɪran.",
+   "native": "Tɪˊḷḷɪran",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ḷ = l+U+0323"
+  },
+  "30": {
+   "text": "123. White-Whale-Man and Fox-Man.*",
+   "second": {
+    "86": {
+     "read": "Fox-Man.*",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "There was White-Whale-Man (Sisiˊsan). His sister, White-Whale (Reˊra),",
+   "native": "Sisiˊsan Reˊra",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Sisiˊsan": "White-Whale-Man",
+    "Reˊra": "White-Whale"
+   }
+  },
+  "32": {
+   "text": "said, “Let us go and look for wild reindeer.” They went hunting. A big"
+  },
+  "33": {
+   "text": "reindeer-buck passed by. “Oh!” said White-Whale, “let us kill it. Then we"
+  },
+  "34": {
+   "text": "shall have an excellent meal.” — “No!” said her brother. “My arrows are"
+  },
+  "35": {
+   "text": "not long enough. Perhaps it will not die all at once. In struggling with"
+  },
+  "36": {
+   "text": "death, it will surely lose fat. Let me go for longer arrows.” As soon as he"
+  },
+  "37": {
+   "text": "went home, the reindeer ran away. He came back, and brought arrows as"
+  },
+  "38": {
+   "text": "¹ The Chukchee and the Koryak call each other by this name. Here it probably means the former."
+  },
+  "39": {
+   "text": "See Bogoras, The Chukchee (Publications of the Jesup North Pacific Expedition, Vol. VII, p. 11)."
+  }
+ }
+}

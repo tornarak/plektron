@@ -1,0 +1,12 @@
+{"page": [6000, 7800], "fixes": [
+  {"op": "split", "line": [2449, 2158, 4465, 2253], "at": 3960, "id": "corr_2-011-2158-3960", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "drop", "line": [4699, 2738, 4751, 2873], "note": "line 33 is a second number on the printed line now boxed whole as line 32.", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [4109, 1750, 4192, 1863], "to": [4070, 1750, 4400, 1860], "note": "line 17's box covers only '17'; the '.7' of the printed value 17.7 and the ditto mark after it are the unlined ink at 4204-4381,1781-1842. Box round the whole of the value, edges on bare paper.", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [1244, 2743, 4669, 2855], "to": [1235, 2738, 4780, 2873], "note": "line 32's box ends at x 4669 but the printed row ends with the pronoun 'I' (line 33, x 4699-4751) on the same row; two boxes over one printed line, so one box round the whole line.", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "add", "box": [3766, 1592, 3816, 1622], "id": "corr_2-011-1592", "by": "model:claude-opus-5-6"},
+  {"op": "add", "box": [4340, 1592, 4390, 1624], "id": "corr_2-011-1592-4340", "by": "model:claude-opus-5-6"},
+  {"op": "add", "box": [3764, 1678, 3816, 1718], "id": "corr_2-011-1678", "by": "model:claude-opus-5-6"},
+  {"op": "add", "box": [3768, 1772, 3820, 1810], "id": "corr_2-011-1772", "by": "model:claude-opus-5-6"},
+  {"op": "add", "box": [3770, 1865, 3822, 1904], "id": "corr_2-011-1865", "by": "model:claude-opus-5-6"},
+  {"op": "add", "box": [4340, 1867, 4390, 1905], "id": "corr_2-011-1867", "by": "model:claude-opus-5-6"}
+]}

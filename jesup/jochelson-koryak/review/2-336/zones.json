@@ -1,0 +1,9 @@
+{"ref": "2-336",
+ "reviewed": {"file": "mz/zones/koryak-2-336.xml", "bands_sha256": "622a882b2bedbae6ca1732cd3fa32121f1c3d527d6674e769d6a75ee525d6577",
+              "lines_sha256": "cd80fdfac3dc0bee149f5e972181cb489d5c2014cff328b4c70595fbd84fcb10"},
+ "bands": 6,
+ "edits": [
+   {"op": "split", "line": 36, "label": "MainZone-P", "why": "line 36 opens a new paragraph ('The Koryak used stone implements...') after line 35 ends a sentence; it is indented ~220 px from the left margin (hpos 1404 vs 1183), so it is MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

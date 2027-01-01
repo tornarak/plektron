@@ -1,0 +1,100 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "620"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "Fig. 141 shows a man’s ordinary belt-knife, with a wooden sheath having"
+  },
+  "3": {
+   "text": "tin rims and ears for suspending it on the belt. This knife, like all straight"
+  },
+  "4": {
+   "text": "knives, has a thick back. It is called “belt-knife” (itɪˊt-wal or yečeˊtwal), and",
+   "native": "itɪˊt-wal yečeˊtwal",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C",
+   "second": {
+    "70": {
+     "read": "(itɪˊt-wal or",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "88": {
+     "read": "yečeˊtwal),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "is used in eating, and for work-"
+  },
+  "6": {
+   "text": "ing small wooden objects and"
+  },
+  "7": {
+   "text": "carvings in bone. With this"
+  },
+  "8": {
+   "text": "same knife, sharpened to a keen"
+  },
+  "9": {
+   "text": "edge, hair is cut or shaved,¹ the"
+  },
+  "10": {
+   "text": "hair on reindeer-skins designed"
+  },
+  "11": {
+   "text": "for clothing is cut and rein-"
+  },
+  "12": {
+   "text": "deer are stabbed when killed"
+  },
+  "13": {
+   "text": "for food and not intended as"
+  },
+  "14": {
+   "text": "offerings. With this knife, too,"
+  },
+  "15": {
+   "text": "fish is gutted for sun-drying."
+  },
+  "16": {
+   "text": "Women usually carry it stuck"
+  },
+  "17": {
+   "text": "into the boot-leg. In very rare"
+  },
+  "18": {
+   "text": "cases do women carry such"
+  },
+  "19": {
+   "text": "knives at the belt."
+  },
+  "20": {
+   "text": "A knife of the same form,"
+  },
+  "21": {
+   "text": "but somewhat longer (including the haft, about 45 cm. in length), is called"
+  },
+  "22": {
+   "text": "“hip-knife” (yō-wal), because it is not carried on the belt, but is tied to the",
+   "native": "yō-wal",
+   "resolved": "ō = o+U+0304",
+   "second": {
+    "21": {
+     "read": "(yō-wal),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "¹ See p. 604."
+  }
+ }
+}

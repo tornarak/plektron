@@ -1,0 +1,187 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-337.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-2-337.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-337" HPOS="1174" VPOS="1165" WIDTH="3555" HEIGHT="5395"><TextLine ID="mz_2-337_l2" HPOS="2354" VPOS="1183" WIDTH="1218" HEIGHT="108" BASELINE="2354 1252 3572 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2354 1252 2354 1291 3572 1291 3572 1252 3572 1183 2354 1183 2354 1252"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-337_l1" HPOS="4530" VPOS="1165" WIDTH="156" HEIGHT="117" BASELINE="4539 1252 4686 1239" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4539 1252 4539 1274 4682 1282 4686 1239 4673 1165 4530 1174 4539 1252"/>
+                        </Shape>
+                        <String CONTENT="671"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-337_l3" HPOS="1404" VPOS="1360" WIDTH="3321" HEIGHT="135" BASELINE="1408 1460 4725 1443" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4075 1360 3884 1382 3065 1365 3060 1365 3056 1365 2978 1391 1404 1391 1408 1460 1408 1495 4721 1495 4725 1443 4716 1382 4079 1360 4075 1360"/>
+                        </Shape>
+                        <String CONTENT="Fig. 188, b, represents the knife which Axa used in carving his chain;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-337_l4" HPOS="1187" VPOS="1486" WIDTH="3534" HEIGHT="117" BASELINE="1192 1573 4721 1564" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 1573 1192 1603 4716 1599 4721 1564 4712 1508 2956 1486 2952 1486 2947 1486 2852 1508 1369 1490 1365 1490 1187 1512 1192 1573"/>
+                        </Shape>
+                        <String CONTENT="a shows the sheath of the knife. The artist uses nothing but the knife in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-337_l5" HPOS="1183" VPOS="1603" WIDTH="3542" HEIGHT="143" BASELINE="1187 1698 4725 1685" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 1698 1187 1724 2284 1746 2289 1746 2419 1720 2900 1720 2973 1741 2978 1741 2982 1741 3221 1720 3281 1741 3286 1741 3290 1746 3533 1746 3533 1741 3537 1741 3598 1715 3910 1715 3945 1737 3949 1737 3953 1737 3958 1737 4721 1715 4725 1685 4721 1629 4630 1603 4625 1603 4621 1603 4617 1603 4560 1625 4526 1603 4521 1603 4517 1603 4513 1603 4291 1625 4070 1603 4066 1603 3858 1625 3732 1603 3728 1603 3723 1603 3632 1625 3585 1603 3580 1603 3576 1603 3572 1603 3507 1629 3281 1607 3277 1607 3273 1607 3229 1629 3186 1607 3182 1607 3177 1607 3173 1607 3169 1607 3134 1633 2592 1633 2518 1607 2514 1607 2510 1607 2406 1629 2375 1607 2371 1607 2367 1607 2362 1607 2206 1629 2076 1612 2072 1612 2067 1612 2063 1612 2033 1633 1898 1612 1894 1612 1183 1629 1187 1698"/>
+                        </Shape>
+                        <String CONTENT="his work. Other Koryak also use curved knives.¹ The polishing of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-337_l6" HPOS="1183" VPOS="1720" WIDTH="3538" HEIGHT="130" BASELINE="1187 1819 4721 1802" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 1819 1187 1850 4716 1837 4721 1802 4708 1737 4343 1741 4300 1720 4296 1720 4291 1720 4161 1741 4101 1720 4096 1720 4092 1720 3949 1741 3884 1720 3880 1720 3875 1720 3871 1720 3867 1720 3828 1746 3789 1724 3784 1724 3780 1724 3606 1746 3524 1724 3520 1724 3515 1724 3364 1746 3229 1724 3225 1724 3082 1746 3013 1724 3008 1724 3004 1724 2813 1750 2410 1728 2406 1728 2223 1750 2089 1728 2085 1728 2080 1728 2076 1728 2046 1754 1677 1733 1673 1733 1534 1754 1456 1733 1452 1733 1447 1733 1183 1759 1187 1819"/>
+                        </Shape>
+                        <String CONTENT="carved articles is done with soft reindeer-skin. Considering the shape and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-337_l7" HPOS="1183" VPOS="1845" WIDTH="3546" HEIGHT="143" BASELINE="1187 1941 4729 1923" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 1941 1187 1967 1959 1988 1963 1988 2154 1967 2934 1984 2939 1984 2943 1984 2947 1984 2973 1962 3832 1980 3836 1980 4725 1954 4729 1923 4721 1845 3654 1845 3650 1845 3511 1867 3446 1845 3442 1845 3437 1845 3433 1845 3429 1845 3394 1867 3338 1845 3333 1845 3329 1845 3325 1845 3320 1845 3290 1871 2952 1871 2124 1850 2119 1850 2115 1850 2063 1876 1486 1854 1482 1854 1365 1876 1239 1854 1235 1854 1231 1854 1183 1876 1187 1941"/>
+                        </Shape>
+                        <String CONTENT="size of the rings of Axa’s chain, one cannot help admiring the precision of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-337_l8" HPOS="1187" VPOS="1988" WIDTH="2571" HEIGHT="113" BASELINE="1192 2058 3758 2049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 2058 1192 2084 3728 2101 3732 2101 3736 2101 3741 2101 3741 2097 3758 2080 3758 2049 3745 1988 1187 1993 1192 2058"/>
+                        </Shape>
+                        <String CONTENT="eye and the sense of symmetry of this primitive turner."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-337_l9" HPOS="1404" VPOS="2080" WIDTH="3321" HEIGHT="130" BASELINE="1408 2175 4725 2158" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 2175 1408 2210 4721 2205 4725 2158 4716 2106 4127 2106 4053 2080 4049 2080 4044 2080 3880 2106 3815 2084 3810 2084 3806 2084 3489 2106 3455 2084 3450 2084 3446 2084 3160 2084 3156 2084 3151 2084 3060 2110 3034 2088 3030 2088 3026 2088 3021 2088 2744 2110 2618 2088 2614 2088 2609 2088 2605 2088 2575 2110 1937 2093 1933 2093 1929 2093 1855 2114 1829 2093 1825 2093 1820 2093 1447 2093 1443 2093 1439 2093 1434 2093 1404 2110 1408 2175"/>
+                        </Shape>
+                        <String CONTENT="Fantastic Carvings. — Among the Koryak animal carvings, some are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-337_l10" HPOS="1179" VPOS="5204" WIDTH="3550" HEIGHT="117" BASELINE="1183 5291 4729 5278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4708 5213 4079 5204 4040 5204 3997 5204 3953 5204 3910 5204 3867 5204 3823 5204 3780 5204 3736 5204 3693 5204 3650 5204 3606 5204 3524 5221 2956 5204 2956 5204 2913 5204 2869 5204 2826 5204 2796 5204 2748 5221 2661 5204 2653 5204 2618 5204 2592 5221 2289 5204 2284 5204 2280 5204 2276 5204 2245 5230 1712 5230 1582 5204 1578 5204 1573 5204 1486 5226 1460 5204 1456 5204 1452 5204 1439 5204 1395 5204 1352 5204 1309 5204 1265 5204 1222 5204 1213 5204 1209 5204 1205 5204 1200 5204 1179 5217 1183 5291 1183 5321 4729 5308 4729 5278 4721 5221 4708 5213"/>
+                        </Shape>
+                        <String CONTENT="found with monstrous forms; for instance, in my collection there is a little"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-337_l11" HPOS="1183" VPOS="5317" WIDTH="3542" HEIGHT="130" BASELINE="1187 5416 4725 5399" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5416 1187 5447 4721 5434 4725 5399 4716 5334 4395 5317 4391 5317 4387 5317 4313 5338 4252 5317 4248 5317 4244 5317 4066 5338 4010 5317 4005 5317 4001 5317 3997 5317 3932 5338 3706 5321 3702 5321 3697 5321 3632 5343 3585 5321 3580 5321 3576 5321 3433 5343 3320 5321 3316 5321 3312 5321 3251 5343 3091 5321 3086 5321 3082 5321 3078 5321 3047 5343 2882 5325 2878 5325 2774 5347 2718 5325 2713 5325 2709 5325 2705 5325 2700 5325 2670 5351 2445 5351 2323 5325 2319 5325 2184 5347 2072 5325 2067 5325 1456 5351 1209 5330 1205 5330 1200 5330 1196 5330 1196 5334 1183 5343 1187 5416"/>
+                        </Shape>
+                        <String CONTENT="figure of a partridge with two heads. The Koryak from whom I obtained"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-337_l12" HPOS="1183" VPOS="5447" WIDTH="3542" HEIGHT="117" BASELINE="1187 5533 4725 5525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5481 1187 5533 1187 5564 4721 5555 4725 5525 4716 5468 2956 5447 2952 5447 2739 5468 1218 5451 1213 5451 1209 5451 1205 5451 1200 5451 1183 5481"/>
+                        </Shape>
+                        <String CONTENT="this carving could give me no satisfactory explanation of it; and I do not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-337_l13" HPOS="1183" VPOS="5585" WIDTH="3538" HEIGHT="96" BASELINE="1187 5650 4721 5642" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5650 1187 5681 4716 5672 4721 5642 4712 5585 1183 5585 1187 5650"/>
+                        </Shape>
+                        <String CONTENT="know whether it was the product of the individual fancy of the artist, or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-337_l14" HPOS="1183" VPOS="5685" WIDTH="3542" HEIGHT="121" BASELINE="1187 5772 4725 5763" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5772 1187 5806 4721 5798 4725 5763 4716 5707 2978 5685 2973 5685 2722 5707 1265 5689 1261 5689 1257 5689 1183 5711 1187 5772"/>
+                        </Shape>
+                        <String CONTENT="whether it represents some mythical bird. Among the carvings of the Eskimo"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-337_l15" HPOS="1183" VPOS="5798" WIDTH="3542" HEIGHT="134" BASELINE="1187 5893 4725 5876" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5893 1187 5919 3832 5932 3836 5932 3979 5910 4690 5928 4695 5928 4699 5928 4703 5928 4725 5906 4725 5876 4716 5798 3845 5798 3841 5798 3836 5798 3832 5798 3806 5819 2991 5802 2986 5802 2982 5802 2926 5824 2323 5806 2319 5806 2059 5828 1257 5811 1252 5811 1248 5811 1183 5832 1187 5893"/>
+                        </Shape>
+                        <String CONTENT="of Point Barrow, reproduced in Murdoch’s work, we also find figures of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-337_l16" HPOS="1179" VPOS="5941" WIDTH="3542" HEIGHT="104" BASELINE="1183 6014 4721 6001" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 6014 1183 6045 4716 6032 4721 6001 4708 5941 1179 5949 1183 6014"/>
+                        </Shape>
+                        <String CONTENT="animal monsters, among which there is an ivory carving of a ten-legged bear"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-337_l17" HPOS="1179" VPOS="6036" WIDTH="3542" HEIGHT="130" BASELINE="1183 6131 4721 6118" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 6131 1183 6166 4716 6153 4721 6118 4712 6062 3541 6036 3537 6036 3533 6036 3433 6062 3364 6040 3359 6040 3355 6040 2952 6062 2752 6040 2748 6040 2484 6062 2423 6040 2419 6040 2414 6040 2215 6066 2124 6045 2119 6045 2115 6045 1890 6066 1859 6045 1855 6045 1851 6045 1534 6045 1530 6045 1395 6066 1326 6045 1322 6045 1317 6045 1179 6071 1183 6131"/>
+                        </Shape>
+                        <String CONTENT="and a double-headed animal carved from antler.² Murdoch’s illustration repre-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-337_l18" HPOS="1382" VPOS="6331" WIDTH="2766" HEIGHT="108" BASELINE="1382 6383 4148 6383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 6383 1382 6409 1634 6439 1638 6439 1643 6439 1716 6417 1768 6439 1773 6439 1777 6439 2037 6417 2158 6435 2163 6435 2167 6435 2171 6435 2197 6413 4092 6439 4096 6439 4101 6439 4105 6439 4148 6413 4148 6383 4148 6331 1382 6331 1382 6383"/>
+                        </Shape>
+                        <String CONTENT="¹ See Fig. 144, d, p. 621. ² See Murdoch, Figs. 412, 414, 416, pp. 405--407."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-337_l19" HPOS="1174" VPOS="6461" WIDTH="1591" HEIGHT="99" BASELINE="1179 6521 2765 6513" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 6521 1179 6560 2765 6552 2765 6513 2752 6461 1174 6465 1179 6521"/>
+                        </Shape>
+                        <String CONTENT="85—JESUP NORTH PACIFIC EXPED., VOL. VI. PART 2."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

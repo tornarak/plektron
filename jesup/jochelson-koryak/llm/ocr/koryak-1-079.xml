@@ -1,0 +1,243 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-079.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-079.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-079" HPOS="1191" VPOS="1095" WIDTH="3559" HEIGHT="5317"><TextLine ID="mz_1-079_l1" HPOS="2350" VPOS="1095" WIDTH="1225" HEIGHT="109" BASELINE="2354 1162 3575 1170" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3566 1100 2354 1095 2354 1162 2350 1200 3566 1204 3575 1170 3575 1108 3566 1100"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-079_l2" HPOS="4591" VPOS="1100" WIDTH="104" HEIGHT="133" BASELINE="4595 1200 4695 1191" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4591 1154 4595 1200 4595 1233 4695 1233 4695 1191 4683 1100 4608 1112 4591 1154"/>
+                        </Shape>
+                        <String CONTENT="55"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-079_l3" HPOS="2637" VPOS="1312" WIDTH="667" HEIGHT="92" BASELINE="2637 1370 3304 1370" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2637 1370 2637 1404 3304 1404 3304 1370 3304 1312 2637 1312 2637 1370"/>
+                        </Shape>
+                        <String CONTENT="Free Translation."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-079_l4" HPOS="1412" VPOS="1466" WIDTH="3321" HEIGHT="96" BASELINE="1412 1520 4733 1520" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4725 1466 1412 1466 1412 1520 1412 1562 4733 1562 4733 1520 4733 1475 4725 1466"/>
+                        </Shape>
+                        <String CONTENT="“You said to us, ‘Make a drum.’ Now let us live well, keep alive also the reindeer, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-079_l5" HPOS="1200" VPOS="1545" WIDTH="1791" HEIGHT="113" BASELINE="1204 1625 2991 1616" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1204 1625 1204 1658 2987 1650 2991 1616 2979 1545 1200 1566 1204 1625"/>
+                        </Shape>
+                        <String CONTENT="after our death grant good living to our children.’"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-079_l6" HPOS="1408" VPOS="1733" WIDTH="3329" HEIGHT="129" BASELINE="1412 1829 4737 1816" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1412 1829 1412 1862 4733 1850 4737 1816 4729 1754 4095 1733 4091 1733 1408 1758 1412 1829"/>
+                        </Shape>
+                        <String CONTENT="In accordance with the dual character of the drum, as a musical instrument"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-079_l7" HPOS="1191" VPOS="1866" WIDTH="3538" HEIGHT="113" BASELINE="1195 1950 4729 1933" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1195 1950 1195 1979 4725 1970 4729 1933 4720 1866 1337 1866 1333 1866 1191 1887 1195 1950"/>
+                        </Shape>
+                        <String CONTENT="and as a sacred object in the household, it is not exclusively used for ritual"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-079_l8" HPOS="1200" VPOS="1983" WIDTH="3529" HEIGHT="133" BASELINE="1204 2066 4729 2050" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1204 2066 1204 2116 4725 2083 4729 2050 4720 1995 2220 1983 2216 1983 1200 2008 1204 2066"/>
+                        </Shape>
+                        <String CONTENT="purposes. Every member of the family may beat the drum. It is beaten for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-079_l9" HPOS="1200" VPOS="2100" WIDTH="3529" HEIGHT="125" BASELINE="1204 2187 4729 2179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1204 2187 1204 2225 4725 2225 4729 2179 4720 2120 3029 2100 3025 2100 1200 2125 1204 2187"/>
+                        </Shape>
+                        <String CONTENT="amusement, for enchantment, for propitiation of the gods, for summoning spirits,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-079_l10" HPOS="1200" VPOS="2220" WIDTH="3550" HEIGHT="117" BASELINE="1200 2304 4750 2304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2304 1200 2337 4750 2337 4750 2304 4750 2245 2933 2220 2929 2220 2925 2220 2875 2245 2541 2245 2487 2220 2483 2220 2479 2220 2291 2241 2187 2220 2183 2220 2179 2220 2104 2241 2050 2220 2045 2220 2041 2220 1895 2241 1829 2220 1825 2220 1820 2220 1816 2220 1812 2220 1779 2241 1712 2220 1708 2220 1704 2220 1558 2241 1500 2220 1495 2220 1491 2220 1487 2220 1404 2241 1350 2220 1345 2220 1341 2220 1200 2241 1200 2304"/>
+                        </Shape>
+                        <String CONTENT="and also during family and ceremonial festivals. In every family, however,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-079_l11" HPOS="1195" VPOS="2337" WIDTH="3538" HEIGHT="121" BASELINE="1200 2429 4733 2412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2429 1200 2458 4729 2441 4733 2412 4725 2337 2966 2337 2962 2337 2958 2337 2954 2337 2929 2358 2141 2341 2137 2341 1954 2362 1233 2345 1229 2345 1225 2345 1220 2345 1195 2358 1200 2429"/>
+                        </Shape>
+                        <String CONTENT="there is one particular member who becomes especially skilful in the art of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-079_l12" HPOS="1195" VPOS="2458" WIDTH="3542" HEIGHT="121" BASELINE="1200 2550 4737 2533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2550 1200 2579 4733 2562 4737 2533 4725 2458 1195 2475 1200 2550"/>
+                        </Shape>
+                        <String CONTENT="beating the drum, and who officiates at all the ceremonies in the series of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-079_l13" HPOS="1195" VPOS="2575" WIDTH="3413" HEIGHT="120" BASELINE="1200 2666 4608 2654" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2666 1200 2695 4604 2687 4608 2654 4604 2600 4550 2575 4545 2575 4541 2575 4537 2575 4466 2595 4162 2575 4158 2575 3987 2595 3895 2575 3891 2575 3887 2575 3883 2575 3812 2595 3716 2575 3712 2575 3575 2595 3504 2575 3500 2575 3495 2575 3491 2575 3416 2600 3345 2579 3341 2579 3337 2579 3183 2600 2266 2583 2262 2583 2258 2583 2216 2604 1229 2583 1225 2583 1220 2583 1216 2583 1195 2600 1200 2666"/>
+                        </Shape>
+                        <String CONTENT="festivals. Women usually excel in the art of beating the drum (Plate III)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-079_l14" HPOS="1408" VPOS="2695" WIDTH="3329" HEIGHT="138" BASELINE="1412 2783 4737 2775" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1412 2783 1412 2812 2670 2833 2675 2833 2679 2833 2683 2833 2712 2812 3066 2829 3070 2829 3712 2808 3904 2829 3908 2829 4304 2808 4408 2829 4412 2829 4733 2804 4737 2775 4729 2720 4104 2695 4100 2695 4095 2695 4091 2695 4062 2720 3862 2720 3754 2695 3750 2695 3745 2695 3666 2716 3512 2695 3508 2695 3300 2716 3150 2695 3145 2695 3141 2695 3050 2725 2812 2725 2779 2700 2775 2700 2770 2700 2766 2700 2762 2700 2708 2720 2658 2700 2654 2700 2650 2700 1408 2716 1412 2783"/>
+                        </Shape>
+                        <String CONTENT="The Koryak drum (yaˊyai) is somewhat oval in shape. The specimen"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-079_l15" HPOS="1191" VPOS="2812" WIDTH="3546" HEIGHT="146" BASELINE="1195 2908 4737 2895" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1195 2908 1195 2937 2258 2958 2262 2958 2520 2937 2679 2954 2683 2954 4733 2929 4737 2895 4725 2829 4287 2833 4245 2812 4241 2812 4237 2812 4233 2812 4229 2812 4195 2837 3991 2837 3937 2812 3933 2812 3929 2812 3925 2812 3920 2812 3891 2837 3679 2837 3558 2812 3554 2812 2979 2837 2916 2816 2912 2816 2908 2816 2904 2816 2900 2816 2866 2837 2687 2816 2683 2816 2679 2816 2608 2837 2320 2820 2316 2820 2312 2820 2308 2820 2279 2845 2050 2845 1891 2820 1887 2820 1883 2820 1829 2841 1675 2820 1670 2820 1191 2845 1195 2908"/>
+                        </Shape>
+                        <String CONTENT="represented in Fig. 19, front and back views of which are shown, is a typical"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-079_l16" HPOS="1208" VPOS="5016" WIDTH="3533" HEIGHT="121" BASELINE="1212 5100 4741 5087" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1212 5100 1212 5129 4691 5137 4695 5137 4700 5137 4741 5112 4741 5087 4729 5016 1208 5029 1212 5100"/>
+                        </Shape>
+                        <String CONTENT="Koryak drum in size and form. Its long diameter is 73 cm.; the width of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-079_l17" HPOS="1204" VPOS="5120" WIDTH="3533" HEIGHT="134" BASELINE="1208 5229 4737 5204" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1208 5229 1208 5254 4733 5229 4737 5204 4729 5150 4208 5145 4158 5120 4154 5120 4150 5120 4145 5120 4075 5150 3725 5125 3720 5125 3716 5125 3712 5125 3675 5154 3470 5154 3141 5129 3137 5129 3133 5129 3062 5154 2420 5133 2416 5133 2412 5133 2408 5133 2375 5158 2312 5137 2308 5137 2304 5137 2020 5166 1670 5166 1629 5141 1625 5141 1620 5141 1616 5141 1612 5141 1541 5166 1470 5141 1466 5141 1462 5141 1458 5141 1375 5166 1204 5158 1208 5229"/>
+                        </Shape>
+                        <String CONTENT="its rim is 5 cm., and the length of the stick 45 cm. The membrane covers"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-079_l18" HPOS="1204" VPOS="5241" WIDTH="3533" HEIGHT="129" BASELINE="1208 5345 4737 5329" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1208 5345 1208 5370 4733 5358 4737 5329 4733 5266 4675 5241 4670 5241 4666 5241 4662 5241 4616 5262 4162 5241 4158 5241 4154 5241 4104 5262 3983 5241 3979 5241 3975 5241 3908 5262 3858 5241 3854 5241 3850 5241 3845 5241 3750 5266 3050 5245 3045 5245 3041 5245 2966 5270 2904 5250 2900 5250 2895 5250 2370 5270 2250 5250 2245 5250 2241 5250 2237 5250 2204 5270 1425 5254 1420 5254 1320 5275 1266 5254 1262 5254 1258 5254 1254 5254 1204 5275 1208 5345"/>
+                        </Shape>
+                        <String CONTENT="the drum only on one side. It is made of reindeer-hide. The Maritime Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-079_l19" HPOS="1204" VPOS="5362" WIDTH="3525" HEIGHT="133" BASELINE="1208 5466 4729 5445" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1208 5466 1208 5495 4725 5495 4729 5445 4720 5387 4341 5387 4287 5362 4283 5362 4279 5362 4087 5383 4033 5362 4029 5362 4025 5362 4020 5362 4016 5362 3987 5387 3962 5366 3958 5366 3954 5366 3950 5366 3945 5366 3875 5387 3533 5366 3529 5366 3395 5387 3337 5366 3333 5366 3329 5366 3325 5366 3275 5391 2791 5370 2787 5370 2783 5370 2716 5391 2650 5370 2645 5370 2641 5370 2637 5370 2570 5391 2054 5375 2050 5375 2045 5375 2041 5375 2012 5395 1854 5379 1850 5379 1579 5400 1466 5379 1462 5379 1204 5404 1208 5466"/>
+                        </Shape>
+                        <String CONTENT="sometimes make the drum-head of the skin of a dog or of that of a young"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-079_l20" HPOS="1204" VPOS="5491" WIDTH="3525" HEIGHT="121" BASELINE="1208 5579 4729 5562" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1208 5579 1208 5612 4725 5595 4729 5562 4720 5504 2125 5491 2120 5491 2116 5491 2112 5491 2075 5512 1500 5495 1495 5495 1204 5516 1208 5579"/>
+                        </Shape>
+                        <String CONTENT="spotted seal. The drum-stick is made of a thick strip of whalebone, which is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-079_l21" HPOS="1208" VPOS="5604" WIDTH="3525" HEIGHT="125" BASELINE="1212 5700 4733 5683" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1212 5700 1212 5729 4729 5716 4733 5683 4720 5616 4341 5625 4204 5604 4200 5604 4045 5625 3987 5604 3983 5604 3979 5604 3729 5629 3675 5608 3670 5608 3666 5608 3500 5629 3445 5608 3441 5608 3437 5608 3220 5629 3066 5608 3062 5608 3058 5608 3054 5608 3020 5629 2779 5612 2775 5612 2770 5612 2704 5633 2604 5612 2600 5612 2595 5612 2529 5633 2354 5612 2350 5612 2216 5633 2091 5612 2087 5612 2083 5612 2020 5637 1995 5616 1991 5616 1987 5616 1983 5616 1775 5637 1670 5616 1666 5616 1470 5637 1295 5616 1291 5616 1287 5616 1208 5641 1212 5700"/>
+                        </Shape>
+                        <String CONTENT="wider at the end that strikes the drum than at the other end, and is covered"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-079_l22" HPOS="1208" VPOS="5720" WIDTH="3521" HEIGHT="134" BASELINE="1212 5820 4729 5804" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1212 5820 1212 5850 4720 5854 4729 5804 4720 5750 4600 5720 4595 5720 4591 5720 4541 5745 4412 5720 4408 5720 4404 5720 4350 5745 4237 5720 4233 5720 4229 5720 4166 5745 4029 5720 4025 5720 4020 5720 4016 5720 3975 5750 3820 5750 3750 5725 3745 5725 3741 5725 3737 5725 3675 5750 3291 5725 3287 5725 3283 5725 3212 5750 3012 5725 3008 5725 3004 5725 2950 5754 2850 5729 2845 5729 2841 5729 2554 5754 2458 5729 2454 5729 2450 5729 2333 5754 2195 5729 2191 5729 2062 5758 1733 5733 1729 5733 1725 5733 1645 5758 1512 5733 1508 5733 1504 5733 1420 5758 1300 5733 1295 5733 1291 5733 1208 5762 1212 5820"/>
+                        </Shape>
+                        <String CONTENT="with skin from a wolf’s tail. Inside of the drum, at four points in the rim,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-079_l23" HPOS="1208" VPOS="5845" WIDTH="3533" HEIGHT="121" BASELINE="1212 5941 4741 5929" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1212 5941 1212 5966 4741 5954 4741 5929 4733 5870 4633 5845 4629 5845 4625 5845 4566 5866 3954 5845 3950 5845 3800 5866 3633 5845 3629 5845 3412 5870 3320 5850 3316 5850 3312 5850 3308 5850 3233 5870 2816 5850 2812 5850 2620 5870 2387 5850 2383 5850 2379 5850 2325 5875 2295 5854 2291 5854 2287 5854 2283 5854 1583 5875 1483 5854 1479 5854 1475 5854 1470 5854 1437 5879 1208 5879 1212 5941"/>
+                        </Shape>
+                        <String CONTENT="near its edge, are tied double cords made of nettle-fibre, which meet at the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-079_l24" HPOS="1204" VPOS="5979" WIDTH="3533" HEIGHT="133" BASELINE="1208 6062 4737 6041" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1208 6062 1208 6112 1375 6091 3066 6100 3070 6100 3329 6079 4704 6091 4708 6091 4712 6091 4716 6091 4737 6070 4737 6041 4725 5979 1204 5991 1208 6062"/>
+                        </Shape>
+                        <String CONTENT="lower part of the drum and form the handle. These cords are not arranged"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-079_l25" HPOS="1208" VPOS="6079" WIDTH="3525" HEIGHT="158" BASELINE="1212 6183 4733 6158" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1212 6183 1212 6208 1258 6233 1262 6233 1266 6237 1795 6237 1795 6233 1800 6233 1866 6208 2966 6220 2970 6220 2975 6220 2979 6220 3004 6200 3545 6216 3550 6216 3829 6195 3962 6216 3966 6216 3970 6216 3975 6216 4008 6195 4133 6216 4137 6216 4141 6216 4191 6195 4391 6212 4395 6212 4400 6212 4404 6212 4433 6191 4462 6212 4466 6212 4470 6212 4475 6216 4704 6216 4704 6212 4708 6212 4712 6212 4733 6191 4733 6158 4725 6104 4625 6079 4620 6079 4616 6079 4579 6100 4545 6079 4541 6079 4537 6079 4533 6079 4350 6100 4291 6079 4287 6079 4283 6079 4112 6104 3716 6083 3712 6083 3550 6108 3100 6087 3095 6087 3091 6087 3037 6108 2862 6091 2858 6091 2854 6091 2850 6091 2812 6116 2575 6116 2495 6091 2491 6091 2487 6091 2225 6116 2195 6095 2191 6095 2187 6095 2183 6095 2033 6116 1879 6095 1875 6095 1870 6095 1866 6095 1837 6116 1587 6100 1583 6100 1208 6125 1212 6183"/>
+                        </Shape>
+                        <String CONTENT="symmetrically, but all towards one side of the drum. At the top edge of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-079_l26" HPOS="1208" VPOS="6212" WIDTH="3521" HEIGHT="200" BASELINE="1212 6295 4729 6287" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1212 6295 1212 6412 1512 6408 1516 6408 1520 6408 1608 6345 2516 6345 2516 6341 2520 6341 2525 6341 2566 6308 2641 6341 2645 6341 2650 6341 3125 6337 3129 6337 3133 6337 3158 6316 3187 6337 3191 6337 3195 6337 3200 6337 3829 6320 3875 6345 3879 6345 3883 6345 3887 6345 4175 6325 4545 6358 4550 6358 4725 6341 4729 6287 4720 6229 1275 6212 1270 6212 1266 6212 1208 6233 1212 6295"/>
+                        </Shape>
+                        <String CONTENT="rim are attached iron rattles. There is no doubt that the custom of attaching"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

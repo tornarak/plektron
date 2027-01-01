@@ -1,0 +1,174 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "178"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "Big-Light turned around, and the kalau hit him over the head with his adze,",
+   "native": "kalau"
+  },
+  "3": {
+   "text": "and killed him. He dragged the body home, and they ate it."
+  },
+  "4": {
+   "text": "Then Creator said to Illaˊ, “Go and look for your cousin.” He went,",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "5": {
+   "text": "and also came to the same kala. “Ah, a guest has come!” said the latter.",
+   "native": "kala"
+  },
+  "6": {
+   "text": "“I have not come for a visit,” replied Illaˊ. “I am looking for my cousins.”",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "7": {
+   "text": "The kala said to him, “Turn around, there is somebody driving reindeer.”",
+   "native": "kala"
+  },
+  "8": {
+   "text": "He turned back, and the kala hit him also with his adze, and killed him.",
+   "native": "kala"
+  },
+  "9": {
+   "text": "The kala hauled him home, and they ate him.",
+   "native": "kala"
+  },
+  "10": {
+   "text": "Finally Creator said to his oldest son, One-who-paints-his-Belly (Naˊñqa-",
+   "native": "Naˊñqa-",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "second": {
+    "94": {
+     "read": "(Naˊñqa-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "11": {
+   "text": "kaˊle), “Go and look for your brothers.” He replied, “How eager you are,",
+   "native": "kaˊle",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "5": {
+     "read": "kaˊle),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "father! You made me paint my belly wrong. Wait till I have painted my"
+  },
+  "13": {
+   "text": "belly lengthwise and crosswise. Then I will go.” After a little while he went"
+  },
+  "14": {
+   "text": "out, put on a pair of dug-out canoes in place of snowshoes, and went away."
+  },
+  "15": {
+   "text": "He reached the kala. “Aha, a guest has come!” said the kala. “I am no",
+   "native": "kala kala"
+  },
+  "16": {
+   "text": "guest for you,” rejoined One-who-paints-his-Belly. “I have come to look for"
+  },
+  "17": {
+   "text": "my brothers. It is you who killed them.” The kala said, “Turn around, there",
+   "native": "kala"
+  },
+  "18": {
+   "text": "is somebody driving reindeer.” — “Who will be driving there?” replied One-"
+  },
+  "19": {
+   "text": "who-paints-his-Belly. “I have come all alone.” He took the adze away from"
+  },
+  "20": {
+   "text": "the kala, killed him with it, carried his body to the kala’s underground house,",
+   "native": "kala kala"
+  },
+  "21": {
+   "text": "and threw it down. Then he went up to the place where the blood of his"
+  },
+  "22": {
+   "text": "brothers was still visible, kicked it with his feet, and they all arose alive. “Oh,"
+  },
+  "23": {
+   "text": "you weaklings!” he said to them. “Could you not take away the adze from"
+  },
+  "24": {
+   "text": "the kala, and kill him with it, the way I have done?” They all went home",
+   "native": "kala"
+  },
+  "25": {
+   "text": "and continued to live as before, and the kalau ceased to attack them. That’s all.",
+   "native": "kalau"
+  },
+  "26": {
+   "text": "Told by Tyˊkken, a Reindeer Koryak woman, in camp",
+   "native": "Tyˊkken",
+   "resolved": "ˊ = U+02CA"
+  },
+  "27": {
+   "text": "on Topolovka River, April 16, 1901."
+  },
+  "28": {
+   "text": "31. How Mitiˊ and Creator fooled Each Other.",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "29": {
+   "text": "Creator (Tenantoˊmwᴀn) lived in affluence. He had given his two daughters",
+   "native": "Tenantoˊmwᴀn",
+   "resolved": "ˊ = U+02CA | ᴀ = U+1D00"
+  },
+  "30": {
+   "text": "in marriage, — one to Twilight-Man (G̣iˊthilɪlaᵋn), and the other to Fog-Man",
+   "native": "G̣iˊthilɪlaᵋn",
+   "resolved": "G̣ = G+U+0323 | ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B"
+  },
+  "31": {
+   "text": "(Yɪñaˊmtɪlaᵋn). His third daughter was still a little girl. When summer came,",
+   "native": "Yɪñaˊmtɪlaᵋn",
+   "resolved": "ɪ = U+026A | ñ = n+U+0303 | ˊ = U+02CA | ᵋ = U+1D4B"
+  },
+  "32": {
+   "text": "Creator caught two whales. Then he said to his wife, “How shall we celebrate"
+  },
+  "33": {
+   "text": "the whale feast? We have no berries. There is no one to pick them. Our"
+  },
+  "34": {
+   "text": "daughters are away, and you cannot go to gather them while you have to"
+  },
+  "35": {
+   "text": "look after a small child.” He meditated a little, then he added, “Well, I will"
+  },
+  "36": {
+   "text": "go myself.” He took pails, put them into a plaited-grass bag, and went away."
+  },
+  "37": {
+   "text": "Soon he heard voices, as if women were picking berries not far from him."
+  },
+  "38": {
+   "text": "“I am all alone: how shall I pick berries? How am I to gather many?” He"
+  },
+  "39": {
+   "text": "thought a little, then he cut off his penis and testicles, transformed them into"
+  },
+  "40": {
+   "text": "human beings, and gave them his pails, saying, “Go and pick some berries;”"
+  },
+  "41": {
+   "text": "and he himself lay down on the grass. The people whom he had made started"
+  }
+ }
+}

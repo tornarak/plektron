@@ -1,0 +1,213 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "174",
+   "second": {
+    "50": {
+     "read": "174",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "Thereupon Kala-Woman went again to the wilderness. She met Little-",
+   "native": "Kala-Woman",
+   "as_typed": "Thereupon {Kala-Woman} went again to the wilderness. She met Little-"
+  },
+  "3": {
+   "text": "Bird-Man, and said to him, “Well, Little-Bird-Man, behold! I am well again.”"
+  },
+  "4": {
+   "text": "He replied, “You have recovered only for a time.” — “No, I have completely"
+  },
+  "5": {
+   "text": "recovered,” said Kala-Woman. “Let us have a race. You run over firm",
+   "native": "Kala-Woman",
+   "as_typed": "recovered,” said {Kala-Woman}. “Let us have a race. You run over firm"
+  },
+  "6": {
+   "text": "ground, and I will run over swampy ground.” — “All right,” said Little-Bird-"
+  },
+  "7": {
+   "text": "Man. As soon as they had started, Kala-Woman broke her leg again, and",
+   "native": "Kala-Woman",
+   "as_typed": "Man. As soon as they had started, {Kala-Woman} broke her leg again, and"
+  },
+  "8": {
+   "text": "could not extricate herself from the mire. “Little-Bird-Man,” she said, “come,"
+  },
+  "9": {
+   "text": "alight on my palm, I will hug you.” — “No,” he replied, “I will not come:"
+  },
+  "10": {
+   "text": "you want to eat me.” He left her in the mire, and flew away. When the"
+  },
+  "11": {
+   "text": "tide came in, she was drowned. Soon after that, the old kala-man went fishing.",
+   "native": "kala-man",
+   "second": {
+    "77": {
+     "read": "kala-man",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "He put out his net, and it caught Kala-Woman. He pulled and pulled,",
+   "native": "Kala-Woman",
+   "as_typed": "He put out his net, and it caught {Kala-Woman}. He pulled and pulled,"
+  },
+  "13": {
+   "text": "but could not draw in his net. The old kala-woman said, “You must have",
+   "native": "kala-woman"
+  },
+  "14": {
+   "text": "caught a whale in your net.” When the tide receded, the kala found his",
+   "native": "kala",
+   "as_typed": "caught a whale in your net.” When the tide receded, the {kala} found his"
+  },
+  "15": {
+   "text": "daughter in the net. She was dead, and her leg was broken. They began"
+  },
+  "16": {
+   "text": "to cry, went home, and never went fishing again. That’s all."
+  },
+  "17": {
+   "text": "Told by Tyˊkken, a Reindeer Koryak woman, in camp",
+   "native": "Tyˊkken",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "Told by {Ty'kken}, a Reindeer Koryak woman, in camp"
+  },
+  "18": {
+   "text": "on Topolovka River, April, 1901."
+  },
+  "19": {
+   "text": "28. How Čan˙aˊvile went fishing.",
+   "native": "Čan˙aˊvile",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA",
+   "as_typed": "28. How {C^an*a'vile} went fishing."
+  },
+  "20": {
+   "text": "Creator (Tenantoˊmwᴀn) and Čan˙aˊvile lived in one village, in an under-",
+   "native": "Tenantoˊmwᴀn Čan˙aˊvile",
+   "resolved": "ˊ = U+02CA | ᴀ = U+1D00 | Č = C+U+030C | ˙ = U+02D9",
+   "meaning": {
+    "Tenantoˊmwᴀn": "Creator"
+   },
+   "as_typed": "Creator ({Tenanto'mwa_n}) and {C^an*a'vile} lived in one village, in an under-"
+  },
+  "21": {
+   "text": "ground house. Once upon a time Čan˙aˊvile said to his wife, “I am going",
+   "native": "Čan˙aˊvile",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA",
+   "as_typed": "ground house. Once upon a time {C^an*a'vile} said to his wife, “I am going"
+  },
+  "22": {
+   "text": "to the river to fish.” He set his nets, and caught a great quantity of fish."
+  },
+  "23": {
+   "text": "He dragged the fish out upon the bank of the river, and said, “Now I will"
+  },
+  "24": {
+   "text": "eat a raw head.” He began to eat it, and shut his eyes. Meanwhile the",
+   "second": {
+    "21": {
+     "read": "head.” He",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "wolves came, grabbed the fish, and fought over them. Čan˙aˊvile said, “Don’t",
+   "native": "Čan˙aˊvile",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA",
+   "as_typed": "wolves came, grabbed the fish, and fought over them. {C^an*a'vile} said, “Don’t"
+  },
+  "26": {
+   "text": "fight: just take as much as you like;” but when he opened his eyes, neither"
+  },
+  "27": {
+   "text": "wolves nor fish were there. They had left nothing. They carried away what"
+  },
+  "28": {
+   "text": "they could not eat. Then he said to himself, “I will make a raft and go"
+  },
+  "29": {
+   "text": "down the river to my house.” He built a raft and started off. When passing"
+  },
+  "30": {
+   "text": "by the Wolves’ settlement, he heard them shout, “Čan˙aˊvile, is that you?” —",
+   "native": "Čan˙aˊvile",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA",
+   "as_typed": "by the Wolves’ settlement, he heard them shout, “{C^an*a'vile}, is that you?” —"
+  },
+  "31": {
+   "text": "“Yes,” he said. Then the old Wolf said to him, “Not long ago my children"
+  },
+  "32": {
+   "text": "ate your fish. I am old now, and cannot procure anything to repay you."
+  },
+  "33": {
+   "text": "Take a wolf-skin for your bedding.” Čan˙aˊvile took the wolf-skin, and proceeded.",
+   "native": "Čan˙aˊvile",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA",
+   "as_typed": "Take a wolf-skin for your bedding.” {C^an*a'vile} took the wolf-skin, and proceeded."
+  },
+  "34": {
+   "text": "When he reached his home, Creator came out to meet him, and asked, “Where"
+  },
+  "35": {
+   "text": "did you get a wolf?” — “I killed him while hunting,” answered Čan˙aˊvile.",
+   "native": "Čan˙aˊvile",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA",
+   "as_typed": "did you get a wolf?” — “I killed him while hunting,” answered {C^an*a'vile}."
+  },
+  "36": {
+   "text": "“Well, I shall go and let your wife know about it.” He went, and shouted,"
+  },
+  "37": {
+   "text": "“Iḷɪˊḷɪn-ñeˊut, your husband has caught a wolf. Go out and meet him, and",
+   "native": "Iḷɪˊḷɪn-ñeˊut",
+   "resolved": "ḷ = l+U+0323 | ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "“{?Il.i_'l.i_n-n~e'ut}, your husband has caught a wolf. Go out and meet him, and",
+   "second": {
+    "10": {
+     "read": "“Iḷɪˊḷɪn-ñeˊut,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "38": {
+   "text": "dance over the wolf.” She came out and danced, singing, “Thin penis, thick"
+  },
+  "39": {
+   "text": "penis!” (G̣ɪt-aˊlqa, Uᵋm-aˊlqa!)",
+   "native": "G̣ɪt-aˊlqa Uᵋm-aˊlqa",
+   "resolved": "G̣ = G+U+0323 | ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B",
+   "meaning": {
+    "G̣ɪt-aˊlqa": "Thin penis",
+    "Uᵋm-aˊlqa": "thick penis"
+   },
+   "as_typed": "penis!” ({?G.i_t-a'lqa}, {?Ue_1m-a'lqa}!)",
+   "second": {
+    "62": {
+     "read": "(G̣ɪt-aˊlqa, Uᵋm-aˊlqa!)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "On the next morning Čan˙aˊvile went fishing again. He came to the",
+   "native": "Čan˙aˊvile",
+   "resolved": "Č = C+U+030C | ˙ = U+02D9 | ˊ = U+02CA",
+   "as_typed": "On the next morning {C^an*a'vile} went fishing again. He came to the"
+  }
+ }
+}

@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-020.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-020.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-020" HPOS="1479" VPOS="1079" WIDTH="3558" HEIGHT="1646"><TextLine ID="corr_1-020-1090" HPOS="1505" VPOS="1090" WIDTH="65" HEIGHT="80" BASELINE="1505 1170 1570 1170"><Shape><Polygon POINTS="1505 1090 1570 1090 1570 1170 1505 1170"/></Shape><String HPOS="1505" VPOS="1090" WIDTH="65" HEIGHT="80" CONTENT="2"/></TextLine><TextLine ID="mz_1-020_l1" HPOS="2629" VPOS="1079" WIDTH="1241" HEIGHT="108" BASELINE="2633 1154 3870 1145" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3837 1087 3808 1079 2629 1083 2629 1087 2633 1154 2633 1187 3866 1179 3870 1145 3858 1091 3837 1087"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-020_l2" HPOS="1483" VPOS="1279" WIDTH="3554" HEIGHT="121" BASELINE="1483 1370 5037 1362" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4687 1291 4679 1287 4587 1287 4562 1287 4545 1283 4475 1283 4437 1283 4412 1279 4366 1279 4362 1279 4262 1300 4208 1279 4204 1279 4200 1279 4050 1300 3983 1279 3979 1279 3975 1279 3970 1279 3966 1279 3937 1300 3204 1283 3200 1283 3062 1304 2937 1283 2933 1283 2929 1283 2862 1304 2758 1283 2754 1283 2750 1283 2745 1283 2716 1304 2654 1283 2650 1283 2645 1283 2475 1304 2312 1283 2308 1283 1962 1304 1808 1283 1804 1283 1591 1304 1520 1283 1516 1283 1512 1283 1508 1283 1504 1283 1491 1287 1483 1370 1483 1400 5033 1391 5037 1362 5020 1300 4695 1291 4687 1291"/>
+                        </Shape>
+                        <String CONTENT="to confine my studies of the Koryak to a more or less fixed locality, thus"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-020_l3" HPOS="1483" VPOS="1408" WIDTH="3546" HEIGHT="133" BASELINE="1487 1487 5029 1479" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 1487 1487 1520 2420 1541 2425 1541 2429 1541 2433 1541 2462 1516 3320 1516 3658 1537 3662 1537 3666 1537 3670 1537 3700 1516 3895 1537 3900 1537 3904 1537 3908 1537 3937 1516 4150 1516 4183 1537 4187 1537 4191 1537 4195 1541 4425 1541 4425 1537 4558 1516 4720 1537 4725 1537 4729 1537 4808 1516 4950 1537 4954 1537 4958 1537 5029 1512 5029 1479 5020 1425 1641 1408 1637 1408 1483 1429 1487 1487"/>
+                        </Shape>
+                        <String CONTENT="avoiding unnecessary waste of time in making long and frequent trips over"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-020_l4" HPOS="1483" VPOS="1525" WIDTH="875" HEIGHT="120" BASELINE="1487 1608 2358 1604" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 1608 1487 1637 2350 1645 2358 1604 2350 1545 1525 1525 1520 1525 1516 1525 1512 1525 1483 1537 1487 1608"/>
+                        </Shape>
+                        <String CONTENT="their vast territory."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-020_l5" HPOS="1708" VPOS="1641" WIDTH="3317" HEIGHT="129" BASELINE="1712 1720 5025 1729" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1712 1720 1708 1750 1737 1770 1741 1770 1745 1770 1750 1770 5020 1762 5025 1729 5020 1666 1712 1641 1712 1720"/>
+                        </Shape>
+                        <String CONTENT="This method of investigation proved advantageous both in gathering"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-020_l6" HPOS="1479" VPOS="1779" WIDTH="3550" HEIGHT="104" BASELINE="1479 1850 5029 1850" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 1850 1479 1883 5029 1883 5029 1850 5025 1779 1479 1779 1479 1850"/>
+                        </Shape>
+                        <String CONTENT="information and in making collections. It should be said, however, that I had"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-020_l7" HPOS="1483" VPOS="1908" WIDTH="3546" HEIGHT="87" BASELINE="1483 1966 5029 1966" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 1966 1483 1995 5029 1995 5029 1966 5029 1908 1504 1908 1483 1966"/>
+                        </Shape>
+                        <String CONTENT="opportunities to meet some individuals from the regions which I had not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-020_l8" HPOS="1491" VPOS="2004" WIDTH="3529" HEIGHT="112" BASELINE="1491 2087 5020 2087" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 2087 1491 2116 5020 2116 5020 2087 5020 2029 4870 2004 4866 2004 4762 2025 4612 2004 4608 2004 4454 2025 4087 2004 4083 2004 3958 2025 3891 2004 3887 2004 3883 2004 3879 2004 3837 2025 3737 2004 3733 2004 3554 2025 3487 2004 3483 2004 3479 2004 3475 2004 3470 2004 3441 2029 3254 2029 3200 2004 3195 2004 3191 2004 3187 2004 3183 2004 3150 2029 2712 2029 2608 2004 2604 2004 2600 2004 2541 2025 2516 2004 2512 2004 2508 2004 2287 2004 2283 2004 2175 2025 2000 2004 1995 2004 1816 2025 1787 2004 1783 2004 1779 2004 1558 2004 1554 2004 1550 2004 1491 2025 1491 2087"/>
+                        </Shape>
+                        <String CONTENT="visited, and I utilized them as much as I could in obtaining information."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-020_l9" HPOS="1483" VPOS="2133" WIDTH="3542" HEIGHT="121" BASELINE="1487 2200 5025 2208" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 2200 1483 2229 3258 2254 3262 2254 5020 2233 5025 2208 5020 2145 1487 2133 1487 2200"/>
+                        </Shape>
+                        <String CONTENT="Besides, the localities which I investigated are more interesting than other"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-020_l10" HPOS="1483" VPOS="2250" WIDTH="3546" HEIGHT="120" BASELINE="1487 2329 5029 2316" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 2329 1487 2370 5025 2354 5029 2316 5020 2254 1816 2250 1812 2250 1483 2270 1487 2329"/>
+                        </Shape>
+                        <String CONTENT="parts of the Koryak region in having the best preserved ancient customs and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-020_l11" HPOS="1487" VPOS="2362" WIDTH="463" HEIGHT="121" BASELINE="1487 2450 1950 2450" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 2450 1487 2483 1950 2483 1950 2450 1950 2387 1654 2362 1650 2362 1645 2362 1641 2362 1641 2366 1620 2387 1487 2387 1487 2450"/>
+                        </Shape>
+                        <String CONTENT="traditions."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-020_l12" HPOS="1720" VPOS="2475" WIDTH="3313" HEIGHT="129" BASELINE="1725 2558 5033 2566" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1725 2558 1720 2595 5025 2604 5033 2566 5033 2504 3383 2504 3058 2479 3054 2479 1845 2495 1725 2475 1725 2558"/>
+                        </Shape>
+                        <String CONTENT="The photographs reproduced here were taken by Mrs. Jochelson and myself,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-020_l13" HPOS="1491" VPOS="2600" WIDTH="2413" HEIGHT="125" BASELINE="1491 2683 3904 2683" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 2683 1491 2720 3900 2725 3904 2683 3904 2625 3391 2600 3387 2600 3383 2600 3329 2620 3245 2600 3241 2600 3237 2600 3233 2600 3162 2620 3037 2600 3033 2600 2920 2620 2887 2600 2883 2600 2879 2600 2875 2600 2870 2600 2812 2620 2754 2600 2750 2600 2745 2600 2741 2600 2737 2600 2737 2604 2716 2625 2183 2625 2120 2600 2116 2600 2112 2600 2000 2620 1937 2600 1933 2600 1929 2600 1800 2620 1758 2600 1754 2600 1750 2600 1745 2600 1687 2620 1645 2600 1641 2600 1637 2600 1491 2620 1491 2683"/>
+                        </Shape>
+                        <String CONTENT="and the drawings were ‘made by Mr. Rudolf Weber."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

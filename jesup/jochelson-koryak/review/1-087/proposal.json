@@ -1,0 +1,456 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "footnotes": {
+  "note": "The superscript ¹ on the running title has no note on this page."
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK. 63"
+  },
+  "1": {
+   "text": "looked upon as a strong animal, hostile to the kalau. In Tale 74 Emeˊmqut",
+   "native": "kalau Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "2": {
+   "text": "kills the kalau by throwing a hare’s head into their house. During incantations,",
+   "native": "kalau"
+  },
+  "3": {
+   "text": "hare’s hair is plaited into the hair of the parts cut; and sometimes parts of"
+  },
+  "4": {
+   "text": "the hare — such as its nose, or a part of its ear — are attached to the"
+  },
+  "5": {
+   "text": "charm-string. Since the formula speaks of a hare whose cry is to effect the"
+  },
+  "6": {
+   "text": "cure, and since in reality the charm is made of a part or parts of a hare, it"
+  },
+  "7": {
+   "text": "would seem that these parts serve as substitutes for the whole animal."
+  },
+  "8": {
+   "text": "4. INCANTATION FOR THE CURE OF SWELLINGS ON THE ARM."
+  },
+  "9": {
+   "text": "Text."
+  },
+  "10": {
+   "text": "Tenantoˊmwᴀnen Mitiˊin kɪmiˊyñɪn eˊwan: “Meng̣annoˊtɪtkɪn.” “Mitiˊ,",
+   "native": "Tenantoˊmwᴀnen Mitiˊin kɪmiˊyñɪn eˊwan Meng̣annoˊtɪtkɪn Mitiˊ",
+   "resolved": "ˊ = U+02CA | ᴀ = U+1D00 | ɪ = U+026A | ñ = n+U+0303 | g̣ = g+U+0323",
+   "second": {
+    "24": {
+     "read": "Tenantoˊmwᴀnen Mitiˊin kɪmiˊyñɪn",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "69": {
+     "read": "eˊwan: “Meng̣annoˊtɪtkɪn.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "11": {
+   "text": "Creator’s (and) Mitiˊ’s son says: “Arm swells.” “Mitiˊ,",
+   "native": "Mitiˊ Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "35": {
+     "read": "son",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "46": {
+     "read": "son says:",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "55": {
+     "read": "says:",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "78": {
+     "read": "swells.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "qoˊyañ welv-iˊsan, walva-očaˊmñin!” G̣antoˊlen aˊñqan g̣ag̣etačañaˊñvolen,",
+   "native": "qoˊyañ welv-iˊsan walva-očaˊmñin G̣antoˊlen aˊñqan g̣ag̣etačañaˊñvolen",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | č = c+U+030C | g̣ = g+U+0323",
+   "second": {
+    "87": {
+     "read": "g̣ag̣etačañaˊñvolen,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "25": {
+     "read": "qoˊyañ welv-iˊsan, walva-očaˊmñin!”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "62": {
+     "read": "G̣antoˊlen aˊñqan",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "fetch raven’s coat, raven’s staff!” Went out sea to look upon began,",
+   "second": {
+    "4": {
+     "read": "fetch",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "24": {
+     "read": "coat, raven",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "46": {
+     "read": "staff!”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "62": {
+     "read": "Went out sea",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "68": {
+     "read": "out sea",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "14": {
+   "text": "g̣alqaˊḷḷen anqataiˊnetɪñ, vāˊyuk g̣ayoˊlen. Yaˊxyax qoḷḷa miluˊtpil koaiˊñan.",
+   "native": "g̣alqaˊḷḷen anqataiˊnetɪñ vāˊyuk g̣ayoˊlen Yaˊxyax qoḷḷa miluˊtpil koaiˊñan",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ḷ = l+U+0323 | ñ = n+U+0303 | ɪ = U+026A | ā = a+U+0304",
+   "as_printed": {
+    "vāˊyuk": "macron over a, not diaeresis",
+    "koaiˊñan": "ko- at its head, plain; glossed cry"
+   },
+   "second": {
+    "70": {
+     "read": "qoḷḷa",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "38": {
+     "read": "vāˊyuk",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "7": {
+     "read": "g̣alqaˊḷḷen",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "23": {
+     "read": "anqataiˊnetɪñ,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "54": {
+     "read": "g̣ayoˊlen. Yaˊxyax",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "87": {
+     "read": "miluˊtpil koaiˊñan.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "went to sea-limit, then reached. Gull other little hare cry.",
+   "second": {
+    "3": {
+     "read": "went to",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "35": {
+     "read": "then",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "58": {
+     "read": "Gull",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "88": {
+     "read": "little hare",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "Aˊñqan yawaˊyte g̣apaˊñvolen. Esg̣inaˊn aˊiñak g̣anapaˊnñolen. “Tuˊyi, čeˊqäk",
+   "native": "Aˊñqan yawaˊyte g̣apaˊñvolen Esg̣inaˊn aˊiñak g̣anapaˊnñolen Tuˊyi čeˊqäk",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | g̣ = g+U+0323 | č = c+U+030C | ä = a+U+0308",
+   "second": {
+    "70": {
+     "read": "g̣anapaˊnñolen.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "19": {
+     "read": "Aˊñqan yawaˊyte g̣apaˊñvolen.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "49": {
+     "read": "Ẹsg̣inaˊn aˊiñak",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "90": {
+     "read": "“Tuˊyi, čeˊqäk",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Tuˊyi": "ends in i; glossed you two, where 1-088 has Tuˊyu, you"
+   }
+  },
+  "17": {
+   "text": "Sea great distance (to) dry com- They (by) (to) dry (the sea) “You two, what for",
+   "second": {
+    "44": {
+     "read": "They",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "18": {
+   "text": "menced. crying commenced.",
+   "second": {
+    "28": {
+     "read": "menced. crying",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "nayavaˊñvotkɪnetɪk?” Eˊwan: “Muˊyi tnuˊtɪla tnutkaˊltɪsño nayavañˊvotkɪneˊmok.",
+   "native": "nayavaˊñvotkɪnetɪk Eˊwan Muˊyi tnuˊtɪla tnutkaˊltɪsño nayavañˊvotkɪneˊmok",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A",
+   "second": {
+    "22": {
+     "read": "nayavaˊñvotkɪnetɪk?” Eˊwan: “Muˊyi",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "72": {
+     "read": "tnuˊtɪla tnutkaˊltɪsño nayavañˊvotkɪneˊmok.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "Muˊyi": "ends in i; of two, where 1-088 has Muˊyu"
+   }
+  },
+  "20": {
+   "text": "used are?” Say: “We for swollen, for bandage on used are.",
+   "second": {
+    "23": {
+     "read": "Say:",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "swelling"
+  },
+  "22": {
+   "text": "Muˊyi mɪtaiñanvotkɪneˊmok, uˊiña annoˊtka!” Eˊwan: “Mɪnyaiˊtatɪk!” Nenayaiˊ-",
+   "native": "Muˊyi mɪtaiñanvotkɪneˊmok uˊiña annoˊtka Eˊwan Mɪnyaiˊtatɪk Nenayaiˊ-",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303",
+   "doubt": {
+    "Mɪnyaiˊtatɪk": "first vowel may be i"
+   },
+   "second": {
+    "76": {
+     "read": "“Mɪnyaiˊtatɪk!”",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "21": {
+     "read": "Muˊyi mɪtaiñanvotkɪneˊmok, uˊiña",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "54": {
+     "read": "annoˊtka!” Eˊwan:",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "94": {
+     "read": "Nenayaiˊ-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "We two together cry, not swells!” Says: “Shall take you two Carried them",
+   "second": {
+    "4": {
+     "read": "We two",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "31": {
+     "read": "cry, not",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "40": {
+     "read": "not",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "24": {
+   "text": "home!”"
+  },
+  "25": {
+   "text": "tatqenat ñaˊčit nenayaˊvaqenat kɪmiˊyñik tnutkaˊltisño. Nᴇnqäˊuqin tĭñuˊtɪk.",
+   "native": "tatqenat ñaˊčit nenayaˊvaqenat kɪmiˊyñik tnutkaˊltisño Nᴇnqäˊuqin tĭñuˊtɪk",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | č = c+U+030C | ɪ = U+026A | ᴇ = U+1D07 | ä = a+U+0308 | ĭ = i+U+0306",
+   "doubt": {
+    "Nᴇnqäˊuqin": "ᴇ may be plain capital E"
+   },
+   "second": {
+    "80": {
+     "read": "Nᴇnqäˊuqin",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "20": {
+     "read": "tatqenat ñaˊčit nenayaˊvaqenat",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "56": {
+     "read": "kɪmiˊyñik tnutkaˊltisño.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "94": {
+     "read": "tĭñuˊtɪk.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "two home these uses (on) son for bandage of Stopped swelling.",
+   "second": {
+    "22": {
+     "read": "uses",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "82": {
+     "read": "Stopped",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "93": {
+     "read": "swelling.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "27": {
+   "text": "two swelling.",
+   "second": {
+    "50": {
+     "read": "two swelling.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "Esg̣ɪnaˊn aiˊñak, tĭnoˊtg̣ɪsñɪn uˊiña amaiˊñatka. Am-aiñaˊnva tĭñoˊtg̣ɪsñɪn",
+   "native": "Esg̣ɪnaˊn aiˊñak tĭnoˊtg̣ɪsñɪn uˊiña amaiˊñatka Am-aiñaˊnva tĭñoˊtg̣ɪsñɪn",
+   "resolved": "g̣ = g+U+0323 | ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ĭ = i+U+0306",
+   "second": {
+    "32": {
+     "read": "tĭnoˊtg̣ɪsñɪn",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "91": {
+     "read": "tĭñoˊtg̣ɪsñɪn",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "11": {
+     "read": "Esg̣ɪnaˊn aiˊñak,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "61": {
+     "read": "uˊiña amaiˊñatka. Am-aiñaˊnva",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "29": {
+   "text": "They when cry, swelling not increases. All by means of crying swelling",
+   "second": {
+    "36": {
+     "read": "swelling not",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "30": {
+   "text": "nenmeleweˊtɪtkɪn. G̣emeˊḷeuḷin.",
+   "native": "nenmeleweˊtɪtkɪn G̣emeˊḷeuḷin",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ḷ = l+U+0323",
+   "second": {
+    "80": {
+     "read": "G̣emeˊḷeuḷin.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "28": {
+     "read": "nenmeleweˊtɪtkɪn.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "31": {
+   "text": "improves. Recovered."
+  },
+  "32": {
+   "text": "Free Translation."
+  },
+  "33": {
+   "text": "Creator’s and Mitiˊ’s son said, “My arm is swelling!” Then Creator said to his wife, “Mitiˊ,",
+   "native": "Mitiˊ Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "19": {
+     "read": "Mitiˊ’s",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "fetch my raven’s coat and my raven’s staff!” She brought them. Creator dressed himself and went"
+  },
+  "35": {
+   "text": "out to the sea, looked upon it, and went to the limit of it. There he met a couple, — a gull and"
+  },
+  "36": {
+   "text": "a little hare. Both were crying, and from their cry the tide became lower, and the shore com-"
+  },
+  "37": {
+   "text": "menced to dry. Creator asked them, “For what are you both used?” They answered, “We are"
+  },
+  "38": {
+   "text": "used for swollen men, — for a bandage on swelling. When we both cry together, the swelling ceases.”"
+  },
+  "39": {
+   "text": "Then Creator said, “I shall take you both home.” Then he carried them both home, and used"
+  },
+  "40": {
+   "text": "both for a bandage on his son’s swelling. From their cry, the swelling ceased to increase. Then,"
+  },
+  "41": {
+   "text": "all by means of their crying, the swelling improved, and Creator’s son recovered."
+  },
+  "42": {
+   "text": "When the patient is a woman, the beginning of the incantation is: “Daughter"
+  },
+  "43": {
+   "text": "of the Creator and Mitiˊ.” The Creator asks Mitiˊ for the coat and staff. The",
+   "native": "Mitiˊ Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "44": {
+   "text": "association in the text, of the idea that the crying of the gull and the hare"
+  },
+  "45": {
+   "text": "causes the tide to ebb and the swelling to go down, is interesting. The water"
+  }
+ }
+}

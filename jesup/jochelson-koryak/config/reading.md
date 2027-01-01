@@ -18,6 +18,7 @@ Russian. Rules marked * are how the editor keyed *The Chukchee*, by the same pri
 
 - **`ɪ` or `i`**: `ɪ` has a bar across its head and its foot, and no dot; `i` has its dot.
 - **`ᴀ`, `ᴇ`** are small capitals as tall as an `a`, inside or at the end of a word.
+- **`ɵ`** has a capital, `Ɵ`: a ring as tall as a capital with a bar inside, looking like a Greek theta (the editor).
 - **`g̣ ḷ ṛ`**: the dot stands under the letter, and the draft often drops it. The scan has specks of
   its own: one that sits off the letter's middle, or under a letter that takes no dot, is not type.
 - **`˙` is a raised dot after its letter**, and part of the word: `Quikɪnn˙aˊqu`.
@@ -36,7 +37,8 @@ Russian. Rules marked * are how the editor keyed *The Chukchee*, by the same pri
 - **A ditto mark is `“`**.*
 - **Degrees are `°`**, and the minutes after them `′` (U+2032): `61° 55′`.
 - **A museum number printed as a small fraction is keyed `(??/????)`**, whatever its digits: they are
-  read apart from the page.
+  read apart from the page. (Of Part II's running text they then go into the line, `70/3604`, in
+  brackets only where brackets are printed: the editor, 2026-12-31.)
 - A footnote's mark is a raised figure, `¹ ² ³`, tight against what it follows and with one space
   after it where it opens the note.
 - The running title and the page number are one line or two, as the boxes have them. Key what is in

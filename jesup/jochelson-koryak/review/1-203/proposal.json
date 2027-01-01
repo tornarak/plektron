@@ -1,0 +1,198 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "159",
+   "second": {
+    "50": {
+     "read": "159",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "2": {
+   "text": "something stirred in the bag, and a voice said, “I will.” The boys looked"
+  },
+  "3": {
+   "text": "into the bag, and saw that there was nothing but bones in it. Then they all"
+  },
+  "4": {
+   "text": "ran away home, and ceased to serve. Illaˊ ran from the storehouse; but he",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "ran away home, and ceased to serve. {Illa'} ran from the storehouse; but he"
+  },
+  "5": {
+   "text": "was caught on one of the posts by the opening in his trousers. Thus he was"
+  },
+  "6": {
+   "text": "hanging down. He cried to his mother, “Come out! a kala is moving on",
+   "native": "kala",
+   "as_typed": "hanging down. He cried to his mother, “Come out! a {kala} is moving on"
+  },
+  "7": {
+   "text": "the storehouse platform.” His mother came out, knocked Kĭluˊ over the fore-",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "the storehouse platform.” His mother came out, knocked {Ki)lu'} over the fore-"
+  },
+  "8": {
+   "text": "head with her cutting-board, and stunned her. She took Illaˊ down, and left",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "head with her cutting-board, and stunned her. She took {Illa'} down, and left"
+  },
+  "9": {
+   "text": "Kĭluˊ where she was.",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "{Ki)lu'} where she was."
+  },
+  "10": {
+   "text": "Emeˊmqut, who was outside, waited until Kɪluˊ recovered her senses, untied",
+   "native": "Emeˊmqut Kɪluˊ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "as_printed": {
+    "Kɪluˊ": "small capital ɪ, bars at head and foot, no dot, no breve"
+   },
+   "as_typed": "{Eme'mqut}, who was outside, waited until {?Ki_lu'} recovered her senses, untied",
+   "second": {
+    "57": {
+     "read": "Kɪluˊ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "11": {
+   "text": "the bag, and took her out. Then she broke in two, and the real, pretty"
+  },
+  "12": {
+   "text": "Kĭluˊ appeared. Emeˊmqut married her, and conducted her into the under-",
+   "native": "Kĭluˊ Emeˊmqut",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "{Ki)lu'} appeared. {Eme'mqut} married her, and conducted her into the under-"
+  },
+  "13": {
+   "text": "ground house."
+  },
+  "14": {
+   "text": "Envious-One learned about it, and said to his comrades who had been"
+  },
+  "15": {
+   "text": "serving with him, “I heard that Emeˊmqut took the bones which were moving",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "serving with him, “I heard that {Eme'mqut} took the bones which were moving"
+  },
+  "16": {
+   "text": "on the storehouse platform for his wife. Let us go and see.”"
+  },
+  "17": {
+   "text": "They all went. They arrived, and saw that Kĭluˊ was pretty, and was",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "They all went. They arrived, and saw that {Ki)lu'} was pretty, and was"
+  },
+  "18": {
+   "text": "sitting with Emeˊmqut. Envious-One said to him, “There was nothing but",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "sitting with {Eme'mqut}. Envious-One said to him, “There was nothing but"
+  },
+  "19": {
+   "text": "bones in that bag. Did you really take them for your wife?” — “Yes, I took"
+  },
+  "20": {
+   "text": "them,” Emeˊmqut replied. “And now see what kind of bones they are!”",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "them,” {Eme'mqut} replied. “And now see what kind of bones they are!”"
+  },
+  "21": {
+   "text": "Soon a son was born to Emeˊmqut. They named him Self-created (Tom-",
+   "native": "Emeˊmqut Tom-",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "Soon a son was born to {Eme'mqut}. They named him Self-created (Tom-"
+  },
+  "22": {
+   "text": "woˊg̣et). Then Sun-Man and his wife came to visit them. Thus they lived",
+   "native": "woˊg̣et",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA",
+   "as_typed": "{?wo'g.et}). Then Sun-Man and his wife came to visit them. Thus they lived"
+  },
+  "23": {
+   "text": "together. Toward winter they would move away to the Sun settlement, and"
+  },
+  "24": {
+   "text": "in the spring they would come back to Creator’s village. That’s all."
+  },
+  "25": {
+   "text": "Told by Aˊvvač, a Reindeer Koryak woman, in camp on",
+   "native": "Aˊvvač",
+   "resolved": "č = c+U+030C | ˊ = U+02CA",
+   "as_typed": "Told by {?A'vvac^}, a Reindeer Koryak woman, in camp on"
+  },
+  "26": {
+   "text": "Kilimadja River, April 20, 1901.",
+   "native": "Kilimadja",
+   "as_typed": "{?Kilimadja} River, April 20, 1901."
+  },
+  "27": {
+   "text": "20. Creator and Mitiˊ.",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "20. Creator and {Miti'}."
+  },
+  "28": {
+   "text": "It was at the time when Self-created (Tomwoˊg̣et), the father of Creator",
+   "native": "Tomwoˊg̣et",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA",
+   "as_typed": "It was at the time when Self-created ({?Tomwo'g.et}), the father of Creator"
+  },
+  "29": {
+   "text": "(Tenantoˊmwᴀn), lived. His wife’s name was Haˊna. Creator had just been",
+   "native": "Tenantoˊmwᴀn Haˊna",
+   "resolved": "ᴀ = U+1D00 | ˊ = U+02CA",
+   "as_typed": "({Tenanto'mwa_n}), lived. His wife’s name was {?Ha'na}. Creator had just been"
+  },
+  "30": {
+   "text": "born to them. When summer came, many Reindeer people moved over to"
+  },
+  "31": {
+   "text": "them; and they, together with Self-created, went in a skin boat to sea. They"
+  },
+  "32": {
+   "text": "caught a whale, took it home, cut it up, divided it among themselves, and"
+  },
+  "33": {
+   "text": "put the meat into the storehouse. When fall came, the Reindeer people left,"
+  },
+  "34": {
+   "text": "and Self-created celebrated the whale feast. But he could not send the whale"
+  },
+  "35": {
+   "text": "home: the whale did not wish to go.¹ “We are going to die,” said Self-created."
+  },
+  "36": {
+   "text": "He and his wife deserted their underground house, and ran away, leaving little"
+  },
+  "37": {
+   "text": "Creator alone, after having put a bow and arrows into his hands. Self-created"
+  },
+  "38": {
+   "text": "also left near Creator a piece of meat of a mountain-buck, into which he had"
+  },
+  "39": {
+   "text": "¹ This is ascertained during the ceremony of equipping the whale, by means of divination and interpre-"
+  },
+  "40": {
+   "text": "tation of signs (see pp. 73-76)."
+  }
+ }
+}

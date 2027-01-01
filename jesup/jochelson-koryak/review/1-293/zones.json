@@ -1,0 +1,10 @@
+{"ref": "1-293",
+ "reviewed": {"file": "mz/zones/koryak-1-293.xml", "bands_sha256": "d3f6e9b96e473474a3cd6c1679e5d9acf2e26d7e41213d890397a7061b5c7ac6",
+              "lines_sha256": "9f8b7e0fe7c5e36b57933b022c6ce7a96aa517cf318d2ca30da422d97921d0aa"},
+ "bands": 7,
+ "edits": [
+   {"op": "drop-line", "line": 8, "why": "line 8's box holds only a thin curved fleck in the margin left of the paragraph indent, not printed type (the printed comma on line 9.1 is far heavier); the machine read this speck as \"2\""},
+   {"op": "omit", "x0": 1316, "y0": 2012, "x1": 1362, "y1": 2095, "why": "smudge/fleck on bare paper before the indented paragraph that opens at line 9, no type"}
+ ],
+ "notes": [],
+ "questions": []}

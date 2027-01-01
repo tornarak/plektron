@@ -1,0 +1,379 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-046.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-046.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-046" HPOS="1400" VPOS="1054" WIDTH="3554" HEIGHT="5283"><TextLine ID="mz_1-046_l1" HPOS="1429" VPOS="1054" WIDTH="137" HEIGHT="116" BASELINE="1433 1137 1566 1145" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1479 1054 1433 1066 1433 1137 1429 1162 1558 1170 1566 1145 1566 1075 1516 1054 1479 1054"/>
+                        </Shape>
+                        <String CONTENT="28"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l2" HPOS="2558" VPOS="1070" WIDTH="1221" HEIGHT="109" BASELINE="2558 1141 3779 1141" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3770 1070 2558 1070 2558 1141 2558 1179 3779 1179 3779 1141 3779 1083 3770 1070"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l3" HPOS="1420" VPOS="1266" WIDTH="3525" HEIGHT="138" BASELINE="1425 1350 4945 1358" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4879 1279 4837 1279 4812 1279 4770 1291 4479 1270 4475 1270 4375 1291 4108 1270 4104 1270 3941 1291 3879 1270 3875 1270 3870 1270 3866 1270 3800 1295 3300 1295 3183 1266 3179 1266 3079 1287 2887 1266 2883 1266 2879 1266 2816 1287 2650 1266 2645 1266 2508 1291 2295 1291 2262 1266 2258 1266 2254 1266 2250 1266 2245 1266 2200 1287 2125 1266 2120 1266 2116 1266 1425 1283 1425 1350 1420 1370 1508 1400 1512 1400 1516 1400 1683 1379 2020 1400 2025 1400 2204 1379 2695 1400 2700 1400 2704 1400 2791 1379 2954 1400 2958 1400 3062 1379 3225 1400 3229 1400 4429 1383 4662 1404 4666 1404 4941 1379 4945 1358 4945 1295 4883 1279 4879 1279"/>
+                        </Shape>
+                        <String CONTENT="when it is night here. They sleep when we are awake. When visiting the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l4" HPOS="1420" VPOS="1395" WIDTH="3530" HEIGHT="130" BASELINE="1425 1466 4950 1475" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1425 1466 1420 1495 1654 1520 1658 1520 3158 1504 3183 1525 3187 1525 3191 1525 3195 1525 4945 1504 4950 1475 4945 1404 1425 1395 1425 1466"/>
+                        </Shape>
+                        <String CONTENT="houses to cause diseases and to kill people, they enter from under ground"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l5" HPOS="1416" VPOS="1537" WIDTH="3538" HEIGHT="88" BASELINE="1416 1595 4954 1595" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 1550 1416 1595 1416 1625 4954 1625 4954 1595 4933 1537 1420 1537 1416 1550"/>
+                        </Shape>
+                        <String CONTENT="through the hearth-fire, and return the same way. It happens at times that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l6" HPOS="1416" VPOS="1633" WIDTH="3529" HEIGHT="121" BASELINE="1416 1716 4945 1716" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 1716 1416 1745 4941 1754 4945 1716 4945 1658 3908 1633 3904 1633 3900 1633 3895 1633 3862 1654 3783 1633 3779 1633 3775 1633 3770 1633 3766 1633 3737 1658 3508 1658 3333 1633 3329 1633 3325 1633 3320 1633 3287 1658 2945 1658 2754 1633 2750 1633 2745 1633 2741 1633 2712 1658 2462 1658 2387 1633 2383 1633 2379 1633 2191 1654 2112 1633 2108 1633 2104 1633 1904 1654 1829 1633 1825 1633 1820 1633 1633 1654 1454 1633 1450 1633 1445 1633 1441 1633 1416 1650 1416 1716"/>
+                        </Shape>
+                        <String CONTENT="they steal people, and carry them away. They are invisible to human beings,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l7" HPOS="1416" VPOS="1775" WIDTH="3534" HEIGHT="91" BASELINE="1416 1833 4950 1833" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 1833 1416 1866 4950 1866 4950 1833 4950 1775 1416 1775 1416 1833"/>
+                        </Shape>
+                        <String CONTENT="and are capable of changing their size. They are sometimes so numerous in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l8" HPOS="1416" VPOS="1866" WIDTH="3538" HEIGHT="138" BASELINE="1420 1954 4954 1945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 1954 1420 1979 3091 2004 3095 2004 3325 1979 3541 2000 3545 2000 3645 1979 4066 2000 4070 2000 4516 1979 4620 2000 4625 2000 4920 1995 4925 1995 4929 1995 4954 1975 4954 1945 4933 1891 4604 1891 4570 1866 4566 1866 4562 1866 4558 1866 4554 1866 4512 1887 4462 1866 4458 1866 4454 1866 4233 1891 3816 1891 3787 1866 3783 1866 3779 1866 3775 1866 3495 1887 3270 1866 3266 1866 3141 1891 3025 1870 3020 1870 3016 1870 2937 1891 2662 1870 2658 1870 2654 1870 2587 1895 2408 1895 2379 1870 2375 1870 2370 1870 2366 1870 2362 1870 2287 1891 2116 1870 2112 1870 2108 1870 2029 1891 1966 1870 1962 1870 1958 1870 1787 1891 1416 1879 1420 1954"/>
+                        </Shape>
+                        <String CONTENT="houses, that they sit on the people, and fill up all corners. With hammers"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l9" HPOS="1416" VPOS="1987" WIDTH="3529" HEIGHT="121" BASELINE="1420 2075 4945 2066" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 2075 1420 2108 4941 2104 4945 2066 4937 2012 4708 1987 4704 1987 4700 1987 4695 1987 4666 2012 4491 2012 4445 1987 4441 1987 4437 1987 4433 1987 4375 2008 4320 1987 4316 1987 4312 1987 4191 2008 4150 1987 4145 1987 4141 1987 4033 2008 3962 1987 3958 1987 3954 1987 3950 1987 3945 1987 3916 2012 3695 2012 3587 1987 3583 1987 3475 2008 3416 1987 3412 1987 3408 1987 3404 1987 3333 2008 3237 1987 3233 1987 3083 2012 3054 1991 3050 1991 3045 1991 3041 1991 3037 1991 2975 2012 2620 1991 2616 1991 2375 2012 2345 1991 2341 1991 2337 1991 1895 1991 1891 1991 1887 1991 1833 2012 1550 1991 1545 1991 1416 2016 1420 2075"/>
+                        </Shape>
+                        <String CONTENT="and axes they knock people over their heads, thus causing headaches. They"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l10" HPOS="1425" VPOS="2112" WIDTH="3525" HEIGHT="113" BASELINE="1425 2195 4950 2195" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1425 2195 1425 2225 4950 2225 4950 2195 4950 2133 4858 2112 4854 2112 4850 2112 4845 2112 4779 2133 4700 2112 4695 2112 4691 2112 4687 2112 4629 2133 4583 2112 4579 2112 4575 2112 4420 2133 4333 2112 4329 2112 4325 2112 4116 2137 3675 2137 3629 2112 3625 2112 3325 2112 3320 2112 3316 2112 3312 2112 3283 2133 3095 2112 3091 2112 3087 2112 3029 2133 2837 2112 2833 2112 2700 2133 1425 2116 1425 2195"/>
+                        </Shape>
+                        <String CONTENT="bite, and cause swellings. They shoot invisible arrows, which stick in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l11" HPOS="1416" VPOS="2241" WIDTH="3529" HEIGHT="104" BASELINE="1420 2316 4945 2308" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 2316 1420 2345 4941 2337 4945 2308 4937 2250 1416 2241 1420 2316"/>
+                        </Shape>
+                        <String CONTENT="body, causing death, if a shaman does not pull them out in time. The kalau"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l12" HPOS="1420" VPOS="2375" WIDTH="3530" HEIGHT="91" BASELINE="1420 2433 4950 2433" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 2433 1420 2466 4950 2466 4950 2433 4950 2375 1420 2375 1420 2433"/>
+                        </Shape>
+                        <String CONTENT="tear out pieces of flesh from people, thus causing sores and wounds to form"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l13" HPOS="1416" VPOS="2466" WIDTH="742" HEIGHT="117" BASELINE="1416 2550 2158 2550" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 2550 1416 2583 2158 2583 2158 2550 2158 2491 1970 2466 1966 2466 1962 2466 1891 2487 1845 2466 1841 2466 1837 2466 1833 2466 1791 2487 1733 2466 1729 2466 1725 2466 1720 2466 1679 2487 1629 2466 1625 2466 1620 2466 1616 2466 1612 2466 1583 2491 1416 2491 1416 2550"/>
+                        </Shape>
+                        <String CONTENT="on their bodies."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l14" HPOS="1620" VPOS="2604" WIDTH="3330" HEIGHT="96" BASELINE="1625 2666 4950 2675" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1625 2666 1620 2691 4941 2700 4950 2675 4945 2612 1625 2604 1625 2666"/>
+                        </Shape>
+                        <String CONTENT="Other kalau live on the earth, toward the west, where the sun sets, on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l15" HPOS="1412" VPOS="2708" WIDTH="3538" HEIGHT="129" BASELINE="1416 2795 4950 2783" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 2795 1416 2825 3766 2837 3770 2837 3775 2837 3779 2837 3816 2816 4945 2816 4950 2783 4941 2725 2595 2708 2591 2708 2454 2729 1450 2712 1445 2712 1441 2712 1437 2712 1412 2725 1416 2795"/>
+                        </Shape>
+                        <String CONTENT="the borders of the Koryak country. They are thus identified with the dark-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l16" HPOS="1400" VPOS="2825" WIDTH="3550" HEIGHT="133" BASELINE="1404 2912 4950 2904" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 2912 1404 2941 4879 2958 4883 2958 4887 2958 4950 2933 4950 2904 4941 2850 4841 2825 4837 2825 4833 2825 4750 2845 4625 2825 4620 2825 4616 2825 4570 2850 4091 2850 4033 2825 4029 2825 4025 2825 4020 2825 3950 2845 3879 2825 3875 2825 3870 2825 3745 2845 3679 2825 3675 2825 3670 2825 3666 2825 3662 2825 3633 2845 3470 2825 3466 2825 3312 2845 3175 2825 3170 2825 3166 2825 3162 2825 3116 2850 1712 2829 1708 2829 1400 2854 1404 2912"/>
+                        </Shape>
+                        <String CONTENT="ness of night. They live in villages, whence they invade the camps and settle-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l17" HPOS="1412" VPOS="2950" WIDTH="3538" HEIGHT="133" BASELINE="1416 3033 4950 3025" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 3033 1416 3062 2200 3062 2258 3083 2262 3083 2266 3083 2795 3062 2958 3083 2962 3083 3220 3058 4037 3058 4083 3079 4087 3079 4091 3079 4095 3079 4141 3058 4491 3079 4495 3079 4500 3079 4541 3058 4616 3079 4620 3079 4625 3079 4629 3079 4679 3058 4704 3079 4708 3079 4712 3079 4716 3083 4912 3083 4912 3079 4916 3079 4920 3079 4950 3054 4950 3025 4941 2970 3183 2950 3179 2950 3175 2950 3108 2970 1620 2954 1616 2954 1412 2975 1416 3033"/>
+                        </Shape>
+                        <String CONTENT="ments of man. Their mere approach to a settlement is enough to cause"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l18" HPOS="1416" VPOS="3066" WIDTH="3525" HEIGHT="129" BASELINE="1416 3150 4941 3158" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 3150 1416 3195 4937 3195 4941 3158 4937 3095 4391 3070 4387 3070 3570 3091 3504 3070 3500 3070 3495 3070 3491 3070 3445 3095 3212 3095 3179 3066 3175 3066 3170 3066 3166 3066 3162 3066 3100 3087 3066 3066 3062 3066 3058 3066 3054 3066 2945 3087 2841 3066 2837 3066 2833 3066 2779 3087 2720 3066 2716 3066 2520 3066 2516 3066 2512 3066 2508 3066 2479 3087 2358 3066 2354 3066 2350 3066 2287 3087 2216 3066 2212 3066 2208 3066 2104 3091 1712 3091 1675 3066 1670 3066 1666 3066 1662 3066 1416 3083 1416 3150"/>
+                        </Shape>
+                        <String CONTENT="people to get ill, for “their breath is as poisonous as nux vomica.” Thus,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l19" HPOS="1420" VPOS="3183" WIDTH="3530" HEIGHT="133" BASELINE="1425 3266 4950 3275" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1425 3266 1420 3300 1445 3316 1450 3316 1454 3316 1458 3316 4945 3300 4950 3275 4945 3212 4650 3212 4620 3187 4616 3187 4612 3187 4608 3187 4604 3187 4550 3212 4229 3212 4191 3187 4187 3187 4183 3187 4179 3187 4175 3187 4108 3208 4079 3187 4075 3187 4070 3187 4066 3187 4062 3187 4016 3208 3920 3187 3916 3187 3762 3208 3687 3187 3683 3187 3679 3187 3562 3208 3395 3187 3391 3187 3387 3187 3337 3208 3295 3187 3291 3187 3287 3187 3283 3187 3191 3208 2766 3208 2733 3183 2729 3183 2725 3183 2720 3183 2716 3183 2670 3204 2495 3183 2491 3183 2304 3204 2187 3183 2183 3183 2179 3183 2116 3204 1937 3183 1933 3183 1929 3183 1862 3204 1812 3183 1808 3183 1804 3183 1425 3200 1425 3266"/>
+                        </Shape>
+                        <String CONTENT="when Big-Raven’s children began to ail, he said, “The kalau must be near"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l20" HPOS="1416" VPOS="3320" WIDTH="3538" HEIGHT="121" BASELINE="1420 3395 4954 3387" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 3395 1420 3420 1520 3441 1525 3441 1529 3441 1575 3420 2545 3420 2754 3441 2758 3441 2937 3420 4950 3420 4954 3387 4933 3325 1416 3320 1420 3395"/>
+                        </Shape>
+                        <String CONTENT="by.” Their arrows are supplied with mouths, and they can be shot without"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l21" HPOS="1420" VPOS="3454" WIDTH="3530" HEIGHT="87" BASELINE="1420 3512 4950 3512" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 3512 1420 3541 4950 3541 4950 3512 4950 3454 1420 3454 1420 3512"/>
+                        </Shape>
+                        <String CONTENT="the use of a bow, and fly wherever they are sent. They enter the houses"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l22" HPOS="1416" VPOS="3541" WIDTH="3534" HEIGHT="142" BASELINE="1420 3633 4950 3625" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 3633 1420 3662 2437 3683 2441 3683 3104 3662 3175 3683 3179 3683 3183 3683 3187 3683 3191 3683 3229 3658 4029 3658 4058 3679 4062 3679 4066 3679 4070 3679 4945 3658 4950 3625 4941 3566 4708 3541 4704 3541 4700 3541 4695 3541 4666 3566 4333 3566 4241 3541 4237 3541 4233 3541 4229 3541 4162 3562 4062 3541 4058 3541 3954 3562 3900 3541 3895 3541 3891 3541 3887 3541 3883 3541 3858 3562 3808 3541 3804 3541 3800 3541 3545 3562 3495 3541 3491 3541 3487 3541 3483 3541 3433 3562 3383 3541 3379 3541 3375 3541 3175 3566 2979 3545 2975 3545 2970 3545 2904 3566 2237 3545 2233 3545 2083 3566 2054 3545 2050 3545 2045 3545 1791 3545 1787 3545 1783 3545 1720 3566 1612 3545 1608 3545 1604 3545 1600 3545 1570 3566 1500 3545 1495 3545 1491 3545 1487 3545 1416 3570 1420 3633"/>
+                        </Shape>
+                        <String CONTENT="of the Reindeer Koryak from above, and those of the Maritime people by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l23" HPOS="1416" VPOS="3683" WIDTH="3534" HEIGHT="112" BASELINE="1420 3741 4950 3750" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 3741 1416 3770 1633 3795 1637 3795 4945 3779 4950 3750 4945 3691 1420 3683 1420 3741"/>
+                        </Shape>
+                        <String CONTENT="descending along the back of the ladder. Sometimes these kalau appear in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l24" HPOS="1425" VPOS="3787" WIDTH="3525" HEIGHT="117" BASELINE="1425 3870 4950 3870" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1425 3870 1425 3904 4950 3904 4950 3870 4950 3812 4850 3787 4845 3787 4841 3787 4783 3808 4266 3787 4262 3787 4012 3808 3954 3787 3950 3787 3945 3787 3941 3787 3937 3787 3904 3812 3595 3812 3529 3787 3525 3787 3520 3787 3516 3787 3470 3808 3366 3787 3362 3787 3358 3787 3279 3808 3225 3787 3220 3787 3216 3787 3079 3808 2945 3787 2941 3787 2762 3808 2662 3787 2658 3787 2529 3808 2454 3787 2450 3787 2445 3787 2441 3787 2437 3787 2404 3808 2304 3787 2300 3787 2295 3787 2245 3812 1858 3812 1791 3787 1787 3787 1783 3787 1779 3787 1700 3808 1491 3787 1487 3787 1483 3787 1425 3808 1425 3870"/>
+                        </Shape>
+                        <String CONTENT="visible form, as animals. Some Koryak, for instance, in speaking about the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l25" HPOS="1412" VPOS="3904" WIDTH="3542" HEIGHT="121" BASELINE="1416 3995 4954 3983" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1416 3995 1416 4025 4950 4012 4954 3983 4929 3920 4083 3904 4079 3904 4075 3904 4070 3904 4041 3925 3712 3908 3708 3908 3558 3929 3487 3908 3483 3908 3479 3908 3145 3929 2945 3908 2941 3908 2937 3908 2870 3929 1929 3912 1925 3912 1820 3933 1520 3912 1516 3912 1512 3912 1412 3937 1416 3995"/>
+                        </Shape>
+                        <String CONTENT="epidemic of measles of 1900, which exterminated a considerable number of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l26" HPOS="1420" VPOS="4029" WIDTH="3534" HEIGHT="116" BASELINE="1420 4112 4954 4112" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 4112 1420 4145 4954 4145 4954 4112 4933 4033 4925 4029 4920 4029 4916 4029 4912 4029 4908 4029 4862 4054 4595 4054 4566 4029 4562 4029 4558 4029 4554 4029 4375 4050 4170 4029 4166 4029 4162 4029 4120 4050 4075 4029 4070 4029 4066 4029 4062 4029 3975 4050 3912 4029 3908 4029 3904 4029 3762 4050 3691 4029 3687 4029 3683 4029 3458 4050 3337 4029 3333 4029 3187 4050 2920 4029 2916 4029 2912 4029 2829 4050 2533 4029 2529 4029 2525 4029 2445 4050 2341 4029 2337 4029 2333 4029 2329 4029 2300 4050 2237 4029 2233 4029 2229 4029 2095 4050 1637 4029 1633 4029 1629 4029 1566 4050 1466 4029 1462 4029 1458 4029 1420 4045 1420 4112"/>
+                        </Shape>
+                        <String CONTENT="the inhabitants of the Gishiga district, told me that the kalau which caused"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l27" HPOS="1416" VPOS="4162" WIDTH="3529" HEIGHT="100" BASELINE="1420 4225 4945 4233" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 4225 1416 4254 4937 4262 4945 4233 4941 4170 1420 4162 1420 4225"/>
+                        </Shape>
+                        <String CONTENT="the epidemic came running from the direction of sunset in the guise of colts."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l28" HPOS="1420" VPOS="4275" WIDTH="3530" HEIGHT="104" BASELINE="1425 4345 4950 4354" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1425 4345 1420 4370 4941 4379 4950 4354 4945 4291 1425 4275 1425 4345"/>
+                        </Shape>
+                        <String CONTENT="This particular idea can be explained by the fact that the measles had been"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l29" HPOS="1420" VPOS="4391" WIDTH="3530" HEIGHT="113" BASELINE="1425 4462 4950 4475" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1425 4462 1420 4491 4941 4504 4950 4475 4945 4400 1425 4391 1425 4462"/>
+                        </Shape>
+                        <String CONTENT="brought to the country by the Russians, hence the kala of that disease assumed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l30" HPOS="1420" VPOS="4508" WIDTH="3525" HEIGHT="125" BASELINE="1420 4591 4945 4591" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 4591 1420 4616 4941 4633 4945 4591 4945 4533 4812 4508 4808 4508 4804 4508 4745 4529 4666 4508 4662 4508 4658 4508 4654 4508 4604 4529 4437 4508 4433 4508 4233 4529 4095 4508 4091 4508 4087 4508 4033 4529 3800 4508 3795 4508 3791 4508 3750 4529 3704 4508 3700 4508 3695 4508 3600 4529 3545 4508 3541 4508 3537 4508 3533 4508 3483 4529 3320 4508 3316 4508 2987 4529 2904 4508 2900 4508 2895 4508 2795 4529 2583 4508 2579 4508 2425 4529 2100 4508 2095 4508 2000 4529 1933 4508 1929 4508 1925 4508 1812 4529 1637 4508 1633 4508 1629 4508 1566 4529 1466 4508 1462 4508 1458 4508 1420 4525 1420 4591"/>
+                        </Shape>
+                        <String CONTENT="the form of a Russian animal. In one tale¹ the kala is described as having"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l31" HPOS="1416" VPOS="4625" WIDTH="3534" HEIGHT="137" BASELINE="1420 4716 4950 4708" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 4716 1420 4741 2479 4741 2650 4762 2654 4762 2783 4741 2983 4762 2987 4762 2991 4762 3041 4741 4945 4741 4950 4708 4937 4633 3325 4645 3183 4625 3179 4625 3175 4625 3108 4650 2783 4629 2779 4629 2775 4629 2720 4650 2654 4629 2650 4629 2645 4629 2641 4629 2591 4650 2516 4629 2512 4629 2508 4629 2345 4650 2266 4629 2262 4629 2258 4629 2083 4650 1912 4629 1908 4629 1904 4629 1845 4650 1550 4629 1545 4629 1416 4654 1420 4716"/>
+                        </Shape>
+                        <String CONTENT="a human face and a dog’s body. They appear frequently in the guise of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l32" HPOS="1420" VPOS="4745" WIDTH="1555" HEIGHT="117" BASELINE="1420 4829 2975 4829" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 4829 1420 4862 2975 4862 2975 4829 2975 4766 2904 4745 2900 4745 2895 4745 2891 4745 2841 4766 2725 4745 2720 4745 2716 4745 2670 4766 2650 4745 2645 4745 2641 4745 2637 4745 2633 4745 2583 4766 2462 4745 2458 4745 2454 4745 2383 4766 2250 4745 2245 4745 2087 4766 1900 4745 1895 4745 1891 4745 1833 4766 1812 4745 1808 4745 1804 4745 1800 4745 1795 4745 1745 4766 1420 4762 1420 4829"/>
+                        </Shape>
+                        <String CONTENT="human beings with pointed heads."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l33" HPOS="1629" VPOS="4875" WIDTH="3325" HEIGHT="120" BASELINE="1633 4945 4954 4954" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1633 4945 1629 4979 1654 4995 1658 4995 1662 4995 1666 4995 4950 4979 4954 4954 4941 4879 1633 4875 1633 4945"/>
+                        </Shape>
+                        <String CONTENT="In some myths relating to the kalau, they appear, not as supernatural"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l34" HPOS="1416" VPOS="4995" WIDTH="3534" HEIGHT="105" BASELINE="1420 5062 4950 5070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 5062 1416 5091 4941 5100 4950 5070 4945 5012 1420 4995 1420 5062"/>
+                        </Shape>
+                        <String CONTENT="beings, but as common cannibals, longing for human flesh, and with a ravenous"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l35" HPOS="1416" VPOS="5104" WIDTH="3529" HEIGHT="116" BASELINE="1420 5195 4945 5187" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 5195 1420 5220 4941 5212 4945 5187 4937 5125 3270 5104 3266 5104 3154 5125 1666 5108 1662 5108 1416 5129 1420 5195"/>
+                        </Shape>
+                        <String CONTENT="appetite. They resemble in this respect the malevolent beings of the Yukaghir"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l36" HPOS="1425" VPOS="5216" WIDTH="3520" HEIGHT="125" BASELINE="1425 5312 4945 5312" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1425 5312 1425 5341 4945 5341 4945 5312 4945 5245 4754 5245 4725 5220 4720 5220 4716 5220 4712 5220 4708 5220 4704 5220 4679 5241 4645 5216 4641 5216 4637 5216 4633 5216 4629 5216 4533 5241 4033 5216 4029 5216 3850 5241 3558 5220 3554 5220 3550 5220 3545 5220 3516 5245 3300 5245 3266 5220 3262 5220 3258 5220 3254 5220 3250 5220 3195 5241 3145 5216 3141 5216 3137 5216 3133 5216 3129 5216 3091 5241 2870 5216 2866 5216 2766 5237 2666 5216 2662 5216 2658 5216 2654 5216 2612 5245 2479 5245 2433 5216 2429 5216 2425 5216 2120 5216 2116 5216 2112 5216 2045 5241 1954 5216 1950 5216 1945 5216 1941 5216 1937 5216 1895 5241 1791 5216 1787 5216 1783 5216 1779 5216 1712 5241 1670 5216 1666 5216 1662 5216 1658 5216 1654 5216 1650 5216 1616 5241 1537 5220 1533 5220 1529 5220 1425 5241 1425 5312"/>
+                        </Shape>
+                        <String CONTENT="called Mythical-Old-Man (Čuˊoleǰi-Poˊḷut) or Mythical-Old-Woman (Čuˊoleǰi-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l37" HPOS="1425" VPOS="5341" WIDTH="3516" HEIGHT="134" BASELINE="1429 5429 4941 5437" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1429 5429 1425 5454 1458 5475 1462 5475 1466 5475 1470 5475 4937 5470 4941 5437 4941 5370 4895 5345 4891 5345 4570 5345 4566 5345 4562 5345 4558 5345 4533 5366 4470 5345 4466 5345 4462 5345 4220 5366 3891 5345 3887 5345 3883 5345 3825 5366 3412 5345 3408 5345 3404 5345 3400 5345 3366 5366 3316 5345 3312 5345 3308 5345 3304 5345 3229 5366 3191 5341 3187 5341 3183 5341 3179 5341 3025 5362 2891 5341 2887 5341 2775 5362 2666 5341 2662 5341 2658 5341 2591 5362 2525 5341 2520 5341 2516 5341 2512 5341 2454 5362 2300 5341 2295 5341 2291 5341 2204 5362 2179 5341 2175 5341 2170 5341 2166 5341 2162 5341 2070 5362 1970 5341 1966 5341 1962 5341 1883 5362 1429 5350 1429 5429"/>
+                        </Shape>
+                        <String CONTENT="Teriˊke). Cannibalism, in the tales of the kalau, is at times so vividly depicted,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l38" HPOS="1420" VPOS="5466" WIDTH="2750" HEIGHT="113" BASELINE="1420 5550 4170 5550" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 5550 1420 5579 4170 5579 4170 5550 4170 5487 4100 5466 4095 5466 4091 5466 4087 5466 4016 5487 3995 5470 3995 5466 3991 5466 3987 5466 3983 5466 3875 5487 2854 5466 2850 5466 2845 5466 2775 5487 2662 5466 2658 5466 2654 5466 2579 5487 2429 5466 2425 5466 2420 5466 2416 5466 2391 5491 1995 5491 1920 5466 1916 5466 1912 5466 1745 5487 1691 5466 1687 5466 1683 5466 1679 5466 1616 5487 1470 5466 1466 5466 1462 5466 1420 5487 1420 5550"/>
+                        </Shape>
+                        <String CONTENT="that the tales appear like descriptions of tribes of cannibals."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l39" HPOS="1629" VPOS="5595" WIDTH="3316" HEIGHT="117" BASELINE="1633 5662 4945 5675" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1633 5662 1629 5695 1654 5712 1658 5712 1662 5712 1666 5712 4941 5700 4945 5675 4941 5612 1633 5595 1633 5662"/>
+                        </Shape>
+                        <String CONTENT="Big-Raven and his children wage a constant war against the kalau. At"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l40" HPOS="1420" VPOS="5729" WIDTH="3521" HEIGHT="91" BASELINE="1420 5787 4941 5787" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 5787 1420 5820 4941 5820 4941 5787 4941 5729 1420 5729 1420 5787"/>
+                        </Shape>
+                        <String CONTENT="one time his children and he himself were first eaten by them, and then"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l41" HPOS="1416" VPOS="5820" WIDTH="3525" HEIGHT="134" BASELINE="1420 5908 4941 5900" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1420 5908 1420 5937 4904 5954 4908 5954 4912 5954 4916 5954 4941 5933 4941 5900 4937 5845 4841 5820 4837 5820 4833 5820 4829 5820 4825 5820 4791 5841 4637 5820 4633 5820 4629 5820 4566 5841 4329 5820 4325 5820 4133 5841 4104 5820 4100 5820 4095 5820 3795 5820 3791 5820 3566 5841 3508 5820 3504 5820 3500 5820 3495 5820 3429 5841 3045 5825 3041 5825 3037 5825 2987 5845 2787 5825 2783 5825 2479 5845 2445 5825 2441 5825 2437 5825 2025 5825 2020 5825 2016 5825 1933 5845 1566 5825 1562 5825 1416 5850 1420 5908"/>
+                        </Shape>
+                        <String CONTENT="revived by shamanistic exercises of the members of Big-Raven’s family who"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l42" HPOS="1420" VPOS="5954" WIDTH="3521" HEIGHT="121" BASELINE="1425 6020 4941 6033" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1425 6020 1420 6062 1437 6075 1441 6075 1445 6075 1450 6075 4937 6062 4941 6033 4937 5958 1425 5954 1425 6020"/>
+                        </Shape>
+                        <String CONTENT="had remained alive. According to mythology, the kalau are coarse, stupid"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-046_l43" HPOS="3000" VPOS="6216" WIDTH="366" HEIGHT="121" BASELINE="3004 6275 3366 6287" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3004 6275 3000 6300 3141 6333 3145 6333 3150 6333 3220 6312 3245 6333 3245 6337 3250 6337 3254 6337 3258 6337 3362 6312 3366 6287 3366 6229 3004 6216 3004 6275"/>
+                        </Shape>
+                        <String CONTENT="¹ Tale 43."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

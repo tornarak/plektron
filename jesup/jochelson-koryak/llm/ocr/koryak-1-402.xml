@@ -1,0 +1,419 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-402.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-402.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-402" HPOS="1266" VPOS="1058" WIDTH="3546" HEIGHT="5267"><TextLine ID="mz_1-402_l2" HPOS="1295" VPOS="1058" WIDTH="180" HEIGHT="125" BASELINE="1304 1162 1475 1154" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 1162 1304 1183 1470 1175 1475 1154 1462 1058 1295 1070 1304 1162"/>
+                        </Shape>
+                        <String CONTENT="358"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l1" HPOS="2420" VPOS="1062" WIDTH="1230" HEIGHT="113" BASELINE="2425 1137 3650 1129" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3629 1079 3600 1062 2420 1066 2420 1070 2425 1137 2425 1175 3645 1166 3650 1129 3641 1083 3629 1079"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l3" HPOS="1270" VPOS="1262" WIDTH="3521" HEIGHT="125" BASELINE="1275 1358 4791 1341" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4770 1300 4729 1300 4687 1295 4645 1295 4604 1291 4562 1291 4520 1287 4479 1287 4437 1287 4395 1283 4354 1283 4312 1279 4270 1279 4245 1275 3075 1262 3070 1262 3066 1262 3062 1262 3020 1287 2920 1266 2916 1266 2745 1287 2716 1266 2712 1266 2708 1266 2412 1266 2408 1266 2404 1266 2350 1287 2237 1266 2233 1266 2229 1266 2141 1291 2070 1270 2066 1270 2062 1270 2058 1270 2054 1270 2020 1295 1270 1295 1275 1358 1275 1387 4787 1370 4791 1341 4783 1300 4770 1300"/>
+                        </Shape>
+                        <String CONTENT="appearance, are in the Koryak tales divided into two separate episodes, —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l4" HPOS="1275" VPOS="1387" WIDTH="3520" HEIGHT="129" BASELINE="1275 1470 4795 1470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1275 1470 1275 1500 4791 1516 4795 1470 4795 1412 4604 1387 4600 1387 4595 1387 4541 1408 4345 1387 4341 1387 4337 1387 4266 1408 4066 1387 4062 1387 4058 1387 3995 1408 3970 1387 3966 1387 3962 1387 3958 1387 3850 1408 3766 1387 3762 1387 3758 1387 3754 1387 3675 1408 3554 1387 3550 1387 3545 1387 3491 1408 3262 1387 3258 1387 3254 1387 3183 1408 2800 1387 2795 1387 2791 1387 2716 1408 2616 1387 2612 1387 2608 1387 2520 1408 2491 1387 2487 1387 2483 1387 2479 1387 2358 1408 2241 1387 2237 1387 1275 1400 1275 1470"/>
+                        </Shape>
+                        <String CONTENT="into tales about Big-Raven’s daughter marrying a dog;¹ and those about dogs,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l5" HPOS="1275" VPOS="1525" WIDTH="3533" HEIGHT="104" BASELINE="1275 1591 4808 1591" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1275 1591 1275 1629 4808 1629 4808 1591 4804 1525 1275 1525 1275 1591"/>
+                        </Shape>
+                        <String CONTENT="which, in the absence of their masters (Big-Raven’s family), put on embroidered"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l6" HPOS="1266" VPOS="1620" WIDTH="1221" HEIGHT="121" BASELINE="1270 1716 2487 1704" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 1716 1270 1741 2487 1729 2487 1704 2470 1620 2425 1641 2075 1625 2070 1625 2066 1625 2012 1645 1700 1629 1695 1629 1266 1650 1270 1716"/>
+                        </Shape>
+                        <String CONTENT="coats, and beat the drum.²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l7" HPOS="1487" VPOS="1745" WIDTH="3325" HEIGHT="117" BASELINE="1487 1833 4812 1833" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 1833 1487 1862 4812 1862 4812 1833 4812 1766 4758 1745 4754 1745 4750 1745 4745 1745 4695 1766 4625 1745 4620 1745 4429 1745 4425 1745 4420 1745 4416 1745 4391 1766 4295 1745 4291 1745 4287 1745 4225 1766 4025 1745 4020 1745 4016 1745 3937 1766 3808 1745 3804 1745 3570 1766 3470 1745 3466 1745 3304 1766 3150 1745 2975 1745 2970 1745 2966 1745 2962 1745 2937 1766 2858 1745 2854 1745 2850 1745 2845 1745 2779 1766 2587 1745 2583 1745 2579 1745 2516 1766 2450 1745 2445 1745 2441 1745 2345 1766 2312 1745 2308 1745 2304 1745 2300 1745 2295 1745 2216 1766 1487 1758 1487 1833"/>
+                        </Shape>
+                        <String CONTENT="In a common episode from the Indian cycle of tales about the Mink, it"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l8" HPOS="1270" VPOS="1883" WIDTH="3538" HEIGHT="100" BASELINE="1275 1954 4808 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1275 1954 1275 1983 4804 1975 4808 1941 4800 1883 1270 1883 1275 1954"/>
+                        </Shape>
+                        <String CONTENT="is told that a hero ascends to heaven by means of a chain of arrows. In the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l9" HPOS="1270" VPOS="1983" WIDTH="3538" HEIGHT="121" BASELINE="1275 2075 4808 2066" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1275 2075 1275 2104 4804 2100 4808 2066 4804 2008 4754 1983 4750 1983 4745 1983 4566 2008 4225 2008 4191 1983 4187 1983 4183 1983 4179 1983 4175 1983 4125 2004 1270 2004 1275 2075"/>
+                        </Shape>
+                        <String CONTENT="Koryak tales, this chain is reduced to one arrow sent up to heaven, which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l10" HPOS="1275" VPOS="2108" WIDTH="3537" HEIGHT="117" BASELINE="1275 2191 4812 2191" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1275 2191 1275 2225 4812 2225 4812 2191 4812 2129 4762 2108 4758 2108 4754 2108 4545 2129 4445 2108 4441 2108 4258 2129 3550 2108 3545 2108 3341 2129 3270 2108 3266 2108 3262 2108 3162 2129 2987 2108 2983 2108 2979 2108 2895 2129 2829 2108 2825 2108 2820 2108 2816 2108 2758 2133 2437 2133 2391 2108 2387 2108 2100 2108 2095 2108 1787 2129 1645 2108 1641 2108 1475 2129 1320 2108 1316 2108 1312 2108 1275 2125 1275 2191"/>
+                        </Shape>
+                        <String CONTENT="thus makes a road leading upward. The place of the American mink, which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l11" HPOS="1270" VPOS="2241" WIDTH="3542" HEIGHT="117" BASELINE="1275 2304 4812 2312" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1275 2304 1270 2337 1304 2358 1308 2358 1312 2358 1316 2358 4808 2341 4812 2312 4808 2250 1275 2241 1275 2304"/>
+                        </Shape>
+                        <String CONTENT="does not occur in northeastern Asia, is apparently filled in the Koryak tales"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l12" HPOS="1275" VPOS="2350" WIDTH="683" HEIGHT="112" BASELINE="1275 2433 1958 2433" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1275 2433 1275 2462 1958 2462 1958 2433 1958 2375 1829 2350 1825 2350 1275 2362 1275 2433"/>
+                        </Shape>
+                        <String CONTENT="by the ermine."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l13" HPOS="1479" VPOS="2458" WIDTH="3333" HEIGHT="125" BASELINE="1483 2554 4812 2541" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 2554 1483 2583 4808 2575 4812 2541 4804 2483 4354 2483 4316 2458 4312 2458 4308 2458 4304 2458 4300 2458 4295 2458 4266 2483 4029 2483 3966 2458 3962 2458 3958 2458 3954 2458 3866 2479 3816 2458 3812 2458 3808 2458 3666 2483 3558 2462 3554 2462 3550 2462 3491 2483 3320 2462 3316 2462 3170 2483 2820 2462 2816 2462 2575 2487 2500 2466 2495 2466 2491 2466 1479 2483 1483 2554"/>
+                        </Shape>
+                        <String CONTENT="In place of the Eskimo and Indian tales about the lover who goes at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l14" HPOS="1270" VPOS="2587" WIDTH="3542" HEIGHT="117" BASELINE="1275 2675 4812 2662" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1275 2675 1275 2704 4808 2691 4812 2662 4804 2604 2454 2587 2450 2587 2350 2608 1333 2591 1329 2591 1325 2591 1270 2608 1275 2675"/>
+                        </Shape>
+                        <String CONTENT="night to a certain girl, who makes a mark on the visitor, and thus discovers"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l15" HPOS="1270" VPOS="2716" WIDTH="3538" HEIGHT="113" BASELINE="1275 2787 4808 2795" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1275 2787 1270 2812 4800 2829 4808 2795 4804 2729 1275 2716 1275 2787"/>
+                        </Shape>
+                        <String CONTENT="in the morning that he is her brother, we have tales about Emeˊmqut marrying"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l16" HPOS="1270" VPOS="2820" WIDTH="3538" HEIGHT="121" BASELINE="1275 2912 4808 2904" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1275 2912 1275 2941 4804 2933 4808 2904 4800 2845 4616 2845 4587 2820 4583 2820 4579 2820 4575 2820 4570 2820 4525 2841 4429 2820 4425 2820 4420 2820 4375 2845 4087 2845 4058 2820 4054 2820 4050 2820 4045 2820 4041 2820 3966 2845 3491 2845 3462 2820 3458 2820 3454 2820 3450 2820 3445 2820 3383 2841 3283 2820 3279 2820 3275 2820 3212 2841 2904 2825 2900 2825 2895 2825 2891 2825 2862 2845 2816 2825 2812 2825 2808 2825 2804 2825 2725 2845 2695 2825 2691 2825 2687 2825 2683 2825 2679 2825 2620 2845 2287 2825 2283 2825 1270 2837 1275 2912"/>
+                        </Shape>
+                        <String CONTENT="his sister. It should be remarked that in the former as well as in the latter"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l17" HPOS="1270" VPOS="2950" WIDTH="3542" HEIGHT="112" BASELINE="1275 3033 4812 3025" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1275 3033 1275 3062 4808 3054 4812 3025 4804 2966 1308 2950 1304 2950 1300 2950 1295 2950 1270 2962 1275 3033"/>
+                        </Shape>
+                        <String CONTENT="tales, the brother figures as the cause of the incest, and the sister considers"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l18" HPOS="1275" VPOS="3058" WIDTH="3537" HEIGHT="133" BASELINE="1279 3154 4812 3141" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1279 3154 1279 3179 3629 3191 3633 3191 3754 3170 4808 3170 4812 3141 4804 3087 4666 3058 4662 3058 4658 3058 4654 3058 4608 3087 4445 3087 4408 3058 4404 3058 4400 3058 4395 3058 4391 3058 4387 3058 4354 3083 4304 3058 4300 3058 4295 3058 4291 3058 4287 3058 4254 3083 4150 3058 4145 3058 4141 3058 4137 3058 4050 3083 3829 3058 3825 3058 3691 3083 3637 3058 3633 3058 3629 3058 3625 3058 3620 3058 3587 3087 3508 3062 3504 3062 3500 3062 3495 3062 3445 3087 3395 3062 3391 3062 3387 3062 3100 3087 2920 3062 2916 3062 2404 3091 2287 3066 2283 3066 2279 3066 2216 3091 2095 3066 2091 3066 2087 3066 1991 3091 1633 3066 1629 3066 1625 3066 1516 3091 1275 3083 1279 3154"/>
+                        </Shape>
+                        <String CONTENT="it a disgrace. But in one Chukchee tale³ it is the sister who induces her"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l19" HPOS="1270" VPOS="3187" WIDTH="3542" HEIGHT="117" BASELINE="1275 3262 4812 3275" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1275 3262 1270 3291 4804 3304 4812 3275 4812 3212 4779 3191 4775 3191 4770 3191 4766 3191 4591 3212 4462 3191 4458 3191 4195 3212 4050 3191 4045 3191 3679 3208 3633 3187 3629 3187 3625 3187 3508 3208 3225 3187 3220 3187 3216 3187 3150 3208 1275 3195 1275 3262"/>
+                        </Shape>
+                        <String CONTENT="brother, in a fraudulent manner, to enter into a culpable union with her, just"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l20" HPOS="1275" VPOS="3308" WIDTH="3175" HEIGHT="117" BASELINE="1275 3391 4450 3391" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1275 3391 1275 3425 4450 3425 4450 3391 4450 3333 4320 3308 4316 3308 3470 3329 3262 3308 3258 3308 3083 3329 2887 3308 2883 3308 2770 3329 2620 3308 2616 3308 2612 3308 2570 3329 2375 3308 2370 3308 2366 3308 2283 3329 2220 3308 2216 3308 2212 3308 2016 3329 1991 3308 1987 3308 1983 3308 1758 3308 1754 3308 1654 3329 1595 3308 1591 3308 1587 3308 1583 3308 1512 3329 1441 3308 1437 3308 1433 3308 1275 3329 1275 3391"/>
+                        </Shape>
+                        <String CONTENT="as in the Greek myth about Hippolytus and his step-mother Phædra."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l21" HPOS="1495" VPOS="3437" WIDTH="3317" HEIGHT="108" BASELINE="1495 3512 4812 3512" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 3512 1495 3545 4812 3545 4812 3512 4812 3450 1495 3437 1495 3512"/>
+                        </Shape>
+                        <String CONTENT="The episode about the daughter hidden in a bead, who remains upon the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l22" HPOS="1275" VPOS="3562" WIDTH="3533" HEIGHT="113" BASELINE="1275 3633 4808 3633" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1275 3633 1275 3662 4804 3675 4808 3633 4808 3570 1275 3562 1275 3633"/>
+                        </Shape>
+                        <String CONTENT="body of her dead mother,⁴ recalls the Indian tale about a dead woman giving"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l23" HPOS="1279" VPOS="3658" WIDTH="979" HEIGHT="121" BASELINE="1279 3745 2258 3745" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1279 3745 1279 3779 2258 3779 2258 3745 2254 3666 1866 3683 1800 3658 1795 3658 1791 3658 1787 3658 1783 3658 1783 3662 1758 3687 1500 3687 1479 3666 1479 3662 1475 3662 1470 3662 1466 3662 1462 3662 1395 3679 1312 3658 1308 3658 1304 3658 1300 3658 1295 3658 1295 3662 1279 3679 1279 3745"/>
+                        </Shape>
+                        <String CONTENT="birth to a live child.⁵"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l24" HPOS="1491" VPOS="3787" WIDTH="3321" HEIGHT="117" BASELINE="1491 3870 4812 3870" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 3870 1491 3904 4812 3904 4812 3870 4812 3808 4733 3787 4729 3787 4725 3787 4533 3808 4487 3787 4483 3787 4125 3787 4120 3787 4116 3787 4066 3808 3937 3787 3933 3787 3829 3808 3804 3787 3800 3787 3795 3787 3791 3787 3545 3812 3354 3812 3320 3787 3316 3787 3312 3787 3308 3787 3304 3787 3212 3812 2945 3812 2916 3787 2912 3787 2908 3787 2904 3787 2900 3787 2837 3808 1491 3800 1491 3870"/>
+                        </Shape>
+                        <String CONTENT="SUMMARY OF COMPARISONS. — A concordance of episodes of Koryak myths"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l25" HPOS="1266" VPOS="3925" WIDTH="3542" HEIGHT="129" BASELINE="1270 3995 4808 3987" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 3995 1270 4054 1554 4025 1854 4025 1891 4050 1895 4050 1900 4050 1904 4050 2041 4025 2120 4050 2125 4050 2129 4050 3058 4020 3187 4020 3233 4045 3237 4045 3241 4045 3245 4050 3554 4050 3554 4045 3558 4045 3562 4045 3595 4020 3791 4045 3795 4045 3800 4045 3850 4020 3950 4041 3954 4041 3958 4041 4025 4020 4800 4037 4808 3987 4800 3925 1266 3925 1270 3995"/>
+                        </Shape>
+                        <String CONTENT="is given on pp. 363-382. From this it appears, that, out of 122 episodes,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l26" HPOS="1275" VPOS="4033" WIDTH="654" HEIGHT="112" BASELINE="1279 4112 1929 4100" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1279 4112 1279 4145 1929 4145 1929 4100 1920 4045 1304 4033 1300 4033 1295 4033 1291 4033 1275 4045 1279 4112"/>
+                        </Shape>
+                        <String CONTENT="there occur in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l27" HPOS="1912" VPOS="4179" WIDTH="2268" HEIGHT="108" BASELINE="1912 4258 4180 4258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1912 4179 4180 4179 4180 4287 1912 4287"/>
+                        </Shape>
+                        <String CONTENT="(1) Old-World mythology 8"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l28" HPOS="1908" VPOS="4279" WIDTH="2272" HEIGHT="104" BASELINE="1908 4350 4180 4350" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1908 4279 4180 4279 4180 4383 1908 4383"/>
+                        </Shape>
+                        <String CONTENT="(2) Eskimo “ 12"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l30" HPOS="1908" VPOS="4358" WIDTH="2272" HEIGHT="113" BASELINE="1908 4445 4180 4445" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1908 4358 4180 4358 4180 4471 1908 4471"/>
+                        </Shape>
+                        <String CONTENT="(3) Indian “ 75"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l31" HPOS="1920" VPOS="4483" WIDTH="2213" HEIGHT="96" BASELINE="1920 4533 4133 4533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1920 4533 1920 4558 3120 4579 3125 4579 3129 4579 3212 4558 3237 4579 3241 4579 3245 4579 3250 4579 3254 4579 3312 4558 3337 4579 3341 4579 3345 4579 3350 4579 3354 4579 3412 4558 3437 4579 3441 4579 3445 4579 3450 4579 3454 4579 3512 4558 3541 4579 3545 4579 3550 4579 3554 4579 3558 4579 3612 4558 3637 4579 3641 4579 3645 4579 3650 4579 3654 4579 3716 4558 3737 4579 3741 4579 3745 4579 3750 4579 3754 4579 3816 4558 3837 4579 3841 4579 3845 4579 3850 4579 3854 4579 3912 4558 3937 4579 3941 4579 3945 4579 3950 4579 3954 4579 4025 4558 4091 4579 4095 4579 4100 4579 4104 4579 4108 4579 4133 4558 4133 4533 4133 4483 1920 4483 1920 4533"/>
+                        </Shape>
+                        <String CONTENT="(4) Indian and Eskimo mythology 10"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l32" HPOS="1912" VPOS="4545" WIDTH="2268" HEIGHT="115" BASELINE="1912 4629 4180 4629" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1912 4545 4180 4545 4180 4660 1912 4660"/>
+                        </Shape>
+                        <String CONTENT="(5) Indian and Old-World mythology 9"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l34" HPOS="1908" VPOS="4654" WIDTH="2272" HEIGHT="108" BASELINE="1908 4712 4180 4712" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1908 4654 4180 4654 4180 4762 1908 4762"/>
+                        </Shape>
+                        <String CONTENT="(6) Indian, Eskimo, and Old-World mythology 8"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l37" HPOS="1908" VPOS="4733" WIDTH="2272" HEIGHT="117" BASELINE="1908 4816 4180 4816" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1908 4733 4180 4733 4180 4850 1908 4850"/>
+                        </Shape>
+                        <String CONTENT="(7) Eskimo and Old-World mythology 0"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l43" HPOS="3987" VPOS="4845" WIDTH="138" HEIGHT="96" BASELINE="3995 4912 4125 4900" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3995 4912 3995 4941 4125 4933 4125 4900 4112 4845 3987 4854 3995 4912"/>
+                        </Shape>
+                        <String CONTENT="122"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l44" HPOS="1487" VPOS="4958" WIDTH="3317" HEIGHT="137" BASELINE="1491 5045 4804 5058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4783 5004 4766 4987 4704 4966 4700 4966 4395 4966 4391 4966 4387 4966 4383 4966 4358 4987 4316 4966 4312 4966 4041 4966 4037 4966 4033 4966 4029 4966 4000 4987 3962 4966 3958 4966 3954 4966 3950 4966 3866 4995 3712 4995 3637 4962 3633 4962 3450 4962 3445 4962 3441 4962 3437 4962 3408 4987 3275 4962 3270 4962 3266 4962 3191 4983 3116 4962 3112 4962 3108 4962 3104 4962 3100 4962 3070 4987 2987 4962 2983 4962 2979 4962 2816 4987 2512 4987 2466 4958 2462 4958 2458 4958 2454 4958 2450 4958 2445 4958 2404 4983 2262 4958 2258 4958 2254 4958 2250 4958 2204 4983 1491 4975 1491 5045 1487 5079 4795 5095 4804 5058 4800 5033 4783 5004"/>
+                        </Shape>
+                        <String CONTENT="In summing up the elements of the Indian, Eskimo, and Old-World myths,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l45" HPOS="1275" VPOS="5091" WIDTH="420" HEIGHT="129" BASELINE="1279 5170 1695 5179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1279 5154 1279 5170 1275 5200 1304 5220 1308 5220 1312 5220 1316 5220 1691 5200 1695 5179 1695 5116 1525 5116 1495 5091 1491 5091 1487 5091 1483 5091 1300 5108 1279 5154"/>
+                        </Shape>
+                        <String CONTENT="we have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l46" HPOS="2312" VPOS="5216" WIDTH="1454" HEIGHT="125" BASELINE="2316 5295 3766 5287" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2316 5295 2316 5320 3029 5341 3033 5341 3291 5316 3320 5337 3325 5337 3329 5337 3333 5341 3537 5341 3537 5337 3541 5337 3545 5337 3545 5333 3566 5316 3733 5337 3737 5337 3741 5337 3745 5337 3745 5333 3766 5312 3766 5287 3758 5237 3066 5216 3062 5216 2312 5241 2316 5295"/>
+                        </Shape>
+                        <String CONTENT="102 Indian episodes, or 84 per cent."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l47" HPOS="2354" VPOS="5320" WIDTH="1306" HEIGHT="113" BASELINE="2354 5379 3660 5379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2354 5320 3660 5320 3660 5433 2354 5433"/>
+                        </Shape>
+                        <String CONTENT="30 Eskimo “ “ 24 “"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l49" HPOS="2350" VPOS="5400" WIDTH="1310" HEIGHT="120" BASELINE="2350 5479 3660 5479" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2350 5400 3660 5400 3660 5520 2350 5520"/>
+                        </Shape>
+                        <String CONTENT="25 Old-World “ “ 20 “"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l50" HPOS="1483" VPOS="5541" WIDTH="3325" HEIGHT="117" BASELINE="1487 5633 4808 5625" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4775 5562 4733 5558 4691 5554 4666 5554 4641 5566 4016 5566 3979 5541 3975 5541 3970 5541 3966 5541 3483 5562 3279 5541 3275 5541 3104 5566 2958 5545 2954 5545 2950 5545 2879 5566 1483 5558 1487 5633 1487 5658 4804 5650 4808 5625 4804 5566 4787 5562 4775 5562"/>
+                        </Shape>
+                        <String CONTENT="It is very interesting to note that we have no episodes common to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l51" HPOS="1279" VPOS="5662" WIDTH="3529" HEIGHT="117" BASELINE="1279 5750 4808 5750" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1279 5750 1279 5779 4808 5779 4808 5750 4808 5683 4745 5662 4741 5662 4737 5662 4591 5683 4562 5662 4558 5662 4554 5662 4550 5662 4545 5662 4495 5687 4158 5687 4100 5662 4095 5662 4091 5662 3941 5683 3891 5662 3887 5662 3883 5662 3725 5683 3675 5662 3670 5662 3666 5662 3662 5662 3575 5683 3516 5662 3512 5662 3508 5662 3504 5662 3462 5683 3412 5662 3408 5662 3404 5662 3400 5662 3395 5662 3362 5687 3025 5687 2970 5662 2966 5662 2962 5662 2758 5683 2687 5662 2683 5662 2679 5662 2466 5683 2208 5662 2204 5662 2200 5662 2112 5683 2058 5662 2054 5662 2050 5662 2045 5662 1995 5683 1945 5662 1941 5662 1937 5662 1791 5683 1762 5662 1758 5662 1754 5662 1312 5662 1308 5662 1304 5662 1300 5662 1279 5675 1279 5750"/>
+                        </Shape>
+                        <String CONTENT="Old-World and the Eskimo only, and we conclude that the elements of Old-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l52" HPOS="1283" VPOS="5775" WIDTH="3521" HEIGHT="137" BASELINE="1287 5858 4804 5870" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 5858 1283 5887 1325 5912 1329 5912 1333 5912 4800 5900 4804 5870 4804 5808 4758 5783 4754 5783 4750 5783 4745 5783 4675 5804 4075 5783 4070 5783 4066 5783 3983 5804 3925 5783 3920 5783 3916 5783 3912 5783 3866 5804 3816 5783 3812 5783 3808 5783 3804 5783 3741 5804 3687 5783 3683 5783 3679 5783 3675 5783 3633 5804 3345 5804 3308 5779 3304 5779 3300 5779 3295 5779 3291 5779 3225 5800 3200 5779 3195 5779 3191 5779 3187 5779 3075 5800 2629 5779 2625 5779 2508 5800 2466 5775 2462 5775 2458 5775 2454 5775 2450 5775 2445 5775 2412 5795 2287 5775 2283 5775 2279 5775 2237 5795 2195 5775 2191 5775 2187 5775 2183 5775 2141 5795 2004 5775 2000 5775 1995 5775 1941 5795 1816 5775 1812 5775 1808 5775 1766 5795 1287 5783 1287 5858"/>
+                        </Shape>
+                        <String CONTENT="World myths found in the Eskimo mythology reached the Eskimo through"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l53" HPOS="1275" VPOS="5895" WIDTH="1833" HEIGHT="125" BASELINE="1279 5979 3108 5991" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1279 5941 1279 5979 1275 6008 3100 6020 3108 5991 3104 5933 2950 5904 2945 5904 2404 5925 2366 5900 2362 5900 2358 5900 2354 5900 2350 5900 2275 5920 2195 5900 2191 5900 2187 5900 2183 5900 2179 5900 2179 5904 2154 5925 2054 5900 2050 5900 2045 5900 2041 5900 1995 5925 1966 5900 1962 5900 1958 5900 1954 5900 1737 5920 1687 5895 1683 5895 1679 5895 1675 5895 1604 5925 1379 5925 1354 5900 1354 5895 1350 5895 1345 5895 1341 5895 1337 5895 1291 5908 1279 5941"/>
+                        </Shape>
+                        <String CONTENT="the medium of the Indian or Chukchee."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l54" HPOS="1487" VPOS="6125" WIDTH="621" HEIGHT="112" BASELINE="1491 6179 2108 6187" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 6179 1487 6208 1800 6237 1804 6237 2104 6216 2108 6187 2108 6133 1491 6125 1491 6179"/>
+                        </Shape>
+                        <String CONTENT="¹ Tale 33, p. 183."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l55" HPOS="2533" VPOS="6129" WIDTH="650" HEIGHT="108" BASELINE="2537 6183 3183 6191" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2537 6183 2533 6200 2625 6233 2629 6233 2633 6233 2754 6212 2854 6237 2858 6237 2862 6237 2866 6237 2941 6212 3029 6237 3033 6237 3037 6237 3179 6208 3183 6191 3183 6137 2537 6129 2537 6183"/>
+                        </Shape>
+                        <String CONTENT="² Tale 2, p. 127."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l56" HPOS="3495" VPOS="6129" WIDTH="1313" HEIGHT="108" BASELINE="3500 6187 4808 6195" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4791 6166 4787 6133 3500 6129 3500 6187 3495 6212 3625 6237 3629 6237 4804 6220 4808 6195 4804 6137 4791 6133 4791 6166"/>
+                        </Shape>
+                        <String CONTENT="³ Bogoras, Chukchee Materials, p. 172."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l57" HPOS="1491" VPOS="6212" WIDTH="609" HEIGHT="113" BASELINE="1495 6266 2100 6275" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 6266 1491 6295 1795 6325 1800 6325 2095 6304 2100 6275 2095 6220 1495 6212 1495 6266"/>
+                        </Shape>
+                        <String CONTENT="⁴ Tale 81, p. 248."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-402_l58" HPOS="2529" VPOS="6212" WIDTH="1600" HEIGHT="100" BASELINE="2533 6266 4129 6275" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2533 6266 2529 6304 4120 6312 4129 6275 4125 6220 2533 6212 2533 6266"/>
+                        </Shape>
+                        <String CONTENT="⁵ Boas, Indianische Sagen, pp. 65, 170, 272, 290."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

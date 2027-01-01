@@ -1,0 +1,49 @@
+{
+  "ref": "1-167",
+  "reviewed": {
+    "file": "mz/zones/koryak-1-167.xml",
+    "bands_sha256": "58733ff8e4fba73a5fd288048506feadbe731c3c23bbf699747430e983c639a2",
+    "lines_sha256": "b64b30415d86c7a86666cb98bcbde2f224a1c8dbe40b0856ef69f91a6777ab6d"
+  },
+  "bands": 12,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Other",
+      "why": "lines 2-8 are an enumerated list of constellations continuing from the previous page (item numbers at hpos ~1420, continuation lines at ~1685, hanging indent), not a paragraph, so the list is MainZone-Other (per the conventions on lists)."
+    },
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "line 3 ('reindeer\").') is the continuation of item 3 on line 2; the whole list is one MainZone-Other band."
+    },
+    {
+      "op": "merge",
+      "band": 4,
+      "why": "line 4 ('4. The belt of Orion...') is the next item of the same list on lines 2-8."
+    },
+    {
+      "op": "merge",
+      "band": 5,
+      "why": "line 5 continues item 4 from line 4; the list is one MainZone-Other band."
+    },
+    {
+      "op": "merge",
+      "band": 6,
+      "why": "line 6 ('5. The Polar Star...') is the next item of the same list."
+    },
+    {
+      "op": "merge",
+      "band": 7,
+      "why": "line 7 ('6. The Morning Star...') is the next item of the same list."
+    },
+    {
+      "op": "merge",
+      "band": 8,
+      "why": "line 8 ('7. The Milky Way...') is the last item of the same list; one MainZone-Other band for the whole list."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-016.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-016.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-016" HPOS="1170" VPOS="1152" WIDTH="3616" HEIGHT="5261"><TextLine ID="mz_2-016_l2" HPOS="1200" VPOS="1152" WIDTH="152" HEIGHT="139" BASELINE="1209 1256 1352 1248" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1330 1152 1313 1152 1200 1170 1209 1256 1209 1291 1352 1274 1352 1248 1339 1152 1330 1152"/>
+                        </Shape>
+                        <String CONTENT="398"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l1" HPOS="2336" VPOS="1174" WIDTH="1218" HEIGHT="108" BASELINE="2341 1248 3554 1239" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3533 1174 2336 1178 2336 1183 2341 1248 2341 1282 3550 1274 3554 1239 3541 1178 3533 1174"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l3" HPOS="1174" VPOS="1360" WIDTH="3547" HEIGHT="135" BASELINE="1179 1451 4721 1443" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 1451 1179 1477 3099 1495 3104 1495 3108 1495 3156 1473 3520 1473 3971 1495 3975 1495 4127 1473 4452 1495 4456 1495 4460 1495 4513 1473 4543 1495 4547 1495 4552 1495 4556 1495 4716 1469 4721 1443 4712 1382 2973 1360 2969 1360 2965 1360 2960 1360 2934 1382 1231 1365 1226 1365 1222 1365 1174 1382 1179 1451"/>
+                        </Shape>
+                        <String CONTENT="shores. Owing to the constant cold fogs in the beginning of summer and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l4" HPOS="1179" VPOS="1499" WIDTH="3533" HEIGHT="104" BASELINE="1183 1568 4712 1560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1568 1183 1603 4708 1594 4712 1560 4699 1499 1179 1503 1183 1568"/>
+                        </Shape>
+                        <String CONTENT="the heat-energy expended in melting the snow, the earth gets but little heated."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l5" HPOS="1187" VPOS="1616" WIDTH="3529" HEIGHT="104" BASELINE="1187 1685 4716 1685" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 1685 1187 1720 4716 1720 4716 1685 4716 1629 1187 1616 1187 1685"/>
+                        </Shape>
+                        <String CONTENT="More or less clear and comparatively warm days come not earlier than at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l6" HPOS="1179" VPOS="1720" WIDTH="3537" HEIGHT="138" BASELINE="1183 1811 4716 1802" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1811 1183 1837 2666 1858 2670 1858 2674 1858 2679 1858 2709 1837 4712 1837 4716 1802 4708 1746 4291 1720 4287 1720 4283 1720 4278 1720 4248 1746 3875 1746 3815 1720 3810 1720 3806 1720 3802 1720 3745 1741 3658 1720 3654 1720 3650 1720 3498 1741 3325 1720 3320 1720 3316 1720 3312 1720 3281 1741 2397 1724 2393 1724 2388 1724 2336 1746 2245 1724 2241 1724 2236 1724 2232 1724 2228 1724 2202 1746 2145 1724 2141 1724 2137 1724 1955 1746 1682 1724 1677 1724 1673 1724 1595 1746 1530 1724 1526 1724 1521 1724 1343 1746 1222 1724 1218 1724 1213 1724 1209 1724 1179 1741 1183 1811"/>
+                        </Shape>
+                        <String CONTENT="the end of July and beginning of August. The soil, however, thaws out"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l7" HPOS="1183" VPOS="1867" WIDTH="1470" HEIGHT="95" BASELINE="1183 1923 2653 1923" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1923 1183 1958 2648 1962 2653 1923 2653 1867 1183 1867 1183 1923"/>
+                        </Shape>
+                        <String CONTENT="only to an inconsiderable depth."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l8" HPOS="1391" VPOS="1958" WIDTH="3330" HEIGHT="117" BASELINE="1395 2049 4721 2040" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 2049 1395 2075 4716 2067 4721 2040 4712 1984 4330 1958 4326 1958 4213 1980 4170 1958 4166 1958 4161 1958 4157 1958 4153 1958 4122 1984 3945 1984 3893 1958 3888 1958 3884 1958 3880 1958 3875 1958 3845 1984 3468 1984 3346 1958 3342 1958 3338 1958 3333 1958 3303 1980 3177 1962 3173 1962 2995 1984 2830 1962 2826 1962 2692 1984 2596 1962 2592 1962 2588 1962 2427 1984 2219 1962 2215 1962 1391 1980 1395 2049"/>
+                        </Shape>
+                        <String CONTENT="Regular observations with reference to this matter have hardly been"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l9" HPOS="1174" VPOS="2084" WIDTH="3542" HEIGHT="117" BASELINE="1179 2171 4716 2162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 2171 1179 2201 4712 2192 4716 2162 4708 2106 3060 2084 3056 2084 2917 2106 1356 2088 1352 2088 1174 2110 1179 2171"/>
+                        </Shape>
+                        <String CONTENT="carried on as yet, but all over that region the natives utilize a hole in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l10" HPOS="1174" VPOS="2205" WIDTH="3542" HEIGHT="113" BASELINE="1179 2288 4716 2279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 2288 1179 2318 4712 2309 4716 2279 4708 2223 1413 2205 1408 2205 1174 2227 1179 2288"/>
+                        </Shape>
+                        <String CONTENT="ever-frozen soil as a cellar in which to preserve their provisions. Slunin"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l11" HPOS="1179" VPOS="2318" WIDTH="3533" HEIGHT="126" BASELINE="1183 2405 4712 2396" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2405 1183 2439 4703 2444 4712 2396 4703 2340 2965 2318 2960 2318 2813 2340 1213 2322 1209 2322 1205 2322 1200 2322 1179 2335 1183 2405"/>
+                        </Shape>
+                        <String CONTENT="found a frozen layer of soil in the Gishiga tundra at a depth of 0.9 metres,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l12" HPOS="1170" VPOS="2452" WIDTH="3581" HEIGHT="122" BASELINE="1174 2526 4751 2513" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 2526 1174 2556 3507 2574 3511 2574 3515 2574 3563 2552 4747 2552 4751 2513 4738 2452 1170 2461 1174 2526"/>
+                        </Shape>
+                        <String CONTENT="and on the Stolbovoi tundra at a depth of from 0.36 to 0.54 metres.¹ Dittmar"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l13" HPOS="1174" VPOS="2565" WIDTH="3551" HEIGHT="113" BASELINE="1179 2652 4725 2643" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 2652 1179 2678 4721 2669 4725 2643 4716 2582 1209 2565 1205 2565 1200 2565 1196 2565 1174 2578 1179 2652"/>
+                        </Shape>
+                        <String CONTENT="found in summer, near Gishiginsk, a thick layer of fossil ice at a depth or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l14" HPOS="1174" VPOS="2686" WIDTH="3547" HEIGHT="113" BASELINE="1179 2773 4721 2764" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 2773 1179 2799 4716 2790 4721 2764 4712 2704 1200 2686 1196 2686 1192 2686 1187 2686 1187 2691 1174 2699 1179 2773"/>
+                        </Shape>
+                        <String CONTENT="from 45 cm. to 60 cm.² On the Sedanke River he found the frozen soil at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l15" HPOS="1170" VPOS="2803" WIDTH="1652" HEIGHT="113" BASELINE="1174 2890 2822 2881" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 2890 1174 2916 2817 2907 2822 2881 2813 2803 1994 2803 1989 2803 1985 2803 1981 2803 1981 2808 1959 2825 1317 2808 1313 2808 1170 2829 1174 2890"/>
+                        </Shape>
+                        <String CONTENT="a depth of from 60 cm. to 90 cm.³"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l16" HPOS="1395" VPOS="2946" WIDTH="3321" HEIGHT="113" BASELINE="1395 3003 4716 3003" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 3003 1395 3037 2263 3037 2380 3059 2384 3059 2544 3037 3147 3059 3151 3059 3156 3059 3229 3037 3693 3059 3697 3059 4716 3033 4716 3003 4716 2946 1395 2946 1395 3003"/>
+                        </Shape>
+                        <String CONTENT="On the northern slopes of even very small heights, in gorges, or in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l17" HPOS="1170" VPOS="3046" WIDTH="3551" HEIGHT="113" BASELINE="1174 3128 4721 3120" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 3128 1174 3159 4716 3150 4721 3120 4712 3059 1322 3046 1317 3046 1170 3068 1174 3128"/>
+                        </Shape>
+                        <String CONTENT="rocky bays, the ice-glazed snow, hardened by the winds, melts only toward"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l18" HPOS="1174" VPOS="3176" WIDTH="3547" HEIGHT="113" BASELINE="1179 3237 4721 3245" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 3237 1174 3271 1196 3289 1200 3289 1205 3289 1209 3289 4716 3271 4721 3245 4716 3185 1179 3176 1179 3237"/>
+                        </Shape>
+                        <String CONTENT="the end of August. The moist, moss-covered turf-layer of the tundra is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l19" HPOS="1179" VPOS="3306" WIDTH="3542" HEIGHT="91" BASELINE="1179 3366 4721 3366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 3366 1179 3397 4721 3397 4721 3366 4721 3306 1179 3306 1179 3366"/>
+                        </Shape>
+                        <String CONTENT="another means by which the heat is prevented from penetrating deep into"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l20" HPOS="1179" VPOS="3427" WIDTH="3537" HEIGHT="91" BASELINE="1179 3488 4716 3488" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 3488 1179 3518 4712 3518 4716 3488 4712 3427 1179 3427 1179 3488"/>
+                        </Shape>
+                        <String CONTENT="the soil. The rain-water and the water from the melting snow, which evap-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l21" HPOS="1174" VPOS="3535" WIDTH="3547" HEIGHT="117" BASELINE="1179 3596 4721 3605" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 3596 1174 3631 1205 3652 1209 3652 1213 3652 1218 3652 4716 3635 4721 3605 4716 3544 1179 3535 1179 3596"/>
+                        </Shape>
+                        <String CONTENT="orates but very slightly, unable to penetrate the frozen soil, stagnate on the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l22" HPOS="1179" VPOS="3665" WIDTH="3537" HEIGHT="96" BASELINE="1179 3726 4716 3726" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 3670 1179 3726 1179 3761 4712 3761 4716 3726 4712 3665 1179 3665 1179 3670"/>
+                        </Shape>
+                        <String CONTENT="surface of the plain, forming extensive swamps, and rendering all communi-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l23" HPOS="1174" VPOS="3761" WIDTH="3551" HEIGHT="117" BASELINE="1174 3843 4725 3843" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 3843 1174 3878 4725 3878 4725 3843 4721 3769 2800 3782 2726 3761 2722 3761 2718 3761 2713 3761 2709 3761 2679 3782 2601 3761 2596 3761 2592 3761 2588 3761 2505 3782 2349 3761 2345 3761 2215 3782 2067 3761 2063 3761 1846 3782 1816 3761 1812 3761 1807 3761 1552 3761 1547 3761 1543 3761 1447 3782 1322 3761 1317 3761 1174 3782 1174 3843"/>
+                        </Shape>
+                        <String CONTENT="cation difficult or impossible during summer. Thus, from the beginning of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l24" HPOS="1183" VPOS="3878" WIDTH="3533" HEIGHT="125" BASELINE="1183 3969 4716 3969" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3969 1183 3995 4712 4003 4716 3969 4716 3899 4634 3878 4630 3878 4625 3878 4621 3878 4617 3878 4582 3899 4513 3878 4508 3878 4504 3878 4500 3878 4495 3878 4465 3899 4439 3878 4434 3878 4430 3878 4161 3878 4157 3878 4153 3878 4105 3904 3836 3904 3789 3878 3784 3878 3780 3878 3776 3878 3684 3899 3459 3878 3455 3878 3450 3878 3403 3899 3290 3878 3286 3878 3281 3878 3208 3899 3117 3878 3112 3878 3108 3878 3104 3878 3047 3899 2869 3878 2865 3878 2861 3878 2800 3899 2718 3878 2713 3878 2709 3878 2531 3899 2479 3878 2475 3878 2471 3878 2466 3878 2419 3904 2163 3904 2115 3878 2111 3878 2106 3878 1183 3891 1183 3969"/>
+                        </Shape>
+                        <String CONTENT="May until the middle or end of October, the Russian settlement of Gishiginsk,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l25" HPOS="1170" VPOS="4016" WIDTH="3551" HEIGHT="105" BASELINE="1174 4090 4721 4081" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 4090 1174 4121 4716 4112 4721 4081 4708 4016 1170 4021 1174 4090"/>
+                        </Shape>
+                        <String CONTENT="as well as other settlements, is completely cut off from the Koryak villages"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l26" HPOS="1174" VPOS="4138" WIDTH="547" HEIGHT="117" BASELINE="1179 4203 1721 4199" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 4203 1179 4233 1621 4255 1625 4255 1630 4255 1721 4229 1721 4199 1708 4138 1174 4138 1179 4203"/>
+                        </Shape>
+                        <String CONTENT="and camps."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l27" HPOS="1391" VPOS="4255" WIDTH="3334" HEIGHT="117" BASELINE="1395 4316 4725 4324" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 4316 1391 4346 1426 4368 1430 4368 1434 4368 1439 4368 2878 4350 3065 4372 3069 4372 4721 4350 4725 4324 4721 4264 1395 4255 1395 4316"/>
+                        </Shape>
+                        <String CONTENT="Communication between points situated at a short distance from one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l28" HPOS="1179" VPOS="4385" WIDTH="3537" HEIGHT="104" BASELINE="1179 4446 4716 4446" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 4446 1179 4472 4708 4489 4716 4446 4712 4385 1179 4385 1179 4446"/>
+                        </Shape>
+                        <String CONTENT="another is carried on by the Koryak on foot, and by the Tungus by riding"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l29" HPOS="1179" VPOS="4498" WIDTH="3537" HEIGHT="117" BASELINE="1183 4558 4716 4567" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4558 1179 4593 1205 4610 1209 4610 1213 4610 1218 4610 2804 4593 2952 4615 2956 4615 4712 4593 4716 4567 4712 4506 1183 4498 1183 4558"/>
+                        </Shape>
+                        <String CONTENT="their reindeer. The animals best adapted for use in moving from place to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l30" HPOS="1187" VPOS="4619" WIDTH="3525" HEIGHT="108" BASELINE="1187 4680 4712 4688" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4680 1187 4727 4708 4714 4712 4688 4708 4628 1187 4619 1187 4680"/>
+                        </Shape>
+                        <String CONTENT="place in that swampy region would be pack-horses; but there are very"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l31" HPOS="1179" VPOS="4714" WIDTH="3533" HEIGHT="139" BASELINE="1183 4797 4712 4805" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4797 1179 4823 1244 4849 1248 4849 1252 4849 1356 4827 1443 4849 1447 4849 1452 4849 1721 4827 1790 4849 1794 4849 1799 4853 2189 4853 2189 4849 2193 4849 2197 4849 2223 4827 2254 4849 2258 4849 2263 4849 2267 4853 2757 4853 2757 4849 2761 4849 2830 4827 3121 4853 3125 4853 3130 4853 3134 4853 3169 4831 3372 4853 3377 4853 3567 4831 3641 4853 3645 4853 3650 4853 4708 4831 4712 4805 4708 4745 4586 4719 4582 4719 4578 4719 4530 4740 4109 4719 4105 4719 3927 4740 3832 4719 3828 4719 3823 4719 3819 4719 3736 4740 3667 4719 3663 4719 3658 4719 3533 4740 3242 4719 3238 4719 3104 4740 3047 4719 3043 4719 3039 4719 3034 4719 2952 4740 2878 4714 2874 4714 2869 4714 2865 4714 2817 4736 2709 4714 2705 4714 2700 4714 2644 4736 2614 4714 2609 4714 2605 4714 2601 4714 2332 4736 2119 4714 2115 4714 1183 4732 1183 4797"/>
+                        </Shape>
+                        <String CONTENT="few horses available, particularly in the Gishiga district. The Russian"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l32" HPOS="1179" VPOS="4853" WIDTH="3537" HEIGHT="104" BASELINE="1183 4918 4716 4931" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4918 1179 4944 4708 4957 4716 4931 4712 4866 1183 4853 1183 4918"/>
+                        </Shape>
+                        <String CONTENT="inhabitants of Gishiginsk owned in 1901 only about sixty-five horses, brought"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l33" HPOS="1179" VPOS="4974" WIDTH="3542" HEIGHT="100" BASELINE="1183 5039 4721 5048" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5039 1179 5065 4712 5074 4721 5048 4716 4983 1183 4974 1183 5039"/>
+                        </Shape>
+                        <String CONTENT="thither at different times from the Yakutsk Province. Though these horses"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l34" HPOS="1174" VPOS="5091" WIDTH="3542" HEIGHT="113" BASELINE="1179 5156 4716 5169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 5156 1174 5187 4708 5204 4716 5169 4712 5104 1179 5091 1179 5156"/>
+                        </Shape>
+                        <String CONTENT="are very hardy, they cannot long endure the journeying through the swamps,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l35" HPOS="1187" VPOS="5200" WIDTH="3599" HEIGHT="134" BASELINE="1192 5286 4786 5295" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5286 1187 5312 1213 5330 1218 5330 1222 5330 1226 5330 2817 5312 4777 5334 4786 5295 4781 5230 4166 5204 4161 5204 4157 5204 4153 5204 4122 5226 3758 5208 3754 5208 3494 5226 3381 5204 3377 5204 3372 5204 3294 5226 3208 5204 3203 5204 3199 5204 3039 5226 2861 5200 2856 5200 2852 5200 2783 5221 1998 5200 1994 5200 1890 5226 1356 5226 1192 5200 1192 5286"/>
+                        </Shape>
+                        <String CONTENT="but wear out quickly, since they have only the scant green fodder upon"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l36" HPOS="1183" VPOS="5321" WIDTH="3533" HEIGHT="130" BASELINE="1187 5395 4716 5412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5395 1183 5416 1231 5442 1235 5442 1239 5442 2067 5425 2189 5447 2193 5451 4712 5451 4716 5412 4712 5347 3888 5347 3836 5321 3832 5321 3828 5321 1187 5325 1187 5395"/>
+                        </Shape>
+                        <String CONTENT="which to depend. The Russians use them only for short-distance riding"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l37" HPOS="1183" VPOS="5447" WIDTH="3542" HEIGHT="108" BASELINE="1187 5520 4725 5529" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5520 1183 5546 4716 5555 4725 5529 4721 5464 1187 5447 1187 5520"/>
+                        </Shape>
+                        <String CONTENT="between their own settlements along the Gishiga River, or from the settlement"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l38" HPOS="1183" VPOS="5551" WIDTH="3533" HEIGHT="138" BASELINE="1187 5637 4716 5650" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5637 1183 5659 1226 5685 1231 5685 1235 5689 4712 5689 4716 5650 4712 5585 4101 5559 4096 5559 3988 5581 3875 5559 3871 5559 3867 5559 3823 5581 3776 5559 3771 5559 3767 5559 3567 5581 3472 5555 3468 5555 3463 5555 3459 5555 3394 5577 3368 5555 3364 5555 3359 5555 3355 5555 3247 5577 3216 5555 3212 5555 3208 5555 3203 5555 3091 5577 2978 5555 2973 5555 2969 5555 2908 5577 2588 5555 2583 5555 2223 5572 2176 5551 2171 5551 2167 5551 2063 5572 1955 5551 1950 5551 1946 5551 1885 5577 1660 5577 1630 5551 1625 5551 1621 5551 1617 5551 1612 5551 1569 5572 1504 5551 1500 5551 1495 5551 1187 5568 1187 5637"/>
+                        </Shape>
+                        <String CONTENT="Gishiginsk to the Tungus fairs on the Varkhalan and Nayakhan Rivers;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l39" HPOS="1183" VPOS="5694" WIDTH="3542" HEIGHT="112" BASELINE="1187 5754 4725 5767" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5754 1183 5789 1205 5806 1209 5806 1213 5806 1218 5806 4721 5793 4725 5767 4721 5707 1187 5694 1187 5754"/>
+                        </Shape>
+                        <String CONTENT="and seldom during summer does a Russian merchant venture even to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l40" HPOS="1187" VPOS="5819" WIDTH="1106" HEIGHT="100" BASELINE="1187 5876 2293 5876" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 5876 1187 5915 2289 5919 2293 5876 2293 5819 1187 5819 1187 5876"/>
+                        </Shape>
+                        <String CONTENT="nearest Koryak villages."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l41" HPOS="1400" VPOS="5928" WIDTH="3321" HEIGHT="134" BASELINE="1404 5993 4721 6006" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 5993 1400 6027 1417 6045 1417 6049 1421 6049 1426 6049 1430 6049 1595 6032 1621 6053 1625 6053 1630 6053 1634 6053 2505 6032 2566 6053 2570 6053 2575 6053 3320 6036 3351 6058 3355 6058 3359 6058 3364 6058 3368 6058 3442 6040 3619 6062 3624 6062 3628 6062 3702 6040 4122 6062 4127 6062 4131 6062 4187 6040 4408 6062 4413 6062 4716 6036 4721 6006 4716 5936 1404 5928 1404 5993"/>
+                        </Shape>
+                        <String CONTENT="For getting over from Gishiga to Paren (Poitɪn) in the fall of 1900, I"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l42" HPOS="1395" VPOS="6153" WIDTH="733" HEIGHT="87" BASELINE="1400 6209 2128 6214" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1400 6209 1395 6235 2119 6240 2128 6214 2124 6157 1400 6153 1400 6209"/>
+                        </Shape>
+                        <String CONTENT="¹ See Slunin, I, p. 250."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l43" HPOS="1395" VPOS="6231" WIDTH="1609" HEIGHT="104" BASELINE="1400 6287 3004 6300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3000 6296 2991 6240 1400 6231 1400 6287 1395 6322 2995 6335 3004 6300 3000 6292 3000 6296"/>
+                        </Shape>
+                        <String CONTENT="² See Dittmar, Reisen in Kamtschatka, pp. 427, 431."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-016_l44" HPOS="1400" VPOS="6300" WIDTH="481" HEIGHT="113" BASELINE="1404 6357 1881 6374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1404 6357 1400 6396 1872 6413 1881 6374 1877 6318 1404 6300 1404 6357"/>
+                        </Shape>
+                        <String CONTENT="³ Ibid., p. 483."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

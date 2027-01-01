@@ -1,0 +1,187 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "567"
+  },
+  "2": {
+   "text": "Chukchee. They are replaced by round iron frying-pans without handles,"
+  },
+  "3": {
+   "text": "which are imported by Russian merchants. The Maritime Koryak relate that"
+  },
+  "4": {
+   "text": "in olden times they also made clay lamps (sāˊyek, “earthen or clay lamp:”",
+   "native": "sāˊyek",
+   "resolved": "ā = a+U+0304, ˊ = U+02CA",
+   "meaning": {
+    "sāˊyek": "earthen or clay lamp"
+   },
+   "breakdown": {
+    "sāˊyek": "sā “earth or clay;” + ᴇˊek “lamp”"
+   },
+   "second": {
+    "62": {
+     "read": "(sāˊyek,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "from sā, “earth or clay;” and ᴇˊek, “lamp”) such as are still used by the",
+   "native": "sā ᴇˊek",
+   "resolved": "ā = a+U+0304, ᴇ = U+1D07, ˊ = U+02CA",
+   "meaning": {
+    "sā": "earth or clay",
+    "ᴇˊek": "lamp"
+   },
+   "second": {
+    "8": {
+     "read": "sā,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "44": {
+     "read": "ᴇˊek,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "Chukchee and Eskimo; but among the finds made in excavating ancient"
+  },
+  "7": {
+   "text": "underground houses, I did not come across a single clay lamp. In one"
+  },
+  "8": {
+   "text": "house I found a lamp made of a whale-vertebra (yuˊñɪtemᴇˊek, i. e., “of bone",
+   "native": "yuˊñɪtemᴇˊek",
+   "resolved": "ˊ = U+02CA, ñ = n+U+0303, ɪ = U+026A, ᴇ = U+1D07",
+   "meaning": {
+    "yuˊñɪtemᴇˊek": "of bone of whale lamp"
+   },
+   "second": {
+    "69": {
+     "read": "(yuˊñɪtemᴇˊek",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "of whale lamp”). It is represented in Fig. 100."
+  },
+  "10": {
+   "text": "The lamp of the Maritime Koryak serves for lighting exclusively. Wood"
+  },
+  "11": {
+   "text": "is used for heating and cooking. The"
+  },
+  "12": {
+   "text": "hearth has been described before.¹"
+  },
+  "13": {
+   "text": "Driftwood is cut in summer and"
+  },
+  "14": {
+   "text": "autumn for use as fuel. The wood"
+  },
+  "15": {
+   "text": "is split into thin billets 50 cm. or 75"
+  },
+  "16": {
+   "text": "cm. long, which catch fire quickly"
+  },
+  "17": {
+   "text": "and do not smoke much. It is stored"
+  },
+  "18": {
+   "text": "away on the roof of the house.² The"
+  },
+  "19": {
+   "text": "fire is started twice every day, — in"
+  },
+  "20": {
+   "text": "the morning, on rising; and in the"
+  },
+  "21": {
+   "text": "evening, before going to bed, — at"
+  },
+  "22": {
+   "text": "the time of the two principal meals. The morning fire also warms the house"
+  },
+  "23": {
+   "text": "for the day, the evening fire for the night. In the middle of the day the"
+  },
+  "24": {
+   "text": "fire is rarely started. In general, the sedentary Koryak are saving of their"
+  },
+  "25": {
+   "text": "fuel, even in settlements where there is no lack of wood. If guests arrive"
+  },
+  "26": {
+   "text": "during the day, a fire is made to make tea and to warm the house."
+  },
+  "27": {
+   "text": "To a certain degree, the lamp of the Reindeer Koryak heats the sleeping-"
+  },
+  "28": {
+   "text": "tent in which it burns; but food and tea are prepared on the hearth, in the"
+  },
+  "29": {
+   "text": "outer tent.³ I have never seen food heated over the lamp in the sleeping-"
+  },
+  "30": {
+   "text": "tent. Tea and boiled food are served by the women in the sleeping-tent."
+  },
+  "31": {
+   "text": "This, more than the lamp, aids in heating the sleeping-room. Over the lamp,"
+  },
+  "32": {
+   "text": "however, wet footwear and mittens are hung to dry; but generally the drying"
+  },
+  "33": {
+   "text": "of wet clothes is done in front of the hearth in the outer tent, or by freezing"
+  },
+  "34": {
+   "text": "them out of doors, beating off the ice, and then warming them by the fire."
+  },
+  "35": {
+   "text": "Properly speaking, the Koryak have no furniture whatever. The favorite"
+  },
+  "36": {
+   "text": "position is sitting on the ground or on skins, with legs either crossed Turkish"
+  },
+  "37": {
+   "text": "fashion or stretched out, or crouching. In the houses of the Maritime Koryak,"
+  },
+  "38": {
+   "text": "the low thresholds which divide the sleeping-places from the middle part of"
+  },
+  "39": {
+   "text": "the house are always used as seats; and in the outer tents of the Reindeer"
+  },
+  "40": {
+   "text": "Koryak the sledges, which are brought in, and on which lie the bags of"
+  },
+  "41": {
+   "text": "provisions, are utilized for this purpose."
+  },
+  "42": {
+   "text": "¹ See p. 458."
+  },
+  "43": {
+   "text": "² See p. 459."
+  },
+  "44": {
+   "text": "³ See p. 450."
+  },
+  "45": {
+   "text": "72—JESUP NORTH PACIFIC EXPED., VOL. VI, PART 2."
+  }
+ }
+}

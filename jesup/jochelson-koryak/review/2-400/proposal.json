@@ -1,0 +1,170 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "734"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "Siberia. It is difficult to find a girl that has reached or even approached"
+  },
+  "3": {
+   "text": "the age of sexual maturity that is innocent; and the attitude of married"
+  },
+  "4": {
+   "text": "women to conjugal fidelity is fully characterized by the proverb, “Woman"
+  },
+  "5": {
+   "text": "is not a loaf, can’t be eaten by one (man)” (Баба не калачъ, одинъ не съѣшь).",
+   "as_printed": {
+    "Баба": "printed in Cyrillic Б а б а, not Latin B a"
+   },
+   "second": {
+    "61": {
+     "read": "(Баба",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "60": {
+     "read": "(Баба",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "On the Kolyma, where often several families live together in one house, it"
+  },
+  "7": {
+   "text": "is difficult to say who is whose wife. Likewise, cases of incestuous cohabita-"
+  },
+  "8": {
+   "text": "tion of the nearest blood-relations are nowhere more frequent than here."
+  },
+  "9": {
+   "text": "In bringing about the degeneration and final extinction of many Rus-"
+  },
+  "10": {
+   "text": "sianized Siberian tribes, sexual dissoluteness, combined with the spread of syphilis,"
+  },
+  "11": {
+   "text": "have played by no means the least important rôle.",
+   "resolved": "ô = o+U+0302"
+  },
+  "12": {
+   "text": "I have here expatiated upon the unchastity of the Russian settlers and"
+  },
+  "13": {
+   "text": "Russianized natives of the extreme northeast of Siberia, in order to show"
+  },
+  "14": {
+   "text": "that the special position which the Koryak occupy among the neighboring"
+  },
+  "15": {
+   "text": "tribes regarding the interrelation of the sexes cannot be due to the influence"
+  },
+  "16": {
+   "text": "of the morals of the few representatives of a civilized people who have"
+  },
+  "17": {
+   "text": "settled among them. On the contrary, the Koryak have waged an active"
+  },
+  "18": {
+   "text": "struggle against the Russian influence which threatened to destroy their"
+  },
+  "19": {
+   "text": "family life.¹"
+  },
+  "20": {
+   "text": "To what, then, is due the fact that the sexual relations of the Koryak"
+  },
+  "21": {
+   "text": "stand, according to our notions, above those of the tribes which are related"
+  },
+  "22": {
+   "text": "to them by descent, — tribes that live under the same economic conditions,"
+  },
+  "23": {
+   "text": "and under the influence of the same external circumstances? The explanation"
+  },
+  "24": {
+   "text": "lies probably in the peculiar mental attitude of the Koryak."
+  },
+  "25": {
+   "text": "POSITION OF GIRLS PRIOR TO MARRIAGE. — Girls, before marriage, must"
+  },
+  "26": {
+   "text": "have no intercourse with men. This rule is pretty strictly observed by Koryak"
+  },
+  "27": {
+   "text": "girls. Young men will not “serve”² for a dissolute girl. He who would"
+  },
+  "28": {
+   "text": "undertake to serve for such a girl would expose himself to ridicule on the"
+  },
+  "29": {
+   "text": "part of the other youths. On the other hand, the girl’s father and elder brothers"
+  },
+  "30": {
+   "text": "“are angry,” the Koryak say, if they notice that their daughter or sister is"
+  },
+  "31": {
+   "text": "intimate with young men. All investigators familiar with the life of primitive"
+  },
+  "32": {
+   "text": "tribes know that the anger of the elders has more influence upon the conduct"
+  },
+  "33": {
+   "text": "of the younger members of a family than preaching in the higher classes or"
+  },
+  "34": {
+   "text": "blows in the lower classes of civilized nations, for the wrath of the elders"
+  },
+  "35": {
+   "text": "may do harm to those against whom it is directed."
+  },
+  "36": {
+   "text": "In two myths³ we have characteristic episodes telling how a girl’s"
+  },
+  "37": {
+   "text": "brothers forced a young man to marry her when she complained that the"
+  },
+  "38": {
+   "text": "young man had touched her or had addressed to her a request to give him"
+  },
+  "39": {
+   "text": "water to drink."
+  },
+  "40": {
+   "text": "Should a girl become pregnant before marriage, it is considered shame-"
+  },
+  "41": {
+   "text": "ful, and her parents scold her. She goes off into the wilderness to be deliv-"
+  },
+  "42": {
+   "text": "¹ See Chapter XIV.",
+   "second": {
+    "97": {
+     "read": "XIV. ‘",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "86": {
+     "read": "XIV. ‘",
+     "by": "model:claude-sonnet-5-6"
+    }
+   },
+   "as_printed": {
+    "XIV.": "the full stop is plain; a small tick raised after it is no type"
+   }
+  },
+  "43": {
+   "text": "² See p. 739."
+  },
+  "44": {
+   "text": "³ See Part I, pp. 270, 275."
+  }
+ }
+}

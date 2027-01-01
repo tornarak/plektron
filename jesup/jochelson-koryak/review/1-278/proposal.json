@@ -1,0 +1,143 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "XI. — TALES OF THE MARITIME KORYAK OF THE COAST"
+  },
+  "1": {
+   "text": "OF UPPER PENSHINA BAY."
+  },
+  "2": {
+   "text": "Villages Kamenskoye (Vaˊikenan) and Talovka.",
+   "native": "Vaˊikenan",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "58": {
+     "read": "(Vaˊikenan)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "72. Big-Raven and Hare."
+  },
+  "4": {
+   "text": "There was Big-Raven (Quikɪnn˙aˊqu). Once he said, “I want to go and",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "5": {
+   "text": "search for some kind of food.” He went into the woods and cut down willows."
+  },
+  "6": {
+   "text": "One of the willows he did not take along, saying, “I shall leave this one for"
+  },
+  "7": {
+   "text": "to-morrow. I shall fetch it to-morrow.” During his absence, Hare (Miˊlut)",
+   "native": "Miˊlut",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "94": {
+     "read": "(Miˊlut)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "came and carried off the willow. Big-Raven came on the following morning,"
+  },
+  "9": {
+   "text": "and did not find his willow. “Hare has stolen it,” said he. He went to look"
+  },
+  "10": {
+   "text": "for Hare’s house. He found the house late at night, went in, took the youngest"
+  },
+  "11": {
+   "text": "Hare, flayed it, and left it there."
+  },
+  "12": {
+   "text": "The cries of the little one awakened its mother. She said to her hus-"
+  },
+  "13": {
+   "text": "band, “Something has happened to our son. Arise and call a shaman.” He"
+  },
+  "14": {
+   "text": "went, but was unable to find one. His wife said to him, “Go to Big-Raven’s:"
+  },
+  "15": {
+   "text": "he will, no doubt, restore our son to health.” He went to Big-Raven’s and"
+  },
+  "16": {
+   "text": "said, “Our son is ill, come and cure him.” Big-Raven consented. He put"
+  },
+  "17": {
+   "text": "the skin of the little Hare in his bosom. When they came into the under-"
+  },
+  "18": {
+   "text": "ground house of Hare, Big-Raven said, “Put out the light. I will commence"
+  },
+  "19": {
+   "text": "my work.” They put out the light, and he began to beat the drum. Then"
+  },
+  "20": {
+   "text": "he drew the little skin out of his bosom and put it on the young Hare, like"
+  },
+  "21": {
+   "text": "a little shirt; but he put it on so that the mouth appeared at the back of"
+  },
+  "22": {
+   "text": "the neck. “Light the lamp,” he said. When he discovered, however, that"
+  },
+  "23": {
+   "text": "he had made a mistake, he cried, “Oko-ko-ko-ko! quick, put the light out"
+  },
+  "24": {
+   "text": "again!” When it was dark again, Big-Raven continued his incantations. He"
+  },
+  "25": {
+   "text": "pulled off the skin, put it on again, and asked the people to relight the lamp."
+  },
+  "26": {
+   "text": "But once more he shouted, “Oko-ko-ko-ko! put out the light quick!” He"
+  },
+  "27": {
+   "text": "had made a mistake the second time: the under lip had been put in the place"
+  },
+  "28": {
+   "text": "of the upper lip. The people put out the light, and this time Big-Raven put"
+  },
+  "29": {
+   "text": "on the skin in the right way. “Light the lamp,” said Big-Raven, “I have"
+  },
+  "30": {
+   "text": "now restored your son’s health.”"
+  },
+  "31": {
+   "text": "They lighted the lamp, and the little Hare ran about in the house. The"
+  },
+  "32": {
+   "text": "Hares said to Big-Raven, “What shall we give you for your skill? We wish"
+  },
+  "33": {
+   "text": "to make you a present of a herd of reindeer.” — “No,” said Big-Raven, “I"
+  },
+  "34": {
+   "text": "do not need them: return the willow that you stole from me in the woods.” —",
+   "second": {
+    "93": {
+     "read": "woods.” —",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "“Here, take it! You may also take along our son for some time, you may"
+  },
+  "36": {
+   "text": "[234]"
+  }
+ }
+}

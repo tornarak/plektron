@@ -1,0 +1,207 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK. 51",
+   "second": {
+    "80": {
+     "read": "KORYAK. 51",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "1": {
+   "text": "the interpreter. The shaman had a position on the floor in a corner of the"
+  },
+  "2": {
+   "text": "tent, not far from the entrance (see Plate II, Fig. 2). He was sitting with"
+  },
+  "3": {
+   "text": "his legs crossed, and from time to time he would rise to his knees. He beat"
+  },
+  "4": {
+   "text": "the drum violently, and sang in a loud voice, summoning the spirits. As he"
+  },
+  "5": {
+   "text": "explained to me after the ceremony, his main guardian spirits (eˊñeñs) were",
+   "native": "eˊñeñs",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "meaning": {
+    "eˊñeñs": "guardian spirits"
+   },
+   "second": {
+    "88": {
+     "read": "(eˊñeñs)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "One-who-walks-around-the-Earth (Noˊtakaˊvya, one of the mythical names of",
+   "native": "Noˊtakaˊvya",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Noˊtakaˊvya": "One-who-walks-around-the-Earth"
+   },
+   "second": {
+    "51": {
+     "read": "(Noˊtakaˊvya,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "the bear), Broad-soled-One (Umyaˊɪlhɪn, one of the mythical names of the",
+   "native": "Umyaˊɪlhɪn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "meaning": {
+    "Umyaˊɪlhɪn": "Broad-soled-One"
+   },
+   "second": {
+    "46": {
+     "read": "(Umyaˊɪlhɪn,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "wolf), and the raven. The appearance of the spirits of these animals was"
+  },
+  "9": {
+   "text": "accompanied by imitations of sounds characteristic of their voices. Through"
+  },
+  "10": {
+   "text": "their mediation he appealed to The-One-on-High (G̣ɪˊčholaᵋn) with the following",
+   "native": "G̣ɪˊčholaᵋn",
+   "resolved": "G̣ = G+U+0323 | ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ᵋ = U+1D4B",
+   "meaning": {
+    "G̣ɪˊčholaᵋn": "The-One-on-High"
+   },
+   "second": {
+    "68": {
+     "read": "(G̣ɪˊčholaᵋn)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "11": {
+   "text": "song, which was accompanied by the beating of the drum: —"
+  },
+  "12": {
+   "text": "“Nɪmeˊleu neyeˊiten.",
+   "native": "Nɪmeˊleu neyeˊiten",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA",
+   "second": {
+    "50": {
+     "read": "“Nɪmeˊleu neyeˊiten.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "“(It is) good that (he) should arrive."
+  },
+  "14": {
+   "text": "Numeˊleñ hoˊmma nɪmeˊleu oveˊka oˊpta neyeˊitek.”",
+   "native": "Numeˊleñ hoˊmma nɪmeˊleu oveˊka oˊpta neyeˊitek",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A",
+   "second": {
+    "15": {
+     "read": "Numeˊleñ hoˊmma",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "75": {
+     "read": "oveˊka oˊpta neyeˊitek.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "Also I should well myself also reach home.”"
+  },
+  "16": {
+   "text": "That is, “Let him reach home safely, and let me also reach home safely.”"
+  },
+  "17": {
+   "text": "Suddenly, in the midst of the wildest singing and beating of the drum, he"
+  },
+  "18": {
+   "text": "stopped, and said to me, “The spirits say that I should cut myself with a"
+  },
+  "19": {
+   "text": "knife. You will not be afraid?”¹ — “You may cut yourself, I am not afraid,”"
+  },
+  "20": {
+   "text": "I replied. “Give me your knife, then. I am performing my incantations for"
+  },
+  "21": {
+   "text": "you, so I have to cut myself with your knife,” said he. To tell the truth, I"
+  },
+  "22": {
+   "text": "commenced to feel somewhat uneasy; while my wife, who was sitting on the"
+  },
+  "23": {
+   "text": "floor by my side, and who was completely overwhelmed by the wild shrieks"
+  },
+  "24": {
+   "text": "and the sound of the drum, entreated me not to give him the knife. Until"
+  },
+  "25": {
+   "text": "that time I had heard different narratives about shamans cutting their abdomen,"
+  },
+  "26": {
+   "text": "but I had never seen it done. On the Palpal Mountains I was told that a"
+  },
+  "27": {
+   "text": "woman shaman, who died quite recently, used to treat her patients by opening"
+  },
+  "28": {
+   "text": "the affected place, cutting out a piece of flesh, and swallowing it, thus destroying"
+  },
+  "29": {
+   "text": "the disease, together with the spirit that had caused it. It was said that the"
+  },
+  "30": {
+   "text": "wound she made would heal up immediately. Several times I attended the"
+  },
+  "31": {
+   "text": "exercises of a Tungus shaman nicknamed Mashka, who subsequently served"
+  },
+  "32": {
+   "text": "me as guide on my way from Gishiga to the Kolyma. He pretended that"
+  },
+  "33": {
+   "text": "his guardians belonged to the Koryak spirits, and demanded that he cut him-"
+  },
+  "34": {
+   "text": "self with his knife. The wild fits of ecstasy which would possess him during"
+  },
+  "35": {
+   "text": "his performances frightened me. In such cases he would demand all those"
+  },
+  "36": {
+   "text": "present to give him a knife or a spear. He was married to a Yukaghir woman"
+  },
+  "37": {
+   "text": "from the Korkodon River, whose brother was also a shaman. She would"
+  },
+  "38": {
+   "text": "always search him before a performance, take away all his knives, and request"
+  },
+  "39": {
+   "text": "all those present not to give him any sharp instruments, for he had once cut"
+  },
+  "40": {
+   "text": "himself nearly to death. His spirits, being of Koryak origin, spoke out of him"
+  },
+  "41": {
+   "text": "in the Koryak language; i. e., part of the performance was in the Koryak"
+  },
+  "42": {
+   "text": "¹ Shamans, with the help of the spirits, may cut and otherwise injure their bodies without suffering harm."
+  }
+ }
+}

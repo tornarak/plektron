@@ -1,0 +1,315 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-182.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-182.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-182" HPOS="1261" VPOS="1187" WIDTH="3542" HEIGHT="5248"><TextLine ID="mz_2-182_l2" HPOS="1283" VPOS="1187" WIDTH="212" HEIGHT="139" BASELINE="1283 1278 1495 1278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1283 1278 1283 1308 1296 1321 1296 1326 1300 1326 1304 1326 1309 1326 1495 1300 1495 1278 1495 1213 1330 1187 1326 1187 1322 1187 1283 1204 1283 1278"/>
+                        </Shape>
+                        <String CONTENT="534"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l1" HPOS="2423" VPOS="1196" WIDTH="1214" HEIGHT="112" BASELINE="2427 1274 3637 1265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3593 1196 2423 1200 2427 1274 2427 1308 3632 1300 3637 1265 3624 1209 3593 1196"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l3" HPOS="1270" VPOS="1386" WIDTH="3529" HEIGHT="117" BASELINE="1274 1477 4799 1469" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 1477 1274 1503 4794 1495 4799 1469 4790 1408 3125 1386 3121 1386 3004 1408 1725 1391 1721 1391 1270 1412 1274 1477"/>
+                        </Shape>
+                        <String CONTENT="traps made of willow. In the sea and in the lower parts of rivers this"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l4" HPOS="1274" VPOS="1529" WIDTH="3529" HEIGHT="104" BASELINE="1274 1590 4803 1590" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 1590 1274 1633 4803 1633 4803 1590 4803 1529 1274 1529 1274 1590"/>
+                        </Shape>
+                        <String CONTENT="method of fishing is impracticable, but in mountain-rivers traps and weirs are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l5" HPOS="1278" VPOS="1629" WIDTH="1609" HEIGHT="125" BASELINE="1278 1715 2887 1715" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1278 1715 1278 1754 2887 1754 2887 1715 2887 1651 2817 1629 2813 1629 2809 1629 2804 1629 2735 1651 2098 1629 2093 1629 1994 1651 1946 1629 1942 1629 1937 1629 1933 1629 1859 1651 1755 1629 1751 1629 1747 1629 1742 1629 1721 1651 1677 1629 1673 1629 1669 1629 1547 1651 1473 1629 1469 1629 1465 1629 1278 1651 1278 1715"/>
+                        </Shape>
+                        <String CONTENT="employed by the Reindeer Koryak."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l6" HPOS="3776" VPOS="1741" WIDTH="1023" HEIGHT="126" BASELINE="3780 1837 4799 1824" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3780 1837 3780 1867 4794 1854 4799 1824 4790 1767 4222 1741 4218 1741 4213 1741 4105 1772 3797 1746 3793 1746 3789 1746 3784 1746 3784 1750 3780 1750 3776 1750 3780 1837"/>
+                        </Shape>
+                        <String CONTENT="BOATS. — Before enter-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l7" HPOS="3676" VPOS="1880" WIDTH="1118" HEIGHT="126" BASELINE="3680 1954 4794 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3680 1954 3680 1980 3823 2006 3828 2006 3832 2006 3906 1980 3992 2006 3997 2006 4001 2006 4135 1975 4539 1997 4543 1997 4790 1975 4794 1941 4781 1880 3676 1884 3680 1954"/>
+                        </Shape>
+                        <String CONTENT="ing upon a description"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l8" HPOS="3676" VPOS="1997" WIDTH="1118" HEIGHT="109" BASELINE="3680 2062 4794 2071" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3680 2062 3676 2093 4786 2106 4794 2071 4790 2006 3680 1997 3680 2062"/>
+                        </Shape>
+                        <String CONTENT="of the method of hunting"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l9" HPOS="3676" VPOS="2123" WIDTH="1123" HEIGHT="100" BASELINE="3680 2188 4799 2179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3680 2188 3680 2223 4794 2214 4799 2179 4786 2123 3676 2127 3680 2188"/>
+                        </Shape>
+                        <String CONTENT="sea-mammals, it will be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l10" HPOS="3684" VPOS="2249" WIDTH="1119" HEIGHT="95" BASELINE="3684 2309 4803 2309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3684 2309 3684 2344 4803 2344 4803 2309 4803 2249 3684 2249 3684 2309"/>
+                        </Shape>
+                        <String CONTENT="well to describe the boats"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l11" HPOS="3680" VPOS="2344" WIDTH="1114" HEIGHT="121" BASELINE="3684 2422 4794 2431" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3684 2422 3680 2457 4786 2465 4794 2431 4794 2370 4725 2344 4721 2344 4716 2344 3684 2357 3684 2422"/>
+                        </Shape>
+                        <String CONTENT="employed by the Koryak,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l12" HPOS="3676" VPOS="2483" WIDTH="1123" HEIGHT="104" BASELINE="3680 2548 4799 2539" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3680 2548 3680 2587 4794 2578 4799 2539 4786 2483 3676 2487 3680 2548"/>
+                        </Shape>
+                        <String CONTENT="as they are indispensable"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l13" HPOS="3676" VPOS="2600" WIDTH="663" HEIGHT="121" BASELINE="3680 2665 4339 2673" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3680 2665 3676 2695 4330 2721 4339 2673 4335 2608 3680 2600 3680 2665"/>
+                        </Shape>
+                        <String CONTENT="in sea-hunting."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l14" HPOS="3784" VPOS="2699" WIDTH="1019" HEIGHT="117" BASELINE="3789 2795 4803 2786" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3789 2795 3789 2816 4799 2808 4803 2786 4799 2730 4695 2699 4690 2699 4604 2699 4599 2699 4595 2699 4591 2699 4591 2704 4565 2730 4339 2730 4300 2704 4296 2704 4291 2704 4287 2704 4283 2704 4213 2730 4170 2704 4166 2704 4161 2704 4157 2704 4014 2730 3832 2704 3828 2704 3823 2704 3819 2704 3784 2725 3789 2795"/>
+                        </Shape>
+                        <String CONTENT="Skin Boats. — The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l15" HPOS="3680" VPOS="2825" WIDTH="1123" HEIGHT="121" BASELINE="3680 2912 4803 2912" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3680 2912 3680 2946 4803 2946 4803 2912 4803 2847 4751 2825 4747 2825 4742 2825 3979 2847 3932 2825 3927 2825 3923 2825 3919 2825 3867 2847 3741 2825 3736 2825 3732 2825 3680 2847 3680 2912"/>
+                        </Shape>
+                        <String CONTENT="skin boat of the Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l16" HPOS="3676" VPOS="2938" WIDTH="1118" HEIGHT="130" BASELINE="3680 3037 4794 3024" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3680 3037 3680 3068 4790 3055 4794 3024 4786 2964 4651 2938 4647 2938 4395 2964 4140 2942 4135 2942 3997 2968 3962 2946 3958 2946 3953 2946 3706 2946 3702 2946 3697 2946 3693 2946 3693 2951 3676 2964 3680 3037"/>
+                        </Shape>
+                        <String CONTENT="(Russian, baydara; Kor-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l17" HPOS="3680" VPOS="3072" WIDTH="1119" HEIGHT="134" BASELINE="3684 3159 4799 3146" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3684 3159 3684 3189 4010 3206 4014 3206 4018 3206 4075 3180 4408 3198 4413 3198 4417 3198 4508 3176 4734 3198 4738 3198 4742 3198 4799 3167 4799 3146 4790 3089 4049 3072 4044 3072 3680 3098 3684 3159"/>
+                        </Shape>
+                        <String CONTENT="yak, g̣aˊtwaat or neˊḷge"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l18" HPOS="3676" VPOS="3180" WIDTH="1114" HEIGHT="130" BASELINE="3680 3276 4790 3263" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3680 3276 3680 3310 4786 3297 4790 3263 4773 3180 4729 3202 4421 3180 4417 3180 4413 3180 4408 3180 4369 3206 4200 3185 4196 3185 4192 3185 4187 3185 4187 3189 4166 3211 3971 3211 3797 3189 3793 3189 3676 3215 3680 3276"/>
+                        </Shape>
+                        <String CONTENT="g̣aˊtwaat; literally, “of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l19" HPOS="3676" VPOS="3302" WIDTH="1118" HEIGHT="121" BASELINE="3680 3392 4794 3384" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3680 3392 3680 3423 4790 3414 4794 3384 4786 3328 4231 3302 4226 3302 4222 3302 4114 3328 3693 3306 3689 3306 3684 3306 3680 3306 3680 3310 3676 3310 3680 3392"/>
+                        </Shape>
+                        <String CONTENT="hide a boat”) is construc-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l20" HPOS="3676" VPOS="3418" WIDTH="1123" HEIGHT="126" BASELINE="3680 3514 4799 3501" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3680 3514 3680 3544 4794 3531 4799 3501 4790 3444 4586 3418 4582 3418 4200 3444 4148 3423 4144 3423 4140 3423 4135 3423 4131 3423 4096 3444 3710 3431 3706 3431 3702 3431 3697 3431 3676 3444 3680 3514"/>
+                        </Shape>
+                        <String CONTENT="ted after the type of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l21" HPOS="3680" VPOS="3540" WIDTH="1119" HEIGHT="130" BASELINE="3684 3635 4799 3622" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3684 3635 3684 3670 4794 3657 4799 3622 4790 3561 4049 3540 4044 3540 4040 3540 3953 3566 3728 3544 3723 3544 3719 3544 3715 3544 3680 3561 3684 3635"/>
+                        </Shape>
+                        <String CONTENT="Aleut, Eskimo, and Chuk-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l22" HPOS="3680" VPOS="3670" WIDTH="1114" HEIGHT="108" BASELINE="3684 3752 4794 3743" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3684 3752 3684 3778 4790 3769 4794 3743 4786 3687 3732 3670 3728 3670 3723 3670 3680 3687 3684 3752"/>
+                        </Shape>
+                        <String CONTENT="chee skin boat. A woo-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l23" HPOS="3676" VPOS="3782" WIDTH="1105" HEIGHT="139" BASELINE="3680 3869 4781 3860" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3680 3869 3680 3899 4179 3921 4183 3921 4187 3921 4192 3921 4192 3917 4213 3899 4703 3917 4708 3917 4712 3917 4781 3891 4781 3860 4773 3804 4231 3782 4226 3782 4222 3782 4218 3782 4218 3787 4213 3787 4200 3804 3719 3787 3715 3787 3710 3787 3706 3787 3676 3800 3680 3869"/>
+                        </Shape>
+                        <String CONTENT="den frame, lashed toge-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l24" HPOS="3680" VPOS="3921" WIDTH="1114" HEIGHT="104" BASELINE="3684 3990 4794 3982" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3684 3990 3684 4025 4790 4016 4794 3982 4781 3921 3680 3925 3684 3990"/>
+                        </Shape>
+                        <String CONTENT="ther with thong and there-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l25" HPOS="3684" VPOS="4051" WIDTH="1115" HEIGHT="117" BASELINE="3684 4108 4799 4108" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3684 4108 3684 4142 3706 4160 3710 4160 3715 4160 3719 4160 3945 4138 3971 4160 3971 4164 3975 4164 3979 4164 3984 4168 4430 4168 4430 4164 4434 4164 4439 4164 4439 4160 4465 4138 4608 4164 4612 4164 4799 4134 4799 4108 4799 4051 3684 4051 3684 4108"/>
+                        </Shape>
+                        <String CONTENT="fore possessing great"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l26" HPOS="3676" VPOS="4160" WIDTH="1118" HEIGHT="104" BASELINE="3680 4229 4794 4220" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3680 4229 3680 4264 4790 4255 4794 4220 4781 4160 3676 4164 3680 4229"/>
+                        </Shape>
+                        <String CONTENT="elasticity, is covered with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l27" HPOS="3676" VPOS="4259" WIDTH="1123" HEIGHT="122" BASELINE="3680 4350 4799 4342" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3680 4350 3680 4381 4794 4372 4799 4342 4790 4285 4378 4259 4374 4259 4369 4259 4365 4259 4335 4281 4148 4264 4144 4264 3884 4285 3832 4264 3828 4264 3823 4264 3676 4290 3680 4350"/>
+                        </Shape>
+                        <String CONTENT="seal or walrus skin. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l28" HPOS="3680" VPOS="4385" WIDTH="1110" HEIGHT="134" BASELINE="3680 4467 4790 4467" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3680 4467 3680 4498 3702 4519 3706 4519 3710 4519 3715 4519 4005 4515 4010 4515 4014 4515 4044 4493 4148 4515 4153 4515 4790 4493 4790 4467 4790 4407 4747 4385 4742 4385 4738 4385 4734 4385 4682 4411 4478 4411 4456 4389 4456 4385 4452 4385 4447 4385 4443 4385 4439 4385 4382 4407 4261 4385 4257 4385 3680 4402 3680 4467"/>
+                        </Shape>
+                        <String CONTENT="Koryak skin boat is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l29" HPOS="1261" VPOS="4502" WIDTH="3538" HEIGHT="126" BASELINE="1265 4589 4799 4576" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1265 4589 1265 4628 4794 4615 4799 4576 4790 4519 2440 4502 2436 4502 2332 4524 1300 4506 1296 4506 1291 4506 1287 4506 1261 4519 1265 4589"/>
+                        </Shape>
+                        <String CONTENT="distinguished from the others by several peculiarities of form and construction"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l30" HPOS="1265" VPOS="4628" WIDTH="3534" HEIGHT="164" BASELINE="1270 4710 4799 4701" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 4710 1270 4792 1447 4788 1452 4788 1578 4740 2072 4745 2115 4779 2119 4779 2124 4779 2128 4779 2132 4779 2215 4758 2258 4784 2263 4784 2267 4784 2271 4784 2592 4740 2622 4762 2627 4762 2631 4762 2635 4762 2640 4762 2722 4740 2835 4762 2839 4762 2843 4762 2848 4762 2878 4740 3034 4784 3039 4784 3043 4784 3455 4736 3619 4784 3624 4784 3628 4784 3632 4784 3637 4784 3706 4736 3945 4775 3949 4775 3953 4775 3958 4775 3997 4745 4794 4736 4799 4701 4790 4645 1343 4628 1339 4628 1335 4628 1265 4649 1270 4710"/>
+                        </Shape>
+                        <String CONTENT="of the frame. In proportion to its length, it is very wide; and at both ends"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l31" HPOS="1270" VPOS="5720" WIDTH="3529" HEIGHT="104" BASELINE="1274 5780 4799 5793" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4786 5741 4764 5720 1274 5720 1274 5780 1270 5811 4790 5824 4799 5793 4794 5759 4786 5741"/>
+                        </Shape>
+                        <String CONTENT="of the frame, bows are tied to the rails of the boat, giving both prow and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l32" HPOS="1270" VPOS="5828" WIDTH="3529" HEIGHT="117" BASELINE="1270 5910 4799 5910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1270 5910 1270 5945 4799 5945 4799 5910 4799 5854 4638 5828 4634 5828 3966 5850 3919 5828 3914 5828 3910 5828 3906 5828 3858 5850 3767 5828 3763 5828 3758 5828 3628 5850 3576 5828 3572 5828 3567 5828 3563 5828 3472 5850 3407 5828 3403 5828 3398 5828 3394 5828 3320 5850 3169 5828 3164 5828 3026 5850 2887 5828 2882 5828 2878 5828 2783 5850 2609 5828 2605 5828 2601 5828 2527 5850 2319 5828 2315 5828 2310 5828 2228 5850 1842 5828 1838 5828 1270 5850 1270 5910"/>
+                        </Shape>
+                        <String CONTENT="stern a semi-circular shape (Fig. 80), while in the Chukchee and Eskimo"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l33" HPOS="1270" VPOS="5962" WIDTH="3529" HEIGHT="126" BASELINE="1274 6023 4799 6036" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 6023 1270 6058 1291 6075 1296 6075 1300 6075 1304 6075 2440 6058 2466 6079 2471 6079 2475 6079 2479 6079 2640 6062 2835 6084 2839 6084 2843 6084 2908 6062 2986 6084 2991 6084 2995 6084 3611 6062 3810 6088 3815 6088 4794 6062 4799 6036 4794 5975 1274 5962 1274 6023"/>
+                        </Shape>
+                        <String CONTENT="skin boats the ends of the rails, converging at the prow and stern, are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l34" HPOS="1270" VPOS="6058" WIDTH="1192" HEIGHT="138" BASELINE="1274 6149 2462 6140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1274 6149 1274 6196 1976 6179 2423 6196 2427 6196 2432 6196 2436 6196 2462 6175 2462 6140 2440 6058 2406 6079 2336 6058 2332 6058 2328 6058 2323 6058 2319 6058 2284 6084 2041 6084 1994 6058 1989 6058 1985 6058 1760 6084 1287 6062 1283 6062 1278 6062 1274 6062 1274 6066 1270 6066 1274 6149"/>
+                        </Shape>
+                        <String CONTENT="joined by cross-bars only.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-182_l35" HPOS="1473" VPOS="6322" WIDTH="3035" HEIGHT="113" BASELINE="1478 6378 4508 6396" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1478 6378 1473 6417 4500 6435 4508 6396 4504 6339 1478 6322 1478 6378"/>
+                        </Shape>
+                        <String CONTENT="¹ Compare Bogoras, The Chukchee, Vol. VII of this series, p. 128; Nelson, Plate LXXIII, Fig. 38."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

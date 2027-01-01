@@ -1,0 +1,184 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "175"
+  },
+  "2": {
+   "text": "river, set the nets, and procured much fish. He got ready to go home, and"
+  },
+  "3": {
+   "text": "said, “I shall first eat a raw head.” He began to eat a head, and shut his"
+  },
+  "4": {
+   "text": "eyes. Then came the Bears, grabbed the fish, and fought among themselves."
+  },
+  "5": {
+   "text": "“Don’t take it from one another: there is enough for all of you,” said Čan˙aˊvile.",
+   "native": "Čan˙aˊvile",
+   "resolved": "Č = C+U+030C | ˙ = n+U+02D9 | ˊ = a+U+02CA"
+  },
+  "6": {
+   "text": "When he was through eating the head, and opened his eyes, the fish were"
+  },
+  "7": {
+   "text": "all gone."
+  },
+  "8": {
+   "text": "Then he made a raft and started for home. When he was passing the"
+  },
+  "9": {
+   "text": "Bears’ settlement, they shouted to him, “Čan˙aˊvile, is that you?” — “It is",
+   "native": "Čan˙aˊvile",
+   "resolved": "Č = C+U+030C | ˙ = n+U+02D9 | ˊ = a+U+02CA"
+  },
+  "10": {
+   "text": "I,” he answered. “Well, wait a little,” said the old Bear. “My children ate"
+  },
+  "11": {
+   "text": "up all of your fish. In exchange take a bear-skin for your bedding.” Čan˙aˊ-",
+   "native": "Čan˙aˊ-",
+   "resolved": "Č = C+U+030C | ˙ = n+U+02D9 | ˊ = a+U+02CA",
+   "second": {
+    "95": {
+     "read": "Čan˙aˊ-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "vile took the bear-skin and went home. Creator met him again, and said,"
+  },
+  "13": {
+   "text": "“Why, Čan˙aˊvile, you killed a bear! I shall go and tell your wife about it.”",
+   "native": "Čan˙aˊvile",
+   "resolved": "Č = C+U+030C | ˙ = n+U+02D9 | ˊ = a+U+02CA"
+  },
+  "14": {
+   "text": "He went, and shouted into the house, “Iḷɪˊḷɪn-ñeˊut, come out and meet your",
+   "native": "Iḷɪˊḷɪn-ñeˊut",
+   "resolved": "ḷ = l+U+0323 | ɪ = U+026A | ˊ = ɪ+U+02CA | ñ = n+U+0303 | ˊ = e+U+02CA",
+   "second": {
+    "59": {
+     "read": "“Iḷɪˊḷɪn-ñeˊut,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "husband: he has killed a bear.” She came out and danced, singing, “Thin"
+  },
+  "16": {
+   "text": "penis, thick penis!” Then they entered the house, and Čan˙aˊvile gave up",
+   "native": "Čan˙aˊvile",
+   "resolved": "Č = C+U+030C | ˙ = n+U+02D9 | ˊ = a+U+02CA"
+  },
+  "17": {
+   "text": "fishing. That’s all."
+  },
+  "18": {
+   "text": "Told by Tyˊkken, a Reindeer Koryak woman, in camp",
+   "native": "Tyˊkken",
+   "resolved": "ˊ = y+U+02CA"
+  },
+  "19": {
+   "text": "on Topolovka River, April, 1901."
+  },
+  "20": {
+   "text": "29. How Moon-Woman revived Creator’s Son."
+  },
+  "21": {
+   "text": "It was at the time when Creator (Tenantoˊmwᴀn) lived. He had many",
+   "native": "Tenantoˊmwᴀn",
+   "resolved": "ˊ = o+U+02CA | ᴀ = U+1D00",
+   "meaning": {
+    "Tenantoˊmwᴀn": "Creator"
+   }
+  },
+  "22": {
+   "text": "reindeer and two sons. Emeˊmqut and Big-Light (Qeskɪn˙aˊqu). Big-Light",
+   "native": "Emeˊmqut Qeskɪn˙aˊqu",
+   "resolved": "ˊ = e+U+02CA | ɪ = U+026A | ˙ = n+U+02D9 | ˊ = a+U+02CA",
+   "meaning": {
+    "Qeskɪn˙aˊqu": "Big-Light"
+   }
+  },
+  "23": {
+   "text": "was a strong fighter and a runner. He won in all contests. The brothers"
+  },
+  "24": {
+   "text": "slept in the wilderness, among the herd. Once Emeˊmqut got up in the",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = e+U+02CA"
+  },
+  "25": {
+   "text": "morning and found his brother gone. Emeˊmqut went home. His father",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = e+U+02CA"
+  },
+  "26": {
+   "text": "asked him, “Where is your brother?” He answered, “We lay down together"
+  },
+  "27": {
+   "text": "in the evening. I got up in the morning, and could not find him anywhere.”"
+  },
+  "28": {
+   "text": "Emeˊmqut went to look for his brother everywhere. He drove in all",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = e+U+02CA"
+  },
+  "29": {
+   "text": "directions, did not sleep at night. He was always looking for him. He visited"
+  },
+  "30": {
+   "text": "all the camps, but nowhere did he find his brother. He exhausted all his"
+  },
+  "31": {
+   "text": "reindeer, so that he could not ride any more. Then he walked on in search"
+  },
+  "32": {
+   "text": "of him. Once, while he was passing a night in the wilderness, he lay down"
+  },
+  "33": {
+   "text": "on a hill and looked at the moon. He said to her, “What are you thinking"
+  },
+  "34": {
+   "text": "about up there?” The Moon descended to the earth, and said to Emeˊmqut,",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = e+U+02CA"
+  },
+  "35": {
+   "text": "“And what are you thinking about?” — “I am thinking of my brother,”"
+  },
+  "36": {
+   "text": "he answered. “I cannot find him anywhere.” — “If you compensate me,"
+  },
+  "37": {
+   "text": "I will tell you where he is,” said the Moon. “What do you want me to give"
+  },
+  "38": {
+   "text": "you?” asked Emeˊmqut. “No, I don’t want any pay,” said the Moon. “What,",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = e+U+02CA"
+  },
+  "39": {
+   "text": "then, am I supposed to do to have you tell me of him?” asked Emeˊmqut.",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = e+U+02CA"
+  },
+  "40": {
+   "text": "“If you marry me, I’ll tell you,” answered the Moon. “Then I will marry you."
+  },
+  "41": {
+   "text": "Only tell me where my brother is,” said Emeˊmqut. “You will deceive me,”",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = e+U+02CA"
+  }
+ }
+}

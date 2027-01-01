@@ -1,0 +1,181 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "IX. — MYTHS OF THE MARITIME KORYAK OF THE WESTERN"
+  },
+  "1": {
+   "text": "SHORE OF PENSHINA BAY."
+  },
+  "2": {
+   "text": "Villages Big Itkana, Paren, Kuel, and Mikino."
+  },
+  "3": {
+   "text": "46. The Daughter of Floating-Island."
+  },
+  "4": {
+   "text": "It was at the time when Big-Grandfather (Ačičen˙aˊqu) lived. He had a",
+   "native": "Ačičen˙aˊqu",
+   "resolved": "č = c+U+030C | ˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "Ačičen˙aˊqu": "Big-Grandfather"
+   },
+   "as_typed": "It was at the time when Big-Grandfather ({?Ac^ic^en*a'qu}) lived. He had a"
+  },
+  "5": {
+   "text": "son Emeˊmqut. Their neighbor Envious-One (Nɪpaiˊvatɪčñɪn) would play tricks",
+   "native": "Emeˊmqut Nɪpaiˊvatɪčñɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | č = c+U+030C | ñ = n+U+0303",
+   "meaning": {
+    "Nɪpaiˊvatɪčñɪn": "Envious-One"
+   },
+   "as_typed": "son {Eme'mqut}. Their neighbor Envious-One ({?Ni_pai'vati_c^n~i_n}) would play tricks",
+   "second": {
+    "65": {
+     "read": "(Nɪpaiˊvatɪčñɪn)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "6": {
+   "text": "of all kinds to spite Emeˊmqut. Whatever Emeˊmqut put down, Envious-One",
+   "native": "Emeˊmqut Emeˊmqut",
+   "as_typed": "of all kinds to spite {Eme'mqut}. Whatever {Eme'mqut} put down, Envious-One"
+  },
+  "7": {
+   "text": "would break. When Emeˊmqut brought ice to his house, Envious-One would",
+   "native": "Emeˊmqut",
+   "as_typed": "would break. When {Eme'mqut} brought ice to his house, Envious-One would"
+  },
+  "8": {
+   "text": "get behind the sledge, and break the ice into small pieces. This vexed Emeˊm-",
+   "native": "Emeˊm-",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "96": {
+     "read": "Emeˊm-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "qut, and he and his brother Big-Light (Qeskɪn˙aˊqu) decided to give Envious-",
+   "native": "Qeskɪn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "Qeskɪn˙aˊqu": "Big-Light"
+   },
+   "as_typed": "qut, and he and his brother Big-Light ({?Qeski_n*a'qu}) decided to give Envious-"
+  },
+  "10": {
+   "text": "One a thrashing. After the thrashing, Envious-One got up and said, “Now,"
+  },
+  "11": {
+   "text": "you have given me a thrashing, but I can jump over a reindeer better than"
+  },
+  "12": {
+   "text": "you.” Emeˊmqut said to Big-Light, “Bring a reindeer.” His brother brought",
+   "native": "Emeˊmqut",
+   "as_typed": "you.” {Eme'mqut} said to Big-Light, “Bring a reindeer.” His brother brought"
+  },
+  "13": {
+   "text": "a reindeer, and they began to jump over it. Emeˊmqut and his brother would",
+   "native": "Emeˊmqut",
+   "as_typed": "a reindeer, and they began to jump over it. {Eme'mqut} and his brother would"
+  },
+  "14": {
+   "text": "jump across with ease, but Envious-One could not do it. Then Emeˊmqut",
+   "native": "Emeˊmqut",
+   "as_typed": "jump across with ease, but Envious-One could not do it. Then {Eme'mqut}"
+  },
+  "15": {
+   "text": "said to him, “There! you have been bragging that you can jump over a"
+  },
+  "16": {
+   "text": "reindeer better than we, and now you cannot jump at all.”"
+  },
+  "17": {
+   "text": "Envious-One was not satisfied, and went on, “It is not a great thing to"
+  },
+  "18": {
+   "text": "jump over a reindeer, but try and get Floating-Island’s (Uˊlu-iˊlis) daughter",
+   "native": "Uˊlu-iˊlis",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Uˊlu-iˊlis": "Floating-Island’s"
+   },
+   "as_typed": "jump over a reindeer, but try and get Floating-Island’s ({?U'lu-i'lis}) daughter",
+   "second": {
+    "80": {
+     "read": "(Uˊlu-iˊlis)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "for a wife. This you cannot do.”"
+  },
+  "20": {
+   "text": "Thereupon Emeˊmqut went home and immediately lay down on his bed.",
+   "native": "Emeˊmqut",
+   "as_typed": "Thereupon {Eme'mqut} went home and immediately lay down on his bed."
+  },
+  "21": {
+   "text": "Big-Grandfather looked at his son, and said to him, “Why have you prepared"
+  },
+  "22": {
+   "text": "the wood so early, and gone to bed?” Emeˊmqut replied to his father, “Envious-",
+   "native": "Emeˊmqut",
+   "as_typed": "the wood so early, and gone to bed?” {Eme'mqut} replied to his father, “Envious-"
+  },
+  "23": {
+   "text": "One is always teasing me. First he says that he can jump over a reindeer"
+  },
+  "24": {
+   "text": "better than we. Brother and I have beaten him. And now he says that I"
+  },
+  "25": {
+   "text": "cannot take Floating-Island’s daughter for my wife. That is why I have lain"
+  },
+  "26": {
+   "text": "down: it is from vexation.” — “And why did you not say to him, ‘Let us go"
+  },
+  "27": {
+   "text": "to Floating-Island’?” said Big-Grandfather. “Go to Envious-One to-morrow,"
+  },
+  "28": {
+   "text": "and call him to go with you and serve for Floating-Island’s daughters.” On"
+  },
+  "29": {
+   "text": "the morning of the following day Emeˊmqut went to Envious-One. Before he",
+   "native": "Emeˊmqut",
+   "as_typed": "the morning of the following day {Eme'mqut} went to Envious-One. Before he"
+  },
+  "30": {
+   "text": "left, his father gave him an iron mouse, and said, “Take this along with you.”"
+  },
+  "31": {
+   "text": "Emeˊmqut went, and called Envious-One out from the tent. “Come out,",
+   "native": "Emeˊmqut",
+   "as_typed": "{Eme'mqut} went, and called Envious-One out from the tent. “Come out,"
+  },
+  "32": {
+   "text": "Envious-One, let us go to Floating-Island to serve for his daughters.” Envious-"
+  },
+  "33": {
+   "text": "One came out, and they drove off on their reindeer-sledge. They stopped in"
+  },
+  "34": {
+   "text": "the wilderness over night. Next morning they got up and went on. Soon"
+  },
+  "35": {
+   "text": "Floating-Island became visible in the sea. He was moving. Toward evening"
+  },
+  "36": {
+   "text": "[197]"
+  }
+ }
+}

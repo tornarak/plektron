@@ -1,0 +1,411 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-035.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-035.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-035" HPOS="1012" VPOS="1512" WIDTH="3558" HEIGHT="5038"><TextLine ID="mz_1-035_l1" HPOS="1916" VPOS="1512" WIDTH="1738" HEIGHT="150" BASELINE="1920 1616 3654 1608" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1958 1520 1916 1541 1920 1616 1920 1641 2333 1641 2391 1662 2395 1662 2400 1662 3191 1637 3212 1654 3212 1658 3216 1658 3220 1658 3225 1662 3625 1662 3625 1658 3629 1658 3633 1658 3633 1654 3654 1633 3654 1608 3645 1537 2291 1512 2287 1512 2283 1512 2279 1512 2250 1541 2041 1541 1970 1512 1958 1520"/>
+                        </Shape>
+                        <String CONTENT="II. — SUPERNATURAL BEINGS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l2" HPOS="1233" VPOS="1758" WIDTH="3317" HEIGHT="100" BASELINE="1237 1829 4550 1816" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1237 1829 1237 1858 4545 1845 4550 1816 4541 1758 1233 1758 1237 1829"/>
+                        </Shape>
+                        <String CONTENT="THE TRANSFORMER OF THE WORLD AND THE ANCESTOR OF THE KORYAK. —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l3" HPOS="1012" VPOS="1854" WIDTH="3546" HEIGHT="129" BASELINE="1016 1950 4558 1937" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1016 1950 1016 1983 4554 1970 4558 1937 4550 1879 4345 1854 4341 1854 4175 1875 4108 1854 4104 1854 4100 1854 3975 1875 3916 1854 3912 1854 3908 1854 3779 1875 3737 1854 3733 1854 3729 1854 3725 1854 3720 1854 3687 1879 3433 1879 3395 1854 3391 1854 3387 1854 3383 1854 3379 1854 3375 1854 3350 1879 3275 1858 3270 1858 3266 1858 3262 1858 3212 1879 2800 1858 2795 1858 2791 1858 2704 1879 2366 1858 2362 1858 2191 1883 2050 1862 2045 1862 1875 1883 1566 1862 1562 1862 1558 1862 1483 1883 1041 1862 1037 1862 1033 1862 1029 1862 1012 1875 1016 1950"/>
+                        </Shape>
+                        <String CONTENT="Big-Raven (Quikɪnn˙aˊqu, or Kutkinn˙aˊku) is looked upon by the Koryak as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l4" HPOS="1016" VPOS="1987" WIDTH="3546" HEIGHT="113" BASELINE="1020 2070 4562 2058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1020 2070 1020 2100 4558 2087 4562 2058 4554 1987 1062 1987 1058 1987 1054 1987 1016 2004 1020 2070"/>
+                        </Shape>
+                        <String CONTENT="the founder of the world. The termination-n˙aku is the augmentative form of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l5" HPOS="1016" VPOS="2095" WIDTH="3546" HEIGHT="130" BASELINE="1020 2191 4562 2179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1020 2191 1020 2225 4558 2212 4562 2179 4554 2120 3729 2095 3725 2095 3558 2116 3383 2095 3379 2095 3187 2120 2479 2100 2475 2100 2470 2100 2466 2100 2433 2125 2183 2125 2075 2104 2070 2104 1175 2125 1062 2104 1058 2104 1054 2104 1050 2104 1016 2120 1020 2191"/>
+                        </Shape>
+                        <String CONTENT="the mythical name of the raven (Kuˊtqi, Quiˊkɪy, Kuˊskɪl, or Quiˊkɪl¹). In some"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l6" HPOS="1016" VPOS="2216" WIDTH="3542" HEIGHT="142" BASELINE="1020 2312 4558 2300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1020 2312 1020 2337 1916 2358 1920 2358 2204 2333 2662 2333 2750 2354 2754 2354 2758 2354 4554 2333 4558 2300 4550 2241 4450 2216 4445 2216 3920 2237 3650 2216 3645 2216 3450 2237 3383 2216 3379 2216 3375 2216 3200 2241 3145 2220 3141 2220 3137 2220 2950 2241 2875 2220 2870 2220 2866 2220 2862 2220 2858 2220 2825 2241 2775 2220 2770 2220 2375 2220 2370 2220 2191 2245 2150 2225 2145 2225 2141 2225 1616 2245 1550 2225 1545 2225 1541 2225 1537 2225 1470 2245 1366 2225 1362 2225 1358 2225 1291 2245 1191 2225 1187 2225 1016 2250 1020 2312"/>
+                        </Shape>
+                        <String CONTENT="myths he is designated as Raven-Big-Quiˊkɪl (Vaˊlvam-Quikɪnn˙aˊqu). The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l7" HPOS="1016" VPOS="2333" WIDTH="3538" HEIGHT="133" BASELINE="1020 2433 4554 2420" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1020 2433 1020 2462 4545 2466 4554 2420 4545 2358 3725 2333 3720 2333 3487 2354 3383 2333 3379 2333 3375 2333 3370 2333 3333 2358 2975 2337 2970 2337 2966 2337 2900 2358 2837 2337 2833 2337 2829 2337 2825 2337 2783 2358 2704 2337 2700 2337 2695 2337 2600 2358 2550 2337 2545 2337 2541 2337 2537 2337 2487 2358 2345 2337 2341 2337 2337 2337 2275 2358 2212 2337 2208 2337 2204 2337 2200 2337 2133 2362 2037 2341 2033 2341 1929 2362 1420 2341 1416 2341 1412 2341 1408 2341 1383 2362 1295 2341 1291 2341 1287 2341 1166 2362 1045 2341 1041 2341 1037 2341 1033 2341 1016 2354 1020 2433"/>
+                        </Shape>
+                        <String CONTENT="Kamchadal call him Kutq.² Krasheninnikoff writes this word Kuˊtkhu (Russian,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l8" HPOS="1020" VPOS="2466" WIDTH="3446" HEIGHT="117" BASELINE="1025 2558 4466 2537" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1025 2558 1025 2583 4462 2562 4466 2537 4454 2466 1020 2483 1025 2558"/>
+                        </Shape>
+                        <String CONTENT="Куˊтху);³ and Steller, Kuˊtka or Kutga.⁴ The Chukchee call him Kuˊrkɪl.²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l9" HPOS="1233" VPOS="2575" WIDTH="3325" HEIGHT="141" BASELINE="1237 2670 4558 2658" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1237 2670 1237 2695 2162 2716 2166 2716 2345 2691 2925 2712 2929 2712 3050 2691 3445 2708 3450 2708 3454 2708 3458 2708 3487 2687 4104 2708 4108 2708 4112 2708 4116 2708 4150 2687 4245 2708 4250 2708 4254 2708 4341 2687 4516 2708 4520 2708 4525 2708 4529 2708 4558 2683 4558 2658 4550 2600 4445 2575 4441 2575 3837 2595 3716 2575 3712 2575 3708 2575 3616 2595 3450 2575 3445 2575 3441 2575 3391 2600 3141 2579 3137 2579 3133 2579 3129 2579 3100 2604 2637 2604 2537 2579 2533 2579 2529 2579 2479 2600 2420 2579 2416 2579 2412 2579 2408 2579 2333 2604 2254 2583 2250 2583 2245 2583 2087 2604 2037 2583 2033 2583 2029 2583 1920 2604 1762 2583 1758 2583 1233 2600 1237 2670"/>
+                        </Shape>
+                        <String CONTENT="The Maritime Koryak of the western shore of Penshina Bay call Big-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l10" HPOS="1016" VPOS="2691" WIDTH="3546" HEIGHT="134" BASELINE="1020 2795 4562 2775" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1020 2795 1020 2825 4558 2804 4562 2775 4554 2716 4454 2691 4450 2691 4445 2691 4441 2691 4404 2716 4183 2716 4133 2691 4129 2691 4125 2691 3925 2712 3870 2691 3866 2691 3862 2691 3858 2691 3854 2691 3820 2720 3516 2720 3462 2695 3458 2695 3454 2695 3450 2695 3445 2695 3412 2720 3133 2720 2441 2700 2437 2700 2433 2700 2362 2725 1812 2704 1808 2704 1575 2729 1470 2708 1466 2708 1462 2708 1383 2729 1104 2708 1100 2708 1016 2725 1020 2795"/>
+                        </Shape>
+                        <String CONTENT="Raven also Big-Grandfather (Ačičen˙aˊqu⁵), as may be seen from the myths"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l11" HPOS="1012" VPOS="2808" WIDTH="3550" HEIGHT="137" BASELINE="1016 2916 4562 2895" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1016 2916 1016 2945 4558 2925 4562 2895 4550 2829 4320 2829 4270 2808 4266 2808 4262 2808 4087 2829 4045 2808 4041 2808 4037 2808 4033 2808 3983 2829 3937 2808 3933 2808 3929 2808 3925 2808 3920 2808 3887 2829 3850 2808 3845 2808 3841 2808 3837 2808 3775 2833 3475 2812 3470 2812 3466 2812 3462 2812 3429 2833 3012 2816 3008 2816 2833 2837 2779 2816 2775 2816 2770 2816 2766 2816 2762 2816 2729 2837 2595 2816 2591 2816 2420 2841 2341 2820 2337 2820 2333 2820 1933 2841 1804 2820 1800 2820 1795 2820 1712 2845 1279 2825 1275 2825 1012 2845 1016 2916"/>
+                        </Shape>
+                        <String CONTENT="recorded at the villages of Itkana, Kuel, and Paren; while the Reindeer Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l12" HPOS="1016" VPOS="2945" WIDTH="3542" HEIGHT="117" BASELINE="1020 3029 4558 3016" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1020 3029 1020 3062 4554 3050 4558 3016 4550 2950 1104 2945 1100 2945 1095 2945 1016 2966 1020 3029"/>
+                        </Shape>
+                        <String CONTENT="of the Taigonos Peninsula call him Creator (Tenantoˊmwᴀn), as is evidenced"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l13" HPOS="1020" VPOS="3079" WIDTH="3538" HEIGHT="104" BASELINE="1025 3154 4558 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1025 3154 1025 3179 4550 3183 4558 3137 4550 3079 1020 3079 1025 3154"/>
+                        </Shape>
+                        <String CONTENT="by the myths recorded on the Taigonos Peninsula. The last two names,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l14" HPOS="1016" VPOS="3183" WIDTH="3554" HEIGHT="121" BASELINE="1020 3275 4570 3258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1020 3275 1020 3304 4566 3287 4570 3258 4558 3183 1016 3200 1020 3275"/>
+                        </Shape>
+                        <String CONTENT="however, Ačičen˙aˊqu and Tenantoˊmwᴀn, are well known to the Koryak of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l15" HPOS="1016" VPOS="3291" WIDTH="3546" HEIGHT="146" BASELINE="1020 3395 4562 3375" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1020 3395 1020 3420 2058 3416 2370 3437 2375 3437 2379 3437 2441 3412 4558 3412 4562 3375 4550 3308 4233 3312 4183 3291 4179 3291 4175 3291 3995 3312 3887 3291 3883 3291 3879 3291 3875 3291 3841 3316 3737 3295 3733 3295 3729 3295 3725 3295 3691 3320 3504 3320 3220 3295 3216 3295 3212 3295 3208 3295 3179 3316 3058 3300 3054 3300 2804 3320 2525 3300 2520 3300 2516 3300 2425 3325 2070 3304 2066 3304 2062 3304 2000 3325 1829 3304 1825 3304 1820 3304 1716 3329 1329 3308 1325 3308 1320 3308 1270 3329 1116 3308 1112 3308 1108 3308 1016 3333 1020 3395"/>
+                        </Shape>
+                        <String CONTENT="other localities. The identity of Creator with Big-Raven (Quikɪnn˙aˊqu) and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l16" HPOS="1020" VPOS="3412" WIDTH="3542" HEIGHT="133" BASELINE="1025 3512 4562 3500" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1025 3512 1025 3545 4558 3545 4562 3500 4558 3437 4479 3412 4475 3412 4470 3412 4466 3412 4462 3412 4429 3433 4195 3412 4191 3412 4187 3412 4183 3412 4154 3437 3962 3437 3754 3412 3750 3412 3745 3412 3658 3433 3616 3412 3612 3412 3608 3412 3483 3433 3433 3412 3429 3412 3425 3412 3420 3412 3325 3437 3245 3416 3241 3416 3237 3416 3233 3416 3183 3441 2829 3441 2775 3416 2770 3416 2766 3416 2762 3416 2683 3437 2650 3416 2645 3416 2641 3416 2420 3416 2416 3416 2279 3437 2208 3416 2204 3416 2200 3416 1991 3441 1270 3420 1266 3420 1262 3420 1216 3441 1112 3420 1108 3420 1104 3420 1020 3445 1025 3512"/>
+                        </Shape>
+                        <String CONTENT="with Big-Grandfather (Ačičen˙aˊqu) is also recognized by the Taigonos Koryak,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l17" HPOS="1020" VPOS="3537" WIDTH="3546" HEIGHT="129" BASELINE="1025 3629 4566 3612" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1025 3629 1025 3658 3675 3666 3679 3666 4562 3641 4566 3612 4558 3558 3787 3537 3783 3537 3658 3558 3408 3541 3404 3541 1020 3562 1025 3629"/>
+                        </Shape>
+                        <String CONTENT="in some of whose tales the last two names are also found. On the other"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l18" HPOS="1020" VPOS="3658" WIDTH="3542" HEIGHT="121" BASELINE="1025 3754 4562 3741" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1025 3754 1025 3779 4558 3766 4562 3741 4554 3679 3654 3658 3650 3658 3370 3683 1020 3683 1025 3754"/>
+                        </Shape>
+                        <String CONTENT="hand, we find in texts recorded in other localities, sometimes the name Big-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l19" HPOS="1020" VPOS="3775" WIDTH="3546" HEIGHT="129" BASELINE="1025 3870 4566 3858" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1025 3870 1025 3904 4562 3891 4566 3858 4558 3800 4308 3775 4304 3775 4300 3775 4295 3775 4258 3800 3912 3800 3812 3775 3808 3775 3804 3775 3720 3795 3654 3775 3650 3775 3645 3775 3495 3795 3395 3775 3391 3775 3387 3775 3320 3800 3095 3779 3091 3779 2987 3800 2741 3779 2737 3779 2495 3800 2408 3779 2404 3779 2400 3779 2154 3783 2150 3783 2145 3783 2112 3808 1754 3808 1708 3783 1704 3783 1700 3783 1695 3783 1616 3804 1454 3783 1450 3783 1445 3783 1379 3804 1020 3800 1025 3870"/>
+                        </Shape>
+                        <String CONTENT="Raven, then Creator or Big-Grandfather; and sometimes in the same tale we"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l20" HPOS="1020" VPOS="3908" WIDTH="1050" HEIGHT="112" BASELINE="1025 3991 2070 3983" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1025 3991 1025 4020 2066 4012 2070 3983 2058 3908 1020 3929 1025 3991"/>
+                        </Shape>
+                        <String CONTENT="meet with two names.⁶"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l21" HPOS="1233" VPOS="4012" WIDTH="3333" HEIGHT="129" BASELINE="1237 4108 4566 4091" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1237 4108 1237 4141 4562 4125 4566 4091 4558 4033 3750 4012 3745 4012 3741 4012 3737 4012 3712 4033 2908 4016 2904 4016 2900 4016 2895 4016 2870 4037 2266 4020 2262 4020 1233 4041 1237 4108"/>
+                        </Shape>
+                        <String CONTENT="It may be pointed out here that the Chukchee make a distinction between"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l22" HPOS="1016" VPOS="4133" WIDTH="3550" HEIGHT="133" BASELINE="1020 4233 4566 4212" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1020 4233 1020 4266 4562 4245 4566 4212 4558 4154 4129 4133 4125 4133 3920 4154 3858 4133 3854 4133 3850 4133 3845 4133 3791 4162 1016 4162 1020 4233"/>
+                        </Shape>
+                        <String CONTENT="Raven (Kuˊrkɪl) and Creator. The former appears as a companion and assistant"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l23" HPOS="1016" VPOS="4254" WIDTH="3550" HEIGHT="125" BASELINE="1020 4350 4566 4333" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1020 4350 1020 4379 4562 4362 4566 4333 4558 4279 4408 4254 4404 4254 4400 4254 4337 4275 4075 4254 4070 4254 4066 4254 4062 4254 4033 4279 3837 4279 3783 4254 3779 4254 3775 4254 3770 4254 3675 4279 3629 4258 3625 4258 3620 4258 3320 4279 3262 4258 3258 4258 3254 4258 3250 4258 3245 4258 3216 4279 2987 4258 2983 4258 2979 4258 2975 4258 2941 4279 2791 4258 2787 4258 2783 4258 2779 4258 2737 4283 2637 4262 2633 4262 2108 4283 2033 4262 2029 4262 2025 4262 1825 4287 1095 4266 1091 4266 1087 4266 1016 4291 1020 4350"/>
+                        </Shape>
+                        <String CONTENT="of Creator when creating the world. The latter is considered as a benevolent"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l24" HPOS="1016" VPOS="4370" WIDTH="3542" HEIGHT="130" BASELINE="1020 4466 4558 4450" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1020 4466 1020 4500 4554 4487 4558 4450 4554 4395 4508 4370 4504 4370 4500 4370 4400 4391 4300 4370 4295 4370 4291 4370 4250 4391 4204 4370 4200 4370 4195 4370 4037 4391 3920 4370 3916 4370 3912 4370 3862 4391 3725 4370 3720 4370 3716 4370 3645 4395 3412 4375 3408 4375 3404 4375 3400 4375 3370 4400 3170 4400 3116 4375 3112 4375 3108 4375 3104 4375 3100 4375 3062 4400 2783 4400 2729 4379 2725 4379 2720 4379 2029 4400 1929 4379 1925 4379 1808 4400 1650 4383 1645 4383 1641 4383 1637 4383 1608 4404 1066 4383 1062 4383 1058 4383 1054 4383 1016 4400 1020 4466"/>
+                        </Shape>
+                        <String CONTENT="deity of an indefinite character, living on the zenith, and is identified with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l25" HPOS="1020" VPOS="4495" WIDTH="3542" HEIGHT="130" BASELINE="1025 4595 4562 4579" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1025 4595 1025 4625 4558 4616 4562 4579 4554 4512 2791 4495 2787 4495 2683 4516 1937 4500 1933 4500 1929 4500 1925 4500 1895 4520 1225 4504 1220 4504 1020 4525 1025 4595"/>
+                        </Shape>
+                        <String CONTENT="another benevolent deity, Outer-One, World⁷ (Ñaˊiñɪnen; Chukchee, Ñaˊrñɪnen),"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l26" HPOS="1020" VPOS="4616" WIDTH="3546" HEIGHT="125" BASELINE="1025 4708 4566 4691" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1025 4708 1025 4741 4566 4720 4566 4691 4558 4620 3591 4616 3587 4616 3583 4616 3495 4637 3450 4616 3445 4616 3441 4616 3312 4637 3283 4616 3279 4616 3275 4616 2941 4616 2937 4616 2933 4616 2929 4616 2895 4637 2641 4620 2637 4620 2633 4620 2629 4620 2600 4645 2358 4645 2120 4620 2116 4620 2112 4620 2108 4620 2079 4645 1875 4645 1108 4625 1104 4625 1100 4625 1020 4650 1025 4708"/>
+                        </Shape>
+                        <String CONTENT="which, as will be seen farther on, is considered by the Koryak to be one of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l27" HPOS="1020" VPOS="4741" WIDTH="1609" HEIGHT="134" BASELINE="1025 4833 2629 4820" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1025 4833 1025 4858 1479 4875 1483 4875 1891 4854 2054 4875 2058 4875 2316 4850 2350 4870 2354 4870 2358 4870 2362 4875 2595 4875 2595 4870 2600 4870 2604 4870 2629 4845 2629 4820 2616 4741 2066 4762 1558 4745 1554 4745 1550 4745 1545 4745 1545 4750 1541 4750 1529 4766 1066 4750 1062 4750 1058 4750 1020 4766 1025 4833"/>
+                        </Shape>
+                        <String CONTENT="the names for the Supreme Being.⁸"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l28" HPOS="1233" VPOS="4845" WIDTH="3329" HEIGHT="150" BASELINE="1237 4954 4562 4933" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1237 4954 1237 4979 2395 4975 2529 4995 2533 4995 2679 4970 3183 4991 3187 4991 3391 4966 3808 4987 3812 4987 3816 4987 3900 4962 3970 4983 3975 4983 3979 4987 4250 4987 4250 4983 4254 4983 4258 4983 4287 4962 4495 4983 4500 4983 4504 4983 4562 4958 4562 4933 4554 4870 4275 4845 4270 4845 4266 4845 4262 4845 4233 4870 4033 4870 3966 4845 3962 4845 3958 4845 3954 4845 3879 4870 3833 4850 3829 4850 3825 4850 3820 4850 3775 4870 3437 4850 3433 4850 3429 4850 3350 4870 3233 4850 3229 4850 3225 4850 3220 4850 3191 4875 2804 4854 2800 4854 2633 4875 2583 4854 2579 4854 2575 4854 2570 4854 2566 4854 2525 4879 1958 4858 1954 4858 1950 4858 1891 4883 1816 4862 1812 4862 1808 4862 1804 4862 1745 4883 1687 4862 1683 4862 1679 4862 1675 4862 1625 4887 1345 4887 1262 4862 1258 4862 1254 4862 1250 4862 1245 4862 1245 4866 1233 4875 1237 4954"/>
+                        </Shape>
+                        <String CONTENT="In one of the Chukchee myths related by Mr. Bogoras,⁹ “Creator” him-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l29" HPOS="1016" VPOS="4995" WIDTH="3546" HEIGHT="105" BASELINE="1020 5066 4562 5050" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1020 5066 1020 5100 4558 5083 4562 5050 4550 4995 1016 5008 1020 5066"/>
+                        </Shape>
+                        <String CONTENT="self turns into a raven and ascends to heaven, in order to get reindeer for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l30" HPOS="1020" VPOS="5100" WIDTH="3538" HEIGHT="125" BASELINE="1025 5195 4558 5170" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1025 5195 1025 5225 4554 5200 4558 5170 4550 5112 2791 5100 2787 5100 2670 5120 2204 5104 2200 5104 2195 5104 2104 5125 1712 5108 1708 5108 1020 5133 1025 5195"/>
+                        </Shape>
+                        <String CONTENT="men from the Supreme Being; but this myth looks very much like an adap-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l31" HPOS="1020" VPOS="5212" WIDTH="3542" HEIGHT="129" BASELINE="1025 5312 4562 5295" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1025 5312 1025 5341 4558 5325 4562 5295 4558 5237 4495 5212 4491 5212 4487 5212 3995 5233 3925 5212 3920 5212 3916 5212 3912 5212 3908 5212 3875 5233 3729 5212 3725 5212 3720 5212 3666 5241 3325 5241 3275 5216 3270 5216 3266 5216 3262 5216 3258 5216 3229 5241 2641 5241 2529 5220 2525 5220 2520 5220 2433 5241 2304 5220 2300 5220 2162 5241 2095 5220 2091 5220 2087 5220 1954 5241 1912 5220 1908 5220 1904 5220 1900 5220 1791 5245 1366 5225 1362 5225 1229 5245 1154 5225 1150 5225 1145 5225 1020 5250 1025 5312"/>
+                        </Shape>
+                        <String CONTENT="tation from the Koryak. Mr. Bogoras states, however, that in shamanistic"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l32" HPOS="1020" VPOS="5329" WIDTH="3500" HEIGHT="133" BASELINE="1025 5433 4283 5416 4520 5395" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1025 5433 1025 5462 4516 5441 4520 5395 4508 5329 4400 5350 4100 5329 4095 5329 4091 5329 3991 5354 3845 5333 3841 5333 3837 5333 3787 5354 2654 5337 2650 5337 2512 5362 2316 5341 2312 5341 2025 5362 1954 5341 1950 5341 1945 5341 1941 5341 1937 5341 1908 5366 1020 5366 1025 5433"/>
+                        </Shape>
+                        <String CONTENT="incantations, Raven is sometimes called “the outer garment of the Creator.”¹⁰"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l33" HPOS="1029" VPOS="5450" WIDTH="3533" HEIGHT="129" BASELINE="1033 5550 4562 5533" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1033 5550 1033 5579 4558 5562 4562 5533 4554 5475 4066 5450 4062 5450 3954 5470 3900 5450 3895 5450 3891 5450 3887 5450 3883 5450 3858 5470 3800 5450 3795 5450 3791 5450 3670 5475 3566 5454 3562 5454 3558 5454 3504 5479 3179 5479 3125 5454 3120 5454 3116 5454 2979 5475 2850 5454 2845 5454 2841 5454 2787 5479 2725 5458 2720 5458 2716 5458 2712 5458 2658 5479 2591 5458 2587 5458 2583 5458 2433 5479 2379 5458 2375 5458 2370 5458 2366 5458 2283 5483 2091 5483 2058 5458 2054 5458 2050 5458 1933 5458 1929 5458 1925 5458 1920 5458 1891 5483 1812 5462 1808 5462 1804 5462 1800 5462 1758 5483 1700 5462 1695 5462 1691 5462 1687 5462 1633 5483 1029 5479 1033 5550"/>
+                        </Shape>
+                        <String CONTENT="This passage is in full accord with the Koryak conception of the Creator, or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l34" HPOS="1025" VPOS="5575" WIDTH="3308" HEIGHT="125" BASELINE="1029 5670 4333 5654" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1029 5670 1029 5700 4329 5683 4333 5654 4325 5600 3991 5575 3987 5575 3983 5575 3937 5600 3616 5600 3558 5575 3554 5575 3550 5575 3545 5575 3491 5600 2920 5579 2916 5579 2912 5579 2854 5600 2250 5583 2245 5583 2241 5583 2237 5583 2208 5608 1937 5608 1858 5583 1854 5583 1850 5583 1845 5583 1750 5608 1225 5587 1220 5587 1216 5587 1212 5587 1179 5608 1070 5587 1066 5587 1062 5587 1058 5587 1025 5604 1029 5670"/>
+                        </Shape>
+                        <String CONTENT="the Big-Raven, who turns into a raven when putting on a raven’s coat."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l35" HPOS="1241" VPOS="5737" WIDTH="3321" HEIGHT="92" BASELINE="1245 5804 4562 5787" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 5804 1245 5829 4562 5812 4562 5787 4550 5737 1241 5750 1245 5804"/>
+                        </Shape>
+                        <String CONTENT="¹ In ordinary language the word for “raven” is vaˊlvᴇ. The names for Big-Raven and other mythical"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l36" HPOS="1020" VPOS="5825" WIDTH="2230" HEIGHT="91" BASELINE="1025 5887 3250 5875" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1025 5887 1025 5916 3250 5908 3250 5875 3237 5825 1020 5833 1025 5887"/>
+                        </Shape>
+                        <String CONTENT="beings are written here as pronounced in the various Koryak dialects."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l39" HPOS="1241" VPOS="5920" WIDTH="1146" HEIGHT="84" BASELINE="1241 5970 2387 5970" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1241 5970 1241 6004 2387 6004 2387 5970 2387 5920 1241 5920 1241 5970"/>
+                        </Shape>
+                        <String CONTENT="² Bogoras, Anthropologist, p. 637."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l37" HPOS="2654" VPOS="5908" WIDTH="1016" HEIGHT="87" BASELINE="2658 5966 3670 5958" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2658 5966 2658 5995 3666 5987 3670 5958 3658 5908 2654 5912 2658 5966"/>
+                        </Shape>
+                        <String CONTENT="³ Krasheninnikoff, II, p. 100."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l38" HPOS="3891" VPOS="5908" WIDTH="609" HEIGHT="108" BASELINE="3891 5962 4500 5962" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3891 5962 3891 5987 4195 6016 4200 6016 4329 5995 4450 6016 4454 6016 4458 6016 4462 6016 4500 5991 4500 5962 4500 5908 3891 5908 3891 5962"/>
+                        </Shape>
+                        <String CONTENT="⁴ Steller, p. 253."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l41" HPOS="1250" VPOS="6004" WIDTH="1750" HEIGHT="79" BASELINE="1250 6054 3000 6054" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 6054 1250 6083 3000 6083 3000 6054 3000 6004 1250 6004 1250 6054"/>
+                        </Shape>
+                        <String CONTENT="⁵ Ačiˊče. “grandfather;” — n˙aqu, augmentative form."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l40" HPOS="3337" VPOS="5995" WIDTH="625" HEIGHT="84" BASELINE="3337 6045 3962 6045" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3337 6045 3337 6079 3962 6079 3962 6045 3962 5995 3337 5995 3337 6045"/>
+                        </Shape>
+                        <String CONTENT="⁶ Tales 6, 49, 125."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l42" HPOS="1245" VPOS="6075" WIDTH="2680" HEIGHT="100" BASELINE="1250 6137 3925 6125" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 6137 1250 6175 3920 6162 3925 6125 3912 6075 1245 6083 1250 6137"/>
+                        </Shape>
+                        <String CONTENT="⁷ Bogoras, Brief Report, p. 30; Anthropologist, p. 587; Chukchee Materials, p. viii."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l44" HPOS="1245" VPOS="6166" WIDTH="434" HEIGHT="104" BASELINE="1250 6220 1679 6225" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 6220 1245 6241 1316 6270 1320 6270 1325 6270 1675 6245 1679 6225 1675 6170 1250 6166 1250 6220"/>
+                        </Shape>
+                        <String CONTENT="⁸ See p. 24."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l43" HPOS="2112" VPOS="6158" WIDTH="1583" HEIGHT="96" BASELINE="2116 6216 3695 6225" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2116 6216 2112 6245 3687 6254 3695 6225 3691 6166 2116 6158 2116 6216"/>
+                        </Shape>
+                        <String CONTENT="⁹ Bogoras, Chukchee Materials, p. 168 (Tale 57)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l45" HPOS="1241" VPOS="6245" WIDTH="1117" HEIGHT="96" BASELINE="1245 6300 2358 6308" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 6300 1241 6333 2350 6341 2358 6308 2354 6254 1245 6245 1245 6300"/>
+                        </Shape>
+                        <String CONTENT="¹⁰ Bogoras, Anthropologist, p. 640."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l46" HPOS="2704" VPOS="6345" WIDTH="187" HEIGHT="117" BASELINE="2704 6429 2891 6429" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2883 6345 2704 6345 2704 6429 2704 6462 2891 6462 2891 6429 2891 6416 2883 6345"/>
+                        </Shape>
+                        <String CONTENT="[17]"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-035_l47" HPOS="1020" VPOS="6450" WIDTH="1325" HEIGHT="100" BASELINE="1025 6516 2345 6504" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1025 6516 1025 6550 2341 6541 2345 6504 2333 6450 1020 6458 1025 6516"/>
+                        </Shape>
+                        <String CONTENT="3—JESUP NORTH PACIFIC EXPED., VOL. VI."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

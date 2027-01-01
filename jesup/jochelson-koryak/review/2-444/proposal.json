@@ -1,0 +1,164 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "778"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "at from 50 kopeks to 2 rubles. The result of this system is, that for a brick"
+  },
+  "3": {
+   "text": "of tea one can get one reindeer-skin in some localities, and four reindeer-"
+  },
+  "4": {
+   "text": "skins in others."
+  },
+  "5": {
+   "text": "For 5 arshin¹ of calico for a shirt, one can get one or two reindeer-"
+  },
+  "6": {
+   "text": "skins. Some Cossack traders, profiting by the love of the Reindeer Koryak"
+  },
+  "7": {
+   "text": "for gay colors, manufacture small wooden boxes, paint them with colors, or"
+  },
+  "8": {
+   "text": "cover them with red cloth, and exchange them for foxes or other furs. Of"
+  },
+  "9": {
+   "text": "course, only Reindeer Koryak of distant localities can be caught by such"
+  },
+  "10": {
+   "text": "devices. Koryak women give reindeer-skins, bags of seal-skin, small rugs,"
+  },
+  "11": {
+   "text": "and other products, in exchange for glass beads, ear-rings, bracelets, brass"
+  },
+  "12": {
+   "text": "buttons, and other ornaments. Sugar is the favorite exchange article. During"
+  },
+  "13": {
+   "text": "the winter the Reindeer Koryak store away the tongues of killed reindeer,"
+  },
+  "14": {
+   "text": "and in spring deliver them to the merchants in exchange for sugar, one"
+  },
+  "15": {
+   "text": "tongue being given for each piece. In general, sugar is the most mobile"
+  },
+  "16": {
+   "text": "exchange article next to tea and tobacco."
+  },
+  "17": {
+   "text": "Many Reindeer Koryak, as well as the trading Maritime Koryak, enjoy"
+  },
+  "18": {
+   "text": "credit with the merchants, and settle their accounts semi-annually or anually",
+   "misprint": {
+    "anually": "annually"
+   }
+  },
+  "19": {
+   "text": "with furs or reindeer-skins. On the whole, however, trade on credit is much"
+  },
+  "20": {
+   "text": "less common with the Koryak than it is with the Tungus or the Yakut."
+  },
+  "21": {
+   "text": "Notwithstanding the exchange character of their trade, the Koryak,"
+  },
+  "22": {
+   "text": "even in the remotest regions, know Russian money. In the places nearest"
+  },
+  "23": {
+   "text": "to Russian settlements the Koryak prefer money to exchange articles in"
+  },
+  "24": {
+   "text": "trading-transactions, and also as compensation for services rendered, for with"
+  },
+  "25": {
+   "text": "money they can make purchases at the Government store."
+  },
+  "26": {
+   "text": "Curiously enough, the Russian monetary unit, the ruble, has among the"
+  },
+  "27": {
+   "text": "Koryak the same name as iron, polouˊnto; a paper ruble is called keliˊtul",
+   "native": "polouˊnto keliˊtul",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "polouˊnto": "iron"
+   },
+   "language": {
+    "polouˊnto": "krk"
+   },
+   "as_typed": "Koryak the same name as iron, {?polou'nto}; a paper ruble is called {?keli'tul}"
+  },
+  "28": {
+   "text": "polouˊnto (that is, “painted iron”); while a silver ruble, as well as silver itself,",
+   "native": "polouˊnto",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "polouˊnto": "“painted iron”"
+   },
+   "as_typed": "{?polou'nto} (that is, “painted iron”); while a silver ruble, as well as silver itself,"
+  },
+  "29": {
+   "text": "is called ñaña-polouˊnto (“current iron”).",
+   "native": "ñaña-polouˊnto",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "meaning": {
+    "ñaña-polouˊnto": "“current iron”"
+   },
+   "as_typed": "is called {?n~an~a-polou'nto} (“current iron”)."
+  },
+  "30": {
+   "text": "ROUTES. — I have spoken of the means of transportation in several"
+  },
+  "31": {
+   "text": "chapters. As to routes, there are none in those localities where the Reindeer"
+  },
+  "32": {
+   "text": "Koryak wander with their herds. The Reindeer Koryak, in their wanderings,"
+  },
+  "33": {
+   "text": "follow the currents of rivers or streams. From the valleys of the rivers they"
+  },
+  "34": {
+   "text": "ascend to the pasture-land of the elevated treeless tundras, or cross over the"
+  },
+  "35": {
+   "text": "mountain-ranges to other valleys."
+  },
+  "36": {
+   "text": "The Maritime Koryak, in their winter travels with dogs, follow definite"
+  },
+  "37": {
+   "text": "routes. From Itkana one route leads to Gishiginsk, another to Paren. From"
+  },
+  "38": {
+   "text": "Gishiginsk the route leads over Paren, Kuel, Mikino, and Shestakovo (Egač),",
+   "native": "Egač",
+   "resolved": "č = c+U+030C",
+   "as_typed": "Gishiginsk the route leads over Paren, Kuel, Mikino, and Shestakovo ({Egac^}),"
+  },
+  "39": {
+   "text": "to Kamenskoye. Between Shestakovo and Kamenskoye, the route branches off"
+  },
+  "40": {
+   "text": "to the north, by way of the Penshinsk settlement, to Markova on the Anadyr;"
+  },
+  "41": {
+   "text": "and from Kamenskoye one route leads to Palpal, another to Talovka. From"
+  },
+  "42": {
+   "text": "¹ An arshin is equivalent to 0.778 of an English yard."
+  }
+ }
+}

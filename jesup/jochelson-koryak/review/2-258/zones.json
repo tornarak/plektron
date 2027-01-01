@@ -1,0 +1,11 @@
+{"ref": "2-258",
+ "reviewed": {"file": "mz/zones/koryak-2-258.xml",
+              "bands_sha256": "f57538e965d6a90387749a72faba1f9e5795513222a40cfe128a652d54c1801a",
+              "lines_sha256": "275b307261f1a3305d961c1f4f676125adcf15798777577615ab2592bec915d7"},
+ "bands": 4,
+ "edits": [
+   {"op": "merge", "band": 4,
+    "why": "line 34 ('upper end of the legs', hpos 3667) runs straight on from line 33 ('gether tight around the', hpos 3658) and line 35 ('of these short boots…', hpos 1252) is flush at the measure, not indented: this is one sentence of the paragraph opened at line 6, split only by the figure beside the text, and the convention makes text beside a figure one band; band 3 keeps MainZone-P to line 43"}
+ ],
+ "notes": [],
+ "questions": []}

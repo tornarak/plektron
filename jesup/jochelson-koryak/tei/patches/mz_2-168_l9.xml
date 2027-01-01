@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="2-168" first="mz_2-168_l9" last="mz_2-168_l46" seen="43546ab1da" status="proposed" by="model:claude-opus-5-6" note="ruled table of three columns, 17 rows and a total; 'Total 79' is set in the first column, the second is empty in that row">
+  <table>
+    <row role="label"><cell>NUMBER OF HOUSEHOLDS.</cell> <cell>NUMBER OF DOGS IN
+EACH HOUSEHOLD.</cell> <cell>TOTAL NUMBER OF
+DOGS.</cell></row>
+    <row><cell>1</cell> <cell>2</cell> <cell>2</cell></row>
+    <row><cell>4</cell> <cell>3</cell> <cell>12</cell></row>
+    <row><cell>4</cell> <cell>4</cell> <cell>16</cell></row>
+    <row><cell>4</cell> <cell>5</cell> <cell>20</cell></row>
+    <row><cell>4</cell> <cell>6</cell> <cell>24</cell></row>
+    <row><cell>7</cell> <cell>7</cell> <cell>49</cell></row>
+    <row><cell>13</cell> <cell>8</cell> <cell>104</cell></row>
+    <row><cell>5</cell> <cell>9</cell> <cell>45</cell></row>
+    <row><cell>13</cell> <cell>10</cell> <cell>130</cell></row>
+    <row><cell>3</cell> <cell>11</cell> <cell>33</cell></row>
+    <row><cell>5</cell> <cell>12</cell> <cell>60</cell></row>
+    <row><cell>2</cell> <cell>13</cell> <cell>26</cell></row>
+    <row><cell>1</cell> <cell>15</cell> <cell>15</cell></row>
+    <row><cell>1</cell> <cell>16</cell> <cell>16</cell></row>
+    <row><cell>3</cell> <cell>17</cell> <cell>51</cell></row>
+    <row><cell>1</cell> <cell>18</cell> <cell>18</cell></row>
+    <row><cell>8</cell> <cell>20</cell> <cell>160</cell></row>
+    <row><cell>TOTAL 79</cell> <cell></cell> <cell>781</cell></row>
+  </table>
+</patch>

@@ -1,0 +1,355 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-159.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-159.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-159" HPOS="1270" VPOS="1595" WIDTH="3571" HEIGHT="4817"><TextLine ID="mz_1-159_l1" HPOS="2008" VPOS="1595" WIDTH="2050" HEIGHT="100" BASELINE="2008 1666 4058 1666" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2008 1666 2008 1695 4058 1695 4058 1666 4058 1595 2008 1595 2008 1666"/>
+                        </Shape>
+                        <String CONTENT="VII. — GENERAL VIEW OF NATURE."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l2" HPOS="1479" VPOS="1804" WIDTH="3321" HEIGHT="121" BASELINE="1483 1900 4800 1891" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4645 1808 4600 1829 4275 1829 4220 1804 4216 1804 4212 1804 4208 1804 4166 1825 4116 1804 4112 1804 4108 1804 4104 1804 4100 1804 4066 1825 4016 1804 4012 1804 4008 1804 4004 1804 3925 1825 3870 1804 3866 1804 3862 1804 3666 1825 3608 1804 3604 1804 3600 1804 3466 1825 3333 1804 3329 1804 3325 1804 3241 1825 3183 1804 3179 1804 3175 1804 3025 1829 2941 1808 2937 1808 2933 1808 2800 1829 2245 1808 2241 1808 2237 1808 2195 1829 2129 1808 2125 1808 2120 1808 2004 1829 1854 1808 1850 1808 1654 1829 1504 1808 1500 1808 1495 1808 1491 1808 1491 1812 1479 1820 1483 1900 1483 1925 4795 1916 4800 1891 4791 1829 4687 1808 4645 1808"/>
+                        </Shape>
+                        <String CONTENT="My studies of the religious life of the Koryak, and of their conception"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l3" HPOS="1270" VPOS="1929" WIDTH="3530" HEIGHT="116" BASELINE="1275 2016 4800 2008" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1275 2016 1275 2045 4795 2037 4800 2008 4791 1954 4658 1929 4654 1929 4650 1929 4595 1954 3979 1954 3912 1929 3908 1929 3904 1929 3791 1950 3666 1929 3662 1929 3308 1950 3125 1929 3120 1929 3116 1929 3112 1929 3079 1950 2900 1933 2895 1933 2891 1933 2887 1933 2862 1954 2804 1933 2800 1933 2795 1933 2283 1954 2254 1933 2250 1933 2245 1933 2050 1933 2045 1933 2041 1933 1987 1954 1733 1933 1729 1933 1575 1954 1350 1933 1345 1933 1341 1933 1270 1958 1275 2016"/>
+                        </Shape>
+                        <String CONTENT="of the universe, lead me to think that their conception of nature approaches"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l4" HPOS="1275" VPOS="2050" WIDTH="3525" HEIGHT="120" BASELINE="1279 2137 4800 2125" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1279 2137 1279 2170 4795 2158 4800 2125 4791 2066 2462 2050 2458 2050 2320 2070 1566 2054 1562 2054 1275 2075 1279 2137"/>
+                        </Shape>
+                        <String CONTENT="very closely the ideas of the Indians of the North Pacific coast. At the same"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l5" HPOS="1275" VPOS="2175" WIDTH="3533" HEIGHT="125" BASELINE="1279 2262 4808 2245" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1279 2262 1279 2287 3916 2300 3920 2300 3925 2300 4016 2279 4770 2295 4775 2295 4779 2295 4783 2295 4808 2275 4808 2245 4800 2175 2304 2175 2300 2175 2008 2195 1308 2179 1304 2179 1300 2179 1295 2179 1275 2191 1279 2262"/>
+                        </Shape>
+                        <String CONTENT="time, however, the religion and the myths of the Koryak contain traces of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l6" HPOS="1279" VPOS="2283" WIDTH="1191" HEIGHT="125" BASELINE="1283 2383 2470 2370" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1283 2383 1283 2408 2470 2400 2470 2370 2462 2308 2225 2283 2220 2283 2216 2283 2212 2283 2212 2287 2191 2304 1845 2287 1841 2287 1837 2287 1833 2287 1812 2308 1766 2287 1762 2287 1758 2287 1754 2287 1750 2287 1750 2291 1729 2308 1520 2291 1516 2291 1512 2291 1508 2291 1475 2312 1325 2291 1320 2291 1316 2291 1312 2291 1279 2308 1283 2383"/>
+                        </Shape>
+                        <String CONTENT="Asiatic and Eskimo ideas."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l7" HPOS="1487" VPOS="2400" WIDTH="3317" HEIGHT="133" BASELINE="1491 2500 4804 2487" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 2500 1491 2533 4800 2533 4804 2487 4795 2425 4212 2400 4208 2400 4204 2400 4200 2400 4170 2420 4100 2400 4095 2400 4091 2400 3991 2420 3945 2400 3941 2400 3937 2400 3741 2420 3708 2400 3704 2400 3700 2400 3695 2400 3691 2400 3595 2425 3312 2404 3308 2404 3304 2404 3262 2425 3212 2404 3208 2404 3204 2404 3200 2404 3195 2404 3166 2429 2820 2429 2766 2404 2762 2404 2758 2404 2541 2429 2412 2408 2408 2408 2404 2408 2325 2429 2162 2408 2158 2408 2154 2408 2104 2429 2025 2408 2020 2408 2016 2408 1487 2425 1491 2500"/>
+                        </Shape>
+                        <String CONTENT="The Koryak view of nature is most primitive. Not only all visible objects,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l8" HPOS="1275" VPOS="2550" WIDTH="3529" HEIGHT="116" BASELINE="1279 2620 4804 2608" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1279 2620 1279 2645 1895 2645 1979 2666 1983 2666 1987 2666 2629 2641 2941 2662 2945 2662 2950 2662 3004 2641 3058 2662 3062 2662 3066 2662 3204 2641 3362 2662 3366 2662 4158 2637 4191 2658 4195 2658 4200 2658 4204 2662 4479 2662 4479 2658 4591 2637 4762 2658 4766 2658 4770 2658 4775 2658 4804 2633 4804 2608 4795 2550 1275 2550 1279 2620"/>
+                        </Shape>
+                        <String CONTENT="but also the phenomena of nature, are regarded as animate beings. This"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l9" HPOS="1275" VPOS="2645" WIDTH="3529" HEIGHT="125" BASELINE="1279 2737 4804 2725" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1279 2737 1279 2770 4800 2758 4804 2725 4795 2666 4041 2645 4037 2645 3608 2670 1275 2670 1279 2737"/>
+                        </Shape>
+                        <String CONTENT="idea of a vital principle residing in objects and phenomena of nature is essen-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l10" HPOS="1275" VPOS="2775" WIDTH="1420" HEIGHT="112" BASELINE="1279 2858 2695 2850" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1279 2858 1279 2887 2691 2883 2695 2850 2687 2791 1320 2775 1316 2775 1312 2775 1275 2791 1279 2858"/>
+                        </Shape>
+                        <String CONTENT="tially an anthropomorphic idea."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l11" HPOS="1483" VPOS="2883" WIDTH="3329" HEIGHT="129" BASELINE="1487 2983 4812 2970" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 2983 1487 3012 4808 3000 4812 2970 4804 2908 4529 2883 4525 2883 4383 2904 4354 2883 4350 2883 4345 2883 4341 2883 4212 2904 4162 2883 4158 2883 4154 2883 4150 2883 4145 2883 4112 2908 3758 2908 3708 2883 3704 2883 3700 2883 3695 2883 3645 2908 3254 2887 3250 2887 2983 2908 2920 2887 2916 2887 2912 2887 2908 2887 2841 2912 1483 2912 1487 2983"/>
+                        </Shape>
+                        <String CONTENT="Everything visible in nature, and everything imaginary, — that is, all that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l12" HPOS="1270" VPOS="3008" WIDTH="3534" HEIGHT="129" BASELINE="1275 3100 4804 3091" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1275 3100 1275 3129 4795 3137 4804 3091 4800 3033 4720 3008 4716 3008 4712 3008 4708 3008 4645 3029 4295 3008 4291 3008 4287 3008 4241 3033 3937 3033 3879 3008 3875 3008 3870 3008 3750 3029 3691 3008 3687 3008 3683 3008 3679 3008 3675 3008 3641 3033 3320 3033 3262 3008 3258 3008 3254 3008 3250 3008 3204 3029 3100 3008 3095 3008 3091 3008 3029 3033 1837 3012 1833 3012 1662 3033 1479 3012 1475 3012 1362 3033 1304 3012 1300 3012 1295 3012 1291 3012 1287 3012 1270 3020 1275 3100"/>
+                        </Shape>
+                        <String CONTENT="is within and beyond the limits of our visual powers (as, for example, animals,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l13" HPOS="1279" VPOS="3129" WIDTH="3516" HEIGHT="141" BASELINE="1283 3225 4795 3212" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1283 3225 1283 3270 4791 3241 4795 3212 4787 3154 4362 3129 4358 3129 4354 3129 4312 3150 4270 3129 4266 3129 4262 3129 4258 3129 4254 3129 4225 3154 4041 3154 3904 3129 3900 3129 3700 3150 3629 3129 3625 3129 3620 3129 3616 3129 3612 3129 3583 3154 3500 3133 3495 3133 3491 3133 3391 3154 3341 3133 3337 3133 3333 3133 3133 3154 3054 3133 3050 3133 3045 3133 2862 3154 2716 3133 2712 3133 2591 3154 2454 3133 2450 3133 2445 3133 2337 3158 1341 3137 1337 3137 1333 3137 1279 3158 1283 3225"/>
+                        </Shape>
+                        <String CONTENT="plants, stones, rivers, a wind, a fog, a cloud, luminaries, spirits, and deities), —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l14" HPOS="1275" VPOS="3250" WIDTH="3537" HEIGHT="133" BASELINE="1279 3341 4812 3325" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1279 3341 1279 3370 3587 3383 3591 3383 3991 3358 4316 3379 4320 3379 4325 3379 4329 3379 4358 3358 4383 3379 4387 3379 4391 3379 4395 3383 4745 3383 4745 3379 4750 3379 4812 3354 4812 3325 4804 3266 3116 3250 3112 3250 3108 3250 3033 3270 2279 3254 2275 3254 2133 3275 1504 3258 1500 3258 1275 3279 1279 3341"/>
+                        </Shape>
+                        <String CONTENT="are thought of as material beings of anthropomorphic form. These anthropo-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l15" HPOS="1279" VPOS="3362" WIDTH="3533" HEIGHT="129" BASELINE="1283 3466 4812 3445" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1283 3466 1283 3491 4808 3479 4812 3445 4804 3387 4704 3362 4700 3362 4695 3362 4650 3387 4279 3387 4233 3362 4229 3362 4225 3362 4100 3387 4075 3366 4070 3366 4066 3366 4062 3366 4058 3366 4054 3366 4020 3387 3800 3366 3795 3366 3641 3387 3487 3366 3483 3366 3354 3391 3087 3370 3083 3370 2895 3391 2820 3370 2816 3370 2812 3370 1983 3400 1508 3379 1504 3379 1279 3404 1283 3466"/>
+                        </Shape>
+                        <String CONTENT="morphic ideas are often schematic and incomplete. This is shown by the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l16" HPOS="1283" VPOS="3491" WIDTH="3529" HEIGHT="121" BASELINE="1287 3583 4812 3570" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 3583 1287 3612 4808 3600 4812 3570 4804 3508 2462 3491 2458 3491 2454 3491 2362 3512 1491 3495 1487 3495 1283 3516 1287 3583"/>
+                        </Shape>
+                        <String CONTENT="wooden images of “guardians.” Since the Koryak have attained quite a high"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l17" HPOS="1283" VPOS="3637" WIDTH="3533" HEIGHT="92" BASELINE="1283 3695 4816 3695" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1283 3695 1283 3729 4816 3729 4816 3695 4816 3637 1283 3637 1283 3695"/>
+                        </Shape>
+                        <String CONTENT="degree of skill in carving figures true to nature, and in endowing them with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l18" HPOS="1287" VPOS="3733" WIDTH="3529" HEIGHT="117" BASELINE="1291 3820 4816 3808" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 3820 1291 3850 4812 3837 4816 3808 4808 3750 2512 3733 2508 3733 2504 3733 2445 3754 1450 3737 1445 3737 1287 3758 1291 3820"/>
+                        </Shape>
+                        <String CONTENT="motion and life, we cannot help being surprised at the crudeness of the out-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l19" HPOS="1283" VPOS="3845" WIDTH="3537" HEIGHT="142" BASELINE="1287 3941 4820 3929" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 3941 1287 3966 2350 3966 2458 3987 2462 3987 3016 3962 3345 3983 3350 3983 3354 3983 3358 3983 3387 3962 3470 3983 3475 3983 3479 3983 3941 3958 4229 3979 4233 3979 4237 3979 4295 3958 4354 3979 4358 3979 4362 3979 4816 3962 4820 3929 4816 3870 4750 3845 4745 3845 4741 3845 4737 3845 4679 3866 4095 3845 4091 3845 4087 3845 4000 3866 3933 3845 3929 3845 3925 3845 3808 3866 3716 3845 3712 3845 3708 3845 3704 3845 3595 3870 3270 3850 3266 3850 3262 3850 3208 3870 3150 3850 3145 3850 3141 3850 2916 3870 2845 3850 2841 3850 2837 3850 2633 3875 1283 3875 1287 3941"/>
+                        </Shape>
+                        <String CONTENT="lines of their wooden representations of the “guardians.” This apparently"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l20" HPOS="1283" VPOS="3966" WIDTH="3533" HEIGHT="129" BASELINE="1287 4062 4816 4045" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 4062 1287 4095 4812 4087 4816 4045 4808 3987 3958 3966 3954 3966 3950 3966 3866 3987 3120 3970 3116 3970 3112 3970 3037 3991 1729 3979 1725 3979 1283 4000 1287 4062"/>
+                        </Shape>
+                        <String CONTENT="corresponds to their vague anthropomorphic notions of invisible objects as they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l21" HPOS="1279" VPOS="4108" WIDTH="1537" HEIGHT="108" BASELINE="1283 4183 2816 4170" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1283 4183 1283 4216 2812 4200 2816 4170 2804 4108 1279 4116 1283 4183"/>
+                        </Shape>
+                        <String CONTENT="present themselves to their mind."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l22" HPOS="1491" VPOS="4208" WIDTH="3334" HEIGHT="121" BASELINE="1495 4295 4825 4287" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1495 4295 1495 4329 4820 4320 4825 4287 4816 4233 4645 4208 4641 4208 4637 4208 4575 4233 3925 4233 3845 4208 3841 4208 3837 4208 3683 4229 3608 4208 3604 4208 3600 4208 3433 4229 3170 4208 3166 4208 3162 4208 3112 4233 1970 4212 1966 4212 1845 4233 1733 4212 1729 4212 1725 4212 1645 4233 1533 4212 1529 4212 1525 4212 1520 4212 1491 4229 1495 4295"/>
+                        </Shape>
+                        <String CONTENT="On the other hand, this vagueness of their notions does not prevent them"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l23" HPOS="1283" VPOS="4325" WIDTH="3542" HEIGHT="125" BASELINE="1287 4420 4825 4408" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 4420 1287 4450 4820 4437 4825 4408 4816 4345 4370 4325 4366 4325 4191 4345 4137 4325 4133 4325 4129 4325 3983 4345 3841 4325 3837 4325 3833 4325 3766 4345 3679 4325 3675 4325 3670 4325 3666 4325 3662 4325 3633 4350 3579 4329 3575 4329 3570 4329 3566 4329 3512 4354 3216 4354 3170 4329 3166 4329 3162 4329 3158 4329 3108 4350 3054 4329 3050 4329 3045 4329 3041 4329 2991 4350 2820 4329 2816 4329 2700 4350 2529 4329 2525 4329 2520 4329 2454 4354 2400 4333 2395 4333 2391 4333 1729 4354 1554 4333 1550 4333 1416 4354 1325 4333 1320 4333 1316 4333 1312 4333 1308 4333 1283 4350 1287 4420"/>
+                        </Shape>
+                        <String CONTENT="from being material. To their minds it is an undoubted fact that objects and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l24" HPOS="1283" VPOS="4462" WIDTH="3542" HEIGHT="125" BASELINE="1287 4545 4825 4529" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 4545 1287 4587 4820 4558 4825 4529 4816 4470 1345 4462 1341 4462 1337 4462 1283 4483 1287 4545"/>
+                        </Shape>
+                        <String CONTENT="phenomena of nature conceal an anthropomorphic substance underneath their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l25" HPOS="1287" VPOS="4579" WIDTH="3533" HEIGHT="116" BASELINE="1291 4662 4820 4654" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 4662 1291 4687 4812 4695 4820 4654 4812 4595 1425 4579 1420 4579 1287 4600 1291 4662"/>
+                        </Shape>
+                        <String CONTENT="outer forms. At the period of the appearance of man on earth, — that is,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l26" HPOS="1287" VPOS="4687" WIDTH="3542" HEIGHT="142" BASELINE="1291 4783 4829 4770" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 4783 1291 4808 2020 4808 2187 4829 2191 4829 2854 4804 3158 4825 3162 4825 3725 4800 3804 4820 3808 4820 3812 4825 4270 4825 4270 4820 4275 4820 4320 4800 4470 4820 4475 4820 4479 4820 4525 4800 4600 4820 4604 4820 4608 4820 4612 4820 4654 4800 4787 4820 4791 4820 4795 4820 4800 4820 4829 4795 4829 4770 4825 4712 4733 4687 4729 4687 4725 4687 4545 4708 3591 4691 3587 4691 3583 4691 3579 4691 3545 4712 2629 4691 2625 4691 2620 4691 2554 4712 1962 4695 1958 4695 1954 4695 1904 4716 1487 4695 1483 4695 1287 4720 1291 4783"/>
+                        </Shape>
+                        <String CONTENT="at the time of Big-Raven, which corresponds to the mythological age of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l27" HPOS="1287" VPOS="4825" WIDTH="3542" HEIGHT="104" BASELINE="1291 4895 4829 4887" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 4895 1291 4929 4825 4920 4829 4887 4816 4825 1287 4829 1291 4895"/>
+                        </Shape>
+                        <String CONTENT="Indians of the Pacific coast of America, — the transformation of animals and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l28" HPOS="1291" VPOS="4945" WIDTH="3546" HEIGHT="105" BASELINE="1291 5016 4837 5016" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 5016 1291 5050 4837 5050 4837 5016 4833 4945 1291 4954 1291 5016"/>
+                        </Shape>
+                        <String CONTENT="other objects into men was quite a natural occurrence. All objects appeared"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l29" HPOS="1287" VPOS="5045" WIDTH="3546" HEIGHT="142" BASELINE="1291 5145 4833 5125" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 5145 1291 5170 2245 5166 2550 5187 2554 5187 2837 5162 3379 5183 3383 5183 3533 5158 3808 5158 3837 5179 3841 5179 3845 5179 3850 5179 3854 5179 3929 5158 3958 5179 3962 5179 3966 5179 3970 5179 4829 5154 4833 5125 4825 5066 4450 5045 4445 5045 4112 5066 3416 5050 3412 5050 3408 5050 3404 5050 3366 5075 1287 5075 1291 5145"/>
+                        </Shape>
+                        <String CONTENT="in two states. One corresponded to the exterior form of things, serving as a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l30" HPOS="1287" VPOS="5170" WIDTH="3550" HEIGHT="121" BASELINE="1291 5262 4837 5250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1291 5262 1291 5291 4833 5279 4837 5250 4829 5191 3741 5170 3737 5170 3608 5191 2591 5175 2587 5175 1287 5200 1291 5262"/>
+                        </Shape>
+                        <String CONTENT="cover; and the other, to the interior, anthropomorphic form. Every object"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l31" HPOS="1291" VPOS="5287" WIDTH="3550" HEIGHT="142" BASELINE="1295 5379 4841 5366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 5379 1295 5408 1470 5429 1475 5429 1479 5429 1483 5429 1516 5408 1945 5425 1950 5425 2487 5404 2729 5425 2733 5425 2737 5425 2741 5425 2775 5404 2870 5425 2875 5425 2879 5425 2941 5404 3245 5425 3250 5425 3254 5425 3258 5425 3287 5404 3641 5420 3645 5420 4200 5400 4354 5420 4358 5420 4362 5420 4404 5400 4429 5420 4433 5420 4437 5420 4441 5425 4662 5425 4662 5420 4666 5420 4720 5400 4795 5420 4800 5420 4804 5420 4808 5420 4812 5420 4841 5395 4841 5366 4829 5291 4333 5308 4204 5287 4200 5287 4195 5287 4104 5308 3920 5287 3916 5287 3912 5287 3908 5287 3875 5312 3554 5312 3362 5291 3358 5291 3179 5312 3112 5291 3108 5291 3104 5291 2904 5312 2783 5291 2779 5291 2675 5312 2500 5291 2495 5291 2491 5291 2487 5291 2458 5316 1804 5295 1800 5295 1795 5295 1791 5295 1758 5316 1579 5300 1575 5300 1291 5320 1295 5379"/>
+                        </Shape>
+                        <String CONTENT="may turn into a human being by casting off its outer shell. The myths of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l32" HPOS="1291" VPOS="5404" WIDTH="3546" HEIGHT="125" BASELINE="1295 5504 4837 5491" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 5504 1295 5529 4833 5516 4837 5491 4829 5429 4729 5404 4725 5404 4608 5425 4400 5404 4395 5404 4391 5404 4312 5425 4266 5404 4262 5404 4258 5404 4116 5425 4066 5404 4062 5404 4058 5404 3933 5425 3879 5404 3875 5404 3870 5404 3866 5404 3787 5425 3658 5404 3654 5404 3650 5404 3645 5404 3600 5433 3300 5433 3254 5408 3250 5408 3245 5408 3241 5408 3175 5433 2791 5433 2745 5408 2741 5408 2737 5408 2616 5429 2516 5408 2512 5408 2508 5408 2504 5408 2466 5433 2391 5412 2387 5412 2383 5412 2379 5412 2320 5433 2275 5412 2270 5412 2266 5412 2262 5412 2170 5433 2033 5412 2029 5412 1291 5425 1295 5504"/>
+                        </Shape>
+                        <String CONTENT="both the Koryak and the Pacific coast Indians are full of such episodes. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l33" HPOS="1291" VPOS="5550" WIDTH="3542" HEIGHT="104" BASELINE="1295 5620 4833 5612" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 5620 1295 5650 4825 5654 4833 5612 4825 5554 1291 5550 1295 5620"/>
+                        </Shape>
+                        <String CONTENT="bear, the wolf, the fox, the ermine, the mouse, the raven, and other animals,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l34" HPOS="1291" VPOS="5654" WIDTH="3546" HEIGHT="121" BASELINE="1295 5741 4837 5725" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 5741 1295 5775 4833 5758 4837 5725 4829 5666 2179 5654 2175 5654 2054 5675 1508 5658 1504 5658 1291 5679 1295 5741"/>
+                        </Shape>
+                        <String CONTENT="are described as taking off their skins and becoming men. In the same manner"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l35" HPOS="1295" VPOS="5766" WIDTH="3542" HEIGHT="125" BASELINE="1300 5858 4837 5845" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4825 5787 4787 5766 4783 5766 4779 5766 4308 5787 4245 5766 4241 5766 4237 5766 4233 5766 4229 5766 4191 5787 3758 5766 3754 5766 3629 5791 3579 5770 3575 5770 3570 5770 3470 5791 3008 5770 3004 5770 2887 5791 2745 5770 2741 5770 2737 5770 2670 5791 2566 5770 2562 5770 2558 5770 2466 5800 2008 5800 1941 5775 1937 5775 1933 5775 1625 5795 1500 5775 1495 5775 1491 5775 1450 5795 1341 5775 1337 5775 1333 5775 1329 5775 1295 5791 1300 5858 1300 5891 4833 5879 4837 5845 4833 5800 4825 5787"/>
+                        </Shape>
+                        <String CONTENT="the Fog people come out of a dispersing fog,¹ and a cloud turns into a Cloud-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l36" HPOS="1300" VPOS="5883" WIDTH="3533" HEIGHT="133" BASELINE="1304 5983 4833 5962" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 5983 1304 6012 4120 6016 4125 6016 4829 5991 4833 5962 4825 5908 4337 5883 4333 5883 4100 5908 3704 5887 3700 5887 3387 5912 3162 5891 3158 5891 3154 5891 3100 5916 2895 5916 2866 5891 2862 5891 2858 5891 2854 5891 2620 5916 2562 5895 2558 5895 2554 5895 2387 5916 2358 5895 2354 5895 2350 5895 2345 5895 2216 5916 2050 5895 2045 5895 1850 5920 1729 5900 1725 5900 1616 5920 1300 5908 1304 5983"/>
+                        </Shape>
+                        <String CONTENT="Man. By casting off their hard exteriors, stone hammers turn into Stone-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l37" HPOS="1300" VPOS="6008" WIDTH="3537" HEIGHT="137" BASELINE="1304 6100 4837 6091" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 6100 1304 6129 4758 6145 4762 6145 4766 6145 4837 6120 4837 6091 4829 6033 4641 6008 4637 6008 4633 6008 4579 6029 4550 6008 4545 6008 4541 6008 4537 6008 4433 6029 4229 6008 4225 6008 4108 6029 3929 6008 3925 6008 3708 6029 3487 6008 3483 6008 3062 6033 3000 6012 2995 6012 2991 6012 2800 6033 2737 6012 2733 6012 2729 6012 2620 6033 2566 6012 2562 6012 2558 6012 2370 6033 2158 6012 2154 6012 2058 6033 1975 6012 1970 6012 1966 6012 1829 6033 1300 6029 1304 6100"/>
+                        </Shape>
+                        <String CONTENT="Hammer people, who go fishing.² Fishes, also, take on the form of human beings."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l38" HPOS="1516" VPOS="6195" WIDTH="396" HEIGHT="117" BASELINE="1520 6250 1912 6258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1520 6250 1516 6275 1766 6312 1770 6312 1908 6283 1912 6258 1912 6204 1520 6195 1520 6250"/>
+                        </Shape>
+                        <String CONTENT="¹ Tale 94."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l39" HPOS="2554" VPOS="6191" WIDTH="362" HEIGHT="96" BASELINE="2558 6250 2916 6258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2558 6250 2554 6279 2908 6287 2916 6258 2916 6200 2558 6191 2558 6250"/>
+                        </Shape>
+                        <String CONTENT="² Tale 48."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-159_l40" HPOS="2966" VPOS="6304" WIDTH="234" HEIGHT="108" BASELINE="2966 6375 3200 6375" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3183 6304 2966 6304 2966 6375 2966 6412 3200 6412 3200 6375 3195 6362 3183 6304"/>
+                        </Shape>
+                        <String CONTENT="[115]"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

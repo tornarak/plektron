@@ -1,0 +1,186 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "736"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "the sojourn of the bridegroom when fulfilling the period of service.¹ In one"
+  },
+  "3": {
+   "text": "myth,² Yiñea-ñeut, daughter of Big-Raven, bears a child by Earth-Maker in",
+   "native": "Yiñea-ñeut",
+   "resolved": "ñ = n+U+0303",
+   "as_printed": {
+    "Yiñea-ñeut": "tildes printed on both n, no acute stress marks"
+   },
+   "second": {
+    "16": {
+     "read": "Yiñea-ñeut,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "a miraculous manner, not having seen him personally. Afterwards Earth-"
+  },
+  "5": {
+   "text": "Maker comes to Big-Raven, owns up to being the child’s father, and rides"
+  },
+  "6": {
+   "text": "off to his own parents with Yiñea-ñeut as his wife, taken with her father’s",
+   "native": "Yiñea-ñeut",
+   "resolved": "ñ = n+U+0303",
+   "as_printed": {
+    "Yiñea-ñeut": "tildes printed on both n, no acute stress marks"
+   },
+   "second": {
+    "44": {
+     "read": "Yiñea-ñeut",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "7": {
+   "text": "consent. But Earth-Maker’s parents, on meeting them, express surprise that"
+  },
+  "8": {
+   "text": "Yiñea-ñeut already has a child. Yiñea-ñeut turns into a stone for shame.",
+   "native": "Yiñea-ñeut Yiñea-ñeut",
+   "resolved": "ñ = n+U+0303",
+   "as_printed": {
+    "Yiñea-ñeut": "tildes printed on both n, no acute stress marks"
+   },
+   "second": {
+    "7": {
+     "read": "Yiñea-ñeut",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "This episode illustrates to a certain degree the attitude of the Koryak towards"
+  },
+  "10": {
+   "text": "extra-marital relations of the sexes."
+  },
+  "11": {
+   "text": "The character of these relations is confirmed not only by the tales and"
+  },
+  "12": {
+   "text": "assertions of the Koryak themselves and from my impressions obtained in"
+  },
+  "13": {
+   "text": "Koryak homes, but also by the testimony of such experts in love affairs as",
+   "note": "stray ink mark after 'as' at line end",
+   "class": "artifact"
+  },
+  "14": {
+   "text": "the Gishiga Cossacks. I often inquired of Cossacks with whom I chanced to"
+  },
+  "15": {
+   "text": "drive, or whom I met on my journeys, about their relations with Koryak women;"
+  },
+  "16": {
+   "text": "and they confirmed the Koryak statements as to their inaccessibility. Accord-"
+  },
+  "17": {
+   "text": "ing to them, there are exceptions, but these are rare. Thus, in the village"
+  },
+  "18": {
+   "text": "Kamenskoye, consisting of thirty houses, the Cossacks pointed out to me but"
+  },
+  "19": {
+   "text": "one girl of loose conduct, but none of the Koryak men would serve for her."
+  },
+  "20": {
+   "text": "In conclusion, I shall give one more proof of what I have said. I made"
+  },
+  "21": {
+   "text": "registers of the families of the Maritime and Reindeer Koryak, in order to"
+  },
+  "22": {
+   "text": "form a clearer idea of the number of family members and their marital relations."
+  },
+  "23": {
+   "text": "In making the census, I did not find a single child whose father was not"
+  },
+  "24": {
+   "text": "known as the mother’s lawful husband, according to Koryak customs. But"
+  },
+  "25": {
+   "text": "among the Yukaghir, Tungus, northern Yakut, and Russian settlers of north-"
+  },
+  "26": {
+   "text": "ern Siberia, it is hard to find a single family in which there are no children"
+  },
+  "27": {
+   "text": "born out of wedlock or of entirely unknown parentage. Such children are"
+  },
+  "28": {
+   "text": "called by the Russians “maiden children,” — a term adopted from the Yuka-"
+  },
+  "29": {
+   "text": "ghir maˊrxid-uˊo; i. e., a child (born) by a maiden, and belonging to the clan",
+   "native": "maˊrxid-uˊo",
+   "resolved": "ˊ = U+02CA",
+   "language": {
+    "maˊrxid-uˊo": "yux"
+   },
+   "meaning": {
+    "maˊrxid-uˊo": "a child (born) by a maiden, and belonging to the clan or family of the latter"
+   }
+  },
+  "30": {
+   "text": "or family of the latter, even if she should eventually marry into another family."
+  },
+  "31": {
+   "text": "PROHIBITIONS APPLYING TO MARRIAGES BETWEEN RELATIVES. — Relatives"
+  },
+  "32": {
+   "text": "between whom intermarriages are prohibited are quite numerous, and may"
+  },
+  "33": {
+   "text": "be divided into relatives by blood and relatives by affinity."
+  },
+  "34": {
+   "text": "Blood Relatives. — A man is forbidden to marry (1) his mother, (2)"
+  },
+  "35": {
+   "text": "daughter, (3) own sister, (4) cousin, (5) father’s sister, (6) mother’s sister, (7)"
+  },
+  "36": {
+   "text": "brother’s daughter, and (8) own sister’s daughter. Between all other blood-"
+  },
+  "37": {
+   "text": "relations, marriages are permitted. In answer to my questions covering second-"
+  },
+  "38": {
+   "text": "cousins, some Koryak replied that they did not consider them relatives. From"
+  },
+  "39": {
+   "text": "this the conclusion may be drawn that beyond that degree, no blood-relation-"
+  },
+  "40": {
+   "text": "ship is recognized; but, on the other hand, in direct ascending and descending"
+  },
+  "41": {
+   "text": "line, even very distant degrees, such as great-grandfathers, great-grandmothers,"
+  },
+  "42": {
+   "text": "and great-grandchildren, are recognized as relatives."
+  },
+  "43": {
+   "text": "¹ See Part I, pp. 131, 163, 198."
+  },
+  "44": {
+   "text": "² See Part I, p. 300."
+  }
+ }
+}

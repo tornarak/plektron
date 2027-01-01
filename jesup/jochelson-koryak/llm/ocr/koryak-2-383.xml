@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-383.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-383.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-383" HPOS="1170" VPOS="1178" WIDTH="3572" HEIGHT="5252"><TextLine ID="mz_2-383_l1" HPOS="2332" VPOS="1178" WIDTH="1222" HEIGHT="122" BASELINE="2336 1265 3554 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3546 1200 3507 1187 3303 1178 3286 1178 3242 1178 3199 1178 3156 1178 3112 1178 3069 1178 3026 1178 2982 1178 2939 1178 2904 1178 2384 1196 2375 1200 2332 1204 2336 1265 2336 1300 3550 1291 3554 1256 3546 1200 3546 1200"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l2" HPOS="4526" VPOS="1183" WIDTH="143" HEIGHT="125" BASELINE="4530 1269 4669 1265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4530 1269 4530 1308 4664 1304 4669 1265 4656 1183 4526 1187 4530 1269"/>
+                        </Shape>
+                        <String CONTENT="717"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l3" HPOS="1382" VPOS="1378" WIDTH="3330" HEIGHT="143" BASELINE="1387 1473 4712 1464" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1443 1382 1439 1382 1434 1382 1382 1404 1387 1473 1387 1499 2284 1521 2289 1521 2293 1521 2297 1521 2323 1495 3780 1495 3906 1516 3910 1516 4122 1495 4252 1516 4257 1516 4261 1516 4317 1495 4560 1516 4565 1516 4708 1490 4712 1464 4703 1404 4556 1378 4552 1378 4547 1378 4500 1399 3338 1378 3333 1378 3329 1378 3260 1399 3060 1378 3056 1378 3052 1378 3047 1378 3021 1404 2991 1382 2986 1382 2982 1382 2978 1382 1781 1404 1625 1382 1621 1382 1617 1382 1539 1404 1447 1382 1443 1382"/>
+                        </Shape>
+                        <String CONTENT="Another rug (70/3144) has a central field similar to that of the one just"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l4" HPOS="1170" VPOS="1499" WIDTH="3538" HEIGHT="121" BASELINE="1174 1594 4708 1581" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 1594 1174 1620 4703 1612 4708 1581 4699 1525 4330 1525 4296 1499 4291 1499 4287 1499 4283 1499 4278 1499 4226 1521 3806 1499 3802 1499 3797 1499 3719 1521 3658 1499 3654 1499 3650 1499 3476 1525 3095 1503 3091 1503 3086 1503 3082 1503 3052 1529 2609 1529 2492 1503 2488 1503 2306 1529 1222 1508 1218 1508 1213 1508 1209 1508 1170 1529 1174 1594"/>
+                        </Shape>
+                        <String CONTENT="described. The figures on the two rugs look so much alike that they seem"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l5" HPOS="1174" VPOS="1625" WIDTH="3538" HEIGHT="112" BASELINE="1179 1711 4712 1702" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 1711 1179 1737 4708 1728 4712 1702 4703 1646 2943 1625 2939 1625 2934 1625 2891 1646 1343 1629 1339 1629 1174 1651 1179 1711"/>
+                        </Shape>
+                        <String CONTENT="to be cut from the same pattern. There are in the middle the same two"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l6" HPOS="1170" VPOS="1737" WIDTH="3542" HEIGHT="121" BASELINE="1174 1832 4712 1819" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 1832 1174 1858 4708 1845 4712 1819 4708 1763 4621 1737 4617 1737 4612 1737 4608 1737 4604 1737 4573 1759 4486 1737 4482 1737 4478 1737 4473 1737 4430 1759 4257 1737 4252 1737 4248 1737 4244 1737 4213 1763 3875 1763 3819 1737 3815 1737 3810 1737 3806 1737 3763 1759 3645 1737 3641 1737 3411 1763 2354 1741 2349 1741 2345 1741 2341 1741 2293 1767 1278 1746 1274 1746 1270 1746 1170 1772 1174 1832"/>
+                        </Shape>
+                        <String CONTENT="reindeer pursued by a single wolf, the lower row black on a white back-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l7" HPOS="1174" VPOS="1858" WIDTH="3538" HEIGHT="135" BASELINE="1179 1958 4712 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 1958 1179 1993 4708 1967 4712 1941 4703 1880 3849 1858 3845 1858 3841 1858 3836 1858 3836 1863 3815 1880 3017 1863 3013 1863 2839 1884 2145 1867 2141 1867 2137 1867 2050 1889 1460 1871 1456 1871 1174 1893 1179 1958"/>
+                        </Shape>
+                        <String CONTENT="ground, the upper white on a dark background; but the background in this"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l8" HPOS="1179" VPOS="2006" WIDTH="3533" HEIGHT="91" BASELINE="1179 2067 4712 2067" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 2067 1179 2097 4712 2097 4712 2067 4712 2006 1179 2006 1179 2067"/>
+                        </Shape>
+                        <String CONTENT="case is set off from the whole rug by a narrow white strip surrounding the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l9" HPOS="1174" VPOS="2093" WIDTH="3538" HEIGHT="147" BASELINE="1179 2192 4712 2175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1179 2192 1179 2218 1513 2240 1517 2240 1521 2240 1599 2218 1695 2236 1699 2236 2076 2214 4708 2214 4712 2175 4703 2119 4105 2119 3988 2093 3984 2093 3875 2114 3832 2093 3828 2093 3823 2093 3819 2093 3815 2093 3780 2119 3004 2097 3000 2097 2839 2123 2765 2101 2761 2101 2757 2101 2267 2123 2154 2101 2150 2101 2145 2101 2141 2101 2111 2123 1877 2106 1872 2106 1738 2127 1664 2106 1660 2106 1656 2106 1651 2106 1591 2127 1508 2106 1504 2106 1500 2106 1174 2132 1179 2192"/>
+                        </Shape>
+                        <String CONTENT="rectangle in which the white animal figures are inserted. These two rows"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l10" HPOS="1179" VPOS="2218" WIDTH="3537" HEIGHT="122" BASELINE="1183 2309 4716 2301" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2309 1183 2340 4712 2331 4716 2301 4708 2240 3026 2218 3021 2218 3017 2218 2939 2240 1578 2223 1573 2223 1179 2244 1183 2309"/>
+                        </Shape>
+                        <String CONTENT="occupy the centre of the middle field. Under it there are two dark reindeer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l11" HPOS="1179" VPOS="2344" WIDTH="3537" HEIGHT="134" BASELINE="1183 2431 4716 2422" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2431 1183 2457 2319 2478 2323 2478 2328 2478 2332 2478 2362 2457 2644 2474 2648 2474 2965 2452 3108 2474 3112 2474 3117 2474 3182 2452 3754 2452 3880 2474 3884 2474 3888 2474 3932 2452 4322 2474 4326 2474 4430 2452 4638 2474 4643 2474 4647 2474 4716 2448 4716 2422 4708 2361 1560 2344 1556 2344 1179 2366 1183 2431"/>
+                        </Shape>
+                        <String CONTENT="on a white background, of the same type as those in the right-hand upper"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l12" HPOS="1179" VPOS="2457" WIDTH="3537" HEIGHT="125" BASELINE="1183 2552 4716 2539" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2552 1183 2582 4712 2574 4716 2539 4708 2478 3719 2457 3715 2457 3515 2478 2627 2461 2622 2461 1179 2487 1183 2552"/>
+                        </Shape>
+                        <String CONTENT="corner of Fig. 236; between them, the sledge-driver shown in the left-hand"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l13" HPOS="1179" VPOS="2578" WIDTH="3537" HEIGHT="143" BASELINE="1183 2673 4716 2660" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2673 1183 2699 1348 2721 1352 2721 1356 2721 1452 2699 1972 2699 2141 2721 2145 2721 2150 2721 2215 2699 2319 2721 2323 2721 2328 2721 2388 2695 3338 2695 3533 2717 3537 2717 3897 2691 4660 2712 4664 2712 4669 2712 4716 2686 4716 2660 4708 2604 4599 2578 4595 2578 4591 2578 4547 2600 3489 2582 3485 2582 3481 2582 3476 2582 3450 2604 3381 2582 3377 2582 3372 2582 3368 2582 3312 2604 3229 2582 3225 2582 3221 2582 2774 2604 2588 2582 2583 2582 2579 2582 2514 2604 2358 2582 2354 2582 2219 2608 1920 2587 1916 2587 1911 2587 1855 2613 1179 2613 1183 2673"/>
+                        </Shape>
+                        <String CONTENT="upper corner of Fig. 236 in dark on a white background. The boat under"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l14" HPOS="1179" VPOS="2704" WIDTH="3533" HEIGHT="121" BASELINE="1183 2790 4712 2782" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2790 1183 2816 4703 2825 4712 2782 4703 2721 1235 2704 1231 2704 1226 2704 1179 2721 1183 2790"/>
+                        </Shape>
+                        <String CONTENT="this driver is repeated in white near the lower border of the central field,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l15" HPOS="1179" VPOS="2816" WIDTH="3537" HEIGHT="139" BASELINE="1183 2916 4716 2903" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 2916 1183 2955 4712 2929 4716 2903 4708 2842 4604 2816 4599 2816 4595 2816 4556 2838 4513 2816 4508 2816 4504 2816 4500 2816 4456 2838 4356 2816 4352 2816 4192 2838 4148 2816 4144 2816 4140 2816 4135 2816 4053 2838 3767 2816 3763 2816 3632 2838 3576 2816 3572 2816 3567 2816 3563 2816 3559 2816 3524 2842 2709 2821 2705 2821 2544 2842 2380 2821 2375 2821 2371 2821 2302 2847 2193 2825 2189 2825 2184 2825 2128 2847 1673 2825 1669 2825 1664 2825 1586 2847 1434 2825 1430 2825 1179 2851 1183 2916"/>
+                        </Shape>
+                        <String CONTENT="pursuing the whale in white, which is shown at the right-hand end of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l16" HPOS="1179" VPOS="2942" WIDTH="3542" HEIGHT="117" BASELINE="1183 3033 4721 3020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3033 1183 3059 4716 3046 4721 3020 4712 2959 2458 2942 2453 2942 2349 2964 1452 2946 1447 2946 1179 2968 1183 3033"/>
+                        </Shape>
+                        <String CONTENT="second row in Fig. 236. This same design is repeated in dark on a white"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l17" HPOS="1179" VPOS="3059" WIDTH="3542" HEIGHT="121" BASELINE="1183 3154 4721 3141" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3154 1183 3180 4716 3167 4721 3141 4712 3081 3641 3059 3637 3059 3476 3081 2575 3063 2570 3063 1179 3085 1183 3154"/>
+                        </Shape>
+                        <String CONTENT="background in the top row. The second row from the top contains designs"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l18" HPOS="1183" VPOS="3176" WIDTH="3538" HEIGHT="121" BASELINE="1187 3271 4721 3258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3271 1187 3297 4716 3289 4721 3258 4712 3202 4608 3176 4604 3176 4599 3176 4556 3198 3394 3180 3390 3180 3385 3180 3381 3180 3355 3202 3303 3180 3299 3180 3294 3180 2934 3202 2748 3180 2744 3180 2739 3180 2661 3202 2553 3180 2549 3180 2544 3180 2479 3202 2362 3180 2358 3180 2354 3180 2349 3180 2319 3206 2206 3185 2202 3185 1989 3206 1825 3185 1820 3185 1816 3185 1773 3206 1725 3185 1721 3185 1404 3185 1400 3185 1183 3211 1187 3271"/>
+                        </Shape>
+                        <String CONTENT="not found in Fig. 236. On the right and left there are two flowers, — the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l19" HPOS="1183" VPOS="3297" WIDTH="3533" HEIGHT="121" BASELINE="1187 3397 4716 3384" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3397 1187 3418 4712 3414 4716 3384 4708 3323 4343 3297 4339 3297 4335 3297 4330 3297 4300 3323 3845 3323 3741 3297 3736 3297 3732 3297 3663 3319 3572 3297 3567 3297 3563 3297 3559 3297 3446 3323 3333 3302 3329 3302 3325 3302 3260 3323 2744 3302 2739 3302 2735 3302 2648 3323 2475 3302 2471 3302 2258 3328 2180 3306 2176 3306 2171 3306 1968 3328 1803 3306 1799 3306 1794 3306 1742 3328 1630 3306 1625 3306 1621 3306 1617 3306 1578 3332 1183 3332 1187 3397"/>
+                        </Shape>
+                        <String CONTENT="one on the left dark on white, the one on the right the reverse. Between"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l20" HPOS="1183" VPOS="3414" WIDTH="3538" HEIGHT="126" BASELINE="1187 3514 4721 3496" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3514 1187 3540 4716 3531 4721 3496 4712 3436 3888 3414 3884 3414 3663 3440 3290 3418 3286 3418 3160 3440 3082 3418 3078 3418 3073 3418 3069 3418 3021 3440 2553 3423 2549 3423 2176 3444 2072 3423 2067 3423 2063 3423 1972 3449 1920 3427 1916 3427 1911 3427 1569 3449 1491 3427 1486 3427 1482 3427 1478 3427 1426 3449 1226 3427 1222 3427 1218 3427 1213 3427 1183 3444 1187 3514"/>
+                        </Shape>
+                        <String CONTENT="them is a dark lion on a white rectangle. This central field is surrounded"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l21" HPOS="1187" VPOS="3540" WIDTH="3538" HEIGHT="121" BASELINE="1192 3635 4725 3622" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3635 1192 3661 4721 3648 4725 3622 4716 3561 3546 3540 3541 3540 3537 3540 3485 3566 1187 3566 1192 3635"/>
+                        </Shape>
+                        <String CONTENT="by an inner rectangle consisting of a single row of black and white squares"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l22" HPOS="1192" VPOS="3661" WIDTH="3533" HEIGHT="134" BASELINE="1192 3748 4725 3748" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3748 1192 3774 2063 3795 2067 3795 2072 3795 2137 3774 2293 3795 2297 3795 2492 3774 2601 3795 2605 3795 2609 3795 2614 3795 2644 3774 3845 3774 4023 3795 4027 3795 4031 3795 4079 3774 4283 3795 4287 3795 4291 3795 4348 3774 4430 3795 4434 3795 4439 3795 4578 3774 4673 3795 4677 3795 4682 3795 4686 3795 4690 3795 4725 3774 4725 3748 4725 3687 4621 3661 4617 3661 4612 3661 4565 3683 4508 3661 4504 3661 4500 3661 4352 3683 4244 3661 4239 3661 4235 3661 4231 3661 4196 3683 3962 3661 3958 3661 3841 3683 3750 3661 3745 3661 3741 3661 3736 3661 3684 3683 3658 3661 3654 3661 3650 3661 3645 3661 3450 3683 3359 3661 3355 3661 3351 3661 3346 3661 3268 3683 3195 3661 3190 3661 3186 3661 3182 3661 3125 3683 3065 3661 3060 3661 3056 3661 3052 3661 3000 3683 2956 3661 2952 3661 2947 3661 2943 3661 2887 3683 2748 3661 2744 3661 2739 3661 2687 3683 2575 3661 2570 3661 2566 3661 2471 3683 2206 3661 2202 3661 2197 3661 2115 3683 2007 3661 2002 3661 1851 3687 1265 3687 1235 3661 1231 3661 1226 3661 1222 3661 1218 3661 1213 3661 1192 3674 1192 3748"/>
+                        </Shape>
+                        <String CONTENT="between two white lines. To the dark border-field in Fig. 236, with its"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l23" HPOS="1187" VPOS="3774" WIDTH="3534" HEIGHT="130" BASELINE="1192 3869 4721 3856" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 3869 1192 3904 4716 3891 4721 3856 4712 3800 4465 3800 4430 3774 4426 3774 4421 3774 4417 3774 4413 3774 4408 3774 4378 3800 3632 3800 3576 3774 3572 3774 3567 3774 3563 3774 3559 3774 3533 3800 3472 3778 3468 3778 3463 3778 3190 3800 3147 3778 3143 3778 2748 3778 2744 3778 2739 3778 2679 3800 2579 3778 2575 3778 2570 3778 2488 3800 2397 3778 2393 3778 2388 3778 2241 3804 2054 3782 2050 3782 1946 3808 1556 3808 1521 3782 1517 3782 1513 3782 1508 3782 1187 3800 1192 3869"/>
+                        </Shape>
+                        <String CONTENT="rhombi, corresponds a similar border-field in which there are a series of white"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l24" HPOS="1192" VPOS="3899" WIDTH="3529" HEIGHT="117" BASELINE="1196 3990 4721 3982" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 3990 1196 4016 4716 4012 4721 3982 4712 3925 4105 3899 4101 3899 4096 3899 4092 3899 4057 3925 3715 3925 3650 3899 3645 3899 3641 3899 3637 3899 3589 3921 3429 3899 3424 3899 3420 3899 3416 3899 3381 3921 3173 3899 3169 3899 3164 3899 3112 3921 2666 3904 2661 3904 2657 3904 2583 3925 2527 3904 2523 3904 2518 3904 2236 3925 2020 3904 2015 3904 1890 3925 1773 3904 1768 3904 1764 3904 1677 3925 1586 3904 1582 3904 1578 3904 1573 3904 1569 3904 1539 3930 1343 3930 1270 3904 1265 3904 1261 3904 1257 3904 1192 3925 1196 3990"/>
+                        </Shape>
+                        <String CONTENT="vines. In the middle on top the figure of the lion is repeated in white on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l25" HPOS="1187" VPOS="4016" WIDTH="3538" HEIGHT="122" BASELINE="1192 4112 4725 4103" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 4112 1192 4138 4721 4129 4725 4103 4721 4042 4664 4016 4660 4016 4656 4016 4491 4038 4049 4016 4044 4016 4040 4016 4036 4016 4001 4038 3958 4016 3953 4016 3949 4016 3823 4038 3750 4016 3745 4016 3741 4016 3585 4038 3429 4016 3424 4016 3420 4016 3416 4016 3385 4042 3182 4042 3017 4016 3013 4016 2783 4042 1716 4021 1712 4021 1708 4021 1703 4021 1669 4042 1578 4021 1573 4021 1569 4021 1565 4021 1521 4042 1473 4021 1469 4021 1465 4021 1460 4021 1456 4021 1421 4042 1361 4021 1356 4021 1352 4021 1187 4047 1192 4112"/>
+                        </Shape>
+                        <String CONTENT="a dark background. This is surrounded by a white strip of the same width"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l26" HPOS="1183" VPOS="4142" WIDTH="3546" HEIGHT="117" BASELINE="1187 4229 4729 4220" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4229 1187 4259 4725 4251 4729 4220 4721 4164 3078 4142 3073 4142 2783 4164 1395 4147 1391 4147 1183 4168 1187 4229"/>
+                        </Shape>
+                        <String CONTENT="as the dark stripe, in which the same designs are repeated in dark, except"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l27" HPOS="1183" VPOS="4268" WIDTH="3542" HEIGHT="126" BASELINE="1187 4350 4725 4337" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4350 1187 4376 2358 4394 2362 4394 3104 4372 3338 4394 3342 4394 3346 4394 3407 4372 4721 4372 4725 4337 4716 4281 1235 4268 1231 4268 1226 4268 1183 4285 1187 4350"/>
+                        </Shape>
+                        <String CONTENT="that the lower corners contain twice a design shown in Fig. 203, c, while"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l28" HPOS="1187" VPOS="4381" WIDTH="3542" HEIGHT="117" BASELINE="1192 4472 4729 4463" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 4472 1192 4498 4725 4489 4729 4463 4721 4402 2960 4381 2956 4381 2700 4402 1239 4385 1235 4385 1231 4385 1187 4402 1192 4472"/>
+                        </Shape>
+                        <String CONTENT="the two upper corners are occupied by a conventionalized leaf like the one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l29" HPOS="1187" VPOS="4506" WIDTH="3538" HEIGHT="117" BASELINE="1192 4593 4725 4580" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 4593 1192 4623 4721 4610 4725 4580 4716 4515 1244 4506 1239 4506 1235 4506 1187 4524 1192 4593"/>
+                        </Shape>
+                        <String CONTENT="shown in Fig. 213, under which is repeated the same design which is found"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l30" HPOS="1192" VPOS="4623" WIDTH="3537" HEIGHT="130" BASELINE="1196 4710 4729 4701" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4710 1196 4736 4270 4753 4274 4753 4278 4753 4330 4732 4452 4753 4456 4753 4460 4753 4552 4732 4643 4753 4647 4753 4651 4753 4656 4753 4729 4727 4729 4701 4721 4645 3052 4623 3047 4623 2887 4649 1192 4649 1196 4710"/>
+                        </Shape>
+                        <String CONTENT="in the lower corners. This specimen is interesting in comparison with the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l31" HPOS="1192" VPOS="4749" WIDTH="3537" HEIGHT="113" BASELINE="1196 4831 4729 4818" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4831 1196 4862 4725 4853 4729 4818 4721 4753 1283 4749 1278 4749 1274 4749 1192 4771 1196 4831"/>
+                        </Shape>
+                        <String CONTENT="other specimens here described, because it shows that the same stereotyped"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l32" HPOS="1192" VPOS="4862" WIDTH="2172" HEIGHT="125" BASELINE="1196 4953 3364 4944" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4953 1196 4987 3359 4970 3364 4944 3355 4883 2414 4862 2410 4862 2267 4883 1959 4866 1955 4866 1192 4888 1196 4953"/>
+                        </Shape>
+                        <String CONTENT="patterns are used in a variety of combinations."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l33" HPOS="1413" VPOS="4974" WIDTH="3321" HEIGHT="126" BASELINE="1417 5070 4734 5057" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1417 5070 1417 5100 4729 5087 4734 5057 4725 5000 4369 4974 4365 4974 4200 4996 4105 4974 4101 4974 4096 4974 4092 4974 4001 4996 3945 4974 3940 4974 3936 4974 3932 4974 3927 4974 3901 4996 3511 4979 3507 4979 3502 4979 3498 4979 3463 5000 3394 4979 3390 4979 3385 4979 3381 4979 3377 4979 3346 5005 3169 5005 3112 4979 3108 4979 3104 4979 3099 4979 3026 5000 2882 4979 2878 4979 2674 5000 2527 4979 2523 4979 2375 5005 1721 4983 1716 4983 1569 5005 1460 4983 1456 4983 1452 4983 1447 4983 1413 5000 1417 5070"/>
+                        </Shape>
+                        <String CONTENT="An animal-ornament similar to that shown in Fig. 237 is pictured in one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l34" HPOS="1196" VPOS="5096" WIDTH="3538" HEIGHT="121" BASELINE="1200 5187 4734 5178" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 5187 1200 5217 4729 5208 4734 5178 4725 5122 4552 5096 4547 5096 4543 5096 4495 5117 4413 5096 4408 5096 4404 5096 4400 5096 4352 5117 4031 5096 4027 5096 3914 5117 3784 5096 3780 5096 3372 5117 3195 5096 3190 5096 3078 5117 2965 5096 2960 5096 2956 5096 2869 5122 1790 5100 1786 5100 1486 5122 1283 5100 1278 5100 1274 5100 1196 5126 1200 5187"/>
+                        </Shape>
+                        <String CONTENT="of the central fields of another rug. The whole rug consists of large checkers"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l35" HPOS="1196" VPOS="5221" WIDTH="3538" HEIGHT="113" BASELINE="1200 5308 4734 5299" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 5308 1200 5334 4729 5325 4734 5299 4725 5234 1283 5221 1278 5221 1274 5221 1196 5243 1200 5308"/>
+                        </Shape>
+                        <String CONTENT="of dark and white fur. Its width equals that of forty-three of the small"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l36" HPOS="1196" VPOS="5343" WIDTH="3546" HEIGHT="121" BASELINE="1200 5429 4742 5416" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 5429 1200 5451 4669 5464 4673 5464 4677 5464 4742 5438 4742 5416 4734 5343 2380 5343 2375 5343 2371 5343 2328 5364 1608 5347 1604 5347 1196 5369 1200 5429"/>
+                        </Shape>
+                        <String CONTENT="squares (220 cm.), and its length is the same. A border of nine rows of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l37" HPOS="1196" VPOS="5455" WIDTH="3538" HEIGHT="126" BASELINE="1200 5546 4734 5538" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 5546 1200 5581 4729 5572 4734 5538 4725 5477 2965 5455 2960 5455 2791 5477 1382 5460 1378 5460 1196 5481 1200 5546"/>
+                        </Shape>
+                        <String CONTENT="small squares surrounds the middle field on all sides. In this field four squares"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l38" HPOS="1196" VPOS="5581" WIDTH="3538" HEIGHT="121" BASELINE="1200 5668 4734 5655" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 5668 1200 5702 4729 5702 4734 5655 4725 5598 2375 5581 2371 5581 2367 5581 2362 5581 2323 5603 1274 5585 1270 5585 1265 5585 1196 5607 1200 5668"/>
+                        </Shape>
+                        <String CONTENT="of dark skin, each equal to eleven checker units in length, are inserted,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l39" HPOS="1200" VPOS="5707" WIDTH="3534" HEIGHT="134" BASELINE="1205 5789 4734 5772" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 5789 1205 5819 1781 5841 1786 5841 1790 5841 1794 5841 1825 5815 2345 5815 2462 5837 2466 5837 2631 5815 2791 5837 2796 5837 2973 5811 3251 5811 3281 5832 3286 5832 3290 5832 3294 5832 3403 5811 3429 5832 3433 5832 3437 5832 3442 5832 4105 5806 4560 5828 4565 5828 4569 5828 4573 5828 4608 5806 4686 5828 4690 5828 4695 5828 4699 5828 4703 5828 4734 5802 4734 5772 4725 5715 1239 5707 1235 5707 1231 5707 1226 5707 1200 5720 1205 5789"/>
+                        </Shape>
+                        <String CONTENT="thus leaving a row of three checker units up and down and from right to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l40" HPOS="1196" VPOS="5819" WIDTH="3542" HEIGHT="139" BASELINE="1200 5910 4738 5897" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 5910 1200 5941 1911 5958 1916 5958 1920 5958 1924 5958 1955 5936 2531 5954 2536 5954 3073 5932 3138 5954 3143 5954 3147 5954 3273 5932 3433 5954 3437 5954 3563 5928 3984 5928 4044 5949 4049 5949 4053 5949 4300 5928 4356 5949 4361 5949 4365 5949 4369 5949 4413 5928 4491 5949 4495 5949 4500 5949 4617 5928 4647 5949 4651 5949 4656 5949 4660 5949 4664 5949 4738 5923 4738 5897 4721 5837 3572 5819 3567 5819 3563 5819 3559 5819 3533 5845 1196 5845 1200 5910"/>
+                        </Shape>
+                        <String CONTENT="left, separating the four squares. On the upper left-hand square a tent is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l41" HPOS="1196" VPOS="5932" WIDTH="3538" HEIGHT="126" BASELINE="1200 6032 4734 6014" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 6032 1200 6058 4729 6045 4734 6014 4725 5958 4174 5932 4170 5932 4166 5932 4101 5954 4044 5932 4040 5932 4036 5932 4031 5932 3962 5954 3849 5932 3845 5932 3719 5958 3676 5936 3671 5936 3667 5936 3268 5958 2991 5936 2986 5936 2982 5936 2978 5936 2947 5962 2505 5941 2501 5941 2497 5941 2419 5962 2345 5941 2341 5941 2336 5941 2206 5962 1599 5945 1595 5945 1196 5971 1200 6032"/>
+                        </Shape>
+                        <String CONTENT="represented, and on each side four sledges, one of which is held by one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l42" HPOS="1196" VPOS="6062" WIDTH="3542" HEIGHT="126" BASELINE="1200 6144 4738 6136" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 6144 1200 6170 4699 6188 4703 6188 4708 6188 4712 6188 4738 6166 4738 6136 4721 6066 1565 6062 1560 6062 1196 6084 1200 6144"/>
+                        </Shape>
+                        <String CONTENT="man, while another man sits on it. The lower left-hand square is decorated"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l43" HPOS="1205" VPOS="6170" WIDTH="3533" HEIGHT="148" BASELINE="1209 6270 4738 6253" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1209 6270 1209 6296 1604 6318 1608 6318 2093 6292 2583 6313 2588 6313 2592 6313 2596 6313 2627 6292 3169 6309 3173 6309 3177 6309 3182 6309 3212 6287 3442 6287 3606 6309 3611 6309 3615 6309 3693 6287 3797 6309 3802 6309 3962 6283 4079 6305 4083 6305 4734 6283 4738 6253 4725 6188 4513 6170 4508 6170 4504 6170 4447 6192 4404 6170 4400 6170 4395 6170 4391 6170 4387 6170 4361 6192 4330 6170 4326 6170 4322 6170 4317 6170 4183 6192 4053 6170 4049 6170 3919 6192 3858 6170 3854 6170 3849 6170 3671 6196 3320 6175 3316 6175 3147 6196 3078 6175 3073 6175 3069 6175 2943 6201 2687 6179 2683 6179 2679 6179 2674 6179 2644 6205 2137 6205 2089 6179 2085 6179 2080 6179 2076 6179 1985 6205 1699 6183 1695 6183 1421 6205 1291 6183 1287 6183 1283 6183 1205 6209 1209 6270"/>
+                        </Shape>
+                        <String CONTENT="with repetitions of two stars, three seals, and four birds. The right-hand"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-383_l44" HPOS="1200" VPOS="6300" WIDTH="3542" HEIGHT="130" BASELINE="1205 6383 4742 6374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 6383 1205 6413 4703 6430 4708 6430 4712 6430 4716 6430 4742 6409 4742 6374 4729 6300 1200 6318 1205 6383"/>
+                        </Shape>
+                        <String CONTENT="lower square has a plant-design similar to those on the outer border of"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

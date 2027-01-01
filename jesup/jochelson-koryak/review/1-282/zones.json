@@ -1,0 +1,11 @@
+{"ref": "1-282",
+ "reviewed": {"file": "mz/zones/koryak-1-282.xml",
+              "bands_sha256": "ede79f92ecad4f86fa4743f3d1add4226a3d3f4ca6793e7ebec7164a19cd0818",
+              "lines_sha256": "46f82043d33b9494070e190a06b0b9fafe4d08d9c3db29b0593952566763b15c"},
+ "bands": 5,
+ "edits": [
+   {"op": "add-line", "x0": 1492, "y0": 4630, "x1": 4986, "y1": 4713,
+    "why": "a whole printed line, 'a noise from way up the middle of the house, and suddenly they saw the', sits on the page between lines 29 and 30 ('...Then the youths heard' / 'kamak's son step out'), inside band 4; it has no line number and is the page's unlined ink row"}
+ ],
+ "notes": [],
+ "questions": []}

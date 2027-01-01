@@ -1,0 +1,51 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "16"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "in spite of the fact that Christianity has been adopted only to a limited extent"
+  },
+  "3": {
+   "text": "among the Koryak, their own religion is at present in a state of decay, which is"
+  },
+  "4": {
+   "text": "caused by their coming in frequent contact with Russian traders and Cossacks,",
+   "as_printed": {
+    "Cossacks,": "a small printed mark after Cossacks, read as a comma; its ink is broken into specks"
+   },
+   "second": {
+    "94": {
+     "read": "Cossacks;",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "93": {
+     "read": "Cossacks;",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "who, especially the latter, ridicule the idols, sacrifices, and ceremonies of the"
+  },
+  "6": {
+   "text": "Koryak. Many of the ceremonies and myths are mere survivals of the past,"
+  },
+  "7": {
+   "text": "and their meaning has been lost. As early as the middle of the eighteenth"
+  },
+  "8": {
+   "text": "century, the religion of Kamchadal, according to Krasheninnikoff and Steller,"
+  },
+  "9": {
+   "text": "was influenced by the Russians in the same manner."
+  }
+ }
+}

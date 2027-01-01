@@ -1,0 +1,237 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "352"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "ghir, as also among the Buryat,¹ Turk, and Finnish tribes,² but it is absent"
+  },
+  "3": {
+   "text": "in the Koryak myths."
+  },
+  "4": {
+   "text": "The episode about a girl who is visited every night by an unknown lover,"
+  },
+  "5": {
+   "text": "and who, in order to discover who her visitor is, smears him with paint or"
+  },
+  "6": {
+   "text": "soot, and thus discovers that he is her brother, is common to the Indians and"
+  },
+  "7": {
+   "text": "Eskimo, but is also found in Mongolia. In one Mongol tale about the origin"
+  },
+  "8": {
+   "text": "of the Kirghis from a sow, it is told that Djengis-khan once arranged a festival."
+  },
+  "9": {
+   "text": "That same night his son shared the bed with his mother, who smeared the"
+  },
+  "10": {
+   "text": "culprit’s back with soot. In this manner he was recognized in the morning."
+  },
+  "11": {
+   "text": "His father sent him away to the Desert Gobi. There he found a sow. By"
+  },
+  "12": {
+   "text": "her he had children, who were the ancestors of the Kirghis.³"
+  },
+  "13": {
+   "text": "The episode of Indian tales in which people defecate valuable articles,"
+  },
+  "14": {
+   "text": "such as copper ornaments, in place of excrement, is found among the Yakut,⁴"
+  },
+  "15": {
+   "text": "who have a tale about a girl who produced precious beads when blowing her"
+  },
+  "16": {
+   "text": "nose, and also among the Mongols. The hero of one Mongol tale used to"
+  },
+  "17": {
+   "text": "vomit gold, and defecated gold.⁵ In one Yukaghir tale we find a hero’s horse"
+  },
+  "18": {
+   "text": "which defecates silver coins.⁶ We find this episode in only one Koryak tale,"
+  },
+  "19": {
+   "text": "in which a kala’s daughter defecates brass rings (the Indian symbol of wealth)",
+   "native": "kala’s"
+  },
+  "20": {
+   "text": "and beads (the Tungus symbol of wealth).⁷ Steller tells about Kutka, that,",
+   "native": "Kutka",
+   "as_printed": {
+    "Kutka": "printed Kutka, no stress mark"
+   },
+   "second": {
+    "87": {
+     "read": "Kutka,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "49": {
+     "read": "of wealth).⁷",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "21": {
+   "text": "in order to detain pursuers, he defecated on his way all kinds of berries.⁸",
+   "second": {
+    "94": {
+     "read": "of berries.⁸",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "The frequent episode in Indian tales of the origin of mosquitoes, flies,"
+  },
+  "23": {
+   "text": "frogs, or snakes, etc., from the body, bones, or ashes of spirits, cannibals, or"
+  },
+  "24": {
+   "text": "shamans,⁹ is found not only in Yukaghir tales,¹⁰ but also in Mongol-Turk",
+   "second": {
+    "6": {
+     "read": "shamans,⁹ is",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "61": {
+     "read": "tales,¹⁰",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "traditions.¹¹"
+  },
+  "26": {
+   "text": "I will point out here one more passage, common to the Indian and Mongol-"
+  },
+  "27": {
+   "text": "Turk tales. A monster woman or a deity is described in the myths of the"
+  },
+  "28": {
+   "text": "Bella Coola Indians as a cannibal, who inserts her long snout in the ears of"
+  },
+  "29": {
+   "text": "man and sucks out his brain.¹² She is afterwards transformed into mosquitoes."
+  },
+  "30": {
+   "text": "In a Buryat variant of Gesser we find a similar episode. A monster bee,"
+  },
+  "31": {
+   "text": "monster wasp, and a monster snake are sent one after another to the infant"
+  },
+  "32": {
+   "text": "Gesser to suck out his brain, but he strikes them with a magic stone, and"
+  },
+  "33": {
+   "text": "they split into small pieces, which become bees, wasps, and snakes.¹³",
+   "second": {
+    "93": {
+     "read": "snakes.¹³",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "TYPES OF KORYAK TALES. — In order to facilitate the study of the Koryak"
+  },
+  "35": {
+   "text": "myths, without regard to the similarity of their elements to one or another"
+  },
+  "36": {
+   "text": "cycle of myths of other tribes, I have arranged them, according to their contents,"
+  },
+  "37": {
+   "text": "¹ Khangaloff and Satoplaeff, pp. 66-68."
+  },
+  "38": {
+   "text": "² Potanin, IV, pp. 797, 798."
+  },
+  "39": {
+   "text": "³ Potanin, II, p. 165."
+  },
+  "40": {
+   "text": "⁴ Khudyakoff, p. 88."
+  },
+  "41": {
+   "text": "⁵ Potanin, II, p. 164."
+  },
+  "42": {
+   "text": "⁶ Jochelson, Yukaghir Materials, p. 52. This is undoubtedly a borrowed Russian folk-tale."
+  },
+  "43": {
+   "text": "⁷ See p. 324.",
+   "second": {
+    "4": {
+     "read": "⁷ See",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "44": {
+   "text": "⁸ Steller, p. 263.",
+   "second": {
+    "3": {
+     "read": "⁸",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "45": {
+   "text": "⁹ Boas, Indianische Sagen, pp. 89, 164, 165, 222, 224, 226, 253, 410.",
+   "second": {
+    "1": {
+     "read": "⁹",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "46": {
+   "text": "¹⁰ Jochelson, Yukaghir Materials, p. 49.",
+   "second": {
+    "4": {
+     "read": "¹⁰",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "47": {
+   "text": "¹¹ Potanin, Voyage of 1884-86, II, pp. 325, 332; Khudyakoff, pp. 107, 124.",
+   "second": {
+    "2": {
+     "read": "¹¹ Potanin,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "48": {
+   "text": "¹² Boas, Indianische Sagen, p. 252; Bella Coola Indians, p. 30.",
+   "second": {
+    "2": {
+     "read": "¹² Boas,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "49": {
+   "text": "¹³ Potanin, Voyage of 1884-86, II, p. 66.",
+   "second": {
+    "4": {
+     "read": "¹³ Potanin,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

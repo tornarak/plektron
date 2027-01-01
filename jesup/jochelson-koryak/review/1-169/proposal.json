@@ -1,0 +1,151 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "VIII. — MYTHS OF THE REINDEER KORYAK OF THE"
+  },
+  "1": {
+   "text": "TAIGONOS PENINSULA."
+  },
+  "2": {
+   "text": "Camps on the Topolovka, Kilimadja, Chaibuga, and Avekova Rivers."
+  },
+  "3": {
+   "text": "1. Sedge-Man’s Daughters."
+  },
+  "4": {
+   "text": "Yiñeˊa-ñeˊut and Čan˙aˊi-ñaˊut lived alone in the wilderness. Their mother",
+   "native": "Yiñeˊa-ñeˊut Čan˙aˊi-ñaˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | Č = C+U+030C | ˙ = U+02D9"
+  },
+  "5": {
+   "text": "used to carry food to them. They never saw their father’s house: they were"
+  },
+  "6": {
+   "text": "quite young when they were taken to the wilderness. They only knew their"
+  },
+  "7": {
+   "text": "mother. All they knew of their father and their brothers was what their mother"
+  },
+  "8": {
+   "text": "had told them."
+  },
+  "9": {
+   "text": "One day Emeˊmqut went out into the wilderness. Suddenly he noticed",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "10": {
+   "text": "a house. Two girls, Sedge Man’s (Velauteˊmtɪlaᵋn) daughters, were living there.",
+   "native": "Velauteˊmtɪlaᵋn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B",
+   "meaning": {
+    "Velauteˊmtɪlaᵋn": "Sedge Man"
+   },
+   "second": {
+    "51": {
+     "read": "(Velauteˊmtɪlaᵋn)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "11": {
+   "text": "The younger sister came out, and said to Emeˊmqut, “Let us have a shooting-",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "12": {
+   "text": "match, and try to hit each other.” — “I have not come here to shoot at you,”"
+  },
+  "13": {
+   "text": "replied Emeˊmqut. “I went out into the wilderness, and came upon your",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "14": {
+   "text": "house by chance.” She said, “Go home and get your bow. People don’t"
+  },
+  "15": {
+   "text": "come to us without purpose. Whoever comes has to have a shooting-contest"
+  },
+  "16": {
+   "text": "with us.”"
+  },
+  "17": {
+   "text": "Emeˊmqut went home, and took Illaˊ and Big-Light (Qeskɪn˙aˊqu) along.",
+   "native": "Emeˊmqut Illaˊ Qeskɪn˙aˊqu",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ˙ = U+02D9",
+   "meaning": {
+    "Qeskɪn˙aˊqu": "Big-Light"
+   }
+  },
+  "18": {
+   "text": "“Come on!” he said to them. “There are two girls who wish to have a"
+  },
+  "19": {
+   "text": "shooting-game.”"
+  },
+  "20": {
+   "text": "The three of them went. They arrived at the house of the girls, and the"
+  },
+  "21": {
+   "text": "contest began. Both sides used up their arrows, and not one was killed on"
+  },
+  "22": {
+   "text": "either side. Then the elder sister said to the younger, “Get the arrow with"
+  },
+  "23": {
+   "text": "the mouth.” She got the arrow. The older sister shot it, and the arrow"
+  },
+  "24": {
+   "text": "pierced the three men at once. Then the elder sister said, “Come, let us now"
+  },
+  "25": {
+   "text": "put an end to all their relatives, that they may not come to us also.” They"
+  },
+  "26": {
+   "text": "went and killed Creator (Tenantoˊmwᴀn), his wife, and all their relatives. Then",
+   "native": "Tenantoˊmwᴀn",
+   "resolved": "ˊ = U+02CA | ᴀ = U+1D00",
+   "meaning": {
+    "Tenantoˊmwᴀn": "Creator"
+   }
+  },
+  "27": {
+   "text": "they returned home."
+  },
+  "28": {
+   "text": "Yiñeˊa-ñeˊut and Čan˙aˊi-ñaˊut were sitting in their hut, waiting for their",
+   "native": "Yiñeˊa-ñeˊut Čan˙aˊi-ñaˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | Č = C+U+030C | ˙ = U+02D9"
+  },
+  "29": {
+   "text": "mother; but she never came. The girls were starving, but did not know where"
+  },
+  "30": {
+   "text": "to go and find out about their parents."
+  },
+  "31": {
+   "text": "One day, while Yiñeˊa-ñeˊut was sitting in her hut, an earth-spider crawled",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "32": {
+   "text": "from her forehead down to her chest. She took hold of it, threw it on the"
+  },
+  "33": {
+   "text": "ground, and said, “Have you no other place to crawl about?” As soon as"
+  },
+  "34": {
+   "text": "the spider fell on the ground, it turned into an old woman, who said to Yiñeˊa-",
+   "native": "Yiñeˊa-",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "35": {
+   "text": "[125]"
+  }
+ }
+}

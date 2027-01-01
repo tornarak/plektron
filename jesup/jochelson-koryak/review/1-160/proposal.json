@@ -1,0 +1,193 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "116"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "At that time, man also possessed the power of transforming himself. By"
+  },
+  "3": {
+   "text": "putting on the skin of an animal, or by taking on the outward form of an"
+  },
+  "4": {
+   "text": "object, he could assume its form. Big-Raven and Emeˊmqut turned into ravens",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "note": "dot above m is a scan speck, not type",
+   "class": "artifact",
+   "as_typed": "object, he could assume its form. Big-Raven and {Eme'mqut} turned into ravens"
+  },
+  "5": {
+   "text": "by putting on raven coats. Kĭluˊ, the niece of Big-Raven, put on a bear-skin",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA",
+   "as_typed": "by putting on raven coats. {Ki)lu'}, the niece of Big-Raven, put on a bear-skin"
+  },
+  "6": {
+   "text": "and turned into a bear.¹ Emeˊmqut put a dog’s skin on his sister, and she",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "and turned into a bear.¹ {Eme'mqut} put a dog’s skin on his sister, and she"
+  },
+  "7": {
+   "text": "became a dog.² Emeˊmqut and his wives put on wide-brimmed spotted hats",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "became a dog.² {Eme'mqut} and his wives put on wide-brimmed spotted hats"
+  },
+  "8": {
+   "text": "resembling the fly-agaric, and turned into those poisonous fungi.³ The belief"
+  },
+  "9": {
+   "text": "in the transformation of men into women after putting on woman’s clothes,"
+  },
+  "10": {
+   "text": "and vice versa, is closely related to this group of ideas."
+  },
+  "11": {
+   "text": "The episodes of the mythological age must be interpreted in the light of"
+  },
+  "12": {
+   "text": "this general anthropomorphic idea of nature. Thus Big-Raven associated with"
+  },
+  "13": {
+   "text": "animals as though they were human; the Kamchadal Raven (Kutq) had inter-",
+   "native": "Kutq",
+   "meaning": {
+    "Kutq": "the Kamchadal Raven"
+   },
+   "language": {
+    "Kutq": "itl"
+   }
+  },
+  "14": {
+   "text": "course with various kinds of inanimate objects to satisfy his lust;⁴ and Big-"
+  },
+  "15": {
+   "text": "Raven’s daughter Yiñeˊa-ñeˊut married a fog, a cloud, a stick, a tree, birds,",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+   "as_typed": "Raven’s daughter {Yin~e'a-n~e'ut} married a fog, a cloud, a stick, a tree, birds,"
+  },
+  "16": {
+   "text": "fishes, and other animals.⁵"
+  },
+  "17": {
+   "text": "When objects assume a human form, or vice versa, the incongruity of size"
+  },
+  "18": {
+   "text": "in the two states does not"
+  },
+  "19": {
+   "text": "seem to be noticed. The"
+  },
+  "20": {
+   "text": "little ermine or mouse"
+  },
+  "21": {
+   "text": "becomes a man; a spider"
+  },
+  "22": {
+   "text": "turns into an old woman;"
+  },
+  "23": {
+   "text": "and Big-Raven transforms"
+  },
+  "24": {
+   "text": "himself, not only into a"
+  },
+  "25": {
+   "text": "raven, but into a reindeer-"
+  },
+  "26": {
+   "text": "hair.⁶"
+  },
+  "27": {
+   "text": "Although transforma-"
+  },
+  "28": {
+   "text": "tions, or the passing of"
+  },
+  "29": {
+   "text": "objects from one state"
+  },
+  "30": {
+   "text": "into another, are implicitly"
+  },
+  "31": {
+   "text": "believed in, it seems to"
+  },
+  "32": {
+   "text": "be held that some of the"
+  },
+  "33": {
+   "text": "properties characteristic"
+  },
+  "34": {
+   "text": "of one state frequently"
+  },
+  "35": {
+   "text": "remain after the object"
+  },
+  "36": {
+   "text": "has been transformed into"
+  },
+  "37": {
+   "text": "another. The sketch"
+  },
+  "38": {
+   "text": "shown in Fig. 57, made by the Koryak Kaˊmmake, and representing Big-",
+   "native": "Kaˊmmake",
+   "resolved": "ˊ = U+02CA",
+   "language": {
+    "Kaˊmmake": "kpy"
+   }
+  },
+  "39": {
+   "text": "Raven (Quikɪnn˙aˊqu) as a raven, retains some human features, as, for instance,",
+   "native": "Quikɪnn˙aˊqu",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "meaning": {
+    "Quikɪnn˙aˊqu": "Big-Raven"
+   },
+   "as_typed": "Raven ({Quiki_nn*a'qu}) as a raven, retains some human features, as, for instance,"
+  },
+  "40": {
+   "text": "the upright position and the arms.⁷",
+   "second": {
+    "91": {
+     "read": "arms.⁷",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "41": {
+   "text": "¹ Tale 5."
+  },
+  "42": {
+   "text": "² Tale 4."
+  },
+  "43": {
+   "text": "³ Tale 12."
+  },
+  "44": {
+   "text": "⁴ Steller, p. 263."
+  },
+  "45": {
+   "text": "⁵ See Tales 4, 33, 47, 55, 66, 81, 84, 86, 114."
+  },
+  "46": {
+   "text": "⁶ Tale 9."
+  },
+  "47": {
+   "text": "⁷ This sketch illustrates Tale 96."
+  }
+ }
+}

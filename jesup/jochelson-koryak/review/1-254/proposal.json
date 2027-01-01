@@ -1,0 +1,179 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "210"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "Emeˊmqut was away hunting when this happened. When he returned",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "3": {
+   "text": "from hunting, Root-Man said, “You told me that you were not married; and"
+  },
+  "4": {
+   "text": "now your first wife has been here, and has killed Grass-Woman.” Emeˊmqut",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "5": {
+   "text": "immediately started off for his home, but he did not find Kĭluˊ in. She had",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA"
+  },
+  "6": {
+   "text": "put up a tent for herself, and had gone to live there. Big-Grandfather (Ači-",
+   "native": "Ači-",
+   "resolved": "č = c+U+030C"
+  },
+  "7": {
+   "text": "čen˙aˊqu) said to his son, “Your wife has gone away from us to live by herself.”",
+   "native": "čen˙aˊqu",
+   "resolved": "č = c+U+030C | ˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "8": {
+   "text": "Emeˊmqut replied, “Let her stay where she pleases, I do not want her.”",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "9": {
+   "text": "Soon Fog-Man (Yɪñaˊmtɪlaᵋn) came to marry Yiñeˊa-ñeˊut; but Emeˊmqut",
+   "native": "Yɪñaˊmtɪlaᵋn Yiñeˊa-ñeˊut Emeˊmqut",
+   "resolved": "ɪ = U+026A | ñ = n+U+0303 | ˊ = U+02CA | ᵋ = U+1D4B"
+  },
+  "10": {
+   "text": "said to him, “You had better take my former wife, and carry her away from"
+  },
+  "11": {
+   "text": "our village.” Fog-Man took Kĭluˊ, and drove away with her to his house,",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA"
+  },
+  "12": {
+   "text": "using her reindeer-team. They made up a long train of reindeer-sledges."
+  },
+  "13": {
+   "text": "After their departure, Emeˊmqut went into the underground house. Big-Grand-",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "14": {
+   "text": "father said to his son, “Well, did Fog-Man take Kĭluˊ away?” — “Yes, he",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA"
+  },
+  "15": {
+   "text": "did,” answered Emeˊmqut. Then Big-Grandfather said to his daughters, “Let",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "16": {
+   "text": "me have the dogs’ soup. I am going to feed the dogs.” They gave him the",
+   "second": {
+    "20": {
+     "read": "the dogs’",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "cooked food for the dogs. He took it outside, poured it into a trough, and"
+  },
+  "18": {
+   "text": "called the dogs. Suddenly he saw that the reindeer which were carrying"
+  },
+  "19": {
+   "text": "Kĭluˊ away had turned into dogs, and were running back in answer to his",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA"
+  },
+  "20": {
+   "text": "call, dragging along the sledges on which Kĭluˊ and Fog-Man were seated.",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA"
+  },
+  "21": {
+   "text": "Big-Grandfather laughed; but Emeˊmqut said to Fog-Man, “Why did you come",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "22": {
+   "text": "back?” He answered, “As we were driving, the reindeer suddenly turned into"
+  },
+  "23": {
+   "text": "dogs, and dragged us back.” Kĭluˊ became very poor, and remained single;",
+   "native": "Kĭluˊ",
+   "resolved": "ĭ = i+U+0306 | ˊ = U+02CA"
+  },
+  "24": {
+   "text": "and Fog-Man had to walk home alone. That’s all."
+  },
+  "25": {
+   "text": "Told by Amaˊaqen, a Maritime Koryak woman, in the",
+   "native": "Amaˊaqen",
+   "resolved": "ˊ = U+02CA"
+  },
+  "26": {
+   "text": "village of Big Itkana, Feb. 16, 1901."
+  },
+  "27": {
+   "text": "54. Emeˊmqut’s Marriage with a Kamak Girl.",
+   "native": "Emeˊmqut’s",
+   "resolved": "ˊ = U+02CA | ’ = U+2019"
+  },
+  "28": {
+   "text": "Big-Grandfather (Ačičen˙aˊqu) lived alone. There were as yet no other",
+   "native": "Ačičen˙aˊqu",
+   "resolved": "č = c+U+030C | ˙ = U+02D9 | ˊ = U+02CA"
+  },
+  "29": {
+   "text": "people. Once he said to his wife, “How can our sons live alone? I shall"
+  },
+  "30": {
+   "text": "go and get a wife for Emeˊmqut.” He assumed the shape of a raven, and",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "31": {
+   "text": "flew away to the river on the other side of the mountains. There he saw an"
+  },
+  "32": {
+   "text": "underground house. He looked in, and saw kamaks inside. He took a lump"
+  },
+  "33": {
+   "text": "of snow, and threw it on the lamp that was burning inside the house, thus"
+  },
+  "34": {
+   "text": "putting out the light. Then, while it was dark, he descended, seized a kamak"
+  },
+  "35": {
+   "text": "girl, carried her home, and gave her in marriage to Emeˊmqut. She bore",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "14": {
+     "read": "carried",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "many children. That’s all."
+  },
+  "37": {
+   "text": "Told by Amaˊaqen, a Maritime Koryak woman, in the",
+   "native": "Amaˊaqen",
+   "resolved": "ˊ = U+02CA"
+  },
+  "38": {
+   "text": "village of Big Itkana, Feb. 16, 1901."
+  }
+ }
+}

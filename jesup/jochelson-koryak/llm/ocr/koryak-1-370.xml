@@ -1,0 +1,147 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-370.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-370.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-370" HPOS="1462" VPOS="1054" WIDTH="3546" HEIGHT="1750"><TextLine ID="mz_1-370_l2" HPOS="1495" VPOS="1070" WIDTH="205" HEIGHT="105" BASELINE="1495 1137 1700 1137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1687 1070 1500 1070 1495 1075 1495 1137 1495 1175 1700 1158 1700 1137 1700 1087 1687 1070"/>
+                        </Shape>
+                        <String CONTENT="326"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-370_l1" HPOS="2620" VPOS="1054" WIDTH="1221" HEIGHT="108" BASELINE="2625 1129 3841 1120" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3829 1062 3787 1058 3750 1054 2620 1058 2625 1129 2625 1162 3837 1154 3841 1120 3829 1062 3829 1062"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-370_l3" HPOS="1679" VPOS="1245" WIDTH="3312" HEIGHT="130" BASELINE="1683 1345 4991 1333" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4887 1262 4845 1258 4804 1258 4762 1258 4754 1258 4737 1266 4720 1258 4679 1254 4666 1254 4650 1270 4408 1270 4362 1245 4358 1245 4354 1245 4350 1245 4345 1245 4316 1270 4070 1270 3954 1245 3950 1245 3945 1245 3866 1270 3820 1250 3816 1250 3812 1250 3808 1250 3766 1270 3362 1250 3358 1250 3183 1270 3125 1250 3120 1250 3116 1250 3112 1250 3041 1275 1679 1275 1683 1345 1683 1375 4987 1362 4991 1333 4983 1270 4920 1262 4887 1262"/>
+                        </Shape>
+                        <String CONTENT="He lifted his stone hammer and anvil to his shoulders, and carried them"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-370_l4" HPOS="1462" VPOS="1370" WIDTH="3529" HEIGHT="138" BASELINE="1466 1462 4991 1450" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1466 1462 1466 1487 2075 1508 2079 1508 2083 1508 2175 1487 4987 1487 4991 1450 4987 1395 4895 1370 4891 1370 4887 1370 4058 1391 3900 1370 3895 1370 3891 1370 3804 1395 2829 1375 2825 1375 2820 1375 2779 1395 2700 1375 2695 1375 2691 1375 2508 1400 1900 1379 1895 1379 1783 1400 1666 1379 1662 1379 1462 1404 1466 1462"/>
+                        </Shape>
+                        <String CONTENT="to the stream. Then he looked down, as before. “You are still here?” he"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-370_l5" HPOS="1466" VPOS="1491" WIDTH="3529" HEIGHT="121" BASELINE="1470 1587 4995 1575" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1470 1587 1470 1612 4991 1604 4995 1575 4991 1516 4941 1491 4937 1491 4933 1491 4341 1512 4241 1491 4237 1491 4233 1491 4150 1512 3895 1491 3891 1491 3887 1491 3787 1516 3016 1495 3012 1495 3008 1495 2933 1516 2804 1495 2800 1495 2795 1495 2791 1495 2762 1516 2379 1500 2375 1500 2004 1520 1870 1500 1866 1500 1862 1500 1812 1520 1745 1500 1741 1500 1737 1500 1733 1500 1687 1520 1570 1500 1566 1500 1562 1500 1466 1525 1470 1587"/>
+                        </Shape>
+                        <String CONTENT="said to his own reflection. He threw the stone anvil into the water, and it"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-370_l6" HPOS="1466" VPOS="1612" WIDTH="3525" HEIGHT="121" BASELINE="1470 1704 4991 1691" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1470 1704 1470 1733 4987 1725 4991 1691 4983 1633 3816 1612 3812 1612 3808 1612 3754 1633 2750 1616 2745 1616 2545 1637 1616 1620 1612 1620 1466 1641 1470 1704"/>
+                        </Shape>
+                        <String CONTENT="sank down. After that he threw his hammer into the water, and it sank also."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-370_l7" HPOS="1479" VPOS="1745" WIDTH="3516" HEIGHT="125" BASELINE="1483 1816 4995 1808" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1483 1816 1483 1850 2712 1870 2716 1870 2720 1870 2766 1850 2933 1870 2937 1870 3341 1845 3779 1866 3783 1866 4991 1845 4995 1808 4983 1745 1479 1754 1483 1816"/>
+                        </Shape>
+                        <String CONTENT="“Ah! I am going to marry a girl of the Reindeer people! She has accepted"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-370_l8" HPOS="1470" VPOS="1858" WIDTH="3521" HEIGHT="112" BASELINE="1475 1945 4991 1937" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 1945 1475 1970 4987 1962 4991 1937 4983 1879 3350 1858 3345 1858 3141 1879 1962 1862 1958 1862 1470 1883 1475 1945"/>
+                        </Shape>
+                        <String CONTENT="my presents. Now let us try the tent-poles;” but they floated on the water."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-370_l9" HPOS="1487" VPOS="1975" WIDTH="3508" HEIGHT="116" BASELINE="1491 2058 4995 2050" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1491 2058 1491 2091 4991 2091 4995 2050 4983 1975 1487 1987 1491 2058"/>
+                        </Shape>
+                        <String CONTENT="“She does not want these. Then let me try the tent-cover.” It spread itself"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-370_l10" HPOS="1470" VPOS="2091" WIDTH="3513" HEIGHT="134" BASELINE="1475 2183 4983 2170" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 2183 1475 2212 3808 2225 3812 2225 3816 2225 3862 2204 4979 2204 4983 2170 4975 2091 3970 2091 3966 2091 3804 2112 2779 2095 2775 2095 2620 2116 1754 2100 1750 2100 1470 2120 1475 2183"/>
+                        </Shape>
+                        <String CONTENT="upon the water, and was carried away by the stream. “Now I will try myself.”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-370_l11" HPOS="1475" VPOS="2233" WIDTH="3520" HEIGHT="96" BASELINE="1475 2300 4995 2300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1475 2300 1475 2329 4995 2329 4995 2300 4995 2241 1475 2233 1475 2300"/>
+                        </Shape>
+                        <String CONTENT="He jumped into the water, and he also was carried away by the stream."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-370_l12" HPOS="1483" VPOS="2333" WIDTH="3517" HEIGHT="117" BASELINE="1487 2420 5000 2412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 2420 1487 2450 4995 2441 5000 2412 4991 2358 4629 2358 4600 2333 4595 2333 4591 2333 4587 2333 4583 2333 4520 2358 4258 2358 4212 2333 4208 2333 4204 2333 4200 2333 4145 2358 3758 2358 3720 2333 3716 2333 3712 2333 3708 2333 3183 2358 3112 2337 3108 2337 3104 2337 3100 2337 3041 2358 2920 2337 2916 2337 2704 2358 2654 2337 2650 2337 2645 2337 2641 2337 2550 2358 2383 2337 2379 2337 2375 2337 2308 2358 2233 2337 2229 2337 2225 2337 2220 2337 2145 2358 2037 2337 2033 2337 2029 2337 1954 2358 1920 2337 1916 2337 1912 2337 1908 2337 1483 2350 1487 2420"/>
+                        </Shape>
+                        <String CONTENT="“Oh, oh! the sky is reeling!” but it was only his own motion on the water."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-370_l13" HPOS="1483" VPOS="2450" WIDTH="3512" HEIGHT="141" BASELINE="1487 2529 4995 2537" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1487 2529 1483 2562 1825 2591 1829 2591 4991 2570 4995 2537 4995 2475 4962 2454 4958 2454 4954 2454 4770 2454 4766 2454 4762 2454 4758 2454 4729 2475 4533 2454 4529 2454 4362 2475 4112 2454 4108 2454 4104 2454 4045 2475 3991 2454 3987 2454 3983 2454 3808 2475 3716 2454 3712 2454 3708 2454 3583 2475 3525 2454 3520 2454 3516 2454 3512 2454 3508 2454 3479 2475 3395 2454 3391 2454 3387 2454 3287 2475 3245 2450 3241 2450 3237 2450 3233 2450 3120 2470 3066 2450 3062 2450 3058 2450 3054 2450 2979 2475 2791 2475 2758 2450 2754 2450 2750 2450 2745 2450 2741 2450 2691 2470 2595 2450 2591 2450 2587 2450 2533 2470 2416 2450 2412 2450 2408 2450 2354 2470 2233 2450 2229 2450 2070 2470 1966 2450 1962 2450 1958 2450 1954 2450 1920 2470 1816 2450 1812 2450 1808 2450 1766 2470 1637 2450 1633 2450 1487 2462 1487 2529"/>
+                        </Shape>
+                        <String CONTENT="“The sky is giddy, the sky is swaying!” At last he sank down, and was dead."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-370_l14" HPOS="3191" VPOS="2700" WIDTH="1817" HEIGHT="104" BASELINE="3191 2758 5008 2758" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3191 2758 3191 2804 5008 2804 5008 2758 5008 2704 3191 2700 3191 2758"/>
+                        </Shape>
+                        <String CONTENT="Told by a Reindeer Koryak on the River Opuˊka."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

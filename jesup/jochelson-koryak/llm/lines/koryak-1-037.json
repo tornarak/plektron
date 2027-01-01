@@ -1,0 +1,3 @@
+{"page": [6000, 7500], "fixes": [
+  {"op": "box", "line": [4437, 1116, 4491, 1233], "to": [4400, 1100, 4580, 1240], "note": "the printed folio is '119' but line 1's box (hpos 4437, width 54, OCR '19') cuts off the leading '1', which is then in no line at all; the book convention puts a page number whose box cuts it right, so box the whole folio", "by": "model:deepseek-v4p1-flash-1214"}
+]}

@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-167.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-167.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-167" HPOS="1144" VPOS="1183" WIDTH="3551" HEIGHT="5217"><TextLine ID="mz_2-167_l2" HPOS="2323" VPOS="1187" WIDTH="1214" HEIGHT="108" BASELINE="2323 1256 3537 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2323 1204 2323 1256 2323 1295 3537 1295 3537 1256 3537 1187 2349 1187 2323 1204"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l1" HPOS="4495" VPOS="1183" WIDTH="187" HEIGHT="99" BASELINE="4500 1252 4682 1243" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4669 1191 4643 1183 4513 1187 4495 1217 4500 1252 4500 1282 4677 1274 4682 1243 4669 1191 4669 1191"/>
+                        </Shape>
+                        <String CONTENT="521"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l3" HPOS="1157" VPOS="1378" WIDTH="3533" HEIGHT="112" BASELINE="1161 1460 4690 1451" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1851 1382 1807 1382 1764 1382 1721 1386 1677 1386 1634 1386 1591 1391 1547 1391 1504 1391 1460 1395 1417 1395 1374 1399 1330 1399 1287 1399 1244 1404 1200 1404 1157 1404 1161 1460 1161 1490 4686 1482 4690 1451 4682 1395 1859 1378 1851 1382"/>
+                        </Shape>
+                        <String CONTENT="reindeer meet with a dog-team unawares, they are inevitably torn to pieces."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l4" HPOS="1161" VPOS="1512" WIDTH="3525" HEIGHT="100" BASELINE="1166 1581 4686 1568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 1581 1166 1612 4682 1607 4686 1568 4677 1512 1161 1512 1166 1581"/>
+                        </Shape>
+                        <String CONTENT="The dogs pay no attention to their master’s shouts and club. The only way"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l5" HPOS="1157" VPOS="1625" WIDTH="3533" HEIGHT="103" BASELINE="1157 1698 4690 1698" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 1698 1157 1728 4690 1728 4690 1698 4686 1625 1157 1633 1157 1698"/>
+                        </Shape>
+                        <String CONTENT="of stopping the carnage is to knock the dogs on the head and stun or kill"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l6" HPOS="1157" VPOS="1733" WIDTH="3538" HEIGHT="117" BASELINE="1157 1815 4695 1815" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 1815 1157 1850 4690 1850 4695 1815 4695 1759 4595 1733 4591 1733 4586 1733 4582 1733 4517 1754 3585 1733 3580 1733 3372 1754 3294 1733 3290 1733 3286 1733 3281 1733 3208 1754 3108 1733 3104 1733 2874 1754 2627 1733 2622 1733 2510 1754 2406 1733 2401 1733 2397 1733 2323 1754 2250 1733 2245 1733 2241 1733 2236 1733 2232 1733 2202 1759 1916 1759 1842 1733 1838 1733 1833 1733 1829 1733 1777 1754 1526 1733 1521 1733 1517 1733 1513 1733 1482 1759 1274 1759 1213 1733 1209 1733 1205 1733 1200 1733 1157 1754 1157 1815"/>
+                        </Shape>
+                        <String CONTENT="them. While in camp in the wilderness, the dogs which lie tied up near the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l7" HPOS="1148" VPOS="1871" WIDTH="3547" HEIGHT="100" BASELINE="1153 1936 4695 1928" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 1936 1153 1971 4690 1962 4695 1928 4682 1871 1148 1876 1153 1936"/>
+                        </Shape>
+                        <String CONTENT="sledge do not allow strangers to go near it, perhaps because they know that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l8" HPOS="1153" VPOS="1975" WIDTH="3537" HEIGHT="118" BASELINE="1157 2062 4690 2054" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2062 1157 2093 4686 2084 4690 2054 4682 1993 1205 1975 1200 1975 1196 1975 1153 1993 1157 2062"/>
+                        </Shape>
+                        <String CONTENT="their food is on the sledge, for at home they do not attack or molest strangers."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l9" HPOS="1157" VPOS="2088" WIDTH="3538" HEIGHT="139" BASELINE="1161 2179 4695 2171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 2179 1161 2205 2917 2227 2921 2227 3121 2205 4621 2223 4625 2223 4630 2223 4695 2197 4695 2171 4686 2110 2943 2088 2939 2088 2934 2088 2930 2088 2895 2114 1157 2114 1161 2179"/>
+                        </Shape>
+                        <String CONTENT="Noticeable changes of character took place in my dogs which I had brought"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l10" HPOS="1153" VPOS="2214" WIDTH="3537" HEIGHT="130" BASELINE="1157 2301 4690 2288" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2301 1157 2331 3507 2344 3511 2344 4686 2318 4690 2288 4682 2231 2445 2214 2440 2214 1153 2240 1157 2301"/>
+                        </Shape>
+                        <String CONTENT="up myself, partly due to the different treatment, partly owing to their new"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l11" HPOS="1153" VPOS="2331" WIDTH="3537" HEIGHT="117" BASELINE="1157 2418 4690 2409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2418 1157 2448 4686 2439 4690 2409 4682 2353 2939 2331 2934 2331 2930 2331 2882 2353 1517 2335 1513 2335 1153 2357 1157 2418"/>
+                        </Shape>
+                        <String CONTENT="surroundings. It cost a great deal of trouble to train them to discriminate"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l12" HPOS="1148" VPOS="2448" WIDTH="3542" HEIGHT="121" BASELINE="1153 2535 4690 2526" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 2535 1153 2569 4686 2561 4690 2526 4682 2470 2926 2448 2921 2448 2917 2448 2913 2448 2887 2474 1148 2474 1153 2535"/>
+                        </Shape>
+                        <String CONTENT="between domestic animals, which they had never seen, and game which they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l13" HPOS="1153" VPOS="2587" WIDTH="3529" HEIGHT="104" BASELINE="1157 2652 4682 2660" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2652 1153 2678 4673 2691 4682 2660 4677 2595 1157 2587 1157 2652"/>
+                        </Shape>
+                        <String CONTENT="were permitted to hunt. They used to catch chickens, ducks, geese, sheep,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l14" HPOS="1148" VPOS="2691" WIDTH="3538" HEIGHT="117" BASELINE="1153 2777 4686 2764" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 2777 1153 2808 4682 2799 4686 2764 4677 2708 2328 2691 2323 2691 2319 2691 2271 2712 1252 2695 1248 2695 1148 2717 1153 2777"/>
+                        </Shape>
+                        <String CONTENT="calves, foals, and cats all in the same fashion, by the throat. More than"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l15" HPOS="1153" VPOS="2808" WIDTH="3533" HEIGHT="121" BASELINE="1157 2894 4686 2886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2894 1157 2929 4682 2920 4686 2886 4677 2829 2921 2808 2917 2808 2913 2808 2908 2808 2878 2829 1421 2812 1417 2812 1153 2834 1157 2894"/>
+                        </Shape>
+                        <String CONTENT="once I had to pay for the harm they had done. Even after they had finally"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l16" HPOS="1153" VPOS="2951" WIDTH="3533" HEIGHT="95" BASELINE="1157 3016 4686 3007" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3016 1157 3046 4682 3037 4686 3007 4677 2951 1153 2951 1157 3016"/>
+                        </Shape>
+                        <String CONTENT="become accustomed to domestic animals, atavistic enmities persisted. Their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l17" HPOS="1148" VPOS="3046" WIDTH="3542" HEIGHT="117" BASELINE="1153 3137 4690 3128" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3137 1153 3163 4686 3154 4690 3128 4682 3072 4513 3046 4508 3046 4504 3046 4443 3068 4296 3046 4291 3046 4287 3046 4235 3072 4040 3072 4010 3046 4005 3046 4001 3046 3997 3046 3992 3046 3945 3068 3893 3046 3888 3046 3884 3046 3880 3046 3832 3068 2813 3050 2809 3050 2804 3050 2800 3050 2770 3072 2731 3050 2726 3050 2722 3050 2718 3050 2622 3072 1946 3050 1942 3050 1937 3050 1933 3050 1903 3076 1660 3076 1534 3050 1530 3050 1400 3072 1187 3050 1183 3050 1179 3050 1174 3050 1148 3068 1153 3137"/>
+                        </Shape>
+                        <String CONTENT="feuds with cats had no end, and they would always attack hogs; but from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l18" HPOS="1148" VPOS="3176" WIDTH="3542" HEIGHT="130" BASELINE="1153 3258 4690 3245" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3258 1153 3284 1539 3306 1543 3306 1547 3306 1552 3306 1586 3284 2297 3302 2302 3302 2306 3302 2310 3302 2341 3280 2709 3280 2921 3302 2926 3302 2930 3302 2991 3280 3017 3302 3021 3302 3026 3302 3030 3306 3212 3306 3212 3302 3216 3302 3277 3280 3420 3302 3424 3302 3429 3302 3468 3280 3494 3302 3498 3302 3502 3302 3507 3302 3667 3276 3728 3297 3732 3297 3736 3297 3871 3276 3988 3297 3992 3297 4122 3276 4166 3297 4170 3297 4174 3297 4686 3276 4690 3245 4682 3189 1192 3176 1187 3176 1183 3176 1179 3176 1148 3189 1153 3258"/>
+                        </Shape>
+                        <String CONTENT="the very start the latter would drive them off, and the dogs came to be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l19" HPOS="1148" VPOS="3280" WIDTH="711" HEIGHT="138" BASELINE="1153 3375 1859 3366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3375 1153 3401 1829 3418 1833 3418 1838 3418 1842 3418 1842 3414 1859 3397 1859 3366 1851 3310 1686 3310 1638 3280 1634 3280 1630 3280 1625 3280 1621 3280 1617 3280 1586 3306 1547 3280 1543 3280 1539 3280 1534 3280 1530 3280 1465 3310 1408 3284 1404 3284 1231 3284 1226 3284 1222 3284 1148 3310 1153 3375"/>
+                        </Shape>
+                        <String CONTENT="afraid of them."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l20" HPOS="1365" VPOS="3401" WIDTH="3330" HEIGHT="139" BASELINE="1369 3492 4695 3483" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 3492 1369 3518 3017 3540 3021 3540 3208 3518 4591 3535 4595 3535 4599 3535 4695 3509 4695 3483 4690 3423 4664 3401 4660 3401 4656 3401 4651 3401 4647 3401 4599 3423 4530 3401 4526 3401 4521 3401 4517 3401 4473 3423 4391 3401 4387 3401 4382 3401 4378 3401 4330 3427 3936 3427 3884 3401 3880 3401 3875 3401 3871 3401 3797 3423 3650 3401 3645 3401 3641 3401 3580 3423 3524 3401 3520 3401 3515 3401 3511 3401 3507 3401 3476 3423 3385 3401 3381 3401 3377 3401 3225 3423 3169 3401 3164 3401 3160 3401 3004 3427 2913 3405 2908 3405 2904 3405 2900 3405 2843 3427 2705 3405 2700 3405 2696 3405 2635 3427 2410 3405 2406 3405 2401 3405 2345 3431 2132 3431 2102 3405 2098 3405 2093 3405 2089 3405 2085 3405 1989 3427 1825 3405 1820 3405 1365 3423 1369 3492"/>
+                        </Shape>
+                        <String CONTENT="In imitation of our dogs, they learned to bark, but they never barked"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l21" HPOS="1144" VPOS="3540" WIDTH="3542" HEIGHT="104" BASELINE="1148 3618 4686 3605" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 3618 1148 3644 4682 3635 4686 3605 4673 3540 1144 3548 1148 3618"/>
+                        </Shape>
+                        <String CONTENT="at a person. On the contrary, they lost all fear of human beings, and took"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l22" HPOS="1148" VPOS="3661" WIDTH="3538" HEIGHT="121" BASELINE="1153 3730 4686 3717" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 3730 1153 3761 2093 3782 2098 3782 2102 3782 2150 3761 2306 3778 2310 3778 2315 3778 2406 3756 2913 3756 3247 3778 3251 3778 3450 3756 3481 3778 3485 3778 3489 3778 3494 3778 3966 3752 4638 3774 4643 3774 4647 3774 4651 3774 4686 3748 4686 3717 4673 3661 1148 3661 1153 3730"/>
+                        </Shape>
+                        <String CONTENT="kindly to everybody. On the other hand, their attachment to their master"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l23" HPOS="1144" VPOS="3778" WIDTH="3542" HEIGHT="108" BASELINE="1148 3852 4686 3839" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 3852 1148 3886 4682 3873 4686 3839 4673 3778 1144 3787 1148 3852"/>
+                        </Shape>
+                        <String CONTENT="and his friends was sufficiently firm. The dogs recognized me after an absence"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l24" HPOS="1144" VPOS="3873" WIDTH="3533" HEIGHT="139" BASELINE="1148 3960 4677 3973" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 3995 1170 4012 1174 4012 1179 4012 1183 4012 4673 4008 4677 3973 4673 3912 3854 3886 3849 3886 3728 3908 3485 3882 3481 3882 3476 3882 3416 3904 3112 3882 3108 3882 2661 3904 2614 3882 2609 3882 2605 3882 2601 3882 2596 3882 2566 3908 2341 3908 2310 3878 2306 3878 2302 3878 2297 3878 2293 3878 2241 3899 2115 3878 2111 3878 2106 3878 2102 3878 2072 3904 1877 3904 1829 3878 1825 3878 1820 3878 1625 3899 1595 3878 1591 3878 1586 3878 1582 3878 1578 3878 1573 3878 1543 3904 1296 3904 1248 3878 1244 3878 1239 3878 1235 3878 1231 3878 1205 3899 1153 3873 1148 3960 1144 3995"/>
+                        </Shape>
+                        <String CONTENT="of several weeks, and boisterously expressed their delight. The Koryak dogs,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l25" HPOS="1153" VPOS="4034" WIDTH="3533" HEIGHT="87" BASELINE="1153 4090 4686 4090" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 4090 1153 4121 4686 4121 4686 4090 4686 4034 1153 4034 1153 4090"/>
+                        </Shape>
+                        <String CONTENT="on passing into new hands, become indifferent to their former master in a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l26" HPOS="1144" VPOS="4138" WIDTH="3542" HEIGHT="108" BASELINE="1148 4212 4686 4199" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4212 1148 4246 4682 4233 4686 4199 4673 4138 1144 4147 1148 4212"/>
+                        </Shape>
+                        <String CONTENT="few days, as soon as they become familiar with their new comrades and their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l27" HPOS="1144" VPOS="4255" WIDTH="3542" HEIGHT="108" BASELINE="1148 4329 4686 4316" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4329 1148 4363 4682 4350 4686 4316 4673 4255 1144 4264 1148 4329"/>
+                        </Shape>
+                        <String CONTENT="feeding-trough. At first, when in unwonted places, my dogs would sometimes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l28" HPOS="1144" VPOS="4359" WIDTH="3542" HEIGHT="126" BASELINE="1148 4454 4686 4441" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4454 1148 4485 4682 4472 4686 4441 4673 4381 4166 4381 4096 4359 4092 4359 4088 4359 3906 4381 3797 4359 3793 4359 3789 4359 3745 4381 3697 4359 3693 4359 3689 4359 3684 4359 3606 4381 3333 4363 3329 4363 3225 4385 3160 4363 3156 4363 3151 4363 3030 4385 2969 4363 2965 4363 2960 4363 2791 4385 2570 4363 2566 4363 2562 4363 2557 4363 2527 4385 1976 4368 1972 4368 1773 4389 1486 4368 1482 4368 1478 4368 1434 4389 1174 4368 1170 4368 1166 4368 1161 4368 1144 4376 1148 4454"/>
+                        </Shape>
+                        <String CONTENT="fall to howling, which casts a feeling of melancholy and despondency over a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l29" HPOS="1144" VPOS="4498" WIDTH="3542" HEIGHT="104" BASELINE="1148 4576 4686 4563" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4576 1148 4602 4682 4589 4686 4563 4673 4498 1144 4506 1148 4576"/>
+                        </Shape>
+                        <String CONTENT="traveller whom fate brings into a hamlet where a chorus of a hundred dogs"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l30" HPOS="1144" VPOS="4597" WIDTH="3538" HEIGHT="126" BASELINE="1148 4693 4682 4675" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 4693 1148 4723 4677 4714 4682 4675 4673 4619 4023 4597 4018 4597 3789 4623 1144 4623 1148 4693"/>
+                        </Shape>
+                        <String CONTENT="begins its interminable evening concerts. After a few months’ sojourn in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l31" HPOS="1153" VPOS="4749" WIDTH="3147" HEIGHT="95" BASELINE="1153 4810 4300 4810" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 4810 1153 4844 4300 4844 4300 4810 4300 4749 1153 4749 1153 4810"/>
+                        </Shape>
+                        <String CONTENT="civilized surroundings, however, they gave up their habit of howling."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l32" HPOS="1365" VPOS="4849" WIDTH="3325" HEIGHT="112" BASELINE="1369 4931 4690 4918" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 4931 1369 4961 4686 4948 4690 4918 4682 4862 1408 4849 1404 4849 1400 4849 1395 4849 1365 4862 1369 4931"/>
+                        </Shape>
+                        <String CONTENT="An idea of the number of dogs kept by the Koryak may be formed on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l33" HPOS="1148" VPOS="4957" WIDTH="3547" HEIGHT="126" BASELINE="1153 5048 4695 5039" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5048 1153 5083 4690 5074 4695 5039 4677 4957 4591 4979 3121 4961 3117 4961 2908 4987 1148 4987 1153 5048"/>
+                        </Shape>
+                        <String CONTENT="the bases of a census taken by me in 79 households of maritime Koryak of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l34" HPOS="1148" VPOS="5100" WIDTH="1656" HEIGHT="113" BASELINE="1153 5161 2804 5169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5161 1148 5200 1166 5213 1170 5213 1174 5213 1179 5213 2800 5204 2804 5169 2804 5109 1153 5100 1153 5161"/>
+                        </Shape>
+                        <String CONTENT="Penshina Bay (see table on p. 522)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l35" HPOS="1369" VPOS="5195" WIDTH="3326" HEIGHT="143" BASELINE="1374 5286 4695 5273" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1374 5286 1374 5312 1851 5338 1855 5338 1985 5317 2072 5338 2076 5338 2080 5338 2085 5338 2176 5317 2466 5334 2471 5334 3013 5312 3203 5334 3208 5334 3355 5312 3507 5334 3511 5334 3515 5334 3520 5334 3554 5312 4196 5330 4200 5330 4205 5330 4209 5330 4239 5308 4317 5330 4322 5330 4326 5330 4330 5330 4421 5308 4447 5330 4452 5330 4456 5330 4460 5334 4647 5334 4647 5330 4651 5330 4656 5330 4695 5304 4695 5273 4686 5217 3598 5195 3593 5195 3589 5195 3585 5195 3585 5200 3563 5221 1369 5221 1374 5286"/>
+                        </Shape>
+                        <String CONTENT="The average per household is 10 dogs. The figures quoted are more"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l36" HPOS="1144" VPOS="5317" WIDTH="3542" HEIGHT="151" BASELINE="1148 5408 4686 5395" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5408 1153 5468 1278 5438 2401 5460 2406 5460 2410 5460 2475 5434 2726 5434 2891 5460 2895 5460 2900 5460 2904 5460 2947 5434 2991 5455 2995 5455 3000 5455 3164 5434 3446 5460 3450 5460 3719 5455 3723 5455 3728 5455 3767 5429 4105 5451 4109 5451 4460 5429 4634 5455 4638 5455 4643 5455 4647 5455 4686 5425 4686 5395 4677 5338 3546 5317 3541 5317 3537 5317 3468 5338 2397 5321 2393 5321 2254 5343 1317 5325 1313 5325 1144 5347 1148 5408"/>
+                        </Shape>
+                        <String CONTENT="or less constant. Although the dogs are very prolific, the number of dog-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l37" HPOS="1148" VPOS="5438" WIDTH="3534" HEIGHT="143" BASELINE="1153 5529 4682 5516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5529 1153 5559 1608 5559 1721 5581 1725 5581 1890 5559 2544 5577 2549 5577 2822 5555 2943 5577 2947 5577 2952 5577 2956 5577 2991 5555 4677 5555 4682 5516 4673 5455 3494 5438 3489 5438 3485 5438 3481 5438 3450 5460 2856 5442 2852 5442 1148 5464 1153 5529"/>
+                        </Shape>
+                        <String CONTENT="sacrifices equals or even surpasses the increase. If in spring, as frequently"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l38" HPOS="1144" VPOS="5555" WIDTH="3533" HEIGHT="130" BASELINE="1148 5650 4677 5633" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5650 1148 5685 4673 5672 4677 5633 4669 5577 3867 5555 3862 5555 3858 5555 3784 5577 3160 5559 3156 5559 2900 5585 1144 5585 1148 5650"/>
+                        </Shape>
+                        <String CONTENT="happens, an epidemic of hydrophobia or another contagious disease a symptom"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l39" HPOS="1148" VPOS="5694" WIDTH="3534" HEIGHT="108" BASELINE="1153 5772 4682 5754" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5772 1153 5802 4677 5789 4682 5754 4669 5694 1148 5707 1153 5772"/>
+                        </Shape>
+                        <String CONTENT="of which is an affection of the nerve-centres, rages among the dogs, many"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l40" HPOS="1148" VPOS="5815" WIDTH="3534" HEIGHT="104" BASELINE="1153 5889 4682 5876" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5889 1153 5919 4677 5906 4682 5876 4673 5815 1148 5815 1153 5889"/>
+                        </Shape>
+                        <String CONTENT="households lose all their animals. Then the people, when moving from their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l41" HPOS="1148" VPOS="5932" WIDTH="3534" HEIGHT="126" BASELINE="1153 6010 4682 5993" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 6010 1153 6040 2505 6036 2900 6058 2904 6058 2908 6058 2913 6058 2913 6053 2934 6036 4547 6049 4552 6049 4677 6023 4682 5993 4669 5932 1148 5945 1153 6010"/>
+                        </Shape>
+                        <String CONTENT="winter abode to their summer dwelling, have to drag their belongings along, or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l42" HPOS="1144" VPOS="6032" WIDTH="3546" HEIGHT="125" BASELINE="1148 6127 4690 6114" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 6127 1148 6157 4686 6144 4690 6114 4686 6058 4617 6032 4612 6032 4608 6032 4604 6032 4599 6032 4573 6053 4543 6032 4539 6032 4534 6032 4530 6032 4526 6032 4521 6032 4486 6053 4434 6032 4430 6032 4426 6032 3975 6053 3862 6032 3858 6032 3854 6032 3789 6053 3728 6032 3723 6032 3719 6032 3593 6053 3511 6032 3507 6032 3502 6032 3498 6032 3416 6058 2713 6036 2709 6036 2705 6036 2618 6058 2518 6036 2514 6036 2380 6058 2332 6036 2328 6036 2323 6036 2319 6036 2228 6062 2150 6040 2145 6040 2141 6040 2137 6040 2080 6062 1989 6040 1985 6040 1981 6040 1673 6062 1482 6040 1478 6040 1473 6040 1404 6062 1291 6040 1287 6040 1144 6066 1148 6127"/>
+                        </Shape>
+                        <String CONTENT="assist their dogs in drawing the sledges. A travelling family of this kind is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l43" HPOS="1144" VPOS="6157" WIDTH="3542" HEIGHT="139" BASELINE="1148 6248 4686 6235" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 6248 1148 6274 2315 6296 2319 6296 2323 6296 2371 6274 4643 6287 4647 6287 4651 6287 4656 6287 4686 6266 4686 6235 4677 6170 2397 6157 2393 6157 2388 6157 2315 6179 1625 6162 1621 6162 1144 6183 1148 6248"/>
+                        </Shape>
+                        <String CONTENT="represented on Plate XXVI, Fig. 2. One dog is harnessed to each sledge, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-167_l44" HPOS="1148" VPOS="6292" WIDTH="3529" HEIGHT="108" BASELINE="1153 6361 4677 6352" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 6361 1153 6400 4677 6391 4677 6352 4664 6292 1148 6296 1153 6361"/>
+                        </Shape>
+                        <String CONTENT="the women draw with them, while the men carry huge bundles on their shoulders."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

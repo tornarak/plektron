@@ -1,0 +1,25 @@
+{
+ "ref": "2-358",
+ "reviewed": {
+  "file": "mz/zones/koryak-2-358.xml",
+  "bands_sha256": "45dbb3b2cb910db2a2cc48365360b740dab9cc8992b3e0424c6e5514f7714430",
+  "lines_sha256": "422dcb53fadf34722d9d05c18c677f4a04dd90ae3f104a0da55ed641e31f6e4d"
+ },
+ "bands": 6,
+ "edits": [
+  {
+   "op": "relabel",
+   "band": 5,
+   "label": "MainZone-Other",
+   "why": "the coordinator, off the scan: line 39 is a centred row of figures, as on 2-360"
+  },
+  {
+   "op": "split",
+   "line": 40,
+   "label": "MainZone-Continued",
+   "why": "the coordinator, off the scan: line 40 goes on with the sentence, flush"
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

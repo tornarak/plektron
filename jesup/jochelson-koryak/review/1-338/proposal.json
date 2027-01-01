@@ -1,0 +1,172 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "footnotes": {
+  "note": "The asterisk marks at the ends of the tale titles on lines 2 and 38 have no note printed on this page."
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "294"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "106. Emeˊmqut and Fox-Woman.*",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "81": {
+     "read": "Fox-Woman.*",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "Emeˊmqut married Fox-Woman (Yayoˊča-ñaˊut). Once upon a time he",
+   "native": "Emeˊmqut Yayoˊča-ñaˊut",
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ñ = n+U+0303"
+  },
+  "4": {
+   "text": "said, “I will go to my summer-place to get some blubber.” He went to the"
+  },
+  "5": {
+   "text": "place, and found that one of the flippers of his blubber-bag had been gnawed"
+  },
+  "6": {
+   "text": "by a mouse. The mouse had died there, and he found it near the blubber-"
+  },
+  "7": {
+   "text": "bag. “What is this?” he said. “It is a dead wolverene.” He put the mouse",
+   "note": "small speck below the word mouse; not printed type",
+   "class": "artifact"
+  },
+  "8": {
+   "text": "on his sledge, and hauled it home. On coming home, he looked back on it,"
+  },
+  "9": {
+   "text": "and, behold! it had really become a wolverene. He looked down the entrance"
+  },
+  "10": {
+   "text": "to the house, and called, “Mitiˊ, come out! I have killed a wolverene.” The",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA",
+   "note": "small speck between ! and I; not printed type",
+   "class": "artifact"
+  },
+  "11": {
+   "text": "women took the wolverene in, and began the usual ceremonial. The boot-"
+  },
+  "12": {
+   "text": "strings of Fox-Woman, the untidy one, were loose. “Ho, Fox-Woman! you"
+  },
+  "13": {
+   "text": "must beat the drum,” said Mitiˊ to her daughter-in-law. The untidy creature",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "14": {
+   "text": "was sitting in her place, making small skin thimbles. She stood up, and began"
+  },
+  "15": {
+   "text": "to sing, “I am an unskilled woman; I am an untidy woman; I am one who"
+  },
+  "16": {
+   "text": "eats hardened excrement left in the open air; I am one who gnaws at the"
+  },
+  "17": {
+   "text": "lacings of snowshoes in the winter moonlight!” — “That is true,” said the"
+  },
+  "18": {
+   "text": "others. “When we come to look for our snowshoes, the foxes have really"
+  },
+  "19": {
+   "text": "eaten off all the lacings.” She felt ashamed, and, not taking care even to tie"
+  },
+  "20": {
+   "text": "her boot-strings, she ran far away. After some time Emeˊmqut went out in",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "21": {
+   "text": "search of her, and found her in a house in the wilderness. It was full of"
+  },
+  "22": {
+   "text": "children. He asked Fox-Woman, “Where do all these children come from?” —"
+  },
+  "23": {
+   "text": "“I was in doubt whether you would treat me properly: so when my time came,"
+  },
+  "24": {
+   "text": "I came here, and my children were born here.” — “Do not shout so loud!"
+  },
+  "25": {
+   "text": "We had better go home.” They went home with all their children. The"
+  },
+  "26": {
+   "text": "skin thimbles that she had made were airing, suspended on a line. Now they"
+  },
+  "27": {
+   "text": "became infants’ garments. The people, however, asked Emeˊmqut, “Where",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  },
+  "28": {
+   "text": "did you get this woman?” — “I brought her from the wilderness. She gave"
+  },
+  "29": {
+   "text": "birth there to all these children, whom I brought along.” — “Is it true that"
+  },
+  "30": {
+   "text": "this is the same woman who was so skilful in sewing? If that is so, she has"
+  },
+  "31": {
+   "text": "probably kept away from here for no reason whatever.”"
+  },
+  "32": {
+   "text": "From that time on, they lived happily. Emeˊmqut married Kĭluˊ. Illaˊ",
+   "native": "Emeˊmqut Kĭluˊ Illaˊ",
+   "resolved": "ˊ = U+02CA | ĭ = i+U+0306"
+  },
+  "33": {
+   "text": "married Yiñeˊa-ñeˊut. When so disposed, they would ascend the river, and",
+   "native": "Yiñeˊa-ñeˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303"
+  },
+  "34": {
+   "text": "catch plenty of winter fish. Then they would return to their camps, and"
+  },
+  "35": {
+   "text": "meanwhile their friends would have killed plenty of game. In this manner they"
+  },
+  "36": {
+   "text": "led a merry life. What has become of them I do not know. That’s all."
+  },
+  "37": {
+   "text": "Told in the maritime village Kamenskoye."
+  },
+  "38": {
+   "text": "107. Kĭluˊ and the Bumblebees.*",
+   "native": "Kĭluˊ",
+   "resolved": "ˊ = U+02CA | ĭ = i+U+0306",
+   "second": {
+    "80": {
+     "read": "Bumblebees.*",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "39": {
+   "text": "Emeˊmqut lived with his people. He married Kĭluˊ, but they had no",
+   "native": "Emeˊmqut Kĭluˊ",
+   "resolved": "ˊ = U+02CA | ĭ = i+U+0306"
+  },
+  "40": {
+   "text": "children. Emeˊmqut went into the wilderness, and, coming to a river, followed",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA"
+  }
+ }
+}

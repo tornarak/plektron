@@ -1,0 +1,197 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "29"
+  },
+  "2": {
+   "text": "beings, whom Big-Raven often vanquishes by means of cunning devices. The"
+  },
+  "3": {
+   "text": "final victory is always on the side of Big-Raven or of his children. Sometimes"
+  },
+  "4": {
+   "text": "he completely destroys the kalau, and thereupon his children recover: at other"
+  },
+  "5": {
+   "text": "times he renders them harmless. He causes them to fall asleep; he takes"
+  },
+  "6": {
+   "text": "out their cannibal-stomachs during their sleep, and puts other ones in their"
+  },
+  "7": {
+   "text": "places, usually those of some rodents. At still other times he devises some"
+  },
+  "8": {
+   "text": "other means of protecting himself and his children against the invasion of the"
+  },
+  "9": {
+   "text": "cannibals. In one story¹ it is told that he heated stones in his house until"
+  },
+  "10": {
+   "text": "they were red-hot, invited the kalau to sit on them, and thus burned them."
+  },
+  "11": {
+   "text": "At another time² he got rid of them by making a steam-bath for them, in"
+  },
+  "12": {
+   "text": "which they were smothered. At times an incantation serves him as a means"
+  },
+  "13": {
+   "text": "of rescue. In another story³ Big-Raven appealed to The-Master-on-High for",
+   "second": {
+    "59": {
+     "read": "appealed to",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "14": {
+   "text": "help against the mouthed arrows of the kalau with whom he had been at"
+  },
+  "15": {
+   "text": "war; and the deity gave him an iron mouth, which caught all the arrows sent"
+  },
+  "16": {
+   "text": "by the kalau."
+  },
+  "17": {
+   "text": "There are Maritime and Reindeer kalau. The houses of the former have"
+  },
+  "18": {
+   "text": "no storm-roof⁴ to protect them from the snow: they have only an opening"
+  },
+  "19": {
+   "text": "to admit the light; but it does not serve as an entrance, since the kalau go"
+  },
+  "20": {
+   "text": "in and out through the ground under the hearth-fire. Instead of dogs, they"
+  },
+  "21": {
+   "text": "keep bears, which tear up their human victims. The Reindeer kalau have"
+  },
+  "22": {
+   "text": "reindeer herds; but, according to some myths, mountain-sheep constitute their"
+  },
+  "23": {
+   "text": "herds. There are kalau also in the tundra and in the woods, where they"
+  },
+  "24": {
+   "text": "waylay man, and whence they invade human settlements to procure human"
+  },
+  "25": {
+   "text": "flesh. They hunt human beings just as men hunt reindeer and seals."
+  },
+  "26": {
+   "text": "At the time when Big-Raven lived, the kalau were visible beings; but"
+  },
+  "27": {
+   "text": "ever after he took away their herds, and waged war against them, they became"
+  },
+  "28": {
+   "text": "invisible; and after Big-Raven disappeared, they assailed man, and death"
+  },
+  "29": {
+   "text": "became his lot."
+  },
+  "30": {
+   "text": "Some kalau perform special functions, representing particular diseases."
+  },
+  "31": {
+   "text": "There is the kala that “causes one to shudder;” that is, produces certain"
+  },
+  "32": {
+   "text": "nervous diseases among women."
+  },
+  "33": {
+   "text": "Some kalau have proper names; thus, the eldest son of one old kala is"
+  },
+  "34": {
+   "text": "called Able-to-do-Everything (Apkaˊwka; literally, “not powerless to do any-",
+   "native": "Apkaˊwka",
+   "resolved": "ˊ = U+02CA",
+   "meaning": {
+    "Apkaˊwka": "Able-to-do-Everything; literally, “not powerless to do anything”"
+   },
+   "as_typed": "called Able-to-do-Everything ({?Apka'wka}; literally, “not powerless to do any-"
+  },
+  "35": {
+   "text": "thing”); his daughter, Eˊme-ñeˊut.⁵ She was so beautiful that her bare hand",
+   "native": "Eˊme-ñeˊut",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "thing”); his daughter, {?E'me-n~e'ut}.⁵ She was so beautiful that her bare hand"
+  },
+  "36": {
+   "text": "would illuminate the darkness of the night. Emeˊmqut married her, after",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "would illuminate the darkness of the night. {Eme'mqut} married her, after"
+  },
+  "37": {
+   "text": "having killed all the cannibals."
+  },
+  "38": {
+   "text": "Names of some cannibals that apparently do not belong to the kalau are"
+  },
+  "39": {
+   "text": "mentioned in the myths. These are Loˊčex⁶ and Gormandizer⁷ (Aˊwye-qlaˊul).",
+   "native": "Loˊčex Aˊwye-qlaˊul",
+   "resolved": "ˊ = U+02CA | č = c+U+030C",
+   "meaning": {
+    "Aˊwye-qlaˊul": "Gormandizer"
+   },
+   "as_typed": "mentioned in the myths. These are {?Lo'c^ex}⁶ and Gormandizer⁷ ({?A'wye-qla'ul}).",
+   "second": {
+    "70": {
+     "read": "Gormandizer⁷",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "There are also names of some kalau that are not cannibals: for instance, Big-"
+  },
+  "41": {
+   "text": "Kamak-who-turns-Himself-Inside-Out (Čɪhɪˊḷḷɪ Kamakn˙aˊqu), a kala whose mouth",
+   "native": "Čɪhɪˊḷḷɪ Kamakn˙aˊqu",
+   "resolved": "Č = C+U+030C | ɪ = U+026A | ˊ = U+02CA | ḷ = l+U+0323 | ˙ = U+02D9",
+   "meaning": {
+    "Čɪhɪˊḷḷɪ Kamakn˙aˊqu": "Big-Kamak-who-turns-Himself-Inside-Out"
+   },
+   "as_typed": "Kamak-who-turns-Himself-Inside-Out ({?C^i_hi_'l.l.i_} {?Kamakn*a'qu}), a kala whose mouth"
+  },
+  "42": {
+   "text": "¹ Tale 73."
+  },
+  "43": {
+   "text": "² Tale 13."
+  },
+  "44": {
+   "text": "³ Tale 37."
+  },
+  "45": {
+   "text": "⁴ See p. 14, Footnote 4."
+  },
+  "46": {
+   "text": "⁵ Tale 78."
+  },
+  "47": {
+   "text": "⁶ Tale 79."
+  },
+  "48": {
+   "text": "⁷ Tale 112.",
+   "second": {
+    "5": {
+     "read": "7",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  }
+ }
+}

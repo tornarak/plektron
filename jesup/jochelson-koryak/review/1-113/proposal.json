@@ -1,0 +1,108 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK. 81",
+   "second": {
+    "80": {
+     "read": "KORYAK. 81",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "1": {
+   "text": "pile. They received presents of pieces of sugar, tobacco, and ornaments, from"
+  },
+  "2": {
+   "text": "the owner of the house. Thus they visited all the houses of the settlement."
+  },
+  "3": {
+   "text": "Paren is the only village along the entire western coast of Penshina Bay",
+   "note": "draft ends in a comma; the scan shows none after Bay",
+   "class": "draft"
+  },
+  "4": {
+   "text": "in which wooden masks are used. The rest of the settlements are occupied",
+   "note": "draft ends in a comma; the scan shows none after occupied",
+   "class": "draft"
+  },
+  "5": {
+   "text": "in summer as well as in winter; and the wearing of masks is considered a sin."
+  },
+  "6": {
+   "text": "In Kuel, for instance, the Koryak refused to arrange a “wearing of masks,”"
+  },
+  "7": {
+   "text": "as I requested, since it is forbidden. I was told in Paren that the custom of"
+  },
+  "8": {
+   "text": "“wearing masks” is still observed in the settlements of Rekiˊnniki (Rekɪˊnnok)",
+   "native": "Rekiˊnniki Rekɪˊnnok",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A",
+   "note": "a speck at mid x-height right of the parenthesis; no comma is printed after it",
+   "class": "artifact",
+   "second": {
+    "85": {
+     "read": "Rekiˊnniki (Rekɪˊnnok)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "and Podkaghirnoye (Pitkaˊheñ), along the eastern coast of Penshina Bay. Sub-",
+   "native": "Pitkaˊheñ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "second": {
+    "31": {
+     "read": "(Pitkaˊheñ),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "sequently Mr. Bogoras sent me a few masks from Rekiˊnniki. Besides, he found",
+   "native": "Rekiˊnniki",
+   "resolved": "ˊ = U+02CA",
+   "second": {
+    "69": {
+     "read": "Rekiˊnniki.",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "11": {
+   "text": "wooden masks among the Alutora Koryak of Baron Korff Bay. Even the small",
+   "note": "draft ends in a comma; the scan shows none after small",
+   "class": "draft"
+  },
+  "12": {
+   "text": "Reindeer camps of the Alutora Koryak, which are inhabited by families some of"
+  },
+  "13": {
+   "text": "whose members live in Maritime villages, also have such masks and masquerades."
+  },
+  "14": {
+   "text": "It is noteworthy that the inhabitants of these villages stay there during summer",
+   "note": "draft ends in a comma; the scan shows none after summer",
+   "class": "draft"
+  },
+  "15": {
+   "text": "also. According to Mr. Bogoras, the “wearing of masks” in these villages is rather"
+  },
+  "16": {
+   "text": "a masquerade. The masks, unlike those from Paren, have pendants attached,"
+  },
+  "17": {
+   "text": "consisting of rings, little bells, and other ornaments, or of models of things the"
+  },
+  "18": {
+   "text": "masqueraders would like to receive. To one of them (Fig. 34, a) are appended"
+  },
+  "19": {
+   "text": "11—JESUP NORTH PACIFIC EXPED., VOL. VI."
+  }
+ }
+}

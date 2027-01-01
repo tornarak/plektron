@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-072.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-072.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-072" HPOS="1153" VPOS="1178" WIDTH="3563" HEIGHT="5235"><TextLine ID="mz_2-072_l2" HPOS="1170" VPOS="1200" WIDTH="221" HEIGHT="108" BASELINE="1170 1261 1391 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 1261 1170 1287 1209 1308 1213 1308 1218 1308 1391 1282 1391 1261 1391 1200 1170 1200 1170 1261"/>
+                        </Shape>
+                        <String CONTENT="444"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l1" HPOS="2323" VPOS="1178" WIDTH="1214" HEIGHT="113" BASELINE="2328 1248 3537 1256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3507 1183 2328 1178 2328 1248 2323 1291 3533 1291 3537 1256 3533 1204 3507 1183"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l3" HPOS="1161" VPOS="1369" WIDTH="3547" HEIGHT="121" BASELINE="1166 1469 2263 1451 4708 1456" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 1469 1166 1490 4703 1486 4708 1456 4703 1391 1200 1369 1196 1369 1192 1369 1187 1369 1161 1382 1166 1469"/>
+                        </Shape>
+                        <String CONTENT="(87 men, 81 women) with twenty houses. Patkanov (census of 1897) informs"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l4" HPOS="1166" VPOS="1499" WIDTH="3542" HEIGHT="113" BASELINE="1170 1581 4708 1568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 1581 1170 1612 4703 1599 4708 1568 4699 1512 1400 1499 1395 1499 1166 1521 1170 1581"/>
+                        </Shape>
+                        <String CONTENT="me that there are only 103 persons (56 men, 47 women). It is difficult to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l5" HPOS="1166" VPOS="1612" WIDTH="2020" HEIGHT="121" BASELINE="1170 1698 3186 1685" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 1698 1170 1733 3182 1720 3186 1685 3177 1629 1838 1612 1833 1612 1166 1638 1170 1698"/>
+                        </Shape>
+                        <String CONTENT="explain the difference between these figures."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l6" HPOS="1382" VPOS="1728" WIDTH="3321" HEIGHT="126" BASELINE="1387 1828 4703 1811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 1828 1387 1854 4699 1837 4703 1811 4695 1746 3056 1728 3052 1728 3047 1728 2991 1750 1608 1737 1604 1737 1382 1759 1387 1828"/>
+                        </Shape>
+                        <String CONTENT="45. Dranka. Here are found, according to Patkanov (census of 1897), 82"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l7" HPOS="1157" VPOS="1867" WIDTH="3551" HEIGHT="117" BASELINE="1161 1941 4708 1928" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 1941 1161 1984 4703 1962 4708 1928 4695 1867 1157 1876 1161 1941"/>
+                        </Shape>
+                        <String CONTENT="persons (36 men, 46 women); the governor’s report (1898) gives 86 persons"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l8" HPOS="1161" VPOS="1967" WIDTH="1943" HEIGHT="126" BASELINE="1166 2062 3104 2049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 2062 1166 2093 3099 2088 3104 2049 3095 1988 2453 1967 2449 1967 2445 1967 2397 1988 2085 1971 2080 1971 1786 1993 1192 1975 1187 1975 1183 1975 1179 1975 1161 1988 1166 2062"/>
+                        </Shape>
+                        <String CONTENT="(38 men, 48 women) with thirteen houses."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l9" HPOS="1378" VPOS="2088" WIDTH="3334" HEIGHT="122" BASELINE="1382 2179 4712 2171" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 2179 1382 2210 4708 2201 4712 2171 4703 2114 3901 2114 3810 2088 3806 2088 3802 2088 3797 2088 3793 2088 3754 2114 3177 2114 3112 2088 3108 2088 3104 2088 2934 2114 1621 2093 1617 2093 1612 2093 1539 2114 1482 2093 1478 2093 1473 2093 1469 2093 1378 2119 1382 2179"/>
+                        </Shape>
+                        <String CONTENT="46. Ivashka. Here, according to both sources named, were 37 persons"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l10" HPOS="1157" VPOS="2214" WIDTH="1738" HEIGHT="117" BASELINE="1161 2305 2895 2292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 2305 1161 2331 2891 2322 2895 2292 2887 2231 1734 2214 1729 2214 1725 2214 1630 2236 1187 2218 1183 2218 1179 2218 1174 2218 1157 2227 1161 2305"/>
+                        </Shape>
+                        <String CONTENT="(19 men, 18 women) with six houses."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l11" HPOS="1374" VPOS="2318" WIDTH="3338" HEIGHT="134" BASELINE="1378 2426 4712 2409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 2426 1378 2452 4708 2435 4712 2409 4703 2348 4049 2348 3992 2318 3988 2318 3984 2318 3979 2318 3906 2344 3858 2322 3854 2322 3849 2322 3845 2322 3841 2322 3806 2348 3507 2322 3502 2322 3498 2322 3494 2322 3463 2344 2960 2327 2956 2327 2952 2327 2947 2327 2913 2357 2804 2357 2210 2327 2206 2327 2202 2327 2197 2327 2145 2357 1625 2331 1621 2331 1617 2331 1612 2331 1578 2357 1465 2340 1460 2340 1456 2340 1374 2361 1378 2426"/>
+                        </Shape>
+                        <String CONTENT="47. Khalula or Khalulinskoye. Here, according to both sources, were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l12" HPOS="1161" VPOS="2470" WIDTH="2367" HEIGHT="99" BASELINE="1166 2543 3528 2530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 2543 1166 2569 3524 2561 3528 2530 3515 2470 1161 2478 1166 2543"/>
+                        </Shape>
+                        <String CONTENT="21 persons (11 men, 10 women) with three houses."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l13" HPOS="1378" VPOS="2569" WIDTH="3338" HEIGHT="143" BASELINE="1382 2665 4716 2652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 2665 1382 2695 1408 2712 1413 2712 1417 2712 1421 2712 1539 2691 2393 2712 2397 2712 2562 2686 3190 2708 3195 2708 3199 2708 3251 2686 3455 2708 3459 2708 3797 2682 3841 2704 3845 2704 3849 2704 3953 2682 4153 2704 4157 2704 4712 2682 4716 2652 4712 2591 4673 2569 4669 2569 4664 2569 4660 2569 4552 2595 3932 2595 3854 2569 3849 2569 3845 2569 3841 2569 3836 2569 3806 2595 3463 2595 2614 2574 2609 2574 2605 2574 2562 2595 2497 2574 2492 2574 2488 2574 2484 2574 2479 2574 2440 2600 1617 2578 1612 2578 1608 2578 1539 2600 1456 2578 1452 2578 1447 2578 1443 2578 1378 2600 1382 2665"/>
+                        </Shape>
+                        <String CONTENT="48. Uka. According to both sources, 10 persons (5 men, 5 women)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l14" HPOS="1161" VPOS="2704" WIDTH="1626" HEIGHT="99" BASELINE="1166 2764 2787 2773" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 2764 1161 2795 2778 2803 2787 2773 2783 2712 1166 2704 1166 2764"/>
+                        </Shape>
+                        <String CONTENT="with three houses were found here."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l15" HPOS="1374" VPOS="2803" WIDTH="3338" HEIGHT="143" BASELINE="1378 2907 4712 2890" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 2907 1378 2929 3039 2946 3043 2946 3047 2946 3112 2920 3433 2920 3463 2942 3468 2942 3472 2942 3476 2942 3758 2920 3836 2942 3841 2942 3845 2942 3849 2942 3854 2942 3880 2916 3932 2938 3936 2938 3940 2942 4673 2942 4673 2938 4677 2938 4682 2938 4712 2912 4712 2890 4703 2829 4339 2829 4291 2803 4287 2803 4283 2803 4278 2803 4274 2803 4248 2829 4066 2829 3988 2803 3984 2803 3979 2803 3780 2829 3294 2808 3290 2808 3286 2808 3281 2808 3247 2829 2661 2812 2657 2812 2505 2834 2215 2812 2210 2812 2206 2812 2202 2812 2202 2816 2176 2838 1617 2816 1612 2816 1374 2842 1378 2907"/>
+                        </Shape>
+                        <String CONTENT="49. Osernoye or Oserna. According to the census of 1897, 46 persons"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l16" HPOS="1157" VPOS="2925" WIDTH="3546" HEIGHT="125" BASELINE="1161 3024 4703 3011" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3024 1161 3050 4699 3037 4703 3011 4699 2951 4625 2925 4621 2925 4617 2925 4504 2946 4469 2925 4465 2925 4460 2925 4456 2925 4114 2946 4001 2925 3997 2925 3992 2925 3945 2951 3593 2951 3533 2925 3528 2925 3524 2925 3520 2925 3515 2925 3476 2951 2341 2929 2336 2929 2332 2929 2267 2951 2080 2933 2076 2933 1781 2955 1192 2933 1187 2933 1183 2933 1179 2933 1157 2946 1161 3024"/>
+                        </Shape>
+                        <String CONTENT="(25 men, 21 women) lived here, while the governor’s report gives 43 inhabit-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l17" HPOS="1153" VPOS="3068" WIDTH="2163" HEIGHT="99" BASELINE="1157 3137 3316 3128" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3137 1157 3167 3312 3159 3316 3128 3303 3068 1153 3072 1157 3137"/>
+                        </Shape>
+                        <String CONTENT="ants (23 men, 20 women) living in six houses."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l18" HPOS="1378" VPOS="3189" WIDTH="3334" HEIGHT="100" BASELINE="1382 3258 4712 3250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 3258 1382 3289 4712 3276 4712 3250 4703 3189 1378 3189 1382 3258"/>
+                        </Shape>
+                        <String CONTENT="Mr. Bogoras does not furnish any information with reference to the above"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l19" HPOS="1157" VPOS="3284" WIDTH="3551" HEIGHT="143" BASELINE="1161 3379 4708 3366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3379 1161 3405 1608 3427 1612 3427 1725 3405 2228 3423 2232 3423 2956 3401 3229 3423 3234 3423 3238 3423 3333 3401 3502 3423 3507 3423 3654 3397 3702 3418 3706 3418 3710 3418 3849 3397 3884 3418 3888 3418 3893 3418 3897 3418 4062 3397 4109 3418 4114 3418 4118 3423 4374 3423 4374 3418 4378 3418 4382 3418 4413 3397 4660 3418 4664 3418 4669 3418 4673 3418 4708 3392 4708 3366 4699 3310 4595 3284 4591 3284 4586 3284 4539 3310 4157 3310 4109 3284 4105 3284 4101 3284 3997 3306 3932 3284 3927 3284 3923 3284 3919 3284 3914 3284 3875 3310 3520 3310 2341 3289 2336 3289 2080 3293 2076 3293 2072 3293 2041 3315 1950 3293 1946 3293 1942 3293 1699 3315 1413 3293 1408 3293 1404 3293 1313 3315 1218 3293 1213 3293 1209 3293 1205 3293 1157 3315 1161 3379"/>
+                        </Shape>
+                        <String CONTENT="six villages. The inhabitants of the villages 44-49 are also known under"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l20" HPOS="1161" VPOS="3401" WIDTH="2181" HEIGHT="126" BASELINE="1166 3496 3342 3488" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 3496 1166 3527 3338 3527 3342 3488 3333 3427 2549 3401 2544 3401 2540 3401 2536 3401 2536 3405 2514 3427 2380 3427 2250 3401 2245 3401 2241 3401 2236 3401 2193 3427 1712 3405 1708 3405 1703 3405 1647 3431 1270 3431 1218 3405 1213 3405 1209 3405 1205 3405 1200 3405 1161 3427 1166 3496"/>
+                        </Shape>
+                        <String CONTENT="the name of “Uka people” or Ukintsi (Укинцы)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l21" HPOS="1382" VPOS="3522" WIDTH="3326" HEIGHT="143" BASELINE="1387 3622 4708 3605" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 3622 1387 3652 2731 3665 2735 3665 2739 3665 2744 3665 2774 3644 2991 3661 2995 3661 3420 3639 3494 3661 3498 3661 3502 3661 3507 3661 3559 3639 3767 3661 3771 3661 3776 3661 3780 3661 3815 3639 3867 3661 3871 3661 3875 3661 4027 3635 4109 3657 4114 3657 4118 3661 4673 3661 4673 3657 4677 3657 4682 3657 4708 3631 4708 3605 4703 3548 4630 3522 4625 3522 4621 3522 4617 3522 4612 3522 4578 3548 4135 3548 4083 3522 4079 3522 4075 3522 4070 3522 4023 3544 3971 3522 3966 3522 3962 3522 3832 3548 3658 3527 3654 3527 3650 3527 3572 3548 3537 3527 3533 3527 3528 3527 3524 3527 3520 3527 3429 3548 2952 3531 2947 3531 2943 3531 2939 3531 2904 3553 2315 3531 2310 3531 2306 3531 2206 3557 1604 3535 1599 3535 1382 3561 1387 3622"/>
+                        </Shape>
+                        <String CONTENT="50. Voyampolka. According to the census of 1897 and the governor’s"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l22" HPOS="1157" VPOS="3648" WIDTH="3551" HEIGHT="121" BASELINE="1161 3739 4708 3726" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3739 1161 3769 4703 3756 4708 3726 4699 3670 3654 3648 3650 3648 3498 3670 1426 3657 1421 3657 1157 3678 1161 3739"/>
+                        </Shape>
+                        <String CONTENT="report of 1898, there were 127 inhabitants (63 men, 64 women) with seven-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l23" HPOS="1166" VPOS="3795" WIDTH="3542" HEIGHT="96" BASELINE="1166 3856 4708 3856" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 3856 1166 3891 4708 3891 4708 3856 4708 3795 1166 3795 1166 3856"/>
+                        </Shape>
+                        <String CONTENT="teen houses, while according to Mr. Bogoras (1901) there were only 93 persons"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l24" HPOS="1157" VPOS="3912" WIDTH="1006" HEIGHT="117" BASELINE="1161 3982 2163 3973" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3982 1161 4008 1573 4029 1578 4029 1582 4029 1586 4029 1617 4008 1643 4029 1647 4029 1651 4029 1656 4029 1660 4029 1755 4003 2072 4025 2076 4025 2080 4025 2163 3999 2163 3973 2150 3912 1157 3917 1161 3982"/>
+                        </Shape>
+                        <String CONTENT="(50 men, 43 women)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l25" HPOS="1382" VPOS="4003" WIDTH="3326" HEIGHT="126" BASELINE="1387 4099 4708 4086" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 4099 1387 4129 4703 4116 4708 4086 4703 4021 4673 4003 4669 4003 4664 4003 4660 4003 4656 4003 4651 4003 4621 4029 4378 4029 4339 4003 4335 4003 4330 4003 4326 4003 4322 4003 4244 4025 4196 4003 4192 4003 4187 4003 4183 4003 4179 4003 4148 4029 3693 4029 3637 4003 3632 4003 3628 4003 3624 4003 3619 4003 3585 4029 3251 4008 3247 4008 2969 4029 2939 4008 2934 4008 2930 4008 2692 4008 2687 4008 2683 4008 2679 4008 2648 4029 2158 4012 2154 4012 2028 4034 1608 4012 1604 4012 1382 4038 1387 4099"/>
+                        </Shape>
+                        <String CONTENT="51. Kakhtana. Here were found, according to the census of 1897 and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l26" HPOS="1166" VPOS="4155" WIDTH="3542" HEIGHT="96" BASELINE="1166 4216 4708 4216" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 4216 1166 4251 4708 4251 4708 4216 4708 4155 1166 4155 1166 4216"/>
+                        </Shape>
+                        <String CONTENT="the governor’s figures of 1898, 235 inhabitants (115 men, 120 women); but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l27" HPOS="1166" VPOS="4264" WIDTH="3537" HEIGHT="121" BASELINE="1170 4333 4703 4324" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4333 1170 4363 1582 4385 1586 4385 2124 4363 2293 4385 2297 4385 2302 4385 2380 4363 2536 4385 2540 4385 2544 4385 2549 4385 2575 4363 2661 4385 2666 4385 2670 4385 2947 4359 3008 4381 3013 4381 3017 4381 3182 4359 3394 4381 3398 4381 3403 4381 3455 4359 3481 4381 3485 4381 3489 4381 3494 4381 3628 4359 3888 4381 3893 4381 4049 4359 4179 4381 4183 4381 4699 4359 4703 4324 4695 4268 1166 4264 1170 4333"/>
+                        </Shape>
+                        <String CONTENT="Mr. Bogoras found only 163 persons (84 men, 79 women). During the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l28" HPOS="1161" VPOS="4385" WIDTH="3538" HEIGHT="121" BASELINE="1166 4446 4699 4454" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 4446 1161 4480 1205 4502 1209 4502 1213 4502 2752 4485 2934 4506 2939 4506 4695 4485 4699 4454 4695 4394 1166 4385 1166 4446"/>
+                        </Shape>
+                        <String CONTENT="epidemic of measles in 1900, they lost, according to Mr. Bogoras, 36 persons."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l29" HPOS="1387" VPOS="4493" WIDTH="3308" HEIGHT="122" BASELINE="1387 4580 4695 4580" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 4580 1387 4615 4695 4615 4695 4580 4695 4519 4283 4493 4278 4493 4274 4493 4209 4515 4144 4493 4140 4493 4135 4493 4131 4493 4083 4519 3706 4519 3593 4493 3589 4493 3390 4515 3216 4493 3212 4493 2934 4515 2735 4493 2731 4493 2726 4493 2722 4493 2692 4515 2393 4493 2388 4493 2206 4515 2007 4493 2002 4493 1877 4515 1612 4493 1608 4493 1604 4493 1599 4493 1569 4519 1387 4519 1387 4580"/>
+                        </Shape>
+                        <String CONTENT="52. Pallan. This settlement had, according to the census of 1897, 203"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l30" HPOS="1157" VPOS="4615" WIDTH="3542" HEIGHT="121" BASELINE="1161 4697 4699 4688" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 4697 1161 4736 4695 4719 4699 4688 4690 4628 1573 4615 1569 4615 1157 4636 1161 4697"/>
+                        </Shape>
+                        <String CONTENT="persons (100 men, 103 women); the governor’s report of 1898 gives 226"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l31" HPOS="1166" VPOS="4749" WIDTH="3542" HEIGHT="100" BASELINE="1166 4814 4708 4814" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 4814 1166 4849 4708 4849 4708 4814 4708 4753 1166 4749 1166 4814"/>
+                        </Shape>
+                        <String CONTENT="inhabitants (112 men, 114 women); while Mr. Bogoras (1901) found here"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l32" HPOS="1161" VPOS="4853" WIDTH="3542" HEIGHT="117" BASELINE="1166 4935 4703 4927" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 4935 1166 4970 4699 4961 4703 4927 4695 4870 1270 4853 1265 4853 1161 4875 1166 4935"/>
+                        </Shape>
+                        <String CONTENT="only 132 Koryak (63 men, 69 women) and 20 Russians. In 1900, 35 persons"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l33" HPOS="1166" VPOS="4992" WIDTH="992" HEIGHT="95" BASELINE="1166 5052 2158 5052" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 5052 1166 5087 2158 5087 2158 5052 2158 4992 1166 4992 1166 5052"/>
+                        </Shape>
+                        <String CONTENT="died here of measles."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l34" HPOS="1387" VPOS="5083" WIDTH="3321" HEIGHT="130" BASELINE="1391 5187 2223 5169 4708 5169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 5187 1391 5213 4703 5195 4708 5169 4703 5104 4638 5083 4634 5083 4630 5083 4625 5083 4578 5109 4135 5109 4079 5083 4075 5083 4070 5083 4066 5083 4018 5104 3966 5083 3962 5083 3958 5083 3719 5104 3641 5083 3637 5083 3632 5083 3628 5083 3559 5104 3498 5083 3494 5083 3489 5083 3485 5083 3433 5109 1634 5087 1630 5087 1387 5113 1391 5187"/>
+                        </Shape>
+                        <String CONTENT="53. Kinkil. According to both the census of 1897 and the governor’s"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l35" HPOS="1161" VPOS="5208" WIDTH="3547" HEIGHT="117" BASELINE="1166 5295 4708 5286" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 5295 1166 5325 4703 5317 4708 5286 4699 5230 3143 5208 3138 5208 2921 5230 1417 5213 1413 5213 1161 5234 1166 5295"/>
+                        </Shape>
+                        <String CONTENT="report for 1898, 133 persons (67 men, 66 women) were found here; but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l36" HPOS="1166" VPOS="5334" WIDTH="3537" HEIGHT="134" BASELINE="1170 5408 4703 5416" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5408 1166 5442 1187 5460 1192 5460 1196 5460 1200 5460 2072 5442 2236 5464 2241 5464 2245 5464 2315 5442 2397 5464 2401 5464 2406 5464 2410 5464 2414 5464 2449 5442 2540 5464 2544 5464 2549 5464 2657 5442 2939 5468 2943 5468 3073 5447 3364 5468 3368 5468 3372 5468 3450 5447 3741 5468 3745 5468 4699 5442 4703 5416 4699 5343 1170 5334 1170 5408"/>
+                        </Shape>
+                        <String CONTENT="Mr. Bogoras found only 89 (50 men, 39 women). In 1900, 42 persons died"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l37" HPOS="1166" VPOS="5468" WIDTH="750" HEIGHT="100" BASELINE="1166 5529 1916 5529" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1166 5529 1166 5568 1916 5568 1916 5529 1916 5473 1166 5468 1166 5529"/>
+                        </Shape>
+                        <String CONTENT="here of measles."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l38" HPOS="1382" VPOS="5564" WIDTH="3326" HEIGHT="138" BASELINE="1387 5663 4708 5650" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1387 5663 1387 5685 2627 5702 2631 5702 2835 5681 2947 5702 2952 5702 2956 5702 3030 5681 3060 5702 3065 5702 3069 5702 3073 5702 3299 5681 3433 5702 3437 5702 3442 5702 3446 5702 3476 5681 4703 5681 4708 5650 4703 5590 4604 5564 4599 5564 4595 5564 4591 5564 4543 5585 4456 5564 4452 5564 4447 5564 4443 5564 4439 5564 4408 5590 4166 5590 4109 5564 4105 5564 4101 5564 4096 5564 4014 5585 3953 5564 3949 5564 3945 5564 3572 5590 2492 5568 2488 5568 2132 5572 2128 5572 2124 5572 2098 5594 1634 5572 1630 5572 1526 5594 1447 5572 1443 5572 1439 5572 1434 5572 1382 5594 1387 5663"/>
+                        </Shape>
+                        <String CONTENT="54. Lesna or Lesnovskoye. By both the census of 1897 and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l39" HPOS="1170" VPOS="5702" WIDTH="3533" HEIGHT="113" BASELINE="1170 5767 4703 5776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5767 1170 5815 4699 5811 4703 5776 4699 5711 1170 5702 1170 5767"/>
+                        </Shape>
+                        <String CONTENT="governor’s report (1898) there were 180 inhabitants here (86 men, 94 women)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l40" HPOS="1174" VPOS="5832" WIDTH="3534" HEIGHT="113" BASELINE="1174 5893 4708 5893" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5893 1174 5919 2197 5945 2202 5945 2206 5945 2263 5923 2856 5945 2861 5945 3112 5923 3177 5945 3182 5945 3186 5945 4708 5919 4708 5893 4708 5832 1174 5832 1174 5893"/>
+                        </Shape>
+                        <String CONTENT="with nineteen houses; but Mr. Bogoras (1901) found only 146 persons"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l41" HPOS="1166" VPOS="5928" WIDTH="3537" HEIGHT="121" BASELINE="1170 6023 4703 6010" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 6023 1170 6049 4699 6040 4703 6010 4695 5949 3624 5928 3619 5928 3515 5949 2419 5932 2414 5932 2219 5958 1166 5958 1170 6023"/>
+                        </Shape>
+                        <String CONTENT="(71 men, 75 women). In this settlement 70 persons died of measles in 1900."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l42" HPOS="1391" VPOS="6058" WIDTH="3325" HEIGHT="108" BASELINE="1391 6131 4716 6131" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 6131 1391 6166 4716 6166 4716 6131 4712 6058 1391 6058 1391 6131"/>
+                        </Shape>
+                        <String CONTENT="The inhabitants of the last five villages are known under the name of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l43" HPOS="1170" VPOS="6188" WIDTH="3538" HEIGHT="121" BASELINE="1170 6248 4708 6248" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 6248 1170 6279 1716 6305 1721 6305 2028 6283 2605 6283 2635 6305 2640 6305 2644 6305 2648 6309 3060 6309 3060 6305 3065 6305 3112 6283 4547 6305 4552 6305 4556 6305 4560 6305 4586 6283 4651 6305 4656 6305 4660 6305 4664 6305 4669 6305 4708 6279 4708 6248 4703 6188 1170 6188 1170 6248"/>
+                        </Shape>
+                        <String CONTENT="the “Pallan people” or Pallantsi (Паланцы). Their total number, according to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-072_l44" HPOS="1170" VPOS="6300" WIDTH="3533" HEIGHT="113" BASELINE="1174 6361 4703 6374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 6361 1170 6400 4695 6413 4703 6374 4699 6313 1174 6300 1174 6361"/>
+                        </Shape>
+                        <String CONTENT="the census of 1897, shows 878 persons, while Mr. Bogoras (1901) found only"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

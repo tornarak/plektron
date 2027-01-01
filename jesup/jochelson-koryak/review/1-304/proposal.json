@@ -1,0 +1,184 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "260"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "Emeˊmqut’s wife awoke, and saw a man in poor clothes lying near by.",
+   "native": "Emeˊmqut’s",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "{Eme'mqut}’s wife awoke, and saw a man in poor clothes lying near by."
+  },
+  "3": {
+   "text": "She thought that it was Emeˊmqut who had returned in that condition, and",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "She thought that it was {Eme'mqut} who had returned in that condition, and"
+  },
+  "4": {
+   "text": "called to him, “Emeˊmqut, arise!” Illaˊ, who was half awake, said, “I am",
+   "native": "Emeˊmqut Illaˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "called to him, “{Eme'mqut}, arise!” {Illa'}, who was half awake, said, “I am"
+  },
+  "5": {
+   "text": "not Emeˊmqut, I am Illaˊ.” She retorted, “You lie! you are Emeˊmqut. You",
+   "native": "Emeˊmqut Illaˊ Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "not {Eme'mqut}, I am {Illa'}.” She retorted, “You lie! you are {Eme'mqut}. You"
+  },
+  "6": {
+   "text": "say so, because you are not quite awake.” Illaˊ then struck his head against",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "say so, because you are not quite awake.” {Illa'} then struck his head against"
+  },
+  "7": {
+   "text": "the post of the sleeping-tent, saying, “It may be I hear it in my sleep: let"
+  },
+  "8": {
+   "text": "me awake.”"
+  },
+  "9": {
+   "text": "Emeˊmqut’s wife ceased talking and went to bed again, thinking, “What",
+   "native": "Emeˊmqut’s",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "{Eme'mqut}’s wife ceased talking and went to bed again, thinking, “What"
+  },
+  "10": {
+   "text": "may have happened to Emeˊmqut?” Emeˊmqut, however, took Illaˊ back home.",
+   "native": "Emeˊmqut Emeˊmqut Illaˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "may have happened to {Eme'mqut}?” {Eme'mqut}, however, took {Illa'} back home."
+  },
+  "11": {
+   "text": "Then he returned and lay down in the same place where Illaˊ had lain. In",
+   "native": "Illaˊ",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "Then he returned and lay down in the same place where {Illa'} had lain. In"
+  },
+  "12": {
+   "text": "the morning Emeˊmqut’s wife asked him, “Were you here in the night, or was",
+   "native": "Emeˊmqut’s",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "the morning {Eme'mqut}’s wife asked him, “Were you here in the night, or was"
+  },
+  "13": {
+   "text": "it somebody else?” Emeˊmqut answered, “At times my mind gives way here,",
+   "native": "Emeˊmqut",
+   "resolved": "ˊ = U+02CA",
+   "as_typed": "it somebody else?” {Eme'mqut} answered, “At times my mind gives way here,"
+  },
+  "14": {
+   "text": "and therefore I asked you to go with me to my father.” After that, they all"
+  },
+  "15": {
+   "text": "moved over to Big-Raven’s. They lived together, and never went back to"
+  },
+  "16": {
+   "text": "Mountain-Sheep-Man’s home. That’s all."
+  },
+  "17": {
+   "text": "Told by ᴇlwaˊaña, a Maritime Koryak woman, in the village",
+   "native": "ᴇlwaˊaña",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "Told by {?e_lwa'an~a}, a Maritime Koryak woman, in the village"
+  },
+  "18": {
+   "text": "of Kamenskoye, November, 1900."
+  },
+  "19": {
+   "text": "88. Big-Raven and the Mice."
+  },
+  "20": {
+   "text": "Big-Raven (Quikɪnn˙aˊqu) lived in the same village with Mouse-Man (Pipɪ-",
+   "native": "Quikɪnn˙aˊqu Pipɪ",
+   "resolved": "ɪ = U+026A | ˙ = U+02D9 | ˊ = U+02CA",
+   "as_typed": "Big-Raven ({Quiki_nn*a'qu}) lived in the same village with Mouse-Man ({?Pipi_}-"
+  },
+  "21": {
+   "text": "qɪlg̣ɪˊmtɪlaᵋn). Mouse-Man said, “I shall go along the seashore to hunt for",
+   "native": "qɪlg̣ɪˊmtɪlaᵋn",
+   "resolved": "ɪ = U+026A | g̣ = g+U+0323 | ˊ = U+02CA | ᵋ = U+1D4B",
+   "second": {
+    "10": {
+     "read": "qɪlg̣ɪˊmtɪlaᵋn).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "something.” He found a small shell-fish. When he saw it, he cried out, “Aha!"
+  },
+  "23": {
+   "text": "What have I found? The shell looks like a human finger-nail.” He took the"
+  },
+  "24": {
+   "text": "shell-fish home. His wife cooked it, and the whole family ate of it."
+  },
+  "25": {
+   "text": "The next day Mouse-Man sent all his children off to the shore to look"
+  },
+  "26": {
+   "text": "for shell-fish. Little-Mouse (Qai-pipɪˊqɪlñɪn) went with them. Suddenly Little-",
+   "native": "Qai-pipɪˊqɪlñɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303",
+   "as_typed": "for shell-fish. Little-Mouse ({?Qai-pipi_'qi_ln~i_n}) went with them. Suddenly Little-"
+  },
+  "27": {
+   "text": "Mouse squealed, “Ma, ko, o, o!” The eldest Mouse child said to its brothers",
+   "second": {
+    "32": {
+     "read": "ko, o,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "and sisters, “Go and see what our little sister has found.” They looked, and"
+  },
+  "29": {
+   "text": "saw a large black shell-fish. They carried it home, cooked it, and the whole"
+  },
+  "30": {
+   "text": "family ate of it."
+  },
+  "31": {
+   "text": "On the third day the Mouse children went to the seashore again to search"
+  },
+  "32": {
+   "text": "for food. Little-Mouse saw a small ringed seal left on the shore by the tide,"
+  },
+  "33": {
+   "text": "stepped over it, and began to shout, “I have found something round with"
+  },
+  "34": {
+   "text": "claws!” When they heard her shout, the other Mouse children came running"
+  },
+  "35": {
+   "text": "to her, saw the seal, and rejoiced over it."
+  },
+  "36": {
+   "text": "Big-Raven heard the noise from a distance, and said, “I shall go and see"
+  },
+  "37": {
+   "text": "why the Mouse children are shouting.” When they saw Big-Raven approaching,"
+  },
+  "38": {
+   "text": "they threw themselves upon the seal and covered it entirely, for they were"
+  },
+  "39": {
+   "text": "afraid that Big-Raven would take it away from them when he saw it."
+  },
+  "40": {
+   "text": "Big-Raven came up to the Mouse children and said, “Louse my head;”"
+  }
+ }
+}

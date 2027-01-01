@@ -1,0 +1,363 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-200.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-200.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-200" HPOS="1231" VPOS="1191" WIDTH="3555" HEIGHT="5244"><TextLine ID="mz_2-200_l1" HPOS="1239" VPOS="1191" WIDTH="191" HEIGHT="113" BASELINE="1248 1278 1430 1265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 1209 1248 1278 1248 1304 1430 1295 1430 1265 1417 1191 1244 1200 1239 1209"/>
+                        </Shape>
+                        <String CONTENT="552"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l2" HPOS="2401" VPOS="1196" WIDTH="1214" HEIGHT="108" BASELINE="2401 1265 3615 1265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3572 1200 3528 1200 3485 1200 3442 1200 3398 1200 3355 1200 3312 1200 3268 1200 3225 1200 3182 1200 3138 1200 3095 1200 3052 1200 3008 1200 2965 1200 2921 1200 2878 1200 2835 1200 2791 1200 2748 1200 2705 1200 2661 1200 2618 1200 2575 1200 2531 1200 2488 1200 2445 1200 2406 1222 2401 1265 2401 1304 3615 1300 3615 1265 3615 1196 3572 1196 3572 1200"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l3" HPOS="1235" VPOS="1382" WIDTH="3542" HEIGHT="117" BASELINE="1235 1469 4777 1469" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4703 1382 4660 1382 4617 1382 4573 1382 4530 1382 4452 1382 4447 1382 4443 1382 4439 1382 4408 1404 4365 1382 4361 1382 4356 1382 4352 1382 4291 1408 3953 1408 3906 1382 3901 1382 3897 1382 3893 1382 3841 1404 3797 1382 3793 1382 3789 1382 3784 1382 3715 1408 3515 1408 3485 1382 3481 1382 3476 1382 3472 1382 3468 1382 3377 1404 3195 1382 3190 1382 3056 1404 2995 1382 2991 1382 2986 1382 2982 1382 2930 1404 2709 1382 2705 1382 2700 1382 2640 1404 2553 1382 2549 1382 2544 1382 2540 1382 2492 1404 2462 1382 2458 1382 2453 1382 2271 1382 2267 1382 2263 1382 2258 1382 2228 1404 1235 1395 1235 1469 1235 1499 4777 1495 4777 1469 4777 1404 4708 1382 4703 1382"/>
+                        </Shape>
+                        <String CONTENT="head of such a spear (aˊut) is shown in Fig. 136, a. It is 15 cm. in length."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l4" HPOS="1235" VPOS="1512" WIDTH="3542" HEIGHT="113" BASELINE="1239 1594 4777 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 1594 1239 1625 4773 1607 4777 1577 4764 1512 1235 1516 1239 1594"/>
+                        </Shape>
+                        <String CONTENT="The lower narrow part of the aˊut is fitted into a hollow at the thicker end"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l5" HPOS="1231" VPOS="1616" WIDTH="3546" HEIGHT="134" BASELINE="1235 1711 4777 1698" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 1711 1235 1741 4738 1750 4742 1750 4747 1750 4751 1750 4777 1728 4777 1698 4773 1642 4708 1616 4703 1616 4699 1616 4205 1638 4010 1616 4005 1616 4001 1616 3997 1616 3966 1642 3719 1642 3663 1616 3658 1616 3654 1616 3650 1616 3585 1642 3442 1620 3437 1620 2913 1642 2843 1620 2839 1620 2835 1620 2830 1620 2787 1642 2605 1620 2601 1620 2479 1642 2419 1620 2414 1620 2410 1620 2250 1646 1803 1625 1799 1625 1543 1646 1430 1625 1426 1625 1421 1625 1417 1625 1382 1646 1317 1625 1313 1625 1309 1625 1304 1625 1231 1651 1235 1711"/>
+                        </Shape>
+                        <String CONTENT="of the wooden spear-shaft, which is wound with a thong. When the whale"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l6" HPOS="1231" VPOS="1737" WIDTH="3542" HEIGHT="126" BASELINE="1235 1832 4773 1819" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 1832 1235 1863 4768 1850 4773 1819 4764 1759 3845 1737 3841 1737 3572 1759 2436 1741 2432 1741 2245 1767 1231 1767 1235 1832"/>
+                        </Shape>
+                        <String CONTENT="is dead, its carcass, which is studded with harpoons and spears, is taken in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l7" HPOS="1231" VPOS="1863" WIDTH="3542" HEIGHT="147" BASELINE="1235 1949 4773 1936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 1949 1235 2010 1391 2006 1395 2006 1400 2006 1430 1980 1530 2006 1534 2006 1539 2006 1543 2006 1612 1980 2406 1997 2410 1997 2848 1975 2887 2001 2891 2001 2895 2001 2900 2001 3424 1975 3554 1993 3559 1993 3563 1993 3567 1993 3598 1971 4049 1997 4053 1997 4057 1997 4118 1971 4209 1997 4213 1997 4218 1997 4222 1997 4274 1971 4330 1993 4335 1993 4339 1993 4768 1975 4773 1936 4764 1880 2414 1863 2410 1863 2406 1863 2401 1863 2362 1884 1482 1867 1478 1867 1231 1889 1235 1949"/>
+                        </Shape>
+                        <String CONTENT="tow by all the boats that have participated in the hunt, as shown in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l8" HPOS="1231" VPOS="1980" WIDTH="1803" HEIGHT="143" BASELINE="1235 2075 3034 2067" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 2075 1235 2097 1664 2123 1669 2123 1673 2123 1677 2123 1677 2119 1699 2101 1755 2119 1760 2119 1764 2119 2709 2097 2952 2119 2956 2119 2960 2119 3034 2093 3034 2067 3026 2006 2197 1980 2193 1980 2189 1980 2106 2006 2085 1988 2085 1984 2080 1984 2076 1984 2072 1984 2067 1984 2020 2006 1963 1984 1959 1984 1955 1984 1950 1984 1903 2006 1885 1988 1885 1984 1881 1984 1877 1984 1872 1984 1868 1984 1816 2010 1413 2010 1352 1984 1348 1984 1343 1984 1231 2001 1235 2075"/>
+                        </Shape>
+                        <String CONTENT="Fig. 247, and is hauled to the village."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l9" HPOS="1434" VPOS="2574" WIDTH="3352" HEIGHT="138" BASELINE="1439 2665 4786 2656" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4773 2600 4729 2600 4686 2600 4643 2600 4599 2600 4556 2600 4513 2600 4469 2600 4426 2600 4382 2595 4339 2595 4296 2595 4270 2595 4252 2595 4209 2595 4166 2595 4122 2595 4079 2595 4036 2591 3992 2591 3949 2591 3914 2591 3906 2591 3862 2591 3819 2591 3776 2591 3732 2591 3689 2591 3645 2587 3602 2587 3585 2587 3524 2591 3511 2587 3472 2587 3429 2587 3385 2587 3342 2587 3312 2591 3273 2582 3255 2582 3212 2582 3169 2582 3156 2582 3104 2595 3082 2582 3082 2582 3039 2582 2995 2582 2952 2582 2908 2578 2358 2595 2297 2574 2293 2574 2289 2574 2193 2595 2167 2574 2163 2574 2158 2574 1669 2574 1664 2574 1660 2574 1656 2574 1625 2595 1465 2574 1460 2574 1456 2574 1452 2574 1452 2578 1434 2591 1439 2665 1439 2686 3091 2708 3095 2708 3099 2708 3104 2708 3130 2686 3585 2686 3611 2708 3615 2708 3619 2708 3624 2712 3845 2712 3845 2708 3975 2686 4018 2708 4023 2708 4027 2708 4031 2708 4114 2686 4135 2708 4140 2708 4144 2708 4148 2712 4361 2712 4361 2708 4365 2708 4452 2686 4482 2708 4486 2708 4491 2708 4495 2712 4747 2712 4747 2708 4751 2708 4755 2708 4786 2682 4786 2656 4777 2600 4773 2600"/>
+                        </Shape>
+                        <String CONTENT="Krasheninnikoff relates¹ that in his time the people of Alutor caught"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l10" HPOS="1231" VPOS="2699" WIDTH="3546" HEIGHT="117" BASELINE="1235 2786 4777 2777" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1231 2738 1235 2786 1235 2816 4773 2808 4777 2777 4768 2717 1317 2699 1313 2699 1309 2699 1257 2712 1231 2738"/>
+                        </Shape>
+                        <String CONTENT="whales in the bays in enormous nets made of smoke-dried walrus-hide thongs"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l11" HPOS="1231" VPOS="2816" WIDTH="1188" HEIGHT="113" BASELINE="1235 2903 2419 2890" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 2903 1235 2929 2419 2916 2419 2890 2406 2816 1231 2842 1235 2903"/>
+                        </Shape>
+                        <String CONTENT="as stout as a man’s arm.²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l12" HPOS="1452" VPOS="2929" WIDTH="3329" HEIGHT="121" BASELINE="1456 3020 4781 3011" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 3020 1456 3050 4777 3042 4781 3011 4773 2955 4079 2955 4053 2929 4049 2929 4044 2929 4040 2929 4036 2929 3988 2951 3884 2929 3880 2929 3875 2929 3832 2951 3802 2929 3797 2929 3793 2929 3789 2929 3784 2929 3702 2951 3528 2929 3524 2929 3520 2929 3468 2951 3216 2933 3212 2933 3086 2955 3000 2933 2995 2933 2991 2933 2986 2933 2926 2955 2635 2933 2631 2933 2627 2933 2562 2955 2505 2933 2501 2933 2193 2933 2189 2933 2184 2933 2180 2933 2150 2955 2011 2933 2007 2933 1452 2942 1456 3020"/>
+                        </Shape>
+                        <String CONTENT="White whales (Delphinapterus leucas) are hunted in the same way as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l13" HPOS="1235" VPOS="3055" WIDTH="3546" HEIGHT="121" BASELINE="1235 3141 4781 3141" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3141 1235 3176 4781 3176 4781 3141 4781 3076 4712 3055 4708 3055 4703 3055 4105 3076 3988 3055 3984 3055 3979 3055 3923 3076 3897 3055 3893 3055 3888 3055 3546 3055 3541 3055 3537 3055 3481 3076 3255 3055 3251 3055 3247 3055 3242 3055 3208 3076 3160 3055 3156 3055 3151 3055 3043 3076 2982 3055 2978 3055 2973 3055 2969 3055 2891 3076 2757 3055 2752 3055 2748 3055 2666 3076 2492 3055 2488 3055 2345 3076 2189 3055 2184 3055 2007 3076 1881 3055 1877 3055 1725 3076 1656 3055 1651 3055 1647 3055 1643 3055 1638 3055 1604 3081 1339 3081 1291 3055 1287 3055 1283 3055 1278 3055 1235 3076 1235 3141"/>
+                        </Shape>
+                        <String CONTENT="thong-seals. The white whale (Russian belukha [бѣлуха]; Koryak, yiyiˊñɪn),"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l14" HPOS="1235" VPOS="3176" WIDTH="3546" HEIGHT="121" BASELINE="1239 3267 4781 3250" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 3267 1239 3297 4777 3284 4781 3250 4773 3176 2210 3176 2206 3176 1235 3202 1239 3267"/>
+                        </Shape>
+                        <String CONTENT="too, comes into the bays and river-estuaries with the flood-tide in pursuit of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l15" HPOS="1235" VPOS="3293" WIDTH="3546" HEIGHT="121" BASELINE="1235 3379 4781 3379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3379 1235 3414 4781 3414 4781 3379 4781 3319 4677 3293 4673 3293 4521 3315 3407 3293 3403 3293 3398 3293 3307 3315 3216 3293 3212 3293 3208 3293 3203 3293 3130 3315 3026 3293 3021 3293 3017 3293 2943 3319 2410 3319 2354 3293 2349 3293 2345 3293 2132 3315 2076 3293 2072 3293 2067 3293 2063 3293 2020 3315 1933 3293 1929 3293 1924 3293 1920 3293 1916 3293 1885 3319 1664 3319 1608 3293 1604 3293 1599 3293 1400 3315 1274 3293 1270 3293 1265 3293 1261 3293 1235 3310 1235 3379"/>
+                        </Shape>
+                        <String CONTENT="fish, and goes back to the open sea with the ebb-tide. The full-grown white"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l16" HPOS="1235" VPOS="3431" WIDTH="3546" HEIGHT="113" BASELINE="1239 3492 4781 3501" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 3492 1235 3522 1265 3544 1270 3544 1274 3544 1278 3544 4777 3527 4781 3501 4777 3440 1239 3431 1239 3492"/>
+                        </Shape>
+                        <String CONTENT="whale measures four metres and upward in length. Not infrequently it runs"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l17" HPOS="1231" VPOS="3531" WIDTH="3550" HEIGHT="121" BASELINE="1235 3622 4781 3609" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3622 1235 3652 4777 3644 4781 3609 4773 3553 3710 3531 3706 3531 3589 3557 1231 3557 1235 3622"/>
+                        </Shape>
+                        <String CONTENT="into the nets set for catching thong-seals. Both sealing-harpoons with iron"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l18" HPOS="1231" VPOS="3648" WIDTH="3550" HEIGHT="126" BASELINE="1235 3743 4781 3730" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 3743 1235 3774 4777 3765 4781 3730 4773 3674 4604 3648 4599 3648 4595 3648 4591 3648 4560 3674 4378 3674 4339 3648 4335 3648 4330 3648 4326 3648 4192 3670 4135 3648 4131 3648 4127 3648 4122 3648 4053 3670 3988 3648 3984 3648 3979 3648 3975 3648 3932 3670 3880 3648 3875 3648 3871 3648 3559 3674 3398 3652 3394 3652 3390 3652 3333 3674 3221 3652 3216 3652 3212 3652 3156 3678 2856 3678 2826 3652 2822 3652 2817 3652 2813 3652 2380 3678 2215 3657 2210 3657 1231 3670 1235 3743"/>
+                        </Shape>
+                        <String CONTENT="heads and whaling-harpoons with stone heads are used in hunting white"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l19" HPOS="1235" VPOS="3769" WIDTH="3551" HEIGHT="117" BASELINE="1239 3860 4786 3852" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 3860 1239 3886 4781 3882 4786 3852 4781 3791 4751 3769 4747 3769 4742 3769 4738 3769 4734 3769 4729 3769 4699 3791 4625 3769 4621 3769 4617 3769 4612 3769 4569 3791 4326 3769 4322 3769 4222 3791 4192 3769 4187 3769 4183 3769 4179 3769 4174 3769 4122 3791 4075 3769 4070 3769 4066 3769 4062 3769 3975 3791 3919 3769 3914 3769 3910 3769 3906 3769 3901 3769 3871 3795 3520 3795 3424 3769 3420 3769 3416 3769 3411 3769 3407 3769 3377 3795 2947 3795 2861 3774 2856 3774 2852 3774 2848 3774 2800 3795 2731 3774 2726 3774 2722 3774 2154 3795 2041 3774 2037 3774 2033 3774 1950 3795 1686 3774 1682 3774 1543 3795 1322 3774 1317 3774 1313 3774 1235 3800 1239 3860"/>
+                        </Shape>
+                        <String CONTENT="whales. When the white whale is worn out from wounds, it is despatched"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l20" HPOS="1235" VPOS="3891" WIDTH="3546" HEIGHT="117" BASELINE="1239 3977 4781 3969" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 3977 1239 4008 4777 4008 4781 3969 4773 3912 3034 3891 3030 3891 3026 3891 3021 3891 2995 3912 1322 3895 1317 3895 1313 3895 1235 3917 1239 3977"/>
+                        </Shape>
+                        <String CONTENT="with a stone spear in the manner described above. If the white whale"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l21" HPOS="1235" VPOS="4016" WIDTH="3546" HEIGHT="113" BASELINE="1239 4099 4781 4090" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 4099 1239 4129 4777 4125 4781 4090 4773 4025 1274 4016 1270 4016 1265 4016 1261 4016 1235 4029 1239 4099"/>
+                        </Shape>
+                        <String CONTENT="does not hurry to return to sea with the ebb-tide, while the water is still"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l22" HPOS="1235" VPOS="4125" WIDTH="3546" HEIGHT="130" BASELINE="1239 4225 4781 4212" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 4225 1239 4255 4777 4246 4781 4212 4773 4151 4070 4125 4066 4125 4062 4125 4057 4125 4023 4147 3975 4125 3971 4125 3966 4125 3962 4125 3958 4125 3927 4151 3732 4151 3693 4125 3689 4125 3684 4125 3680 4125 3676 4125 3589 4151 3498 4129 3494 4129 3489 4129 3485 4129 3442 4151 3385 4129 3381 4129 3377 4129 3372 4129 3329 4151 3294 4129 3290 4129 3286 4129 3281 4129 3277 4129 3225 4151 3121 4129 3117 4129 3112 4129 3069 4151 3021 4129 3017 4129 3013 4129 2856 4151 2618 4129 2614 4129 2501 4151 2423 4129 2419 4129 2414 4129 2410 4129 2349 4155 2289 4134 2284 4134 2280 4134 2276 4134 2219 4155 2171 4134 2167 4134 2163 4134 2041 4155 1747 4134 1742 4134 1738 4134 1664 4155 1591 4134 1586 4134 1582 4134 1578 4134 1504 4155 1426 4134 1421 4134 1417 4134 1235 4147 1239 4225"/>
+                        </Shape>
+                        <String CONTENT="high, the hunters block the river-mouth in their kayaks, and drive them back"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l23" HPOS="1239" VPOS="4268" WIDTH="3547" HEIGHT="100" BASELINE="1239 4337 4786 4337" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 4337 1239 4368 4786 4368 4786 4337 4786 4277 1239 4268 1239 4337"/>
+                        </Shape>
+                        <String CONTENT="into the river by means of shouts and by striking the water with their oars"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l24" HPOS="1239" VPOS="4398" WIDTH="3538" HEIGHT="91" BASELINE="1239 4459 4777 4459" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 4459 1239 4489 4773 4489 4777 4459 4773 4398 1239 4398 1239 4459"/>
+                        </Shape>
+                        <String CONTENT="until the estuary becomes shallow and the white whale remains almost high"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l25" HPOS="1235" VPOS="4485" WIDTH="3542" HEIGHT="125" BASELINE="1239 4580 4777 4567" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 4580 1239 4610 4773 4610 4777 4567 4768 4511 4239 4485 4235 4485 4231 4485 4140 4506 4066 4485 4062 4485 4057 4485 4053 4485 4049 4485 4018 4511 3637 4511 3606 4485 3602 4485 3598 4485 3593 4485 3589 4485 3498 4511 2618 4489 2614 4489 2609 4489 2553 4511 2440 4489 2436 4489 2306 4515 1504 4493 1500 4493 1495 4493 1447 4515 1378 4493 1374 4493 1369 4493 1235 4519 1239 4580"/>
+                        </Shape>
+                        <String CONTENT="and dry. It is then easily killed with rifles and spears. In this way the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l26" HPOS="1235" VPOS="4623" WIDTH="3538" HEIGHT="113" BASELINE="1239 4688 4773 4701" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 4688 1235 4714 4764 4736 4773 4701 4768 4636 1239 4623 1239 4688"/>
+                        </Shape>
+                        <String CONTENT="Koryak sometimes shut whole shoals of white whales within the river-mouths,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l27" HPOS="1231" VPOS="4749" WIDTH="3546" HEIGHT="100" BASELINE="1235 4810 4777 4818" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 4810 1231 4840 4768 4849 4777 4818 4773 4758 1235 4749 1235 4810"/>
+                        </Shape>
+                        <String CONTENT="as was the case in the summer of 1899, when the Koryak hemmed in sixteen"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l28" HPOS="1235" VPOS="4853" WIDTH="3546" HEIGHT="113" BASELINE="1239 4940 4781 4931" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 4940 1239 4966 4777 4957 4781 4931 4773 4870 1322 4853 1317 4853 1313 4853 1235 4875 1239 4940"/>
+                        </Shape>
+                        <String CONTENT="white whales in the estuary of the river Ovekova. Still the number of these"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l29" HPOS="1231" VPOS="4966" WIDTH="3550" HEIGHT="143" BASELINE="1235 5061 4781 5048" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 5061 1235 5087 1846 5109 1851 5109 2124 5087 2341 5109 2345 5109 2661 5083 3013 5104 3017 5104 4777 5078 4781 5048 4773 4992 4656 4966 4651 4966 4547 4987 3485 4970 3481 4970 3476 4970 3411 4992 2414 4970 2410 4970 2132 4974 2128 4974 2124 4974 2098 4996 2037 4974 2033 4974 2028 4974 2024 4974 1963 4996 1838 4974 1833 4974 1591 4996 1352 4974 1348 4974 1231 5000 1235 5061"/>
+                        </Shape>
+                        <String CONTENT="animals caught is insignificant in comparison with the enormous quantities"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l30" HPOS="1235" VPOS="5087" WIDTH="3542" HEIGHT="117" BASELINE="1239 5174 4777 5165" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 5174 1239 5204 4773 5195 4777 5165 4768 5109 3008 5087 3004 5087 3000 5087 2939 5109 1270 5091 1265 5091 1261 5091 1257 5091 1235 5104 1239 5174"/>
+                        </Shape>
+                        <String CONTENT="found in the Koryak waters. Thus during the summer of 1900 the inhabit-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l31" HPOS="1239" VPOS="5226" WIDTH="3538" HEIGHT="99" BASELINE="1239 5295 4777 5295" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 5295 1239 5325 4773 5325 4777 5295 4768 5226 1239 5230 1239 5295"/>
+                        </Shape>
+                        <String CONTENT="ants of Kamenskoye caught nine white whales; those of Itkana, six; and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l32" HPOS="1239" VPOS="5325" WIDTH="3542" HEIGHT="122" BASELINE="1244 5416 4781 5408" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 5416 1244 5447 4777 5438 4781 5408 4768 5334 4452 5347 4343 5325 4339 5325 4335 5325 4287 5347 4166 5325 4161 5325 4062 5347 4014 5325 4010 5325 4005 5325 3802 5347 3754 5325 3750 5325 3745 5325 3585 5347 3476 5325 3472 5325 3468 5325 3463 5325 3433 5351 3238 5351 3082 5325 3078 5325 3073 5325 3069 5325 3039 5351 2709 5351 2492 5330 2488 5330 2484 5330 2479 5330 2449 5356 2167 5356 2072 5330 2067 5330 2063 5330 1933 5351 1907 5330 1903 5330 1898 5330 1595 5330 1591 5330 1482 5351 1283 5330 1278 5330 1274 5330 1270 5330 1239 5347 1244 5416"/>
+                        </Shape>
+                        <String CONTENT="those of Kuel, only two. Plate XXVIII, Fig. 2, shows how the inhabitants of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l33" HPOS="1235" VPOS="5464" WIDTH="3546" HEIGHT="100" BASELINE="1239 5529 4781 5538" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 5486 1239 5529 1235 5555 4773 5564 4781 5538 4777 5473 1252 5464 1239 5486"/>
+                        </Shape>
+                        <String CONTENT="Kuel haul a white whale caught in seal-nets on dog-sleds over the coast-ice"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l34" HPOS="1235" VPOS="5577" WIDTH="3542" HEIGHT="125" BASELINE="1239 5646 4777 5655" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 5646 1235 5685 1261 5702 1265 5702 1270 5702 1274 5702 4773 5685 4777 5655 4768 5577 1239 5581 1239 5646"/>
+                        </Shape>
+                        <String CONTENT="to the settlement. This photograph was taken in the beginning of October.³"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l35" HPOS="1439" VPOS="5850" WIDTH="1027" HEIGHT="99" BASELINE="1443 5906 2466 5919" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1443 5906 1439 5936 2458 5949 2466 5919 2466 5863 1443 5850 1443 5906"/>
+                        </Shape>
+                        <String CONTENT="¹ See Krasheninnikoff, I, p. 421."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l36" HPOS="1439" VPOS="5928" WIDTH="3347" HEIGHT="104" BASELINE="1443 5984 4786 5997" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1443 5984 1439 6019 4777 6032 4786 5997 4781 5941 1443 5928 1443 5984"/>
+                        </Shape>
+                        <String CONTENT="² In looking over the annual reports of the commander of the district, in the Gishiga archives I found some"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l37" HPOS="1252" VPOS="6010" WIDTH="3525" HEIGHT="108" BASELINE="1257 6066 4777 6071" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 6066 1252 6105 4768 6118 4777 6071 4773 6014 1257 6010 1257 6066"/>
+                        </Shape>
+                        <String CONTENT="data as to the number of whales killed by the Koryak in certain years. Judging by other statistical data contained"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l38" HPOS="1244" VPOS="6105" WIDTH="3537" HEIGHT="87" BASELINE="1244 6157 4781 6157" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 6157 1244 6192 4777 6192 4781 6157 4777 6105 1244 6105 1244 6157"/>
+                        </Shape>
+                        <String CONTENT="in these reports, these numbers are doubtless also below the actual. A catch of two whales is recorded for 1848 in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l39" HPOS="1248" VPOS="6179" WIDTH="3529" HEIGHT="95" BASELINE="1248 6235 4777 6235" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 6235 1248 6270 4773 6274 4777 6235 4777 6183 1248 6179 1248 6235"/>
+                        </Shape>
+                        <String CONTENT="Paren, and of two whales in Kamenskoye; for 1856, three whales in Kamenskoye; for 1886, six whales in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l40" HPOS="1244" VPOS="6248" WIDTH="737" HEIGHT="100" BASELINE="1248 6305 1981 6313" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 6305 1244 6339 1972 6348 1981 6313 1976 6257 1248 6248 1248 6305"/>
+                        </Shape>
+                        <String CONTENT="whole of Penshina Bay."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-200_l41" HPOS="1439" VPOS="6322" WIDTH="1482" HEIGHT="113" BASELINE="1443 6378 2921 6391" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1443 6378 1439 6422 2913 6435 2921 6391 2917 6335 1443 6322 1443 6378"/>
+                        </Shape>
+                        <String CONTENT="³ See description of festival, Part I, pp. 69-77."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,168 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "104",
+   "note": "small dot above the baseline after 104 is a speck, not a full stop",
+   "class": "artifact",
+   "second": {
+    "50": {
+     "read": "104",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "The person is declared dead when breathing ceases. Then word is sent"
+  },
+  "3": {
+   "text": "from the house where the deceased is lying, to all the inhabitants of the village.",
+   "second": {
+    "49": {
+     "read": "lying,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "This is done in the following manner. The messenger ascends to the entrance"
+  },
+  "5": {
+   "text": "of each house, and shouts, “Set out a noose!” (Nupāˊlhata!) This is done",
+   "native": "Nupāˊlhata",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+   "meaning": {
+    "Nupāˊlhata": "Set out a noose!"
+   }
+  },
+  "6": {
+   "text": "for the purpose of preventing the spirit of death, or the spirit of the deceased,"
+  },
+  "7": {
+   "text": "from entering into other houses. The messenger is asked from within the"
+  },
+  "8": {
+   "text": "house, “Who is dead?” and he tells who has died, and goes away. Thereupon"
+  },
+  "9": {
+   "text": "a blade of grass or a splinter, which represents a noose, is placed near the"
+  },
+  "10": {
+   "text": "head of the ladder. One of the relatives of the deceased holds the head of"
+  },
+  "11": {
+   "text": "the dead on his knees until all the inhabitants of the village have been informed."
+  },
+  "12": {
+   "text": "Little children are kept in their mother’s or grandmother’s arms. After all"
+  },
+  "13": {
+   "text": "the neighbors have been informed, the deceased is placed on his bed. In"
+  },
+  "14": {
+   "text": "Kamenskoye I was told that the deceased is laid by the side of his former"
+  },
+  "15": {
+   "text": "bed. Somebody closes his eyes, and his face is covered with a fur robe."
+  },
+  "16": {
+   "text": "It is a sin to look at the face of a dead person."
+  },
+  "17": {
+   "text": "Among the Reindeer Koryak, as soon as some one dies, a messenger is"
+  },
+  "18": {
+   "text": "sent to the neighboring camps, informing them of the death that has occurred."
+  },
+  "19": {
+   "text": "The sleeping-room cover is removed from over the deceased in the house of"
+  },
+  "20": {
+   "text": "the Reindeer Koryak, and the body is covered with a blanket."
+  },
+  "21": {
+   "text": "FUNERALS. — The Koryak dispose of their dead by burning.¹ The Kam-"
+  },
+  "22": {
+   "text": "chadal, according to Krasheninnikoff, prior to embracing Christianity, threw"
+  },
+  "23": {
+   "text": "away their dead to be devoured by dogs. The Chukchee, to the present time,"
+  },
+  "24": {
+   "text": "use both methods of disposing of the dead. They are either burned, or kept"
+  },
+  "25": {
+   "text": "to be devoured by wild beasts. The Yukaghir formerly placed their dead on"
+  },
+  "26": {
+   "text": "platforms raised on posts.² The Kerek who live near the mouths of the rivers"
+  },
+  "27": {
+   "text": "emptying into the Pacific Ocean, between Capes Anannon and Barykoff, and"
+  },
+  "28": {
+   "text": "who have no timber or driftwood for building a pyre, let their corpses, dressed"
+  },
+  "29": {
+   "text": "in funeral attire, down into the ocean. They tie the deceased on a long pole,"
+  },
+  "30": {
+   "text": "tow it out into the sea, and then push the body into the water with staffs."
+  },
+  "31": {
+   "text": "In former times, all work in the entire settlement was stopped before the"
+  },
+  "32": {
+   "text": "burning of the dead. No one went hunting or sealing, nobody went to fetch"
+  },
+  "33": {
+   "text": "wood, and the women did no sewing. At present this custom is not observed"
+  },
+  "34": {
+   "text": "¹ Owing to this circumstance, it is impossible to procure Koryak skulls. In the spring of 1900 an epidemic"
+  },
+  "35": {
+   "text": "of measles was ravaging the Koryak camps, carrying off numerous victims. Several large families were reduced"
+  },
+  "36": {
+   "text": "to only one member. In some camps of the Reindeer Koryak there were so many dead, and such a small"
+  },
+  "37": {
+   "text": "number of people who were in good health, that the latter were unable to burn all the dead. They would"
+  },
+  "38": {
+   "text": "therefore carry their dead into the wilderness, where they would leave them, together with the reindeer sacrificed"
+  },
+  "39": {
+   "text": "to them. Unfortunately it was very difficult to find the remains of the corpses, because, during the entire period"
+  },
+  "40": {
+   "text": "of my stay in that region, the whole country was covered with deep snow. Moreover, the Koryak concealed"
+  },
+  "41": {
+   "text": "the place whither they had taken their dead. Thus it happened that I found only one whole skull and parts"
+  },
+  "42": {
+   "text": "of two others."
+  },
+  "43": {
+   "text": "² Both the Yukaghir and the Koryak forms of funeral occur among the North American Indians. The"
+  },
+  "44": {
+   "text": "custom of throwing away the dead to be eaten by dogs is met with, according to Prshevalski and Potanin,"
+  },
+  "45": {
+   "text": "among the northern Mongols, and in ancient times used to be practised by the Parthians, the Hyrcanians, and"
+  },
+  "46": {
+   "text": "the Persians (Jevons, p. 203)."
+  }
+ }
+}

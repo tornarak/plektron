@@ -1,0 +1,10 @@
+{"ref": "1-103",
+ "reviewed": {"file": "mz/zones/koryak-1-103.xml", "bands_sha256": "408a2a9e5988c98a31d2955e2587ae98eecdb2ec33a538ae80a2e97c48620971",
+              "lines_sha256": "bcc0b63f31d7ec14dc50012ce1b47143f8f9ef2ffbfa869a527f02d54b5e629c"},
+ "bands": 3,
+ "edits": [
+   {"op": "box-line", "line": 1, "x0": 4700, "y0": 1045, "x1": 4830, "y1": 1195,
+    "why": "the printed folio is two digits, 75 (zoom shows 75; no leading 1), but line 1's box (hpos 4720, width 38) holds only the 7 and leaves the 5 in no line; the runninghead/page-number convention says a page number its box cuts is put right, so the box is drawn round the whole folio."}
+ ],
+ "notes": [],
+ "questions": []}

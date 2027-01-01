@@ -1,0 +1,150 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "362"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "horses, of the Thessalian tribe; and with the being, half man and half ass,"
+  },
+  "3": {
+   "text": "called “Kitovras” (Китоврасъ), in the Slav myths. In all of these creations",
+   "as_printed": {
+    "Китоврасъ": "final hard sign ъ printed (pre-reform Russian spelling)"
+   },
+   "second": {
+    "31": {
+     "read": "(Китоврасъ),",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "32": {
+     "read": "(Китоврасъ),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "of imagination there appears the same fundamental idea of combining the"
+  },
+  "5": {
+   "text": "faculties of man and animal in one mythical being, whose powers are the"
+  },
+  "6": {
+   "text": "combined powers of man and animal. This being may be, for instance, a"
+  },
+  "7": {
+   "text": "good shot, and at the same time fleet of foot. It seems likely that, for this"
+  },
+  "8": {
+   "text": "reason, these complex beings have the upper parts of their bodies human and"
+  },
+  "9": {
+   "text": "the lower parts like those of animals.¹ In one Yukaghir tale recorded by me"
+  },
+  "10": {
+   "text": "on the Jesup Expedition, the son of a man who cohabited with a bitch was"
+  },
+  "11": {
+   "text": "half dog. His upper half was human. When he grew up, he became a"
+  },
+  "12": {
+   "text": "remarkable hunter. No animal could escape him. His sight was keen, his"
+  },
+  "13": {
+   "text": "arrows never missed their aim, and he was so fleet of foot that he could catch"
+  },
+  "14": {
+   "text": "up with any animal. He was, however, troubled by a lack of co-ordination"
+  },
+  "15": {
+   "text": "between his canine qualities and his human faculties. The dog’s feet ran"
+  },
+  "16": {
+   "text": "independently, and the human half frequently had to call to the feet to mod-"
+  },
+  "17": {
+   "text": "erate their pace. Therein lay his peril. Once his dog-feet ran in the woods"
+  },
+  "18": {
+   "text": "so fast that he was unable to stop them in time; and he ran into a sharp"
+  },
+  "19": {
+   "text": "branch of a tree, which caused his death."
+  },
+  "20": {
+   "text": "It may be fully granted that the fundamental idea of such combined beings"
+  },
+  "21": {
+   "text": "could originate quite independently in different parts of the world; and episodes"
+  },
+  "22": {
+   "text": "like the tales of men-dogs may thus be considered as original elements of the"
+  },
+  "23": {
+   "text": "Pacific cycle of myths, and not as borrowed from the Old World."
+  },
+  "24": {
+   "text": "In concluding my review of the Koryak folk-lore, I deem it necessary to"
+  },
+  "25": {
+   "text": "state, that I regard the identity of the Koryak folk-lore with that of North"
+  },
+  "26": {
+   "text": "America as established. I look upon the comparative part of my review,"
+  },
+  "27": {
+   "text": "however, as merely a weak attempt in this field. An insufficient acquaintance"
+  },
+  "28": {
+   "text": "on my part with many works on the folk-lore of other tribes, and lack of"
+  },
+  "29": {
+   "text": "time to make use of the largest possible number of sources relating to myths"
+  },
+  "30": {
+   "text": "of the New and Old Worlds, have made it impossible for me to furnish a"
+  },
+  "31": {
+   "text": "more substantial basis for the comparative part of my work."
+  },
+  "32": {
+   "text": "I hope to continue the comparative study of American and Asiatic mythol-"
+  },
+  "33": {
+   "text": "ogies in working up the Yukaghir mythological material."
+  },
+  "34": {
+   "text": "¹ It is interesting to note that in one of Boas’s Athapascan tales (Traditions of the Ts’ets’āˊut, Journal",
+   "native": "Ts’ets’āˊut",
+   "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+   "second": {
+    "86": {
+     "read": "of the Ts’ets’āˊut,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "87": {
+     "read": "the Ts’ets’āˊut,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "35": {
+   "text": "of American Folk-Lore, Vol. X, 1897, p. 44) cannibals are pictured with “faces which look almost like those"
+  },
+  "36": {
+   "text": "of a dog.” In this case, the dog-face is ascribed to the cannibal, because he has a keen sense of smell, like a"
+  },
+  "37": {
+   "text": "dog, — a faculty which he requires in order to scent human beings. In the stories of all nations we find the"
+  },
+  "38": {
+   "text": "stereotyped expression of cannibals, “I smell a man or human flesh.” (See pp. 134, 303.)"
+  }
+ }
+}

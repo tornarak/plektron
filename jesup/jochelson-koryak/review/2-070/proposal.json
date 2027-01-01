@@ -1,0 +1,254 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "442"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "villages (37-42) of Alut (Russian Olutorsk, Олюторскъ), ɪḷir (Russian Kultusno",
+   "native": "ɪḷir",
+   "resolved": "ɪ = U+026A | ḷ = l+U+0323",
+   "as_printed": {
+    "ɪḷir": "scan: small-cap ɪ, ḷ with dot below, dotted i, r; no stress mark"
+   },
+   "second": {
+    "74": {
+     "read": "ɪḷir",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "3": {
+   "text": "or Kultusnoye, Култусное), Tɪḷḷɪran (Russian Tilechiki, Тилечики), Vetvey",
+   "native": "Tɪḷḷɪran",
+   "resolved": "ɪ = U+026A | ḷ = l+U+0323",
+   "as_printed": {
+    "Tɪḷḷɪran": "scan: T, ɪ, ḷ, ḷ, ɪ, r, a, n; no stress mark",
+    "Тилечики": "scan: Тилечики (no н)"
+   },
+   "second": {
+    "42": {
+     "read": "Tɪḷḷɪran",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "82": {
+     "read": "Тилечики),",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "28": {
+     "read": "Култусное),",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "83": {
+     "read": "Тилечики),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "4": {
+   "text": "(Ветвей), Vivnɪk (Вывнуки), Kičhɪn (Russian Kichiga, Кичига), and Tɪmḷatɪ",
+   "native": "Vivnɪk Kičhɪn Tɪmḷatɪ",
+   "resolved": "ɪ = U+026A | č = c+U+030C | ḷ = l+U+0323",
+   "as_printed": {
+    "Kičhɪn": "scan: K, i, č, h, ɪ, n; no stress mark"
+   },
+   "second": {
+    "42": {
+     "read": "Kičhɪn",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "6": {
+     "read": "(Ветвей),",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "30": {
+     "read": "(Вывнуки),",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "78": {
+     "read": "Кичига),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "5": {
+   "text": "(Тымлаты). To the group of Alutor Koryak belong also a certain number of"
+  },
+  "6": {
+   "text": "people who wander with reindeer."
+  },
+  "7": {
+   "text": "The data on the Alutor Koryak at my disposal belong to two lines of"
+  },
+  "8": {
+   "text": "information. The census of 1897 enumerates them by clans, according to"
+  },
+  "9": {
+   "text": "written information of Mr. Patkanov, and Mr. Bogoras by villages."
+  },
+  "10": {
+   "text": "According to the census of 1897, we have the following clans: —"
+  },
+  "11": {
+   "text": "Alutor Clan (Олюторскій родъ), which includes 117 sedentary persons",
+   "as_printed": {
+    "родъ": "scan: родъ (д), not рохъ"
+   },
+   "second": {
+    "38": {
+     "read": "родъ),",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "40": {
+     "read": "родъ),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "12": {
+   "text": "(61 men, 56 women) and 81 nomads (43 men, 38 women), a total of 198"
+  },
+  "13": {
+   "text": "persons. Of the sedentary people, 101 (52 men, 49 women) lived in the"
+  },
+  "14": {
+   "text": "Alut village, and 16 (9 men, 7 women) in the Kičhɪn village.",
+   "native": "Kičhɪn",
+   "resolved": "ɪ = U+026A | č = c+U+030C"
+  },
+  "15": {
+   "text": "Kultusno Clan (Култусный родъ), which consists of 202 sedentary persons",
+   "second": {
+    "31": {
+     "read": "(Култусный родъ),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "16": {
+   "text": "(96 men, 106 women) and 149 nomads (73 men, 76 women), a total of 351"
+  },
+  "17": {
+   "text": "persons. The sedentary people lived in the villages of Vivnɪk and Tɪḷḷɪran.",
+   "native": "Vivnɪk Tɪḷḷɪran",
+   "resolved": "ɪ = U+026A | ḷ = l+U+0323"
+  },
+  "18": {
+   "text": "No separate numbers are given."
+  },
+  "19": {
+   "text": "Tɪḷḷɪran or Tilechinski Clan (Тилечинскій родъ), which comprises 84",
+   "native": "Tɪḷḷɪran",
+   "resolved": "ɪ = U+026A | ḷ = l+U+0323"
+  },
+  "20": {
+   "text": "sedentary persons (46 men, 38 women) and 8 nomads (3 men, 5 women),"
+  },
+  "21": {
+   "text": "a total of 92 persons. Of the sedentary people, 61 (31 men, 30 women)"
+  },
+  "22": {
+   "text": "lived in the Tɪḷḷɪran village, and 23 (15 men, 8 women) in Vivnɪk.",
+   "native": "Tɪḷḷɪran Vivnɪk",
+   "resolved": "ɪ = U+026A | ḷ = l+U+0323"
+  },
+  "23": {
+   "text": "Vivnɪk Clan (Вывнукскій родъ), consisting of 96 sedentary people (54",
+   "native": "Vivnɪk",
+   "resolved": "ɪ = U+026A",
+   "second": {
+    "31": {
+     "read": "(Вывнукскій родъ),",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "24": {
+   "text": "men, 42 women) and 14 nomads (10 men, 4 women), a total of 110 persons."
+  },
+  "25": {
+   "text": "Of the sedentary people, 79 (44 men, 35 women) lived in Vivnɪk village,",
+   "native": "Vivnɪk",
+   "resolved": "ɪ = U+026A"
+  },
+  "26": {
+   "text": "and 17 (10 men, 7 women) in the Kičhɪn village.",
+   "native": "Kičhɪn",
+   "resolved": "ɪ = U+026A | č = c+U+030C"
+  },
+  "27": {
+   "text": "Kičhɪn Clan (Кичигинскій родъ), which consists of 95 sedentary persons",
+   "native": "Kičhɪn",
+   "resolved": "ɪ = U+026A | č = c+U+030C",
+   "as_printed": {
+    "Кичигинскій": "scan: Кичигинскій (Cyrillic К)"
+   },
+   "second": {
+    "26": {
+     "read": "(Кичигинскій",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "(56 men, 39 women) and 63 nomads (34 men, 29 women), a total of 158"
+  },
+  "29": {
+   "text": "persons. Of the sedentary people, 86 (50 men, 36 women) lived in Kičhɪn,",
+   "native": "Kičhɪn",
+   "resolved": "ɪ = U+026A | č = c+U+030C"
+  },
+  "30": {
+   "text": "and 9 (6 men, 3 women) in Tɪḷḷɪran.",
+   "native": "Tɪḷḷɪran",
+   "resolved": "ɪ = U+026A | ḷ = l+U+0323"
+  },
+  "31": {
+   "text": "The whole number of the five clans of the Alutor Koryak, according to"
+  },
+  "32": {
+   "text": "the census of 1897, shows 909 persons (476 men, 433 women)."
+  },
+  "33": {
+   "text": "In the manuscript notes of Mr. Patkanov the villages of Vetvey and"
+  },
+  "34": {
+   "text": "Tɪmḷatɪ are not mentioned at all.",
+   "native": "Tɪmḷatɪ",
+   "resolved": "ɪ = U+026A | ḷ = l+U+0323"
+  },
+  "35": {
+   "text": "The census of Mr. Bogoras, of the Alutor Koryak, was made by villages."
+  },
+  "36": {
+   "text": "For purposes of comparison I will quote also available older official data."
+  },
+  "37": {
+   "text": "37. The village Alut, according to the census of 1859, had 147 inhabit-"
+  },
+  "38": {
+   "text": "ants (79 men, 68 women); according to the report of the governor (1898),"
+  },
+  "39": {
+   "text": "101 persons (52 men, 49 women), with eleven underground houses. The"
+  },
+  "40": {
+   "text": "data of Mr. Bogoras, however (1901), show only 80 persons with seven"
+  },
+  "41": {
+   "text": "underground houses. This decrease is apparently to be ascribed to mortality"
+  },
+  "42": {
+   "text": "from disease. The inhabitants of Alut have recently been converted to the"
+  },
+  "43": {
+   "text": "Greek Orthodox faith."
+  }
+ }
+}

@@ -1,0 +1,141 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "JOCHELSON, THE KORYAK.",
+      "note": "split at x 4250: the right column's text is corr_1-049-1058-4250"
+    },
+    "1": {
+      "text": "31",
+      "note": "split at x 4250 from mz_1-049_l1"
+    },
+    "2": {
+      "text": "They protect hunters and travellers, and sacrifices are offered to them; but"
+    },
+    "3": {
+      "text": "whether apaˊpel is applied to the hill itself, or to the spirit residing in it, I",
+      "native": "apaˊpel",
+      "resolved": "ˊ = U+02CA",
+      "doubt": {
+        "apaˊpel": "ḷ"
+      },
+      "second": {
+        "14": {
+          "read": "apaˊpel",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "am unable to say. It would rather seem that the hill proper is the guardian."
+    },
+    "5": {
+      "text": "The sun, the moon, and the stars also figure as animated beings. The"
+    },
+    "6": {
+      "text": "sun is sometimes identified with The-Master-on-High. Whe shall see hereafter",
+      "misprint": {
+        "Whe": "We"
+      }
+    },
+    "7": {
+      "text": "that special sacrifices are offered to the sun. In some tales¹ Sun-Man (Teikeˊm-",
+      "native": "Teikeˊm-",
+      "resolved": "ˊ = U+02CA",
+      "meaning": {
+        "Teikeˊm-": "Sun-Man"
+      },
+      "second": {
+        "94": {
+          "read": "(Teikeˊm-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      },
+      "as_printed": {
+        "Teikeˊmtɪlaᵋn": "printed Teikeˊm- at the line end and tɪlaᵋn on the next"
+      }
+    },
+    "8": {
+      "text": "tɪlaᵋn) has a wife and children and his own country, which is inhabited by",
+      "native": "tɪlaᵋn",
+      "resolved": "ɪ = U+026A | ᵋ = U+1D4B",
+      "second": {
+        "5": {
+          "read": "tɪlaᵋn)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "Sun people. In these tales it is told that Emeˊmqut marries Sun-Man’s daughter;",
+      "native": "Emeˊmqut",
+      "resolved": "ˊ = U+02CA"
+    },
+    "10": {
+      "text": "while in another one² it is related that Sun-Man marries Yiñeˊa-ñeˊut. On",
+      "native": "Yiñeˊa-ñeˊut",
+      "resolved": "ñ = n+U+0303 | ˊ = U+02CA",
+      "note": "small raised speck before Y in the name",
+      "class": "artifact"
+    },
+    "11": {
+      "text": "the other hand, we also hear that the sun as a luminary is swallowed by the"
+    },
+    "12": {
+      "text": "raven, and set free by Yiñeˊa-ñeˊut.",
+      "native": "Yiñeˊa-ñeˊut",
+      "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+    },
+    "13": {
+      "text": "In one tale³ the moon figures as a man, Moon-Man (Yaeᵋlhɪˊmtɪlaᵋn);",
+      "native": "Yaeᵋlhɪˊmtɪlaᵋn",
+      "resolved": "ᵋ = U+1D4B | ɪ = U+026A | ˊ = U+02CA",
+      "meaning": {
+        "Yaeᵋlhɪˊmtɪlaᵋn": "Moon-Man"
+      },
+      "second": {
+        "86": {
+          "read": "(Yaeᵋlhɪˊmtɪlaᵋn);",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "while in another⁴ she is a woman who is trying hard to induce Emeˊmqut to",
+      "native": "Emeˊmqut",
+      "resolved": "ˊ = U+02CA"
+    },
+    "15": {
+      "text": "marry her."
+    },
+    "16": {
+      "text": "A Star-Man (Añayɪˊmtɪlaᵋn) is also mentioned.³ The sky is regarded as",
+      "native": "Añayɪˊmtɪlaᵋn",
+      "resolved": "ñ = n+U+0303 | ɪ = U+026A | ˊ = U+02CA | ᵋ = U+1D4B",
+      "meaning": {
+        "Añayɪˊmtɪlaᵋn": "Star-Man"
+      },
+      "second": {
+        "26": {
+          "read": "(Añayɪˊmtɪlaᵋn)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "17": {
+      "text": "a country inhabited by a stellar people."
+    },
+    "18": {
+      "text": "¹ Tales 12, 21."
+    },
+    "19": {
+      "text": "² Tale 19."
+    },
+    "20": {
+      "text": "³ Tale 114. ⁴ Tale 29."
+    }
+  }
+}

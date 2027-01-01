@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The structure of band mz_1-084_l28…mz_1-084_l36 on 1-084. Replace the <p> with what the scan sets — table, list, lg, sp, closer, with p or quote beside them — keeping every character of the text in order; whitespace is yours. Then `harness ruling patch 1-084` checks it, and with its commit flag installs it. -->
+<patch xmlns="http://www.tei-c.org/ns/1.0" ref="1-084" first="mz_1-084_l28" last="mz_1-084_l36" seen="c72f44fbbe" status="proposed" by="model:claude-opus-5-6" note="each gloss under the word it is printed under, by its place on the scan">
+  <lg type="interlinear">
+    <l><seg xml:id="w1">Tenantoˊmwalan</seg> <seg xml:id="w2">alaˊitɪvoñoˊi:</seg> <seg xml:id="w3">“Kɪˊmiyñin,”</seg> <seg xml:id="w4">eˊwan</seg> <seg xml:id="w5">“iˊčuča</seg> <seg xml:id="w6">kalaˊiña</seg> <seg xml:id="w7">načaˊ-ičɪñɪn,</seg></l>
+    <l><seg corresp="#w1">(The) Creator</seg> <seg corresp="#w2">began to worry:</seg> <seg corresp="#w3">“Son,”</seg> <seg corresp="#w4">says,</seg> <seg corresp="#w5">“likely</seg> <seg corresp="#w6">by the kala</seg> <seg corresp="#w7">carried</seg></l>
+    <l><seg xml:id="w8">enaˊnneña</seg> <seg xml:id="w9">yɪˊlqalan</seg> <seg xml:id="w10">kalaˊiña</seg> <seg xml:id="w11">načaˊičɪñɪn.”</seg> <seg xml:id="w12">Eleˊenu</seg> <seg xml:id="w13">teiˊkenin</seg> <seg xml:id="w14">eˊlle</seg> <seg xml:id="w15">aiñoˊka.</seg></l>
+    <l><seg corresp="#w7">away will</seg> <seg corresp="#w8">solitary</seg> <seg corresp="#w9">sleeping-man</seg> <seg corresp="#w10">by the kala</seg> <seg corresp="#w11">carried away</seg> <seg corresp="#w12">In excre-</seg> <seg corresp="#w13">transformed</seg> <seg corresp="#w14">not</seg> <seg corresp="#w15">susceptible</seg></l>
+    <l><seg corresp="#w7">be,</seg> <seg corresp="#w11">will be.”</seg> <seg corresp="#w12">ment</seg> <seg corresp="#w13">(him)</seg> <seg corresp="#w15">to smell(by</seg></l>
+    <l><seg corresp="#w15">the kala).</seg></l>
+    <l><seg xml:id="w16">tañ-iˊlqañoi,</seg> <seg xml:id="w17">teñ-ɪkyeˊvi.</seg></l>
+    <l><seg corresp="#w16">Well to sleep</seg> <seg corresp="#w17">well woke up.</seg></l>
+    <l><seg corresp="#w16">began (son),</seg></l>
+  </lg>
+</patch>

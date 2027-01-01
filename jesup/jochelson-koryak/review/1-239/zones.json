@@ -1,0 +1,9 @@
+{"ref": "1-239",
+ "reviewed": {"file": "mz/zones/koryak-1-239.xml", "bands_sha256": "720ca061274c568ec63249cc3e3b88bc15027f6f2dae55c5a5fc8344433bca15",
+              "lines_sha256": "11d11a9599b4ba641a8ae6efdb5cdbbd3c667356cdd1ddc20dea7872621f9fe5"},
+ "bands": 6,
+ "edits": [
+   {"op": "split", "line": 23, "label": "MainZone-P", "why": "line 23 opens with a ~70 px indent (zoom 23@0), a paragraph start, so band 4's paragraph ends at line 22 and a new MainZone-P begins at 23."}
+ ],
+ "notes": [],
+ "questions": []}

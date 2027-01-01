@@ -1,0 +1,9 @@
+{"ref": "2-322",
+ "reviewed": {"file": "mz/zones/koryak-2-322.xml", "bands_sha256": "b895c672f34f5403f6c6561b1e88517ebb5f6fba329d83c5dbc00878da161819",
+              "lines_sha256": "baf4a68b4416e012e2b9f63b826a4942a4196d1132ee59385ade6af3e446d5ce"},
+ "bands": 6,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "Band 3 (lines 25-26) is labelled MainZone-P, but line 25 ('ends. This figure probably represents an', hpos 2791) is the last line of the paragraph beside the figure and line 26 ('Eskimo woman, or it may have been made by an Eskimo artist.', hpos 1235, flush with line 2's 1235) finishes the same sentence; no paragraph opens there. Text beside a figure is one band, MainZone-Continued, so band 3 joins band 2 rather than starting a paragraph."}
+ ],
+ "notes": [],
+ "questions": []}

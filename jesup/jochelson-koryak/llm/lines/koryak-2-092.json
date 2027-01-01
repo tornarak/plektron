@@ -1,0 +1,3 @@
+{"page": [6000, 7800], "fixes": [
+  {"op": "drop", "line": [4400, 2708, 4486, 2790], "note": "no printed character at line 14: its ink is a smudge (zoom 14@0 shows irregular blobs, not type)", "by": "model:deepseek-v4p1-flash-1214"}
+]}

@@ -1,0 +1,411 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-404.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-404.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-404" HPOS="1235" VPOS="1148" WIDTH="3555" HEIGHT="5274"><TextLine ID="mz_2-404_l1" HPOS="1252" VPOS="1148" WIDTH="200" HEIGHT="139" BASELINE="1257 1243 1452 1235" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1426 1157 1382 1152 1339 1152 1326 1148 1252 1165 1257 1243 1257 1265 1348 1287 1352 1287 1356 1287 1452 1256 1452 1235 1447 1161 1434 1157 1426 1157"/>
+                        </Shape>
+                        <String CONTENT="738"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l2" HPOS="2410" VPOS="1174" WIDTH="1209" HEIGHT="104" BASELINE="2410 1243 3619 1243" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2414 1222 2410 1243 2410 1278 3619 1278 3619 1243 3619 1174 2445 1174 2414 1222"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l3" HPOS="1244" VPOS="1369" WIDTH="3537" HEIGHT="104" BASELINE="1248 1434 4781 1443" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 1434 1244 1464 4773 1473 4781 1443 4777 1378 1248 1369 1248 1434"/>
+                        </Shape>
+                        <String CONTENT="certain of the marriage-prohibitions among relatives by blood or affinity were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l4" HPOS="1252" VPOS="1503" WIDTH="3529" HEIGHT="91" BASELINE="1252 1560 4781 1560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 1560 1252 1594 4781 1594 4781 1560 4781 1503 1252 1503 1252 1560"/>
+                        </Shape>
+                        <String CONTENT="unknown in ancient times. Accepting the evolutionary theory in the develop-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l5" HPOS="1248" VPOS="1599" WIDTH="3533" HEIGHT="112" BASELINE="1252 1681 4781 1672" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 1681 1252 1711 4777 1707 4781 1672 4773 1616 1456 1599 1452 1599 1248 1620 1252 1681"/>
+                        </Shape>
+                        <String CONTENT="ment of marriage¹ and family relations, we may view the data contained in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l6" HPOS="1248" VPOS="1733" WIDTH="3533" HEIGHT="104" BASELINE="1252 1798 4781 1806" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 1798 1248 1824 4773 1837 4781 1806 4777 1741 1252 1733 1252 1798"/>
+                        </Shape>
+                        <String CONTENT="myths as reflections of the customs which were prevalent in earlier times;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l7" HPOS="1248" VPOS="1837" WIDTH="1223" HEIGHT="117" BASELINE="1248 1923 2471 1923" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 1923 1248 1954 2471 1954 2471 1923 2471 1858 2423 1837 2419 1837 2414 1837 2054 1858 2033 1841 2033 1837 2028 1837 2024 1837 1643 1837 1638 1837 1634 1837 1630 1837 1630 1841 1608 1863 1326 1863 1278 1837 1274 1837 1270 1837 1265 1837 1261 1837 1261 1841 1248 1854 1248 1923"/>
+                        </Shape>
+                        <String CONTENT="i. e., as historical material."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l8" HPOS="1460" VPOS="1954" WIDTH="3321" HEIGHT="121" BASELINE="1465 2045 4781 2032" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1465 2045 1465 2075 4777 2062 4781 2032 4773 1971 2579 1954 2575 1954 2570 1954 2497 1975 1504 1958 1500 1958 1495 1958 1491 1958 1460 1971 1465 2045"/>
+                        </Shape>
+                        <String CONTENT="Among the legendary tales of incestuous marriages, we find no episodes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l9" HPOS="1244" VPOS="2071" WIDTH="3537" HEIGHT="121" BASELINE="1248 2162 4781 2153" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 2162 1248 2192 4777 2184 4781 2153 4777 2097 4725 2071 4721 2071 4716 2071 4712 2071 4669 2093 4569 2071 4565 2071 4382 2093 2956 2075 2952 2075 2947 2075 2904 2097 2800 2075 2796 2075 2791 2075 2739 2097 2020 2075 2015 2075 1907 2097 1322 2075 1317 2075 1313 2075 1244 2097 1248 2162"/>
+                        </Shape>
+                        <String CONTENT="of cohabitation with a mother or daughter; i. e., with the first degree of blood-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l10" HPOS="1239" VPOS="2210" WIDTH="3538" HEIGHT="117" BASELINE="1244 2275 4777 2283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 2275 1239 2309 1265 2327 1270 2327 1274 2327 1278 2327 4773 2309 4777 2283 4773 2218 1244 2210 1244 2275"/>
+                        </Shape>
+                        <String CONTENT="relationship. In one myth² it is related how Iḷḷaˊ, wishing to find the sleeping-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l11" HPOS="1248" VPOS="2340" WIDTH="3533" HEIGHT="91" BASELINE="1248 2396 4781 2396" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 2396 1248 2431 4781 2431 4781 2396 4781 2340 1248 2340 1248 2396"/>
+                        </Shape>
+                        <String CONTENT="tent of his former wife, in order to prevent her cohabitation with another"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l12" HPOS="1244" VPOS="2444" WIDTH="3537" HEIGHT="108" BASELINE="1248 2513 4781 2522" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 2513 1244 2539 4773 2552 4781 2522 4777 2461 1248 2444 1248 2513"/>
+                        </Shape>
+                        <String CONTENT="husband, first came across his sister’s bed, then across that of his mother;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l13" HPOS="1239" VPOS="2556" WIDTH="3542" HEIGHT="139" BASELINE="1239 2639 4781 2639" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 2639 1239 2665 1604 2691 1608 2691 1612 2691 1699 2669 2154 2691 2158 2691 2163 2691 2223 2669 3056 2669 3134 2691 3138 2691 3143 2695 3338 2695 3338 2691 3342 2691 3346 2691 3372 2669 3481 2691 3485 2691 3489 2691 3494 2691 3528 2669 3637 2691 3641 2691 4781 2665 4781 2639 4781 2582 4612 2556 4608 2556 4504 2578 4252 2556 4248 2556 4244 2556 4192 2578 4105 2556 4101 2556 4096 2556 3984 2582 3511 2582 3437 2556 3433 2556 3429 2556 3424 2556 3368 2578 3199 2556 3195 2556 3060 2578 2969 2556 2965 2556 2960 2556 2956 2556 2904 2578 2796 2556 2791 2556 2787 2556 2731 2578 2601 2556 2596 2556 2592 2556 2497 2578 2341 2556 2336 2556 2215 2578 1239 2565 1239 2639"/>
+                        </Shape>
+                        <String CONTENT="and they cried out, “See what he is doing, he comes to his sister and to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l14" HPOS="1244" VPOS="2669" WIDTH="576" HEIGHT="134" BASELINE="1248 2756 1820 2747" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 2756 1248 2786 1768 2803 1773 2803 1777 2803 1820 2777 1820 2747 1807 2673 1382 2691 1261 2669 1257 2669 1252 2669 1248 2669 1248 2673 1244 2673 1248 2756"/>
+                        </Shape>
+                        <String CONTENT="his mother!”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l15" HPOS="1460" VPOS="2812" WIDTH="3326" HEIGHT="100" BASELINE="1460 2877 4786 2877" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1460 2877 1460 2912 4786 2912 4786 2877 4786 2816 1460 2812 1460 2877"/>
+                        </Shape>
+                        <String CONTENT="In the myths we find the episode of the marriage of Emeˊmqut and his"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l16" HPOS="1244" VPOS="2920" WIDTH="3542" HEIGHT="113" BASELINE="1244 2998 4786 2998" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 2998 1244 3033 4786 3033 4786 2998 4781 2920 1244 2933 1244 2998"/>
+                        </Shape>
+                        <String CONTENT="own sister,³ but the narrative censures such cohabitation. From the course of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l17" HPOS="1248" VPOS="3050" WIDTH="3533" HEIGHT="100" BASELINE="1252 3120 4781 3111" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 3120 1252 3150 4777 3141 4781 3111 4768 3050 1248 3055 1252 3120"/>
+                        </Shape>
+                        <String CONTENT="the narrative it is clear that the incest had not been premeditated. The sister"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l18" HPOS="1244" VPOS="3172" WIDTH="3537" HEIGHT="99" BASELINE="1248 3241 4781 3232" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 3241 1248 3271 4777 3263 4781 3232 4773 3172 1244 3172 1248 3241"/>
+                        </Shape>
+                        <String CONTENT="had grown up separately, and Emeˊmqut finds her by chance. But, even after"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l19" HPOS="1244" VPOS="3289" WIDTH="3537" HEIGHT="103" BASELINE="1248 3358 4781 3349" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 3358 1248 3388 4773 3392 4781 3349 4773 3293 1244 3289 1248 3358"/>
+                        </Shape>
+                        <String CONTENT="having learned that she is his sister, he insists on continuing the union;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l20" HPOS="1244" VPOS="3388" WIDTH="3537" HEIGHT="117" BASELINE="1248 3479 4781 3470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 3479 1248 3505 4777 3501 4781 3470 4777 3414 4677 3388 4673 3388 4669 3388 4664 3388 4621 3410 4591 3388 4586 3388 4582 3388 4578 3388 4573 3388 4521 3410 3728 3388 3723 3388 3719 3388 3667 3410 3619 3388 3615 3388 3611 3388 3606 3388 3602 3388 3572 3414 3390 3414 3238 3388 3234 3388 3134 3410 3078 3388 3073 3388 3069 3388 3065 3388 3000 3414 2843 3392 2839 3392 2835 3392 2774 3414 2618 3392 2614 3392 2609 3392 2557 3414 2354 3392 2349 3392 2345 3392 2254 3414 2054 3392 2050 3392 2046 3392 1998 3414 1807 3392 1803 3392 1690 3414 1565 3392 1560 3392 1556 3392 1491 3414 1330 3392 1326 3392 1322 3392 1244 3418 1248 3479"/>
+                        </Shape>
+                        <String CONTENT="while his sister Yiñea-ñeut is ashamed of it, and finds a way out of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l21" HPOS="1244" VPOS="3531" WIDTH="3537" HEIGHT="121" BASELINE="1248 3600 4781 3587" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 3600 1248 3631 2089 3652 2093 3652 2202 3631 2297 3652 2302 3652 2306 3652 2310 3652 2358 3631 2414 3652 2419 3652 2423 3652 2869 3648 2874 3648 2878 3648 2908 3626 3060 3648 3065 3648 3273 3626 3437 3648 3442 3648 3667 3622 3875 3622 3906 3644 3910 3644 3914 3644 3919 3644 4777 3622 4781 3587 4768 3531 1244 3540 1248 3600"/>
+                        </Shape>
+                        <String CONTENT="unnatural marriage by persuading another woman to exchange husbands"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l22" HPOS="1244" VPOS="3626" WIDTH="433" HEIGHT="122" BASELINE="1248 3709 1677 3717" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 3709 1244 3739 1669 3748 1677 3717 1673 3657 1500 3631 1495 3631 1491 3631 1486 3631 1460 3652 1426 3626 1421 3626 1417 3626 1413 3626 1248 3644 1248 3709"/>
+                        </Shape>
+                        <String CONTENT="with her."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l23" HPOS="1460" VPOS="3778" WIDTH="3321" HEIGHT="113" BASELINE="1460 3834 4781 3834" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1460 3834 1460 3860 2380 3886 2384 3886 2388 3886 2445 3865 2566 3886 2570 3886 2908 3865 2973 3886 2978 3886 2982 3891 3264 3891 3264 3886 3268 3886 3273 3886 3299 3865 3411 3886 3416 3886 3541 3865 3602 3886 3606 3886 3611 3886 3771 3865 4682 3886 4686 3886 4690 3886 4781 3860 4781 3834 4781 3778 1460 3778 1460 3834"/>
+                        </Shape>
+                        <String CONTENT="On the other hand, marriages among male and female cousins occur"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l24" HPOS="1239" VPOS="3873" WIDTH="3542" HEIGHT="113" BASELINE="1244 3956 4781 3947" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 3956 1244 3986 4777 3977 4781 3947 4773 3891 1361 3873 1356 3873 1239 3895 1244 3956"/>
+                        </Shape>
+                        <String CONTENT="quite frequently in the tales.⁴ These marriages meet with no reproaches"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l25" HPOS="1239" VPOS="3995" WIDTH="3542" HEIGHT="113" BASELINE="1244 4077 4781 4068" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 4077 1244 4108 4777 4099 4781 4068 4773 4012 1265 3995 1261 3995 1257 3995 1252 3995 1252 3999 1239 4008 1244 4077"/>
+                        </Shape>
+                        <String CONTENT="from anybody. In only one story⁵ does Creator explain his decision to make"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l26" HPOS="1244" VPOS="4125" WIDTH="3537" HEIGHT="104" BASELINE="1244 4194 4781 4194" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 4194 1244 4229 4777 4229 4781 4194 4777 4134 1244 4125 1244 4194"/>
+                        </Shape>
+                        <String CONTENT="his children marry the children of his sister by the absence of other people"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l27" HPOS="1239" VPOS="4233" WIDTH="3117" HEIGHT="113" BASELINE="1244 4316 4356 4307" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 4316 1244 4346 4352 4342 4356 4307 4348 4251 1491 4233 1486 4233 1239 4255 1244 4316"/>
+                        </Shape>
+                        <String CONTENT="near by. This is, as it were, an excuse for his violation of taboos."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l28" HPOS="1456" VPOS="4372" WIDTH="3321" HEIGHT="95" BASELINE="1456 4433 4777 4433" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 4433 1456 4467 4777 4467 4777 4433 4777 4372 1456 4372 1456 4433"/>
+                        </Shape>
+                        <String CONTENT="Of other cases of cohabitation between relatives which are now adays for-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l29" HPOS="1235" VPOS="4463" WIDTH="3555" HEIGHT="126" BASELINE="1239 4558 4790 4545" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 4558 1239 4589 4786 4576 4790 4545 4781 4489 4452 4463 4447 4463 4213 4485 4161 4463 4157 4463 4153 4463 4036 4485 3988 4463 3984 4463 3979 4463 3771 4485 3710 4463 3706 4463 3702 4463 3697 4463 3593 4489 3424 4467 3420 4467 3117 4489 3065 4467 3060 4467 3056 4467 2947 4489 2856 4467 2852 4467 2848 4467 2640 4489 2536 4467 2531 4467 2341 4493 2193 4472 2189 4472 1235 4489 1239 4558"/>
+                        </Shape>
+                        <String CONTENT="bidden, we find further, in the myths, the marriage of two brothers with two"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l30" HPOS="1244" VPOS="4615" WIDTH="3537" HEIGHT="91" BASELINE="1244 4675 4781 4675" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 4675 1244 4706 4777 4706 4781 4675 4777 4615 1244 4615 1244 4675"/>
+                        </Shape>
+                        <String CONTENT="cousins. Thus the two brothers Kalat marry, one a sister of Emeˊmqut, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l31" HPOS="1239" VPOS="4701" WIDTH="3538" HEIGHT="130" BASELINE="1244 4797 4777 4784" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 4797 1244 4831 4773 4818 4777 4784 4768 4727 4486 4701 4482 4701 4478 4701 4473 4701 4443 4727 3910 4727 3849 4701 3845 4701 3841 4701 3728 4723 3650 4701 3645 4701 3641 4701 3637 4701 3580 4727 3459 4706 3455 4706 3450 4706 3377 4732 3069 4732 3013 4706 3008 4706 3004 4706 2826 4727 2796 4706 2791 4706 2787 4706 2592 4706 2588 4706 2375 4732 2332 4710 2328 4710 2323 4710 2089 4732 1903 4710 1898 4710 1894 4710 1825 4732 1781 4710 1777 4710 1339 4710 1335 4710 1330 4710 1239 4736 1244 4797"/>
+                        </Shape>
+                        <String CONTENT="other Kɪluˊ’s sister; and two brothers from the Bear-People marry, one Yiñea-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l32" HPOS="1239" VPOS="4827" WIDTH="1782" HEIGHT="134" BASELINE="1244 4914 3021 4901" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 4914 1244 4944 2180 4961 2184 4961 2189 4961 2193 4961 2219 4940 2349 4961 2354 4961 2358 4961 2362 4961 2362 4957 2384 4940 2921 4957 2926 4957 2930 4957 3021 4931 3021 4901 3008 4827 1751 4849 1270 4831 1265 4831 1261 4831 1257 4831 1239 4844 1244 4914"/>
+                        </Shape>
+                        <String CONTENT="ñeut; and the other, her cousin Kɪluˊ.⁶"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l33" HPOS="1460" VPOS="4961" WIDTH="3330" HEIGHT="104" BASELINE="1460 5031 4790 5031" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1460 5031 1460 5065 4790 5065 4790 5031 4786 4961 1460 4961 1460 5031"/>
+                        </Shape>
+                        <String CONTENT="It may therefore be supposed that certain marriage-prohibitions are of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l34" HPOS="1239" VPOS="5087" WIDTH="3538" HEIGHT="100" BASELINE="1239 5152 4777 5152" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 5152 1239 5187 4773 5187 4777 5152 4773 5087 1239 5087 1239 5152"/>
+                        </Shape>
+                        <String CONTENT="later origin than the myths, and that formerly these prohibitions were limited"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l35" HPOS="1244" VPOS="5187" WIDTH="3529" HEIGHT="117" BASELINE="1248 5273 4773 5265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 5273 1248 5304 4768 5295 4773 5265 4764 5208 3008 5187 3004 5187 3000 5187 2939 5208 1278 5191 1274 5191 1270 5191 1265 5191 1244 5204 1248 5273"/>
+                        </Shape>
+                        <String CONTENT="to a smaller group of relations by blood and affinity than they are now."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l36" HPOS="1244" VPOS="5321" WIDTH="3533" HEIGHT="104" BASELINE="1248 5390 4777 5382" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 5390 1248 5425 4773 5416 4777 5382 4764 5321 1244 5321 1248 5390"/>
+                        </Shape>
+                        <String CONTENT="Similar contradictions might result if these traditions had been borrowed and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l37" HPOS="1239" VPOS="5425" WIDTH="3291" HEIGHT="117" BASELINE="1244 5512 4530 5503" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 5512 1244 5542 4526 5533 4530 5503 4521 5447 2887 5425 2882 5425 2761 5447 1534 5429 1530 5429 1239 5451 1244 5512"/>
+                        </Shape>
+                        <String CONTENT="were told without those changes which correspond to the local customs."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l38" HPOS="1452" VPOS="5568" WIDTH="3329" HEIGHT="100" BASELINE="1456 5633 4781 5624" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 5633 1456 5668 4777 5659 4781 5624 4773 5568 1452 5568 1456 5633"/>
+                        </Shape>
+                        <String CONTENT="Even now, in distant localities, the same prohibitions are not observed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l39" HPOS="1235" VPOS="5668" WIDTH="3542" HEIGHT="121" BASELINE="1239 5754 4777 5741" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 5754 1239 5789 4773 5776 4777 5741 4768 5685 2419 5668 2414 5668 2410 5668 2332 5689 1274 5672 1270 5672 1265 5672 1261 5672 1235 5685 1239 5754"/>
+                        </Shape>
+                        <String CONTENT="throughout. In some localities, cases are met with in which individual persons"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l40" HPOS="1235" VPOS="5789" WIDTH="3542" HEIGHT="139" BASELINE="1239 5876 4777 5863" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4764 5802 2419 5789 2414 5789 2289 5811 1591 5793 1586 5793 1235 5815 1239 5876 1239 5906 1764 5928 1768 5928 1933 5906 2007 5928 2011 5928 2015 5928 2280 5906 2371 5928 2375 5928 2380 5928 2622 5902 3533 5923 3537 5923 3676 5897 4040 5919 4044 5919 4174 5897 4200 5919 4205 5919 4209 5919 4213 5923 4699 5923 4699 5919 4703 5919 4777 5893 4777 5863 4768 5811 4764 5802"/>
+                        </Shape>
+                        <String CONTENT="act contrary to public opinion and custom. Thus, in the village Kamenskoye"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l41" HPOS="1447" VPOS="6071" WIDTH="3330" HEIGHT="95" BASELINE="1447 6123 4777 6123" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 6123 1447 6166 4777 6166 4777 6123 4777 6071 1447 6071 1447 6123"/>
+                        </Shape>
+                        <String CONTENT="¹ In speaking of the evolution of marriage, I do not mean to say that all tribes have passed through the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l42" HPOS="1235" VPOS="6144" WIDTH="1322" HEIGHT="100" BASELINE="1239 6201 2557 6209" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1239 6201 1235 6235 2549 6244 2557 6209 2553 6153 1239 6144 1239 6201"/>
+                        </Shape>
+                        <String CONTENT="same successive stages in this development."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l43" HPOS="1443" VPOS="6218" WIDTH="672" HEIGHT="100" BASELINE="1447 6274 2115 6287" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 6274 1443 6305 2106 6318 2115 6287 2111 6231 1447 6218 1447 6274"/>
+                        </Shape>
+                        <String CONTENT="² See Part I, p. 202."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l44" HPOS="2458" VPOS="6218" WIDTH="862" HEIGHT="117" BASELINE="2462 6274 3320 6287" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2462 6274 2458 6305 2748 6335 2752 6335 3316 6318 3320 6287 3316 6231 2462 6218 2462 6274"/>
+                        </Shape>
+                        <String CONTENT="³ Ibid., pp. 156, 160, 225."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l45" HPOS="3628" VPOS="6222" WIDTH="924" HEIGHT="122" BASELINE="3632 6283 4552 6292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3632 6283 3628 6313 3815 6339 3819 6339 4088 6322 4131 6344 4135 6344 4140 6344 4547 6322 4552 6292 4547 6231 3632 6222 3632 6283"/>
+                        </Shape>
+                        <String CONTENT="⁴ Ibid., I, pp. 150, 294, 297."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-404_l47" HPOS="1443" VPOS="6300" WIDTH="555" HEIGHT="117" BASELINE="1447 6361 1998 6365" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 6361 1443 6391 1643 6417 1647 6417 1994 6396 1998 6365 1994 6305 1447 6300 1447 6361"/>
+                        </Shape>
+                        <String CONTENT="⁵ Ibid., I, p. 139."/>
+                    </TextLine>
+
+                <TextLine ID="mz_2-404_l46" HPOS="2700" VPOS="6296" WIDTH="555" HEIGHT="126" BASELINE="2705 6352 3255 6370" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2705 6352 2700 6387 2978 6422 2982 6422 3251 6404 3255 6370 3251 6313 2705 6296 2705 6352"/>
+                        </Shape>
+                        <String CONTENT="⁶ Ibid., I, p. 150."/>
+                    </TextLine>
+
+                    
+                    </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -1,0 +1,339 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-1-065.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-1-065.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+                <TextBlock ID="text_1-065" HPOS="1241" VPOS="1637" WIDTH="3554" HEIGHT="4829"><TextLine ID="mz_1-065_l1" HPOS="1875" VPOS="1637" WIDTH="2270" HEIGHT="129" BASELINE="1875 1733 4145 1733" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4125 1666 4108 1654 4037 1637 4033 1637 3770 1658 3750 1641 3750 1637 3745 1637 3741 1637 3504 1637 3500 1637 3495 1637 3491 1637 3491 1641 3470 1658 3325 1637 3320 1637 3220 1658 3075 1637 3070 1637 3066 1637 3062 1637 3062 1641 3045 1654 3025 1637 3020 1637 3016 1637 3012 1637 3008 1637 2937 1658 2275 1637 2270 1637 2266 1637 2262 1637 2262 1641 2241 1662 2037 1662 1912 1637 1908 1637 1904 1637 1875 1712 1875 1733 1875 1766 4145 1766 4145 1733 4145 1662 4125 1654 4125 1666"/>
+                        </Shape>
+                        <String CONTENT="IV. — SHAMANISM AND INCANTATIONS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l2" HPOS="2737" VPOS="1875" WIDTH="558" HEIGHT="116" BASELINE="2741 1962 3295 1954" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2741 1962 2741 1991 3295 1983 3295 1954 3287 1895 2762 1875 2758 1875 2754 1875 2750 1875 2750 1879 2745 1879 2737 1883 2741 1962"/>
+                        </Shape>
+                        <String CONTENT="SHAMANISM."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l3" HPOS="1450" VPOS="2120" WIDTH="3320" HEIGHT="109" BASELINE="1454 2187 3629 2179 4770 2195" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4741 2129 4700 2125 4658 2125 4616 2120 4575 2120 1454 2120 1454 2187 1450 2212 4762 2229 4770 2195 4766 2129 4741 2129"/>
+                        </Shape>
+                        <String CONTENT="GENERAL REMARKS. — Shamanism may be defined as the art of influencing,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l4" HPOS="1245" VPOS="2220" WIDTH="3534" HEIGHT="138" BASELINE="1250 2312 4779 2304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 2312 1250 2337 2666 2358 2670 2358 2675 2358 2679 2358 2708 2337 4066 2354 4070 2354 4258 2333 4483 2354 4487 2354 4625 2333 4737 2354 4741 2354 4745 2354 4750 2354 4779 2329 4779 2304 4770 2245 4600 2245 4570 2220 4566 2220 4562 2220 4558 2220 4554 2220 4500 2241 4362 2220 4358 2220 4241 2241 4166 2220 4162 2220 4158 2220 4154 2220 4091 2241 3804 2220 3800 2220 3795 2220 3729 2241 3312 2220 3308 2220 2950 2245 2791 2225 2787 2225 2783 2225 2708 2245 2579 2225 2575 2225 2395 2245 2241 2225 2237 2225 1245 2237 1250 2312"/>
+                        </Shape>
+                        <String CONTENT="by the help of guardian spirits, the course of events. Among the Koryak we"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l5" HPOS="1245" VPOS="2345" WIDTH="3530" HEIGHT="117" BASELINE="1250 2429 4775 2416" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 2429 1250 2462 4770 2450 4775 2416 4766 2350 1533 2345 1529 2345 1245 2366 1250 2429"/>
+                        </Shape>
+                        <String CONTENT="may distinguish professional shamanism and family shamanism. Professional"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l6" HPOS="1241" VPOS="2466" WIDTH="3534" HEIGHT="113" BASELINE="1245 2550 4775 2537" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 2550 1245 2579 4770 2566 4775 2537 4766 2479 1300 2466 1295 2466 1291 2466 1241 2483 1245 2550"/>
+                        </Shape>
+                        <String CONTENT="shamans are those who are inspired by special spirits. Their opportunities for"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l7" HPOS="1241" VPOS="2600" WIDTH="3534" HEIGHT="116" BASELINE="1245 2658 4775 2666" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 2658 1241 2687 1279 2712 1283 2712 1287 2712 1291 2712 2779 2691 4358 2716 4362 2716 4770 2691 4775 2666 4770 2608 1245 2600 1245 2658"/>
+                        </Shape>
+                        <String CONTENT="displaying their powers are not limited to a certain group of people. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l8" HPOS="1250" VPOS="2704" WIDTH="3525" HEIGHT="112" BASELINE="1250 2787 4775 2787" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 2787 1250 2816 4775 2816 4775 2787 4775 2729 4666 2704 4662 2704 4658 2704 4570 2725 3766 2704 3762 2704 3650 2725 3579 2704 3575 2704 3570 2704 3566 2704 3525 2725 3345 2704 3341 2704 3233 2725 3120 2704 3116 2704 3112 2704 3041 2725 2966 2704 2962 2704 2958 2704 2954 2704 2908 2725 2733 2704 2729 2704 2600 2725 2487 2704 2483 2704 2479 2704 2475 2704 2445 2729 2170 2729 2012 2704 2008 2704 2004 2704 1950 2725 1816 2704 1812 2704 1808 2704 1762 2729 1250 2729 1250 2787"/>
+                        </Shape>
+                        <String CONTENT="more powerful they are, the wider is the circle in which they can practise"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l9" HPOS="1245" VPOS="2820" WIDTH="3534" HEIGHT="117" BASELINE="1250 2912 4779 2904" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 2912 1250 2937 4775 2929 4779 2904 4770 2845 4591 2820 4587 2820 4491 2841 4391 2820 4387 2820 3908 2841 3741 2820 3737 2820 3733 2820 3675 2841 3562 2820 3558 2820 3554 2820 3495 2841 3470 2820 3466 2820 3462 2820 3220 2820 3216 2820 2837 2845 2733 2825 2729 2825 2725 2825 2662 2845 1791 2825 1787 2825 1666 2845 1641 2825 1637 2825 1633 2825 1629 2825 1470 2845 1291 2825 1287 2825 1283 2825 1279 2825 1245 2841 1250 2912"/>
+                        </Shape>
+                        <String CONTENT="their art. Family shamanism is connected with the domestic hearth, whose"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l10" HPOS="1245" VPOS="2937" WIDTH="3525" HEIGHT="121" BASELINE="1250 3033 4770 3020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 3033 1250 3058 4766 3050 4770 3020 4762 2962 4641 2937 4637 2937 4633 2937 4583 2958 4383 2937 4379 2937 4195 2958 4029 2937 4025 2937 3920 2958 3887 2937 3883 2937 3879 2937 3875 2937 3766 2958 3666 2937 3662 2937 3658 2937 3587 2962 3462 2941 3458 2941 3454 2941 3391 2962 3091 2941 3087 2941 3083 2941 3012 2962 2758 2941 2754 2941 2750 2941 2695 2962 2516 2941 2512 2941 2508 2941 2412 2966 1370 2945 1366 2945 1245 2970 1250 3033"/>
+                        </Shape>
+                        <String CONTENT="welfare is under its care. The family shaman has charge of the celebration"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l11" HPOS="1241" VPOS="3058" WIDTH="3534" HEIGHT="121" BASELINE="1245 3145 4775 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 3145 1245 3179 4770 3170 4775 3137 4762 3075 4350 3079 4308 3058 4304 3058 4300 3058 4204 3079 4150 3058 4145 3058 4141 3058 4137 3058 4095 3079 4041 3058 4037 3058 4033 3058 4029 3058 4025 3058 4000 3079 3950 3058 3945 3058 3941 3058 3633 3079 3429 3058 3425 3058 3245 3079 3179 3058 3175 3058 3170 3058 2987 3083 2545 3062 2541 3062 2537 3062 2533 3062 2500 3087 2220 3087 2166 3062 2162 3062 2158 3062 2050 3083 2016 3062 2012 3062 2008 3062 1716 3062 1712 3062 1708 3062 1662 3083 1612 3062 1608 3062 1329 3062 1325 3062 1320 3062 1241 3087 1245 3145"/>
+                        </Shape>
+                        <String CONTENT="of family festivals, rites, sacrificial ceremonies, of the use of their charms and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l12" HPOS="1245" VPOS="3187" WIDTH="3534" HEIGHT="117" BASELINE="1250 3270 4779 3262" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 3270 1250 3304 4775 3295 4779 3262 4770 3204 1433 3187 1429 3187 1245 3208 1250 3270"/>
+                        </Shape>
+                        <String CONTENT="amulets, and of their incantations. Some women possess, besides the knowledge"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l13" HPOS="1245" VPOS="3304" WIDTH="3538" HEIGHT="116" BASELINE="1245 3383 4783 3383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 3383 1245 3420 4783 3420 4783 3383 4779 3312 4258 3325 4212 3304 4208 3304 3912 3304 3908 3304 3670 3325 3554 3304 3550 3304 3450 3325 3300 3304 3295 3304 3291 3304 3287 3304 3250 3329 2887 3329 2633 3304 2629 3304 2625 3304 2620 3304 2591 3329 2233 3329 2050 3304 2045 3304 1820 3325 1750 3304 1745 3304 1741 3304 1491 3325 1333 3304 1329 3304 1325 3304 1245 3325 1245 3383"/>
+                        </Shape>
+                        <String CONTENT="of incantations which are a family secret, that of a considerable number of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l14" HPOS="1241" VPOS="3420" WIDTH="3538" HEIGHT="121" BASELINE="1245 3512 4779 3504" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 3512 1245 3541 4775 3533 4779 3504 4770 3445 3687 3420 3683 3420 3579 3441 3454 3420 3450 3420 3283 3441 3212 3420 3208 3420 3204 3420 2945 3445 2829 3425 2825 3425 2058 3445 1883 3425 1879 3425 1633 3445 1554 3425 1550 3425 1545 3425 1541 3425 1495 3445 1341 3425 1337 3425 1333 3425 1241 3450 1245 3512"/>
+                        </Shape>
+                        <String CONTENT="other incantations, which they make use of outside of the family circle for a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l15" HPOS="1241" VPOS="3541" WIDTH="617" HEIGHT="121" BASELINE="1245 3625 1858 3633" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 3625 1241 3654 1850 3662 1858 3633 1854 3570 1687 3545 1683 3545 1570 3566 1533 3541 1529 3541 1525 3541 1520 3541 1245 3558 1245 3625"/>
+                        </Shape>
+                        <String CONTENT="consideration."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l16" HPOS="1454" VPOS="3658" WIDTH="3341" HEIGHT="117" BASELINE="1458 3750 4795 3741" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1458 3750 1458 3775 4795 3766 4795 3741 4791 3683 4704 3658 4700 3658 4695 3658 4562 3679 4529 3658 4525 3658 4520 3658 4516 3658 4333 3679 4275 3658 4270 3658 4266 3658 4079 3679 3945 3658 3941 3658 3937 3658 3875 3679 3604 3658 3600 3658 3595 3658 3537 3679 3487 3658 3483 3658 3479 3658 3345 3679 3133 3658 3129 3658 3125 3658 3029 3683 2837 3662 2833 3662 2700 3683 2179 3662 2175 3662 2170 3662 2083 3683 1454 3679 1458 3750"/>
+                        </Shape>
+                        <String CONTENT="PROFESSIONAL SHAMANS. — The professional shaman is called eñeˊñalaᵋn"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l17" HPOS="1241" VPOS="3779" WIDTH="3534" HEIGHT="121" BASELINE="1245 3870 4775 3862" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 3870 1245 3900 4770 3895 4775 3862 4766 3804 3550 3779 3545 3779 3541 3779 3500 3800 3308 3779 3304 3779 3120 3800 3020 3779 3016 3779 3012 3779 3008 3779 2983 3804 2904 3783 2900 3783 2895 3783 1600 3804 1533 3783 1529 3783 1525 3783 1520 3783 1470 3804 1279 3783 1275 3783 1270 3783 1266 3783 1241 3800 1245 3870"/>
+                        </Shape>
+                        <String CONTENT="(that is, a man inspired by spirits), from eˊñeñ (“shaman’s spirit”).¹ Every"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l18" HPOS="1241" VPOS="3908" WIDTH="3534" HEIGHT="112" BASELINE="1245 3995 4775 3983" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 3995 1245 4020 4770 4008 4775 3983 4766 3920 1300 3908 1295 3908 1291 3908 1241 3925 1245 3995"/>
+                        </Shape>
+                        <String CONTENT="shaman has his own guardian spirits, that help him in his struggle with the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l19" HPOS="1241" VPOS="4016" WIDTH="3534" HEIGHT="125" BASELINE="1245 4108 4775 4095" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 4108 1245 4141 4770 4129 4775 4095 4770 4041 4679 4016 4675 4016 4670 4016 4666 4016 4662 4016 4625 4041 4383 4041 4337 4016 4333 4016 4329 4016 4216 4037 4162 4016 4158 4016 4154 4016 4150 4016 4087 4037 4033 4016 4029 4016 4025 4016 3562 4041 3529 4020 3525 4020 3520 4020 3516 4020 3512 4020 3458 4041 2670 4020 2666 4020 2662 4020 2575 4041 2458 4020 2454 4020 2450 4020 2445 4020 2412 4045 2362 4025 2358 4025 2354 4025 2350 4025 2287 4045 2020 4025 2016 4025 1887 4045 1841 4025 1837 4025 1287 4025 1283 4025 1279 4025 1275 4025 1241 4041 1245 4108"/>
+                        </Shape>
+                        <String CONTENT="disease-inflicting kalau, in his rivalry with other shamans, and also in attacks"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l20" HPOS="1241" VPOS="4137" WIDTH="3534" HEIGHT="125" BASELINE="1245 4233 4775 4220" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 4233 1245 4262 4770 4250 4775 4220 4770 4158 4741 4137 4737 4137 4733 4137 4729 4137 4725 4137 4641 4158 4379 4137 4375 4137 4187 4158 4079 4137 4075 4137 4070 4137 4004 4158 3908 4137 3904 4137 3900 4137 3820 4158 3754 4137 3750 4137 3745 4137 3566 4162 2845 4141 2841 4141 2520 4162 2420 4141 2416 4141 2412 4141 2408 4141 2375 4166 2258 4145 2254 4145 1650 4166 1516 4145 1512 4145 1508 4145 1504 4145 1470 4170 1241 4170 1245 4233"/>
+                        </Shape>
+                        <String CONTENT="upon his enemies. The shaman spirits usually appear in the form of animals"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l21" HPOS="1245" VPOS="4287" WIDTH="3525" HEIGHT="100" BASELINE="1245 4350 4770 4350" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 4350 1245 4375 4766 4387 4770 4350 4770 4287 1245 4287 1245 4350"/>
+                        </Shape>
+                        <String CONTENT="or birds. The most common guardian spirits are the wolf, the bear, the raven,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l22" HPOS="1241" VPOS="4379" WIDTH="3534" HEIGHT="121" BASELINE="1245 4470 4775 4462" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 4470 1245 4500 4770 4491 4775 4462 4766 4404 4637 4379 4633 4379 4629 4379 4570 4400 4133 4379 4129 4379 3908 4400 3729 4379 3725 4379 3720 4379 3716 4379 3683 4404 3320 4404 3216 4379 3212 4379 3004 4404 2933 4383 2929 4383 2925 4383 2200 4404 2112 4383 2108 4383 2104 4383 2100 4383 2095 4383 2066 4404 2004 4383 2000 4383 1995 4383 1829 4404 1729 4383 1725 4383 1400 4404 1291 4383 1287 4383 1283 4383 1279 4383 1241 4400 1245 4470"/>
+                        </Shape>
+                        <String CONTENT="the sea-gull, and the eagle. Nobody can become a shaman of his own free"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l23" HPOS="1250" VPOS="4495" WIDTH="3520" HEIGHT="130" BASELINE="1254 4595 4770 4575" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 4595 1254 4625 4766 4604 4770 4575 4762 4520 4466 4495 4462 4495 4279 4516 4225 4495 4220 4495 4216 4495 4212 4495 4208 4495 4175 4516 4125 4495 4120 4495 4116 4495 4112 4495 4033 4520 3666 4500 3662 4500 3658 4500 3654 4500 3625 4520 3187 4504 3183 4504 3179 4504 3175 4504 3145 4529 2566 4529 2395 4508 2391 4508 2387 4508 2341 4529 2225 4508 2220 4508 2058 4529 1958 4508 1954 4508 1783 4533 1325 4512 1320 4512 1316 4512 1250 4537 1254 4595"/>
+                        </Shape>
+                        <String CONTENT="will. The spirits enter into any person they may choose, and force him to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l24" HPOS="1241" VPOS="4645" WIDTH="3529" HEIGHT="100" BASELINE="1245 4712 4770 4704" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 4712 1245 4741 4762 4745 4770 4704 4762 4645 1241 4645 1245 4712"/>
+                        </Shape>
+                        <String CONTENT="become their servant. Those that become shamans are usually nervous young"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l25" HPOS="1241" VPOS="4737" WIDTH="3525" HEIGHT="125" BASELINE="1245 4833 4766 4816" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 4833 1245 4862 4762 4845 4766 4816 4758 4758 3987 4737 3983 4737 3875 4758 2279 4745 2275 4745 1241 4770 1245 4833"/>
+                        </Shape>
+                        <String CONTENT="men subject to hysterical fits, by means of which the spirits express their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l26" HPOS="1241" VPOS="4866" WIDTH="3534" HEIGHT="117" BASELINE="1245 4950 4775 4941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 4950 1245 4983 4770 4975 4775 4941 4766 4883 1287 4866 1283 4866 1279 4866 1241 4883 1245 4950"/>
+                        </Shape>
+                        <String CONTENT="demand that the young man should consecrate himself to the service of shamanism."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l27" HPOS="1250" VPOS="5000" WIDTH="3525" HEIGHT="100" BASELINE="1250 5066 4775 5066" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 5066 1250 5100 4775 5100 4775 5066 4775 5008 1250 5000 1250 5066"/>
+                        </Shape>
+                        <String CONTENT="I was told that people about to become shamans have fits of wild paroxysm"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l28" HPOS="1241" VPOS="5095" WIDTH="3534" HEIGHT="130" BASELINE="1245 5195 4775 5179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 5195 1245 5225 4770 5208 4775 5179 4770 5120 4725 5095 4720 5095 4716 5095 4712 5095 4708 5095 4683 5116 4633 5095 4629 5095 4625 5095 4620 5095 4570 5116 4483 5095 4479 5095 4475 5095 4258 5116 4033 5095 4029 5095 4025 5095 3954 5116 3691 5100 3687 5100 3683 5100 3679 5100 3650 5120 2900 5104 2895 5104 2891 5104 2845 5125 2266 5104 2262 5104 2104 5129 1304 5108 1300 5108 1295 5108 1241 5129 1245 5195"/>
+                        </Shape>
+                        <String CONTENT="alternating with a condition of complete exhaustion. They will lie motionless"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l29" HPOS="1241" VPOS="5216" WIDTH="3534" HEIGHT="125" BASELINE="1245 5316 4775 5300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 5316 1245 5341 4770 5325 4775 5300 4766 5241 4658 5216 4654 5216 4650 5216 4600 5237 3962 5216 3958 5216 3954 5216 3883 5241 3804 5220 3800 5220 3795 5220 3466 5241 3437 5220 3433 5220 3429 5220 3175 5220 3170 5220 3166 5220 3116 5241 2875 5225 2870 5225 2754 5245 2350 5225 2345 5225 2341 5225 2275 5245 2070 5229 2066 5229 2062 5229 2058 5229 2025 5250 1804 5229 1800 5229 1795 5229 1791 5229 1762 5254 1400 5254 1275 5229 1270 5229 1266 5229 1262 5229 1241 5245 1245 5316"/>
+                        </Shape>
+                        <String CONTENT="for two or three days without partaking of food or drink. Finally they retire"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l30" HPOS="1241" VPOS="5337" WIDTH="3529" HEIGHT="125" BASELINE="1245 5429 4770 5416" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 5429 1245 5462 4766 5450 4770 5416 4762 5358 3595 5337 3591 5337 3587 5337 3583 5337 3550 5358 2483 5341 2479 5341 2475 5341 2408 5362 1445 5345 1441 5345 1241 5366 1245 5429"/>
+                        </Shape>
+                        <String CONTENT="to the wilderness, where they spend their time enduring hunger and cold in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l31" HPOS="1241" VPOS="5458" WIDTH="3529" HEIGHT="137" BASELINE="1245 5550 4770 5537" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 5550 1245 5575 1916 5595 1920 5595 2083 5575 2170 5595 2175 5595 2179 5595 3070 5570 3370 5591 3375 5591 3379 5591 3383 5591 3416 5570 4225 5587 4229 5587 4233 5587 4295 5566 4320 5587 4325 5587 4329 5587 4333 5591 4600 5591 4600 5587 4604 5587 4645 5566 4725 5587 4729 5587 4733 5587 4737 5587 4741 5587 4770 5562 4770 5537 4762 5483 4112 5458 4108 5458 3979 5479 3866 5458 3862 5458 3858 5458 3775 5479 3595 5458 3591 5458 3587 5458 3479 5483 2850 5462 2845 5462 2841 5462 2758 5483 2641 5462 2637 5462 2633 5462 2570 5483 2420 5462 2416 5462 2412 5462 2312 5487 2133 5466 2129 5466 2125 5466 2120 5466 2083 5491 1504 5491 1375 5466 1370 5466 1241 5491 1245 5550"/>
+                        </Shape>
+                        <String CONTENT="order to prepare themselves for their calling. There the spirits appear to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l32" HPOS="1245" VPOS="5575" WIDTH="3530" HEIGHT="129" BASELINE="1250 5675 4775 5654" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 5675 1250 5704 4770 5687 4775 5654 4766 5595 4258 5575 4254 5575 4250 5575 4245 5575 4212 5595 3933 5579 3929 5579 3925 5579 3920 5579 3891 5604 3629 5604 3475 5579 3470 5579 3350 5604 2866 5583 2862 5583 2858 5583 2783 5604 2570 5587 2566 5587 2437 5608 2358 5587 2354 5587 2350 5587 2162 5608 1970 5587 1966 5587 1962 5587 1958 5587 1933 5612 1887 5591 1883 5591 1879 5591 1608 5612 1525 5591 1520 5591 1516 5591 1512 5591 1508 5591 1479 5612 1283 5591 1279 5591 1275 5591 1270 5591 1245 5608 1250 5675"/>
+                        </Shape>
+                        <String CONTENT="them in visible form, endow them with power, and instruct them. The second"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l33" HPOS="1245" VPOS="5695" WIDTH="3530" HEIGHT="142" BASELINE="1250 5795 4775 5775" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1250 5795 1250 5816 1945 5837 1950 5837 2829 5812 3033 5833 3037 5833 3041 5833 3045 5833 3079 5812 3216 5833 3220 5833 3375 5808 3675 5808 3708 5829 3712 5829 3716 5829 3720 5829 3879 5808 3908 5829 3912 5829 3916 5829 3920 5829 4062 5808 4775 5808 4775 5775 4766 5716 4091 5695 4087 5695 4083 5695 4079 5695 4054 5716 3395 5700 3391 5700 3387 5700 3383 5700 3350 5720 1320 5712 1316 5712 1312 5712 1245 5733 1250 5795"/>
+                        </Shape>
+                        <String CONTENT="of the two shamans of whom I shall speak below told me how the spirits"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l34" HPOS="1241" VPOS="5816" WIDTH="3525" HEIGHT="134" BASELINE="1245 5916 4766 5900" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1245 5916 1245 5945 4758 5950 4766 5900 4758 5841 3945 5816 3941 5816 3800 5841 3770 5820 3766 5820 3762 5820 3758 5820 3304 5841 3070 5820 3066 5820 3062 5820 3012 5841 2675 5825 2670 5825 2350 5845 2150 5825 2145 5825 2141 5825 2137 5825 2104 5850 1333 5829 1329 5829 1325 5829 1241 5854 1245 5916"/>
+                        </Shape>
+                        <String CONTENT="of the wolf, raven, bear, sea-gull, and plover, appeared to him in the desert,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l35" HPOS="1254" VPOS="5941" WIDTH="3512" HEIGHT="117" BASELINE="1258 6033 4766 6020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1258 6033 1258 6058 4766 6045 4766 6020 4758 5962 3595 5941 3591 5941 3587 5941 3504 5962 1437 5950 1433 5950 1254 5970 1258 6033"/>
+                        </Shape>
+                        <String CONTENT="— now in the form of men, now in that of animals, — and commanded him"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l36" HPOS="1254" VPOS="6095" WIDTH="1483" HEIGHT="88" BASELINE="1254 6154 2737 6154" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1254 6154 1254 6183 2737 6183 2737 6154 2737 6095 1254 6095 1254 6154"/>
+                        </Shape>
+                        <String CONTENT="to become a shaman, or to die."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l37" HPOS="1458" VPOS="6245" WIDTH="3233" HEIGHT="100" BASELINE="1462 6308 4691 6295" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1462 6308 1462 6345 4691 6333 4691 6295 4679 6245 1458 6254 1462 6308"/>
+                        </Shape>
+                        <String CONTENT="¹ At present the Koryak also term the Christian God and the images of the Orthodox Church eˊñeñ."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_1-065_l38" HPOS="2925" VPOS="6337" WIDTH="183" HEIGHT="129" BASELINE="2933 6433 3108 6420" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2933 6433 2933 6466 3108 6458 3108 6420 3095 6337 2925 6345 2933 6433"/>
+                        </Shape>
+                        <String CONTENT="[47]"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

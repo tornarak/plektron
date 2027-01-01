@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-359.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-359.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-359" HPOS="1166" VPOS="1183" WIDTH="3563" HEIGHT="5243"><TextLine ID="mz_2-359_l1" HPOS="2336" VPOS="1196" WIDTH="1218" HEIGHT="112" BASELINE="2336 1269 3554 1261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3524 1196 2358 1196 2336 1239 2336 1269 2336 1308 3550 1300 3554 1261 3541 1204 3524 1196"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-359_l2" HPOS="4521" VPOS="1183" WIDTH="165" HEIGHT="117" BASELINE="4526 1261 4686 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4656 1191 4643 1187 4586 1183 4569 1187 4526 1196 4526 1261 4521 1291 4677 1300 4686 1269 4686 1213 4656 1191"/>
+                        </Shape>
+                        <String CONTENT="693"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-359_l3" HPOS="1391" VPOS="1382" WIDTH="3317" HEIGHT="134" BASELINE="1395 1469 4708 1460" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 1469 1395 1499 4664 1516 4669 1516 4673 1516 4677 1516 4708 1495 4708 1460 4699 1404 3052 1382 3047 1382 2904 1408 1391 1408 1395 1469"/>
+                        </Shape>
+                        <String CONTENT="Some of the rectangles with rhombic checkers in an embroidered stripe"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-359_l4" HPOS="1166" VPOS="1495" WIDTH="3533" HEIGHT="134" BASELINE="1170 1599 4699 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 1599 1170 1629 4695 1607 4699 1577 4690 1521 4278 1495 4274 1495 4270 1495 4222 1521 3476 1521 3381 1499 3377 1499 3372 1499 3251 1525 2952 1503 2947 1503 2943 1503 2852 1525 2791 1503 2787 1503 2783 1503 1391 1534 1205 1512 1200 1512 1196 1512 1192 1512 1166 1529 1170 1599"/>
+                        </Shape>
+                        <String CONTENT="(Fig. 211) have a white background. In these there are two rows of blue (or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-359_l5" HPOS="1179" VPOS="1620" WIDTH="3520" HEIGHT="143" BASELINE="1183 1715 4699 1707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1715 1183 1763 2939 1746 4660 1763 4664 1763 4669 1763 4673 1763 4699 1741 4699 1707 4695 1646 4638 1620 4634 1620 4630 1620 4625 1620 4578 1642 3602 1620 3598 1620 3593 1620 3546 1646 3238 1646 3034 1620 3030 1620 3026 1620 2930 1646 2666 1625 2661 1625 2497 1646 2440 1625 2436 1625 2432 1625 2263 1646 2206 1625 2202 1625 2197 1625 2193 1625 2189 1625 2158 1651 1903 1651 1786 1625 1781 1625 1777 1625 1703 1646 1617 1625 1612 1625 1608 1625 1604 1625 1517 1646 1391 1625 1387 1625 1179 1651 1183 1715"/>
+                        </Shape>
+                        <String CONTENT="purple) rhombi at each end, and two middle rows of red rhombi (design 1)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-359_l6" HPOS="1192" VPOS="4749" WIDTH="3537" HEIGHT="121" BASELINE="1192 4844 4729 4831" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3789 4749 3745 4749 3702 4749 3658 4749 3615 4749 3572 4749 3563 4749 3541 4771 1218 4771 1192 4823 1192 4844 1192 4870 4725 4862 4729 4831 4721 4766 3806 4749 3789 4749"/>
+                        </Shape>
+                        <String CONTENT="Other rectangles have a yellow background, with red rhombi at the sides and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-359_l7" HPOS="1187" VPOS="4866" WIDTH="3534" HEIGHT="139" BASELINE="1192 4961 4721 4948" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4708 4888 4634 4866 4630 4866 4625 4866 4621 4866 4617 4866 4582 4888 4395 4866 4391 4866 4226 4888 4118 4866 4114 4866 3997 4888 3919 4866 3914 4866 3910 4866 3906 4866 3858 4892 3507 4892 2627 4870 2622 4870 2510 4892 2393 4870 2388 4870 2384 4870 2380 4870 2349 4896 2284 4875 2280 4875 2276 4875 1187 4892 1192 4961 1192 4987 3528 5005 3533 5005 3537 5005 3541 5005 3572 4983 4664 5000 4669 5000 4673 5000 4721 4974 4721 4948 4716 4914 4708 4888"/>
+                        </Shape>
+                        <String CONTENT="blue ones in the middle (2). Besides, there is one rectangle with red back-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-359_l8" HPOS="1187" VPOS="4987" WIDTH="3529" HEIGHT="139" BASELINE="1192 5083 4716 5070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 5083 1192 5126 4716 5104 4716 5070 4712 5013 4643 4987 4638 4987 4634 4987 4630 4987 4578 5009 4252 4987 4248 4987 4244 4987 4239 4987 4209 5013 3615 5013 3546 4987 3541 4987 3537 4987 3533 4987 3472 5013 3442 4992 3437 4992 3433 4992 3429 4992 3424 4992 3338 5013 2778 4992 2774 4992 2648 5013 2523 4992 2518 4992 2514 4992 2462 5013 2371 4992 2367 4992 2362 4992 2358 4992 2315 5013 1833 4996 1829 4996 1825 4996 1781 5018 1716 4996 1712 4996 1708 4996 1552 5018 1482 4996 1478 4996 1473 4996 1187 5022 1192 5083"/>
+                        </Shape>
+                        <String CONTENT="ground and black rhombi (3). The colors of the crosses are irregularly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-359_l9" HPOS="1183" VPOS="6058" WIDTH="3538" HEIGHT="138" BASELINE="1187 6153 4721 6140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4699 6075 3554 6058 3550 6058 3442 6079 2575 6062 2570 6062 1183 6088 1183 6092 1187 6153 1187 6179 3385 6196 3390 6196 3394 6196 3398 6196 3429 6175 4456 6192 4460 6192 4465 6192 4513 6170 4673 6192 4677 6192 4682 6192 4686 6192 4721 6166 4721 6140 4712 6084 4699 6075"/>
+                        </Shape>
+                        <String CONTENT="arranged. There are four with predominating red and white (4), and five"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-359_l10" HPOS="1192" VPOS="6188" WIDTH="3529" HEIGHT="125" BASELINE="1196 6270 4721 6257" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 6270 1196 6300 4677 6313 4682 6313 4686 6313 4690 6313 4721 6292 4721 6257 4712 6201 1278 6188 1274 6188 1270 6188 1192 6209 1196 6270"/>
+                        </Shape>
+                        <String CONTENT="with predominating yellow and blue (5). The most symmetrical arrangement"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-359_l11" HPOS="1205" VPOS="6326" WIDTH="3507" HEIGHT="100" BASELINE="1205 6383 4712 6383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1205 6383 1205 6426 4712 6426 4712 6383 4712 6326 1205 6326 1205 6383"/>
+                        </Shape>
+                        <String CONTENT="of this type would result in a yellow rectangle in the middle of the front."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

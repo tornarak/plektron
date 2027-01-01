@@ -1,0 +1,194 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK. 77",
+   "second": {
+    "96": {
+     "read": "77",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "1": {
+   "text": "one house to another is observed only in summer, since otherwise success in sealing"
+  },
+  "2": {
+   "text": "may be brought to an end. But during the whale festival, families that are not"
+  },
+  "3": {
+   "text": "interrelated bring into the house where the celebration takes place wood, dishes,"
+  },
+  "4": {
+   "text": "food, and sacrificial grass. They build a fire jointly, and cook together. On"
+  },
+  "5": {
+   "text": "the other hand, before the celebration takes place, all the bedding and the"
+  },
+  "6": {
+   "text": "skin covers of the sleeping-rooms are taken out of the house. Temporarily"
+  },
+  "7": {
+   "text": "the house is thus transformed into a ceremonial house."
+  },
+  "8": {
+   "text": "In connection with this it may be mentioned, that, during the Koryak fair"
+  },
+  "9": {
+   "text": "on the Palpal Mountains, which I visited, the Reindeer Koryak built a common"
+  },
+  "10": {
+   "text": "oblong reindeer-skin tent. Each family covered a part of the tent with their"
+  },
+  "11": {
+   "text": "own reindeer-skins. The house formed a long passage, on both sides of which"
+  },
+  "12": {
+   "text": "the sleeping-rooms of the separate families were put up. In two places, near"
+  },
+  "13": {
+   "text": "the foci of the oval, two hearths were built for general use. The Chukchee"
+  },
+  "14": {
+   "text": "families that were present at the fair each put up a separate tent."
+  },
+  "15": {
+   "text": "Not all the Maritime Koryak have transferred the ceremonies connected"
+  },
+  "16": {
+   "text": "with the whale festival to white-whale hunting, as it is done in the villages"
+  },
+  "17": {
+   "text": "of Paren, Kuel, and Itkana. The Koryak of Kamenskoye and Talovka told"
+  },
+  "18": {
+   "text": "me that they celebrate the equipment of the white whale for the home journey"
+  },
+  "19": {
+   "text": "without any particular ceremonies, right on the seashore, the customs being the"
+  },
+  "20": {
+   "text": "same as those in practice after the capture of seals. They cut off the head of"
+  },
+  "21": {
+   "text": "the captured white whale or seal, put berries in its mouth to feed it, hang"
+  },
+  "22": {
+   "text": "sacrificial grass around it, and, turning its face seaward, pat it, and say, —"
+  },
+  "23": {
+   "text": "“Iˊnnaa aˊtči voˊten ayaˊyan. ɪˊmɪñ qaitumg̣ɪyaˊnvo hewñavaˊta: mɪḷḷalaiˊ-",
+   "native": "Iˊnnaa aˊtči voˊten ayaˊyan ɪˊmɪñ qaitumg̣ɪyaˊnvo hewñavaˊta mɪḷḷalaiˊ",
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ɪ = U+026A | ñ = n+U+0303 | g̣ = g+U+0323 | ḷ = l+U+0323",
+   "second": {
+    "93": {
+     "read": "mɪḷḷalaiˊ-",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "14": {
+     "read": "“Iˊnnaa aˊtči voˊten",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "48": {
+     "read": "ayaˊyan. ɪˊmɪñ qaitumg̣ɪyaˊnvo",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "77": {
+     "read": "hewñavaˊta:",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "24": {
+   "text": "“Soon to-day with (this) tide (come). All relatives induce: come",
+   "second": {
+    "62": {
+     "read": "relatives",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "72": {
+     "read": "induc",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "25": {
+   "text": "kɪnemɪk.”",
+   "native": "kɪnemɪk",
+   "resolved": "ɪ = U+026A",
+   "second": {
+    "50": {
+     "read": "kɪnemɪk.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "26": {
+   "text": "on.”"
+  },
+  "27": {
+   "text": "That is, “When the next high tide comes, induce all your relatives to"
+  },
+  "28": {
+   "text": "come with you to visit us.”"
+  },
+  "29": {
+   "text": "Then they add, “Go around the flippers of those who do not wish to"
+  },
+  "30": {
+   "text": "come.”¹ Thereupon they turn the face toward the village, and exclaim, “Uph,"
+  },
+  "31": {
+   "text": "(he) has come!” (G̣ɪk, yˊetti!)",
+   "native": "G̣ɪk yˊetti",
+   "resolved": "G̣ = G+U+0323 | ɪ = U+026A | ˊ = U+02CA",
+   "second": {
+    "76": {
+     "read": "(G̣ɪk, yˊetti!)",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "32": {
+   "text": "The Koryak think that this incantation has the effect of bringing sea-"
+  },
+  "33": {
+   "text": "animals with the following tide. Before sending off the head, they cut off a"
+  },
+  "34": {
+   "text": "piece of the white whale’s or the seal’s liver; and the Koryak maintain that"
+  },
+  "35": {
+   "text": "the liver of the next animal caught will lack a piece at the same place."
+  },
+  "36": {
+   "text": "The Reindeer Koryak from the Taigonos Peninsula, a number of whom"
+  },
+  "37": {
+   "text": "carry on sea-hunting on a small scale during the summer, after having procured"
+  },
+  "38": {
+   "text": "a white whale, offer a sacrifice of a reindeer or a dog to the master of the"
+  },
+  "39": {
+   "text": "sea (añqaˊken-etɪˊnvɪlaᵋn). They cut off a piece of fat from the white whale",
+   "native": "añqaˊken-etɪˊnvɪlaᵋn",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B",
+   "second": {
+    "20": {
+     "read": "(añqaˊken-etɪˊnvɪlaᵋn).",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "or seal, and, throwing it into the fire, they say, “Come back later on.”"
+  },
+  "41": {
+   "text": "¹ The Koryak words represented by this last sentence could not be literally translated."
+  }
+ }
+}

@@ -1,0 +1,216 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "1": {
+   "text": "377"
+  },
+  "2": {
+   "text": "Bear holds his hands over a bowl, and he treats Raven to it. Raven is unable to do the"
+  },
+  "3": {
+   "text": "same (Ibid., p. 106)."
+  },
+  "4": {
+   "text": "Seal lets fat run off his fingers, and treats his guests to it (Ibid., p. 177)."
+  },
+  "5": {
+   "text": "Coast of Northern British Columbia. — Seal holds his hands over the fire, lets the fat run"
+  },
+  "6": {
+   "text": "off his fingers, and gives it to Raven and his sister (BOAS, Ibid., p. 245)."
+  },
+  "7": {
+   "text": "Young-Seal invites the Raven to a feast. She holds her hands over a dish, and grease"
+  },
+  "8": {
+   "text": "drops into the dish (BOAS: Bella Coola Indians, p. 93; Tsimshian Texts, p. 47)."
+  },
+  "9": {
+   "text": "44. Big-Raven enters Mitiˊ’s anus as though it were an underground house (p. 169).",
+   "native": "Mitiˊ’s",
+   "resolved": "ˊ = U+02CA"
+  },
+  "10": {
+   "text": "Big-Raven, his wife, and his daughters put their heads into their anuses, imagining that they are"
+  },
+  "11": {
+   "text": "travelling (p. 190)."
+  },
+  "12": {
+   "text": "A little mouse is sent by his sister, the Mouse-Woman, into the anus of Annamayat in order to",
+   "native": "Annamayat"
+  },
+  "13": {
+   "text": "make him ill (p. 223)."
+  },
+  "14": {
+   "text": "Kutq enters the vulva of his wife (p. 341; STELLER, p. 263).",
+   "native": "Kutq"
+  },
+  "15": {
+   "text": "Kamak takes his wife on his shoulders, and his head slips into her anus (p. 293).",
+   "native": "Kamak"
+  },
+  "16": {
+   "text": "Coast of Southern British Columbia. — The old man Pēˊtx˙el becomes a snake, and enters",
+   "native": "Pēˊtx˙el",
+   "resolved": "ē = e+U+0304 | ˊ = U+02CA | ˙ = U+02D9"
+  },
+  "17": {
+   "text": "Xäls’ anus (BOAS, Indianische Sagen, p. 22).",
+   "native": "Xäls’",
+   "resolved": "ä = a+U+0308"
+  },
+  "18": {
+   "text": "Coast of Northern British Columbia. — Ts’ak˙ comes out at Grisly Bear’s anus (BOAS,",
+   "native": "Ts’ak˙",
+   "resolved": "˙ = U+02D9",
+   "second": {
+    "49": {
+     "read": "Ts’ak˙",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "Tsimshian Texts, p. 117)."
+  },
+  "20": {
+   "text": "Athapascan. — The Mink and the Weasel are sent by the Mouse into Sensible’s anus in"
+  },
+  "21": {
+   "text": "order to destroy him (PETITOT, p. 142)."
+  },
+  "22": {
+   "text": "A man cuts off the penis of a giant and enters the giant’s body through the opening"
+  },
+  "23": {
+   "text": "(Ibid., p. 137)."
+  },
+  "24": {
+   "text": "45. Mitiˊ interchanges the position of her vulva and her anus, and puts her breasts on her back (p. 169).",
+   "native": "Mitiˊ",
+   "resolved": "ˊ = U+02CA"
+  },
+  "25": {
+   "text": "Coast of Southern British Columbia. — Xäls meets a woman with her sexual organs on",
+   "native": "Xäls",
+   "resolved": "ä = a+U+0308"
+  },
+  "26": {
+   "text": "her breast, and puts them in their proper place. Xäls meets a man and a woman with their",
+   "native": "Xäls",
+   "resolved": "ä = a+U+0308"
+  },
+  "27": {
+   "text": "sexual organs on their foreheads, and puts them in their proper place (BOAS, Indianische",
+   "note": "thin hairline curve crossing the gap after organs and running under on their; not type, no hyphen printed",
+   "class": "artifact",
+   "second": {
+    "13": {
+     "read": "sexual organs on",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "28": {
+   "text": "Sagen, p. 23)."
+  },
+  "29": {
+   "text": "46. A woman-kala’s anus is armed with teeth (p. 166).",
+   "native": "woman-kala’s"
+  },
+  "30": {
+   "text": "Coast of Southern British Columbia. — A woman’s vagina is armed with teeth (BOAS,"
+  },
+  "31": {
+   "text": "Indianische Sagen, pp. 24, 30, 66, 69)."
+  },
+  "32": {
+   "text": "Athapascan. — The hero has intercourse with woman, after first breaking out teeth in"
+  },
+  "33": {
+   "text": "vagina with magic staff (FARRAND, Chilcotin Indians, p. 13)."
+  },
+  "34": {
+   "text": "47. An arrow, being shot, makes a path to the sky (pp. 293, 304)."
+  },
+  "35": {
+   "text": "Coasts of Northern and Southern British Columbia. — A chain of arrows makes a path"
+  },
+  "36": {
+   "text": "to the sky (BOAS: Indianische Sagen, pp. 17, 31, 64, 65, 68, 117, 157, 173, 215, 234, 246,"
+  },
+  "37": {
+   "text": "278; Tsimshian Texts, p. 88)."
+  },
+  "38": {
+   "text": "Coast of Washington. — People climb arrow-chain and arrive in sky-country (FARRAND,"
+  },
+  "39": {
+   "text": "Quinault Indians, p. 108; BOAS, Kathlamet Texts, p. 11)."
+  },
+  "40": {
+   "text": "Athapascan. — Salmon-Boy makes pile of feathers, lies down, and his sister blows on the"
+  },
+  "41": {
+   "text": "feathers, and the young man is carried up to the sky (FARRAND, Chilcotin Indians, p. 24)."
+  },
+  "42": {
+   "text": "Two brothers are carried up to the sky by an arrow (PETITOT, p. 128)."
+  },
+  "43": {
+   "text": "48. Arrows of kalau are invisible to men (p. 121).",
+   "native": "kalau"
+  },
+  "44": {
+   "text": "Coasts of Northern and Southern British Columbia. — Arrows of men are invisible to"
+  },
+  "45": {
+   "text": "spirits (BOAS, Indianische Sagen, pp. 94, 99, 149, 190, 238, 254, 289)."
+  },
+  "46": {
+   "text": "Micmac. — The same episode (RAND, Legends of the Micmacs, p. 87)."
+  },
+  "47": {
+   "text": "49. Emeˊmqut, in search of his brother who has been killed by the kalau, overcomes them, and",
+   "native": "Emeˊmqut kalau",
+   "resolved": "ˊ = U+02CA"
+  },
+  "48": {
+   "text": "finds in their possession the skin of his brother, which is spread over a bed, like a reindeer-"
+  },
+  "49": {
+   "text": "skin (p. 130)."
+  },
+  "50": {
+   "text": "Creator finds the skin of his son Big-Light in the house of the kalau (p. 176).",
+   "native": "kalau"
+  },
+  "51": {
+   "text": "Coast of Southern British Columbia. — The hero discovers the skin of his murdered friend"
+  },
+  "52": {
+   "text": "in the house of his enemy (BOAS, Indianische Sagen, p. 75)."
+  },
+  "53": {
+   "text": "50. Two girls are married to two invisible kalau, who visit them at night and lie down with them,",
+   "native": "kalau"
+  },
+  "54": {
+   "text": "assuming the shape of young men. Later on they become visible, and live with them openly"
+  },
+  "55": {
+   "text": "(p. 151)."
+  },
+  "56": {
+   "text": "48—JESUP NORTH PACIFIC EXPED., VOL. VI."
+  }
+ }
+}

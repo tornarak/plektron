@@ -1,0 +1,603 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-009.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/koryak-2-009.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: bbf74c63e3262faa4c15f8e90ba1bb7bd1395f3143a3c20a776847802404055e; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-009" HPOS="1239" VPOS="1174" WIDTH="3560" HEIGHT="5373"><TextLine ID="mz_2-009_l2" HPOS="2423" VPOS="1174" WIDTH="1227" HEIGHT="108" BASELINE="2427 1248 3650 1239" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3637 1191 3602 1174 2423 1178 2423 1183 2427 1248 2427 1282 3645 1274 3650 1239 3637 1191 3637 1191"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l1" HPOS="4599" VPOS="1174" WIDTH="169" HEIGHT="113" BASELINE="4612 1252 4768 1235" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4734 1183 4690 1178 4669 1174 4599 1178 4612 1252 4612 1287 4768 1269 4768 1235 4755 1187 4734 1183"/>
+                        </Shape>
+                        <String CONTENT="391"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l3" HPOS="1248" VPOS="1365" WIDTH="3546" HEIGHT="117" BASELINE="1252 1451 4794 1443" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1898 1369 1855 1369 1812 1369 1768 1369 1725 1373 1682 1373 1638 1373 1595 1373 1552 1378 1508 1378 1465 1378 1421 1378 1378 1382 1335 1382 1291 1382 1248 1382 1248 1382 1252 1451 1252 1482 4790 1473 4794 1443 4786 1382 1907 1365 1898 1369"/>
+                        </Shape>
+                        <String CONTENT="that the moderating influence of Bering Sea upon the climate of the eastern"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l4" HPOS="1252" VPOS="1486" WIDTH="3538" HEIGHT="117" BASELINE="1257 1568 4790 1560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 1568 1257 1603 4786 1594 4790 1560 4781 1503 1296 1486 1291 1486 1287 1486 1283 1486 1252 1499 1257 1568"/>
+                        </Shape>
+                        <String CONTENT="shore is somewhat stronger than that exercised by Okhotsk Sea and its bays"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l5" HPOS="1252" VPOS="1599" WIDTH="2146" HEIGHT="134" BASELINE="1257 1681 3398 1689" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 1681 1252 1711 1300 1733 1304 1733 1309 1733 3394 1715 3398 1689 3394 1629 2774 1603 2770 1603 2765 1603 2761 1603 2761 1607 2739 1629 2341 1629 2271 1599 2267 1599 2263 1599 2258 1599 2206 1620 2180 1599 2176 1599 2171 1599 2167 1599 2163 1599 2076 1620 1820 1599 1816 1599 1812 1599 1729 1620 1591 1599 1586 1599 1582 1599 1526 1620 1257 1620 1257 1681"/>
+                        </Shape>
+                        <String CONTENT="upon the climate of the coasts adjoining them."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l6" HPOS="1469" VPOS="1720" WIDTH="3325" HEIGHT="117" BASELINE="1473 1806 4794 1798" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1473 1806 1473 1837 4790 1828 4794 1798 4786 1741 3359 1720 3355 1720 3112 1746 1469 1746 1473 1806"/>
+                        </Shape>
+                        <String CONTENT="Since the country of the Koryak extends from about the 56° of north"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l7" HPOS="1257" VPOS="1854" WIDTH="3537" HEIGHT="108" BASELINE="1257 1923 4794 1923" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 1923 1257 1962 4790 1962 4794 1923 4790 1867 1257 1854 1257 1923"/>
+                        </Shape>
+                        <String CONTENT="latitude to the 64°,¹ the geographical position of certain points exercises some"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l8" HPOS="1252" VPOS="1971" WIDTH="3542" HEIGHT="122" BASELINE="1257 2036 4794 2045" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2036 1252 2067 3030 2093 3034 2093 4790 2071 4794 2045 4790 1984 1257 1971 1257 2036"/>
+                        </Shape>
+                        <String CONTENT="influence over their climate. However, the difference in the climate of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l9" HPOS="1252" VPOS="2080" WIDTH="3542" HEIGHT="117" BASELINE="1257 2166 4794 2158" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2166 1257 2197 4790 2188 4794 2158 4786 2101 3026 2080 3021 2080 3017 2080 2952 2101 1404 2084 1400 2084 1252 2106 1257 2166"/>
+                        </Shape>
+                        <String CONTENT="various places is not considerable. So far as the short series of available"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l10" HPOS="1248" VPOS="2201" WIDTH="3546" HEIGHT="117" BASELINE="1252 2288 4794 2279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 2288 1252 2318 4790 2309 4794 2279 4786 2223 3021 2201 3017 2201 3013 2201 2943 2223 1309 2205 1304 2205 1300 2205 1248 2223 1252 2288"/>
+                        </Shape>
+                        <String CONTENT="observations goes to show, it seems that a greater or less amount of humid-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l11" HPOS="1252" VPOS="2335" WIDTH="3547" HEIGHT="100" BASELINE="1257 2409 4799 2400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 2409 1257 2435 4794 2426 4799 2400 4790 2344 1252 2335 1257 2409"/>
+                        </Shape>
+                        <String CONTENT="ity, or a greater or less severity of winter, results in a difference of about"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l12" HPOS="1248" VPOS="2457" WIDTH="3425" HEIGHT="99" BASELINE="1252 2517 4673 2526" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 2517 1248 2548 4664 2556 4673 2526 4669 2465 1252 2457 1252 2517"/>
+                        </Shape>
+                        <String CONTENT="two degrees between the yearly averages of temperature of various points."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l13" HPOS="1473" VPOS="2565" WIDTH="3326" HEIGHT="139" BASELINE="1478 2647 4799 2639" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1478 2647 1482 2704 1547 2678 2167 2678 2223 2699 2228 2699 2232 2699 2236 2699 2241 2699 2276 2678 2575 2678 2713 2699 2718 2699 2895 2678 3589 2695 3593 2695 3697 2673 3884 2695 3888 2695 4127 2673 4621 2695 4625 2695 4799 2665 4799 2639 4786 2565 1473 2569 1478 2647"/>
+                        </Shape>
+                        <String CONTENT="I will cite here, from reports of the principal physical observatory of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l14" HPOS="1239" VPOS="2695" WIDTH="3547" HEIGHT="117" BASELINE="1244 2760 4786 2769" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 2760 1239 2790 1291 2812 1296 2812 1300 2812 4781 2803 4786 2769 4786 2704 1244 2695 1244 2760"/>
+                        </Shape>
+                        <String CONTENT="St. Petersburg, data concerning the mean annual and monthly temperatures,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l15" HPOS="1252" VPOS="2825" WIDTH="3538" HEIGHT="95" BASELINE="1252 2886 4790 2886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 2886 1252 2920 4786 2920 4790 2886 4786 2825 1252 2825 1252 2886"/>
+                        </Shape>
+                        <String CONTENT="according to observations at the Gishiginsk station, for 1901 and 1902, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l16" HPOS="1248" VPOS="2920" WIDTH="2211" HEIGHT="143" BASELINE="1252 2998 3459 2990" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 2998 1252 3037 2184 3063 2189 3063 2375 3037 3229 3059 3234 3059 3459 3029 3459 2990 3446 2920 1248 2942 1252 2998"/>
+                        </Shape>
+                        <String CONTENT="temperature being given in Centigrade degrees.²"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l18" HPOS="3776" VPOS="3120" WIDTH="307" HEIGHT="99" BASELINE="3776 3176 4083 3176" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3776 3176 3776 3206 3945 3219 3949 3219 3953 3219 3958 3219 3988 3193 4083 3193 4083 3176 4083 3120 3776 3120 3776 3176"/>
+                        </Shape>
+                        <String CONTENT="1901."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l17" HPOS="4179" VPOS="3111" WIDTH="268" HEIGHT="117" BASELINE="4183 3176 4447 3167" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4183 3176 4183 3193 4304 3228 4309 3228 4313 3228 4421 3219 4426 3219 4430 3219 4430 3215 4434 3215 4447 3198 4447 3167 4434 3111 4179 3115 4183 3176"/>
+                        </Shape>
+                        <String CONTENT="1902."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l19" HPOS="1578" VPOS="3224" WIDTH="329" HEIGHT="108" BASELINE="1578 3280 1907 3280" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1578 3280 1578 3323 1833 3332 1838 3332 1842 3332 1907 3306 1907 3280 1907 3224 1578 3224 1578 3280"/>
+                        </Shape>
+                        <String CONTENT="January"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l20" HPOS="3641" VPOS="3228" WIDTH="460" HEIGHT="91" BASELINE="3645 3284 4101 3280" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3645 3284 3645 3306 3975 3319 3979 3319 4101 3293 4101 3280 4088 3228 3641 3228 3645 3284"/>
+                        </Shape>
+                        <String CONTENT="—26.0"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l21" HPOS="4166" VPOS="3215" WIDTH="286" HEIGHT="100" BASELINE="4166 3280 4452 3280" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4166 3280 4166 3302 4447 3315 4452 3280 4447 3215 4166 3224 4166 3280"/>
+                        </Shape>
+                        <String CONTENT="—22.8"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l22" HPOS="1573" VPOS="3302" WIDTH="347" HEIGHT="103" BASELINE="1578 3362 1920 3371" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1578 3362 1573 3397 1911 3405 1920 3371 1920 3310 1578 3302 1578 3362"/>
+                        </Shape>
+                        <String CONTENT="February"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l23" HPOS="3637" VPOS="3315" WIDTH="368" HEIGHT="99" BASELINE="3641 3379 4005 3371" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3641 3379 3641 3397 3971 3414 3975 3414 3979 3414 3984 3414 3984 3410 4005 3388 4005 3371 3992 3315 3637 3319 3641 3379"/>
+                        </Shape>
+                        <String CONTENT="—22.1"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l24" HPOS="4205" VPOS="3319" WIDTH="255" HEIGHT="86" BASELINE="4205 3375 4460 3375" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4205 3375 4205 3405 4460 3405 4460 3375 4456 3319 4205 3319 4205 3375"/>
+                        </Shape>
+                        <String CONTENT="—27.6"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l25" HPOS="1573" VPOS="3401" WIDTH="317" HEIGHT="95" BASELINE="1578 3462 1890 3470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1578 3462 1573 3488 1881 3496 1890 3470 1885 3410 1578 3401 1578 3462"/>
+                        </Shape>
+                        <String CONTENT="March"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l26" HPOS="3632" VPOS="3405" WIDTH="373" HEIGHT="83" BASELINE="3637 3470 4005 3462" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3637 3470 3637 3488 4001 3483 4005 3462 3992 3405 3632 3410 3637 3470"/>
+                        </Shape>
+                        <String CONTENT="—16.2"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l27" HPOS="4200" VPOS="3418" WIDTH="256" HEIGHT="87" BASELINE="4200 3470 4456 3470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4200 3470 4200 3496 4452 3505 4456 3470 4456 3418 4200 3418 4200 3470"/>
+                        </Shape>
+                        <String CONTENT="—17.9"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l28" HPOS="1582" VPOS="3505" WIDTH="295" HEIGHT="87" BASELINE="1582 3557 1877 3557" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1582 3557 1582 3587 1872 3592 1877 3557 1877 3505 1582 3505 1582 3557"/>
+                        </Shape>
+                        <String CONTENT="April"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l30" HPOS="3758" VPOS="3505" WIDTH="230" HEIGHT="95" BASELINE="3763 3561 3988 3566" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3763 3561 3758 3583 3979 3600 3988 3566 3984 3509 3763 3505 3763 3561"/>
+                        </Shape>
+                        <String CONTENT="— 4.4"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l31" HPOS="4215" VPOS="3500" WIDTH="245" HEIGHT="105" BASELINE="4215 3561 4460 3561" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4215 3500 4460 3500 4460 3605 4215 3605"/>
+                        </Shape>
+                        <String CONTENT="— 9.6"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l32" HPOS="1586" VPOS="3587" WIDTH="169" HEIGHT="100" BASELINE="1586 3644 1755 3644" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1586 3644 1586 3687 1755 3687 1755 3644 1755 3592 1586 3587 1586 3644"/>
+                        </Shape>
+                        <String CONTENT="May"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-009-3583" HPOS="3845" VPOS="3583" WIDTH="120" HEIGHT="67" BASELINE="3845 3650 3965 3650"><Shape><Polygon POINTS="3845 3583 3965 3583 3965 3650 3845 3650"/></Shape><String HPOS="3845" VPOS="3583" WIDTH="120" HEIGHT="67" CONTENT="1.7"/></TextLine><TextLine ID="mz_2-009_l33" HPOS="4326" VPOS="3592" WIDTH="117" HEIGHT="104" BASELINE="4335 3657 4443 3648" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4335 3657 4335 3691 4439 3696 4443 3648 4430 3592 4326 3596 4335 3657"/>
+                        </Shape>
+                        <String CONTENT="0.1"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l35" HPOS="1565" VPOS="3680" WIDTH="530" HEIGHT="115" BASELINE="1565 3743 2095 3743" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1565 3680 2095 3680 2095 3795 1565 3795"/>
+                        </Shape>
+                        <String CONTENT="June"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l37" HPOS="3865" VPOS="3670" WIDTH="135" HEIGHT="90" BASELINE="3865 3748 4000 3748" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3865 3670 4000 3670 4000 3760 3865 3760"/>
+                        </Shape>
+                        <String CONTENT="7.8"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-009-3678" HPOS="4305" VPOS="3678" WIDTH="135" HEIGHT="77" BASELINE="4305 3755 4440 3755"><Shape><Polygon POINTS="4305 3678 4440 3678 4440 3755 4305 3755"/></Shape><String HPOS="4305" VPOS="3678" WIDTH="135" HEIGHT="77" CONTENT="9.4"/></TextLine><TextLine ID="mz_2-009_l38" HPOS="1569" VPOS="3769" WIDTH="169" HEIGHT="113" BASELINE="1578 3839 1738 3830" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1578 3839 1578 3882 1738 3873 1738 3830 1725 3769 1569 3774 1578 3839"/>
+                        </Shape>
+                        <String CONTENT="July"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l39" HPOS="3823" VPOS="3774" WIDTH="165" HEIGHT="99" BASELINE="3832 3847 3988 3834" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3832 3847 3832 3873 3988 3865 3988 3834 3975 3774 3823 3782 3832 3847"/>
+                        </Shape>
+                        <String CONTENT="13.2"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l40" HPOS="4283" VPOS="3778" WIDTH="177" HEIGHT="95" BASELINE="4287 3843 4460 3834" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4287 3843 4287 3873 4456 3865 4460 3834 4447 3778 4283 3782 4287 3843"/>
+                        </Shape>
+                        <String CONTENT="12.1"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l43" HPOS="1578" VPOS="3878" WIDTH="329" HEIGHT="91" BASELINE="1578 3934 1907 3934" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1578 3934 1578 3969 1907 3969 1907 3934 1907 3878 1578 3878 1578 3934"/>
+                        </Shape>
+                        <String CONTENT="August"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l41" HPOS="3802" VPOS="3869" WIDTH="203" HEIGHT="108" BASELINE="3806 3934 4005 3925" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3806 3934 3806 3960 3901 3977 3906 3977 3910 3977 4005 3951 4005 3925 3992 3869 3802 3873 3806 3934"/>
+                        </Shape>
+                        <String CONTENT="12.0"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l42" HPOS="4278" VPOS="3869" WIDTH="182" HEIGHT="91" BASELINE="4283 3934 4460 3925" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4283 3934 4283 3960 4456 3956 4460 3925 4447 3869 4278 3873 4283 3934"/>
+                        </Shape>
+                        <String CONTENT="10.6"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l46" HPOS="1578" VPOS="3969" WIDTH="485" HEIGHT="108" BASELINE="1578 4025 2063 4025" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1578 4025 1578 4051 1660 4077 1664 4077 1669 4077 2063 4051 2063 4025 2063 3969 1578 3969 1578 4025"/>
+                        </Shape>
+                        <String CONTENT="September"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l44" HPOS="3858" VPOS="3964" WIDTH="130" HEIGHT="96" BASELINE="3867 4029 3988 4021" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3867 4029 3867 4060 3988 4051 3988 4021 3975 3964 3858 3969 3867 4029"/>
+                        </Shape>
+                        <String CONTENT="4.0"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l45" HPOS="4335" VPOS="3964" WIDTH="104" HEIGHT="117" BASELINE="4343 4029 4439 4021" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4343 4029 4352 4081 4439 4055 4439 4021 4426 3964 4335 3969 4343 4029"/>
+                        </Shape>
+                        <String CONTENT="3.0"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l48" HPOS="1578" VPOS="4060" WIDTH="303" HEIGHT="91" BASELINE="1578 4116 1881 4116" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1578 4116 1578 4151 1881 4151 1881 4116 1881 4060 1578 4060 1578 4116"/>
+                        </Shape>
+                        <String CONTENT="October"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l49" HPOS="3645" VPOS="4068" WIDTH="356" HEIGHT="100" BASELINE="3645 4121 4001 4121" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3645 4121 3645 4151 3849 4142 3971 4168 3975 4168 3979 4168 3984 4168 3984 4164 4001 4147 4001 4121 4001 4068 3645 4068 3645 4121"/>
+                        </Shape>
+                        <String CONTENT="— 4.5"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l47" HPOS="4192" VPOS="4055" WIDTH="260" HEIGHT="92" BASELINE="4196 4121 4452 4112" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4196 4121 4196 4147 4452 4147 4452 4112 4439 4055 4192 4060 4196 4121"/>
+                        </Shape>
+                        <String CONTENT="—11.1"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l50" HPOS="1565" VPOS="4142" WIDTH="2015" HEIGHT="120" BASELINE="1565 4207 3580 4207" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1565 4142 3580 4142 3580 4262 1565 4262"/>
+                        </Shape>
+                        <String CONTENT="November"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l53" HPOS="3585" VPOS="4160" WIDTH="416" HEIGHT="91" BASELINE="3589 4212 4001 4216" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3589 4212 3585 4229 3641 4251 3645 4251 3650 4251 3997 4229 4001 4216 3997 4164 3589 4160 3589 4212"/>
+                        </Shape>
+                        <String CONTENT="—14.1"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l51" HPOS="4200" VPOS="4155" WIDTH="256" HEIGHT="109" BASELINE="4200 4207 4456 4207" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4200 4207 4200 4233 4330 4264 4335 4264 4456 4238 4456 4207 4456 4155 4200 4155 4200 4207"/>
+                        </Shape>
+                        <String CONTENT="—19.1"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l55" HPOS="1565" VPOS="4242" WIDTH="1985" HEIGHT="104" BASELINE="1565 4303 3550 4303" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1565 4242 3550 4242 3550 4346 1565 4346"/>
+                        </Shape>
+                        <String CONTENT="December"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l58" HPOS="3619" VPOS="4259" WIDTH="395" HEIGHT="96" BASELINE="3619 4311 4014 4311" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3619 4311 3619 4324 3884 4355 3888 4355 4014 4324 4014 4311 4014 4259 3619 4259 3619 4311"/>
+                        </Shape>
+                        <String CONTENT="—14.9"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l56" HPOS="4187" VPOS="4229" WIDTH="260" HEIGHT="126" BASELINE="4192 4311 4447 4303" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4192 4311 4192 4329 4330 4355 4335 4355 4447 4333 4447 4303 4434 4229 4187 4251 4192 4311"/>
+                        </Shape>
+                        <String CONTENT="—23.8"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l60" HPOS="1569" VPOS="4398" WIDTH="1066" HEIGHT="91" BASELINE="1569 4454 2635 4454" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1569 4454 1569 4489 2635 4489 2635 4454 2635 4398 1569 4398 1569 4454"/>
+                        </Shape>
+                        <String CONTENT="Mean annual temperature"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l59" HPOS="2709" VPOS="4398" WIDTH="1361" HEIGHT="95" BASELINE="2709 4454 4070 4454" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2709 4398 4070 4398 4070 4493 2709 4493"/>
+                        </Shape>
+                        <String CONTENT="— 5.2"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_2-009-4398-4070" HPOS="4070" VPOS="4398" WIDTH="377" HEIGHT="95" BASELINE="4070 4454 4447 4454"><Shape><Polygon POINTS="4070 4398 4447 4398 4447 4493 4070 4493"/></Shape><String HPOS="4070" VPOS="4398" WIDTH="377" HEIGHT="95" CONTENT="— 8.0"/></TextLine><TextLine ID="mz_2-009_l61" HPOS="1460" VPOS="4571" WIDTH="3321" HEIGHT="122" BASELINE="1460 4662 4781 4662" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4773 4593 4686 4571 4682 4571 4677 4571 4673 4571 4621 4593 4447 4571 4443 4571 4439 4571 4382 4593 4196 4571 4192 4571 4187 4571 4135 4593 4088 4571 4083 4571 4079 4571 3728 4593 3632 4571 3628 4571 3624 4571 3619 4571 3546 4593 3468 4571 3463 4571 3008 4571 3004 4571 2887 4593 2813 4571 2809 4571 2804 4571 2800 4571 2726 4593 2453 4571 2449 4571 2319 4593 2128 4571 2124 4571 2119 4571 2115 4571 2085 4597 1868 4597 1764 4571 1760 4571 1608 4593 1517 4571 1513 4571 1508 4571 1504 4571 1469 4584 1460 4602 1460 4662 1460 4693 4781 4693 4781 4662 4781 4602 4773 4593"/>
+                        </Shape>
+                        <String CONTENT="According to further information furnished by the Gishiginsk station, the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l62" HPOS="1248" VPOS="4697" WIDTH="3533" HEIGHT="121" BASELINE="1248 4779 4781 4779" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 4727 1248 4779 1248 4805 4777 4818 4781 4779 4781 4723 4179 4697 4174 4697 4170 4697 4166 4697 4131 4719 4070 4697 4066 4697 4062 4697 3884 4719 3828 4697 3823 4697 3819 4697 3715 4719 3511 4697 3507 4697 3502 4697 3437 4719 3312 4697 3307 4697 3303 4697 3299 4697 3268 4723 2471 4723 2349 4697 2345 4697 2341 4697 2336 4697 2302 4723 1686 4723 1439 4697 1434 4697 1274 4714 1248 4727"/>
+                        </Shape>
+                        <String CONTENT="maximum temperature for 1901 was 25.1 C°. (VII. 7), and the minimum,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l63" HPOS="1252" VPOS="4818" WIDTH="3534" HEIGHT="130" BASELINE="1252 4901 4786 4901" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 4901 1252 4922 1330 4948 1335 4948 1339 4948 1517 4927 1612 4948 1617 4948 1621 4948 1760 4927 1812 4948 1816 4948 1820 4948 1946 4927 2202 4948 2206 4948 2210 4948 2215 4948 2250 4927 2930 4927 2978 4948 2982 4948 2986 4948 3160 4927 3320 4948 3325 4948 3693 4927 4395 4948 4400 4948 4404 4948 4447 4927 4586 4948 4591 4948 4595 4948 4638 4927 4738 4948 4742 4948 4747 4948 4751 4948 4786 4927 4786 4901 4786 4844 3754 4818 3750 4818 3745 4818 3676 4840 3507 4818 3502 4818 3498 4818 3411 4840 3346 4818 3342 4818 3338 4818 2869 4840 2791 4818 2787 4818 2783 4818 2778 4818 2722 4840 2540 4818 2536 4818 2531 4818 2471 4840 2306 4818 2302 4818 2297 4818 2228 4840 2050 4818 2046 4818 1929 4840 1868 4818 1864 4818 1859 4818 1751 4840 1621 4818 1617 4818 1612 4818 1569 4840 1521 4818 1517 4818 1513 4818 1252 4840 1252 4901"/>
+                        </Shape>
+                        <String CONTENT="—42.0° (II. 5). The first frost in 1901 took place Aug. 24; there are no"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l64" HPOS="1248" VPOS="4935" WIDTH="3533" HEIGHT="117" BASELINE="1252 5018 4781 5009" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 5018 1252 5052 4777 5052 4781 5009 4773 4953 1283 4935 1278 4935 1274 4935 1270 4935 1248 4948 1252 5018"/>
+                        </Shape>
+                        <String CONTENT="data as to when it took place in 1902. The last frost in 1901 occurred on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l65" HPOS="1252" VPOS="5061" WIDTH="3529" HEIGHT="117" BASELINE="1252 5130 4781 5139" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 5130 1252 5178 4777 5165 4781 5139 4777 5078 1252 5061 1252 5130"/>
+                        </Shape>
+                        <String CONTENT="June 6; in 1902, on May 29. The first snow in 1901 fell on Sept. 27; in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l66" HPOS="1257" VPOS="5191" WIDTH="3524" HEIGHT="117" BASELINE="1261 5252 4781 5260" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1261 5252 1257 5286 1278 5304 1283 5304 1287 5304 1291 5308 1513 5308 1513 5304 1517 5304 1521 5304 1547 5282 1599 5304 1604 5304 1608 5304 1612 5304 1703 5282 1764 5304 1768 5304 1773 5304 3013 5282 3212 5308 3216 5308 3385 5286 3906 5308 3910 5308 3914 5308 3988 5286 4070 5308 4075 5308 4079 5308 4777 5282 4781 5260 4777 5200 1261 5191 1261 5252"/>
+                        </Shape>
+                        <String CONTENT="1902, on Aug. 27. The last snow in 1901 fell on May 19; in 1902, on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l67" HPOS="1257" VPOS="5295" WIDTH="3529" HEIGHT="113" BASELINE="1257 5377 4786 5377" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1257 5377 1257 5408 4786 5408 4786 5377 4786 5317 4712 5295 4708 5295 4703 5295 4699 5295 4643 5317 4543 5295 4539 5295 4534 5295 4473 5317 4395 5295 4391 5295 4387 5295 4382 5295 4313 5317 4287 5295 4283 5295 4278 5295 4274 5295 4109 5317 3771 5295 3767 5295 3763 5295 3671 5317 1257 5299 1257 5377"/>
+                        </Shape>
+                        <String CONTENT="May 25. In 1902 the Gishiga River froze up on Oct. 15, and the ice in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l68" HPOS="1244" VPOS="5429" WIDTH="3537" HEIGHT="113" BASELINE="1248 5490 4781 5499" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 5490 1244 5525 1270 5542 1274 5542 1278 5542 1283 5542 4777 5533 4781 5499 4777 5438 1248 5429 1248 5490"/>
+                        </Shape>
+                        <String CONTENT="the river broke up on May 9. During my travels in the winter of 1900-01,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l69" HPOS="1244" VPOS="5529" WIDTH="3542" HEIGHT="139" BASELINE="1248 5611 4786 5620" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 5611 1244 5646 1270 5663 1274 5663 1278 5663 1283 5663 2765 5646 3021 5668 3026 5668 4781 5646 4786 5620 4786 5559 4699 5533 4695 5533 4690 5533 4552 5555 4447 5533 4443 5533 4439 5533 4343 5555 4174 5533 4170 5533 4166 5533 4083 5559 3754 5559 3719 5533 3715 5533 3710 5533 3706 5533 3702 5533 3615 5555 3541 5533 3537 5533 3533 5533 3528 5533 3476 5559 3273 5559 3242 5533 3238 5533 3234 5533 3229 5533 2865 5551 2835 5529 2830 5529 2826 5529 2822 5529 2601 5551 2505 5529 2501 5529 2497 5529 2393 5555 2215 5555 2184 5529 2180 5529 2176 5529 2171 5529 2167 5529 2102 5551 1924 5529 1920 5529 1916 5529 1859 5551 1747 5529 1742 5529 1738 5529 1690 5555 1361 5555 1330 5529 1326 5529 1322 5529 1317 5529 1313 5529 1248 5546 1248 5611"/>
+                        </Shape>
+                        <String CONTENT="the severest frost I experienced (—41.5° C.) was in Paren, on Jan. 26. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l70" HPOS="1244" VPOS="5655" WIDTH="2748" HEIGHT="112" BASELINE="1248 5737 3992 5728" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 5737 1248 5767 3988 5759 3992 5728 3979 5655 1244 5676 1248 5737"/>
+                        </Shape>
+                        <String CONTENT="mean annual temperature of the coast of Bering Sea is —4°.³"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l71" HPOS="1456" VPOS="5772" WIDTH="3330" HEIGHT="117" BASELINE="1460 5858 4786 5850" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1460 5858 1460 5889 4781 5884 4786 5850 4777 5793 3182 5772 3177 5772 3173 5772 3112 5798 1456 5798 1460 5858"/>
+                        </Shape>
+                        <String CONTENT="If we compare the Koryak country with other maritime countries of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l72" HPOS="1443" VPOS="5984" WIDTH="607" HEIGHT="95" BASELINE="1447 6040 2050 6053" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1447 6040 1443 6066 2041 6079 2050 6053 2046 5997 1447 5984 1447 6040"/>
+                        </Shape>
+                        <String CONTENT="¹ See Part I, map."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l73" HPOS="1447" VPOS="6062" WIDTH="3347" HEIGHT="104" BASELINE="1452 6118 4794 6131" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4786 6127 4777 6071 1452 6062 1452 6118 1447 6153 4786 6166 4794 6131 4790 6097 4786 6127"/>
+                        </Shape>
+                        <String CONTENT="² The observations of this station prior to 1901 being incomplete, it is impossible to find the mean annual"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l74" HPOS="1244" VPOS="6153" WIDTH="403" HEIGHT="95" BASELINE="1244 6209 1647 6209" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 6209 1244 6248 1647 6248 1647 6209 1647 6153 1244 6153 1244 6209"/>
+                        </Shape>
+                        <String CONTENT="temperature."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l75" HPOS="1460" VPOS="6222" WIDTH="3330" HEIGHT="104" BASELINE="1465 6279 4790 6292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1465 6279 1460 6313 4781 6326 4790 6292 4786 6235 1465 6222 1465 6279"/>
+                        </Shape>
+                        <String CONTENT="³ See Atlas climatologique de l’Empire de Russie publié par l’Observatoire Physique Central Nicolas à l’occa-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l76" HPOS="1244" VPOS="6313" WIDTH="2553" HEIGHT="100" BASELINE="1244 6365 3797 6365" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1244 6365 1244 6413 3797 6413 3797 6365 3797 6313 1244 6313 1244 6365"/>
+                        </Shape>
+                        <String CONTENT="sion du cinquantiême anniversaire de sa fondation, 1849-99 (St. Petersburg, 1900)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-009_l77" HPOS="1248" VPOS="6448" WIDTH="1569" HEIGHT="99" BASELINE="1248 6504 2817 6504" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1248 6504 1248 6547 2817 6543 2817 6504 2817 6448 1248 6448 1248 6504"/>
+                        </Shape>
+                        <String CONTENT="50—JESUP NORTH PACIFIC EXPED., VOL. VI. PART 2."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

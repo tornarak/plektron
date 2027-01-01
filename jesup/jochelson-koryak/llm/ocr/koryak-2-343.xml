@@ -1,0 +1,267 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-343.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-343.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-343" HPOS="1118" VPOS="1165" WIDTH="3564" HEIGHT="5248"><TextLine ID="mz_2-343_l2" HPOS="2289" VPOS="1183" WIDTH="1209" HEIGHT="108" BASELINE="2289 1252 3498 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3459 1183 2289 1183 2289 1252 2289 1291 3498 1291 3498 1252 3498 1200 3459 1183"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l1" HPOS="4460" VPOS="1165" WIDTH="139" HEIGHT="130" BASELINE="4465 1256 4599 1248" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4500 1183 4460 1191 4465 1256 4465 1278 4595 1295 4599 1248 4586 1165 4543 1170 4500 1183"/>
+                        </Shape>
+                        <String CONTENT="677"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l3" HPOS="1330" VPOS="1373" WIDTH="3326" HEIGHT="117" BASELINE="1335 1460 4656 1447" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1335 1460 1335 1490 4651 1477 4656 1447 4647 1386 1378 1373 1374 1373 1369 1373 1330 1391 1335 1460"/>
+                        </Shape>
+                        <String CONTENT="Along the shores of Penshina Bay the ornamentations on cutting-boards"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l4" HPOS="1118" VPOS="1503" WIDTH="3538" HEIGHT="109" BASELINE="1122 1577 4656 1564" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1577 1122 1612 4651 1599 4656 1564 4643 1503 1118 1512 1122 1577"/>
+                        </Shape>
+                        <String CONTENT="frequently consist of figures of steamers or schooners which land from time"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l5" HPOS="1118" VPOS="1607" WIDTH="3542" HEIGHT="139" BASELINE="1122 1698 4660 1685" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1698 1122 1724 2119 1746 2124 1746 2310 1724 3437 1741 3442 1741 3624 1720 4656 1720 4660 1685 4651 1629 3481 1607 3476 1607 3472 1607 3394 1629 2401 1612 2397 1612 2289 1633 1291 1616 1287 1616 1118 1638 1122 1698"/>
+                        </Shape>
+                        <String CONTENT="to time at the settlement. These engravings resemble in every respect those"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l6" HPOS="1118" VPOS="1724" WIDTH="3277" HEIGHT="126" BASELINE="1122 1819 4395 1806" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 1819 1122 1850 4391 1837 4395 1806 4382 1733 3429 1746 3377 1724 3372 1724 3368 1724 3364 1724 3294 1750 3112 1728 3108 1728 2713 1750 2648 1728 2644 1728 2640 1728 2635 1728 2583 1754 2176 1754 1994 1733 1989 1733 1985 1733 1916 1754 1842 1733 1838 1733 1833 1733 1729 1754 1460 1733 1456 1733 1452 1733 1447 1733 1413 1754 1205 1733 1200 1733 1196 1733 1118 1759 1122 1819"/>
+                        </Shape>
+                        <String CONTENT="of the Eskimo in their manner of representing schooners and steamers.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l7" HPOS="1348" VPOS="1871" WIDTH="3303" HEIGHT="122" BASELINE="1352 1941 4651 1928" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1352 1941 1352 1967 1508 1993 1513 1993 1651 1967 1790 1993 1794 1993 1799 1993 1803 1993 1838 1967 2111 1967 2206 1993 2210 1993 2215 1993 2341 1967 2440 1993 2445 1993 2449 1993 2770 1962 3030 1984 3034 1984 3286 1962 3385 1988 3390 1988 3394 1988 3585 1967 3728 1984 3732 1984 3736 1984 3741 1984 3784 1958 4179 1984 4183 1984 4326 1958 4478 1984 4482 1984 4647 1958 4651 1928 4643 1871 1348 1871 1352 1941"/>
+                        </Shape>
+                        <String CONTENT="Figs. 195 and 196 represent forms of engravings of foreign origin"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l8" HPOS="1118" VPOS="1967" WIDTH="3538" HEIGHT="147" BASELINE="1122 2058 4656 2045" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 2058 1122 2088 1283 2114 1287 2114 1486 2093 2258 2114 2263 2114 2267 2114 2362 2088 3112 2110 3117 2110 3377 2088 3637 2106 3641 2106 3645 2106 3650 2106 3684 2084 4131 2106 4135 2106 4140 2106 4144 2106 4179 2084 4330 2106 4335 2106 4621 2101 4625 2101 4630 2101 4656 2080 4656 2045 4647 1988 3489 1967 3485 1967 3481 1967 3476 1967 3450 1988 1209 1975 1205 1975 1200 1975 1118 1997 1122 2058"/>
+                        </Shape>
+                        <String CONTENT="adopted from the Tungus and other neighbors. Fig. 195, a-c, represents"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l9" HPOS="1135" VPOS="4112" WIDTH="3538" HEIGHT="117" BASELINE="1140 4199 4673 4186" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4651 4116 1326 4112 1322 4112 1170 4129 1135 4164 1140 4199 1140 4229 4669 4216 4673 4186 4664 4147 4651 4116"/>
+                        </Shape>
+                        <String CONTENT="specimens of workmanship of Koryak blacksmiths,² with ornaments engraved"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l10" HPOS="1135" VPOS="4229" WIDTH="3538" HEIGHT="117" BASELINE="1140 4316 4673 4307" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 4316 1140 4346 4669 4337 4673 4307 4664 4246 1287 4229 1283 4229 1135 4251 1140 4316"/>
+                        </Shape>
+                        <String CONTENT="and with inlaid copper and brass. The art of the blacksmith being of recent"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l11" HPOS="1135" VPOS="4355" WIDTH="3534" HEIGHT="117" BASELINE="1140 4437 4669 4420" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 4437 1140 4472 4664 4454 4669 4420 4660 4359 1239 4355 1235 4355 1135 4376 1140 4437"/>
+                        </Shape>
+                        <String CONTENT="origin among the Koryak, their decorations on articles of iron are adopted"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l12" HPOS="1140" VPOS="4467" WIDTH="3529" HEIGHT="126" BASELINE="1144 4563 4669 4545" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 4563 1144 4593 4664 4593 4669 4545 4660 4485 2904 4467 2900 4467 2895 4467 2852 4489 2102 4472 2098 4472 2093 4472 2015 4493 1166 4476 1161 4476 1157 4476 1153 4476 1153 4480 1140 4489 1144 4563"/>
+                        </Shape>
+                        <String CONTENT="from other tribes. In my opinion, the ornamentations of the belt-knife (a),"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l13" HPOS="1135" VPOS="4580" WIDTH="3534" HEIGHT="152" BASELINE="1140 4680 4669 4662" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 4680 1140 4710 1682 4732 1686 4732 1690 4732 1742 4710 2180 4727 2184 4727 2189 4727 2193 4727 2223 4706 2787 4706 2882 4727 2887 4727 2891 4727 3026 4701 3073 4723 3078 4723 3082 4723 3229 4701 3372 4723 3377 4723 3541 4701 4664 4701 4669 4662 4660 4606 4469 4580 4465 4580 4460 4580 4413 4606 3867 4606 3789 4580 3784 4580 3780 4580 3776 4580 3680 4606 3602 4584 3598 4584 3593 4584 3589 4584 3546 4606 3299 4584 3294 4584 3290 4584 3199 4606 3104 4584 3099 4584 3095 4584 2891 4610 2020 4589 2015 4589 1838 4610 1786 4593 1781 4593 1777 4593 1773 4593 1768 4593 1738 4615 1222 4593 1218 4593 1213 4593 1135 4619 1140 4680"/>
+                        </Shape>
+                        <String CONTENT="of the “large knife” (c),³ and of the spear (b). shown in Fig. 195, came down"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l14" HPOS="1140" VPOS="4706" WIDTH="3529" HEIGHT="125" BASELINE="1144 4797 4669 4788" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 4797 1144 4827 4660 4831 4669 4788 4660 4732 4027 4706 4023 4706 3828 4727 3723 4706 3719 4706 3715 4706 3645 4727 3572 4706 3567 4706 3563 4706 3559 4706 3554 4706 3520 4727 3416 4706 3411 4706 3407 4706 3342 4727 3281 4706 3277 4706 3273 4706 3268 4706 3225 4727 3030 4706 3026 4706 2865 4732 2809 4710 2804 4710 2800 4710 2028 4732 1924 4710 1920 4710 1916 4710 1846 4732 1820 4710 1816 4710 1812 4710 1526 4710 1521 4710 1517 4710 1443 4732 1343 4710 1339 4710 1140 4736 1144 4797"/>
+                        </Shape>
+                        <String CONTENT="to the Koryak from the Amur natives through the medium of the Tungus;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l15" HPOS="1135" VPOS="4823" WIDTH="3538" HEIGHT="125" BASELINE="1140 4922 4673 4905" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1140 4922 1140 4948 4669 4931 4673 4905 4664 4844 3841 4823 3836 4823 3832 4823 3780 4844 2982 4827 2978 4827 2973 4827 2895 4849 2111 4831 2106 4831 2102 4831 2011 4853 1278 4836 1274 4836 1135 4857 1140 4922"/>
+                        </Shape>
+                        <String CONTENT="and the Amur people, in their turn, adopted them from the Chinese. This"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l16" HPOS="1140" VPOS="4957" WIDTH="3533" HEIGHT="113" BASELINE="1144 5039 4673 5022" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 5039 1144 5070 4669 5057 4673 5022 4664 4957 1543 4957 1539 4957 1140 4979 1144 5039"/>
+                        </Shape>
+                        <String CONTENT="ornamentation appears as a simplified conventionalization of the simple and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l17" HPOS="1144" VPOS="5057" WIDTH="3529" HEIGHT="134" BASELINE="1148 5161 4673 5139" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5161 1148 5191 4669 5169 4673 5139 4664 5083 4014 5057 4010 5057 4005 5057 4001 5057 3958 5083 3498 5061 3494 5061 3489 5061 3485 5061 3455 5083 2934 5065 2930 5065 2926 5065 2852 5087 2752 5065 2748 5065 2744 5065 2670 5087 2596 5065 2592 5065 2588 5065 2583 5065 2579 5065 2544 5091 1998 5070 1994 5070 1989 5070 1920 5091 1330 5074 1326 5074 1144 5100 1148 5161"/>
+                        </Shape>
+                        <String CONTENT="combined cocks, which we see in the Amur spear (Fig. 195, d).⁴ The orna-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l18" HPOS="1144" VPOS="5182" WIDTH="3529" HEIGHT="126" BASELINE="1148 5278 4673 5265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5278 1148 5308 4669 5295 4673 5265 4664 5204 3528 5182 3524 5182 3520 5182 3515 5182 3481 5204 2410 5187 2406 5187 2284 5208 1452 5191 1447 5191 1144 5213 1148 5278"/>
+                        </Shape>
+                        <String CONTENT="mentation of the wooden handle of the knife a, which is inlaid with tin, is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l19" HPOS="1148" VPOS="5304" WIDTH="3529" HEIGHT="125" BASELINE="1153 5395 4677 5386" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5395 1153 5429 4673 5421 4677 5386 4669 5325 2913 5304 2908 5304 2904 5304 2900 5304 2865 5325 1270 5308 1265 5308 1148 5330 1153 5395"/>
+                        </Shape>
+                        <String CONTENT="evidently adopted from the Yakut, among whom such knife-handles are often"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l20" HPOS="1148" VPOS="5434" WIDTH="3529" HEIGHT="112" BASELINE="1153 5516 4677 5507" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5516 1153 5546 4673 5538 4677 5507 4669 5434 1174 5434 1170 5434 1166 5434 1161 5434 1161 5438 1148 5447 1153 5516"/>
+                        </Shape>
+                        <String CONTENT="found; and the ornamentation represents, as I was told, in a conventional"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l21" HPOS="1148" VPOS="5542" WIDTH="3534" HEIGHT="126" BASELINE="1153 5637 4682 5624" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5637 1153 5668 4677 5655 4682 5624 4673 5568 3567 5542 3563 5542 3559 5542 3463 5568 3047 5546 3043 5546 2930 5568 2826 5546 2822 5546 2817 5546 2744 5568 2644 5546 2640 5546 2479 5568 2423 5546 2419 5546 2414 5546 2410 5546 2406 5546 2371 5568 1617 5551 1612 5551 1608 5551 1565 5572 1456 5551 1452 5551 1447 5551 1443 5551 1413 5577 1148 5577 1153 5637"/>
+                        </Shape>
+                        <String CONTENT="way, the larch-tree. The short handle of the large knife c is made of bone"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l22" HPOS="1153" VPOS="5668" WIDTH="442" HEIGHT="121" BASELINE="1153 5754 1595 5754" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1153 5754 1153 5780 1591 5789 1595 5754 1595 5694 1387 5668 1382 5668 1378 5668 1291 5689 1244 5668 1239 5668 1235 5668 1231 5668 1153 5689 1153 5754"/>
+                        </Shape>
+                        <String CONTENT="of whale."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l23" HPOS="1365" VPOS="5780" WIDTH="3317" HEIGHT="139" BASELINE="1369 5876 4682 5863" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 5876 1369 5906 3572 5919 3576 5919 4677 5893 4682 5863 4673 5802 3663 5780 3658 5780 3433 5806 1365 5806 1369 5876"/>
+                        </Shape>
+                        <String CONTENT="The interior part of the ornament of the cutting-board (Fig. 196, a) is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l24" HPOS="1144" VPOS="5906" WIDTH="3533" HEIGHT="121" BASELINE="1148 5997 4677 5984" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1148 5997 1148 6027 4673 6014 4677 5984 4669 5923 2332 5906 2328 5906 2323 5906 2319 5906 2293 5928 1213 5910 1209 5910 1205 5910 1144 5928 1148 5997"/>
+                        </Shape>
+                        <String CONTENT="also of the Amur type. The middle of this board serves for winding embroi-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l25" HPOS="1369" VPOS="6075" WIDTH="3313" HEIGHT="95" BASELINE="1369 6127 4682 6127" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 6127 1369 6170 4677 6170 4682 6127 4677 6075 1369 6075 1369 6127"/>
+                        </Shape>
+                        <String CONTENT="¹ See Boas, The Central Eskimo, Plate V, Fig. f; Hoffman, Figs 29--31, p. 797. Samples of Koryak cutting-boards"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l26" HPOS="1153" VPOS="6153" WIDTH="3303" HEIGHT="95" BASELINE="1157 6214 4456 6205" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 6214 1157 6248 4456 6240 4456 6205 4443 6153 1153 6157 1157 6214"/>
+                        </Shape>
+                        <String CONTENT="with figures of steamers are in the Koryak collection of the American Museum of Natural History in New York."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l28" HPOS="1356" VPOS="6235" WIDTH="425" HEIGHT="87" BASELINE="1361 6292 1781 6296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1361 6292 1356 6318 1773 6322 1781 6296 1777 6240 1361 6235 1361 6292"/>
+                        </Shape>
+                        <String CONTENT="² See p. 611."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l27" HPOS="2830" VPOS="6227" WIDTH="590" HEIGHT="104" BASELINE="2835 6283 3420 6292" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2835 6283 2830 6322 3411 6331 3420 6292 3416 6235 2835 6227 2835 6283"/>
+                        </Shape>
+                        <String CONTENT="³ See pp. 561, 620."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-343_l29" HPOS="1369" VPOS="6305" WIDTH="1661" HEIGHT="108" BASELINE="1374 6361 3030 6365" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1374 6361 1369 6404 3021 6413 3030 6365 3026 6309 1374 6305 1374 6361"/>
+                        </Shape>
+                        <String CONTENT="⁴ See Laufer, The Decorative Art of the Amur Tribes."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

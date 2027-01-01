@@ -1,0 +1,136 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "534"
+  },
+  "1": {
+   "text": "JOCHELSON, THE KORYAK."
+  },
+  "2": {
+   "text": "traps made of willow. In the sea and in the lower parts of rivers this"
+  },
+  "3": {
+   "text": "method of fishing is impracticable, but in mountain-rivers traps and weirs are"
+  },
+  "4": {
+   "text": "employed by the Reindeer Koryak."
+  },
+  "5": {
+   "text": "BOATS. — Before enter-"
+  },
+  "6": {
+   "text": "ing upon a description"
+  },
+  "7": {
+   "text": "of the method of hunting"
+  },
+  "8": {
+   "text": "sea-mammals, it will be",
+   "note": "small speck after the last word, in blank space",
+   "class": "artifact"
+  },
+  "9": {
+   "text": "well to describe the boats"
+  },
+  "10": {
+   "text": "employed by the Koryak,"
+  },
+  "11": {
+   "text": "as they are indispensable"
+  },
+  "12": {
+   "text": "in sea-hunting."
+  },
+  "13": {
+   "text": "Skin Boats. — The"
+  },
+  "14": {
+   "text": "skin boat of the Koryak"
+  },
+  "15": {
+   "text": "(Russian, baydara; Kor-"
+  },
+  "16": {
+   "text": "yak, g̣aˊtwaat or neˊḷge",
+   "native": "g̣aˊtwaat neˊḷge",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ḷ = l+U+0323",
+   "language": {
+    "g̣aˊtwaat": "kpy",
+    "neˊḷge": "kpy"
+   },
+   "note": "tiny speck between g and e of neˊḷge, off the letter and at baseline, not a dot below g",
+   "class": "artifact",
+   "second": {
+    "86": {
+     "read": "neˊḷge",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "17": {
+   "text": "g̣aˊtwaat; literally, “of",
+   "native": "g̣aˊtwaat",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA",
+   "meaning": {
+    "g̣aˊtwaat": "literally, “of hide a boat”"
+   }
+  },
+  "18": {
+   "text": "hide a boat”) is construc-"
+  },
+  "19": {
+   "text": "ted after the type of the"
+  },
+  "20": {
+   "text": "Aleut, Eskimo, and Chuk-"
+  },
+  "21": {
+   "text": "chee skin boat. A woo-"
+  },
+  "22": {
+   "text": "den frame, lashed toge-"
+  },
+  "23": {
+   "text": "ther with thong and there-"
+  },
+  "24": {
+   "text": "fore possessing great",
+   "note": "tiny speck between fore and possessing",
+   "class": "artifact"
+  },
+  "25": {
+   "text": "elasticity, is covered with"
+  },
+  "26": {
+   "text": "seal or walrus skin. The"
+  },
+  "27": {
+   "text": "Koryak skin boat is"
+  },
+  "28": {
+   "text": "distinguished from the others by several peculiarities of form and construction"
+  },
+  "29": {
+   "text": "of the frame. In proportion to its length, it is very wide; and at both ends"
+  },
+  "30": {
+   "text": "of the frame, bows are tied to the rails of the boat, giving both prow and"
+  },
+  "31": {
+   "text": "stern a semi-circular shape (Fig. 80), while in the Chukchee and Eskimo"
+  },
+  "32": {
+   "text": "skin boats the ends of the rails, converging at the prow and stern, are"
+  },
+  "33": {
+   "text": "joined by cross-bars only.¹"
+  },
+  "34": {
+   "text": "¹ Compare Bogoras, The Chukchee, Vol. VII of this series, p. 128; Nelson, Plate LXXIII, Fig. 38."
+  }
+ }
+}

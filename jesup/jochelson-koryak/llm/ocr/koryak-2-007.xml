@@ -1,0 +1,379 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>koryak-2-007.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cpu; in.raster: scans/w-figs-blotted/koryak-2-007.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cpu</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+                <TextBlock ID="text_2-007" HPOS="1083" VPOS="1170" WIDTH="3577" HEIGHT="5265"><TextLine ID="mz_2-007_l2" HPOS="2267" VPOS="1200" WIDTH="1209" HEIGHT="104" BASELINE="2267 1269 3476 1269" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3442 1200 2302 1200 2267 1226 2267 1269 2267 1304 3476 1300 3476 1269 3472 1248 3442 1200"/>
+                        </Shape>
+                        <String CONTENT="JOCHELSON, THE KORYAK."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l1" HPOS="4426" VPOS="1170" WIDTH="199" HEIGHT="143" BASELINE="4430 1261 4625 1252" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4599 1209 4556 1196 4513 1178 4491 1170 4426 1196 4430 1261 4430 1300 4586 1313 4591 1313 4595 1313 4599 1313 4625 1291 4625 1252 4621 1217 4599 1209"/>
+                        </Shape>
+                        <String CONTENT="389"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l3" HPOS="1083" VPOS="1386" WIDTH="3547" HEIGHT="113" BASELINE="1088 1469 4630 1460" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1994 1391 1950 1391 1907 1391 1864 1395 1820 1395 1777 1395 1734 1399 1690 1399 1647 1399 1604 1404 1560 1404 1517 1404 1473 1408 1430 1408 1387 1408 1343 1408 1300 1412 1257 1412 1213 1412 1170 1417 1127 1417 1083 1417 1088 1469 1088 1499 4625 1490 4630 1460 4621 1404 1994 1386 1994 1391"/>
+                        </Shape>
+                        <String CONTENT="and rapid. The mountain-ridges from which these rivers take their source"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l4" HPOS="1088" VPOS="1508" WIDTH="3537" HEIGHT="117" BASELINE="1092 1594 4625 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1092 1594 1092 1625 4621 1607 4625 1577 4617 1521 1976 1508 1972 1508 1968 1508 1907 1529 1434 1512 1430 1512 1088 1534 1092 1594"/>
+                        </Shape>
+                        <String CONTENT="are not far from the seashore, which accounts for the steepness of the river-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l5" HPOS="1092" VPOS="1620" WIDTH="3538" HEIGHT="139" BASELINE="1096 1711 4630 1702" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1096 1711 1096 1737 1989 1759 1994 1759 2475 1737 2666 1759 2670 1759 3030 1733 3776 1754 3780 1754 4027 1733 4174 1754 4179 1754 4183 1754 4226 1733 4530 1754 4534 1754 4539 1754 4630 1728 4630 1702 4617 1638 3862 1642 3667 1620 3663 1620 3658 1620 3602 1642 3416 1620 3411 1620 3407 1620 3333 1642 3221 1620 3216 1620 3078 1642 2813 1625 2809 1625 2804 1625 2800 1625 2765 1646 2497 1625 2492 1625 2488 1625 2423 1646 2319 1625 2315 1625 2310 1625 2306 1625 2271 1646 2206 1625 2202 1625 2197 1625 2072 1646 2046 1625 2041 1625 2037 1625 1794 1625 1790 1625 1786 1625 1734 1646 1556 1625 1552 1625 1408 1646 1209 1625 1205 1625 1200 1625 1092 1651 1096 1711"/>
+                        </Shape>
+                        <String CONTENT="valleys. The length of the large rivers varies from forty to two hundred"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l6" HPOS="1088" VPOS="1741" WIDTH="3542" HEIGHT="139" BASELINE="1092 1832 4630 1824" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1092 1832 1092 1858 2163 1880 2167 1880 3563 1854 4079 1876 4083 1876 4088 1876 4144 1854 4222 1876 4226 1876 4231 1876 4235 1876 4322 1854 4582 1876 4586 1876 4591 1876 4595 1876 4630 1850 4630 1824 4621 1763 2939 1741 2934 1741 2930 1741 2848 1763 1231 1746 1226 1746 1088 1767 1092 1832"/>
+                        </Shape>
+                        <String CONTENT="and fifty miles. Compared with the gigantic rivers flowing into the Arctic"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l7" HPOS="1092" VPOS="1880" WIDTH="3538" HEIGHT="113" BASELINE="1096 1936 4630 1945" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1096 1936 1092 1967 1135 1993 1140 1993 1144 1993 4625 1975 4630 1945 4625 1889 1096 1880 1096 1936"/>
+                        </Shape>
+                        <String CONTENT="Ocean west of the Stanovoi Ridge, these rivers appear as pygmies. Of their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l8" HPOS="1092" VPOS="1988" WIDTH="3538" HEIGHT="135" BASELINE="1096 2075 4630 2058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1096 2075 1096 2101 1417 2123 1421 2123 1426 2123 1430 2123 1465 2101 1890 2101 1968 2123 1972 2123 1976 2123 2202 2097 4625 2097 4630 2058 4621 2001 1981 1988 1976 1988 1972 1988 1916 2010 1244 1993 1239 1993 1092 2014 1096 2075"/>
+                        </Shape>
+                        <String CONTENT="rapidity one can judge from the fact that it is possible to row only seven"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l9" HPOS="1096" VPOS="2101" WIDTH="3538" HEIGHT="122" BASELINE="1101 2188 4634 2179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1101 2188 1101 2223 4630 2214 4634 2179 4625 2123 2913 2101 2908 2101 2787 2123 1196 2106 1192 2106 1187 2106 1096 2127 1101 2188"/>
+                        </Shape>
+                        <String CONTENT="miles up the Gishiga River, which, next to the Penshina, is one of the largest"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l10" HPOS="1092" VPOS="2227" WIDTH="2796" HEIGHT="113" BASELINE="1096 2309 3888 2301" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1096 2309 1096 2340 3884 2340 3888 2301 3880 2244 1148 2227 1144 2227 1140 2227 1092 2244 1096 2309"/>
+                        </Shape>
+                        <String CONTENT="rivers of that region. Farther up the boat has to be towed."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l11" HPOS="1317" VPOS="2340" WIDTH="3321" HEIGHT="117" BASELINE="1322 2431 4638 2422" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1322 2431 1322 2457 4634 2448 4638 2422 4630 2366 4526 2340 4521 2340 4413 2366 3966 2366 3927 2340 3923 2340 3919 2340 3914 2340 3810 2361 3715 2340 3710 2340 3706 2340 3702 2340 3645 2361 3524 2340 3520 2340 3325 2361 1317 2361 1322 2431"/>
+                        </Shape>
+                        <String CONTENT="The Penshina is to a certain extent an exception in this respect. Not"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l12" HPOS="1101" VPOS="2487" WIDTH="3537" HEIGHT="95" BASELINE="1101 2548 4638 2548" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1101 2548 1101 2582 4634 2582 4638 2548 4634 2487 1101 2487 1101 2548"/>
+                        </Shape>
+                        <String CONTENT="only is it longer than all the other rivers of the Koryak territory, but in its"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l13" HPOS="1096" VPOS="2595" WIDTH="3534" HEIGHT="122" BASELINE="1101 2660 4630 2669" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1101 2660 1096 2691 3182 2717 3186 2717 4625 2695 4630 2669 4625 2608 1101 2595 1101 2660"/>
+                        </Shape>
+                        <String CONTENT="lower course it is more in the nature of a large river traversing a plain."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l14" HPOS="1096" VPOS="2717" WIDTH="3542" HEIGHT="104" BASELINE="1101 2790 4638 2782" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1101 2790 1101 2821 4634 2812 4638 2782 4630 2743 4261 2743 4213 2717 4148 2743 4083 2717 3914 2743 3793 2717 3684 2743 3554 2717 3511 2743 3359 2717 3299 2743 3199 2717 3156 2743 2965 2717 2861 2747 2787 2721 2726 2747 2380 2721 2310 2747 1907 2747 1872 2721 1096 2738 1101 2790"/>
+                        </Shape>
+                        <String CONTENT="In the eighteenth century the cossacks plied the Penshina River in boats, on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l15" HPOS="1096" VPOS="2816" WIDTH="3538" HEIGHT="135" BASELINE="1101 2912 4634 2899" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1101 2912 1101 2938 3450 2951 3455 2951 3459 2951 3528 2929 4630 2929 4634 2899 4625 2842 4274 2816 4270 2816 4127 2838 4092 2816 4088 2816 4083 2816 4079 2816 3810 2838 3758 2816 3754 2816 3750 2816 3745 2816 3741 2816 3706 2842 3442 2842 3411 2821 3407 2821 3403 2821 3398 2821 2969 2842 2939 2821 2934 2821 2930 2821 2553 2821 2549 2821 2544 2821 2540 2821 2510 2842 2076 2825 2072 2825 1955 2847 1838 2825 1833 2825 1829 2825 1760 2847 1578 2825 1573 2825 1569 2825 1565 2825 1534 2851 1261 2851 1140 2825 1135 2825 1131 2825 1127 2825 1096 2842 1101 2912"/>
+                        </Shape>
+                        <String CONTENT="the way from Kamchatka to Oklansk¹ and farther to the north. Prior to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l16" HPOS="1096" VPOS="2938" WIDTH="3542" HEIGHT="138" BASELINE="1101 3033 4638 3020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1101 3033 1101 3059 2419 3076 2423 3076 2427 3076 2432 3076 2462 3055 3099 3055 3316 3076 3320 3076 3325 3076 3329 3076 3359 3055 4634 3055 4638 3020 4634 2964 4578 2938 4573 2938 4569 2938 4565 2938 4517 2959 3789 2938 3784 2938 3563 2959 3459 2938 3455 2938 3450 2938 3377 2964 2527 2942 2523 2942 2518 2942 2514 2942 2475 2964 1395 2946 1391 2946 1265 2968 1148 2946 1144 2946 1140 2946 1135 2946 1096 2964 1101 3033"/>
+                        </Shape>
+                        <String CONTENT="the advent of the Russians, there was a large village of Maritime Koryak"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l17" HPOS="1101" VPOS="3063" WIDTH="3533" HEIGHT="117" BASELINE="1105 3154 4634 3141" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1105 3154 1105 3180 4630 3172 4634 3141 4625 3081 2280 3063 2276 3063 2271 3063 2176 3085 1187 3068 1183 3068 1179 3068 1101 3089 1105 3154"/>
+                        </Shape>
+                        <String CONTENT="at the mouth of the Oklan River, the largest tributary of the Penshina."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l18" HPOS="1105" VPOS="3176" WIDTH="3447" HEIGHT="126" BASELINE="1109 3271 4552 3258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 3271 1109 3302 4547 3289 4552 3258 4543 3198 3541 3176 3537 3176 3394 3202 1105 3202 1109 3271"/>
+                        </Shape>
+                        <String CONTENT="Fishing was the main industry of the inhabitants, and by it they subsisted."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l19" HPOS="1322" VPOS="3297" WIDTH="3312" HEIGHT="126" BASELINE="1326 3392 4634 3379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1326 3392 1326 3423 4630 3414 4634 3379 4630 3319 4591 3297 4586 3297 4582 3297 4578 3297 4573 3297 4513 3319 4317 3297 4313 3297 4309 3297 4304 3297 4270 3323 4031 3323 3971 3297 3966 3297 3962 3297 3958 3297 3953 3297 3919 3319 3871 3297 3867 3297 3862 3297 3858 3297 3854 3297 3815 3323 3515 3323 3446 3302 3442 3302 3437 3302 3433 3302 3381 3323 3177 3302 3173 3302 2995 3323 2965 3302 2960 3302 2956 3302 2657 3302 2653 3302 2648 3302 2605 3323 2427 3302 2423 3302 2419 3302 2341 3328 1369 3306 1365 3306 1361 3306 1356 3306 1322 3323 1326 3392"/>
+                        </Shape>
+                        <String CONTENT="Almost all the rivers of the Koryak territory have cut their way through"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l20" HPOS="1105" VPOS="3427" WIDTH="3538" HEIGHT="113" BASELINE="1109 3509 4643 3501" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 3509 1109 3540 4638 3531 4643 3501 4634 3444 1148 3427 1144 3427 1140 3427 1135 3427 1105 3440 1109 3509"/>
+                        </Shape>
+                        <String CONTENT="the mountains. Piling up a rocky bed, they carry off in their rapid course"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l21" HPOS="1109" VPOS="3566" WIDTH="3538" HEIGHT="95" BASELINE="1109 3622 4647 3622" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 3622 1109 3661 4643 3661 4647 3622 4643 3566 1109 3566 1109 3622"/>
+                        </Shape>
+                        <String CONTENT="the smaller fragments to the seashore, and either deposit them near the mouth"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l22" HPOS="1105" VPOS="3661" WIDTH="3538" HEIGHT="117" BASELINE="1109 3748 4643 3739" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 3748 1109 3778 4638 3769 4643 3739 4634 3683 2887 3661 2882 3661 2878 3661 2874 3661 2848 3683 1183 3665 1179 3665 1174 3665 1105 3687 1109 3748"/>
+                        </Shape>
+                        <String CONTENT="of the river, or form sand-bars near by in the sea. Although some of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l23" HPOS="1105" VPOS="3778" WIDTH="3542" HEIGHT="121" BASELINE="1109 3865 4647 3856" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 3865 1109 3899 4643 3891 4647 3856 4638 3800 2917 3778 2913 3778 2908 3778 2865 3800 1166 3782 1161 3782 1157 3782 1105 3800 1109 3865"/>
+                        </Shape>
+                        <String CONTENT="rivers flowing into Bering Sea — as, for instance, the Dranka and Karagha"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l24" HPOS="1109" VPOS="3921" WIDTH="3534" HEIGHT="95" BASELINE="1114 3986 4643 3977" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 3986 1114 4016 4638 4008 4643 3977 4634 3921 1109 3921 1114 3986"/>
+                        </Shape>
+                        <String CONTENT="Rivers — have in their upper course all the characteristics of mountain-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l25" HPOS="1105" VPOS="4042" WIDTH="3546" HEIGHT="96" BASELINE="1109 4108 4651 4099" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 4108 1109 4138 4647 4129 4651 4099 4638 4042 1105 4047 1109 4108"/>
+                        </Shape>
+                        <String CONTENT="streams, when they reach the coastal tundra strip, they take a more quiet"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l26" HPOS="1114" VPOS="4142" WIDTH="3537" HEIGHT="122" BASELINE="1118 4229 4651 4216" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 4229 1118 4264 4647 4251 4651 4216 4643 4160 2293 4142 2289 4142 2284 4142 2232 4164 1304 4147 1300 4147 1114 4168 1118 4229"/>
+                        </Shape>
+                        <String CONTENT="course, owing to which the bay near the mouth of the Karagha River offers"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l27" HPOS="1109" VPOS="4268" WIDTH="664" HEIGHT="113" BASELINE="1109 4350 1773 4350" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 4350 1109 4381 1773 4381 1773 4350 1773 4294 1330 4268 1326 4268 1109 4290 1109 4350"/>
+                        </Shape>
+                        <String CONTENT="a safe harbor."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l28" HPOS="1326" VPOS="4381" WIDTH="3325" HEIGHT="121" BASELINE="1330 4467 4651 4459" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1330 4467 1330 4502 4647 4493 4651 4459 4643 4402 2991 4381 2986 4381 2813 4407 1326 4407 1330 4467"/>
+                        </Shape>
+                        <String CONTENT="Especially in the rainy season, during the summer, and when the snow"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l29" HPOS="1109" VPOS="4498" WIDTH="3538" HEIGHT="125" BASELINE="1114 4593 4647 4576" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1114 4593 1114 4623 4643 4615 4647 4576 4638 4519 3940 4498 3936 4498 3689 4519 2960 4502 2956 4502 2835 4524 2054 4506 2050 4506 1109 4528 1114 4593"/>
+                        </Shape>
+                        <String CONTENT="is melting after the ice breaks up, the rivers are full and raging; but in dry"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l30" HPOS="1114" VPOS="4628" WIDTH="3537" HEIGHT="112" BASELINE="1118 4714 4651 4701" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 4714 1118 4740 4647 4727 4651 4701 4643 4645 2293 4628 2289 4628 2284 4628 2280 4628 2280 4632 2258 4649 1534 4632 1530 4632 1114 4654 1118 4714"/>
+                        </Shape>
+                        <String CONTENT="seasons they are quite shallow. In summer, when there are no rains, it is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l31" HPOS="1114" VPOS="4736" WIDTH="3542" HEIGHT="134" BASELINE="1118 4836 4656 4818" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 4836 1118 4870 4651 4849 4656 4818 4647 4758 3867 4736 3862 4736 3758 4758 1313 4749 1309 4749 1114 4771 1118 4836"/>
+                        </Shape>
+                        <String CONTENT="possible to wade across the Gishiga River at a distance of only forty-five miles"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l32" HPOS="1114" VPOS="4862" WIDTH="3533" HEIGHT="117" BASELINE="1118 4948 4647 4940" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 4948 1118 4979 4643 4974 4647 4940 4638 4883 2882 4862 2878 4862 2748 4883 1153 4866 1148 4866 1144 4866 1140 4866 1114 4879 1118 4948"/>
+                        </Shape>
+                        <String CONTENT="from its mouth. Owing to these conditions, the rivers of the Koryak territory"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l33" HPOS="1118" VPOS="5000" WIDTH="3533" HEIGHT="100" BASELINE="1122 5065 4651 5057" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5065 1122 5100 4647 5091 4651 5057 4638 5000 1118 5005 1122 5065"/>
+                        </Shape>
+                        <String CONTENT="cannot be depended upon as a means of communication between the various"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l34" HPOS="1114" VPOS="5117" WIDTH="1005" HEIGHT="113" BASELINE="1118 5178 2119 5187" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 5178 1114 5213 1135 5230 1140 5230 1144 5230 1148 5230 2115 5217 2119 5187 2115 5126 1118 5117 1118 5178"/>
+                        </Shape>
+                        <String CONTENT="branches of the tribe."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l35" HPOS="1343" VPOS="5234" WIDTH="3313" HEIGHT="122" BASELINE="1348 5304 4656 5295" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1348 5304 1348 5330 2219 5351 2223 5351 2228 5351 2293 5330 2432 5351 2436 5351 2440 5351 2523 5330 2544 5351 2549 5351 2553 5351 2557 5356 2800 5356 2800 5351 2804 5351 2878 5330 2947 5351 2952 5351 2956 5351 2960 5351 2965 5351 3004 5325 3052 5347 3056 5347 3060 5347 3186 5325 3251 5347 3255 5347 3260 5347 3450 5325 3541 5347 3546 5347 3550 5347 3554 5347 3611 5325 3697 5347 3702 5347 3706 5347 3810 5325 3862 5347 3867 5347 3871 5351 4265 5351 4265 5347 4270 5347 4274 5347 4300 5325 4330 5347 4335 5347 4339 5347 4343 5351 4608 5351 4608 5347 4612 5347 4617 5347 4656 5321 4656 5295 4647 5239 1343 5234 1348 5304"/>
+                        </Shape>
+                        <String CONTENT="The unusual force and height of the tides in the long and narrow"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l36" HPOS="1118" VPOS="5338" WIDTH="3538" HEIGHT="117" BASELINE="1118 5425 4656 5425" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 5425 1118 5455 4651 5455 4656 5425 4651 5364 4526 5338 4521 5338 4413 5360 4270 5338 4265 5338 4261 5338 4200 5360 4070 5338 4066 5338 3888 5360 3832 5338 3828 5338 3823 5338 3567 5360 3502 5338 3498 5338 3494 5338 3351 5360 3268 5338 3264 5338 3260 5338 3255 5338 3199 5360 3147 5338 3143 5338 3138 5338 3021 5360 2861 5338 2856 5338 2731 5360 2683 5338 2679 5338 2674 5338 2670 5338 2614 5360 2557 5338 2553 5338 2549 5338 2323 5360 2228 5338 2223 5338 2219 5338 2093 5360 1972 5338 1968 5338 1963 5338 1868 5360 1768 5338 1764 5338 1760 5338 1755 5338 1725 5360 1682 5338 1677 5338 1673 5338 1669 5338 1664 5338 1634 5364 1430 5364 1170 5338 1166 5338 1161 5338 1118 5360 1118 5425"/>
+                        </Shape>
+                        <String CONTENT="Gishiga and Penshina Bays of the Okhotsk Sea also tend to the formation"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l37" HPOS="1118" VPOS="5464" WIDTH="3538" HEIGHT="113" BASELINE="1122 5546 4656 5538" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5546 1122 5577 4651 5568 4656 5538 4647 5481 1196 5464 1192 5464 1187 5464 1118 5486 1122 5546"/>
+                        </Shape>
+                        <String CONTENT="of sand-bars, and they are destructive to the coastal rocks. The rocky mouth"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l38" HPOS="1114" VPOS="5577" WIDTH="3546" HEIGHT="121" BASELINE="1118 5668 4660 5659" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 5668 1118 5698 4656 5689 4660 5659 4651 5603 4187 5577 4183 5577 4179 5577 4105 5598 4062 5577 4057 5577 4053 5577 4049 5577 4001 5598 3884 5577 3880 5577 3875 5577 3819 5598 3771 5577 3767 5577 3763 5577 3567 5598 3511 5577 3507 5577 3502 5577 3290 5598 3095 5577 3091 5577 2882 5603 2839 5581 2835 5581 2830 5581 2111 5603 1950 5581 1946 5581 1942 5581 1877 5603 1500 5581 1495 5581 1491 5581 1426 5603 1326 5581 1322 5581 1317 5581 1274 5603 1209 5581 1205 5581 1200 5581 1196 5581 1114 5607 1118 5668"/>
+                        </Shape>
+                        <String CONTENT="of the Penshina River near the village of Kamenskoye is blocked by large"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l39" HPOS="1118" VPOS="5698" WIDTH="3533" HEIGHT="121" BASELINE="1122 5789 4651 5776" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5789 1122 5819 4647 5819 4651 5776 4643 5720 3472 5698 3468 5698 3463 5698 3398 5720 2414 5702 2410 5702 2197 5728 1118 5728 1122 5789"/>
+                        </Shape>
+                        <String CONTENT="bowlders and small rocky islands. Up to this time no one has made any"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l40" HPOS="1118" VPOS="5819" WIDTH="3538" HEIGHT="122" BASELINE="1122 5910 4656 5897" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1122 5910 1122 5941 4651 5928 4656 5897 4647 5837 2436 5819 2432 5819 1118 5845 1122 5910"/>
+                        </Shape>
+                        <String CONTENT="regular observations of the tides in the Okhotsk Sea; but, according to infor-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l41" HPOS="1122" VPOS="5941" WIDTH="3529" HEIGHT="117" BASELINE="1127 6027 4651 6014" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1127 6027 1127 6058 4647 6053 4651 6014 4643 5958 2302 5941 2297 5941 2293 5941 2202 5962 1296 5945 1291 5945 1122 5967 1127 6027"/>
+                        </Shape>
+                        <String CONTENT="mation obtained from Russian seamen, the spring-tides and neap-tides in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l42" HPOS="1322" VPOS="6253" WIDTH="3338" HEIGHT="99" BASELINE="1326 6309 4660 6318" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1326 6309 1322 6344 4651 6352 4660 6318 4656 6261 1326 6253 1326 6309"/>
+                        </Shape>
+                        <String CONTENT="¹ Oklansk (Окланскъ) was a fortified Russian settlement (see Chapter XIV) founded by the cossacks in 1690,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_2-007_l43" HPOS="1114" VPOS="6335" WIDTH="1886" HEIGHT="100" BASELINE="1118 6391 3000 6400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1118 6391 1114 6426 2991 6435 3000 6400 3000 6344 1118 6335 1118 6391"/>
+                        </Shape>
+                        <String CONTENT="after the destruction of the Koryak village of the same name."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>
