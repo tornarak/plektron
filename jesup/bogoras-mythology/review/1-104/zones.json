@@ -1,0 +1,15 @@
+{"ref": "1-104",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-104.xml",
+              "bands_sha256": "93649bede361777342e56ec15bdb43b717648e5f152e1f2f0787fe74123ac648",
+              "lines_sha256": "fa4f5882c2099709dc48dff6fc26adb0cea4938bf9d19ddbb0cc5b3f4aa7db8d"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other",
+    "why": "Two-column stretch (English left, Chukchee right, lines 2-78): the conventions for 1-066 to 1-125 make a two-column stretch one MainZone-Other band, both columns together, however many paragraphs it has; the machine labelled it MainZone-Continued."},
+   {"op": "merge", "band": 3,
+    "why": "Band 3 (lines 8 and 25, y 1676-1735) is the row of the same two-column stretch where the English paragraph ends ('call to your ke'le.') and a new Chukchee paragraph opens indented (line 25, hpos 2616 against 2514); rows inside the stretch stand in one MainZone-Other band, not a separate MainZone-P."},
+   {"op": "merge", "band": 4,
+    "why": "Band 4 (MainZone-P, lines 15-78, y 1755-5859) continues the same two-column stretch: English and Chukchee paragraphs alternate down the page with nothing between them but white space, so the stretch runs on to its last row (line 78) as part of the one MainZone-Other band."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,72 @@
+{
+  "_about": "Page-zone segmentation, *Chukchee Mythology*'s tier: this book's column and tolerances, laid key by key over the workspace's ../config/zones.json (types, keys, actions, figure track). The scans are 600 dpi. The values measured here say so in _provenance; the rest are The Eskimo of Siberia's, which are The Chukchee's for 300 dpi, doubled.",
+
+  "_provenance": {
+    "measure": "3545 px: the ink's own width, 3501 px, with the pads below. The median of the 190 pages with print from 1-009 to 1-199, taken over their upper half, which is the English on a glossed page (2027-01-01): nine pages in ten between 3488 and 3512.",
+    "fallback_x0": "The median left edge of the ink, 738 px, less the pad. The edge itself runs 536 to 1005 on all but the songs of 1-141, so every page is measured.",
+    "unmeasured": "The pads, the anchor's other fields, the view, the paragraph split and the three tolerances."
+  },
+
+  "view": {
+    "column_margin": 0.15,
+    "edge_band_px": 80,
+    "edge_overlap_px": 140,
+    "content_pad_px": 110,
+    "content_ink_fraction": 0.004
+  },
+
+  "columns": {
+    "parts": {
+      "1": {"measure": 3545, "fallback_x0": 710}
+    },
+    "anchor": {
+      "band_top": 0.12,
+      "band_bottom": 0.88,
+      "ink_row_share": 0.02,
+      "max_run_gap_px": 60,
+      "min_run_px": 80,
+      "min_run_share": 0.6,
+      "ink_pad_left": 28,
+      "ink_pad_right": 16
+    }
+  },
+
+  "paragraph_split": {
+    "indent_px": 80,
+    "labels": ["MainZone-P"],
+    "min_line_h_px": 12,
+    "min_line_w_px": 100,
+    "margin_pct": 25,
+    "consolidate": "down"
+  },
+
+  "lines": {
+    "join_rows": [
+      "1-009", "1-010", "1-011", "1-012", "1-013", "1-014", "1-015", "1-016", "1-017", "1-018",
+      "1-019", "1-020", "1-021", "1-022", "1-023", "1-024", "1-025", "1-026", "1-027", "1-028",
+      "1-029", "1-030", "1-031", "1-032", "1-033", "1-034", "1-035", "1-036", "1-037", "1-038",
+      "1-039", "1-040", "1-041", "1-042", "1-043", "1-044", "1-045", "1-046", "1-047", "1-048",
+      "1-049", "1-050", "1-051", "1-052", "1-053", "1-054", "1-055", "1-056", "1-057", "1-058",
+      "1-059", "1-060", "1-061", "1-062", "1-063", "1-064", "1-065", "1-126", "1-127", "1-128",
+      "1-140", "1-141", "1-142", "1-143", "1-144", "1-145", "1-146", "1-147", "1-148", "1-149",
+      "1-150", "1-151"
+    ],
+    "_join_rows": "One line per printed row on the glossed pages, where a row of gloss is small words with wide gaps and the segmenter ends a line at each. Not the two-column pages, 1-066 to 1-125 and 1-129 to 1-139, where a joined row would run the English into the Chukchee beside it; so not 1-066 and 1-129, glossed above and in columns below."
+  },
+
+  "generate": {
+    "folio": {
+      "running_title": "edge",
+      "_running_title": "The page number and the running title are one row, so one line: the number first on an even page and last on an odd one."
+    }
+  },
+
+  "running_heads": [
+    "BOGORAS, CHUKCHEE TEXTS.",
+    "BOGORAS, CHUKCHEE TALES."
+  ],
+
+  "width_tolerance_px": 80,
+  "min_zone_h_px": 60,
+  "max_overlap_px": 16
+}

@@ -1,0 +1,80 @@
+# *Chukchee Mythology* (Bogoras, 1910)
+
+For the next session: what this book is, what has been done to it, and what the editor owes.
+How far each page has got is `harness corpus state --all --tally --root jesup/bogoras-mythology`.
+
+## The book
+
+- Jesup Expedition VIII, Part I, which is the Memoirs' Volume XII, Part I; *The Eskimo of Siberia* is
+  Part III of the same volume. Pages 1 to 197, 202 leaves, no picture. The printed page is the scan
+  less two all through.
+- The PDF is the editor's copy in the editor's library, kept as `scratch/amnh/M12Pt01.pdf`. It is made as the
+  AMNH's own are (`Apex PDFWriter`, type at 600 dpi, the covers at 400), but was not checked against the
+  museum's. The scan has no title page, only the cover.
+- **Three layouts**:
+  - **Glossed**, 1-009 to 1-066 and 1-126 to 1-129: English across the top of the page, a rule, then the Chukchee
+    with a small English word under each of its own, often two rows deep. The two halves of a page do not
+    cover the same stretch of the tale. The songs, proverbs, riddles and short tales, 1-140 to 1-151, are
+    glossed too, each piece with its English over it.
+  - **Two columns**, 1-066 to 1-125 and 1-129 to 1-139: English on the left, Chukchee on the right with no
+    gloss, a line between. Paragraphs start level, so one column often has a gap of many lines. 1-066 and
+    1-129 are glossed above and in columns below.
+  - **English alone**, 1-153 to 1-199.
+- Every fifth line of Chukchee is numbered in the right margin, outside the column.
+- "Told by…", with the place and date, closes each tale.
+- **The letters** are on 1-005 and 1-006, and look like *The Chukchee*'s. 1-007 has one that
+  key leaves out, `š`, in the speech of women, which the songs of the Kolyma may use. It is in *The Chukchee*'s key.
+- Some songs are partly in Eskimo ("Ai'wan": 1-142 to 1-146). The native languages are `ckt`, `ypk` and `kpy` (the
+  editor, 2027-01-01), and another goes in when a word of it is found.
+
+## Stages
+
+- **Scans**, 2027-01-01: 202 leaves, none refused. The four covers are pictures of a whole leaf.
+- **Leaves**, 2027-01-01, by the editor on the sheet, every leaf: 4 covers, 3 blanks (1-008, 1-152, 1-200), the
+  Contents (1-003, 1-004) apparatus, the rest text, the Introduction and its letters (1-005 to 1-007) among it. All 202 were looked over on contact sheets afterwards: nothing is a plate or a
+  picture, and the PDF places none.
+  `leaf queue --all` keeps back 71, the two-column pages to a page, for the line between the columns; they
+  have no picture (the editor).
+- **Column** measured for `config/zones.json`, 2027-01-01, on 190 pages: 3501 px of ink.
+- **Recognizer**: *The Chukchee*'s (the editor), `--rec-model models/text-rec/text-rec.safetensors`. Tried on
+  1-009, 1-064 and 1-128, read beside the scan in part: the English is clean and the Chukchee close to right. It
+  puts stray marks in the wide gaps of a row of gloss, reads the margin's 1 and 5 as `I` and `⁶`, and `“I!”` as
+  `“1!”`.
+- **Two-column trial**, 1-070, 2027-01-01: the line segmenter ends its lines at the rule between the columns, but for the
+  first line, which ran across. In the draft the lines of the two columns alternate. *The Chukchee*'s zone model sees
+  one column: a running head, and the whole page under it as two paragraphs.
+- **Apparatus**, 2027-01-01, each list read by two agents.
+  - Contents (1-003, 1-004), 68 entries, the same in both, read against the scan, and approved by the editor. One misprint,
+    `Incantion`.
+  - Letters (1-005, 1-006), 49, the same characters in both, ruled by the editor and in force. They are the key that *The Chukchee*'s
+    `edition/alphabet.json` already held from this volume (`myth`), one for one, so this book has no `config/keying.json`. The full
+    pause is `'` (U+0027), as in *The Koryak*.
+  - **The pause mark is not used in the texts**, 2027-01-01: every mark between two letters on 1-009 to 1-151 was sorted by its
+    shape on the scan, and the 246 in the Chukchee parts that could be a comma were looked at. One is, `Ya’nɵt` (1-101, line 25), before
+    a consonant, where no pause belongs; 1-125, line 20, has the same word with stress, `Yaˊnɵt`. It is a misprint (the editor). The key's own example is printed with stress in
+    the text (1-009, `yiñeˊi`). Not searched: 1-153 to 1-199, and a mark that touches its letter.
+- **Two columns**, 2027-01-01, as the editor approved: a stretch is one `MainZone-Other` band (`config/zoning.md`), read a pair
+  of paragraphs at a time and shown as a table of two columns, one under the other on a phone. `harness/columns.py` does it by
+  rule, off the line printed between the columns, for the pages `two_columns` names in the manifest.
+  - The line was found on all 71, and breaks only at the title of a tale, on 15 of them.
+  - Measured off the scans: of 306 paragraphs in the left column 261 open level with one in the right, some 33 a row to three
+    off it, and about a dozen beside none; such a one stays with the paragraph over it. Those pairs want looking at: 1-067, 1-077, 1-081,
+    1-085, 1-086, 1-090, 1-099, 1-104, 1-113, 1-134, 1-136.
+  - Looked at on nine drafted pages. One opening is missed, on 1-134, and its pair is right all the same. No page has gone through
+    reading and `tei generate` yet.
+  - It reads `scans/`, so a clone without them would join words across the columns of these pages.
+- **Cover**, 2027-01-01, the editor's choice for now: two of the expedition at lunch on a sled, Chukchi Peninsula (AMNH
+  AN1127396). The cover leaves out the negative's edge and the numbers written along its top.
+- **Zone review: by DeepSeek, its work checked** (the editor, 2027-01-01). On *The Koryak* it reported indents that are not
+  there, so `zones indents` is run on every page, and every page it changed is looked at.
+- **DeepSeek trial**, 2027-01-01: twenty unlike pages, $0.41, two cents a page (the estimate was $0.14). All twenty were looked at.
+  - Right as they came: the six pages in two columns, the four glossed, 1-129, 1-007, 1-177 and 1-184.
+  - Put right by hand: 1-148 and 1-153, a part's title called the running title; 1-144, the English of a song called a
+    continuation; 1-066, rows of gloss left in pieces. `config/zoning.md` now says each of these.
+  - The reviews are in `review/`, not yet accepted. **The rest waits for the editor's word on the trial.**
+
+## Waiting on the editor
+
+- The header's publication details, a model's reading of the cover and the Contents.
+- **Songs set as verse** (1-141, song 3): the English stands line by line. As a paragraph its lines run together.
+- **The key on 1-005**: two sentences inside the list of vowels are paragraphs of their own in the review.

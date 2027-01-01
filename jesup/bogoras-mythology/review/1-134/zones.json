@@ -1,0 +1,33 @@
+{
+  "ref": "1-134",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-134.xml",
+    "bands_sha256": "df7be5df363462967eaa0778d65c6443f768be8d099d6826c87cec920fe64701",
+    "lines_sha256": "060d063373e2aed53243fb192cfee989c8b4d3e25b8ddc3bcaf4de8fb12dc6e4"
+  },
+  "bands": 7,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 3,
+      "label": "MainZone-Other",
+      "why": "two-column stretch of English and Chukchee standing between title and attribution: the two-column convention makes both columns one MainZone-Other band from first row to last, however many paragraphs"
+    },
+    {
+      "op": "relabel",
+      "band": 6,
+      "label": "MainZone-Other",
+      "why": "two-column stretch of English and Chukchee under '7. To Cure a Sick Man.': one MainZone-Other band from first row to last under the two-column convention"
+    },
+    {
+      "op": "omit",
+      "x0": 2711,
+      "y0": 4417,
+      "x1": 2881,
+      "y1": 5385,
+      "why": "the vertical printed rule between the two text columns; it is no type"
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

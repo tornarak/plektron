@@ -1,0 +1,32 @@
+{
+ "ref": "1-144",
+ "reviewed": {
+  "file": "mz/zones/chukchi-mythology-1-144.xml",
+  "bands_sha256": "230a2213421cfb111b9363e64fc0240b645952fc7b4b7dd7a4e3e75c159f1437",
+  "lines_sha256": "53c371ef06ebb0e55437f810601eb2717c9441693862bebfec28d89696bca8fe"
+ },
+ "bands": 9,
+ "edits": [
+  {
+   "op": "add",
+   "y0": 979,
+   "y1": 1092,
+   "label": "MainZone-Other",
+   "why": "line 1 '13.' is the numbered song heading, centred on its own line between the running title and the English (hpos 2691): a heading is a band of its own, MainZone-Other"
+  },
+  {
+   "op": "split",
+   "line": 10,
+   "label": "MainZone-P",
+   "why": "line 10 'The first song is that of a shaman...' has hpos 1202, indented ~220 px from the flush margin (975-983 of lines 8, 9, 11): a paragraph opening inside band 5"
+  },
+  {
+   "op": "relabel",
+   "band": 2,
+   "label": "MainZone-P",
+   "why": "the English of song 13 begins on this page, under its number; its first line is flush and the rest set in"
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

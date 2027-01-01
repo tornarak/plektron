@@ -1,0 +1,15 @@
+{"ref": "1-085",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-085.xml",
+              "bands_sha256": "e4533c22655be17010acc0a537a21096bed783be88f2fec20ef551161571fcf0",
+              "lines_sha256": "4c4a6961c56544118dc3d913550419412718f09e0a4a3dabb2f2913c682223c2"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other", "why": "lines 2-18 are a two-column stretch (English left 2-11, Chukchee right 12-18) running on from the page before, and the conventions make a stretch running on from the page before MainZone-Other, not MainZone-Continued"},
+   {"op": "merge", "band": 3, "why": "lines 19-53 are the same two-column stretch as band 2 above (English left 19-22, 26-41; Chukchee right 23-25, 42-53): a two-column stretch is one MainZone-Other band however many paragraphs it has, and the white gap in the right column ends nothing"},
+   {"op": "relabel", "band": 5, "label": "MainZone-Other", "why": "lines 56-68 are a two-column stretch (English left 56-62, Chukchee right 63-68): the conventions make it one MainZone-Other band, not MainZone-P"},
+   {"op": "add", "y0": 4852, "y1": 5001, "label": "MainZone-Other", "why": "line 55 is the tale title '15. Lɪˊmɪlɪn Lŭˊmñɪl (A Story about a Polygamist.)', left unbanded; the conventions give a tale's title a MainZone-Other band of its own"},
+   {"op": "omit", "x0": 2422, "y0": 954, "x1": 2572, "y1": 2797, "why": "printed vertical rule between the two columns, ink that is no type"},
+   {"op": "omit", "x0": 2424, "y0": 3772, "x1": 2519, "y1": 4501, "why": "printed vertical rule between the two columns, ink that is no type"}
+ ],
+ "notes": [],
+ "questions": []}

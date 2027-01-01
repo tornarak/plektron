@@ -1,0 +1,72 @@
+{
+ "ref": "1-066",
+ "reviewed": {
+  "file": "mz/zones/chukchi-mythology-1-066.xml",
+  "bands_sha256": "231c5bda467b55efa951d8ceaabeb291d0f990825a8b2711f9a39849c0324745",
+  "lines_sha256": "863676387bdfa103b3e1146a8f8d395e05e59e5a0f1a1430b7b774cad3168d49"
+ },
+ "bands": 6,
+ "edits": [
+  {
+   "op": "split",
+   "line": 12,
+   "label": "MainZone-Other",
+   "why": "line 12 'Told by Qo'tirgin...' is an attribution standing between the glossed passage and the tale title; the workspace convention puts 'Told by...' in a band of its own, not in the gloss band"
+  },
+  {
+   "op": "absorb",
+   "line": 5,
+   "into": "below",
+   "why": "line 5 is the Chukchee row under the full-width rule with its English gloss rows below (lines 6-11); in a glossed passage the Chukchee and the small English under its words are one MainZone-Other band, so line 5 belongs with the rows of band 3"
+  },
+  {
+   "op": "relabel",
+   "band": 5,
+   "label": "MainZone-Other",
+   "why": "band 5 holds the two-column stretch (English left, lines 14-40; Chukchee right, lines 41-60); a two-column stretch is one MainZone-Other band, both columns together, however many paragraphs it has"
+  },
+  {
+   "op": "omit",
+   "x0": 2926,
+   "y0": 3086,
+   "x1": 2952,
+   "y1": 4809,
+   "why": "the vertical column rule printed between the English and Chukchee columns (a printed rule), the ink the unlined row falls on: the two-column stretch has a rule in that strip and no type there; every printed character of the two columns is held by lines 14-60"
+  },
+  {
+   "op": "box-line",
+   "line": 6,
+   "x0": 1226,
+   "y0": 1551,
+   "x1": 4637,
+   "y1": 1648,
+   "why": "one printed row of gloss is one line"
+  },
+  {
+   "op": "drop-line",
+   "line": 7,
+   "why": "in the row boxed whole at line 6"
+  },
+  {
+   "op": "drop-line",
+   "line": 8,
+   "why": "in the row boxed whole at line 6"
+  },
+  {
+   "op": "box-line",
+   "line": 10,
+   "x0": 1175,
+   "y0": 1754,
+   "x1": 4038,
+   "y1": 1852,
+   "why": "one printed row of gloss is one line"
+  },
+  {
+   "op": "drop-line",
+   "line": 11,
+   "why": "in the row boxed whole at line 10"
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

@@ -1,0 +1,9 @@
+{"ref": "1-007",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-007.xml", "bands_sha256": "7bd4dc258e095aea2946c3f9156abf5becdbf586441727c5028039d270d176c9",
+              "lines_sha256": "c501afbe4bfc55dadb831c7652d3d97dca7223b8d905a5a3b25e29a95ddc88d8"},
+ "bands": 10,
+ "edits": [
+   {"op": "merge", "band": 6, "why": "line 24 ('coming a 'woman.') is flush at the left margin (checked at 24@0: its head sits at the same x as line 23), continuing the paragraph opened at indented line 21 in band 5; it is no paragraph start, so band 6 cannot stand as a MainZone-P of its own"}
+ ],
+ "notes": [],
+ "questions": []}

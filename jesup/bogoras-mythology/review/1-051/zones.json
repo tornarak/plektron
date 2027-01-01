@@ -1,0 +1,22 @@
+{"ref": "1-051",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-051.xml",
+              "bands_sha256": "d525863aa13b63fff4f714ef99379422bcf31aced1d34ce98a25db20857c31f3",
+              "lines_sha256": "b5385797b063d3d8af5bcd336c1743569f9e6f70e1a12536744cd86674f49c67"},
+ "bands": 13,
+ "edits": [
+   {"op": "relabel", "band": 4, "label": "MainZone-Other",
+    "why": "lines 18-47 are the Chukchee text under the full-width rule with the small English gloss under each word: the conventions for glossed pages make that one MainZone-Other band, not MainZone-P; band 4 begins it at line 18 (indented Chukchee row) and the label is set here so the merges below take it"},
+   {"op": "merge", "band": 5, "why": "lines 19-22 are the rows of the same glossed passage; on a glossed page the Chukchee under the rule and its gloss are one MainZone-Other band, no band opens at a row"},
+   {"op": "merge", "band": 6, "why": "lines 23-24 are the next Chukchee row and its wrapped gloss, the same glossed passage: one MainZone-Other band"},
+   {"op": "merge", "band": 7, "why": "lines 25-26 are the next Chukchee row and its gloss, the same glossed passage: one MainZone-Other band"},
+   {"op": "merge", "band": 8, "why": "lines 28-29 are the next Chukchee row and its gloss, the same glossed passage: one MainZone-Other band"},
+   {"op": "merge", "band": 9, "why": "lines 30-33 are rows of the same glossed passage (gloss wrap, Chukchee row, its gloss): one MainZone-Other band"},
+   {"op": "merge", "band": 10, "why": "lines 34-35 are the next Chukchee row and its gloss, the same glossed passage: one MainZone-Other band"},
+   {"op": "merge", "band": 11, "why": "line 36 is the next gloss row of the same passage: one MainZone-Other band"},
+   {"op": "merge", "band": 12, "why": "lines 37-41 include a wrapped gloss row (37) and the Chukchee row 38 with its gloss, the same passage: one MainZone-Other band"},
+   {"op": "merge", "band": 13, "why": "lines 42-47 close the same glossed passage: the conventions make the whole Chukchee-plus-gloss stretch one MainZone-Other band from under the rule to the last row of gloss"},
+   {"op": "absorb", "line": 27, "into": "above",
+    "why": "line 27 '(consumed).' is the second row of gloss of the Chukchee word 'va\\'nevan' under line 25; on a glossed page each printed gloss row is a line and no band opens at a row, so it belongs in the MainZone-Other band of the passage"}
+ ],
+ "notes": [],
+ "questions": []}

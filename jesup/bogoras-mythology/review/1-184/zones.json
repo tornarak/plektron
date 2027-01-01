@@ -1,0 +1,10 @@
+{"ref": "1-184",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-184.xml", "bands_sha256": "85a9f46a08f9eb09eded8344d76efafc6b920d2d4520a3240601490963d5327d",
+              "lines_sha256": "52fed3d0274cbc6694f83eb0eeb249e61b10d08e65c31bcba7a6653328a78034"},
+ "bands": 8,
+ "edits": [
+   {"op": "merge", "band": 2,
+    "why": "Line 0 is the chapter heading 'III. — WAR TALES¹', not a running title: it carries footnote mark 1 (to the footnote on this page) and has no printed folio, while the folio stands at the foot as '[182]' in square brackets, which the QuireMarksZone description attaches to a page with no running head. As a chapter title it is a heading, MainZone-Other (general convention: a chapter title is a band of its own). Band 1 above it is an empty 58 px strip over the top of the same title line, so merging band 2 into band 1 gives the one heading band its line, with band 1's MainZone-Other label."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,19 @@
+{"ref": "1-009",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-009.xml", "bands_sha256": "459c9024343d2984bc2005a28592a73d14e3bd23d0abbe06573b89c59c98bbb3",
+              "lines_sha256": "a7fc00306f98ed3fbccbe4f0de19189c7dac41b720e35f3f7ed9fc81fa5ca47f"},
+ "bands": 16,
+ "edits": [
+   {"op": "merge", "band": 6, "why": "Glossed-page convention: the Chukchee under the full-width rule and the English gloss under its words are one MainZone-Other band; band 6 (lines 16-17) is gloss rows of the same song that begins at line 15."},
+   {"op": "merge", "band": 7, "why": "Line 18 Chukchee row and its gloss rows 19-24 belong to the same glossed passage; one MainZone-Other band for the whole song."},
+   {"op": "merge", "band": 8, "why": "Lines 25-31 are the continuing rows and gloss of the same glossed passage; not MainZone-P paragraphs."},
+   {"op": "merge", "band": 9, "why": "Line 32 ('people') is the second gloss row of line 30-31; part of the one glossed MainZone-Other band."},
+   {"op": "merge", "band": 10, "why": "Line 33 Chukchee row continues the same glossed passage."},
+   {"op": "merge", "band": 11, "why": "Lines 34-35 are the gloss of line 33; same glossed band."},
+   {"op": "merge", "band": 12, "why": "Line 36 Chukchee row continues the same glossed passage."},
+   {"op": "merge", "band": 13, "why": "Line 37 is the first gloss row of line 36; same glossed band."},
+   {"op": "merge", "band": 14, "why": "Lines 38-39 continue the gloss rows and the next Chukchee row of the same passage."},
+   {"op": "merge", "band": 15, "why": "Line 40 is the last gloss row of the song; the glossed band ends under it."},
+   {"op": "absorb", "line": 15, "into": "above", "why": "Line 15 (Te'le e'nmen Ai'wan...) is the first Chukchee row under the rule, in no band; it opens the glossed MainZone-Other band."}
+ ],
+ "notes": [],
+ "questions": []}

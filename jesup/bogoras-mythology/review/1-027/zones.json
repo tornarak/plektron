@@ -1,0 +1,18 @@
+{"ref": "1-027",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-027.xml",
+              "bands_sha256": "3dc09ed25d011296d6e55ae3dde006e22142d2a8e329b9e6d29b2c2323258c39",
+              "lines_sha256": "c3d07fbed982b7a0b8a98b03d873a174863c7816bb6837adf61c4aff7143185f"},
+ "bands": 10,
+ "edits": [
+   {"op": "merge", "band": 4, "why": "line 28 is a Chukchee row under the full-width rule, not a paragraph: the glossed-page convention makes the Chukchee and its interlinear English one MainZone-Other band from the rule to the last row of gloss, and the machine's MainZone-P at 3995-4130 cuts it"},
+   {"op": "merge", "band": 5, "why": "lines 29-31 are a Chukchee row (30) with its small gloss (29, 31); the glossed-page convention puts them in the one MainZone-Other band, not a MainZone-P of their own"},
+   {"op": "merge", "band": 6, "why": "lines 32-36 are Chukchee rows (33, 35) and their interlinear gloss (32, 34, 36); one band with the rest of the song under the glossed-page convention"},
+   {"op": "merge", "band": 7, "why": "line 37 'conjurer' is a second row of gloss under line 36, not a band of its own; the convention makes a second row of gloss a line of its own inside the one MainZone-Other band"},
+   {"op": "merge", "band": 8, "why": "lines 39-40 are a Chukchee row (39) with its gloss (40) inside the same song; the glossed-page convention leaves no band break there"},
+   {"op": "merge", "band": 9, "why": "lines 42-45 continue the same glossed song (42 gloss, 43 Chukchee, 44 gloss) and band 9's MainZone-Other must join the stretch above, not start a new band at line 42"},
+   {"op": "absorb", "line": 38, "into": "above", "why": "line 38 is the Chukchee row of the song (with the margin count 'l0'/10), printed between lines 37 and 39; it lies in no band and belongs in the glossed MainZone-Other band"},
+   {"op": "absorb", "line": 41, "into": "above", "why": "line 41 is the Chukchee row between gloss line 40 and gloss line 42; it lies in no band and belongs in the same glossed MainZone-Other band"},
+   {"op": "split", "line": 45, "label": "MainZone-Other", "why": "line 45 'Told by Rike'wgi, a Maritime Chukchee man, at Mariinsky Post, October, 1900.' is an attribution, which the conventions give a band of its own, outside the glossed song above it"}
+ ],
+ "notes": [],
+ "questions": []}

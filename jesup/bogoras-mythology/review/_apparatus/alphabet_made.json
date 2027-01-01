@@ -1,0 +1,688 @@
+{
+  "store": {
+    "source": {
+      "what": "Alphabet, read off the leaves",
+      "read_from": "the scans, by two readers",
+      "refs": [
+        "1-005",
+        "1-006"
+      ],
+      "resp": {
+        "gloss": "#llm"
+      }
+    },
+    "keys": [
+      {
+        "id": "key",
+        "what": "the key the book prints",
+        "ref": "1-005"
+      }
+    ],
+    "grids": {},
+    "sorts": [
+      {
+        "sort": "a",
+        "codepoint": "U+0061",
+        "ref": "1-005",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "have their continental sounds (always long)."
+          }
+        ]
+      },
+      {
+        "sort": "e",
+        "codepoint": "U+0065",
+        "ref": "1-005",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "have their continental sounds (always long)."
+          }
+        ]
+      },
+      {
+        "sort": "i",
+        "codepoint": "U+0069",
+        "ref": "1-005",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "have their continental sounds (always long)."
+          }
+        ]
+      },
+      {
+        "sort": "u",
+        "codepoint": "U+0075",
+        "ref": "1-005",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "have their continental sounds (always long)."
+          }
+        ]
+      },
+      {
+        "sort": "o",
+        "codepoint": "U+006F",
+        "ref": "1-005",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "like o in nor."
+          }
+        ]
+      },
+      {
+        "sort": "ä",
+        "codepoint": "U+0061 U+0308",
+        "ref": "1-005",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "obscure vowel (long)."
+          }
+        ]
+      },
+      {
+        "sort": "ᴀ",
+        "codepoint": "U+1D00",
+        "ref": "1-005",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "obscure vowels (short)."
+          }
+        ]
+      },
+      {
+        "sort": "ᴇ",
+        "codepoint": "U+1D07",
+        "ref": "1-005",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "obscure vowels (short)."
+          }
+        ]
+      },
+      {
+        "sort": "ɪ",
+        "codepoint": "U+026A",
+        "ref": "1-005",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "obscure vowels (short)."
+          }
+        ]
+      },
+      {
+        "sort": "ê",
+        "codepoint": "U+0065 U+0302",
+        "ref": "1-005",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "like e in bell, but prolonged."
+          }
+        ]
+      },
+      {
+        "sort": "ᵉi",
+        "codepoint": "U+1D49 U+0069",
+        "ref": "1-005",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "a diphtong with an accent on i. It always has a laryngeal intonation, ᵉiᵋ."
+          }
+        ]
+      },
+      {
+        "sort": "ɵ",
+        "codepoint": "U+0275",
+        "ref": "1-005",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "between o and u, long."
+          }
+        ]
+      },
+      {
+        "sort": "ŭ",
+        "codepoint": "U+0075 U+0306",
+        "ref": "1-005",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "posterior part of mouth in i position, lips in u position (short)."
+          }
+        ]
+      },
+      {
+        "sort": "ai",
+        "codepoint": "U+0061 U+0069",
+        "ref": "1-005",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "like i in hide."
+          }
+        ]
+      },
+      {
+        "sort": "ei",
+        "codepoint": "U+0065 U+0069",
+        "ref": "1-005",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "“ ei “ vein."
+          }
+        ]
+      },
+      {
+        "sort": "oi",
+        "codepoint": "U+006F U+0069",
+        "ref": "1-005",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "“ oi “ choice."
+          }
+        ]
+      },
+      {
+        "sort": "au",
+        "codepoint": "U+0061 U+0075",
+        "ref": "1-005",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "“ ow “ how."
+          }
+        ]
+      },
+      {
+        "sort": "l",
+        "codepoint": "U+006C",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "as in German."
+          }
+        ]
+      },
+      {
+        "sort": "ʟ",
+        "codepoint": "U+029F",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "posterior palatal l, surd and exploded, the tip of the tongue touching the alveoli of the upper jaw, and the back of the tongue pressed against the hard palate."
+          }
+        ]
+      },
+      {
+        "sort": "ʟ̣",
+        "codepoint": "U+029F U+0323",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "posterior palatal l, like ʟ, but sonant."
+          }
+        ]
+      },
+      {
+        "sort": "r",
+        "codepoint": "U+0072",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "as in French."
+          }
+        ]
+      },
+      {
+        "sort": "ř",
+        "codepoint": "U+0072 U+030C",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "dental with slight trill."
+          }
+        ]
+      },
+      {
+        "sort": "m",
+        "codepoint": "U+006D",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "as in English."
+          }
+        ]
+      },
+      {
+        "sort": "n",
+        "codepoint": "U+006E",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "as in English."
+          }
+        ]
+      },
+      {
+        "sort": "n˙",
+        "codepoint": "U+006E U+02D9",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "palatized n (almost like ny with consonantic y)."
+          }
+        ]
+      },
+      {
+        "sort": "ñ",
+        "codepoint": "U+006E U+0303",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "nasal consonant, with k position of tongue."
+          }
+        ]
+      },
+      {
+        "sort": "b",
+        "codepoint": "U+0062",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "as in English."
+          }
+        ]
+      },
+      {
+        "sort": "p",
+        "codepoint": "U+0070",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "as in English."
+          }
+        ]
+      },
+      {
+        "sort": "v",
+        "codepoint": "U+0076",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "bilabial."
+          }
+        ]
+      },
+      {
+        "sort": "ᵋ",
+        "codepoint": "U+1D4B",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "a glottal stop."
+          }
+        ]
+      },
+      {
+        "sort": "g̣",
+        "codepoint": "U+0067 U+0323",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "velar g."
+          }
+        ]
+      },
+      {
+        "sort": "h",
+        "codepoint": "U+0068",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "as in English (used after č, t, l)."
+          }
+        ]
+      },
+      {
+        "sort": "k",
+        "codepoint": "U+006B",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "as in English."
+          }
+        ]
+      },
+      {
+        "sort": "q",
+        "codepoint": "U+0071",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "velar k."
+          }
+        ]
+      },
+      {
+        "sort": "d",
+        "codepoint": "U+0064",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "as in English."
+          }
+        ]
+      },
+      {
+        "sort": "t",
+        "codepoint": "U+0074",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "as in English."
+          }
+        ]
+      },
+      {
+        "sort": "d˙",
+        "codepoint": "U+0064 U+02D9",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "palatized (similar to dy and ty with consonantic y)."
+          }
+        ]
+      },
+      {
+        "sort": "t˙",
+        "codepoint": "U+0074 U+02D9",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "palatized (similar to dy and ty with consonantic y)."
+          }
+        ]
+      },
+      {
+        "sort": "s",
+        "codepoint": "U+0073",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "as in English."
+          }
+        ]
+      },
+      {
+        "sort": "s˙",
+        "codepoint": "U+0073 U+02D9",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "palatized (similar to sy with consonantic y)."
+          }
+        ]
+      },
+      {
+        "sort": "č",
+        "codepoint": "U+0063 U+030C",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "like English ch."
+          }
+        ]
+      },
+      {
+        "sort": "ǰ",
+        "codepoint": "U+006A U+030C",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "like English j in joy."
+          }
+        ]
+      },
+      {
+        "sort": "č˙",
+        "codepoint": "U+0063 U+030C U+02D9",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "strongly palatized č, intermediate between t˙ and č, but weaker than either."
+          }
+        ]
+      },
+      {
+        "sort": "ǰ˙",
+        "codepoint": "U+006A U+030C U+02D9",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "strongly palatized ǰ."
+          }
+        ]
+      },
+      {
+        "sort": "y",
+        "codepoint": "U+0079",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "always consonantic."
+          }
+        ]
+      },
+      {
+        "sort": "w",
+        "codepoint": "U+0077",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "always consonantic."
+          }
+        ]
+      },
+      {
+        "sort": "!",
+        "codepoint": "U+0021",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "designates increased stress of articulation of the preceding consonant."
+          }
+        ]
+      },
+      {
+        "sort": "'",
+        "codepoint": "U+0027",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "designates a full pause between two vowels: yiñe’a."
+          }
+        ]
+      },
+      {
+        "sort": "-",
+        "codepoint": "U+002D",
+        "ref": "1-006",
+        "ipa": false,
+        "glosses": [
+          {
+            "key": "key",
+            "text": "is used to connect parts of compound words."
+          }
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "key": "key",
+        "text": "The following alphabet has been used for transcribing Chukchee sounds: —"
+      },
+      {
+        "key": "key",
+        "text": "Very long and very short vowels are indicated by the macron and breve respectively."
+      },
+      {
+        "key": "key",
+        "text": "The diphthongs are formed by combining any of the vowels with i and u. Thus:"
+      },
+      {
+        "key": "key",
+        "text": "The following additional symbols have been used: —"
+      },
+      {
+        "key": "key",
+        "text": "wkw (before and after u, — kw) is pronounced as a compound sound."
+      },
+      {
+        "key": "key",
+        "text": "The lips are placed in u position, while k is formed by the back of the tongue."
+      },
+      {
+        "key": "key",
+        "text": "In a similar way g̣u and g̣o are often pronounced with a faint w sound between consonant and vowel."
+      },
+      {
+        "key": "key",
+        "text": "ɪ terminal and unaccented is often pronounced with a slight nasal sound."
+      },
+      {
+        "key": "key",
+        "text": "In a few cases w in the beginning of the word is also pronounced with a nasal sound."
+      },
+      {
+        "key": "key",
+        "text": "No additional signs have been used to indicate the nasal character of these sounds."
+      },
+      {
+        "key": "key",
+        "text": "i (consonantic y) between vowels is generally omitted or pronounced very faintly."
+      },
+      {
+        "key": "key",
+        "text": "yɪ when preceded by the vowels e and i almost always loses its consonantic character and becomes i."
+      },
+      {
+        "key": "key",
+        "text": "For instance: g̣eiˊlqäʟin instead of g̣e-yɪˊlqäʟin."
+      },
+      {
+        "key": "key",
+        "text": "The terminal sound is often modified by the initial sound of the following word, according to certain phonetic rules."
+      },
+      {
+        "key": "key",
+        "text": "These will be given in a discussion of the Chukchee grammar."
+      },
+      {
+        "key": "key",
+        "text": "Owing to the slowness of speech necessary for writing from dictation many such changes have disappeared in the texts as taken down by me."
+      },
+      {
+        "key": "key",
+        "text": "I have thought it advisable to leave these cases uncorrected."
+      },
+      {
+        "key": "key",
+        "text": "I have written for instance correctly: uˊñer reluᵋˊñɪtkɪ, instead of uˊñel"
+      }
+    ],
+    "notes": []
+  }
+}

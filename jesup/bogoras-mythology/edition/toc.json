@@ -1,0 +1,625 @@
+{
+  "source": {
+    "what": "Contents, read off the leaves",
+    "read_from": "the scans, by two readers",
+    "refs": [
+      "1-003",
+      "1-004"
+    ]
+  },
+  "entries": [
+    {
+      "level": 1,
+      "chapter": null,
+      "number": null,
+      "title": "Chukchee Texts",
+      "page_start": 3,
+      "id": "sec1",
+      "ref": "1-003"
+    },
+    {
+      "level": 2,
+      "chapter": null,
+      "number": "I",
+      "title": "Introduction",
+      "page_start": 3,
+      "id": "sec1.I",
+      "ref": "1-003"
+    },
+    {
+      "level": 2,
+      "chapter": null,
+      "number": "II",
+      "title": "Myths and Tales",
+      "page_start": 7,
+      "id": "sec1.II",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "1",
+      "title": "(The Aiˊwan Shamans)",
+      "page_start": 7,
+      "id": "sec1.II.1",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "2",
+      "title": "(The Woman and the Lake-Spirit)",
+      "page_start": 26,
+      "id": "sec1.II.2",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "3",
+      "title": "(The Girl and the Skull)",
+      "page_start": 28,
+      "id": "sec1.II.3",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "4",
+      "title": "(The Youth who received Supernatural Powers from the Keˊlet)",
+      "page_start": 34,
+      "id": "sec1.II.4",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "5",
+      "title": "(Contest with the Keˊlet)",
+      "page_start": 42,
+      "id": "sec1.II.5",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "6",
+      "title": "(The Aiˊwan and the Reindeer-Breeder)",
+      "page_start": 46,
+      "id": "sec1.II.6",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "7",
+      "title": "(The Visit of the Keˊlet)",
+      "page_start": 51,
+      "id": "sec1.II.7",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "8",
+      "title": "(The Child-Monster)",
+      "page_start": 53,
+      "id": "sec1.II.8",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "9",
+      "title": "(The Orphan)",
+      "page_start": 58,
+      "id": "sec1.II.9",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "10",
+      "title": "(Uˊmqäqäi’s Adventure)",
+      "page_start": 61,
+      "id": "sec1.II.10",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "11",
+      "title": "(The Adventures of the Brothers)",
+      "page_start": 64,
+      "id": "sec1.II.11",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "12",
+      "title": "(The Children carried away by a Giant)",
+      "page_start": 73,
+      "id": "sec1.II.12",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "13",
+      "title": "The Raven and the Girls (Valvɪˊyñɪ-lŭˊmñɪl)",
+      "page_start": 75,
+      "id": "sec1.II.13",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "14",
+      "title": "A Tale of the Raven Kuˊurkɪl (Kuˊurkɪl Lŭˊmñɪl)",
+      "page_start": 77,
+      "id": "sec1.II.14",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "15",
+      "title": "A Story about a Polygamist (Lɪˊmɪlɪn Lŭˊmñɪl)",
+      "page_start": 83,
+      "id": "sec1.II.15",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "16",
+      "title": "(The Woman who married the Moon and the Keˊlᴇ)",
+      "page_start": 86,
+      "id": "sec1.II.16",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "17",
+      "title": "(Battle with the Taˊn˙ñɪt)",
+      "page_start": 97,
+      "id": "sec1.II.17",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "18",
+      "title": "Two Shamans (Eñeˊñɪlɪt ñiˊräq)",
+      "page_start": 100,
+      "id": "sec1.II.18",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "19",
+      "title": "(The Man who married a Sky-Girl)",
+      "page_start": 107,
+      "id": "sec1.II.19",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "20",
+      "title": "(The Man who visited the Polar Bears)",
+      "page_start": 112,
+      "id": "sec1.II.20",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "21",
+      "title": "(The Shaman and the Keˊlet)",
+      "page_start": 119,
+      "id": "sec1.II.21",
+      "ref": "1-003"
+    },
+    {
+      "level": 2,
+      "chapter": null,
+      "number": "III",
+      "title": "Incantations",
+      "page_start": 124,
+      "id": "sec1.III",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "1",
+      "title": "(Incantion on Behalf of a Sick Person)",
+      "page_start": 124,
+      "id": "sec1.III.1",
+      "ref": "1-003",
+      "misprint": "Incantion => Incantation"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "2",
+      "title": "Pintail-Duck Incantation (Valoˊk-êˊwg̣an, Yelkeˊkin êˊwg̣an) (Middle-Anadyr Incantation)",
+      "page_start": 127,
+      "id": "sec1.III.2",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "3",
+      "title": "Incantation for taming Wild Reindeer (Qaalvaˊt-êˊwg̣an)",
+      "page_start": 128,
+      "id": "sec1.III.3",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "4",
+      "title": "(Incantation to ward off Keˊlet)",
+      "page_start": 129,
+      "id": "sec1.III.4",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "5",
+      "title": "Fortifying Incantation against the Coming of Keˊlet (Tanomñaˊtkên Vêwg̣aˊn)",
+      "page_start": 130,
+      "id": "sec1.III.5",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "6",
+      "title": "For Hunting Sea-Game",
+      "page_start": 132,
+      "id": "sec1.III.6",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "7",
+      "title": "To Cure a Sick Man",
+      "page_start": 132,
+      "id": "sec1.III.7",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "8",
+      "title": "Incantation for Pains in the Stomach (Nanqatᴇˊlkên êˊwg̣an)",
+      "page_start": 133,
+      "id": "sec1.III.8",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "9",
+      "title": "Incantation to bring back the Dying",
+      "page_start": 135,
+      "id": "sec1.III.9",
+      "ref": "1-003"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "10",
+      "title": "Incantation (used by) a Woman rejected by her Husband and Jealous of her Rival (Êˊwg̣an ñeˊus˙qätä uwäᵋˊqučita ᴇˊnku lɪˊnyo)",
+      "page_start": 136,
+      "id": "sec1.III.10",
+      "ref": "1-003"
+    },
+    {
+      "level": 2,
+      "chapter": null,
+      "number": "IV",
+      "title": "Songs",
+      "page_start": 138,
+      "id": "sec1.IV",
+      "ref": "1-004"
+    },
+    {
+      "level": 2,
+      "chapter": null,
+      "number": "V",
+      "title": "Proverbs, Riddles, Sayings",
+      "page_start": 146,
+      "id": "sec1.V",
+      "ref": "1-004"
+    },
+    {
+      "level": 1,
+      "chapter": null,
+      "number": null,
+      "title": "Chukchee Tales",
+      "page_start": 151,
+      "id": "sec2",
+      "ref": "1-004"
+    },
+    {
+      "level": 2,
+      "chapter": null,
+      "number": "I",
+      "title": "Creation Tales",
+      "page_start": 151,
+      "id": "sec2.I",
+      "ref": "1-004"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "1",
+      "title": "Raven Tale",
+      "page_start": 151,
+      "id": "sec2.I.1",
+      "ref": "1-004"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "2",
+      "title": "The Hare Tale",
+      "page_start": 155,
+      "id": "sec2.I.2",
+      "ref": "1-004"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "3",
+      "title": "Story of Raven and Wolverene",
+      "page_start": 156,
+      "id": "sec2.I.3",
+      "ref": "1-004"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "4",
+      "title": "Raven and Owl",
+      "page_start": 158,
+      "id": "sec2.I.4",
+      "ref": "1-004"
+    },
+    {
+      "level": 2,
+      "chapter": null,
+      "number": "II",
+      "title": "Miscellaneous Tales",
+      "page_start": 159,
+      "id": "sec2.II",
+      "ref": "1-004"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "1",
+      "title": "The Sacrifice to the Dead",
+      "page_start": 159,
+      "id": "sec2.II.1",
+      "ref": "1-004"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "2",
+      "title": "The Reˊkkᴇñ",
+      "page_start": 160,
+      "id": "sec2.II.2",
+      "ref": "1-004"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "3",
+      "title": "(The Reindeer-Breeder and the Aiˊwan)",
+      "page_start": 162,
+      "id": "sec2.II.3",
+      "ref": "1-004"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "4",
+      "title": "(The Orphan)",
+      "page_start": 165,
+      "id": "sec2.II.4",
+      "ref": "1-004"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "5",
+      "title": "(Story of Object-of-Loathing)",
+      "page_start": 166,
+      "id": "sec2.II.5",
+      "ref": "1-004"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "6",
+      "title": "(The Visitor)",
+      "page_start": 167,
+      "id": "sec2.II.6",
+      "ref": "1-004"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "7",
+      "title": "(The Polygamist)",
+      "page_start": 169,
+      "id": "sec2.II.7",
+      "ref": "1-004"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "8",
+      "title": "(The Giant)",
+      "page_start": 170,
+      "id": "sec2.II.8",
+      "ref": "1-004"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "9",
+      "title": "(Sacrifice to the Sea)",
+      "page_start": 171,
+      "id": "sec2.II.9",
+      "ref": "1-004"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "10",
+      "title": "(The Monster-Woman)",
+      "page_start": 172,
+      "id": "sec2.II.10",
+      "ref": "1-004"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "11",
+      "title": "(Reindeer-Born)",
+      "page_start": 173,
+      "id": "sec2.II.11",
+      "ref": "1-004"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "12",
+      "title": "Tale about Qolêntoˊ",
+      "page_start": 176,
+      "id": "sec2.II.12",
+      "ref": "1-004"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "13",
+      "title": "(The Girl in the Stone Chest)",
+      "page_start": 180,
+      "id": "sec2.II.13",
+      "ref": "1-004"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "14",
+      "title": "(The Girls as Avengers)",
+      "page_start": 181,
+      "id": "sec2.II.14",
+      "ref": "1-004"
+    },
+    {
+      "level": 2,
+      "chapter": null,
+      "number": "III",
+      "title": "War Tales",
+      "page_start": 182,
+      "id": "sec2.III",
+      "ref": "1-004"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "1",
+      "title": "Maˊnê and Manaˊqton",
+      "page_start": 182,
+      "id": "sec2.III.1",
+      "ref": "1-004"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "2",
+      "title": "(Qolêntoˊ)",
+      "page_start": 183,
+      "id": "sec2.III.2",
+      "ref": "1-004"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "3",
+      "title": "(War with the Taˊn˙ñɪt)",
+      "page_start": 185,
+      "id": "sec2.III.3",
+      "ref": "1-004"
+    },
+    {
+      "level": 2,
+      "chapter": null,
+      "number": "IV",
+      "title": "Tales of Russianized Natives",
+      "page_start": 186,
+      "id": "sec2.IV",
+      "ref": "1-004"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "1",
+      "title": "(Sea-Jumper)",
+      "page_start": 186,
+      "id": "sec2.IV.1",
+      "ref": "1-004"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "2",
+      "title": "(Reindeer-Born)",
+      "page_start": 190,
+      "id": "sec2.IV.2",
+      "ref": "1-004"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "3",
+      "title": "(Hare Story)",
+      "page_start": 192,
+      "id": "sec2.IV.3",
+      "ref": "1-004"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "4",
+      "title": "(Raven and She-Fox)",
+      "page_start": 193,
+      "id": "sec2.IV.4",
+      "ref": "1-004"
+    },
+    {
+      "level": 3,
+      "chapter": null,
+      "number": "5",
+      "title": "(The Boy who married the Sun)",
+      "page_start": 195,
+      "id": "sec2.IV.5",
+      "ref": "1-004"
+    }
+  ]
+}

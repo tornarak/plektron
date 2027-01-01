@@ -1,0 +1,12 @@
+{"ref": "1-067",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-067.xml", "bands_sha256": "bef4c0c9934c5097fb74e983ab251efabd4cef4293ca7555f99f664ed8706c73",
+              "lines_sha256": "84ac1c50141310b6628a883e1a72026443808aa30351704dbfc4fe01938b548f"},
+ "bands": 2,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other", "why": "the whole body is a two-column stretch, English left and Chukchee right, every row paired (line 2 beside line 10, line 17 beside line 30, line 78 beside line 79); under the Two columns convention a two-column stretch is one MainZone-Other band, both columns together, however many paragraphs it has, and it is not a single MainZone-P paragraph start"},
+   {"op": "omit", "x0": 2291, "y0": 2825, "x1": 2399, "y1": 6200, "why": "the printed vertical rule between the two columns (seen at lines 2, 25, 45 and 78), a printed rule and no type"},
+   {"op": "omit", "x0": 4200, "y0": 3456, "x1": 4268, "y1": 3554, "why": "a solid ink blot in the right margin with no letterform (read '3'); it is no type and every row count of Chukchee rows 5, 10, 15, 20, 25, 30 is already present, so it is a smudge"},
+   {"op": "drop-line", "line": 40, "why": "number 40 is on no printed line: its box holds only the margin smudge omitted in the same verdict"}
+ ],
+ "notes": [],
+ "questions": []}

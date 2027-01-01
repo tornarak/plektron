@@ -1,0 +1,33 @@
+{
+  "ref": "1-141",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-141.xml",
+    "bands_sha256": "ade0e1f591fc7ddd367423430fd2a3776cb3b34395440677893922caad172f50",
+    "lines_sha256": "6df6ea07c3418741c51a277f6c1c40bc3ca58c1cc0b73f67947a2a23b465c70e"
+  },
+  "bands": 15,
+  "edits": [
+    {"op": "add", "y0": 1043, "y1": 1143, "label": "MainZone-Other", "why": "line 1 '3.' is the song number standing alone between the running title and the English stanza; a title/heading is a band of its own (MainZone-Other) and was left in no band."},
+    {"op": "relabel", "band": 2, "label": "MainZone-P", "why": "the English over the rule of song 3 (lines 2-8) opens on this page after the heading '3.', so the paragraph begins here; MainZone-P, not Continued. Lines 2-8 stand at one margin (hpos 1472-1484), so the block opens no second paragraph."},
+    {"op": "merge", "band": 3, "why": "line 6 'Who is coming there from the leeward side?' is a line of the same English stanza over the rule; the cut at line 5 (flush, hpos 1472) is no paragraph break, and lines 5 and 6 belong in the one band."},
+    {"op": "merge", "band": 4, "why": "line 8 'His sledge is loaded with piebald skins.' ends the same English stanza; the machine cut again at line 7 (hpos 1480, same margin), which is a second cut of one block."},
+    {"op": "absorb", "line": 2, "into": "below", "why": "line 2 'Whence comes this little traveller,' (hpos 1484, flush with line 3) is the opening line of the English stanza over the rule and was left in no band."},
+    {"op": "relabel", "band": 5, "label": "MainZone-Other", "why": "line 9 'A meñko'kën magla'lqai,' is the first Chukchee row under the full-width rule; on a glossed page the Chukchee under the rule and the small English gloss under each of its words are one MainZone-Other band, one for the song."},
+    {"op": "merge", "band": 6, "why": "line 19 is a Chukchee row of the same glossed song 3; the gloss rows 10-18 between bands 5 and 6 belong to it, and an indented row of Chukchee opens no band."},
+    {"op": "merge", "band": 7, "why": "line 20 is the gloss row under Chukchee row 19, part of the same one MainZone-Other band of song 3; the machine's cut gave it a MainZone-P label."},
+    {"op": "absorb", "line": 21, "into": "above", "why": "line 21 'ward side,' is the second gloss row of Chukchee row 19; a second row of gloss is a line of its own and belongs in the glossed band above it, not in no band."},
+    {"op": "absorb", "line": 22, "into": "above", "why": "line 22 'qäḷi'i qun Peñeute'gɪn' is a Chukchee row under the rule, inside the one glossed band of song 3."},
+    {"op": "absorb", "line": 23, "into": "above", "why": "line 23 'however Peñeute'gɪn' is the gloss of line 22, inside the one glossed band of song 3."},
+    {"op": "absorb", "line": 24, "into": "above", "why": "line 24 'qe'ñu-ne'lhä gine'ñelin.' is a Chukchee row under the rule, inside the one glossed band of song 3."},
+    {"op": "absorb", "line": 25, "into": "above", "why": "line 25 'with piebald-skins loaded.¹' is the last gloss row of song 3; the glossed band runs from under the rule to the last row of gloss."},
+    {"op": "add", "y0": 4245, "y1": 4335, "label": "MainZone-Other", "why": "line 26 'From Qo'tirg̣ɪn, at Indian Point, May, 1901.' is an attribution standing alone between the glossed band and heading '4.'; an attribution is a band of its own (MainZone-Other) and was left in no band."},
+    {"op": "add", "y0": 4453, "y1": 4553, "label": "MainZone-Other", "why": "line 27 '4.' is the song number heading standing alone between the attribution and the English over the rule; a title/heading is a band of its own (MainZone-Other) and was left in no band."},
+    {"op": "relabel", "band": 8, "label": "MainZone-P", "why": "the English over the rule of song 4 (lines 28-30) begins on this page after heading '4.', so the paragraph starts here: MainZone-P, not Continued. Line 30 'Uwe'len rejoiced.' is indented ~196 px but completes 'Those from' at the end of line 29, so it opens no paragraph."},
+    {"op": "relabel", "band": 9, "label": "MainZone-Other", "why": "line 31 'Mi'ñkri li'i me'lqätok?…' is the first Chukchee row under the rule of song 4; the Chukchee rows and the gloss under them are one MainZone-Other band."},
+    {"op": "merge", "band": 10, "why": "lines 32-33 ('Where shall I go?…' / 'home?') are the gloss of Chukchee row 31, inside the same glossed band of song 4."},
+    {"op": "merge", "band": 11, "why": "lines 34-35 are the next Chukchee row of song 4 and its gloss; an indented row of Chukchee opens no band."},
+    {"op": "merge", "band": 12, "why": "line 36 'whiskered boat home. Uwe'len' is the second gloss row under Chukchee row 34, closing the one glossed band of song 4 (lines 31-36)."}
+  ],
+  "notes": [],
+  "questions": []
+}

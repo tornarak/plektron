@@ -1,0 +1,47 @@
+{
+ "ref": "1-153",
+ "reviewed": {
+  "file": "mz/zones/chukchi-mythology-1-153.xml",
+  "bands_sha256": "232c559a6a7af08889e4e7ebb7b689bafb3cb1121b710d13b3cf84c1bee34584",
+  "lines_sha256": "fccf56d8ba18ef823c66723dfb431954906f1aa0ddb6baf85b3f961419e93d40"
+ },
+ "bands": 6,
+ "edits": [
+  {
+   "op": "add",
+   "y0": 1711,
+   "y1": 1852,
+   "label": "MainZone-Other",
+   "why": "line 1 'I. — CREATION TALES.' is the chapter title and lies in no band; a chapter title is a band of its own, and headings are MainZone-Other."
+  },
+  {
+   "op": "add",
+   "y0": 1934,
+   "y1": 2068,
+   "label": "MainZone-Other",
+   "why": "line 2 '1. Raven Tale.' is the tale title and lies in no band; a heading is MainZone-Other, and it stands above the 'First Version.' band (band 2)."
+  },
+  {
+   "op": "box-line",
+   "line": 13,
+   "x0": 560,
+   "y0": 3295,
+   "x1": 4092,
+   "y1": 3412,
+   "why": "line 13's box starts at its quote (hpos 665) and leaves out the dialogue dash at the head of the same printed row (line 12's box, hpos 575); two boxes cover one printed line, so one box round the whole row."
+  },
+  {
+   "op": "drop-line",
+   "line": 12,
+   "why": "line 12 is only the leading dash of the same printed line as line 13 (same baseline: a second number on one printed line); its type is taken in by the box on line 13."
+  },
+  {
+   "op": "relabel",
+   "band": 1,
+   "label": "MainZone-Other",
+   "why": "'Chukchee Tales.' is the title of the book's second part, and this page has no running head"
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

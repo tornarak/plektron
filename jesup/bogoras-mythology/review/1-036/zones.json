@@ -1,0 +1,19 @@
+{"ref": "1-036",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-036.xml", "bands_sha256": "39805b4ec5d108bec690eed6d382363d52a6686f7b03de372be148d15cd1f56c",
+              "lines_sha256": "5f4fde1664d534833e70493e46f1c48eca78b6f747b5b51da02678a952ab4aa8"},
+ "bands": 15,
+ "edits": [
+   {"op": "merge", "band": 4, "why": "bands 3 (MainZone-Other, 1316-1379) and 4 (MainZone-1441-2005) are two slivers of one glossed passage; the Chukchee row line 3 (y 1316-1472, centre 1394) sits in the gap between them. Per the glossed-page convention the Chukchee under the rule and the small English under its words are one MainZone-Other band."},
+   {"op": "absorb", "line": 3, "into": "above", "why": "line 3 is the Chukchee row whose gloss is lines 4-5, and it lies in no band (centre 1394 between band 3's y1 1379 and band 4's y0 1441); per the glossed-page convention it belongs to that one MainZone-Other band, opened by the indented Chukchee row which 'opens no band'."},
+   {"op": "merge", "band": 6, "why": "bands 5 (2131-2189) and 6 (2193-2287) are two empty slivers straddling the tale title line 9 (y 2126-2256, centre 2191, in the 4 px gap); the heading '4. (The Youth ...)' is one MainZone-Other band of its own."},
+   {"op": "absorb", "line": 9, "into": "above", "why": "line 9, the tale title '4. (The Youth who received Supernatural Powers from the Ke'let.)', is a heading that belongs in the MainZone-Other band; it was in no band because its centre 2191 falls between band 5's y1 2189 and band 6's y0 2193."},
+   {"op": "merge", "band": 9, "why": "the Chukchee rows and their interlinear gloss under the rule (lines 19-37) are one continuous glossed saying; per the glossed-page convention they are one MainZone-Other band, but bands 8-14 cut it into seven (band 9 is MainZone-P, wrong for interlinear text)."},
+   {"op": "merge", "band": 10, "why": "part of the same continuous glossed passage (lines 19-37); the glossed-page convention makes it one MainZone-Other band, so band 10 joins the band above."},
+   {"op": "merge", "band": 11, "why": "part of the same continuous glossed passage (lines 19-37); the glossed-page convention makes it one MainZone-Other band, so band 11 joins the band above."},
+   {"op": "merge", "band": 12, "why": "part of the same continuous glossed passage (lines 19-37); the glossed-page convention makes it one MainZone-Other band, so band 12 joins the band above."},
+   {"op": "merge", "band": 13, "why": "part of the same continuous glossed passage (lines 19-37); the glossed-page convention makes it one MainZone-Other band, so band 13 joins the band above."},
+   {"op": "merge", "band": 14, "why": "part of the same continuous glossed passage (lines 19-37); the glossed-page convention makes it one MainZone-Other band, so band 14 joins the band above."},
+   {"op": "split", "line": 8, "label": "MainZone-Other", "why": "line 8 'Told by Rike'wgi, a Maritime Chukchee man, at Mariinsky Post, in October, 1900.' is an attribution, which is a band of its own (conventions: an attribution such as 'Told by...' is a band of its own; MainZone-Other), and is not part of the glossed passage above (lines 3-7) nor the title below."}
+ ],
+ "notes": [],
+ "questions": []}

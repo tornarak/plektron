@@ -1,0 +1,13 @@
+{"ref": "1-139",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-139.xml",
+              "bands_sha256": "fcc9768dc9ef5cba4d99e90bccb7c591096429f587723654062489736bd947c5",
+              "lines_sha256": "b33fe07bee962434d3e2857659a578ad1ad0053adb044b552a576e8092a148e4"},
+ "bands": 3,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other",
+    "why": "lines 2-39 are a two-column stretch (English left at hpos ~585-710, Chukchee right at hpos ~2381-2517, each row its own line), not a paragraph: the Chukchee conventions make a two-column stretch one MainZone-Other band from first row to last, however many paragraphs it has."},
+   {"op": "relabel", "band": 3, "label": "MainZone-Other",
+    "why": "line 40 is the attribution 'Told by Aᵋqaˊñña, a Maritime Chukchee woman...' standing across both columns below the stretch; the conventions make 'Told by...' a MainZone-Other band of its own, not a QuireMarksZone publisher mark, which is a mark at the very foot below the footnotes."}
+ ],
+ "notes": [],
+ "questions": []}

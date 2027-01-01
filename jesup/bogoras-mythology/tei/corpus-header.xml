@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The corpus teiHeader of the sixth text: Bogoras's "Chukchee Mythology", 1910.
+
+  What a page file defers, it defers here, as the first text's do to
+  jesup/bogoras-chukchee/tei/corpus-header.xml. The four ranks and the prefix definitions
+  are the same closed sets, restated because a header is a text's, and `harness tei header`
+  holds each one to the code.
+
+  Bibliographic detail is read by a model off the cover (scan 1-001) and the Contents (1-003,
+  1-004), and carries #llm until a human has checked it there.
+-->
+<teiHeader xmlns="http://www.tei-c.org/ns/1.0" xml:lang="en">
+  <fileDesc>
+    <titleStmt>
+      <title type="main" resp="#llm">Chukchee Mythology</title>
+      <title type="sub">an annotated digital edition</title>
+      <author>
+        <persName>
+          <forename>Waldemar</forename>
+          <surname>Bogoras</surname>
+        </persName>
+      </author>
+      <editor role="series">
+        <persName>
+          <forename>Franz</forename>
+          <surname>Boas</surname>
+        </persName>
+      </editor>
+      <respStmt xml:id="ed">
+        <resp>a human's own act — keyed, confirmed against the page, or promoted
+          from a model's proposal, by a human editor</resp>
+        <orgName>Plectrum Press</orgName>
+      </respStmt>
+      <respStmt xml:id="gt">
+        <resp>machine-read, human-ratified — transcluded whole out of adjudicated
+          ground truth, where a human settled every mark at the raster. Verified on
+          every run against the ground truth it came from, so it fails rather than
+          going stale if that is later corrected.</resp>
+        <name type="role">human editor, at the raster</name>
+      </respStmt>
+      <respStmt xml:id="llm">
+        <resp>a model's work — read off the page image, or translated, by a
+          language model. Carries no authority over glyph identity; a reading
+          awaiting ratification.</resp>
+        <name type="role">language model</name>
+      </respStmt>
+      <respStmt xml:id="mz">
+        <resp>mechanical — derived by rule from a store a human keyed, re-derived
+          against that store on every validation run, so it fails rather than
+          going stale. Asserts nothing of its own.</resp>
+        <name type="role">a rule, applied over a keyed store</name>
+      </respStmt>
+    </titleStmt>
+    <publicationStmt>
+      <!--
+        The same two licences as the first text, and for its reasons: a transcription of a
+        public-domain book attracts no fresh right, and the apparatus is editorial work.
+        The words below are printed by the site and the books, so they are written for a
+        reader and name no file. What each source of geodata obliges is in
+        edition/geo/SOURCES.md.
+      -->
+      <authority>Plectrum Press</authority>
+      <ptr target="https://plectrum.press/"/>
+      <availability status="free">
+        <licence target="https://creativecommons.org/publicdomain/zero/1.0/">
+          <p><hi rend="bold">CC0 1.0 Universal</hi>. The words of the book, as they are
+            transcribed here, are free for any use. The book is in the public domain, and
+            this edition claims no right over it.</p>
+        </licence>
+        <licence target="https://creativecommons.org/licenses/by/4.0/">
+          <p><hi rend="bold">Creative Commons Attribution 4.0 International</hi>. What this edition
+            adds is free for anyone who credits it: the encyclopedia, the lexicon, the
+            indices, the links and the mark-up. Where the two cannot be told apart, credit
+            the edition.</p>
+        </licence>
+        <p>The maps, the positions of places and the encyclopedia's pictures come from the
+          sources below, each on its own terms.</p>
+        <p>
+          <bibl><title>Atlas of the World's Languages</title>, 2nd edn., ed.
+          <author>R. E. Asher</author> and <author>Christopher J. Moseley</author>,
+          Routledge <date>2007</date>, by way of Glottography's
+          <ref target="https://github.com/Glottography/asher2007world">asher2007world</ref>: where each
+          language is spoken.
+          <hi rend="bold"><ref target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</ref></hi>.</bibl>
+        </p>
+        <p>
+          <bibl><title>GeoNames</title>,
+          <ref target="https://www.geonames.org/">geonames.org</ref>: positions of places.
+          <hi rend="bold"><ref target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</ref></hi>.</bibl>
+        </p>
+        <p>
+          <bibl><title>Global Watersheds</title>,
+          <ref target="https://mghydro.com/">mghydro.com</ref>, made from MERIT-Hydro and
+          HydroSHEDS: the basins of the rivers. <hi rend="bold"><ref target="https://opendatacommons.org/licenses/odbl/">ODbL 1.0</ref></hi>, and the basins as this
+          edition has them are offered under the same licence, not under CC BY.</bibl>
+        </p>
+        <p>
+          <bibl><title>OpenStreetMap</title>,
+          <ref target="https://www.openstreetmap.org/">openstreetmap.org</ref>,
+          © OpenStreetMap contributors: a check on positions found by hand.
+          <hi rend="bold"><ref target="https://opendatacommons.org/licenses/odbl/">ODbL 1.0</ref></hi>.</bibl>
+        </p>
+        <p>
+          <bibl><title>Wikidata</title>,
+          <ref target="https://www.wikidata.org/">wikidata.org</ref>: positions of places, and
+          which picture goes with an entry.
+          <hi rend="bold"><ref target="https://creativecommons.org/publicdomain/zero/1.0/">CC0
+          1.0</ref></hi>.</bibl>
+        </p>
+        <p>
+          <bibl><title>Wikimedia Commons</title>,
+          <ref target="https://commons.wikimedia.org/">commons.wikimedia.org</ref>: the
+          encyclopedia's pictures, which are not part of this edition. Each has its own
+          licence, given with its author beneath the picture.</bibl>
+        </p>
+        <p>
+          <bibl><title>Operational Navigation Charts</title>, US Defense Mapping
+          Agency, sheets C-7, C-8, D-8, D-9, D-10 and E-10, as scanned by the
+          Perry-Castañeda Library Map Collection, University of Texas,
+          <ref target="https://maps.lib.utexas.edu/maps/onc/">maps.lib.utexas.edu/maps/onc/</ref>:
+          positions read off by hand. A work of the United States Government,
+          <hi rend="bold">not under copyright</hi>.</bibl>
+        </p>
+        <p>
+          <bibl><title>Natural Earth</title>,
+          <ref target="https://www.naturalearthdata.com/">naturalearthdata.com</ref>: coastlines,
+          regions and seas. <hi rend="bold">Public domain</hi>.</bibl>
+        </p>
+      </availability>
+    </publicationStmt>
+    <sourceDesc>
+      <!--
+        Two series. The cover (1-001) says "Memoir of the American Museum of Natural History"
+        with no number, and "Volume VIII, Part I" of the Jesup North Pacific Expedition, as the
+        sheet signatures do. That it is the Memoirs' Volume XII, Part I, is from the title page
+        and Contents of that volume, which are bound in with its Part III (The Eskimo of
+        Siberia, scans 1-005 and 1-007), and from the name of the museum's file.
+
+        The scan has no title page, only the cover.
+      -->
+      <biblStruct>
+        <analytic>
+          <title level="a" resp="#llm">Chukchee Mythology</title>
+          <author>
+            <persName>
+              <forename>Waldemar</forename>
+              <surname>Bogoras</surname>
+            </persName>
+          </author>
+        </analytic>
+        <monogr>
+          <title level="m" resp="#llm">Memoirs of the American Museum of Natural History</title>
+          <editor role="series">
+            <persName>
+              <forename>Franz</forename>
+              <surname>Boas</surname>
+            </persName>
+          </editor>
+          <imprint>
+            <pubPlace resp="#llm">Leiden</pubPlace>
+            <publisher resp="#llm">E. J. Brill Ltd., Printers and Publishers</publisher>
+            <pubPlace resp="#llm">New York</pubPlace>
+            <publisher resp="#llm">G. E. Stechert &amp; Co.</publisher>
+            <date when="1910" resp="#llm">1910</date>
+          </imprint>
+          <biblScope unit="volume" n="12" resp="#llm">Volume XII</biblScope>
+          <biblScope unit="part" n="1" resp="#llm">Part I</biblScope>
+          <biblScope unit="page" from="1" to="197" resp="#llm">1-197</biblScope>
+        </monogr>
+        <series>
+          <title level="s">The Jesup North Pacific Expedition</title>
+          <biblScope unit="volume" n="8" resp="#llm">Vol. VIII, Part I</biblScope>
+        </series>
+      </biblStruct>
+      <!-- The digital surrogate everything here is read from. -->
+      <bibl type="surrogate">
+        <title>Chukchee Mythology, a scan of one copy in its covers</title>
+        <extent>202 leaves</extent>
+        <note>A PDF made as the American Museum of Natural History's are, and kept here under
+          the museum's name for it (M12Pt01.pdf), but not yet checked against the museum's own.
+          The type is black and white at 600 dpi; the covers are color pictures at 400. The
+          rasters are cut from its images and are derived, not source.</note>
+      </bibl>
+    </sourceDesc>
+  </fileDesc>
+  <encodingDesc>
+    <listPrefixDef>
+      <prefixDef ident="person" matchPattern="(.+)" replacementPattern="edition/entities/person/$1.md"/>
+      <prefixDef ident="people" matchPattern="(.+)" replacementPattern="edition/entities/people/$1.md"/>
+      <prefixDef ident="place" matchPattern="(.+)" replacementPattern="edition/entities/place/$1.md"/>
+      <prefixDef ident="land" matchPattern="(.+)" replacementPattern="edition/entities/land/$1.md"/>
+      <prefixDef ident="water" matchPattern="(.+)" replacementPattern="edition/entities/water/$1.md"/>
+      <prefixDef ident="river" matchPattern="(.+)" replacementPattern="edition/entities/river/$1.md"/>
+      <prefixDef ident="animal" matchPattern="(.+)" replacementPattern="edition/entities/animal/$1.md"/>
+      <prefixDef ident="being" matchPattern="(.+)" replacementPattern="edition/entities/being/$1.md"/>
+      <prefixDef ident="event" matchPattern="(.+)" replacementPattern="edition/entities/event/$1.md"/>
+      <prefixDef ident="sky" matchPattern="(.+)" replacementPattern="edition/entities/sky/$1.md"/>
+      <prefixDef ident="taxon" matchPattern="(.+)" replacementPattern="edition/entities/taxon/$1.md"/>
+      <prefixDef ident="institution" matchPattern="(.+)" replacementPattern="edition/entities/institution/$1.md"/>
+      <prefixDef ident="source" matchPattern="(.+)" replacementPattern="edition/entities/source/$1.md"/>
+      <prefixDef ident="disambig" matchPattern="(.+)" replacementPattern="edition/entities/disambig/$1.md"/>
+    </listPrefixDef>
+    <projectDesc>
+      <p>A proof of concept for an open ethnographic-atlas effort: web and epub
+        editions of public-domain ethnographies with annotated entities, indices
+        for toponyms, species and transcribed forms, and linkage to D-PLACE.</p>
+      <p>The failure mode this edition is organised against is fluent nonsense —
+        plausible output carrying no error signal. Hence mechanical, auditable
+        rules over judgement; "unresolved" in preference to a confident guess; and
+        two independent witnesses to one confident one wherever a second is
+        cheap.</p>
+    </projectDesc>
+    <editorialDecl>
+      <normalization method="markup">
+        <p>Unicode Normalization Form D (NFD), corpus-wide. Never NFKC.</p>
+      </normalization>
+      <correction>
+        <p>Nothing the page prints is corrected silently: the print stands in sic beside any
+          correction. Forms in Chukchi, Yupik and Koryak are keyed character by character as
+          printed, and corrected only by the editor, a whole word at a time.</p>
+      </correction>
+    </editorialDecl>
+    <appInfo>
+      <application ident="kraken" version="7.0.3">
+        <label>kraken</label>
+        <desc>Layout segmentation and text recognition. Produces ALTO in mz/; none
+        of it enters the TEI until a model or a human has read it against the
+        raster, and @resp says which.</desc>
+      </application>
+      <application ident="catmus-print" version="0">
+        <label>CATMuS print</label>
+        <desc>Recognition model, stock and unmodified — upstream ships no version
+          number, and <att>version</att> is required here and must be a version
+          number, so the identifying witness is the sha256 each ALTO records in
+          its <gi>Processing</gi> block rather than this attribute. It reads
+          none of the Americanist inventory, so it is a witness to line geometry and
+          to English and to nothing else.</desc>
+      </application>
+      <application ident="harness" version="0">
+        <label>harness</label>
+        <desc>The project toolchain. `harness tei validate` is the gate on page files;
+          `harness corpus normalize` is the gate on encoding.</desc>
+      </application>
+    </appInfo>
+  </encodingDesc>
+  <profileDesc>
+    <!-- What a library or a shop shows of the edition: the EPUB's description and subjects. -->
+    <abstract>
+      <p>Tales, incantations, songs, proverbs and riddles of the Chukchee of northeastern Siberia,
+        most of them taken down by Waldemar Bogoras in 1900 and 1901 in the villages of the Pacific
+        coast. The first part prints them in Chukchee, with an English word under each of theirs
+        and a free translation; the second gives further tales in English alone, some of them told by
+        Russianized natives of the Anadyr and the Kolyma. Brill printed it at Leiden in 1910.</p>
+    </abstract>
+    <textClass>
+      <keywords>
+        <term>Chukchi</term>
+        <term>Chukchi language</term>
+        <term>Folklore</term>
+        <term>Mythology</term>
+        <term>Songs</term>
+        <term>Siberia</term>
+        <term>Shamanism</term>
+      </keywords>
+    </textClass>
+    <langUsage>
+      <language ident="en">English — the text as printed.</language>
+      <language ident="ckt">Chukchi (the book's "Chukchee"). Tier-1: keyed character by
+        character, never normalized, always carrying a rank in @resp.</language>
+      <language ident="ypk">Yupik (the book's "Eskimo"), in some of the songs. Tier-1, as
+        above.</language>
+      <language ident="kpy">Koryak, a word or two named in the notes. Tier-1, as above.</language>
+    </langUsage>
+  </profileDesc>
+  <revisionDesc>
+    <change when="2027-01-01" who="#llm">Corpus header written. Bibliographic detail read off
+      scans 1-001, 1-003 and 1-004 by a model; awaiting a human's check against the
+      raster.</change>
+  </revisionDesc>
+</teiHeader>
