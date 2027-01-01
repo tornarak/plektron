@@ -1,0 +1,10 @@
+{"ref": "4-056",
+ "reviewed": {"file": "mz/zones/jesup-i-4-056.xml",
+              "bands_sha256": "2790917f4e471c95e1981dc827c1fd1c458f56ff82321ab3ccc411b46e9fc9b0",
+              "lines_sha256": "e1c94756d519d7917dde73a635ef508415c224307328e15de709998cb6888531"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 1 starts flush with line 2 (hpos 1356 vs 1365) and reads on mid-sentence ('feathers and eagle-down; ...'), so the band continues a paragraph opened on the previous page: MainZone-Continued, not MainZone-P (no opening indent)."}
+ ],
+ "notes": [],
+ "questions": []}

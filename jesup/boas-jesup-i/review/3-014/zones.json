@@ -1,0 +1,10 @@
+{"ref": "3-014",
+ "reviewed": {"file": "mz/zones/jesup-i-3-014.xml", "bands_sha256": "032edc506d7b96ca0deffdabc1d432ada33e8c79f198b54737e2a6151e81a607",
+              "lines_sha256": "eb39e802aa66f0d1f712a77d2ea7b0bf4ddd83fa8c263b63621e364ee2d84a78"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 begins mid-sentence (\"of such a stick...\") and is flush with line 3 (hpos 933 vs 930): the paragraph continues from the previous page, no opening indent"},
+   {"op": "merge", "band": 4, "why": "line 14 \"from fine-grained, tough\" continues the sentence of line 13 \"made usually\" with no indent or interruption; beside a figure a paragraph is not cut where the column narrows"}
+ ],
+ "notes": [],
+ "questions": []}

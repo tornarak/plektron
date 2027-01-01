@@ -1,0 +1,19 @@
+{
+  "ref": "4-036",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-036.xml",
+    "bands_sha256": "826c8357779c78a237a01c037fbad4b51660942e19afd1685616084e8c92e416",
+    "lines_sha256": "d619b4540bc805a559b65676a572c258533efc84f17cac82ff154f525eae95e0"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "Line 2 is flush at hpos 1096, the same as line 3 (hpos 1096), and begins mid-sentence with 'the braces' continuing from the previous page; it has no opening indent, so it is MainZone-Continued rather than MainZone-P."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

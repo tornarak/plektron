@@ -1,0 +1,11 @@
+{"ref": "4-063",
+ "reviewed": {"file": "mz/zones/jesup-i-4-063.xml",
+              "bands_sha256": "7b2daa6344d838fe4a709533531e3ce6a7619e28700e2ed00c85fd14bbcbb0b1",
+              "lines_sha256": "569d99ff6d4c5426ac0fde7a95126962c504c06c044260f0e3c0eda3d58850a5"},
+ "bands": 7,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 at the top of the body is flush (hpos 567, like line 3 at 580): it continues the paragraph from the previous page, no opening indent, so MainZone-Continued not MainZone-P"},
+   {"op": "merge", "band": 3, "why": "band 3 holds only line 9, the flush last line of the same paragraph (hpos 576, no indent; paragraph ends there and line 10 opens a new one); it starts mid-paragraph and joins band 2"}
+ ],
+ "notes": [],
+ "questions": []}

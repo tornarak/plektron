@@ -1,0 +1,11 @@
+{"ref": "4-151",
+ "reviewed": {"file": "mz/zones/jesup-i-4-151.xml", "bands_sha256": "3c7323cb369de516e259363f01c847949e340482cab835d7cb934621bb1a2692",
+              "lines_sha256": "3465e358bae452f891c0d9f2a48f4d7d0a7d76dbd2c67e012e197224495cd962"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 is flush (hpos 684, like line 3 at 693) and reads mid-sentence from the previous page ('having children ate a roasted mouse...'): a paragraph continuation, not a paragraph start."},
+   {"op": "split", "line": 4, "label": "MainZone-P", "why": "line 4 'When a mother...' is indented (hpos 892 against 693 flush above): a paragraph start, MainZone-P."},
+   {"op": "split", "line": 23, "label": "MainZone-P", "why": "line 23 'The first-born...' is indented (hpos 905 against 693-702 flush on lines 22, 24): a new paragraph opening inside band 3."}
+ ],
+ "notes": [],
+ "questions": []}

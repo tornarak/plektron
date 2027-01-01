@@ -1,0 +1,11 @@
+{"ref": "3-026",
+ "reviewed": {"file": "mz/zones/jesup-i-3-026.xml",
+              "bands_sha256": "c4bd60f4e29e7fe3b6e27d93b7ba591a7081a85c4098d42cf9c122f57c8f3df0",
+              "lines_sha256": "00bf9f49e4a1d9680e11ff5c55bf9b47ab0c7fe046b2ced726f2c7607b7d5986"},
+ "bands": 3,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 starts 'out of a prehistoric grave at Spuzzum, B. C.' and its hpos 738 is flush with lines 3-8 (738-750), so it opens no paragraph: it continues the paragraph from the previous page, MainZone-Continued."}
+ ],
+ "notes": [],
+ "questions": []}

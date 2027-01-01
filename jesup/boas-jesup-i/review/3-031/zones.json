@@ -1,0 +1,9 @@
+{"ref": "3-031",
+ "reviewed": {"file": "mz/zones/jesup-i-3-031.xml", "bands_sha256": "1bed2b0d92f2ae527723dd563aee60ae34f8f4a8424e6473c805b1c2a27c6abf",
+              "lines_sha256": "a36d0cf252bca3a8ff231ef583a8a98b913d6e6f22b3a29d008bdf9486964391"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 begins flush at hpos 217 ('by the presence of stone pipes') and is the middle of a sentence carried over from the previous page: no opening indent, so a paragraph continuation, not MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

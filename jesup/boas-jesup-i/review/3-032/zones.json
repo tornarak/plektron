@@ -1,0 +1,11 @@
+{"ref": "3-032",
+ "reviewed": {"file": "mz/zones/jesup-i-3-032.xml", "bands_sha256": "71dfc7ffe2b81642408da68f431e2705f749c40740db9609b6e05fc29a4f0938",
+              "lines_sha256": "166603542638f55f66dfce97100ed79ee4e677ded10be43e1478e88b92d5a085"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 has hpos 813, flush with the full left margin (lines 22-44 at 802), not indented: it continues a paragraph opened on the previous page, so MainZone-P (paragraph start) is wrong."},
+   {"op": "merge", "band": 3, "why": "the cut between band 2 and band 3 falls at line 3, where the measure narrows from 3533 px (line 2) to 2448 px beside the two figures; the convention says a paragraph is not cut where the column narrows or widens, and line 2 continues the same paragraph as lines 3-11."},
+   {"op": "split", "line": 12, "label": "MainZone-P", "why": "line 12 is indented (hpos 1548 against 1335 on the following lines, ~210 px): it opens a new paragraph, so the band splits there with MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

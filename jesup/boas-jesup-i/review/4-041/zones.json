@@ -1,0 +1,10 @@
+{"ref": "4-041",
+ "reviewed": {"file": "mz/zones/jesup-i-4-041.xml", "bands_sha256": "873c86b6f8d2455f35c81a06d5c4713f0e1e5a69df40ccbfb0299ff9a56f197b",
+              "lines_sha256": "53f05715e1719aa7dec07f9e4f904bc617dab5f0ead1ba2013dcd4960373ecbd"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 starts flush at hpos 511 with line 3 at 520 (indented starts on this page run 736-754), and the sentence 'to be stored.' continues the paragraph from the preceding page: no opening indent, so MainZone-Continued."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,9 @@
+{"ref": "3-025",
+ "reviewed": {"file": "mz/zones/jesup-i-3-025.xml", "bands_sha256": "c0747c838c57ba96601399933ec00d627acffa6dce10e6e33b24c7b0ccbd8c55",
+              "lines_sha256": "93db7b226c7c994d1de7986e8b6fd388a99029fd83e72c466a745ed9eb566292"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 opens the page's body mid-word ('tainly served either purpose.') and starts flush: hpos 300 against line 3's 303 (wide and 312 on the page, no opening indent), so it continues the paragraph from the previous page and is MainZone-Continued, not MainZone-P."}],
+ "notes": [],
+ "questions": []}

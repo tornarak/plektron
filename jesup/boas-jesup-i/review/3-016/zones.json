@@ -1,0 +1,11 @@
+{"ref": "3-016",
+ "reviewed": {"file": "mz/zones/jesup-i-3-016.xml", "bands_sha256": "3de3da4a948be1958127961cd30ec06f9a79f0bf5156801d4efba2a931720002",
+              "lines_sha256": "690a02444a4aa5711192ab6d4ca2d62e0dd7b89fe090dfad944a2310a5544df2"},
+ "bands": 7,
+ "edits": [
+   {"op": "merge", "band": 4, "why": "line 19 'found in one of the graves.' (hpos 2295) continues the sentence begun at line 17 'A spoon (Fig. 35) made from the shell of a unio was' (line 18 hpos 2295); band 4 starts mid-paragraph, and beside a figure a paragraph is not cut where the column widens"},
+   {"op": "merge", "band": 3, "why": "line 6 'show on its flat surface,' (hpos 2295) continues the sentence from line 5 'Several rubbed places' (hpos 761); band 3 starts mid-paragraph where the text narrows beside the flanking figures, and the convention says beside a figure a paragraph is not cut where the column narrows or widens"},
+   {"op": "split", "line": 17, "label": "MainZone-P", "why": "line 17 'A spoon (Fig. 35) made' has hpos 2452 against 2295 for lines 16 and 18 (indent ~157 px, confirmed in zoom): a new paragraph opening inside the merged band"}
+ ],
+ "notes": [],
+ "questions": []}

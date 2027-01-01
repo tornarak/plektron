@@ -1,0 +1,111 @@
+{
+ "ref": "2-110",
+ "reviewed": {
+  "file": "mz/zones/jesup-i-2-110.xml",
+  "bands_sha256": "7b0b5e923100532c02a54c47e734f6bcdb8e757a13f1bc189443fbdda6177bdb",
+  "lines_sha256": "ea22bf0996e525a902d413851e25f697d0ec610e87da1d606db177f1d4f52523"
+ },
+ "bands": 9,
+ "edits": [
+  {
+   "op": "relabel",
+   "band": 1,
+   "label": "MainZone-Other",
+   "why": "line 0 'EXPLANATION OF PLATE VII.' is the heading of the plate explanation, carrying no folio and not one of the book's running heads; the convention makes the plate explanation's heading a MainZone-Other band, not RunningTitleZone."
+  },
+  {
+   "op": "split",
+   "line": 5,
+   "label": "MainZone-Other",
+   "why": "line 5 opens 'Fig. 2.— Mask representing...' (hpos 1382) with line 6 hung under it; convention: each Fig. entry of a plate explanation is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "split",
+   "line": 7,
+   "label": "MainZone-Other",
+   "why": "line 7 opens 'Fig. 3.— Mask representing...' with line 8 hung under it; each Fig. entry is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "split",
+   "line": 9,
+   "label": "MainZone-Other",
+   "why": "line 9 opens 'Fig. 4.—Mask representing...' with line 10 hung under it; each Fig. entry is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "split",
+   "line": 11,
+   "label": "MainZone-Other",
+   "why": "line 11 opens 'Fig. 5.— Mask representing...' with line 12 hung under it; each Fig. entry is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "split",
+   "line": 13,
+   "label": "MainZone-Other",
+   "why": "line 13 opens 'Fig. 6.— Mask representing...' with line 14 hung under it; each Fig. entry is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "split",
+   "line": 15,
+   "label": "MainZone-Other",
+   "why": "line 15 opens 'Fig. 7.— Double mask representing...' with lines 16-17 hung under it; each Fig. entry is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "split",
+   "line": 18,
+   "label": "MainZone-Other",
+   "why": "line 18 opens 'Fig. 8.— Mask representing...' with lines 19-20 hung under it; each Fig. entry is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "split",
+   "line": 21,
+   "label": "MainZone-Other",
+   "why": "line 21 opens 'Fig. 9.— Mask representing...' with line 22 hung under it; each Fig. entry is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "split",
+   "line": 23,
+   "label": "MainZone-Other",
+   "why": "line 23 opens 'Fig. 10.—Mask representing...' with line 24 hung under it; each Fig. entry is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "split",
+   "line": 25,
+   "label": "MainZone-Other",
+   "why": "line 25 opens 'Fig. 11.— Mask representing...' with line 26 hung under it; each Fig. entry is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "relabel",
+   "band": 6,
+   "label": "MainZone-Other",
+   "why": "line 27 'Fig. 12.— Mask representing...' is the first line of a Fig. entry, not a paragraph start; convention: each Fig. entry of a plate explanation is MainZone-Other."
+  },
+  {
+   "op": "merge",
+   "band": 7,
+   "why": "line 28 '9 inches. Cat. No. 148x.' is the hung continuation of the same Fig. 12 entry, so it joins band 6 (MainZone-Other) as one band."
+  },
+  {
+   "op": "relabel",
+   "band": 8,
+   "label": "MainZone-Other",
+   "why": "line 29 'Fig. 13.— Mask representing...' is the first line of a Fig. entry, not a paragraph start; convention: each Fig. entry of a plate explanation is MainZone-Other."
+  },
+  {
+   "op": "merge",
+   "band": 9,
+   "why": "line 30 '10 inches. Cat. No. 148s.' is the hung continuation of the same Fig. 13 entry, so it joins band 8 (MainZone-Other) as one band."
+  },
+  {
+   "op": "merge",
+   "band": 2,
+   "why": "Empty: only a printed rule. (The coordinator, over the review.)"
+  },
+  {
+   "op": "merge",
+   "band": 4,
+   "why": "Empty: only a printed rule. (The coordinator, over the review.)"
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

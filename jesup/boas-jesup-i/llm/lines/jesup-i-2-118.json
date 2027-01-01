@@ -1,0 +1,3 @@
+{"page": [6000, 7800], "fixes": [
+  {"op": "drop", "line": [3563, 2777, 3628, 2864], "note": "line 2 is not a printed line of type: its box holds the right end of the printed horizontal rule under the starred note, read as a dash", "by": "model:deepseek-v4p1-flash-1214"}
+]}

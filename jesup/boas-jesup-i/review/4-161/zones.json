@@ -1,0 +1,9 @@
+{"ref": "4-161",
+ "reviewed": {"file": "mz/zones/jesup-i-4-161.xml", "bands_sha256": "b0e07cc141522cc8b49277895cc0b5378d149e2d854f080d5fc859459d9fc35f", "lines_sha256": "ec9a2b940d7a05aa1c2e8780a91f7be468013934c9fd78574eaf914556eade8b"},
+ "bands": 3,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 begins flush at hpos 771 in mid-sentence ('sometimes for many days.'), with no opening indent: continuation from the previous page, not a paragraph start."},
+   {"op": "split", "line": 29, "label": "MainZone-P", "why": "line 29 'They also went through…' is indented to hpos 992 against the body margin of ~780: it opens a new paragraph inside band 3."}
+ ],
+ "notes": [],
+ "questions": []}

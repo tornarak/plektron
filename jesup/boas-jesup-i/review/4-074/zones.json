@@ -1,0 +1,13 @@
+{"ref": "4-074",
+ "reviewed": {"file": "mz/zones/jesup-i-4-074.xml",
+              "bands_sha256": "b5ff2c9804a2299ac70382641b326b82cffa68f7e55bbce6e6cfa9a51def2205",
+              "lines_sha256": "926f36c48becb1beae5c57e7be70b157a13562039fc1227990f2a4982380858a"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 is flush with line 3 (hpos 1456 vs 1464) and its text ('Smith, Lewisia rediviva Pursh. ... Gray. The following roots') continues the sentence from the previous page, so the band does not open a paragraph: MainZone-Continued, not MainZone-P."},
+   {"op": "merge", "band": 3,
+    "why": "line 7 ('Fraser band use also roots of', hpos 3701) continues line 6 mid-sentence ('The Lower') and is flush in the narrowed column; beside a figure the paragraph is not cut where the column narrows, so band 3 is the same band as band 2."}
+ ],
+ "notes": [],
+ "questions": []}

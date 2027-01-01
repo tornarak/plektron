@@ -1,0 +1,4 @@
+{"page": [6000, 7800], "fixes": [
+  {"op": "drop", "line": [4877, 5200, 4929, 5325], "note": "index 34 ('I') is a second box on the same printed row as index 33 (vpos 5200 vs 5226, same row), a second number on one printed line.", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [1391, 5226, 4820, 5321], "to": [1385, 5200, 4940, 5325], "note": "the printed row begins 'explain the most fundamental characteristic of the traditions of the tribe.' (box ends at x 4820) and carries on to the 'I' at x 4877-4929 (index 34) and the superscript mark between them; one box round the whole printed line.", "by": "model:deepseek-v4p1-flash-1214"}
+]}

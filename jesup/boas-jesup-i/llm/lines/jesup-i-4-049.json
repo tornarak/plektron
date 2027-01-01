@@ -1,0 +1,4 @@
+{"page": [5400, 7800], "fixes": [
+  {"op": "drop", "line": [4104, 1694, 4212, 1811], "note": "line 5 ('It', vpos 1694) is the right end of the same printed row as line 4 (vpos 1689), a second number on one line; its type is now taken into line 4's box", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [693, 1689, 4082, 1811], "to": [680, 1686, 4230, 1814], "note": "the printed line reads 'free end. A buckskin shirt, somewhat similar in style, is shown in Fig. 163. It': line 4's box stops at x=4082 before 'It' (4104-4212), which line 5 holds; one box round the whole line", "by": "model:deepseek-v4p1-flash-1214"}
+]}

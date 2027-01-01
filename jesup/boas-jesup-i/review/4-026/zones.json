@@ -1,0 +1,13 @@
+{"ref": "4-026",
+ "reviewed": {"file": "mz/zones/jesup-i-4-026.xml",
+              "bands_sha256": "5210fb9e5e6e700d7990a463e4e2691d3ad175def1cd74c77c230b84d879e231",
+              "lines_sha256": "2e7df9b690b90b297a5aeedf6e60cc89bf2a6fbdb33d21f747afd859c7850fda"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "band 2 opens at line 2, whose hpos 1135 is flush with line 3 (1135) and the body margin: 'points was blunt…' continues a paragraph from the previous page, so the band cannot open as MainZone-P"},
+   {"op": "split", "line": 17, "label": "MainZone-P",
+    "why": "line 17 'PAINTING. — Many of the implements…' is indented (hpos 1941 vs the 1135 margin, verified in zoom) and opens a new paragraph under a small-caps head closed by a stop and dash; per convention it is the paragraph's own first line, MainZone-P, so band 2 must split here"}
+ ],
+ "notes": [],
+ "questions": []}

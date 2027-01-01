@@ -1,0 +1,15 @@
+{"ref": "3-022",
+ "reviewed": {"file": "mz/zones/jesup-i-3-022.xml",
+              "bands_sha256": "96055ab04379eab14458d2f7eb3ec8975540b3952abf6d7eab7e25daefe7eba4",
+              "lines_sha256": "23db1ec3f3eec794ada5c93a9dba4cc74102796416b67a71df661657a4d48672"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "lines 2-3 are flush at the page margin (hpos 802, 806) and open mid-sentence ('inches in length'), so this is a paragraph opened on the previous page: MainZone-Continued."},
+   {"op": "merge", "band": 4,
+    "why": "line 21 ('shown in Fig. 59 was proba-') is flush with the narrow column above it (hpos 2310 vs 2306) and continues the same sentence; the band boundary at 21 cuts a paragraph mid-sentence, and the widening of the column at line 22 happens beside the figure, where a paragraph is not cut: the paragraph runs from line 20 to line 35 as one band."},
+   {"op": "split", "line": 20, "label": "MainZone-P",
+    "why": "line 20 ('The perforated slate disk') is indented ~154 px from the narrow column's left edge (hpos 2460 vs 2306): a paragraph start, so the band divides here, the part above keeping MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

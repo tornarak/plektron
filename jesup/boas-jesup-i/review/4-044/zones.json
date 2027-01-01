@@ -1,0 +1,9 @@
+{"ref": "4-044",
+ "reviewed": {"file": "mz/zones/jesup-i-4-044.xml", "bands_sha256": "0ff27b9d19ce818fa619b00d1707170266001ab5bf6efd33a710c6e1ad6f7261",
+              "lines_sha256": "285fd9bd61acc7361ef204a7262c600bd3dc552374292e291e61694b45e567a6"},
+ "bands": 3,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 1 opens mid-sentence (\"up near the bed, or rolled up and tied with a string\") and its hpos 1200 is flush with line 2 (1209): no opening indent, so this is a paragraph continued from the previous page, not a paragraph start; that the column narrows at line 3 beside the figure does not cut the paragraph"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,12 @@
+{"ref": "2-114",
+ "reviewed": {"file": "mz/zones/jesup-i-2-114.xml", "bands_sha256": "e6e94d7fccd63b773b8ce01b9a9c960593794278468198b49b8829533a0a34b7",
+              "lines_sha256": "baa527022defcb0cd26b24cb41b3d7b1ee70b05a2c67caa1606c6205db43da10"},
+ "bands": 6,
+ "edits": [
+   {"op": "omit", "x0": 3498, "y0": 3605, "x1": 3728, "y1": 3691,
+    "why": "line 2 is a printed horizontal rule (alto text \"—\"), ink that is no type; the starred-note band should hold only the note's text"},
+   {"op": "drop-line", "line": 2,
+    "why": "number 2 is on no printed line of type, only on the rule omitted in this verdict"}
+ ],
+ "notes": [],
+ "questions": []}

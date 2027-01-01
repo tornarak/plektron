@@ -1,0 +1,10 @@
+{"ref": "4-025",
+ "reviewed": {"file": "mz/zones/jesup-i-4-025.xml",
+              "bands_sha256": "e8c4211dfebfc10b5bc3f24f9ec70648860bf6dda785cc22045c12797155837d",
+              "lines_sha256": "15ea5c2a5dde35910263e8d4f10582f01bf521ae28f300eb2add9247cca7c9bf"},
+ "bands": 5,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "lines 4-19 continue the paragraph opened at line 2 ('...which were' -> 'driven in with hand-hammers.'); the cut at line 4 is only where the column narrows beside the figure (hpos 2080 vs 554, then back to 563 at line 17), and the convention says a paragraph is not cut where the column narrows or widens. Line 20 (hpos 754) is the next indented paragraph start, so band 4 stands as MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

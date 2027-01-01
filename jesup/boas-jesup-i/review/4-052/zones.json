@@ -1,0 +1,10 @@
+{"ref": "4-052",
+ "reviewed": {"file": "mz/zones/jesup-i-4-052.xml", "bands_sha256": "a098e63d9956db211ad527cf3a93dc7ad2ac00eba4dfb38bcd46538c14f8a8d9",
+              "lines_sha256": "586ec5c3bb8d73115d921b358e68d63d46a41e13bf0685c720cd4b2cba25da19"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 sits at hpos 1139, flush with line 3 (1144), and its text ('on the outer side of the foot, rising gradually towards the heel') continues a sentence from the previous page: no opening indent, so the band is a paragraph continuation, not MainZone-P."},
+   {"op": "merge", "band": 5, "why": "line 17 ('larger than the sole of the foot was', hpos 2947) completes the sentence begun at line 16 ('A piece of skin', band 4, indented at hpos 1369, vs 1157 margin): the text is narrowed into a column beside a figure, and beside a figure a paragraph is not cut where the column narrows or widens, so band 5 is not a separate MainZone-P and merges into band 4."}
+ ],
+ "notes": [],
+ "questions": []}

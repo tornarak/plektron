@@ -1,0 +1,13 @@
+{"ref": "4-027",
+ "reviewed": {"file": "mz/zones/jesup-i-4-027.xml",
+              "bands_sha256": "93799fc816af4149a642ced12d6c95831fcd66fccef5d57d947b31259018376f",
+              "lines_sha256": "6b20290a76016d233f7ba12d20e0bd98b12fa75168bb930491f4671c11992583"},
+ "bands": 2,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 'extracted from the larger bones...' starts mid-sentence and is flush at the margin (hpos 485), continuing the paragraph from the previous page: MainZone-Continued, not P"},
+   {"op": "split", "line": 43, "label": "MainZone-P",
+    "why": "line 43 'After the inside of the skin has been scraped...' is indented ~195 px (hpos 702 vs 507) and opens a new paragraph, so the band splits there with MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

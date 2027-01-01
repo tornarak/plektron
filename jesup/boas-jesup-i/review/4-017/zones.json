@@ -1,0 +1,9 @@
+{"ref": "4-017",
+ "reviewed": {"file": "mz/zones/jesup-i-4-017.xml", "bands_sha256": "9dbfbb13dbc6862832b6e08e6fdaf8fd20d2e0225e721725915dc9f14c2326cf",
+              "lines_sha256": "522b202a000cc7d595919e9d4985e9a71520f2cc03a0351c6e9430b99f4c7685"},
+ "bands": 7,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 begins mid-sentence ('to fifty years ago would be very different.') and is flush at hpos 650, like lines 3-4 at 650/650: a continuation of a paragraph opened on the previous page, not a paragraph start (MainZone-Continued description)"}
+ ],
+ "notes": [],
+ "questions": []}

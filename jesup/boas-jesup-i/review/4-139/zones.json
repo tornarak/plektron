@@ -1,0 +1,19 @@
+{
+  "ref": "4-139",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-139.xml",
+    "bands_sha256": "95c64841551efef24386cded689e3bbd8b31f31b10e354c8d71b4052a096f208",
+    "lines_sha256": "8ff7c204d1fad24d50d45c8ea39f750ec70518b6839f8aa04f788fb4f45f3c34"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "Line 2 begins at hpos 676, flush with the body margin (not indented) and continues the sentence 'few years. The two last-mentioned customs...' from the previous page, so this block is a paragraph continuation, not a paragraph start."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

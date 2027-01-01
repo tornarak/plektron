@@ -1,0 +1,14 @@
+{"ref": "4-060",
+ "reviewed": {"file": "mz/zones/jesup-i-4-060.xml", "bands_sha256": "9f73c3b701fc78f950cf9caacef2755ef5d206351217a1d7e5a6420b4d41b246",
+              "lines_sha256": "261eed266bac765401bcae5a0b67cf99f024d8694efaacfaad677834d2f2e5e0"},
+ "bands": 6,
+ "edits": [
+   {"op": "merge", "band": 3,
+    "why": "line 4 ('braids. They wore hair ornaments', hpos 3150) continues line 3's sentence in the narrow column beside the blotted figure, flush with no indent; the convention says a paragraph is not cut where the column narrows beside a figure, so no paragraph starts here and band 3's MainZone-P is wrong; it takes band 2's MainZone-Continued."},
+   {"op": "absorb", "line": 2, "into": "below",
+    "why": "line 2 ('time. They always laced…', hpos 1165, flush) begins mid-sentence continuing the previous page's paragraph and belongs with the continuation band 2 below it; left loose it would be missing from the page."},
+   {"op": "box-line", "line": 26, "x0": 1187, "y0": 4368, "x1": 1525, "y1": 4524,
+    "why": "line 26's box covers only 'Fig' (x 1187-1334); the rest of the same printed line '. 1).' is the unlined ink at x 1348-1511, y 4408-4481, so the box is drawn round the whole printed line 'Fig. 1).'."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,11 @@
+{"ref": "4-073",
+ "reviewed": {"file": "mz/zones/jesup-i-4-073.xml", "bands_sha256": "c3a1d9f55996bbda955a0df429420ae957156eaa4ef7f4a6b873381d609a9a56",
+              "lines_sha256": "6722f15f2c55e53612278ec0fd44c740fba757f1bb6e5597333599c633213db8"},
+ "bands": 8,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 opens the page at hpos 754, flush with lines 3 (754) and 4 (754), and its text ('every fourth year in large numbers') continues a sentence from the previous page: no opening indent, so MainZone-Continued, not MainZone-P"},
+   {"op": "merge", "band": 3, "why": "band 3 holds no line (y 1681-1742 falls between lines 3 and 4 of the same paragraph) and divides that one continued paragraph; it joins band 2"},
+   {"op": "merge", "band": 4, "why": "lines 4-5 continue the same paragraph as lines 2-3 with no indent (line 4 hpos 754, line 5 758) and no interruption; band 4 joins the band above"}
+ ],
+ "notes": [],
+ "questions": []}

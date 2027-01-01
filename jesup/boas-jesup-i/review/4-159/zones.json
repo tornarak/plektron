@@ -1,0 +1,12 @@
+{"ref": "4-159",
+ "reviewed": {"file": "mz/zones/jesup-i-4-159.xml",
+              "bands_sha256": "b0b5af2ed2836fb1bdc7e085e779d9a5fdc64e4ce2dd685ba7e241dc834176b5",
+              "lines_sha256": "7507aa5840d8829f842e3648e4e2f2f5ba4aca2a4ad64658550983a9b1375370"},
+ "bands": 6,
+ "edits": [
+   {"op": "split", "line": 10, "label": "MainZone-P",
+    "why": "line 10 ('After being isolated...') has hpos 1027 against 823-832 for lines 3-9: a paragraph start, so the band splits there; lines 11-13 continue it."
+   }
+ ],
+ "notes": [],
+ "questions": []}

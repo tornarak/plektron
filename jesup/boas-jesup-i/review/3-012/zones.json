@@ -1,0 +1,16 @@
+{"ref": "3-012",
+ "reviewed": {"file": "mz/zones/jesup-i-3-012.xml", "bands_sha256": "e45e625adccdd8f28e594e8e3ab38fe94466c1a8871a02f41cf0945307fd74b3",
+              "lines_sha256": "6ffb41d4136b8fd51a93b00673f6acf3c9576aa15269f5982f2b9906ef04b662"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 hpos 851 is flush with line 3 (855) and the page margin, and the sentence is carried over from the previous page ('...in Fig. 5 is one of...'): no opening indent, so MainZone-Continued, not MainZone-P."},
+   {"op": "merge", "band": 3,
+    "why": "line 4 hpos 2160 is flush with lines 5-10 (2160/2156) in the narrow column beside the figure, and the sentence runs straight on from line 3 ('...chipped glassy / basalt shown...'): the indent is the figure's narrowing of the measure, and to the convention a paragraph is not cut where the column narrows or widens."},
+   {"op": "drop-line", "line": 21,
+    "why": "the line holds only 'Fig. 13', the label printed inside the figure; figures and their captions are another store's and no text line."},
+   {"op": "omit", "x0": 3948, "y0": 4053, "x1": 4170, "y1": 4136,
+    "why": "'Fig. 13' is the figure's own label standing inside the figure, not page text; omitted with its number."}
+ ],
+ "notes": [],
+ "questions": []}

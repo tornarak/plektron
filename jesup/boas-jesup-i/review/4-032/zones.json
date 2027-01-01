@@ -1,0 +1,9 @@
+{"ref": "4-032",
+ "reviewed": {"file": "mz/zones/jesup-i-4-032.xml", "bands_sha256": "d444be0bead0eabcd76dab5bd1d0827ea9b67304d113e328c65c6cda7123b140",
+              "lines_sha256": "5bf0a1805c462aedb33eb5b8e53df4039f2eda601cc8615a1511724a0c8c3109"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "Band 2 opens at the top of the page with line 2 'woven in a different manner.', flush at hpos 1256 (the body margin, lines 3-15 at 1248-1265), continuing a sentence from the previous page; it is not an opening indent (indents here are hpos 1438-1456), so MainZone-Continued, not MainZone-P. No line 2-15 is indented: no paragraph opens in this band."}
+ ],
+ "notes": [],
+ "questions": []}

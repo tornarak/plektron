@@ -1,0 +1,9 @@
+{"ref": "4-165",
+ "reviewed": {"file": "mz/zones/jesup-i-4-165.xml", "bands_sha256": "07fbcfecca00cc3b3eaf19f50f3f855c6c2150c53497fc7d7937ae168511f37a",
+              "lines_sha256": "e73dc70edd545e4b24332ad29f0377e2b29b52bab798ad35638c72e09fe8855b"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 'did not at once repair…' is flush at hpos 892 with lines 3-9 (888-892), no opening indent, and continues a sentence from the previous page: MainZone-Continued, not MainZone-P. Line 10 (hpos 1092) is indented ~200 px and opens the paragraph of band 3."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,3 @@
+{"page": [6000, 7800], "fixes": [
+  {"op": "drop", "line": [3498, 3605, 3728, 3691], "note": "number 2 is on no printed line of type, only on the rule omitted in this verdict", "by": "model:deepseek-v4p1-flash-1214"}
+]}

@@ -1,0 +1,9 @@
+{"ref": "4-068",
+ "reviewed": {"file": "mz/zones/jesup-i-4-068.xml", "bands_sha256": "846fad8abccbb44443634b9ce676df4fd373b7ca67b94cb21c6c10ef14c296df",
+              "lines_sha256": "fff42ac4a65cf6cc07ab00f41ba93b665ec3af2baa1172300b1a289bee07fae5"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 1 opens mid-sentence ('was gathered together and braided upward') and is flush at hpos 1148, the same as lines 2-12 (1148-1157): no opening indent, so the band is a paragraph continued from the previous page, not a MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

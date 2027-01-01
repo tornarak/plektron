@@ -1,0 +1,14 @@
+{"ref": "3-015",
+ "reviewed": {"file": "mz/zones/jesup-i-3-015.xml", "bands_sha256": "1fc2906e491d23155595d169011e296d6cfef9803d6739737fe394e61d4b3123",
+              "lines_sha256": "ff2c457b72bf0a04f51ce2edc49b5e36d44e48c018b16591ee5b91e68cfbce7a"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 has hpos 255, flush with lines 3-8 (251-258): no opening indent, and it continues a sentence begun on the previous page ('23, 24, and 27. The prevailing form ...'), so it is a paragraph continuation, not a paragraph start."},
+   {"op": "merge", "band": 5,
+    "why": "line 26 ('show considerable wear.') is at hpos 2756, the right column beside the blotted figure, and continues line 25 mid-sentence ('They / show considerable wear.'); the convention says a paragraph is not cut where the column narrows beside a figure, so lines 26-40 belong to the paragraph opened at line 24."},
+   {"op": "merge", "band": 6,
+    "why": "line 41 ('broken, some fragments', hpos 2752, right column) continues 'When an object of this kind was' and line 42 ('may have been used ...', hpos 255, full width) continues it again mid-sentence after the figure; the column widens mid-paragraph, so lines 41-44 belong to the same paragraph opened at line 24."}
+ ],
+ "notes": [],
+ "questions": []}

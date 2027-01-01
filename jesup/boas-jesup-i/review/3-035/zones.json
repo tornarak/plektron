@@ -1,0 +1,19 @@
+{
+  "ref": "3-035",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-3-035.xml",
+    "bands_sha256": "246a4389c9efb007ec9a02a8a618f6bdbfe912532fd58f7014485cd51466272a",
+    "lines_sha256": "5b45bd1620f37a0ffb169133a6e4937c8885c73b367e65b6cc575b6b574fb32d"
+  },
+  "bands": 7,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "Band 2 opens mid-paragraph: line 2 starts flush at the left margin (hpos 318, same as lines 4-8 at 318-330), with no opening indent, so it continues the paragraph from the previous page; MainZone-P requires an indented first line."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

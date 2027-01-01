@@ -1,0 +1,19 @@
+{
+  "ref": "4-062",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-062.xml",
+    "bands_sha256": "2923f05aed9ce6aae8b853bcb02e38c0f7112f9afc9f337cf2717f0b6d79d712",
+    "lines_sha256": "32ea96746dcf950c167a95e37904b2e6dc2d3259129f5993ee4671329f6d119f"
+  },
+  "bands": 6,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "Line 2 (hpos 1161) is flush with line 3 (hpos 1165) and opens mid-sentence ('often painted red...'): a paragraph continued from the previous page, no opening indent, so MainZone-Continued."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

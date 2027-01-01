@@ -1,0 +1,13 @@
+{"ref": "4-156",
+ "reviewed": {"file": "mz/zones/jesup-i-4-156.xml",
+              "bands_sha256": "614b5cd5d5c54f3da03926c2cff8d39cd20d87b80061e135baf4863b83c0c042",
+              "lines_sha256": "93fd1f99f8ebac5d212bf1e1a89d1333b77e861cd1608e4e5f5433b25348cb6c"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 is flush at hpos 1178 with lines 3-8 (a sentence begun on the previous page, 'the early morning, she took off this head-dress'): a paragraph continuation, not a paragraph start, per MainZone-Continued"},
+   {"op": "split", "line": 9, "label": "MainZone-P",
+    "why": "line 9 'Another morning ceremony' stands at hpos 1386, indented ~208 px from the flush 1178 of line 8: it opens a new paragraph, MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

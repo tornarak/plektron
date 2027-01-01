@@ -1,0 +1,10 @@
+{"ref": "4-153",
+ "reviewed": {"file": "mz/zones/jesup-i-4-153.xml", "bands_sha256": "5f67364de37b786bf2aae6830cadf48f573fa51b8534694aae98cafdce17108a",
+              "lines_sha256": "1712edf7f1c16516356dccd0dbf730589885b48261bbc7a43ea1a37c2679b4c2"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 starts mid-sentence ('of the grisly bear, and were endowed...') and is flush: hpos 697, same as line 3 (693), no opening indent. MainZone-Continued, not MainZone-P."},
+   {"op": "absorb", "line": 44, "into": "above", "why": "line 44 ('fomale.') is the last word of footnote 1, set flush at hpos 710 under line 43; it belongs in the MarginTextZone-Notes band above it."}
+ ],
+ "notes": [],
+ "questions": []}

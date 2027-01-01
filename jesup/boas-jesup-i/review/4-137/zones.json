@@ -1,0 +1,9 @@
+{"ref": "4-137",
+ "reviewed": {"file": "mz/zones/jesup-i-4-137.xml", "bands_sha256": "cdbce97f7be317fdfb1dd585bc1f77988ddb1be7b86659c52e893704729aaad9",
+              "lines_sha256": "038578b79841cd20b2b2f1b8111616379490a43a64a0d6a17b2f73974ccadca0"},
+ "bands": 8,
+ "edits": [
+   {"op": "merge", "band": 8, "why": "line 41 (hpos 697) is flush with the measure, not indented: it continues the paragraph opened at band 7's line 40 (hpos 910, indented), so it cannot be a MainZone-P band of its own."}
+ ],
+ "notes": [],
+ "questions": []}

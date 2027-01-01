@@ -1,0 +1,10 @@
+{"ref": "4-075",
+ "reviewed": {"file": "mz/zones/jesup-i-4-075.xml",
+              "bands_sha256": "84c52cee7fff2a94e53299c374b21efdc069c8710f57e4ea212dff139c6c583c",
+              "lines_sha256": "d1f228bdc97095631965d8937ee0b038dd170c1bc65608fe57b44bb3ec30979f"},
+ "bands": 7,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "band 2's first line (line 2, hpos 472, flush with line 3 at 481) opens mid-sentence: 'squ'qwa'u,¹ and kokima'uz¹).' continues a paragraph from the previous page, so it is no paragraph start but continuation"}
+ ],
+ "notes": [],
+ "questions": []}

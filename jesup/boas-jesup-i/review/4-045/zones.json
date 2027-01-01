@@ -1,0 +1,19 @@
+{
+  "ref": "4-045",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-045.xml",
+    "bands_sha256": "51eb97357bfae56878aaf3f2324229e2b571e40f9a836738e0af49620bb0fec3",
+    "lines_sha256": "7e7932a19c9f5e008c10586c7c9954417c6e28d744705dcd72f4d361825a2ade"
+  },
+  "bands": 3,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "Line 2 opens with lowercase 'used' and has hpos 615, flush with lines 3-10 (619-632), so it continues the paragraph from the previous page and is no MainZone-P paragraph start."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

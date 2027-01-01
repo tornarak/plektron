@@ -1,0 +1,41 @@
+{
+  "ref": "3-020",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-3-020.xml",
+    "bands_sha256": "96eb2a6bc088ece1954701356288df339b91290c0e52c6567d6b09daa6d2d683",
+    "lines_sha256": "0ece79517bce9cea612c0b60a9e1922c2113585f4117ccae5e6285191c53ec57"
+  },
+  "bands": 7,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "Line 2 starts mid-sentence ('and convex grooves.') and has hpos 768, flush with lines 3-8 (765-768): it continues a paragraph opened on the previous page, so the band is continuation, not a paragraph start."
+    },
+    {
+      "op": "merge",
+      "band": 5,
+      "why": "Band 5 begins at line 21, which is flush with the narrowed column (hpos 1260, like lines 23-30 at 1260-1271) and is the continuation of line 20 ('the slate knife / pictured in Fig. 34.'). The paragraph must not be cut where the figure narrows the column; line 22 is indented ~210 px and opens the next paragraph."
+    },
+    {
+      "op": "merge",
+      "band": 6,
+      "why": "Band 6 begins at line 33 mid-paragraph ('in a grave...' continues lines 31-32), and line 38 is flush with line 37 (hpos 757 both), so no paragraph starts here. The left margin change at line 34 is only the figure column widening; a paragraph is not cut when the column narrows or widens."
+    },
+    {
+      "op": "split",
+      "line": 22,
+      "label": "MainZone-P",
+      "why": "Line 22 has hpos 1473 against 1263 for line 23: indented ~210 px, opening a new paragraph after line 21 ends the previous one."
+    },
+    {
+      "op": "split",
+      "line": 31,
+      "label": "MainZone-P",
+      "why": "Line 31 has hpos 1470 against 1263 for line 32: indented ~207 px, opening the 'A knife-handle made...' paragraph that continues through line 42."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

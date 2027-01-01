@@ -1,0 +1,11 @@
+{"ref": "4-043",
+ "reviewed": {"file": "mz/zones/jesup-i-4-043.xml",
+              "bands_sha256": "fd7aba2fb2792dfb2b343500dbbec6d81fa2d93d86dd6b21cbe3007d39998845",
+              "lines_sha256": "a163ad8f42f7a1973c047ebaf59da8baaf5f9d6e506b92597b14d18934661e3b"},
+ "bands": 4,
+ "edits": [
+   {"op": "merge", "band": 4,
+    "why": "Lines 33-44 continue the paragraph opened at line 8: line 32 ends 'wide buck-' and line 33 picks up 'skin fringe, and are', and 'Another bag, for holding needles' is mid-sentence, not a paragraph start. Line 33 is flush with lines 34-44 (hpos 3289 vs 3293/3285), the column only narrowing beside the figure (hpos 3289 vs 2283-2305 above), so no paragraph opens there; per the convention a paragraph is not cut where the column narrows, and the band is not MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

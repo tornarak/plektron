@@ -10,6 +10,14 @@
    "by": "model:deepseek-v4p1-flash-1214"
   },
   {
+   "y0": 618,
+   "y1": 1570,
+   "note": "the black edge of the scan, run into the first letters of the lines beside it, which those lines hold; looked at by the coordinator 2027-01-01",
+   "x0": 63,
+   "x1": 589,
+   "by": "model:claude-opus-5-6"
+  },
+  {
    "x0": 63,
    "y0": 2406,
    "x1": 265,
@@ -74,12 +82,28 @@
    "by": "model:deepseek-v4p1-flash-1214"
   },
   {
+   "y0": 900,
+   "y1": 996,
+   "note": "the black edge of the scan, run into the first letters of the lines beside it, which those lines hold; looked at by the coordinator 2027-01-01",
+   "x0": 261,
+   "x1": 443,
+   "by": "model:claude-opus-5-6"
+  },
+  {
    "x0": 261,
    "y0": 1006,
    "x1": 409,
    "y1": 1029,
    "note": "scanner blot/smudge above the top of line 3's box; no printed type.",
    "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "y0": 1006,
+   "y1": 1095,
+   "note": "the black edge of the scan, run into the first letters of the lines beside it, which those lines hold; looked at by the coordinator 2027-01-01",
+   "x0": 261,
+   "x1": 409,
+   "by": "model:claude-opus-5-6"
   },
   {
    "x0": 261,
@@ -97,6 +121,44 @@
    "x1": 4001,
    "y1": 3340,
    "note": "Ink of the end-repeat barline ':||' belonging to the music stave (musical notation, no type); the stave over the words is a picture and is painted out, so this printed rule/symbol is omitted; same ink as the dropped line 15.",
+   "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ],
+ "2-114": [
+  {
+   "x0": 3498,
+   "y0": 3605,
+   "x1": 3728,
+   "y1": 3691,
+   "note": "line 2 is a printed horizontal rule (alto text \"—\"), ink that is no type; the starred-note band should hold only the note's text",
+   "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ],
+ "2-118": [
+  {
+   "x0": 2950,
+   "y0": 2470,
+   "x1": 3800,
+   "y1": 2590,
+   "note": "printed horizontal rule above the starred note: ink that is no type",
+   "by": "model:deepseek-v4p1-flash-1214"
+  },
+  {
+   "x0": 2950,
+   "y0": 2750,
+   "x1": 3800,
+   "y1": 2880,
+   "note": "printed horizontal rule below the starred note: ink that is no type, held by no line once line 2 is dropped",
+   "by": "model:deepseek-v4p1-flash-1214"
+  }
+ ],
+ "3-012": [
+  {
+   "x0": 3948,
+   "y0": 4053,
+   "x1": 4170,
+   "y1": 4136,
+   "note": "'Fig. 13' is the figure's own label standing inside the figure, not page text; omitted with its number.",
    "by": "model:deepseek-v4p1-flash-1214"
   }
  ],

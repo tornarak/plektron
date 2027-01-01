@@ -1,0 +1,19 @@
+{"ref": "4-051",
+ "reviewed": {"file": "mz/zones/jesup-i-4-051.xml",
+              "bands_sha256": "d95c1fb056590c1e76015837faa77c6c68a420b71391549cf76a47820d058294",
+              "lines_sha256": "2dff1fee2a5a2b61b021402b2b1a308bb5b1ee9218524a89369336f9861c21b5"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 begins 'ployees' mid-word (continuation of 'employees' from the previous page) and has hpos 524, flush with line 3: no opening indent, so not MainZone-P"},
+   {"op": "merge", "band": 4,
+    "why": "lines 7-8 ('as a breech-cloth were / also used; while others') are the middle of the sentence that runs from line 4 through line 10; line 7 has hpos 1412, the figure's narrow column, and is flush with the lines above, opening no paragraph; MainZone-P contradicts the type description"},
+   {"op": "merge", "band": 5,
+    "why": "lines 9-10 ('reached below the knee ... short leggings.') end the same sentence and paragraph begun at line 4; the machine's own label here is already MainZone-Continued, so the band above and this one are one band"},
+   {"op": "absorb", "line": 5, "into": "above",
+    "why": "line 5 'feet (Fig. 168). Buck-' (hpos 1412, flush, narrow column beside the figure) continues the paragraph opened on the previous page, so it belongs to the MainZone-Continued band with line 4; a paragraph is not cut where the column narrows"},
+   {"op": "absorb", "line": 6, "into": "above",
+    "why": "line 6 'skin trousers as short' (hpos 1417, flush with lines 4-5) continues the same MainZone-Continued paragraph beside the figure"}
+ ],
+ "notes": [],
+ "questions": []}

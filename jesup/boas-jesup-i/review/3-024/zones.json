@@ -1,0 +1,9 @@
+{"ref": "3-024",
+ "reviewed": {"file": "mz/zones/jesup-i-3-024.xml", "bands_sha256": "e961ac0e108fef03c14dedc075a5b5e048a7e0eeb9a71032634f0e5d905b4c8c",
+              "lines_sha256": "e05a1a75cf4a467030ef45532c2afc42a629f2811471d1cf1a1287f09c5dff82"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 starts 'or a barrel-hoop by winding...' at hpos 712, flush with line 3 (716) and the body margin, continuing the paragraph from the previous page: no opening indent, so MainZone-Continued, not MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

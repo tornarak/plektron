@@ -1,0 +1,19 @@
+{
+  "ref": "3-028",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-3-028.xml",
+    "bands_sha256": "1c75165afaa43604f564ec944e24d8c8f244fa7f490429a95290fa4d3b73ec69",
+    "lines_sha256": "8588ef044e6838edf9450cbced7344ff9cf091642e8974d82ecc2540c869ceca"
+  },
+  "bands": 4,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 opens at the flush margin (hpos 693, the same as line 3 at 693) and continues the sentence from the previous page: no opening indent, so this is not MainZone-P."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

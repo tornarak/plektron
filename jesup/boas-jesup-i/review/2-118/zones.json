@@ -1,0 +1,22 @@
+{"ref": "2-118",
+ "reviewed": {"file": "mz/zones/jesup-i-2-118.xml", "bands_sha256": "87e49c358bc61e73b339db76e79a7149671e0a3031fc0b64e14caf125e9b94f5",
+              "lines_sha256": "a85b1db29f268f9a12e01c28833ed581970d60796f513c6954644ef4f293a038"},
+ "bands": 10,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "the starred note on the hatching is one MainZone-Other band (conventions, plate explanation); band 2 is only the printed rule above it and holds no line, so the note joins it and the two become one band over the note"},
+   {"op": "split", "line": 5, "label": "MainZone-Other", "why": "each Fig. entry is a band of its own, MainZone-Other; Fig. 2 opens at line 5, hung at hpos 1738"},
+   {"op": "split", "line": 7, "label": "MainZone-Other", "why": "each Fig. entry is a band of its own, MainZone-Other; Fig. 3 opens at line 7, hung at hpos 1738"},
+   {"op": "split", "line": 9, "label": "MainZone-Other", "why": "each Fig. entry is a band of its own, MainZone-Other; Fig. 4 opens at line 9, hung at hpos 1738"},
+   {"op": "split", "line": 11, "label": "MainZone-Other", "why": "each Fig. entry is a band of its own, MainZone-Other; Fig. 5 opens at line 11, hung at hpos 1747"},
+   {"op": "relabel", "band": 5, "label": "MainZone-Other", "why": "a Fig. entry in an explanation of a plate is MainZone-Other, not MainZone-P"},
+   {"op": "merge", "band": 6, "why": "bands 5 and 6 are one hung Fig. 6 entry (lines 13-15); merge into band 5"},
+   {"op": "split", "line": 18, "label": "MainZone-Other", "why": "each Fig. entry is a band of its own, MainZone-Other; Fig. 8 opens at line 18, hung at hpos 1734"},
+   {"op": "relabel", "band": 8, "label": "MainZone-Other", "why": "a Fig. entry in an explanation of a plate is MainZone-Other, not MainZone-P"},
+   {"op": "merge", "band": 10, "why": "bands 8-10 are one hung Fig. 9 entry (lines 20-22); merge band 10 into band 9"},
+   {"op": "merge", "band": 9, "why": "merge band 9 (now with line 22) into band 8"},
+   {"op": "drop-line", "line": 2, "why": "line 2 is not a printed line of type: its box holds the right end of the printed horizontal rule under the starred note, read as a dash"},
+   {"op": "omit", "x0": 2950, "y0": 2470, "x1": 3800, "y1": 2590, "why": "printed horizontal rule above the starred note: ink that is no type"},
+   {"op": "omit", "x0": 2950, "y0": 2750, "x1": 3800, "y1": 2880, "why": "printed horizontal rule below the starred note: ink that is no type, held by no line once line 2 is dropped"}
+ ],
+ "notes": [],
+ "questions": []}

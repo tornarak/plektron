@@ -1,0 +1,9 @@
+{"ref": "4-149",
+ "reviewed": {"file": "mz/zones/jesup-i-4-149.xml", "bands_sha256": "849a791dc57dfad64bd59e454b3420cba8799faafc26ea8d3a9f342e7896a172",
+              "lines_sha256": "f85e0185a44c93c21abd039415d0ebfdb5f6f849e681ed80c84e004149d7ec26"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "Line 2 ('across the back.') starts flush at hpos 827, the same as line 3 (836) and every later line of the band; no indent, so the band continues a paragraph opened on the previous page and is MainZone-Continued, not MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

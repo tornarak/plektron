@@ -1,0 +1,45 @@
+{
+ "ref": "3-040",
+ "reviewed": {
+  "file": "mz/zones/jesup-i-3-040.xml",
+  "bands_sha256": "394f15554a544fdaab779c0591387e9c4bd7adcbf844deb5e125e7f2e8dfe299",
+  "lines_sha256": "0dc148d3dcb4d8d8cbadb8eaab2a84232d9990edf1d336d0263c63e855ffd398"
+ },
+ "bands": 7,
+ "edits": [
+  {
+   "op": "relabel",
+   "band": 3,
+   "label": "MainZone-Other",
+   "why": "line 1 is the hung opening of the 'Fig. 1. (Cat. No. 520).' entry (hpos 960, outdented against the 1320 of lines 2-5); the plate-explanation convention puts each Fig. entry, hung, in a MainZone-Other band of its own, not a paragraph continuation"
+  },
+  {
+   "op": "merge",
+   "band": 4,
+   "why": "lines 2-4 are the continuation of the same Fig. 1 entry (all hpos 1316-1320, flush, no indent) and belong in that one hung Fig. band"
+  },
+  {
+   "op": "merge",
+   "band": 5,
+   "why": "empty band between the halves of the Fig. 1 entry; the entry is one MainZone-Other band whole"
+  },
+  {
+   "op": "merge",
+   "band": 6,
+   "why": "line 5 ('Chinamen.', hpos 1323, flush with lines 2-4) closes the Fig. 1 entry and belongs in the same band"
+  },
+  {
+   "op": "relabel",
+   "band": 7,
+   "label": "MainZone-Other",
+   "why": "lines 6-15 are the hung 'Fig. 2. (Cat. No. 528).' entry (line 6 hpos 960 outdented, lines 7-15 flush at 1316-1323); by the plate-explanation convention each Fig. entry is MainZone-Other, not MainZone-P"
+  },
+  {
+   "op": "merge",
+   "band": 2,
+   "why": "Empty: only a printed rule. (The coordinator, over the review.)"
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

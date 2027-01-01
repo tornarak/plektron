@@ -1,0 +1,16 @@
+{"ref": "2-106",
+ "reviewed": {"file": "mz/zones/jesup-i-2-106.xml",
+              "bands_sha256": "bb215291dd41745d7dac0f703ccc660c9068c00f3dc460f8efbf1c2f8fe9735e",
+              "lines_sha256": "bb5aa80887eb6ede1e6c1a65c4704f622efa583646cbf10f0b63ede3861f876d"},
+ "bands": 7,
+ "edits": [
+   {"op": "merge", "band": 5,
+    "why": "line 14 'The ceremonies and the paraphernalia…' has hpos 1395, flush with the body margin (1382-1395), not indented like the paragraph openings at lines 6 (1591), 11 (1582) and 30 (1591); it continues the paragraph begun at line 11 in band 4, so the split contradicts MainZone-P's description ('its first line is indented')."},
+   {"op": "box-line", "line": 33,
+    "x0": 1385, "y0": 5200, "x1": 4940, "y1": 5325,
+    "why": "the printed row begins 'explain the most fundamental characteristic of the traditions of the tribe.' (box ends at x 4820) and carries on to the 'I' at x 4877-4929 (index 34) and the superscript mark between them; one box round the whole printed line."},
+   {"op": "drop-line", "line": 34,
+    "why": "index 34 ('I') is a second box on the same printed row as index 33 (vpos 5200 vs 5226, same row), a second number on one printed line."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,45 @@
+{
+  "ref": "3-036",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-3-036.xml",
+    "bands_sha256": "e4b1730ebce6041a0d886140c65231970c25e0a250cb7d4032a94d443d05fb8c",
+    "lines_sha256": "889b6c6c61a05db22d2ce4bdb967553719fa370782b7a809d5c5beb73d094b21"
+  },
+  "bands": 10,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "Line 2 begins in lowercase ('it had been reburied.') at hpos 757, flush with lines 3-6 (hpos 761), so it continues a paragraph opened on the previous page; MainZone-P requires an indented first line."
+    },
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "Line 5 is flush with lines 2-4 and 6 (hpos 761) and completes the same sentence ('and bits / of birch-bark'); a band boundary inside a paragraph is not a paragraph break."
+    },
+    {
+      "op": "merge",
+      "band": 4,
+      "why": "Line 6 ('of birch-bark.¹', hpos 761) is the flush continuation and end of the paragraph held in bands 2-3, not an indented paragraph start."
+    },
+    {
+      "op": "merge",
+      "band": 7,
+      "why": "Line 22 ('teeth, ...', hpos 1308) continues the sentence and paragraph from line 21 in the narrowed column beside the figure; the convention says a paragraph is not cut where the column narrows or widens."
+    },
+    {
+      "op": "merge",
+      "band": 6,
+      "why": "Line 9 ('the north, ...', hpos 1305) is lowercase continuation of the paragraph opened at line 7 (indented at hpos 963); the narrowed measure beside the figure is not a paragraph break, so band 5's paragraph continues through line 17."
+    },
+    {
+      "op": "split",
+      "line": 18,
+      "label": "MainZone-P",
+      "why": "Line 18 begins 'Over a few bones' at hpos 1503, about 198 px inside the narrowed column margin (hpos 1305), so it opens a new paragraph; the part above keeps MainZone-P for the paragraph opened at line 7."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

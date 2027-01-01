@@ -1,0 +1,9 @@
+{"ref": "4-033",
+ "reviewed": {"file": "mz/zones/jesup-i-4-033.xml", "bands_sha256": "eba888ba86fa545dee5b4b925f1a6b17d55a22412a16435e75f853e157cf4434",
+              "lines_sha256": "2e6a0310b3813621f9cf37d54a992e3caeeb10ec656c1cfda79b58a436f00cce"},
+ "bands": 6,
+ "edits": [
+   {"op": "merge", "band": 4, "why": "line 16 ('never saw it done; but ...') is set flush with the column (hpos 1646 against 1651 on line 17) and carries on the sentence from line 15 ('as I'): it opens no paragraph, so MainZone-P is wrong there, and the column merely shifts from left to right beside the figures. By the convention 'beside a figure a paragraph is not cut where the column narrows or widens', lines 16-25 stay in the paragraph that opened indented at line 4 (hpos 845 against 663), i.e. one band with band 3."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,9 @@
+{"ref": "4-038",
+ "reviewed": {"file": "mz/zones/jesup-i-4-038.xml", "bands_sha256": "7a9d46e4b5d48cfc36bccdac066cbd0a91dd8a29cec7ded249cc9445daad4727",
+              "lines_sha256": "4f6fd501e1866f1ca8e86c28cff9b8f1686697670059fccb0b364d06390ccf2d"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 'to twenty feet in diameter' has hpos 1230, flush with the left margin of lines 3-21, and continues a sentence from the previous page: no opening indent, so MainZone-Continued, not MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

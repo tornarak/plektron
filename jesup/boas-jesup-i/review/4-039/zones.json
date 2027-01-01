@@ -1,0 +1,11 @@
+{"ref": "4-039",
+ "reviewed": {"file": "mz/zones/jesup-i-4-039.xml",
+              "bands_sha256": "65fdf0a4da1503efa3bebe9caec21c00eca79420357b82e75521b4c9983dbcf9",
+              "lines_sha256": "6d7b1b7c9f06a69d7d832b0ecfc5113ee1ceb8d885b317d002fe476fafae9d08"},
+ "bands": 3,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 ('Where good bark…') is flush: lines list gives hpos 598 against 589 on line 3 and 593 on line 4, no opening indent; an indent is measured, not remembered, so the band opens no paragraph and is a continuation from the previous page"}
+ ],
+ "notes": [],
+ "questions": []}

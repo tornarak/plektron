@@ -1,0 +1,24 @@
+{
+  "ref": "3-011",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-3-011.xml",
+    "bands_sha256": "6db1410774f51fc207e1381ad3695559ba2173c64d5bd3a6e525f6d32a93ad8e",
+    "lines_sha256": "a1ad9fa66e7f37400d334dc702fc7097c82b95e98806f0760595fe0b616fb16c"
+  },
+  "bands": 4,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "Line 2 begins 'ing probably' mid-word and is flush with the following lines (hpos 427, 423, 412), continuing a paragraph opened on the previous page and ending at line 14: no opening indent, so MainZone-Continued."
+    },
+    {
+      "op": "merge",
+      "band": 4,
+      "why": "Band 4 begins mid-sentence at line 34 ('unusually large', continuing 'An' at the end of line 33) with no indent. Lines 15-44 are one paragraph set beside figures: the narrow center column (lines 17-34), wider left column (lines 35-42) and full measure (lines 43-44) are only column changes beside figures, which the convention says do not cut a paragraph."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

@@ -1,0 +1,44 @@
+{
+  "ref": "3-008",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-3-008.xml",
+    "bands_sha256": "bd6b7f62bfa750ba88f2c5a87fe7547be76ae3d1d4c16727b2cd6cdf0417102e",
+    "lines_sha256": "b5274826d1f47e26d30ea2ab229d240f1a05b796c8015bb1419682f24b52b602"
+  },
+  "bands": 14,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "The page opens mid-sentence ('River, about opposite...') and line 2 has hpos 1008, flush with the body margin of lines 3-9 (1005-1008), so there is no opening indent: it is the continuation of a paragraph opened earlier, not MainZone-P."
+    },
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "Line 5 ('in diameter...') continues the sentence from line 4 and is flush (hpos 1008), so band 3 starts in the middle of the paragraph above."
+    },
+    {
+      "op": "merge",
+      "band": 4,
+      "why": "Line 6 ('bones, chipped points...') continues the sentence from line 5 and is flush (hpos 1008), so band 4 starts in the middle of the paragraph above."
+    },
+    {
+      "op": "merge",
+      "band": 5,
+      "why": "Line 7 ('found in the sides...') continues the sentence from line 6 and is flush (hpos 1008), so band 5 starts in the middle of the paragraph above."
+    },
+    {
+      "op": "merge",
+      "band": 6,
+      "why": "Line 8 ('ranch cultivated...') continues the sentence from line 7 and is flush (hpos 1005), so band 6 starts in the middle of the paragraph above."
+    },
+    {
+      "op": "merge",
+      "band": 7,
+      "why": "Line 9 ('may or may not...') continues the sentence from line 8 and is flush (hpos 1005), so band 7 starts in the middle of the paragraph above."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

@@ -1,0 +1,12 @@
+{"ref": "3-037",
+ "reviewed": {"file": "mz/zones/jesup-i-3-037.xml",
+              "bands_sha256": "e6f630c0af9f960b06f3e4a4da0bbb8c35f8b905b58e3f17b865419692a776de",
+              "lines_sha256": "fccb6662ad12d0e8db375d0bb0669882f93742be7008a6ccff7d149affdb091c"},
+ "bands": 9,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "band 3 holds no line at all (1080-1140, empty): it is no paragraph start; the text at the top of the page is a continuation from the previous page, so it joins band 2, MainZone-Continued"},
+   {"op": "merge", "band": 4, "why": "line 3 (hpos 266) is flush with line 2 (hpos 262) and continues the same sentence 'these originally had paintings ... nor is any other use known. Many of them ... which suggests their' from the previous page: it opens no paragraph and belongs in the band above, MainZone-Continued"},
+   {"op": "merge", "band": 5, "why": "line 4 'use as torches.' (hpos 262) is flush and completes the same continuation paragraph; relabelling it MainZone-P contradicted the type's rule that P is indented, so it merges into the MainZone-Continued band above"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,10 @@
+{"ref": "4-058",
+ "reviewed": {"file": "mz/zones/jesup-i-4-058.xml",
+              "bands_sha256": "20423c03a0ea7448ddae943993bc94d1eff0c2d255ced1d36a618805072dacae",
+              "lines_sha256": "4a329fea3ebe220a1d3515a57d6ceba226d232bb3b321da5aa7e677bc065bb52"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 1 '\u201cthe seams, borders, shoulders\u201d' continues a sentence from the previous page and is flush with the margin (hpos 1148, the same as lines 2-6 at 1148-1157; an indent is ~210 px, cf. line 6 at 1360 and line 12 at 1369): it opens no paragraph, so MainZone-Continued, not MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

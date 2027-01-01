@@ -1,0 +1,58 @@
+{
+  "ref": "4-019",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-019.xml",
+    "bands_sha256": "f16a37cbe61e178077925fbc5d774e1460912d29165d23f2cae5348ffe68fc42",
+    "lines_sha256": "da7a01d20f9a4b3018d3bd9c0547612c1a7ad7d83a589a8a541179172e2d1c64"
+  },
+  "bands": 7,
+  "edits": [
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "A heading over a table is in the table's band: band 2 holds the heading DECREASE. (line 2) over the table in band 3 (lines 3-11), so they are one MainZone-Other band, not two."
+    },
+    {
+      "op": "split",
+      "line": 12,
+      "label": "MainZone-P",
+      "why": "Line 12 is indented (hpos 719 against 520 flush with line 13) and opens the body paragraph 'The resulting decrease during this period is therefore 36...'; lines 12-13 are a paragraph, not part of the MainZone-Other table band."
+    },
+    {
+      "op": "split",
+      "line": 32,
+      "label": "MainZone-P",
+      "why": "Line 32 is indented (hpos 719 against 515 flush on line 33) and opens a new paragraph 'During the last few years there has been a slight improvement...' inside band 5."
+    },
+    {
+      "op": "split",
+      "line": 38,
+      "label": "MainZone-P",
+      "why": "Line 38 is indented (hpos 719 against 524 flush on line 39) and opens a new paragraph 'The birth-rate among the Lower Thompsons...' inside band 5."
+    },
+    {
+      "op": "move-line",
+      "line": 4,
+      "before": 3,
+      "why": "Line 4 'Deaths' stands beside the brace grouping lines 3, 5, 6 and 8; read after line 3 it lands in the middle of the list, so it is moved before line 3, the head of the group it labels."
+    },
+    {
+      "op": "add-line",
+      "x0": 3808,
+      "y0": 2066,
+      "x1": 4045,
+      "y1": 2124,
+      "why": "Unlined row in the table is printed type (the total 72 with its dash) and has no line number; it needs its line in the table band."
+    },
+    {
+      "op": "add-line",
+      "x0": 3983,
+      "y0": 2164,
+      "x1": 4047,
+      "y1": 2220,
+      "why": "Unlined row is the printed value 17 of the 'Removal of Indians to other villages' row, a printed line with no number."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

@@ -1,0 +1,3 @@
+{"page": [5400, 7800], "fixes": [
+  {"op": "box", "line": [1187, 4368, 1334, 4524], "to": [1187, 4368, 1525, 4524], "note": "line 26's box covers only 'Fig' (x 1187-1334); the rest of the same printed line '. 1).' is the unlined ink at x 1348-1511, y 4408-4481, so the box is drawn round the whole printed line 'Fig. 1).'.", "by": "model:deepseek-v4p1-flash-1214"}
+]}

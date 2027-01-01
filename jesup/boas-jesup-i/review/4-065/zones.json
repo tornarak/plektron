@@ -1,0 +1,10 @@
+{"ref": "4-065",
+ "reviewed": {"file": "mz/zones/jesup-i-4-065.xml", "bands_sha256": "31d1ae8b94503302dd791b003395fc470a2c2b10e139b6688ee2c459c3e035af",
+              "lines_sha256": "4289bc57897e86a075abf0096b72bf54e26cc3262c7ba5e6a56e7644ec905ed2"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 begins flush at hpos 684 (line 3 hpos 689) and its text 'rings were not used by the tribe…' continues a sentence from the previous page: no opening indent, so MainZone-Continued, not MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

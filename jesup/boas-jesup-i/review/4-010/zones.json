@@ -1,0 +1,19 @@
+{
+  "ref": "4-010",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-010.xml",
+    "bands_sha256": "c5a212045ebcf81dad1d876b0eb9e0aafc514cf1a21206f6d1bf40baf8672aa1",
+    "lines_sha256": "eedcd26db2f2510c3ef896bd3d5b0032e3c3a3ac2d7c20086beb557006c37218"
+  },
+  "bands": 7,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 is flush with the body margin (hpos 1074, as line 3 at 1061; indented paragraph starts at 1261-1278), so it continues a paragraph from the previous page and is not a paragraph start: MainZone-Continued, not MainZone-P."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

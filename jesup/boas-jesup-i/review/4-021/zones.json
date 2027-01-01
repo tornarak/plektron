@@ -1,0 +1,9 @@
+{"ref": "4-021",
+ "reviewed": {"file": "mz/zones/jesup-i-4-021.xml", "bands_sha256": "6610438f78d405b4bcc0d8b420b01d1ad2d748e0da330d2933dfbaee9099163d",
+              "lines_sha256": "5b6e7abdef168a695d0821c1efff1cd87ef199bc95f636a1b2eec1c702dbd98e"},
+ "bands": 7,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 begins flush at hpos 563, level with lines 3-8 (559-576) and with no opening indent, and starts mid-sentence ('under which the Nicola...'), so the band is a paragraph opened on the previous page, MainZone-Continued, not MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

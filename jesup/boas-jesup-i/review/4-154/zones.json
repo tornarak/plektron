@@ -1,0 +1,10 @@
+{"ref": "4-154",
+ "reviewed": {"file": "mz/zones/jesup-i-4-154.xml", "bands_sha256": "bf6f1c1c1ade15305861bcbd6c7d911fcbc1772c47f180aa79322ac3279e3a23",
+              "lines_sha256": "391a2ff0daa3d76722854b85a4755dc271e3f45dde55dca95a50f886db894e9d"},
+ "bands": 3,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 1 opens flush at hpos 1148, level with lines 2-11 (1152-1161): it continues the sentence from the previous page, and MainZone-P requires an opening indent (~200 px, as line 43 at 1365). No later line in the band indents: the beside-figure lines 12-32 all start at 2652-2665 and lines 33-42 at 1157-1165, so no split."}
+ ],
+ "notes": [],
+ "questions": []}

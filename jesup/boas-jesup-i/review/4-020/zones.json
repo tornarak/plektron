@@ -1,0 +1,19 @@
+{
+  "ref": "4-020",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-020.xml",
+    "bands_sha256": "8a147d4c78a93ab2ac0f9b5f2d91f9c3f282cd2a12f904b065190955b8c0b1cf",
+    "lines_sha256": "ecab328ec74cbe5483b4cf33d873b54da043d87bffe9f9f4a1c19f5725c11fa2"
+  },
+  "bands": 7,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 is flush at hpos 1092 and begins mid-sentence ('taken too much care of'), continuing the paragraph from the previous page: no opening indent, so MainZone-Continued rather than MainZone-P."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

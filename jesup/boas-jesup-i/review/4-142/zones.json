@@ -1,0 +1,9 @@
+{"ref": "4-142",
+ "reviewed": {"file": "mz/zones/jesup-i-4-142.xml", "bands_sha256": "a2f8c64c01ee5ab2ea9ec37d0cc5f70ace6c523c4b3c7026fb893d2aeffc5f2a",
+              "lines_sha256": "dd4799872eee37935bf9a62cfb0bbbc36fc67e4f934a6dbeec26f0e6839c1833"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 begins in lower case mid-sentence ('entered the underground house') and is flush at hpos 1144 like lines 3-5: a paragraph opened on the previous page, not a paragraph start."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,9 @@
+{"ref": "4-069",
+ "reviewed": {"file": "mz/zones/jesup-i-4-069.xml", "bands_sha256": "23adb6bb38afa08abca121d5da2e073fb4212f55e0252e26a19ad536b381b414",
+              "lines_sha256": "6ef32cc1d13ce45241b068352a4b49df56f19c11c98b8908e9caa0bda3e5d692"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "lines 2-3 are running body text continuing a sentence from the previous page: line 2 is flush at left (hpos 598, the same margin as line 3 at 593 and body lines below), no indentation opens a paragraph, and the sentence 'were also used; and some shamans used ... skins.' belongs to the paragraph begun overleaf, so it is paragraph continuation, not MainZone-Other."}
+ ],
+ "notes": [],
+ "questions": []}

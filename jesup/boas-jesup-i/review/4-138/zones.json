@@ -1,0 +1,10 @@
+{"ref": "4-138",
+ "reviewed": {"file": "mz/zones/jesup-i-4-138.xml", "bands_sha256": "2ef9970d823110d09b3bc4265021fcec736176fd5f105bcc41704d52a796c52f",
+              "lines_sha256": "1cbfbd0ed432f7d8841be1318a8de987c9ee3584739a13cd6cba891fef09f815"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 is flush at the margin (hpos 1187, next lines 1196-1204) and continues the sentence from the previous page ('all kinds of mats...'): no opening indent, so MainZone-Continued"},
+   {"op": "split", "line": 8, "label": "MainZone-P", "why": "line 8 'Nowadays chiefs are elected...' is indented ~200 px (hpos 1395 vs margin 1196): a paragraph opening, so MainZone-P; band 3 at line 14 is the small-capitals heading run into its paragraph (FESTIVALS. — ...), which is its paragraph's own first line, and band 4 at line 21 and band 5 at line 38 are likewise indented paragraph starts"}
+ ],
+ "notes": [],
+ "questions": []}

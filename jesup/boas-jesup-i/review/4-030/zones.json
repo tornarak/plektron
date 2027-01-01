@@ -1,0 +1,9 @@
+{"ref": "4-030",
+ "reviewed": {"file": "mz/zones/jesup-i-4-030.xml", "bands_sha256": "7a05b73468ec56fc135c03bc586c42df9d0ce525604100cd179b9c352132a9d1",
+              "lines_sha256": "e2a4c20dd0392a816023786d1bb618978df2e6b17324953f55cf1de1eb774462"},
+ "bands": 7,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 is flush (hpos 1269, same as lines 3-4) and opens mid-sentence 'while the others...': a paragraph continued from the previous page, not a paragraph start."}
+ ],
+ "notes": [],
+ "questions": []}

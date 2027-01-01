@@ -1,0 +1,10 @@
+{"ref": "4-055",
+ "reviewed": {"file": "mz/zones/jesup-i-4-055.xml",
+              "bands_sha256": "5b2639b992503cb4cc2fd0f6ef425aa5b153628bf77233daa8929cdf19081255",
+              "lines_sha256": "236f47d8e4b0ab14c71966bd16aa7218eef6017db36f1f2ba91a445836d80919"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 begins flush at hpos 472 with the broken word 'tached' (= attached), continuing the paragraph from the previous page: no opening indent, so MainZone-Continued, not MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

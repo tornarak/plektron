@@ -1,0 +1,137 @@
+{
+ "ref": "2-122",
+ "reviewed": {
+  "file": "mz/zones/jesup-i-2-122.xml",
+  "bands_sha256": "a0fa24bf353dfcbab1f330eb6f9f6f7c8fbbb31eeef88ff62c23fc6aef6fba5c",
+  "lines_sha256": "50ab995d10a06fb881064a9ee5e4c16e86d0b73f6446d03de94cc0381300f606"
+ },
+ "bands": 7,
+ "edits": [
+  {
+   "op": "relabel",
+   "band": 1,
+   "label": "MainZone-Other",
+   "why": "EXPLANATION OF PLATE X. is the plate-explanation heading, not one of the book's running heads; the machine split the one printed head line (line 0) across band 1 (RunningTitleZone) and band 2 (MainZone-Other)."
+  },
+  {
+   "op": "merge",
+   "band": 2,
+   "why": "Band 2 joins band 1 (relabelled MainZone-Other) so that the head line 0 is held by one MainZone-Other band, as the plate-explanation heading convention requires."
+  },
+  {
+   "op": "absorb",
+   "line": 3,
+   "into": "below",
+   "why": "Line 3 opens the hung Fig. 1 entry (indented line 4 follows it in the band below); the Fig. entries of a plate explanation are bands of their own, MainZone-Other."
+  },
+  {
+   "op": "split",
+   "line": 5,
+   "label": "MainZone-Other",
+   "why": "Line 5 opens the hung Fig. 2 entry; each Fig. entry is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "split",
+   "line": 7,
+   "label": "MainZone-Other",
+   "why": "Line 7 opens the hung Fig. 3 entry; each Fig. entry is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "split",
+   "line": 9,
+   "label": "MainZone-Other",
+   "why": "Line 9 opens the hung Fig. 4 entry; each Fig. entry is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "split",
+   "line": 11,
+   "label": "MainZone-Other",
+   "why": "Line 11 opens the hung Fig. 5 entry; each Fig. entry is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "split",
+   "line": 13,
+   "label": "MainZone-Other",
+   "why": "Line 13 opens the hung Fig. 6 entry; each Fig. entry is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "split",
+   "line": 15,
+   "label": "MainZone-Other",
+   "why": "Line 15 opens the hung Fig. 7 entry; each Fig. entry is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "split",
+   "line": 17,
+   "label": "MainZone-Other",
+   "why": "Line 17 opens the hung Fig. 8 entry; each Fig. entry is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "split",
+   "line": 19,
+   "label": "MainZone-Other",
+   "why": "Line 19 opens the hung Fig. 9 entry; each Fig. entry is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "split",
+   "line": 21,
+   "label": "MainZone-Other",
+   "why": "Line 21 opens the hung Fig. 10 entry; each Fig. entry is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "split",
+   "line": 23,
+   "label": "MainZone-Other",
+   "why": "Line 23 opens the hung Fig. 11 entry; each Fig. entry is a band of its own, MainZone-Other."
+  },
+  {
+   "op": "relabel",
+   "band": 6,
+   "label": "MainZone-Other",
+   "why": "Line 25 opens the hung Fig. 12 entry of the plate explanation, a MainZone-Other band, not a MainZone-P paragraph."
+  },
+  {
+   "op": "merge",
+   "band": 7,
+   "why": "Line 26 is the indented second line of the Fig. 12 entry; merging band 7 into band 6 makes the entry one MainZone-Other band."
+  },
+  {
+   "op": "merge",
+   "band": 4,
+   "why": "Empty: only a printed rule. (The coordinator, over the review.)"
+  }
+ ],
+ "notes": [],
+ "questions": [
+  {
+   "name": "plate-explanation-entries",
+   "lines": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "ask": "Does the book set each hung Fig. entry of a plate explanation as its own MainZone-Other band, as proposed, or set all the entries together as one MainZone-Other band below the starred note?"
+  }
+ ]
+}

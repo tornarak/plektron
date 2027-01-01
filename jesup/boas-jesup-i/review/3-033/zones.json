@@ -1,0 +1,41 @@
+{
+  "ref": "3-033",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-3-033.xml",
+    "bands_sha256": "f7703b8233991ceb0cc18b967297e4d1c6991d65b429d9ad3a52f7094f6c7b79",
+    "lines_sha256": "d2f8987e56467ff1cb07f51965b2df562576fbad2605934666bca675f4619677"
+  },
+  "bands": 7,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "Line 2 is flush (hpos 300) and mid-sentence ('extending from the middle...'), continuing a paragraph opened on the previous page; MainZone-P requires an opening indent."
+    },
+    {
+      "op": "merge",
+      "band": 4,
+      "why": "Line 9 continues the sentence of line 8 ('and' / 'chiefly on sacred pipes...') and starts lowercase; though the column is shifted beside the figures (hpos 892 vs 296), the paragraph is not cut where the column narrows, so band 4 starts mid-paragraph."
+    },
+    {
+      "op": "merge",
+      "band": 5,
+      "why": "Line 27 continues the sentence of line 26 ('borings,' / 'while a large curve...') at the same inset (hpos 881 vs 885), so band 5 starts mid-paragraph and joins the band above."
+    },
+    {
+      "op": "split",
+      "line": 5,
+      "label": "MainZone-P",
+      "why": "Line 5 is indented ~210 px (hpos 506 vs 296) and begins 'The pipe shown in Fig. 111...', opening a new paragraph."
+    },
+    {
+      "op": "split",
+      "line": 20,
+      "label": "MainZone-P",
+      "why": "Line 20 is indented ~210 px (hpos 1098 vs 888) and begins 'The row of short parallel lines', opening a new paragraph within the merged body band."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

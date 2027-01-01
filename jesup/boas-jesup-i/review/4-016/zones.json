@@ -1,0 +1,10 @@
+{"ref": "4-016",
+ "reviewed": {"file": "mz/zones/jesup-i-4-016.xml", "bands_sha256": "71a479d38080c3f65714b8ce41407bfa6e7cf43bdafc816f79d9215ed59c517b",
+              "lines_sha256": "9f9984c450345b34d195d2e1bc55beec488c6bde200592b7de9905fe8466bfaa"},
+ "bands": 6,
+ "edits": [
+   {"op": "merge", "band": 4, "why": "Band 4 begins at line 38 (\"of the latter are as follows:—\"), whose hpos 1183 is flush with line 37 (1178) and continues the indented paragraph opened at line 36 (hpos 1399, MainZone-P); it is not part of the table band."},
+   {"op": "split", "line": 39, "label": "MainZone-Other", "why": "Line 39 \"Name.\" and line 40 \"Location.\" head the second column table, which with its rows lines 39-48 is one table band per the table convention."}
+ ],
+ "notes": [],
+ "questions": []}

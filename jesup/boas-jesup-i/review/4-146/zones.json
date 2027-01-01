@@ -1,0 +1,9 @@
+{"ref": "4-146",
+ "reviewed": {"file": "mz/zones/jesup-i-4-146.xml", "bands_sha256": "f36ab83c9985e924b5c33e3f5f7116f1656ada62b8ed1528167aa8f9e697cdef",
+              "lines_sha256": "ab57bd145f1980ecf5193a03b2a8d86f014ff3397b43019ae41a2215031ae974"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 is flush at hpos 1161 (same as lines 3-7) and begins mid-sentence 'pregnant woman felt', continuing the paragraph from the previous page: MainZone-Continued, not a paragraph start."}
+ ],
+ "notes": [],
+ "questions": []}

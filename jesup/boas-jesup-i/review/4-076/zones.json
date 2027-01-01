@@ -1,0 +1,9 @@
+{"ref": "4-076",
+ "reviewed": {"file": "mz/zones/jesup-i-4-076.xml", "bands_sha256": "482893a10191a0981a3d9113d615075f3c0f18682d4021568a2f8d3fa2cfe304",
+              "lines_sha256": "8f09c69c0bc79cb96c1be793ec78e575b53a4304566d25d0e1709efa7f69470d"},
+ "bands": 3,
+ "edits": [
+   {"op": "split", "line": 22, "label": "MainZone-P", "why": "line 22 starts flush with a measured indent (hpos 1378 against 1174-1187 for lines 13-21, 23-44), opening the paragraph 'Salmon were dried…' inside body band 3; the band splits there and the new part is a paragraph start, MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

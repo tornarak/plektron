@@ -1,0 +1,10 @@
+{"ref": "4-047",
+ "reviewed": {"file": "mz/zones/jesup-i-4-047.xml",
+              "bands_sha256": "e45bd419f760b178a4afb548cd329cec7e67365dd11ac395fb628adbb3744fde",
+              "lines_sha256": "10c17fefbfbc36365c64c184270bf437fb465340cd4608747406f2e14260733c"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "lines 2-4 are flush at the left margin (hpos 715, 715, 723) and line 2 continues a paragraph opened on the previous page ('young yellow pine, ...'), so this is no paragraph start: MainZone-Continued, not MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

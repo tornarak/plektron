@@ -1,0 +1,149 @@
+{
+  "ref": "4-011",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-4-011.xml",
+    "bands_sha256": "471da0ef3fd2a872d91082081a04f3446228baa0784013822c0186835b4f77fa",
+    "lines_sha256": "9de5473231955d566adb99938a8b8dacfbdb5b74f15883fad33249fca5a466a0"
+  },
+  "bands": 8,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 is flush (hpos 671, against 879 for the indented line 5) and begins mid-sentence ('hunting-grounds are confined...'), continuing the paragraph from the previous page: it is body text continuing a paragraph opened earlier, not a paragraph start."
+    },
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "band 3 holds no lines at all: it is an empty sliver between the lines 2-3 band and line 4, and cannot stand as a band of its own."
+    },
+    {
+      "op": "merge",
+      "band": 4,
+      "why": "line 4 ('and the Okanagon.', hpos 671 flush, same as line 3) finishes the sentence begun on line 2; the band starts in the middle of a paragraph and must merge into the one above."
+    },
+    {
+      "op": "split",
+      "line": 47,
+      "label": "MainZone-P",
+      "why": "line 47 is indented (hpos 875, against flush 667 for line 46): a later line inside body band 8 opens a new paragraph, so the band splits there."
+    },
+    {
+      "op": "split-line",
+      "line": 16,
+      "at": 2240,
+      "why": "line 16 spans both columns of the table with one number: the Name entry on the left and the Location entry on the right are two printed lines side by side with bare paper between them at x~2295."
+    },
+    {
+      "op": "split-line",
+      "line": 20,
+      "at": 2240,
+      "why": "line 20 spans both columns of the table with one number: the Name entry on the left and the Location entry on the right are two printed lines side by side with bare paper between them at x~2295."
+    },
+    {
+      "op": "split-line",
+      "line": 21,
+      "at": 2240,
+      "why": "line 21 spans both columns of the table with one number: the Name entry on the left and the Location entry on the right are two printed lines side by side with bare paper between them at x~2295."
+    },
+    {
+      "op": "split-line",
+      "line": 22,
+      "at": 2240,
+      "why": "line 22 spans both columns of the table with one number: the Name entry on the left and the Location entry on the right are two printed lines side by side with bare paper between them at x~2295."
+    },
+    {
+      "op": "split-line",
+      "line": 23,
+      "at": 2240,
+      "why": "line 23 spans both columns of the table with one number: the Name entry on the left and the Location entry on the right are two printed lines side by side with bare paper between them at x~2295."
+    },
+    {
+      "op": "split-line",
+      "line": 24,
+      "at": 2240,
+      "why": "line 24 spans both columns of the table with one number: the Name entry on the left and the Location entry on the right are two printed lines side by side with bare paper between them at x~2295."
+    },
+    {
+      "op": "split-line",
+      "line": 26,
+      "at": 2240,
+      "why": "line 26 spans both columns of the table with one number: the Name entry on the left and the Location entry on the right are two printed lines side by side with bare paper between them at x~2295."
+    },
+    {
+      "op": "split-line",
+      "line": 27,
+      "at": 2240,
+      "why": "line 27 spans both columns of the table with one number: the Name entry on the left and the Location entry on the right are two printed lines side by side with bare paper between them at x~2295."
+    },
+    {
+      "op": "split-line",
+      "line": 29,
+      "at": 2240,
+      "why": "line 29 spans both columns of the table with one number: the Name entry on the left and the Location entry on the right are two printed lines side by side with bare paper between them at x~2295."
+    },
+    {
+      "op": "split-line",
+      "line": 31,
+      "at": 2240,
+      "why": "line 31 spans both columns of the table with one number: the Name entry on the left and the Location entry on the right are two printed lines side by side with bare paper between them at x~2295."
+    },
+    {
+      "op": "split-line",
+      "line": 32,
+      "at": 2240,
+      "why": "line 32 spans both columns of the table with one number: the Name entry on the left and the Location entry on the right are two printed lines side by side with bare paper between them at x~2295."
+    },
+    {
+      "op": "split-line",
+      "line": 33,
+      "at": 2240,
+      "why": "line 33 spans both columns of the table with one number: the Name entry on the left and the Location entry on the right are two printed lines side by side with bare paper between them at x~2295."
+    },
+    {
+      "op": "split-line",
+      "line": 34,
+      "at": 2240,
+      "why": "line 34 spans both columns of the table with one number: the Name entry on the left and the Location entry on the right are two printed lines side by side with bare paper between them at x~2295."
+    },
+    {
+      "op": "split-line",
+      "line": 35,
+      "at": 2240,
+      "why": "line 35 spans both columns of the table with one number: the Name entry on the left and the Location entry on the right are two printed lines side by side with bare paper between them at x~2295."
+    },
+    {
+      "op": "split-line",
+      "line": 36,
+      "at": 2240,
+      "why": "line 36 spans both columns of the table with one number: the Name entry on the left and the Location entry on the right are two printed lines side by side with bare paper between them at x~2295."
+    },
+    {
+      "op": "split-line",
+      "line": 37,
+      "at": 2240,
+      "why": "line 37 spans both columns of the table with one number: the Name entry on the left and the Location entry on the right are two printed lines side by side with bare paper between them at x~2295."
+    },
+    {
+      "op": "split-line",
+      "line": 38,
+      "at": 2240,
+      "why": "line 38 spans both columns of the table with one number: the Name entry on the left and the Location entry on the right are two printed lines side by side with bare paper between them at x~2295."
+    },
+    {
+      "op": "split-line",
+      "line": 42,
+      "at": 2240,
+      "why": "line 42 spans both columns of the table with one number: the Name entry on the left and the Location entry on the right are two printed lines side by side with bare paper between them at x~2295."
+    },
+    {
+      "op": "split-line",
+      "line": 44,
+      "at": 2240,
+      "why": "line 44 spans both columns of the table with one number: the Name entry on the left and the Location entry on the right are two printed lines side by side with bare paper between them at x~2295."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

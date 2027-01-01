@@ -1,0 +1,3 @@
+{"page": [4950, 6750], "fixes": [
+  {"op": "drop", "line": [3948, 4053, 4170, 4136], "note": "the line holds only 'Fig. 13', the label printed inside the figure; figures and their captions are another store's and no text line.", "by": "model:deepseek-v4p1-flash-1214"}
+]}

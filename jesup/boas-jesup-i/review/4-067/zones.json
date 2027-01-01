@@ -1,0 +1,13 @@
+{"ref": "4-067",
+ "reviewed": {"file": "mz/zones/jesup-i-4-067.xml",
+              "bands_sha256": "9afc74d1461af5291913ae251b060ac523b9e4cbc5bf3531c659c7e546206192",
+              "lines_sha256": "e68a54b05c0e7e924f2ff046c7e3d68a3ce4e67ff895d44c04284357725544f0"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 has hpos 593, flush with the 593-602 margin of lines 3-4 (no indent): it continues a paragraph opened on the previous page, so MainZone-Continued, not MainZone-P"},
+   {"op": "split", "line": 19, "label": "MainZone-P",
+    "why": "line 19 'Warriors tied the front hair...' has hpos 806, indented ~205 px from the 598 margin of line 18: it opens a new paragraph inside band 5"}
+ ],
+ "notes": [],
+ "questions": []}

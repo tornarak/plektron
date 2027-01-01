@@ -1,0 +1,10 @@
+{"ref": "4-164",
+ "reviewed": {"file": "mz/zones/jesup-i-4-164.xml",
+              "bands_sha256": "e17fe903f0e8512b6f975215cf06add4843272677e65cbcf6e8706a7a8eeca3c",
+              "lines_sha256": "3677d8390825e477f0eb79afa9e59e147e83caacf12237e6de1d17f9c93d3874"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 'years. In most cases …' has hpos 1187, flush with lines 3-10 (1178-1191) and the body margin: it continues a paragraph opened on the previous page, so under 'paragraph continuation' it is MainZone-Continued, not MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

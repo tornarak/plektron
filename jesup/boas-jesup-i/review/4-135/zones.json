@@ -1,0 +1,9 @@
+{"ref": "4-135",
+ "reviewed": {"file": "mz/zones/jesup-i-4-135.xml", "bands_sha256": "21393ce865c253048157bc13659cd2556b1ce44e50f466431144bcacab155f13",
+              "lines_sha256": "65b0cd2b3f26e462c72cc56e573c6e8608bf58bf188a196222bc2e9ce074f892"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 begins 'father, on his death, was divided...' flush at the left margin (hpos 611, same as line 3 at 615), so it continues a paragraph from the previous page and opens none: MainZone-P requires an opening indent, which line 2 lacks. Lines 16 (hpos 840) and 35 (hpos 858) are indented paragraph starts, so bands 3 and 4 stand as MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

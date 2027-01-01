@@ -1,0 +1,14 @@
+{"ref": "4-049",
+ "reviewed": {"file": "mz/zones/jesup-i-4-049.xml", "bands_sha256": "d0df2eea395726e7acc820a0405c4dd70b1204ed890480762995da0fa5cecb55",
+              "lines_sha256": "61401dafd2b640769aa0a714d32eed1376852d08094161c01a0a22a975e2df2f"},
+ "bands": 3,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued",
+    "why": "line 2 sits at hpos 693, flush with lines 3-9 (693/697): it carries on the sentence from the previous page with no opening indent, so MainZone-Continued, not MainZone-P"},
+   {"op": "box-line", "line": 4, "x0": 680, "y0": 1686, "x1": 4230, "y1": 1814,
+    "why": "the printed line reads 'free end. A buckskin shirt, somewhat similar in style, is shown in Fig. 163. It': line 4's box stops at x=4082 before 'It' (4104-4212), which line 5 holds; one box round the whole line"},
+   {"op": "drop-line", "line": 5,
+    "why": "line 5 ('It', vpos 1694) is the right end of the same printed row as line 4 (vpos 1689), a second number on one line; its type is now taken into line 4's box"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,9 @@
+{"ref": "4-037",
+ "reviewed": {"file": "mz/zones/jesup-i-4-037.xml", "bands_sha256": "eec2b76ef290d54f0906840443fcd98ae19576a51c0cbb4da1c90af080ab3f78",
+              "lines_sha256": "9531c893b3f28a3406c4578ac9d101a627dbedf7ca5ff53293c2b54ea3b13b3d"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Continued", "why": "line 2 'houses during the winter' opens flush at hpos 611 against line 3's 606 and begins mid-sentence, so the band continues the paragraph from the previous page: no opening indent, MainZone-Continued not MainZone-P."}
+ ],
+ "notes": [],
+ "questions": []}

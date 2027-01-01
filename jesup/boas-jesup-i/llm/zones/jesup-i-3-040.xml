@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>jesup-i-3-040.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness zones accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/jesup-i-3-040.xml; in.bands_sha256: 394f15554a544fdaab779c0591387e9c4bd7adcbf844deb5e125e7f2e8dfe299; in.bands_by: harness zones predict --decode dp; in.verdict: review/3-040/zones.json; in.verdict_sha256: 5636a38c648f0dab26e7d604051d8a3ca0046c322caa160441d18c8f04655b5c; in.verdict_by: model:deepseek-v4p1-flash-1214</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="MainZone-Other" DESCRIPTION="block type MainZone-Other"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+        <TextBlock HPOS="1319" VPOS="2085" WIDTH="3548" HEIGHT="555" ID="dp_3-040_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1319 2085 4867 2085 4867 2640 1319 2640"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1319" VPOS="2880" WIDTH="3548" HEIGHT="510" ID="dp_3-040_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1319 2880 4867 2880 4867 3390 1319 3390"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1319" VPOS="3465" WIDTH="3548" HEIGHT="1005" ID="dp_3-040_007" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1319 3465 4867 3465 4867 4470 1319 4470"/>
+          </Shape>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>
