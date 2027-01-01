@@ -152,6 +152,7 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
 - **The text's original** is in Nelson 1899, pp. 474-479, from St. Michael: his English, then his Eskimo with
   the English under each word, which Bogoras had put into the speech of Uñiˊsak. Nelson's page and line
   numbers stand in the margin. It settled `awalaˊxpiya` on 1-049: Nelson has "nearest" there.
+  His English stands above the text as an editor's notice (`notice:nelsons-tale`).
 - `-[x]lua` (1-048, note 1) is not marked as Eskimo: its brackets part the word.
 
 ## Waiting on the editor
