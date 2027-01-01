@@ -48,9 +48,9 @@ def rows_of(lines: list[dict]) -> list[list[dict]]:
     return out
 
 
-def head_row(lines: list[dict], heads: list[str]) -> tuple[int, int, float] | None:
-    """The top and bottom of the page's running head and the top of the row under it, or None
-    where it has none."""
+def head_row(lines: list[dict], heads: list[str]) -> tuple[int, int, float, float] | None:
+    """The top and bottom of the page's running head, the bottom of the row over it and the top of
+    the row under it, or None where it has none."""
     rows = rows_of(lines)
     for i, row in enumerate(rows[:ROWS]):
         said = " ".join(r.get("text") or "" for r in sorted(row, key=lambda r: r["hpos"]))
@@ -60,21 +60,25 @@ def head_row(lines: list[dict], heads: list[str]) -> tuple[int, int, float] | No
                     and (len(h) >= LONG or re.search(r"\d", said))):
                 return (min(r["vpos"] for r in row),
                         max(r["vpos"] + r["height"] for r in row),
+                        max((r["vpos"] + r["height"] for r in rows[i - 1]), default=0)
+                        if i else float("-inf"),
                         min((r["vpos"] for r in rows[i + 1]), default=0)
                         if i + 1 < len(rows) else float("inf"))
     return None
 
 
-def place(zones: list[dict], lines: list[dict], heads: list[str]) -> list[dict] | None:
+def place(zones: list[dict], lines: list[dict], heads: list[str],
+          column: dict | None = None) -> list[dict] | None:
     """The bands with one running head over its row and no other band on it. None where the
-    page has no head, or its bands say so already."""
+    page has no head, or its bands say so already. `column` is where the page's column sits, for
+    one the machine drew no band on: a page that is all picture (Jesup Volume I, 4-084)."""
     at = head_row(lines, heads)
-    if at is None or not zones:
+    if at is None or not (zones or column):
         return None
-    top, foot, under = at
-    # And a band in the white between the head and the next line, which holds neither (1-030).
+    top, foot, over, under = at
+    # And a slice of the white round it, which holds no line of its own (1-028, 1-030).
     on = [z for z in zones if min(z["y1"], foot) - max(z["y0"], top) > (z["y1"] - z["y0"]) / 2
-          or (z["y0"] >= top and z["y1"] <= under)]
+          or (z["y0"] >= over and z["y1"] <= under)]
     if len(on) == 1 and on[0]["label"] == HEAD and on[0]["y0"] <= top and on[0]["y1"] >= foot:
         return None
     rest = [dict(z) for z in zones if z not in on]
@@ -86,7 +90,7 @@ def place(zones: list[dict], lines: list[dict], heads: list[str]) -> list[dict] 
             z["y1"] = top
     below = min((z["y0"] for z in rest if z["y0"] >= foot), default=None)
     y1 = max([foot, *(z["y1"] for z in on)])
-    x = (on or zones)[0]
+    x = (on or zones or [column])[0]
     return sorted([{"label": HEAD, "x0": x["x0"], "x1": x["x1"],
                     "y0": min([top, *(z["y0"] for z in on)]),
                     "y1": y1 if below is None else max(foot, min(y1, below))},
@@ -104,7 +108,8 @@ def settle(ref: str, root: Path, cfg: dict, commit: bool = False) -> dict:
             zmod.alto_for(ref, root, s).exists() for s in ("gt/zones", "llm/zones")):
         return row | {"skipped": "reviewed"}
     was = zmod.read_zones(ref, root, store=zmod.MZDIR)
-    now = place(was, page_lines(ocr, root, ref=ref), cfg["running_heads"])
+    column = None if was else zmod.measure_frame(ref, root, cfg)["columns"][0]
+    now = place(was, page_lines(ocr, root, ref=ref), cfg["running_heads"], column)
     if now is None:
         return row
     row |= {"was": _top(was), "now": _top(now)}

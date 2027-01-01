@@ -542,6 +542,16 @@ def register(cli):
         "page says are printed otherwise, or are a slip (`issue list`). The answer is kept "
         "under the issue; one prompt serves several pages")
 
+    p = add("settle", help="a cheap reader's pages beside the drafts they started from: each "
+            "place the two differ on and no rule settles, and every native word, marked a doubt "
+            "of its line, and on stderr the prompts for blind-readers of another model. With "
+            "--take, what two of the three saw goes into the reading, and what is left is listed "
+            "for a look at the scan. Report by default")
+    refs_arg(p, all_="every page holding a proposal and no gt/ocr/ page")
+    opt(p, "--take", is_flag=True, help="lay in what the blind readers settled")
+    opt(p, "--commit", is_flag=True, help="write review/PP-NNN/proposal.json, and without "
+        "--take cut the strips; report otherwise")
+
     # Accepting
     add = adder("Accepting")
 
@@ -1338,6 +1348,29 @@ def run_blind(a) -> int:
             log_call(r, "blind", a.root, **drawn)
             click.echo(f"\nPROMPT for one blind-reader:\n"
                        f"{strips.prompt(r, a.root, unread, sheets)}", err=True)
+    return 0
+
+
+def run_settle(a) -> int:
+    from .. import settle
+    from ..accept import waiting
+    refs = waiting(a.root) if a.all else _proposals(a)
+    if a.take:
+        with progress("settling") as tick:
+            n, left = settle.take(refs, a.root, a.commit, tick)
+        out(a, n, name="settled")
+        out(a, left, name="left", heading=True)
+        return 0
+    with progress("setting beside the drafts") as tick:
+        rows = settle.marks(refs, a.root, a.commit, tick)
+    asked = sum(r["differ"] + r["native"] + r["doubts"] for r in rows)
+    out(a, {"pages": len(rows), **{k: sum(r[k] for r in rows)
+                                   for k in ("differ", "native", "doubts")},
+            "places": asked, "credits": asked * settle.CREDITS}, name="asked")
+    out(a, rows, name="pages", heading=True)
+    if a.commit:
+        for said in settle.prompts(refs, a.root):
+            click.echo(f"\nPROMPT for one blind-reader:\n{said}", err=True)
     return 0
 
 

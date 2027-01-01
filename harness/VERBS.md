@@ -158,7 +158,7 @@ and read no page before it is reached, and `agents usage` and `agents transcript
 whose appearance depends on when the machine last cleared its temp directory is
 not a property of the verb.
 
-**Where `--jobs` appears the sweep is pooled, and it means two different things.**
+**Where `--jobs` appears the sweep is pooled, and it means two different things** (and on `agents batch` a third, how many agents are out at once).
 Threads on the raster sweeps — `zones check`, `zones doubts`, `zones paragraphs`, `zones opens`,
 `lines gaps`, `lines blot`, `views build`, `scans info`, `scans census`,
 `scans check` — where the per-page cost is a PNG decode and the
@@ -1238,6 +1238,16 @@ opinion of which pages are held out.
 --root --json --toon --pager
 ```
 
+### zones indents [REF ...]
+**Does** the lines set in like a paragraph's first that open nothing, the paragraphs that open flush, and the zones that run on from the page before and are set in. By where each line's box starts beside its neighbours in the zone, and no raster (`zones_indents.faults`). **Run it after a batch of reviews and before `zones accept`**: a reviewer's word that it saw an indent is no evidence.
+**Reads** the zones as they stand, or what `review/PP-NNN/zones.json` makes of them; `mz/ocr/`.
+**Writes** —
+**Exit** always 0 — measurement. Two false alarms in 250 pages of *The Koryak*, both beside a picture and since allowed for (2027-01-01).
+```
+--all  every page zoned or reviewed
+--root --json --toon --pager
+```
+
 ### zones opens [REF ...]
 **Does** measures again what saving a page (`zones edit`) or taking one in (`zones accept`, `zones answer`, `zones settle`) has measured already: for a book whose indent setting or scans have changed. It is how each page's first prose line sits — `indented`, `flush to the measure`, or `no witness` where the first flow band is `MainZone-Other` and none labeled `Continued` follows it (the *Materials* set a tale's teller over the text that runs on) — and sets it beside what the keyed label of the same band asserts (`P` indented, `Continued` flush). Reports the tallies, and a row for every disagreement and every weld (a first line over 1.5× the page's median height, which can hide an indent).
 **Reads** the page's zones (`gt/zones/`, else `llm/zones/`), `gt/fig/`, `scans/w-figs-blotted/`, `config/zones.json`.
@@ -1714,6 +1724,20 @@ LINE                             the line's index
 --dismiss PRINTED                take the misprint away; nothing is ruled of the word
 --note TEXT                      kept with the answer
 --commit                         write it; report otherwise
+--root --json --toon --pager
+```
+
+### reading settle [REF ...]
+**Does** sets a cheap reader's pages beside the drafts they started from (`harness/settle.py`). Marked as a `doubt` of its line: each place where the two differ and no rule of the keying says which, and every native word, since the reader started from the draft and keeps its mistakes; a word on four lines or more where it first stands. Then `places` and about what they cost to have read blind, in Claude's `credits`.
+**Reads** `review/PP-NNN/proposal.json`, `mz/ocr/`.
+**Writes** under `--commit`, `review/PP-NNN/proposal.json` and the strips in `blind/`; and prints on stderr a prompt for each blind-reader, 25 places to one over as many pages as that takes.
+**Exit** always 0.
+**Note** **`--take` after they have answered**: the reading's words stand where the blind reader saw them, the draft's go in where it saw those, and letter by letter where two of three agree. What is `left` is for a look at the scan, and stays a doubt until `reading set` mends it. The page's own reader's doubts are asked too and are never cleared here.
+**Note** send blind readers of another model than the reader: two of one model share what they cannot see.
+```
+--all     every page holding a proposal and no gt/ocr/ page
+--take    lay in what the blind readers settled [off]
+--commit  write it [off]
 --root --json --toon --pager
 ```
 
@@ -3271,6 +3295,29 @@ transcripts, and DeepSeek Harness's logs of the agents run there, and writes not
 **Note** **`warmth` is the only pre-flight signal there is.** The cache cannot be queried, so the age of the last request against the five-minute subagent TTL is the whole of what can be said — subagents cache on that clock even where the parent session holds a longer one.
 **Note** **an unparseable `--since` is a usage error, not an empty result.** Comparison is lexicographic, so `5m` sorts *after* every ISO stamp there will ever be: before the relative form was supported, passing it filtered every agent out and printed an empty table at exit 0 — a wrong answer wearing the shape of a right one. The stamp is also truncated before comparison rather than carrying a `Z`, since transcript stamps have fractional seconds and `…:00Z` sorts after `…:00.5Z`.
 **Note** the session is discovered from `--root`, whose path Claude Code slugs into the transcript directory name; the newest session *that has transcripts* wins, since a session that dispatched nothing has a `tasks/` directory too and picking it would report the empty batch as the batch.
+
+### agents batch PASS
+**Does** sends a queue of pages to DeepSeek, a page an agent (`harness/agent_batch.py`): the queue `zones queue` or `reading queue` wrote, by the agent file and under the guard a Claude agent has. Without `--commit`, what it should cost: the pages times the mean of such pages before, failed tries counted, with the middle one and the middle eight tenths. No such page before, no figure.
+**Reads** `review/_queue.txt` or the zoning queue, `config/deepseek.json` (the model and tier of each pass, how many at once, `limit_usd`), `data/agent_runs.jsonl`.
+**Writes** under `--commit`: `review/PP-NNN/zones.json`, or `proposal.json` with the numbers and records beside it; `data/agent_runs.jsonl`, a line a session; and while it runs a copy of the book under `scratch/`.
+**Exit** 0 every page home, or an estimate; 1 a page left, nothing queued, or a guard that did not hold; 2 usage.
+**Note** **nothing is sent until a live agent has been refused a page of `gt/ocr/`.** DSH starts without a plugin that fails to load, and the guards are one.
+**Note** **a page comes home as its session ends, if the agent stopped by itself and the work is whole**: every line read, or a verdict `zones check` passes. It is tried twice. What is left is on the queue still, unclaimed, for Claude's agents, and so is everything not sent when the money or `limit_usd` ran out: do not wait for more.
+**Note** `reading check` and `reading accept` are still to be run, as after any batch.
+```
+WHAT      zones, reading
+--commit  send them [off]
+--jobs N  how many agents at once [config/deepseek.json's]
+--root --json --toon --pager
+```
+
+### agents spent
+**Does** what DeepSeek has cost this book, by pass and model and in all: pages home, sessions, dollars, how much of it on tries that failed, and a page's share. Claude's agents are `agents usage`'s, in credits.
+**Reads** `data/agent_runs.jsonl`. **Writes** — **Exit** always 0.
+```
+--pages  a row a page as well, the dearest first
+--root --json --toon --pager
+```
 
 ### agents transcript [AGENT ...]
 **Does** one named agent's requests in order — or a whole cohort's under `--cohort` — with what each one added to its context and where that came from. **`added` is the column**: a request's whole context is `in + read + write`, so the difference between consecutive requests is what arrived between them. Reading down it catches a duplicated block, which no per-agent total can — a contract re-injected on resume showed up as +14,916 on request 2 of three separate readers, identical to the token, and was invisible in every summary. `note` and `detail` name the arrival from the tool the *previous* request called, since its result is what the growth is made of: `read raster moll-046.png`, `ran command … zoom moll-046:15,33`, `write file`. `via` says whether that growth was paid for — `read` is a context served whole from cache, `write` is the only kind that costs.

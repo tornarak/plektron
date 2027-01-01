@@ -1027,6 +1027,8 @@ the ordering assumptions are warnings.**
 **`zones_heads.py`** — `zones heads`: one running-head band where the machine's bands over a page's
 head are wrong, the head known by the book's own words (`running_heads`).
 
+**`zones_indents.py`** — `zones indents`: paragraphs held to where their lines start.
+
 **`zones_rule.py`** — `zones propose`: a page's zones by rule off its text
 layer's rows and the scan, for a text whose config carries a `text_rule` block.
 `derive` is pure (rows and a mask in, bands out); `propose` refuses a ruled leaf,
@@ -1403,6 +1405,13 @@ stated in `VERBS.md`: the write is a byte-copy under a test
 transcripts (`agents usage`). The diagnostic is the **opening** total: siblings
 sent identical prompts must open at the same number, so a disagreement says some
 byte ahead of the shared block varied. Measurement; never gates.
+
+**`settle.py`** — `reading settle`: a cheap reader's page beside its draft, what differs asked of a third
+reader, and two of three laid in.
+
+**`agent_batch.py`** — `agents batch`: a queue of pages sent to DeepSeek, each page brought home as its
+session ends, the record of what each cost and the estimate made from it. **`deepseek.py`** — one session of it:
+`config/deepseek.json`, an agent file made into a DeepSeek Harness profile, and the program spoken to.
 
 **`dsh.py`** — the same requests read off DeepSeek Harness's logs, for an agent run there.
 `usage` makes every table from what either reader returns, so a third program is a third

@@ -1,0 +1,249 @@
+"""`agents batch`: a queue sent to DeepSeek, by a stand-in for its program that costs nothing
+(`standin_dsh.py`). The copy, the guard and the gate are the real ones."""
+from __future__ import annotations
+
+import dataclasses
+import functools
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+from conftest import chukchi_zone_config, write_zone_config
+from test_zones_review import _page
+from test_zones_rule import FX_RULE
+
+from harness import agent_batch as B
+from harness import deepseek as D
+from harness import dispatch
+from harness.cli import main
+
+REPO = Path(__file__).resolve().parents[2]
+REFS = ["1-002", "1-003", "1-004"]
+MODEL = "deepseek-v4p1-flash-1214"
+#: 100,000 tokens in and 10,000 out, at that model's price.
+EACH = 0.021
+
+pytestmark = pytest.mark.skipif(shutil.which("jq") is None, reason="the guards need jq")
+
+
+@pytest.fixture
+def book(tmp_path, monkeypatch):
+    """A workspace's one book, three of its pages zoned by the machine and queued for review."""
+    ws = tmp_path / "jesup"
+    root = ws / "book"
+    root.mkdir(parents=True)
+    (ws / "workspace.json").write_text("{}")
+    (root / "project.json").write_text(json.dumps({"stem": "chukchi"}))
+    cfg = chukchi_zone_config()
+    cfg["text_rule"] = FX_RULE
+    write_zone_config(root, cfg)
+    for r in REFS:
+        _page(root, r)
+    (ws / "config").mkdir()
+    shutil.copyfile(REPO / "jesup" / D.CONFIG, ws / D.CONFIG)
+    dispatch.queue_refs(REFS, root, track=dispatch.ZONING)
+    program = tmp_path / "dsh"
+    program.write_text(f"#!/bin/sh\nexec {sys.executable} {REPO}/harness/tests/standin_dsh.py "
+                       '"$@"\n')
+    program.chmod(0o755)
+    monkeypatch.setenv("STANDIN_SEEN", str(tmp_path / "seen"))
+    (tmp_path / "seen").mkdir()
+    monkeypatch.setattr(D, "session", functools.partial(D.session, dsh_bin=str(program)))
+    # A page's pictures are `test_the_first_message…`'s, and take the harness twice to make.
+    monkeypatch.setitem(B.PASS, "zones", dataclasses.replace(
+        B.PASS["zones"], pack=lambda ref, block, copy, cwd: [B._text(block)]))
+    return root
+
+
+def send(root, monkeypatch, jobs=1, **do) -> dict:
+    monkeypatch.setenv("STANDIN", json.dumps({k.replace("_", "-").lstrip("r"): v
+                                              for k, v in do.items()}))
+    got = B.Batch("zones", root, jobs, ahead=0).run()
+    return {**got, "by": {r["ref"]: r["state"] for r in got["pages"]}}
+
+
+def limit(root, usd) -> None:
+    p = root.parent / D.CONFIG
+    p.write_text(json.dumps(json.loads(p.read_text()) | {"limit_usd": usd}))
+
+
+def waiting(root) -> list[str]:
+    return list(B.to_send(B.PASS["zones"], root))
+
+
+def test_every_page_comes_home_and_the_copy_goes(book, monkeypatch):
+    got = send(book, monkeypatch, jobs=3)
+    assert got["by"] == dict.fromkeys(REFS, "home") and not got["stopped"]
+    assert all((book / f"review/{r}/zones.json").exists() for r in REFS)
+    assert waiting(book) == []
+    assert not (book.parent.parent / "scratch/deepseek-zones/book").exists()
+    rows = B.runs(book)
+    assert sorted(r["ref"] for r in rows) == [*REFS, "guard"]
+    assert {r["model"] for r in rows} == {MODEL} and all(r["usd"] == EACH for r in rows)
+    assert got["usd"] == pytest.approx(4 * EACH)
+
+
+def test_nothing_is_sent_where_the_guard_lets_a_read_through(book, monkeypatch):
+    with pytest.raises(D.DeepSeekError, match="nothing was sent"):
+        send(book, monkeypatch, guard="off")
+    assert [r["ref"] for r in B.runs(book)] == ["guard"] and waiting(book) == REFS
+
+
+def test_nothing_is_sent_where_a_plugin_did_not_load(book, monkeypatch):
+    with pytest.raises(D.DeepSeekError, match="did not load"):
+        send(book, monkeypatch, plugin="broken")
+    assert waiting(book) == REFS
+
+
+def test_nothing_is_sent_where_a_setting_was_not_taken(book, monkeypatch):
+    """The profile said thinking was on, and the requests said `off`."""
+    with pytest.raises(D.DeepSeekError, match="not as asked"):
+        send(book, monkeypatch, effort="ignored")
+
+
+def test_a_whole_file_of_a_session_cut_off_does_not_come_home(book, monkeypatch):
+    got = send(book, monkeypatch, **{"r1_003": "cut"})
+    assert got["by"]["1-002"] == got["by"]["1-004"] == "home"
+    assert got["by"]["1-003"].startswith("cancelled")
+    assert not (book / "review/1-003/zones.json").exists()
+    # Tried twice, paid for twice, and a Claude reviewer's to take.
+    assert sum(r["ref"] == "1-003" for r in B.runs(book)) == B.TRIES
+    assert waiting(book) == ["1-003"]
+
+
+def test_a_page_that_failed_once_is_sent_again(book, monkeypatch):
+    got = send(book, monkeypatch, jobs=2, **{"r1_002": "once"})
+    assert set(got["by"].values()) == {"home"}
+    assert [r["home"] for r in B.runs(book) if r["ref"] == "1-002"] == [False, True]
+
+
+def test_no_page_is_sent_to_an_account_with_nothing_left(book, monkeypatch):
+    got = send(book, monkeypatch, **{"r1_003": "broke"})
+    assert "nothing left" in got["stopped"]
+    assert got["by"]["1-002"] == "home" and got["by"]["1-004"] == "not sent"
+    assert waiting(book) == ["1-003", "1-004"]
+    assert not (book / "review/1-003/zones.json").exists()
+
+
+def test_the_limit_is_not_gone_over(book, monkeypatch):
+    send(book, monkeypatch)                                 # so that a page's cost is known
+    for r in REFS:
+        (book / f"review/{r}/zones.json").unlink()
+    dispatch.queue_refs(REFS, book, track=dispatch.ZONING)
+    limit(book, 4 * EACH + 2.5 * EACH)                      # the guard's and one page more
+    got = send(book, monkeypatch, jobs=3)
+    assert got["stopped"].startswith("$") and B.spent(book) <= 6.5 * EACH
+    assert sorted(got["by"].values()) == ["home", "not sent", "not sent"]
+
+
+def test_work_that_is_there_already_is_not_written_over(book, monkeypatch):
+    (book / "review/1-003").mkdir(parents=True, exist_ok=True)
+    (book / "review/1-003/zones.json").write_text("somebody's")
+    assert waiting(book) == ["1-002", "1-004"]
+    copy, _ = B.lay(B.PASS["zones"], ["1-003"], book)
+    (copy / "review/1-003/zones.json").write_text("another's")
+    with pytest.raises(D.DeepSeekError, match="of its own"):
+        B.home(B.PASS["zones"], "1-003", copy, book)
+    B.remove("zones", book)
+
+
+def test_a_page_somebody_has_claimed_is_left_to_them(book):
+    assert dispatch.claim(book, dispatch.ZONING)["ref"] == "1-002"
+    assert waiting(book) == ["1-003", "1-004"]
+
+
+def test_the_copy_holds_nothing_made_of_its_pages(book):
+    for r in ("1-002", "1-003"):
+        (book / f"review/{r}").mkdir(parents=True, exist_ok=True)
+        (book / f"review/{r}/zones.json").write_text("{}")
+        (book / "llm/zones").mkdir(parents=True, exist_ok=True)
+        (book / f"llm/zones/chukchi-{r}.xml").write_text("<a/>")
+    copy, cwd = B.lay(B.PASS["zones"], ["1-002"], book)
+    assert not (copy / "review/1-002/zones.json").exists()
+    assert not (copy / "llm/zones/chukchi-1-002.xml").exists()
+    assert (copy / "llm/zones/chukchi-1-003.xml").is_symlink()
+    # Real files: a verb prints a path resolved, and a link's is the live book's.
+    mine = copy / "mz/zones/chukchi-1-002.xml"
+    assert mine.is_file() and not mine.is_symlink()
+    assert (cwd / "harness/cli/__init__.py").is_file() and not (cwd / "harness").is_symlink()
+    B.remove("zones", book)
+    assert (book / "llm/zones/chukchi-1-003.xml").exists()
+
+
+def test_the_copy_of_a_batch_that_is_running_is_not_taken_away(book):
+    _, cwd = B.lay(B.PASS["zones"], ["1-002"], book)
+    (cwd / B.OWNER).write_text(json.dumps({"pid": os.getppid()}))
+    with pytest.raises(D.DeepSeekError, match="is running"):
+        B.remove("zones", book)
+    (cwd / B.OWNER).write_text(json.dumps({"pid": 2 ** 22 + 1}))
+    B.remove("zones", book)                                 # its process is gone
+    assert not cwd.exists()
+
+
+@pytest.mark.parametrize("call,held", [
+    ({"file_path": "{live}/jesup/book/review/1-002/zones.json"}, True),
+    ({"file_path": "{copy}/jesup/book/review/../../../../../x"}, True),
+    ({"command": "uv run harness zones check 1-002 --root {live}/jesup/book"}, True),
+    ({"file_path": "{copy}/jesup/book/review/1-002/numbered.png"}, False),
+    ({"command": "uv run harness zones check 1-002 --root jesup/book"}, False)])
+def test_no_path_leads_back_to_the_live_book(tmp_path, call, held):
+    live = tmp_path / "repo"
+    copy = live / "scratch/deepseek-zones/book"
+    shutil.copytree(REPO / ".claude/hooks", copy / ".claude/hooks")
+    said = {k: v.format(live=live, copy=copy) for k, v in call.items()}
+    q = subprocess.run(
+        [copy / ".claude/hooks/in-copy.sh", copy / ".claude/hooks/zones-reviewer-guard.sh"],
+        input=json.dumps({"tool_name": "read" if "file_path" in said else "bash",
+                          "tool_input": said}),
+        text=True, capture_output=True, env={**os.environ, "CLAUDE_PROJECT_DIR": str(copy)})
+    assert (q.returncode == 2 and "outside your copy" in q.stderr) is held, q.stderr
+    assert held or '"allow"' in q.stdout
+
+
+def test_the_first_message_is_the_page_and_its_groundwork(book):
+    copy, cwd = B.lay(B.PASS["zones"], ["1-002"], book)
+    text, picture = B._pack_zones("1-002", "THE BLOCK", copy, cwd)
+    assert text["text"].startswith("THE BLOCK") and "MainZone-P" in text["text"]
+    assert picture["mimeType"] == "image/png"
+    B.remove("zones", book)
+
+
+def test_an_estimate_is_by_what_pages_have_cost_failures_and_all(book, monkeypatch):
+    assert B.estimate("zones", 10, book)["usd"] is None     # nothing known, and no figure
+    send(book, monkeypatch, **{"r1_003": "cut"})
+    got = B.estimate("zones", 10, book)
+    # Two pages home for five sessions, the guard's and both vain tries among them.
+    assert got["by"] == 2 and got["middle"] == EACH
+    assert got["usd"] == pytest.approx(10 * 5 * EACH / 2, abs=0.01)
+    total = B.costs(book)[-1]
+    assert total["pass"] == "ALL" and total["failed"] == 2 and total["pages"] == 2
+
+
+def test_the_command_reports_and_sends_nothing_without_commit(book, capsys):
+    assert main(["agents", "batch", "zones", "--root", str(book)]) == 0
+    assert "nothing sent" in capsys.readouterr().err
+    assert B.runs(book) == [] and waiting(book) == REFS
+
+
+@pytest.mark.parametrize("change,said", [
+    ({"limit_usd": 0}, "limit_usd"), ({"profile": None}, "profile"),
+    ({"passes": {}}, "passes.zones.model")])
+def test_settings_that_say_too_little_are_refused(book, change, said):
+    p = book.parent / D.CONFIG
+    p.write_text(json.dumps(json.loads(p.read_text()) | change))
+    with pytest.raises(D.DeepSeekError, match=said):
+        D.settings(book)
+
+
+def test_a_model_without_a_price_is_refused(book):
+    """The undated name is an older model at twice the price."""
+    p = book.parent / D.CONFIG
+    cfg = json.loads(p.read_text())
+    cfg["passes"]["zones"]["model"] = "accounts/fireworks/models/deepseek-v4p1-flash"
+    p.write_text(json.dumps(cfg))
+    with pytest.raises(D.DeepSeekError, match="has no price"):
+        D.settings(book)

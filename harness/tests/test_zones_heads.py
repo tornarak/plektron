@@ -37,6 +37,20 @@ def test_a_slice_of_the_white_under_the_head_is_the_heads():
     assert tops(got) == [(HEAD, 780, 960), ("MainZone-P", 980, 1600)]
 
 
+def test_a_slice_mostly_over_the_head_is_the_heads_too():
+    """1-028: less than half of the first band is over the line."""
+    got = place([band(HEAD, 745, 810), band("MainZone-Other", 810, 890), band(HEAD, 890, 950),
+                 band("MainZone-P", 980, 1600)], [TITLE, *BODY], HEADS)
+    assert tops(got) == [(HEAD, 745, 950), ("MainZone-P", 980, 1600)]
+
+
+def test_a_page_that_is_all_picture_has_its_head():
+    """4-084: no band at all, so the column is the page's own."""
+    assert place([], [TITLE], HEADS) is None
+    got = place([], [TITLE], HEADS, {"x0": 900, "x1": 4400})
+    assert tops(got) == [(HEAD, 800, 900)] and got[0]["x0"] == 900
+
+
 def test_a_head_that_is_right_is_left_alone():
     assert place([band(HEAD, 780, 930), band("MainZone-P", 980, 1600)],
                  [TITLE, *BODY], HEADS) is None

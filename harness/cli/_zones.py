@@ -280,6 +280,12 @@ def register(cli):
     add_jobs(p)
     opt(p, "--itinerary", metavar="LST", default=None, help=ITIN_HELP)
 
+    p = action(g, "indents", run_indents,
+               help="the lines set in like a paragraph's first that open nothing, and the "
+               "paragraphs that open flush, by where each line's box starts. Of pages in the "
+               "text, and of those reviewed and not yet taken in")
+    refs_arg(p, all_="every page zoned or reviewed")
+
     p = action(g, "opens", run_opens, section="The store", help="how each page's first "
             "prose line sits, measured off the raster — indented, flush to the "
             "measure, or no witness — beside what the keyed label of the same band "
@@ -825,6 +831,21 @@ def run_paragraphs(a) -> int:
     with progress("lines set in") as tick:
         run_on = set_in(a.root, [r for r in pages(a.root) if not named or r in named], tick)
     out(a, run_on, "set_in")
+    return 0
+
+
+def run_indents(a) -> int:
+    from ..paths import all_refs, verdict_path
+    from ..readings import zone_refs
+    from ..zones_indents import over
+    refs = page_refs(a) or sorted({*zone_refs(a.root), *(
+        r for r in all_refs(a.root, "mz/zones") if verdict_path(r, a.root).exists())})
+    with progress("measuring the lines") as tick:
+        rows = over(refs, a.root, tick)
+    out(a, {"pages": len(refs), "flagged": len({r["ref"] for r in rows}), "lines": len(rows)},
+        name="indents")
+    if rows:
+        out(a, rows, name="lines", heading=True)
     return 0
 
 

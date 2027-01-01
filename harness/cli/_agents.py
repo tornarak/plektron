@@ -31,6 +31,7 @@ from ..usage import (
 from ._common import (
     action,
     add_all,
+    add_jobs,
     arg,
     exclusive,
     group,
@@ -41,6 +42,7 @@ from ._common import (
 
 
 def register(cli):
+    from ..deepseek import PASSES
     g = group(cli, "agents", "cache telemetry over a dispatched batch — "
               "whether the siblings shared a prefix, and what the fan-out "
               "actually paid for it")
@@ -71,6 +73,24 @@ def register(cli):
              "published allowance — adds pct_5h, pct_week and usd to the cost "
              "section [credits only]")
 
+
+    p = action(g, "batch", run_batch,
+               help="send a queue of pages to DeepSeek, a page an agent: the queue "
+               "`zones queue` or `reading queue` wrote, the same agent file and the same "
+               "guard. Without --commit it says what that should cost, by what such pages "
+               "have cost, and sends nothing. A page comes home as it ends, if its agent "
+               "stopped by itself and the work is whole; any other stays on the queue for "
+               "a Claude agent")
+    arg(p, "what", type=click.Choice(PASSES), metavar="PASS")
+    opt(p, "--commit", is_flag=True,
+        help="send them, and bring the work home into review/PP-NNN/; an estimate only "
+             "otherwise")
+    add_jobs(p, help="how many agents at once [config/deepseek.json's]")
+
+    p = action(g, "spent", run_spent,
+               help="what DeepSeek has cost this book, by pass and in all, failed tries "
+               "counted, off data/agent_runs.jsonl. Claude's agents are `agents usage`'s")
+    opt(p, "--pages", is_flag=True, help="a row a page as well, the dearest first")
 
     p = action(g, "transcript", run_transcript,
                help="one named agent's requests, and what each one added to "
@@ -103,6 +123,48 @@ def register(cli):
     opt(p, "--tasks", type=str, default=None,
         help="the task-transcript directory [the newest session for --root's "
              "project that has any]")
+
+
+def run_batch(a) -> int:
+    from ..agent_batch import PASS, Batch, estimate, to_send
+    from ..deepseek import DeepSeekError
+    from ..dispatch import Unready
+    try:
+        if a.jobs is not None and a.jobs < 1:
+            raise click.UsageError("--jobs is how many agents at once: 1 or more")
+        refs = to_send(PASS[a.what], a.root)
+        if not refs:
+            raise click.ClickException(
+                f"no page waits on the {a.what} queue: `harness {a.what} queue PP-NNN …` first")
+        out(a, estimate(a.what, len(refs), a.root), name="estimate")
+        if not a.commit:
+            click.echo("nothing sent: --commit sends them", err=True)
+            return 0
+        got = Batch(a.what, a.root, a.jobs, say=lambda s: click.echo(s, err=True)).run()
+    except (DeepSeekError, Unready) as e:
+        raise click.ClickException(str(e)) from None
+    left = [r for r in got["pages"] if r["state"] != "home"]
+    out(a, {"sent": len(refs), "home": len(refs) - len(left), "left": len(left),
+            "usd": got["usd"], "stopped": got["stopped"]}, name="batch", heading=True)
+    if left:
+        out(a, left, name="left", heading=True)
+        click.echo("what is left is on the queue still, for Claude's agents", err=True)
+    return 1 if left else 0
+
+
+def run_spent(a) -> int:
+    from ..agent_batch import costs, runs
+    out(a, costs(a.root), name="spent")
+    if a.pages:
+        by: dict = {}
+        for r in runs(a.root):
+            x = by.setdefault((r["ref"], r["pass"]), {"ref": r["ref"], "pass": r["pass"],
+                                                      "sessions": 0, "usd": 0.0, "home": False})
+            x["sessions"] += 1
+            x["usd"] = round(x["usd"] + r["usd"], 4)
+            x["home"] |= r["home"]
+        out(a, sorted(by.values(), key=lambda x: -x["usd"]), name="pages", heading=True)
+    return 0
 
 
 def run_transcript(a) -> int:

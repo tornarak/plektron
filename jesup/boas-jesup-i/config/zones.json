@@ -48,6 +48,41 @@
       "min_run_share": 0.6,
       "ink_pad_left": 28,
       "ink_pad_right": 16
+    },
+    "overrides": {
+      "_about": "Column windows for pages the anchor cannot serve: the black edge of the scan is taken for type. Each by where its own full lines begin and end (2027-01-01).",
+      "1-017": {
+        "columns": [
+          {
+            "x0": 125,
+            "x1": 3673
+          }
+        ]
+      },
+      "1-021": {
+        "columns": [
+          {
+            "x0": 340,
+            "x1": 3888
+          }
+        ]
+      },
+      "1-023": {
+        "columns": [
+          {
+            "x0": 176,
+            "x1": 3724
+          }
+        ]
+      },
+      "1-029": {
+        "columns": [
+          {
+            "x0": 293,
+            "x1": 3841
+          }
+        ]
+      }
     }
   },
   "paragraph_split": {

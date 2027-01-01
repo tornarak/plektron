@@ -625,16 +625,30 @@ def claim(root: Path = Path("."), track: Track = READING) -> dict | None:
         return None
     ref, note = taken
     try:
-        # Its answers are about to hang on the lines' numbers.
-        if track.name == READING.name:
-            from .fixes import freeze
-            freeze(ref, root)
-        block = track.build(ref, root, note or None)
-        block["page_block"] = _project_line(root) + block["page_block"]
-        return block
+        return deal(ref, root, track, note)
     except BaseException:
         (claims_dir(root, track) / ref).unlink(missing_ok=True)
         raise
+
+
+def deal(ref: str, root: Path, track: Track, note: str = "") -> dict:
+    """What the agent who has this page is told of it, however they came to have it."""
+    # Its answers are about to hang on the lines' numbers.
+    if track.name == READING.name:
+        from .fixes import freeze
+        freeze(ref, root)
+    block = track.build(ref, root, note or None)
+    block["page_block"] = _project_line(root) + block["page_block"]
+    return block
+
+
+def queued(root: Path, track: Track) -> dict[str, str]:
+    """The pages of the batch last queued that nobody has taken, in order, each with its note."""
+    q, c = queue_path(root, track), claims_dir(root, track)
+    rows = (ln.partition("\t") for ln in
+            (q.read_text(encoding="utf-8").splitlines() if q.exists() else ()) if ln.strip())
+    return {norm_ref(r.strip()): note.strip() for r, _, note in rows
+            if not (c / r.strip()).exists()}
 
 
 def reconcile(refs: list[str], root: Path = Path("."),
