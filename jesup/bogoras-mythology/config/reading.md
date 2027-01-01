@@ -32,6 +32,8 @@ but where they say so.
 - **The pause between two vowels is `'`**, the plain apostrophe, whatever its curl on the scan (the editor): `yiñe'a`,
   in the key on 1-006. It is rare; a mark that leans straight is the stress.
 - **`ᵋ`** is small and raised, and may stand before the stress: `luᵋˊnin`.
+- **A raised `e`, `ᵉ`, stands before `i`**: `ᵉi`. 1-046 prints a raised i, `ⁱ`, which the book's key does not have: key a plain `i`
+  and give the word a `doubt`, `a raised i`. It waits for the editor.
 - **A roof, `ê`, or a bowl, `ŭ` `ĭ`**, over the letter. A bowl stands on `e` and `ᴇ` too (`aaˊlomkᴇlên`
   on 1-085), and waits for the editor: key the letter bare, and give the word
   the `doubt` `aaˊlomkᴇlên => a bowl over the ᴇ`, every time. **Over an `i`

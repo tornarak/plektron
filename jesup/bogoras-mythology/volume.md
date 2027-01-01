@@ -97,3 +97,6 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
   `aaˊlomk·lên` (1-085), where the dot here stands for the letter in question. The book's key says very short vowels take
   the breve. The notation licenses it on `i` and `u` alone, and *The Chukchee*'s one `e` with a bowl was ruled a misprint. Proposed: license
   both for this book. **No page that has one can go into the text until then.**
+- **A raised i, `ⁱ`**, 1-046 line 39, `ⁱeᵋˊnnepita`: plain at any size, and not in the key, which has `ᵉi`. The printer's slip, or a letter?
+- **The pause mark on 1-006**: the editor ruled `'`, and the gate of every book refuses one inside a native word. Two places, both there.
+- **Read, and held from the text**: 1-006, 1-046, and every page whose reading flags a bowl over `ᴇ` (`grep -l "bowl over the ᴇ" review/*/proposal.json`).
