@@ -4,8 +4,8 @@
   "_profile": "the folder of that name under ~/.dsh/profiles/, which says which provider and holds its key",
   "_limit_usd": "`limit_usd`, a book's dollars over all its passes and failed tries, at which no new page is sent. None is set: the account is prepaid and suspends itself, and a batch then stops and leaves the rest on the queue (the editor, 2027-01-01)",
   "passes": {
-    "zones": {"model": "accounts/fireworks/models/deepseek-v4p1-flash-1214", "effort": "high", "jobs": 48, "minutes": 20, "calls": 100},
+    "zones": {"model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex", "effort": "high", "jobs": 48, "minutes": 20, "calls": 100},
     "reading": {"model": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex", "effort": "high", "jobs": 48, "minutes": 25, "calls": 160}
   },
-  "_passes": "the model by its whole dated name, tier included: each is a price of its own, and the undated name is an older model at twice the price. `jobs` at once; `minutes` and tool `calls` before a page's session is stopped"
+  "_passes": "every pass on the flex tier (the editor, 2027-01-01): the same model, slower to answer and cheaper. the model by its whole dated name, tier included: each is a price of its own, and the undated name is an older model at twice the price. `jobs` at once; `minutes` and tool `calls` before a page's session is stopped"
 }

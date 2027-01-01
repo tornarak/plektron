@@ -22,9 +22,9 @@ from harness.cli import main
 
 REPO = Path(__file__).resolve().parents[2]
 REFS = ["1-002", "1-003", "1-004"]
-MODEL = "deepseek-v4p1-flash-1214"
+MODEL = "deepseek-v4p1-flash-1214-flex"
 #: 100,000 tokens in and 10,000 out, at that model's price.
-EACH = 0.021
+EACH = 0.0135
 
 pytestmark = pytest.mark.skipif(shutil.which("jq") is None, reason="the guards need jq")
 
@@ -299,3 +299,11 @@ def test_a_model_without_a_price_is_refused(book):
     p.write_text(json.dumps(cfg))
     with pytest.raises(D.DeepSeekError, match="has no price"):
         D.settings(book)
+
+
+def test_every_pass_is_on_the_flex_tier():
+    """The same model at a lower price (the editor, 2027-01-01). The zone review ran on the
+    standard one for a day, and it was the bill that said so."""
+    for cfg in (REPO / "jesup").rglob("config/deepseek.json"):
+        for name, one in json.loads(cfg.read_text(encoding="utf-8"))["passes"].items():
+            assert one["model"].endswith("-flex"), f"{cfg}: {name}"
