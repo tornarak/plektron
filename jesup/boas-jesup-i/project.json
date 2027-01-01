@@ -2,6 +2,8 @@
   "stem": "jesup-i",
   "prose_langs": ["en", "la", "de", "sv"],
   "native_langs": ["blc", "thp", "hai", "tsi", "lil", "kwk", "tli", "oka", "shs"],
+  "image": {"image": "fig:jesup-i-4-246/001",
+            "image-caption": "Painting on a Bowlder near Spences Bridge. Plate XIX, Fig. 1."},
   "dpi": 600,
   "parts": [
     {"n": 1, "pdf": "M02Pt01"},

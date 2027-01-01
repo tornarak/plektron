@@ -123,6 +123,8 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
 
 **The reading is done**: all 449 text pages are in the text. Next, in order: the plates (bd `plektron-xyr`), `/rule-pages`, entries, `tei generate`.
 
+**The cover** is the painting on a boulder near Spences Bridge, Plate XIX, Fig. 1 (4-246), whole (the editor, 2027-01-01).
+
 ## Waiting on the editor
 
 - **Languages**: `blc`, `thp`, `lil`, `hai` and `tsi` are in (the editor, 2027-01-01). Another goes in when a
