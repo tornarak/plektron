@@ -921,17 +921,30 @@ def test_the_two_dark_palettes_are_the_same_palette():
         "the two dark palettes have drifted apart")
 
 
-def test_an_entry_that_can_be_drawn_arrives_with_its_map(server):
-    """The pane names its subject and where the facts are; `map.js` draws it."""
+@pytest.mark.parametrize("path", ["/entity/place/uelen", "/partial/entity/place/uelen"])
+def test_an_entry_that_can_be_drawn_carries_a_map_of_its_own(server, path):
+    """On its page and in the fragment the stack and the preview show: the place for it,
+    which `entrymap.js` draws in."""
+    base, root = server
+    entry(root, "place:uelen", extra="- geo: 66.16 -169.8\n")
+    body = get(base + path)
+    assert (f"<div class='own-map' data-own='place:uelen' data-atlas='{base}/geo/atlas.json'>"
+            "</div>") in body
+    # The script loads what the page needs; the page has no tag for it.
+    assert "/static/js/map.js" not in body and "entrymap.js" not in body
+    src = (JS / "edition.js").read_text(encoding="utf-8")
+    assert "module('map.js')" in src and "module('entrymap.js'" in src
+
+
+def test_only_a_map_button_puts_a_place_on_the_pinned_map(server):
+    """A link opens the entry, and an entry's own page pins nothing."""
     base, root = server
     entry(root, "place:uelen", extra="- geo: 66.16 -169.8\n")
     body = get(base + "/entity/place/uelen")
-    assert "data-sel='place:uelen'" in body
-    assert f"data-atlas='{base}/geo/atlas.json'" in body
-    # The attribute is what loads the map; the page has no tag for it.
-    assert "/static/js/map.js" not in body
+    assert "<div id='map-pane' hidden" in body and "data-sel=" not in body
     src = (JS / "edition.js").read_text(encoding="utf-8")
-    assert "document.querySelector('[data-atlas]')" in src and "new URL('map.js'" in src
+    assert "if (a) { ev.preventDefault(); openEntity(a.dataset.ref, a.href); return; }" in src
+    assert "closest('a.mapref[data-ref]')" in (JS / "map.js").read_text(encoding="utf-8")
 
 
 def test_a_point_can_be_opened_on_a_map_that_is_not_ours(server):
@@ -957,21 +970,20 @@ def test_a_map_link_leaves_the_edition_without_handing_it_the_referrer(server):
         assert "rel='noreferrer'" in anchor and "target='_blank'" in anchor
 
 
-def test_an_entry_with_nothing_to_draw_opens_no_pane(server):
-    """Shipped shut, not absent: the page's other place links need a pane to draw in."""
+def test_an_entry_with_nothing_to_draw_has_no_map_of_its_own(server):
+    """The pane is shipped shut, not absent: another entry's button needs it."""
     base, _ = server
     body = get(base + "/entity/place/markova")
     assert "<div id='map-pane' hidden" in body
-    assert "data-sel=" not in body
+    assert "own-map" not in body
 
 
-def test_the_fragment_the_stack_and_the_preview_use_carries_no_map(server):
-    """Both are read beside the pane, which already shows it."""
+def test_the_fragment_the_stack_and_the_preview_use_carries_no_pane(server):
+    """There is one pane a page, above the stack the fragment goes into."""
     base, root = server
     entry(root, "place:uelen", extra="- geo: 66.16 -169.8\n")
     bare = get(base + "/partial/entity/place/uelen")
-    assert "Uelen" in bare
-    assert "<svg" not in bare and "map-pane" not in bare
+    assert "Uelen" in bare and "map-pane" not in bare
 
 
 def test_the_page_view_ships_the_pane_shut_and_the_stack_apart_from_it(server):

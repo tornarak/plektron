@@ -49,7 +49,8 @@ def test_a_tree_with_nothing_missing_builds_clean(tree, tmp_path):
                 "entity/place/markova/index.html", "entity/place/index.html",
                 "partial/entity/place/markova/index.html",
                 "annotations/index.html", "static/js/edition.js",
-                "static/js/geomap.js", "geo/atlas.json"):
+                "static/js/geomap.js", "static/js/mapdata.js", "static/js/entrymap.js",
+                "geo/atlas.json"):
         assert (out / rel).is_file(), rel
     # The page composes every map, so none is written down.
     assert not (out / "map").exists() and not (out / "partial" / "map").exists()

@@ -133,7 +133,7 @@ def _derived(tree, base: str) -> list[str]:
                 out.append(addresses.partial(path, base))
         if "data-places" in a:                                  # `omnibar.js` `open`
             out += [a["data-places"], a["data-words"]]
-        if "data-atlas" in a:                                   # `map.js` `paint`
+        if "data-atlas" in a:                                   # `mapdata.js` `facts`
             out.append(a["data-atlas"])
         if "data-ent" in a and a["data-ent"]:
             out.append(card(a["data-ent"]))
@@ -163,9 +163,9 @@ def _derived(tree, base: str) -> list[str]:
 
 def _shapes(atlas: dict, base: str) -> list[str]:
     """Every shape `geomap.js` can ask for: the coastline and lakes the store
-    has, and each shape an entity names or draws beneath it. Kin and a holder's
-    outline are some other entity's own shapes, so they are in here already.
-    Each at the address the atlas records for it (`files`), as `map.js` fetches."""
+    has, and each shape an entity names or draws beneath it. A container's outline
+    is some other entity's own shape, so it is in here already.
+    Each at the address the atlas records for it (`files`), as `mapdata.js` fetches."""
     sids = set(atlas["base"])
     for e in atlas["entities"].values():
         sids.update(e["shapes"])

@@ -3,8 +3,7 @@
 {% block title %}{{ card_title }} — {{ work.short }}{% endblock %}
 
 {% block main %}
-{# An entity that has somewhere to put on a map arrives with its map. `pane` is set only by
-   the entity route, so a lexicon page has no pane. The column is there for every card: it
+{# `pane` is set only by the entity route, so a lexicon page has no pinned map. The column is there for every card: it
    also carries the contents tab. #}
 {% include "edition/_sidebar.html" %}
 <div id='primary'>

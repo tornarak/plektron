@@ -21,21 +21,22 @@
 
 /* Layer order, back to front. `extents` last: only the highlight paints it, and it must
    lie over the shapes. */
-export const LAYERS = ['land', 'lakes', 'kin', 'members', 'parent', 'subject',
+export const LAYERS = ['sea', 'land', 'lakes', 'members', 'parent', 'subject',
                        'rivers', 'extents'];
 /* Padding round the framed extent, as a fraction of the larger dimension. */
 export const PAD = 0.06;
 /* Below this many projected units a frame is widened: a point has no extent. */
 export const MIN_SPAN = 0.02;
-/* Pin and label sizes as fractions of the **view's** longer side, so a marker
+/* Pin and label sizes as fractions of the map's longer side, so a marker
    keeps its size whatever the frame. They travel on the root element
-   (`data-pin`) for `map.js`, which redoes the label placement on a re-frame. */
+   (`data-pin`) for `mapshots.py`, which draws them larger. */
 export const PIN = {r: 0.012, dx: 1.4, dy: 0.5, font: 2.2, flip: 0.72};
 /* Every viewBox is this many units on its longer side, so one decimal place is
    right at every zoom. */
 export const SPAN = 1000.0;
-/* Margin, in viewBoxes, before a ring is culled as off-frame: a ring whose vertices all
-   sit outside can still cross it. */
+/* Margin, in longer sides of the map, before a ring is culled as off-frame: a ring whose
+   vertices all sit outside can still cross it, and the page's box, which is not the
+   frame's shape (`geomap.css`), shows what lies beside it. */
 export const CULL = 1.0;
 
 /* `x * DEG`, not `x * PI / 180`: CPython's `math.radians` multiplies by the
@@ -132,8 +133,7 @@ function edges(box) {
   return out;
 }
 
-/* A projection centre plus the projected extent it draws into — the *sheet*
-   when the caller is drawing one, wider than the view it opens on. */
+/* A projection centre plus the projected extent it draws into. */
 export class Frame {
   constructor(box) {
     this.box = box;
@@ -161,15 +161,13 @@ export class Frame {
   }
 
   /* One ring's points, or null if it cannot touch the frame. The cull keeps the map
-     small. Per axis, since the viewBox is not square. */
+     small. */
   ring(ring) {
     const pts = ring.map(c => this.at(c[0], c[1]));
     if (!pts.length) return null;
-    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
-    if (Math.max(...xs) < -CULL * this.width
-        || Math.min(...xs) > (1 + CULL) * this.width
-        || Math.max(...ys) < -CULL * this.height
-        || Math.min(...ys) > (1 + CULL) * this.height) return null;
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), m = CULL * SPAN;
+    if (Math.max(...xs) < -m || Math.min(...xs) > this.width + m
+        || Math.max(...ys) < -m || Math.min(...ys) > this.height + m) return null;
     return pts;
   }
 
@@ -203,21 +201,7 @@ export class Frame {
   }
 
   point(lon, lat) { return this.at(lon, lat); }
-
-  /* A lon/lat box as `[x, y, w, h]` in this frame's units, padded per axis as the sheet
-     is. It lets `map.js` re-frame by writing a `viewBox` and projecting nothing. */
-  rect(box) {
-    const pts = edges(box).map(([lon, lat]) => this.at(lon, lat));
-    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
-    const x0 = Math.min(...xs), x1 = Math.max(...xs);
-    const y0 = Math.min(...ys), y1 = Math.max(...ys);
-    const dx = Math.max(x1 - x0, MIN_SPAN * this.scale) * PAD;
-    const dy = Math.max(y1 - y0, MIN_SPAN * this.scale) * PAD;
-    return [x0 - dx, y0 - dy, (x1 - x0) + 2 * dx, (y1 - y0) + 2 * dy];
-  }
 }
-
-const rectStr = r => r ? r.map(v => fixed(v, 1)).join(' ') : '';
 
 /* `html.escape`, quotes included — every string that reaches markup. */
 export function esc(s) {
@@ -231,11 +215,11 @@ export function esc(s) {
 export const owned = (paths, ent = '', kind = '') => paths.map(d => [d, ent, kind]);
 
 /* One map. **Every path says whose it is**, since nothing about its geometry leads back
-   to a record. Rivers arrive as `[d, order]` so the trunk can be drawn heavier. `view` is
-   the rectangle to open on in sheet units; `data-sheet` is the widest frame the drawing
-   supports. `mark` is the caller's to set: a basin is never inferred from a ring's
+   to a record. Rivers arrive as `[d, order]` so the trunk can be drawn heavier. A pin with
+   no label is a place the tree lists and nobody chose: there, and unpainted until its name
+   is rested on. `mark` is the caller's to set: a basin is never inferred from a ring's
    shape. */
-export function render(frame, layers, pins = [], mark = '', view = null) {
+export function render(frame, layers, pins = [], mark = '') {
   const of = (ent, kind = '') => (ent ? ` data-ent='${esc(ent)}'` : '')
       + (kind ? ` data-kind='${esc(kind)}'` : '');
   const parts = [];
@@ -252,14 +236,14 @@ export function render(frame, layers, pins = [], mark = '', view = null) {
           + got.map(([d, e, k]) => `<path d='${d}'${of(e, k)}/>`).join('') + '</g>');
     }
   }
-  const [vx, vy, vw, vh] = view || [0.0, 0.0, frame.width, frame.height];
-  const r = Math.max(vw, vh) * PIN.r;
+  const r = Math.max(frame.width, frame.height) * PIN.r;
   for (const [x, y, label, ent] of pins) {
-    parts.push(`<circle class='pin'${of(ent)} cx='${fmt(x)}' cy='${fmt(y)}' r='${fixed(r, 1)}'/>`);
+    parts.push(`<circle class='pin${label ? '' : ' quiet'}'${of(ent)} cx='${fmt(x)}' `
+        + `cy='${fmt(y)}' r='${fixed(r, 1)}'/>`);
     if (!label) continue;
-    /* Turned inward near the right edge of the *view*, so no name is cut off.
-       `data-x`/`data-y` let `map.js` redo this after a re-frame. */
-    const flip = x > vx + vw * PIN.flip;
+    /* Turned inward near the right edge, so no name is cut off. `data-x`/`data-y` let
+       `mapshots.py` place it again at its own size. */
+    const flip = x > frame.width * PIN.flip;
     parts.push(`<text class='pin-label' data-x='${fmt(x)}' data-y='${fmt(y)}' `
         + `x='${fmt(x + (flip ? -r * PIN.dx : r * PIN.dx))}' `
         + `y='${fmt(y + r * PIN.dy)}' `
@@ -269,8 +253,7 @@ export function render(frame, layers, pins = [], mark = '', view = null) {
   /* Spaced as Python's `json.dumps` spaces it. */
   const pin = JSON.stringify(PIN).replace(/([:,])/g, '$1 ');
   return `<svg class='map${mark ? ' ' + esc(mark) : ''}' `
-      + `viewBox='${fmt(vx)} ${fmt(vy)} ${fmt(vw)} ${fmt(vh)}' `
-      + `data-sheet='${frame.viewbox}' data-pin='${esc(pin)}' `
+      + `viewBox='${frame.viewbox}' data-pin='${esc(pin)}' `
       + "preserveAspectRatio='xMidYMid meet' role='img'>" + parts.join('') + '</svg>';
 }
 
@@ -289,16 +272,17 @@ function cmp(a, b) {
   return 0;
 }
 
-/* **A legend for the map: every record it drew, and what holds them**, from the first
-   common ancestor of the selection down, plus the direct children of a chosen node
-   whether drawn or not. What is on the map is open, what is merely on offer is folded; a
-   node carrying a selection and a non-geographical child are never folded. Hidden nodes
-   stay, so a click can undo the hiding. */
-function mapTree(atlas, sel, hidden, order, onMap) {
+/* **A legend for the map: every record it drew, and what holds them**, from the container
+   the map is zoomed out to down (`held`, nearest first), plus the direct children of a
+   chosen node and of each container, whether drawn or not. What is on the map is open, what
+   is merely on offer is folded, **a sibling with an outline like any other**; a node
+   carrying a selection and a non-geographical child are never folded. Hidden nodes stay, so
+   a click can undo the hiding. */
+function mapTree(atlas, sel, hidden, held, onMap) {
   const E = atlas.entities, GEO = new Set(atlas.geo_classes);
-  const offered = sel.flatMap(i => E[i].children).filter(k => k in E);
-  const stop = order[0] || '';
-  const nodes = new Set([...sel, ...onMap, ...offered].filter(i => i in E));
+  const offered = [...sel, ...held].flatMap(i => E[i].children);
+  const stop = held[held.length - 1] || '';
+  const nodes = new Set([...sel, ...held, ...onMap, ...offered].filter(i => i in E));
   for (const i of [...nodes]) {
     let chain = E[i].ancestors;
     if (stop) {
@@ -340,20 +324,38 @@ function commonAncestors(atlas, ids) {
   if (!ids.length) return [];
   const E = atlas.entities;
   const chains = ids.slice(1).map(i => new Set(E[i].ancestors));
-  return E[ids[0]].ancestors.filter(a => chains.every(c => c.has(a)));
+  return E[ids[0]].ancestors.filter(a => a in E && chains.every(c => c.has(a)));
+}
+
+/* The smallest land whose extent covers most of a box, and what holds it. For a people, which no
+   record says is inside anything and whose villages may share no container, and for several
+   places that share none: **it widens the view and claims nothing**, so it is neither
+   outlined nor in the tree. */
+function around(atlas, known, box) {
+  const E = atlas.entities;
+  const size = b => (b[2] - b[0]) * (b[3] - b[1]);
+  /* Most of it, and not all: the islands of the strait lie just past the edge of every land
+     there is. Larger than it, or the step would show nothing more. */
+  const covers = b => b && size(b) > size(box)
+      && Math.max(0, Math.min(b[2], box[2]) - Math.max(b[0], box[0]))
+         * Math.max(0, Math.min(b[3], box[3]) - Math.max(b[1], box[1])) >= size(box) / 2;
+  const [id] = Object.keys(E).filter(i => E[i].cls === 'land' && !known.includes(i) && covers(E[i].own))
+      .sort((a, b) => cmp([size(E[a].own), a], [size(E[b].own), b]));
+  return id ? [id, ...E[id].ancestors.filter(a => a in E)] : [];
 }
 
 /* A selection on one map, with the tree that frames it.
  *
  * `sel` is what the reader chose, `hidden` what they asked not to be painted
- * (drawn, and not framed on), `dropped` what they took off that a rule would
- * otherwise put back. */
-export function compose(atlas, shape, sel, hidden = new Set(), dropped = new Set()) {
-  const E = atlas.entities;
+ * (drawn, and framed on), `dropped` what they took off that a rule would
+ * otherwise put back. `level` is how far out the map is zoomed: 0 the selection close up,
+ * then one container of it a step, `out.views` naming them all. */
+export function compose(atlas, shape, sel, hidden = new Set(), dropped = new Set(), level = 0) {
+  const E = atlas.entities, GEO = new Set(atlas.geo_classes);
   sel = uniq(sel);
   const out = {ident: sel[0] || '', rec: null, svg: '', parent: null, basis: {},
                absent_note: '', warm: [], subjects: [], drawn: [], tree: [],
-               frames: {order: [], box: {}, own: {}}};
+               views: [], level: 0};
   let known = sel.filter(i => i in E);
   if (!known.length) return out;
   /* **A `geo:` member joins the selection, unless it was dropped**: the map of a people
@@ -376,30 +378,31 @@ export function compose(atlas, shape, sel, hidden = new Set(), dropped = new Set
   out.subjects = known.map(i => ({id: i, rec: {id: i, ...E[i]}, hidden: hidden.has(i),
                                   drawn: !!boxes[i], basis: E[i].basis}));
   if (rec) out.basis = rec.basis;
-  const order = commonAncestors(atlas, known).filter(a => a in E);
+  /* A people is inside nothing, and its villages' containers are still theirs. */
+  const placed = known.filter(i => GEO.has(E[i].cls) || E[i].ancestors.length);
+  const order = commonAncestors(atlas, placed);
 
   if (!known.some(i => boxes[i])) {
     /* The tree is built anyway: it is the only way back to a node. */
-    out.tree = mapTree(atlas, known, hidden, order, new Set());
+    out.tree = mapTree(atlas, known, hidden, order.slice(0, 1), new Set());
     if (rec) out.absent_note = rec.absent;
     return out;
   }
 
-  /* **The frame is the box that holds what is selected, and nothing else**, unless the
-     one selected entity declares a `frame:`. */
-  const cand = solo && E[solo].frame ? [solo] : [];
-  let frameBox = cand.map(a => E[a].frame)[0] || null;
-  if (!frameBox) frameBox = unionBox(Object.values(boxes));
-  /* The sheet: every frame the reader can reach without asking again. */
-  const sheet = unionBox([frameBox, ...Object.values(boxes), ...cand.map(a => E[a].frame)]);
-  const frame = new Frame(sheet);
-  const view = frame.rect(frameBox);
-  out.frames = {
-    order: [...cand],
-    box: Object.fromEntries(cand.map(a => [a, rectStr(frame.rect(E[a].frame))])),
-    own: Object.fromEntries(Object.entries(boxes).filter(([, b]) => b)
-                                  .map(([i, b]) => [i, rectStr(frame.rect(b))])),
-  };
+  /* **Close up, the frame is the box that holds what is selected, and nothing else**,
+     unless the one selected entity declares a `frame:`. Zoomed out, it is what holds that. */
+  const close = (solo && E[solo].frame) || unionBox(Object.values(boxes));
+  const steps = (order.length || (sel.length === 1 && placed.includes(sel[0])) ? order
+      : around(atlas, known, close)).filter(a => E[a].own);
+  out.views = [{id: '', name: sel.length === 1 ? E[sel[0]].canonical : `${known.length} places`},
+               ...steps.map(a => ({id: a, name: E[a].canonical}))];
+  out.level = Math.max(0, Math.min(level, steps.length));
+  const reached = steps.slice(0, out.level);
+  const frame = new Frame(unionBox([close, ...reached.map(a => E[a].own)]));
+  /* The containers the map and its tree go out to. The nearest is there close up too: it is
+     what the siblings share. */
+  const last = reached.length ? order.indexOf(reached[reached.length - 1]) : 0;
+  const held = order.slice(0, last + 1);
 
   /* Every record the map draws, collected as it is drawn; the tree is built from it. */
   const onMap = new Set();
@@ -411,21 +414,19 @@ export function compose(atlas, shape, sel, hidden = new Set(), dropped = new Set
       sid => own(frame.paths(shape(sid)), id, kindOf(sid)));
 
   const layers = {};
+  /* **The sea goes as far as the coastline was cut** and no further: past that the store
+     does not know land from water, and the map is blank. */
+  if (atlas.window) layers.sea = owned([frame.viewport(atlas.window)].filter(Boolean));
   for (const [name, id] of [['land', 'base:land'], ['lakes', 'base:lakes']]) {
     if (!(atlas.base || []).includes(id)) continue;
     const doc = shape(id);
     if (hasDoc(doc)) layers[name] = own(frame.paths(doc));
   }
-  /* Siblings, only for a single subject: with several, the selection is the context. */
-  const up = solo ? E[solo].parent : '';
-  const kin = up && E[up] ? E[up].children.filter(k => k !== solo && E[k].shapes.length) : [];
-  if (kin.length) layers.kin = kin.flatMap(k => drawShapes(k));
-  /* The tree's root, dashed, as pure context; skipped when hidden. */
+  /* The containers' outlines, dashed, as pure context; a hidden one is skipped. */
   const holder = order.slice(0, 1).find(a => !hidden.has(a)) || '';
-  if (holder && E[holder].shapes.length) {
-    layers.parent = drawShapes(holder);
-    out.parent = {id: holder, ...E[holder]};
-  }
+  if (holder && E[holder].shapes.length) out.parent = {id: holder, ...E[holder]};
+  const outlined = held.filter(a => !hidden.has(a) && E[a].shapes.length);
+  if (outlined.length) layers.parent = outlined.flatMap(drawShapes);
   /* **An inherited extent is drawn as someone else's outline, dashed.** A subgroup with no
      shape and no village (the Reindeer Chukchi) is framed on its people's extent
      (`_basis` says `inherited`), reached by `part-of:`, which the holder above never
@@ -433,7 +434,7 @@ export function compose(atlas, shape, sel, hidden = new Set(), dropped = new Set
      boundary for the subgroup. */
   const lent = new Set(live.map(i => E[i].basis).filter(b => b.kind === 'inherited')
                            .map(b => b.id)
-                           .filter(id => id in E && id !== holder && !known.includes(id)));
+                           .filter(id => id in E && !held.includes(id) && !known.includes(id)));
   for (const id of lent) layers.parent = [...(layers.parent || []), ...drawShapes(id)];
   /* `drawn` keeps a subject from being drawn again as a member. */
   const drawn = new Set(), subject = [];
@@ -469,7 +470,6 @@ export function compose(atlas, shape, sel, hidden = new Set(), dropped = new Set
       const d = frame.viewport(box);
       if (d) extents.push(...own([d], ent));
     }
-  layers.extents = extents;
   /* **A pin for a place that was chosen, and for no other.** */
   const pins = [], plotted = new Set();
   for (const i of known)
@@ -480,26 +480,86 @@ export function compose(atlas, shape, sel, hidden = new Set(), dropped = new Set
       pins.push([x, y, E[i].canonical, i]);
       onMap.add(i);
     }
+  /* What the tree lists besides, unpainted until its name is rested on, and not *on the
+     map*: that is what folds its row. */
+  for (const i of uniq([...held, ...[...known, ...held].flatMap(a => E[a].children)])) {
+    if (!(i in E) || !E[i].own || onMap.has(i)) continue;
+    if (E[i].points.length && !E[i].shapes.length)
+      pins.push([...frame.point(...E[i].points[0]), '', i]);
+    else {
+      const d = frame.viewport(E[i].own);
+      if (d) extents.push(...owned([d], i));
+    }
+  }
+  layers.extents = extents;
 
-  out.tree = mapTree(atlas, known, hidden, order, onMap);
+  out.tree = mapTree(atlas, known, hidden, held, onMap);
   /* `basin` where every live subject's shape is a watershed. `every` on an empty list is
      true, so emptiness is tested first. */
   const shapes = live.flatMap(i => E[i].shapes);
   const mark = shapes.length && shapes.every(s => s.startsWith('watershed:')) ? 'basin' : '';
-  out.svg = render(frame, layers, pins, mark, view);
+  out.svg = render(frame, layers, pins, mark);
   return out;
 }
 
-/* --- the pane --- */
+/* --- the markup: the pane, and an entry's own map --- */
+
+/* Each entry's address is the one the atlas records (`addresses.entity`), never one
+   built here from its id. */
+const addressed = (base, atlas) => id => {
+  const e = atlas && atlas.entities[id];
+  return e && e.path ? `${base}/${e.path}` : '';
+};
+
+/* **Out one container at a time, and back**, with the name of what the map shows: the
+   container and what it was zoomed out from, never the whole chain, which is the tree's. */
+function zoomHtml({views, level}) {
+  if (views.length < 2) return '';
+  const shows = views.slice(Math.max(0, level - 1), level + 1).reverse();
+  const button = (step, sign, said) => {
+    const to = views[level + step];
+    return `<button data-zoom='${step}'${to ? ` title='${said} ${esc(to.name)}'` : ' disabled'} `
+        + `aria-label='${to ? `${said} ${esc(to.name)}` : said}'>${sign}</button>`;
+  };
+  return `<div class='map-zoom'>${button(1, '−', 'zoom out to')}${button(-1, '+', 'zoom in to')}`
+      + `<span aria-live='polite'>${shows.map(v => esc(v.name)).join(' › ')}</span></div>`;
+}
+
+/* The tree, one `row` a node before its class. `data-fold` is what the page reopens a fold
+   by after a repaint. */
+function treeHtml(tree, cls, row) {
+  const node = n => {
+    const id = esc(n.id);
+    let li = `<li class='${n.selected ? 'sel' : ''} ${n.hidden ? 'off' : ''}'>${row(n, id)} `
+        + `<span class='pill cls' data-ref='${id}'>${esc(n.cls)}</span>`;
+    if (n.children.length || n.folded.length) {
+      li += '<ul>' + n.children.map(node).join('');
+      if (n.folded.length)
+        li += `<li class='more'><details data-fold='${id}'><summary>${n.folded.length} more`
+            + `</summary><ul>${n.folded.map(node).join('')}</ul></details></li>`;
+      li += '</ul>';
+    }
+    return li + '</li>';
+  };
+  return tree.length ? `<div class='ent-tree ${cls}'><ul>${tree.map(node).join('')}</ul></div>` : '';
+}
+
+/* An entry's own map, in its card and its preview: nothing in it chooses or hides, and a
+   name in its tree is a link like any other. What the outline rests on is said where it is
+   not the entry's own, whose source the card's rows give. */
+export function entryHtml(ctx, base, atlas) {
+  if (!ctx.svg) return '';
+  const ref = addressed(base, atlas);
+  const {basis} = ctx.subjects[0];
+  const said = ['shape', 'point'].includes(basis.kind) ? '' : basisHtml(basis);
+  return ctx.svg + zoomHtml(ctx) + (said ? `<div class='meta'>${said}</div>` : '')
+      + treeHtml(ctx.tree, 'own-tree', (n, id) =>
+          `<a class='node ent' data-ref='${id}' href='${esc(ref(n.id))}'>${esc(n.canonical)}</a>`);
+}
 
 /* The pane's markup. Every string from the store goes through `esc`. */
 export function paneHtml(ctx, base, atlas) {
-  /* Each entry's address is the one the atlas records (`addresses.entity`), never one
-     built here from its id. */
-  const ref = id => {
-    const e = atlas && atlas.entities[id];
-    return e && e.path ? `${base}/${e.path}` : '';
-  };
+  const ref = addressed(base, atlas);
   let h = '';
   /* Whose cards to fetch, beyond the `data-ent`s below. */
   if (ctx.warm.length) h += `<span hidden class='warm' data-warm='${esc(ctx.warm.join(' '))}'></span>`;
@@ -520,35 +580,18 @@ export function paneHtml(ctx, base, atlas) {
     if (rec) h += `<div class='meta'>${basisHtml(ctx.basis)}${ctx.parent
         ? ` · inside <a class='ent' data-ref='${esc(ctx.parent.id)}' href='${esc(ref(ctx.parent.id))}'>`
           + `${esc(ctx.parent.canonical)}</a>` : ''}</div>`;
-    h += ctx.svg;
+    h += ctx.svg + zoomHtml(ctx);
   }
-  /* **The name toggles, the `¶` reads, the `●` paints.** `data-fold` is what `map.js`
-     reopens a fold by after a repaint. */
-  const node = n => {
-    const id = esc(n.id), href = esc(ref(n.id));
-    let li = `<li class='${n.selected ? 'sel' : ''} ${n.hidden ? 'off' : ''}'>`
-        + `<a class='entry' data-ref='${id}' href='${href}' title='the entry'
+  /* **The name toggles, the `¶` reads, the `●` paints.** */
+  return h + treeHtml(ctx.tree, 'map-tree', (n, id) => {
+    const href = esc(ref(n.id));
+    return `<a class='entry' data-ref='${id}' href='${href}' title='the entry'
             aria-label='the entry'>&para;</a>`
         + `<button class='hide' data-ref='${id}' title='${n.hidden ? 'paint this again'
             : 'do not paint this'}' aria-label='${n.hidden ? 'paint this again'
             : 'do not paint this'}'>${n.hidden ? '◌' : '●'}</button>`
-        + `<a class='node' data-ref='${id}' href='${href}'>${esc(n.canonical)}</a> `
-        + `<span class='pill cls' data-ref='${id}'>${esc(n.cls)}</span>`;
-    if (n.children.length || n.folded.length) {
-      li += '<ul>' + n.children.map(node).join('');
-      if (n.folded.length)
-        li += `<li class='more'><details data-fold='${id}'><summary>${n.folded.length} more`
-            + `</summary><ul>${n.folded.map(node).join('')}</ul></details></li>`;
-      li += '</ul>';
-    }
-    return li + '</li>';
-  };
-  /* `data-frames` is the frame rule's answer for `map.js`: candidates in order plus each
-     subject's own box, all in sheet units. */
-  if (ctx.tree.length)
-    h += `<div class='ent-tree map-tree' data-frames='${esc(JSON.stringify(ctx.frames))}'>`
-       + `<ul>${ctx.tree.map(node).join('')}</ul></div>`;
-  return h;
+        + `<a class='node' data-ref='${id}' href='${href}'>${esc(n.canonical)}</a>`;
+  });
 }
 
 /* The caption says what the outline rests on (`edition_ui._basis`). Each kind is named; an

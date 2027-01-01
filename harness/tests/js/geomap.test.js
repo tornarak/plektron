@@ -4,7 +4,7 @@
  * shape `edition_ui.atlas_data` emits. Whether that data is right is pytest's
  * question; these ask whether a selection is composed from it correctly. */
 import {describe, expect, test} from 'bun:test';
-import {Frame, PIN, compose, fixed, fmt, owned, paneHtml, project, render}
+import {Frame, PIN, compose, entryHtml, fixed, fmt, owned, paneHtml, project, render}
   from '../../web/static/js/geomap.js';
 
 const square = (w, s, e, n) => ({type: 'FeatureCollection', features: [{
@@ -26,17 +26,21 @@ function ent(id, over = {}) {
           basis: {kind: 'framed'}, absent: '', ...over};
 }
 
-/* river:big holds river:small and the village place:v; people:folk names
-   place:v as its own; place:lost has nowhere at all. */
+/* land:sea holds river:big, which holds river:small and the villages place:v and place:w;
+   people:folk names place:v as its own; place:lost has nowhere at all. */
 const ATLAS = {geo_classes: ['place', 'land', 'water', 'river'], entities: {
+  'land:sea': ent('land:sea', {own: [150, 50, 190, 75], children: ['river:big']}),
   'river:big': ent('river:big', {own: [160, 60, 180, 70], shapes: ['watershed:big'],
-    children: ['place:v', 'river:small'], relatives: ['place:v', 'river:small'],
+    parent: 'land:sea', ancestors: ['land:sea'],
+    children: ['place:v', 'place:w', 'river:small'], relatives: ['place:v', 'river:small'],
     members: [['river:small', 'watershed:small']],
     basis: {kind: 'shape', id: 'watershed:big', km2: '', source: 'x', more: 0}}),
   'river:small': ent('river:small', {own: [165, 62, 168, 64], shapes: ['watershed:small'],
-    parent: 'river:big', ancestors: ['river:big'], relatives: ['river:big']}),
+    parent: 'river:big', ancestors: ['river:big', 'land:sea'], relatives: ['river:big']}),
   'place:v': ent('place:v', {own: [171.5, 64.5, 172.5, 65.5], points: [[172, 65]],
-    parent: 'river:big', ancestors: ['river:big'], relatives: ['river:big']}),
+    parent: 'river:big', ancestors: ['river:big', 'land:sea'], relatives: ['river:big']}),
+  'place:w': ent('place:w', {own: [173.5, 64.5, 174.5, 65.5], points: [[174, 65]],
+    parent: 'river:big', ancestors: ['river:big', 'land:sea'], relatives: ['river:big']}),
   'people:folk': ent('people:folk', {own: [171.5, 64.5, 172.5, 65.5], refs: ['place:v'],
     basis: {kind: 'transcluded', id: 'place:v', more: 0}}),
   'place:lost': ent('place:lost', {absent: 'sought and not found'}),
@@ -49,6 +53,7 @@ const ATLAS = {geo_classes: ['place', 'land', 'water', 'river'], entities: {
 }};
 
 const vb = c => c.svg.match(/viewBox='([^']*)'/)[1].split(' ').map(Number);
+const framed = box => new Frame(box).viewbox.split(' ').map(Number);
 const ents = c => new Set([...c.svg.matchAll(/data-ent='([^']*)'/g)].map(m => m[1]));
 const flat = nodes => nodes.flatMap(n => [n, ...flat(n.children), ...flat(n.folded)]);
 
@@ -122,15 +127,86 @@ describe('composition', () => {
     expect(village).toContain("<svg class='map'");    // no shapes at all: not vacuously a basin
   });
 
-  test('the frame is the box of what is selected, not of what holds it', () => {
+  test('close up, the frame is the box of what is selected, not of what holds it', () => {
     const c = compose(ATLAS, shape, ['place:v']);
-    expect(c.frames.own['place:v']).toBe(vb(c).map(v => fixed(v, 1)).join(' '));
+    expect(vb(c)).toEqual(framed([171.5, 64.5, 172.5, 65.5]));
   });
 
   test('a declared frame wins for a lone subject', () => {
     const c = compose(ATLAS, shape, ['land:framed']);
-    expect(c.frames.order).toEqual(['land:framed']);
-    expect(vb(c)[2]).toBeGreaterThan(Number(c.frames.own['land:framed'].split(' ')[2]));
+    expect(vb(c)).toEqual(framed([150, 55, 190, 75]));
+  });
+
+  test('zoomed out, the frame and the tree go out one container at a time', () => {
+    const close = compose(ATLAS, shape, ['place:v']);
+    expect(close.views.map(v => v.name)).toEqual(['v', 'big', 'sea']);
+    expect(close.tree.map(n => n.id)).toEqual(['river:big']);   // what the siblings share
+    const one = compose(ATLAS, shape, ['place:v'], new Set(), new Set(), 1);
+    expect(vb(one)).toEqual(framed([160, 60, 180, 70]));
+    expect(one.tree.map(n => n.id)).toEqual(['river:big']);
+    const two = compose(ATLAS, shape, ['place:v'], new Set(), new Set(), 2);
+    expect(vb(two)).toEqual(framed([150, 50, 190, 75]));
+    expect(two.tree.map(n => n.id)).toEqual(['land:sea']);
+    expect(flat(two.tree).some(n => n.id === 'place:v' && n.selected)).toBe(true);
+    // And no further than there is, either way.
+    expect(compose(ATLAS, shape, ['place:v'], new Set(), new Set(), 9).level).toBe(2);
+    expect(compose(ATLAS, shape, ['place:v'], new Set(), new Set(), -1).level).toBe(0);
+  });
+
+  test('a sibling with an outline is folded like one without, and not drawn', () => {
+    const c = compose(ATLAS, shape, ['place:v']);
+    const [big] = c.tree;
+    expect(big.children.map(n => n.id)).toEqual(['place:v']);
+    expect(big.folded.map(n => n.id)).toEqual(['river:small', 'place:w']);
+    expect(c.svg).not.toContain("data-ent='river:small' data-kind");
+    // Each is there unpainted, for its name to light.
+    expect(c.svg).toMatch(/<g class='extents'><path [^>]*data-ent='river:small'/);
+    expect(c.svg).toContain("<circle class='pin quiet' data-ent='place:w'");
+    expect(c.svg.match(/<text/g).length).toBe(1);
+  });
+
+  test('the sea is drawn as far as the coastline was cut, and no further', () => {
+    const c = compose({...ATLAS, window: [100, 40, 200, 80]}, shape, ['place:v']);
+    expect(c.svg.indexOf("<g class='sea'>")).toBeGreaterThan(0);
+    expect(c.svg.match(/<g class='sea'><path d='[^']*'\/>/)).not.toBe(null);   // nobody's
+    expect(compose(ATLAS, shape, ['place:v']).svg).not.toContain("class='sea'");
+  });
+
+  test('an entry of one people is named for it, however many villages join it', () => {
+    const c = compose(ATLAS, shape, ['people:folk']);
+    expect(c.views[0].name).toBe('folk');
+    expect(entryHtml(c, '/b', ATLAS)).toContain('the boundary drawn is');
+  });
+
+  test("an entry's own map has the zoom and plain links, and nothing that hides", () => {
+    const h = entryHtml(compose(ATLAS, shape, ['place:v']), '/b', ATLAS);
+    expect(h).toContain("aria-label='zoom out to big'");
+    expect(h).toContain("<button data-zoom='-1' disabled");
+    expect(h).toContain("<a class='node ent' data-ref='river:big'");
+    expect(h).not.toContain("class='hide'");
+    // What the map shows: a container and what it was zoomed out from, not the chain.
+    const says = level => entryHtml(
+        compose(ATLAS, shape, ['place:v'], new Set(), new Set(), level), '/b', ATLAS)
+        .match(/aria-live='polite'>([^<]*)</)[1];
+    expect([0, 1, 2].map(says)).toEqual(['v', 'big › v', 'sea › big']);
+    const top = entryHtml(compose(ATLAS, shape, ['land:sea']), '/b', ATLAS);
+    expect(top).not.toContain('map-zoom');              // nothing holds it
+  });
+
+  test('a people goes out through its villages, or the land that covers it', () => {
+    const folk = compose(ATLAS, shape, ['people:folk'], new Set(), new Set(), 1);
+    expect(folk.views.map(v => v.id)).toEqual(['', 'river:big', 'land:sea']);
+    const whole = compose(ATLAS, shape, ['people:whole'], new Set(), new Set(), 1);
+    expect(whole.views.map(v => v.id)).toEqual(['', 'land:framed']);   // the smallest
+    // Most of it will do, and several places that share no container go out the same way.
+    const atlas = structuredClone(ATLAS);
+    atlas.entities['place:isle'] = ent('place:isle', {own: [189.5, 64, 191, 66], points: [[190.2, 65]]});
+    const both = compose(atlas, shape, ['place:v', 'place:isle']);
+    expect(both.views.map(v => v.id)).toEqual(['', 'land:sea']);
+    expect(compose(atlas, shape, ['place:isle']).views.length).toBe(1);   // alone, its own record
+    // Which widens the view and claims nothing.
+    expect(flat(whole.tree).map(n => n.id)).not.toContain('land:framed');
+    expect(whole.svg).not.toContain("<g class='parent'>");
   });
 
   test('hiding a subject leaves the frame where it was, and it is still drawn', () => {
@@ -155,10 +231,10 @@ describe('composition', () => {
 
   test('the tree names what was drawn, and offers a chosen node its children', () => {
     const c = compose(ATLAS, shape, ['river:big']);
-    expect(c.tree.map(n => n.id)).toEqual(['river:big']);
-    const kids = c.tree[0];
+    expect(c.tree.map(n => n.id)).toEqual(['land:sea']);             // what holds it
+    const [kids] = c.tree[0].children;
     expect(kids.children.map(n => n.id)).toEqual(['river:small']);   // drawn: open
-    expect(kids.folded.map(n => n.id)).toEqual(['place:v']);         // offered: folded
+    expect(kids.folded.map(n => n.id)).toEqual(['place:v', 'place:w']);   // offered: folded
   });
 
   test('the tree ends at the common ancestor and a root climbs no further', () => {

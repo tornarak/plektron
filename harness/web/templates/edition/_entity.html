@@ -27,6 +27,9 @@
    href='{{ base }}/{{ addr.entity(w.id) }}'>{{ w.title }}</a>
 {%- if not loop.last %}, {% endif %}{% endfor %}</div>
 {% endif %}
+{# The entry on a map of its own, close up. Shipped empty and drawn by `entrymap.js`,
+   wherever the card is shown. #}
+{% if located %}<div class='own-map' data-own='{{ ident }}' data-atlas='{{ base }}/geo/atlas.json'></div>{% endif %}
 {% if image %}{{ pic.picture(image, rec.canonical, 'entity-img') }}{% endif %}
 {{ ann.blocks(notices) }}
 {# `gloss` is empty for an entry nobody has written one for (`(unwritten)` in the file). #}

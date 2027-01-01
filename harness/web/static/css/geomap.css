@@ -1,11 +1,14 @@
-svg.map { width:100%; height:auto; display:block; background:var(--sea);
-  border:1px solid var(--rule); max-height: 15rem; }
-svg.map .land { fill:var(--land); stroke:none }
+/* One shape of box whatever the frame, so that zooming moves nothing under the pointer.
+   What lies beside the frame shows too, and is hatched where the coastline was not taken:
+   plain, it would pass for land or for sea. */
+svg.map, .own-map:empty { width:100%; aspect-ratio:3/2; max-height:15rem;
+  display:block; box-sizing:border-box; border:1px solid var(--rule);
+  background:repeating-linear-gradient(135deg, var(--card) 0 5px, var(--rule) 5px 6px) }
+.own-map:empty { background:var(--sea) }
+svg.map .sea { fill:var(--sea); stroke:none }
+/* Stroked in its own colour, or the sea shows as a hairline where two pieces of it meet. */
+svg.map .land { fill:var(--land); stroke:var(--land); stroke-width:.2% }
 svg.map .lakes { fill:var(--sea); stroke:none }
-/* The fade is on the paths, not the group: a group's opacity composites every
-   child, the lit one included, and no rule on the child can undo it. */
-svg.map .kin { fill:none; stroke:var(--dim); stroke-width:.15% }
-svg.map :where(.kin path) { opacity:.5 }
 /* **On the paths, not on the groups.** `--shape` is set per path from its `data-kind`; a
    `fill:var(--shape)` on the enclosing `<g>` would resolve once, at the group, and paint
    every child one colour.
@@ -39,9 +42,14 @@ svg.map .rivers { fill:none; stroke:var(--water); stroke-width:.22%;
   stroke-linecap:round; opacity:.85 }
 /* A settlement must not share the colour of the region outline it sits on. */
 svg.map .pin { fill:var(--pin); stroke:var(--card); stroke-width:.15% }
+/* A place the tree lists and nobody chose: there to be lit, and nothing else. */
+svg.map .pin.quiet { fill:none; stroke:none }
 svg.map .pin-label { fill:var(--fg); font-family:var(--ui);
   paint-order:stroke; stroke:var(--sea); stroke-width:.4%;
   stroke-linejoin:round }
+/* A name that would lie over another, until its place is rested on (`mapdata.js`). */
+svg.map .pin-label.crowded { opacity:0; pointer-events:none }
+svg.map .pin.hi + .pin-label.crowded { opacity:1 }
 
 /* --- the highlight ---
  *
@@ -67,6 +75,28 @@ svg.map .extents .hi { stroke-dasharray:1.6%,1.2%; stroke-width:.55%;
   fill:color-mix(in srgb,var(--hi) 16%,transparent) }
 svg.map circle.pin.hi { fill:var(--hi); stroke:var(--hi);
   stroke-width:1.2%; stroke-opacity:.35 }
+
+/* --- an entry's own map, in its card ---
+ *
+ * Empty until it is drawn, and holding its room from the start, so the text under it does
+ * not jump. With no script there is no map, and no room for one. A preview keeps it low and
+ * leaves the tree to the card. */
+.own-map { clear:both; margin:.4rem 0 .6rem }
+@media (scripting:none) { .own-map { display:none } }
+.card.preview .own-map :is(svg.map), .card.preview .own-map:empty { max-height:11rem }
+.card.preview .own-tree { display:none }
+
+/* The zoom, under either map: out on the left, as it is what there is to do first. */
+.map-zoom { display:flex; align-items:center; gap:.3rem; margin:.3rem 0;
+  font-size:.8rem; font-weight:600 }
+.map-zoom button { flex:none; width:1.35rem; height:1.35rem; padding:0; border:1px solid var(--fg);
+  background:var(--bg); color:var(--fg); font-size:1rem; line-height:1; cursor:pointer }
+.map-zoom button:enabled:hover { background:var(--fg); color:var(--bg) }
+.map-zoom button:disabled { border-color:var(--rule); color:var(--dim); cursor:default }
+.map-zoom span { margin-left:.3rem }
+@media (hover:none), (max-width:880px) {
+  .map-zoom button { width:2.1rem; height:2.1rem }
+}
 
 /* --- the tree under the map ---
  *

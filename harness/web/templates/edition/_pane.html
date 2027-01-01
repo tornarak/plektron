@@ -1,15 +1,14 @@
 {# The map pane: one map per sitting, above the stack rather than in it. It holds a
-   *selection*: clicking a place adds it (`geomap.js`, `map.js`).
+   *selection*: the map button on an entry adds it (`map.js`), and a link never does. An
+   entry's own map is in its card (`_entity.html`).
 
    **Dismissal is "not this one", not a setting.** Nothing is stored: the × closes the
-   pane until the next click on a located entity. A dismissal that persisted would need a
-   control to undo it.
+   pane until the next place is put on it. A dismissal that persisted would need a control
+   to undo it.
 
-   Always shipped empty. `data-sel` names the page's subject, which `map.js` adds to the
-   selection on load. `data-atlas` is where the facts are, and is how `edition build`
+   Always shipped empty. `data-atlas` is where the facts are, and is how `edition build`
    finds the file to write. #}
-<div id='map-pane' hidden data-atlas='{{ base }}/geo/atlas.json'
-     {%- if map_subject %} data-sel='{{ map_subject }}'{% endif %}>
+<div id='map-pane' hidden data-atlas='{{ base }}/geo/atlas.json'>
   <button class='dismiss' title='close the map'>×</button>
   <div class='body'></div>
 </div>

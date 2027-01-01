@@ -2,7 +2,7 @@
 
 The layout is two columns: the text, and beside it a **map pane** over a **stack** of
 cards. Clicking an entity link or the scan button pushes a card; a pinned card stays
-above the rest. The map pane holds a *selection*: clicking a place adds it.
+above the rest. The map pane holds a *selection*: an entry's map button adds it.
 
 **It writes to `edition/entities/`, and the click is the human act**, the same one as
 `harness entity approve --commit`. Every write runs `entity check` on the result and is
@@ -713,12 +713,13 @@ def atlas_data(root: Path, store: dict | None = None) -> dict:
         }
     # The coastline and the lakes, where the store has them: no record names them.
     base = [s for s in ("base:land", "base:lakes") if s in idx["shapes"]]
-    # Every shape's address, so `map.js` fetches what the index records rather
+    # Every shape's address, so `mapdata.js` fetches what the index records rather
     # than a URL it built from the shape's id.
     files = {sid: addresses.shape(row) for sid, row in idx["shapes"].items()
              if row.get("file")}
-    return {"geo_classes": list(GEO_CLASSES), "base": base, "entities": out,
-            "files": files}
+    # `window` is the box the coastline was cut to: past it the map knows no sea.
+    return {"geo_classes": list(GEO_CLASSES), "base": base, "window": idx["window"] or None,
+            "entities": out, "files": files}
 
 
 #: How many children a card lists before they go behind a fold.

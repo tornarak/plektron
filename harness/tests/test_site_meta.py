@@ -177,7 +177,8 @@ def test_a_map_preview_grows_the_panes_frame_to_its_shape_and_cuts_nothing():
 def test_a_map_preview_paints_the_entity_and_not_the_context_around_it():
     from harness.web import mapshots
     sheet = mapshots._sheet(["<svg class='map' viewBox='0 0 1 1'></svg>"])
-    assert "svg.map .kin{display:none}" in sheet and "svg.map .parent{display:none}" in sheet
+    assert "svg.map .parent{display:none}" in sheet
+
 
 def test_a_map_previews_pins_grow_with_the_frame_and_keep_their_place():
     from harness.web import mapshots

@@ -10,7 +10,7 @@
        data-toggle-class, data-toggle-store              a button toggles <html>
        data-theme-toggle                                 a button flips the theme
        data-scan='PP-NNN'                                a link or button opens that scan
-       data-atlas                                        the map pane; loads `map.js`
+       data-atlas                                        where a map's facts are
        data-ref, data-key on a link                      an entity or lexicon card
        data-ipa on a button                              says a form
 
@@ -18,15 +18,21 @@
    static build until it is written down there too. A link keeps a real href, so a
    page with no script still goes where it says.
 
-   **The map loads only where a pane is**, being large and most pages having none. It is
-   an ES module beside this file.
+   **The maps load only where they are**, being large and most pages having none: the
+   pinned one where there is a pane, an entry's own once an entry is on the page. They are
+   ES modules beside this file.
 
    Each section is its own function scope; what one gives another is named below or
    published on `window`. */
-const MAP_READY = document.querySelector('[data-atlas]')
-  ? import(new URL('map.js', document.currentScript.src).href)
-      .catch(e => { console.error(e); })
-  : Promise.resolve();
+const HERE = document.currentScript.src;
+const module = (name, then) =>
+  import(new URL(name, HERE).href).then(then).catch(e => { console.error(e); });
+const MAP_READY = document.getElementById('map-pane') ? module('map.js') : Promise.resolve();
+/* Draws the maps of the entries just put under `root`. */
+const entryMaps = async root => {
+  if (root.querySelector('.own-map:empty')) await module('entrymap.js', m => m.draw(root));
+};
+entryMaps(document);
 
 /* ------------------------------------------------------------ the sidebar
 
@@ -341,7 +347,7 @@ if (TRACKED.length) {
 /* Set from the head script's class, not from the store, so the two cannot differ. */
 if (SWITCH) SWITCH.checked = ROOT.classList.contains('side-contents');
 render();
-/* For a link that opens a card or puts a place on the map: shows the panel the result
+/* For a link that opens a card: shows the panel the result
    lands in, and the column if it was put away. `onContentsChange` does not wake a column
    that already holds something. */
 return {show(name) {
@@ -494,6 +500,8 @@ return {show(name) {
         if (box && owner === a) place(a, box);
       }, {once: true});
     });
+    if (box.querySelector('.own-map'))
+      entryMaps(box).then(() => { if (box && owner === a) place(a, box); });
   }
 
   /* **On a touch screen the first tap is the hover**: it shows the preview and is
@@ -746,6 +754,7 @@ async function fill(id, url, title) {
   c.dataset.src = url;
   const html = await window.CARDS.get(url);
   c.querySelector('.body').innerHTML = html;
+  entryMaps(c);
   return c;
 }
 
@@ -1107,19 +1116,11 @@ document.addEventListener('click', ev => {
     return;
   }
   const a = ev.target.closest('a.ent');
-  /* **The map first, and the card only when the map cannot take it.** `map.js` answers
-     `'map'` when it put the place on the map, `'card'` when the map already shows it or
-     the atlas cannot draw it. No `await` in the handler: `preventDefault` has to run
-     synchronously. */
-  if (a) {
-    ev.preventDefault();
-    const ref = a.dataset.ref;
-    /* `toggle: false`: a second click on a name in the text opens its entry. A place is
-       taken *off* the map only in the map's tree. */
-    MAP_READY.then(() => window.MAP ? window.MAP.click(ref, {toggle: false}) : 'card')
-             .then(w => { if (w == 'card') openEntity(ref, a.href); });
-    return;
-  }
+  /* **A link opens the entry, a place's like any other**: the entry carries its own map,
+     and its button is what puts it on the pinned one. Not in the atlas's own tree, which is
+     for making a map (`map.js`). */
+  if (a?.closest('.atlas-tree')) return;
+  if (a) { ev.preventDefault(); openEntity(a.dataset.ref, a.href); return; }
   /* A `yt` link's href is outbound, and stays real for a middle-click and no script. */
   const y = ev.target.closest('a.yt');
   if (y) {
@@ -1236,6 +1237,7 @@ async function openModal(src, href, on = []) {
     document.body.append(modal);
   }
   modal.querySelector('.modal-body').innerHTML = html;
+  entryMaps(modal);
   const card = src === window.CARDS.partialOf(href);      // the Key is a page of the book
   trail = card ? [...on, [src, href]] : [];
   modal.querySelector('.modal-back').hidden = trail.length < 2;

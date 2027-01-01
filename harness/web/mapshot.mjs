@@ -5,8 +5,8 @@
 // is `within`, passed to `compose` as a declared `frame:`, which sets a frame without
 // selecting anything. Selecting the parent instead would draw everything it holds. An
 // entity's own declared frame wins; with no parent extent it keeps the frame it would
-// get alone. The context `compose` adds around a single subject (its siblings, the
-// root's outline) is left unpainted by the sheet (`mapshots._sheet`).
+// get alone. The context `compose` adds around a single subject (its container's outline)
+// is left unpainted by the sheet (`mapshots._sheet`).
 //
 // stdin:  {"atlas": <atlas.json>, "shapes": {sid: geojson}, "ids": [ident, …]}
 // stdout: {ident: svg}; an entity `compose` draws nothing for is left out.

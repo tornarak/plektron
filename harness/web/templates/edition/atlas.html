@@ -1,9 +1,9 @@
 {% extends "edition/base.html" %}
 {% block title %}Atlas — {{ work.short }}{% endblock %}
 
-{# The name is a place link like every other one, `a.ent`: a click puts it on the map
-   first, and opens the entry in the stack when the map already holds it or cannot draw
-   it (`edition.js`). `node` is for the colour and the hover target only. #}
+{# **The one place link that is the map's**, since this page is for making one: a click puts
+   it on the pinned map, and opens the entry in the stack when the map already holds it or
+   cannot draw it (`map.js`). `node` is for the colour and the hover target only. #}
 {% macro node(n) %}
 <li><a class='ent node' data-ref='{{ n.id }}'
        href='{{ base }}/{{ addr.entity(n.id) }}'>{{ n.canonical }}</a>
@@ -27,7 +27,7 @@
 <ul class='tree atlas-tree'>
 {% for g in groups %}
 {# An anchor per class: an entry card's atlas trail links here (`entity_trails`). #}
-<li id='{{ g.cls }}'><code class='cls'>{{ g.cls }}</code> <span class='dim'>({{ g.tree | length }})</span>
+<li id='{{ g.cls }}'><a class='cls-link' href='{{ base }}/{{ addr.entity_class(g.cls) }}'><code class='cls'>{{ g.cls }}</code></a> <span class='dim'>({{ g.tree | length }})</span>
 <ul>{% for r in g.tree %}{{ node(r) }}{% endfor %}</ul>
 </li>
 {% endfor %}

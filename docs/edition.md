@@ -524,9 +524,9 @@ every page but the Key's own. `build._derived` restates both attributes.
 **One script, for every page of every edition.** `base.html` loads `edition.js` and
 a page adds nothing of the reader's own: the head of that file lists the attributes
 it acts on, which is the contract a later edition follows. A page with no stack
-leaves the links that would open a card to their hrefs. The map is the one thing kept
-out, since it is about as large again and most pages have none: `data-atlas` on the
-pane is what imports `map.js`. `entry.js`, which approves and changes an entry, is the editor's and in no static build.
+leaves the links that would open a card to their hrefs. The maps are the one thing kept
+out, since they are about as large again and most pages have none: the pane is what imports
+`map.js`, and an entry on the page `entrymap.js`. `entry.js`, which approves and changes an entry, is the editor's and in no static build.
 
 **Two orders, and a division sits in both only where something places it.** The
 scan order is the binding's; the Contents' order is the book's. A division is
@@ -1153,6 +1153,13 @@ to hold a column open across a book nobody has clicked anything in. The atlas
 keeps its own column and gets no tab bar: that `#secondary` is the map paired
 with the location tree, never idle, and not this sidebar.
 
+**Under 880px the column is a sheet at the foot of the window**, in every view that has
+one: a bar saying what it holds (*Map · 2 cards*, or *Contents*), and above it, when the
+bar is pressed or a link's card arrives, the column itself, at most 60% of the height and
+scrolling inside. The idle rule, the fringes and their memory are about a column beside
+the text and do not apply; a page always starts with the sheet shut, the bar's
+`aria-expanded` being the whole state. The bar is not there where it would open nothing.
+
 **The stack, unchanged.** Clicking an entity link or "consult the scan" pushes a
 card to the top; the stack keeps what you opened, in the order you opened it, and
 a pinned card stays above the rest.
@@ -1161,14 +1168,11 @@ consulted, and a footnote never costs you your place. Pins persist per page in
 `localStorage`, because a pin is a deliberate act and losing it to a refresh
 teaches you not to bother.
 
-**A map is not a card — it is a pane above the stack.** There is only ever one
-*here*, and a map that was a card like any other could sit in the stack twice
-saying different things about where you are, or be pushed out of sight by the
-next three. So: one pane, at the top. An entity's own page renders it filled;
-the page view and the atlas ship it shut, and the sitting's selection or the
-first click on a located entity opens it. The atlas's tree links to the entries,
-as every place link does — the click is the map act, the href the fallback. Dismissal is "not this one" rather than a setting — nothing is
-written down, and the next such click brings it back. An entity the atlas cannot
+**The pinned map is not a card — it is a pane above the stack.** There is only
+ever one, and as a card like any other it could be pushed out of sight by the
+next three. So: one pane, at the top, shipped shut everywhere, and opened by the
+sitting's selection or by an entry's map button. Dismissal is "not this one" rather than a setting — nothing is
+written down, and the next place put on it brings it back. An entity the atlas cannot
 draw leaves the pane alone: swapping a map you were reading for a sentence about
 an absence loses more than it says, and the card's own rows already say it.
 
@@ -1207,20 +1211,36 @@ A kept note follows its marker as the page scrolls and goes when the marker
 leaves the window: it is `position:fixed`, and `place` would otherwise peg it to
 an edge, pointing at nothing.
 
-### The map is a selection, and the tree is its legend
+### Two maps: an entry's own, and the pinned one
 
-**A click on a place puts it on the map**, wherever the name is: in the running
-text, in the tree, or on the shape itself. A second click takes it off in the tree
-and on the shape; in the running text it opens the entry, the reader there not
-being at work on the map. Clicking used to open a card
-as well, which meant every name in the running text cost an entry whether or not
-a reader wanted to read one; the map is the cheap answer to "where is this" and
-the entry is the expensive answer to "what is this". Reading the entry is the `¶`
-beside the name in the tree — the atlas's own spelling, and a separate mark for a
+**An entry shows itself on a map of its own**, in its card, its preview and its page
+(`.own-map`, drawn by `entrymap.js`): close up first, as Wikipedia has it, and out one
+container at a time by the `−` under it. The line beside the buttons names what is shown,
+the container and what it was zoomed out from ("Chukotka › Chukchi Peninsula"), and the
+tree below goes out with it: its top is the container the map has reached, and the whole
+chain is the tree's to show. It chooses nothing and remembers nothing. A name in its tree
+is a link like any other, and a shape on it does what its name does. A preview has the map
+and the zoom and leaves the tree to the card.
+
+**A link to a place opens its entry**, as a link to anything does, and **the map button
+beside the entry's name puts it on the pinned map**, or takes it off. A click in the text used to
+go to the pinned map first and open the entry only the second time, which was worth it while
+the card had no map; now the card answers "where is this" too. **The atlas's tree is the
+exception**, that page being for making a map: there a first click puts the place on the
+pinned map and a second opens its entry.
+
+In the pinned map's own tree and on its shapes a click adds a place or takes it off.
+Reading the entry is the `¶` beside the name — a separate mark for a
 separate act rather than a second meaning loaded onto the same click. An entity
-the atlas cannot draw has no map act to perform, so its click opens the card at
+the atlas cannot draw has no map act to perform, so there its click opens the card at
 once; the composed map says which is which (`drawn`), off the store's own
-answer to whether the entity has an extent.
+answer to whether the entity has an extent. The pinned map zooms as an entry's does, out
+through what holds everything on it, and a change of selection is a new map, close up.
+
+**A people goes out through the region that covers it.** No record says a people is inside
+anything, and its villages, like any places put on one map, may share no container, so `geomap.js`'s `around` takes the
+smallest land, larger than it, whose extent covers most of it. That widens the view and claims nothing: the region is not
+outlined and not in the tree.
 
 **The map is composed in the page** (`harness/web/static/js/geomap.js`), so a static host
 draws the same maps a live server does. What the store can answer about one
@@ -1242,16 +1262,19 @@ is the whole point of being able to build one up, and dies with the tab rather
 than greeting you tomorrow with yesterday's map. Pins are `localStorage` for the
 opposite reason.
 
-### Context is selected, never assumed
+### Close up first, and context when it is asked for
 
-**The frame is the box that holds what is selected, and nothing else.** It was
+**Close up, the frame is the box that holds what is selected, and nothing else.** It was
 briefly the first common ancestor's extent, on the old argument that a shape
-shown inside its container says where it *is*. That argument still holds and the
-selection is now what carries it: a reader who wants a place in its parent's
-context puts the parent on the map too — one click, visible in the tree, and the
-frame widens to hold both. Framing on the ancestor by default meant every map of
+shown inside its container says where it *is*. That argument still holds, and the zoom
+is what carries it: each step out widens the frame to one more container. Framing on the ancestor by default meant every map of
 a village was a map of the peninsula with a dot on it: most of the picture spent
 on a question nobody had asked, and no way to ask the tighter one at all.
+
+**The box on the page is one shape whatever the frame**, so that zooming moves no button
+from under the pointer, and it shows what lies beside the frame. Where that is past the box the coastline
+was cut to (`window` in `edition/geo/index.json`) the map is hatched: the store does not
+know land from water there, and drawn plain it would be sea where Siberia goes on.
 
 A declared `frame:` still wins for the one entity selected, that field existing
 to say "look at this box" about exactly this map. **It no longer reaches a
@@ -1268,7 +1291,8 @@ basins under Chukotka are the picture the hierarchy was authored for.
 
 ### The tree is the map's legend
 
-**It runs from the first common ancestor down through every record the map
+**It runs from the container the map has been zoomed out to — close up, the nearest
+that holds the whole selection — down through every record the map
 drew** — the members and the extents nothing else can identify — and it is built
 from the layer construction itself rather than from a second walk of the store,
 because the two would agree today and diverge on the first change to either. A
@@ -1282,7 +1306,13 @@ outline and no villages — and with the tree holding only what was drawn there 
 nowhere left to find one. So the direct children of a selected node are listed
 whether or not the map drew any of them: select a region, read what is in it,
 choose one. Direct children and no deeper, and only under a node the reader
-chose, or the tree would be the whole atlas with the map buried in it.
+chose or a container the map has reached, or the tree would be the whole atlas with the map buried in it.
+
+**Siblings are folded under the container they share, all alike.** One with an outline
+used to be drawn and listed open while the rest went unmentioned, so the Marich, the one
+river basin among some fifty places on the Chukchee Peninsula, stood beside every village there.
+Resting on a folded name lights where it is: it is on the map unpainted, a place as a dot
+and anything larger as its extent.
 
 **Open is the legend; the fold is the offer.** A flat list makes the pane taller
 than the map it explains — you scroll past the names to reach the picture — and
@@ -1300,18 +1330,11 @@ a fold that came back shut every time meant opening the same list once per
 village. It is where you are in a list rather than a decision, so it does not
 outlive the page any more than a scroll position does.
 
-The one control left on a node is **hide** — do not paint this. It used to move
-the frame as well, which is the selection's job now.
+The one control left on a node, in the pinned map alone, is **hide** — do not paint this.
+It used to move the frame as well, which is the selection's job and the zoom's now.
 
-**Hiding re-composes nothing, and that is what the sheet is for.** The map is
-drawn into the union of the per-entity boxes with the `viewBox` opened on the
-frame inside it, and each entity's rectangle travels already in the sheet's
-units. Choosing a frame is then writing one of them into the `viewBox`: nothing
-is re-projected, and the framing rule stays in `compose` in one copy — what
-`map.js` reads is its answer. Since the frame is a union of those same boxes,
-hiding can only tighten it, so a re-frame never wants a ring that was culled as
-off-sheet. Adding and removing compose again, because they change what is drawn
-and not only what is seen.
+**Hiding re-composes nothing**: it is a style rule, and the frame stays where it is. Adding,
+removing and zooming compose again, which takes about ten milliseconds.
 
 **Every path on that map carries the entity it belongs to**, so resting on a
 name anywhere — a `contains` row, a node in the atlas tree, a word in the
@@ -1385,13 +1408,9 @@ it shows the preview and is swallowed, and a second tap on the same link is the
 click. Which it was is read off each tap's `pointerType`, not a media query, since
 a touch-screen laptop has a mouse too.
 
-**That fragment deliberately carries no map**, which is why an entity's page
-composes the entry and the pane rather than putting the map inside the card.
-Both a preview and a card in the stack are read *while* the pane is showing the
-geography, and the same hover that floats the preview is lighting the shape up
-over there — a second copy inside the card would answer a question nothing was
-asking, at a map render per hover. The map button beside an entry's
-name floats no preview at all: its answer is the pane.
+**That fragment carries the place for the entry's map and not the map**, which is composed
+in the page each time the card is shown. The map button beside an entry's
+name floats no preview at all: its answer is the pinned map.
 
 None of it is apparatus: reader view hides `.flag` and flattens `.unsettled`,
 because those are the edition talking about itself, and a preview, a highlight
@@ -2598,7 +2617,7 @@ is not a river.
 
 **An entry with no shape is framed by its members, and the map says so**: no source holds a
 boundary for Chukotka, and a frame is a viewport and no claim. **A node draws what lies beneath
-it**, back to front: land, siblings, members, the parent's outline, the subject, its rivers;
+it**, back to front: sea, land, members, the containers' outlines, the subject, its rivers;
 its members are the nearest descendants that have a shape. Its extent always includes them,
 even where it has a point of its own. An entry with nothing to draw says so, and
 `edition/geo/index.json` records as `absent`, with the reason, what is known to have none.

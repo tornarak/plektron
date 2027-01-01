@@ -2386,11 +2386,8 @@ def _ann_ctx(anns: dict, store: dict, root: Path, base: str = ui.BASE) -> dict:
 @router.get("/entity/{cls}/{slug}")
 @router.get("/partial/entity/{cls}/{slug}")
 def entity(request: Request, cls: str, slug: str):
-    """The entry, and, on a page of its own, its map beside it. Addressed as
-    `addresses.entity` writes it: the identity's colon is a directory.
-
-    **The `/partial/` fragment never carries a map**: the stack and a hover preview are
-    read beside the pane, which is showing one.
+    """The entry, with its own map in it. Addressed as `addresses.entity` writes it: the
+    identity's colon is a directory.
     """
     root = _root(request)
     ident = _ident(f"{cls}:{slug}")
@@ -2401,8 +2398,6 @@ def entity(request: Request, cls: str, slug: str):
     if _partial(request):
         return templates.TemplateResponse(request, "edition/_entity.html", ctx)
     rec = ctx.get("rec")
-    if ctx.get("located"):
-        ctx["map_subject"] = ident
     # Where the entry is mentioned, in the book's own divisions. `None` and not an empty
     # dict where the store holds no such entry: the panel reports a failure to place what
     # it was *asked* to place, and that page makes its own refusal.

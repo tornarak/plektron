@@ -566,8 +566,9 @@ authored facts is wrong and cannot say which.
 **`harness/web/static/js/geomap.js`** — a selection of places composed into an inline SVG
 map, in the page, so a static host draws what a live one does. It is handed the
 store's per-entity facts (`edition_ui.atlas_data`, served as `/geo/atlas.json`) and
-the shapes by id, and owns only what depends on the selection: members joining it,
-the frame and sheet, the layers, pins, the tree, the projection. Equidistant
+the shapes by id, and owns only what depends on the selection and how far out it is zoomed:
+members joining it, the frame, the layers, pins, the tree, the projection. `mapdata.js`
+fetches for both maps, `entrymap.js` is an entry's own and `map.js` the pinned one. Equidistant
 cylindrical with a standard parallel per map, so a lat/lon box is a rectangle. One
 1000-unit `viewBox` on the longer side, which is what lets one decimal place be
 enough at every zoom and keeps a pixel dimension out of it. `render`'s `mark` is
@@ -576,7 +577,7 @@ path carries the entity it belongs to (`owned`), because nothing about a path
 recovers it — and that is what a hover highlights on. Tested under bun.
 
 **`edition_ui.py`** — the reading view's domain layer; its routes are
-`harness/web/edition.py`. Two columns, a stack of entity/lexicon/scan cards under one map pane, the encyclopedia as a tree over the class, and its audit queue. A footnote marker is not a card — it keeps its href and jumps to the note at the foot, which is already on the page. A map is not a card either: there is only ever one *here*, so it is the pane, and clicking a place moves it. A hover *is* a card, fetched early and floated pointer-inert, which is why it never competes with the stack. Serves every page in
+`harness/web/edition.py`. Two columns, a stack of entity/lexicon/scan cards under one map pane, the encyclopedia as a tree over the class, and its audit queue. A footnote marker is not a card — it keeps its href and jumps to the note at the foot, which is already on the page. An entry's card has a map of its own; the pinned map is not a card but the pane, and an entry's map button adds to it. A hover *is* a card, fetched early and floated pointer-inert, which is why it never competes with the stack. Serves every page in
 `tei/`; what is unsettled inside a page is marked span by span, on `@resp`.
 Writes `edition/entities/` on a click without `--commit`, as the other editors
 write their stores, and **rolls a write back if `entity check` fails on the

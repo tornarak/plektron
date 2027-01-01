@@ -36,7 +36,7 @@ W, H = 1200, 630
 #: view, and a preview is seen smaller than a pane.
 PIN_GROW = 1.6
 #: `compose`'s context layers around a single subject, left unpainted.
-UNPAINTED = (".kin", ".parent")
+UNPAINTED = (".parent",)
 #: Maps per screenshot: a sheet `SHEET * H` pixels tall stays well inside what
 #: one Chromium capture holds.
 SHEET = 16
