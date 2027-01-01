@@ -60,3 +60,5 @@ but where they say so.
 - **`doubt`, `as_printed` and `misprint`** are set with `reading set PP-NNN LINE --field doubt --value 'form => what else it may be'`,
   which writes them as the file wants them. In the file each is an object, `{"form": "what else it may be"}`.
 - A letter cited on its own as a sound, `š` or `č`, goes in `resolved` and not in `native`.
+- **`reading sheets --out` needs the whole path**, from `/` down to `jesup/bogoras-mythology/review/PP-NNN/…`: a short one lands outside the book.
+- **A raised dot or other native mark never goes on an English word**: a stray dot beside one is a speck.
