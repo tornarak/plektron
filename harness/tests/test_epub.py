@@ -206,6 +206,14 @@ def test_a_series_that_is_the_title_is_not_said_twice(tmp_path):
     assert _covered(tmp_path, (230, 40), series="A series").tobytes() != plain
 
 
+def test_several_authors_stand_a_line_each(tmp_path):
+    def lines(author: str) -> int:
+        im = _covered(tmp_path, (230, 40), author=author, sub="").convert("L")
+        inked = [min(im.crop((0, y, 1600, y + 1)).tobytes()) < 100 for y in range(1143)]
+        return sum(b and not a for a, b in zip(inked, inked[1:], strict=False))
+    assert lines("HE, HE, HE, HE") == lines("HE") + 3
+
+
 def test_a_covers_paper_and_ink_are_the_reading_views():
     css = (Path(cover.__file__).parents[1] / "web/static/css/edition.css").read_text()
     light = css[:css.index("prefers-color-scheme: dark")]

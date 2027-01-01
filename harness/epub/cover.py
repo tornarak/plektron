@@ -75,7 +75,8 @@ def draw(typst, book: dict, source: Path, crop: list[int] | None = None,
     # A title for each language the file is in: its title page may give the printed one too.
     page = {"names": [[name(n), lang] for n, lang in zip(book["names"], book["langs"],
                                                          strict=False)],
-            "author": said(book["author"]), "sub": said(book["sub"]),
+            # Several authors stand a line each.
+            "author": said(book["author"]).replace(", ", "\n"), "sub": said(book["sub"]),
             # A volume may go by its series and number.
             "series": "" if book["series"] in book["names"] else said(book["series"]), "ground": ground,
             "ink": INK if ground == PAPER else PAPER, "tall": picture.height / SCALE,
