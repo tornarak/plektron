@@ -2,6 +2,7 @@
  "contamination": {
   "blind": true
  },
+ "by": "model:claude-sonnet-5-6",
  "lines": {
   "0": {
    "text": "BOGORAS, CHUKCHEE TEXTS. 19"
@@ -55,7 +56,8 @@
    "text": "ineññiˊunin; iniˊwkwiᵋ, ‘Kuwiˊčɪn qälqäiˊrg̣i!’” — “G̣o, lŭˊmña rɪraqaˊunvɵ?” — 1",
    "native": "ineññiˊunin iniˊwkwiᵋ Kuwiˊčɪn qälqäiˊrg̣i G̣o lŭˊmña rɪraqaˊunvɵ",
    "as_printed": {
-    "qälqäiˊrg̣i": "a dotted i at the end, looked at twice"
+    "qälqäiˊrg̣i": "a dotted i at the end, looked at twice",
+    "iniˊwkwiᵋ": "a second w stands after the k on the scan (the coordinator)"
    },
    "resolved": "ɪ = U+026A | ɵ = U+0275 | ˊ = U+02CA | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | G̣ = G+U+0323 | ᵋ = U+1D4B",
    "second": {
@@ -77,7 +79,8 @@
    "resolved": "ɪ = U+026A | ɵ = U+0275 | ˊ = U+02CA | ä = a+U+0308 | g̣ = g+U+0323 | ᴇ = U+1D07 | ᵋ = U+1D4B",
    "as_printed": {
     "ɪnaaˊlɪk": "ends in k, looked at enlarged",
-    "qäˊti": "stress after ä, none after i"
+    "qäˊti": "stress after ä, none after i",
+    "lɵᵋˊnvɵ": "the first vowel is barred on the scan (the coordinator)"
    },
    "second": {
     "46": {
@@ -193,7 +196,8 @@
    "native": "qaiˊvᴇ qaˊiñun metiˊu rineˊlhɪiᵋ",
    "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ᴇ = U+1D07 | ᵋ = U+1D4B",
    "as_printed": {
-    "qaˊiñun": "plain a, no diaeresis"
+    "qaˊiñun": "plain a, no diaeresis",
+    "rineˊlhɪiᵋ": "an r stands at the head of the word on the scan (the coordinator)"
    },
    "second": {
     "32": {
