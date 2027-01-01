@@ -82,6 +82,13 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
   The recognizer's drafts scored against them: Chukchee 99.80% of characters, English 99.86%, gloss 99.19%; *The Koryak*'s got the
   Chukchee 99.35%. Its mistakes are mostly the dot under a letter.
 - **A number in the margin beside a short row** can fall outside the line's box: 1-035, 1-053, 1-129. `lines box` widens it.
+- **Zones, the whole book** (2027-01-01): all 193 text pages reviewed by DeepSeek for $2.26, none failed. The coordinator looked at
+  every page, the thirty it left alone too. Put right by hand: an empty band on 1-029 and 1-057, a title cut in half on 1-149 and
+  1-151, and a number or a mark outside its line on 1-007, 1-018, 1-035, 1-041, 1-053. `zones check` and `zones doubts` are clean but
+  for one question of the whole book: is *Free Translation.* under a tale's title (1-044) a band of its own? It is zoned as one.
+- **A bowl over `e` or `ᴇ`**: readers key the letter bare and flag the word. Hold such a page back from `reading accept` until the
+  editor rules.
+- **`reading queue --order` lists nothing here**: it knows only books zoned by hand. Read in page order.
 
 ## Waiting on the editor
 
