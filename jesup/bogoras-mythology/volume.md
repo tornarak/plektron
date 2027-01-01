@@ -115,3 +115,14 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
 - **1-096 line 51 has a breve over `a`**, `Ilukăl-Eñeˊr`, clear on the scan; held with the others. 1-094 held for `kᴇ̆l-`.
 - **The sixth batch, 1-086 to 1-101**: one dot missed, 1-101 line 67 `g̣eu`, put right before it went in. Held for a breve: 1-089, 1-094,
   1-101 over `e` or `ᴇ`; 1-096 and 1-097 over `a`, both in `Iluˊkăl-Eñeˊr`.
+- **Every mark tested against the scan by its shape** (2027-01-01, the 116 pages read, by a program that knows neither the draft nor the
+  text). This replaces the count above, whose second witness made the readers' own mistake.
+  - Dot under `g`: 21 typed where none is printed, and 4 left out besides the 3 already found. `G̣` and `ʟ̣`: one wrong in 1,103.
+  - Every free-standing mark (tilde, caron, bowl, stress, raised letter, raised dot, the dot of `i` against `ɪ`): 32,754, no misreading.
+    Not tested: quotation marks, a roof that touches its `e`, about 100 lines too worn to measure, and lines mostly English.
+  - **In the text and wrong, for the editor to confirm.** No dot is printed: 1-024 L18 `ᴇʟɪˊgɪčhä`, 1-025 L26 `qarêmênaiˊ-gŭm`, 1-037 L37
+    `pŭkiˊrgäᵋt`, 1-057 L37 `rɪggeuˊninet` (both), 1-065 L28 `awgêntoyaˊnvuka`, 1-066 L39 `geˊlhɪlinet`, 1-070 L56 `gemñiničuˊlin`, 1-071
+    L78 `geˊlhɪlin`, 1-076 L55 `ᴇʟɪˊgä`, 1-081 L25 `Pŭkiˊrgäᵋt`, 1-087 L35 `tɪgtɪˊg̣ɪt`, 1-091 L22 `geˊtčɪg̣ɪt`, 1-092 L25 `mɪˊg-` and L26
+    `gɪtokalêˊqai`. A dot is printed: 1-045 L19 and L22 `Eg̣eiˊ`, 1-063 L14 `Pläg̣iˊ`.
+  - Put right before they went in: 1-059, 1-094, 1-103, 1-107, 1-114, 1-115, 1-118.
+- **1-109 line 22** prints a raised `3` for `ᵋ`, `res˙qiˊwkwi³`: kept, and marked a misprint. Held for a breve: 1-103 (`ᴇ`), 1-116 (`ᴇ` and `a`).

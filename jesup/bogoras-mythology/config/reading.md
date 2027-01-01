@@ -64,3 +64,6 @@ but where they say so.
 - **A raised dot or other native mark never goes on an English word**: a stray dot beside one is a speck.
 - **A bowl over an `a`** (1-096, `Ilukal-Eñeˊr`) goes as one over `e` does: the letter bare, and the `doubt` "a bowl over the a".
 - **`as_printed` on a word broken over a line end** is keyed on the two halves joined, without the line-end hyphen, as `reading check` names it. The form the line itself prints does not clear it.
+- **The printer often leaves the dot off a `g`**: 3 or 4 in 100 stand bare in native words. Readers typed the dot the word usually has at 21 of these
+  places in 116 pages, and left out 7 that are there (counted 2027-01-01). The draft makes the same mistake, so its agreement proves
+  nothing. Look under every `g`, `G` and `ʟ`, and key the dot only where you see it.
