@@ -13,6 +13,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 import pytest
+from conftest import write_zones
 from markupsafe import escape
 from test_entities import entry
 
@@ -175,6 +176,62 @@ def test_a_quotation_the_turn_cut_is_one_quotation_again(tmp_path, resp):
     assert cut.text_content().endswith(" to the island.")
     assert after.text_content() == "“After four years"
     assert len(chapter("<!-- opens: indented --><p>Another.</p>")) == 2
+
+
+@pytest.mark.parametrize("before,after,ref,links", [
+    ("Reindeer", "Chukchee", "people:reindeer-chukchi", ["Reindeer Chukchee"]),
+    # Another entry; a word between; and two whole names side by side.
+    ("Reindeer", "Chukchee", "people:chukchi", ["Reindeer", "Chukchee"]),
+    ("Reindeer", "and Chukchee", "people:reindeer-chukchi", ["Reindeer", "Chukchee"]),
+    ("Chaucu", "chaucu", "people:reindeer-chukchi", ["Chaucu", "chaucu"])])
+def test_a_name_the_turn_parted_is_one_link(tmp_path, before, after, ref, links):
+    """3-133 to 3-134. The mark holds links, so it stands after the name and not in it."""
+    from lxml import html as LH
+
+    from harness.page_names import Name
+    from harness.web import edition
+
+    def link(text: str, to: str) -> str:
+        *lead, name = text.split()
+        return f'{" ".join([*lead, ""])}<rs ref="{to}" resp="#mz">{name}</rs>'
+
+    docs = [render(tmp_path, f'<p part="I">Among the {link(before, "people:reindeer-chukchi")}</p>'),
+            render(tmp_path, f'<p part="F">{link(after, ref)}, in all cases.</p>')]
+    store = {"people:reindeer-chukchi": {"canonical": "Reindeer Chukchi", "aliases": [
+        {"form": "Reindeer Chukchee"}, {"form": "Chaucu"}]},
+        "people:chukchi": {"canonical": "Chukchi", "aliases": []}}
+    [p] = LH.fragment_fromstring(edition._chapter_body([
+        {"kind": "text", "ref": r, "name": Name("", r, r, ""), "doc": d}
+        for r, d in zip(("1-021", "1-022"), docs, strict=True)], store),
+        create_parent="div").findall("p")
+    assert [a.text_content() for a in p.find_class("ent")] == links
+    [mark] = p.find_class("leaf-at")
+    assert not any(e.tag == "a" for e in mark.iterancestors())
+    said = re.sub(r"\[[^]]*\]", "", p.text_content())
+    assert " ".join(said.split()) == f"Among the {before} {after}, in all cases."
+
+
+def test_notices_of_untranscribed_lines_in_a_row_are_one(tmp_path):
+    """A tale of the 1900 *Materials* has one a leaf, over a paragraph every turn cut."""
+    from harness.page_names import Name
+    from harness.web import edition
+
+    def leaf(ref: str, n: int, part: str, lines: int, why: str = "not transcribed") -> dict:
+        doc = render(tmp_path, f'<gap reason="{why}" unit="line" quantity="{lines}"/>'
+                               f'<p part="{part}">Tale {n}</p>')
+        doc["html"] = doc["html"].replace('data-scan="1-021"', f'data-scan="{ref}"')
+        return {"kind": "text", "ref": ref, "name": Name(str(n), f"p. {n}", ref, ""), "doc": doc}
+
+    body = edition._chapter_body([leaf("1-021", 7, "I", 12), leaf("1-022", 8, "M", 19),
+                                  leaf("1-023", 9, "F", 3)])
+    assert body.count('class="gap"') == 1
+    assert "34 printed lines not transcribed here" in body
+    for said in ("p. 7</a>", "p. 8</a>", "p. 9</a>"):
+        assert said in body
+    # Two that say different things stay two, and a lone one keeps its own words.
+    body = edition._chapter_body([leaf("1-021", 7, "I", 12),
+                                  leaf("1-022", 8, "F", 19, "illegible")])
+    assert body.count('class="gap"') == 2 and body.count("see the scan</a>") == 2
 
 
 @pytest.mark.parametrize("tag,one,two", [
@@ -990,6 +1047,19 @@ def test_the_sidebar_ships_its_switch_with_the_contents_shut(server):
         assert f"<label for='{state}' id='{fringe}'" in body
     assert "id='side-tabs'" not in body
     assert "id='map-pane' hidden" in body and "id='stack'" in body
+
+
+@pytest.mark.parametrize("url", ["/page/1-021", "/entities", "/atlas"])
+def test_the_sheets_bar_is_a_shut_button_in_front_of_the_column(server, url):
+    """On a narrow screen the bar is all that shows at first, on a list as on a page. The
+    stylesheet hides what follows it while `aria-expanded` says false."""
+    base, root = server
+    _toc(root)
+    body = get(base + url)
+    bar = re.search(r"<button [^>]*id='side-bar'[^>]*>", body)
+    assert bar and "aria-expanded='false'" in bar.group(0)
+    assert "aria-controls='side-col'" in bar.group(0)
+    assert body.index("id='secondary'") < bar.start() < body.index("id='side-col'")
 
 
 def test_the_contents_panel_opens_the_division_holding_this_page(server):
@@ -2097,6 +2167,20 @@ def test_two_texts_notes_on_one_leaf_each_keep_their_ids(tmp_path):
     assert render(tmp_path, notes(4) + notes(5))["html"].count('id="c-1"') == 2
 
 
+
+def test_a_note_below_either_half_of_a_cut_paragraph_is_kept():
+    """1-399, 1-403 and 1-431: three of the editor's notes were on no tale's page."""
+    from lxml import html as LH
+
+    from harness.web import edition
+    a, b = (LH.fragment_fromstring(
+        f'<div class="tr"><p class="en">{n} one.</p><div class="inotes"><p>On {n}.</p></div>'
+        f'<p class="en">{n} two.</p><p class="src">{n} src.</p></div>') for n in ("A", "B"))
+    edition._join_translated(a, b, '<span class="leaf-at">[2]</span>')
+    assert [" ".join(k.text_content().split()) for k in a] == [
+        "A one.", "On A.", "A two.[2] B one.", "On B.", "B two.", "A src.[2] B src."]
+
+
 def test_a_commentary_note_the_turn_cut_is_one_note_again():
     """Note 11 runs from 1-083 onto 1-084, the second half with no label and
     `opens-continued`. English joins English and source joins source; a note never joins
@@ -2140,6 +2224,68 @@ def test_a_words_card_links_the_words_its_meaning_names_and_says_its_languages(s
     assert re.search(rf"a bay by <a class='tier1 lex'\s+data-key='{to}'\s+href='[^']+'>{to}</a>’s spit",
                      card)
     assert "Chukchi" in card and "Koryak" in card and "several" not in card
+
+
+def _phrased(root: Path) -> tuple[str, str, str]:
+    """A phrase the book sets across a line end, with a row, one of its words known only from
+    it; and the same page's other phrase, which the dictionary has no row for."""
+    phrase, one, two = (unicodedata.normalize("NFD", f)
+                        for f in ("Qoˊrên vaˊɪrg̣ɪn", "Qoˊrên", "vaˊɪrg̣ɪn"))
+    _gt(root, "1-022", ["they call it Qoˊrên", "vaˊɪrg̣ɪn in their songs"])
+    write_zones(root, "1-022", [("MainZone-P", 280, 480)], x0=300, x1=2300)
+    ruled(root, "dictionary", f"{phrase} | | the Reindeer Being |", f"{one} | | reindeer |",
+          f"{two} | | | a word of {phrase}")
+    ruled(root, "language", f"{phrase} | ckt", f"{one} | ckt", f"{two} | ckt")
+    f = '<foreign xml:lang="ckt" resp="#llm">{}</foreign>'.format
+    page(root, "1-022", f'<p>call it <phr resp="#llm">{f(one)}\n{f(two)}</phr> in '
+                        f'<phr resp="#llm">{f(two)} {f(one)}</phr></p>')
+    return phrase, one, two
+
+
+def test_a_phrase_has_a_card_with_its_meaning_pages_lines_and_words(server):
+    base, root = server
+    phrase, one, two = _phrased(root)
+    card = get(base + "/partial" + lex(phrase))
+    assert f"<h4 lang='ckt' class='tier1'>{phrase}</h4>" in card
+    assert "“the Reindeer Being”" in card and "Chukchi" in card
+    assert "1-022" in card.split("on <a")[1]
+    assert f"<span>they call it {one} / {two} in their songs</span>" in card
+    for w in (one, two):
+        assert f"href='{base}{lex(w)}'>{w}</a>" in card
+    assert get(base + lex(phrase)) and get(base + lex(phrase) + "/speech.wav")
+
+
+def test_a_words_card_leads_to_the_phrase_it_is_in_once(server):
+    base, root = server
+    phrase, one, two = _phrased(root)
+    for w in (one, two):
+        card = get(base + "/partial" + lex(w))
+        assert card.count(f"href='{base}{lex(phrase)}'") == 1, w
+    assert "in the phrase" in get(base + "/partial" + lex(one))
+
+
+def test_the_index_leads_to_a_phrase_and_does_not_count_it(server):
+    base, root = server
+    phrase, *_ = _phrased(root)
+    got = get(base + "/lexicon")
+    assert got.count(f"href='{base}{lex(phrase)}'") == 1
+    assert "2 words · 2 forms" in got
+
+
+def test_a_phrase_the_dictionary_has_no_row_for_has_no_card(server):
+    base, root = server
+    _phrase, one, two = _phrased(root)
+    assert _client().get(base + lex(f"{two} {one}")).status_code == 404
+
+
+def test_a_phrase_with_another_forms_hash_is_refused(server, monkeypatch):
+    from harness.web import stores
+    _base, root = server
+    phrase, one, _two = _phrased(root)
+    was = addresses.form_hash
+    monkeypatch.setattr(addresses, "form_hash", lambda f: was(one if f == phrase else f))
+    with pytest.raises(stores.AddressCollision):
+        stores.lexicon_addresses(root)
 
 
 def test_a_site_with_a_mark_is_a_button_and_the_rest_are_lines():

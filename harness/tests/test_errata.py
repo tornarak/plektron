@@ -7,6 +7,7 @@ it in `<corr>` at the row's rank, which `validate` re-derives.
 from __future__ import annotations
 
 import json
+import unicodedata
 from pathlib import Path
 
 import pytest
@@ -343,6 +344,36 @@ def test_the_editor_may_set_right_what_stands_beside_a_native_word(
     ctx = {"page_ref": "1-021", "root": str(tmp_path)}
     assert not [e for e in validate(page, ctx).errors
                 if "ERRATA" in e or "PROVENANCE" in e or "foreign" in e]
+
+
+def test_a_native_word_the_print_sets_with_a_space_is_put_together(tmp_path):
+    """`Eˊrmeč ɪn` for `Eˊrmečɪn` (3-134): one word, in the language of the whole one."""
+    from harness.text import Book
+    ids = _page(tmp_path, [("MainZone-P", lines_at(["the tale (Eˊrmeč ɪn tɪˊmyo) is old."]))])
+    _rule(tmp_path, ids[0], printed="Eˊrmeč ɪn", corrected="Eˊrmečɪn", by="ed")
+    ruled(tmp_path, "language", "Eˊrmečɪn | ckt")
+    doc, rep = gen.build("1-021", tmp_path)
+    assert rep["errata"] == 1
+    assert ('</sic><corr resp="#gt"><foreign xml:lang="ckt" resp="#llm">Eˊrmečɪn'
+            '</foreign></corr></choice>') in unicodedata.normalize("NFC", doc)
+    assert unicodedata.normalize("NFD", "(Eˊrmečɪn") in [w["text"] for _, ws in Book(tmp_path).by_line("1-021") for w in ws]
+    page = tmp_path / "tei" / "chukchi-1-021.xml"
+    page.parent.mkdir(exist_ok=True)
+    page.write_text(doc, encoding="utf-8")
+    from harness.validate import validate
+    assert not [e for e in validate(page, {"page_ref": "1-021", "root": str(tmp_path)}).errors
+                if "ERRATA" in e or "PROVENANCE" in e or "rme" in e]
+
+
+@pytest.mark.parametrize("by, printed, corrected", [
+    ("model:x", "Eˊrmeč ɪn", "Eˊrmečɪn"),           # a model's, though no letter changes
+    ("ed", "Eˊrmeč ɪn", "Eˊrmečin"),                # a letter changed with the space
+])
+def test_only_the_editor_puts_a_native_word_together_and_as_printed(
+        tmp_path, by, printed, corrected):
+    ids = _page(tmp_path, [("MainZone-P", lines_at(["the tale (Eˊrmeč ɪn tɪˊmyo) is old."]))])
+    _rule(tmp_path, ids[0], printed=printed, corrected=corrected, by=by)
+    assert gen.build("1-021", tmp_path)[1]["errata"] == 0
 
 
 @pytest.mark.parametrize("by, printed, corrected", [

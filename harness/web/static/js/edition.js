@@ -35,7 +35,10 @@ const MAP_READY = document.querySelector('[data-atlas]')
    server-rendered, and the switch and the fringes are a checkbox and two radios the
    stylesheet reads. The script adds the memory of them for the sitting, the header link
    and the margin as ways to the contents, waking the column when something arrives in
-   it, and scrolling the mark into view. A page may have no column. */
+   it, and scrolling the mark into view. A page may have no column.
+
+   On a narrow screen the column is a sheet at the foot of the window, which a button
+   opens and shuts; that, and what its bar says, are the script's. */
 const SIDEBAR = (() => {
 const ROOT = document.documentElement;
 const SECONDARY = document.getElementById('secondary');
@@ -128,10 +131,20 @@ function onContentsChange() {
     if (wasEmpty && !now && ROOT.classList.contains('side-dismissed')) setSidebar(true);
     if (!wasEmpty && now && !asked()) letSidebarIdle();
   }
+  /* The sheet does the same on every view: nothing of it is over a list until something
+     is asked for, so a fixed column is no exception. */
+  if (loaded && NARROW.matches) {
+    if (wasEmpty && !now) setSheet(true);
+    if (!wasEmpty && now && !asked()) setSheet(false);
+  }
   wasEmpty = now;
   render();
 }
-if (STACK_EL) new MutationObserver(onContentsChange).observe(STACK_EL, {childList: true});
+if (STACK_EL) new MutationObserver(moves => {
+  onContentsChange();
+  const came = moves.flatMap(m => [...m.addedNodes]).pop();
+  if (loaded && NARROW.matches) follow(came);
+}).observe(STACK_EL, {childList: true});
 if (PANE_EL) new MutationObserver(onContentsChange)
   .observe(PANE_EL, {attributes: true, attributeFilter: ['hidden']});
 /* And not until the map has repainted the sitting's selection, which comes after a fetch
@@ -139,6 +152,70 @@ if (PANE_EL) new MutationObserver(onContentsChange)
 Promise.all([new Promise(r => window.addEventListener('load', r)),
              MAP_READY.then(() => window.MAP?.restored)])
   .then(() => { loaded = true; });
+
+/* ---------------------------------------------------------- the sheet */
+
+/* `edition.css`'s own width. The state is the bar's `aria-expanded` and is not
+   remembered, as the column's is: a page arrives with its text in sight, and the sitting's
+   memory of a column beside the text says nothing about one over it. */
+const NARROW = matchMedia('(max-width:880px)');
+const SHEET_BAR = document.getElementById('side-bar');
+const HOLDS = document.getElementById('side-holds');
+const SIDE_BODY = document.getElementById('side-body');
+
+const sheetUp = () => !!SHEET_BAR && SHEET_BAR.getAttribute('aria-expanded') === 'true';
+function setSheet(up) {
+  if (!SHEET_BAR) return;
+  SHEET_BAR.setAttribute('aria-expanded', up);
+  render();
+}
+if (SHEET_BAR) SHEET_BAR.addEventListener('click', () => setSheet(!sheetUp()));
+
+/* What pressing the bar shows, the contents covering the rest as in the panels below. */
+function sayHolds() {
+  if (!HOLDS) return;
+  const cards = STACK_EL ? STACK_EL.children.length : 0;
+  const held = [PANE_EL && !PANE_EL.hidden && 'Map',
+                cards && `${cards} ${cards === 1 ? 'card' : 'cards'}`].filter(Boolean);
+  HOLDS.textContent = PANELS.contents && (asked() || empty()) ? 'Contents' : held.join(' · ');
+}
+
+/* **The sheet stands at the top of the card that came**, and goes on doing so while the
+   card fills: it arrives empty, and its text and pictures follow. Until the reader scrolls
+   the sheet or presses anything in it. */
+let newest = null;
+const filling = new ResizeObserver(() => {
+  if (newest && newest.isConnected && NARROW.matches)
+    SIDE_BODY.scrollTop += newest.getBoundingClientRect().top
+                         - SIDE_BODY.getBoundingClientRect().top;
+});
+function follow(card) {
+  filling.disconnect();
+  newest = card || null;
+  if (newest) filling.observe(newest);
+}
+if (SIDE_BODY) for (const act of ['pointerdown', 'wheel', 'keydown'])
+  SIDE_BODY.addEventListener(act, () => follow(null), {passive: true});
+
+/* An entry's map button puts its place on the map or takes it off. Off a map out of sight,
+   the press would seem to do nothing, so there it shows the map instead. Capture, to come
+   before `map.js`. */
+if (SECONDARY) document.addEventListener('click', ev => {
+  const m = ev.target.closest('a.mapref[data-ref]');
+  if (!m || !NARROW.matches || sheetUp() || !PANE_EL || PANE_EL.hidden) return;
+  const on = PANE_EL.querySelector('.drawn')?.dataset.sel || '';
+  if (on.split(/\s+/).includes(m.dataset.ref)) { ev.preventDefault(); ev.stopPropagation(); }
+  follow(null);
+  setSheet(true);
+  SIDE_BODY.scrollTop = 0;
+}, true);
+
+/* A link out of the sheet to a place on this page: the sheet gets out of its way. */
+if (SECONDARY) document.addEventListener('click', ev => {
+  const a = NARROW.matches && ev.target.closest('#secondary a[href]');
+  if (a && a.hash && a.pathname === location.pathname && a.origin === location.origin)
+    setSheet(false);
+});
 
 /* ---------------------------------------------------------- the panels */
 
@@ -164,6 +241,7 @@ function render() {
     if (here) here.scrollIntoView({block: 'nearest'});
   }
   wasShowing = now;
+  sayHolds();
 }
 
 function showPanel(name) {
@@ -178,6 +256,11 @@ function showPanel(name) {
 /* The header link. An empty column shows only the contents, so there the link opens the
    column or puts it away. */
 function flip() {
+  if (NARROW.matches) {
+    const reading = sheetUp() && contentsShowing();
+    showPanel(reading ? 'entities' : 'contents');
+    return setSheet(!reading);
+  }
   if (!sidebarShowing()) return showPanel('contents');
   if (empty()) { showPanel('entities'); return letSidebarIdle(); }
   showPanel(asked() ? 'entities' : 'contents');
@@ -195,11 +278,11 @@ if (TOC_LINK && PANELS.contents) {
 /* **The empty paper left of the text opens the contents**, on a click that lands on
    nothing else. Asking for `main` excludes every overlay, such as the lightbox's
    backdrop: they are appended to the body, and the position test alone would take
-   them. */
+   them. A narrow screen has no such paper, only an edge a thumb rests on. */
 const PRIMARY = document.getElementById('primary');
 if (PRIMARY && PANELS.contents) {
   document.addEventListener('click', ev => {
-    if (!ev.target.closest('main')) return;
+    if (NARROW.matches || !ev.target.closest('main')) return;
     if (ev.target.closest('a, button, input, select, textarea, label, img, '
                           + 'figure, #secondary, #bar, .card, .notepop')) return;
     const r = PRIMARY.getBoundingClientRect();
@@ -215,7 +298,6 @@ if (PRIMARY && PANELS.contents) {
    A heading counts once it has risen past the top third of the window. The row is
    marked with every row that holds it, and the server's own marks are never taken
    off. */
-const SIDE_BODY = document.getElementById('side-body');
 const TRACKED = PANELS.contents && PRIMARY
   ? [...PANELS.contents.querySelectorAll('li[data-toc]')]
       .map(li => [li, document.getElementById(li.dataset.toc)])
@@ -265,6 +347,14 @@ render();
 return {show(name) {
   if (ROOT.classList.contains('side-dismissed')) setSidebar(true);
   showPanel(name);
+  if (!NARROW.matches || !SECONDARY) return;
+  /* At its top, where the map is, until a card comes. With nothing in it yet it opens as
+     that arrives (`onContentsChange`), and not first on the contents: and the reader has
+     asked, whether or not the page has done loading. */
+  loaded = true;
+  follow(null);
+  SIDE_BODY.scrollTop = 0;
+  if (!empty()) setSheet(true);
 }};
 })();
 
@@ -701,10 +791,15 @@ const openYouTube = (embed, title) =>
 const openLexicon = (key, href) =>
   fill('lex:' + key, window.CARDS.partialOf(href), key);
 
-/* One leaf's scan, named by whatever carries `data-scan`. */
-function openScan(ref) {
-  const id = 'scan:' + ref;
-  push(id, () => card(id, 'The scan', ref,
+/* One leaf's scan, named by whatever carries `data-scan`, under its page's number, which
+   links back to the page (to its mark where this view holds it), and the scan's own. A pinned card is rebuilt from the ref alone, so the page's
+   name is looked for among the marks too. */
+function openScan(ref, said) {
+  const id = 'scan:' + ref, leaf = 'leaf-' + ref;
+  said = said || document.querySelector(`[data-scan="${CSS.escape(ref)}"][data-said]`)?.dataset.said;
+  const at = document.getElementById(leaf) ? '#' + leaf : `${B}/page/${ref}`;
+  push(id, () => card(id, 'The scan',
+    said ? `<a href="${at}">${said}</a> · scan ${ref}` : `<a href="${at}">scan ${ref}</a>`,
     `<div class="crop"><a class="pic" href="${B}/page/${ref}.png" target="_blank"
         rel="noopener"><img src="${B}/page/${ref}.png" style="position:static;width:100%"
         alt="scan ${ref}"></a></div>`));
@@ -1008,7 +1103,7 @@ document.addEventListener('click', ev => {
   if (scan && !(ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey)) {
     ev.preventDefault();
     SIDEBAR.show('entities');
-    openScan(scan.dataset.scan);
+    openScan(scan.dataset.scan, scan.dataset.said);
     return;
   }
   const a = ev.target.closest('a.ent');

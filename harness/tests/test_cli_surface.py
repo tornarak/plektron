@@ -286,6 +286,8 @@ SINGLE_REF_OK = {
         "LINE names one line of one page, and the answer is about that line",
     ("ruling", "note"):
         "--after is words of one block of one page, and the note is set below it",
+    ("ruling", "see"):
+        "--after is words of one block of one page, and the line is set below it",
     ("reading", "context"):
         "the payload is one page's collation prompt, built to hand to one model "
         "for one page; a merged stream is not consumable by what it exists for",

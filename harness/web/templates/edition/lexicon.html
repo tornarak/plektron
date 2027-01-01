@@ -11,7 +11,8 @@
 <li class='w'>{{ link(w) }}
   {%- if w.tongues %} <span class='pill'>{{ w.tongues | join(", ") }}</span>{% endif %}
   {%- if w.means %} <span class='means'>{{ w.means }}</span>
-  {%- elif w.within %} <span class='means dim'>in <span class='tier1'>{{ w.within }}</span></span>
+  {%- elif w.within %} <span class='means dim'>in {% for text, to in w.within %}{% if to %}<a class='tier1 lex'
+    data-key='{{ to }}' href='{{ base }}/{{ addr.lexicon(to) }}'>{{ text }}</a>{% else %}<span class='tier1'>{{ text }}</span>{% endif %}{% endfor %}</span>
   {%- elif w.names %} <span class='means'>{% for n in w.names %}<a class='ent node' data-ref='{{ n.id }}'
     href='{{ base }}/{{ addr.entity(n.id) }}'>{{ n.title }}</a> <span class='pill'>{{ n.cls }}</span>{{ " or " if not loop.last }}{% endfor %}</span>{% endif %}
   {%- if w.proposed and not static %} <span class='pill'>proposed</span>{% endif %}
@@ -22,6 +23,7 @@
 {% include "edition/_sidebar.html" %}
 <div id='primary'>
 <h1 class='visually-hidden'>Lexicon</h1>
+<p class='draft-note'>This lexicon was assembled by language models. No person has checked what it says the words mean.</p>
 {% include "edition/_filter.html" %}
 <ul class='tree glossary'>
 {% for g in groups %}
@@ -31,8 +33,6 @@
 {% else %}{% for w in l.words %}{{ word(w) }}{% endfor %}{% endif %}{% endfor %}</ul></li>
 {% endfor %}
 </ul>
-<p class='meta'>What a word means here is a model's reading of the book, which nobody has checked. A
-word's card has the whole of it, and every page the word is on.</p>
 </div>
 {% endblock %}
 

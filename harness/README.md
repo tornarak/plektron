@@ -522,7 +522,9 @@ text's own prose is put, a row of the dictionary found by any of its endings.
 **`editorial.py`** — the editor's short notes, the `editorial_note` rulings: each on a
 block of any book, after words of it or of its English, laid in when the page is drawn and
 ranked as the rulings are. One whose words are gone sets at the block's end, and `ruling
-check` lists it (`lost`). `ruling note` writes one.
+check` lists it (`lost`). `ruling note` writes one. **`see_also.py`** is its sibling: a line
+that leads to a section or a page of any book of the workspace, its words read off that book as
+the page is drawn. `ruling see` writes one.
 
 **`english_text.py`** — a block's English cut into its pieces: its names, native words,
 note marks and short notes. The reading view and the joined book each set what it gives,

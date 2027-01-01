@@ -29,6 +29,9 @@ def nfd(s: str) -> str:
     ("Чукотскій", "chukotskii"),                 # pre-reform Russian, romanized
     ("дѣланіи", "delanii"),                       # ѣ and і read
     ("заговоръ", "zagovor"),                      # the hard sign dropped
+    ("melђy-taӈӄыт", "melgy-tanqyt"),             # the 1900 notation's own letters
+    ("Ђа́јмыч", "gaimych"),
+    ("mᴜk", "muk"),
     ("□□", ""),                                   # nothing to read
 ])
 def test_a_stem_is_the_form_read_in_ascii(form, stem):
@@ -102,3 +105,12 @@ def test_no_two_attested_forms_share_a_hash():
     assert len(forms) > 1000
     assert A.collisions(forms) == {}
     assert all(A.is_safe(A.lexicon(f)) for f in forms)
+
+
+@pytest.mark.parametrize("book", ["bogoras-chukchee", "bogoras-materials", "bogoras-eskimo"])
+def test_no_ruled_phrase_shares_a_hash_with_a_form(book):
+    """A phrase has a card among the forms', at an address made the same way."""
+    from harness.rulings import dictionary, is_phrase
+    rows = dictionary(TEXT.parent / book)
+    assert A.collisions(rows) == {}
+    assert all(A.is_safe(A.lexicon(f)) for f in rows if is_phrase(f))

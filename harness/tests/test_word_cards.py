@@ -6,7 +6,7 @@ import unicodedata
 import pytest
 
 from harness.rulings import Meaning, gloss_line, in_quotes
-from harness.word_cards import parts, reading, tongues
+from harness.word_cards import parts, reading, tongues, words_of
 
 
 def _n(s: str) -> str:
@@ -69,6 +69,11 @@ def test_an_english_word_is_never_taken_for_a_native_one():
 
 def test_a_word_does_not_lead_to_its_own_card():
     assert _linked("as keˊlᴇ is", KELE) == []
+
+
+def test_a_phrases_words_lead_to_their_cards_even_in_plain_letters():
+    """Nothing in a phrase is English, so `a` is the native word, unlike in a meaning."""
+    assert words_of(f"{KELE}, a vai {KELE}!", CARDED) == [(KELE, KELE), ("a", "a"), ("vai", "")]
 
 
 def test_several_languages_are_said_by_name():

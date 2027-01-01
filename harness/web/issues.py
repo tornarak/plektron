@@ -51,7 +51,10 @@ def _href(root: Path, base: str, x: dict) -> str:
         return f"{base}/{addresses.annotation(x['target'])}"
     if x["on"] == "word":
         return f"{base}/{addresses.lexicon(x['target'])}"
-    run = stores.run_for(root, x["ref"])
+    from .edition import _shared_parts, run_with
+    # On a page several runs share, the one that shows its words.
+    run = (run_with(_shared_parts(x["ref"], root), f"{x['before']} {x['quote']} {x['after']}")
+           or stores.run_for(root, x["ref"]))
     return f"{base}{apparatus.run_url(run) if run else '/page/' + x['ref']}#issue-{x['id']}"
 
 

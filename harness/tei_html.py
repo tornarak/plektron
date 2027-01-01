@@ -1361,6 +1361,13 @@ class Renderer:
         return "".join(out)
 
     def _hold(self, p) -> None:
+        if p.kind.startswith("See"):
+            # Where it leads is another book's to say: `web.stores.render` puts the words in.
+            proposed = (' proposed" title="A link a model proposed, not yet the editor\'s'
+                        if p.kind == "See?" else "")
+            self.held_notes.append(f'<span class="inote see{proposed}" '
+                                   f'data-see="{escape(p.text)}"></span>')
+            return
         cls, who, title = {
             "Tr.": ("tn", "Tr.", "The translator's note — a model's, as the English is"),
             "Ed.": ("ed", "Ed.", "The editor's note"),
@@ -1449,7 +1456,9 @@ class Renderer:
         lines = (("a printed column" if unit == "column" and n == "1"
                   else f"{n} printed {unit}{'' if n == '1' else 's'}") if n
                  else "printed text")
-        return (f'<p class="gap"><span class="gap-what">{escape(lines.capitalize())} '
+        # The numbers, for the chapter view, which makes one notice of several in a row.
+        return (f'<p class="gap" data-n="{escape(n)}" data-unit="{unit}" data-why="{escape(what)}">'
+                f'<span class="gap-what">{escape(lines.capitalize())} '
                 f'{escape(what)} here</span> — <a href="#" data-scan="{escape(self.ref)}">'
                 f'see the scan</a></p>')
 
@@ -1833,10 +1842,10 @@ def render(path: Path, titles: dict[str, dict] | None = None,
         "figures": r.figures,
         "figrefs": r.figrefs,
         "folio": (pb.get("n") if pb is not None else None),
-        # Blocks set with their English: what puts the translation's notice
         # The page's last list, table or quotation goes on over the turn (`@next`, which
         # `generate` writes): the chapter view joins it to the next page's first.
         "runs_on": _runs_on(body),
+        # Blocks set with their English: what puts the translation's notice
         # on a view, which carries it exactly where it shows a translation.
         "translated": r.translated_n,
         # The page's text is a model's reading nobody has reviewed (`readings`).

@@ -61,6 +61,14 @@ def parts(words: str, form: str, carded: Set[str]) -> list[tuple[str, str]]:
     return [p for p in [*out, (words[at:], "")] if p[0]]
 
 
+def words_of(phrase: str, carded: Set[str]) -> list[tuple[str, str]]:
+    """A phrase's words, each once: `(the word, the form whose card it leads to, or "")`.
+    Every word of it is native, so one in plain letters leads to its card too."""
+    from .detectors import EDGE_PUNCT
+    words = dict.fromkeys(w.strip(EDGE_PUNCT) for w in phrase.split())
+    return [(w, w if w in carded else "") for w in words if w]
+
+
 def tongues(said: Iterable[str], ruled: str) -> list[str]:
     """The languages a form is of. **A page's tag holds one code**, so it says `mul` for a
     word of several, and the ruling (`ruled`, its codes) says which. `mul` is left only for

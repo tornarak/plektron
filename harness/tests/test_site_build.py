@@ -83,6 +83,9 @@ def test_both_texts_are_written_and_the_landing_page_links_both(repo, tmp_path):
     html = (tmp_path / "out" / "index.html").read_text(encoding="utf-8")
     assert "<h1>Above</h1>" in html and "A Series" in html
     assert 'href="/ws/text-one/"' in html and 'href="/ws/text-two/"' in html
+    # The workspace's own address leads to its place on the landing page.
+    assert '<section id="ws">' in html
+    assert "url=/#ws'" in (tmp_path / "out" / "ws" / "index.html").read_text(encoding="utf-8")
     assert (tmp_path / "out" / ONE / "page" / "1-021" / "index.html").is_file()
     assert (tmp_path / "out" / TWO / "page" / "1-022" / "index.html").is_file()
     assert (tmp_path / "out" / "static" / "css" / "edition.css").is_file()

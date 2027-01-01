@@ -210,8 +210,8 @@ def fragments(toc: list[dict]) -> tuple[dict[str, str], list[dict]]:
     """`({toc id: fragment}, collisions)` — the id each heading carries in the HTML.
 
     A chapter's fragment is its `heading`, and anything else's is its title's. **Unique
-    across the whole ToC**, because a chapter page renders its neighbour's tail, so any
-    two of them can share a document.
+    across the whole ToC**, because a page with no run renders whatever headings its leaf
+    holds, so any two of them can share a document.
 
     **A collision is resolved by structure, never by order.** Every entry of a colliding
     group climbs one ancestor together, prefixing that ancestor's own title slug (a
@@ -258,15 +258,14 @@ def fragments(toc: list[dict]) -> tuple[dict[str, str], list[dict]]:
 
 
 def neighbours(root: Path, cid: str) -> tuple[dict | None, dict | None]:
-    """The chapters the ToC sets either side of this one, each `{id, title, url,
-    heading}`, the last its heading's fragment.
+    """The chapters the ToC sets either side of this one, each `{id, title, title_en}`.
 
     **The ToC's and not the next run's**, and a neighbour may have no run: the list of
     derived chapters closes over a gap, so its neighbour could be a chapter further off.
     """
     from .layout import lang
     prose = lang(Path(root))
-    order = [{"id": e["id"], "url": url(e), "heading": heading(e),
+    order = [{"id": e["id"],
               # The ToC's English where it has one, numbered as the run's is.
               **dict(zip(("title", "title_en"), titles(e, prose), strict=True))}
              for e in _in_toc(Path(root))]

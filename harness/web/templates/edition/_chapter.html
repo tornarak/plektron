@@ -14,19 +14,17 @@
 <span class='leaf-at'>{% if l.folio %}<span role='doc-pagebreak' id='{{ l.folio_anchor }}'
    aria-label='{{ l.folio }}'></span>{% endif
    %}<a class='leaf-mark' id='{{ l.anchor }}' href='#{{ l.anchor }}'
-   title='{{ l.name.scan }}'>[{{ l.name.n or l.name.said }}]</a><a class='leaf-scan' data-scan='{{ l.ref }}' href='{{ l.scan }}'
-   target='_blank' rel='noopener' title='the scan of {{ l.name.said }}'>🗗</a></span>
+   title='{{ l.name.scan }}'>[{{ l.name.n or l.name.said }}]</a><a class='leaf-scan' data-scan='{{ l.ref }}' data-said='{{ l.name.said }}' href='{{ l.scan }}'
+   target='_blank' rel='noopener' title='the scan of {{ l.name.said }}'
+   aria-label='the scan of {{ l.name.said }}'><span class='scan-icon'></span></a></span>
 {%- endmacro %}
 
-{# The part of a shared leaf that is the neighbouring chapter's: kept, greyed, and a link
-   there. The label is the link and not the block, since anchors do not nest. A neighbour
-   served a leaf at a time has no page to link to. #}
-{% macro other(html, l, where) %}
+{# The part of a shared leaf that is a neighbouring chapter's with no run of its own, which
+   would show it: kept here, greyed, under its title. #}
+{% macro other(html, title, where) %}
 <div class='other-chapter {{ where }}'>
-  {% set label %}{{ "← from" if where == "before"
-    else "continues in" }} {{ l.other_title }}{{ "" if where == "before" else " →" }}{% endset %}
-  {% if l.other_url %}<a class='other-label' href='{{ l.other_url }}'>{{ label }}</a>
-  {% else %}<span class='other-label'>{{ label }}</span>{% endif %}
+  <span class='other-label'>{{ "← from" if where == "before"
+    else "continues in" }} {{ title }}{{ "" if where == "before" else " →" }}</span>
   <div class='other-text'>{{ html | safe }}</div>
 </div>
 {% endmacro %}

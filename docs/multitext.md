@@ -423,6 +423,11 @@ editions here, so each citation can land where it points (`harness/intertext.py`
   autobiography that is No. 10) and `(p. 52)` (1-068), and is linked the same
   way. `Ibid.` and a plate are left as print.
 
+**A paragraph leads to where another book explains it** by a row of `rulings/see_also`
+(`ruling see`): a line below it, `* See The Chukchee, Chapter XXI, section “Eskimo Wars”,
+p. 656 ↗`. The row names a section by its Contents id or a page by its scan, and the line's
+words are read off the other book when the page is drawn.
+
 ## Zoning by rule, off the text layer
 
 The editor's call (2026-11-07): the 1900 book is set formulaically enough that

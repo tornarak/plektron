@@ -423,8 +423,8 @@ reading track. **No amount of transcription will ever
 produce a `tei/` page for one**, so leaving them to the "no page" 404 would
 drop every plate, foldout and piece of front matter out of the book silently.
 They are shown as what they are, threaded into the same scan-ordered listing as
-the prose so prev/next crosses them; a reader walking the book would otherwise
-fall off it at every plate.
+the prose. Prev/next crosses a plate or a map that stands in no run, and skips the blanks
+and covers ("Chapter runs", below).
 
 **The kind decides the shape**, and the vocabulary is `zones.LEAF_KINDS`:
 
@@ -499,8 +499,8 @@ as a larger one. `edition._outline` builds it. A row's printed folio floats righ
 the scan number as its tooltip, and the scan number itself where no folio is known;
 its tags come before.
 
-**A blank has no row, and nothing else changes for it.** It stays in the listing,
-so prev/next walk it and the build reaches it. A blank with a division placed on it
+**A blank has no row, and prev/next skip it.** It is still served at its own address,
+which the build writes (`build._doors`). A blank with a division placed on it
 keeps its row, so no Contents entry is lost.
 
 **A page with no division of its own joins the division before it**, which is how
@@ -574,8 +574,7 @@ document. `edition/runs.json` declares them — `{id, kind, title, refs, source}
 
 **Every leaf of a run redirects into it**, the first included, so a run has one
 canonical URL rather than a head that renders and interior leaves that bounce.
-`in_reading_order` drops the non-head refs, keeping its `list[str]` shape and the
-`refs.index(ref)` arithmetic every caller does on it; prev/next then crosses the
+`in_reading_order` drops the non-head refs, and prev/next crosses the
 list in one step instead of six. The leaves are not lost in the process: each
 keeps its anchor, its folio where one is known, and a link to its own raster.
 
@@ -597,7 +596,7 @@ what the leaf carries and what a reader recognises, while the index and every
 anyway when they disagree would attach a folio to the wrong leaf.
 
 **Each leaf mark carries its own scan.** A run is one document whose scans are
-several, and a reader consulting one is at one leaf of it, so the 🗗 beside each
+several, and a reader consulting one is at one leaf of it, so the scan sign beside each
 mark opens that leaf's scan in a card, and the bar has no button for the span. Page numbers are set hard right, as the book sets them, and
 **without dot leaders**: those are typesetting rather than text — the printer
 carrying the eye across a gap this layout does not have — and reproducing them
@@ -672,7 +671,7 @@ refused; every sort is printed on that leaf and carries its folio, so the store
 is now the witness and the ToC's own link resolves.
 
 **The printed key is still the record.** It is binding apparatus — the firewall
-names it — so the leaf is one click away on 🗗, exactly as for the other runs.
+names it — so the leaf is one click away on the scan sign, exactly as for the other runs.
 
 ### The anchors, and the chapter pages they are for
 
@@ -704,7 +703,7 @@ fragment by the same rule, `#animals-as-men` (`chapters.fragments`), and a
 chapter's heading fragment is the two segments hyphenated, `#xii-religious-ideas`
 (`chapters.heading`). **One rule
 for both**, `chapters.slugify`: the title read in ASCII by `addresses.ascii_letters`
-(the same frozen table a lexicon stem uses), lowercase, apostrophes deleted, and
+(the same table a lexicon stem uses), lowercase, apostrophes deleted, and
 every run of what is not an ASCII letter or digit one `-`. So `Taˊn˙ñɪn Wars` is
 `tannin-wars`, and the 1900 *Materials*' pre-reform Russian is romanized as the
 Library of Congress does with its diacritics off: «Сказка. Два двоюродныхъ
@@ -726,8 +725,8 @@ had a name, is a 404 naming the chapter's address, and no stub is written for
 it or for the roman's printed case: there are no in-links to forward.
 
 **A section title twice in the Contents is told apart by what holds it, never by
-order.** Uniqueness is over the whole ToC, because a chapter page renders its
-neighbour's tail and `/page/` renders whatever heads a leaf holds. A colliding
+order.** Uniqueness is over the whole ToC, because a leaf in no run renders whatever
+heads it holds. A colliding
 group climbs one ancestor together, prefixing its title slug — `reindeer-races`
 and `maritime-races` — and a chapter's slug carries its roman, so twins in two
 chapters always part: `iii-trade-anui-fair` and `trade-anui-fair`, whose parents
@@ -774,24 +773,36 @@ chapter underived and the one before it too, since its end is the missing start;
 `apparatus runs` reports both, and their leaves stay served one at a time. A span
 that guessed its end would put one chapter's text under another's title.
 
-**A leaf with text above the head belongs to both chapters.** Each shows it whole,
-the other chapter's part greyed under a link to it, and the leaf redirects into the
-chapter it opens, which is the one the listing stands it for — redirecting into the
-earlier one sent *next* straight back. Bogoras never does this: every chapter opens
-a fresh leaf, so here the case is held by tests alone.
+**A leaf with text above the head belongs to both runs, and each shows only its own part**
+(the editor, 2026-12-31): its text and the footnotes called in it (`edition._parted`,
+`_own_notes`), under the leaf's mark, which both have. 119 leaves of the 1900 *Materials* are
+shared, seven by three texts; every chapter of *The Chukchee* opens a fresh leaf. The
+leaf's address, by number or scan, leads to the first run with it in
+(`apparatus.run_for`). A link that is to words and not to a page goes to the run that shows
+them: a heading's, an issue's, a search's in the omnibar (`edition.run_with`). Where the neighbour
+has no run of its own, its part is shown here, greyed under its title, since nothing else
+would show it.
+
+**Prev and next go from run to run**, by the run's own address and its title
+(`edition._neighbours`), so each step leaves the run it was in. A leaf of text in no run is a
+step of its own, and so is a plate or a map. A blank is never one, and a cover, a section's
+title page among them, only from another cover.
 
 **A paragraph the leaf break cut is one paragraph again.** Whether a leaf continues
 the paragraph before it is what that leaf already says — `tei_html.page_opens`, off
 `@part` where the seam is written, else the measured `opens:`, else the keyed zone
 label — and that is the whole test. Whatever stood between the halves, a figure, a
-flag or a plate on a leaf of its own, moves to the top of the joined paragraph:
+flag or a plate on a leaf of its own, moves to the top of the joined paragraph, and the
+notices of untranscribed lines that gather there are made one (`_one_notice`):
 `tei generate`'s rule for a figure the prose runs past, one level up. A gap leaf
 never joins, since nothing says what its text did. A quotation joins by the paragraph it
 opens with; **a list, a table or a quotation parted between two of its items, rows or
 paragraphs joins too**, where the TEI links the halves (`@next`, the render's `runs_on`).
 **A word the page turn cut is
 whole already**, on the page it starts on (`docs/text.md`), so the view joins none and
-the mark goes after it. **The page number is set where
+the mark goes after it. **A name parted between two words is one link** (`Reindeer | Chukchee`,
+3-133), with the mark after it, where both halves link to one entry and neither is a name of
+it alone (`_one_name`). **The page number is set where
 the leaf turns, inside the sentence if that is where it turned, and drawn in the
 right margin** — Project Gutenberg's convention — which is why the chapter body is
 assembled in `edition._chapter_body` rather than looped in the template.
@@ -807,7 +818,8 @@ what keeps two note 1s apart in one document.
 
 ### What a leaf is called
 
-**A reader is never shown a scan's code.** `page_names.names` turns every leaf of a book into
+**A reader is shown a scan's code on the scan's own card alone** (the editor, 2026-12-31),
+beside the page's number, which links back to the page. `page_names.names` turns every leaf of a book into
 words, once, and everything goes by it: `p. 28`; `p. VI (Introduction)` where two parts of the
 front matter have the number; `Plate IX, facing p. 167`; `back of Plate IX`; a run's title where
 its page has no number; else what the leaf is and which page it follows. The code is in the
@@ -820,7 +832,7 @@ book prints its own chapter openings as `[11]`, and the margins here bracket eve
 its rows carry their own `name`. `stores.page_names_of` keeps the table in `mz/page_names.json`.
 
 **A page's address is its number**: `/page/28`, `/page/vi` in either case, which leads into the
-run the page is in, or shows it where it is in none. `/folio/28` and `/page/1-048`, the addresses
+first run the page is in, or shows it where it is in none. `/folio/28` and `/page/1-048`, the addresses
 a page had first, still lead there, and a published site writes all three for every page, linked
 or not (`build._doors`). A number two pages have offers both.
 
@@ -2237,8 +2249,10 @@ reading lets past.
 
 A form's card is at `addresses.lexicon(form)`: `/edition/lexicon/kuluci-031cab7e`.
 The last eight characters are the first eight hex digits of SHA-256 over the NFD
-form; the rest is a **stem**, the form read in ASCII by a frozen table (marks and
-modifier letters dropped, `ɪ ᴇ ʟ ᴀ ɵ` as `i e l a o`). The route finds the form by
+form; the rest is a **stem**, the form read in ASCII by one table (marks and
+modifier letters dropped, `ɪ ᴇ ʟ ᴀ ᴜ ɵ` as `i e l a u o`, Russian romanized, and the 1900
+notation's own letters as somebody would type them: `ђ` is `g`, `ӄ` `q`, `ӈ` `n`).
+Changing the table renames every address it touches. The route finds the form by
 the hash, then requires the whole address to be that form's, so a wrong stem is a
 404. Nothing else is an address: not the form, not its handle key, not
 `lang:form`.
@@ -2260,9 +2274,14 @@ in the population near 0.03%, which is the bar because the lookup is by hash
 alone. If one ever appears, the index refuses to load
 (`stores.lexicon_addresses`) and the build refuses the page: one card never opens
 for another's address. The population is every form the book's text attests and no ruling says is
-not native, every form a page in `tei/` sets, and every form whose `rulings/dictionary` row has a
+not native, every form a page in `tei/` sets, every phrase a page sets as a `<phr>` and
+`rulings/dictionary` has a row for (`stores.phrases`), and every form whose `rulings/dictionary` row has a
 `remark`, so every form the
 reading view links has a card.
+
+**A phrase's card** has its meaning, its ruling's language, its pages, its printed lines (both,
+where it is broken over two) and its words, each linked. A word's card links the phrases it is
+in. A phrase is no row of the index and not in the omnibar: it is reached from its words.
 
 **The key is unusable as a filename**, and that is not a contradiction: URLs
 are case-sensitive and filesystems are not reliably. The key yields **pairs
@@ -2278,7 +2297,7 @@ pair while only one file can exist.
 (`rulings.in_short`: the English, whichever cell has it), and under it its other spellings, its
 plural and the like, as the dictionary files them, which have no row of their own. Two that differ
 in a capital are one row where they are said to mean the same, or only one of them is said to mean
-anything. A word that is only ever part of a phrase says which; one the dictionary says nothing of,
+anything. A word that is only ever part of a phrase says which, with a link where the phrase has a card; one the dictionary says nothing of,
 and an entry has for a name, leads to the entry, or to the disambiguation where several claim it,
 as it does on a page. In the order of plain letters (`addresses.sort_key`), a long language divided
 by them, with the encyclopedia's filter over it. How a form is typed is in its tooltip and how

@@ -94,16 +94,26 @@ def run_for(ref: str, root: Path = Path("."),
             among: list[dict] | None = None) -> dict | None:
     """The run this scan is served in, if any.
 
-    **A leaf two chapters share is served by the one it opens**: prev/next walk the
-    listing (`stores.in_reading_order`) through `/page/{ref}`, and a redirect into the
-    earlier chapter would send *next* back where it came from. The later chapter shows
-    the earlier one's tail too. `among` is a run list a caller already holds.
+    **A leaf several runs share is served by the first of them** (the editor, 2026-12-31).
+    `runs` has the declared ones before the chapters, so a leaf the editor gave a page of its
+    own is served there, and the chapters in the book's order.
     """
+    return next(iter(runs_on(ref, root, among)), None)
+
+
+def runs_on(ref: str, root: Path = Path("."),
+            among: list[dict] | None = None) -> list[dict]:
+    """Every run with this scan in it, first to last. `among` is a run list a caller already
+    holds."""
     ref = norm_ref(ref)
-    holding = [r for r in (runs(root) if among is None else among)
-               if ref in [norm_ref(x) for x in r.get("refs") or []]]
-    return next((r for r in holding if norm_ref(r["refs"][0]) == ref),
-                holding[0] if holding else None)
+    return [r for r in (runs(root) if among is None else among)
+            if ref in [norm_ref(x) for x in r.get("refs") or []]]
+
+
+def run_title(run: dict) -> str:
+    """What a run is called to a reader: in English where the edition has it."""
+    return run.get("title_en") or (
+        "Contents" if run.get("kind") == "toc" else run.get("title") or "")
 
 
 def store_for(run: dict, root: Path = Path(".")) -> dict:
@@ -329,15 +339,15 @@ def _heading(toc_id: str, entry: dict, root: Path, among: list[dict],
     """Where the milestone for this heading stands, or None if not exactly once.
 
     The anchor is the heading's own fragment (`chapters.fragments`), which
-    `tei_html.el_milestone` emits. On a leaf two chapters share, the run is this heading's
-    own chapter, by the ToC entry's `chapter`: only that one shows the heading as its text.
+    `tei_html.el_milestone` emits. On a leaf several runs share, the run is the one this
+    heading is in: no other shows it.
     """
     frag = frags.get(toc_id) or toc_id
     occ = heads.get(toc_id) or []
     if len(occ) != 1:
         return None
     ref = occ[0]["ref"]
-    holding = [r for r in among if ref in [norm_ref(x) for x in r.get("refs") or []]]
+    holding = runs_on(ref, root, among)
     by_id = _toc(root)
     # **The run this heading opens, first**, then the one sharing its chapter. Where every
     # text is a run of its own (the 1900 *Materials*), two runs on one leaf share a

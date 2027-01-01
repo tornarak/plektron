@@ -9,6 +9,7 @@ name every file that can change the answer (`test_stores_keys.py`).
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Callable, Collection
 from functools import cache, lru_cache
 from html import escape
@@ -888,7 +889,8 @@ def _lexicon_addresses(root: str, _key: bytes, _mkey: bytes, _tkey: bytes) -> di
     r = Path(root)
     forms = (({lookup.norm_form(f["form"]) for f in lookup.attested(native(r))}
               - not_native(r))
-             | set(attestations(r)) | {f for f, m in dictionary(r).items() if m.remark})
+             | set(attestations(r)) | set(phrases(r))
+             | {f for f, m in dictionary(r).items() if m.remark})
     if clash := addresses.collisions(forms):
         raise AddressCollision(
             "two forms share a lexicon address: "
@@ -898,7 +900,8 @@ def _lexicon_addresses(root: str, _key: bytes, _mkey: bytes, _tkey: bytes) -> di
 
 def lexicon_addresses(root: Path) -> dict[str, str]:
     """`{hash: form}` over the lexicon's whole population — every form `gt/ocr/`
-    attests, every one a page in `tei/` sets, and every one with a longer note. It is what a card's address is looked up in (`addresses.lexicon_hash`),
+    attests, every one a page in `tei/` sets, every phrase the dictionary explains
+    (`phrases`), and every one with a longer note. It is what a card's address is looked up in (`addresses.lexicon_hash`),
     so every form the reading view links has a card. Refuses to build if two
     forms share a hash: the route must never open one card for another's
     address."""
@@ -932,19 +935,21 @@ def occurrences(root: Path) -> dict:
 
 
 @lru_cache(maxsize=MAXSIZE)
-def _attestations(root: str, _key: bytes) -> tuple[dict, frozenset[str]]:
+def _attestations(root: str, _key: bytes) -> tuple[dict, frozenset[str], dict[str, list[str]]]:
     """`{form: [(ref, lang), …]}` over every page in `tei/`, in one sweep: a sweep per
     form would make an index quadratic. With it, the forms that are only ever a misprint
-    the page corrects."""
+    the page corrects, and `{phrase: [ref, …]}` for what a page sets as a `<phr>`."""
     from lxml import etree
 
     from ..langs import is_tier1
     from ..layout import native_langs
+    from ..tei_text import reads
     from ..validate import XML_LANG
     native = native_langs(Path(root))
 
     out: dict[str, list[tuple[str, str]]] = {}
     stands: set[str] = set()
+    phrased: dict[str, dict[str, None]] = {}
     for ref in tei_html.readable(Path(root)):
         try:
             doc = etree.parse(str(tei_html.page_path(ref, Path(root)))).getroot()
@@ -954,6 +959,9 @@ def _attestations(root: str, _key: bytes) -> tuple[dict, frozenset[str]]:
         for el in doc.iter():
             if not isinstance(el.tag, str):
                 continue
+            if (etree.QName(el).localname == "phr"
+                    and next(el.iterancestors("{*}sic"), None) is None):
+                phrased.setdefault(lookup.norm_form(reads(el)), {})[ref] = None
             lang = el.get(XML_LANG)
             if not is_tier1(lang, native):
                 continue
@@ -964,7 +972,7 @@ def _attestations(root: str, _key: bytes) -> tuple[dict, frozenset[str]]:
                 continue
             seen.add((text, lang))
             out.setdefault(text, []).append((ref, lang))
-    return out, frozenset(out.keys() - stands)
+    return out, frozenset(out.keys() - stands), {f: [*on] for f, on in phrased.items()}
 
 
 def attestations(root: Path) -> dict:
@@ -974,6 +982,42 @@ def attestations(root: Path) -> dict:
 def misprints(root: Path) -> frozenset[str]:
     """The forms every page that has them corrects."""
     return _attestations(str(root), stamp(_tei_files(root)))[1]
+
+
+def phrases(root: Path) -> dict[str, list[str]]:
+    """`{phrase: [ref, …]}`: the phrases with a card, each a page sets as a `<phr>` and the
+    dictionary has a row for. Apart from `attestations`, whose forms are the book's words."""
+    rows = dictionary(root)
+    return {f: on for f, on in _attestations(str(root), stamp(_tei_files(root)))[2].items()
+            if f in rows}
+
+
+def phrase_lines(root: Path) -> dict[str, list[dict]]:
+    """`{phrase: [{ref, text}, …]}`: the printed lines each of `phrases` is on, as `native`
+    gives a word's, off lines a human has checked. One broken over two has both, ` / ` between."""
+    return _phrase_lines(str(root), _native_key(root) + _meanings_key(root)
+                         + stamp(_tei_files(root)))
+
+
+@lru_cache(maxsize=MAXSIZE)
+def _phrase_lines(root: str, _key: bytes) -> dict[str, list[dict]]:
+    from ..generate import phrase_matcher
+    from .omnibar import _passages
+    out: dict[str, list[dict]] = {}
+    matcher = phrase_matcher(dict.fromkeys(phrases(Path(root)), ("", "")))
+    for p in _passages(Path(root)) if matcher else ():
+        lines, n, at = [], 0, 0
+        for ref, _line, rank, count in p["at"]:
+            if said := " ".join(p["words"][n:n + count]):
+                lines.append((at, at + len(said), ref, rank, said))
+                at += len(said) + 1
+            n += count
+        for m in matcher.finditer(" ".join(p["words"])):
+            on = [ln for ln in lines if ln[0] < m.end() and m.start() < ln[1]]
+            if all(rank == "gt" for _, _, _, rank, _ in on):
+                out.setdefault(lookup.norm_form(m.group()), []).append(
+                    {"ref": on[0][2], "text": " / ".join(ln[4] for ln in on)})
+    return out
 
 
 #: The expensive one: `search` renders every page in `tei/` for every query. `render`
@@ -1082,10 +1126,14 @@ def _translations(root: Path, path: Path) -> dict[str, str] | None:
 
 
 def _notes(root: Path, path: Path) -> dict:
-    """The editor's notes on the page's blocks (`editorial.of_page`)."""
-    from .. import editorial
+    """What stands below the page's blocks: the editor's notes (`editorial.of_page`), then the
+    lines that lead elsewhere (`see_also`)."""
+    from .. import editorial, see_also
     from ..refs import ref_in
-    return editorial.of_page(root, ref_in(path.stem))
+    out = editorial.of_page(root, ref_in(path.stem))
+    for line in see_also.load(root, ref_in(path.stem)):
+        out.setdefault(line.src, []).append(line)
+    return out
 
 
 def render(path: Path, root: Path = Path("."), base: str = BASE,
@@ -1104,17 +1152,68 @@ def render(path: Path, root: Path = Path("."), base: str = BASE,
     key = stamp([Path(root) / "edition" / "toc.json",
                  translation.path_for(Path(root), ref_in(Path(path).stem)),
                  Path(root) / counterpart.CONFIG]
-                ) + _entity_key(Path(root)) + _meanings_key(Path(root)) + _ruled(root, "editorial_note", "reference_here")
+                ) + _entity_key(Path(root)) + _meanings_key(Path(root)) + _ruled(root, "editorial_note", "see_also", "reference_here")
     page = file_digest(Path(path))
     if page is None:
         # A missing file is never cached: the answer would outlive the build that makes
         # the page.
-        return tei_html.render(Path(path), toc_titles(Path(root)), base, flags,
-                               _translations(Path(root), Path(path)), Path(root),
-                               _known(Path(root)), _counterparts(Path(root)),
-                               load(Path(root)), glosses(Path(root)),
-                               _notes(Path(root), Path(path)))
-    return _render(str(path), page, key, str(root), base, flags)
+        return _cited(tei_html.render(Path(path), toc_titles(Path(root)), base, flags,
+                                      _translations(Path(root), Path(path)), Path(root),
+                                      _known(Path(root)), _counterparts(Path(root)),
+                                      load(Path(root)), glosses(Path(root)),
+                                      _notes(Path(root), Path(path))), root, base)
+    return _cited(_render(str(path), page, key, str(root), base, flags), root, base)
+
+
+#: The editor's short notes under a block, and after a cell's or a heading's words.
+_NOTES = re.compile(r'<div class="inotes">.*?</div>|<span class="inotes">.*?</span></span>', re.S)
+
+
+_SEE = re.compile(r'(<span class="inote see[^>]*?) data-see="([^"]+)"></span>')
+
+
+def _cited(doc: dict, root: Path, base: str) -> dict:
+    """The page with each scan code in the editor's short notes put in words, a link to it
+    (`citer`), and each line that leads elsewhere (`see_line`) written. Done after the cache:
+    what another book's page is called is no part of its key."""
+    def put(html: str) -> str:
+        if "inote" not in html:
+            return html
+        html = _SEE.sub(lambda m: f"{m[1]}>{see_line(root, base, m[2])}</span>", html)
+        return _NOTES.sub(lambda m: cite(m[0]), html)
+    if not doc.get("ok"):
+        return doc
+    cite = citer(root, base)
+    return {**doc, "html": put(doc["html"]),
+            "notes": [{**n, "html": put(n["html"])} for n in doc.get("notes") or []]}
+
+
+def see_line(root: Path, base: str, goes_to: str) -> str:
+    """`* See <a>The Chukchee, Chapter XXI, section “Eskimo Wars”, p. 656 ↗</a>`, or "" for a
+    place no book has now, which `ruling check` lists as an error."""
+    from .. import chapters, see_also
+    from ..state import load_toc
+    try:
+        at = see_also.place(root, goes_to)
+    except ValueError:
+        return ""
+    own, names = at.book.resolve() == Path(root).resolve(), page_names_of(at.book)
+    under = base if own else site_base(at.book)
+    toc = load_toc(at.book)
+    entry = next((e for e in toc if at.section and e.get("id") == at.section), {})
+    if at.ref:
+        page, url = names[at.ref].said, names[at.ref].url
+    else:
+        page = f"p. {entry['page_start']}" if entry.get("page_start") else ""
+        url = heading_urls(at.book).get(at.section, "")
+    folio = folio_by_ref(at.book).get(at.ref) if at.ref else None
+    said = [*([] if own else [f"<em>{escape(work(at.book)['short'])}</em>"]),
+            *map(escape, see_also.words(toc, chapters.level(at.book), at.section, folio)),
+            *([escape(page)] if page else [])]
+    text = ", ".join(said) + ("" if own else " ↗")
+    far = "" if own else ' target="_blank"'
+    return "* See " + (f'<a class="pageref"{far} href="{escape(under + url)}">{text}</a>'
+                       if url else text)
 
 
 render.cache_clear = _render.cache_clear               # type: ignore[attr-defined]

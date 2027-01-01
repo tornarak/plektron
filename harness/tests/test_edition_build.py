@@ -15,6 +15,7 @@ from conftest import write_project
 from test_edition import page
 from test_edition_runs import _scan
 from test_entities import entry
+from test_generate import nfd, ruled
 
 from harness import web
 from harness.web.build import build, norm_base
@@ -132,6 +133,17 @@ def test_a_card_nothing_links_to_is_still_reached_through_its_list(tree, tmp_pat
     assert "/entity/disambig" in site.files and "/entity/disambig/twin" in site.files
 
 
+def test_a_phrase_no_word_is_known_only_from_is_reached_through_its_words(tree, tmp_path):
+    from harness import addresses
+    ruled(tree, "dictionary", "keˊlᴇ ñaˊw | | spirit woman |")
+    page(tree, "1-021", nfd('<pb n="1"/><p><phr resp="#llm"><foreign xml:lang="ckt" '
+                            'resp="#llm">keˊlᴇ</foreign> <foreign xml:lang="ckt" '
+                            'resp="#llm">ñaˊw</foreign></phr></p>'))
+    site = build(tree, tmp_path / "site")
+    assert site.rows == []
+    assert f"/{addresses.lexicon(nfd('keˊlᴇ ñaˊw'))}" in site.files
+
+
 def test_what_nothing_links_to_is_an_orphan(tree, tmp_path, monkeypatch):
     """The crawl is not seeded from the stores, which would hide that nobody can find
     the page; they are asked afterwards."""
@@ -146,6 +158,13 @@ def test_what_nothing_links_to_is_an_orphan(tree, tmp_path, monkeypatch):
                          for u in ("/annotation/notice", "/annotation/supplement",
                                    "/annotations")]
     assert not (tmp_path / "site" / "annotations").exists()
+
+
+def test_a_trimmed_address_forwards_to_its_index(tree, tmp_path):
+    site = build(tree, tmp_path / "site", base="/x")
+    assert site.rows == []
+    for at, to in (("entity", "entities"), ("annotation", "annotations")):
+        assert f"url=/x/{to}'" in (tmp_path / "site" / at / "index.html").read_text("utf-8")
 
 
 def test_a_redirect_is_a_stub_that_keeps_the_fragment(tmp_path):

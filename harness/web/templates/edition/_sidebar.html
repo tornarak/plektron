@@ -14,7 +14,10 @@
 
    `side_fixed` is a view whose column is its point (an entry, the atlas, the
    encyclopedia): a click on a name asks for the map or the card there. No fringes, and
-   `data-fixed` exempts the aside from both the idle rule and the dismissal. #}
+   `data-fixed` exempts the aside from both the idle rule and the dismissal.
+
+   All of that is the column beside the text. Under 880px it is a sheet instead
+   (`#side-bar`), in every view alike, and neither rule nor fringe applies. #}
 {% set fixed = side_fixed | default(false) %}
 {# The show fringe, at the window's edge while the column is away. It must come *before*
    the aside: the idle rule is `#secondary + #primary`, and nothing may stand between
@@ -36,6 +39,12 @@
          aria-label='Hide the sidebar'>
   <label for='side-off' id='side-hide' title='Hide the sidebar'></label>
   {% endif %}
+  {# The sheet's bar, on a narrow screen only, where the column is a sheet at the foot of
+     the window and this is all of it that shows until it is pressed. `aria-expanded` is the
+     state itself: the stylesheet reads it. Every view starts shut, so nothing remembers
+     it. `edition.js` keeps the name to what the sheet holds. #}
+  <button type='button' id='side-bar' aria-expanded='false' aria-controls='side-col'><span
+    id='side-holds'>{{ 'Contents' if toc_panel else 'Cards' }}</span></button>
   <div id='side-col'>
     <div id='side-body'>
       <div id='panel-entities'>

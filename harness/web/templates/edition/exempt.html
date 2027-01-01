@@ -2,7 +2,7 @@
 {% block title %}{{ pn[ref].said }} — {{ work.short }}{% endblock %}
 
 {% block btn_extra %}
-    <button data-scan='{{ state.ref }}' title='Scan of this leaf'>🗗</button>
+    <button data-scan='{{ state.ref }}' data-said='{{ pn[ref].said }}' title='Scan of this leaf' aria-label='Scan of this leaf'><span class='scan-icon'></span></button>
     <button data-toggle-class='reader' data-toggle-store='edition-reader' title='Reader View'>📕</button>
 {% endblock %}
 
@@ -10,10 +10,10 @@
 {% macro neighbours() %}
 <nav class='neighbours' aria-label='page'>
   <span>{% if prev %}<a class='page-prev'
-     href='{{ base }}{{ pn[prev].url }}'>← {{ pn[prev].said }}</a>{% endif %}</span>
+     href='{{ base }}{{ prev.url }}'>← {{ prev.said }}</a>{% endif %}</span>
   <span class='here' title='{{ pn[ref].scan }}'>{{ pn[ref].said }}</span>
   <span>{% if next %}<a class='page-next'
-     href='{{ base }}{{ pn[next].url }}'>{{ pn[next].said }} →</a>{% endif %}</span>
+     href='{{ base }}{{ next.url }}'>{{ next.said }} →</a>{% endif %}</span>
 </nav>
 {% endmacro %}
 

@@ -48,7 +48,22 @@ def test_a_spelling_of_a_word_no_page_has_is_a_word(glossary):
 def test_a_part_of_a_phrase_says_which(glossary):
     word, = _words(glossary([_form("činiˊtu")], _m(
         "činiˊtu", description="a word of činiˊtu liˊg̣nin"))["Chukchi"]).values()
-    assert (word["means"], word["within"]) == ("", "činiˊtu liˊg̣nin")
+    assert (word["means"], word["within"]) == ("", [("činiˊtu liˊg̣nin", "")])
+
+
+def test_a_phrase_with_a_card_is_led_to_and_has_no_row(glossary, monkeypatch):
+    """One a page does not set has no card: it is said, and no word in it is linked instead."""
+    a, b, c = "činiˊtu liˊg̣nin", "čičeˊtu liˊg̣nin", "ran vai"
+    monkeypatch.setattr(stores, "phrases", lambda root: {a: ["1-001"], c: ["1-001"]})
+    got = _words(glossary([_form(f) for f in ("činiˊtu", "liˊg̣nin", "čičeˊtu", "vai")],
+                          _m("činiˊtu", description=f"a word of {a}"),
+                          _m("liˊg̣nin", description=f"a word of {a} and {b}"),
+                          _m("čičeˊtu", description=f"a word of {b}"),
+                          _m("vai", description=f"a word of {c}"),
+                          _m(a, gloss="his own"), _m(c))["Chukchi"])
+    assert {f: w["within"] for f, w in got.items()} == {
+        "činiˊtu": [(a, a)], "liˊg̣nin": [(a, a), (f" and {b}", "")], "čičeˊtu": [(b, "")],
+        "vai": [(c, c)]}
 
 
 def test_words_stand_in_the_order_of_their_plain_letters_and_no_language_is_empty(glossary):

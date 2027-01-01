@@ -82,10 +82,7 @@ def names(root: Path, index: dict | None = None, among: list[dict] | None = None
                       key=parse_ref)
     held = {norm_ref(r): run for run in reversed(among) for r in run.get("refs") or []}
 
-    def title(run: dict) -> str:
-        return run.get("title_en") or (
-            "Contents" if run.get("kind") == "toc" else run.get("title") or "")
-
+    title = apparatus.run_title
     loi = next((r for r in among if r.get("kind") == "loi"), None)
     plates = [e for e in apparatus.store_for(loi, root)["entries"]
               if e.get("kind") == "plate"] if loi else []

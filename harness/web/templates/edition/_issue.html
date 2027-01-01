@@ -7,7 +7,7 @@
     data-before='{{ x.before }}' data-after='{{ x.after }}'{% if x.live %} data-live{% endif %}>
   <div class='issue-head'>{% if listed and x.whole %}<label class='issue-tick'><input type='checkbox'
     data-kind='{{ x.kind }}' data-reads='{{ x.reads }}'{% if ticked %} checked{% endif %}> accept</label> {% endif %}<a href='{{ x.href }}'{% if listed %} target='_blank'{% endif %}>#{{ x.id }}</a>
-    {%- if x.ref %} · <a href='{{ x.page }}' target='_blank' title='this page of the edition ({{ x.name.scan }})'>{{ x.name.said }}</a><a class='issue-scan' href='{{ x.leaf.full }}' target='_blank' title='the scan of this page' {{ lightbox(x.leaf) }}>🗗</a>{% elif link %} · {{ x.target }}{% endif %} ·
+    {%- if x.ref %} · <a href='{{ x.page }}' target='_blank' title='this page of the edition ({{ x.name.scan }})'>{{ x.name.said }}</a><a class='issue-scan' href='{{ x.leaf.full }}' target='_blank' title='the scan of this page' {{ lightbox(x.leaf) }} aria-label='the scan of this page'><span class='scan-icon'></span></a>{% elif link %} · {{ x.target }}{% endif %} ·
     <b>{{ "not sure" if x.kind == "unsure" else x.kind }}</b> ·
     {{ "you" if x.by == "ed" else x.by | replace("model:", "") }}
     {%- if x.state != "open" %} · <span class='issue-state'>{{ x.called }}</span>{% endif %}

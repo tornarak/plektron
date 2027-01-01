@@ -17,9 +17,10 @@ legible reduction of it in front. The hash finds the form. Both must stay functi
 form alone, never of `config/handle.json`: `stores.render` caches a page on its TEI bytes,
 and an address drawn from anything else could go stale.
 
-**The stem table is frozen.** `_STEM_LETTERS` maps the five letters of the notation with no
-decomposition, and Russian; everything else that is not ASCII is dropped. Changing it
-renames every address it touches, so it is never derived from the keying config.
+**The stem table is not to be changed lightly.** `_STEM_LETTERS` maps the letters of the
+notations with no decomposition, the 1900 book's among them, and Russian; everything else
+that is not ASCII is dropped. Changing it renames every address it touches, so it is never
+derived from the keying config.
 
 Imports nothing from this package: it is a leaf (`test_leaf_modules`), so any
 module may ask it for an address without joining an import cycle.
@@ -40,7 +41,7 @@ SAFE = re.compile(r"[a-z0-9._/-]*")
 #: off, plus the four letters the 1918 reform removed. The 1900 *Materials* is
 #: titled in pre-reform Russian, so its headings' addresses read
 #: `18-skazka` and not `18-сказка`. `й` and `ё` need no row: NFD splits off the
-#: breve and the diaeresis, and the marks are dropped. Frozen with the rest.
+#: breve and the diaeresis, and the marks are dropped.
 _CYRILLIC = {
     "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ж": "zh", "з": "z",
     "и": "i", "к": "k", "л": "l", "м": "m", "н": "n", "о": "o", "п": "p", "р": "r",
@@ -48,12 +49,18 @@ _CYRILLIC = {
     "ш": "sh", "щ": "shch", "ъ": "", "ы": "y", "ь": "", "э": "e", "ю": "iu",
     "я": "ia", "і": "i", "ѣ": "e", "ѳ": "f", "ѵ": "i",
 }
-#: The notation's letters that NFD leaves whole and that are not ASCII. Measured
-#: over every attested form: these five, plus modifier letters and marks the stem
-#: drops, and the Russian above in either case. Frozen: see the module docstring.
+#: The letters of the 1900 *Materials*' notation, as somebody looking for a word would
+#: type them: `ђ` is a g.
+_NATIVE_1900 = {
+    "ӄ": "q", "ӈ": "n", "ђ": "g", "ј": "i", "һ": "h", "ө": "o", "є": "e", "ł": "l", "ð": "d",
+}
+#: Every letter that NFD leaves whole and that is not ASCII. Measured over every attested
+#: form of the three books: these, plus modifier letters and marks the stem drops. See the
+#: module docstring before changing it.
 _STEM_LETTERS = str.maketrans(
-    {"ɪ": "i", "ᴇ": "e", "ʟ": "l", "ᴀ": "a", "ɵ": "o"}
-    | _CYRILLIC | {k.upper(): v.capitalize() for k, v in _CYRILLIC.items()})
+    {"ɪ": "i", "ᴇ": "e", "ʟ": "l", "ᴀ": "a", "ᴜ": "u", "ɵ": "o"}
+    | {k: v for table in (_CYRILLIC, _NATIVE_1900) for a, b in table.items()
+       for k, v in ((a, b), (a.upper(), b.capitalize()))})
 #: Combining marks, modifier letters (`ˊ ᵋ ᵉ`) and modifier symbols (`˙`): the
 #: notation's diacritics, which a stem drops rather than spells.
 _DROPPED = {"Mn", "Lm", "Sk"}
@@ -130,7 +137,7 @@ def form_hash(form: str) -> str:
 
 
 def ascii_letters(text: str) -> str:
-    """`text` read in ASCII: NFD, the notation's five letters with no decomposition
+    """`text` read in ASCII: NFD, the notations' letters with no decomposition
     and the Russian alphabet mapped, marks and modifier letters dropped. Case is
     kept and anything else outside ASCII passes through, for the caller to
     discard.
@@ -146,14 +153,7 @@ def ascii_letters(text: str) -> str:
 def sort_key(form: str) -> str:
     """Where a word stands in a list: its plain letters, whatever it opens with (`-lqäl`).
     Kept, since a map of the encyclopedia asked it of each title a thousand times."""
-    return re.sub(r"[^a-z]", "", ascii_letters(form.translate(ALSO_PLAIN)).lower())
-
-
-#: The letters of the 1900 notation no address has (`_STEM_LETTERS` is frozen), as somebody
-#: looking for a word would type them: for a list's order and a search.
-ALSO_PLAIN = str.maketrans({k: v for a, b in (
-    ("ӄ", "q"), ("ӈ", "n"), ("ђ", "g"), ("ј", "i"), ("һ", "h"), ("ө", "o"), ("є", "e"),
-    ("ł", "l"), ("ð", "d")) for k, v in ((a, b), (a.upper(), b.upper()))})
+    return re.sub(r"[^a-z]", "", ascii_letters(form).lower())
 
 
 def stem(form: str) -> str:

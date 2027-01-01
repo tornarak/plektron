@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from collections.abc import Callable
 from html import escape
 from itertools import groupby
@@ -101,8 +102,8 @@ def _partial(request: Request) -> bool:
 
 
 def _listing(request: Request) -> list[str]:
-    """The collapsed listing prev/next walks, a run standing as its first leaf. A
-    sweep over the text wants `_leaves`, or it misses the inside of every chapter."""
+    """The collapsed listing, a run standing as its first leaf. A sweep over the text
+    wants `_leaves`, or it misses the inside of every chapter."""
     return stores.in_reading_order(_root(request))
 
 
@@ -163,7 +164,7 @@ def _ctx(request: Request, **kw) -> dict:
     nav = {"up": f"{base}/"}
     for rel in ("prev", "next"):
         if kw.get(rel):
-            nav[rel] = base + stores.page_names_of(root)[kw[rel]].url
+            nav[rel] = base + kw[rel]["url"]
     m.setdefault("links", nav)
     out = {"base": base, "assets": assets, "here": "", "static": _static(request),
            "lang": layout.lang(root),
@@ -220,7 +221,7 @@ def _outline(request: Request) -> list[dict]:
     """The listing as the book's own outline: the printed Contents, in the
     binding's order, with every leaf outside a chapter standing between them.
 
-    The scan order (the binding's, which prev/next walk) and the Contents' order agree
+    The scan order (the binding's) and the Contents' order agree
     wherever a division can be *placed*, and a division is placed only by a witness:
 
         a run that declares it     `toc_id` on a chapter run is the milestone that
@@ -246,8 +247,8 @@ def _outline(request: Request) -> list[dict]:
         page    pages served alone, with any division the folio index opens here
         toc     a division nothing places
 
-    **A blank with no division has no row.** It is still in the listing, so prev/next
-    walk it and the build reaches it.
+    **A blank with no division has no row**, and prev/next skip it. It answers at its own
+    address, which the build writes (`build._doors`).
 
     **A page with no division of its own joins the division before it**, by
     `chapters.py`'s arithmetic and under its rule: the leaf must be the next one
@@ -272,7 +273,10 @@ def _outline(request: Request) -> list[dict]:
     by_toc = {r["toc_id"]: r for r in every if r.get("toc_id") and r.get("refs")}
 
     def _stands_for(ref: str) -> str:
-        """The listing entry a leaf is under: its run's head, else itself."""
+        """The listing entry a leaf is under: the head of the run it opens, or of the one it
+        is in, else itself."""
+        if ref in heads_of:
+            return ref
         run = apparatus.run_for(ref, root, among=every)
         return ui.norm_ref(run["refs"][0]) if run else ref
 
@@ -794,8 +798,7 @@ def _exempt_page(request: Request, ref: str, root):
     kind = tei_html.leaf_kind(ref, root)
     plates = _plates(ref, root, _base(request))
 
-    refs = _listing(request)
-    i = refs.index(ref) if ref in refs else -1
+    prev, next_ = _neighbours(request, ref)
     said, _, at = stores.page_names_of(root)[ref][1:]
     return templates.TemplateResponse(
         request,
@@ -816,19 +819,42 @@ def _exempt_page(request: Request, ref: str, root):
                                  base=_base(request)),
             whole=_whole(ref, root, _base(request)),
             state={"ref": ref},
-            prev=refs[i - 1] if i > 0 else "",
-            next=refs[i + 1] if 0 <= i < len(refs) - 1 else "",
+            prev=prev,
+            next=next_,
         ),
     )
 
 
-def _neighbours(request: Request, ref: str) -> tuple[str, str]:
-    """Prev and next in the collapsed listing. A run stands in it as its first
-    leaf, so this is also what a run page's own neighbours are computed from."""
-    refs = _listing(request)
-    i = refs.index(ref) if ref in refs else -1
-    return (refs[i - 1] if i > 0 else "",
-            refs[i + 1] if 0 <= i < len(refs) - 1 else "")
+def _neighbours(request: Request, ref: str = "", run: dict | None = None
+                ) -> tuple[dict | None, dict | None]:
+    """Where prev and next lead from a run, or from a leaf in none: `{url, said}`, or None
+    at an end of the book. A run goes by its own address and title, never by a page.
+
+    **Several runs may open on one leaf**, so the walk is over runs and not over the leaves
+    they open on, and each step leaves the run it was in. A blank is no step, and a cover
+    only from another.
+    """
+    root = _root(request)
+    kinds, called = stores.leaf_kinds(root), stores.page_names_of(root)
+    opening: dict[str, list[dict]] = {}
+    for r in stores.runs(root):
+        if r.get("refs"):
+            opening.setdefault(ui.norm_ref(r["refs"][0]), []).append(r)
+    skipped = {"blank"} if kinds.get(ref) == "cover" else {"blank", "cover"}
+    here = ("run", run["id"]) if run else ("leaf", ref)
+    steps: list[tuple[tuple[str, str], dict]] = []
+    for at in _listing(request):
+        if at in opening:
+            steps += [(("run", r["id"]), {"url": apparatus.run_url(r),
+                                          "said": apparatus.run_title(r)})
+                      for r in opening[at]]
+        elif kinds.get(at) not in skipped or at == ref:
+            steps.append((("leaf", at), {"url": called[at].url, "said": called[at].said}))
+    i = next((i for i, (key, _) in enumerate(steps) if key == here), None)
+    if i is None:
+        return None, None
+    return (steps[i - 1][1] if i else None,
+            steps[i + 1][1] if i + 1 < len(steps) else None)
 
 
 def _run_leaves(run: dict, root: Path, base: str = ui.BASE) -> list[dict]:
@@ -1161,7 +1187,7 @@ def run_page(request: Request, run_id: str):
         raise HTTPException(404, f"{run_id!r} is a chapter, at "
                                  f"{apparatus.run_url(run)}")
     head = ui.norm_ref((run.get("refs") or [""])[0])
-    prev, next_ = _neighbours(request, head)
+    prev, next_ = _neighbours(request, run=run)
     leaves, tail = _run_leaves(run, root, _base(request))
     # The alphabet run is the one whose page is not a list: its chart joins the store's
     # grids to `ipa.RULES`, `ipa.MODERN` and the corpus's own attestation counts.
@@ -1203,10 +1229,9 @@ def _view_h1(html: str) -> tuple[str, bool]:
 #: href="#note-1" …>` on a note's first reference, without the id on any later one.
 _NOTEREF = re.compile(r'<a class="noteref"(?: id="ref-([^"]*)")? href="#note-([^"]*)"')
 
-#: A commentary note's id in the part of a shared leaf that belongs to the run
-#: before or after. **Dropped, so `#c-12` means this text's note 12**: the 1900
-#: *Materials* numbers each text's notes from 1, and a shared leaf holds the
-#: neighbour's too. The neighbour's own run carries the id.
+#: A commentary note's id in the part of a shared leaf that belongs to a neighbour with no
+#: run, which is shown here. **Dropped, so `#c-12` means this text's note 12**: the 1900
+#: *Materials* numbers each text's notes from 1.
 _NEIGHBOURS_NOTE = re.compile(r' id="c-\d+"')
 
 #: An erratum's marker set flat inside a link (`tei_html._erratum_marker`): no
@@ -1233,6 +1258,78 @@ def _split_at(html: str, anchor_id: str) -> tuple[str, str] | None:
     return (html[:m.start()], html[m.start():]) if m else None
 
 
+def _parted(html: str, ref: str, run: dict, root: Path) -> tuple[str, str, str]:
+    """A leaf's text as the part of the run before, this run's own, and the part of the run
+    after: whole, but on a leaf this run shares. Each run of the leaf is cut at the same
+    headings, so between them they show all of it."""
+    before = after = ""
+    if not (run.get("head_shared") or run.get("tail_shared")):
+        return before, html, after
+    prior, later = chapters.neighbours(root, run["id"])
+    refs = run["refs"]
+    if ref == refs[0] and run.get("head_shared") and prior and (
+            cut := _split_at(html, run["toc_id"])):
+        before, html = cut
+    if ref == refs[-1] and run.get("tail_shared") and later and (
+            cut := _split_at(html, later["id"])):
+        html, after = cut
+    return before, html, after
+
+
+def _own_notes(notes: list[dict], ref: str, before: str, own: str, after: str) -> list[dict]:
+    """A shared leaf's footnotes without those whose markers are in a neighbour's part alone.
+    One with a marker in neither part stays, so that none is lost; one with no number is the
+    rest of the note before it, and at the top of the leaf that is the earlier run's."""
+    marker = re.compile(rf'(?:#note|"ref)-{re.escape(ref)}-([^"]+)"')
+
+    def marked(html: str) -> set[str]:
+        got, new = set(), set(marker.findall(html))
+        while new:                          # a note may hold an erratum's marker
+            got |= new
+            new = {k for n in notes if n["n"] in new for k in marker.findall(n["html"])} - got
+        return got
+    mine, theirs = marked(own), marked(before + after)
+    out, keep = [], not before
+    for n in notes:
+        if n["n"]:
+            keep = n["n"] in mine or n["n"] not in theirs
+        if keep:
+            out.append(n)
+    return out
+
+
+def _shared_parts(ref: str, root: Path) -> list[tuple[dict, frozenset[str]]]:
+    """Each run on a leaf, with the words of it that run shows; none for a leaf one run has
+    to itself."""
+    on = apparatus.runs_on(ref, root, among=stores.runs(root))
+    path = tei_html.page_source(ref, root)[0] if len(on) > 1 else None
+    if path is None:
+        return []
+    doc = stores.render(path, root, flags=False)
+    html, notes = _scope_notes(doc.get("html") or "", ref), [
+        {**n, "html": _scope_notes(n["html"], ref)} for n in doc.get("notes") or []]
+    out = []
+    for run in on:
+        before, own, after = _parted(html, ref, run, root)
+        shown = own + "".join(n["html"] for n in _own_notes(notes, ref, before, own, after))
+        # A tag may stand inside a word, and between two with no space.
+        out.append((run, frozenset(w for html in (shown, shown.replace("<", " <"))
+                                   for w in _words(ui.strip_markup(html)))))
+    return out
+
+
+def _words(text: str) -> list[str]:
+    from ..issues import letters
+    return [w for w in map(letters, text.split()) if w]
+
+
+def run_with(parts: list[tuple[dict, frozenset[str]]], text: str) -> dict | None:
+    """The run that shows this text of a shared leaf (`_shared_parts`): the one with the most
+    of its words, and the first of those with as many. None for a leaf that is not shared."""
+    said = set(_words(text))
+    return max(parts, key=lambda p: len(said & p[1]))[0] if parts else None
+
+
 def _chapter_leaves(request: Request, run: dict, root: Path) -> list[dict]:
     """One record per leaf of a chapter, in binding order.
 
@@ -1245,28 +1342,31 @@ def _chapter_leaves(request: Request, run: dict, root: Path) -> list[dict]:
                  the scan a click away, never closed silently: it would read as
                  continuous text that is not.
 
-    On a leaf the chapter shares with a neighbour, `before` or `after` is the part that
-    belongs to the neighbour, kept to be greyed and linked, not cut.
+    **A leaf several runs share shows only this run's part**; the others show theirs. A
+    neighbour with no run has nowhere else to show its part, so that one is kept here,
+    greyed, as `before` or `after`.
     """
     base = _base(request)
     refs = [ui.norm_ref(r) for r in run["refs"]]
+    every = stores.runs(root)
+    served = {r["id"] for r in every}
     # The ToC's neighbours and not the next run along: a chapter left underived still
     # stands next to this one.
-    served = {r["id"] for r in stores.runs(root) if r.get("kind") == chapters.KIND}
-    before, after = chapters.neighbours(root, run["id"])
-    prev_ch = before if run.get("head_shared") else None
-    next_ch = after if run.get("tail_shared") else None
+    prior, later = chapters.neighbours(root, run["id"])
+    toc = load_toc(root)
     index, called = stores.folio_index(root), stores.page_names_of(root)
     exempt = set(stores.exempt(root))
     out = []
-    for k, ref in enumerate(refs):
+    for ref in refs:
         rec = {"ref": ref, "name": called[ref], "anchor": apparatus.anchor("leaf", ref),
                "scan": f"{base}/page/{ref}.png", "page_url": f"{base}/page/{ref}",
                "rank": ""}
         path, rank = tei_html.page_source(ref, root)
         if path is not None:
             leaf = _leaf_doc(path, ref, root, place=False, base=base,
-                             flags=not _static(request))
+                             flags=not _static(request),
+                             not_of=_sections(toc, {r["toc_id"] for r in apparatus.runs_on(
+                                 ref, root, every) if r.get("toc_id") and r["id"] != run["id"]}))
             doc = dict(leaf["doc"])
             doc["html"] = _scope_notes(doc["html"], ref)
             # A note's own body too: an erratum inside a footnote sets its marker
@@ -1275,23 +1375,18 @@ def _chapter_leaves(request: Request, run: dict, root: Path) -> list[dict]:
                             for n in doc.get("notes") or []]
             rec.update(kind="text", rank=rank, **{**leaf, "doc": doc})
             folio = apparatus._as_folio(doc.get("folio")) or apparatus.folio_of(ref, index)
-            rec["before"] = rec["after"] = rec["other_url"] = rec["other_title"] = ""
-            if k == 0 and prev_ch is not None:
-                cut = _split_at(doc["html"], run["toc_id"])
-                if cut:
-                    rec["before"], doc["html"] = cut
-                    rec["before"] = _NEIGHBOURS_NOTE.sub("", rec["before"])
-                    rec["other_url"] = (f"{base}{prev_ch['url']}#{rec['anchor']}"
-                                        if prev_ch["id"] in served else "")
-                    rec["other_title"] = prev_ch.get("title_en") or prev_ch["title"]
-            if k == len(refs) - 1 and next_ch is not None:
-                cut = _split_at(doc["html"], next_ch["id"])
-                if cut:
-                    doc["html"], rec["after"] = cut
-                    rec["after"] = _NEIGHBOURS_NOTE.sub("", rec["after"])
-                    rec["other_url"] = (f"{base}{next_ch['url']}#{next_ch['heading']}"
-                                        if next_ch["id"] in served else "")
-                    rec["other_title"] = next_ch.get("title_en") or next_ch["title"]
+            before, own, after = _parted(doc["html"], ref, run, root)
+            shown, theirs = own, {"before": before, "after": after}
+            for side, other in (("before", prior), ("after", later)):
+                if theirs[side] and other and other["id"] not in served:
+                    shown += theirs[side]
+                    rec[side] = _NEIGHBOURS_NOTE.sub("", theirs[side])
+                    rec[f"{side}_title"] = other["title_en"] or other["title"]
+                    theirs[side] = ""
+            if any(theirs.values()):
+                doc["notes"] = _own_notes(doc["notes"], ref, theirs["before"], shown,
+                                          theirs["after"])
+            doc["html"] = own
         elif path is None and ref in exempt:
             rec.update(_whole(ref, root, base), kind="exempt",
                        plates=_plates(ref, root, base))
@@ -1420,31 +1515,77 @@ def _join_frames(into: list, frm: list) -> None:
         for child in list(b):
             if child is not done:
                 a.append(child)
-        if (said := b.get("title")) and said not in (had := a.get("title") or ""):
-            a.set("title", f"{had}\n{said}" if had else said)
+        _say_both(a, b)
 
 
-def _join_translated(into, frm, mark: str) -> None:
+def _join_translated(into, frm, mark: str, store: dict | None = None) -> None:
     """Join translated block `frm`, the next leaf's continuation, onto `into`.
 
     The last English paragraph of `into` and the first of `frm` become one, with the
     leaf's mark where the page turned, and the source joins the same way. `frm`'s further
-    English paragraphs follow inside `into`, before the source.
+    English paragraphs follow inside `into`, before the source, and what stands below each of
+    `frm`'s paragraphs (`div.inotes`: a note, a line that leads elsewhere) stays below it.
 
     **No word is joined here**: one the turn cut is whole on the page it starts on,
     in the page and in the English (`docs/text.md`)."""
     (o_en, o_src), (f_en, f_src) = _tr_parts(into), _tr_parts(frm)
     for a, b in ((o_en[-1], f_en[0]), (o_src, f_src)):
-        marked = LH.fragment_fromstring(mark)
-        marked.tail = " " + (b.text or "")
-        a.append(marked)
-        for child in list(b):
-            a.append(child)
-    for p in f_en[1:]:
+        _run_on(a, b, mark, store)
+    for p in [k for k in f_src.getparent() if k is not f_en[0] and k is not f_src]:
         o_src.addprevious(p)
 
 
-def _chapter_body(leaves: list[dict]) -> str:
+def _run_on(a, b, mark: str, store: dict | None) -> None:
+    """Paragraph `b`, the next leaf's, run on into `a`, with the leaf's mark between them.
+
+    **A name the turn parted is one link again** ("Reindeer | Chukchee", 3-133), and the mark
+    follows it: the mark holds links, and one may not stand in another."""
+    marked, kids = LH.fragment_fromstring(mark), list(b)
+    marked.tail = " " + (b.text or "")
+    if _one_name(a, b, store):
+        one, two = a[-1], kids.pop(0)
+        if len(one):
+            one[-1].tail = (one[-1].tail or "") + " " + (two.text or "")
+        else:
+            one.text = (one.text or "") + " " + (two.text or "")
+        one.tail, marked.tail = None, two.tail
+        for child in list(two):
+            one.append(child)
+        # Whose work each half's link is, as it said of itself.
+        one.set("class", " ".join(dict.fromkeys(f"{one.get('class')} {two.get('class')}".split())))
+        _say_both(one, two)
+    a.append(marked)
+    for child in kids:
+        a.append(child)
+
+
+def _one_name(a, b, store: dict | None) -> bool:
+    """Do `a` and `b` meet in the two halves of one name? Each ends or opens on a link to the
+    same entry, with nothing between, and neither half is a name of that entry by itself:
+    two whole names side by side stay two."""
+    one, two = a[-1] if len(a) else None, b[0] if len(b) else None
+    if one is None or two is None or (one.tail or "").strip() or (b.text or "").strip():
+        return False
+    ref = one.get("data-ref")
+    rec = (store or {}).get(ref or "")
+    if (rec is None or two.get("data-ref") != ref
+            or any(e.tag != "a" or "ent" not in (e.get("class") or "").split()
+                   for e in (one, two))):
+        return False
+
+    def plain(s: str) -> str:
+        return " ".join(unicodedata.normalize("NFD", s).casefold().split())
+    names = {plain(rec["canonical"]), *(plain(t["form"]) for t in rec["aliases"])}
+    return not names & {plain(one.text_content()), plain(two.text_content())}
+
+
+def _say_both(a, b) -> None:
+    """Give `a` the tooltip of `b` too, where it says something else."""
+    if (said := b.get("title")) and said not in (had := a.get("title") or ""):
+        a.set("title", f"{had}\n{said}" if had else said)
+
+
+def _chapter_body(leaves: list[dict], store: dict | None = None) -> str:
     """The chapter's text as one HTML string, with the leaf breaks closed.
 
     **A paragraph the leaf break cut is one paragraph again.** Whether the next leaf
@@ -1463,6 +1604,8 @@ def _chapter_body(leaves: list[dict]) -> str:
     **What stood between the halves moves above the joined paragraph** (a figure, a flag,
     a plate on a leaf of its own), as `tei generate` does with a figure the prose runs
     past. A gap leaf never joins: nothing says what its text would have done.
+
+    `store` is the encyclopedia, which says what a whole name is (`_one_name`).
     """
     m = _chapter_macro()
     items: list = []          # lxml elements, or strings for macro output
@@ -1484,7 +1627,7 @@ def _chapter_body(leaves: list[dict]) -> str:
             open_p = None
             continue
         if leaf.get("before"):
-            items.append(str(m.other(leaf["before"], leaf, "before")))
+            items.append(str(m.other(leaf["before"], leaf["before_title"], "before")))
         blocks = _blocks(leaf["doc"]["html"])
         lead = 0
         while lead < len(blocks) and _is_float(blocks[lead]):
@@ -1512,7 +1655,7 @@ def _chapter_body(leaves: list[dict]) -> str:
             del items[at:]
             items.extend(between)
             items.extend(blocks[:lead])
-            _join_translated(cut, first, mark)
+            _join_translated(cut, first, mark, store)
             items.append(open_p)
             rest = blocks[lead + 1:]
         elif continues or linked:
@@ -1528,11 +1671,7 @@ def _chapter_body(leaves: list[dict]) -> str:
             if linked:
                 _join_boxes(onto, box, mark)
             else:
-                marked = LH.fragment_fromstring(mark)
-                marked.tail = " " + (first.text or "")
-                cut.append(marked)
-                for child in list(first):
-                    cut.append(child)
+                _run_on(cut, first, mark, store)
             items += [open_p, *noted]
             rest = blocks[lead + 1:]
         else:
@@ -1550,11 +1689,57 @@ def _chapter_body(leaves: list[dict]) -> str:
         open_p = (items[last] if ends and (_halves(ends[-1]) is not None
                                            or runs_on and _to_box(ends)) else None)
         if leaf.get("after"):
-            items.append(str(m.other(leaf["after"], leaf, "after")))
+            items.append(str(m.other(leaf["after"], leaf["after_title"], "after")))
             open_p = None
+    said = {leaf["ref"]: leaf["name"].said for leaf in leaves if leaf.get("name")}
     return _place_attributions(
         "".join(i if isinstance(i, str) else LH.tostring(i, encoding="unicode")
-                for i in items))
+                for i in _one_notice(items, said)))
+
+
+def _one_notice(items: list, said: dict[str, str]) -> list:
+    """The blocks, with each run of notices of untranscribed lines made one: the lines added
+    up, and a link to each page's scan by its name (`said`). A tale of the 1900 *Materials*
+    has one a leaf, and the paragraph joined over the turns leaves them all in a row."""
+    def counted(el) -> tuple | None:
+        if isinstance(el, str) or el.tag != "p" or "gap" not in (el.get("class") or "").split():
+            return None
+        return (el.get("data-unit"), el.get("data-why")) if (
+            el.get("data-n") or "").isdigit() else None
+
+    def notice(run: list):
+        if len(run) == 1:
+            return run[0]
+        unit, why = counted(run[0])
+        n = sum(int(p.get("data-n")) for p in run)
+        scans = ", ".join(
+            f'<a href="#" data-scan="{escape(ref)}">{escape(said.get(ref, ref))}</a>'
+            for ref in dict.fromkeys(a.get("data-scan") for p in run
+                                     for a in p.iter("a") if a.get("data-scan")))
+        return (f'<p class="gap"><span class="gap-what">{n} printed {unit}s '
+                f'{escape(why)} here</span> — see the scans: {scans}</p>')
+
+    out: list = []
+    #: The notices of the run so far, and the working view's flags met since the last one.
+    run: list = []
+    flags: list = []
+    for el in [*items, None]:
+        key = None if el is None else counted(el)
+        if run and key == counted(run[0]):
+            run.append(el)
+            continue
+        if run and el is not None and not isinstance(el, str) and el.tag == "span" \
+                and "flag" in (el.get("class") or "").split():
+            flags.append(el)            # stands after the one notice
+            continue
+        if run:
+            out += [notice(run), *flags]
+            run, flags = [], []
+        if key is not None:
+            run = [el]
+        elif el is not None:
+            out.append(el)
+    return out
 
 
 def around(ref: str, root: Path, base: str) -> str:
@@ -1572,7 +1757,7 @@ def around(ref: str, root: Path, base: str) -> str:
                        "doc": _hang_pictures(doc, _figures(r, root, doc, base), [])})
     notes = "".join(f"<li>{n['html']}</li>" for x in leaves if x["ref"] == ref
                     for n in x["doc"].get("notes") or [])
-    return f"<div>{_chapter_body(leaves)}<ol>{notes}</ol></div>"
+    return f"<div>{_chapter_body(leaves, stores.load(root))}<ol>{notes}</ol></div>"
 
 
 def _place_attributions(html: str) -> str:
@@ -1581,7 +1766,7 @@ def _place_attributions(html: str) -> str:
     `tei generate` sets a parallel text's «Записано отъ …» after the translation on the
     leaf it is printed on. Where the translation runs on to the next leaf, it moves here
     to just before the next heading (the commentary's, the next text's milestone, or the
-    preview of the next text the run's last leaf shares), or to the run's end.
+    part shown here of a next text with no run), or to the run's end.
     """
     if 'class="attribution"' not in html:
         return html
@@ -1590,7 +1775,7 @@ def _place_attributions(html: str) -> str:
     out, pending = [], []
 
     def heading(el) -> bool:
-        # The next text's preview too (`other-chapter after`): its milestone is inside it.
+        # The next text's part too (`other-chapter after`): its milestone is inside it.
         cls = (el.get("class") or "").split()
         return ("notes-head" in cls or "milestone" in cls
                 or {"other-chapter", "after"} <= set(cls))
@@ -1654,21 +1839,21 @@ def _pooled_notes(leaves: list[dict]) -> list[dict]:
 
 def _chapter_page(request: Request, run: dict, root: Path):
     """A chapter, served whole: its leaves in binding order, each as it renders
-    alone, with the leaf break kept as a mark in the margin. The listing and the
-    neighbours treat it as the leaf it opens on, as they do every run."""
+    alone, with the leaf break kept as a mark in the margin. The listing stands it for
+    the leaf it opens on, as it does every run."""
     leaves = _chapter_leaves(request, run, root)
     head = leaves[0]["ref"]
     # A run's declared picture (`chapter_images.json`), its link preview's, heads it too
     # (the editor, 2026-12-01).
     tid = run.get("toc_id") or ""
     picture = declared(root, _base(request), tid) if tid else None
-    prev, next_ = _neighbours(request, head)
+    prev, next_ = _neighbours(request, run=run)
     gaps = sum(1 for leaf in leaves if leaf["kind"] == "gap")
     text = [leaf for leaf in leaves if leaf["kind"] == "text" and leaf["doc"].get("ok")]
     entry = next((e for e in load_toc(root) if e.get("id") == run.get("toc_id")), {})
     # Pooled first, so a block every leaf of a section carries is placed once.
     body, notices, supplements = _place_annotations(
-        _chapter_body(leaves),
+        _chapter_body(leaves, stores.load(root)),
         _pooled(leaf["notices"] for leaf in text),
         _pooled(leaf["supplements"] for leaf in text),
         root, keep={run.get("toc_id")}, chapter=entry.get("chapter"))
@@ -1935,8 +2120,7 @@ def page(request: Request, ref: str):
     has_h1 = False
     if doc.get("ok"):
         doc["html"], has_h1 = _view_h1(doc["html"])
-    refs = _listing(request)
-    i = refs.index(ref) if ref in refs else -1
+    prev, next_ = _neighbours(request, ref)
     said, _, at = stores.page_names_of(root)[ref][1:]
     state = {"ref": ref}
     return templates.TemplateResponse(
@@ -1962,20 +2146,33 @@ def page(request: Request, ref: str):
             placed=leaf["placed"],
             store_has_toc=leaf["store_has_toc"],
             toc_panel=_toc_panel(root, [doc.get("folio")], base=_base(request)),
-            prev=refs[i - 1] if i > 0 else "",
-            next=refs[i + 1] if 0 <= i < len(refs) - 1 else "",
+            prev=prev,
+            next=next_,
         ),
     )
 
 
+def _sections(toc: list[dict], ids: set[str]) -> frozenset[str]:
+    """These headings of the Contents and every one under them."""
+    above = chapters.parents(toc) if ids else {}
+
+    def under(i: str | None) -> bool:
+        while i is not None and i not in ids:
+            i = above.get(i)
+        return i is not None
+    return frozenset(e["id"] for e in toc if ids and e.get("id") and under(e["id"]))
+
+
 def _leaf_doc(path: Path, ref: str, root: Path, place: bool = True,
-              base: str = ui.BASE, flags: bool = True) -> dict:
+              base: str = ui.BASE, flags: bool = True,
+              not_of: frozenset[str] = frozenset()) -> dict:
     """One text leaf, rendered and joined: what `/page/{ref}` shows, and what a chapter
     shows for each of its text leaves.
 
     Returns `{doc, notices, supplements, placed, store_has_toc}`. `place=False`
     leaves every block in `notices` and `supplements` rather than splicing a
-    section's into it: a chapter pools them and places them in its own body.
+    section's into it: a chapter pools them and places them in its own body. `not_of` are
+    the sections of the other runs on the leaf, whose blocks those runs show.
     """
     doc = stores.render(path, root, base, flags=flags)
     # A page cited in another text of the workspace links there (`intertext`). After the
@@ -2002,7 +2199,8 @@ def _leaf_doc(path: Path, ref: str, root: Path, place: bool = True,
     marked = set(ui.section_marks(doc["html"], stores.fragments(root),
                                   {e["id"]: 1 for e in toc if e.get("id")}))
     opened = toc_containing([e for e in toc if e.get("id") not in marked], folio)
-    anns = annots.for_page(ann_store, ref, opened + sorted(marked))
+    anns = annots.for_page(ann_store, ref,
+                           [t for t in opened + sorted(marked) if t not in not_of])
     store = stores.load(root)
     ledger = stores.picture_ledger(root)
     notices = ui.annotation_blocks(anns["top"], store, root, ledger, base,
@@ -2410,6 +2608,12 @@ def annotations_index(request: Request):
     return _annotations_page(request)
 
 
+@router.get("/annotation")
+def annotation_root(request: Request):
+    """What `annotation/notice` is trimmed to."""
+    return RedirectResponse(_base(request) + "/annotations", status_code=302)
+
+
 @router.get("/annotation/{cls}")
 def annotation_class_index(request: Request, cls: str):
     """One class of annotation: what a reader trims a notice's address to."""
@@ -2551,12 +2755,15 @@ def _glossary(root: Path, forms: list[dict]) -> list[dict]:
     with the words of several in a branch of their own, each saying which (`tongues`).
     A word is `{form, means, within, others, …}`: `others` its other spellings, its plural and
     the like, as the dictionary files them, which have no row of their own; `within` the phrase
-    it is only ever part of; `names` the entries it names, where nothing says what it means. In
+    it is only ever part of, in pieces, `(the text, the phrase whose card it leads to, or "")`;
+    `names` the entries it names, where nothing says what it means. In
     the order of its plain letters.
 
     One nobody has said the language of is in the last branch, the language worklist."""
     from ..entities import matcher
     from ..rulings import SEVERAL, in_short, meaning
+    from ..word_cards import parts
+    phrases = frozenset(stores.phrases(root))
     made = matcher(alias_index(stores.load(root)))
     rows, native = stores.dictionary(root), layout.native_langs(root)
     here = {f["form"]: f for f in forms}
@@ -2588,7 +2795,10 @@ def _glossary(root: Path, forms: list[dict]) -> list[dict]:
         within = said.description.removeprefix("a word of ") if said and not means else ""
         lang = SEVERAL if len(f["langs"]) > 1 else "".join(f["langs"])
         of.setdefault(lang, []).append(f | {
-            "means": means, "within": within,
+            "means": means,
+            # A compound (`Ра́ўчһа-ӈа́wӄај`) is a word with a row here, and led to as one.
+            "within": ([(within, within)] if within in phrases or within in here
+                       else parts(within, form, phrases)),
             "tongues": [langs.LANGS[c].split(" (")[0] for c in f["langs"]
                         if len(f["langs"]) > 1],
             "names": [] if means or within else _named(root, form, "", made), "plain": addresses.sort_key(form),
@@ -2698,25 +2908,37 @@ def _reading(root: Path, form: str) -> dict:
 @router.get("/partial/lexicon/{name}")
 def lexicon_card(request: Request, name: str):
     """One form's card, at `addresses.lexicon(form)`: `lexicon/kuluci-<hash8>`."""
-    from ..word_cards import tongues
+    from ..word_cards import tongues, words_of
     root = _root(request)
     native = stores.native(root)
     form = _form_at(request, name)
 
     said = _reading(root, form)
     attested = stores.attestations(root).get(form, [])
-    # Named `assigned`, not `langs`, which is the module used below.
-    assigned = tongues({la for _r, la in attested}, stores.languages(root).get(form, ""))
+    phrases = stores.phrases(root)
+    on = {r for r, _la in attested} | set(phrases.get(form, ()))
+    ruled = stores.languages(root).get(form, "")
+    # Named `assigned`, not `langs`, which is the module used below. A `<phr>` names no
+    # language, so a phrase's is its ruling's.
+    assigned = tongues({la for _r, la in attested} or (ruled.split() if form in phrases else ()),
+                       ruled)
+    # The phrases it is a word of, but one its reading already leads to.
+    led = {to for pieces in (said["reading"] or {}).values() for _, to in pieces}
     ctx: dict = {
         "form": form,
         "base": _base(request),
         "lang": assigned[0] if len(assigned) == 1 else "",
         "langs": [{"code": la, "name": langs.name(la)} for la in assigned],
-        "pages": sorted({r for r, _la in attested}),
-        "lines": _printed_lines(native, form),
+        "pages": sorted(on),
+        "lines": (stores.phrase_lines(root).get(form, [])[:8] if form in phrases
+                  else _printed_lines(native, form)),
+        "words": (words_of(form, set(stores.lexicon_addresses(root).values()))
+                  if form in phrases else []),
+        "phrases": [p for p in phrases if p != form and p not in led
+                    and (form, form) in words_of(p, {form})],
         "ipa": _ipa_ctx(form) if form else None,
         "note": (ui.gloss_html(said["remark"]["text"], stores.load(root), _base(request),
-                               stores.citer(root, _base(request), {r for r, _ in attested}.__contains__))
+                               stores.citer(root, _base(request), on.__contains__))
                  if said["remark"] else ""),
         "names": _named(root, form, _base(request)),
         **said,
@@ -2890,6 +3112,12 @@ def atlas(request: Request):
 @router.get("/entities")
 def entity_index(request: Request):
     return _encyclopedia(request)
+
+
+@router.get("/entity")
+def entity_root(request: Request):
+    """What `entity/person` is trimmed to."""
+    return RedirectResponse(_base(request) + "/entities", status_code=302)
 
 
 @router.get("/entity/{cls}")

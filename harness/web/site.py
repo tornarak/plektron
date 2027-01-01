@@ -40,7 +40,7 @@ from urllib.parse import quote
 
 from .. import layout, tei_html
 from . import STATIC, mapshots, meta, stores, templates
-from .build import OUT_MARK, build
+from .build import OUT_MARK, _stub, build
 
 #: What marks a directory as a site's own. A withdrawal deletes under it, so it has to be
 #: one this verb wrote.
@@ -283,7 +283,7 @@ def landing_html(repo: Path, texts: list[Path]) -> str:
         # `build_site` refuses one in no workspace; the live server may have it alone.
         ws = layout.workspace_root(root) or root
         pages = tei_html.readable(root)
-        groups.setdefault(ws, {"title": _workspace_title(ws), "texts": []})["texts"].append({
+        groups.setdefault(ws, {"title": _workspace_title(ws), "name": ws.name, "texts": []})["texts"].append({
             "image": declared(root, layout.site_base(root)),
             "url": layout.site_base(root) + "/",
             "work": stores.work(root),
@@ -319,6 +319,9 @@ def _landing(repo: Path, out: Path, published: list[Path]) -> None:
     (out / "index.html").write_text(html, encoding="utf-8")
     (out / "404.html").write_text(templates.env.get_template("site/404.html").render(),
                                   encoding="utf-8")
+    # A workspace has no page of its own yet: its address leads to its place on this one.
+    for name in {layout.site_base(r).strip("/").split("/")[0] for r in published}:
+        (out / name / "index.html").write_text(_stub(f"/#{name}"), encoding="utf-8")
     _sitemaps(out, published)
     (out / ".assetsignore").write_text(ASSETS_IGNORE, encoding="utf-8")
     css = out / "static" / "css"

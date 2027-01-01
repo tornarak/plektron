@@ -1067,7 +1067,9 @@ def _lang_resolver(ref: str, root: Path, recs: list[dict], ents: dict,
         row = f"fig:{ref}/{index.removeprefix('fig:')}" if isinstance(index, str) else at
         # The row is of the word, or of the word with what the sentence hangs on it.
         e = next((e for (page, line, printed), e in (errata or {}).items()
-                  if (page, line) == (ref, row) and rulings.corrects_native(e, printed, form)), None)
+                  if (page, line) == (ref, row) and (
+                      rulings.corrects_native(e, printed, form)
+                      or rulings.joins_native(e, printed) and form in printed.split())), None)
         if e is not None:
             said = ruled(unicodedata.normalize("NFD", e.word), at)
             if said is not None:
@@ -1413,7 +1415,8 @@ def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
     marked in it too (`references`, `names`, asked of the block as corrected): a link
     follows the correction.
     Refused where the string touches a Tier-1
-    form, unless the editor corrects that one word whole (`rulings.corrects_native`) or leaves
+    form, unless the editor corrects that one word whole (`rulings.corrects_native`), puts one together that the print sets
+    with a space in it (`rulings.joins_native`), or leaves
     each such word as printed and sets right what is beside it (`rulings.keeps_native`); where
     it does not stand exactly once on its line; or where a span the rule set crosses its
     edge, since `_emit` would silently drop one.
@@ -1438,7 +1441,8 @@ def _errata_spans(rows: list[tuple[int, str]], offsets: list[int],
                      and o[2].startswith("<foreign")]
             inside = [full[o[0]:o[1]] for o in tier1 if s <= o[0] and o[1] <= end]
             kept = rulings.keeps_native(e, inside) if len(inside) == len(tier1) else None
-            if tier1 and kept is None and not (
+            joined = len(inside) == len(tier1) and rulings.joins_native(e, printed)
+            if tier1 and kept is None and not joined and not (
                     len(tier1) == 1 and tier1[0][0] == s and tier1[0][1] <= end
                     and rulings.corrects_native(e, printed, full[s:tier1[0][1]])):
                 refused[key] = (f"{printed!r} touches the Tier-1 form "

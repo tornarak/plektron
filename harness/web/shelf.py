@@ -148,6 +148,8 @@ class Shelf:
             said = dict(scope["headers"]).get(b"x-book", b"").decode("latin-1")
             return self.app(next((r for r in self.books().values() if book_id(r) == said),
                                  self.first))
+        if owner == READING and path.strip("/") in {b.split("/")[1] for b in self.books()}:
+            return RedirectResponse(f"/#{path.strip('/')}")     # the workspace, on the front page
         if owner == READING and path in FRONT:
             return await run_in_threadpool(self._front, path)
         rest = path.removeprefix(f"/{owner}")

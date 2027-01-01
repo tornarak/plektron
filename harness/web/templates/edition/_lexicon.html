@@ -47,6 +47,18 @@ data-key='{{ f }}' href='{{ base }}/{{ addr.lexicon(f) }}'>{{ f }}</a>
 {%- if not loop.last %}, {% endif %}{% endfor %}</div>
 {% endif %}
 
+{# A phrase's words, and the phrases a word is in (`stores.phrases`). #}
+{% if words %}
+<div class='meta'>words: {% for w, to in words %}{% if to %}<a class='tier1 lex'
+data-key='{{ to }}' href='{{ base }}/{{ addr.lexicon(to) }}'>{{ w }}</a>{% else %}<span
+class='tier1'>{{ w }}</span>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</div>
+{% endif %}
+{% if phrases %}
+<div class='meta'>in the phrase{{ "s" if phrases | length > 1 }} {% for p in phrases %}<a class='tier1 lex'
+data-key='{{ p }}' href='{{ base }}/{{ addr.lexicon(p) }}'>{{ p }}</a>
+{%- if not loop.last %}, {% endif %}{% endfor %}</div>
+{% endif %}
+
 {# The same word in the workspace's other books (`stores.elsewhere`): the dictionary's
    `same_as`, shown on both cards. #}
 {% for e in elsewhere %}

@@ -32,7 +32,7 @@ if(t==='dark'||t==='light') document.documentElement.dataset.theme=t;}catch(e){}
 <img class="logo" src="/static/site/plektron.svg" alt="" width="180" height="180">
 {{ prose | safe }}
 {% for ws in workspaces %}
-<section>
+<section id="{{ ws.name }}">
   <h2>{{ ws.title }}</h2>
   <ul class="texts">
   {% for t in ws.texts %}

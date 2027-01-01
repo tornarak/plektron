@@ -163,6 +163,22 @@ def register(cli):
         help="`ed` for the editor's own, or `model:NAME` for a model's draft")
     commit(p, "write the row")
 
+    p = action(g, "see", run_see, section="The editor's answers",
+               help="set a line below a paragraph, a footnote or a table's cell that leads to "
+               "where its matter is told elsewhere: a section or a page of any book of the "
+               "workspace. The line names the chapter, the section and the page itself. Report "
+               "by default"
+               f"\n\nPP-NNN: {REF_HELP}.")
+    arg(p, "ref", metavar="PP-NNN")
+    opt(p, "--after", required=True, metavar="TEXT",
+        help="words of the paragraph; one block of the page has them")
+    opt(p, "--to", "goes_to", required=True, metavar="PLACE",
+        help="a section, `chukchi:chXXI.8` (its id in that book's Contents), or a page, "
+        "`chukchi-3-120`")
+    opt(p, "--by", required=True, metavar="WHO",
+        help="`ed` for the editor's own, or `model:NAME` for a model's proposal")
+    commit(p, "write the row")
+
     p = action(g, "edit", run_edit, section="The editor's answers",
                help="the editor's screen, on 127.0.0.1: one question after another, each with "
                "the places in the book that decide it, its strip of the scan where that helps, "
@@ -579,6 +595,20 @@ def run_note(a) -> int:
         raise click.UsageError(f"--by {a.by!r}: `ed`, or `model:NAME`")
     try:
         got = editorial.add(a.root, a.ref, "", a.after, a.says, a.by, a.commit)
+    except ValueError as e:
+        out(a, {"errors": str(e)})
+        return 1
+    out(a, got)
+    return 0
+
+
+def run_see(a) -> int:
+    from .. import see_also
+    from ..rulings_db import MAKER
+    if not MAKER.fullmatch(a.by):
+        raise click.UsageError(f"--by {a.by!r}: `ed`, or `model:NAME`")
+    try:
+        got = see_also.add(a.root, a.ref, a.after, a.goes_to, a.by, a.commit)
     except ValueError as e:
         out(a, {"errors": str(e)})
         return 1

@@ -143,8 +143,10 @@ html:not(.side-contents):not(:has(#toc-switch:checked)):not(.side-open):not(:has
 :root { --bar-gap:3rem }
 #secondary { flex: 1; padding: 0.8rem 0.5rem; position:sticky; top:var(--bar-gap);
   max-height:calc(100vh - var(--bar-gap) - 1rem); overflow-y:auto; }
+@media (min-width:881px) {
 html:not(.side-contents):not(:has(#toc-switch:checked)):not(.side-open):not(:has(#side-on:checked)) #secondary:not([data-fixed]):not(:has(.card)):not(:has(#map-pane:not([hidden])))
   { display: none; }
+}
 
 /* Which panel shows needs no script: the contents when they are asked for or the column
    is empty, the entities otherwise. The `:has(#panel-contents)` guard is for a view that
@@ -213,7 +215,9 @@ html:not(.side-contents):not(:has(#toc-switch:checked)):not(.side-open):not(:has
 
 /* **Dismissed** is the hide fringe's state: the column gone and the text
    re-centred, until the show fringe, a card, a map or the contents ask for it. */
-html:is(.side-dismissed, :has(#side-off:checked)) #secondary:not([data-fixed]) { display:none }
+@media (min-width:881px) {
+  html:is(.side-dismissed, :has(#side-off:checked)) #secondary:not([data-fixed]) { display:none }
+}
 html:is(.side-dismissed, :has(#side-off:checked)) #secondary:not([data-fixed]) + #primary
   { margin:1rem auto }
 /* The fringes and the TOC toggle are labels; the boxes behind them are the state, out of
@@ -242,12 +246,50 @@ html:is(.side-contents, :has(#toc-switch:checked)) #toc-toggle .when-on { displa
    rule above asks the same condition. */
 #secondary:not(:has(.card)):not(:has(#map-pane:not([hidden]))) :is(#toc-toggle, #toc-switch)
   { display:none }
-/* Under the text on a narrow screen, the column is as tall as what it holds. */
+/* --- the sheet ---
+   On a narrow screen the column is a sheet at the foot of the window: a bar that says what
+   it holds (`#side-bar`), and over the text, when that is pressed or a card arrives, the
+   column itself, scrolling inside. The bar's `aria-expanded` is the state. Neither the idle
+   rule nor the dismissal applies, both being about a column beside the text: the bar is
+   there wherever it has anything to open. */
+#side-bar { display:none }
 @media (max-width:880px) {
+  main.cols { display:block }
   #side-hide, #side-show { display:none !important }
-  #secondary { height:auto; overflow:visible }
-  #side-body { overflow:visible }
+  .side-state { display:none }
+  /* Under the header's z-index and the lightbox's, over the text's. */
+  .cols-reversed #secondary { direction:ltr }
+  #secondary { position:fixed; inset:auto 0 0; z-index:8;
+    display:flex; flex-direction:column; height:auto;
+    max-width:none; max-height:60vh; max-height:60dvh; padding:0;
+    background:var(--bg) var(--grain); border-top:2px solid var(--fg) }
+  #secondary:not(:has(.card, #map-pane:not([hidden]), #panel-contents)) { display:none }
+  #side-bar { flex:none; display:flex; align-items:center; justify-content:space-between;
+    gap:1rem; width:100%; min-height:2.75rem; padding:0 1rem; border:0;
+    background:var(--fg); color:var(--bg); font-size:1rem; font-weight:700;
+    text-align:start }
+  #side-bar:focus-visible { outline:2px solid var(--bg); outline-offset:-5px }
+  #side-bar::after { content:""; flex:none; width:.6rem; height:.6rem; margin-top:.3rem;
+    border:solid currentColor; border-width:2px 0 0 2px; transform:rotate(45deg) }
+  #side-bar[aria-expanded=true]::after { margin-top:-.3rem; transform:rotate(225deg) }
+  #side-bar[aria-expanded=false] ~ #side-col { display:none }
+  #side-col { flex:0 1 auto }
+  /* The text stays where it is when the end of the sheet is reached. */
+  #side-body { overscroll-behavior:contain; padding:.6rem .6rem 0 }
+  /* For a finger. */
+  #toc-toggle { min-height:2.75rem; font-size:.9rem; color:var(--fg);
+    display:flex; align-items:center; justify-content:center }
+  #stack .tools button, #map-pane .dismiss { min-width:2.5rem; min-height:2.5rem }
+  #map-pane h4, #map-pane .meta { padding-inline-end:2.6rem }
+  #panel-contents :is(.toc-title, .page-no) { padding:.7rem 0 }
+  /* The page ends above the bar, and what the keyboard reaches stops short of it. */
+  main.cols:has(#secondary) ~ #site-foot { padding-bottom:calc(2rem + 2.75rem) }
+  html:has(#side-bar) { scroll-padding-bottom:3.5rem }
 }
+/* Nothing to open it with, and on paper nothing to open: the header's link still goes to
+   the printed Contents. */
+@media (max-width:880px) and (scripting:none) { #secondary { display:none } }
+@media print and (max-width:880px) { #secondary { display:none } }
 
 /* --- the map pane: one map per sitting, above the stack rather than in it --- */
 #map-pane{position:relative;background:var(--card);border:1px solid var(--rule);
@@ -258,11 +300,6 @@ html:is(.side-contents, :has(#toc-switch:checked)) #toc-toggle .when-on { displa
   padding:.05rem .35rem;font-size:.7rem;line-height:1.4}
 #map-pane h4{margin:0 0 .3rem;font-size:.9rem;font-family:inherit}
 #map-pane .meta{color:var(--dim);font-size:.75rem;margin-bottom:.4rem}
-@media (max-width:880px) {
-  main.cols { display:block }
-  #secondary { position:static; max-height:none; margin-top:2rem;
-    border-top:1px solid var(--rule); padding-top:1rem }
-}
 /* The bar wraps on a phone. A flex item does not shrink below its content, so a one-row
    bar would set a minimum width for the whole page. */
 @media (max-width:600px) {
@@ -412,7 +449,9 @@ table.text th:empty { background:none; border-top-color:transparent;
   border-left-color:transparent }
 /* In the page navigation, not floated in the text, where a figure would displace it. */
 .folio { color:var(--dim); }
-.neighbours .here { color:var(--dim); }
+.neighbours .here { color:var(--dim); white-space:nowrap }
+/* A long title wraps in its own corner. */
+.neighbours > :last-child { text-align:right }
 .tier1 { font-style:italic }
 .unclear { border-bottom:1px dotted var(--mark) }
 .supplied { color:var(--dim) }
@@ -596,7 +635,8 @@ span.inotes { margin:0 0 0 .4em; border:none; padding:0 }
   margin-inline-end:.3em }
 .inote-lemma { font-style:italic }
 .inote.ed { color:var(--fg) }
-.inote.ed.proposed { border-bottom:1px dashed var(--rule) }
+.inote.see { color:var(--fg) }
+.inote.ed.proposed, .inote.see.proposed { border-bottom:1px dashed var(--rule) }
 .cp { font-family:var(--ui); font-size:.82em; white-space:nowrap; color:var(--fg) }
 .cp a { color:inherit; text-decoration:underline dotted; text-underline-offset:.15em }
 .cp-near { font-weight:500 }
@@ -874,7 +914,7 @@ button.speak:disabled { opacity:.4; cursor:not-allowed }
 /* The scan/reader controls above the card stack. */
 #bar2{display:flex;gap:.4rem;margin-bottom:.6rem}
 /* Previous/next, at both ends of the text. */
-.neighbours{display:flex;justify-content:space-between;
+.neighbours{display:flex;justify-content:space-between;gap:1rem;
             font-family:var(--ui);font-size:.8rem;margin-bottom:1rem}
 #primary > .neighbours:last-child{margin:1.5rem 0 0}
 .ratify-row{margin-top:.5rem}
@@ -1009,6 +1049,12 @@ button.speak:disabled { opacity:.4; cursor:not-allowed }
 .run .leaf-mark, .run .leaf-scan { color:inherit; text-decoration:none }
 .run .leaf-mark:hover, .run .leaf-scan:hover { color:var(--fg) }
 .run .leaf-scan { margin-left:.25em; font-size:.9em }
+/* The sign for a scan: a page with its corner turned. Drawn, since no font can be counted
+   on for the character that stood here. Its size is the text's beside it. */
+.scan-icon { display:inline-block; width:1.15em; height:1.15em; vertical-align:-.2em;
+  background:currentColor;
+  -webkit-mask:var(--scan-icon) center/contain no-repeat; mask:var(--scan-icon) center/contain no-repeat;
+  --scan-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M3 1.5h6.5L13 5v9.5H3zM9.5 1.5V5H13M5.5 8h5M5.5 11h5'/%3E%3C/svg%3E") }
 .run .leaf-at .run-tag { margin-left:.2em; font-size:.95em; color:var(--sel); display: block; }
 /* A selection runs straight through the marks and the flags, so a passage copied across
    a page turn comes out as the sentence, with no `[338] ed` inside it. */
@@ -1030,7 +1076,9 @@ html.copying .leaf-at { display:none }
 @media (max-width:600px) {
   #primary:has(.run-chapter) { padding-right:2.9rem }
   .run-chapter .leaf-at { right:-2.6rem; width:2.3rem }
-  .run-chapter .leaf-scan { display:block }
+  /* Big enough for a finger, and within the margin. */
+  .run-chapter .leaf-scan { display:block; margin:.15rem 0 0; padding:.3rem .3rem .3rem 0;
+    font-size:1.35rem; line-height:1 }
   /* Set up the margin here, since across it the word is wider than the reserve. */
   .run-chapter .leaf-at .run-tag { writing-mode:vertical-rl; margin:.2em 0 0 }
 }

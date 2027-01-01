@@ -837,6 +837,8 @@ def pointing(ident: str, root: Path) -> list[str]:
                 if f"[[{ident}]]" in str(r) or ident in str(r["attaches"])]
         out += [f"a ruling on {r['line'] or 'the whole book'} ({stem(book)})"
                 for r in stored(book, "entity_link") if r["entity"] == ident]
+        out += [f"a note of the editor's on {r['page']} ({stem(book)})"
+                for r in stored(book, "editorial_note") if ident in WIKILINK.findall(r["says"])]
     return out
 
 

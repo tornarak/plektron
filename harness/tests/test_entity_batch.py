@@ -301,3 +301,10 @@ def test_the_editor_is_asked_what_an_agent_doubts(book, capsys):
 def test_the_words_still_unread_are_named_to_whoever_queues_entries(book, capsys):
     assert run(book, "queue", "e2", "--all", "--agent", "entry", "--what", "x", "--by", A) == 0
     assert "the word agents go first" in capsys.readouterr().err
+
+
+def test_a_note_of_the_editors_holds_the_entry_it_links(book):
+    from harness import rulings_db
+    rulings_db.rule(book, "editorial_note", {"page": "1-022", "src": "0123456789abcdef",
+                    "after": "", "says": "See [[place:markova]]."}, by="ed", commit=True, put=False)
+    assert [x for x in E.pointing("place:markova", book) if "note of the editor's on 1-022" in x]

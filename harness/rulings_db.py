@@ -59,7 +59,7 @@ DOUBT = "doubt"
 #: or bound (`picture_text`).
 OFF_THE_PAGE = ("picture_text",)
 #: The tables made since there were databases: one without gets each with its first row.
-_SINCE = (DOUBT, "picture_text")
+_SINCE = (DOUBT, "picture_text", "see_also")
 #: The key columns that say where a row stands, not what.
 _PLACES = ("line", "first", "second", "last", "page", "box", "src")
 
@@ -227,6 +227,16 @@ Each set below the paragraph, note or cell it is about: `src` is the block's dig
 blank for its end. `says` is the note. The editor's own shows as `Ed.`, a model's as `Ed?`
 until ratified. If the words go, the note stays at the block's end, and `ruling check` lists
 it."""),
+    "see_also": Table(("page", "src", "goes_to"), ("after",), """\
+# Where else a paragraph's matter is told
+
+A line below the paragraph, note or cell, that leads there: `* See The Chukchee, Chapter XXI,
+section “Eskimo Wars”, p. 656`. `src` is the block's digest (`translation.key`), `after` the
+words of it, or of its English, that say which paragraph, blank for its end. `goes_to` is a
+section, by its book and its id in that book's Contents, `chukchi:chXXI.8`; or a page, by its
+scan, `chukchi-3-120`: of any book of the workspace, this one too. The line's words are read
+off that book when the page is drawn. It is for a place that explains what is told here, not
+for every mention. `note` says why."""),
     "reference_pattern": Table(("kind", "name"), ("pattern",), """\
 # How the book prints a reference
 
@@ -907,7 +917,7 @@ def _parse(root: Path, paths: list[Path], reading: bool, but: str) -> tuple[dict
                 except ValueError as e:
                     bad.append(str(e))
                 for c in ("gloss", "description", "remark", "alt", "longer", "note"):
-                    if c in r and table != "editorial_note":
+                    if c in r and table not in ("editorial_note", "see_also"):
                         e = expand(r[c], root)
                         bad += [f"{c}: {w}" for w in e.refused]
                         r[c] = e.text
@@ -963,7 +973,7 @@ def name_forms(root: Path, table: str, r: dict) -> None:
     elif table == "misprint":
         r["printed"] = text(r["printed"], (page, r["line"]))
         r["corrected"] = text(r["corrected"], allowed=r["printed"])
-    elif table == "editorial_note":
+    elif table in ("editorial_note", "see_also"):
         # Either may quote the block it stands in.
         here = "\n".join(_block(root, r))
         for c in ("after", "says", "note"):
@@ -1041,7 +1051,13 @@ def misplaced(root: Path, table: str, r: dict) -> str:
         from .figures import crop_keys, figure_boxes
         if r["box"] not in {k for f in figure_boxes(r["page"], root) for k in crop_keys(f)}:
             return f"{r['page']} has no picture box {r['box']}"
-    if table == "editorial_note" and r["after"]:
+    if table == "see_also":
+        from .see_also import place
+        try:
+            place(root, r["goes_to"])
+        except ValueError as e:
+            return str(e)
+    if table in ("editorial_note", "see_also") and r["after"]:
         from .translation import end_of
         if all(end_of(t, r["after"]) < 0 for t in _block(root, r)):
             return f"{r['page']}: that block does not have {r['after']!r}"

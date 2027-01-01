@@ -8,10 +8,10 @@
 {% macro neighbours() %}
 <nav class='neighbours' aria-label='page'>
   <span>{% if prev %}<a class='page-prev'
-     href='{{ base }}{{ pn[prev].url }}'>← {{ pn[prev].said }}</a>{% endif %}</span>
+     href='{{ base }}{{ prev.url }}'>← {{ prev.said }}</a>{% endif %}</span>
   <span class='here'>{{ pn.span(run.refs) }}</span>
   <span>{% if next %}<a class='page-next'
-     href='{{ base }}{{ pn[next].url }}'>{{ pn[next].said }} →</a>{% endif %}</span>
+     href='{{ base }}{{ next.url }}'>{{ next.said }} →</a>{% endif %}</span>
 </nav>
 {% endmacro %}
 
@@ -27,9 +27,10 @@
    aria-label='{{ pn[l.ref].n }}'></span>{% endif
    %}<a class='leaf-mark' id='{{ l.anchor }}' href='#{{ l.anchor }}'
    title='{{ pn[l.ref].scan }}{%
-     if l.editor %} — an editor has worked on this leaf{% endif %}'>{{ pn[l.ref].n or pn[l.ref].said }}</a><a class='leaf-scan' data-scan='{{ l.ref }}'
+     if l.editor %} — an editor has worked on this leaf{% endif %}'>{{ pn[l.ref].n or pn[l.ref].said }}</a><a class='leaf-scan' data-scan='{{ l.ref }}' data-said='{{ pn[l.ref].said }}'
    href='{{ base }}/page/{{ l.ref }}.png' target='_blank' rel='noopener'
-   title='the scan of {{ pn[l.ref].said }}'>🗗</a>{%
+   title='the scan of {{ pn[l.ref].said }}'
+   aria-label='the scan of {{ pn[l.ref].said }}'><span class='scan-icon'></span></a>{%
    if l.editor %}<span class='run-tag'>ed</span>{% endif %}</span>
 {% endmacro %}
 
@@ -40,7 +41,7 @@
 
 <h1 class='view-title'>{{ run.title }}</h1>
 {# The page is the printed list as a store holds it, not a transcription of these leaves. #}
-<p class='draft-note' title='the number in the margin marks where each leaf begins and links to itself; the 🗗 beside it shows that leaf&#39;s scan'>{{ pn.span(run.refs) }}</p>
+<p class='draft-note' title='the number in the margin marks where each leaf begins and links to itself; the sign beside it shows that leaf&#39;s scan'>{{ pn.span(run.refs) }}</p>
 
 {# One list, not one per leaf: `_run_items` flattens the leaves into one stream and marks
    where each one opens. #}

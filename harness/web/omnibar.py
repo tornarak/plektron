@@ -45,7 +45,7 @@ def found_by(said: str, *texts: str) -> str:
     texts = said, *texts
     for t in texts:
         t = " ".join(unicodedata.normalize("NFD", t or "").lower().split())
-        plain = " ".join(addresses.ascii_letters(t.translate(addresses.ALSO_PLAIN)).split())
+        plain = " ".join(addresses.ascii_letters(t).split())
         out[plain] = None
         if any("\u0400" <= c <= "\u04ff" for c in t):
             out["".join(c for c in t if not unicodedata.combining(c))] = None
@@ -189,17 +189,41 @@ def places(root: Path) -> list[list[str]]:
 def words(root: Path) -> dict[str, list]:
     """The book's text as a reader has it, corrected, for the bar to search: `pages`, `[what it
     is called, where it is]` each, and `text`, `[a passage, [at, page, at, page …]]`, a paragraph
-    whole across a page turn, a note or a caption. Of a translated book the English too."""
+    whole across a page turn, a note or a caption. Of a translated book the English too.
+
+    On a leaf several runs share, a passage is at the run that shows it, and such a leaf is in
+    `pages` once for each."""
+    from .edition import _shared_parts, run_with
     root = Path(root)
     named = stores.page_names_of(root)
-    pages = {ref: i for i, ref in enumerate(r for r, n in named.items() if n.url)}
+    pages = {(ref, ""): i for i, ref in enumerate(r for r, n in named.items() if n.url)}
+    urls = [[named[r].said, named[r].url] for r, _ in pages]
+    parts = lru_cache(maxsize=None)(lambda ref: _shared_parts(ref, root))
+
+    def page(ref: str, said: str) -> int:
+        """Where in `pages` these words of a leaf are; -1 for a leaf that is not shown."""
+        first = pages.get((ref, ""), -1)
+        run = run_with(parts(ref), said) if first >= 0 else None
+        if run is None or run is parts(ref)[0][0]:
+            return first
+        if (ref, run["id"]) not in pages:
+            pages[ref, run["id"]] = len(urls)
+            name = named[ref]
+            urls.append([name.said, f"{apparatus.run_url(run)}#{name.url.partition('#')[2]}"])
+        return pages[ref, run["id"]]
+
     found: list[tuple[str, str, list[int]]] = []
     for p in _passages(root):
         text, at, on = "", [], ""
         n = 0
+        on_leaf: dict[str, list[str]] = {}
+        for ref, _line, _rank, count in p["at"]:
+            on_leaf.setdefault(ref, []).extend(p["words"][n:n + count])
+            n += count
+        n = 0
         for ref, _line, _rank, count in p["at"]:
             if ref != on:
-                at += [len(text), pages.get(ref, -1)]
+                at += [len(text), page(ref, " ".join(on_leaf[ref]))]
                 on = ref
             text += "".join(w + " " for w in p["words"][n:n + count])
             n += count
@@ -207,11 +231,11 @@ def words(root: Path) -> dict[str, list]:
             found.append((p["at"][0][0], text.rstrip(), at))
     for doc in _translated(root):
         ref = doc["ref"]
-        if ref in pages:
-            found += [(ref, said, [0, pages[ref]]) for u in doc["units"]
+        if (ref, "") in pages:
+            found += [(ref, said, [0, page(ref, said)]) for u in doc["units"]
                       if (said := _english(u.get("en") or ""))]
     found.sort(key=lambda f: parse_ref(f[0]))
-    return {"pages": [[named[r].said, named[r].url] for r in pages],
+    return {"pages": urls,
             "text": [[text, at] for _, text, at in found]}
 
 

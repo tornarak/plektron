@@ -122,6 +122,39 @@ def test_small_capitals_stay_off_what_can_hold_the_books_text():
         assert holder not in capped
 
 
+def _at(width: str) -> str:
+    """Everything the sheet says inside `@media (width)`, comments gone."""
+    bare = re.sub(r"/\*.*?\*/", "", EDITION, flags=re.S)
+    found = []
+    for m in re.finditer(re.escape(f"@media ({width}) {{"), bare):
+        depth, i = 1, m.end()
+        while depth:
+            depth += {"{": 1, "}": -1}.get(bare[i], 0)
+            i += 1
+        found.append(bare[m.end():i - 1])
+    return "\n".join(found)
+
+
+def test_the_column_is_hidden_by_rule_only_where_it_stands_beside_the_text():
+    """Idle and dismissed would take the sheet's bar away on a phone, and with it the only
+    way back to what the sheet holds."""
+    bare = re.sub(r"/\*.*?\*/", "", EDITION, flags=re.S)
+    hides = re.compile(r"#secondary:not\(\[data-fixed\]\)[^{}+]*\{\s*display:\s*none")
+    assert len(hides.findall(bare)) == len(hides.findall(_at("min-width:881px"))) == 2
+
+
+def test_the_sheet_and_the_script_change_over_at_one_width():
+    sheet = _at("max-width:880px")
+    assert "#side-bar[aria-expanded=false] ~ #side-col { display:none }" in sheet
+    assert "max-height:60dvh" in sheet
+    # As much at the page's foot as the bar covers.
+    bar = re.search(r"#side-bar \{[^}]*min-height:([\d.]+)rem", sheet)
+    assert bar and float(bar[1]) >= 2.5
+    assert f"#site-foot {{ padding-bottom:calc(2rem + {bar[1]}rem) }}" in sheet
+    script = (WEB / "static" / "js" / "edition.js").read_text("utf-8")
+    assert "matchMedia('(max-width:880px)')" in script
+
+
 def test_no_stylesheet_comment_ends_early():
     """A stray `*/` turns the prose after it into a selector and swallows the next rule."""
     for p in sorted((WEB / "static" / "css").glob("*.css")):

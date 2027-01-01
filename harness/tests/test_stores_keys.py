@@ -450,6 +450,17 @@ def test_attestations_is_keyed_on_the_collated_store(tmp_path):
     assert stores.attestations(tmp_path)[form] == [("1-021", "ckt")]
 
 
+def test_phrases_are_keyed_on_the_pages_and_the_dictionary(tmp_path):
+    from harness.tests.test_generate import ruled
+
+    tei(tmp_path, "1-021", "<p><phr>a b</phr> <sic><phr>a d</phr></sic> <phr>a c</phr></p>")
+    assert stores.phrases(tmp_path) == {}
+    ruled(tmp_path, "dictionary", "a b | | one |", "a d | | two |")
+    assert stores.phrases(tmp_path) == {"a b": ["1-021"]}
+    tei(tmp_path, "1-022", "<p><phr>a\nb</phr> <phr>a b</phr></p>")
+    assert stores.phrases(tmp_path) == {"a b": ["1-021", "1-022"]}
+
+
 # ------------------------------------------------------------------ the renderer
 
 

@@ -52,22 +52,24 @@ def of_page(root: Path, ref: str) -> dict[str, list[Note]]:
 
 def lay(en: str, notes: list[Note]) -> str:
     """`en` with each note set after its phrase, or at the end where the phrase is
-    gone. Laid in file order, each after the first occurrence of its phrase.
+    gone. Each after the first occurrence of its phrase in `en` itself, never in another's
+    marker; those at one place in the table's order.
 
     **The place decides the paragraph, not the spot**: the view sets a note after the
     paragraph it falls in, so the marker carries its phrase, `‹…›`, for the view to
     quote."""
     from .translation import end_of
+    at: dict[int, str] = {}
     for n in notes:
         end = end_of(en, n.after) if n.after else -1
         marker = n.marker
         if n.after:
             marker = marker.replace(" ", f" ‹{n.after}› ", 1)
-        if end < 0:
-            en = f"{en.rstrip()} {marker}"
-        else:
-            en = f"{en[:end]} {marker}{en[end:]}"
-    return en
+        at[end] = f"{at.get(end, '')} {marker}"
+    last = at.pop(-1, "")
+    for end in sorted(at, reverse=True):
+        en = f"{en[:end]}{at[end]}{en[end:]}"
+    return f"{en.rstrip()}{last}" if last else en
 
 
 def blocks(root: Path, ref: str) -> dict[str, list[str]]:

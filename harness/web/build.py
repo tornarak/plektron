@@ -233,14 +233,22 @@ def _expected(root: Path, base: str) -> set[str]:
     out |= {f"{base}/{addresses.annotation_class(c)}" for c in ANNOTATION_CLASSES}
     # One address per form, as every link to it is written (`addresses.lexicon`).
     out |= {f"{base}/{addresses.lexicon(r['form'])}" for r in edition._forms(root)}
+    out |= {f"{base}/{addresses.lexicon(p)}" for p in stores.phrases(root)}
     return out
 
 
+def _trims(base: str) -> set[str]:
+    """What a reader trims an entry's or an annotation's address to. Each forwards to an
+    index, and is no link to it: the crawl must still say where no page leads there."""
+    return {f"{base}/entity", f"{base}/annotation"}
+
+
 def _doors(root: Path, base: str) -> list[str]:
-    """The addresses a page is known by that no link has to use."""
+    """The addresses no link has to use: those a page is known by, and `_trims`."""
     named = stores.page_names_of(root)
     ns = {n.n.lower() for n in named.values() if n.n}
-    return sorted({f"{base}/page/{ref}" for ref, n in named.items() if n.url}
+    return sorted(_trims(base)
+                  | {f"{base}/page/{ref}" for ref, n in named.items() if n.url}
                   | {f"{base}/{at}/{n}" for n in ns for at in ("page", "folio")})
 
 
@@ -456,7 +464,8 @@ def _crawl(fetch, site: Site, tick, doors: list[str] = ()) -> set[str]:
             if f.refused:
                 site.refuse(url, f.refused)
                 continue
-            follow(url, f.links)
+            if url not in _trims(base):
+                follow(url, f.links)
             _write(site, url, f, by_disk)
         if not queue and doors:
             queue.extend(sorted(set(doors) - seen))

@@ -320,23 +320,113 @@ def test_notices_and_supplements_are_pooled_once(tmp_path, client):
     assert body.index("ann-supplement-more") > body.index("Second leaf.")
 
 
-def test_a_shared_leaf_greys_the_other_chapters_part_and_links_to_it(tmp_path, client):
+def _chapter(c, roman: str) -> str:
+    return c.get(f"/edition/chapter/{roman}/chapter-{roman}").text
+
+
+def _walk(body: str, way: str) -> tuple[str, str] | None:
+    """Where prev or next leads from this page, and what it says; one answer at both ends."""
+    got = set(re.findall(rf"<a class='page-{way}'\s+href='([^']*)'>([^<]*)</a>", body))
+    assert len(got) <= 1
+    return got.pop() if got else None
+
+
+def test_each_run_shows_its_own_part_of_a_shared_leaf(tmp_path, client):
+    _toc(tmp_path, "chI", "chII")
+    page(tmp_path, "1-003", _opens("chI"))
+    page(tmp_path, "1-004", _opens("chII", before="<p>Tail of one.</p>")
+         .replace("Text.", "Head of two."))
+    c = client()
+    one, two = _chapter(c, "i"), _chapter(c, "ii")
+    assert "Tail of one." in one and "Head of two." not in one
+    assert "Head of two." in two and "Tail of one." not in two
+    assert "other-chapter" not in one + two
+    # Both have the leaf's mark, and its address leads to the first.
+    assert _at(one, "leaf-1-004") and _at(two, "leaf-1-004")
+    r = c.get("/edition/page/1-004", follow_redirects=False)
+    assert r.headers["location"] == "/edition/chapter/i/chapter-i#leaf-1-004"
+
+
+def test_three_runs_on_one_leaf_are_three_steps(tmp_path, client):
+    """1-232 of the 1900 *Materials*: 61 ends, 62 is whole and 63 opens."""
+    _toc(tmp_path, "chI", "chII", "chIII")
+    page(tmp_path, "1-003", _opens("chI"))
+    page(tmp_path, "1-004", '<pb n="2"/><p>Of one.</p>'
+         '<milestone unit="chapter" n="chII" resp="#mz"/><p>Of two.</p>'
+         '<milestone unit="chapter" n="chIII" resp="#mz"/><p>Of three.</p>')
+    c = client()
+    at = {r: f"/edition/chapter/{r}/chapter-{r}" for r in ("i", "ii", "iii")}
+    bodies = {r: c.get(u).text for r, u in at.items()}
+    for r, own in (("i", "one"), ("ii", "two"), ("iii", "three")):
+        assert [w for w in ("one", "two", "three") if f"Of {w}." in bodies[r]] == [own]
+    assert _walk(bodies["i"], "next") == (at["ii"], "II. Chapter II →")
+    assert _walk(bodies["ii"], "next") == (at["iii"], "III. Chapter III →")
+    assert _walk(bodies["iii"], "prev") == (at["ii"], "← II. Chapter II")
+    assert _walk(bodies["ii"], "prev") == (at["i"], "← I. Chapter I")
+    assert _walk(bodies["i"], "prev") is None and _walk(bodies["iii"], "next") is None
+
+
+def test_a_blank_and_a_division_s_title_page_are_no_step_between_two_runs(tmp_path, client):
+    _toc(tmp_path, "chI", "chII")
+    page(tmp_path, "1-003", _opens("chI"))
+    _exempt(tmp_path, "1-004", "1-007", kind="blank")
+    _exempt(tmp_path, "1-005", "1-006", "1-008", kind="cover")
+    page(tmp_path, "1-009", _opens("chII"))
+    c = client()
+    two = "/edition/chapter/ii/chapter-ii"
+    assert _walk(_chapter(c, "i"), "next") == (two, "II. Chapter II →")
+    assert _walk(_chapter(c, "ii"), "prev")[1] == "← I. Chapter I"
+    # A cover leads to the covers beside it, and a blank to neither.
+    cover = c.get("/edition/page/1-006").text
+    assert _walk(cover, "prev")[0] == "/edition/page/1-005"
+    assert _walk(cover, "next")[0] == "/edition/page/1-008"
+    assert _walk(c.get("/edition/page/1-008").text, "next")[0] == two
+
+
+def test_a_shared_leafs_footnotes_go_with_the_text_they_are_of(tmp_path, client):
+    def noted(words: str, n: int) -> str:
+        return f'<p>{words}<ref type="note" n="{n}">{n}</ref>.</p>'
+
+    def note(words: str, n: str = "") -> str:
+        return f'<note place="bottom"{n and f""" n="{n}" """}>{words}</note>'
+    _toc(tmp_path, "chI", "chII")
+    page(tmp_path, "1-003", _opens("chI") + noted("A", 1) + note("Begun,", "1"))
+    page(tmp_path, "1-004", '<pb n="2"/>' + noted("B", 1)
+         + '<milestone unit="chapter" n="chII" resp="#mz"/>' + noted("C", 2)
+         + note("and ended.") + note("Of B.", "1") + note("Of C.", "2") + note("Of none.", "3"))
+    c = client()
+    foot = {r: (b := _chapter(c, r))[b.index("id='foot'"):] for r in ("i", "ii")}
+    assert "Begun, and ended." in re.sub(r"\s+", " ", foot["i"])
+    assert "Of B." in foot["i"] and "Of C." not in foot["i"]
+    assert "Of C." in foot["ii"] and "Of B." not in foot["ii"] and "and ended" not in foot["ii"]
+    # A note no marker calls is in both, for it is not known whose it is.
+    assert "Of none." in foot["i"] and "Of none." in foot["ii"]
+
+
+def test_a_neighbours_section_notice_stays_off_a_shared_leaf(tmp_path, client):
+    from test_annotation_render import annotation
     _toc(tmp_path, "chI", "chII")
     page(tmp_path, "1-003", _opens("chI"))
     page(tmp_path, "1-004", _opens("chII", before="<p>Tail of one.</p>"))
+    annotation(tmp_path, "notice", "warn", attaches=("toc:chII",),
+               title="Careful", links="", summary="Mind this.")
     c = client()
-    one, two = c.get("/edition/chapter/i/chapter-i").text, c.get("/edition/chapter/ii/chapter-ii").text
-    # In chapter I the leaf's own text is the tail; chapter II's opening is grey.
-    assert "continues in II. Chapter II" in one
-    assert "/edition/chapter/ii/chapter-ii#ii-chapter-ii" in one
-    # In chapter II the tail is grey, and links back to the leaf in chapter I.
-    assert "← from I. Chapter I" in two
-    assert "/edition/chapter/i/chapter-i#leaf-1-004" in two
-    grey = two[two.index("<div class='other-text'>"):two.index('id="chII"')]
-    assert "Tail of one." in grey
-    # The leaf opens chapter II, so *next* from chapter I goes there.
-    r = c.get("/edition/page/1-004", follow_redirects=False)
-    assert r.headers["location"] == "/edition/chapter/ii/chapter-ii#leaf-1-004"
+    assert "Mind this." in _chapter(c, "ii") and "Mind this." not in _chapter(c, "i")
+
+
+def test_words_on_a_shared_leaf_are_found_in_the_run_that_shows_them(tmp_path):
+    from harness.web import edition
+    _toc(tmp_path, "chI", "chII")
+    page(tmp_path, "1-003", _opens("chI"))
+    page(tmp_path, "1-004", _opens("chII", before="<p>The tail of one.</p>")
+         .replace("Text.", "The head of two."))
+    parts = edition._shared_parts("1-004", tmp_path)
+    assert [r["id"] for r, _ in parts] == ["chI", "chII"]
+    assert edition.run_with(parts, "head of two")["id"] == "chII"
+    assert edition.run_with(parts, "the tail")["id"] == "chI"
+    assert edition.run_with(parts, "the")["id"] == "chI"            # in both: the first
+    assert edition._shared_parts("1-003", tmp_path) == []
+    assert edition.run_with([], "the") is None
 
 
 # -------------------------------------------------------- readable addresses
@@ -718,7 +808,7 @@ def _raster(root: Path, ref: str, size: tuple[int, int] = (1000, 1400)) -> None:
     Image.new("L", size, 255).save(p)
 
 
-def test_a_blank_leaves_the_outline_and_stays_in_the_walk(tmp_path, client):
+def test_a_blank_leaves_the_outline_and_the_walk_and_keeps_its_address(tmp_path, client):
     _toc(tmp_path, "chI")
     page(tmp_path, "1-001", '<pb n="1"/><p>x</p>')
     _exempt(tmp_path, "1-002", kind="blank")
@@ -726,8 +816,12 @@ def test_a_blank_leaves_the_outline_and_stays_in_the_walk(tmp_path, client):
     c = client()
     outline = c.get("/edition/").text.split("<ul class='outline'>")[1]
     assert "1-002" not in outline
-    assert c.get("/edition/page/1-002").status_code == 200
-    assert "/edition/page/1-002" in c.get("/edition/page/1-001").text
+    blank = c.get("/edition/page/1-002")
+    assert blank.status_code == 200
+    one = c.get("/edition/page/1-001").text
+    assert "/edition/page/1-002'" not in one
+    assert _walk(one, "next") == ("/edition/chapter/i/chapter-i", "I. Chapter I →")
+    assert _walk(blank.text, "next") == _walk(one, "next")
 
 
 def test_a_blank_with_a_division_on_it_keeps_its_row(tmp_path, client):

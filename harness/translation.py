@@ -79,7 +79,7 @@ PARA = "\n\n"
 #: Its words are the model's, as the English is. An editor's note is `⟦Ed. …⟧`
 #: or, proposed, `⟦Ed? …⟧`, and is never in a translation file: it is a ruling, laid in
 #: as the page is drawn (`editorial.lay`).
-INLINE_NOTE = re.compile(r"⟦(Tr\.|Ed\.|Ed\?) (?:‹([^›]*)› )?(.+?)⟧", re.S)
+INLINE_NOTE = re.compile(r"⟦(Tr\.|Ed\.|Ed\?|See\??) (?:‹([^›]*)› )?(.+?)⟧", re.S)
 TR_NOTE = re.compile(r"⟦Tr\. (.+?)⟧", re.S)
 
 

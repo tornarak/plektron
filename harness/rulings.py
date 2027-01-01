@@ -155,6 +155,13 @@ def corrects_native(e: Erratum, printed: str, native: str) -> bool:
                                        and e.corrected == e.word + ending)))
 
 
+def joins_native(e: Erratum, printed: str) -> bool:
+    """Is this erratum the editor's own, one word the print sets with a space in it put together,
+    every letter as printed (`Eˊrmeč ɪn`, `Eˊrmečɪn`)? Nothing is read that is not on the page."""
+    return (e.status == "ratified" and len(printed.split()) > 1
+            and e.corrected == "".join(printed.split()))
+
+
 def keeps_native(e: Erratum, forms: Sequence[str]) -> list[int] | None:
     """Where each of these native words stands in the correction, in their order, if it leaves
     them all as printed and is the editor's own: it sets right the bracket, the quotation mark
@@ -654,7 +661,8 @@ def check_row(where: str, table: str, r: dict[str, str]) -> None:
             raise no(f"alt is {letters[0]} letters, and Kindle takes {ALT}")
         if r["longer"] and letters[1] <= letters[0]:
             raise no("longer is no longer than alt: leave it blank")
-    elif table in ("as_printed", "figure_number", "editorial_note", "reference_here"):
+    elif table in ("as_printed", "figure_number", "editorial_note", "see_also",
+                   "reference_here"):
         if "page" in r:
             try:
                 r["page"] = norm_ref(r["page"])
@@ -665,6 +673,9 @@ def check_row(where: str, table: str, r: dict[str, str]) -> None:
                 raise no("src and says are required")
             if set("⟦⟧") & set(r["says"]):
                 raise no("⟦ ⟧ are the note's own frame, not its words")
+        elif table == "see_also":
+            if not (r["src"] and r["goes_to"]):
+                raise no("src and goes_to are required")
         elif not r["note"] and r["by"] != "ed":
             raise no("a note is required: it says how this is known")
         elif table == "as_printed" and not r["form"]:
@@ -1497,7 +1508,7 @@ DEAD_COSTS = {"hyphen": "report", "note_runover": "report", "language": "report"
               "page_join": "report", "patch": "report", "misprint": "error",
               "entity_link": "report", "line_swap": "error",
               "as_printed": "report", "figure_number": "error",
-              "reference_here": "error", "editorial_note": "report",
+              "reference_here": "error", "editorial_note": "report", "see_also": "report",
               "picture_text": "report"}
 
 
@@ -1706,8 +1717,8 @@ def unreached(root: Path, refs: list[str], used: Consulted, unbuilt: list[dict])
               "cost": DEAD_COSTS["reference_here"],
               "why": "the page prints no such reference"}
              for k in ruled_references if k not in used.references]
-    from . import editorial
-    rows += editorial.lost(root, refs)
+    from . import editorial, see_also
+    rows += editorial.lost(root, refs) + see_also.lost(root, refs)
     from .rulings_db import FINGERPRINTED, key
     for table in FINGERPRINTED:
         for r in stored(root, table):
@@ -1734,6 +1745,7 @@ def unreached(root: Path, refs: list[str], used: Consulted, unbuilt: list[dict])
               "figure_number": len(stored(root, "figure_number")),
               "reference_here": len(ruled_references),
               "editorial_note": len(stored(root, "editorial_note")),
+              "see_also": len(stored(root, "see_also")),
               "picture_text": len(stored(root, "picture_text"))}
     summary = {k: f"{n - len({r['key'] for r in rows if r['kind'] == k})}/{n} live"
                for k, n in counts.items()}
