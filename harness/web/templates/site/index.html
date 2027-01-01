@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plectrum Press</title>
 {% import "edition/_picture.html" as pic %}
+{% macro about(t) %}<div class="text-about">
+      <a class="text-title" href="{{ t.url }}">{{ t.work.title }}</a>
+      {% if t.work.author or t.work.date %}<span class="text-by">{{ t.work.author }}{%
+        if t.work.author and t.work.date %}, {% endif %}{{ t.work.date }}</span>{% endif %}
+      <span class="text-state">{{ t.pages }} page{{ '' if t.pages == 1 else 's' }}{% if not t.public %} · not on the public site{% endif %}</span>
+      </div>{% endmacro %}
 {# `site._landing`'s; an absent field prints no tag. #}
 {% if meta.description %}<meta name="description" content="{{ meta.description }}">
 <meta property="og:description" content="{{ meta.description }}">{% endif %}
@@ -34,20 +40,33 @@ if(t==='dark'||t==='light') document.documentElement.dataset.theme=t;}catch(e){}
 {% for ws in workspaces %}
 <section id="{{ ws.name }}">
   <h2>{{ ws.title }}</h2>
-  <ul class="texts">
-  {% for t in ws.texts %}
-    <li>
+  <ol class="texts{% if ws.rows[0].vol %} numbered{% endif %}">
+  {% for row in ws.rows %}
+    <li{% if not row.texts %} class="blank"{% endif %}>
+      {% if row.vol %}<div class="text-vol"><span class="visually-hidden">Volume </span>{{ row.vol }}{%
+        if row.part %} <span class="text-part">Part {{ row.part }}</span>{% endif %}</div>{% endif %}
+      <div class="text-slot">
+      {% if not row.texts %}<div class="text-tbd">TBD</div>{% endif %}
+      {% for t in row.texts %}
+      <div class="text">
       {% if t.image %}<figure class="text-cover"><a href="{{ t.url }}"><img src="{{ t.image.thumb }}"
         alt="{{ t.image.alt or t.image.caption or t.work.title }}"></a><figcaption>{{ pic.credit(t.image) }}</figcaption></figure>{% endif %}
-      <div class="text-about">
-      <a class="text-title" href="{{ t.url }}">{{ t.work.title }}</a>
-      {% if t.work.author or t.work.date %}<span class="text-by">{{ t.work.author }}{%
-        if t.work.author and t.work.date %}, {% endif %}{{ t.work.date }}</span>{% endif %}
-      <span class="text-state">{{ t.pages }} page{{ '' if t.pages == 1 else 's' }}{% if not t.public %} · not on the public site{% endif %}</span>
+      {{ about(t) }}
+      </div>
+      {% endfor %}
+      {# A smaller row. Its caption is in the `alt` and the `title`, after what the picture shows. #}
+      {% for t in row.under %}
+      {% set said = [t.image.alt, t.image.caption] | select | join(' ') if t.image else '' %}
+      <div class="text text-under">
+      {% if t.image %}<a class="text-thumb" href="{{ t.url }}"><img src="{{ t.image.thumb }}"
+        alt="{{ said or t.work.title }}"{% if said %} title="{{ said }}"{% endif %}></a>{% endif %}
+      {{ about(t) }}
+      </div>
+      {% endfor %}
       </div>
     </li>
   {% endfor %}
-  </ul>
+  </ol>
   {% for t in ws.texts %}{% if t.work.sources %}
   <details class="text-notes">
     <summary>Sources: {{ t.work.title }}</summary>

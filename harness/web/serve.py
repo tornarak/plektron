@@ -46,6 +46,11 @@ def url_for(editor: str, path: str = "", port: int | None = None,
     return f"http://{HOST}:{port or ed.port}{address(editor, root)}{path or ed.home}"
 
 
+def front_url(port: int) -> str:
+    """The page that lists every book (`Shelf._front`)."""
+    return f"http://{HOST}:{port}/"
+
+
 def handoff(editor: str, session: dict, open_at: str = "",
             port: int | None = None, root: Path | None = None,
             stay: bool = False) -> str | None:
@@ -94,8 +99,9 @@ def handoff(editor: str, session: dict, open_at: str = "",
 def serve(editor: str, root: Path = Path("."), sessions: Sessions | None = None,
           banner: list[str] | None = None, open_browser: bool = True,
           open_at: str = "", ports: dict[str, int] | None = None,
-          stay: bool = False) -> None:
-    """Bind every registered editor's port and serve them all from one process.
+          stay: bool = False, front: bool = False) -> None:
+    """Bind every registered editor's port and serve them all from one process. `front` opens
+    the page that lists every book, and not the editor on `root`.
 
     **`banner` is printed line-buffered**: these are usually backgrounded with stdout
     redirected to a file, where Python block-buffers, and the URL would sit in the buffer
@@ -125,7 +131,8 @@ def serve(editor: str, root: Path = Path("."), sessions: Sessions | None = None,
         except (AttributeError, ValueError):  # not a real stream (captured in tests)
             pass
         app.ports.update(want)
-        here = url_for(editor, open_at, port=want.get(editor), root=root)
+        here = (front_url(want[editor]) if front
+                else url_for(editor, open_at, port=want.get(editor), root=root))
         for line in banner or [f"{editor}: {here}"]:
             print(line)
 

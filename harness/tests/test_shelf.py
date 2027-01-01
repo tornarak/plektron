@@ -332,3 +332,37 @@ def test_done_on_the_issues_ends_that_sitting(two):
     shelf.server = _Server()
     shelf.sit("edition", one)
     assert _done(shelf, 8734, one)
+
+
+@pytest.mark.parametrize("running", [False, True])
+def test_the_edition_opens_with_no_book_named(two, monkeypatch, running):
+    """In a book, at that book; outside one, at the page that lists them all. So too when it
+    joins a server."""
+    import webbrowser
+
+    from harness.cli import main
+    one, other = two
+    (one.parent / "workspace.json").write_text(json.dumps({"text": "second"}))
+    (one.parent / "project.json").unlink()       # the suite's own, which makes it a book
+    served, opened = [], []
+    monkeypatch.setattr(serve, "serve", lambda editor, root, *_, **kw: served.append(
+        (root.resolve(), kw["front"], kw["banner"][0].split(": ")[1])))
+    monkeypatch.setattr(serve, "handoff", lambda *_, root, port, **__: (
+        f"http://127.0.0.1:{port}{site_base(root)}/" if running else None))
+    monkeypatch.setattr(webbrowser, "open", opened.append)
+    book_at, front = f"http://127.0.0.1:8734{site_base(one)}/", "http://127.0.0.1:8734/"
+    for where, argv in ((one, []), (one.parent, []), (one.parent, ["--root", str(one)])):
+        monkeypatch.chdir(where)
+        assert main(["edition", "serve", *argv]) == 0
+    if running:
+        assert (opened, served) == ([book_at, front, book_at], [])
+    else:
+        assert served == [(one.resolve(), False, book_at), (other.resolve(), True, front),
+                          (one.resolve(), False, book_at)]
+
+
+def test_a_root_that_is_no_book_is_refused_and_not_guessed_at(two, monkeypatch, capsys):
+    from harness.cli import main
+    monkeypatch.chdir(two[0].parent)
+    assert main(["edition", "serve", "--root", "nowhere"]) == 2
+    assert "nowhere" in capsys.readouterr().err

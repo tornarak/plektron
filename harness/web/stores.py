@@ -169,7 +169,8 @@ def _work(root: str, _key: bytes) -> dict:
             "publishers": [text(el) for el in doc.iterfind(f"{imprint}/{tei}publisher")],
             "places": [text(el) for el in doc.iterfind(f"{imprint}/{tei}pubPlace")],
             "series": [{"title": text(s.find(f"{tei}title")),
-                        "volume": attr(s, f"{tei}biblScope", "n")}
+                        "volume": attr(s, f"{tei}biblScope[@unit='volume']", "n"),
+                        "part": attr(s, f"{tei}biblScope[@unit='part']", "n")}
                        for s in doc.iterfind(f".//{tei}sourceDesc/{tei}biblStruct/{tei}series")
                        if s.find(f"{tei}title") is not None],
             # Keyed by part number. The date is only a `@when`, since the volume's range

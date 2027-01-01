@@ -562,6 +562,22 @@ def texts(repo: Path) -> list[Path]:
     return sorted(p.parent for p in Path(repo).glob(f"*/*/{PROJECT_JSON}"))
 
 
+def any_text() -> Path:
+    """The text a server of the whole workspace starts on where none is named: the one its
+    `workspace.json` declares, else the first. The workspace is the cwd's, else the only one
+    there is; of several, one has to be named."""
+    cwd = Path.cwd()
+    ws = next((d for d in (cwd, *cwd.parents) if (d / WORKSPACE_JSON).is_file()), None)
+    found = (sorted(p.parent for p in ws.glob(f"*/{PROJECT_JSON}")) if ws
+             else texts(repo_root()))
+    if len({p.parent for p in found}) != 1:
+        raise ProjectError("name a text with --root, or cd into its workspace. Found: "
+                           f"{', '.join(map(str, found)) or 'none'}")
+    top = found[0].parent / WORKSPACE_JSON
+    given = json.loads(top.read_text(encoding="utf-8")).get("text") if top.is_file() else None
+    return Path(os.path.relpath(next((p for p in found if stem(p) == given), found[0]), cwd))
+
+
 def publish(root: Path) -> str | None:
     """What the manifest says about putting this text on the public site. A text that
     says nothing stays off it."""

@@ -193,10 +193,61 @@ def _withdraw(out: Path, keep: set[Path], rep: SiteReport) -> None:
             pass
 
 
-def _workspace_title(ws: Path) -> str:
+def _workspace(ws: Path) -> dict:
     p = ws / layout.WORKSPACE_JSON
-    rec = json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
-    return rec.get("title") or ws.name
+    return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
+
+
+def _roman(n: int) -> str:
+    out = ""
+    for value, sign in ((10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
+        out += sign * (n // value)
+        n %= value
+    return out
+
+
+def _slots(ws: Path, texts: list[dict]) -> list[dict]:
+    """A workspace's texts as the landing page sets them: `{"vol", "part", "texts", "under"}`
+    a row, `texts` empty where the series has a volume and the workspace no text of it.
+
+    `workspace.json`'s `series` names the series and how many `volumes` it ran to; each
+    text's own header says which it is. **A volume in parts has a row a part**, up to the last
+    one here. `under` sets a text of no volume beneath one that has a place, `{stem: stem}`.
+    What neither places comes last, and all of a workspace that declares no series."""
+    rec = _workspace(ws)
+    stems = {t["stem"]: t for t in texts}
+    known = {layout.stem(p.parent) for p in ws.glob(f"*/{layout.PROJECT_JSON}")}
+    under: dict[str, list[dict]] = {}
+    for child, parent in rec.get("under", {}).items():
+        if lost := {child, parent} - known:
+            raise ValueError(f"{ws / layout.WORKSPACE_JSON}: `under` names "
+                             f"{', '.join(sorted(lost))}, which no text here declares")
+        # Beneath one that is not on this page, it stands by itself.
+        if child in stems and parent in stems:
+            under.setdefault(parent, []).append(stems[child])
+    beneath = {t["stem"] for ts in under.values() for t in ts}
+    series = rec.get("series", {})
+    at: dict[tuple[int, int], list[dict]] = {}
+    last = []
+    for t in texts:
+        if t["stem"] in beneath:
+            continue
+        own = next((s for s in t["work"]["series"]
+                    if series and s["title"] == series["title"] and s["volume"]), None)
+        if own is None:
+            last.append(t)
+        else:
+            at.setdefault((int(own["volume"]), int(own["part"] or 0)), []).append(t)
+    rows = []
+    for vol in range(1, max([series.get("volumes", 0), *(v for v, _ in at)]) + 1):
+        most = max((p for v, p in at if v == vol), default=0)
+        whole = [0] if not most or (vol, 0) in at else []
+        rows += [{"vol": _roman(vol), "part": _roman(part), "texts": at.get((vol, part), [])}
+                 for part in [*whole, *range(1, most + 1)]]
+    rows += [{"vol": "", "part": "", "texts": [t]} for t in last]
+    for row in rows:
+        row["under"] = [u for t in row["texts"] for u in under.get(t["stem"], [])]
+    return rows
 
 
 #: How much of a page's head is read to tell a page from a stub or a refusal.
@@ -272,7 +323,8 @@ def landing_html(repo: Path, texts: list[Path]) -> str:
     """The page that lists these texts by workspace: the public ones for a build, and every
     one of the workspace for the live server (`shelf`), where one that is not public says so.
 
-    A text's picture is the one it serves itself (`edition.cover`)."""
+    A text's picture is the one it serves itself (`edition.cover`), and its place in its
+    series is `_slots`'."""
     from .edition import declared
 
     prose = Path(repo) / LANDING_PROSE
@@ -283,13 +335,19 @@ def landing_html(repo: Path, texts: list[Path]) -> str:
         # `build_site` refuses one in no workspace; the live server may have it alone.
         ws = layout.workspace_root(root) or root
         pages = tei_html.readable(root)
-        groups.setdefault(ws, {"title": _workspace_title(ws), "name": ws.name, "texts": []})["texts"].append({
+        groups.setdefault(ws, {"title": _workspace(ws).get("title") or ws.name,
+                               "name": ws.name, "texts": []})["texts"].append({
+            "stem": layout.stem(root),
             "image": declared(root, layout.site_base(root)),
             "url": layout.site_base(root) + "/",
             "work": stores.work(root),
             "pages": len(pages),
             "public": bool(layout.publish(root)),
         })
+    for ws, group in groups.items():
+        group["rows"] = _slots(ws, group["texts"])
+        # The notes at the foot go in the order of the page.
+        group["texts"] = [t for row in group["rows"] for t in [*row["texts"], *row["under"]]]
     text = prose.read_text(encoding="utf-8")
     # The site's address, where every published text's header agrees on one.
     origins = {stores.work(r)["origin"] for r in texts} - {""}

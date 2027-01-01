@@ -513,3 +513,65 @@ def test_what_the_edition_keeps_for_itself_makes_nothing_stale(tmp_path):
             if p.is_relative_to(tmp_path)}
     assert {"mz/ocr/a.xml", "edition/toc.json"} <= seen
     assert not {"mz", "mz/words.json"} & seen
+
+
+def _in_series(root: Path, volume: int, part: int = 0) -> None:
+    """A header that says which volume of `A Series` the text is."""
+    (root / "tei").mkdir(exist_ok=True)
+    scope = f'<biblScope unit="part" n="{part}">Part</biblScope>' if part else ""
+    (root / "tei" / "corpus-header.xml").write_text(
+        f'<teiHeader xmlns="http://www.tei-c.org/ns/1.0"><fileDesc><titleStmt>'
+        f'<title type="main">{root.name}</title></titleStmt><sourceDesc><biblStruct>'
+        f'<series><title level="s">A Series</title><biblScope unit="volume" n="{volume}">V'
+        f'</biblScope>{scope}</series></biblStruct></sourceDesc></fileDesc></teiHeader>',
+        encoding="utf-8")
+
+
+def _rows(repo: Path, *names: str) -> list[tuple[str, list[str], list[str]]]:
+    from lxml import html as LH
+
+    from harness.web.site import landing_html
+    tree = LH.fromstring(landing_html(repo, [repo / n for n in names]))
+    at = lambda el, cls: [a.get("href") for a in el.xpath(
+        f'.//div[@class="{cls}"]//a[@class="text-title"]')]
+    return [(" ".join("".join(li.xpath('.//div[@class="text-vol"]//text()')).split()),
+             ["TBD"] if li.xpath('.//div[@class="text-tbd"]') else at(li, "text"),
+             at(li, "text text-under")) for li in tree.xpath("//ol/li")]
+
+
+def _workspace(repo: Path, **more) -> None:
+    (repo / "ws" / "workspace.json").write_text(json.dumps({"title": "W"} | more),
+                                                encoding="utf-8")
+
+
+SERIES = {"title": "A Series", "volumes": 3}
+
+
+def test_a_series_stands_in_its_order_with_its_gaps(repo):
+    _in_series(repo / ONE, 2, 3)
+    _in_series(repo / TWO, 1)
+    _workspace(repo, series=SERIES)
+    assert _rows(repo, ONE, TWO) == [
+        ("Volume I", [f"/{TWO}/"], []),
+        ("Volume II Part I", ["TBD"], []),
+        ("Volume II Part II", ["TBD"], []),
+        ("Volume II Part III", [f"/{ONE}/"], []),
+        ("Volume III", ["TBD"], [])]
+
+
+def test_a_text_of_no_volume_stands_small_under_another(repo):
+    _in_series(repo / ONE, 1)
+    _declare_image(repo / TWO, "two")
+    _workspace(repo, series=SERIES | {"volumes": 1}, under={"two": "one"})
+    assert _rows(repo, ONE, TWO) == [("Volume I", [f"/{ONE}/"], [f"/{TWO}/"])]
+    from harness.web.site import landing_html
+    html = landing_html(repo, [repo / ONE, repo / TWO])
+    assert 'alt="A plate." title="A plate."' in html and "<figcaption>" not in html
+    # Where the one it goes under is not on the page, it comes after the series.
+    assert _rows(repo, TWO) == [("Volume I", ["TBD"], []), ("", [f"/{TWO}/"], [])]
+
+
+def test_a_text_set_under_one_that_is_not_there_is_refused(repo):
+    _workspace(repo, under={"two": "three"})
+    with pytest.raises(ValueError, match="`under` names three"):
+        _rows(repo, ONE, TWO)

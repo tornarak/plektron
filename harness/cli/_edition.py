@@ -32,9 +32,11 @@ def register(cli):
               "entity, note and scan cards beside it, plus the encyclopedia and "
               "its audit queue")
 
-    p = action(g, "serve", run_serve, pageable=False,
+    p = action(g, "serve", run_serve, pageable=False, anywhere=True,
                help="open the reading view in a browser: every page `tei "
-               "generate` has built into tei/. Changing an "
+               "generate` has built into tei/, of every book. It opens at the "
+               "book --root names or the cwd is in, and elsewhere at the page "
+               "that lists them all. Changing an "
                "entry here writes `edition/entities/` without `--commit`, as the other "
                "editors write their stores: the click is the human act, the "
                "store is tracked, and git is the witness. Every write is "
@@ -221,13 +223,27 @@ def run_ipa(a) -> int:
 def run_serve(a) -> int:
     from .. import speech, tei_html
     from ..entities import load
+    from ..layout import ProjectError, any_text, project_root, workspace_texts
     from ..web import Sessions
     from ..web import serve as web
 
+    root, front = a.root, False
+    if root is None:
+        try:
+            root = project_root(None)
+        except ProjectError:        # in no book: the page that lists them
+            front = True
+            try:
+                root = any_text()
+            except ProjectError as e:
+                raise click.UsageError(str(e)) from None
+
     # The four tools share a process, so if one is already up this hands it the
     # session and opens a tab rather than failing on a held port.
-    joined = web.handoff("edition", {}, port=a.port, root=a.root, stay=True)
+    joined = web.handoff("edition", {}, port=a.port, root=root, stay=True)
     if joined:
+        if front:
+            joined = web.front_url(a.port)
         print(f"edition -> {joined}   (joined the running server)")
         if not a.no_open:
             import webbrowser
@@ -235,13 +251,16 @@ def run_serve(a) -> int:
             webbrowser.open(joined)
         return 0
 
-    counts = f"  {len(tei_html.readable(a.root))} page(s)"
-    banner = [f"edition: {web.url_for('edition', port=a.port, root=a.root)}",
-              f"{counts}, {len(load(a.root))} entities",
+    counts = (f"  {len(workspace_texts(root))} book(s)" if front
+              else f"  {len(tei_html.readable(root))} page(s)")
+    at = (web.front_url(a.port) if front
+          else web.url_for("edition", port=a.port, root=root))
+    banner = [f"edition: {at}",
+              f"{counts}, {len(load(root))} entities",
               # Probed once at startup, so a host without espeak-ng says so here.
               f"  speech: {speech.probe()}",
               "  ctrl-c to stop"]
-    web.serve("edition", a.root, Sessions(root=a.root), banner=banner,
+    web.serve("edition", root, Sessions(root=root), banner=banner, front=front,
               open_browser=not a.no_open,
               ports={"edition": a.port} if a.port else None, stay=True)
     return 0

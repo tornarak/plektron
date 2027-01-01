@@ -25,10 +25,22 @@ body.landing footer a:hover, body.landing footer a:focus-visible { color:var(--f
 .red-line { position:absolute; top:0; right:0; width:min(11rem,30%); height:7rem;
             stroke:var(--sel); stroke-width:1.5; pointer-events:none }
 .texts { list-style:none; margin:0; padding:0 }
-.texts li { margin:0 0 1.5rem; display:flex; flex-wrap:wrap; gap:1rem 1.25rem; align-items:flex-start }
-.text-about { flex:1 1 14rem; min-width:0 }
-.text-cover { flex:0 1 20rem; margin:0; max-width:100% }
-.text-cover img { display:block; width:100%; height:auto; border:1px solid var(--rule);
+.texts li { margin:0 0 1.5rem }
+/* A series' volumes down the margin, a volume with no text here a grey box in its place. */
+.numbered li { display:grid; grid-template-columns:3.5rem minmax(0,1fr); column-gap:1rem }
+.text-vol { font-size:1.75rem; line-height:1.2; text-align:right }
+.text-part { display:block; color:var(--dim); font-size:.9rem }
+.blank .text-vol { color:var(--dim) }
+.text-tbd { display:grid; place-items:center; max-width:18rem; height:5rem; color:var(--dim);
+            letter-spacing:.1em; background:color-mix(in srgb, var(--dim) 20%, transparent) }
+.text { display:flex; flex-wrap:wrap; gap:1rem 1.25rem; align-items:flex-start }
+.text + .text { margin-top:1.25rem }
+.text-about { flex:1 1 11rem; min-width:0 }
+.text-cover { flex:0 1 18rem; margin:0; max-width:100% }
+.text-under { flex-wrap:nowrap; gap:1rem; font-size:.9rem }
+.text-under .text-title { font-size:1.1rem; margin-bottom:.2rem }
+.text-thumb { flex:0 0 7rem }
+.text-cover img, .text-thumb img { display:block; width:100%; height:auto; border:1px solid var(--rule);
                   mix-blend-mode:var(--print) }
 .text-cover figcaption { margin-top:.3rem; color:var(--dim); font-size:.8rem }
 .text-title { display:block; font-size:1.75rem; line-height:1.2; margin-bottom:.35rem }

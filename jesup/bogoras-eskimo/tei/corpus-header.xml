@@ -170,7 +170,8 @@
         </monogr>
         <series>
           <title level="s">The Jesup North Pacific Expedition</title>
-          <biblScope unit="volume" n="8" resp="#ed">Vol. VIII, Part III</biblScope>
+          <biblScope unit="volume" n="8" resp="#ed">Vol. VIII</biblScope>
+          <biblScope unit="part" n="3" resp="#ed">Part III</biblScope>
         </series>
       </biblStruct>
       <!-- The digital surrogate everything here is read from. -->
