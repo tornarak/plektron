@@ -154,6 +154,13 @@ How far each page has got is `harness corpus state --all --tally --root jesup/jo
   - **A page reader's guess at the language was often wrong**, `krk` or `ckt` where the page says *Koryak*.
   - **122 ruled words still show as open**, where the reader's note says the same in other words (plektron-zcm). All were
     set beside their rulings, and none wants a change.
+- **The editor went through the reading questions**, 2027-01-01, 108 of them, nearly all misprints. Seven were the reader's: a
+  speck taken for a full stop, a comma or a hyphen, now out of the text. Four doubts about native words (1-103, 1-175,
+  1-206, 1-342) had a second reading of other words than the ones asked about, and were no doubts.
+- **`ĭ` is rare**: 180 of it against 1,197 `ɪ`, 173 of them in one name, `Kĭluˊ`. The rest begin a word, all with `tĭ-`
+  (1-087, 1-088, 2-265).
+- **Every picture has its number.** Five captions print *Fig* with no full stop or a comma (2-187, 2-223, 2-247, 2-392), and are
+  corrected; the bracelet on 1-063 and the comb on 1-139 are given theirs by the `figure_number` rulings.
 - **References link**, 2027-01-01: 22 patterns and 17 exceptions. *See Chapter V* leads to the chapter of its own part. Of 301
   page references 295 resolve; the other six cite pp. 106 and 107, which no leaf is known to be.
 

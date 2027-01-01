@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-063.png</fileName>
+    </sourceImageInformation>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="3995" VPOS="1290" WIDTH="785" HEIGHT="2885" ID="fig_1-063_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3995 1290 4780 1290 4780 4175 3995 4175"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1795" VPOS="2000" WIDTH="1470" HEIGHT="1690" ID="fig_1-063_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1795 2000 3265 2000 3265 3690 1795 3690"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1425" VPOS="3735" WIDTH="2425" HEIGHT="177" ID="fig_1-063_003" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1425 3735 3850 3735 3850 3912 1425 3912"/>
+          </Shape>
+          <TextLine ID="fig_1-063_003_l1" HPOS="1425" VPOS="3735" WIDTH="2425" HEIGHT="177">
+            <String CONTENT="Fig. 16, a, Drawing from a Photograph; b (??/????), Hair-String and Bracelet"/>
+            <String CONTENT="worn as Charms."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="1505" VPOS="4005" WIDTH="2590" HEIGHT="1857" ID="fig_1-063_004" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1505 4005 4095 4005 4095 5862 1505 5862"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1975" VPOS="5868" WIDTH="1850" HEIGHT="120" ID="fig_1-063_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1975 5868 3825 5868 3825 5988 1975 5988"/>
+          </Shape>
+          <TextLine ID="fig_1-063_005_l1" HPOS="1975" VPOS="5868" WIDTH="1850" HEIGHT="120">
+            <String CONTENT="Fig. 17, a (??/????), b (??/????). Necklaces worn as Charms."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

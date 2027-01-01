@@ -3,3 +3,4 @@
 {"action": "zoom", "zoom": 4, "only": "14@10", "images": 1, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[14, 1298, 2796, 1908, 2969]], "reason": "verify whether mark after compound is a printed comma or a speck"}
 {"action": "pairs", "images": 1, "boxes": [["2-208", 15, 4487, 2918, 4822, 3086, 4]], "labels": ["15"]}
 {"action": "zoom", "zoom": 2, "only": "15@100", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[15, 4179, 2918, 4889, 3086]], "reason": "check whether line 15 ends in a printed comma"}
+{"action": "zoom", "zoom": 2, "only": "14", "images": 2, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[14, 1110, 2796, 4889, 2969]], "reason": "the speck the editor named"}

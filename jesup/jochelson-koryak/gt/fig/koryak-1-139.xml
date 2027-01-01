@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-1-139.png</fileName>
+    </sourceImageInformation>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7500" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7500">
+        <TextBlock HPOS="4354" VPOS="3594" WIDTH="407" HEIGHT="2037" ID="fig_1-139_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="4354 3594 4761 3594 4761 5631 4354 5631"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="4120" VPOS="3602" WIDTH="200" HEIGHT="2050" ID="fig_1-139_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="4120 3602 4320 3602 4320 5652 4120 5652"/>
+          </Shape>
+          <TextLine ID="fig_1-139_002_l1" HPOS="4120" VPOS="3602" WIDTH="200" HEIGHT="2050">
+            <String CONTENT="Fig. 42 (??/????). Bone Comb for preparing Sacrificial Sedge-Grass."/>
+            <String CONTENT="Length, 22 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

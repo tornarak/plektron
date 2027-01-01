@@ -1,0 +1,65 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>koryak-2-223.png</fileName>
+    </sourceImageInformation>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="GraphicZone" DESCRIPTION="block type GraphicZone"/>
+    <OtherTag ID="BT2" LABEL="GraphicZone-FigDesc" DESCRIPTION="block type GraphicZone-FigDesc"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="6000" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="6000" HEIGHT="7800">
+        <TextBlock HPOS="1565" VPOS="2085" WIDTH="670" HEIGHT="2405" ID="fig_2-223_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="1565 2085 2235 2085 2235 4490 1565 4490"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2820" VPOS="2844" WIDTH="212" HEIGHT="1619" ID="fig_2-223_002" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2820 2844 3032 2844 3032 4463 2820 4463"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="3702" VPOS="3003" WIDTH="737" HEIGHT="1454" ID="fig_2-223_003" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="3702 3003 4439 3003 4439 4457 3702 4457"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="1170" VPOS="4510" WIDTH="2200" HEIGHT="205" ID="fig_2-223_004" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="1170 4510 3370 4510 3370 4715 1170 4715"/>
+          </Shape>
+          <TextLine ID="fig_2-223_004_l1" HPOS="1170" VPOS="4510" WIDTH="2200" HEIGHT="205">
+            <String CONTENT="Fig. 105, a (??/????), Spoon made of Horn of Mountain-Sheep (Length,"/>
+            <String CONTENT="20 cm.); b (??/????), Bone Teaspoon (length, 15 cm.)."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="3495" VPOS="4510" WIDTH="1070" HEIGHT="200" ID="fig_2-223_005" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="3495 4510 4565 4510 4565 4710 3495 4710"/>
+          </Shape>
+          <TextLine ID="fig_2-223_005_l1" HPOS="3495" VPOS="4510" WIDTH="1070" HEIGHT="200">
+            <String CONTENT="Fig 106 (??/????). Wooden Bucket"/>
+            <String CONTENT="Height, 26 cm."/>
+          </TextLine>
+        </TextBlock>
+        <TextBlock HPOS="2617" VPOS="4827" WIDTH="1996" HEIGHT="764" ID="fig_2-223_006" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="2617 4827 4613 4827 4613 5591 2617 5591"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="2800" VPOS="5645" WIDTH="1565" HEIGHT="125" ID="fig_2-223_007" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="2800 5645 4365 5645 4365 5770 2800 5770"/>
+          </Shape>
+          <TextLine ID="fig_2-223_007_l1" HPOS="2800" VPOS="5645" WIDTH="1565" HEIGHT="125">
+            <String CONTENT="Fig 107 (??/????). Chamber-Vessel. Length 59 cm."/>
+          </TextLine>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

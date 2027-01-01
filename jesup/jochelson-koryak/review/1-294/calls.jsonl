@@ -6,3 +6,4 @@
 {"action": "zoom", "zoom": 2, "only": "34@99,36@99", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[34, 4250, 5571, 4920, 5719], [36, 4246, 5800, 4916, 5965]], "reason": "trailing comma check at line ends"}
 {"action": "sheets", "only": "0", "images": 1, "store": "mz/ocr", "per_sheet": 40, "sheet_h": 1960, "boxes": [[0, 1154, 1150, 1562, 1298]]}
 {"action": "zoom", "zoom": 4, "only": "30@34,30@77", "images": 2, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[30, 2393, 5050, 3003, 5240], [30, 3928, 5050, 4538, 5240]], "reason": "shape of raised e after la in two native names"}
+{"action": "zoom", "zoom": 2, "only": "34", "images": 2, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[34, 1146, 5571, 4920, 5719]], "reason": "the speck the editor named"}

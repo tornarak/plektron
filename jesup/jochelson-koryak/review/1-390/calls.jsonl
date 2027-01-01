@@ -8,3 +8,4 @@
 {"action": "pairs", "images": 2, "boxes": [["1-390", 34, 4671, 5042, 4838, 5186, 4], ["1-390", 38, 4664, 5409, 4843, 5565, 4], ["1-390", 41, 4645, 5680, 4846, 5836, 4]], "labels": ["34", "38", "41"]}
 {"action": "zoom", "zoom": 2, "only": "38@98,41@98", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[38, 4225, 5409, 4907, 5565], [41, 4087, 5680, 4912, 5836]], "reason": "check commas at line ends 38 41"}
 {"action": "zoom", "zoom": 4, "only": "38@100,41@100", "images": 2, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[38, 4515, 5409, 4907, 5565], [41, 4549, 5680, 4912, 5836]], "reason": "settle whether comma printed at line ends 38 41"}
+{"action": "zoom", "zoom": 2, "only": "22", "images": 2, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[22, 1133, 3717, 4895, 3869]], "reason": "the speck the editor named"}
