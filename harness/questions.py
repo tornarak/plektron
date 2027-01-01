@@ -103,10 +103,11 @@ def _jobs(root: Path, refs: list[str], kinds: tuple[str, ...], parts: int = 4) -
 
 
 def _asked(job: tuple) -> dict[str, list[dict]]:
+    from .look import look
     from .text import held
     root, what, kinds, refs = job
     root = Path(root)
-    with held():
+    with held(), look():
         if what == "built":
             return _built(root, refs, kinds)
         return {what: {"compound": _compounds, "word": _words, "hyphen": _hyphens,

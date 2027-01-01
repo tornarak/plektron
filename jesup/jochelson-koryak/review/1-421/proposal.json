@@ -68,12 +68,12 @@
    "resolved": "ä = a+U+0308"
   },
   "18": {
-   "text": "Coast of Northern British Columbia. — Ts’ak˙ comes out at Grisly Bear’s anus (BOAS,",
-   "native": "Ts’ak˙",
+   "text": "Coast of Northern British Columbia. — Tsʼak˙ comes out at Grisly Bear’s anus (BOAS,",
+   "native": "Tsʼak˙",
    "resolved": "˙ = U+02D9",
    "second": {
     "49": {
-     "read": "Ts’ak˙",
+     "read": "Tsʼak˙",
      "by": "model:claude-sonnet-5-6"
     }
    }

@@ -7,3 +7,4 @@
 {"action": "zoom", "zoom": 4, "only": "40@100,42@100", "images": 2, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[40, 4495, 5817, 4887, 6011], [42, 4523, 6067, 4887, 6252]], "reason": "check line-end punctuation"}
 {"action": "pairs", "images": 1, "boxes": [["1-318", 16, 4392, 2946, 4812, 3136, 2], ["1-049", 9, 3665, 2196, 4284, 2365, 2]], "labels": ["16", "1-049"]}
 {"action": "pairs", "images": 1, "boxes": [["1-318", 16, 4392, 2946, 4812, 3136, 2], ["1-049", 9, 3665, 2196, 4284, 2365, 2]], "labels": ["16", "1-049"]}
+{"action": "zoom", "zoom": 2, "only": "34@31", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[34, 1933, 5109, 3213, 5298]], "reason": "I or T at the head of the name"}

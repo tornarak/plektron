@@ -14,3 +14,4 @@
 {"action": "pairs", "images": 1, "boxes": [["1-084", 42, 2000, 6175, 2458, 6440, 2]], "labels": ["42"]}
 {"action": "zoom", "zoom": 2, "only": "30@85,31@85,32@85", "images": 2, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[30, 4035, 4917, 5032, 5086], [31, 4101, 4984, 5028, 5161], [32, 4479, 5055, 5028, 5206]], "reason": "space before (by"}
 {"action": "pairs", "images": 1, "boxes": [["1-084", 42, 2000, 6175, 2458, 6440, 2]], "labels": ["42"]}
+{"action": "zoom", "zoom": 2, "only": "27@10", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[27, 1518, 4580, 2798, 4773]], "reason": "al or small-capital A"}

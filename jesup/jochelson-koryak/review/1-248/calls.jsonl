@@ -4,3 +4,4 @@
 {"action": "zoom", "zoom": 4, "only": "17@24,23@58,32@70", "images": 3, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[17, 3231, 3150, 3841, 3306], [23, 3305, 4092, 3915, 4277], [32, 3798, 5175, 4133, 5373]], "reason": "identify i versus small capital i and diacritics"}
 {"action": "pairs", "images": 1, "boxes": [["1-248", 28, 4689, 4696, 5029, 4894, 4], ["1-248", 37, 4746, 5775, 5036, 5948, 4]], "labels": ["28", "37"]}
 {"action": "zoom", "zoom": 2, "only": "28@98,37@98", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[28, 4383, 4696, 5091, 4894], [37, 4415, 5775, 5103, 5948]], "reason": "check comma at line end"}
+{"action": "zoom", "zoom": 2, "only": "23@66", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[23, 3441, 4092, 4721, 4277]], "reason": "ll or l with dots below"}

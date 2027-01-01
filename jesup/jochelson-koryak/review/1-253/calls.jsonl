@@ -6,3 +6,4 @@
 {"action": "sheets", "only": "0,1,42", "images": 1, "store": "mz/ocr", "per_sheet": 40, "sheet_h": 1960, "boxes": [[0, 2304, 1025, 3762, 1190], [1, 4488, 1038, 4912, 1211], [42, 1163, 6334, 2741, 6486]]}
 {"action": "zoom", "zoom": 4, "only": "30@27,30@33,31@36,39@13", "images": 4, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[30, 2003, 4821, 2613, 4998], [30, 2165, 4821, 2775, 4998], [31, 2343, 4946, 2953, 5115], [39, 1451, 5905, 2061, 6094]], "reason": "check glyph shapes in native words"}
 {"action": "pairs", "images": 1, "boxes": [["1-253", 17, 3207, 3025, 3809, 3198, 2], ["1-049", 9, 3665, 2196, 4284, 2365, 2]], "labels": ["17", "1-049"]}
+{"action": "zoom", "zoom": 2, "only": "17@64", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[17, 3231, 3025, 4511, 3198]], "reason": "a dot after the name"}

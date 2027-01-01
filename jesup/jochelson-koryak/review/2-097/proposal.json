@@ -76,16 +76,16 @@
    "text": "Salish stock, the Quinault Indians, who dwell on the coast of Washington.⁴"
   },
   "23": {
-   "text": "Among the Ts’ᴇts’āˊut, an Athapascan coast tribe, the house is made of",
-   "native": "Ts’ᴇts’āˊut",
+   "text": "Among the Tsʼᴇtsʼāˊut, an Athapascan coast tribe, the house is made of",
+   "native": "Tsʼᴇtsʼāˊut",
    "resolved": "ᴇ = U+1D07 | ā = a+U+0304 | ˊ = U+02CA",
    "second": {
     "22": {
-     "read": "T̃s’ᴇts’āˊut,",
+     "read": "T̃s’ᴇtsʼāˊut,",
      "by": "model:claude-sonnet-5-6"
     },
     "23": {
-     "read": "T̃s’ᴇts’āˊut,",
+     "read": "T̃s’ᴇtsʼāˊut,",
      "by": "model:claude-sonnet-5-6"
     }
    }

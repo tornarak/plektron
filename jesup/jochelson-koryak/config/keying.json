@@ -2,10 +2,14 @@
   "_about": "This book's own keying rules, laid over the workspace's by harness/keying.py: the letters its key adds, as the editor ruled them (`harness apparatus accept alphabet`).",
   "inventory": {
     "ʻ": "MODIFIER LETTER TURNED COMMA",
-    "Ɵ": "LATIN CAPITAL LETTER O WITH MIDDLE TILDE"
+    "Ɵ": "LATIN CAPITAL LETTER O WITH MIDDLE TILDE",
+    "ʼ": "MODIFIER LETTER APOSTROPHE"
   },
   "lookalikes": {
     "ʻ": {
+      "_delete": "a letter of this notation"
+    },
+    "ʼ": {
       "_delete": "a letter of this notation"
     }
   },
@@ -14,10 +18,17 @@
       "_delete": "a letter of this notation"
     },
     "‘": "ʻ",
-    "Θ": "Ɵ"
+    "Θ": "Ɵ",
+    "ʼ": {
+      "_delete": "a letter of this notation"
+    },
+    "’": "ʼ"
   },
   "lookalike_chars": {
     "ʻ": {
+      "_delete": "a letter of this notation"
+    },
+    "ʼ": {
       "_delete": "a letter of this notation"
     }
   },
@@ -26,7 +37,11 @@
       "_delete": "a letter of this notation"
     },
     "‘": "U+2018 traps U+02BB",
-    "Θ": "U+0398 traps U+019F"
+    "Θ": "U+0398 traps U+019F",
+    "ʼ": {
+      "_delete": "a letter of this notation"
+    },
+    "’": "U+2019 traps U+02BC"
   },
   "mark_license": {
     "\u0306": {
@@ -46,6 +61,13 @@
     "tier1_traps.‘": "read by one reader for ʻ, which the editor ruled",
     "lookalike_greps.‘": "read by one reader for ʻ, which the editor ruled",
     "mark_license.\u0306.a": "2-025 L16 Nāmălăn, L18 nāmălăn (read at 600 dpi). Licensed by the editor for this text, 2026-12-31.",
-    "mark_license.\u0306.y": "2-485 L47 Chāˊchy\u0306 (read at 600 dpi). Licensed by the editor for this text, 2026-12-31."
+    "mark_license.\u0306.y": "2-485 L47 Chāˊchy\u0306 (read at 600 dpi). Licensed by the editor for this text, 2026-12-31.",
+    "lookalikes.ʼ": "2-097 L23 Tsʼᴇtsʼāˊut, 1-418 L21 Tsʼak˙: a curled comma after ts, heavy at its head, beside the slanting stroke of stress, in names quoted from Boas. A letter of this book, as of Jesup Volume I: the editor, 2027-01-01.",
+    "tier1_traps.ʼ": "2-097 L23 Tsʼᴇtsʼāˊut, 1-418 L21 Tsʼak˙: a curled comma after ts, heavy at its head, beside the slanting stroke of stress, in names quoted from Boas. A letter of this book, as of Jesup Volume I: the editor, 2027-01-01.",
+    "lookalike_chars.ʼ": "2-097 L23 Tsʼᴇtsʼāˊut, 1-418 L21 Tsʼak˙: a curled comma after ts, heavy at its head, beside the slanting stroke of stress, in names quoted from Boas. A letter of this book, as of Jesup Volume I: the editor, 2027-01-01.",
+    "lookalike_greps.ʼ": "2-097 L23 Tsʼᴇtsʼāˊut, 1-418 L21 Tsʼak˙: a curled comma after ts, heavy at its head, beside the slanting stroke of stress, in names quoted from Boas. A letter of this book, as of Jesup Volume I: the editor, 2027-01-01.",
+    "inventory.ʼ": "2-097 L23 Tsʼᴇtsʼāˊut, 1-418 L21 Tsʼak˙: a curled comma after ts, heavy at its head, beside the slanting stroke of stress, in names quoted from Boas. A letter of this book, as of Jesup Volume I: the editor, 2027-01-01.",
+    "tier1_traps.’": "2-097 L23 Tsʼᴇtsʼāˊut, 1-418 L21 Tsʼak˙: a curled comma after ts, heavy at its head, beside the slanting stroke of stress, in names quoted from Boas. A letter of this book, as of Jesup Volume I: the editor, 2027-01-01.",
+    "lookalike_greps.’": "2-097 L23 Tsʼᴇtsʼāˊut, 1-418 L21 Tsʼak˙: a curled comma after ts, heavy at its head, beside the slanting stroke of stress, in names quoted from Boas. A letter of this book, as of Jesup Volume I: the editor, 2027-01-01."
   }
 }

@@ -156,12 +156,12 @@
    "text": "Athapascan. — A giant gives a staff to a young man, and tells him that the staff will break"
   },
   "36": {
-   "text": "in twain as soon as he dies (BOAS, Traditions of the Ts’ets’āˊut, p. 44).",
-   "native": "Ts’ets’āˊut",
+   "text": "in twain as soon as he dies (BOAS, Traditions of the Tsʼetsʼāˊut, p. 44).",
+   "native": "Tsʼetsʼāˊut",
    "resolved": "ā = a+U+0304 | ˊ = U+02CA",
    "second": {
     "81": {
-     "read": "the Ts’ets’āˊut, p.",
+     "read": "the Tsʼetsʼāˊut, p.",
      "by": "model:claude-sonnet-5-6"
     }
    }
@@ -219,11 +219,11 @@
    }
   },
   "45": {
-   "text": "Athapascan. — The one-sided monster Edzil’ (PETITOT, p. 363).",
-   "native": "Edzil’",
+   "text": "Athapascan. — The one-sided monster Edzilʼ (PETITOT, p. 363).",
+   "native": "Edzilʼ",
    "second": {
     "72": {
-     "read": "Edzil’ (Petitot,",
+     "read": "Edzilʼ (Petitot,",
      "by": "model:claude-sonnet-5-6"
     }
    }

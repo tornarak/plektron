@@ -98,8 +98,8 @@ How far each page has got is `harness corpus state --all --tally --root jesup/jo
   - **Where the two agree they can share a mistake**, since DeepSeek starts from the draft: three native
     words of 1-088 were wrong in both. So every native word not yet read blind was, but for forms on
     four lines or more: 331 strips, 320 the same, and two corrections.
-  - **It reports a `ʻ` it was told of.** It gave one in four words: two have apostrophes (`Edzil’`,
-    `Ts’ets’āˊut`), one is Cyrillic (`Куˊтху`), and 1-317 is open (below).
+  - **It reports a `ʻ` it was told of.** It gave one in four words: two have apostrophes (`Edzilʼ`,
+    `Tsʼetsʼāˊut`), one is Cyrillic (`Куˊтху`), and 1-317 is open (below).
   - Six tables were set beside the scan, every figure (2-009, 2-010, 2-012, 2-073, 2-168, 2-441): none wrong.
   - **Text training set**, for a model of every Jesup book: 15,000 lines, of which *The Chukchee* 10,407 (0.4
     of its pages), this book 3,349, *The Eskimo of Siberia* 1,168 without its rows of gloss. 21 pages of this book are
@@ -135,9 +135,27 @@ How far each page has got is `harness corpus state --all --tally --root jesup/jo
     that is one thing, settle the shape on two of them first, and show the rest the result.
   - **Agents who read for the layout find misreadings**, and were right in nearly all they reported: `Outkɪn-` for
     `Qutkɪn-`, *Chier's* for *Chief's*, a tale numbered II for 11. **The small italic pages are the worst read**: look
-    at 1-407 to 1-426 again when proofreading. A raised dot after `k` (`Ts’ak˙`) was missed in five places of seven.
+    at 1-407 to 1-426 again when proofreading. A raised dot after `k` (`Tsʼak˙`) was missed in five places of seven.
   - A batch of whole pages prints more than an agent is shown: deal such pages out seven to a round.
-- **The words are not ruled yet** (1,305, and 400 line-end hyphens). The whole text is in, so they can be.
+- **The words are ruled**, 2027-01-01, in `koryak-words-1`: 1,318 of them and 401 line-end hyphens, by 91 agents, every row read
+  over. What went wrong is in the round (`ruling reconcile`). One word could not be ruled, having a stop
+  caught in it (1-397; plektron-dko), and its page fails `tei validate` for it.
+  - **`ʼ` (U+02BC) is a letter of this book**, as of Jesup Volume I: the curled comma of American names quoted from Boas and
+    Petitot (`Tsʼak˙`, `Tsʼetsʼāˊut`, `Edzilʼ`), 20 places, on 1-400 to 1-424 and 2-097. Its key is `a_1` (the editor, 2027-01-01).
+  - **Languages added for the peoples the book compares**, by the editor the same day: Tundra Yukaghir, Tlingit,
+    Tsimshian, Tsetsaut, Chilcotin, Ainu, Buryat, Altai, Mongolian, Samoyedic, Eastern Canadian Inuktitut. What is
+    still `und` is an American name whose people the book does not say, but for the Quinault `Hōhōkōs`, which has no code here.
+  - **Ruled twice**: 67 words, by agents who saw nothing of the first rulings. 61 agree; the six that differ do so in what a word
+    is filed under or linked to. The editor kept the first answer in five and took the second for `n˙aqu`, 2027-01-01.
+  - **Five native words corrected by the editor** as the printer's slips, each against the book's own spelling elsewhere: on
+    1-247, 1-253, 1-318, 1-378 and 2-426. `Koˊrak`, Jochelson's own proposal (2-024), is `und`.
+  - **The list of names says which entries are Chukchee or Kamchadal by parentheses, and does not keep to it**: names of the
+    Kamchadal tales (1-371 to 1-384) stand without. They are `itl`, as the tales are.
+  - **A page reader's guess at the language was often wrong**, `krk` or `ckt` where the page says *Koryak*.
+  - **122 ruled words still show as open**, where the reader's note says the same in other words (plektron-zcm). All were
+    set beside their rulings, and none wants a change.
+- **References link**, 2027-01-01: 22 patterns and 17 exceptions. *See Chapter V* leads to the chapter of its own part. Of 301
+  page references 295 resolve; the other six cite pp. 106 and 107, which no leaf is known to be.
 
 - **The last 185 pages**, 2026-12-31: 181 by DeepSeek in 38 minutes, and by Claude 2-379, 1-019 and the list of names (2-485
   to 2-488). **All 802 pages of text are in.** 195 places asked of nine blind readers; of 139 differences DeepSeek was
@@ -178,5 +196,3 @@ How far each page has got is `harness corpus state --all --tally --root jesup/jo
 - **Conventions marked "proposed"** in `config/zoning.md`.
 
 - The bibliography in `tei/corpus-header.xml` is a model's reading of 1-001, 1-003, 2-001 and 2-514.
-- `native_langs` in `project.json` is a guess from which peoples the book names, not yet from its
-  words: Koryak, Chukchi, Itelmen, Kerek, Yukaghir, Even, Evenki, Sakha, Yupik, Nivkh.

@@ -7,3 +7,5 @@
 {"action": "pairs", "images": 1, "boxes": [["2-485", 37, 1670, 5422, 2265, 5574, 2]], "labels": ["37"]}
 {"action": "pairs", "images": 2, "boxes": [["2-485", 9, 1141, 2818, 1499, 2969, 2], ["1-354", 4, 3386, 1709, 3812, 1923, 2], ["2-485", 46, 1173, 6354, 1500, 6510, 4], ["2-281", 13, 3781, 2662, 4109, 2848, 4], ["2-485", 37, 1670, 5422, 2265, 5574, 2]], "labels": ["9", "1-354", "46", "2-281", "37"]}
 {"action": "pairs", "images": 1, "boxes": [["2-485", 37, 1670, 5422, 2265, 5574, 2]], "labels": ["37"]}
+{"action": "zoom", "zoom": 2, "only": "52@15", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[52, 2888, 2805, 4168, 2987]], "reason": "ll or l with dots below"}
+{"action": "zoom", "zoom": 2, "only": "62@50", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[62, 3227, 3923, 4230, 4078]], "reason": "wolf or bear"}

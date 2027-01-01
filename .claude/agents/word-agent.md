@@ -15,10 +15,9 @@ hooks:
 
 **The prompt names the book's root**, `jesup/bogoras-chukchee` for *The Chukchee*,
 `jesup/bogoras-materials` for the 1900 *Materials*, `jesup/bogoras-eskimo` for *The Eskimo of
-Siberia*. Every `harness` command takes it as
-`--root`, spelled out each time; the commands below show the first. For the *Materials*
-and for *The Eskimo of Siberia*, read the section of that name before you begin: it changes
-some of what stands before it.
+Siberia*, `jesup/jochelson-koryak` for *The Koryak*. Every `harness` command takes it as
+`--root`, spelled out each time; the commands below show the first. For every book but the
+first, read the section of its name before you begin: it changes some of what stands before it.
 
 # The job
 
@@ -40,6 +39,8 @@ under `word`, and sometimes `hyphen`. Each entry under `word` is a **word**, wit
   two either side, ` / ` between them, every native form in it as `{key}`), and **`said`:
   what the page's reader, with the scan open, noted the page as saying of it there**;
 - `alike`, the dictionary words spelt much like it;
+- `more_lines`, on a word with too many lines to print: how many were left out. `reading lookup`
+  finds them (below);
 - `elsewhere`, where another book by the same author prints a word that may be this one: its
   `same_as`, `how` near it is, what it `means` there and a line of it.
 
@@ -139,7 +140,11 @@ A Russian word in Latin letters is `ru`, a binomial `la`. Codes (`harness/langs.
 | `ypk-x-spirit` | Yupik, the spirits' words | | `ike` | Eastern Canadian Inuktitut ("Labrador") |
 | `blc` | Nuxalk ("Bella Coola") | | `hai` | Haida |
 | `thp` | Nlaka’pamux ("Thompson") | | `tsi` | Tsimshian |
-| `lil` | St’át’imcets ("Lillooet") | | | |
+| `lil` | St’át’imcets ("Lillooet") | | `ykg` | Tundra Yukaghir |
+| `tli` | Tlingit | | `ain` | Ainu |
+| `txc` | Tsetsaut | | `bua` | Buryat |
+| `clc` | Chilcotin | | `mn` | Mongolian |
+| `alt` | Altai | | `syd` | Samoyedic ("Samoyed") |
 
 **A star, a month, a kin term in a paragraph on another people's names is that
 people's**, though its own sentence says "in most localities": find where the paragraph
@@ -190,7 +195,8 @@ book gives in different places are not strung together**: `gloss` is blank, and
   2026-12-27). These languages build and inflect whole phrases, so no part of the
   translation shows what one word means by itself, however plainly the two seem to line
   up, and even where the page renders them literally, word for word. Give the phrase a row in both
-  tables, its words' keys one space apart, `gloss` the whole translation:
+  tables, its words' keys one space apart, a comma between them kept (`{Ni_me'leu
+  mi_tvala'iki_n, Vahi_'yn~i_n}`), `gloss` the whole translation:
   `а̂́тты-ра́мкычһын ва́јєнӄат ва́ркын` is `собачій народъ поближе есть`. Its words never
   take that gloss or a piece of it: each has only what the book says of it alone, and
   where that is nothing, a blank `gloss` and `a word of {the phrase's words}` for its
@@ -516,6 +522,42 @@ Chukchee is turned round here.**
   only the stress differs, or one letter does and the glosses are the same. A tag needs the book
   to say it, as above.
 - **The mock-English of 1-035** ("simply imitation of English words") is `none`.
+
+# *The Koryak*
+
+Jochelson, 1905–1908, in two parts whose pages run on. **What is above of an unmarked form being
+Chukchee is turned round here too: an unmarked form is `kpy`**, a name, a term, a place or a being.
+
+- **Every dialect of Koryak is `kpy`**: of Paren, of Kamenskoye, of the Alutor, of the Reindeer
+  people. What the book says of the dialect goes in `description` only where it tells two forms
+  apart: “mother” is `aˊn˙a` in Kamenskoye and `aˊmma` in Paren (2-057). The book can
+  contradict itself on which dialect has which: say then only that they differ. **Kerek is `krk`** where the
+  book calls the word Kerek ("Its Kerek name is"), not for a village's name alone.
+- **The evidence for an unmarked form is where it stands**: a tale's last line ("Told by …, a
+  Reindeer Koryak woman"), its chapter's title, the sentence round it. Quote whichever is nearest.
+- **The tales of Part I, Chapter XIV are the Kamchadal's**, 1-371 to 1-384: a name of theirs is
+  `itl`, and one the Koryak tales have too (`Emeˊmqut`, `Mitiˊ`) is `itl kpy`.
+- **The List of Koryak and Allied Names, 2-485 to 2-488, says whose a name is**: an entry wholly in
+  parentheses is "of either Chukchee or Kamchadal origin", and the page it gives says which; any
+  other is `kpy` unless it says more (`Annon, Kerek village`). What follows a name in parentheses is
+  what the name means, and is a `gloss`: `Ačičen˙aˊqu (Big-Grandfather)`.
+- **Jochelson compares**: a word he gives as the Chukchee's, the Yukaghir's, the Yakut's, the
+  Tungus's, the Lamut's or the Kamchadal's is theirs, as he says it. He uses the tribes' older names:
+  the Lamut are `eve`, the Tungus `evn`, the Yakut `sah`, the Gilyak `niv`. Yukaghir is `yux`, but `ykg`
+  for "the Nishne-Kolymsk dialect". An American or other people's word with no code is `und`, the people
+  named in the note.
+- **A Kamchadal word in Steller's or Krasheninnikoff's spelling is still Kamchadal**, `itl`, and a
+  Koryak one in Steller's is `kpy`. A German title or sentence of theirs is `de`.
+- **A Russian place name is `ru`**, with the Koryak name in parentheses after it (note 3 on 1-033).
+  What a name on the map's note, 1-427, is called in which language, the note says.
+- **The nine glossed pages** (1-073, 1-076, 1-084 to 1-088, 1-105, 1-141) have an English word under
+  each Koryak one. What is said of `under` for *The Eskimo of Siberia* holds for them: it is the
+  word's own gloss, it can be a word out, and it is copied as it stands. A free translation that
+  follows is the whole text's, and no word's.
+- **A suffix is explained once**, on 1-194: `-u` is the Koryak plural, `-t` the Koryak dual and the
+  Chukchee plural. That is no licence to tag a form: the book must show it of that word, as above.
+- **_The Chukchee_ and the *Materials* often have the word**: look at `elsewhere`. A cognate the two
+  peoples say differently is two words; `same_as` is for one word, printed in both books.
 
 # What you never do
 

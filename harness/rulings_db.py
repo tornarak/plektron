@@ -883,8 +883,9 @@ def parse(root: Path, paths: list[Path], reading: bool = False,
     row that could not be is refused. A row holds only the columns its table had. A
     coordinator's file, `reading`, has its `verdicts` beside them. A table whose first column
     is `but` is somebody else's (`entity_batch`)."""
+    from .look import look
     from .text import held
-    with held():
+    with held(), look():
         return _parse(root, paths, reading, but)
 
 

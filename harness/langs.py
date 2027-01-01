@@ -42,6 +42,8 @@ LANGS: dict[str, str] = {
     # be Tundra Yukaghir belongs under `ykg`, and nothing here would catch it, the book
     # having one name for the two languages.
     "yux": "Southern Yukaghir",
+    # Three words "in the Nishne-Kolymsk dialect of the Yukaghir" (*The Koryak*, 2-026).
+    "ykg": "Tundra Yukaghir",
     # Named by the book as a language of its own ("Its Kerek name is"). Not `kpy`.
     "krk": "Kerek",
     # The neighbouring languages the book names peoples by.
@@ -58,6 +60,16 @@ LANGS: dict[str, str] = {
     "lil": "St’át’imcets (the book's “Lillooet”)",
     "hai": "Haida",
     "tsi": "Tsimshian",
+    # Peoples *The Koryak* compares, each by a word or a name or two (the editor, 2027-01-01).
+    # `syd` is a family's code: the book says "the Samoyed" and no more.
+    "ain": "Ainu",
+    "alt": "Altai",
+    "bua": "Buryat",
+    "clc": "Chilcotin",
+    "mn": "Mongolian",
+    "syd": "Samoyedic (the book's “Samoyed”)",
+    "tli": "Tlingit",
+    "txc": "Tsetsaut",
     # What the books are written and cited in: `edition/authorities.json` attests all but
     # `la`, the binomials.
     "da": "Danish",

@@ -25,6 +25,9 @@ Russian. Rules marked * are how the editor keyed *The Chukchee*, by the same pri
 - **`ˊ` or `ʻ`**: `ˊ` is a straight stroke, thin at the foot and thick at the head, leaning right, and
   marks stress; it may follow a consonant. `ʻ` is a small turned comma, a round blob with a tail
   curling up from it, after `b p d t g k`. Say which by its shape.
+- **`ʼ` is a small curled comma after `ts` or `l`**, heavy at its head, in American names quoted from Boas and
+  Petitot: `Tsʼak˙`, `Tsʼetsʼāˊut`, `Edzilʼ`. A letter of this book (the editor, 2027-01-01). Elsewhere the same
+  shape is the English apostrophe, `’`.
 - `ˊ’s` is the stress and then the English possessive: `Kĭluˊ’s`, `Mitiˊ’s`.
 - **Any letter keyed because it is the usual one gets a `doubt`**, with no exception.
 - Give a word's `language` only where the page says it.

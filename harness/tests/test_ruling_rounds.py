@@ -234,3 +234,20 @@ def test_a_batch_is_no_longer_than_an_agent_is_shown_of_it(tmp_path, monkeypatch
     words = [{"key": f"w{i}", "lines": "ы" * 3000} for i in range(12)]
     got = R._words(tmp_path, {"word": words, "hyphen": []})
     assert [len(b["word"]) for b in got] == [3, 3, 3, 3]
+
+
+def test_a_word_on_hundreds_of_lines_is_claimed_with_some_of_them():
+    """`Emeˊmqut` of *The Koryak* stands on 926 lines: its batch printed 467 KB, and the agent
+    saw neither them nor the five hyphens after them."""
+    lines = [{"line": f"l{i}", "text": "x" * 300, "said": "his name" if i == 501 else ""}
+             for i in range(900)]
+    asked = {"word": [{"key": "Eme'mqut", "called": ["a"], "occurrences": lines}],
+             "hyphen": [{"row": "dog-skin"}]}
+    got = R._in_one_print(asked)
+    w, = got["word"]
+    at = [int(o["line"][1:]) for o in w["occurrences"]]
+    assert R._size(got) <= R.BYTES and got["hyphen"] == asked["hyphen"]
+    assert len(at) + w["more_lines"] == 900 and len(at) > 40
+    assert 501 in at and at == sorted(at) and at[0] < 50 and at[-1] > 850
+    few = {"word": [{"key": "a", "occurrences": lines[:5]}]}
+    assert R._in_one_print(few) is few

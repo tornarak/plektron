@@ -6,3 +6,4 @@
 {"action": "zoom", "zoom": 4, "only": "26@82", "images": 1, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[26, 3963, 4467, 4573, 4644]], "reason": "read the superscript e letterform and what follows"}
 {"action": "zoom", "zoom": 2, "only": "27@88", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[27, 4067, 4609, 4737, 4769]], "reason": "check line 27 tail and word ending"}
 {"action": "pairs", "images": 1, "boxes": [["1-378", 9, 4249, 2088, 4786, 2252, 2]], "labels": ["9"]}
+{"action": "zoom", "zoom": 2, "only": "27@63", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[27, 3115, 4609, 4395, 4769]], "reason": "where the stress stands in the second daughter's name"}

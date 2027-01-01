@@ -75,7 +75,7 @@ def _row(root: Path, kind: str, q: dict) -> str:
     return q["row"] if "row" in q else q["key"] or q["form"]
 
 
-def _size(rows: list[dict]) -> int:
+def _size(rows: object) -> int:
     return len(json.dumps(rows, ensure_ascii=False).encode())
 
 
@@ -197,10 +197,39 @@ def claim(root: Path, id_: str, agent: str) -> dict | None:
         if b["agent"] == agent and take(folder(root, id_) / "claims" / b["id"]):
             if rows := b["questions"].get("picture_text"):
                 b = {**b, "questions": {"picture_text": _copies(id_, b["id"], rows)}}
+            else:
+                b = {**b, "questions": _in_one_print(b["questions"])}
             return {**b, "round": id_, "by": round_["by"],
                     # Whole: a second ruling's book is a copy with a `scratch` of its own.
                     "file": str(file_of(id_, b["id"]).absolute())}
     return None
+
+
+def _in_one_print(questions: dict[str, list[dict]]) -> dict[str, list[dict]]:
+    """The questions with no more of a word's lines than one print shows: a hero of the tales
+    stands on hundreds. The lines its pages' readers noted something on stay, and of the
+    others some from all over the book; `more_lines` counts what is left out."""
+    over = _size(questions) - BYTES
+    if over <= 0 or not (words := questions.get("word")):
+        return questions
+    most = max(words, key=lambda w: _size(w["occurrences"]))
+    lines = most["occurrences"]
+    room = _size(lines) - over
+    noted = [i for i, o in enumerate(lines) if o.get("said")]
+    rest = [i for i, o in enumerate(lines) if not o.get("said")]
+    # Every 2nd, then every 4th from between them …: wherever it stops, all of the book.
+    step = 1 << len(rest).bit_length()
+    spread: dict[int, None] = {}
+    while step := step // 2:
+        spread |= dict.fromkeys(rest[::step])
+    keep: set[int] = set()
+    for i in [*noted, *spread]:
+        if (room := room - _size(lines[i]) - 2) < 0:
+            break
+        keep.add(i)
+    cut_ = {**most, "occurrences": [o for i, o in enumerate(lines) if i in keep],
+            "more_lines": len(lines) - len(keep)}
+    return {**questions, "word": [cut_ if w is most else w for w in words]}
 
 
 def _copies(id_: str, batch: str, rows: list[dict]) -> list[dict]:
@@ -324,6 +353,13 @@ def to_read(root: Path, id_: str, by: str, share: tuple[int, int] = (1, 1),
             size: int = ROWS) -> dict:
     """The next rows for the coordinator `by`, the doubtful first, each with the places it
     rests on. `share` K of N parts them among N coordinators, the same way each time."""
+    from .look import look
+    from .text import held
+    with held(), look():
+        return _to_read(root, id_, by, share, size)
+
+
+def _to_read(root: Path, id_: str, by: str, share: tuple[int, int], size: int) -> dict:
     import zlib
 
     from . import rulings_db as db

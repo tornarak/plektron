@@ -9,3 +9,5 @@
 {"action": "pairs", "images": 1, "boxes": [["1-366", 39, 4295, 6000, 4508, 6144, 4]], "labels": ["39"]}
 {"action": "pairs", "images": 1, "boxes": [["1-366", 39, 4295, 6000, 4508, 6144, 4]], "labels": ["39"]}
 {"action": "pairs", "images": 1, "boxes": [["1-366", 39, 4295, 6000, 4508, 6144, 4]], "labels": ["39"]}
+{"action": "zoom", "zoom": 2, "only": "26@62", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[26, 3143, 4321, 4423, 4498]], "reason": "where the stress of the name stands"}
+{"action": "zoom", "zoom": 2, "only": "28@40", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[28, 2332, 4559, 3612, 4740]], "reason": "Longe or Long"}

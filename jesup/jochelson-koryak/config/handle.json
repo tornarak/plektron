@@ -1,5 +1,5 @@
 {
-  "_about": "The lexicon key of this book: the workspace's table whole (jesup/config/handle.json has what each part means), with a token for the letters its own key adds, ʻ, and for the capital of ɵ, Ɵ.",
+  "_about": "The lexicon key of this book: the workspace's table whole (jesup/config/handle.json has what each part means), with a token for the letters its own key adds, ʻ, for the capital of ɵ, Ɵ, and for the curled comma of the names quoted from Boas, ʼ.",
   "injective": true,
   "_injective": "One token per codepoint, proved at load (marks._check_injective), so no two forms share a key and marks.form_from_key decodes one exactly. The ASCII letters stand for themselves; an atomic letter is its ASCII base and `_` (the small caps) or `_` and a digit (the superscripts); a mark is one character of marks.MARK_TOKENS.",
   "passthrough": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-!",
@@ -22,7 +22,8 @@
     "̈": ":",
     "̆": ")",
     "̄": "=",
-    "ʻ": "h_1"
+    "ʻ": "h_1",
+    "ʼ": "a_1"
   },
   "_tokens": "A combining mark contributes only its marker: after NFD its base is already an ASCII letter and has passed through. An atomic letter contributes an ASCII base and a marker; ˊ and ˙ are marks that stand alone and so contribute no base."
 }

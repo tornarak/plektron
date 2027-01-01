@@ -13,3 +13,4 @@
 {"action": "zoom", "zoom": 2, "only": "21@47", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[21, 2357, 2984, 3637, 3140]], "reason": "is there a raised dot after Ts’ak, as on 1-421"}
 {"action": "pairs", "images": 1, "boxes": [["1-418", 7, 3625, 1692, 3823, 1836, 4], ["1-421", 17, 1404, 2617, 1652, 2765, 4], ["1-418", 46, 3698, 5317, 4368, 5473, 2]], "labels": ["7", "1-421", "46"]}
 {"action": "pairs", "images": 1, "boxes": [["1-418", 46, 3698, 5317, 4368, 5473, 2]], "labels": ["46"]}
+{"action": "zoom", "zoom": 2, "only": "21@36", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[21, 2073, 2984, 3353, 3140]], "reason": "the mark after Ts"}

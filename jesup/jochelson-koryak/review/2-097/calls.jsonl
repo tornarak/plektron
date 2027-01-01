@@ -5,3 +5,4 @@
 {"action": "sheets", "only": "0,1", "images": 1, "store": "mz/ocr", "per_sheet": 40, "sheet_h": 1960, "boxes": [[0, 2242, 1154, 3684, 1323], [1, 4427, 1145, 4837, 1323]]}
 {"action": "pairs", "images": 1, "boxes": [["2-097", 7, 4217, 1951, 4782, 2120, 2], ["2-097", 9, 3971, 2203, 4782, 2371, 2], ["2-097", 33, 4283, 5058, 4776, 5231, 2]], "labels": ["7", "9", "33"]}
 {"action": "zoom", "zoom": 2, "only": "7@100,9@100,33@100", "images": 2, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[7, 4152, 1951, 4850, 2120], [9, 4160, 2203, 4850, 2371], [33, 4130, 5058, 4841, 5231]], "reason": "check printed comma at line end"}
+{"action": "zoom", "zoom": 2, "only": "23@18", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[23, 1585, 3871, 2865, 4035]], "reason": "the mark after Ts"}

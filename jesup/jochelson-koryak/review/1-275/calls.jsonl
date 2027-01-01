@@ -4,3 +4,4 @@
 {"action": "zoom", "zoom": 4, "only": "3@84", "images": 2, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[3, 4155, 2334, 4765, 2540]], "reason": "which letter between k and n: ɪ (barred, no dot) or i (dotted)"}
 {"action": "zoom", "zoom": 4, "only": "3@14", "images": 2, "store": "mz/ocr", "window": 335, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[3, 1629, 2334, 2239, 2540]], "reason": "shape of superscript after A: open e ᵋ vs e ᵉ"}
 {"action": "pairs", "images": 1, "boxes": [["1-275", 22, 4482, 4621, 4849, 4794, 4], ["1-275", 27, 4517, 5238, 4849, 5415, 4]], "labels": ["22", "27"]}
+{"action": "zoom", "zoom": 2, "only": "3@25", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[3, 1904, 2334, 2574, 2540]], "reason": "is a closing bracket printed"}

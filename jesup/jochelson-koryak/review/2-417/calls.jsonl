@@ -1,1 +1,2 @@
 {"action": "pairs", "images": 1, "boxes": [["2-417", 40, 4122, 5903, 4500, 6085, 2], ["2-486", 2, 1203, 1410, 1556, 1570, 2]], "labels": ["40", "2-486"]}
+{"action": "zoom", "zoom": 2, "only": "40@84", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[40, 3886, 5903, 4828, 6085]], "reason": "c or c with a hacek"}

@@ -6,3 +6,4 @@
 {"action": "zoom", "zoom": 2, "only": "31@5,30@10", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[30, 1221, 4846, 2501, 5019], [31, 1183, 4959, 2463, 5131]], "reason": "check Hersister spacing and Quikinn word"}
 {"action": "pairs", "images": 1, "boxes": [["1-247", 30, 1987, 4846, 2675, 5019, 2], ["1-035", 2, 1525, 1834, 2200, 2019, 2], ["1-247", 29, 4595, 4721, 4887, 4911, 4]], "labels": ["30", "1-035", "29"]}
 {"action": "zoom", "zoom": 2, "only": "29@100", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[29, 4271, 4721, 4953, 4911]], "reason": "check whether comma is printed at line end"}
+{"action": "zoom", "zoom": 2, "only": "30@31", "images": 1, "store": "mz/ocr", "window": 670, "overlap": 60, "sheet_h": 1600, "client_w": 1450, "boxes": [[30, 1995, 4846, 3275, 5019]], "reason": "period or raised dot"}
