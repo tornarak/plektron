@@ -81,7 +81,8 @@ def _book(work: dict) -> dict:
     """The printed work, as schema.org has it. Only the fields the header holds."""
     book: dict = {"@type": "Book", "name": work["title"]}
     if work.get("author"):
-        book["author"] = {"@type": "Person", "name": work["author"]}
+        people = [{"@type": "Person", "name": n} for n in work["author"].split(", ")]
+        book["author"] = people[0] if len(people) == 1 else people
     if work.get("publishers"):
         book["publisher"] = [{"@type": "Organization", "name": p} for p in work["publishers"]]
     if work.get("date"):
@@ -177,10 +178,8 @@ def _citation(work: dict, title: str, refs: list[str], folios: list,
     """Highwire Press tags, which Google Scholar and Zotero read. One date: the
     part's, where the header records one for the part every ref is in; else none."""
     out = [("citation_title", title), ("citation_inbook_title", work["title"])]
-    parts = work.get("author_parts") or {}
-    if parts.get("surname"):
-        out.append(("citation_author",
-                    ", ".join(x for x in (parts["surname"], parts.get("forename", "")) if x)))
+    out += [("citation_author", ", ".join(x for x in (a["surname"], a.get("forename", "")) if x))
+            for a in work.get("author_parts") or () if a.get("surname")]
     in_parts = {_part(r) for r in refs}
     if len(in_parts) == 1:
         date = (work.get("parts") or {}).get(next(iter(in_parts)), {}).get("date")

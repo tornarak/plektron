@@ -173,14 +173,15 @@ def test_a_cover_is_the_size_a_shop_asks_for(tmp_path):
     assert _covered(tmp_path, (230, 40)).size == (1600, 2560)
 
 
-def _covered(tmp_path: Path, shades: tuple[int, int], crop=None, **said) -> Image.Image:
+def _covered(tmp_path: Path, shades: tuple[int, int], crop=None, drawing=False,
+             **said) -> Image.Image:
     """The cover round a picture of one shade over another."""
     im = Image.new("L", (400, 300), shades[1])
     im.paste(shades[0], (0, 0, 400, 150))
     im.save(tmp_path / "p.png")
     book = {"names": ["The Chukchee"], "langs": ["en"], "tongue": "en", "sub": "an edition",
             "author": "Waldemar Bogoras", "series": ""} | said
-    return Image.open(io.BytesIO(cover.draw(make.compiler(), book, tmp_path / "p.png", crop)))
+    return Image.open(io.BytesIO(cover.draw(make.compiler(), book, tmp_path / "p.png", crop, drawing)))
 
 
 def test_a_covers_ground_is_paper_under_a_pale_sky_and_ink_under_a_dark_one(tmp_path):
@@ -190,6 +191,19 @@ def test_a_covers_ground_is_paper_under_a_pale_sky_and_ink_under_a_dark_one(tmp_
     # The title stands on the ground, and the picture runs to the foot.
     assert min(pale.crop((126, 137, 1474, 800)).tobytes()) < 60
     assert pale.getpixel((800, 2550)) < 60 < 200 < dark.getpixel((800, 2550))
+
+
+def test_a_line_drawing_stands_on_the_covers_own_paper(tmp_path):
+    """The grain of the sheet it was printed on made a grey band, and the fade took the signs
+    at its head (the editor, 2027-01-01)."""
+    top = lambda **k: _covered(tmp_path, (225, 235), **k).convert("L").crop((0, 1400, 1600, 2560))
+    assert min(top(drawing=True).tobytes()) > 220 and len(set(top(drawing=True).tobytes())) <= 3
+
+
+def test_a_series_that_is_the_title_is_not_said_twice(tmp_path):
+    plain = _covered(tmp_path, (230, 40)).tobytes()
+    assert _covered(tmp_path, (230, 40), series="The Chukchee").tobytes() == plain
+    assert _covered(tmp_path, (230, 40), series="A series").tobytes() != plain
 
 
 def test_a_covers_paper_and_ink_are_the_reading_views():

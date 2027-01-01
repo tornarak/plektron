@@ -186,12 +186,16 @@ def _project(path: str) -> dict:
         except ValueError as e:
             raise ProjectError(f"{p}: {e}") from None
     if "cover" in rec:
-        crop = rec["cover"].get("crop") if isinstance(rec["cover"], dict) else None
-        if not (isinstance(crop, list) and len(crop) == 4 and set(rec["cover"]) == {"crop"}
-                and all(type(n) is int and n >= 0 for n in crop)
-                and crop[0] < crop[2] and crop[1] < crop[3]):
+        said = rec["cover"] if isinstance(rec["cover"], dict) else {}
+        crop = said.get("crop")
+        cut = (isinstance(crop, list) and len(crop) == 4
+               and all(type(n) is int and n >= 0 for n in crop)
+               and crop[0] < crop[2] and crop[1] < crop[3])
+        if not said or set(said) - {"crop", "drawing"} or ("crop" in said and not cut) \
+                or said.get("drawing", True) is not True:
             raise ProjectError(f"{p}: `cover` is {{\"crop\": [left, top, right, foot]}}, in "
-                               f"the pixels of the text's `image`; got {rec['cover']!r}")
+                               "the pixels of the text's `image`, or {\"drawing\": true}, or "
+                               f"both; got {rec['cover']!r}")
         if "image" not in rec:
             raise ProjectError(f"{p}: `cover` cuts the text's `image`, and it names none")
     if not isinstance(rec.get("hyphen_leads", False), bool):
@@ -585,6 +589,11 @@ def cover_crop(root: Path) -> list[int] | None:
     """The part of `image` an EPUB's cover shows, `[left, top, right, foot]`: the whole of it
     where the manifest does not say."""
     return project(root).get("cover", {}).get("crop")
+
+
+def cover_drawing(root: Path) -> bool:
+    """Whether the cover's picture is a line drawing, which stands on the cover's own paper."""
+    return project(root).get("cover", {}).get("drawing", False)
 
 
 def site_base(root: Path) -> str:

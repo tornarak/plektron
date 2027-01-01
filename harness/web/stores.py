@@ -131,7 +131,7 @@ def _work(root: str, _key: bytes) -> dict:
     if not p.exists():
         return {"title": Path(root).resolve().name, "short": Path(root).resolve().name,
                 "author": "", "date": "",
-                "sources": [], "licences": [], "subtitle": "", "author_parts": {},
+                "sources": [], "licences": [], "subtitle": "", "author_parts": [],
                 "origin": "", "licence_urls": [], "publishers": [], "places": [],
                 "series": [], "parts": {}}
     doc = etree.parse(str(p))
@@ -139,7 +139,7 @@ def _work(root: str, _key: bytes) -> dict:
     title = doc.findtext(f".//{tei}titleStmt/{tei}title[@type='main']")
     # Each name part is its own element and the header's indentation is not
     # spacing, so the parts are joined rather than the text taken whole.
-    author = doc.find(f".//{tei}titleStmt/{tei}author/{tei}persName")
+    authors = doc.findall(f".//{tei}titleStmt/{tei}author/{tei}persName")
     date = doc.findtext(f".//{tei}sourceDesc//{tei}imprint/{tei}date")
     imprint = f".//{tei}sourceDesc/{tei}biblStruct/{tei}monogr/{tei}imprint"
 
@@ -158,11 +158,10 @@ def _work(root: str, _key: bytes) -> dict:
     return {"title": title or Path(root).resolve().name,
             "short": short or title or Path(root).resolve().name,
             "subtitle": text(doc.find(f".//{tei}titleStmt/{tei}title[@type='sub']")),
-            "author": "" if author is None else " ".join(
-                "".join(el.itertext()).strip() for el in author),
+            "author": ", ".join(" ".join("".join(el.itertext()).strip() for el in a)
+                                for a in authors),
             # Split, because a citation tag wants "Surname, Forename".
-            "author_parts": {} if author is None else {
-                el.tag.removeprefix(tei): text(el) for el in author},
+            "author_parts": [{el.tag.removeprefix(tei): text(el) for el in a} for a in authors],
             "date": (date or "").strip(),
             "origin": (ptr.get("target") or "").rstrip("/") if ptr is not None else "",
             "licence_urls": [el.get("target") for el in doc.iterfind(

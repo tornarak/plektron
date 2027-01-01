@@ -245,7 +245,7 @@ def test_a_threshold_keeps_its_physical_size_at_another_resolution(tmp_path):
 
 
 def test_a_covers_crop_is_four_pixels_of_the_picture_the_text_names(tmp_path):
-    from harness.layout import cover_crop
+    from harness.layout import cover_crop, cover_drawing
     image = {"image": "file:art/c.png", "image-caption": "x",
              "image-source": "https://a.example/c"}
     assert cover_crop(_manifest(tmp_path / "none", image=image)) is None
@@ -256,6 +256,11 @@ def test_a_covers_crop_is_four_pixels_of_the_picture_the_text_names(tmp_path):
             project(_manifest(tmp_path / f"x{i}", image=image, cover={"crop": bad}))
     with pytest.raises(ProjectError, match="names none"):
         project(_manifest(tmp_path / "bare", cover={"crop": [1, 2, 30, 40]}))
+    for i, bad in enumerate(({}, {"drawing": False}, {"drawing": True, "fade": 0}, "whole")):
+        with pytest.raises(ProjectError, match="drawing"):
+            project(_manifest(tmp_path / f"d{i}", image=image, cover=bad))
+    assert cover_drawing(_manifest(tmp_path / "d", image=image, cover={"drawing": True}))
+    assert not cover_drawing(tmp_path / "m")
 
 
 def test_a_witness_pdf_is_declared_under_its_own_folder_and_is_not_a_part(tmp_path):

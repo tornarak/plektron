@@ -129,7 +129,8 @@ def cover(root: Path, book: dict) -> bytes | None:
         return None
     if not path.is_file():
         raise ValueError(f"the cover, {path}, is not there")
-    return cover_page.draw(compiler(), book, path, layout.cover_crop(root))
+    return cover_page.draw(compiler(), book, path, layout.cover_crop(root),
+                           layout.cover_drawing(root))
 
 
 def ready(root: Path, texts_: tuple[str, ...]) -> None:
