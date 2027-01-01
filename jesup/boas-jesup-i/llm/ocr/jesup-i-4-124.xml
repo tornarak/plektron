@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-124.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-124.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-124" HPOS="1152" VPOS="1482" WIDTH="3571" HEIGHT="5256"><TextLine ID="mz_4-124_l1" HPOS="1174" VPOS="1482" WIDTH="3090" HEIGHT="125" BASELINE="1174 1547 4264 1560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4255 1490 1174 1482 1174 1547 1174 1581 1616 1581 1646 1603 1651 1603 1655 1603 1659 1607 1880 1607 1880 1603 1885 1603 1889 1603 1915 1581 2097 1603 2101 1603 2106 1603 2153 1581 2197 1607 2201 1607 2205 1607 2210 1607 4260 1586 4264 1560 4260 1495 4255 1490"/>
+                        </Shape>
+                        <String CONTENT="282 TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-124_l2" HPOS="1152" VPOS="1707" WIDTH="3554" HEIGHT="125" BASELINE="1157 1798 4706 1789" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1152 1754 1157 1798 1157 1832 4702 1828 4706 1789 4697 1733 3315 1707 3311 1707 3306 1707 3302 1707 3272 1733 3003 1733 2934 1707 2929 1707 2925 1707 2756 1733 1763 1711 1759 1711 1464 1733 1352 1711 1347 1711 1152 1737 1152 1754"/>
+                        </Shape>
+                        <String CONTENT="on the ground with pebbles, stones, sticks, etc. They also drew figures of men,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-124_l3" HPOS="1152" VPOS="1828" WIDTH="1985" HEIGHT="126" BASELINE="1157 1915 3137 1923" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 1915 1152 1945 3129 1954 3137 1923 3137 1858 3042 1832 3038 1832 3033 1832 2860 1854 2834 1832 2830 1832 2825 1832 2821 1832 2565 1854 2439 1832 2435 1832 1976 1850 1954 1832 1954 1828 1950 1828 1945 1828 1941 1828 1937 1828 1876 1850 1802 1828 1798 1828 1794 1828 1789 1828 1742 1854 1499 1854 1464 1828 1460 1828 1456 1828 1451 1828 1157 1845 1157 1915"/>
+                        </Shape>
+                        <String CONTENT="animals, etc., in the sand with pointed sticks."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-124_l4" HPOS="1373" VPOS="1962" WIDTH="3337" HEIGHT="109" BASELINE="1378 2040 4710 2027" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 2040 1378 2071 4706 2062 4710 2027 4697 1962 1373 1962 1378 2040"/>
+                        </Shape>
+                        <String CONTENT="Boys used to make figures representing swallows out of wood, and suspend"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-124_l5" HPOS="1161" VPOS="2075" WIDTH="3541" HEIGHT="126" BASELINE="1165 2158 4702 2140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 2158 1165 2201 4697 2192 4702 2140 4693 2084 1196 2075 1191 2075 1187 2075 1183 2075 1161 2088 1165 2158"/>
+                        </Shape>
+                        <String CONTENT="them by strings from branches of trees. Then they watched them go round with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-124_l6" HPOS="1161" VPOS="2188" WIDTH="438" HEIGHT="121" BASELINE="1165 2266 1599 2275" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1568 2188 1564 2188 1560 2188 1555 2188 1551 2188 1547 2188 1499 2210 1451 2188 1447 2188 1443 2188 1187 2201 1165 2257 1165 2266 1161 2301 1590 2309 1599 2275 1599 2266 1568 2188"/>
+                        </Shape>
+                        <String CONTENT="the wind."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-124_l7" HPOS="1378" VPOS="5897" WIDTH="3345" HEIGHT="126" BASELINE="1382 5993 4723 5975" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4455 5906 4411 5906 4368 5906 4325 5906 4281 5906 4238 5906 4195 5906 4151 5906 4108 5906 4065 5906 4021 5906 3978 5906 3935 5906 3805 5915 3250 5902 3241 5902 3198 5902 3155 5902 3111 5902 3068 5902 3051 5897 3020 5919 2435 5902 2431 5902 1378 5923 1382 5993 1382 6023 4723 6006 4723 5975 4715 5915 4481 5906 4455 5906"/>
+                        </Shape>
+                        <String CONTENT="In winter the boys used to roll up balls of grass and throw them into the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-124_l8" HPOS="1174" VPOS="6023" WIDTH="3545" HEIGHT="121" BASELINE="1178 6110 4719 6092" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4702 6032 2062 6023 2058 6023 2054 6023 1989 6045 1330 6027 1326 6027 1174 6049 1178 6110 1178 6144 4715 6131 4719 6092 4715 6071 4702 6032"/>
+                        </Shape>
+                        <String CONTENT="waters of swift creeks, letting them float down with the current. The other boys"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-124_l9" HPOS="1178" VPOS="6131" WIDTH="3541" HEIGHT="135" BASELINE="1183 6227 4719 6209" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 6227 1183 6266 4715 6248 4719 6209 4710 6153 3848 6131 3844 6131 3839 6131 3835 6131 3796 6153 2166 6140 2162 6140 2049 6162 1399 6144 1395 6144 1178 6166 1183 6227"/>
+                        </Shape>
+                        <String CONTENT="stood in a row along the edge of the ice with long, sharp-pointed sticks in their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-124_l10" HPOS="1183" VPOS="6261" WIDTH="3536" HEIGHT="122" BASELINE="1187 6348 4719 6331" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 6348 1187 6383 4715 6370 4719 6331 4706 6261 1183 6270 1187 6348"/>
+                        </Shape>
+                        <String CONTENT="hands, and tried to spear these balls (or fish, as they were called) as they floated"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-124_l11" HPOS="1178" VPOS="6370" WIDTH="3541" HEIGHT="143" BASELINE="1183 6469 4719 6452" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 6469 1183 6513 4715 6482 4719 6452 4710 6391 3857 6370 3852 6370 3848 6370 3844 6370 3818 6391 1352 6383 1347 6383 1178 6404 1183 6469"/>
+                        </Shape>
+                        <String CONTENT="past. Still another amusement for boys was seeing who could stand longest on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-124_l12" HPOS="1178" VPOS="6482" WIDTH="3537" HEIGHT="139" BASELINE="1183 6586 4715 6565" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 6586 1183 6621 4710 6608 4715 6565 4706 6504 4021 6482 4017 6482 4013 6482 3926 6504 3358 6487 3354 6487 3350 6487 3285 6513 1178 6513 1183 6586"/>
+                        </Shape>
+                        <String CONTENT="his head. Seesaw was a favorite game with both boys and girls, and was just"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-124_l13" HPOS="1178" VPOS="6608" WIDTH="1300" HEIGHT="130" BASELINE="1183 6703 2478 6694" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 6703 1183 6738 2478 6729 2478 6694 2470 6634 1941 6608 1937 6608 1768 6638 1482 6638 1460 6617 1460 6612 1456 6612 1451 6612 1447 6612 1178 6630 1183 6703"/>
+                        </Shape>
+                        <String CONTENT="like the seesaw of the whites."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

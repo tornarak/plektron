@@ -1,0 +1,11 @@
+{"ref": "2-088",
+ "reviewed": {"file": "mz/zones/jesup-i-2-088.xml",
+              "bands_sha256": "8b3053eae793eacd163fe44b0af72257816c220f449a6c893ee604bbec758d55",
+              "lines_sha256": "71e08a1dad56a258f78520921fc9cedc22cd438f05d40e82f57c2dc26af27f09"},
+ "bands": 4,
+ "edits": [
+   {"op": "split", "line": 20, "label": "MainZone-P", "why": "line 20 has hpos 1569, ~200 px right of the body margin (1365): an indented paragraph start, so band 4 splits into a new MainZone-P here"},
+   {"op": "split", "line": 31, "label": "MainZone-P", "why": "line 31 has hpos 1569, ~200 px right of the body margin (1369): an indented paragraph start, so the band splits into a new MainZone-P here"}
+ ],
+ "notes": [],
+ "questions": []}

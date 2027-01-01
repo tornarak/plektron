@@ -1,0 +1,368 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "28"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "who die a second death sink to the lowest world, from which there is no"
+    },
+    "3": {
+      "text": "return."
+    },
+    "4": {
+      "text": "The upper heaven is called Atsāˊaxʟ, or Snutx˙ʟok˙ʼaˊls ti Sōnx˙ tʼaix˙, or",
+      "native": "Atsāˊaxʟ Snutx˙ʟok˙ʼaˊls ti Sōnx˙ tʼaix˙",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ˙ = U+02D9 | ʼ = U+02BC",
+      "second": {
+        "63": {
+          "read": "Snutx˙ʟok˙ʼaˊls",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "87": {
+          "read": "Sōnx˙ tʼaix˙,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "11": {
+          "read": "The upper heaven",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "35": {
+          "read": "is called Atsāˊaxʟ,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "44": {
+          "read": "Atsāˊaxʟ, or",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "76": {
+          "read": "ti",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "93": {
+          "read": "tʼaix˙, or",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "Sōnxauʟ Ōmqʼōˊmkilik˙a. The deity ruling there is a woman who is called",
+      "native": "Sōnxauʟ Ōmqʼōˊmkilik˙a",
+      "resolved": "ō = o+U+0304 | ʟ = U+029F | Ō = O+U+0304 | ʼ = U+02BC | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "16": {
+          "read": "Sōnxauʟ Ōmqʼōˊmkilik˙a.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "Qamāˊits, or Tsi sisnāaxīʟ (“our woman”), or Ekᵘ!yak˙îmtōʟsʼīʟ (“afraid",
+      "native": "Qamāˊits Tsi sisnāaxīʟ Ekᵘ!yak˙îmtōʟsʼīʟ",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ī = i+U+0304 | ʟ = U+029F | ᵘ = U+1D58 | ˙ = U+02D9 | î = i+U+0302 | ō = o+U+0304 | ʼ = U+02BC",
+      "meaning": {
+        "Tsi sisnāaxīʟ": "our woman",
+        "Ekᵘ!yak˙îmtōʟsʼīʟ": "afraid of nothing"
+      },
+      "second": {
+        "30": {
+          "read": "sisnāaxīʟ",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "75": {
+          "read": "Ekᵘ!yak˙îmtōʟsʼīʟ",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "11": {
+          "read": "Qamāˊits, or Tsi",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "50": {
+          "read": "(“our woman”), or",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "94": {
+          "read": "(“afraid",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "of nothing”."
+    },
+    "8": {
+      "text": "This heaven is described as a prairie without any trees. It is said that"
+    },
+    "9": {
+      "text": "in order to reach it one must go up the river from the house of the gods"
+    },
+    "10": {
+      "text": "in the lower heaven. In another tradition it is said that in travelling from"
+    },
+    "11": {
+      "text": "the lower heaven to the upper heaven one has to pass the rent in the sky"
+    },
+    "12": {
+      "text": "which is called Tsʟnaˊlōtas ti Sōnx˙ tʼaix˙. The house of the supreme deity",
+      "native": "Tsʟnaˊlōtas ti Sōnx˙ tʼaix˙",
+      "resolved": "ʟ = U+029F | ˊ = U+02CA | ō = o+U+0304 | ˙ = U+02D9 | ʼ = U+02BC",
+      "second": {
+        "96": {
+          "read": "deity",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "49": {
+          "read": "Sōnx˙ tʼaix˙.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "30": {
+          "read": "Tsʟnaˊlōtas ti",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "stands in the far east, and a gale is continually blowing over the open country,"
+    },
+    "14": {
+      "text": "driving every thing towards the entrance of her house. Near the house,"
+    },
+    "15": {
+      "text": "however, it is calm. In front of the house stands a post in the shape of a"
+    },
+    "16": {
+      "text": "large winged monster, and its mouth is the entrance to the house. In front"
+    },
+    "17": {
+      "text": "of the house-door there is gravel of three colors,—blue, black, and white."
+    },
+    "18": {
+      "text": "Behind the house is a salt-water pond in which the goddess bathes. In this"
+    },
+    "19": {
+      "text": "pond lives the sīˊsiuʟ or xtsaltsalōˊsᴇm. This being sometimes descends to",
+      "native": "sīˊsiuʟ xtsaltsalōˊsᴇm",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA | ʟ = U+029F | ō = o+U+0304 | ᴇ = U+1D07",
+      "doubt": {
+        "sīˊsiuʟ": "sɪˊsiuʟ (small capital ɪ with no macron)"
+      },
+      "second": {
+        "25": {
+          "read": "sīˊsiuʟ",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "45": {
+          "read": "xtsaltsalōˊsᴇm.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "our world. Wherever it moves, the rocks burst, and slide down the sides"
+    },
+    "21": {
+      "text": "of the mountains. It is described as a snake or a fish (see pp. 44, 66)."
+    },
+    "22": {
+      "text": "In the beginning of the world the mountains were of great height."
+    },
+    "23": {
+      "text": "They were human beings who made the world uninhabitable. Qamāˊits",
+      "native": "Qamāˊits",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "93": {
+          "read": "Qamāˊits",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "made war upon the mountains. She vanquished them, and made them"
+    },
+    "25": {
+      "text": "smaller than they used to be. During this fight she broke off the nose of"
+    },
+    "26": {
+      "text": "the mountain Yūlyulᴇˊmʟ, which is situated near Nuʟ!ᴇˊl. Its face may be",
+      "native": "Yūlyulᴇˊmʟ Nuʟ!ᴇˊl",
+      "resolved": "ū = u+U+0304 | ᴇ = U+1D07 | ˊ = U+02CA | ʟ = U+029F",
+      "doubt": {
+        "Yūlyulᴇˊmʟ": "ūlyulᴇˊmʟ (macron over u instead of breve)"
+      },
+      "second": {
+        "25": {
+          "read": "Yūlyulᴇˊmʟ,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "26": {
+          "read": "Yūlyulᴇˊmʟ,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "72": {
+          "read": "Nuʟ!ᴇˊl.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "recognized even now; and the Indians say that when its name is called, it"
+    },
+    "28": {
+      "text": "answers. There are two mountains near the head-waters of Bella Coola"
+    },
+    "29": {
+      "text": "River. The one is called Sʟex˙ʟêkoaiˊʟ; the other one, Naˊaxʟ. The for-",
+      "native": "Sʟex˙ʟêkoaiˊʟ Naˊaxʟ",
+      "resolved": "ʟ = U+029F | ˙ = U+02D9 | ê = e+U+0302 | ˊ = U+02CA",
+      "second": {
+        "45": {
+          "read": "Sʟex˙ʟêkoaiˊʟ;",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "82": {
+          "read": "Naˊaxʟ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "30": {
+      "text": "mer had a fire, called Snutaiˊk˙nîmsta, burning in his house. This fire",
+      "native": "Snutaiˊk˙nîmsta",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | î = i+U+0302",
+      "doubt": {
+        "Snutaiˊk˙nîmsta": "Snutaiˊk˙nĭmsta (breve over i instead of circumflex)"
+      },
+      "second": {
+        "43": {
+          "read": "Snutaiˊk˙nîmsta,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "warned him of the approach of enemies. When Qamāˊits made war upon",
+      "native": "Qamāˊits",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "72": {
+          "read": "Qamāˊits",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "the mountains, the fire warned its master. Qamāˊits was coming down the",
+      "native": "Qamāˊits",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA"
+    },
+    "33": {
+      "text": "river in her canoe, which is named “T!kun.” When she approached, he",
+      "native": "T!kun",
+      "second": {
+        "58": {
+          "read": "“T!kun.”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "34": {
+      "text": "broke her canoe, and she returned to heaven. The canoe has been trans-"
+    },
+    "35": {
+      "text": "formed into stone, and may be seen to this day at the foot of the mountain"
+    },
+    "36": {
+      "text": "Sʟex˙ʟêkoaiˊʟ. It is said that Qamāˊits visits the earth every now and then.",
+      "native": "Sʟex˙ʟêkoaiˊʟ Qamāˊits",
+      "resolved": "ʟ = U+029F | ˙ = U+02D9 | ê = e+U+0302 | ˊ = U+02CA | ā = a+U+0304",
+      "second": {
+        "9": {
+          "read": "Sʟex˙ʟêkoaiˊʟ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "Her visits cause sickness and death. She is described as a great warrior."
+    },
+    "38": {
+      "text": "In the centre of the lower heaven, which is called Sōnx˙, stands the",
+      "native": "Sōnx˙",
+      "resolved": "ō = o+U+0304 | ˙ = U+02D9",
+      "second": {
+        "79": {
+          "read": "Sōnx˙,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "39": {
+      "text": "house of the gods. This house is named Nusmᴇˊta (the House of Myths),",
+      "native": "Nusmᴇˊta",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA",
+      "meaning": {
+        "Nusmᴇˊta": "the House of Myths"
+      },
+      "second": {
+        "62": {
+          "read": "Nusmᴇˊta",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "40": {
+      "text": "or Nusk!oaʟtnaiˊx˙sta (“where man was created”), or Nusk˙ʟaʟnᴇˊmsta",
+      "native": "Nusk!oaʟtnaiˊx˙sta Nusk˙ʟaʟnᴇˊmsta",
+      "resolved": "ʟ = U+029F | ˊ = U+02CA | ˙ = U+02D9 | ᴇ = U+1D07",
+      "meaning": {
+        "Nusk!oaʟtnaiˊx˙sta": "where man was created",
+        "Nusk˙ʟaʟnᴇˊmsta": "the house from which people come down"
+      },
+      "second": {
+        "18": {
+          "read": "Nusk!oaʟtnaiˊx˙sta",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "88": {
+          "read": "Nusk˙ʟaʟnᴇˊmsta",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "41": {
+      "text": "(“the house from which people come down”), or Nusqulxoaiˊx˙sta (“the",
+      "native": "Nusqulxoaiˊx˙sta",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+      "meaning": {
+        "Nusqulxoaiˊx˙sta": "the house to which people go"
+      },
+      "second": {
+        "79": {
+          "read": "Nusqulxoaiˊx˙sta",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "42": {
+      "text": "house to which people go”). In front of the house stands a post called"
+    },
+    "43": {
+      "text": "Nuʟtnēˊk˙ta. It is painted with representations of all kinds of birds. A",
+      "native": "Nuʟtnēˊk˙ta",
+      "resolved": "ʟ = U+029F | ē = e+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "8": {
+          "read": "Nuʟtnēˊk˙ta.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

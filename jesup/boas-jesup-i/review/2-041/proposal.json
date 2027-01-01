@@ -1,0 +1,440 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "61"
+    },
+    "2": {
+      "text": "Later on he had another daughter, whom he called Aˊtsta. Then he took",
+      "native": "Aˊtsta",
+      "resolved": "ˊ = U+02CA",
+      "second": {
+        "76": {
+          "read": "Aˊtsta.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "the name Ix˙ialxōtsaiˊx˙. He called his house T!āˊpalst, and the painting",
+      "native": "Ix˙ialxōtsaiˊx˙ T!āˊpalst",
+      "resolved": "˙ = U+02D9 | ō = o+U+0304 | ˊ = U+02CA | ā = a+U+0304",
+      "second": {
+        "23": {
+          "read": "Ix˙ialxōtsaiˊx˙.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "70": {
+          "read": "T!āˊpalst,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "on the front of it represents a canoe called “T!kun.”¹",
+      "native": "T!kun",
+      "second": {
+        "91": {
+          "read": "“T!kun.”¹",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "The tradition of the ancestors of the village Stsk˙ēˊiʟ is not quite certain.",
+      "native": "Stsk˙ēˊiʟ",
+      "resolved": "˙ = U+02D9 | ē = e+U+0304 | ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "65": {
+          "read": "Stsk˙ēˊiʟ is",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "Besides the preceding legend, I received the following one: Isyūˊyōt, Xēˊm-",
+      "native": "Isyūˊyōt",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA | ō = o+U+0304 | ē = e+U+0304",
+      "second": {
+        "90": {
+          "read": "Isyūˊyōt, Xēˊm-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "tsiwa, Xēmxēmalâˊoʟla, and two women, Lētxumlaix˙aiaˊna and Aʟqʼēxayana,",
+      "native": "tsiwa Xēmxēmalâˊoʟla Lētxumlaix˙aiaˊna Aʟqʼēxayana",
+      "resolved": "ē = e+U+0304 | â = a+U+0302 | ˊ = U+02CA | ʟ = U+029F | ˙ = U+02D9 | ʼ = U+02BC",
+      "as_printed": {
+        "Xēmxēmalâˊoʟla": "the mark after â is a curled comma ʼ, heavy at its head, not the thin stress stroke ˊ"
+      },
+      "second": {
+        "19": {
+          "read": "Xēmxēmalâˊoʟla,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "20": {
+          "read": "Xēmxēmalâˊoʟla,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "64": {
+          "read": "Lētxumlaix˙aiaˊna",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "91": {
+          "read": "Aʟqʼēxayana,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "4": {
+          "read": "tsiwa,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "41": {
+          "read": "and two women,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "67": {
+          "read": "Lētxumlaix˙aiaˊna and",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "were sent down to Skōlōˊk˙ʟ. Before they left heaven, Masmasalāˊnix had",
+      "native": "Skōlōˊk˙ʟ Masmasalāˊnix",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ʟ = U+029F | ā = a+U+0304",
+      "second": {
+        "32": {
+          "read": "Skōlōˊk˙ʟ.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "85": {
+          "read": "Masmasalāˊnix",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "given them the olachen. They also carried the nusxēˊmta, the box in which",
+      "native": "nusxēˊmta",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA",
+      "second": {
+        "70": {
+          "read": "nusxēˊmta,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "the daylight was kept. Their speaker was ᴇmtᴇnk˙aiˊx˙. He caused the",
+      "native": "ᴇmtᴇnk˙aiˊx˙",
+      "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA",
+      "second": {
+        "70": {
+          "read": "ᴇmtᴇnk˙aiˊx˙.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "olachen to disappear, and later on to re-appear. It is also said that when"
+    },
+    "12": {
+      "text": "they came down from heaven a cold wind was blowing down the mountain"
+    },
+    "13": {
+      "text": "Skōlōˊk˙ʟ. Then the Raven took his canoe-pole, and pushed it upward",
+      "native": "Skōlōˊk˙ʟ",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ʟ = U+029F",
+      "second": {
+        "7": {
+          "read": "Skōlōˊk˙ʟ.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "towards the mountain, thus causing the wind to stop. For this reason the"
+    },
+    "15": {
+      "text": "mountain has its name, which means “canoe-pole.”"
+    },
+    "16": {
+      "text": "There is still another tradition referring to the origin of the tribe of"
+    },
+    "17": {
+      "text": "Stsk˙ēˊiʟ. The Sun made one man whom he called Qʼêēt and Eqʼōʟaˊm, and",
+      "native": "Stsk˙ēˊiʟ Qʼêēt Eqʼōʟaˊm",
+      "resolved": "˙ = U+02D9 | ē = e+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC | ê = e+U+0302 | ō = o+U+0304",
+      "second": {
+        "7": {
+          "read": "Stsk˙ēˊiʟ.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "71": {
+          "read": "Qʼêēt",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "88": {
+          "read": "Eqʼōʟaˊm,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "he made another man whom he named Aqlaˊm. He gave to Qʼêēt the skin",
+      "native": "Aqlaˊm Qʼêēt",
+      "resolved": "ˊ = U+02CA | ʼ = U+02BC | ê = e+U+0302 | ē = e+U+0304",
+      "second": {
+        "56": {
+          "read": "Aqlaˊm.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "83": {
+          "read": "Qʼêēt",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "of the bird Qôˊxôx, which is sitting on the post of the House of Myths for",
+      "native": "Qôˊxôx",
+      "resolved": "ô = o+U+0302 | ˊ = U+02CA",
+      "second": {
+        "21": {
+          "read": "Qôˊxôx,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "use in his dances. For four days these men sat at the foot of the pole."
+    },
+    "21": {
+      "text": "Then they descended to our earth, carrying the nusxēˊmta, which gave them",
+      "native": "nusxēˊmta",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA",
+      "second": {
+        "71": {
+          "read": "nusxēˊmta,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "light on their way downward. They reached the mountain Skōlōˊk˙ʟ, whence",
+      "native": "Skōlōˊk˙ʟ",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ʟ = U+029F",
+      "second": {
+        "83": {
+          "read": "Skōlōˊk˙ʟ,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "they descended to Stsk˙ēˊiʟ. Here they built a house. Qʼêēt saw a man",
+      "native": "Stsk˙ēˊiʟ Qʼêēt",
+      "resolved": "˙ = U+02D9 | ē = e+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC | ê = e+U+0302",
+      "second": {
+        "33": {
+          "read": "Stsk˙ēˊiʟ.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "82": {
+          "read": "Qʼêēt",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "sitting in front of a house which was built of branches. His name was"
+    },
+    "25": {
+      "text": "Qoaˊlsanʟ. Qʼêēt married his daughter. He visited many villages, where",
+      "native": "Qoaˊlsanʟ Qʼêēt",
+      "resolved": "ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC | ê = e+U+0302 | ē = e+U+0304",
+      "second": {
+        "11": {
+          "read": "Qoaˊlsanʟ. Qʼêēt",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "he married the daughters of the chiefs. Therefore he had relatives in a good"
+    },
+    "27": {
+      "text": "many places. He married at Nuqāˊaxmats, Snūˊtʼᴇle, Nuk˙īˊts, Asᴇˊnanē,",
+      "native": "Nuqāˊaxmats Snūˊtʼᴇle Nuk˙īˊts Asᴇˊnanē",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ū = u+U+0304 | ʼ = U+02BC | ᴇ = U+1D07 | ˙ = U+02D9 | ī = i+U+0304 | ē = e+U+0304",
+      "second": {
+        "62": {
+          "read": "Nuqāˊaxmats, Snūˊtʼᴇle, Nuk˙īˊts,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "93": {
+          "read": "Asᴇˊnanē,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "11": {
+          "read": "many places. He",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "30": {
+          "read": "married at",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "Nūsq!ᴇˊlst, Nuʟʟēˊîx, Stūˊîx˙, Qʼoāˊʟna, Bella Bella, and Rivers Inlet. All",
+      "native": "Nūsq!ᴇˊlst Nuʟʟēˊîx Stūˊîx˙ Qʼoāˊʟna",
+      "resolved": "ū = u+U+0304 | ᴇ = U+1D07 | ˊ = U+02CA | ʟ = U+029F | ē = e+U+0304 | î = i+U+0302 | ˙ = U+02D9 | ʼ = U+02BC | ā = a+U+0304",
+      "second": {
+        "20": {
+          "read": "Nūsq!ᴇˊlst, Nuʟʟēˊîx, Stūˊîx˙,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "47": {
+          "read": "Qʼoāˊʟna,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "65": {
+          "read": "Bella Bella, and",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "88": {
+          "read": "Rivers Inlet. All",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "29": {
+      "text": "his wives gave him their houses. Then he returned to his own country,"
+    },
+    "30": {
+      "text": "while he left his children with their mothers. He had two men who were"
+    },
+    "31": {
+      "text": "guarding the entrance to his house. Their names were Qôiotsīˊtas and",
+      "native": "Qôiotsīˊtas",
+      "resolved": "ô = o+U+0302 | ī = i+U+0304 | ˊ = U+02CA",
+      "second": {
+        "86": {
+          "read": "Qôiotsīˊtas",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "32": {
+      "text": "Naamtōtsaiˊx˙.",
+      "native": "Naamtōtsaiˊx˙",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "50": {
+          "read": "Naamtōtsaiˊx˙.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "TRADITION OF NUSĒˊÊX.",
+      "native": "NUSĒˊÊX",
+      "resolved": "Ē = E+U+0304 | ˊ = U+02CA | Ê = E+U+0302 | E = U+0045",
+      "second": {
+        "80": {
+          "read": "Nusēˊêx.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "29": {
+          "read": "Tradition of",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "34": {
+      "text": "The Sun sent two Ravens, and their sister the Crow, down to ʟxtsāētx",
+      "native": "ʟxtsāētx",
+      "resolved": "ʟ = U+029F | ā = a+U+0304 | ē = e+U+0304",
+      "second": {
+        "94": {
+          "read": "to ʟxtsāētx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "35": {
+      "text": "(Gitamat). They carried the nusxēˊmta, in which the sun was kept. The",
+      "native": "Gitamat nusxēˊmta",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA",
+      "second": {
+        "48": {
+          "read": "nusxēˊmta,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "7": {
+          "read": "(Gitamat).",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "36": {
+      "text": "Raven asked his younger brother to break the nusxēˊmta; but the latter",
+      "native": "nusxēˊmta",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA",
+      "second": {
+        "71": {
+          "read": "nusxēˊmta;",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "refused, requesting his elder brother to do so himself. Then the elder"
+    },
+    "38": {
+      "text": "Raven broke it. After he had thus liberated the sun, he took the name"
+    },
+    "39": {
+      "text": "Kunkunᴇˊm. His brother took the name Xēmlaiˊx˙. Then their sister told",
+      "native": "Kunkunᴇˊm Xēmlaiˊx˙",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ē = e+U+0304 | ˙ = U+02D9",
+      "second": {
+        "7": {
+          "read": "Kunkunᴇˊm.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "60": {
+          "read": "Xēmlaiˊx˙.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "40": {
+      "text": "¹ This is also the name of Qamāˊits’s canoe (see p. 28).",
+      "native": "Qamāˊits’s",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA",
+      "as_printed": {
+        "Qamāˊits’s": "same curled ʼ after ā, followed by English possessive ’s"
+      },
+      "second": {
+        "55": {
+          "read": "Qamāˊitsʼs",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "57": {
+          "read": "Qamāˊitsʼs",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

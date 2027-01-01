@@ -1,0 +1,109 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
+ "lines": {
+  "0": {
+   "text": "SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION.",
+   "as_printed": {
+    "ARCHÆOLOGY": "Æ ligature printed as one letter"
+   },
+   "second": {
+    "25": {
+     "read": "ARCHÆOLOGY",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "1": {
+   "text": "429"
+  },
+  "2": {
+   "text": "as of windings. Possibly it had been repaired in this way. The stem is marked"
+  },
+  "3": {
+   "text": "off from the bowl by three carved rings. The bowl is small in proportion to"
+  },
+  "4": {
+   "text": "the stem, and is cut squarely across at the edge. It is broken. It contains a"
+  },
+  "5": {
+   "text": "mass of carbonaceous matter which yields ammonia on distillation. The large"
+  },
+  "6": {
+   "text": "ash residue is alumina and silica. Another pipe made of mottled green steatite"
+  },
+  "7": {
+   "text": "(Fig. 374, b) is highly polished, and the bowl is ornamented with incised lines."
+  },
+  "8": {
+   "text": "The edge of the bowl is sharp, and the whole receptacle is large in propor-"
+  },
+  "9": {
+   "text": "tion to the stem, which is separated from it by two carved rings. The stem"
+  },
+  "10": {
+   "text": "was hollowed by drilling from both ends. These drillings did not meet squarely,"
+  },
+  "11": {
+   "text": "and the side of the stem was broken in consequence. From the mouth to the"
+  },
+  "12": {
+   "text": "middle of the stem the hole is slightly funnel-shaped. No pipes were found by us",
+   "second": {
+    "98": {
+     "read": "by us",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "13": {
+   "text": "at Spences Bridge or in Nicola Valley. The modern pipes of the whole region"
+  },
+  "14": {
+   "text": "are not tubular.¹ Chief Salictᴇ at Nicola Lake said that the narrow-leaved to-",
+   "native": "Salictᴇ",
+   "resolved": "ᴇ = U+1D07",
+   "second": {
+    "35": {
+     "read": "Salictᴇ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "15": {
+   "text": "bacco (Nicotiana attenuata Torr.) of the region was used pure until the manufac-"
+  },
+  "16": {
+   "text": "tured tobacco was introduced. Not until then were the leaves of bearberry"
+  },
+  "17": {
+   "text": "(Arctostaphylos uva-ursi Spreng.) mixed with tobacco."
+  },
+  "18": {
+   "text": "These tubular pipes penetrated to the coast. A fragment of one was found"
+  },
+  "19": {
+   "text": "in a shell-heap at Port Hammond. A piece of a very large one was found in"
+  },
+  "20": {
+   "text": "a shell-heap at North Saanich, and a perfect short-stemmed specimen was seen"
+  },
+  "21": {
+   "text": "at the shell-heap near Sidney."
+  },
+  "22": {
+   "text": "A chalcedony concretion of conoid shape was found in a grave at the eastern"
+  },
+  "23": {
+   "text": "end of Nicola Lake. It may have been a charm, or valued on account of its"
+  },
+  "24": {
+   "text": "attractive form."
+  },
+  "25": {
+   "text": "¹ See Part IV, Fig. 271."
+  }
+ }
+}

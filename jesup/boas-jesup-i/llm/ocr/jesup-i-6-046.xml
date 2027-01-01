@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-6-046.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-6-046.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+                <TextBlock ID="text_6-046" HPOS="997" VPOS="1005" WIDTH="3560" HEIGHT="1291"><TextLine ID="mz_6-046_l1" HPOS="1001" VPOS="1005" WIDTH="3188" HEIGHT="108" BASELINE="1006 1083 4189 1070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4171 1005 1001 1013 1006 1083 1006 1113 4184 1100 4189 1070 4176 1009 4171 1005"/>
+                        </Shape>
+                        <String CONTENT="442 SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-046_l2" HPOS="1001" VPOS="1252" WIDTH="3556" HEIGHT="100" BASELINE="1001 1308 4557 1308" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4514 1256 4492 1252 1001 1252 1001 1308 1001 1352 4557 1352 4557 1308 4557 1261 4514 1256"/>
+                        </Shape>
+                        <String CONTENT="because they were considered nice or valuable. Charlie Tcilaxitca had the same opinion regarding"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-046_l3" HPOS="1010" VPOS="1352" WIDTH="672" HEIGHT="95" BASELINE="1010 1412 1682 1412" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1010 1412 1010 1443 1678 1447 1682 1412 1682 1356 1010 1352 1010 1412"/>
+                        </Shape>
+                        <String CONTENT="Figs. 109 and 110."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-046_l4" HPOS="1214" VPOS="1473" WIDTH="3343" HEIGHT="104" BASELINE="1218 1542 4557 1534" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 1542 1218 1577 4553 1568 4557 1534 4549 1477 1214 1473 1218 1542"/>
+                        </Shape>
+                        <String CONTENT="Fig. 114 was submitted to Mr. Teit, Chief Salictᴇ, Charlie Tcilaxitca, and Baptiste. They all"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-046_l5" HPOS="1001" VPOS="1586" WIDTH="3552" HEIGHT="90" BASELINE="1001 1642 4553 1642" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1001 1642 1001 1676 4553 1676 4553 1642 4553 1586 1001 1586 1001 1642"/>
+                        </Shape>
+                        <String CONTENT="agree that it is a fixture for a dog-halter to keep the loop from slipping up and choking the dog;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-046_l6" HPOS="1001" VPOS="1681" WIDTH="3552" HEIGHT="95" BASELINE="1001 1737 4553 1737" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1001 1737 1001 1776 4553 1776 4553 1737 4553 1681 1001 1681 1001 1737"/>
+                        </Shape>
+                        <String CONTENT="also that the carving represents the manitou of the owner of the dog, and was first seen in a dream."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-046_l7" HPOS="1010" VPOS="1772" WIDTH="3543" HEIGHT="104" BASELINE="1010 1832 4553 1832" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1010 1832 1010 1876 4553 1876 4553 1832 4553 1776 1010 1772 1010 1832"/>
+                        </Shape>
+                        <String CONTENT="It resembles, in general shape, and in having a mouth and tail, the specimens known to be such"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-046_l8" HPOS="1001" VPOS="1863" WIDTH="1076" HEIGHT="108" BASELINE="1006 1923 2077 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1006 1923 1001 1954 2068 1971 2077 1941 2072 1880 1006 1863 1006 1923"/>
+                        </Shape>
+                        <String CONTENT="fixtures (see Part IV, p. 245)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-046_l9" HPOS="1218" VPOS="1993" WIDTH="3339" HEIGHT="108" BASELINE="1218 2062 4557 2062" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1218 2062 1218 2101 4553 2101 4557 2062 4553 2006 1218 1993 1218 2062"/>
+                        </Shape>
+                        <String CONTENT="Fig. 116. Mr. Teit said that this represented a piece of copper that was probably being rolled"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-046_l10" HPOS="997" VPOS="2093" WIDTH="3552" HEIGHT="108" BASELINE="1001 2149 4549 2162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1001 2149 997 2188 4540 2201 4549 2162 4544 2106 1001 2093 1001 2149"/>
+                        </Shape>
+                        <String CONTENT="around the cylindrical stick to form it into a long bead, and that, as the person was at work upon it"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-046_l11" HPOS="1001" VPOS="2192" WIDTH="1783" HEIGHT="104" BASELINE="1006 2249 2784 2257" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1006 2249 1001 2288 2775 2296 2784 2257 2779 2201 1006 2192 1006 2249"/>
+                        </Shape>
+                        <String CONTENT="immediately before death, it was buried with him."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

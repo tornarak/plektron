@@ -34,7 +34,6 @@ from .refs import norm_ref
 
 DIFFER = "two readings differ here"
 ONCE = "a native word, read once"
-UNREADABLE = re.compile(r"\?+/\?+")
 #: A form on so many lines is asked about where it first stands.
 OFTEN = 4
 #: Claude's credits for one blind reader, however few its places: ten took 224,832 for 231
@@ -81,10 +80,6 @@ def ruled(mine: list[str], theirs: list[str]) -> bool:
     if a.translate(QUOTES) == b.translate(QUOTES):
         return True
     if re.search(r"\d", a) and a.translate(DASHES) == b.translate(DASHES):
-        return True
-    # A museum number the scan cannot hold is keyed `(??/????)`; a reader told nothing gives
-    # digits for it, and no two give the same.
-    if UNREADABLE.search(a):
         return True
     # A word or a numeral in small capitals: keyed as capitals, and the draft has some small.
     return (a.isascii() and len(a) == len(b)

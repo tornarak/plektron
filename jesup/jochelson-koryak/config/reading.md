@@ -36,9 +36,8 @@ Russian. Rules marked * are how the editor keyed *The Chukchee*, by the same pri
 - **A minus sign is keyed `—`**, tight against its figure or with the space printed: `—26.0`, `— 4.4`.*
 - **A ditto mark is `“`**.*
 - **Degrees are `°`**, and the minutes after them `′` (U+2032): `61° 55′`.
-- **A museum number printed as a small fraction is keyed `(??/????)`**, whatever its digits: they are
-  read apart from the page. (Of Part II's running text they then go into the line, `70/3604`, in
-  brackets only where brackets are printed: the editor, 2026-12-31.)
+- **A museum number printed as a small fraction is keyed with its digits**, `70/3604`, in brackets only
+  where brackets are printed (the editor, 2026-12-31), and `?` for a digit you cannot see.
 - A footnote's mark is a raised figure, `¹ ² ³`, tight against what it follows and with one space
   after it where it opens the note.
 - The running title and the page number are one line or two, as the boxes have them. Key what is in

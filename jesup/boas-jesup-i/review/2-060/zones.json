@@ -1,0 +1,12 @@
+{"ref": "2-060",
+ "reviewed": {"file": "mz/zones/jesup-i-2-060.xml", "bands_sha256": "c7cd8507df39c4566430b797162a33d452fb78e73d78df8b4ddc7c81343d63e6",
+              "lines_sha256": "cee940ee43c36874d7e130ae22ebb48cd0e3b50aa55ef5b4b64970af483d1143"},
+ "bands": 6,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "line 39 (hpos 1500, flush with the body measure) runs straight on from line 38 in one paragraph; the cut after 5876 is not a paragraph break, so the band joins the MainZone-Continued body above"},
+   {"op": "merge", "band": 4, "why": "band 4 holds no line and carries MainZone-P, but no line on this page is indented (line heads 2 and 41 zoomed: both flush at the same margin); it is a fragment of the same continuing paragraph and joins the band above"},
+   {"op": "merge", "band": 5, "why": "line 40 (hpos 1504) continues the sentence of line 39 ('He had / learned this art...'); no paragraph starts there, so it belongs to the MainZone-Continued body above"},
+   {"op": "merge", "band": 6, "why": "lines 41-44 start at the common flush margin (line 41 hpos 1513, zoomed: 'Now run' at the body's left edge, no indent), so MainZone-P's 'first line is indented' fails and the text is the same continuing MainZone-Continued paragraph"}
+ ],
+ "notes": [],
+ "questions": []}

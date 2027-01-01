@@ -1,0 +1,40 @@
+{
+  "ref": "2-068",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-2-068.xml",
+    "bands_sha256": "4efd20296f8ba30f3a1f8cb20a2c1a8b2207eb2d35b97f9c09804fef3fb79ee2",
+    "lines_sha256": "43106877deb3bd21308566ece493812fddc3b6115e046547d26cc9987604fcb6"
+  },
+  "bands": 9,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 3 is flush at hpos 1439, same as line 2, and completes the sentence begun on the previous page ('up, she saw ... husband.'); no opening indent, so it is paragraph continuation, not MainZone-P"
+    },
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "band 3 (line 4) is the same paragraph continuing at the margin (hpos 1447); the machine's break here is spurious"
+    },
+    {
+      "op": "merge",
+      "band": 4,
+      "why": "band 4 (line 5) is the same paragraph continuing flush at the margin (hpos 1439); no indent or interruption"
+    },
+    {
+      "op": "merge",
+      "band": 5,
+      "why": "band 5 (lines 6-7) continues the same paragraph flush (hpos 1439, 1447) and ends the paragraph at 'find any thing.'; the next line 8 is separately indented at hpos 1647"
+    },
+    {
+      "op": "absorb",
+      "line": 2,
+      "into": "below",
+      "why": "line 2 is body text continuing the paragraph from the previous page, flush at the margin (hpos 1439, same as line 3), and was left in no band; it joins the band below"
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

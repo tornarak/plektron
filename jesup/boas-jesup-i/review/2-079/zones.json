@@ -1,0 +1,14 @@
+{"ref": "2-079",
+ "reviewed": {"file": "mz/zones/jesup-i-2-079.xml", "bands_sha256": "f623dad7cf48ba6cb3d9b976f8055960fddfffb2c57d9e510f9ac6900df83e3f",
+              "lines_sha256": "166949d31256df56efcc6c8a5613fe4b634f90ae10382d2bfcc2ae6366e0bb33"},
+ "bands": 5,
+ "edits": [
+   {"op": "merge", "band": 3,
+    "why": "Band 3 (lines 3-13) continues the same paragraph as band 2 (line 2): line 2 is flush at hpos 1387, identical to line 3 (hpos 1387), so no indent opens a paragraph at line 2 (convention: an indent is measured; a line flush with the next opens no paragraph); both are MainZone-Continued and the band boundary falls inside one paragraph."},
+   {"op": "drop-line", "line": 15,
+    "why": "Line 15's box holds only the repeat sign ':||' (a musical barline with dots), not words; it is part of the stave of music, which is a picture painted out, not text under the stave."},
+   {"op": "omit", "x0": 3875, "y0": 3241, "x1": 4001, "y1": 3340,
+    "why": "Ink of the end-repeat barline ':||' belonging to the music stave (musical notation, no type); the stave over the words is a picture and is painted out, so this printed rule/symbol is omitted; same ink as the dropped line 15."}
+ ],
+ "notes": [],
+ "questions": []}

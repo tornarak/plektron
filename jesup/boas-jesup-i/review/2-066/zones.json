@@ -1,0 +1,19 @@
+{
+  "ref": "2-066",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-2-066.xml",
+    "bands_sha256": "daa08cde9610bbcc0161892aae089acfd761a95f27c9ac759b655d03f6f48779",
+    "lines_sha256": "2cc07352bde6d68eea79d96b42b57896c7860036cf1ed3578d638cb3945f0701"
+  },
+  "bands": 6,
+  "edits": [
+    {
+      "op": "split",
+      "line": 35,
+      "label": "MainZone-P",
+      "why": "line 35 ('When the day dawned...') is indented to hpos 1651 against the margin 1443, like line 7 (1638) and line 24 (1638): it opens a new paragraph inside band 5, so the band splits there into MainZone-P."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

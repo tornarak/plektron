@@ -1,0 +1,9 @@
+{"ref": "2-081",
+ "reviewed": {"file": "mz/zones/jesup-i-2-081.xml", "bands_sha256": "06134008b85e353188692fc74d8ec1beb34b294313598f589346d2ab41e32b33",
+              "lines_sha256": "f9b96535a4e653f7d73fca8b78aea2dba76e8e1f892dfeed765333126a26c30f"},
+ "bands": 3,
+ "edits": [
+   {"op": "split", "line": 30, "label": "MainZone-P", "why": "line 30 'Late in the evening the Stump returned.' has hpos 1578 against the 1378 of lines 31-43 — an indent of ~200 px opening a new paragraph, so the band splits there with MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

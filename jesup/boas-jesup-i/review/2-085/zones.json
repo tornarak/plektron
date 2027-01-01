@@ -1,0 +1,9 @@
+{"ref": "2-085",
+ "reviewed": {"file": "mz/zones/jesup-i-2-085.xml", "bands_sha256": "c0db7c506c8e28c1bb3718911fa969d019ff11dce546e5cf6aea69cd1f4f6689",
+              "lines_sha256": "6f1da7499c4c45ad22c23c76f41dbffc74da8dee9e7d4b5f2281d2ab4673c1d9"},
+ "bands": 3,
+ "edits": [
+   {"op": "split", "line": 37, "label": "MainZone-P", "why": "line 37 opens a new paragraph: its hpos is 1573 against 1369 for the flush lines around it, and the image shows a clear paragraph indent before “One day the two sons”; a later line inside a body band opening a paragraph splits it."}
+ ],
+ "notes": [],
+ "questions": []}

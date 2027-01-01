@@ -1,0 +1,62 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "288 TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "1": {
+      "text": "near the sticks to enable the next party to tell about how many days previously"
+    },
+    "2": {
+      "text": "they had left. If bones or hairs of any animals were placed near or tied to the"
+    },
+    "3": {
+      "text": "stick, it indicated how many of these animals had been killed or captured, accord-"
+    },
+    "4": {
+      "text": "ing to the number of the hairs, or bones. Hairs from a horse’s tail, according to",
+      "second": {
+        "34": {
+          "read": "hairs.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "their number, told how many horses the party had. Horse’s hairs and deer’s"
+    },
+    "6": {
+      "text": "hairs tied together, one of each, told how many horses were packing meat. A"
+    },
+    "7": {
+      "text": "stick placed apart and upright, with a root or fish-bone tied to it, meant that the"
+    },
+    "8": {
+      "text": "party were unsuccessful in hunting, and were living principally on roots or fish."
+    },
+    "9": {
+      "text": "A stick with notches cut in it, placed upright, told how many days the party had"
+    },
+    "10": {
+      "text": "been camped there. Sticks with black stripes painted across them told how many"
+    },
+    "11": {
+      "text": "of the enemy a war-party had killed. Fires lighted on tops of hills or at any"
+    },
+    "12": {
+      "text": "appointed or recognized place were intended as signals of something that had"
+    },
+    "13": {
+      "text": "happened, or to signify that an enemy had been sighted. Branches of trees were"
+    },
+    "14": {
+      "text": "also broken and left hanging along the way a party had gone, to give notice to"
+    },
+    "15": {
+      "text": "other parties following the same trail."
+    }
+  }
+}

@@ -1,0 +1,312 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "170"
+    },
+    "1": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "2": {
+      "text": "At the present day Kapatciˊtcin (North Bend) and Spôˊzêm are the largest villages.",
+      "native": "Kapatciˊtcin Spôˊzêm",
+      "resolved": "ˊ = U+02CA | ô = o+U+0302 | ê = e+U+0302",
+      "second": {
+        "30": {
+          "read": "Kapatciˊtcin",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "64": {
+          "read": "Spôˊzêm are",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "They contain fully one-third of the whole population. All the other villages are"
+    },
+    "4": {
+      "text": "small."
+    },
+    "5": {
+      "text": "The Upper Thompson Indians are divided into four minor divisions more or"
+    },
+    "6": {
+      "text": "less recognized. These are:—"
+    },
+    "7": {
+      "text": "1. The ʟkamtciˊnᴇmux (“people of ʟkamtciˊn,” the Indian name of Lytton)",
+      "native": "ʟkamtciˊnᴇmux ʟkamtciˊn",
+      "resolved": "ʟ = U+029F | ˊ = U+02CA | ᴇ = U+1D07",
+      "meaning": {
+        "ʟkamtciˊnᴇmux": "people of ʟkamtciˊn"
+      },
+      "second": {
+        "19": {
+          "read": "ʟkamtciˊnᴇmux",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "54": {
+          "read": "ʟkamtciˊn,”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "or Nʟak˙apamuxʼōˊē (“the Nʟak˙aˊpamux proper”), sometimes called “Sāˊlic”",
+      "native": "Nʟak˙apamuxʼōˊē Nʟak˙aˊpamux Sāˊlic",
+      "resolved": "ʟ = U+029F | ˙ = U+02D9 | ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA | ē = e+U+0304 | ā = a+U+0304",
+      "meaning": {
+        "Nʟak˙apamuxʼōˊē": "the Nʟak˙aˊpamux proper"
+      },
+      "language": {
+        "Sāˊlic": "thp"
+      },
+      "second": {
+        "14": {
+          "read": "Nʟak˙apamuxʼōˊē",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "94": {
+          "read": "“Sāˊlic”",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "1": {
+          "read": "or",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "45": {
+          "read": "(“the Nʟak˙aˊpamux proper”),",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "76": {
+          "read": "sometimes called",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "by the Lower Thompsons, the Indians of Lytton and vicinity. They are"
+    },
+    "10": {
+      "text": "sometimes simply called Nʟak˙aˊpamux. I shall call them the Lytton band.",
+      "native": "Nʟak˙aˊpamux",
+      "resolved": "ʟ = U+029F | ˙ = U+02D9 | ˊ = U+02CA",
+      "second": {
+        "42": {
+          "read": "Nʟak˙aˊpamux.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "2. The Sʟaxaˊyux, the people along Fraser River, above Lytton. Their",
+      "native": "Sʟaxaˊyux",
+      "resolved": "ʟ = U+029F | ˊ = U+02CA",
+      "second": {
+        "17": {
+          "read": "Sʟaxaˊyux,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "territory extends up Fraser River about forty miles, where they come into con-"
+    },
+    "13": {
+      "text": "tact with the Upper Lillooet a few miles below the town of Lillooet. Their",
+      "as_printed": {
+        "below": "below"
+      },
+      "second": {
+        "59": {
+          "read": "below",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "hunting-ground is chiefly on the west side of Fraser River, and comprises all the"
+    },
+    "15": {
+      "text": "eastern slopes, and the summits of the Lillooet Mountains. It does not extend"
+    },
+    "16": {
+      "text": "far east of Fraser River, the country there being generally used by the Indians"
+    },
+    "17": {
+      "text": "of Lytton, Spences Bridge, and Ashcroft. I shall designate them as the Upper"
+    },
+    "18": {
+      "text": "Fraser band."
+    },
+    "19": {
+      "text": "3. The Nkamtciˊnᴇmux (“people of the entrance”), taken from the name of",
+      "native": "Nkamtciˊnᴇmux",
+      "resolved": "ˊ = U+02CA | ᴇ = U+1D07",
+      "meaning": {
+        "Nkamtciˊnᴇmux": "people of the entrance"
+      },
+      "doubt": {
+        "Nkamtciˊnᴇmux": "a diagonal stroke below the n; may be a diacritic or stray ink"
+      },
+      "second": {
+        "19": {
+          "read": "Nkamtciˊnᴇmux",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "the land at the mouth of Nicola River (Nkamtciˊn), and probably having refer-",
+      "native": "Nkamtciˊn",
+      "resolved": "ˊ = U+02CA",
+      "second": {
+        "57": {
+          "read": "(Nkamtciˊn),",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "ence to the confluence of the two rivers, or the “entrance” of one into the other.",
+      "second": {
+        "65": {
+          "read": "“entrance”",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "These are the people of Spences Bridge and vicinity in particular, but the name",
+      "note": "small diagonal ink fleck above the first i of vicinity",
+      "class": "artifact"
+    },
+    "23": {
+      "text": "is often applied in a general sense to all the Indians along Thompson River from"
+    },
+    "24": {
+      "text": "a little below Spences Bridge upward. They extend along Thompson River to"
+    },
+    "25": {
+      "text": "Ashcroft, where their territory adjoins that of the Shuswap. Their hunting-"
+    },
+    "26": {
+      "text": "grounds extend back for thirty or forty miles on each side of Thompson River,"
+    },
+    "27": {
+      "text": "and include the upper half of Hat Creek. I shall call them the Spences Bridge"
+    },
+    "28": {
+      "text": "band."
+    },
+    "29": {
+      "text": "4. The Cawaˊxamux or Tcawaˊxamux (“people of the creek,” taken from the",
+      "native": "Cawaˊxamux Tcawaˊxamux",
+      "resolved": "ˊ = U+02CA",
+      "meaning": {
+        "Cawaˊxamux": "people of the creek",
+        "Tcawaˊxamux": "people of the creek"
+      },
+      "second": {
+        "14": {
+          "read": "The Cawaˊxamu",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "37": {
+          "read": "Tcawaˊxamu",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "30": {
+      "text": "name of Nicola River, Tcawaˊx or Cwaˊux, meaning “creek”), comprising the",
+      "native": "Tcawaˊx Cwaˊux",
+      "resolved": "ˊ = U+02CA",
+      "meaning": {
+        "Tcawaˊx": "creek",
+        "Cwaˊux": "creek"
+      },
+      "second": {
+        "73": {
+          "read": "“creek”),",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "35": {
+          "read": "Tcawaˊx or",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "50": {
+          "read": "or Cwaˊux,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "Indians along Nicola River from a few miles above Spences Bridge to consider-"
+    },
+    "32": {
+      "text": "ably above Nicola Lake, where their territory adjoins that of the Okanagon,"
+    },
+    "33": {
+      "text": "whose nearest village is at Douglas Lake, some thirty-five miles from Nicola"
+    },
+    "34": {
+      "text": "Lake. Their hunting-grounds are on either side of Nicola River, and extend"
+    },
+    "35": {
+      "text": "thirty or forty miles back. In early times their villages did not extend more than"
+    },
+    "36": {
+      "text": "fifteen miles up the river. They visited the upper part of the valley on hunting"
+    },
+    "37": {
+      "text": "trips and for fishing in the lakes. I shall call this division the Nicola band."
+    },
+    "38": {
+      "text": "The Spences Bridge band sometimes call the Upper Fraser band Skwotīˊki-",
+      "native": "Skwotīˊki-",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA",
+      "second": {
+        "92": {
+          "read": "Skwotīˊki-",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "39": {
+      "text": "namux (“people of the other or opposite side of the ridge or mountains”), be-",
+      "native": "namux",
+      "meaning": {
+        "namux": "people of the other or opposite side of the ridge or mountains"
+      },
+      "second": {
+        "3": {
+          "read": "namux",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "40": {
+      "text": "cause they are divided from them by a narrow range, which follows the east bank"
+    },
+    "41": {
+      "text": "of Fraser River. The Lytton band who live along the shores of Fraser River,"
+    },
+    "42": {
+      "text": "and the Upper Fraser band, are sometimes collectively called “people of Fraser",
+      "second": {
+        "83": {
+          "read": "“people of",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "43": {
+      "text": "River.” The Lytton band who live along Thompson River above Lytton, and"
+    }
+  }
+}

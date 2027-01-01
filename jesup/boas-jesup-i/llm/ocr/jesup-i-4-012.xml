@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-012.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-012.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-012" HPOS="1061" VPOS="1226" WIDTH="3576" HEIGHT="5226"><TextLine ID="mz_4-012_l1" HPOS="1105" VPOS="1226" WIDTH="238" HEIGHT="130" BASELINE="1105 1308 1343 1308" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1105 1308 1105 1330 1152 1356 1157 1356 1161 1356 1343 1326 1343 1308 1343 1252 1178 1226 1174 1226 1170 1226 1105 1248 1105 1308"/>
+                        </Shape>
+                        <String CONTENT="170"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l2" HPOS="1512" VPOS="1226" WIDTH="2657" HEIGHT="121" BASELINE="1516 1317 4169 1308" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4156 1261 4117 1239 1555 1226 1551 1226 1547 1226 1542 1226 1512 1243 1516 1317 1516 1347 4164 1339 4169 1308 4160 1261 4156 1261"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l3" HPOS="1087" VPOS="1469" WIDTH="3545" HEIGHT="125" BASELINE="1092 1560 4632 1547" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4598 1486 4554 1482 4511 1482 4502 1477 1131 1469 1126 1469 1122 1469 1118 1469 1087 1482 1092 1560 1092 1594 4628 1581 4632 1547 4624 1486 4598 1486"/>
+                        </Shape>
+                        <String CONTENT="At the present day Kapatciˊtcin (North Bend) and Spôˊzêm are the largest villages."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l4" HPOS="1096" VPOS="1603" WIDTH="3541" HEIGHT="108" BASELINE="1096 1676 4637 1676" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1096 1676 1096 1711 4637 1711 4637 1676 4637 1612 1096 1603 1096 1676"/>
+                        </Shape>
+                        <String CONTENT="They contain fully one-third of the whole population. All the other villages are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l5" HPOS="1083" VPOS="1720" WIDTH="286" HEIGHT="104" BASELINE="1087 1785 1369 1793" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1087 1785 1083 1815 1360 1824 1369 1793 1365 1728 1087 1720 1087 1785"/>
+                        </Shape>
+                        <String CONTENT="small."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l6" HPOS="1291" VPOS="1815" WIDTH="3346" HEIGHT="134" BASELINE="1295 1906 4637 1897" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 1906 1295 1949 4632 1941 4637 1897 4628 1841 4121 1841 4095 1815 4091 1815 4086 1815 4082 1815 3978 1837 3948 1815 3943 1815 3939 1815 3935 1815 3930 1815 3861 1837 3683 1815 3679 1815 3675 1815 3623 1837 3415 1815 3410 1815 3254 1837 3129 1815 3124 1815 3120 1815 3116 1815 3090 1837 2981 1815 2977 1815 2973 1815 2968 1815 2942 1837 2925 1819 2921 1819 2916 1819 2912 1819 2908 1819 2825 1845 2539 1845 2500 1819 2496 1819 2491 1819 2322 1819 2318 1819 2314 1819 2309 1819 2283 1841 1928 1819 1924 1819 1291 1832 1295 1906"/>
+                        </Shape>
+                        <String CONTENT="The Upper Thompson Indians are divided into four minor divisions more or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l7" HPOS="1079" VPOS="1958" WIDTH="1412" HEIGHT="113" BASELINE="1083 2019 2491 2027" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1083 2019 1079 2058 1096 2071 1100 2071 1105 2071 1109 2071 2487 2054 2491 2027 2487 1967 1083 1958 1083 2019"/>
+                        </Shape>
+                        <String CONTENT="less recognized. These are:—"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l8" HPOS="1291" VPOS="2075" WIDTH="3341" HEIGHT="104" BASELINE="1295 2140 4632 2149" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1295 2140 1291 2171 4624 2179 4632 2149 4628 2084 1295 2075 1295 2140"/>
+                        </Shape>
+                        <String CONTENT="1. The ʟkamtciˊnᴇmux (“people of ʟkamtciˊn,” the Indian name of Lytton)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l9" HPOS="1079" VPOS="2175" WIDTH="3523" HEIGHT="126" BASELINE="1083 2266 4602 2257" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1083 2266 1083 2301 4598 2292 4602 2257 4589 2175 2830 2197 1248 2179 1243 2179 1079 2201 1083 2266"/>
+                        </Shape>
+                        <String CONTENT="or Nʟak˙apamuxʼōˊē (“the Nʟak˙aˊpamux proper”), sometimes called “Sāˊlic”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l10" HPOS="1083" VPOS="2314" WIDTH="3554" HEIGHT="125" BASELINE="1083 2383 4637 2383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1083 2383 1083 2409 1139 2435 1144 2435 1148 2435 1152 2435 1230 2413 2054 2435 2058 2439 2331 2439 2331 2435 2335 2435 2340 2435 2370 2413 2955 2413 3003 2435 3007 2435 3012 2435 3016 2435 3077 2413 3185 2435 3189 2435 3458 2413 4021 2435 4026 2435 4190 2413 4411 2435 4416 2435 4420 2435 4424 2435 4455 2413 4637 2413 4637 2383 4637 2322 1083 2314 1083 2383"/>
+                        </Shape>
+                        <String CONTENT="by the Lower Thompsons, the Indians of Lytton and vicinity. They are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l11" HPOS="1079" VPOS="2426" WIDTH="3345" HEIGHT="109" BASELINE="1083 2491 4424 2504" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1083 2491 1079 2522 4416 2535 4424 2504 4420 2439 1083 2426 1083 2491"/>
+                        </Shape>
+                        <String CONTENT="sometimes simply called Nʟak˙aˊpamux. I shall call them the Lytton band."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l12" HPOS="1282" VPOS="2530" WIDTH="3350" HEIGHT="135" BASELINE="1287 2613 4632 2621" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 2613 1282 2639 1356 2665 1360 2665 1365 2665 4628 2647 4632 2621 4632 2561 4585 2535 4580 2535 4368 2535 4364 2535 4359 2535 4355 2535 4325 2556 3987 2535 3982 2535 3978 2535 3900 2556 3709 2535 3705 2535 3701 2535 3631 2556 3419 2535 3415 2535 2817 2552 2773 2530 2769 2530 2765 2530 2760 2530 2691 2552 2604 2530 2600 2530 2595 2530 2591 2530 2513 2552 2244 2530 2240 2530 2236 2530 2162 2556 1768 2556 1729 2530 1724 2530 1720 2530 1716 2530 1711 2530 1638 2552 1529 2530 1525 2530 1287 2548 1287 2613"/>
+                        </Shape>
+                        <String CONTENT="2. The Sʟaxaˊyux, the people along Fraser River, above Lytton. Their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l13" HPOS="1079" VPOS="2678" WIDTH="3553" HEIGHT="99" BASELINE="1079 2734 4632 2734" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1079 2734 1079 2777 4632 2777 4632 2734 4632 2678 1079 2678 1079 2734"/>
+                        </Shape>
+                        <String CONTENT="territory extends up Fraser River about forty miles, where they come into con-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l14" HPOS="1083" VPOS="2773" WIDTH="3554" HEIGHT="117" BASELINE="1083 2860 4637 2860" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1083 2860 1083 2890 4637 2890 4637 2860 4637 2795 4580 2773 4576 2773 4572 2773 4567 2773 4502 2795 4476 2773 4472 2773 4468 2773 4463 2773 4333 2795 3818 2773 3813 2773 3809 2773 3753 2799 3393 2799 3337 2773 3332 2773 3328 2773 3324 2773 3319 2773 3280 2799 3055 2799 2999 2773 2994 2773 2990 2773 2986 2773 2895 2795 2804 2773 2799 2773 2795 2773 2665 2795 2522 2773 2517 2773 2513 2773 2509 2773 2474 2799 2223 2799 2015 2773 2010 2773 1893 2795 1560 2773 1555 2773 1551 2773 1486 2795 1365 2773 1360 2773 1083 2795 1083 2860"/>
+                        </Shape>
+                        <String CONTENT="tact with the Upper Lillooet a few miles below the town of Lillooet. Their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l15" HPOS="1083" VPOS="2890" WIDTH="3554" HEIGHT="121" BASELINE="1083 2977 4637 2977" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1083 2977 1083 3011 4637 3011 4637 2977 4637 2916 4533 2890 4528 2890 4524 2890 4468 2912 4437 2890 4433 2890 4429 2890 4424 2890 4420 2890 4329 2912 4169 2890 4164 2890 4160 2890 4104 2916 3874 2916 3844 2890 3839 2890 3835 2890 3831 2890 3826 2890 3779 2912 3484 2890 3480 2890 3350 2912 3137 2890 3133 2890 2951 2912 2869 2890 2864 2890 2860 2890 2747 2912 2413 2890 2409 2890 2405 2890 2340 2912 2127 2890 2123 2890 1902 2912 1833 2890 1828 2890 1824 2890 1599 2912 1083 2903 1083 2977"/>
+                        </Shape>
+                        <String CONTENT="hunting-ground is chiefly on the west side of Fraser River, and comprises all the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l16" HPOS="1083" VPOS="3029" WIDTH="3554" HEIGHT="99" BASELINE="1083 3094 4637 3094" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1083 3094 1083 3128 4637 3128 4637 3094 4632 3029 1083 3029 1083 3094"/>
+                        </Shape>
+                        <String CONTENT="eastern slopes, and the summits of the Lillooet Mountains. It does not extend"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l17" HPOS="1083" VPOS="3150" WIDTH="3549" HEIGHT="100" BASELINE="1083 3211 4632 3211" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1083 3211 1083 3250 4632 3250 4632 3211 4632 3150 1083 3150 1083 3211"/>
+                        </Shape>
+                        <String CONTENT="far east of Fraser River, the country there being generally used by the Indians"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l18" HPOS="1079" VPOS="3258" WIDTH="3549" HEIGHT="121" BASELINE="1083 3323 4628 3332" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1083 3323 1079 3353 1291 3379 1295 3379 4624 3362 4628 3332 4624 3267 1083 3258 1083 3323"/>
+                        </Shape>
+                        <String CONTENT="of Lytton, Spences Bridge, and Ashcroft. I shall designate them as the Upper"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l19" HPOS="1079" VPOS="3362" WIDTH="593" HEIGHT="117" BASELINE="1083 3449 1672 3440" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1083 3449 1083 3479 1672 3470 1672 3440 1664 3379 1100 3362 1096 3362 1092 3362 1087 3362 1087 3366 1083 3366 1079 3366 1083 3449"/>
+                        </Shape>
+                        <String CONTENT="Fraser band."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l20" HPOS="1282" VPOS="3475" WIDTH="3355" HEIGHT="125" BASELINE="1287 3574 4637 3566" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1287 3574 1287 3600 4632 3596 4637 3566 4624 3492 4186 3496 4151 3475 4147 3475 4143 3475 4138 3475 3926 3496 3891 3475 3887 3475 3883 3475 3878 3475 3727 3496 3653 3475 3649 3475 3644 3475 3640 3475 3549 3496 3462 3475 3458 3475 3454 3475 3449 3475 3445 3475 3415 3501 2999 3501 2968 3475 2964 3475 2960 3475 2955 3475 2782 3501 2374 3479 2370 3479 2197 3501 1425 3479 1421 3479 1282 3505 1287 3574"/>
+                        </Shape>
+                        <String CONTENT="3. The Nkamtciˊnᴇmux (“people of the entrance”), taken from the name of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l21" HPOS="1079" VPOS="3622" WIDTH="3553" HEIGHT="100" BASELINE="1079 3687 4632 3687" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1079 3687 1079 3722 4632 3722 4632 3687 4632 3622 1079 3622 1079 3687"/>
+                        </Shape>
+                        <String CONTENT="the land at the mouth of Nicola River (Nkamtciˊn), and probably having refer-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l22" HPOS="1074" VPOS="3735" WIDTH="3550" HEIGHT="99" BASELINE="1079 3795 4624 3804" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1079 3795 1074 3826 4615 3834 4624 3804 4619 3743 1079 3735 1079 3795"/>
+                        </Shape>
+                        <String CONTENT="ence to the confluence of the two rivers, or the “entrance” of one into the other."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l23" HPOS="1079" VPOS="3843" WIDTH="3549" HEIGHT="113" BASELINE="1083 3912 4628 3921" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1083 3912 1079 3947 4619 3956 4628 3921 4624 3860 1083 3843 1083 3912"/>
+                        </Shape>
+                        <String CONTENT="These are the people of Spences Bridge and vicinity in particular, but the name"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l24" HPOS="1070" VPOS="3964" WIDTH="3554" HEIGHT="109" BASELINE="1074 4034 4624 4042" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1074 4034 1070 4064 4615 4073 4624 4042 4619 3977 1074 3964 1074 4034"/>
+                        </Shape>
+                        <String CONTENT="is often applied in a general sense to all the Indians along Thompson River from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l25" HPOS="1070" VPOS="4073" WIDTH="3554" HEIGHT="121" BASELINE="1070 4155 4624 4155" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1070 4155 1070 4194 4624 4194 4624 4155 4624 4099 4229 4073 4225 4073 4221 4073 4216 4073 4186 4099 3852 4099 3735 4073 3731 4073 3566 4094 3506 4073 3501 4073 3497 4073 3493 4073 3432 4094 3384 4073 3380 4073 3376 4073 3371 4073 3367 4073 3332 4099 2977 4099 2847 4073 2843 4073 2743 4094 2691 4073 2686 4073 2682 4073 2322 4094 2075 4073 2071 4073 2067 4073 2062 4073 2032 4099 1807 4099 1703 4073 1698 4073 1577 4094 1412 4073 1408 4073 1404 4073 1399 4073 1369 4094 1174 4073 1170 4073 1070 4094 1070 4155"/>
+                        </Shape>
+                        <String CONTENT="a little below Spences Bridge upward. They extend along Thompson River to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l26" HPOS="1074" VPOS="4207" WIDTH="3550" HEIGHT="109" BASELINE="1074 4272 4624 4281" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1074 4272 1074 4316 4619 4307 4624 4281 4619 4216 1074 4207 1074 4272"/>
+                        </Shape>
+                        <String CONTENT="Ashcroft, where their territory adjoins that of the Shuswap. Their hunting-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l27" HPOS="1066" VPOS="4311" WIDTH="3553" HEIGHT="130" BASELINE="1070 4402 4619 4389" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1070 4402 1070 4441 4615 4437 4619 4389 4611 4329 2253 4311 2249 4311 2244 4311 2184 4333 1360 4316 1356 4316 1066 4337 1070 4402"/>
+                        </Shape>
+                        <String CONTENT="grounds extend back for thirty or forty miles on each side of Thompson River,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l28" HPOS="1074" VPOS="4450" WIDTH="3554" HEIGHT="104" BASELINE="1074 4515 4628 4515" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1074 4515 1074 4554 4628 4554 4628 4515 4628 4450 1074 4450 1074 4515"/>
+                        </Shape>
+                        <String CONTENT="and include the upper half of Hat Creek. I shall call them the Spences Bridge"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l29" HPOS="1070" VPOS="4558" WIDTH="269" HEIGHT="109" BASELINE="1074 4628 1339 4636" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1074 4628 1070 4658 1330 4667 1339 4636 1339 4571 1074 4558 1074 4628"/>
+                        </Shape>
+                        <String CONTENT="band."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l30" HPOS="1265" VPOS="4658" WIDTH="3363" HEIGHT="134" BASELINE="1269 4762 4628 4749" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1269 4762 1269 4792 4624 4779 4628 4749 4619 4684 3809 4658 3805 4658 3800 4658 3796 4658 3761 4684 3549 4684 3514 4658 3510 4658 3506 4658 3501 4658 3358 4684 3267 4662 3263 4662 3259 4662 3254 4662 3185 4684 2270 4667 2266 4667 2262 4667 2257 4667 2227 4688 1421 4667 1417 4667 1265 4693 1269 4762"/>
+                        </Shape>
+                        <String CONTENT="4. The Cawaˊxamux or Tcawaˊxamux (“people of the creek,” taken from the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l31" HPOS="1070" VPOS="4810" WIDTH="3554" HEIGHT="95" BASELINE="1070 4870 4624 4870" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1070 4870 1070 4905 4624 4905 4624 4870 4624 4810 1070 4810 1070 4870"/>
+                        </Shape>
+                        <String CONTENT="name of Nicola River, Tcawaˊx or Cwaˊux, meaning “creek”), comprising the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l32" HPOS="1070" VPOS="4901" WIDTH="3554" HEIGHT="125" BASELINE="1074 4992 4624 4983" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1074 4992 1074 5026 4619 5018 4624 4983 4615 4922 2908 4901 2903 4901 2899 4901 2838 4927 1070 4927 1074 4992"/>
+                        </Shape>
+                        <String CONTENT="Indians along Nicola River from a few miles above Spences Bridge to consider-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l33" HPOS="1066" VPOS="5018" WIDTH="3558" HEIGHT="125" BASELINE="1070 5113 4624 5104" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1070 5113 1070 5143 4619 5139 4624 5104 4615 5044 4156 5018 4151 5018 4147 5018 4143 5018 4112 5044 3909 5044 3870 5018 3865 5018 3861 5018 3857 5018 3653 5039 3597 5018 3592 5018 3588 5018 3458 5039 3272 5018 3267 5018 3263 5018 3259 5018 3228 5044 3025 5044 2947 5018 2942 5018 2938 5018 2769 5044 2686 5022 2682 5022 2678 5022 2673 5022 2617 5044 2587 5022 2582 5022 2578 5022 2574 5022 2344 5044 2283 5022 2279 5022 2275 5022 2106 5044 1932 5022 1928 5022 1924 5022 1919 5022 1893 5044 1820 5022 1815 5022 1811 5022 1807 5022 1802 5022 1768 5044 1616 5022 1612 5022 1607 5022 1603 5022 1573 5044 1373 5022 1369 5022 1365 5022 1278 5044 1131 5022 1126 5022 1122 5022 1066 5044 1070 5113"/>
+                        </Shape>
+                        <String CONTENT="ably above Nicola Lake, where their territory adjoins that of the Okanagon,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l34" HPOS="1070" VPOS="5139" WIDTH="3549" HEIGHT="121" BASELINE="1074 5226 4619 5217" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4593 5156 2877 5139 2873 5139 2869 5139 2864 5139 2825 5161 1144 5143 1139 5143 1135 5143 1070 5165 1074 5226 1074 5260 4615 5256 4619 5217 4615 5213 4593 5156"/>
+                        </Shape>
+                        <String CONTENT="whose nearest village is at Douglas Lake, some thirty-five miles from Nicola"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l35" HPOS="1074" VPOS="5269" WIDTH="3545" HEIGHT="108" BASELINE="1074 5343 4619 5343" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1074 5343 1074 5377 4619 5377 4619 5343 4615 5269 1074 5269 1074 5343"/>
+                        </Shape>
+                        <String CONTENT="Lake. Their hunting-grounds are on either side of Nicola River, and extend"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l36" HPOS="1066" VPOS="5377" WIDTH="3553" HEIGHT="122" BASELINE="1070 5464 4619 5455" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1070 5464 1070 5499 4615 5490 4619 5455 4611 5395 1118 5377 1113 5377 1109 5377 1066 5395 1070 5464"/>
+                        </Shape>
+                        <String CONTENT="thirty or forty miles back. In early times their villages did not extend more than"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l37" HPOS="1066" VPOS="5512" WIDTH="3549" HEIGHT="117" BASELINE="1070 5577 4615 5585" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1070 5577 1066 5603 1230 5629 1235 5629 4611 5624 4615 5585 4611 5520 1070 5512 1070 5577"/>
+                        </Shape>
+                        <String CONTENT="fifteen miles up the river. They visited the upper part of the valley on hunting"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l38" HPOS="1066" VPOS="5637" WIDTH="3328" HEIGHT="100" BASELINE="1066 5702 4394 5702" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1066 5702 1066 5737 4394 5737 4394 5702 4394 5637 1066 5637 1066 5702"/>
+                        </Shape>
+                        <String CONTENT="trips and for fishing in the lakes. I shall call this division the Nicola band."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l39" HPOS="1278" VPOS="5750" WIDTH="3341" HEIGHT="108" BASELINE="1278 5819 4619 5819" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1278 5819 1278 5858 4619 5858 4619 5819 4619 5754 1278 5750 1278 5819"/>
+                        </Shape>
+                        <String CONTENT="The Spences Bridge band sometimes call the Upper Fraser band Skwotīˊki-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l40" HPOS="1061" VPOS="5850" WIDTH="3558" HEIGHT="125" BASELINE="1066 5941 4619 5932" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1066 5941 1066 5975 4615 5967 4619 5932 4611 5876 4494 5850 4489 5850 4485 5850 4429 5871 4372 5850 4368 5850 4364 5850 4255 5871 4186 5850 4182 5850 4177 5850 4173 5850 4121 5876 3688 5876 3510 5850 3506 5850 3501 5850 3406 5871 3220 5850 3215 5850 3211 5850 3120 5871 3003 5850 2999 5850 2882 5871 2851 5850 2847 5850 2843 5850 2838 5850 2834 5850 2773 5876 1434 5854 1430 5854 1425 5854 1421 5854 1391 5876 1347 5854 1343 5854 1339 5854 1061 5880 1066 5941"/>
+                        </Shape>
+                        <String CONTENT="namux (“people of the other or opposite side of the ridge or mountains”), be-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l41" HPOS="1061" VPOS="5988" WIDTH="3558" HEIGHT="104" BASELINE="1066 6049 4619 6058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1066 6049 1061 6084 4611 6092 4619 6058 4615 5997 1066 5988 1066 6049"/>
+                        </Shape>
+                        <String CONTENT="cause they are divided from them by a narrow range, which follows the east bank"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l42" HPOS="1061" VPOS="6084" WIDTH="3550" HEIGHT="138" BASELINE="1066 6166 4611 6175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1066 6166 1061 6196 1144 6222 1148 6222 1152 6222 4606 6205 4611 6175 4606 6114 3935 6088 3930 6088 3662 6110 3618 6088 3614 6088 3610 6088 3493 6110 3445 6088 3441 6088 3436 6088 3246 6110 3185 6088 3181 6088 3176 6088 3025 6110 2951 6088 2947 6088 2942 6088 2938 6088 2860 6110 2834 6084 2830 6084 2825 6084 2821 6084 2817 6084 2765 6105 2691 6084 2686 6084 2682 6084 2678 6084 2634 6105 2509 6084 2504 6084 2500 6084 2452 6105 2197 6084 2192 6084 2188 6084 2123 6105 2049 6084 2045 6084 2041 6084 1915 6110 1677 6110 1646 6084 1642 6084 1638 6084 1633 6084 1066 6101 1066 6166"/>
+                        </Shape>
+                        <String CONTENT="of Fraser River. The Lytton band who live along the shores of Fraser River,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l43" HPOS="1066" VPOS="6209" WIDTH="3549" HEIGHT="122" BASELINE="1070 6292 4615 6283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1070 6292 1070 6331 4611 6322 4615 6283 4606 6227 1204 6209 1200 6209 1066 6231 1070 6292"/>
+                        </Shape>
+                        <String CONTENT="and the Upper Fraser band, are sometimes collectively called “people of Fraser"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-012_l44" HPOS="1070" VPOS="6339" WIDTH="3545" HEIGHT="113" BASELINE="1070 6413 4615 6413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1070 6413 1070 6448 4611 6452 4615 6413 4615 6344 1070 6339 1070 6413"/>
+                        </Shape>
+                        <String CONTENT="River.” The Lytton band who live along Thompson River above Lytton, and"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

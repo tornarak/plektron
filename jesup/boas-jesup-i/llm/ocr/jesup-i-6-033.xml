@@ -1,0 +1,243 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-6-033.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-6-033.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5100" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7800">
+                <TextBlock ID="text_6-033" HPOS="819" VPOS="1074" WIDTH="3569" HEIGHT="5248"><TextLine ID="mz_6-033_l2" HPOS="1192" VPOS="1079" WIDTH="2841" HEIGHT="99" BASELINE="1196 1148 4033 1144" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1192 1087 1196 1148 1196 1178 4028 1174 4033 1144 4020 1079 1196 1079 1192 1087"/>
+                        </Shape>
+                        <String CONTENT="SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-033_l1" HPOS="4158" VPOS="1074" WIDTH="226" HEIGHT="130" BASELINE="4167 1148 4384 1135" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4167 1148 4167 1174 4228 1204 4232 1204 4236 1204 4241 1204 4245 1204 4271 1183 4345 1196 4349 1196 4354 1196 4358 1196 4358 1191 4384 1161 4384 1135 4371 1074 4158 1083 4167 1148"/>
+                        </Shape>
+                        <String CONTENT="429"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-033_l3" HPOS="819" VPOS="1321" WIDTH="3565" HEIGHT="100" BASELINE="819 1382 4384 1382" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4367 1321 819 1321 819 1382 819 1421 4384 1421 4384 1382 4375 1382 4367 1321"/>
+                        </Shape>
+                        <String CONTENT="as of windings. Possibly it had been repaired in this way. The stem is marked"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-033_l4" HPOS="823" VPOS="1443" WIDTH="3557" HEIGHT="91" BASELINE="823 1499 4380 1499" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 1499 823 1534 4380 1534 4380 1499 4380 1443 823 1443 823 1499"/>
+                        </Shape>
+                        <String CONTENT="off from the bowl by three carved rings. The bowl is small in proportion to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-033_l5" HPOS="823" VPOS="1560" WIDTH="3557" HEIGHT="91" BASELINE="823 1616 4380 1616" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 1616 823 1651 4380 1651 4380 1616 4380 1560 823 1560 823 1616"/>
+                        </Shape>
+                        <String CONTENT="the stem, and is cut squarely across at the edge. It is broken. It contains a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-033_l6" HPOS="823" VPOS="1646" WIDTH="3557" HEIGHT="121" BASELINE="828 1737 4380 1728" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="828 1737 828 1767 4375 1763 4380 1728 4371 1668 2602 1646 2597 1646 2467 1668 1149 1651 1144 1651 823 1672 828 1737"/>
+                        </Shape>
+                        <String CONTENT="mass of carbonaceous matter which yields ammonia on distillation. The large"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-033_l7" HPOS="823" VPOS="1789" WIDTH="3561" HEIGHT="100" BASELINE="823 1850 4384 1850" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 1850 823 1889 4384 1889 4384 1850 4380 1789 823 1789 823 1850"/>
+                        </Shape>
+                        <String CONTENT="ash residue is alumina and silica. Another pipe made of mottled green steatite"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-033_l8" HPOS="832" VPOS="1876" WIDTH="3548" HEIGHT="130" BASELINE="836 1971 4380 1962" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="836 1971 836 2006 4375 1997 4380 1962 4371 1902 4072 1876 4067 1876 4063 1876 3976 1897 3933 1876 3929 1876 3924 1876 3742 1897 3634 1876 3629 1876 3521 1897 3486 1876 3482 1876 3478 1876 3473 1876 3469 1876 3400 1902 2940 1902 2827 1876 2823 1876 2688 1897 2641 1876 2636 1876 2632 1876 2628 1876 2623 1876 2593 1902 2510 1880 2506 1880 2502 1880 2497 1880 2450 1902 2406 1880 2402 1880 2398 1880 2094 1902 1947 1880 1942 1880 1795 1902 1535 1880 1530 1880 1526 1880 1522 1880 1487 1902 1327 1880 1322 1880 1318 1880 1314 1880 1283 1906 1053 1906 867 1880 863 1880 858 1880 854 1880 832 1897 836 1971"/>
+                        </Shape>
+                        <String CONTENT="(Fig. 374, b) is highly polished, and the bowl is ornamented with incised lines."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-033_l9" HPOS="832" VPOS="2006" WIDTH="3552" HEIGHT="126" BASELINE="836 2075 4384 2084" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="836 2075 832 2106 876 2132 880 2132 884 2132 4380 2114 4384 2084 4362 2019 836 2006 836 2075"/>
+                        </Shape>
+                        <String CONTENT="The edge of the bowl is sharp, and the whole receptacle is large in propor-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-033_l10" HPOS="823" VPOS="2132" WIDTH="3561" HEIGHT="112" BASELINE="828 2192 4384 2201" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4362 2136 828 2132 828 2192 823 2227 850 2244 854 2244 858 2244 863 2244 4380 2227 4384 2201 4380 2188 4362 2136"/>
+                        </Shape>
+                        <String CONTENT="tion to the stem, which is separated from it by two carved rings. The stem"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-033_l11" HPOS="832" VPOS="2231" WIDTH="3548" HEIGHT="122" BASELINE="832 2318 4380 2318" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="832 2318 832 2348 4375 2353 4380 2318 4380 2257 4276 2231 4271 2231 4267 2231 4215 2253 3040 2231 3035 2231 2862 2253 2727 2231 2723 2231 2597 2253 2545 2231 2541 2231 2536 2231 2372 2253 2320 2231 2315 2231 2311 2231 2307 2231 2237 2253 2181 2231 2177 2231 2172 2231 2020 2253 1960 2231 1955 2231 1951 2231 1847 2253 1621 2231 1617 2231 1613 2231 1565 2253 1396 2231 1392 2231 1248 2253 1144 2231 1140 2231 1136 2231 1131 2231 1097 2253 1049 2231 1045 2231 1040 2231 832 2253 832 2318"/>
+                        </Shape>
+                        <String CONTENT="was hollowed by drilling from both ends. These drillings did not meet squarely,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-033_l12" HPOS="828" VPOS="2374" WIDTH="3556" HEIGHT="96" BASELINE="828 2435 4384 2435" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="828 2435 828 2470 4384 2470 4384 2435 4358 2374 828 2374 828 2435"/>
+                        </Shape>
+                        <String CONTENT="and the side of the stem was broken in consequence. From the mouth to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-033_l13" HPOS="828" VPOS="2487" WIDTH="3560" HEIGHT="100" BASELINE="828 2548 4388 2548" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4384 2548 4358 2487 828 2487 828 2548 828 2587 4388 2587 4388 2548 4388 2487 4384 2487 4384 2548"/>
+                        </Shape>
+                        <String CONTENT="middle of the stem the hole is slightly funnel-shaped. No pipes were found by us"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-033_l14" HPOS="828" VPOS="2582" WIDTH="3556" HEIGHT="122" BASELINE="828 2669 4384 2669" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="828 2669 828 2704 4384 2704 4384 2669 4358 2600 4250 2582 4245 2582 4241 2582 4171 2604 4002 2582 3998 2582 3994 2582 3933 2604 3903 2582 3898 2582 3894 2582 3890 2582 3885 2582 3798 2604 3564 2582 3560 2582 3369 2604 3295 2582 3291 2582 3287 2582 3100 2604 3035 2582 3031 2582 3027 2582 2792 2604 2662 2582 2658 2582 2450 2604 2237 2582 2233 2582 2229 2582 2224 2582 2190 2604 2120 2582 2116 2582 2111 2582 2107 2582 2103 2582 2068 2604 1921 2582 1916 2582 1912 2582 1869 2604 1808 2582 1804 2582 1799 2582 1634 2604 1353 2582 1348 2582 1344 2582 1340 2582 1309 2608 1079 2608 975 2582 971 2582 828 2604 828 2669"/>
+                        </Shape>
+                        <String CONTENT="at Spences Bridge or in Nicola Valley. The modern pipes of the whole region"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-033_l15" HPOS="823" VPOS="2691" WIDTH="3565" HEIGHT="130" BASELINE="828 2790 4388 2777" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="828 2790 828 2821 4388 2803 4388 2777 4380 2717 3994 2717 3959 2691 3955 2691 3950 2691 3946 2691 3942 2691 3937 2691 3903 2717 3521 2717 3473 2691 3469 2691 3465 2691 3317 2712 3287 2691 3282 2691 3278 2691 3274 2691 3269 2691 3213 2712 3105 2695 3100 2695 2918 2717 2875 2695 2870 2695 2866 2695 2862 2695 2810 2717 2753 2695 2749 2695 2745 2695 2740 2695 2693 2717 2641 2695 2636 2695 2632 2695 2628 2695 2580 2717 2428 2695 2424 2695 2246 2717 2016 2695 2012 2695 823 2725 828 2790"/>
+                        </Shape>
+                        <String CONTENT="are not tubular.¹ Chief Salictᴇ at Nicola Lake said that the narrow-leaved to-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-033_l16" HPOS="832" VPOS="2829" WIDTH="3552" HEIGHT="109" BASELINE="832 2899 4384 2899" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="832 2899 832 2938 4384 2938 4384 2899 4362 2834 832 2829 832 2899"/>
+                        </Shape>
+                        <String CONTENT="bacco (Nicotiana attenuata Torr.) of the region was used pure until the manufac-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-033_l17" HPOS="828" VPOS="2951" WIDTH="3552" HEIGHT="108" BASELINE="832 3020 4380 3011" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="832 3020 832 3059 4375 3059 4380 3011 4367 2951 828 2955 832 3020"/>
+                        </Shape>
+                        <String CONTENT="tured tobacco was introduced. Not until then were the leaves of bearberry"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-033_l18" HPOS="832" VPOS="3072" WIDTH="2398" HEIGHT="104" BASELINE="832 3137 3230 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="832 3137 832 3176 3230 3176 3230 3137 3230 3072 832 3072 832 3137"/>
+                        </Shape>
+                        <String CONTENT="(Arctostaphylos uva-ursi Spreng.) mixed with tobacco."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-033_l19" HPOS="1036" VPOS="5382" WIDTH="3348" HEIGHT="125" BASELINE="1040 5451 4384 5460" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1040 5451 1036 5486 1071 5507 1075 5507 1079 5507 1084 5507 4380 5490 4384 5460 4380 5390 1040 5382 1040 5451"/>
+                        </Shape>
+                        <String CONTENT="These tubular pipes penetrated to the coast. A fragment of one was found"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-033_l20" HPOS="823" VPOS="5494" WIDTH="3552" HEIGHT="117" BASELINE="828 5581 4375 5572" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4358 5507 850 5494 845 5494 841 5494 836 5494 836 5494 836 5499 823 5507 828 5581 828 5611 4371 5603 4375 5572 4371 5542 4358 5507"/>
+                        </Shape>
+                        <String CONTENT="in a shell-heap at Port Hammond. A piece of a very large one was found in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-033_l21" HPOS="828" VPOS="5633" WIDTH="3552" HEIGHT="100" BASELINE="828 5694 4380 5694" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="828 5694 828 5733 4380 5733 4380 5694 4380 5633 828 5633 828 5694"/>
+                        </Shape>
+                        <String CONTENT="a shell-heap at North Saanich, and a perfect short-stemmed specimen was seen"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-033_l22" HPOS="823" VPOS="5720" WIDTH="1328" HEIGHT="121" BASELINE="828 5802 2151 5811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="828 5802 823 5832 2142 5841 2151 5811 2146 5750 1821 5724 1817 5724 1812 5724 1808 5724 1808 5728 1786 5750 1496 5750 1383 5720 1379 5720 1374 5720 828 5737 828 5802"/>
+                        </Shape>
+                        <String CONTENT="at the shell-heap near Sidney."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-033_l23" HPOS="1032" VPOS="5867" WIDTH="3348" HEIGHT="100" BASELINE="1032 5928 4380 5928" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1032 5928 1032 5967 4380 5967 4380 5928 4380 5867 1032 5867 1032 5928"/>
+                        </Shape>
+                        <String CONTENT="A chalcedony concretion of conoid shape was found in a grave at the eastern"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-033_l24" HPOS="819" VPOS="5962" WIDTH="3561" HEIGHT="117" BASELINE="823 6049 4380 6040" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="823 6049 823 6079 4380 6071 4380 6040 4371 5980 967 5962 962 5962 819 5984 823 6049"/>
+                        </Shape>
+                        <String CONTENT="end of Nicola Lake. It may have been a charm, or valued on account of its"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-033_l25" HPOS="828" VPOS="6075" WIDTH="711" HEIGHT="121" BASELINE="832 6166 1539 6157" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="832 6166 832 6196 1539 6192 1539 6157 1530 6097 1292 6075 1288 6075 828 6101 832 6166"/>
+                        </Shape>
+                        <String CONTENT="attractive form."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_6-033_l26" HPOS="2281" VPOS="6227" WIDTH="750" HEIGHT="95" BASELINE="2285 6287 3031 6279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2285 6287 2285 6322 3031 6322 3031 6279 3018 6227 2281 6231 2285 6287"/>
+                        </Shape>
+                        <String CONTENT="¹ See Part IV, Fig. 271."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

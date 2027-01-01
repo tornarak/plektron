@@ -1,0 +1,474 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "EXPLANATION OF PLATE I."
+    },
+    "1": {
+      "text": "Fig. 1. — Left eyebrow: killer whale; black. Right eyebrow: whale; red. Lips painted"
+    },
+    "2": {
+      "text": "red, representing copper. Used by the Yakᵘg˙itʼinaiˊ of ʟqāˊgîlt or Skidegate.",
+      "native": "Yakᵘg˙itʼinaiˊ ʟqāˊgîlt",
+      "resolved": "ᵘ = U+1D58 | ˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA | ʟ = U+029F | ā = a+U+0304 | î = i+U+0302",
+      "note": "small ink speck under the foot of ʟ in ʟqāˊgîlt",
+      "class": "artifact",
+      "second": {
+        "57": {
+          "read": "Yakᵘg˙itʼinaiˊ",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "77": {
+          "read": "ʟqāˊgîlt",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "(G˙itʼinaˊ.)",
+      "native": "G˙itʼinaˊ",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "50": {
+          "read": "(G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "Fig. 2. — Halibut; red and black. Used by the Staˊstas of K˙ʼiūˊstʼa, the Yêˊdas of the",
+      "native": "Staˊstas K˙ʼiūˊstʼa Yêˊdas",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ʼ = U+02BC | ū = u+U+0304 | ê = e+U+0302",
+      "doubt": {
+        "Yêˊdas": "mark after ê may be ʼ rather than ˊ"
+      },
+      "second": {
+        "88": {
+          "read": "the Yêˊdas of",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "73": {
+          "read": "of K˙ʼiūˊstʼa,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "57": {
+          "read": "by the Staˊstas",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "5": {
+      "text": "Kaigani; the Tsʼāʟlānas of Iāˊkʼō. (G˙itʼinaˊ.)",
+      "native": "Tsʼāʟlānas Iāˊkʼō G˙itʼinaˊ",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ʟ = U+029F | ˊ = U+02CA | ō = o+U+0304 | ˙ = U+02D9",
+      "second": {
+        "38": {
+          "read": "the Tsʼāʟlānas of",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "78": {
+          "read": "Iāˊkʼō. (G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "13": {
+          "read": "Kaigani; the",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "53": {
+          "read": "of",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "6": {
+      "text": "Fig. 3. — Halibut; red and black. Used by the Staˊstas of K˙ʼiūˊstʼa, the Yêˊdas of the",
+      "native": "Staˊstas K˙ʼiūˊstʼa Yêˊdas",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ʼ = U+02BC | ū = u+U+0304 | ê = e+U+0302",
+      "doubt": {
+        "Yêˊdas": "mark after ê may be ʼ rather than ˊ"
+      },
+      "second": {
+        "88": {
+          "read": "the Yêˊdas of",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "73": {
+          "read": "of K˙ʼiūˊstʼa,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "Kaigani; the Tsʼāʟlānas of Iāˊkʼō. (G˙itʼinaˊ.)",
+      "native": "Tsʼāʟlānas Iāˊkʼō G˙itʼinaˊ",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ʟ = U+029F | ˊ = U+02CA | ō = o+U+0304 | ˙ = U+02D9",
+      "second": {
+        "38": {
+          "read": "the Tsʼāʟlānas of",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "78": {
+          "read": "Iāˊkʼō. (G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "Fig. 4. — Devil-fish; red and black. Used by the Yakᵘlāˊnas of Iāˊkʼō and Nanaāˊri of",
+      "native": "Yakᵘlāˊnas Iāˊkʼō Nanaāˊri",
+      "resolved": "ᵘ = U+1D58 | ā = a+U+0304 | ˊ = U+02CA | ʼ = U+02BC | ō = o+U+0304",
+      "second": {
+        "63": {
+          "read": "the Yakᵘlāˊnas of",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "78": {
+          "read": "of Iāˊkʼō and",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "92": {
+          "read": "and Nanaāˊri of",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "9": {
+      "text": "the Tlingit. (Qʼoāˊla.)",
+      "native": "Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "78": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "35": {
+          "read": "Tlingit.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "Fig. 5. — Dog-salmon; red and black. Used by the Skʼaˊg˙nas xaˊedra (dog-salmon",
+      "native": "Skʼaˊg˙nas xaˊedra",
+      "resolved": "ʼ = U+02BC | ˊ = U+02CA | ˙ = U+02D9",
+      "meaning": {
+        "Skʼaˊg˙nas xaˊedra": "dog-salmon house people"
+      },
+      "second": {
+        "68": {
+          "read": "the Skʼaˊg˙nas",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "80": {
+          "read": "xaˊedra",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "house people) of the Kaigani. (G˙itʼinaˊ.)",
+      "native": "G˙itʼinaˊ",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "85": {
+          "read": "(G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "12": {
+      "text": "Fig. 6. — Dog-salmon; red and black. Used by the Skʼaˊg˙nas xaˊedra (dog-salmon",
+      "native": "Skʼaˊg˙nas xaˊedra",
+      "resolved": "ʼ = U+02BC | ˊ = U+02CA | ˙ = U+02D9",
+      "meaning": {
+        "Skʼaˊg˙nas xaˊedra": "dog-salmon house people"
+      },
+      "second": {
+        "68": {
+          "read": "the Skʼaˊg˙nas",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "80": {
+          "read": "xaˊedra",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "13": {
+      "text": "house people) of the Kaigani. (G˙itʼinaˊ.)",
+      "native": "G˙itʼinaˊ",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "85": {
+          "read": "(G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "14": {
+      "text": "Fig. 7. — Star-fish; red. Used by the Sʼalᴇˊndas of Iāˊkʼō. (G˙itʼinaˊ.)",
+      "native": "Sʼalᴇˊndas Iāˊkʼō G˙itʼinaˊ",
+      "resolved": "ʼ = U+02BC | ᴇ = U+1D07 | ˊ = U+02CA | ā = a+U+0304 | ō = o+U+0304 | ˙ = U+02D9",
+      "second": {
+        "59": {
+          "read": "the Sʼalᴇˊndas of",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "86": {
+          "read": "of Iāˊkʼō. (G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "15": {
+      "text": "Fig. 8. — Sun; red and black. Used by the Kîtsʼadêˊs of the Stakinqoan of the Tlingit.",
+      "native": "Kîtsʼadêˊs",
+      "resolved": "î = i+U+0302 | ʼ = U+02BC | ê = e+U+0302 | ˊ = U+02CA",
+      "second": {
+        "54": {
+          "read": "the Kîtsʼadêˊs of",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "(G˙itʼinaˊ.)",
+      "native": "G˙itʼinaˊ",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "50": {
+          "read": "(G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "17": {
+      "text": "Fig. 9. — Rainbow; upper margin green, body red, lower margin blue. Used by the"
+    },
+    "18": {
+      "text": "Stastasqēowaiˊ of ʟᵷāˊit or Gold Harbor. (Qʼoāˊla.)",
+      "native": "Stastasqēowaiˊ ʟᵷāˊit Qʼoāˊla",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA | ʟ = U+029F | ᵷ = U+1D77 | ā = a+U+0304 | ʼ = U+02BC",
+      "doubt": {
+        "ʟᵷāˊit": "second letter read ᵷ (turned g); it may be ᵋ (small open e)"
+      },
+      "second": {
+        "41": {
+          "read": "ʟᵷāˊit",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "14": {
+          "read": "Stastasqēowaiˊ",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "90": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "64": {
+          "read": "or Gold Harbor.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "Fig. 10. — Moon; crescent on chin red; ornaments on cheeks made of abelone shell glued"
+    },
+    "20": {
+      "text": "on to the skin. Used by the Yakᵘlāˊnas of Iāˊkʼō and ʟqēnōʟlāˊnas of Qʼuˊna",
+      "native": "Yakᵘlāˊnas Iāˊkʼō ʟqēnōʟlāˊnas Qʼuˊna",
+      "resolved": "ᵘ = U+1D58 | ā = a+U+0304 | ˊ = U+02CA | ʼ = U+02BC | ō = o+U+0304 | ʟ = U+029F | ē = e+U+0304",
+      "second": {
+        "44": {
+          "read": "the Yakᵘlāˊnas of",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "60": {
+          "read": "Iāˊkʼō",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "96": {
+          "read": "Qʼuˊna",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "78": {
+          "read": "ʟqēnōʟlāˊnas",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "or Skidans. (Qʼoāˊla.)",
+      "native": "Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "77": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "25": {
+          "read": "or Skidans.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "Fig. 11. — Dog-salmon; red and black. Used by the Skʼaˊg˙nas xaˊedra of the Kaigani.",
+      "native": "Skʼaˊg˙nas xaˊedra",
+      "resolved": "ʼ = U+02BC | ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "65": {
+          "read": "the Skʼaˊg˙nas",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "76": {
+          "read": "xaˊedra of",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "(G˙itʼinaˊ.)",
+      "native": "G˙itʼinaˊ",
+      "resolved": "˙ = U+02D9 | ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "50": {
+          "read": "(G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "Fig. 12. — Halibut; red and black. Used by the Staˊstas of K˙ʼiūˊstʼa, the Yêˊdas of the",
+      "native": "Staˊstas K˙ʼiūˊstʼa Yêˊdas",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ʼ = U+02BC | ū = u+U+0304 | ê = e+U+0302",
+      "doubt": {
+        "Yêˊdas": "mark after ê may be ʼ rather than ˊ"
+      },
+      "second": {
+        "89": {
+          "read": "the Yêˊdas of",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "73": {
+          "read": "of K˙ʼiūˊstʼa,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "Kaigani; the Tsʼāʟlānas of Iāˊkʼō. (G˙itʼinaˊ.)",
+      "native": "Tsʼāʟlānas Iāˊkʼō G˙itʼinaˊ",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ʟ = U+029F | ˊ = U+02CA | ō = o+U+0304 | ˙ = U+02D9",
+      "second": {
+        "38": {
+          "read": "the Tsʼāʟlānas",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "78": {
+          "read": "of Iāˊkʼō. (G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "Fig. 13. — Halibut; red and black. Used by the Staˊstas of K˙ʼiūˊstʼa, the Yêˊdas of the",
+      "native": "Staˊstas K˙ʼiūˊstʼa Yêˊdas",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ʼ = U+02BC | ū = u+U+0304 | ê = e+U+0302",
+      "doubt": {
+        "Yêˊdas": "mark after ê may be ʼ rather than ˊ"
+      },
+      "second": {
+        "89": {
+          "read": "the Yêˊdas of",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "73": {
+          "read": "of K˙ʼiūˊstʼa,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "27": {
+      "text": "Kaigani; the Tsʼāʟlānas of Iāˊkʼō. (G˙itʼinaˊ.)",
+      "native": "Tsʼāʟlānas Iāˊkʼō G˙itʼinaˊ",
+      "resolved": "ʼ = U+02BC | ā = a+U+0304 | ʟ = U+029F | ˊ = U+02CA | ō = o+U+0304 | ˙ = U+02D9",
+      "second": {
+        "38": {
+          "read": "the Tsʼāʟlānas",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "78": {
+          "read": "of Iāˊkʼō. (G˙itʼinaˊ.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "Fig. 14. — Woodpecker; red and black. Used by the Taslāˊnas of Dāˊdᴇns. (Qʼoāˊla.)",
+      "native": "Taslāˊnas Dāˊdᴇns Qʼoāˊla",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07 | ʼ = U+02BC",
+      "second": {
+        "93": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "66": {
+          "read": "the Taslāˊnas of",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "81": {
+          "read": "of Dāˊdᴇns.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "29": {
+      "text": "Fig. 15. — On forehead: sea-lion blowing; black. On chin: throat of killer whale; red."
+    },
+    "30": {
+      "text": "Used by the Skoāˊʟʼadas of ʟᵷāˊit or Gold Harbor. (Qʼoāˊla.)",
+      "native": "Skoāˊʟʼadas ʟᵷāˊit Qʼoāˊla",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC | ᵷ = U+1D77",
+      "doubt": {
+        "ʟᵷāˊit": "second letter read ᵷ (turned g); it may be ᵋ (small open e)"
+      },
+      "second": {
+        "50": {
+          "read": "ʟᵷāˊit",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "29": {
+          "read": "Skoāˊʟʼadas of",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "91": {
+          "read": "(Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "31": {
+      "text": "Fig. 16. — Wolf; red and black. Used by the Qʼadasqēˊowai of Tʼanoˊ or Tlo. (Qʼoāˊla.)",
+      "native": "Qʼadasqēˊowai Tʼanoˊ Qʼoāˊla",
+      "resolved": "ʼ = U+02BC | ē = e+U+0304 | ˊ = U+02CA | ā = a+U+0304",
+      "second": {
+        "59": {
+          "read": "Qʼadasqēˊowai",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "74": {
+          "read": "of Tʼanoˊ or",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "94": {
+          "read": "Tlo. (Qʼoāˊla.)",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "ref": "2-062",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-2-062.xml",
+    "bands_sha256": "264f1970111e1676c1a91b064097606db4a75637f9a5c318ed39093e162b185f",
+    "lines_sha256": "83ff2099ad9846cd44cd766ef1e14b1b59f6628f9c6d077a8de97dfb91722468"
+  },
+  "bands": 3,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Continued",
+      "why": "line 2 begins flush at hpos 1452, the same as lines 3-20, and continues the sentence 'blow down the mountains. I have also lost my little hammer.' from the previous page: no opening indent, so it is a paragraph continuation, not a paragraph start."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

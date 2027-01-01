@@ -179,15 +179,21 @@ def test_the_readers_own_doubt_is_asked_and_never_cleared(book):
     assert line(root, 0)["doubt"] == {"worn": "the o is broken"}
 
 
-def test_a_museum_number_the_scan_cannot_hold_is_never_given_its_digits(book):
-    """6-041: blind readers gave digits for them, and the scan has none to give."""
+def test_a_museum_number_is_settled_as_any_word_is(book):
+    """Its digits go in where two of three saw them; one reader's alone wait for a look."""
     root, page = book
-    page(A, ("(16/2804) Grave 1", "(??/????) Grave 1"),
-         l0={"doubt": {"(??/????)": S.DIFFER}})             # asked before the rule was here
-    assert S.marks([A], root, commit=True)[0]["differ"] == 0
-    answer(root, {"(??/????)": "(16/2804)"})
-    assert S.take([A], root, commit=True) == ({}, [])
-    assert line(root, 0)["text"] == "(??/????) Grave 1" and "doubt" not in line(root, 0)
+    page(A, ("18/2804 Grave", "16/2804 Grave"), ("nothing like it", "??/???? like it"))
+    S.marks([A], root, commit=True)
+    answer(root, {"16/2804": "16/2804", "??/????": "99/2612"})
+    _, left = S.take([A], root, commit=True)
+    assert line(root, 0)["text"] == "16/2804 Grave"
+    assert line(root, 1)["text"] == "??/???? like it" and left[0]["blind"] == "99/2612"
+
+
+def test_what_a_rule_settles_since_it_was_asked_is_cleared(book):
+    root, page = book
+    page(A, ("pages 12–14", "pages 12-14"), l0={"doubt": {"12-14": S.DIFFER}})
+    assert S.take([A], root, commit=True) == ({}, []) and "doubt" not in line(root, 0)
 
 
 def test_small_capitals_are_keyed_as_capitals():

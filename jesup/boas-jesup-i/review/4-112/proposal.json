@@ -1,0 +1,154 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "270"
+    },
+    "1": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "2": {
+      "text": "are looked down upon to some extent, because of their ignorance of horses and"
+    },
+    "3": {
+      "text": "of hunting. A good horseman or a good hunter is the ideal of the Upper"
+    },
+    "4": {
+      "text": "Thompson Indians. The Upper Thompsons considered the Shuswap their"
+    },
+    "5": {
+      "text": "equals, and those of Upper Fraser River as the most warlike. The Chilcotin"
+    },
+    "6": {
+      "text": "and Carriers were considered inferior warriors; while the Okanagon, especially"
+    },
+    "7": {
+      "text": "the division of them called Tcutxwautʼōˊē, were looked upon as the most warlike",
+      "native": "Tcutxwautʼōˊē",
+      "resolved": "ʼ = U+02BC | ō = o+U+0304 | ˊ = U+02CA | ē = e+U+0304",
+      "doubt": {
+        "Tcutxwautʼōˊē": "leading ʼ may be an opening quotation mark ‘"
+      },
+      "second": {
+        "44": {
+          "read": "Tcutxwautʼōˊē,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "and important people of whom they had any knowledge."
+    },
+    "9": {
+      "text": "The Thompson Indians fought among themselves as well as against other"
+    },
+    "10": {
+      "text": "tribes, as evidenced by blood feuds between different families. The most trivial"
+    },
+    "11": {
+      "text": "quarrels and insults often ended in bloodshed. No man went unarmed, and he"
+    },
+    "12": {
+      "text": "was always ready to shoot, or guard against being shot. Scouts were on the"
+    },
+    "13": {
+      "text": "watch at night to guard against any surprise by an enemy, and even at the cry"
+    },
+    "14": {
+      "text": "of some bird or animal, fearing it to be an enemy’s signal, would at once shout"
+    },
+    "15": {
+      "text": "out whoops of defiance, to put their friends on the alert, and to warn the enemy"
+    },
+    "16": {
+      "text": "that they were anticipated. In some places the fires were put out at sunset, and"
+    },
+    "17": {
+      "text": "the people retired to fortified camps or houses for safety. It is said that even"
+    },
+    "18": {
+      "text": "when eating their meals many men laid their weapons across their knees to be"
+    },
+    "19": {
+      "text": "ready for instant use. Knives were carried slung over the shoulder, or placed in"
+    },
+    "20": {
+      "text": "the legging, in the sash, or in the sleeve. Small-sized bows and arrows were"
+    },
+    "21": {
+      "text": "sometimes concealed under the shirt, to enable a man to shoot another when"
+    },
+    "22": {
+      "text": "least expected. After guns came into use among them, some men, it is said, cut"
+    },
+    "23": {
+      "text": "the barrels off quite short, that they might be hidden, like the small bows and"
+    },
+    "24": {
+      "text": "arrows. No person’s life was perfectly safe in those days; and a man who had"
+    },
+    "25": {
+      "text": "killed another was in especial danger, and needed to be on the alert. Although"
+    },
+    "26": {
+      "text": "tribal warfare ceased before 1858, murders and blood feuds continued for some"
+    },
+    "27": {
+      "text": "years afterward."
+    },
+    "28": {
+      "text": "The Lower Thompsons claim that they had very few real trained warriors"
+    },
+    "29": {
+      "text": "among them, and considered themselves, as a whole, much inferior in warfare to"
+    },
+    "30": {
+      "text": "the Lytton band. They claim to have been on good terms with all the surround-"
+    },
+    "31": {
+      "text": "ing tribes, and never sent out any war-parties. Their relations with the Coast"
+    },
+    "32": {
+      "text": "tribes and Lillooet were on the whole very amicable; and these tribes never at-"
+    },
+    "33": {
+      "text": "tacked them, and were seldom attacked by them. The upper bands of the Lower"
+    },
+    "34": {
+      "text": "Thompsons were different, however, for they occasionally sent war-expeditions"
+    },
+    "35": {
+      "text": "against the Lower Lillooet, and frequently against the Coast tribes. In their"
+    },
+    "36": {
+      "text": "raids on the latter they were often assisted by members of the Lytton band."
+    },
+    "37": {
+      "text": "Their enemies seldom ventured to retaliate. It is on record that the Lillooet did"
+    },
+    "38": {
+      "text": "so twice by sending war-parties. One of these descended through the valley of"
+    },
+    "39": {
+      "text": "Salmon River, and the other by way of Skazzi Creek. In both instances they"
+    },
+    "40": {
+      "text": "were discovered, and beat a hasty retreat without making an attack. Once a"
+    },
+    "41": {
+      "text": "large party set out from the coast to have revenge for a bloody raid inflicted on"
+    },
+    "42": {
+      "text": "them by the Thompsons. They passed by Spuzzum without attacking the peo-"
+    },
+    "43": {
+      "text": "ple there, and were hospitably entertained. On reaching a few miles above"
+    },
+    "44": {
+      "text": "Spuzzum, they stopped, being advised by the people there that it would be"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "442 SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION.",
+      "doubt": {
+        "ARCHÆOLOGY": "ARCHÆOLOGY (one Æ ligature printed)"
+      },
+      "as_printed": {
+        "ARCHÆOLOGY": "ARCHÆOLOGY (Æ ligature)"
+      },
+      "second": {
+        "32": {
+          "read": "ARCHÆOLOGY",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "21": {
+          "read": "442 SMITH, ARCHÆOLOGY",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "1": {
+      "text": "because they were considered nice or valuable. Charlie Tcilaxitca had the same opinion regarding",
+      "native": "Tcilaxitca",
+      "note": "small comma-shaped speck above the e in nice",
+      "class": "artifact",
+      "second": {
+        "62": {
+          "read": "Tcilaxitca had",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "2": {
+      "text": "Figs. 109 and 110."
+    },
+    "3": {
+      "text": "Fig. 114 was submitted to Mr. Teit, Chief Salictᴇ, Charlie Tcilaxitca, and Baptiste. They all",
+      "native": "Salictᴇ Tcilaxitca",
+      "resolved": "ᴇ = U+1D07",
+      "second": {
+        "49": {
+          "read": "Salictᴇ,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "69": {
+          "read": "Tcilaxitca,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "agree that it is a fixture for a dog-halter to keep the loop from slipping up and choking the dog;"
+    },
+    "5": {
+      "text": "also that the carving represents the manitou of the owner of the dog, and was first seen in a dream."
+    },
+    "6": {
+      "text": "It resembles, in general shape, and in having a mouth and tail, the specimens known to be such"
+    },
+    "7": {
+      "text": "fixtures (see Part IV, p. 245)."
+    },
+    "8": {
+      "text": "Fig. 116. Mr. Teit said that this represented a piece of copper that was probably being rolled"
+    },
+    "9": {
+      "text": "around the cylindrical stick to form it into a long bead, and that, as the person was at work upon it"
+    },
+    "10": {
+      "text": "immediately before death, it was buried with him."
+    }
+  }
+}

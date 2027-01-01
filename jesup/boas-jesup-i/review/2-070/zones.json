@@ -1,0 +1,12 @@
+{"ref": "2-070",
+ "reviewed": {"file": "mz/zones/jesup-i-2-070.xml", "bands_sha256": "5b2787915def4172d4b861eb13214fbbfb48624140d9ff1a6305db4ef96b4bbf",
+              "lines_sha256": "415deec8a5a2cbecb1ce47799dd476fc5457431e25113b22adf2cb116ec20a20"},
+ "bands": 5,
+ "edits": [
+   {"op": "split", "line": 18, "label": "MainZone-P",
+    "why": "line 18 ('Now the old woman asked her…') has hpos 1599 against the margin 1395: an indented paragraph start, so band 3 splits here."},
+   {"op": "split", "line": 27, "label": "MainZone-P",
+    "why": "line 27 ('When she came to the rear…') has hpos 1612 against the margin 1395: an indented paragraph start, so band 3 splits here."}
+ ],
+ "notes": [],
+ "questions": []}

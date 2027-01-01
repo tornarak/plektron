@@ -512,11 +512,13 @@ orthography, not sorts, and raise no keying question.
 
 ### 2.8 Museum catalogue numbers (SETTLED)
 
-Figure captions carry AMNH accession numbers set as stacked fractions. **Neither
-pass reads them: key the fixed literal `(??/????)`**, whatever the digits: a reader
-of a whole page gives digits the scan does not hold. *Attested:* `1-151` L37 — the
-denominator clips below the line box. They are read by themselves, twice, and laid
-over the literal at `#llm` (`docs/decisions.md`, "A catalogue number is read twice").
+AMNH accession numbers are set as stacked fractions. **In the text, key the digits**,
+the upper over the lower: `70/3604`, a range with the hyphen, in brackets only where
+brackets are printed (the editor, 2027-01-01). **Look at each enlarged, and key `?` for
+a digit you cannot see, never a likely one**: `70/?957`, and `??/????` where there is none.
+In a figure's caption they are smaller, and are read by themselves, twice
+(`docs/decisions.md`, "A catalogue number is read twice"). *Attested:* `1-151` L37, where
+the denominator clips below the line box.
 
 ### 2.9 Spacing before punctuation — English, not French (SETTLED, editor ruling)
 

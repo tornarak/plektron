@@ -1,0 +1,18 @@
+{
+  "ref": "2-058",
+  "reviewed": {
+    "file": "mz/zones/jesup-i-2-058.xml",
+    "bands_sha256": "348203e221399dbdadf90506ba28786ec53da16916271abfe7147cc6c8a16ac6",
+    "lines_sha256": "e0e66112012b5b9ed53e9e16a23f263056f477328ddcd55e2cc7a9e42565844a"
+  },
+  "bands": 6,
+  "edits": [
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "line 3 is flush with line 2 (hpos 1348 vs 1343) and the sentence runs on across the boundary ('He put / some leaves on the ground'); a band that starts in the middle of a paragraph merges into the one above, keeping MainZone-Continued"
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

@@ -1,0 +1,11 @@
+{"ref": "2-078",
+ "reviewed": {"file": "mz/zones/jesup-i-2-078.xml",
+              "bands_sha256": "fbaa311fc2b07ea21980ce4b83b385d2f14e9d7e13250da7ef277eb64fb66cb3",
+              "lines_sha256": "e876b0ba5c0509de36e4712d210083870843a7c25d37148e97c206cdeff77b62"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 4, "label": "MainZone-Continued",
+    "why": "line 10 ('When he was rounding a point of land') has hpos 1495, flush with line 11 (1491) and the left margin (~1486); no indent opens a paragraph, whatever the sense, so it continues the narrative paragraph resumed after the song in band 3, not MainZone-P (contrast line 22 at hpos 1690, indented ~200 px)."}
+ ],
+ "notes": [],
+ "questions": []}

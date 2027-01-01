@@ -1,0 +1,11 @@
+{"ref": "2-087",
+ "reviewed": {"file": "mz/zones/jesup-i-2-087.xml", "bands_sha256": "6d946a8badba6e33c0064374cce547546537221b80c7cd606d5c3ebcbeb35e1a",
+              "lines_sha256": "75519dc49fdb0468aae44ad41d5b5c653ee559bd71ad8b5753c828d8387ad43f"},
+ "bands": 5,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "line 36 is a mid-sentence continuation of line 35 ('He walked on, and soon / reached dry land.'), hpos 1404 flush with the body, same measure, no indent or interruption: the same MainZone-Continued paragraph as band 2"},
+   {"op": "merge", "band": 4, "why": "lines 37-38 are flush continuation at hpos 1408, no indent, same measure and paragraph as band 2 ('When he came / nearer, he saw ...'); a boundary here only breaks one MainZone-Continued paragraph"},
+   {"op": "merge", "band": 5, "why": "band 5 is labelled MainZone-P but line 39 hpos 1413 is flush with lines 40 (1408) and 41 (1413) and with the body margin 1404-1408, no opening indent; by convention a flush line opens no paragraph, so it is MainZone-Continued and joins the band above"}
+ ],
+ "notes": [],
+ "questions": []}

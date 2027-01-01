@@ -1,0 +1,9 @@
+{"ref": "2-076",
+ "reviewed": {"file": "mz/zones/jesup-i-2-076.xml", "bands_sha256": "933e8b2685f89a86b3b2c55da2923b253fbeb99f9680fa1da2739d3a0e6e455e",
+              "lines_sha256": "a66d32279aa53c2ecb4d361b8be9ce050fcbb0f5e29460402fd2ec5008644261"},
+ "bands": 6,
+ "edits": [
+   {"op": "split", "line": 18, "label": "MainZone-P", "why": "line 18 is indented (hpos 1573 against 1369 for flush lines, confirmed in zoom): it opens a new paragraph inside band 3, which already opens a paragraph at line 16"}
+ ],
+ "notes": [],
+ "questions": []}

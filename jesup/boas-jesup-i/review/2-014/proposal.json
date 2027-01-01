@@ -1,0 +1,287 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "34"
+    },
+    "1": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "2": {
+      "text": "sign of the salmon-berry blossom; Āˊtʼmākᵘ has the shape of a kingfisher;",
+      "native": "Āˊtʼmākᵘ",
+      "resolved": "Ā = A+U+0304 | ˊ = U+02CA | ʼ = U+02BC | ā = a+U+0304 | ᵘ = U+1D58",
+      "second": {
+        "52": {
+          "read": "Āˊtʼmākᵘ h",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "3": {
+      "text": "and ʟʼētsāˊaplēʟāna is painted with the design of a sea-lion bladder filled",
+      "native": "ʟʼētsāˊaplēʟāna",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ē = e+U+0304 | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "15": {
+          "read": "ʟʼētsāˊaplēʟāna",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "4": {
+      "text": "with grease. She wears rings of red and white cedar-bark. The carving"
+    },
+    "5": {
+      "text": "representing the kingfisher has the wings attached to the sides of the head,"
+    },
+    "6": {
+      "text": "while the tail rises over the forehead. Xēmxēmalâˊoʟla is said to carry a small",
+      "native": "Xēmxēmalâˊoʟla",
+      "resolved": "ē = e+U+0304 | â = a+U+0302 | ˊ = U+02CA | ʟ = U+029F",
+      "second": {
+        "59": {
+          "read": "Xēmxēmalâˊoʟla",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "7": {
+      "text": "woman in his arms. Her name is Nuspōˊxta. When the brothers and their",
+      "native": "Nuspōˊxta",
+      "resolved": "ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "52": {
+          "read": "Nuspōˊxta.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "8": {
+      "text": "sister threaten to do harm to man, she entreats them to desist. In some"
+    },
+    "9": {
+      "text": "traditions these deities are described as the children of Aʟkʼuntāˊm.¹",
+      "native": "Aʟkʼuntāˊm",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "91": {
+          "read": "Aʟkʼuntāˊm.¹",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "10": {
+      "text": "In one tradition ʟʼētsāˊaplēʟāna is described as visiting houses and",
+      "native": "ʟʼētsāˊaplēʟāna",
+      "resolved": "ʟ = U+029F | ʼ = U+02BC | ē = e+U+0304 | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "36": {
+          "read": "ʟʼētsāˊaplēʟāna",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "11": {
+      "text": "stealing provisions. She is then pursued by the person whom she has"
+    },
+    "12": {
+      "text": "wronged, and returns to the House of Myths. The deities are unable to"
+    },
+    "13": {
+      "text": "cure her; but the person who wounded her is called in, and withdraws his"
+    },
+    "14": {
+      "text": "arrow, whereupon she recovers.¹ Formerly I had the impression that these"
+    },
+    "15": {
+      "text": "ten deities were particularly concerned with the sisauˊk˙ ceremonial,² but this",
+      "native": "sisauˊk˙",
+      "resolved": "ˊ = U+02CA | ˙ = U+02D9",
+      "second": {
+        "67": {
+          "read": "sisauˊk˙",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "16": {
+      "text": "impression has not been substantiated by the information I received during"
+    },
+    "17": {
+      "text": "the past year. The ten deities appear much rather as deities of the kūˊsiut.",
+      "native": "kūˊsiut",
+      "resolved": "ū = u+U+0304 | ˊ = U+02CA",
+      "second": {
+        "94": {
+          "read": "kūˊsiut.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "18": {
+      "text": "In the rear of the House of Myths there is a room named ʟlōˊsta, in",
+      "native": "ʟlōˊsta",
+      "resolved": "ʟ = U+029F | ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "89": {
+          "read": "ʟlōˊsta,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "which the son of the deities lives. His name is Bāˊᴇxōʟla or Snupaaxoʟaˊlt.",
+      "native": "Bāˊᴇxōʟla Snupaaxoʟaˊlt",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07 | ō = o+U+0304 | ʟ = U+029F",
+      "second": {
+        "70": {
+          "read": "is Bāˊᴇxōʟla",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "90": {
+          "read": "Snupaaxoʟaˊlt.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "When Sᴇnx and Aʟkʼuntāˊm desire to destroy their visitors, they send them",
+      "native": "Sᴇnx Aʟkʼuntāˊm",
+      "resolved": "ᴇ = U+1D07 | ʟ = U+029F | ʼ = U+02BC | ā = a+U+0304 | ˊ = U+02CA",
+      "second": {
+        "9": {
+          "read": "Sᴇnx",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "26": {
+          "read": "Aʟkʼuntāˊm",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "21": {
+      "text": "past the door of Bāˊᴇxōʟla’s room. The latter then rushes out of his room",
+      "native": "Bāˊᴇxōʟla",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07 | ō = o+U+0304 | ʟ = U+029F",
+      "second": {
+        "31": {
+          "read": "Bāˊᴇxōʟla’s",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "and devours the visitors. He also initiates the Cannibal. According to"
+    },
+    "23": {
+      "text": "the tradition of the tribe Sᴇˊnxʟᴇmx˙, they acquired membership in the",
+      "native": "Sᴇˊnxʟᴇmx˙",
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ʟ = U+029F | ˙ = U+02D9",
+      "second": {
+        "46": {
+          "read": "Sᴇˊnxʟᴇmx˙,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "Cannibal Society in the following manner: Bāˊᴇxōʟla came down to the",
+      "native": "Bāˊᴇxōʟla",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07 | ō = o+U+0304 | ʟ = U+029F",
+      "second": {
+        "68": {
+          "read": "Bāˊᴇxōʟla",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "mountain Sqtsʟ, where he met with the son of Sᴇnxalōˊʟᴇla, the first of",
+      "native": "Sqtsʟ Sᴇnxalōˊʟᴇla",
+      "resolved": "ʟ = U+029F | ᴇ = U+1D07 | ō = o+U+0304 | ˊ = U+02CA",
+      "second": {
+        "17": {
+          "read": "Sqtsʟ,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "72": {
+          "read": "Sᴇnxalōˊʟᴇla,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "the tribe. He conducted him up to the House of Myths. He took him into"
+    },
+    "27": {
+      "text": "his room, and gave him the name Qʼoalaiuˊtstimot. He put a snake into his",
+      "native": "Qʼoalaiuˊtstimot",
+      "resolved": "ʼ = U+02BC | ˊ = U+02CA",
+      "second": {
+        "55": {
+          "read": "Qʼoalaiuˊtstimot.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "body, which enabled him to pass through the water. When the youth"
+    },
+    "29": {
+      "text": "applied his mouth to the body of a person, the snake tore pieces of flesh"
+    },
+    "30": {
+      "text": "from the body, and devoured it. Then Bāˊᴇxōʟla took the youth to the",
+      "native": "Bāˊᴇxōʟla",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07 | ō = o+U+0304 | ʟ = U+029F"
+    },
+    "31": {
+      "text": "upper heaven, past the rent in the sky, and to the house of the supreme"
+    },
+    "32": {
+      "text": "deity, Qamāˊits. The two approached the house, being blown towards it by",
+      "native": "Qamāˊits",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA"
+    },
+    "33": {
+      "text": "the strong gale prevailing in the open country of the upper heaven. They"
+    },
+    "34": {
+      "text": "found Qamāˊits sitting in front of her house; and she said to Bāˊᴇxōʟla,",
+      "native": "Qamāˊits Bāˊᴇxōʟla",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07 | ō = o+U+0304 | ʟ = U+029F"
+    },
+    "35": {
+      "text": "“Why don’t you come in? You wish that your friend should obtain great"
+    },
+    "36": {
+      "text": "supernatural power. Bring him to my house, and I will give him what you"
+    },
+    "37": {
+      "text": "desire. Stay for a short while where you are, and I will show you what I"
+    },
+    "38": {
+      "text": "am doing. Watch closely when the post of my house closes its eyes.”"
+    },
+    "39": {
+      "text": "After a little while the post closed its eyes. It grew dark at once, and"
+    },
+    "40": {
+      "text": "the two visitors fainted, but soon they recovered. When the post opened its"
+    },
+    "41": {
+      "text": "eyes again, it grew light. The visitors remained sitting on the ground, and"
+    },
+    "42": {
+      "text": "¹ Verhandlungen der Berliner Gesellschaft für Anthropologie, Ethnologie und Urgeschichte, 1894, p. 294.",
+      "resolved": "ü = u+U+0308"
+    },
+    "43": {
+      "text": "² Seventh Report on the Northwestern Tribes of Canada, p. 6."
+    }
+  }
+}

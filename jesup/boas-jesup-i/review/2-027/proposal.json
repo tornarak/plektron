@@ -1,0 +1,217 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "BOAS, THE MYTHOLOGY OF THE BELLA COOLA INDIANS."
+    },
+    "1": {
+      "text": "47"
+    },
+    "2": {
+      "text": "They had hit a stone, and their points were broken. He staid there some"
+    },
+    "3": {
+      "text": "time, and when it was nearly dark he returned home. Before he reached"
+    },
+    "4": {
+      "text": "his house, he cut his own belly and took out some of the fat from his"
+    },
+    "5": {
+      "text": "intestines. He cut it in five pieces, and replaced his intestines. He put the"
+    },
+    "6": {
+      "text": "fat into his quiver. When he reached his house, he hung the quiver up"
+    },
+    "7": {
+      "text": "outside, and entered. He imitated everything the Lynx had done. When"
+    },
+    "8": {
+      "text": "it grew dark, he told his wife to fetch his quiver. She brought it, and he"
+    },
+    "9": {
+      "text": "told her to open it and to feed his children. She took the fat out, placed"
+    },
+    "10": {
+      "text": "it on a stick, and put it near the fire; and as soon as it grew warm, the"
+    },
+    "11": {
+      "text": "Raven cried, “Tttt! Don’t put it so near the fire. I feel sick when you"
+    },
+    "12": {
+      "text": "do so.” He jumped up, took hold of the fat, and put it back in his belly."
+    },
+    "13": {
+      "text": "The Lynx said, “Formerly I fed your children, but you were the first not"
+    },
+    "14": {
+      "text": "to treat me properly. You did not give any food to my children.” Then"
+    },
+    "15": {
+      "text": "the Lynx took some fat, and flung one piece to each of the Raven’s chil-"
+    },
+    "16": {
+      "text": "dren. He cut some meat and gave it to them also. Then the Raven said,"
+    },
+    "17": {
+      "text": "“I will give you one of my children, that it may grow up in company"
+    },
+    "18": {
+      "text": "with yours.”"
+    },
+    "19": {
+      "text": "It is said that the former spirit Toāˊlaʟʼit was killed at one time by an",
+      "native": "Toāˊlaʟʼit",
+      "resolved": "ā = a+U+0304 | ˊ = U+02CA | ʟ = U+029F | ʼ = U+02BC",
+      "second": {
+        "53": {
+          "read": "Toāˊlaʟʼit",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "20": {
+      "text": "Indian who took his place. This tale is recorded in Chap. IV. It belongs to"
+    },
+    "21": {
+      "text": "the tribe of the village Nusxēˊq!. A similar tradition is told of Astas,¹",
+      "native": "Nusxēˊq! Astas",
+      "resolved": "ē = e+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "Astas": "the Raven"
+      },
+      "second": {
+        "40": {
+          "read": "Nusxēˊq!.",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "95": {
+          "read": "Astas,¹",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "22": {
+      "text": "by which name the Carriers call the Raven, their principal culture hero."
+    },
+    "23": {
+      "text": "Many traditions referring to Astas are common to the Carriers, the Bella",
+      "native": "Astas",
+      "second": {
+        "44": {
+          "read": "Astas",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "24": {
+      "text": "Coola, and the Awīˊk˙ʼēnôx of Rivers Inlet.",
+      "native": "Awīˊk˙ʼēnôx",
+      "resolved": "ī = i+U+0304 | ˊ = U+02CA | ˙ = U+02D9 | ʼ = U+02BC | ē = e+U+0304 | ô = o+U+0302",
+      "second": {
+        "47": {
+          "read": "Awīˊk˙ʼēnôx",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "25": {
+      "text": "The Bella Coola believe that a being called Kᵘtsōs is the father of all",
+      "native": "Kᵘtsōs",
+      "resolved": "ᵘ = U+1D58 | ō = o+U+0304",
+      "second": {
+        "66": {
+          "read": "Kᵘtsōs",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "mountain-goats. When a hunter meets him, he thinks he sees a kid. Then"
+    },
+    "27": {
+      "text": "he should close his eyes and open them again. If the animal is Kᵘtsōs, it",
+      "native": "Kᵘtsōs",
+      "resolved": "ᵘ = U+1D58 | ō = o+U+0304",
+      "second": {
+        "91": {
+          "read": "Kᵘtsōs,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "28": {
+      "text": "will appear in its real shape as a buck of enormous size. The hunter"
+    },
+    "29": {
+      "text": "should then ascend the mountain. If he should descend, he would fall"
+    },
+    "30": {
+      "text": "and die."
+    },
+    "31": {
+      "text": "The thunder-storm is produced by the Thunder-bird, who lives on the"
+    },
+    "32": {
+      "text": "mountains, in the company of a number of spirits, who are considered his"
+    },
+    "33": {
+      "text": "particular friends. The Thunder-bird himself is represented by a black"
+    },
+    "34": {
+      "text": "mask with red nostrils. The nose is strongly curved, the forehead bulges"
+    },
+    "35": {
+      "text": "forward, and the chin protrudes almost as far forward as the nose (Plate XI,"
+    },
+    "36": {
+      "text": "Fig. 1). His herald is called Aʟxulāˊtᴇnum (Plate XI, Fig. 2). His face",
+      "native": "Aʟxulāˊtᴇnum",
+      "resolved": "ʟ = U+029F | ā = a+U+0304 | ˊ = U+02CA | ᴇ = U+1D07",
+      "second": {
+        "51": {
+          "read": "Aʟxulāˊtᴇnum",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "is painted with orange and blue stripes, and he carries a speaker’s staff,"
+    },
+    "38": {
+      "text": "which is painted with spirals of the same color. He watches the door of"
+    },
+    "39": {
+      "text": "the Thunder-bird’s house. In his house live the Rabbit (Plate XI, Fig. 3);"
+    },
+    "40": {
+      "text": "the Owl, who is considered the rival of the Thunder-bird (Plate XI, Fig. 4);"
+    },
+    "41": {
+      "text": "the Mountain, ʟōˊqots (Plate XI, Fig. 5); the Raindrop (Plate XI, Fig. 6).",
+      "native": "ʟōˊqots",
+      "resolved": "ʟ = U+029F | ō = o+U+0304 | ˊ = U+02CA",
+      "meaning": {
+        "ʟōˊqots": "the Mountain"
+      },
+      "second": {
+        "23": {
+          "read": "ʟōˊqots",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "42": {
+      "text": "¹ Verhandlungen der Berliner Gesellschaft für Anthropologie, Ethnologie und Urgeschichte, 1894, p. 300.",
+      "resolved": "ü = u+U+0308",
+      "second": {
+        "42": {
+          "read": "für",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    }
+  }
+}

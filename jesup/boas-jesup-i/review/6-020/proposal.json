@@ -1,0 +1,207 @@
+{
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
+  "lines": {
+    "0": {
+      "text": "416 SMITH, ARCHÆOLOGY OF THE THOMPSON RIVER REGION.",
+      "doubt": {
+        "ARCHÆOLOGY": "printed with Æ ligature (ARCHÆOLOGY); Æ not in brief's letters, keyed AE"
+      },
+      "as_printed": {
+        "ARCHÆOLOGY": "Æ ligature printed (ARCHÆOLOGY); keyed AE as brief lists no Æ"
+      },
+      "second": {
+        "32": {
+          "read": "ARCHÆOLOGY",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "21": {
+          "read": "416 SMITH, ARCHÆOLOGY",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "1": {
+      "text": "same purpose at Lytton. Those figured were identified as nephrite by Mr."
+    },
+    "2": {
+      "text": "George F. Kunz."
+    },
+    "3": {
+      "text": "These celts vary in size. The largest one found measured nearly fourteen"
+    },
+    "4": {
+      "text": "inches in length (Fig. 349, a), and the smallest barely two inches"
+    },
+    "5": {
+      "text": "in length (Fig. 350, b). Both of these specimens are double-"
+    },
+    "6": {
+      "text": "bladed, and, like nearly all celts of the region, show traces of the"
+    },
+    "7": {
+      "text": "grooves by which they were cut out.¹"
+    },
+    "8": {
+      "text": "Michel of Lytton stated that the horsetail"
+    },
+    "9": {
+      "text": "rush (Equisetum) was used to start the grooves"
+    },
+    "10": {
+      "text": "when cutting out"
+    },
+    "11": {
+      "text": "pieces of nephrite.²"
+    },
+    "12": {
+      "text": "After that, sharp-"
+    },
+    "13": {
+      "text": "ened beaver-teeth,"
+    },
+    "14": {
+      "text": "and finally quartz,"
+    },
+    "15": {
+      "text": "sandstone, or ne-"
+    },
+    "16": {
+      "text": "phrite, either with"
+    },
+    "17": {
+      "text": "or without sand,"
+    },
+    "18": {
+      "text": "was used. Mr. Teit",
+      "second": {
+        "79": {
+          "read": "Mr. Teit",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "19": {
+      "text": "refers to the use of"
+    },
+    "20": {
+      "text": "the same plant for"
+    },
+    "21": {
+      "text": "polishing.³"
+    },
+    "22": {
+      "text": "I have stated",
+      "second": {
+        "31": {
+          "read": "have",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "23": {
+      "text": "already¹ that vari-"
+    },
+    "24": {
+      "text": "ous methods were"
+    },
+    "25": {
+      "text": "used for cutting",
+      "second": {
+        "12": {
+          "read": "used",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "26": {
+      "text": "nephrite, and that"
+    },
+    "27": {
+      "text": "the numerous frag-"
+    },
+    "28": {
+      "text": "ments of sandstone"
+    },
+    "29": {
+      "text": "showing bevelled"
+    },
+    "30": {
+      "text": "or rounded edges,"
+    },
+    "31": {
+      "text": "which were found"
+    },
+    "32": {
+      "text": "at Lytton, were",
+      "second": {
+        "86": {
+          "read": "were",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "33": {
+      "text": "probably exten-",
+      "second": {
+        "27": {
+          "read": "probably",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "34": {
+      "text": "sively used for this"
+    },
+    "35": {
+      "text": "purpose. It would"
+    },
+    "36": {
+      "text": "seem that those",
+      "second": {
+        "46": {
+          "read": "that",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "37": {
+      "text": "with rounded",
+      "second": {
+        "50": {
+          "read": "with rounded",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "38": {
+      "text": "edges had been",
+      "second": {
+        "71": {
+          "read": "had been",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
+    },
+    "39": {
+      "text": "worn down in the"
+    },
+    "40": {
+      "text": "process of cutting."
+    },
+    "41": {
+      "text": "¹ See Part III, p. 143."
+    },
+    "42": {
+      "text": "² See Part III, Fig. 49. Michel probably meant steatite, of which pipes were made, and in cutting which beaver-"
+    },
+    "43": {
+      "text": "teeth might have been used."
+    },
+    "44": {
+      "text": "³ See Part IV, p. 184."
+    }
+  }
+}

@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-112.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-112.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-112" HPOS="1126" VPOS="1473" WIDTH="3563" HEIGHT="5351"><TextLine ID="mz_4-112_l1" HPOS="1148" VPOS="1473" WIDTH="230" HEIGHT="121" BASELINE="1152 1551 1378 1547" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1235 1473 1191 1473 1161 1473 1148 1482 1152 1551 1152 1568 1295 1594 1300 1594 1304 1594 1378 1564 1378 1547 1369 1490 1248 1473 1235 1473"/>
+                        </Shape>
+                        <String CONTENT="270"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l2" HPOS="1594" VPOS="1473" WIDTH="2644" HEIGHT="130" BASELINE="1599 1547 4238 1560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1599 1547 1594 1577 1633 1599 1638 1599 1642 1599 2145 1581 2478 1603 2483 1603 4234 1586 4238 1560 4234 1486 1599 1473 1599 1547"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l3" HPOS="1135" VPOS="1711" WIDTH="3549" HEIGHT="117" BASELINE="1139 1798 4684 1789" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4645 1728 4602 1724 4598 1720 1317 1711 1313 1711 1135 1733 1139 1798 1139 1828 4684 1819 4684 1789 4676 1728 4645 1728"/>
+                        </Shape>
+                        <String CONTENT="are looked down upon to some extent, because of their ignorance of horses and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l4" HPOS="1139" VPOS="1854" WIDTH="3541" HEIGHT="95" BASELINE="1139 1915 4680 1915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 1915 1139 1949 4680 1949 4680 1915 4680 1854 1139 1854 1139 1915"/>
+                        </Shape>
+                        <String CONTENT="of hunting. A good horseman or a good hunter is the ideal of the Upper"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l5" HPOS="1139" VPOS="1945" WIDTH="3537" HEIGHT="139" BASELINE="1144 2027 4676 2036" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1144 2027 1139 2054 1399 2080 1404 2080 2708 2062 2947 2084 2951 2084 4671 2062 4676 2036 4671 1971 2968 1971 2812 1945 2808 1945 1165 1962 1144 2027"/>
+                        </Shape>
+                        <String CONTENT="Thompson Indians. The Upper Thompsons considered the Shuswap their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l6" HPOS="1131" VPOS="2062" WIDTH="3545" HEIGHT="135" BASELINE="1135 2145 4676 2153" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 2145 1131 2171 1174 2197 1178 2197 1183 2197 4671 2179 4676 2153 4676 2093 4611 2067 4606 2067 4602 2067 4498 2088 4455 2067 4450 2067 4446 2067 3246 2088 3189 2067 3185 2067 3181 2067 3176 2067 3172 2067 3137 2093 2921 2093 2830 2062 2825 2062 2821 2062 2686 2084 2461 2062 2457 2062 2279 2084 2158 2062 2153 2062 1157 2080 1135 2145"/>
+                        </Shape>
+                        <String CONTENT="equals, and those of Upper Fraser River as the most warlike. The Chilcotin"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l7" HPOS="1135" VPOS="2179" WIDTH="3541" HEIGHT="126" BASELINE="1135 2270 4676 2262" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 2270 1135 2301 4667 2305 4676 2262 4671 2205 4602 2179 4598 2179 4593 2179 4589 2179 4528 2201 4502 2179 4498 2179 4494 2179 4489 2179 4485 2179 4481 2179 4446 2201 3761 2179 3757 2179 3753 2179 3662 2201 3605 2179 3601 2179 3597 2179 3592 2179 3519 2201 3376 2179 3371 2179 3116 2201 3051 2179 3046 2179 3042 2179 2847 2205 2704 2184 2700 2184 2695 2184 2643 2205 2613 2184 2608 2184 2604 2184 2600 2184 2309 2205 2184 2184 2179 2184 2175 2184 2171 2184 2136 2210 1703 2210 1278 2184 1274 2184 1152 2205 1135 2270"/>
+                        </Shape>
+                        <String CONTENT="and Carriers were considered inferior warriors; while the Okanagon, especially"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l8" HPOS="1135" VPOS="2327" WIDTH="3541" HEIGHT="99" BASELINE="1135 2387 4676 2387" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 2387 1135 2426 4676 2426 4676 2387 4676 2327 1157 2327 1135 2387"/>
+                        </Shape>
+                        <String CONTENT="the division of them called Tcutxwautʼōˊē, were looked upon as the most warlike"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l9" HPOS="1135" VPOS="2435" WIDTH="2483" HEIGHT="104" BASELINE="1139 2500 3618 2509" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 2500 1135 2530 3610 2539 3618 2509 3618 2444 1139 2435 1139 2500"/>
+                        </Shape>
+                        <String CONTENT="and important people of whom they had any knowledge."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l10" HPOS="1343" VPOS="2539" WIDTH="3337" HEIGHT="121" BASELINE="1343 2613 4680 2626" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 2613 1343 2660 4676 2660 4680 2626 4676 2565 1343 2539 1343 2613"/>
+                        </Shape>
+                        <String CONTENT="The Thompson Indians fought among themselves as well as against other"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l11" HPOS="1135" VPOS="2669" WIDTH="3541" HEIGHT="108" BASELINE="1135 2738 4676 2738" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 2738 1135 2777 4676 2777 4676 2738 4671 2669 1144 2673 1135 2738"/>
+                        </Shape>
+                        <String CONTENT="tribes, as evidenced by blood feuds between different families. The most trivial"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l12" HPOS="1131" VPOS="2773" WIDTH="3545" HEIGHT="121" BASELINE="1135 2855 4676 2864" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 2855 1131 2886 4667 2894 4676 2864 4671 2799 3033 2799 2786 2773 2782 2773 1157 2790 1135 2855"/>
+                        </Shape>
+                        <String CONTENT="quarrels and insults often ended in bloodshed. No man went unarmed, and he"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l13" HPOS="1135" VPOS="2912" WIDTH="3545" HEIGHT="117" BASELINE="1139 2972 4680 2981" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 2972 1135 2998 1230 3024 1235 3024 1239 3024 2795 3007 2912 3029 2916 3029 4676 3007 4680 2981 4680 2920 1139 2912 1139 2972"/>
+                        </Shape>
+                        <String CONTENT="was always ready to shoot, or guard against being shot. Scouts were on the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l14" HPOS="1135" VPOS="3011" WIDTH="3541" HEIGHT="122" BASELINE="1139 3098 4676 3089" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 3098 1139 3133 4671 3128 4676 3089 4667 3033 2986 3011 2981 3011 2851 3033 1287 3016 1282 3016 1135 3037 1139 3098"/>
+                        </Shape>
+                        <String CONTENT="watch at night to guard against any surprise by an enemy, and even at the cry"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l15" HPOS="1135" VPOS="3146" WIDTH="3545" HEIGHT="104" BASELINE="1139 3211 4680 3219" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 3211 1135 3241 4671 3250 4680 3219 4680 3154 1139 3146 1139 3211"/>
+                        </Shape>
+                        <String CONTENT="of some bird or animal, fearing it to be an enemy’s signal, would at once shout"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l16" HPOS="1135" VPOS="3271" WIDTH="3541" HEIGHT="100" BASELINE="1135 3332 4676 3332" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3332 1135 3371 4676 3371 4676 3332 4676 3271 1157 3271 1135 3332"/>
+                        </Shape>
+                        <String CONTENT="out whoops of defiance, to put their friends on the alert, and to warn the enemy"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l17" HPOS="1131" VPOS="3379" WIDTH="3549" HEIGHT="117" BASELINE="1135 3440 4680 3453" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3440 1131 3470 1308 3496 1313 3496 4676 3483 4680 3453 4676 3379 1157 3379 1135 3440"/>
+                        </Shape>
+                        <String CONTENT="that they were anticipated. In some places the fires were put out at sunset, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l18" HPOS="1135" VPOS="3483" WIDTH="3541" HEIGHT="122" BASELINE="1135 3570 4676 3561" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3570 1135 3605 4671 3600 4676 3561 4667 3505 2903 3483 2899 3483 2895 3483 2825 3505 1170 3488 1165 3488 1161 3488 1157 3488 1135 3570"/>
+                        </Shape>
+                        <String CONTENT="the people retired to fortified camps or houses for safety. It is said that even"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l19" HPOS="1131" VPOS="3600" WIDTH="3553" HEIGHT="117" BASELINE="1135 3678 4684 3687" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3678 1131 3709 4676 3717 4684 3687 4680 3626 2951 3626 2921 3600 2916 3600 2912 3600 2908 3600 1157 3613 1135 3678"/>
+                        </Shape>
+                        <String CONTENT="when eating their meals many men laid their weapons across their knees to be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l20" HPOS="1135" VPOS="3717" WIDTH="3541" HEIGHT="126" BASELINE="1135 3808 4676 3800" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3808 1135 3843 4671 3843 4676 3800 4671 3743 4598 3717 4593 3717 4589 3717 4585 3717 4494 3739 3939 3717 3935 3717 3826 3739 3770 3717 3766 3717 3761 3717 3653 3739 3601 3717 3597 3717 3592 3717 3588 3717 3584 3717 3545 3743 3246 3743 3111 3717 3107 3717 3103 3717 3098 3717 3064 3739 2912 3717 2908 3717 2903 3717 2830 3743 1304 3722 1300 3722 1152 3743 1135 3808"/>
+                        </Shape>
+                        <String CONTENT="ready for instant use. Knives were carried slung over the shoulder, or placed in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l21" HPOS="1131" VPOS="3856" WIDTH="3549" HEIGHT="113" BASELINE="1135 3917 4680 3930" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3917 1131 3943 1265 3969 1269 3969 4676 3956 4680 3930 4676 3865 1157 3856 1135 3917"/>
+                        </Shape>
+                        <String CONTENT="the legging, in the sash, or in the sleeve. Small-sized bows and arrows were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l22" HPOS="1131" VPOS="3973" WIDTH="3545" HEIGHT="100" BASELINE="1135 4034 4676 4042" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4034 1131 4064 4667 4073 4676 4042 4671 3982 1157 3973 1135 4034"/>
+                        </Shape>
+                        <String CONTENT="sometimes concealed under the shirt, to enable a man to shoot another when"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l23" HPOS="1131" VPOS="4090" WIDTH="3549" HEIGHT="109" BASELINE="1131 4160 4680 4160" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4160 1131 4199 4680 4199 4680 4160 4680 4103 1131 4090 1131 4160"/>
+                        </Shape>
+                        <String CONTENT="least expected. After guns came into use among them, some men, it is said, cut"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l24" HPOS="1131" VPOS="4212" WIDTH="3549" HEIGHT="99" BASELINE="1135 4272 4680 4281" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4272 1131 4303 4671 4311 4680 4281 4676 4212 1157 4212 1135 4272"/>
+                        </Shape>
+                        <String CONTENT="the barrels off quite short, that they might be hidden, like the small bows and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l25" HPOS="1131" VPOS="4329" WIDTH="3549" HEIGHT="99" BASELINE="1135 4394 4680 4402" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4394 1131 4420 4671 4428 4680 4402 4671 4329 1157 4329 1135 4394"/>
+                        </Shape>
+                        <String CONTENT="arrows. No person’s life was perfectly safe in those days; and a man who had"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l26" HPOS="1135" VPOS="4441" WIDTH="3545" HEIGHT="109" BASELINE="1139 4506 4680 4519" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 4506 1135 4537 4671 4550 4680 4519 4680 4454 1139 4441 1139 4506"/>
+                        </Shape>
+                        <String CONTENT="killed another was in especial danger, and needed to be on the alert. Although"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l27" HPOS="1131" VPOS="4545" WIDTH="3553" HEIGHT="126" BASELINE="1135 4628 4684 4641" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4628 1131 4658 4676 4671 4684 4641 4684 4576 3614 4576 3488 4550 3484 4550 2353 4567 2231 4545 2227 4545 1157 4563 1135 4628"/>
+                        </Shape>
+                        <String CONTENT="tribal warfare ceased before 1858, murders and blood feuds continued for some"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l28" HPOS="1135" VPOS="4688" WIDTH="732" HEIGHT="100" BASELINE="1135 4749 1867 4749" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4749 1135 4788 1867 4788 1867 4749 1867 4688 1157 4688 1135 4749"/>
+                        </Shape>
+                        <String CONTENT="years afterward."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l29" HPOS="1339" VPOS="4792" WIDTH="3345" HEIGHT="113" BASELINE="1343 4862 4684 4875" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 4862 1339 4892 4676 4905 4684 4875 4680 4810 1343 4792 1343 4862"/>
+                        </Shape>
+                        <String CONTENT="The Lower Thompsons claim that they had very few real trained warriors"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l30" HPOS="1131" VPOS="4927" WIDTH="3549" HEIGHT="99" BASELINE="1131 4987 4680 4987" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4987 1131 5026 4680 5026 4680 4987 4680 4927 1131 4927 1131 4987"/>
+                        </Shape>
+                        <String CONTENT="among them, and considered themselves, as a whole, much inferior in warfare to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l31" HPOS="1131" VPOS="5018" WIDTH="3549" HEIGHT="121" BASELINE="1135 5100 4680 5113" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5100 1131 5126 4671 5139 4680 5113 4676 5048 3501 5048 3441 5022 3436 5022 3432 5022 2457 5039 2309 5018 2305 5018 1157 5035 1135 5100"/>
+                        </Shape>
+                        <String CONTENT="the Lytton band. They claim to have been on good terms with all the surround-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l32" HPOS="1131" VPOS="5156" WIDTH="3553" HEIGHT="113" BASELINE="1135 5217 4684 5230" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5217 1131 5243 1213 5269 1217 5269 1222 5269 4680 5256 4684 5230 4680 5169 1157 5156 1135 5217"/>
+                        </Shape>
+                        <String CONTENT="ing tribes, and never sent out any war-parties. Their relations with the Coast"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l33" HPOS="1126" VPOS="5273" WIDTH="3554" HEIGHT="104" BASELINE="1131 5334 4680 5347" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 5334 1126 5364 4671 5377 4680 5347 4676 5286 1131 5273 1131 5334"/>
+                        </Shape>
+                        <String CONTENT="tribes and Lillooet were on the whole very amicable; and these tribes never at-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l34" HPOS="1131" VPOS="5399" WIDTH="3549" HEIGHT="95" BASELINE="1131 5460 4680 5460" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 5460 1131 5494 4680 5494 4680 5460 4680 5399 1131 5399 1131 5460"/>
+                        </Shape>
+                        <String CONTENT="tacked them, and were seldom attacked by them. The upper bands of the Lower"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l35" HPOS="1135" VPOS="5499" WIDTH="3545" HEIGHT="117" BASELINE="1139 5572 4680 5585" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 5572 1135 5603 4671 5616 4680 5585 4680 5520 1139 5499 1139 5572"/>
+                        </Shape>
+                        <String CONTENT="Thompsons were different, however, for they occasionally sent war-expeditions"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l36" HPOS="1126" VPOS="5629" WIDTH="3554" HEIGHT="99" BASELINE="1131 5694 4680 5702" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 5694 1126 5720 4671 5728 4680 5702 4676 5637 1131 5629 1131 5694"/>
+                        </Shape>
+                        <String CONTENT="against the Lower Lillooet, and frequently against the Coast tribes. In their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l37" HPOS="1131" VPOS="5724" WIDTH="3540" HEIGHT="126" BASELINE="1135 5806 4671 5824" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5806 1131 5832 4663 5850 4671 5824 4667 5759 3549 5733 3545 5733 3012 5750 2899 5728 2895 5728 2106 5746 1776 5724 1772 5724 1157 5741 1135 5806"/>
+                        </Shape>
+                        <String CONTENT="raids on the latter they were often assisted by members of the Lytton band."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l38" HPOS="1135" VPOS="5850" WIDTH="3545" HEIGHT="121" BASELINE="1139 5923 4680 5936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 5923 1135 5958 4671 5971 4680 5936 4680 5867 1139 5850 1139 5923"/>
+                        </Shape>
+                        <String CONTENT="Their enemies seldom ventured to retaliate. It is on record that the Lillooet did"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l39" HPOS="1131" VPOS="5971" WIDTH="3545" HEIGHT="117" BASELINE="1135 6045 4676 6058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 6045 1131 6075 4667 6088 4676 6058 4667 5971 1157 5980 1135 6045"/>
+                        </Shape>
+                        <String CONTENT="so twice by sending war-parties. One of these descended through the valley of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l40" HPOS="1131" VPOS="6084" WIDTH="3545" HEIGHT="121" BASELINE="1135 6166 4676 6175" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 6166 1131 6192 4667 6205 4676 6175 4671 6110 3064 6110 2903 6084 2899 6084 1157 6101 1135 6166"/>
+                        </Shape>
+                        <String CONTENT="Salmon River, and the other by way of Skazzi Creek. In both instances they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l41" HPOS="1131" VPOS="6218" WIDTH="3545" HEIGHT="104" BASELINE="1135 6279 4676 6296" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 6279 1131 6305 4667 6322 4676 6296 4671 6231 1157 6218 1135 6279"/>
+                        </Shape>
+                        <String CONTENT="were discovered, and beat a hasty retreat without making an attack. Once a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l42" HPOS="1126" VPOS="6322" WIDTH="3554" HEIGHT="121" BASELINE="1131 6400 4680 6413" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 6400 1126 6430 4671 6443 4680 6413 4676 6348 1131 6322 1131 6400"/>
+                        </Shape>
+                        <String CONTENT="large party set out from the coast to have revenge for a bloody raid inflicted on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l43" HPOS="1131" VPOS="6435" WIDTH="3553" HEIGHT="125" BASELINE="1135 6517 4684 6530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 6517 1131 6547 4676 6560 4684 6530 4684 6465 1828 6435 1824 6435 1157 6452 1135 6517"/>
+                        </Shape>
+                        <String CONTENT="them by the Thompsons. They passed by Spuzzum without attacking the peo-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l44" HPOS="1135" VPOS="6556" WIDTH="3554" HEIGHT="130" BASELINE="1135 6634 4689 6647" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 6634 1135 6686 4684 6677 4689 6647 4689 6586 3510 6586 3302 6560 3298 6560 2565 6578 2322 6556 2318 6556 1157 6569 1135 6634"/>
+                        </Shape>
+                        <String CONTENT="ple there, and were hospitably entertained. On reaching a few miles above"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-112_l45" HPOS="1135" VPOS="6664" WIDTH="3549" HEIGHT="160" BASELINE="1139 6755 4684 6772" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 6790 1191 6816 1196 6816 1200 6820 1568 6820 1568 6816 1573 6816 1577 6816 1607 6794 1789 6816 1794 6816 1798 6816 1850 6794 2023 6820 2028 6824 2218 6824 2218 6820 2223 6820 2227 6820 2257 6798 2439 6820 2444 6820 2548 6798 2860 6820 2864 6820 2869 6820 2908 6798 2934 6824 2938 6824 2942 6824 2947 6824 3064 6803 3267 6824 3272 6824 4680 6803 4684 6772 4684 6707 4602 6681 4598 6681 4593 6681 4203 6703 4143 6681 4138 6681 4134 6681 4130 6681 4073 6703 3930 6681 3926 6681 3922 6681 3844 6703 3692 6677 3688 6677 3683 6677 3614 6699 3402 6677 3397 6677 3194 6699 3133 6677 3129 6677 3124 6677 3120 6677 3046 6699 2882 6673 2877 6673 2873 6673 2786 6694 2752 6673 2747 6673 2743 6673 2739 6673 2561 6694 2400 6673 2396 6673 2392 6673 2331 6694 2192 6673 2188 6673 2184 6673 2132 6694 1720 6694 1690 6668 1685 6668 1681 6668 1677 6668 1672 6668 1612 6694 1243 6694 1144 6664 1139 6755 1135 6790"/>
+                        </Shape>
+                        <String CONTENT="Spuzzum, they stopped, being advised by the people there that it would be"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

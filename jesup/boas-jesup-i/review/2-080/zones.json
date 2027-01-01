@@ -1,0 +1,10 @@
+{"ref": "2-080",
+ "reviewed": {"file": "mz/zones/jesup-i-2-080.xml", "bands_sha256": "d0ee9259e0ee3e7ac5a00096c7154ac82194dbf950291d44573bf73fbbb3fddf",
+              "lines_sha256": "e1fcecc91145eac6d376ef6367816319ba49f82295880d28a1d7994802b4b5a9"},
+ "bands": 5,
+ "edits": [
+   {"op": "split", "line": 9, "label": "MainZone-P",
+    "why": "line 9 opens a new paragraph (\"Once upon a time four men went mountain-goat hunting\"): hpos 1664 against 1465-1486 for the surrounding lines, an indent of ~200 px, so a MainZone-P start inside band 3, which cannot hold two paragraphs under one MainZone-P label."}
+ ],
+ "notes": [],
+ "questions": []}

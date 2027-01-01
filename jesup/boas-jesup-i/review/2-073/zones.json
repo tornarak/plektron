@@ -1,0 +1,11 @@
+{"ref": "2-073",
+ "reviewed": {"file": "mz/zones/jesup-i-2-073.xml",
+              "bands_sha256": "58710b53edd78fe689dd82795b6589a85f29562ea3bd34c7c2e777833e06b9e9",
+              "lines_sha256": "ced6791df327315c386941e3b468fc440d9ce391dc4ca06e36c021a681ba0cfa"},
+ "bands": 8,
+ "edits": [
+   {"op": "relabel", "band": 7, "label": "MainZone-Continued",
+    "why": "line 33 is flush at hpos 1400 against the body margin (1404-1417), not indented, and carries on the sentence from line 31 ('placed a box near the fire and sang,') after the song of line 32 and the figure over it: text that goes on under a figure set across the page is a band of its own, MainZone-Continued"}
+ ],
+ "notes": [],
+ "questions": []}

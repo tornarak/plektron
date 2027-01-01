@@ -22,12 +22,16 @@ Tsimshian, Lillooet and their neighbours. Rules marked * are how the editor keye
 - A dash or hyphen inside a word is the hyphen `-`, long or short.
 - **Any letter keyed because it is the usual one gets a `doubt`**, with no exception.
 - Give a word's `language` only where the page says it.
+- **An English name for a people or a place is no native word** (`Tlingit`, `Skidegate`, `Kaigani`, `Gitamat`): `native` is for
+  words in the book's notation, or given as a people's own word (the editor, 2027-01-01).
 
 **Print**
 
 - **A dash keeps its printed spaces**; a range takes the hyphen, though its mark is longer: `pp. 123-176`.*
 - The print sets a thin space before `;`, `:`, `!` and `?` and inside quotation marks. Do not key it.
-- **A museum number printed as a small fraction is keyed `(??/????)`**, whatever its digits.
+- **A museum number printed as a small fraction is keyed with its digits**, the upper over the lower: `16/2804-16/2814`,
+  in brackets only where brackets are printed. The scan holds them: look at each enlarged, and key `?` for a digit you
+  cannot see, never a likely one (the editor, 2027-01-01).
 - A footnote's mark is a raised figure, `¹ ² ³`, tight against what it follows and with one space after it where it opens
   the note.
 - **Small capitals in English, a heading or an author's name, are keyed as capitals**, and an English name has no native
