@@ -404,7 +404,8 @@ ladder, the instruments, what a `note` may claim — is the reader's contract,
 | increased articulation stress | **U+0021** ! | rare; word-internal or form-adjacent |
 
 **A raised comma-shaped mark inside a Tier-1 span is stress, U+02CA.** U+0027
-has no use in Tier-1 text (§3).
+has no use in Tier-1 text (§3), save in a book whose own key has it for a pause between
+two vowels (`apostrophe_hiatus`, *Chukchee Mythology* `1-006`).
 
 **ᵉ and ᵋ are mutually confusable and both licensed**; their environments are
 disjoint (ᵉ only pre-`i`, ᵋ never). U+1D49 not immediately followed by `i` is
@@ -487,7 +488,7 @@ unchanged. The 1900 *Materials* license the breve on Cyrillic `у` (`ў`, a sort
 that book's notation): *Attested:* `1-178` Кутјэ́ўт, `1-161` Кáўно. *The
 Chukchee* still refuses it, where a `ў` could only be a misread `ŭ`. It licenses the
 breve on `e`, for one printer's error keyed as set (§2.14): *Attested:* `3-095` L16
-`eˊrmĕčɪn`.
+`eˊrmĕčɪn`. *Chukchee Mythology* licenses it on `e`, `ᴇ` and `a`, where it is regular.
 
 ### 2.7 Pre-reform Russian sorts (SETTLED)
 

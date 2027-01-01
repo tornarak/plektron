@@ -93,6 +93,9 @@
 # tracked: `scans/` is derived and ignored, so a committed link would dangle in
 # every clone, exactly as `scans/w-figs/` would.
 /*/review/*/*.png
+# Nor is a picture in any folder of a page's authored: readers cut more of it under names of
+# their own, `sheets2`, `sheets-b`, `gloss`.
+/*/review/*/*/*.png
 # The dispatch queue and the claims taken off it. Not `review/*/…` and so not
 # `DERIVED`'s business (test_layout.py holds that pair over the per-page names
 # alone): these are the batch's working state, live only while readers are out,
