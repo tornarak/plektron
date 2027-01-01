@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import dataclasses
-import functools
 import json
 import os
 import shutil
@@ -52,7 +51,7 @@ def book(tmp_path, monkeypatch):
     program.chmod(0o755)
     monkeypatch.setenv("STANDIN_SEEN", str(tmp_path / "seen"))
     (tmp_path / "seen").mkdir()
-    monkeypatch.setattr(D, "session", functools.partial(D.session, dsh_bin=str(program)))
+    monkeypatch.setattr(D, "PROGRAM", str(program))
     # A page's pictures are `test_the_first_message…`'s, and take the harness twice to make.
     monkeypatch.setitem(B.PASS, "zones", dataclasses.replace(
         B.PASS["zones"], pack=lambda ref, block, copy, cwd: [B._text(block)]))
@@ -144,6 +143,25 @@ def test_no_more_agents_are_out_than_the_machine_has_memory_for(book, monkeypatc
     monkeypatch.setattr(B, "free_gb", lambda: B.SPARE)      # none to spare: one at a time
     assert set(send(book, monkeypatch, jobs=3)["by"].values()) == {"home"}
     assert max(most) == 1
+
+
+def test_agents_share_a_program_and_each_has_its_own_answers(book, monkeypatch):
+    """435 MB with one agent in it, and 438 with eight."""
+    made, real = [], D._Wire
+    monkeypatch.setattr(D, "_Wire", lambda *a: made.append(real(*a)) or made[-1])
+    got = send(book, monkeypatch, jobs=3, **{"r1_003": "cut"})
+    assert got["by"]["1-002"] == got["by"]["1-004"] == "home"
+    assert got["by"]["1-003"].startswith("cancelled") and len(made) == 1
+    assert len({r["session"] for r in B.runs(book)}) == len(B.runs(book)) == 5
+    assert made[0].proc.poll() is not None and not made[0].open
+
+
+def test_a_program_that_has_served_enough_makes_way_for_another(book, monkeypatch):
+    made, real = [], D._Wire
+    monkeypatch.setattr(D, "_Wire", lambda *a: made.append(real(*a)) or made[-1])
+    monkeypatch.setattr(D, "SERVES", 2)
+    assert set(send(book, monkeypatch)["by"].values()) == {"home"}
+    assert len(made) == 2                                   # the guard's and three pages
 
 
 def test_an_agent_just_started_is_counted_before_it_has_grown(book, monkeypatch):

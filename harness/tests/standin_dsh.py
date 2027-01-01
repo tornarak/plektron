@@ -23,7 +23,7 @@ def say(**m):
 
 
 def update(**u):
-    say(method="session/update", params={"sessionId": "s", "update": u})
+    say(method="session/update", params={"sessionId": NOW[0], "update": u})
 
 
 def guard(path):
@@ -72,6 +72,7 @@ def prompt(text):
     return {"result": {"stopReason": "cancelled" if do == "cut" else "end_turn", "usage": usage}}
 
 
+NOW, MADE = [""], []
 CHOSEN = [{"id": "model", "currentValue": "fireworks::" + BY["agent-default-model"]["model"]},
           {"id": "effort", "currentValue": "low"}]
 if DO.get("plugin") == "broken":
@@ -82,10 +83,13 @@ for line in sys.stdin:
         case "initialize":
             say(id=m["id"], result={"protocolVersion": 1})
         case "session/new":
-            say(id=m["id"], result={"sessionId": "s", "configOptions": CHOSEN})
+            MADE.append(f"s{len(MADE)}-{os.getpid()}")
+            CHOSEN[1]["currentValue"] = "low"
+            say(id=m["id"], result={"sessionId": MADE[-1], "configOptions": CHOSEN})
         case "session/set_config_option":
             if DO.get("effort") != "ignored":
                 CHOSEN[1]["currentValue"] = m["params"]["value"]
             say(id=m["id"], result={"configOptions": CHOSEN})
         case "session/prompt":
+            NOW[0] = m["params"]["sessionId"]
             say(id=m["id"], **prompt(m["params"]["prompt"][0]["text"]))

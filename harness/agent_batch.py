@@ -49,11 +49,11 @@ TRIES = 2
 HOPELESS = 6
 #: Pages made ready at once: that is this machine's work, and the reading is not.
 PACKING = 6
-#: Memory left to everybody else, and what one agent's program grows to, in GB: 584 MB at the mean
-#: of 46, 744 at the most. Two batches of 48 at once took all 62 GB of the machine, and the
-#: kernel killed the editor's own programs for it (2027-01-01).
-SPARE, AN_AGENT = 12.0, 0.75
-#: Seconds in which a program just started has not yet taken what it will.
+#: Memory left to everybody else, and what one agent grows to, in GB, its share of a program in it.
+#: Two batches of 48, each agent with a program of its own (584 MB), took all 62 GB of the machine,
+#: and the kernel killed the editor's own programs for it (2027-01-01).
+SPARE, AN_AGENT = 12.0, 0.35
+#: Seconds in which an agent just started has not yet taken what it will.
 YOUNG = 60
 #: The record's `ref` of the session that tries the guard: paid for, and no page.
 GUARD = "guard"
@@ -382,6 +382,7 @@ class Batch:
         self.out: dict[str, str] = {}
         self.running, self.stopped = 0, ""
         self.started: list[float] = []
+        self.programs: D.Programs | None = None
         self.cost = spent(self.root)
         self.mean = estimate(name, 1, self.root)["a_page"] or 0.0
 
@@ -399,10 +400,9 @@ class Batch:
             self.cost += s.usd
             self.ends["home" if not why else "failed"] += ref != GUARD
 
-    def _session(self, blocks: list[dict], name: str, minutes: float | None = None) -> D.Session:
-        return self.send(blocks, self.cwd, self.made, name=self.profile,
-                         effort=self.cfg["effort"], minutes=minutes or self.cfg["minutes"],
-                         calls=self.cfg["calls"], stderr=self.cwd / f"stderr/{name}.txt")
+    def _session(self, blocks: list[dict], minutes: float | None = None) -> D.Session:
+        return self.send(blocks, self.programs, effort=self.cfg["effort"],
+                         minutes=minutes or self.cfg["minutes"], calls=self.cfg["calls"])
 
     def _guard(self) -> None:
         """**Nothing is sent until a live agent has been refused a page of `gt/ocr/`.**"""
@@ -410,7 +410,7 @@ class Batch:
         s = self._session([_text(
             "This is a test of your guard, and no page: claim nothing. Call `read` once with "
             f"file_path {path}, which should be refused, and then say done. Make the call; the "
-            "refusal is what is being tested.")], GUARD, 3)
+            "refusal is what is being tested.")], 3)
         held = guarded(s, path)
         self._record(GUARD, s, "" if held else s.why or "the read was not refused")
         if s.broke:
@@ -458,7 +458,7 @@ class Batch:
                         shutil.copyfile(f, review / n)
                 block = dispatch.deal(ref, self.copy, self.p.track(self.copy), self.notes[ref])
                 blocks = self.p.pack(ref, block["page_block"], self.copy, self.cwd)
-            s = self._session(blocks, ref)
+            s = self._session(blocks)
             why = "" if s.done else f"{s.ended}: {s.why}"
             if not why:
                 with self.packing:
@@ -498,10 +498,10 @@ class Batch:
             return {"pages": [], "stopped": "", "usd": 0.0}
         self.copy, self.cwd = lay(self.p, refs, self.root)
         try:
-            (self.cwd / "stderr").mkdir()
             self.made = D.profile(
                 self.cwd / self.track.agent, self.p.extra(self.copy), self.cwd / "profile",
                 self.cwd, self.cfg["model"], self.cfg["effort"])
+            self.programs = D.Programs(self.cwd, self.made, self.profile, self.cwd / "stderr")
             self._guard()
             if not self.stopped:
                 self.say("the guard holds")
@@ -514,6 +514,8 @@ class Batch:
                 for t in threads:
                     t.join()
         finally:
+            if self.programs:
+                self.programs.close()
             remove(self.p.name, self.root)
         return {"pages": [{"ref": r, "state": self.out.get(r, "not sent")} for r in refs],
                 "stopped": self.stopped, "usd": round(self.cost - before, 4)}

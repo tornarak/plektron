@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import contextlib
 import hashlib
+import itertools
 import json
 import os
 import re
@@ -32,6 +33,12 @@ FIELDS = {"model": str, "effort": str, "jobs": int, "minutes": (int, float), "ca
 #: The provider's words when the account has nothing left. Every later page would fail the same way.
 BROKE = re.compile(r"suspended|spending limit|insufficient (?:balance|credit|fund|quota)"
                    r"|past invoices|payment required|\b402\b", re.I)
+#: The program itself.
+PROGRAM = "dsh"
+#: Agents in one program at once, and how many it serves before another takes its place, since
+#: nothing says it forgets one that has ended. **The program is the cost**: 435 MB with one agent
+#: open and 438 with eight (2027-01-01).
+TOGETHER, SERVES = 8, 40
 #: Plugins of the base profile a reader has no use for. Each that stays is in every prompt.
 OFF = ("tool-agent-team", "agent-team", "session-title", "session-title-llm", "upstream-skills",
        "goal", "goal-round-driver", "command-feedback", "session-telemetry-otel",
@@ -149,7 +156,7 @@ class Session:
 
 
 class _Wire:
-    """The program, and what it has answered so far."""
+    """One program, the sessions in it, and what it has answered so far."""
 
     def __init__(self, cmd: list[str], cwd: Path, env: dict, stderr: Path):
         self.err = stderr
@@ -159,10 +166,19 @@ class _Wire:
                                      stderr=self._out)
         self.writing, self.news = threading.Lock(), threading.Condition()
         self.answers: dict = {}
-        self.calls: dict[str, dict] = {}
-        self.asked, self.said, self.closed = 0, [], False
-        self.errors: list[str] = []
+        #: By session: its tool calls, how often it asked for leave, and what it said.
+        self.calls: dict[str, dict[str, dict]] = {}
+        self.asked: dict[str, int] = {}
+        self.said: dict[str, list[str]] = {}
+        self.closed, self.ids = False, itertools.count(1)
+        self.open, self.served = 0, 0                   # `Programs` keeps these two
         threading.Thread(target=self._listen, daemon=True).start()
+
+    def ask(self, method: str, **params) -> int:
+        """Send a question, and the number its answer will have."""
+        i = next(self.ids)
+        self.send(id=i, method=method, params=params)
+        return i
 
     def send(self, **m) -> None:
         with self.writing, contextlib.suppress(BrokenPipeError, ValueError):
@@ -180,7 +196,8 @@ class _Wire:
     def _heard(self, m: dict) -> None:
         method = m.get("method")
         if method == "session/request_permission":
-            self.asked += 1
+            s = m["params"].get("sessionId", "")
+            self.asked[s] = self.asked.get(s, 0) + 1
             no = [o for o in m["params"]["options"] if o["kind"] == "reject_once"]
             self.send(id=m["id"], result={"outcome": {
                 "outcome": "selected", "optionId": no[0]["optionId"]}
@@ -188,13 +205,13 @@ class _Wire:
         elif method and "id" in m:
             self.send(id=m["id"], error={"code": -32601, "message": "not offered"})
         elif method == "session/update":
-            u = m["params"]["update"]
+            s, u = m["params"]["sessionId"], m["params"]["update"]
             kind = u.get("sessionUpdate")
             if kind in ("tool_call", "tool_call_update"):
-                self.calls.setdefault(u["toolCallId"], {}).update(
+                self.calls.setdefault(s, {}).setdefault(u["toolCallId"], {}).update(
                     {k: v for k, v in u.items() if v is not None})
             elif kind == "agent_message_chunk":
-                self.said.append(u["content"].get("text", ""))
+                self.said.setdefault(s, []).append(u["content"].get("text", ""))
         elif "id" in m:
             with self.news:
                 self.answers[m["id"]] = m
@@ -236,50 +253,83 @@ def environment(cwd: Path) -> dict:
             "UV_NO_SYNC": "1", "UV_CACHE_DIR": f"{cwd}/.uv-cache"}
 
 
-def session(blocks: list[dict], cwd: Path, made: dict, *, name: str, effort: str,
-            minutes: float, calls: int, stderr: Path, dsh_bin: str = "dsh") -> Session:
+class Programs:
+    """The programs of one batch, `TOGETHER` agents in each. One that dies takes its agents with
+    it, each of whom is said to have failed, and no other is put in it."""
+
+    def __init__(self, cwd: Path, made: dict, name: str, stderr: Path):
+        self.cmd = [PROGRAM, "--profile", name, "--patch", str(made["patch"])]
+        self.cwd, self.made, self.stderr = cwd, made, stderr
+        self.lock, self.all = threading.Lock(), []
+        stderr.mkdir(parents=True, exist_ok=True)
+
+    def take(self) -> _Wire:
+        with self.lock:
+            for w in self.all:
+                if not w.closed and w.open < TOGETHER and w.served < SERVES:
+                    break
+            else:
+                w = _Wire(self.cmd, self.cwd, environment(self.cwd),
+                          self.stderr / f"{len(self.all)}.txt")
+                self.all.append(w)
+                w.hello = w.ask("initialize", protocolVersion=1, clientCapabilities={
+                    "fs": {"readTextFile": False, "writeTextFile": False}, "terminal": False})
+            w.open, w.served = w.open + 1, w.served + 1
+            return w
+
+    def give(self, w: _Wire) -> None:
+        with self.lock:
+            w.open -= 1
+            spent = not w.open and (w.served >= SERVES or w.closed)
+        if spent:
+            w.close()
+
+    def close(self) -> None:
+        for w in self.all:
+            w.close()
+
+
+def session(blocks: list[dict], programs: Programs, *, effort: str, minutes: float,
+            calls: int) -> Session:
     """Send one agent its first message and wait it out, refusing whatever it asks leave for.
 
     It never raises for what the agent or the provider did: `ended` and `why` say.
     """
-    wire, s, t0 = _Wire([dsh_bin, "--profile", name, "--patch", str(made["patch"])], cwd,
-                        environment(cwd), stderr), Session(), time.time()
+    wire, model = programs.take(), programs.made["model"]
+    s, t0 = Session(), time.time()
     end = t0 + minutes * 60
     try:
-        wire.send(id=1, method="initialize", params={"protocolVersion": 1, "clientCapabilities": {
-            "fs": {"readTextFile": False, "writeTextFile": False}, "terminal": False}})
-        wire.wait(1, t0 + 60)
-        wire.send(id=2, method="session/new", params={"cwd": str(cwd), "mcpServers": []})
-        new = wire.wait(2, t0 + 90)
+        wire.wait(wire.hello, t0 + 60)
+        new = wire.wait(wire.ask("session/new", cwd=str(programs.cwd), mcpServers=[]), t0 + 90)
         s.id = new["sessionId"]
         # Said on the session: the profile's own setting shows as chosen and is not sent.
         if any(o["id"] == "effort" for o in new.get("configOptions") or []):
-            wire.send(id=3, method="session/set_config_option", params={
-                "sessionId": s.id, "configId": "effort", "value": effort})
-            new = {**new, **(wire.wait(3, t0 + 120) or {})}
+            new = {**new, **(wire.wait(wire.ask(
+                "session/set_config_option", sessionId=s.id, configId="effort",
+                value=effort), t0 + 120) or {})}
         chosen = {o["id"]: o.get("currentValue") for o in new.get("configOptions") or []}
-        if chosen.get("effort") != effort or short(made["model"]) != short(
-                str(chosen.get("model", ""))):
+        if chosen.get("effort") != effort or short(model) != short(str(chosen.get("model", ""))):
             raise DeepSeekError(f"the session is not as asked: {chosen}")
-        wire.send(id=4, method="session/prompt", params={"sessionId": s.id, "prompt": blocks})
-        got = wire.wait(4, end + 60, lambda: len(wire.calls) > calls or time.time() > end)
+        mine = wire.calls.setdefault(s.id, {})
+        sent = wire.ask("session/prompt", sessionId=s.id, prompt=blocks)
+        got = wire.wait(sent, end + 60, lambda: len(mine) > calls or time.time() > end)
         if got is None:
             wire.send(method="session/cancel", params={"sessionId": s.id})
-            s.ended, s.why = "stopped", f"{len(wire.calls)} calls, {time.time() - t0:.0f}s"
+            s.ended, s.why = "stopped", f"{len(mine)} calls, {time.time() - t0:.0f}s"
             with contextlib.suppress(DeepSeekError):
-                got = wire.wait(4, time.time() + 30)
+                got = wire.wait(sent, time.time() + 30)
         else:
             s.ended = got.get("stopReason") or "?"
         u = (got or {}).get("usage") or {}
         if u:
-            s.usd = usd(made["model"], u.get("inputTokens") or 0, u.get("cachedReadTokens") or 0,
+            s.usd = usd(model, u.get("inputTokens") or 0, u.get("cachedReadTokens") or 0,
                         u.get("outputTokens") or 0)
     except DeepSeekError as e:
         s.ended, s.why = "failed", str(e)
     finally:
-        wire.close()
-    s.seconds, s.asked, s.calls = round(time.time() - t0), wire.asked, list(wire.calls.values())
-    s.said = "".join(wire.said)
+        programs.give(wire)
+    s.seconds, s.asked = round(time.time() - t0), wire.asked.pop(s.id, 0)
+    s.calls, s.said = list(wire.calls.pop(s.id, {}).values()), "".join(wire.said.pop(s.id, ()))
     if not s.usd and s.id:
         s.usd = logged(s.id)
     return s
