@@ -1,0 +1,76 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS. 149"
+  },
+  "1": {
+   "text": "Short Comic Tales."
+  },
+  "2": {
+   "text": "1. Once the root of Polygonum viviparum scratched its head on the ice."
+  },
+  "3": {
+   "text": "2. Once a great raven performed the thanksgiving ceremonial in a narrow"
+  },
+  "4": {
+   "text": "house, and his tendons became cramped."
+  },
+  "5": {
+   "text": "3. A little bird married the hole in the edge of a walrus-hide, and its"
+  },
+  "6": {
+   "text": "penis was skinned."
+  },
+  "7": {
+   "text": "1. Eˊnmen eeˊkelhäqäi g̣êlɪˊtkɪnɪk nɪleutɪrg̣eˊtqin.",
+   "native": "Eˊnmen eeˊkelhäqäi g̣êlɪˊtkɪnɪk nɪleutɪrg̣eˊtqin",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | g̣ = g+U+0323 | ê = e+U+0302 | ɪ = U+026A"
+  },
+  "8": {
+   "text": "Once the root of Poly- upon the sea-ice was head scratching."
+  },
+  "9": {
+   "text": "gonum vivi-"
+  },
+  "10": {
+   "text": "parum small"
+  },
+  "11": {
+   "text": "2. Eˊnmen valvɪˊyñɪn qoˊo-rak nɪˊmñiqin, g̣aɪrrɪkŭˊmg̣ɪʟên.",
+   "native": "Eˊnmen valvɪˊyñɪn qoˊo-rak nɪˊmñiqin g̣aɪrrɪkŭˊmg̣ɪʟên",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | g̣ = g+U+0323 | ŭ = u+U+0306 | ʟ = U+029F | ê = e+U+0302"
+  },
+  "12": {
+   "text": "Once raven big in a narrow was performing he had tendons"
+  },
+  "13": {
+   "text": "house thanksgiving contracted"
+  },
+  "14": {
+   "text": "ceremonial,"
+  },
+  "15": {
+   "text": "3. Pɪčêˊqalhäqäi puˊttɪñek nɪñauˊtɪñqên, g̣elqämerviˊnteʟin.",
+   "native": "Pɪčêˊqalhäqäi puˊttɪñek nɪñauˊtɪñqên g̣elqämerviˊnteʟin",
+   "resolved": "ɪ = U+026A | č = c+U+030C | ê = e+U+0302 | ˊ = U+02CA | ä = a+U+0308 | ñ = n+U+0303 | g̣ = g+U+0323 | ʟ = U+029F",
+   "doubt": {
+    "Pɪčêˊqalhäqäi": "the second ä prints only its left dot; keyed ä as a broken sort"
+   },
+   "as_printed": {
+    "puˊttɪñek": "ends in k, with an ascender and two diagonals, no t"
+   }
+  },
+  "16": {
+   "text": "Bird small into the hole married, he had penis skinned."
+  },
+  "17": {
+   "text": "of the edge"
+  },
+  "18": {
+   "text": "of walrus-hide"
+  }
+ }
+}

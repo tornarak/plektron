@@ -1,0 +1,105 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS. 145"
+  },
+  "1": {
+   "text": "Meiˊñi-tɪˊmkɪtɪm, qɪruˊltɪg̣ɪᵋ! Čaivuˊurg̣ɪn miˊg̣iteäᵋn.",
+   "native": "Meiˊñi-tɪˊmkɪtɪm qɪruˊltɪg̣ɪᵋ Čaivuˊurg̣ɪn miˊg̣iteäᵋn",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | g̣ = g+U+0323 | ᵋ = U+1D4B | Č = C+U+030C | ä = a+U+0308"
+  },
+  "2": {
+   "text": "Meiˊñɪ-tɪˊmkɪtɪm, qĭšuˊltɪg̣ɪ! Šaivuˊuššɪn mɪg̣iteˊäᵋn.",
+   "native": "Meiˊñɪ-tɪˊmkɪtɪm qĭšuˊltɪg̣ɪ Šaivuˊuššɪn mɪg̣iteˊäᵋn",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ĭ = i+U+0306 | š = s+U+030C | g̣ = g+U+0323 | Š = S+U+030C | ä = a+U+0308 | ᵋ = U+1D4B",
+   "as_printed": {
+    "mɪg̣iteˊäᵋn": "the first letter is m, three feet, then ɪ, g with its dot below, ite, stress, ä, ᵋ, n"
+   }
+  },
+  "3": {
+   "text": "Great-hummock, turn away! Čaivuˊurg̣ɪn I will see.",
+   "native": "Čaivuˊurg̣ɪn",
+   "resolved": "Č = C+U+030C | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "4": {
+   "text": "2. Raˊmkɪčhɪn ɪmɪloˊ nuwiᵋˊtkuqin, ɪmɪloˊ-raˊmkɪčhɪn raˊmɪrkɪn.",
+   "native": "Raˊmkɪčhɪn ɪmɪloˊ nuwiᵋˊtkuqin ɪmɪloˊ-raˊmkɪčhɪn raˊmɪrkɪn",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | č = c+U+030C | ᵋ = U+1D4B"
+  },
+  "5": {
+   "text": "Šaˊmkɪššɪn ɪmɪlo nuwiᵋˊtkuqin, ɪmɪloˊ-šaˊmkɪššɪn šaˊmɪššɪn.",
+   "native": "Šaˊmkɪššɪn ɪmɪlo nuwiᵋˊtkuqin ɪmɪloˊ-šaˊmkɪššɪn šaˊmɪššɪn",
+   "resolved": "Š = S+U+030C | ˊ = U+02CA | ɪ = U+026A | š = s+U+030C | ᵋ = U+1D4B",
+   "as_printed": {
+    "ɪmɪlo": "no stroke after the o; the space after it is clean"
+   }
+  },
+  "6": {
+   "text": "People the all has died out, all people the is finishing."
+  },
+  "7": {
+   "text": "Paˊrkala yaᵋˊrat teg̣g̣eˊñu nineˊlhäqin qlaˊul. Liˊen˙ ñiˊrä-muˊri mɪnɪtvaˊrkɪn.",
+   "native": "Paˊrkala yaᵋˊrat teg̣g̣eˊñu nineˊlhäqin qlaˊul Liˊen˙ ñiˊrä-muˊri mɪnɪtvaˊrkɪn",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | g̣ = g+U+0323 | ñ = n+U+0303 | ä = a+U+0308 | ˙ = U+02D9 | ɪ = U+026A",
+   "as_printed": {
+    "mɪnɪtvaˊrkɪn": "the third letter is n, one arch and two feet, no crossbar"
+   }
+  },
+  "8": {
+   "text": "Paˊššala yaᵋˊšat teg̣g̣eˊñu nineˊlhäqin qlaˊul. Liˊen˙ ñiˊša-muˊri mɪnɪtvaˊššɪn.",
+   "native": "Paˊššala yaᵋˊšat teg̣g̣eˊñu nineˊlhäqin qlaˊul Liˊen˙ ñiˊša-muˊri mɪnɪtvaˊššɪn",
+   "resolved": "ˊ = U+02CA | š = s+U+030C | ᵋ = U+1D4B | g̣ = g+U+0323 | ñ = n+U+0303 | ä = a+U+0308 | ˙ = U+02D9 | ɪ = U+026A"
+  },
+  "9": {
+   "text": "By Paˊrkal very in desire (she) has man. Only two we we shall be.",
+   "native": "Paˊrkal",
+   "resolved": "ˊ = U+02CA",
+   "doubt": {
+    "Paˊrkal": "a small slanting tick follows the l, lower than an apostrophe sits: taken as a speck, perhaps a worn ’"
+   }
+  },
+  "10": {
+   "text": "3. Eˊnmen Yoˊomqai wolv-êmtêˊ čŭmñaˊta nuwolvênañaˊtvaqên.",
+   "native": "Eˊnmen Yoˊomqai wolv-êmtêˊ čŭmñaˊta nuwolvênañaˊtvaqên",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | č = c+U+030C | ŭ = u+U+0306 | ñ = n+U+0303"
+  },
+  "11": {
+   "text": "Eˊnmen Yoˊomqai wolv-êmtêˊ šŭmñaˊta nuwolvênañaˊtvaqên.",
+   "native": "Eˊnmen Yoˊomqai wolv-êmtêˊ šŭmñaˊta nuwolvênañaˊtvaqên",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | š = s+U+030C | ŭ = u+U+0306 | ñ = n+U+0303"
+  },
+  "12": {
+   "text": "Once Yoˊomqai with (a) cross pulling rein- cross sitting was carried.",
+   "native": "Yoˊomqai",
+   "resolved": "ˊ = U+02CA"
+  },
+  "13": {
+   "text": "deer-buck"
+  },
+  "14": {
+   "text": "4. Taqêˊ-ñautɪˊyñɪn mɪlhɪ-nuteˊs˙qäk panřêuˊku-waˊlak nɪmñiˊqin.",
+   "native": "Taqêˊ-ñautɪˊyñɪn mɪlhɪ-nuteˊs˙qäk panřêuˊku-waˊlak nɪmñiˊqin",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ˙ = U+02D9 | ä = a+U+0308 | ř = r+U+030C"
+  },
+  "15": {
+   "text": "Taqêˊ-ñautɪˊyñɪn miˊlhi-nuteˊs˙qäk panšêuˊku-waˊlak nɪmñiˊqin.",
+   "native": "Taqêˊ-ñautɪˊyñɪn miˊlhi-nuteˊs˙qäk panšêuˊku-waˊlak nɪmñiˊqin",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ˙ = U+02D9 | ä = a+U+0308 | š = s+U+030C"
+  },
+  "16": {
+   "text": "Black-Beetle-Woman¹ on the sacrificing-place crevice-being performed thanks-"
+  },
+  "17": {
+   "text": "big giving ceremonial.",
+   "as_printed": {
+    "ceremonial.": "a full stop is printed after the l"
+   }
+  },
+  "18": {
+   "text": "¹ Compare Vol. VII of this series p. 329."
+  }
+ }
+}

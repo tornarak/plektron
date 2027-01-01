@@ -1,0 +1,192 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "lines": {
+  "0": {
+   "text": "140 BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "5.",
+   "as_printed": {
+    "5.": "a full stop after the figure"
+   }
+  },
+  "2": {
+   "text": "O women! let us sing!"
+  },
+  "3": {
+   "text": "From memory let us sing! This song let us use! — You, boys, dance!"
+  },
+  "4": {
+   "text": "Neˊus˙qätti, mɪnɪgreˊp, iˊya-ñaˊia!¹",
+   "native": "Neˊus˙qätti mɪnɪgreˊp iˊya-ñaˊia",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ä = a+U+0308 | ɪ = U+026A | ñ = n+U+0303",
+   "as_printed": {
+    "mɪnɪgreˊp": "no dot under the g, looked at 4x",
+    "Neˊus˙qätti": "capital N with no tilde, dotted stress word as keyed"
+   }
+  },
+  "5": {
+   "text": "Women, let us sing!"
+  },
+  "6": {
+   "text": "Em-čiˊmg̣utä mɪnɪg̣reˊmmɪk. G̣rep woˊtqan mɪnyaˊaaᵋn. — Ñiˊnqäi-tuˊri qiluleˊtɪtɪk.",
+   "native": "Em-čiˊmg̣utä mɪnɪg̣reˊmmɪk G̣rep woˊtqan mɪnyaˊaaᵋn Ñiˊnqäi-tuˊri qiluleˊtɪtɪk",
+   "resolved": "č = c+U+030C | ˊ = U+02CA | g̣ = g+U+0323 | ä = a+U+0308 | ɪ = U+026A | G̣ = G+U+0323 | ᵋ = U+1D4B | Ñ = N+U+0303"
+  },
+  "7": {
+   "text": "Only from mind let us sing. Song this let us use. — Boys, you be moving."
+  },
+  "8": {
+   "text": "From Qoˊtirg̣ɪn, at Indian Point, May, 1901.",
+   "native": "Qoˊtirg̣ɪn",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "9": {
+   "text": "6.²"
+  },
+  "10": {
+   "text": "Let me use the tune of Uñiˊsak!",
+   "native": "Uñiˊsak",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "11": {
+   "text": "From mere envy let me use it!"
+  },
+  "12": {
+   "text": "Uñiˊilin mɪnyaˊaaᵋn, em-venneˊtä mɪnyaˊaaᵋn.",
+   "native": "Uñiˊilin mɪnyaˊaaᵋn em-venneˊtä mɪnyaˊaaᵋn",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B | ä = a+U+0308",
+   "as_printed": {
+    "Uñiˊilin": "all three i carry a dot, no bars of a small capital"
+   }
+  },
+  "13": {
+   "text": "That of let me use it, from mere envy let me use it."
+  },
+  "14": {
+   "text": "Uñiˊsak",
+   "native": "Uñiˊsak",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "15": {
+   "text": "From Qoˊtirg̣ɪn, at Indian Point, May, 1901.",
+   "native": "Qoˊtirg̣ɪn",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "16": {
+   "text": "7.",
+   "as_printed": {
+    "7.": "a full stop after the figure"
+   }
+  },
+  "17": {
+   "text": "Whence comes this little traveller?"
+  },
+  "18": {
+   "text": "Ah, but it is one of the Maritime people."
+  },
+  "19": {
+   "text": "Oh, dear me! the poor thing!"
+  },
+  "20": {
+   "text": "The little traveller, the poor thing!"
+  },
+  "21": {
+   "text": "A mênkoˊkên mag̣laˊlɪqai?",
+   "native": "A mênkoˊkên mag̣laˊlɪqai",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A",
+   "as_printed": {
+    "mênkoˊkên": "plain n with no tilde over it"
+   }
+  },
+  "22": {
+   "text": "Ah, from where being traveller little?"
+  },
+  "23": {
+   "text": "ɪnaˊnqên ŭm, ramaˊg̣läqai,",
+   "native": "ɪnaˊnqên ŭm ramaˊg̣läqai",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | g̣ = g+U+0323 | ä = a+U+0308"
+  },
+  "24": {
+   "text": "Oh, my! Maritime man little,"
+  },
+  "25": {
+   "text": "ɪnaˊnqên ŭm, yaivaˊčɪrg̣ɪn,",
+   "native": "ɪnaˊnqên ŭm yaivaˊčɪrg̣ɪn",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | č = c+U+030C | g̣ = g+U+0323"
+  },
+  "26": {
+   "text": "Oh, my! object of pity,"
+  },
+  "27": {
+   "text": "Mag̣laˊlɪqai yaivaˊčɪrg̣ɪn.³",
+   "native": "Mag̣laˊlɪqai yaivaˊčɪrg̣ɪn",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ɪ = U+026A | č = c+U+030C"
+  },
+  "28": {
+   "text": "Traveller little object of pity."
+  },
+  "29": {
+   "text": "From Qoˊtirg̣ɪn, at Indian Point, May, 1901.",
+   "native": "Qoˊtirg̣ɪn",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "30": {
+   "text": "8.",
+   "as_printed": {
+    "8.": "a full stop after the figure"
+   }
+  },
+  "31": {
+   "text": "I feel lazy, the dear little woman, the dear little bad one, the pretty little"
+  },
+  "32": {
+   "text": "one, the little fat one, the scamp!"
+  },
+  "33": {
+   "text": "Tɪteqärrɪñɪrkoˊn! ñaus˙qaloᵋˊčhäqai tɪlv-ᵋatkêñloᵋˊchäqai, nɪteˊñqineqäi, eˊčeläqäi,",
+   "native": "Tɪteqärrɪñɪrkoˊn ñaus˙qaloᵋˊčhäqai tɪlv-ᵋatkêñloᵋˊchäqai nɪteˊñqineqäi eˊčeläqäi",
+   "resolved": "ɪ = U+026A | ä = a+U+0308 | ñ = n+U+0303 | ˊ = U+02CA | ˙ = U+02D9 | ᵋ = U+1D4B | č = c+U+030C | ê = e+U+0302",
+   "doubt": {
+    "tɪlv-ᵋatkêñloᵋˊchäqai": "tɪlv-ᵋatkêñloᵋˊčhäqai; the c is printed with no caron"
+   }
+  },
+  "34": {
+   "text": "I feel lazy! woman dear little quite bad dear little, pretty little, fat little,"
+  },
+  "35": {
+   "text": "tineˊnenqä!",
+   "native": "tineˊnenqä",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308"
+  },
+  "36": {
+   "text": "scamp!"
+  },
+  "37": {
+   "text": "From Qoˊtirg̣ɪn at Indian Point, May, 1901.",
+   "native": "Qoˊtirg̣ɪn",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "38": {
+   "text": "¹ Iˊya-ñaˊia is an Eskimo refrain, without any meaning.",
+   "native": "Iˊya-ñaˊia",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303",
+   "language": {
+    "Iˊya-ñaˊia": "ypk"
+   }
+  },
+  "39": {
+   "text": "² The tune of this song is Eskimo, from the village of Uñiˊsak. It was used by the singer of Uweˊlen",
+   "native": "Uñiˊsak Uweˊlen",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA"
+  },
+  "40": {
+   "text": "“from mere envy,” as is stated in the song."
+  },
+  "41": {
+   "text": "³ This song is also rhythmical."
+  }
+ }
+}

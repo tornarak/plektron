@@ -1,0 +1,295 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "lines": {
+  "0": {
+   "text": "136"
+  },
+  "1": {
+   "text": "BOGORAS, CHUKCHEE TEXTS."
+  },
+  "2": {
+   "text": "He makes (a motion) with his left"
+  },
+  "3": {
+   "text": "hand, as if receiving that dog (from"
+  },
+  "4": {
+   "text": "somewhere). Then he (comes back"
+  },
+  "5": {
+   "text": "and) blows into the ear of the dead"
+  },
+  "6": {
+   "text": "person, and howls (like a dog), “Uu,"
+  },
+  "7": {
+   "text": "uu!” thus."
+  },
+  "8": {
+   "text": "Aᵋˊttɪn woˊtqan pɪʟaˊq wuˊrri niˊtqin",
+   "native": "Aᵋˊttɪn woˊtqan pɪʟaˊq wuˊrri niˊtqin",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | ɪ = U+026A | ʟ = U+029F"
+  },
+  "9": {
+   "text": "ñaˊčhɪ-mɪng̣aˊ, nineiˊmitqin ŭm qänuˊr.",
+   "native": "ñaˊčhɪ-mɪng̣aˊ nineiˊmitqin ŭm qänuˊr",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | č = c+U+030C | ɪ = U+026A | g̣ = g+U+0323 | ŭ = u+U+0306 | ä = a+U+0308",
+   "as_printed": {
+    "ñaˊčhɪ-mɪng̣aˊ": "no stress after mɪ, one after the final a; the speck under m sits off the letter"
+   }
+  },
+  "10": {
+   "text": "Oraˊwêʟ̣an viᵋˊlɪn vêloiˊpŭ nineˊttuqin,",
+   "native": "Oraˊwêʟ̣an viᵋˊlɪn vêloiˊpŭ nineˊttuqin",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | ʟ̣ = U+029F+U+0323 | ᵋ = U+1D4B | ɪ = U+026A | ŭ = u+U+0306",
+   "as_printed": {
+    "vêloiˊpŭ": "a bowl over the u"
+   }
+  },
+  "11": {
+   "text": "nênaqolaˊqên: “Uu, uu!” ᴇn˙ñiˊn˙.",
+   "native": "nênaqolaˊqên Uu uu ᴇn˙ñiˊn˙",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ᴇ = U+1D07 | ˙ = U+02D9 | ñ = n+U+0303"
+  },
+  "12": {
+   "text": "Then this dog starts on, pursuing"
+  },
+  "13": {
+   "text": "the dead man, [who has gone away.]"
+  },
+  "14": {
+   "text": "It follows him, howling and barking,"
+  },
+  "15": {
+   "text": "“Haw, haw, haw!” It passes ahead"
+  },
+  "16": {
+   "text": "of him, and meets him (on the road"
+  },
+  "17": {
+   "text": "with fierce) barking. It snaps at him"
+  },
+  "18": {
+   "text": "(while he is) going, and intercepts his"
+  },
+  "19": {
+   "text": "path in every direction. At last it"
+  },
+  "20": {
+   "text": "makes him come back from his long"
+  },
+  "21": {
+   "text": "journey. He must enter the body and"
+  },
+  "22": {
+   "text": "put it on again. Then he begins to"
+  },
+  "23": {
+   "text": "breathe, and (gradually) improves. And"
+  },
+  "24": {
+   "text": "so he, though a real dead (one), revives"
+  },
+  "25": {
+   "text": "again."
+  },
+  "26": {
+   "text": "Qäʟiˊi ñan aᵋˊttɪn ninerkeečiˊuqin 5",
+   "native": "Qäʟiˊi ñan aᵋˊttɪn ninerkeečiˊuqin",
+   "resolved": "ä = a+U+0308 | ʟ = U+029F | ˊ = U+02CA | ñ = n+U+0303 | ᵋ = U+1D4B | ɪ = U+026A | č = c+U+030C"
+  },
+  "27": {
+   "text": "viᵋˊlɪn ᴇnqaˊn, ewkweˊtɪlɪn, ñaˊan, g̣aqoˊ-",
+   "native": "viᵋˊlɪn ᴇnqaˊn ewkweˊtɪlɪn ñaˊan g̣aqoˊ",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | ɪ = U+026A | ᴇ = U+1D07 | ñ = n+U+0303 | g̣ = g+U+0323"
+  },
+  "28": {
+   "text": "lêma, g̣atautawaˊreta ninerkeečiˊuqin:",
+   "native": "lêma g̣atautawaˊreta ninerkeečiˊuqin",
+   "resolved": "ê = e+U+0302 | g̣ = g+U+0323 | ˊ = U+02CA | č = c+U+030C"
+  },
+  "29": {
+   "text": "“G̣au, g̣au, g̣au!” Nênaaˊlaqên aᵋttoˊoča,",
+   "native": "G̣au g̣au g̣au Nênaaˊlaqên aᵋttoˊoča",
+   "resolved": "G̣ = G+U+0323 | g̣ = g+U+0323 | ê = e+U+0302 | ˊ = U+02CA | ᵋ = U+1D4B | č = c+U+030C"
+  },
+  "30": {
+   "text": "nenatautawaˊtqên ŭm rɪg̣aiñauˊkɪ, nêna-",
+   "native": "nenatautawaˊtqên ŭm rɪg̣aiñauˊkɪ nêna",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306 | ɪ = U+026A | g̣ = g+U+0323 | ñ = n+U+0303"
+  },
+  "31": {
+   "text": "pêˊnřɪqên tɪleˊlɪn. Lɪ-mɪˊñko nênakav- 10",
+   "native": "pêˊnřɪqên tɪleˊlɪn Lɪ-mɪˊñko nênakav",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ř = r+U+030C | ɪ = U+026A | ñ = n+U+0303",
+   "as_printed": {
+    "tɪleˊlɪn": "ends in n",
+    "Lɪ-mɪˊñko": "ends in a round o"
+   }
+  },
+  "32": {
+   "text": "rauˊqên, qän˙veˊr g̣āˊnqan ninepelqän-",
+   "native": "rauˊqên qän˙veˊr g̣āˊnqan ninepelqän",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | ä = a+U+0308 | ˙ = U+02D9 | g̣ = g+U+0323 | ā = a+U+0304"
+  },
+  "33": {
+   "text": "teuˊqin, uwiˊk woˊtqan nênaiˊpŭqen ŭm,",
+   "native": "teuˊqin uwiˊk woˊtqan nênaiˊpŭqen ŭm",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | ŭ = u+U+0306"
+  },
+  "34": {
+   "text": "ninereˊs˙qiuqin. Nuwg̣êˊntoqên, nɪme-",
+   "native": "ninereˊs˙qiuqin Nuwg̣êˊntoqên nɪme",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | g̣ = g+U+0323 | ê = e+U+0302 | ɪ = U+026A"
+  },
+  "35": {
+   "text": "leuˊqin, miteˊ-viᵋˊlɪn. ᴇn˙qam neiˊuqin.",
+   "native": "leuˊqin miteˊ-viᵋˊlɪn ᴇn˙qam neiˊuqin",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | ɪ = U+026A | ᴇ = U+1D07 | ˙ = U+02D9",
+   "as_printed": {
+    "neiˊuqin": "n, e, dotted i, stress"
+   }
+  },
+  "36": {
+   "text": "Told by Rɪkeˊwg̣i, a Maritime Chukchee man, at Mariinsky Post, in October, 1900.",
+   "native": "Rɪkeˊwg̣i",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323"
+  },
+  "37": {
+   "text": "10. Incantation (used by) a Woman rejected by her Husband and Jealous"
+  },
+  "38": {
+   "text": "of her Rival (Êˊwg̣an ñeˊus˙qätä uwäᵋˊqučitä ᴇˊnku lɪˊnyo).¹",
+   "native": "Êˊwg̣an ñeˊus˙qätä uwäᵋˊqučitä ᴇˊnku lɪˊnyo",
+   "resolved": "Ê = E+U+0302 | ˊ = U+02CA | g̣ = g+U+0323 | ñ = n+U+0303 | ˙ = U+02D9 | ä = a+U+0308 | ᵋ = U+1D4B | č = c+U+030C | ᴇ = U+1D07 | ɪ = U+026A"
+  },
+  "39": {
+   "text": "Then you are this woman! You"
+  },
+  "40": {
+   "text": "have so much of my husband’s love,"
+  },
+  "41": {
+   "text": "that he begins to reject me. But you"
+  },
+  "42": {
+   "text": "are not a human being. I make you"
+  },
+  "43": {
+   "text": "into carrion lying on the pebbly shore,"
+  },
+  "44": {
+   "text": "— old carrion inflated (with rottenness)."
+  },
+  "45": {
+   "text": "Aˊmᴇn ŭm ᴇʟoˊn ñeˊus˙qät-i-g̣ɪr, eˊlhu 15",
+   "native": "Aˊmᴇn ŭm ᴇʟoˊn ñeˊus˙qät-i-g̣ɪr eˊlhu",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ŭ = u+U+0306 | ʟ = U+029F | ñ = n+U+0303 | ˙ = U+02D9 | ä = a+U+0308 | g̣ = g+U+0323 | ɪ = U+026A",
+   "as_printed": {
+    "ñeˊus˙qät-i-g̣ɪr": "ends in r"
+   }
+  },
+  "46": {
+   "text": "neˊlhɪrkɪn-i-g̣ɪt uwäᵋˊqučitä, rɪpeˊt ŭm",
+   "native": "neˊlhɪrkɪn-i-g̣ɪt uwäᵋˊqučitä rɪpeˊt ŭm",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323 | ä = a+U+0308 | ᵋ = U+1D4B | č = c+U+030C | ŭ = u+U+0306"
+  },
+  "47": {
+   "text": "g̣ŭm ᴇˊnku ênalhɪññoˊêᵋ. Qarêmênaiˊ-",
+   "native": "g̣ŭm ᴇˊnku ênalhɪññoˊêᵋ Qarêmênaiˊ",
+   "resolved": "g̣ = g+U+0323 | ŭ = u+U+0306 | ᴇ = U+1D07 | ˊ = U+02CA | ê = e+U+0302 | ɪ = U+026A | ñ = n+U+0303 | ᵋ = U+1D4B"
+  },
+  "48": {
+   "text": "g̣ɪt ñeˊus˙qät-i-g̣ɪt, čêg̣aiˊ-rêʟ̣oiˊpŭ tɪteiˊkɪ-",
+   "native": "g̣ɪt ñeˊus˙qät-i-g̣ɪt čêg̣aiˊ-rêʟ̣oiˊpŭ tɪteiˊkɪ",
+   "resolved": "g̣ = g+U+0323 | ɪ = U+026A | ñ = n+U+0303 | ˊ = U+02CA | ˙ = U+02D9 | ä = a+U+0308 | č = c+U+030C | ê = e+U+0302 | ʟ̣ = U+029F+U+0323 | ŭ = u+U+0306"
+  },
+  "49": {
+   "text": "g̣ɪr, peˊnin rêʟ̣oiˊñɪn g̣epeˊweʟin.",
+   "native": "g̣ɪr peˊnin rêʟ̣oiˊñɪn g̣epeˊweʟin",
+   "resolved": "g̣ = g+U+0323 | ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ʟ̣ = U+029F+U+0323 | ñ = n+U+0303 | ʟ = U+029F"
+  },
+  "50": {
+   "text": "I make my husband into a (male)"
+  },
+  "51": {
+   "text": "bear. The bear comes from a distant"
+  },
+  "52": {
+   "text": "land. He has been starving for a long"
+  },
+  "53": {
+   "text": "time, he is very hungry. He sees the"
+  },
+  "54": {
+   "text": "carrion. Seeing it, he eats of it. After"
+  },
+  "55": {
+   "text": "a while he vomits it up. I make you"
+  },
+  "56": {
+   "text": "into the stuff vomited. My husband"
+  },
+  "57": {
+   "text": "sees it, and it is of no use to him."
+  },
+  "58": {
+   "text": "He rejects it on the mere seeing (of it)."
+  },
+  "59": {
+   "text": "ᴇn˙qaˊm uwäᵋˊquč keiˊñu tɪteiˊkɪrkɪn, 20",
+   "native": "ᴇn˙qaˊm uwäᵋˊquč keiˊñu tɪteiˊkɪrkɪn",
+   "resolved": "ᴇ = U+1D07 | ˙ = U+02D9 | ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | č = c+U+030C | ñ = n+U+0303 | ɪ = U+026A"
+  },
+  "60": {
+   "text": "qolêˊ-notaiˊpŭ neˊme keiˊñičhɪn yeˊtɪrkɪn,",
+   "native": "qolêˊ-notaiˊpŭ neˊme keiˊñičhɪn yeˊtɪrkɪn",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ŭ = u+U+0306 | ñ = n+U+0303 | č = c+U+030C | ɪ = U+026A"
+  },
+  "61": {
+   "text": "peˊnin aqamɪˊtvakᴇ̆lên, yaᵋˊrat ŭm g̣e-",
+   "native": "peˊnin aqamɪˊtvakᴇ̆lên yaᵋˊrat ŭm g̣e",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᴇ = U+1D07 | ê = e+U+0302 | ᵋ = U+1D4B | ŭ = u+U+0306 | g̣ = g+U+0323 | ᴇ̆ = ᴇ+U+0306"
+  },
+  "62": {
+   "text": "g̣ɪtteuˊlin. Qäʟiˊi rêʟ̣oiˊñɪn luᵋˊrkɪnin,",
+   "native": "g̣ɪtteuˊlin Qäʟiˊi rêʟ̣oiˊñɪn luᵋˊrkɪnin",
+   "resolved": "g̣ = g+U+0323 | ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308 | ʟ = U+029F | ê = e+U+0302 | ʟ̣ = U+029F+U+0323 | ñ = n+U+0303 | ᵋ = U+1D4B"
+  },
+  "63": {
+   "text": "eˊnmen luᵋñeˊnu ruˊnin, eˊnmen êtoˊ-",
+   "native": "eˊnmen luᵋñeˊnu ruˊnin eˊnmen êtoˊ",
+   "resolved": "ˊ = U+02CA | ᵋ = U+1D4B | ñ = n+U+0303 | ê = e+U+0302",
+   "as_printed": {
+    "êtoˊqaiaˊqañ": "a roof over the e, broken at the line end with a hyphen"
+   }
+  },
+  "64": {
+   "text": "qaiaˊqañ ŭm g̣reˊlg̣iᵋ, eˊnmen g̣raˊlčɪñɵ 25",
+   "native": "qaiaˊqañ ŭm g̣reˊlg̣iᵋ eˊnmen g̣raˊlčɪñɵ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ŭ = u+U+0306 | g̣ = g+U+0323 | ᵋ = U+1D4B | č = c+U+030C | ɪ = U+026A | ɵ = U+0275"
+  },
+  "65": {
+   "text": "g̣eneˊl-i-g̣ɪt, ᴇˊnɪkɪt uwäᵋˊqučitä g̣iteˊr-",
+   "native": "g̣eneˊl-i-g̣ɪt ᴇˊnɪkɪt uwäᵋˊqučitä g̣iteˊr",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | ɪ = U+026A | ᴇ = U+1D07 | ä = a+U+0308 | ᵋ = U+1D4B | č = c+U+030C"
+  },
+  "66": {
+   "text": "kɪnin, miˊñkri raˊqalqal. Em-g̣iteˊtä",
+   "native": "kɪnin miˊñkri raˊqalqal Em-g̣iteˊtä",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | g̣ = g+U+0323 | ä = a+U+0308"
+  },
+  "67": {
+   "text": "paiˊwakɵ rɪˊtčɪnin.",
+   "native": "paiˊwakɵ rɪˊtčɪnin",
+   "resolved": "ˊ = U+02CA | ɵ = U+0275 | ɪ = U+026A | č = c+U+030C"
+  },
+  "68": {
+   "text": "¹ Compare Vol. VII of this series, p. 507, No. 12.",
+   "note": "a blot on the baseline after \"this\", with no comma's tail; not keyed",
+   "class": "artifact"
+  }
+ }
+}

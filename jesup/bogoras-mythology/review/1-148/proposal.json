@@ -1,0 +1,157 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "lines": {
+  "0": {
+   "text": "V. — PROVERBS, RIDDLES, SAYINGS."
+  },
+  "1": {
+   "text": "The riddles contained in this section were collected among the River"
+  },
+  "2": {
+   "text": "Chukchee living on the Middle Anadyr River. They probably arose under"
+  },
+  "3": {
+   "text": "Russian influence. Some of them have even been translated from the Russian."
+  },
+  "4": {
+   "text": "On the whole, the Chukchee have no riddles. Of short productions of this"
+  },
+  "5": {
+   "text": "kind, they have only a very few proverbs and brief sayings, some of which"
+  },
+  "6": {
+   "text": "are given here, while others were published in my “Chukchee Materials.”"
+  },
+  "7": {
+   "text": "They have also some so-called “comic tales,” and word-games, a few of which"
+  },
+  "8": {
+   "text": "are given here."
+  },
+  "9": {
+   "text": "Proverbs (Vaˊirg̣u-wêˊt˙hau¹).",
+   "native": "Vaˊirg̣u-wêˊt˙hau",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ê = e+U+0302 | ˙ = U+02D9",
+   "meaning": {
+    "Vaˊirg̣u-wêˊt˙hau": "Proverbs"
+   },
+   "breakdown": {
+    "Vaˊirg̣u-wêˊt˙hau": "being-words"
+   }
+  },
+  "10": {
+   "text": "1. Listening to a liar is like drinking warm water, one can get no satis-"
+  },
+  "11": {
+   "text": "faction from it."
+  },
+  "12": {
+   "text": "2. A desire to defecate is more imperious than any great officer."
+  },
+  "13": {
+   "text": "3. Even a small mouse has anger."
+  },
+  "14": {
+   "text": "4. My temper is as smooth as tallow."
+  },
+  "15": {
+   "text": "5. He repented of it even to his very buttocks."
+  },
+  "16": {
+   "text": "6. A small herd is like a short lasso."
+  },
+  "17": {
+   "text": "7. To a lazy camp-assistant an old reindeer for slaughter (and food)."
+  },
+  "18": {
+   "text": "1. Aᵋraˊ-čaˊutɪk g̣apalomtêˊla qänuˊr ciˊin-miˊmlä g̣iwkučiˊtä, eˊʟe alɪma-",
+   "native": "Aᵋraˊ-čaˊutɪk g̣apalomtêˊla qänuˊr ciˊin-miˊmlä g̣iwkučiˊtä eˊʟe alɪma-",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | č = c+U+030C | ɪ = U+026A | g̣ = g+U+0323 | ê = e+U+0302 | ä = a+U+0308 | ʟ = U+029F",
+   "doubt": {
+    "ciˊin-miˊmlä": "the first letter is a plain c with no caron; čiˊin-miˊmlä may be meant"
+   }
+  },
+  "19": {
+   "text": "To a lying man listening (is) like warm-water drinking, [not] unsatis-"
+  },
+  "20": {
+   "text": "lauˊka g̣iˊtä.",
+   "native": "lauˊka g̣iˊtä",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ä = a+U+0308",
+   "as_printed": {
+    "g̣iˊtä": "a t with its crossbar, not a w"
+   }
+  },
+  "21": {
+   "text": "fied being."
+  },
+  "22": {
+   "text": "2. Eᵋˊlel meiñ-eˊrmek paˊroč-vaˊlɪn.",
+   "native": "Eᵋˊlel meiñ-eˊrmek paˊroč-vaˊlɪn",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | ñ = n+U+0303 | č = c+U+030C | ɪ = U+026A",
+   "as_printed": {
+    "Eᵋˊlel": "no raised letter before the final l"
+   }
+  },
+  "23": {
+   "text": "Excre- than a great officer more-being."
+  },
+  "24": {
+   "text": "ment (is)"
+  },
+  "25": {
+   "text": "3. Êqêñaˊn pipᴇˊkälhäqäi g̣an˙ñênaˊlên.",
+   "native": "Êqêñaˊn pipᴇˊkälhäqäi g̣an˙ñênaˊlên",
+   "resolved": "Ê = E+U+0302 | ê = e+U+0302 | ñ = n+U+0303 | ˊ = U+02CA | ᴇ = U+1D07 | ä = a+U+0308 | g̣ = g+U+0323 | ˙ = U+02D9"
+  },
+  "26": {
+   "text": "Even (a) mouse small (is) with anger."
+  },
+  "27": {
+   "text": "4. G̣ŭmniˊn qänuˊr čiˊmg̣un ŭpaˊlhɪn.",
+   "native": "G̣ŭmniˊn qänuˊr čiˊmg̣un ŭpaˊlhɪn",
+   "resolved": "G̣ = G+U+0323 | ŭ = u+U+0306 | ˊ = U+02CA | ä = a+U+0308 | č = c+U+030C | g̣ = g+U+0323 | ɪ = U+026A",
+   "as_printed": {
+    "ŭpaˊlhɪn": "small capital I with bars at head and foot, no dot"
+   }
+  },
+  "28": {
+   "text": "My like temper tallow."
+  },
+  "29": {
+   "text": "5. G̣ayaˊʟ̣ɪma mĭčeˊiᵋ.",
+   "native": "G̣ayaˊʟ̣ɪma mĭčeˊiᵋ",
+   "resolved": "G̣ = G+U+0323 | ˊ = U+02CA | ʟ̣ = U+029F+U+0323 | ɪ = U+026A | ĭ = i+U+0306 | č = c+U+030C | ᵋ = U+1D4B"
+  },
+  "30": {
+   "text": "Together with he repented."
+  },
+  "31": {
+   "text": "his buttocks"
+  },
+  "32": {
+   "text": "6. Teˊrkin ñeˊlvŭl qänuˊr čêuˊmu-čaˊat.",
+   "native": "Teˊrkin ñeˊlvŭl qänuˊr čêuˊmu-čaˊat",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ŭ = u+U+0306 | ä = a+U+0308 | č = c+U+030C | ê = e+U+0302"
+  },
+  "33": {
+   "text": "Few herd like short-lasso."
+  },
+  "34": {
+   "text": "7. Qaʟêˊ-nɪm-tɵˊmg̣êtɪ ɪˊnpɪ-qaaiˊñɪn.",
+   "native": "Qaʟêˊ-nɪm-tɵˊmg̣êtɪ ɪˊnpɪ-qaaiˊñɪn",
+   "resolved": "ʟ = U+029F | ê = e+U+0302 | ˊ = U+02CA | ɪ = U+026A | ɵ = U+0275 | g̣ = g+U+0323 | ñ = n+U+0303"
+  },
+  "35": {
+   "text": "To lazy-neighbor old reindeer-big."
+  },
+  "36": {
+   "text": "¹ Literally, “being-words.”"
+  },
+  "37": {
+   "text": "[146]"
+  }
+ }
+}

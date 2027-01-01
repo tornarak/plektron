@@ -1,0 +1,199 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS. 147"
+  },
+  "1": {
+   "text": "Riddles (Qoloˊ-wêthauˊtê¹).",
+   "native": "Qoloˊ-wêthauˊtê",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302",
+   "meaning": {
+    "Qoloˊ-wêthauˊtê": "Riddles"
+   }
+  },
+  "2": {
+   "text": "1. Once an old one with nine holes. — Man."
+  },
+  "3": {
+   "text": "2. Once outside, it is coming down, down; it enters; it lies down. —"
+  },
+  "4": {
+   "text": "An axe."
+  },
+  "5": {
+   "text": "3. It enters from outside with clothes; it is undressed in the outer tent. —"
+  },
+  "6": {
+   "text": "The alder tree.²"
+  },
+  "7": {
+   "text": "4. An old woman is made to break wind by an angry old man. —"
+  },
+  "8": {
+   "text": "Bears copulating."
+  },
+  "9": {
+   "text": "5. A grass-bound shoulder-blade. — A ring on the finger.³"
+  },
+  "10": {
+   "text": "6. I have four holes and only one road. — A wooden house.⁴"
+  },
+  "11": {
+   "text": "7. I move along — but without trace; I cut — but draw no blood. —"
+  },
+  "12": {
+   "text": "A moving boat."
+  },
+  "13": {
+   "text": "8. It is round, has an eye, is used by women. After use it is thrown"
+  },
+  "14": {
+   "text": "away. — Iron scraper.⁵"
+  },
+  "15": {
+   "text": "1. Eˊnmen ɪnpɪnačhɪn qonaˊčɪnkɪna-paˊtɪrg̣ɪlɪn. — Oraˊweʟ̣an.",
+   "native": "Eˊnmen ɪnpɪnačhɪn qonaˊčɪnkɪna-paˊtɪrg̣ɪlɪn Oraˊweʟ̣an",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | č = c+U+030C | g̣ = g+U+0323 | ʟ̣ = U+029F+U+0323",
+   "as_printed": {
+    "ɪnpɪnačhɪn": "no stress mark over or after the a",
+    "Oraˊweʟ̣an": "a plain e, no roof, dot under the ʟ"
+   }
+  },
+  "16": {
+   "text": "Once an old one with nine holes. — Man."
+  },
+  "17": {
+   "text": "2. Eˊnmen ñaˊrg̣ɪn neliˊtkuqin, neliˊtkuqin; nreˊs˙qiuqin, nɪrɪltelɪñoˊqên. —",
+   "native": "Eˊnmen ñaˊrg̣ɪn neliˊtkuqin neliˊtkuqin nreˊs˙qiuqin nɪrɪltelɪñoˊqên",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | g̣ = g+U+0323 | ɪ = U+026A | ˙ = U+02D9 | ê = e+U+0302"
+  },
+  "18": {
+   "text": "Once outside it is bowing, it is bowing; it is entering, it is laying itself down. —"
+  },
+  "19": {
+   "text": "Aᵋlhaˊttɪ.",
+   "native": "Aᵋlhaˊttɪ",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | ɪ = U+026A"
+  },
+  "20": {
+   "text": "Axe."
+  },
+  "21": {
+   "text": "3. Ñarg̣ɪnoiˊpŭ nreˊs˙qiuqin g̣avêˊrɪma, čot-taˊg̣nɪk nɪtankêttuwaˊqen. —",
+   "native": "Ñarg̣ɪnoiˊpŭ nreˊs˙qiuqin g̣avêˊrɪma čot-taˊg̣nɪk nɪtankêttuwaˊqen",
+   "resolved": "Ñ = N+U+0303 | g̣ = g+U+0323 | ɪ = U+026A | ˊ = U+02CA | ŭ = u+U+0306 | ˙ = U+02D9 | ê = e+U+0302 | č = c+U+030C"
+  },
+  "22": {
+   "text": "From outside it is entering with clothes, in the outer house it is undressed. —"
+  },
+  "23": {
+   "text": "Viˊrvir.",
+   "native": "Viˊrvir",
+   "resolved": "ˊ = U+02CA"
+  },
+  "24": {
+   "text": "Alder-tree.²"
+  },
+  "25": {
+   "text": "4. Iˊilh-ɪnpɪnaˊčha ɪnpɪñeˊw ninepukiˊnvuqin. — Keiˊñɪt quiˊmurkɪt.",
+   "native": "Iˊilh-ɪnpɪnaˊčha ɪnpɪñeˊw ninepukiˊnvuqin Keiˊñɪt quiˊmurkɪt",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | č = c+U+030C | ñ = n+U+0303",
+   "as_printed": {
+    "Keiˊñɪt": "the last letter is a t, crossbar and curved foot"
+   }
+  },
+  "26": {
+   "text": "By an agry old man old woman is made to break winds. — Bears copulate.",
+   "misprint": {
+    "agry": "angry"
+   }
+  },
+  "27": {
+   "text": "5. Vaᵋˊiʟ̣at-pariˊʟɪñɪn. — Rɪlg̣uˊkwun.",
+   "native": "Vaᵋˊiʟ̣at-pariˊʟɪñɪn Rɪlg̣uˊkwun",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | ʟ̣ = U+029F+U+0323 | ʟ = U+029F | ɪ = U+026A | ñ = n+U+0303 | g̣ = g+U+0323"
+  },
+  "28": {
+   "text": "Grass-bound shoulder-blade. — Ring (upon the finger)."
+  },
+  "29": {
+   "text": "6. Ñĭraˊn-kaˊrg̣ɪl-ê-ŭm, naˊqam ᴇnneˊn˙ tɪlaˊn. — Ɵttɪraˊn.",
+   "native": "Ñĭraˊn-kaˊrg̣ɪl-ê-ŭm naˊqam ᴇnneˊn˙ tɪlaˊn Ɵttɪraˊn",
+   "resolved": "Ñ = N+U+0303 | ĭ = i+U+0306 | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ê = e+U+0302 | ŭ = u+U+0306 | ᴇ = U+1D07 | ˙ = U+02D9 | Ɵ = U+019F",
+   "doubt": {
+    "Ɵttɪraˊn": "the first letter is a capital barred o; the brief lists only the small ɵ"
+   },
+   "note": "a speck after the raised dot of ᴇnneˊn˙, not keyed",
+   "class": "artifact"
+  },
+  "30": {
+   "text": "With four holes am I, but one road. — Wooden house."
+  },
+  "31": {
+   "text": "7. Tɪleˊrkin, tɪleˊrkɪn, naˊqam uiˊñä eviˊn˙vukä, tɪčviˊrkɪn, tɪlv-uiˊñä emuˊʟ-",
+   "native": "Tɪleˊrkin tɪleˊrkɪn naˊqam uiˊñä eviˊn˙vukä tɪčviˊrkɪn tɪlv-uiˊñä emuˊʟ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | ä = a+U+0308 | ˙ = U+02D9 | č = c+U+030C | ʟ = U+029F",
+   "as_printed": {
+    "Tɪleˊrkin": "the last vowel is a dotted i"
+   }
+  },
+  "32": {
+   "text": "I am moving, I am moving, but no without trace, I am cutting, quite no without"
+  },
+  "33": {
+   "text": "ikä. — Aᵋttwɪlaˊtirg̣ɪn.",
+   "native": "ikä Aᵋttwɪlaˊtirg̣ɪn",
+   "resolved": "ä = a+U+0308 | ᵋ = U+1D4B | ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323"
+  },
+  "34": {
+   "text": "blood. — Moving in boat."
+  },
+  "35": {
+   "text": "8. Kouloˊku-waˊlɪn, ᴇnneˊn˙-lileˊlin, ñeˊus˙qätä nɪyaˊaqên, nɪplɪˊtkuqin,",
+   "native": "Kouloˊku-waˊlɪn ᴇnneˊn˙-lileˊlin ñeˊus˙qätä nɪyaˊaqên nɪplɪˊtkuqin",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᴇ = U+1D07 | ˙ = U+02D9 | ñ = n+U+0303 | ä = a+U+0308 | ê = e+U+0302"
+  },
+  "36": {
+   "text": "Round formed, single eyed, by woman it is used, it is done with,"
+  },
+  "37": {
+   "text": "nɪniˊntɪtkuqin. — Ênaˊnvɪna.",
+   "native": "nɪniˊntɪtkuqin Ênaˊnvɪna",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | Ê = E+U+0302"
+  },
+  "38": {
+   "text": "it is thrown away. — Iron scraper.⁵"
+  },
+  "39": {
+   "text": "¹ Literally, “hard words;” i. e., riddles.",
+   "note": "the note's mark 1 is not visible, supplied",
+   "class": "print"
+  },
+  "40": {
+   "text": "² Alder-bark is peeled off and used for tanning-purposes."
+  },
+  "41": {
+   "text": "³ A bone of a reindeer or seal shoulder-blade bound around with grass is used in divination.",
+   "note": "the note's mark 3 is not visible, supplied",
+   "class": "print"
+  },
+  "42": {
+   "text": "⁴ The River Chukchee live in wooden huts of simple construction. Each hut has a chimney, a smoke-"
+  },
+  "43": {
+   "text": "hole, and one window. These, with the entrance, make the four holes of the riddle. Compare Vol. VII of"
+  },
+  "44": {
+   "text": "this series, p. 180."
+  },
+  "45": {
+   "text": "⁵ The iron blade of the scraper is round with a hole in the centre."
+  },
+  "46": {
+   "text": "19—JESUP NORTH PACIFIC EXPED., VOL. VIII."
+  }
+ }
+}
