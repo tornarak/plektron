@@ -1,0 +1,378 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "BOGORAS, CHUKCHEE TEXTS."
+  },
+  "1": {
+   "text": "109"
+  },
+  "2": {
+   "text": "up one quite vertical mountain; then,"
+  },
+  "3": {
+   "text": "when halfway, his reindeer were spent,"
+  },
+  "4": {
+   "text": "and their hoofs were quite used up."
+  },
+  "5": {
+   "text": "teˊtqin, g̣oq, amᴇn ŭm yeˊtir qaˊat",
+   "native": "teˊtqin g̣oq amᴇn ŭm yeˊtir qaˊat",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ᴇ = U+1D07 | ŭ = u+U+0306"
+  },
+  "6": {
+   "text": "teˊlpŭäᵋt, yeiˊpɪt ŭm ᴇnqaˊn teˊlpŭäᵋt.",
+   "native": "teˊlpŭäᵋt yeiˊpɪt ŭm ᴇnqaˊn teˊlpŭäᵋt",
+   "resolved": "ˊ = U+02CA | ŭ = u+U+0306 | ä = a+U+0308 | ᵋ = U+1D4B | ɪ = U+026A | ᴇ = U+1D07"
+  },
+  "7": {
+   "text": "He returned and went to his father,"
+  },
+  "8": {
+   "text": "and came there]. “Oh, you have come!”"
+  },
+  "9": {
+   "text": "— “Yes!” — “What, you could not"
+  },
+  "10": {
+   "text": "get there?” — “[Yes,] I could not.”"
+  },
+  "11": {
+   "text": "He called again [windward] towards"
+  },
+  "12": {
+   "text": "the east, and then came reindeer with"
+  },
+  "13": {
+   "text": "stone hoofs, with hoofs of obsidian."
+  },
+  "14": {
+   "text": "Oh, well! with these he climbed to the"
+  },
+  "15": {
+   "text": "top. There he saw a small house."
+  },
+  "16": {
+   "text": "Pelqäntêˊtyi neˊme, ᴇʟɪg̣êˊtɪ qätɪˊ,",
+   "native": "Pelqäntêˊtyi neˊme ᴇʟɪg̣êˊtɪ qätɪˊ",
+   "resolved": "ä = a+U+0308 | ê = e+U+0302 | ˊ = U+02CA | ᴇ = U+1D07 | ʟ = U+029F | ɪ = U+026A | g̣ = g+U+0323"
+  },
+  "17": {
+   "text": "pŭkiˊrg̣iᵋ. “O, yeˊtɪ?” — “ɪ.” — “G̣u,",
+   "native": "pŭkiˊrg̣iᵋ O yeˊtɪ ɪ G̣u",
+   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA | g̣ = g+U+0323 | ᵋ = U+1D4B | ɪ = U+026A | G̣ = G+U+0323"
+  },
+  "18": {
+   "text": "luwaˊwɪ?” — “ɪ, tɪlvaˊwkaᵋk.” Neˊme 5",
+   "native": "luwaˊwɪ ɪ tɪlvaˊwkaᵋk Neˊme",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B",
+   "as_printed": {
+    "tɪlvaˊwkaᵋk": "no w between k and a on the scan"
+   },
+   "second": {
+    "58": {
+     "read": "tɪlvaˊwkaᵋk.”",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "19": {
+   "text": "ñan aiñaˊutkoññoêᵋ aiˊg̣êpŭ, ᴇnřaˊq",
+   "native": "ñan aiñaˊutkoññoêᵋ aiˊg̣êpŭ ᴇnřaˊq",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ê = e+U+0302 | ᵋ = U+1D4B | g̣ = g+U+0323 | ŭ = u+U+0306 | ᴇ = U+1D07 | ř = r+U+030C"
+  },
+  "20": {
+   "text": "auˊta-yaiˊpɪlɪt, wuˊkwu-yaiˊpɪlɪt qaˊat.",
+   "native": "auˊta-yaiˊpɪlɪt wuˊkwu-yaiˊpɪlɪt qaˊat",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A"
+  },
+  "21": {
+   "text": "E, g̣oq, ᴇnqanaˊta vai tɪtteˊtyiᵋ. Ñeˊn˙-",
+   "native": "E g̣oq ᴇnqanaˊta vai tɪtteˊtyiᵋ Ñeˊn˙",
+   "resolved": "g̣ = g+U+0323 | ᴇ = U+1D07 | ˊ = U+02CA | ɪ = U+026A | ᵋ = U+1D4B | Ñ = N+U+0303 | ˙ = U+02D9",
+   "as_printed": {
+    "ᴇnqanaˊta": "an a follows the t on the scan"
+   },
+   "second": {
+    "31": {
+     "read": "g̣oq, ᴇnqanaˊt",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "22": {
+   "text": "ku eˊnmen räᵋˊnut yaraˊqai luᵋˊnin.",
+   "native": "ku eˊnmen räᵋˊnut yaraˊqai luᵋˊnin",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B"
+  },
+  "23": {
+   "text": "He entered the house. A girl was"
+  },
+  "24": {
+   "text": "sleeping in an iron receptacle surround-"
+  },
+  "25": {
+   "text": "ed by a grating. She slept in a posture"
+  },
+  "26": {
+   "text": "very convenient for copulating, without"
+  },
+  "27": {
+   "text": "any covering, lying on her back [con-"
+  },
+  "28": {
+   "text": "venient for copulation]. The young"
+  },
+  "29": {
+   "text": "man stripped, took off his clothes, and"
+  },
+  "30": {
+   "text": "then he defecated between her legs,"
+  },
+  "31": {
+   "text": "eased himself copiously under the but-"
+  },
+  "32": {
+   "text": "tocks. He was through with defecating,"
+  },
+  "33": {
+   "text": "then he lay down."
+  },
+  "34": {
+   "text": "Eˊnmen res˙qiˊwkwiᵋ. Eˊnmen pɪl- 10",
+   "native": "Eˊnmen res˙qiˊwkwiᵋ Eˊnmen pɪl",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ᵋ = U+1D4B | ɪ = U+026A"
+  },
+  "35": {
+   "text": "vɪˊntɪ-uˊkkämčɪku ñan ñeˊus˙qät nɪyɪˊl-",
+   "native": "vɪˊntɪ-uˊkkämčɪku ñan ñeˊus˙qät nɪyɪˊl",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308 | č = c+U+030C | ñ = n+U+0303 | ˙ = U+02D9",
+   "as_printed": {
+    "nɪyɪˊlqätqin": "y with its tail, and tq before in, on the scan"
+   },
+   "second": {
+    "90": {
+     "read": "nɪyɪˊl-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "36": {
+   "text": "qätqin, g̣atañapaˊaraʟên. Tañ-qɵiˊmo",
+   "native": "qätqin g̣atañapaˊaraʟên Tañ-qɵiˊmo",
+   "resolved": "ä = a+U+0308 | g̣ = g+U+0323 | ñ = n+U+0303 | ˊ = U+02CA | ʟ = U+029F | ê = e+U+0302 | ɵ = U+0275"
+  },
+  "37": {
+   "text": "nɪyɪˊlqätqin, tɪlv-iniˊrg̣iñkä, naqaˊm",
+   "native": "nɪyɪˊlqätqin tɪlv-iniˊrg̣iñkä naqaˊm",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308 | g̣ = g+U+0323 | ñ = n+U+0303"
+  },
+  "38": {
+   "text": "wuˊrrɪ tañ-qɵiˊmo. Eˊnmen qlaˊulqai",
+   "native": "wuˊrrɪ tañ-qɵiˊmo Eˊnmen qlaˊulqai",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | ɵ = U+0275"
+  },
+  "39": {
+   "text": "kêttuwaˊêᵋ, eviˊrɪt yɪˊnninet, eˊnmen vai 15",
+   "native": "kêttuwaˊêᵋ eviˊrɪt yɪˊnninet eˊnmen vai",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ᵋ = U+1D4B | ɪ = U+026A",
+   "as_printed": {
+    "yɪˊnninet": "two n after the stress, no l, on the scan"
+   },
+   "second": {
+    "55": {
+     "read": "yɪˊnninet,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "40": {
+   "text": "varêutyêˊñkɪ ᴇˊn˙kɪ vai aᵋlaiˊonên, pêr-",
+   "native": "varêutyêˊñkɪ ᴇˊn˙kɪ vai aᵋlaiˊonên pêr",
+   "resolved": "ê = e+U+0302 | ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ᴇ = U+1D07 | ˙ = U+02D9 | ᵋ = U+1D4B"
+  },
+  "41": {
+   "text": "kɪyoˊnên, qɪyeˊʟ̣ɪ-yiˊñkɪ. G̣oq, plɪˊtkuiᵋ,",
+   "native": "kɪyoˊnên qɪyeˊʟ̣ɪ-yiˊñkɪ G̣oq plɪˊtkuiᵋ",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ê = e+U+0302 | ʟ = U+029F | ʟ̣ = ʟ+U+0323 | ñ = n+U+0303 | G̣ = G+U+0323 | ᵋ = U+1D4B"
+  },
+  "42": {
+   "text": "aᵋlaiˊo-plɪˊtkɵnen ŭm, atčaˊtyêᵋ.",
+   "native": "aᵋlaiˊo-plɪˊtkɵnen ŭm atčaˊtyêᵋ",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | ɪ = U+026A | ɵ = U+0275 | ŭ = u+U+0306 | č = c+U+030C | ê = e+U+0302"
+  },
+  "43": {
+   "text": "Oh, then she awoke. Indeed, he"
+  },
+  "44": {
+   "text": "waked her up, gave her a push. Oh,"
+  },
+  "45": {
+   "text": "the girl began to scold: “Who was"
+  },
+  "46": {
+   "text": "here? Who entered here?” — “Be"
+  },
+  "47": {
+   "text": "quiet, you! Indeed, I have defecated"
+  },
+  "48": {
+   "text": "over you. You are a funny one! Oh,"
+  },
+  "49": {
+   "text": "my! have you not slept! You did not"
+  },
+  "50": {
+   "text": "even heed my defecating.”"
+  },
+  "51": {
+   "text": "G̣uq, kɪyeˊwkwɪ, rɪg̣g̣eweˊnnin ŭm",
+   "native": "G̣uq kɪyeˊwkwɪ rɪg̣g̣eweˊnnin ŭm",
+   "resolved": "G̣ = G+U+0323 | ɪ = U+026A | ˊ = U+02CA | g̣ = g+U+0323 | ŭ = u+U+0306",
+   "as_printed": {
+    "kɪyeˊwkwɪ": "a comma follows the ɪ, no raised ᵋ"
+   },
+   "second": {
+    "31": {
+     "read": "kɪyeˊwkwɪ,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "52": {
+   "text": "quˊnum, riluˊnin. O, maraučêtɪñoˊê 20",
+   "native": "quˊnum riluˊnin O maraučêtɪñoˊê",
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ê = e+U+0302 | ɪ = U+026A | ñ = n+U+0303"
+  },
+  "53": {
+   "text": "ñeˊus˙qät: “A-lŭˊmña ñoˊon meˊñin?",
+   "native": "ñeˊus˙qät A-lŭˊmña ñoˊon meˊñin",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ˙ = U+02D9 | ä = a+U+0308 | ŭ = u+U+0306"
+  },
+  "54": {
+   "text": "Meˊñin ñon lŭˊmña g̣aˊʟ̣ɪlên.” — “Equˊ-",
+   "native": "Meˊñin ñon lŭˊmña g̣aˊʟ̣ɪlên Equˊ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ŭ = u+U+0306 | g̣ = g+U+0323 | ʟ = U+029F | ʟ̣ = ʟ+U+0323 | ɪ = U+026A | ê = e+U+0302"
+  },
+  "55": {
+   "text": "likä qatvaˊrkɪn. Eˊnmen rɪpeˊt tênaᵋ-",
+   "native": "likä qatvaˊrkɪn Eˊnmen rɪpeˊt tênaᵋ",
+   "resolved": "ä = a+U+0308 | ˊ = U+02CA | ɪ = U+026A | ê = e+U+0302 | ᵋ = U+1D4B"
+  },
+  "56": {
+   "text": "laiˊokwut. Vêˊnom g̣ɪnaˊn. Tɪteˊñet,",
+   "native": "laiˊokwut Vêˊnom g̣ɪnaˊn Tɪteˊñet",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | g̣ = g+U+0323 | ɪ = U+026A | ñ = n+U+0303"
+  },
+  "57": {
+   "text": "g̣eyɪˊlqät-i-g̣ɪt. Rɪpeˊt g̣eˊmu lɪˊng̣äᵋn 25",
+   "native": "g̣eyɪˊlqät-i-g̣ɪt Rɪpeˊt g̣eˊmu lɪˊng̣äᵋn",
+   "resolved": "g̣ = g+U+0323 | ɪ = U+026A | ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B"
+  },
+  "58": {
+   "text": "aᵋlaioˊurg̣ɪn.”",
+   "native": "aᵋlaioˊurg̣ɪn",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "59": {
+   "text": "What now? He married her [there]."
+  },
+  "60": {
+   "text": "Quite soon she brought forth a child."
+  },
+  "61": {
+   "text": "It was a boy. Her father said, “Take"
+  },
+  "62": {
+   "text": "her to your home. You have a land"
+  },
+  "63": {
+   "text": "of your own. Why, indeed, should I"
+  },
+  "64": {
+   "text": "keep you here? You are a stranger.”"
+  },
+  "65": {
+   "text": "They brought home the herd. And"
+  },
+  "66": {
+   "text": "he divided it into [two] halves, (and"
+  },
+  "67": {
+   "text": "gave one half to the young man.)"
+  },
+  "68": {
+   "text": "Räᵋˊnut ŭm, maˊtanên ᴇˊn˙kɪ. Eˊnmen",
+   "native": "Räᵋˊnut ŭm maˊtanên ᴇˊn˙kɪ Eˊnmen",
+   "resolved": "ä = a+U+0308 | ᵋ = U+1D4B | ˊ = U+02CA | ŭ = u+U+0306 | ê = e+U+0302 | ᴇ = U+1D07 | ˙ = U+02D9 | ɪ = U+026A"
+  },
+  "69": {
+   "text": "ñan peˊʟe kmiñeˊtyiᵋ, eˊur ñiˊnqäi ŭm.",
+   "native": "ñan peˊʟe kmiñeˊtyiᵋ eˊur ñiˊnqäi ŭm",
+   "resolved": "ñ = n+U+0303 | ˊ = U+02CA | ʟ = U+029F | ᵋ = U+1D4B | ä = a+U+0308 | ŭ = u+U+0306",
+   "doubt": {
+    "kmiñeˊtyiᵋ": "the first stroke of the m stands apart from the other two; may be kɪniñeˊtyiᵋ"
+   },
+   "second": {
+    "39": {
+     "read": "eˊʟe kmiñeˊtyiᵋ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "70": {
+   "text": "O, luˊur ᴇʟɪg̣ɪˊyñɪn, “Aˊmᴇn ŭm qan-",
+   "native": "O luˊur ᴇʟɪg̣ɪˊyñɪn Aˊmᴇn ŭm qan",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07 | ʟ = U+029F | ɪ = U+026A | g̣ = g+U+0323 | ñ = n+U+0303 | ŭ = u+U+0306"
+  },
+  "71": {
+   "text": "raˊg̣tatyaᵋn, g̣enuˊte-tuˊrɪ. Miˊñkri, qai- 30",
+   "native": "raˊg̣tatyaᵋn g̣enuˊte-tuˊrɪ Miˊñkri qai",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ᵋ = U+1D4B | ɪ = U+026A | ñ = n+U+0303"
+  },
+  "72": {
+   "text": "loˊkɪm wuˊtku mɪˊntɪ-g̣ɪr, tuˊmg̣inei-g̣ɪt",
+   "native": "loˊkɪm wuˊtku mɪˊntɪ-g̣ɪr tuˊmg̣inei-g̣ɪt",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | g̣ = g+U+0323"
+  },
+  "73": {
+   "text": "qlaˊul-e-g̣ɪt.” Eˊnmen aˊni ñaˊlvŭlɪčhɪn",
+   "native": "qlaˊul-e-g̣ɪt Eˊnmen aˊni ñaˊlvŭlɪčhɪn",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ñ = n+U+0303 | ŭ = u+U+0306 | č = c+U+030C"
+  },
+  "74": {
+   "text": "nanraˊg̣tatyaᵋn. G̣ɪnonêˊtɪ čuwiˊnin.",
+   "native": "nanraˊg̣tatyaᵋn G̣ɪnonêˊtɪ čuwiˊnin",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ᵋ = U+1D4B | G̣ = G+U+0323 | ɪ = U+026A | ê = e+U+0302 | č = c+U+030C",
+   "as_printed": {
+    "G̣ɪnonêˊtɪ": "the stress stands after ê; none between o and n; the small speck before ê is not type"
+   },
+   "second": {
+    "58": {
+     "read": "G̣ɪnonêˊtɪ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "75": {
+   "text": "The young man went with a train"
+  },
+  "76": {
+   "text": "of pack-sledges. They passed near the"
+  },
+  "77": {
+   "text": "G̣āˊnqan muˊulqätyiᵋ. Čit ᴇʟɪg̣ɪqaiˊ-",
+   "native": "G̣āˊnqan muˊulqätyiᵋ Čit ᴇʟɪg̣ɪqaiˊ",
+   "resolved": "G̣ = G+U+0323 | ā = a+U+0304 | ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | Č = C+U+030C | ᴇ = U+1D07 | ʟ = U+029F | ɪ = U+026A | g̣ = g+U+0323"
+  },
+  "78": {
+   "text": "g̣ŭpŭ taˊaᵋt, eˊun uiˊñä, am-palaˊwkun 35",
+   "native": "g̣ŭpŭ taˊaᵋt eˊun uiˊñä am-palaˊwkun",
+   "resolved": "g̣ = g+U+0323 | ŭ = u+U+0306 | ˊ = U+02CA | ᵋ = U+1D4B | ñ = n+U+0303 | ä = a+U+0308"
+  }
+ }
+}

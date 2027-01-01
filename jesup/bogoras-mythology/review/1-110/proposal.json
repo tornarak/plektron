@@ -1,0 +1,424 @@
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:claude-sonnet-5-6",
+ "lines": {
+  "0": {
+   "text": "108"
+  },
+  "1": {
+   "text": "BOGORAS, CHUKCHEE TEXTS."
+  },
+  "2": {
+   "text": "When you (carry me to the funeral-"
+  },
+  "3": {
+   "text": "place, and) leave me there for three"
+  },
+  "4": {
+   "text": "nights, come to visit me after the third"
+  },
+  "5": {
+   "text": "(night).” Indeed he died. They car-"
+  },
+  "6": {
+   "text": "ried him (to the funeral-place)."
+  },
+  "7": {
+   "text": "ᴇʟoˊn treviᵋˊäᵋ. Eˊčhi ñan ñĭroˊkaw",
+   "native": "ᴇʟoˊn treviᵋˊäᵋ Eˊčhi ñan ñĭroˊkaw",
+   "resolved": "ᴇ = U+1D07 | ʟ = U+029F | ˊ = U+02CA | ᵋ = U+1D4B | ä = a+U+0308 | č = c+U+030C | ñ = n+U+0303 | ĭ = i+U+0306",
+   "as_printed": {
+    "treviᵋˊäᵋ": "initial t, clear on the scan",
+    "ñĭroˊkaw": "ends in w, clear on the scan"
+   },
+   "second": {
+    "30": {
+     "read": "treviᵋˊäᵋ.",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "88": {
+     "read": "ñɪ̆roˊkaw",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "8": {
+   "text": "rinenitkɪweˊn˙ñɪtɪk, ñɪroˊk vaiˊ kiˊwkiw,",
+   "native": "rinenitkɪweˊn˙ñɪtɪk ñɪroˊk vaiˊ kiˊwkiw",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303",
+   "note": "a stray wedge-shaped mark stands high between vaiˊ and kiˊwkiw; not keyed",
+   "class": "artifact",
+   "as_printed": {
+    "vaiˊ": "a stress stroke stands after the i"
+   },
+   "second": {
+    "73": {
+     "read": "ɪroˊk vaiˊ ˋkiˊw",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "9": {
+   "text": "qênayoᵋˊtɪk ñɪrokauˊkênak.” G̣oq, qail-",
+   "native": "qênayoᵋˊtɪk ñɪrokauˊkênak G̣oq qail-",
+   "resolved": "ê = e+U+0302 | ᵋ = U+1D4B | ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303 | G̣ = G+U+0323",
+   "as_printed": {
+    "qailhɪnaˊn˙gêt": "no dot under the g, looked at 4x"
+   },
+   "second": {
+    "92": {
+     "read": "G̣oq, qail-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "10": {
+   "text": "hɪnaˊn˙gêt vai viᵋˊiᵋ. Eˊnmen nenleˊäᵋt.",
+   "native": "hɪnaˊn˙gêt vai viᵋˊiᵋ Eˊnmen nenleˊäᵋt",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ˙ = U+02D9 | ê = e+U+0302 | ᵋ = U+1D4B | ä = a+U+0308"
+  },
+  "11": {
+   "text": "Well, what of that? He remained"
+  },
+  "12": {
+   "text": "there for the third night. The sons"
+  },
+  "13": {
+   "text": "returned home. The third night passed."
+  },
+  "14": {
+   "text": "Then several nights also passed. At"
+  },
+  "15": {
+   "text": "last the youngest brother said, “Well,"
+  },
+  "16": {
+   "text": "now, when shall we visit our daddy?”"
+  },
+  "17": {
+   "text": "G̣o, räᵋˊnut ŭm, eˊnmen ñĭroˊkaw 5",
+   "native": "G̣o räᵋˊnut ŭm eˊnmen ñĭroˊkaw",
+   "resolved": "G̣ = G+U+0323 | ä = a+U+0308 | ᵋ = U+1D4B | ˊ = U+02CA | ŭ = u+U+0306 | ñ = n+U+0303 | ĭ = i+U+0306"
+  },
+  "18": {
+   "text": "ᴇˊn˙kɪ kiˊwkwiᵋ, eˊmiʟon raˊg̣tɪaᵋt, ñɪro-",
+   "native": "ᴇˊn˙kɪ kiˊwkwiᵋ eˊmiʟon raˊg̣tɪaᵋt ñɪro-",
+   "resolved": "ᴇ = U+1D07 | ˊ = U+02CA | ˙ = U+02D9 | ɪ = U+026A | ᵋ = U+1D4B | ʟ = U+029F | g̣ = g+U+0323 | ñ = n+U+0303"
+  },
+  "19": {
+   "text": "kauˊkên kiˊwkiw nɪaˊlaqên, qän˙veˊr",
+   "native": "kauˊkên kiˊwkiw nɪaˊlaqên qän˙veˊr",
+   "resolved": "ˊ = U+02CA | ê = e+U+0302 | ɪ = U+026A | ä = a+U+0308 | ˙ = U+02D9"
+  },
+  "20": {
+   "text": "nŭˊmkew kiˊwkiw nineˊlqin, eˊnmen",
+   "native": "nŭˊmkew kiˊwkiw nineˊlqin eˊnmen",
+   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA"
+  },
+  "21": {
+   "text": "qän˙veˊr ᴇnqaˊn ɪnan-ᴇʟaˊnyota niˊw-",
+   "native": "qän˙veˊr ᴇnqaˊn ɪnan-ᴇʟaˊnyota niˊw-",
+   "resolved": "ä = a+U+0308 | ˙ = U+02D9 | ˊ = U+02CA | ᴇ = U+1D07 | ɪ = U+026A | ʟ = U+029F"
+  },
+  "22": {
+   "text": "kwäᵋn: “Emɪloˊn ŭm, tiˊtᴇ-m aˊtᴇ mraˊ- 10",
+   "native": "kwäᵋn Emɪloˊn ŭm tiˊtᴇ-m aˊtᴇ mraˊ-",
+   "resolved": "ä = a+U+0308 | ᵋ = U+1D4B | ɪ = U+026A | ˊ = U+02CA | ŭ = u+U+0306 | ᴇ = U+1D07",
+   "as_printed": {
+    "Emɪloˊn": "capital E, small capital i, l, stress after o"
+   },
+   "second": {
+    "28": {
+     "read": "“Emɪloˊn",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "23": {
+   "text": "yoᵋñɪn?”",
+   "native": "yoᵋñɪn",
+   "resolved": "ᵋ = U+1D4B | ñ = n+U+0303 | ɪ = U+026A"
+  },
+  "24": {
+   "text": "The older ones said, “Oh, he is of"
+  },
+  "25": {
+   "text": "no use, since he is dead. Why should"
+  },
+  "26": {
+   "text": "we visit him?” Then (the youngest"
+  },
+  "27": {
+   "text": "son) visited (the grave) secretly. When"
+  },
+  "28": {
+   "text": "he came to the place, it was like a"
+  },
+  "29": {
+   "text": "house of the dead one, but in reality"
+  },
+  "30": {
+   "text": "it was only the funeral-circle of stones.¹"
+  },
+  "31": {
+   "text": "Iˊwkwäᵋt ᴇn˙ñoˊt ɪnpɪyaˊnvɪt: “G̣o,",
+   "native": "Iˊwkwäᵋt ᴇn˙ñoˊt ɪnpɪyaˊnvɪt G̣o",
+   "resolved": "ˊ = U+02CA | ä = a+U+0308 | ᵋ = U+1D4B | ᴇ = U+1D07 | ˙ = U+02D9 | ñ = n+U+0303 | ɪ = U+026A | G̣ = G+U+0323"
+  },
+  "32": {
+   "text": "raqalqaˊlčɪñɪn ñot, čeˊñet vêᵋˊlɪčhɪn, iaˊm",
+   "native": "raqalqaˊlčɪñɪn ñot čeˊñet vêᵋˊlɪčhɪn iaˊm",
+   "resolved": "ˊ = U+02CA | č = c+U+030C | ɪ = U+026A | ñ = n+U+0303 | ê = e+U+0302 | ᵋ = U+1D4B"
+  },
+  "33": {
+   "text": "mɪnyoᵋˊaᵋn?” Eˊnmen vai vɪˊn˙vɪ ñan",
+   "native": "mɪnyoᵋˊaᵋn Eˊnmen vai vɪˊn˙vɪ ñan",
+   "resolved": "ɪ = U+026A | ᵋ = U+1D4B | ˊ = U+02CA | ˙ = U+02D9 | ñ = n+U+0303",
+   "as_printed": {
+    "vɪˊn˙vɪ": "both vowels are the barred small capital i, no dot"
+   },
+   "second": {
+    "78": {
+     "read": "vɪˊn˙vɪ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "34": {
+   "text": "yoᵋˊnên. G̣uq, eˊnmen eˊun nŭpkiči- 15",
+   "native": "yoᵋˊnên G̣uq eˊnmen eˊun nŭpkiči-",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | ê = e+U+0302 | G̣ = G+U+0323 | ŭ = u+U+0306 | č = c+U+030C"
+  },
+  "35": {
+   "text": "kiuˊqin, luˊur eˊnmen yaraˊqai ᴇnqaˊn",
+   "native": "kiuˊqin luˊur eˊnmen yaraˊqai ᴇnqaˊn",
+   "resolved": "ˊ = U+02CA | ᴇ = U+1D07"
+  },
+  "36": {
+   "text": "viᵋˊlin, qäʟiˊi palaˊwkun yaraˊñɪ, wuˊ-",
+   "native": "viᵋˊlin qäʟiˊi palaˊwkun yaraˊñɪ wuˊ-",
+   "resolved": "ᵋ = U+1D4B | ˊ = U+02CA | ä = a+U+0308 | ʟ = U+029F | ñ = n+U+0303 | ɪ = U+026A",
+   "as_printed": {
+    "viᵋˊlin": "the last vowel is a dotted i"
+   },
+   "second": {
+    "9": {
+     "read": "viᵋˊlin,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "37": {
+   "text": "kwulhɪn luˊur.",
+   "native": "kwulhɪn luˊur",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA"
+  },
+  "38": {
+   "text": "“Oh, you have come?” — “Yes!” —"
+  },
+  "39": {
+   "text": "“Aha! and where are your companions?"
+  },
+  "40": {
+   "text": "Everything is well with them?” — “Yes,"
+  },
+  "41": {
+   "text": "everything is well with them. However,"
+  },
+  "42": {
+   "text": "they said, ‘That one is of no use. He"
+  },
+  "43": {
+   "text": "is dead. Why should we visit him,"
+  },
+  "44": {
+   "text": "then?’” — “Did they (say so)? Oh,"
+  },
+  "45": {
+   "text": "then you must go and look for a bride."
+  },
+  "46": {
+   "text": "Where will you live? Where will you"
+  },
+  "47": {
+   "text": "have a household? You cannot live"
+  },
+  "48": {
+   "text": "with me. I am of no use, either."
+  },
+  "49": {
+   "text": "And also with your brothers you must"
+  },
+  "50": {
+   "text": "not stay, since your brothers are such"
+  },
+  "51": {
+   "text": "(bad) ones.”"
+  },
+  "52": {
+   "text": "“G̣o, yeˊtɪ?” — “ɪ.” — “Eeiˊ, eˊmi-m",
+   "native": "G̣o yeˊtɪ ɪ Eeiˊ eˊmi-m",
+   "resolved": "G̣ = G+U+0323 | ˊ = U+02CA | ɪ = U+026A",
+   "as_printed": {
+    "Eeiˊ": "E, e, dotted i and stress",
+    "eˊmi-m": "hyphen printed between i and m"
+   },
+   "second": {
+    "71": {
+     "read": "“Eeiˊ,",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "91": {
+     "read": "eˊmi-m",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "53": {
+   "text": "tuˊmg̣ɪt? Qaiˊvᴇ nɪmeˊlqinet?” — “ɪ, 20",
+   "native": "tuˊmg̣ɪt Qaiˊvᴇ nɪmeˊlqinet ɪ",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ɪ = U+026A | ᴇ = U+1D07"
+  },
+  "54": {
+   "text": "nɪmeˊlqinet ŭm qaiˊvᴇ, naqaˊm niˊuqinet,",
+   "native": "nɪmeˊlqinet ŭm qaiˊvᴇ naqaˊm niˊuqinet",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ŭ = u+U+0306 | ᴇ = U+1D07"
+  },
+  "55": {
+   "text": "‘ᴇʟoˊn ŭm êˊtɪm, raqalqalčɪñɪn ŭm",
+   "native": "ᴇʟoˊn ŭm êˊtɪm raqalqalčɪñɪn ŭm",
+   "resolved": "ᴇ = U+1D07 | ʟ = U+029F | ˊ = U+02CA | ŭ = u+U+0306 | ê = e+U+0302 | ɪ = U+026A | č = c+U+030C | ñ = n+U+0303"
+  },
+  "56": {
+   "text": "vêᵋˊlɪčhɪn, iaˊm mɪnyoᵋˊaᵋn?’” — “Eˊwɪ,",
+   "native": "vêᵋˊlɪčhɪn iaˊm mɪnyoᵋˊaᵋn Eˊwɪ",
+   "resolved": "ê = e+U+0302 | ᵋ = U+1D4B | ˊ = U+02CA | ɪ = U+026A | č = c+U+030C",
+   "as_printed": {
+    "Eˊwɪ": "the middle letter is w"
+   },
+   "second": {
+    "92": {
+     "read": "” — “Eˊwɪ,",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "57": {
+   "text": "g̣ɪk, aˊmᴇn ŭm g̣ɪt qäñeund˙uˊs˙qiwkwiᵋ.",
+   "native": "g̣ɪk aˊmᴇn ŭm g̣ɪt qäñeund˙uˊs˙qiwkwiᵋ",
+   "resolved": "g̣ = g+U+0323 | ɪ = U+026A | ˊ = U+02CA | ᴇ = U+1D07 | ŭ = u+U+0306 | ä = a+U+0308 | ñ = n+U+0303 | ˙ = U+02D9 | ᵋ = U+1D4B"
+  },
+  "58": {
+   "text": "Miˊñkɪ-m raˊtvaaᵋ, miˊñkɪ-m rêtɪnvaˊtyaᵋ? 25",
+   "native": "Miˊñkɪ-m raˊtvaaᵋ miˊñkɪ-m rêtɪnvaˊtyaᵋ",
+   "resolved": "ˊ = U+02CA | ñ = n+U+0303 | ɪ = U+026A | ᵋ = U+1D4B | ê = e+U+0302",
+   "as_printed": {
+    "Miˊñkɪ-m": "small capital i and hyphen before m"
+   },
+   "second": {
+    "9": {
+     "read": "Miˊñkɪ-m raˊ",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "59": {
+   "text": "ᴇnřaq ŭm čaˊmam g̣ŭmuˊg̣ raˊtvaaᵋ.",
+   "native": "ᴇnřaq ŭm čaˊmam g̣ŭmuˊg̣ raˊtvaaᵋ",
+   "resolved": "ᴇ = U+1D07 | ř = r+U+030C | ŭ = u+U+0306 | č = c+U+030C | ˊ = U+02CA | g̣ = g+U+0323 | ᵋ = U+1D4B"
+  },
+  "60": {
+   "text": "G̣äᵋqäreiˊ-gŭm gŭm. E, ᴇnřaˊq yiˊče-",
+   "native": "G̣äᵋqäreiˊ-gŭm gŭm E ᴇnřaˊq yiˊče-",
+   "resolved": "G̣ = G+U+0323 | ä = a+U+0308 | ᵋ = U+1D4B | ˊ = U+02CA | ŭ = u+U+0306 | ᴇ = U+1D07 | ř = r+U+030C | č = c+U+030C"
+  },
+  "61": {
+   "text": "mit-tuˊmɪk čaˊmam raˊtvaaᵋ. ᴇn˙qaˊm",
+   "native": "mit-tuˊmɪk čaˊmam raˊtvaaᵋ ᴇn˙qaˊm",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | č = c+U+030C | ᵋ = U+1D4B | ᴇ = U+1D07 | ˙ = U+02D9"
+  },
+  "62": {
+   "text": "ŭm yiˊčemit-tuˊmg̣ɪt ᴇn˙ñiˊn˙ vayaˊarkɪt.”",
+   "native": "ŭm yiˊčemit-tuˊmg̣ɪt ᴇn˙ñiˊn˙ vayaˊarkɪt",
+   "resolved": "ŭ = u+U+0306 | ˊ = U+02CA | č = c+U+030C | g̣ = g+U+0323 | ɪ = U+026A | ᴇ = U+1D07 | ˙ = U+02D9 | ñ = n+U+0303"
+  },
+  "63": {
+   "text": "“All right! Still I shall not suc-"
+  },
+  "64": {
+   "text": "ceed.” — “Oh, you must sue for the"
+  },
+  "65": {
+   "text": "hand of the girl of the Upper People.”"
+  },
+  "66": {
+   "text": "He called [windward] towards the east,"
+  },
+  "67": {
+   "text": "and, lo! iron-footed reindeer came"
+  },
+  "68": {
+   "text": "at his call. They had iron hoofs."
+  },
+  "69": {
+   "text": "These (the young man) attached to his"
+  },
+  "70": {
+   "text": "sledge and went upwards. He climbed"
+  },
+  "71": {
+   "text": "“Eg̣eiˊ. Êˊwkurg̣a čaˊmam.” — “G̣ɪ, 30",
+   "native": "Eg̣eiˊ Êˊwkurg̣a čaˊmam G̣ɪ",
+   "resolved": "g̣ = g+U+0323 | ˊ = U+02CA | Ê = E+U+0302 | č = c+U+030C | G̣ = G+U+0323 | ɪ = U+026A"
+  },
+  "72": {
+   "text": "G̣ɪrg̣oˊlkên ñeˊus˙qät qäñeund˙uˊs˙qiw-",
+   "native": "G̣ɪrg̣oˊlkên ñeˊus˙qät qäñeund˙uˊs˙qiw-",
+   "resolved": "G̣ = G+U+0323 | ɪ = U+026A | g̣ = g+U+0323 | ˊ = U+02CA | ê = e+U+0302 | ñ = n+U+0303 | ˙ = U+02D9 | ä = a+U+0308"
+  },
+  "73": {
+   "text": "kun.” Eˊnmen aiˊg̣êpŭ eiñeˊutkuiᵋ; g̣oq,",
+   "native": "kun Eˊnmen aiˊg̣êpŭ eiñeˊutkuiᵋ g̣oq",
+   "resolved": "ˊ = U+02CA | g̣ = g+U+0323 | ê = e+U+0302 | ŭ = u+U+0306 | ñ = n+U+0303 | ᵋ = U+1D4B"
+  },
+  "74": {
+   "text": "luˊur pɪlvɪˊntɪ-yaiˊpɪlɪt qaˊat yeˊtyäᵋt,",
+   "native": "luˊur pɪlvɪˊntɪ-yaiˊpɪlɪt qaˊat yeˊtyäᵋt",
+   "resolved": "ˊ = U+02CA | ɪ = U+026A | ä = a+U+0308 | ᵋ = U+1D4B"
+  },
+  "75": {
+   "text": "pɪlvɪˊntɪ-yaipiˊyñɪt, g̣oq, ᴇnqaˊnat kɪleˊn-",
+   "native": "pɪlvɪˊntɪ-yaipiˊyñɪt g̣oq ᴇnqaˊnat kɪleˊn-",
+   "resolved": "ɪ = U+026A | ˊ = U+02CA | ñ = n+U+0303 | g̣ = g+U+0323 | ᴇ = U+1D07"
+  },
+  "76": {
+   "text": "ninet liˊen˙, ewkweˊtyiᵋ g̣ɪrg̣olaˊg̣tɪ. Kɪt- 35",
+   "native": "ninet liˊen˙ ewkweˊtyiᵋ g̣ɪrg̣olaˊg̣tɪ Kɪt-",
+   "resolved": "ˊ = U+02CA | ˙ = U+02D9 | ᵋ = U+1D4B | g̣ = g+U+0323 | ɪ = U+026A"
+  },
+  "77": {
+   "text": "ᴇnnêˊn vaˊlɪn ᴇnqaˊn ênmɪˊyñɪn ninet-",
+   "native": "ᴇnnêˊn vaˊlɪn ᴇnqaˊn ênmɪˊyñɪn ninet-",
+   "resolved": "ᴇ = U+1D07 | ê = e+U+0302 | ˊ = U+02CA | ɪ = U+026A | ñ = n+U+0303",
+   "as_printed": {
+    "ᴇnnêˊn": "a roof stands over the e",
+    "ninet": "n, i, n, e, t, then the line-end hyphen"
+   },
+   "second": {
+    "8": {
+     "read": "ᴇnnêˊn",
+     "by": "model:claude-sonnet-5-6"
+    },
+    "90": {
+     "read": "ninet-",
+     "by": "model:claude-sonnet-5-6"
+    }
+   }
+  },
+  "78": {
+   "text": "¹ Compare Vol. VII of this series, p. 526."
+  }
+ }
+}
