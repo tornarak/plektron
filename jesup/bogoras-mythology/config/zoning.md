@@ -57,3 +57,8 @@ texts the same way.
   `Chukchee Tales.` are titles, each a `MainZone-Other` band of its own.
 - On 1-066 and 1-129 the machine cut the rows of gloss into pieces: box each row whole and drop the
   other numbers on it.
+
+## Settled in review
+
+- The heading *Free Translation.* under a tale's title is a `MainZone-Other` band of its
+  own. (the editor, 2027-01-01)

@@ -84,8 +84,8 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
 - **A number in the margin beside a short row** can fall outside the line's box: 1-035, 1-053, 1-129. `lines box` widens it.
 - **Zones, the whole book** (2027-01-01): all 193 text pages reviewed by DeepSeek for $2.26, none failed. The coordinator looked at
   every page, the thirty it left alone too. Put right by hand: an empty band on 1-029 and 1-057, a title cut in half on 1-149 and
-  1-151, and a number or a mark outside its line on 1-007, 1-018, 1-035, 1-041, 1-053. `zones check` and `zones doubts` are clean but
-  for one question of the whole book: is *Free Translation.* under a tale's title (1-044) a band of its own? It is zoned as one.
+  1-151, and a number or a mark outside its line on 1-007, 1-018, 1-035, 1-041, 1-053. `zones check` and `zones doubts` are clean.
+  *Free Translation.* under a tale's title (1-044) is a band of its own (the editor, 2027-01-01).
 - **A breve stands on `e`, `ᴇ` and `a` here** (the editor, 2027-01-01; `config/keying.json`), nearly always on the `ᴇ` of `-kᴇ̆l-`. It was put into
   37 words on 21 pages; the 19 that were held for it went in, and 1-138 waits with its batch. 1-064 line 18 is corrected, `euˊrrekĕlin`.
 - **The pause mark `'` is allowed between two vowels** in this book (the editor, 2027-01-01), and alone as the sign: 1-006. Beside a consonant
@@ -99,7 +99,8 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
 
 ## Waiting on the editor
 
-- The header's publication details, a model's reading of the cover and the Contents.
+- **The header's publication details**, `#llm`: each set beside the cover again on 2027-01-01 and right. "Volume XII, Part I" of the Memoirs is
+  not on the cover; it is from the volume's own title page, bound with *The Eskimo of Siberia* (its scans 1-005, 1-007). The editor's yes makes them `#ed`.
 - **1-085 line 45**: the stroke before `Teiuˊäᵋk` is the broken arm of the T, not a stress.
 - **The sixth batch, 1-086 to 1-101**: one dot missed, 1-101 line 67 `g̣eu`, put right before it went in.
 - **Every mark tested against the scan by its shape** (2027-01-01, the 116 pages read, by a program that knows neither the draft nor the
