@@ -299,12 +299,17 @@
     <langUsage>
       <language ident="en">English — the text as printed.</language>
       <language ident="la">Latin, in the names of animals and plants.</language>
+      <language ident="de">German, in quoted words, titles and citations.</language>
       <language ident="blc">Nuxalk (the book's "Bella Coola"). Tier-1: keyed character by character,
         never normalized, always carrying a rank in @resp.</language>
       <language ident="thp">Nlaka'pamux (the book's "Thompson"). Tier-1, as above.</language>
       <language ident="hai">Haida. Tier-1, as above.</language>
       <language ident="tsi">Tsimshian. Tier-1, as above.</language>
       <language ident="lil">St'át'imcets (the book's "Lillooet"). Tier-1, as above.</language>
+      <language ident="kwk">Kwak'wala (the book's "Kwakiutl"). Tier-1, as above.</language>
+      <language ident="tli">Tlingit. Tier-1, as above.</language>
+      <language ident="oka">Okanagan (the book's "Okanagon"). Tier-1, as above.</language>
+      <language ident="shs">Secwepemctsín (the book's "Shuswap"). Tier-1, as above.</language>
     </langUsage>
   </profileDesc>
   <revisionDesc>

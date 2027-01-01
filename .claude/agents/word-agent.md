@@ -15,7 +15,8 @@ hooks:
 
 **The prompt names the book's root**, `jesup/bogoras-chukchee` for *The Chukchee*,
 `jesup/bogoras-materials` for the 1900 *Materials*, `jesup/bogoras-eskimo` for *The Eskimo of
-Siberia*, `jesup/jochelson-koryak` for *The Koryak*. Every `harness` command takes it as
+Siberia*, `jesup/jochelson-koryak` for *The Koryak*,
+`jesup/boas-jesup-i` for the first volume of the Jesup Expedition. Every `harness` command takes it as
 `--root`, spelled out each time; the commands below show the first. For every book but the
 first, read the section of its name before you begin: it changes some of what stands before it.
 
@@ -140,6 +141,8 @@ A Russian word in Latin letters is `ru`, a binomial `la`. Codes (`harness/langs.
 | `ypk-x-spirit` | Yupik, the spirits' words | | `ike` | Eastern Canadian Inuktitut ("Labrador") |
 | `blc` | Nuxalk ("Bella Coola") | | `hai` | Haida |
 | `thp` | Nlaka’pamux ("Thompson") | | `tsi` | Tsimshian |
+| `kwk` | Kwak’wala ("Kwakiutl") | | `oka` | Okanagan ("Okanagon") |
+| `shs` | Secwepemctsín ("Shuswap") | | | |
 | `lil` | St’át’imcets ("Lillooet") | | `ykg` | Tundra Yukaghir |
 | `tli` | Tlingit | | `ain` | Ainu |
 | `txc` | Tsetsaut | | `bua` | Buryat |
@@ -558,6 +561,29 @@ Chukchee is turned round here too: an unmarked form is `kpy`**, a name, a term, 
   Chukchee plural. That is no licence to tag a form: the book must show it of that word, as above.
 - **_The Chukchee_ and the *Materials* often have the word**: look at `elsewhere`. A cognate the two
   peoples say differently is two words; `same_as` is for one word, printed in both books.
+
+# *The Jesup North Pacific Expedition*, Volume I
+
+`jesup/boas-jesup-i`, 1898–1900: six parts, and **which people a part is about says whose an unmarked
+form is**. Chukchee is none of its languages. The codes are `blc` Bella Coola, `thp` Thompson, `hai`
+Haida, `tsi` Tsimshian, `tli` Tlingit, `kwk` Kwakiutl, `lil` Lillooet, `oka` Okanagon, `shs` Shuswap.
+
+- **Part I, Boas's facial paintings** (pages `1-`): Haida, Tsimshian and Tlingit words side by side, so
+  each needs its line. A plate's entry says who used the painting and, in parentheses, which chief or
+  village it was had from: a family or a clan is its people's, "of the Stakinqoan of the Tlingit" is `tli`.
+  Most of the paintings were had from a Haida chief from Masset (1-028), and a name with no people beside it
+  is `hai` on that.
+- **Part II, the Bella Coola** (`2-`): an unmarked form is `blc`. Boas sets Kwakiutl words beside them,
+  and says so ("a Kwakiutl word meaning", "(Kwakiutl, mē)"), most of them on 2-094 to 2-104: those are `kwk`.
+  A name he only calls "of Kwakiutl origin" is the Bella Coola's own by now, `blc`, and the origin goes in
+  `description`.
+- **Parts III and VI, Smith's archæology** (`3-`, `6-`): few words, each with its people.
+- **Part IV, Teit's Thompson** (`4-`), **and Part V, Farrand's basketry** (`5-`): an unmarked form is `thp`. What
+  the Lillooet, Okanagon or Shuswap call a thing is theirs. A village in Teit's lists, 4-009 to 4-022, has
+  its meaning after it in parentheses and quotes: that is its `gloss`. "Meaning doubtful" is none.
+- **A people with no code is `und`**, named in the note: the Heiltsuk, the Chilcotin, the Quinault, the
+  Stuwix of the Nicola valley (4-016).
+- **The letters of the key, 1-026, are `none`.** A plant's or a beast's name in italics is `la`.
 
 # What you never do
 
