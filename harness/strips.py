@@ -10,8 +10,10 @@ is a letter or two of the word; it serves where the gaps do not tell, on a wider
 """
 from __future__ import annotations
 
+import fcntl
 import hashlib
 import json
+import os
 import re
 import unicodedata
 from pathlib import Path
@@ -330,13 +332,22 @@ def record(ref: str, root: Path, at: str, read: str, by: str) -> None:
         return
     line, where = at.split("@")
     path = proposal_path(ref, root)
-    src = path.read_text(encoding="utf-8")
-    data = json.loads(src)
-    rec = data["lines"][line]
-    before = dict(rec.get("second") or {})
-    rec["second"] = {**before, where: {"read": read, "by": by}}
-    _write_json(path, data, src, {"by": "reading blind", "field": "second", "edits": [
-        {"line": line, "from": before or None, "to": rec["second"]}]})
+    # Read and written under one lock: an agent sends its 25 answers at once, and of two that
+    # each read the file before the other wrote, the first was lost (2-033 of Jesup Volume I).
+    # On the blind folder, since the file itself is replaced at each write.
+    blind_dir(ref, root).mkdir(parents=True, exist_ok=True)
+    fd = os.open(blind_dir(ref, root), os.O_RDONLY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        src = path.read_text(encoding="utf-8")
+        data = json.loads(src)
+        rec = data["lines"][line]
+        before = dict(rec.get("second") or {})
+        rec["second"] = {**before, where: {"read": read, "by": by}}
+        _write_json(path, data, src, {"by": "reading blind", "field": "second", "edits": [
+            {"line": line, "from": before or None, "to": rec["second"]}]})
+    finally:
+        os.close(fd)
 
 
 def prompt(ref: str, root: Path, words: list[dict], sheets: list[Path]) -> str:

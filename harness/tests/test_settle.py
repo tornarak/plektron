@@ -247,3 +247,18 @@ def test_a_heading_in_capitals_names_its_plain_capitals_too(book):
     rec = {"text": nfd("TRADITION OF NUSĒˊÊX."), "resolved": "x"}
     S.follow(rec, [("a", "b")], root)
     assert set(_notation_codepoints(rec["text"], rules(root))) <= _stated_codepoints(rec["resolved"])
+
+
+def test_answers_that_come_at_once_all_stand(book):
+    """An agent sends its 25 in one go, each a program of its own."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    from harness import strips
+    root, page = book
+    words = [f"w{i:02d}a" for i in range(24)]
+    page(A, (" ".join(words), " ".join(w[:-1] + "e" for w in words)))
+    S.marks([A], root, commit=True)
+    places = [w["place"] for w in strips.kept(A, root)]
+    with ThreadPoolExecutor(12) as pool:
+        list(pool.map(lambda at: strips.record(A, root, at, "seen", "model:b"), places))
+    assert {f"0@{k}" for k in line(root, 0)["second"]} == set(places)
