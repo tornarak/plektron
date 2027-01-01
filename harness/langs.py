@@ -60,6 +60,10 @@ LANGS: dict[str, str] = {
     "lil": "St’át’imcets (the book's “Lillooet”)",
     "hai": "Haida",
     "tsi": "Tsimshian",
+    # Their neighbours, by a few words or names each (the editor, 2027-01-01); Tlingit is below.
+    "kwk": "Kwak’wala (the book's “Kwakiutl”)",
+    "oka": "Okanagan (the book's “Okanagon”)",
+    "shs": "Secwepemctsín (the book's “Shuswap”)",
     # Peoples *The Koryak* compares, each by a word or a name or two (the editor, 2027-01-01).
     # `syd` is a family's code: the book says "the Samoyed" and no more.
     "ain": "Ainu",

@@ -1,7 +1,7 @@
 {
   "stem": "jesup-i",
-  "prose_langs": ["en", "la"],
-  "native_langs": ["blc", "thp", "hai", "tsi", "lil"],
+  "prose_langs": ["en", "la", "de"],
+  "native_langs": ["blc", "thp", "hai", "tsi", "lil", "kwk", "tli", "oka", "shs"],
   "dpi": 600,
   "parts": [
     {"n": 1, "pdf": "M02Pt01"},
