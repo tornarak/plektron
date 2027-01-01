@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-208.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-208.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-208" HPOS="1373" VPOS="1317" WIDTH="3558" HEIGHT="5278"><TextLine ID="mz_4-208_l1" HPOS="1408" VPOS="1317" WIDTH="225" HEIGHT="134" BASELINE="1408 1404 1633 1404" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1490 1317 1486 1317 1438 1330 1408 1391 1408 1404 1408 1451 1633 1425 1633 1404 1633 1347 1495 1317 1490 1317"/>
+                        </Shape>
+                        <String CONTENT="366"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l2" HPOS="1854" VPOS="1339" WIDTH="2648" HEIGHT="112" BASELINE="1859 1417 4502 1408" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1859 1417 1859 1451 4498 1443 4502 1408 4489 1339 1854 1343 1859 1417"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l3" HPOS="1382" VPOS="1573" WIDTH="3549" HEIGHT="121" BASELINE="1386 1659 4931 1646" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1386 1659 1386 1694 4927 1681 4931 1646 4923 1586 1408 1573 1404 1573 1399 1573 1395 1573 1395 1577 1382 1586 1386 1659"/>
+                        </Shape>
+                        <String CONTENT="introduction of whiskey, stoves, dishes, flour, sugar, etc. One instance related is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l4" HPOS="1386" VPOS="1689" WIDTH="3545" HEIGHT="122" BASELINE="1391 1776 4931 1763" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 1776 1391 1811 4927 1798 4931 1763 4923 1702 1443 1689 1438 1689 1434 1689 1386 1707 1391 1776"/>
+                        </Shape>
+                        <String CONTENT="that of a Lower Thompson chief, called Pêˊlak, who travelled through the tribe"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l5" HPOS="1386" VPOS="1802" WIDTH="3545" HEIGHT="121" BASELINE="1391 1893 4931 1876" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 1893 1391 1923 4927 1910 4931 1876 4923 1819 3159 1802 3155 1802 3150 1802 3090 1824 2639 1806 2634 1806 2266 1828 1412 1811 1408 1811 1404 1811 1399 1811 1399 1815 1386 1824 1391 1893"/>
+                        </Shape>
+                        <String CONTENT="forty years or more ago, and foretold the coming of the white settlers and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l6" HPOS="1386" VPOS="1915" WIDTH="3541" HEIGHT="139" BASELINE="1391 2014 4927 1997" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 2014 1391 2054 4923 2027 4927 1997 4918 1936 4173 1915 4169 1915 4008 1936 2435 1923 2431 1923 1386 1949 1391 2014"/>
+                        </Shape>
+                        <String CONTENT="great changes that would take place, even going into minute details. He also"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l7" HPOS="1386" VPOS="2040" WIDTH="3541" HEIGHT="113" BASELINE="1391 2127 4927 2114" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 2127 1391 2153 4923 2145 4927 2114 4918 2054 1490 2040 1486 2040 1386 2062 1391 2127"/>
+                        </Shape>
+                        <String CONTENT="told the Indians that they would “die out like fire” on the appearance of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l8" HPOS="1386" VPOS="2149" WIDTH="3541" HEIGHT="126" BASELINE="1391 2240 4927 2227" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 2240 1391 2275 4923 2262 4927 2227 4918 2171 3770 2149 3766 2149 3631 2171 1469 2158 1464 2158 1460 2158 1386 2179 1391 2240"/>
+                        </Shape>
+                        <String CONTENT="whites; in other words, that they were doomed to extinction. It seems that he"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l9" HPOS="1382" VPOS="2270" WIDTH="3541" HEIGHT="117" BASELINE="1386 2353 4923 2344" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1386 2353 1386 2387 4918 2379 4923 2344 4914 2288 1456 2270 1451 2270 1447 2270 1382 2288 1386 2353"/>
+                        </Shape>
+                        <String CONTENT="obtained his information from employees of the Hudson Bay Company whom"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l10" HPOS="1382" VPOS="2379" WIDTH="3541" HEIGHT="130" BASELINE="1386 2474 4923 2457" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1386 2474 1386 2509 4918 2496 4923 2457 4914 2400 4039 2379 4034 2379 4030 2379 3974 2405 1382 2405 1386 2474"/>
+                        </Shape>
+                        <String CONTENT="he had met. Pêˊlak was also a worker of miracles, for near Thompson Siding he"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l11" HPOS="1382" VPOS="2500" WIDTH="3545" HEIGHT="139" BASELINE="1386 2591 4927 2578" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1386 2591 1386 2639 4923 2613 4927 2578 4914 2500 1382 2526 1386 2591"/>
+                        </Shape>
+                        <String CONTENT="put some fish-bones into the river, and turned them into salmon. Great crowds of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l12" HPOS="1386" VPOS="2617" WIDTH="3537" HEIGHT="121" BASELINE="1391 2704 4923 2695" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 2704 1391 2738 4918 2730 4923 2695 4914 2639 3155 2617 3150 2617 3146 2617 3077 2643 1386 2643 1391 2704"/>
+                        </Shape>
+                        <String CONTENT="Upper Thompsons went to Thompson Siding to see him and to hear him speak."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l13" HPOS="1577" VPOS="2743" WIDTH="3346" HEIGHT="117" BASELINE="1581 2825 4923 2808" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1581 2825 1581 2860 4918 2842 4923 2808 4910 2743 1577 2756 1581 2825"/>
+                        </Shape>
+                        <String CONTENT="In the last fifteen or twenty years, three prophets of this kind have appeared"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l14" HPOS="1373" VPOS="2860" WIDTH="3550" HEIGHT="112" BASELINE="1378 2942 4923 2925" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 2942 1378 2972 4918 2959 4923 2925 4910 2860 1373 2873 1378 2942"/>
+                        </Shape>
+                        <String CONTENT="among the tribe. One was a man from the Fraser Delta, who talked through an"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l15" HPOS="1378" VPOS="2977" WIDTH="3549" HEIGHT="112" BASELINE="1382 3055 4927 3042" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 3055 1382 3089 4923 3076 4927 3042 4914 2977 1378 2985 1382 3055"/>
+                        </Shape>
+                        <String CONTENT="interpreter, and travelled as far east as Lytton. He prayed a great deal, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l16" HPOS="1373" VPOS="3072" WIDTH="3554" HEIGHT="143" BASELINE="1378 3176 4927 3159" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 3176 1378 3215 4923 3189 4927 3159 4918 3098 4784 3072 4780 3072 4680 3094 4650 3072 4645 3072 4641 3072 4637 3072 4632 3072 4576 3094 4546 3072 4541 3072 4537 3072 4533 3072 4364 3094 4320 3072 4316 3072 4312 3072 4182 3094 4056 3072 4052 3072 4047 3072 4043 3072 4013 3098 3774 3076 3770 3076 3766 3076 3709 3098 3653 3076 3649 3076 3644 3076 3640 3076 3636 3076 3605 3102 3272 3102 3150 3076 3146 3076 3142 3076 3137 3076 3098 3102 3020 3081 3016 3081 3012 3081 2756 3102 2721 3081 2717 3081 2713 3081 2478 3081 2474 3081 2470 3081 2392 3102 2266 3081 2262 3081 2257 3081 2184 3107 2110 3085 2106 3085 2101 3085 1880 3107 1846 3085 1841 3085 1837 3085 1542 3085 1538 3085 1373 3111 1378 3176"/>
+                        </Shape>
+                        <String CONTENT="performed sleight-of-hand tricks. The Thompson Indians claim that their sha-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l17" HPOS="1378" VPOS="3193" WIDTH="3536" HEIGHT="130" BASELINE="1382 3289 4914 3280" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 3289 1382 3319 4905 3323 4914 3280 4905 3219 4602 3193 4598 3193 4359 3215 4307 3193 4303 3193 4299 3193 4195 3215 4147 3193 4143 3193 4138 3193 3883 3215 3835 3193 3831 3193 3826 3193 3822 3193 3766 3215 3705 3193 3701 3193 3696 3193 3692 3193 3688 3193 3657 3219 3358 3219 3237 3193 3233 3193 3007 3219 2921 3198 2916 3198 2912 3198 2370 3219 2322 3198 2318 3198 2314 3198 2309 3198 2305 3198 2279 3219 2158 3198 2153 3198 2149 3198 2088 3219 1651 3198 1646 3198 1378 3224 1382 3289"/>
+                        </Shape>
+                        <String CONTENT="mans killed him, for he died shortly after his return home to the Lower Fraser."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l18" HPOS="1382" VPOS="3315" WIDTH="3545" HEIGHT="121" BASELINE="1386 3405 4927 3392" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1386 3405 1386 3436 4923 3423 4927 3392 4918 3332 2565 3315 2561 3315 2556 3315 2491 3336 1425 3319 1421 3319 1417 3319 1412 3319 1382 3332 1386 3405"/>
+                        </Shape>
+                        <String CONTENT="Another was a woman belonging to Nicola, who professed to have been in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l19" HPOS="1378" VPOS="3440" WIDTH="3549" HEIGHT="108" BASELINE="1382 3518 4927 3509" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 3518 1382 3548 4923 3540 4927 3509 4918 3449 1378 3440 1382 3518"/>
+                        </Shape>
+                        <String CONTENT="land of the souls. She travelled throughout the Spences Bridge and Nicola"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l20" HPOS="1373" VPOS="3548" WIDTH="3545" HEIGHT="117" BASELINE="1378 3635 4918 3626" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 3635 1378 3665 4914 3657 4918 3626 4910 3570 3246 3548 3241 3548 3051 3570 1850 3553 1846 3553 1373 3574 1378 3635"/>
+                        </Shape>
+                        <String CONTENT="country, giving a description of the wonders to be seen in the land of souls."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l21" HPOS="1382" VPOS="3657" WIDTH="3545" HEIGHT="130" BASELINE="1386 3752 4927 3739" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1386 3752 1386 3787 4923 3774 4927 3739 4918 3683 4030 3657 4026 3657 4021 3657 4017 3657 3982 3678 3848 3657 3844 3657 3839 3657 3740 3683 3714 3661 3709 3661 3705 3661 3701 3661 3571 3683 3215 3661 3211 3661 3085 3683 3007 3661 3003 3661 2999 3661 2804 3683 1382 3683 1386 3752"/>
+                        </Shape>
+                        <String CONTENT="The last one was also a woman, of the Okanagon tribe, I believe, from that part"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l22" HPOS="1378" VPOS="3778" WIDTH="3545" HEIGHT="121" BASELINE="1382 3865 4923 3856" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 3865 1382 3899 4918 3891 4923 3856 4914 3787 1464 3778 1460 3778 1456 3778 1378 3800 1382 3865"/>
+                        </Shape>
+                        <String CONTENT="of the tribal territory lying in the United States. She appeared about 1891, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l23" HPOS="1373" VPOS="3891" WIDTH="3554" HEIGHT="125" BASELINE="1378 3986 4927 3973" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 3986 1378 4016 4923 4003 4927 3973 4918 3912 3783 3891 3779 3891 3774 3891 3722 3912 2639 3895 2634 3895 2513 3917 1685 3899 1681 3899 1373 3921 1378 3986"/>
+                        </Shape>
+                        <String CONTENT="averred that by dreams and visions she was destined to be the savior of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l24" HPOS="1382" VPOS="4008" WIDTH="3536" HEIGHT="126" BASELINE="1386 4099 4918 4090" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1386 4099 1386 4134 4914 4125 4918 4090 4910 4029 3276 4008 3272 4008 3142 4034 1382 4034 1386 4099"/>
+                        </Shape>
+                        <String CONTENT="Indians. She also claimed that she was invulnerable, and could not be shot."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l25" HPOS="1382" VPOS="4129" WIDTH="3545" HEIGHT="122" BASELINE="1386 4216 4927 4207" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1386 4216 1386 4251 4923 4242 4927 4207 4918 4147 1408 4129 1404 4129 1399 4129 1395 4129 1395 4134 1382 4142 1386 4216"/>
+                        </Shape>
+                        <String CONTENT="She preached against the whites, and wanted the Indians to follow her to battle"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l26" HPOS="1378" VPOS="4268" WIDTH="3549" HEIGHT="95" BASELINE="1378 4329 4927 4329" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 4329 1378 4363 4927 4363 4927 4329 4927 4268 1378 4268 1378 4329"/>
+                        </Shape>
+                        <String CONTENT="against them. She met with so much opposition from the chiefs of the different"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l27" HPOS="1373" VPOS="4350" WIDTH="3550" HEIGHT="135" BASELINE="1378 4454 4923 4437" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 4454 1378 4485 4918 4472 4923 4437 4914 4372 4719 4350 4715 4350 4710 4350 4706 4350 4680 4372 4654 4350 4650 4350 4645 4350 4641 4350 4637 4350 4632 4350 4598 4376 4299 4376 4251 4350 4247 4350 4242 4350 4073 4372 4030 4350 4026 4350 4021 4350 4017 4350 4013 4350 3969 4376 3493 4355 3488 4355 3484 4355 3480 4355 3449 4376 3397 4355 3393 4355 3389 4355 3276 4376 3111 4359 3107 4359 3103 4359 3098 4359 3072 4381 2981 4359 2977 4359 2973 4359 2968 4359 2877 4381 2704 4359 2700 4359 2439 4381 2387 4359 2383 4359 2379 4359 2093 4385 2032 4363 2028 4363 2023 4363 1915 4385 1872 4363 1867 4363 1863 4363 1373 4376 1378 4454"/>
+                        </Shape>
+                        <String CONTENT="bands, and other leading Indians who favored the whites, that she turned back"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l28" HPOS="1378" VPOS="4476" WIDTH="3549" HEIGHT="126" BASELINE="1382 4567 4927 4554" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 4567 1382 4602 4923 4589 4927 4554 4918 4493 2617 4476 2613 4476 2608 4476 2552 4498 1707 4480 1703 4480 1378 4502 1382 4567"/>
+                        </Shape>
+                        <String CONTENT="on reaching Nicola Valley, deeming it inadvisable to go farther, abandoned her"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l29" HPOS="1373" VPOS="4606" WIDTH="3550" HEIGHT="121" BASELINE="1378 4684 4923 4671" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 4684 1378 4727 4918 4706 4923 4671 4910 4606 1373 4615 1378 4684"/>
+                        </Shape>
+                        <String CONTENT="project, and went home. Had she come twenty years earlier, it is difficult to say"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l30" HPOS="1373" VPOS="4723" WIDTH="3550" HEIGHT="113" BASELINE="1378 4801 4923 4784" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 4801 1378 4836 4918 4818 4923 4784 4910 4723 1373 4736 1378 4801"/>
+                        </Shape>
+                        <String CONTENT="what might have been the result, as even now she has more than one admirer"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l31" HPOS="1373" VPOS="4840" WIDTH="1721" HEIGHT="113" BASELINE="1378 4918 3094 4905" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 4918 1378 4953 3090 4940 3094 4905 3081 4840 1373 4849 1378 4918"/>
+                        </Shape>
+                        <String CONTENT="among the upper divisions of the tribe."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l32" HPOS="1577" VPOS="4940" WIDTH="3350" HEIGHT="121" BASELINE="1581 5031 4927 5022" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1581 5031 1581 5061 4923 5052 4927 5022 4918 4961 3293 4940 3289 4940 3285 4940 3237 4966 1577 4966 1581 5031"/>
+                        </Shape>
+                        <String CONTENT="ETHICAL CONCEPTS AND TEACHINGS. — It is bad to steal. People will despise"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l33" HPOS="1373" VPOS="5074" WIDTH="3545" HEIGHT="117" BASELINE="1378 5148 4918 5139" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 5148 1378 5191 4914 5174 4918 5139 4905 5074 1373 5078 1378 5148"/>
+                        </Shape>
+                        <String CONTENT="you, and say you are poor. They will laugh at you, and will not live with you."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l34" HPOS="1382" VPOS="5187" WIDTH="3536" HEIGHT="112" BASELINE="1386 5269 4918 5256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1386 5269 1386 5299 4914 5286 4918 5256 4910 5213 4637 5213 4593 5187 4559 5213 4351 5213 4294 5187 4216 5213 4112 5187 4039 5213 3987 5187 3952 5213 3891 5187 3857 5213 3783 5187 3735 5217 3644 5191 3306 5217 3098 5191 2656 5217 2561 5191 2491 5221 2214 5221 2175 5195 1993 5221 1811 5195 1382 5208 1386 5269"/>
+                        </Shape>
+                        <String CONTENT="They will not trust you. They will call you “thief.”— It is bad to be unvirtuous."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l35" HPOS="1386" VPOS="5286" WIDTH="3541" HEIGHT="139" BASELINE="1391 5369 4927 5377" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 5369 1386 5403 1417 5425 1421 5425 1425 5425 1430 5425 4923 5408 4927 5377 4923 5317 4797 5291 4208 5291 4203 5291 4199 5291 4121 5312 4069 5291 4065 5291 4060 5291 3956 5312 3909 5291 3904 5291 3900 5291 3783 5317 3575 5317 3540 5291 3536 5291 3532 5291 3527 5291 3423 5312 3250 5291 3246 5291 3077 5308 3046 5286 3042 5286 3038 5286 3033 5286 3029 5286 2977 5308 2778 5286 2773 5286 2769 5286 2721 5308 2587 5286 2582 5286 2483 5308 2431 5286 2426 5286 2422 5286 2309 5308 1391 5295 1391 5369"/>
+                        </Shape>
+                        <String CONTENT="You will make your friends ashamed. You and your friends will be laughed at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l36" HPOS="1373" VPOS="5425" WIDTH="3550" HEIGHT="104" BASELINE="1378 5494 4923 5486" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 5494 1378 5529 4918 5520 4923 5486 4910 5425 1373 5429 1378 5494"/>
+                        </Shape>
+                        <String CONTENT="and gossiped about. No man will want you for his wife. You will always be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l37" HPOS="1373" VPOS="5516" WIDTH="3554" HEIGHT="143" BASELINE="1378 5620 4927 5607" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1378 5620 1378 5659 4923 5633 4927 5607 4918 5538 4719 5516 4715 5516 4580 5538 4537 5516 4533 5516 4528 5516 4524 5516 4520 5516 4494 5538 4437 5516 4433 5516 4429 5516 4255 5538 4208 5516 4203 5516 4199 5516 4073 5538 3991 5516 3987 5516 3982 5516 3839 5538 3761 5516 3757 5516 3753 5516 3748 5516 3744 5516 3714 5542 2795 5520 2791 5520 2786 5520 2730 5542 2673 5520 2669 5520 2665 5520 2539 5546 1720 5525 1716 5525 1711 5525 1707 5525 1677 5551 1373 5551 1378 5620"/>
+                        </Shape>
+                        <String CONTENT="poor. They will call you “foolish.”— It is bad to lie. People will laugh at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l38" HPOS="1378" VPOS="5659" WIDTH="3545" HEIGHT="117" BASELINE="1382 5728 4923 5720" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 5728 1382 5776 4918 5750 4923 5720 4910 5659 1378 5663 1382 5728"/>
+                        </Shape>
+                        <String CONTENT="you, and, when you speak, will take no notice of you. No one will believe"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l39" HPOS="1382" VPOS="5754" WIDTH="3541" HEIGHT="122" BASELINE="1386 5845 4923 5832" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1386 5845 1386 5876 4918 5867 4923 5832 4914 5772 2617 5754 2613 5754 2608 5754 2530 5776 1464 5759 1460 5759 1456 5759 1382 5780 1386 5845"/>
+                        </Shape>
+                        <String CONTENT="what you say. They will call you “liar.”— It is bad to be lazy. You will always"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l40" HPOS="1378" VPOS="5889" WIDTH="3540" HEIGHT="104" BASELINE="1382 5962 4918 5954" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 5962 1382 5993 4914 5988 4918 5954 4910 5889 1378 5889 1382 5962"/>
+                        </Shape>
+                        <String CONTENT="be poor, and no woman will care for you. You will have few clothes. They"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l41" HPOS="1386" VPOS="5988" WIDTH="3524" HEIGHT="117" BASELINE="1386 6075 4910 6075" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1386 6075 1386 6101 4905 6105 4910 6075 4910 6014 4706 5988 4702 5988 4008 6010 3961 5988 3956 5988 3952 5988 3948 5988 3943 5988 3917 6010 3831 5988 3826 5988 3822 5988 3818 5988 3774 6010 3718 5988 3714 5988 3709 5988 3705 5988 3657 6010 3592 5988 3588 5988 3584 5988 3579 5988 3488 6010 3428 5988 3423 5988 3419 5988 3415 5988 3410 5988 3380 6010 3176 5988 3172 5988 3168 5988 3081 6010 3033 5988 3029 5988 3025 5988 2877 6010 2665 5988 2660 5988 2656 5988 2565 6010 2465 5988 2461 5988 2132 6010 2062 5988 2058 5988 2054 5988 1772 6010 1694 5988 1690 5988 1685 5988 1581 6010 1477 5988 1473 5988 1469 5988 1386 6010 1386 6075"/>
+                        </Shape>
+                        <String CONTENT="will call you “lazy one,” and “bare backside.”— It is bad to commit adultery."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l42" HPOS="1382" VPOS="6110" WIDTH="3541" HEIGHT="117" BASELINE="1386 6192 4923 6183" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1386 6192 1386 6227 4918 6218 4923 6183 4910 6110 1382 6123 1386 6192"/>
+                        </Shape>
+                        <String CONTENT="People will laugh at you and gossip about you. Your friends and children will"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l43" HPOS="1382" VPOS="6240" WIDTH="3541" HEIGHT="104" BASELINE="1386 6309 4923 6300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1386 6309 1386 6344 4918 6335 4923 6300 4914 6240 1382 6240 1386 6309"/>
+                        </Shape>
+                        <String CONTENT="be ashamed, and people will laugh at them. Your husband will disgrace you or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l44" HPOS="1378" VPOS="6335" WIDTH="3545" HEIGHT="134" BASELINE="1382 6426 4923 6417" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 6426 1382 6452 4888 6469 4892 6469 4897 6469 4901 6469 4923 6448 4923 6417 4910 6339 3514 6357 3406 6335 3402 6335 3289 6357 3146 6335 3142 6335 2929 6361 2791 6339 2786 6339 2782 6339 2778 6339 2747 6365 2318 6365 2058 6339 2054 6339 2049 6339 2045 6339 2015 6365 1720 6365 1425 6339 1421 6339 1417 6339 1378 6357 1382 6426"/>
+                        </Shape>
+                        <String CONTENT="divorce you. Other men may be afraid to take you to wife. Harm may befall"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-208_l45" HPOS="1386" VPOS="6478" WIDTH="3528" HEIGHT="117" BASELINE="1386 6543 4914 6543" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1386 6543 1386 6595 4914 6578 4914 6543 4914 6478 1386 6478 1386 6543"/>
+                        </Shape>
+                        <String CONTENT="you. They will call you “adulterer.”— It is bad to boast if you are not great."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

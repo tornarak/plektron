@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-183.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-183.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-183" HPOS="576" VPOS="1486" WIDTH="3567" HEIGHT="5286"><TextLine ID="mz_4-183_l2" HPOS="1035" VPOS="1486" WIDTH="2679" HEIGHT="104" BASELINE="1040 1560 3714 1551" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3679 1503 3636 1503 3592 1503 3549 1503 3506 1503 3462 1499 3419 1499 3376 1499 3332 1499 3289 1499 3246 1499 3202 1499 3159 1499 3116 1495 3072 1495 3029 1495 2986 1495 2942 1495 2899 1495 2856 1495 2812 1495 2769 1490 2726 1490 2682 1490 2639 1490 2595 1490 2552 1490 2509 1490 2465 1490 2461 1486 1044 1490 1035 1503 1040 1560 1040 1590 3709 1581 3714 1551 3701 1503 3679 1503"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l1" HPOS="3939" VPOS="1508" WIDTH="191" HEIGHT="99" BASELINE="3943 1560 4130 1547" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4112 1508 4069 1508 4026 1508 3982 1508 3939 1508 3943 1560 3943 1590 4060 1607 4065 1607 4069 1607 4130 1577 4130 1547 4117 1508 4112 1508"/>
+                        </Shape>
+                        <String CONTENT="341"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l3" HPOS="589" VPOS="1715" WIDTH="3554" HEIGHT="117" BASELINE="593 1802 4143 1793" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="589 1741 593 1802 593 1832 4138 1828 4143 1793 4134 1733 628 1715 624 1715 619 1715 615 1715 589 1741"/>
+                        </Shape>
+                        <String CONTENT="they chase or steal people. They are not known to have any weapons. Once a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l4" HPOS="593" VPOS="1832" WIDTH="3541" HEIGHT="130" BASELINE="598 1923 4134 1915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 1923 598 1962 4130 1941 4134 1915 4125 1850 663 1832 658 1832 654 1832 593 1854 598 1923"/>
+                        </Shape>
+                        <String CONTENT="giant is said to have chased two hunters, who sought refuge in a large fir-tree."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l5" HPOS="598" VPOS="1958" WIDTH="3540" HEIGHT="122" BASELINE="602 2023 4138 2032" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 2023 598 2054 823 2080 827 2080 4134 2071 4138 2032 4134 1971 602 1958 602 2023"/>
+                        </Shape>
+                        <String CONTENT="Presently this giant was joined by two very tall friends, who tried in vain to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l6" HPOS="598" VPOS="2088" WIDTH="3545" HEIGHT="96" BASELINE="598 2145 4143 2145" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 2145 598 2184 4143 2184 4143 2145 4143 2088 598 2088 598 2145"/>
+                        </Shape>
+                        <String CONTENT="reach the hunters. The latter shot at the giants, who caught the arrows in their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l7" HPOS="598" VPOS="2188" WIDTH="3540" HEIGHT="113" BASELINE="598 2262 4138 2262" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 2262 598 2301 4138 2301 4138 2262 4138 2192 598 2188 598 2262"/>
+                        </Shape>
+                        <String CONTENT="hands and broke them. After a while one of the giants discovered that he had"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l8" HPOS="598" VPOS="2305" WIDTH="3540" HEIGHT="108" BASELINE="598 2379 4138 2379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 2379 598 2413 4138 2413 4138 2379 4138 2305 598 2305 598 2379"/>
+                        </Shape>
+                        <String CONTENT="lost his dogskin apron, and seemed very much concerned about it. They all"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l9" HPOS="598" VPOS="2435" WIDTH="3540" HEIGHT="100" BASELINE="598 2496 4138 2496" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 2496 598 2535 4138 2535 4138 2496 4138 2435 598 2435 598 2496"/>
+                        </Shape>
+                        <String CONTENT="concluded to go in search of it, and left the hunters, who then came down from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l10" HPOS="598" VPOS="2552" WIDTH="1109" HEIGHT="95" BASELINE="598 2613 1707 2613" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 2613 598 2647 1707 2647 1707 2613 1707 2552 598 2552 598 2613"/>
+                        </Shape>
+                        <String CONTENT="the tree, and went home."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l11" HPOS="793" VPOS="2634" WIDTH="3341" HEIGHT="126" BASELINE="797 2725 4134 2734" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="797 2725 793 2751 4125 2760 4134 2734 4130 2669 3961 2639 3956 2639 3796 2665 3692 2639 3688 2639 3393 2639 3389 2639 3384 2639 3285 2665 3228 2639 3224 2639 3220 2639 3215 2639 3211 2639 3176 2665 3129 2639 3124 2639 3120 2639 3116 2639 3059 2669 2864 2669 2752 2639 2747 2639 2743 2639 2739 2639 2734 2639 2695 2669 2522 2669 2470 2634 2465 2634 2461 2634 2457 2634 2452 2634 2448 2634 2413 2660 2296 2634 2292 2634 2288 2634 2283 2634 2244 2665 2132 2665 2097 2634 2093 2634 2088 2634 2084 2634 2080 2634 2075 2634 2032 2660 1889 2634 1885 2634 1880 2634 1802 2660 1772 2634 1768 2634 1763 2634 1759 2634 1755 2634 1698 2665 1482 2665 1438 2634 1434 2634 1430 2634 1425 2634 1421 2634 1365 2665 1048 2665 1014 2634 1009 2634 1005 2634 1001 2634 797 2656 797 2725"/>
+                        </Shape>
+                        <String CONTENT="High mountains are believed to be the residence of the Old Man (TEIT,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l12" HPOS="593" VPOS="2777" WIDTH="3545" HEIGHT="117" BASELINE="598 2838 4138 2847" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 2838 593 2868 806 2894 810 2894 4134 2877 4138 2847 4134 2786 598 2777 598 2838"/>
+                        </Shape>
+                        <String CONTENT="Ibid., pp. 50, 109), who, by scratching his backside, makes rain or snow. Accord-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l13" HPOS="593" VPOS="2894" WIDTH="3545" HEIGHT="104" BASELINE="598 2964 4138 2955" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 2964 598 2998 4134 2990 4138 2955 4130 2899 593 2894 598 2964"/>
+                        </Shape>
+                        <String CONTENT="ing to others, he makes rain by urinating. The Lower Thompsons believe that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l14" HPOS="593" VPOS="2994" WIDTH="3541" HEIGHT="121" BASELINE="598 3081 4134 3072" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 3081 598 3115 4130 3115 4134 3072 4125 3016 2383 2994 2379 2994 2374 2994 2370 2994 2344 3016 797 2998 793 2998 593 3020 598 3081"/>
+                        </Shape>
+                        <String CONTENT="an old woman makes rain and snow. The Coyote’s house is said to be in a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l15" HPOS="598" VPOS="3111" WIDTH="3536" HEIGHT="130" BASELINE="598 3198 4134 3198" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 3198 598 3241 4130 3228 4134 3198 4130 3137 2882 3111 2877 3111 2873 3111 2778 3133 2669 3111 2665 3111 2660 3111 2656 3111 2621 3137 2132 3137 2080 3111 2075 3111 2071 3111 2067 3111 1984 3133 1919 3111 1915 3111 1911 3111 1733 3133 1672 3111 1668 3111 1664 3111 1343 3133 1230 3111 1226 3111 944 3133 784 3111 780 3111 775 3111 771 3111 741 3133 663 3111 658 3111 654 3111 650 3111 598 3133 598 3198"/>
+                        </Shape>
+                        <String CONTENT="glacier; according to others, in the upper world. The latter is described as a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l16" HPOS="593" VPOS="3241" WIDTH="3242" HEIGHT="112" BASELINE="593 3306 3835 3315" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="593 3306 593 3353 3831 3345 3835 3315 3831 3250 593 3241 593 3306"/>
+                        </Shape>
+                        <String CONTENT="prairie occupying the top of a plateau with steep sides (TEIT, Ibid., p. 23)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l17" HPOS="797" VPOS="3340" WIDTH="3341" HEIGHT="143" BASELINE="797 3427 4138 3427" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="797 3427 797 3457 1555 3457 1603 3479 1607 3479 1612 3479 1616 3479 1698 3457 2270 3457 2357 3479 2361 3479 2366 3483 2713 3483 2713 3479 2717 3479 2721 3479 2747 3457 3852 3479 3857 3479 3861 3479 3865 3479 3896 3457 4138 3457 4138 3427 4138 3362 4069 3340 4065 3340 4060 3340 3943 3362 3735 3340 3731 3340 3493 3366 3085 3366 3020 3340 3016 3340 3012 3340 3007 3340 2942 3362 2834 3340 2830 3340 2825 3340 2760 3362 2595 3340 2591 3340 2478 3366 2145 3366 2106 3340 2101 3340 2097 3340 2093 3340 1898 3362 1802 3340 1798 3340 1794 3340 1789 3340 1724 3362 1599 3340 1594 3340 797 3353 797 3427"/>
+                        </Shape>
+                        <String CONTENT="The ideas held by the Indians regarding the Sun are conflicting. He"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l18" HPOS="585" VPOS="3466" WIDTH="3549" HEIGHT="113" BASELINE="589 3548 4134 3540" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="589 3548 589 3579 4130 3574 4134 3540 4121 3466 585 3479 589 3548"/>
+                        </Shape>
+                        <String CONTENT="appears as a cannibal. In the beginning he was too near the earth, and moved"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l19" HPOS="589" VPOS="3600" WIDTH="3545" HEIGHT="96" BASELINE="589 3661 4134 3661" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="589 3661 589 3696 4134 3696 4134 3661 4134 3600 589 3600 589 3661"/>
+                        </Shape>
+                        <String CONTENT="away only on receiving presents (TEIT, Ibid., p. 53). In another tradition he is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l20" HPOS="589" VPOS="3691" WIDTH="3545" HEIGHT="122" BASELINE="589 3778 4134 3778" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="589 3778 589 3813 4134 3813 4134 3778 4134 3717 3198 3691 3194 3691 3064 3713 2994 3691 2990 3691 2986 3691 2786 3713 2565 3691 2561 3691 2556 3691 2483 3713 2257 3691 2253 3691 2136 3713 1906 3691 1902 3691 1898 3691 1854 3713 1586 3691 1581 3691 1313 3713 1217 3691 1213 3691 1209 3691 1066 3713 957 3691 953 3691 810 3713 693 3691 689 3691 589 3713 589 3778"/>
+                        </Shape>
+                        <String CONTENT="said to have been a chief at Lytton (TEIT, Ibid., p. 54). A halo round the sun"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l21" HPOS="593" VPOS="3830" WIDTH="3541" HEIGHT="100" BASELINE="593 3891 4134 3891" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="593 3891 593 3930 4134 3930 4134 3891 4134 3830 593 3830 593 3891"/>
+                        </Shape>
+                        <String CONTENT="or moon is termed by them “entering the house” or “forming the house,” and is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l22" HPOS="585" VPOS="3947" WIDTH="2015" HEIGHT="100" BASELINE="585 4003 2600 4003" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 4003 585 4047 2600 4047 2600 4003 2600 3947 585 3947 585 4003"/>
+                        </Shape>
+                        <String CONTENT="said to portend cloudy weather, rain, or snow."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l23" HPOS="788" VPOS="4051" WIDTH="3346" HEIGHT="122" BASELINE="793 4116 4134 4125" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="793 4116 788 4147 1087 4173 1092 4173 4130 4155 4134 4125 4130 4051 793 4051 793 4116"/>
+                        </Shape>
+                        <String CONTENT="Sun-dogs are called “throwing away his children.” When the Sun gets tired"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l24" HPOS="580" VPOS="4160" WIDTH="3550" HEIGHT="117" BASELINE="585 4242 4130 4233" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 4242 585 4277 4125 4268 4130 4233 4121 4177 650 4160 645 4160 641 4160 580 4177 585 4242"/>
+                        </Shape>
+                        <String CONTENT="of one kind of weather, he becomes angry and throws away or turns out his"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l25" HPOS="580" VPOS="4285" WIDTH="3550" HEIGHT="109" BASELINE="585 4346 4130 4359" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 4346 580 4381 4121 4394 4130 4359 4125 4298 585 4285 585 4346"/>
+                        </Shape>
+                        <String CONTENT="children, it is said. Therefore, when cold weather prevails and a sun-dog is seen,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l26" HPOS="580" VPOS="4389" WIDTH="2341" HEIGHT="122" BASELINE="580 4472 2921 4472" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 4472 580 4511 2921 4511 2921 4472 2921 4415 2595 4415 2548 4389 2543 4389 2539 4389 2535 4389 2465 4411 2413 4389 2409 4389 2405 4389 2400 4389 2396 4389 2396 4394 2374 4415 2140 4415 2088 4389 2084 4389 2080 4389 1880 4411 1746 4389 1742 4389 1737 4389 1664 4411 1612 4389 1607 4389 1603 4389 1460 4411 1386 4389 1382 4389 1378 4389 1373 4389 1295 4411 1204 4389 1200 4389 1196 4389 1191 4389 1187 4389 1165 4411 1100 4389 1096 4389 1092 4389 1087 4389 1083 4389 1083 4394 1061 4415 771 4415 606 4389 602 4389 598 4389 593 4389 593 4394 580 4407 580 4472"/>
+                        </Shape>
+                        <String CONTENT="it is a sure indication of mild weather, and vice versa."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l27" HPOS="793" VPOS="4502" WIDTH="3341" HEIGHT="126" BASELINE="793 4593 4134 4593" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="793 4593 793 4628 4134 4628 4134 4593 4134 4524 4069 4502 4065 4502 4060 4502 3874 4524 3731 4502 3727 4502 3722 4502 3653 4524 3575 4502 3571 4502 3566 4502 3562 4502 3497 4524 3289 4502 3285 4502 3159 4524 3129 4502 3124 4502 3120 4502 3116 4502 3111 4502 3064 4524 2869 4502 2864 4502 2695 4524 2478 4502 2474 4502 2366 4524 2166 4502 2162 4502 2158 4502 2088 4524 2036 4502 2032 4502 2028 4502 2023 4502 1963 4524 1794 4502 1789 4502 1785 4502 1733 4524 1521 4502 1516 4502 1512 4502 1460 4524 793 4515 793 4593"/>
+                        </Shape>
+                        <String CONTENT="The Moon was formerly an Indian. He would be as bright as the Sun, if his"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l28" HPOS="585" VPOS="4641" WIDTH="3549" HEIGHT="104" BASELINE="585 4706 4134 4706" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 4706 585 4745 4134 4745 4134 4706 4130 4641 585 4641 585 4706"/>
+                        </Shape>
+                        <String CONTENT="sister, the Hare or Frog, did not sit on him. At one time, when the Moon had"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l29" HPOS="585" VPOS="4753" WIDTH="3545" HEIGHT="109" BASELINE="585 4823 4130 4823" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 4823 585 4862 4130 4862 4130 4823 4130 4762 585 4753 585 4823"/>
+                        </Shape>
+                        <String CONTENT="invited the Stars to his house, it was so crowded that there was no room for his"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l30" HPOS="585" VPOS="4879" WIDTH="3536" HEIGHT="100" BASELINE="585 4940 4121 4940" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 4940 585 4979 4117 4979 4121 4940 4117 4879 585 4879 585 4940"/>
+                        </Shape>
+                        <String CONTENT="sister to sit down, and she jumped on his face, where she has remained ever since."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l31" HPOS="593" VPOS="4979" WIDTH="3541" HEIGHT="112" BASELINE="593 5057 4134 5057" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="593 5057 593 5091 4134 5091 4134 5057 4134 4996 593 4979 593 5057"/>
+                        </Shape>
+                        <String CONTENT="Whenever it threatens to snow or rain, he builds a house (the halo) and enters"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l32" HPOS="580" VPOS="5083" WIDTH="3550" HEIGHT="125" BASELINE="585 5178 4130 5169" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 5178 585 5208 4125 5200 4130 5169 4125 5109 4069 5083 4065 5083 4060 5083 3956 5104 3896 5083 3891 5083 3887 5083 3883 5083 3878 5083 3848 5104 3731 5083 3727 5083 3722 5083 3675 5104 3354 5083 3350 5083 3345 5083 3302 5104 3254 5083 3250 5083 3246 5083 3120 5104 2981 5083 2977 5083 2973 5083 2908 5104 2782 5083 2778 5083 2604 5104 2530 5083 2526 5083 2522 5083 2517 5083 2444 5104 2379 5083 2374 5083 2370 5083 2210 5109 2097 5087 2093 5087 2088 5087 2015 5109 1789 5087 1785 5087 1781 5087 1716 5109 1486 5087 1482 5087 580 5104 585 5178"/>
+                        </Shape>
+                        <String CONTENT="it. The cirrus clouds are the smoke of his pipe. He always holds his pipe in his"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l33" HPOS="580" VPOS="5221" WIDTH="3550" HEIGHT="104" BASELINE="585 5291 4130 5282" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 5291 585 5325 4125 5317 4130 5282 4121 5221 580 5221 585 5291"/>
+                        </Shape>
+                        <String CONTENT="hand. Therefore it is seen in the moon, where also the basket which he uses as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l34" HPOS="585" VPOS="5343" WIDTH="3545" HEIGHT="99" BASELINE="585 5408 4130 5408" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 5408 585 5442 4130 5442 4130 5408 4130 5343 585 5343 585 5408"/>
+                        </Shape>
+                        <String CONTENT="a hat may be seen (TEIT, Ibid., p. 91). The waxing and waning of the moon is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l35" HPOS="576" VPOS="5434" WIDTH="3554" HEIGHT="121" BASELINE="580 5525 4130 5516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 5525 580 5555 4125 5546 4130 5516 4121 5455 2353 5434 2348 5434 2344 5434 2292 5455 845 5438 840 5438 576 5460 580 5525"/>
+                        </Shape>
+                        <String CONTENT="caused by the position of the sister’s shadow. At full moon, her shadow does"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l36" HPOS="580" VPOS="5568" WIDTH="3550" HEIGHT="100" BASELINE="585 5629 4130 5637" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 5629 580 5659 4121 5668 4130 5637 4125 5577 585 5568 585 5629"/>
+                        </Shape>
+                        <String CONTENT="not fall on his face; at new moon it is entirely obscured by her shadow. In other"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l37" HPOS="580" VPOS="5681" WIDTH="3554" HEIGHT="112" BASELINE="580 5754 4134 5754" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 5754 580 5793 4134 5793 4134 5754 4130 5681 580 5681 580 5754"/>
+                        </Shape>
+                        <String CONTENT="legends the Lower Thompsons describe the moon as the light carried by one of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l38" HPOS="576" VPOS="5789" WIDTH="836" HEIGHT="113" BASELINE="580 5871 1412 5863" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 5871 580 5902 1412 5893 1412 5863 1404 5806 611 5789 606 5789 602 5789 598 5789 576 5802 580 5871"/>
+                        </Shape>
+                        <String CONTENT="their transformers."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l39" HPOS="788" VPOS="5915" WIDTH="3342" HEIGHT="108" BASELINE="788 5988 4130 5988" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="788 5988 788 6023 4130 6023 4130 5988 4130 5919 788 5915 788 5988"/>
+                        </Shape>
+                        <String CONTENT="The stars are generally considered as transformed people. In one legend"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l40" HPOS="576" VPOS="6014" WIDTH="3294" HEIGHT="122" BASELINE="580 6097 3870 6105" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 6097 576 6127 3861 6136 3870 6105 3870 6045 3822 6019 3818 6019 3813 6019 3683 6040 2890 6019 2886 6019 2882 6019 2877 6019 2843 6045 2383 6045 2327 6019 2322 6019 2318 6019 2314 6019 2253 6040 2214 6014 2210 6014 2205 6014 2201 6014 2093 6036 2041 6014 2036 6014 2032 6014 1789 6040 1421 6040 1391 6014 1386 6014 1382 6014 1378 6014 1373 6014 1326 6036 1256 6014 1252 6014 1248 6014 1243 6014 1165 6036 1040 6014 1035 6014 1031 6014 979 6040 697 6040 667 6014 663 6014 658 6014 654 6014 650 6014 580 6032 580 6097"/>
+                        </Shape>
+                        <String CONTENT="they are described as roots growing in the upper world (TEIT, Ibid., p. 22)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l41" HPOS="784" VPOS="6127" WIDTH="3350" HEIGHT="134" BASELINE="788 6222 4134 6214" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="788 6222 788 6244 4099 6261 4104 6261 4108 6261 4112 6261 4134 6240 4134 6214 4125 6153 4021 6127 4017 6127 4013 6127 3965 6149 3930 6127 3926 6127 3922 6127 3917 6127 3913 6127 3865 6149 3748 6127 3744 6127 3740 6127 3692 6149 3532 6127 3527 6127 3523 6127 3519 6127 3484 6149 3384 6127 3380 6127 3376 6127 3324 6153 3046 6153 3016 6127 3012 6127 3007 6127 3003 6127 2877 6149 2812 6127 2808 6127 2804 6127 2374 6153 2227 6131 2223 6131 2075 6153 1937 6131 1932 6131 1928 6131 1837 6153 1811 6131 1807 6131 1802 6131 1798 6131 1564 6153 1282 6131 1278 6131 784 6144 788 6222"/>
+                        </Shape>
+                        <String CONTENT="The Pleiades are called “bunch” or “cluster.” They are the friends of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l42" HPOS="580" VPOS="6244" WIDTH="3545" HEIGHT="130" BASELINE="585 6339 4125 6331" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 6339 585 6374 4121 6374 4125 6331 4117 6270 3536 6244 3532 6244 3527 6244 3458 6266 3410 6244 3406 6244 3402 6244 3246 6266 3155 6244 3150 6244 3146 6244 3033 6266 2843 6244 2838 6244 2686 6266 2582 6244 2578 6244 2348 6270 2236 6248 2231 6248 2227 6248 2153 6270 2106 6248 2101 6248 2097 6248 2093 6248 2023 6270 1932 6248 1928 6248 1924 6248 1798 6270 1681 6248 1677 6248 1672 6248 1620 6274 1425 6274 1395 6248 1391 6248 1386 6248 1382 6248 580 6266 585 6339"/>
+                        </Shape>
+                        <String CONTENT="Moon (TEIT, Ibid., p. 91). The Indians used to tell the time of night by them,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l43" HPOS="576" VPOS="6361" WIDTH="3549" HEIGHT="126" BASELINE="580 6452 4125 6443" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 6452 580 6487 4121 6478 4125 6443 4117 6383 2470 6361 2465 6361 2340 6383 723 6365 719 6365 576 6387 580 6452"/>
+                        </Shape>
+                        <String CONTENT="reckoning by their position in the sky. The star that follows the Pleiades is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l44" HPOS="576" VPOS="6474" WIDTH="3554" HEIGHT="147" BASELINE="580 6569 4130 6560" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 6569 580 6595 1703 6621 1707 6621 1841 6599 2990 6617 2994 6617 3211 6595 3272 6617 3276 6617 3280 6617 3285 6617 3289 6617 3324 6595 3666 6595 4026 6617 4030 6617 4034 6617 4130 6586 4130 6560 4121 6495 2431 6474 2426 6474 2422 6474 2344 6495 693 6478 689 6478 576 6500 580 6569"/>
+                        </Shape>
+                        <String CONTENT="called “the dog following on their trail.” The Morning Star is called “the bright"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-183_l45" HPOS="576" VPOS="6599" WIDTH="3545" HEIGHT="173" BASELINE="580 6690 4121 6681" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4099 6604 611 6599 606 6599 602 6599 598 6599 576 6612 580 6690 580 6772 784 6768 788 6768 793 6768 866 6712 962 6729 966 6729 970 6729 975 6729 1001 6707 1278 6755 1282 6755 1287 6755 1356 6733 1447 6755 1451 6755 1456 6755 1460 6755 1464 6755 1512 6720 1794 6733 1798 6733 1802 6733 1807 6733 1837 6707 1971 6759 1976 6759 1980 6759 2114 6729 2270 6733 2275 6733 2279 6733 2353 6703 2574 6733 2578 6733 2582 6733 2630 6707 2665 6729 2669 6729 2673 6729 2678 6733 3155 6733 3155 6729 3159 6729 3163 6729 3189 6707 3224 6733 3228 6733 3233 6733 3237 6733 3241 6733 3332 6712 3471 6759 3475 6759 3480 6759 3688 6712 3714 6733 3718 6733 3722 6733 3727 6733 3731 6733 3822 6707 3857 6733 3861 6733 3865 6733 3870 6733 4117 6725 4121 6681 4117 6651 4099 6604"/>
+                        </Shape>
+                        <String CONTENT="face,” or “bringing in the daybreak.” The Great Bear or Dipper is called"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

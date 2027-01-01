@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-215.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-215.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-215" HPOS="572" VPOS="1317" WIDTH="3558" HEIGHT="5239"><TextLine ID="mz_4-215_l1" HPOS="996" VPOS="1317" WIDTH="2661" HEIGHT="104" BASELINE="996 1386 3657 1386" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3640 1326 3597 1326 3553 1326 3510 1326 3467 1326 3423 1326 3380 1326 3337 1326 3293 1326 3250 1326 3207 1321 3163 1321 3120 1321 3077 1321 3033 1321 2990 1321 2947 1321 2903 1321 2860 1321 2817 1321 2773 1317 2730 1317 2686 1317 2643 1317 2600 1317 2556 1317 2513 1317 2470 1317 2426 1317 2383 1317 1027 1317 1001 1352 996 1386 996 1421 3657 1421 3657 1386 3657 1326 3640 1326"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l2" HPOS="3904" VPOS="1330" WIDTH="195" HEIGHT="95" BASELINE="3904 1399 4099 1399" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4078 1330 4034 1330 3991 1330 3948 1330 3904 1330 3904 1399 3904 1425 4099 1425 4099 1399 4099 1330 4078 1330"/>
+                        </Shape>
+                        <String CONTENT="373"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l3" HPOS="576" VPOS="1538" WIDTH="3528" HEIGHT="117" BASELINE="580 1616 4104 1625" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="706 1542 663 1547 619 1551 580 1560 580 1616 576 1646 4095 1655 4104 1625 4099 1555 741 1538 706 1542"/>
+                        </Shape>
+                        <String CONTENT="This is known by the taste. — If an owl perches very close to a habitation at night,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l4" HPOS="572" VPOS="1676" WIDTH="3536" HEIGHT="100" BASELINE="572 1737 4108 1737" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="572 1737 572 1776 4104 1776 4108 1737 4104 1676 572 1676 572 1737"/>
+                        </Shape>
+                        <String CONTENT="and cries in a peculiar manner, the death of some friend of the inmates will take"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l5" HPOS="572" VPOS="1793" WIDTH="3540" HEIGHT="109" BASELINE="572 1854 4112 1854" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="572 1854 572 1902 4112 1884 4112 1854 4112 1793 572 1793 572 1854"/>
+                        </Shape>
+                        <String CONTENT="place soon. — The crying of a coyote night after night close to a dwelling, and in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l6" HPOS="572" VPOS="1876" WIDTH="3540" HEIGHT="134" BASELINE="576 1975 4112 1958" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 1975 576 2010 4108 1997 4112 1958 4099 1893 3601 1897 3545 1876 3540 1876 3536 1876 3532 1876 3484 1902 3116 1902 3068 1880 3064 1880 3059 1880 3055 1880 2977 1902 2851 1880 2847 1880 2526 1902 2461 1880 2457 1880 2452 1880 2210 1906 1967 1884 1963 1884 1958 1884 1915 1906 1802 1884 1798 1884 1794 1884 1789 1884 1759 1906 1729 1884 1724 1884 1720 1884 1460 1884 1456 1884 1451 1884 1378 1915 1031 1915 853 1889 849 1889 572 1915 576 1975"/>
+                        </Shape>
+                        <String CONTENT="a peculiar manner, foretells the death of an inmate of the house, or of some friend"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l7" HPOS="580" VPOS="2006" WIDTH="3532" HEIGHT="130" BASELINE="580 2084 4112 2084" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 2084 580 2119 4108 2136 4112 2084 4108 2006 580 2010 580 2084"/>
+                        </Shape>
+                        <String CONTENT="in another place. — Repeated and long-continued howling of a dog, or crowing of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l8" HPOS="572" VPOS="2136" WIDTH="3545" HEIGHT="104" BASELINE="576 2205 4117 2197" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 2205 576 2240 4112 2231 4117 2197 4104 2136 572 2140 576 2205"/>
+                        </Shape>
+                        <String CONTENT="a cock, portends the death before long of some one near by. — If one imagines he"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l9" HPOS="572" VPOS="2244" WIDTH="3545" HEIGHT="113" BASELINE="576 2322 4117 2314" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 2322 576 2357 4112 2348 4117 2314 4104 2244 572 2249 576 2322"/>
+                        </Shape>
+                        <String CONTENT="hears weeping outside or near a house, some person in that house, or a near friend"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l10" HPOS="572" VPOS="2348" WIDTH="3545" HEIGHT="126" BASELINE="576 2439 4117 2426" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 2439 576 2474 4112 2461 4117 2426 4108 2370 2934 2348 2929 2348 2925 2348 2921 2348 2921 2353 2899 2370 641 2357 637 2357 632 2357 572 2379 576 2439"/>
+                        </Shape>
+                        <String CONTENT="of the inmates, will die very soon. — The finding of a dead young mouse on one’s"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l11" HPOS="576" VPOS="2465" WIDTH="3536" HEIGHT="139" BASELINE="580 2561 4112 2543" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 2561 580 2604 4108 2582 4112 2543 4104 2483 2344 2465 2340 2465 2335 2465 2283 2487 1538 2470 1534 2470 1352 2491 710 2474 706 2474 576 2496 580 2561"/>
+                        </Shape>
+                        <String CONTENT="path portends the death of some young child of his acquaintance soon. — Formerly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l12" HPOS="572" VPOS="2582" WIDTH="3545" HEIGHT="126" BASELINE="576 2669 4117 2660" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 2669 576 2708 4112 2699 4117 2660 4108 2604 2452 2582 2448 2582 2322 2604 1278 2587 1274 2587 572 2608 576 2669"/>
+                        </Shape>
+                        <String CONTENT="a common practice of elderly men was to place clippings of their finger-nails, one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l13" HPOS="572" VPOS="2695" WIDTH="3549" HEIGHT="126" BASELINE="576 2790 4121 2777" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 2790 576 2821 4117 2812 4121 2777 4112 2717 2938 2695 2934 2695 2929 2695 2882 2717 658 2704 654 2704 650 2704 572 2725 576 2790"/>
+                        </Shape>
+                        <String CONTENT="at a time, on top of a hot stone in front of the fire. If the nails gradually burnt"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l14" HPOS="576" VPOS="2821" WIDTH="3519" HEIGHT="117" BASELINE="580 2907 4095 2894" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 2907 580 2938 4091 2925 4095 2894 4086 2825 754 2821 749 2821 576 2842 580 2907"/>
+                        </Shape>
+                        <String CONTENT="up, it was a good sign; but if one jumped off the stone, the man said, “I shal"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l15" HPOS="576" VPOS="2925" WIDTH="3519" HEIGHT="125" BASELINE="580 3016 4095 3007" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 3016 580 3050 4091 3042 4095 3007 4078 2925 3995 2946 3779 2925 3774 2925 3666 2946 3579 2925 3575 2925 3571 2925 3397 2946 3367 2925 3363 2925 3358 2925 3354 2925 3350 2925 3345 2925 3311 2946 3263 2925 3259 2925 3254 2925 3250 2925 3163 2946 3059 2925 3055 2925 3051 2925 2994 2946 2197 2929 2192 2929 2188 2929 2184 2929 2153 2951 1850 2929 1846 2929 1698 2951 1625 2929 1620 2929 1616 2929 1417 2951 1356 2929 1352 2929 1347 2929 1343 2929 1278 2951 1187 2929 1183 2929 1178 2929 1053 2951 983 2929 979 2929 975 2929 719 2951 624 2929 619 2929 615 2929 611 2929 606 2929 576 2946 580 3016"/>
+                        </Shape>
+                        <String CONTENT="die soon.” — On the trail up Salmon River there is a rock called “The Marmot,”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l16" HPOS="576" VPOS="3055" WIDTH="3545" HEIGHT="117" BASELINE="580 3137 4121 3124" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 3137 580 3172 4117 3159 4121 3124 4112 3068 611 3055 606 3055 602 3055 598 3055 576 3068 580 3137"/>
+                        </Shape>
+                        <String CONTENT="through which there is a narrow passage. The trail passes through it, and there"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l17" HPOS="576" VPOS="3163" WIDTH="3545" HEIGHT="126" BASELINE="580 3254 4121 3241" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 3254 580 3289 4117 3276 4121 3241 4112 3185 3272 3163 3267 3163 2925 3189 576 3189 580 3254"/>
+                        </Shape>
+                        <String CONTENT="is just room enough for a man with an ordinary pack to pass without touching the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l18" HPOS="576" VPOS="3280" WIDTH="3545" HEIGHT="125" BASELINE="580 3375 4121 3362" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 3375 580 3405 4117 3392 4121 3362 4112 3302 3012 3280 3007 3280 3003 3280 2929 3302 723 3289 719 3289 576 3310 580 3375"/>
+                        </Shape>
+                        <String CONTENT="rock. They believe that a person who is going to die shortly cannot go through"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l19" HPOS="576" VPOS="3397" WIDTH="3545" HEIGHT="117" BASELINE="580 3483 4121 3475" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 3483 580 3514 4117 3509 4121 3475 4112 3418 2374 3397 2370 3397 2366 3397 2361 3397 2335 3418 663 3401 658 3401 654 3401 576 3423 580 3483"/>
+                        </Shape>
+                        <String CONTENT="without sticking in the passage. He is also further forewarned of his early"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l20" HPOS="576" VPOS="3518" WIDTH="3541" HEIGHT="117" BASELINE="580 3605 4117 3596" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 3605 580 3635 4112 3631 4117 3596 4108 3535 615 3518 611 3518 606 3518 602 3518 576 3531 580 3605"/>
+                        </Shape>
+                        <String CONTENT="demise by a marmot running out of the pass in front of him, and crying. Even"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l21" HPOS="576" VPOS="3626" WIDTH="3398" HEIGHT="126" BASELINE="580 3722 3974 3709" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 3722 580 3752 3969 3748 3974 3709 3965 3648 2895 3626 2890 3626 2886 3626 2830 3648 715 3635 710 3635 576 3657 580 3722"/>
+                        </Shape>
+                        <String CONTENT="a child, if it is going to die soon, cannot go through the rock without sticking."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l22" HPOS="780" VPOS="3752" WIDTH="3345" HEIGHT="113" BASELINE="784 3834 4125 3826" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="784 3834 784 3865 4121 3856 4125 3826 4117 3769 823 3752 819 3752 814 3752 810 3752 780 3765 784 3834"/>
+                        </Shape>
+                        <String CONTENT="A buckskin thong around the neck ought not to be cut by the parson"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l23" HPOS="576" VPOS="3860" WIDTH="3554" HEIGHT="126" BASELINE="580 3951 4130 3943" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 3951 580 3986 4125 3977 4130 3943 4121 3882 2353 3860 2348 3860 2227 3882 797 3865 793 3865 576 3886 580 3951"/>
+                        </Shape>
+                        <String CONTENT="wearing it, because this would be symbolic of cutting one’s own throat, and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l24" HPOS="576" VPOS="3973" WIDTH="3549" HEIGHT="139" BASELINE="580 4073 4125 4055" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 4073 580 4112 4121 4086 4125 4055 4099 3990 3237 3973 3233 3973 3228 3973 3168 3995 1512 3982 1508 3982 1503 3982 1451 4003 1083 3986 1079 3986 576 4008 580 4073"/>
+                        </Shape>
+                        <String CONTENT="person would meet with a violent death. — The ends of all thongs worn as neck-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l25" HPOS="580" VPOS="4112" WIDTH="3550" HEIGHT="104" BASELINE="585 4186 4130 4177" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 4186 585 4216 4125 4207 4130 4177 4117 4112 580 4112 585 4186"/>
+                        </Shape>
+                        <String CONTENT="laces, wristlets, etc., are tied, with the exception of those used as anklets. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l26" HPOS="576" VPOS="4212" WIDTH="3229" HEIGHT="125" BASELINE="580 4298 3805 4290" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 4298 580 4337 3800 4329 3805 4290 3796 4233 2379 4212 2374 4212 2175 4238 576 4238 580 4298"/>
+                        </Shape>
+                        <String CONTENT="last-named are fastened by lacing one end into two slits on the other end."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l27" HPOS="775" VPOS="4324" WIDTH="3355" HEIGHT="130" BASELINE="780 4420 4130 4407" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="780 4420 780 4454 4125 4441 4130 4407 4121 4346 3012 4324 3007 4324 3003 4324 2999 4324 2960 4346 827 4333 823 4333 819 4333 775 4350 780 4420"/>
+                        </Shape>
+                        <String CONTENT="A sudden and peculiar crack accompanied by a hissing noise made by the fire"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l28" HPOS="576" VPOS="4437" WIDTH="3549" HEIGHT="134" BASELINE="580 4541 4125 4519" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 4541 580 4571 4121 4554 4125 4519 4099 4454 3631 4437 3627 4437 3402 4459 2708 4441 2704 4441 2700 4441 2695 4441 2669 4463 2023 4446 2019 4446 2015 4446 2010 4446 1980 4472 576 4472 580 4541"/>
+                        </Shape>
+                        <String CONTENT="is taken by the hunter as a sign that he will kill deer on the morrow; if the noise"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l29" HPOS="576" VPOS="4558" WIDTH="3549" HEIGHT="126" BASELINE="580 4649 4125 4641" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 4649 580 4684 4121 4675 4125 4641 4104 4576 2526 4558 2522 4558 2314 4580 1243 4563 1239 4563 576 4584 580 4649"/>
+                        </Shape>
+                        <String CONTENT="occurs repeatedly, he will kill several deer. It is considered lucky for a hunter to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l30" HPOS="580" VPOS="4671" WIDTH="3550" HEIGHT="143" BASELINE="585 4771 4130 4758" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 4771 585 4814 4125 4788 4130 4758 4121 4697 3150 4671 3146 4671 3142 4671 3090 4693 3033 4671 3029 4671 3025 4671 3020 4671 3016 4671 2986 4693 2795 4675 2791 4675 2786 4675 2782 4675 2756 4697 2686 4675 2682 4675 2678 4675 2474 4697 2392 4675 2387 4675 2383 4675 2262 4697 1724 4680 1720 4680 1716 4680 1711 4680 1685 4701 1642 4680 1638 4680 1633 4680 1170 4701 1057 4680 1053 4680 1048 4680 992 4701 918 4680 914 4680 910 4680 580 4706 585 4771"/>
+                        </Shape>
+                        <String CONTENT="go out in the morning before eating. He will be light-footed, alert, and will see"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l31" HPOS="576" VPOS="4797" WIDTH="3549" HEIGHT="121" BASELINE="580 4888 4125 4875" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 4888 580 4918 4121 4905 4125 4875 4104 4810 1755 4797 1750 4797 1746 4797 1694 4818 901 4801 897 4801 576 4823 580 4888"/>
+                        </Shape>
+                        <String CONTENT="many deer. To carry a lunch is unlucky, although some carry dried service-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l32" HPOS="585" VPOS="4935" WIDTH="355" HEIGHT="100" BASELINE="585 5000 940 5000" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 5000 585 5035 940 5035 940 5000 940 4940 585 4935 585 5000"/>
+                        </Shape>
+                        <String CONTENT="berries."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l33" HPOS="780" VPOS="5022" WIDTH="3350" HEIGHT="126" BASELINE="784 5113 4130 5104" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="784 5113 784 5148 4125 5139 4130 5104 4121 5044 2786 5022 2782 5022 780 5044 784 5113"/>
+                        </Shape>
+                        <String CONTENT="Four is a lucky number; therefore, in counting and dividing, and particu-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l34" HPOS="580" VPOS="5135" WIDTH="3545" HEIGHT="134" BASELINE="585 5234 4125 5217" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 5234 585 5269 4121 5256 4125 5217 4104 5152 3935 5135 3930 5135 3809 5156 3766 5135 3761 5135 3757 5135 3753 5135 3679 5156 3618 5135 3614 5135 3610 5135 3605 5135 3601 5135 3571 5161 3350 5161 3302 5135 3298 5135 3293 5135 3289 5135 3228 5161 2752 5139 2747 5139 2743 5139 2739 5139 2708 5165 2452 5165 2392 5139 2387 5139 2383 5139 2379 5139 2374 5139 2340 5165 2262 5143 2257 5143 2253 5143 2045 5169 1815 5169 1781 5143 1776 5143 1772 5143 1768 5143 1503 5165 1473 5143 1469 5143 1464 5143 1460 5143 1456 5143 1391 5169 1239 5148 1235 5148 580 5161 585 5234"/>
+                        </Shape>
+                        <String CONTENT="larly in gambling, the Indians count by fours. — Buzzing in the ear is the dead"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l35" HPOS="580" VPOS="5265" WIDTH="2579" HEIGHT="117" BASELINE="585 5351 3159 5343" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 5351 585 5382 3155 5373 3159 5343 3150 5282 684 5265 680 5265 580 5286 585 5351"/>
+                        </Shape>
+                        <String CONTENT="calling. — For a tree to fall in calm weather is a bad omen."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l36" HPOS="775" VPOS="5377" WIDTH="3350" HEIGHT="126" BASELINE="780 5464 4125 5451" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="780 5464 780 5503 4121 5490 4125 5451 4117 5390 806 5377 801 5377 797 5377 793 5377 775 5390 780 5464"/>
+                        </Shape>
+                        <String CONTENT="If hair is touched with the fingers by either male or female, it will never grow"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l37" HPOS="580" VPOS="5490" WIDTH="3545" HEIGHT="130" BASELINE="585 5581 4125 5568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 5581 585 5620 4121 5607 4125 5568 4104 5507 3107 5490 3103 5490 2929 5516 580 5516 585 5581"/>
+                        </Shape>
+                        <String CONTENT="long. — If a person sneeze, some person is talking about him, or mentioning his"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l38" HPOS="580" VPOS="5603" WIDTH="3541" HEIGHT="130" BASELINE="585 5702 4121 5685" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 5702 585 5733 4117 5720 4121 5685 4112 5624 3237 5603 3233 5603 3055 5624 1551 5611 1547 5611 1434 5633 983 5616 979 5616 580 5637 585 5702"/>
+                        </Shape>
+                        <String CONTENT="name. — If the heart beats hard, it is a sign that one will hear news, probably"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l39" HPOS="589" VPOS="5746" WIDTH="459" HEIGHT="108" BASELINE="589 5815 1048 5815" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="589 5815 589 5854 1048 5854 1048 5815 1048 5754 589 5746 589 5815"/>
+                        </Shape>
+                        <String CONTENT="bad news."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l40" HPOS="780" VPOS="5832" WIDTH="3341" HEIGHT="135" BASELINE="784 5932 4121 5915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="784 5932 784 5967 4117 5949 4121 5915 4112 5854 3631 5832 3627 5832 3276 5854 2561 5837 2556 5837 2439 5858 1785 5841 1781 5841 780 5863 784 5932"/>
+                        </Shape>
+                        <String CONTENT="If a dog lies down, and places his lower jaw on both front paws, it is a sign"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l41" HPOS="580" VPOS="5967" WIDTH="3541" HEIGHT="117" BASELINE="585 6049 4121 6032" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 6049 585 6084 4117 6066 4121 6032 4112 5975 619 5967 615 5967 611 5967 606 5967 580 5980 585 6049"/>
+                        </Shape>
+                        <String CONTENT="that a visitor bearing a pack of food or presents will come. — For a cock to crow"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l42" HPOS="580" VPOS="6071" WIDTH="3363" HEIGHT="130" BASELINE="585 6166 3943 6153" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 6166 585 6201 3939 6188 3943 6153 3935 6088 1703 6071 1698 6071 1694 6071 1603 6092 663 6075 658 6075 654 6075 580 6097 585 6166"/>
+                        </Shape>
+                        <String CONTENT="after dark and before midnight is a bad omen (this belief is of recent origin)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l43" HPOS="788" VPOS="6188" WIDTH="3329" HEIGHT="125" BASELINE="793 6279 4117 6270" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="793 6279 793 6313 4112 6309 4117 6270 4108 6209 2630 6188 2626 6188 2444 6214 788 6214 793 6279"/>
+                        </Shape>
+                        <String CONTENT="The black bear will have premature young if the falling leaves touch her back,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l44" HPOS="585" VPOS="6313" WIDTH="3536" HEIGHT="113" BASELINE="589 6396 4121 6383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="589 6396 589 6426 4121 6422 4121 6383 4112 6326 628 6313 624 6313 619 6313 615 6313 585 6326 589 6396"/>
+                        </Shape>
+                        <String CONTENT="therefore she goes into her hole when the leaves begin to fall in the autumn;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-215_l45" HPOS="589" VPOS="6417" WIDTH="3523" HEIGHT="139" BASELINE="593 6513 4112 6495" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="593 6513 593 6556 4108 6547 4112 6495 4104 6439 3233 6417 3228 6417 3081 6439 2405 6422 2400 6422 2396 6422 2331 6443 667 6430 663 6430 658 6430 589 6452 593 6513"/>
+                        </Shape>
+                        <String CONTENT="whereas the male black bear does not go into his den until long afterward. — A"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

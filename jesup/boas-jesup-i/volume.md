@@ -102,7 +102,7 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
 - **Read by DeepSeek and settled** (the editor, 2027-01-01), after a pilot of 16 pages; Claude read six of them as well, and the two
   came out the same once settled. `reading settle`, blind readers, `--take`, then a look at the scan at each place left
   (`--seen`).
-  - **Two rounds**, 232 pages and 132: 2,500 places read blind, some 200 left to a look. Of 30 native words drawn at random
+  - **Three rounds**: 2,700 places read blind, some 250 left to a look. Of 30 native words drawn at random
     from the second round and looked at, all 30 were as printed.
   - **What settling cannot see is where DeepSeek and the draft go wrong together**, so each round was swept for it and every word
     looked at: `ɪ` for a printed `ī` or `ꞁ`, a vowel with `ʼ` for the stress, a breve for a macron, `â` for `û` in Part IV.
@@ -110,23 +110,18 @@ How far each page has got is `harness corpus state --all --tally --root jesup/bo
     last column). The reader then drops them without a doubt. Every page was searched for such ink.
   - **Near words are the book's own**: it spells a name more than one way (`Sōnx˙`, `Sōnx`), and all the 50 or so that the gate asked
     about were as printed (`as_printed`).
+  - **Read twice**: 22 pages drawn at random, read again by Claude, told nothing of the first. Of 974 lines DeepSeek's settled reading was
+    wrong on 8, and only one of those a native word: three quotation marks dropped on one page (3-009), a turned bracket, a mark on an `i`, two
+    specks taken for commas, a spaced hyphen. All are put right, and every page was then searched for quotation marks with no partner:
+    one more was found (4-133). A mistake both made does not show, so the rate is a floor.
   - A word spaced out to fill a narrow column beside a picture is keyed plain (`gooseberry`).
   - **On one page, 2-041, it wrote `ʼ` for nearly every `ˊ`**, and doubted none. Settling asks about each, as the draft has them right.
   - **The museum's numbers can be read off this scan**, and are keyed with their digits (the editor).
   - In the captions they still stand as `(??/????)`, since a leaf reader's digits are not kept: to be read by themselves.
 
-## Where it stopped, 2027-01-01, about 05:00
+## Where it stands, 2027-01-01
 
-380 pages are in the text, and all 451 are zoned. Left of the reading, in order:
-
-1. **The third round**, 64 pages (`scratch/jesup-i/h3home.lst`): settled, and 47 places wait for a look at the scan. They are in
-   `scratch/jesup-i/l3.tsv`, drawn in `l3-*.png`. Some 40 are fractions of 5-016 and 5-020, keyed `3½` where the rule is `3 1/2`.
-   Then `--seen`, the sweep for the shared habits, `reading accept`.
-2. **Read and not yet settled**: 4-022, 4-212, 5-006, 5-007. **Queued, never sent**: 4-071.
-3. **The second readings** are home: 22 pages, 974 lines, 20 read two ways (`reading doubts --all`), 7 of them on 4-103. To be looked at.
-4. Then the plates (bd `plektron-xyr`), `/rule-pages`, entries, `tei generate`.
-
-The disk had under 2 GB free: DeepSeek's copies of the pictures it is shown (`~/.dsh/attachments`, 4 GB) are what grows.
+**The reading is done**: all 449 text pages are in the text. Next, in order: the plates (bd `plektron-xyr`), `/rule-pages`, entries, `tei generate`.
 
 ## Waiting on the editor
 

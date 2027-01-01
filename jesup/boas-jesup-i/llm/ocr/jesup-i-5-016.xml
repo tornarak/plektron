@@ -1,0 +1,315 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-5-016.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-5-016.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+                <TextBlock ID="text_5-016" HPOS="1076" VPOS="1488" WIDTH="3559" HEIGHT="4452"><TextLine ID="mz_5-016_l1" HPOS="1893" VPOS="1488" WIDTH="1838" HEIGHT="135" BASELINE="1897 1578 3731 1586" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1897 1552 1897 1578 1893 1612 1908 1623 1912 1623 1916 1623 1920 1623 3727 1612 3731 1586 3727 1511 3408 1511 3390 1492 3390 1488 3386 1488 3382 1488 3378 1488 3232 1507 2647 1488 2643 1488 1916 1503 1897 1552"/>
+                        </Shape>
+                        <String CONTENT="EXPLANATION OF PLATE XXI."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l2" HPOS="1091" VPOS="1961" WIDTH="3544" HEIGHT="94" BASELINE="1091 2025 4635 2025" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1203 1965 1166 1965 1128 1965 1091 1965 1091 2025 1091 2055 4635 2055 4635 2025 4635 1968 1237 1961 1203 1965"/>
+                        </Shape>
+                        <String CONTENT="FIG. 1. — Basket with design representing flying geese. Tribe, Lower Thompson. Height of bas-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l3" HPOS="1571" VPOS="2043" WIDTH="2197" HEIGHT="117" BASELINE="1575 2115 3768 2130" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1575 2115 1571 2145 1590 2160 1593 2160 1597 2160 1601 2160 3765 2152 3768 2130 3768 2077 3690 2055 3686 2055 3682 2055 3521 2073 3405 2055 3401 2055 3397 2055 3393 2055 3367 2073 3247 2055 3243 2055 3240 2055 3236 2055 3213 2073 3108 2051 3105 2051 2752 2070 2647 2047 2643 2047 2557 2066 2535 2047 2531 2047 2527 2047 2523 2047 2520 2047 2441 2070 2321 2070 2302 2051 2302 2047 2298 2047 2295 2047 2291 2047 2287 2047 2238 2066 2193 2047 2190 2047 2186 2047 2182 2047 2178 2047 2145 2066 1965 2066 1946 2047 1946 2043 1942 2043 1938 2043 1935 2043 1931 2043 1882 2062 1837 2043 1833 2043 1830 2043 1826 2043 1822 2043 1788 2066 1631 2066 1612 2047 1612 2043 1608 2043 1605 2043 1601 2043 1597 2043 1593 2043 1575 2055 1575 2115"/>
+                        </Shape>
+                        <String CONTENT="ket, 9 inches; 1 inch = 6 1/2 stitches, 4 1/2 coils. Cat. No. 16/4607."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l4" HPOS="1087" VPOS="2190" WIDTH="3548" HEIGHT="108" BASELINE="1091 2272 4635 2265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1091 2272 1091 2298 4635 2291 4635 2265 4623 2208 3618 2208 3570 2190 3566 2190 3562 2190 3468 2208 3318 2190 3315 2190 3217 2208 3172 2190 3168 2190 3165 2190 3018 2208 2966 2190 2962 2190 2958 2190 2955 2190 2951 2190 2925 2208 2868 2190 2865 2190 2861 2190 2857 2190 2763 2212 2726 2193 2722 2193 2718 2193 2572 2212 2460 2193 2456 2193 2088 2212 1740 2193 1736 2193 1732 2193 1672 2212 1428 2193 1425 2193 1237 2212 1113 2193 1110 2193 1106 2193 1102 2193 1087 2201 1091 2272"/>
+                        </Shape>
+                        <String CONTENT="FIG. 2. — Basket with design representing rattlesnake’s rattle. Tribe, Lower Thompson. Height of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l5" HPOS="1563" VPOS="2291" WIDTH="2359" HEIGHT="105" BASELINE="1567 2366 3922 2377" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1567 2366 1563 2385 3915 2396 3922 2377 3918 2321 3322 2298 3318 2298 3217 2317 3138 2295 3135 2295 3131 2295 3127 2295 3052 2313 3030 2295 3026 2295 3022 2295 3018 2295 3015 2295 2947 2313 2700 2295 2696 2295 2692 2295 2636 2313 2591 2295 2587 2295 2583 2295 2437 2313 2392 2295 2388 2295 2385 2295 2381 2295 2377 2295 2351 2313 2317 2291 2313 2291 2310 2291 2306 2291 2302 2291 2261 2313 2085 2313 2062 2291 2058 2291 2055 2291 2051 2291 2047 2291 1998 2310 1953 2291 1950 2291 1946 2291 1942 2291 1938 2291 1905 2313 1758 2313 1732 2291 1728 2291 1725 2291 1721 2291 1567 2306 1567 2366"/>
+                        </Shape>
+                        <String CONTENT="basket, 5 inches; 1 inch = 6 stitches, 3 1/2 coils. Cat. No. 16/4626."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l6" HPOS="1087" VPOS="2456" WIDTH="3544" HEIGHT="90" BASELINE="1087 2516 4631 2516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1087 2516 1087 2546 4631 2546 4631 2516 4631 2460 1087 2456 1087 2516"/>
+                        </Shape>
+                        <String CONTENT="FIG. 3. — Bag with design representing flying birds. Tribe, Yakima. Height of bag, 22 inches; 1"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l7" HPOS="1567" VPOS="2535" WIDTH="1545" HEIGHT="127" BASELINE="1571 2602 3112 2621" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1571 2602 1567 2636 1575 2643 1578 2643 1578 2647 1582 2647 1586 2647 1590 2647 1755 2628 1878 2651 1882 2651 2388 2636 3078 2662 3082 2662 3086 2662 3090 2662 3108 2643 3112 2621 3108 2568 2947 2546 2943 2546 2940 2546 2868 2565 2805 2542 2801 2542 2797 2542 2793 2542 2730 2561 2703 2542 2700 2542 2696 2542 2692 2542 2568 2561 2133 2557 2115 2538 2115 2535 2111 2535 2107 2535 2103 2535 1571 2546 1571 2602"/>
+                        </Shape>
+                        <String CONTENT="inch = 7 stitches, 9 rows. Cat. No. 16/4962."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l8" HPOS="1080" VPOS="2696" WIDTH="3551" HEIGHT="90" BASELINE="1083 2752 4631 2760" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1083 2752 1080 2778 4623 2786 4631 2760 4627 2703 1091 2696 1083 2752"/>
+                        </Shape>
+                        <String CONTENT="FIG. 4. — Basket with design representing snake-tracks. Tribe, Lower Thompson. Height of bas-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l9" HPOS="1567" VPOS="2775" WIDTH="2246" HEIGHT="127" BASELINE="1571 2850 3813 2868" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1571 2850 1567 2880 1582 2891 1586 2891 1590 2891 1593 2891 2463 2880 2913 2902 2917 2902 3810 2887 3813 2868 3810 2812 3453 2790 3450 2790 3446 2790 3442 2790 3412 2808 3345 2786 3341 2786 3337 2786 3333 2786 3262 2805 2775 2782 2771 2782 2471 2801 2332 2778 2328 2778 2077 2797 1980 2775 1976 2775 1972 2775 1968 2775 1920 2793 1897 2775 1893 2775 1890 2775 1886 2775 1882 2775 1833 2793 1818 2778 1818 2775 1815 2775 1811 2775 1807 2775 1803 2775 1800 2775 1770 2793 1571 2793 1571 2850"/>
+                        </Shape>
+                        <String CONTENT="ket, 9 1/2 inches; 1 inch = 6 1/2 stitches, 3 1/2 coils. Cat. No. 16/4622."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l10" HPOS="1083" VPOS="2943" WIDTH="3548" HEIGHT="102" BASELINE="1087 3000 4631 3007" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1087 3000 1083 3026 1121 3045 1125 3045 1128 3045 4627 3030 4631 3007 4627 2951 1087 2943 1087 3000"/>
+                        </Shape>
+                        <String CONTENT="FIG. 5. — Basket with design representing snake-tracks. Tribe, Lower Thompson. Height of bas-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l11" HPOS="1563" VPOS="3022" WIDTH="2254" HEIGHT="116" BASELINE="1567 3101 3817 3112" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1567 3101 1563 3127 1578 3138 1582 3138 1586 3138 1590 3138 3813 3127 3817 3112 3817 3056 3731 3030 3727 3030 3723 3030 3615 3052 3525 3030 3521 3030 3517 3030 3513 3030 3431 3052 3345 3030 3341 3030 3337 3030 3333 3030 3270 3052 3150 3030 3146 3030 3015 3048 2992 3030 2992 3026 2988 3026 2985 3026 2981 3026 2977 3026 2913 3048 2673 3026 2670 3026 2666 3026 2595 3048 2565 3026 2561 3026 2557 3026 2553 3026 2370 3048 2347 3030 2347 3026 2343 3026 2340 3026 2336 3026 2332 3026 2283 3045 2246 3022 2242 3022 2238 3022 2235 3022 2231 3022 2137 3048 2006 3048 1983 3026 1983 3022 1980 3022 1976 3022 1972 3022 1968 3022 1923 3045 1875 3022 1871 3022 1867 3022 1863 3022 1860 3022 1826 3048 1635 3048 1608 3022 1605 3022 1601 3022 1597 3022 1593 3022 1590 3022 1567 3037 1567 3101"/>
+                        </Shape>
+                        <String CONTENT="ket, 13 inches; 1 inch = 6 1/2 stitches, 3 1/2 coils. Cat. No. 16/4610."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l12" HPOS="1083" VPOS="3191" WIDTH="3544" HEIGHT="90" BASELINE="1083 3251 4627 3251" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1083 3251 1083 3281 4627 3281 4627 3251 4627 3195 1091 3191 1083 3251"/>
+                        </Shape>
+                        <String CONTENT="FIG. 6. — Basket with design representing flies, snake-tracks (?), and arrow-heads, side view. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l13" HPOS="1563" VPOS="3285" WIDTH="3060" HEIGHT="93" BASELINE="1567 3341 4623 3352" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1567 3341 1563 3367 4616 3378 4623 3352 4620 3296 1567 3285 1567 3341"/>
+                        </Shape>
+                        <String CONTENT="bands at either end represent clusters of flies; the adjacent bands are doubtful, but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l14" HPOS="1563" VPOS="3386" WIDTH="3060" HEIGHT="97" BASELINE="1567 3442 4623 3450" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1567 3442 1563 3465 4616 3483 4623 3450 4620 3393 1567 3386 1567 3442"/>
+                        </Shape>
+                        <String CONTENT="are probably snake-tracks; the central band represents arrow-heads. Tribe, Lillooet."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l15" HPOS="1563" VPOS="3461" WIDTH="2745" HEIGHT="116" BASELINE="1567 3536 4308 3551" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1567 3536 1563 3562 1582 3577 1586 3577 1590 3577 1593 3577 4305 3570 4308 3551 4308 3495 4230 3472 4226 3472 4222 3472 4061 3491 3956 3472 3952 3472 3948 3472 3903 3491 3795 3472 3791 3472 3686 3491 3626 3468 3622 3468 3618 3468 3513 3487 3202 3468 3198 3468 3195 3468 3127 3487 3090 3468 3086 3468 3082 3468 2940 3487 2876 3465 2872 3465 2868 3465 2865 3465 2812 3483 2771 3465 2767 3465 2763 3465 2760 3465 2718 3487 2523 3487 2501 3465 2497 3465 2493 3465 2490 3465 2486 3465 2445 3483 2396 3465 2392 3465 2388 3465 2118 3480 2092 3461 2088 3461 2085 3461 2081 3461 2077 3461 2032 3480 1976 3461 1972 3461 1968 3461 1567 3476 1567 3536"/>
+                        </Shape>
+                        <String CONTENT="Height of basket, 10 1/4 inches; 1 inch = 5 1/2 stitches, 2 coils. Cat. No. 16/5886."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l16" HPOS="1083" VPOS="3633" WIDTH="3544" HEIGHT="87" BASELINE="1083 3690 4627 3690" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1083 3690 1083 3720 4627 3720 4627 3690 4627 3637 1087 3633 1083 3690"/>
+                        </Shape>
+                        <String CONTENT="FIG.-7. — Basket with design representing a snake formed by coils of the basket. Tribe, Lower"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l17" HPOS="1571" VPOS="3723" WIDTH="3052" HEIGHT="113" BASELINE="1575 3780 4623 3795" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1575 3780 1571 3798 1642 3825 1646 3825 1650 3825 2092 3806 2861 3828 2865 3828 2868 3828 2906 3810 3157 3832 3161 3832 3165 3832 3213 3813 3971 3836 3975 3836 3978 3836 4016 3817 4046 3836 4050 3836 4053 3836 4057 3836 4147 3817 4620 3817 4623 3795 4620 3738 1575 3723 1575 3780"/>
+                        </Shape>
+                        <String CONTENT="Thompson. Height of basket, 7 1/2 inches; 1 inch = 8 stitches, 4 1/2 coils. Cat."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l18" HPOS="1567" VPOS="3802" WIDTH="375" HEIGHT="131" BASELINE="1571 3881 1942 3896" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1571 3881 1567 3903 1755 3933 1758 3933 1938 3918 1942 3896 1942 3836 1856 3810 1852 3810 1848 3810 1845 3810 1758 3832 1646 3802 1642 3802 1638 3802 1635 3802 1571 3821 1571 3881"/>
+                        </Shape>
+                        <String CONTENT="No. 16/4604."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l19" HPOS="1076" VPOS="3956" WIDTH="3555" HEIGHT="120" BASELINE="1080 4035 4631 4027" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1080 4035 1080 4057 2842 4076 2846 4076 2958 4057 4597 4072 4601 4072 4605 4072 4608 4072 4631 4053 4631 4027 4623 3971 1102 3956 1098 3956 1095 3956 1091 3956 1076 3963 1080 4035"/>
+                        </Shape>
+                        <String CONTENT="FIG. 8. — Basket with design representing butterfly’s wings. Tribe, Lower Thompson. Height of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l20" HPOS="1560" VPOS="4050" WIDTH="2328" HEIGHT="116" BASELINE="1563 4121 3888 4136" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1563 4121 1560 4151 1582 4166 1586 4166 1590 4166 1593 4166 3885 4158 3888 4136 3888 4083 3817 4061 3813 4061 3810 4061 3645 4080 3532 4061 3528 4061 3525 4061 3521 4061 3495 4080 3371 4061 3367 4061 3363 4061 3307 4080 3236 4057 3232 4057 3228 4057 2685 4072 2666 4057 2666 4053 2662 4053 2658 4053 2655 4053 2651 4053 2602 4072 2332 4053 2328 4053 2325 4053 2321 4053 2321 4057 2302 4076 2148 4076 2092 4050 2088 4050 2085 4050 2081 4050 2032 4068 1987 4050 1983 4050 1980 4050 1976 4050 1935 4072 1743 4072 1721 4050 1717 4050 1713 4050 1710 4050 1563 4065 1563 4121"/>
+                        </Shape>
+                        <String CONTENT="basket, 14 inches; 1 inch = 6 stitches, 3 1/2 coils. Cat. No. 16/4611."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l21" HPOS="1083" VPOS="4203" WIDTH="3537" HEIGHT="105" BASELINE="1083 4278 4620 4278" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1083 4278 1083 4308 4616 4308 4620 4278 4616 4226 4440 4203 4436 4203 4432 4203 4395 4222 4293 4203 4290 4203 4286 4203 4248 4222 4098 4203 4095 4203 3990 4222 3840 4203 3836 4203 3356 4222 3262 4203 3258 4203 2868 4222 2737 4203 2733 4203 2640 4222 2538 4203 2535 4203 1091 4218 1083 4278"/>
+                        </Shape>
+                        <String CONTENT="FIG. 9. — Basket with design representing flies, arrow-heads, and half-circles. Three bands on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l22" HPOS="1563" VPOS="4312" WIDTH="3053" HEIGHT="98" BASELINE="1567 4372 4616 4380" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1567 4372 1563 4391 4608 4410 4616 4380 4612 4320 1567 4312 1567 4372"/>
+                        </Shape>
+                        <String CONTENT="lower half of basket are clusters of flies. Tribe, Lillooet. Height of basket, 10 1/2"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l23" HPOS="1560" VPOS="4391" WIDTH="1991" HEIGHT="120" BASELINE="1563 4466 3551 4481" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1563 4466 1560 4496 1575 4507 1578 4507 1582 4507 1586 4507 1935 4492 2062 4511 2066 4511 3547 4500 3551 4481 3547 4425 3191 4402 3187 4402 3183 4402 3146 4421 3056 4398 3052 4398 3048 4398 3045 4398 3003 4417 2887 4398 2883 4398 2535 4413 2516 4398 2516 4395 2512 4395 2508 4395 2505 4395 2096 4413 2066 4391 2062 4391 2058 4391 2055 4391 2051 4391 2047 4391 2017 4410 1972 4391 1968 4391 1965 4391 1961 4391 1957 4391 1923 4410 1563 4410 1563 4466"/>
+                        </Shape>
+                        <String CONTENT="inches; 1 inch = 7 1/2 stitches, 4 1/2 coils. Cat. No. 16/5908."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l24" HPOS="1076" VPOS="4541" WIDTH="3544" HEIGHT="112" BASELINE="1080 4616 4620 4623" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1080 4616 1076 4638 4612 4653 4620 4623 4620 4563 3836 4545 3832 4545 3723 4563 3667 4545 3663 4545 3660 4545 3570 4563 3416 4545 3412 4545 3408 4545 3333 4563 3142 4545 3138 4545 3022 4563 2741 4541 2737 4541 2733 4541 2673 4560 2576 4541 2572 4541 1080 4556 1080 4616"/>
+                        </Shape>
+                        <String CONTENT="FIG. 10. — Basket with design representing flounders. Tribe, Quinault. Height of basket, 5 1/2"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l25" HPOS="1560" VPOS="4638" WIDTH="1957" HEIGHT="120" BASELINE="1563 4710 3517 4725" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1563 4710 1560 4740 1575 4751 1578 4751 1582 4751 1586 4751 1938 4736 2550 4758 2553 4758 3513 4743 3517 4725 3513 4672 3146 4650 3142 4650 3138 4650 3135 4650 3108 4668 3030 4646 3026 4646 3022 4646 3018 4646 2958 4668 2568 4668 2475 4642 2471 4642 2467 4642 2298 4661 2280 4646 2280 4642 2276 4642 2272 4642 2268 4642 2103 4661 1976 4638 1972 4638 1968 4638 1927 4661 1743 4661 1725 4642 1725 4638 1721 4638 1717 4638 1713 4638 1563 4653 1563 4710"/>
+                        </Shape>
+                        <String CONTENT="inches; 1 inch = 8 stitches, 12 rows. Cat. No. 16/4891."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l26" HPOS="1080" VPOS="4803" WIDTH="3536" HEIGHT="90" BASELINE="1080 4863 4616 4863" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1080 4863 1080 4893 4612 4893 4616 4863 4608 4803 1080 4803 1080 4863"/>
+                        </Shape>
+                        <String CONTENT="FIG. 11. — Basket with design representing head with open mouth, teeth, and hair along back of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l27" HPOS="1560" VPOS="4908" WIDTH="3060" HEIGHT="83" BASELINE="1560 4965 4620 4965" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1560 4965 1560 4991 4616 4991 4620 4965 4616 4908 1560 4908 1560 4965"/>
+                        </Shape>
+                        <String CONTENT="head. The bands on lower half of basket are arrow-heads. Tribe, Lillooet. Height"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l28" HPOS="1541" VPOS="4980" WIDTH="2460" HEIGHT="127" BASELINE="1545 5051 4001 5066" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1545 5051 1541 5081 3802 5107 3806 5107 3997 5088 4001 5066 4001 5013 3926 4991 3922 4991 3918 4991 3753 5010 3633 4991 3630 4991 3626 4991 3622 4991 3596 5010 3476 4991 3472 4991 3468 4991 3393 5010 3337 4987 3333 4987 3330 4987 3097 5006 2880 4987 2876 4987 2872 4987 2812 5006 2782 4983 2778 4983 2775 4983 2771 4983 2767 4983 2707 5002 2433 4983 2430 4983 2426 4983 2422 4983 2422 4987 2403 5006 2208 5006 2077 4980 2073 4980 2070 4980 1987 5002 1837 5002 1815 4980 1811 4980 1807 4980 1803 4980 1800 4980 1762 4998 1695 4980 1691 4980 1687 4980 1545 4995 1545 5051"/>
+                        </Shape>
+                        <String CONTENT="of basket, 11 inches; 1 inch = 7 1/2 stitches, 4 coils. Cat. No. 16/5906."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l29" HPOS="1076" VPOS="5126" WIDTH="3536" HEIGHT="124" BASELINE="1080 5201 4612 5208" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1080 5201 1076 5227 2846 5250 2850 5250 4608 5231 4612 5208 4612 5152 4500 5130 4496 5130 4492 5130 4432 5148 4338 5130 4335 5130 4226 5148 3915 5130 3911 5130 3907 5130 3903 5130 3873 5152 3675 5152 3517 5130 3513 5130 3416 5148 3270 5130 3266 5130 3086 5148 3030 5130 3026 5130 3022 5130 3018 5130 2973 5148 2947 5130 2943 5130 2940 5130 2936 5130 2737 5145 2700 5126 2696 5126 2692 5126 2688 5126 2610 5145 2516 5126 2512 5126 2422 5148 2107 5148 2066 5126 2062 5126 2058 5126 2055 5126 2010 5145 1972 5126 1968 5126 1965 5126 1080 5141 1080 5201"/>
+                        </Shape>
+                        <String CONTENT="FIG. 12. — Basket with design representing flies, end view. Tribe, Lillooet. (See Fig. 6.) Cat."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l30" HPOS="1530" VPOS="5227" WIDTH="412" HEIGHT="128" BASELINE="1533 5306 1942 5313" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1533 5306 1530 5336 1882 5355 1886 5355 1890 5355 1938 5332 1942 5313 1942 5261 1860 5231 1856 5231 1788 5231 1785 5231 1781 5231 1777 5231 1777 5235 1751 5257 1650 5227 1646 5227 1642 5227 1533 5250 1533 5306"/>
+                        </Shape>
+                        <String CONTENT="No. 16/5886."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l31" HPOS="1080" VPOS="5396" WIDTH="3536" HEIGHT="86" BASELINE="1080 5456 4616 5456" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1080 5456 1080 5478 4608 5482 4616 5456 4612 5396 1080 5396 1080 5456"/>
+                        </Shape>
+                        <String CONTENT="FIG. 13. — Basket with design representing head with open mouth. Below are arrow-heads. (Cf."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l32" HPOS="1560" VPOS="5471" WIDTH="3056" HEIGHT="109" BASELINE="1563 5553 4616 5546" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1563 5553 1563 5580 4612 5576 4616 5546 4608 5493 4515 5471 4511 5471 4507 5471 4466 5493 4237 5493 4211 5471 4207 5471 4203 5471 4200 5471 4196 5471 4158 5490 4121 5471 4117 5471 4113 5471 4110 5471 4068 5493 3847 5493 3806 5471 3802 5471 3798 5471 3795 5471 3753 5490 3705 5471 3701 5471 3697 5471 3693 5471 3690 5471 3663 5493 3476 5493 3435 5471 3431 5471 3427 5471 3423 5471 3375 5490 3326 5471 3322 5471 3318 5471 3315 5471 3311 5471 3285 5490 2906 5475 2902 5475 2898 5475 2850 5493 2771 5475 2767 5475 2763 5475 2366 5493 2205 5475 2201 5475 2197 5475 2193 5475 2163 5493 1965 5475 1961 5475 1957 5475 1905 5493 1852 5475 1848 5475 1845 5475 1710 5493 1582 5475 1578 5475 1575 5475 1571 5475 1571 5478 1560 5486 1563 5553"/>
+                        </Shape>
+                        <String CONTENT="Fig. 11.) Tribe, Lillooet. Height of basket, 10 inches; 1 inch = 7 stitches, 5 coils."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l33" HPOS="1560" VPOS="5568" WIDTH="555" HEIGHT="128" BASELINE="1563 5640 2115 5655" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1563 5640 1560 5670 1586 5685 1590 5685 1593 5685 1597 5685 1811 5673 1991 5696 1995 5696 2111 5677 2115 5655 2111 5602 1976 5572 1972 5572 1968 5572 1923 5595 1818 5568 1815 5568 1811 5568 1807 5568 1728 5591 1616 5568 1612 5568 1608 5568 1563 5583 1563 5640"/>
+                        </Shape>
+                        <String CONTENT="Cat. No. 16/5909."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l34" HPOS="1080" VPOS="5733" WIDTH="3536" HEIGHT="94" BASELINE="1080 5797 4616 5797" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1080 5797 1080 5827 4612 5827 4616 5797 4612 5741 1080 5733 1080 5797"/>
+                        </Shape>
+                        <String CONTENT="FIG. 14. — Basket with design representing grouse-tracks and earth-line. Tribe, Lower Thompson."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-016_l35" HPOS="1560" VPOS="5808" WIDTH="2647" HEIGHT="132" BASELINE="1563 5887 4207 5902" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1563 5887 1560 5913 2512 5936 2516 5936 2835 5921 2977 5940 2981 5940 4203 5925 4207 5902 4207 5842 4132 5820 4128 5820 4125 5820 3967 5838 3858 5820 3855 5820 3851 5820 3847 5820 3817 5838 3705 5820 3701 5820 3592 5838 3547 5816 3543 5816 3540 5816 3427 5835 3221 5816 3217 5816 2808 5831 2786 5812 2782 5812 2778 5812 2775 5812 2771 5812 2726 5831 2681 5812 2677 5812 2673 5812 2670 5812 2628 5835 2433 5835 2407 5812 2403 5812 2400 5812 2396 5812 2392 5812 2388 5812 2358 5831 2306 5812 2302 5812 2298 5812 1980 5827 1916 5808 1912 5808 1908 5808 1905 5808 1901 5808 1875 5827 1563 5827 1563 5887"/>
+                        </Shape>
+                        <String CONTENT="Height of basket, 6 inches; 1 inch = 6 1/2 stitches, 5 coils. Cat. No. 16/4614."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

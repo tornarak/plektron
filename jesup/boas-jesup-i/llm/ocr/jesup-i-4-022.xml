@@ -1,0 +1,307 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-022.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-022.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-022" HPOS="1161" VPOS="1213" WIDTH="3567" HEIGHT="5265"><TextLine ID="mz_4-022_l1" HPOS="1196" VPOS="1213" WIDTH="3059" HEIGHT="121" BASELINE="1200 1278 4255 1300" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4242 1230 1200 1213 1200 1278 1196 1313 1217 1330 1222 1330 1226 1330 1230 1330 1620 1313 1811 1334 1815 1334 4251 1326 4255 1300 4255 1256 4242 1230"/>
+                        </Shape>
+                        <String CONTENT="180 TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l2" HPOS="1187" VPOS="1460" WIDTH="3541" HEIGHT="113" BASELINE="1191 1534 4728 1525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 1534 1191 1568 4719 1573 4728 1525 4715 1460 1187 1460 1191 1534"/>
+                        </Shape>
+                        <String CONTENT="Bridge and vicinity, and who number 108 and 101 souls respectively, we find"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l3" HPOS="1183" VPOS="1560" WIDTH="2435" HEIGHT="125" BASELINE="1187 1646 3618 1642" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 1620 1187 1646 1187 1685 3618 1681 3618 1642 3610 1586 3419 1586 3397 1564 3397 1560 3393 1560 3389 1560 3384 1560 3380 1560 3376 1560 3341 1581 2916 1560 2912 1560 2908 1560 2903 1560 2903 1564 2882 1586 2743 1586 2691 1560 2686 1560 2682 1560 2678 1560 2591 1581 2561 1560 2556 1560 2552 1560 2249 1560 2244 1560 2240 1560 2236 1560 2236 1564 2214 1586 2036 1586 1984 1560 1980 1560 1976 1560 1971 1560 1967 1560 1932 1586 1703 1586 1633 1560 1629 1560 1625 1560 1620 1560 1547 1581 1378 1560 1373 1560 1369 1560 1282 1581 1239 1560 1235 1560 1230 1560 1226 1560 1222 1560 1209 1564 1183 1620"/>
+                        </Shape>
+                        <String CONTENT="the following numbers of full-bloods and half-breeds: —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l4" HPOS="2726" VPOS="1867" WIDTH="572" HEIGHT="95" BASELINE="2730 1923 3298 1932" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2730 1923 2726 1954 3289 1962 3298 1932 3298 1876 2730 1867 2730 1923"/>
+                        </Shape>
+                        <String CONTENT="Nkamtciˊn Band."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l5" HPOS="3631" VPOS="1871" WIDTH="473" HEIGHT="96" BASELINE="3636 1936 4104 1928" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3636 1936 3636 1967 4104 1958 4104 1928 4091 1871 3631 1876 3636 1936"/>
+                        </Shape>
+                        <String CONTENT="Pᴇˊqaist Band."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l7" HPOS="1703" VPOS="1954" WIDTH="385" HEIGHT="95" BASELINE="1703 2010 2088 2010" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1703 2010 1703 2049 2088 2049 2088 2010 2088 1954 1703 1954 1703 2010"/>
+                        </Shape>
+                        <String CONTENT="Individuals."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l6" HPOS="4381" VPOS="1945" WIDTH="260" HEIGHT="113" BASELINE="4385 2014 4641 2006" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4385 2014 4385 2045 4602 2058 4606 2058 4611 2058 4615 2058 4641 2036 4641 2006 4628 1945 4381 1949 4385 2014"/>
+                        </Shape>
+                        <String CONTENT="Totals."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l9" HPOS="2695" VPOS="2023" WIDTH="226" HEIGHT="100" BASELINE="2695 2080 2921 2080" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2695 2080 2695 2123 2921 2123 2921 2080 2921 2023 2695 2023 2695 2080"/>
+                        </Shape>
+                        <String CONTENT="Males."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l8" HPOS="3072" VPOS="2019" WIDTH="308" HEIGHT="100" BASELINE="3077 2075 3380 2084" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3077 2075 3072 2110 3371 2119 3380 2084 3380 2027 3077 2019 3077 2075"/>
+                        </Shape>
+                        <String CONTENT="Females."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l10" HPOS="3549" VPOS="2027" WIDTH="234" HEIGHT="96" BASELINE="3549 2084 3783 2084" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3549 2084 3549 2123 3783 2123 3783 2084 3783 2027 3549 2027 3549 2084"/>
+                        </Shape>
+                        <String CONTENT="Males."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l11" HPOS="3935" VPOS="2032" WIDTH="299" HEIGHT="91" BASELINE="3935 2084 4234 2084" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3935 2084 3935 2123 4234 2123 4234 2084 4234 2032 3935 2032 3935 2084"/>
+                        </Shape>
+                        <String CONTENT="Females."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-022-2212" HPOS="1188" VPOS="2212" WIDTH="2989" HEIGHT="85" BASELINE="1188 2297 4177 2297"><Shape><Polygon POINTS="1188 2212 4177 2212 4177 2297 1188 2297"/></Shape><String HPOS="1188" VPOS="2212" WIDTH="2989" HEIGHT="85" CONTENT="1/8 white and 1/8 negro I 2 — —"/></TextLine><TextLine ID="mz_4-022_l18" HPOS="4459" VPOS="2266" WIDTH="87" HEIGHT="130" BASELINE="4459 2353 4546 2353" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4459 2353 4459 2396 4546 2396 4546 2353 4537 2266 4459 2288 4459 2353"/>
+                        </Shape>
+                        <String CONTENT="22"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-022-2299" HPOS="1188" VPOS="2299" WIDTH="2989" HEIGHT="78" BASELINE="1188 2377 4177 2377"><Shape><Polygon POINTS="1188 2299 4177 2299 4177 2377 1188 2377"/></Shape><String HPOS="1188" VPOS="2299" WIDTH="2989" HEIGHT="78" CONTENT="1/4 white I — 2 I"/></TextLine><TextLine ID="corr_4-022-2379" HPOS="1188" VPOS="2379" WIDTH="2989" HEIGHT="87" BASELINE="1188 2466 4177 2466"><Shape><Polygon POINTS="1188 2379 4177 2379 4177 2466 1188 2466"/></Shape><String HPOS="1188" VPOS="2379" WIDTH="2989" HEIGHT="87" CONTENT="1/2 white 5 I 6 3"/></TextLine><TextLine ID="corr_4-022-2530" HPOS="1188" VPOS="2530" WIDTH="2967" HEIGHT="98" BASELINE="1188 2628 4155 2628"><Shape><Polygon POINTS="1188 2530 4155 2530 4155 2628 1188 2628"/></Shape><String HPOS="1188" VPOS="2530" WIDTH="2967" HEIGHT="98" CONTENT="Full-blooded Indians 49 49 40 49"/></TextLine><TextLine ID="mz_4-022_l25" HPOS="4403" VPOS="2526" WIDTH="147" HEIGHT="100" BASELINE="4407 2600 4550 2591" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4407 2600 4407 2621 4546 2626 4550 2591 4537 2526 4403 2530 4407 2600"/>
+                        </Shape>
+                        <String CONTENT="187"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l27" HPOS="1434" VPOS="2686" WIDTH="715" HEIGHT="113" BASELINE="1438 2760 2149 2769" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1438 2760 1434 2790 2140 2799 2149 2769 2145 2712 1438 2686 1438 2760"/>
+                        </Shape>
+                        <String CONTENT="Total"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l28" HPOS="4104" VPOS="2712" WIDTH="433" HEIGHT="109" BASELINE="4104 2773 4537 2773" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4147 2764 4104 2769 4104 2773 4104 2808 4533 2821 4537 2773 4533 2712 4147 2717 4147 2764"/>
+                        </Shape>
+                        <String CONTENT="209"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l29" HPOS="1178" VPOS="3007" WIDTH="3537" HEIGHT="134" BASELINE="1183 3089 2673 3081 4715 3102" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3089 1178 3115 4706 3141 4715 3102 4710 3033 1183 3007 1183 3089"/>
+                        </Shape>
+                        <String CONTENT="This amount of admixture is considerably above the average, as observed among"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l30" HPOS="1170" VPOS="3133" WIDTH="3545" HEIGHT="117" BASELINE="1174 3198 4715 3215" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 3198 1170 3232 4706 3250 4715 3215 4710 3150 1174 3133 1174 3198"/>
+                        </Shape>
+                        <String CONTENT="other bands. Among the same bands admixture of foreign Indian blood has taken"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l31" HPOS="1170" VPOS="3241" WIDTH="897" HEIGHT="121" BASELINE="1174 3323 2067 3310" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 3323 1174 3362 2067 3340 2067 3310 2058 3254 1235 3241 1230 3241 1226 3241 1170 3258 1174 3323"/>
+                        </Shape>
+                        <String CONTENT="place as follows: —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l33" HPOS="1824" VPOS="3592" WIDTH="412" HEIGHT="91" BASELINE="1824 3648 2236 3648" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1824 3648 1824 3683 2236 3683 2236 3648 2236 3592 1824 3592 1824 3648"/>
+                        </Shape>
+                        <String CONTENT="Individuals."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l32" HPOS="2890" VPOS="3592" WIDTH="551" HEIGHT="91" BASELINE="2895 3652 3441 3644" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2895 3652 2895 3683 3441 3678 3441 3644 3428 3592 2890 3596 2895 3652"/>
+                        </Shape>
+                        <String CONTENT="Nkamtciˊn Band."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l34" HPOS="3540" VPOS="3596" WIDTH="503" HEIGHT="95" BASELINE="3540 3652 4043 3652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3540 3652 3540 3691 4043 3691 4043 3652 4043 3596 3540 3596 3540 3652"/>
+                        </Shape>
+                        <String CONTENT="Pᴇˊqaist Band."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l35" HPOS="4229" VPOS="3592" WIDTH="265" HEIGHT="117" BASELINE="4234 3652 4494 3661" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4234 3652 4229 3678 4385 3709 4390 3709 4489 3687 4494 3661 4489 3600 4234 3592 4234 3652"/>
+                        </Shape>
+                        <String CONTENT="Totals."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-022-3814" HPOS="1188" VPOS="3814" WIDTH="2644" HEIGHT="85" BASELINE="1188 3899 3832 3899"><Shape><Polygon POINTS="1188 3814 3832 3814 3832 3899 1188 3899"/></Shape><String HPOS="1188" VPOS="3814" WIDTH="2644" HEIGHT="85" CONTENT="1/8 Shuswap 5 8"/></TextLine><TextLine ID="corr_4-022-3894" HPOS="1188" VPOS="3894" WIDTH="2644" HEIGHT="85" BASELINE="1188 3979 3832 3979"><Shape><Polygon POINTS="1188 3894 3832 3894 3832 3979 1188 3979"/></Shape><String HPOS="1188" VPOS="3894" WIDTH="2644" HEIGHT="85" CONTENT="1/4 “ 3 8"/></TextLine><TextLine ID="corr_4-022-3912" HPOS="4355" VPOS="3912" WIDTH="122" HEIGHT="85" BASELINE="4355 3997 4477 3997"><Shape><Polygon POINTS="4355 3912 4477 3912 4477 3997 4355 3997"/></Shape><String HPOS="4355" VPOS="3912" WIDTH="122" HEIGHT="85" CONTENT="33"/></TextLine><TextLine ID="corr_4-022-3977" HPOS="1188" VPOS="3977" WIDTH="2644" HEIGHT="91" BASELINE="1188 4068 3832 4068"><Shape><Polygon POINTS="1188 3977 3832 3977 3832 4068 1188 4068"/></Shape><String HPOS="1188" VPOS="3977" WIDTH="2644" HEIGHT="91" CONTENT="1/2 “ 7 2"/></TextLine><TextLine ID="corr_4-022-4134" HPOS="1188" VPOS="4134" WIDTH="2644" HEIGHT="83" BASELINE="1188 4217 3832 4217"><Shape><Polygon POINTS="1188 4134 3832 4134 3832 4217 1188 4217"/></Shape><String HPOS="1188" VPOS="4134" WIDTH="2644" HEIGHT="83" CONTENT="1/8 Okanagon I —"/></TextLine><TextLine ID="corr_4-022-4214" HPOS="1188" VPOS="4214" WIDTH="2644" HEIGHT="83" BASELINE="1188 4297 3832 4297"><Shape><Polygon POINTS="1188 4214 3832 4214 3832 4297 1188 4297"/></Shape><String HPOS="1188" VPOS="4214" WIDTH="2644" HEIGHT="83" CONTENT="1/4 “ 5 —"/></TextLine><TextLine ID="corr_4-022-4234" HPOS="4355" VPOS="4234" WIDTH="122" HEIGHT="69" BASELINE="4355 4303 4477 4303"><Shape><Polygon POINTS="4355 4234 4477 4234 4477 4303 4355 4303"/></Shape><String HPOS="4355" VPOS="4234" WIDTH="122" HEIGHT="69" CONTENT="10"/></TextLine><TextLine ID="corr_4-022-4294" HPOS="1188" VPOS="4294" WIDTH="2644" HEIGHT="89" BASELINE="1188 4383 3832 4383"><Shape><Polygon POINTS="1188 4294 3832 4294 3832 4383 1188 4383"/></Shape><String HPOS="1188" VPOS="4294" WIDTH="2644" HEIGHT="89" CONTENT="1/2 “ 4 —"/></TextLine><TextLine ID="corr_4-022-4454" HPOS="1188" VPOS="4454" WIDTH="2644" HEIGHT="83" BASELINE="1188 4537 3832 4537"><Shape><Polygon POINTS="1188 4454 3832 4454 3832 4537 1188 4537"/></Shape><String HPOS="1188" VPOS="4454" WIDTH="2644" HEIGHT="83" CONTENT="1/2 Lillooet I —"/></TextLine><TextLine ID="corr_4-022-4537" HPOS="1188" VPOS="4537" WIDTH="2644" HEIGHT="82" BASELINE="1188 4619 3832 4619"><Shape><Polygon POINTS="1188 4537 3832 4537 3832 4619 1188 4619"/></Shape><String HPOS="1188" VPOS="4537" WIDTH="2644" HEIGHT="82" CONTENT="1/2 Walla Walla — I"/></TextLine><TextLine ID="corr_4-022-4566" HPOS="4399" VPOS="4566" WIDTH="78" HEIGHT="71" BASELINE="4399 4637 4477 4637"><Shape><Polygon POINTS="4399 4566 4477 4566 4477 4637 4399 4637"/></Shape><String HPOS="4399" VPOS="4566" WIDTH="78" HEIGHT="71" CONTENT="4"/></TextLine><TextLine ID="corr_4-022-4619" HPOS="1188" VPOS="4619" WIDTH="2644" HEIGHT="84" BASELINE="1188 4703 3832 4703"><Shape><Polygon POINTS="1188 4619 3832 4619 3832 4703 1188 4703"/></Shape><String HPOS="1188" VPOS="4619" WIDTH="2644" HEIGHT="84" CONTENT="Pure Shuswap I I"/></TextLine><TextLine ID="corr_4-022-4833" HPOS="4378" VPOS="4833" WIDTH="72" HEIGHT="51" BASELINE="4378 4884 4450 4884"><Shape><Polygon POINTS="4378 4833 4450 4833 4450 4884 4378 4884"/></Shape><String HPOS="4378" VPOS="4833" WIDTH="72" HEIGHT="51" CONTENT="47"/></TextLine><TextLine ID="mz_4-022_l52" HPOS="1425" VPOS="4875" WIDTH="2267" HEIGHT="108" BASELINE="1430 4944 3692 4957" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1430 4944 1425 4979 3683 4983 3692 4957 3688 4896 1430 4875 1430 4944"/>
+                        </Shape>
+                        <String CONTENT="Less 5, also included in first list as partly white"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l53" HPOS="3891" VPOS="4901" WIDTH="416" HEIGHT="82" BASELINE="3896 4957 4307 4961" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3896 4957 3891 4983 4303 4983 4307 4961 4307 4905 3896 4901 3896 4957"/>
+                        </Shape>
+                        <String CONTENT=""/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-022-4917" HPOS="4399" VPOS="4917" WIDTH="78" HEIGHT="77" BASELINE="4399 4994 4477 4994"><Shape><Polygon POINTS="4399 4917 4477 4917 4477 4994 4399 4994"/></Shape><String HPOS="4399" VPOS="4917" WIDTH="78" HEIGHT="77" CONTENT="5"/></TextLine><TextLine ID="mz_4-022_l55" HPOS="2726" VPOS="5165" WIDTH="420" HEIGHT="95" BASELINE="2730 5221 3146 5230" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3124 5165 2934 5165 2903 5165 2860 5165 2817 5165 2773 5165 2730 5174 2730 5221 2726 5252 3137 5260 3146 5230 3142 5182 3124 5165"/>
+                        </Shape>
+                        <String CONTENT="SUMMARY."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l56" HPOS="1408" VPOS="5343" WIDTH="3064" HEIGHT="99" BASELINE="1412 5403 4472 5416" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1412 5403 1408 5429 4463 5442 4472 5416 4472 5360 1412 5343 1412 5403"/>
+                        </Shape>
+                        <String CONTENT="Full-blood Thompson Indians 145"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l57" HPOS="1412" VPOS="5438" WIDTH="1314" HEIGHT="100" BASELINE="1417 5503 2726 5494" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1412 5464 1417 5503 1417 5538 2726 5529 2726 5494 2713 5438 1425 5442 1412 5464"/>
+                        </Shape>
+                        <String CONTENT="Mixed-blood Thompson Indians: —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l58" HPOS="1573" VPOS="5533" WIDTH="2892" HEIGHT="109" BASELINE="1573 5594 4465 5594" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1573 5533 4465 5533 4465 5642 1573 5642"/>
+                        </Shape>
+                        <String CONTENT="Thompson Indians and other Indian tribes 42"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l59" HPOS="1573" VPOS="5637" WIDTH="2886" HEIGHT="113" BASELINE="1577 5694 4459 5702" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1577 5694 1573 5711 1659 5746 1664 5746 1668 5746 2426 5728 3254 5750 3259 5750 3263 5750 3332 5715 4329 5715 4368 5746 4368 5750 4372 5750 4377 5750 4381 5750 4385 5750 4455 5728 4459 5702 4455 5646 1577 5637 1577 5694"/>
+                        </Shape>
+                        <String CONTENT="Thompson Indians and white 22"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l60" HPOS="4312" VPOS="5811" WIDTH="160" HEIGHT="91" BASELINE="4312 5867 4472 5867" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4312 5867 4312 5897 4468 5902 4472 5867 4472 5811 4312 5811 4312 5867"/>
+                        </Shape>
+                        <String CONTENT="209"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l61" HPOS="1360" VPOS="6010" WIDTH="3355" HEIGHT="113" BASELINE="1365 6079 4715 6092" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4702 6027 4676 6019 1365 6010 1365 6079 1360 6110 4706 6123 4715 6092 4710 6027 4702 6027"/>
+                        </Shape>
+                        <String CONTENT="MENTAL TRAITS. — Although the Thompson Indians, when the white miners"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l62" HPOS="1161" VPOS="6140" WIDTH="3549" HEIGHT="100" BASELINE="1161 6205 4710 6205" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 6205 1161 6240 4710 6240 4710 6205 4710 6144 1161 6140 1161 6205"/>
+                        </Shape>
+                        <String CONTENT="first came among them, had the reputation of being treacherous, they cannot"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l63" HPOS="1161" VPOS="6244" WIDTH="3545" HEIGHT="108" BASELINE="1161 6322 4706 6322" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 6322 1161 6348 4702 6352 4706 6322 4706 6261 1161 6244 1161 6322"/>
+                        </Shape>
+                        <String CONTENT="be so characterized at the present day. As with every other people, there are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-022_l64" HPOS="1165" VPOS="6357" WIDTH="3537" HEIGHT="121" BASELINE="1165 6430 4702 6430" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 6430 1165 6474 4693 6478 4702 6430 4697 6361 1165 6357 1165 6430"/>
+                        </Shape>
+                        <String CONTENT="both good and bad among them; but on the whole they are more honest and"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

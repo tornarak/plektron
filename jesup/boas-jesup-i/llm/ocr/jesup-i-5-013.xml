@@ -1,0 +1,371 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-5-013.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-5-013.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="4950" HEIGHT="6750" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="4950" HEIGHT="6750">
+                <TextBlock ID="text_5-013" HPOS="648" VPOS="753" WIDTH="3559" HEIGHT="4894"><TextLine ID="mz_5-013_l1" HPOS="1050" VPOS="753" WIDTH="2722" HEIGHT="94" BASELINE="1053 817 3772 825" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1053 798 1053 817 1050 840 3765 847 3772 825 3768 757 1080 753 1053 798"/>
+                        </Shape>
+                        <String CONTENT="FARRAND, BASKETRY DESIGNS OF THE SALISH INDIANS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l2" HPOS="4008" VPOS="753" WIDTH="177" HEIGHT="105" BASELINE="4016 832 4185 821" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4158 761 4140 753 4008 761 4016 832 4016 858 4185 851 4185 821 4173 765 4158 761"/>
+                        </Shape>
+                        <String CONTENT="399"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l3" HPOS="652" VPOS="978" WIDTH="3540" HEIGHT="128" BASELINE="656 1065 4192 1057" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="656 1065 656 1106 4188 1087 4192 1057 4185 1001 4038 978 4035 978 3431 997 3273 978 3270 978 3180 997 3003 978 3000 978 2996 978 2958 997 2831 978 2827 978 2703 997 2576 978 2572 978 2343 1001 1353 982 1350 982 1080 1001 945 982 941 982 652 1005 656 1065"/>
+                        </Shape>
+                        <String CONTENT="generally regarded as representing mountains with lakes lying in the valleys"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l4" HPOS="652" VPOS="1110" WIDTH="660" HEIGHT="93" BASELINE="656 1166 1312 1173" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="656 1166 652 1196 1305 1203 1312 1173 1308 1121 656 1110 656 1166"/>
+                        </Shape>
+                        <String CONTENT="between them."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l5" HPOS="851" VPOS="1207" WIDTH="3341" HEIGHT="116" BASELINE="855 1293 4192 1301" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="855 1293 851 1316 4185 1323 4192 1301 4192 1233 4155 1211 4151 1211 4147 1211 3840 1211 3836 1211 3832 1211 3828 1211 3791 1233 3457 1211 3453 1211 3255 1233 3202 1211 3198 1211 3195 1211 3071 1233 2992 1211 2988 1211 2985 1211 2981 1211 2928 1233 2876 1211 2872 1211 2868 1211 2865 1211 2861 1211 2823 1237 2553 1237 2486 1207 2482 1207 2478 1207 2475 1207 2411 1230 2347 1207 2343 1207 2340 1207 2336 1207 2291 1230 2088 1207 2085 1207 2081 1207 2013 1230 1980 1207 1976 1207 1972 1207 1968 1207 1965 1207 1890 1230 1788 1207 1785 1207 1781 1207 1728 1226 1657 1207 1653 1207 1650 1207 1646 1207 1642 1207 1612 1230 1503 1207 1500 1207 1496 1207 1432 1233 1338 1233 1305 1207 1301 1207 1297 1207 1293 1207 1290 1207 1237 1230 1110 1207 1106 1207 1102 1207 1050 1230 918 1207 915 1207 911 1207 855 1226 855 1293"/>
+                        </Shape>
+                        <String CONTENT="Another favorite Quinault figure is the wave design shown in Plate XXIII,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l6" HPOS="652" VPOS="1323" WIDTH="3540" HEIGHT="124" BASELINE="656 1417 4192 1406" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="656 1417 656 1447 4188 1436 4192 1406 4188 1350 4091 1323 4087 1323 4083 1323 4080 1323 4035 1346 3926 1327 3922 1327 3821 1346 3787 1323 3783 1323 3780 1323 3776 1323 3772 1323 3727 1346 3637 1327 3633 1327 3513 1346 3480 1323 3476 1323 3472 1323 3468 1323 3465 1323 3412 1346 3120 1323 3116 1323 3112 1323 3018 1346 2977 1327 2973 1327 2970 1327 2966 1327 2921 1350 2868 1327 2865 1327 2861 1327 2857 1327 2808 1350 2722 1327 2718 1327 2715 1327 2711 1327 2662 1350 2523 1327 2520 1327 2403 1350 2066 1327 2062 1327 2058 1327 1980 1350 1841 1327 1837 1327 1620 1357 1342 1357 1305 1331 1301 1331 1297 1331 1050 1331 1046 1331 1042 1331 975 1353 930 1331 926 1331 922 1331 918 1331 847 1353 776 1331 772 1331 768 1331 652 1338 656 1417"/>
+                        </Shape>
+                        <String CONTENT="Fig. 8, which is a meandering pattern, said to be derived from the ripples in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l7" HPOS="652" VPOS="1466" WIDTH="1556" HEIGHT="105" BASELINE="656 1522 2208 1530" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="656 1522 652 1548 686 1567 690 1567 693 1567 1335 1552 1451 1571 1455 1571 2205 1552 2208 1530 2205 1473 656 1466 656 1522"/>
+                        </Shape>
+                        <String CONTENT="water made by the bow of a canoe."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l8" HPOS="851" VPOS="1556" WIDTH="3345" HEIGHT="120" BASELINE="855 1650 4196 1638" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4188 1578 4128 1556 4125 1556 4121 1556 4117 1556 4113 1556 4080 1578 4005 1556 4001 1556 3997 1556 3993 1556 3990 1556 3948 1582 3750 1582 3712 1556 3708 1556 3705 1556 3701 1556 3697 1556 3633 1582 3292 1582 3243 1556 3240 1556 3236 1556 3232 1556 3228 1556 3191 1578 3045 1560 3041 1560 3037 1560 2988 1586 2486 1586 2445 1560 2441 1560 2437 1560 2433 1560 2287 1582 2250 1560 2246 1560 2242 1560 2238 1560 2070 1582 1972 1560 1968 1560 1965 1560 1961 1560 1957 1560 1916 1586 1785 1563 1781 1563 1777 1563 1702 1590 1582 1590 1548 1563 1545 1563 1541 1563 1537 1563 1533 1563 1462 1586 1395 1563 1391 1563 1387 1563 1383 1563 1320 1582 1233 1563 1230 1563 851 1575 855 1650 855 1676 4192 1668 4196 1638 4192 1608 4188 1578"/>
+                        </Shape>
+                        <String CONTENT="Lightning is also a favorite object for representation in most tribes. As is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l9" HPOS="652" VPOS="1680" WIDTH="3544" HEIGHT="112" BASELINE="656 1762 4196 1755" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="656 1762 656 1792 4196 1785 4196 1755 4188 1702 3840 1702 3810 1680 3806 1680 3802 1680 3798 1680 2336 1702 2302 1683 2298 1683 2295 1683 2291 1683 2287 1683 2216 1702 1665 1683 1661 1683 1515 1702 1263 1683 1260 1683 1256 1683 1203 1702 1177 1683 1173 1683 1170 1683 787 1683 783 1683 652 1706 656 1762"/>
+                        </Shape>
+                        <String CONTENT="natural, it is always a zigzag in one form or another, but as such is liable to con-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l10" HPOS="652" VPOS="1800" WIDTH="1755" HEIGHT="101" BASELINE="652 1875 2407 1875" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="652 1875 652 1901 2407 1901 2407 1875 2407 1822 2310 1800 2306 1800 2302 1800 2250 1818 2100 1800 2096 1800 1736 1818 1683 1800 1680 1800 1676 1800 1672 1800 1668 1800 1668 1803 1650 1822 1447 1822 1387 1800 1383 1800 1380 1800 1181 1818 1065 1800 1061 1800 873 1818 798 1800 795 1800 791 1800 787 1800 783 1800 753 1818 682 1800 678 1800 675 1800 671 1800 667 1800 652 1811 652 1875"/>
+                        </Shape>
+                        <String CONTENT="fusion with snake and mountain de-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l11" HPOS="656" VPOS="1905" WIDTH="1747" HEIGHT="135" BASELINE="656 1995 2403 1995" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="656 1995 656 2017 727 2040 731 2040 735 2040 918 2021 1076 2040 1080 2040 1170 2021 1192 2040 1196 2040 1200 2040 1203 2040 1357 2021 1387 2040 1391 2040 1395 2040 1398 2040 1571 2021 2355 2040 2358 2040 2362 2040 2403 2021 2403 1995 2403 1931 2355 1905 2351 1905 2062 1905 2058 1905 2055 1905 2051 1905 2051 1908 2025 1935 1931 1935 1803 1905 1800 1905 1796 1905 1792 1905 1792 1908 1766 1935 1706 1935 1650 1905 1646 1905 1642 1905 1638 1905 1635 1905 1590 1935 1470 1935 1417 1905 1413 1905 1410 1905 1406 1905 1402 1905 1402 1908 1376 1935 1151 1935 997 1905 993 1905 990 1905 986 1905 986 1908 960 1935 847 1935 723 1905 720 1905 716 1905 656 1931 656 1995"/>
+                        </Shape>
+                        <String CONTENT="signs. Fig. 330 (see also Plate XXIII,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l12" HPOS="656" VPOS="2032" WIDTH="1751" HEIGHT="116" BASELINE="660 2115 2407 2103" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="660 2115 660 2137 2242 2148 2246 2148 2250 2148 2295 2130 2370 2148 2373 2148 2377 2148 2381 2148 2385 2148 2407 2126 2407 2103 2396 2032 656 2047 660 2115"/>
+                        </Shape>
+                        <String CONTENT="Fig. 10) shows a typical decoration of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l13" HPOS="660" VPOS="2145" WIDTH="1755" HEIGHT="108" BASELINE="660 2227 2415 2227" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="660 2227 660 2253 2415 2253 2415 2227 2415 2171 2051 2145 2047 2145 2043 2145 2040 2145 2040 2148 2017 2171 1785 2171 1676 2145 1672 2145 1668 2145 1665 2145 1665 2148 1642 2171 1496 2171 1447 2145 1443 2145 1440 2145 1436 2145 1353 2171 997 2171 948 2145 945 2145 941 2145 828 2167 705 2145 701 2145 697 2145 693 2145 660 2163 660 2227"/>
+                        </Shape>
+                        <String CONTENT="this character taken from a Lillooet"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l14" HPOS="660" VPOS="2261" WIDTH="1751" HEIGHT="109" BASELINE="660 2343 2411 2343" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="660 2343 660 2370 2411 2370 2411 2343 2411 2287 2298 2287 2261 2261 2257 2261 2253 2261 2250 2261 2246 2261 2171 2283 2118 2261 2115 2261 2111 2261 2107 2261 2043 2287 1717 2287 1695 2265 1695 2261 1691 2261 1687 2261 1683 2261 1518 2287 1353 2287 1331 2265 1331 2261 1327 2261 1323 2261 1320 2261 1316 2261 1256 2283 1188 2261 1185 2261 1083 2261 1080 2261 1076 2261 1072 2261 1072 2265 1050 2287 881 2287 855 2261 851 2261 847 2261 843 2261 840 2261 772 2283 705 2261 701 2261 697 2261 693 2261 660 2272 660 2343"/>
+                        </Shape>
+                        <String CONTENT="basket. The Lower Thompson Indians"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l15" HPOS="648" VPOS="2373" WIDTH="1755" HEIGHT="132" BASELINE="652 2460 2403 2448" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="652 2460 652 2490 1466 2486 1725 2505 1728 2505 1732 2505 1736 2505 1736 2501 1755 2486 1991 2501 1995 2501 2096 2482 2370 2501 2373 2501 2377 2501 2381 2501 2403 2478 2403 2448 2400 2396 2332 2373 2328 2373 2325 2373 2321 2373 2283 2392 2145 2373 2141 2373 2137 2373 2133 2373 2133 2377 2115 2396 1998 2396 1920 2373 1916 2373 1912 2373 1908 2373 1863 2392 1818 2373 1815 2373 1811 2373 1807 2373 1803 2373 1770 2396 1590 2377 1586 2377 1582 2377 1578 2377 1545 2400 1342 2400 1271 2377 1267 2377 1263 2377 1260 2377 1256 2377 1222 2400 690 2381 686 2381 682 2381 678 2381 648 2396 652 2460"/>
+                        </Shape>
+                        <String CONTENT="described an interesting design closely"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l16" HPOS="656" VPOS="2497" WIDTH="1755" HEIGHT="124" BASELINE="656 2576 2411 2576" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="656 2576 656 2598 1076 2621 1080 2621 1170 2602 1365 2621 1368 2621 1372 2621 1413 2602 1732 2621 1736 2621 2411 2598 2411 2576 2411 2520 2321 2497 2317 2497 2313 2497 2246 2516 2058 2497 2055 2497 2051 2497 1968 2520 1511 2520 1458 2497 1455 2497 1451 2497 1447 2497 1368 2516 1241 2497 1237 2497 1080 2516 922 2497 918 2497 656 2516 656 2576"/>
+                        </Shape>
+                        <String CONTENT="resembling this, but representing the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l17" HPOS="656" VPOS="2613" WIDTH="1759" HEIGHT="105" BASELINE="656 2688 2415 2688" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="656 2688 656 2718 2415 2718 2415 2688 2415 2636 2186 2636 2167 2617 2167 2613 2163 2613 2160 2613 2156 2613 2152 2613 2085 2632 1938 2613 1935 2613 1931 2613 1878 2632 1837 2613 1833 2613 1830 2613 1826 2613 1770 2636 1398 2636 1338 2613 1335 2613 1331 2613 1327 2613 1275 2636 1113 2636 1095 2617 1095 2613 1091 2613 1087 2613 1083 2613 993 2632 862 2613 858 2613 656 2625 656 2688"/>
+                        </Shape>
+                        <String CONTENT="ladder of a subterranean lodge, the an-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l18" HPOS="656" VPOS="2726" WIDTH="1747" HEIGHT="109" BASELINE="656 2805 2403 2805" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="656 2805 656 2835 2403 2835 2403 2805 2403 2748 2332 2726 2328 2726 2325 2726 2321 2726 2261 2748 2028 2726 2025 2726 2021 2726 1972 2752 1773 2752 1717 2726 1713 2726 1710 2726 1706 2726 1702 2726 1672 2748 1623 2726 1620 2726 1616 2726 1612 2726 1560 2752 1335 2752 1312 2730 1312 2726 1308 2726 1305 2726 1218 2726 1215 2726 997 2748 930 2726 926 2726 922 2726 918 2726 915 2726 915 2730 892 2752 791 2752 723 2726 720 2726 716 2726 712 2726 656 2748 656 2805"/>
+                        </Shape>
+                        <String CONTENT="cient form of house of that region. In"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l19" HPOS="656" VPOS="2842" WIDTH="1755" HEIGHT="128" BASELINE="656 2925 2411 2925" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="656 2925 656 2947 1320 2970 1323 2970 1451 2951 1702 2970 1706 2970 2411 2947 2411 2925 2411 2865 2317 2842 2313 2842 2310 2842 2306 2842 2242 2865 2167 2842 2163 2842 2160 2842 2156 2842 2111 2865 1691 2842 1687 2842 1563 2865 1515 2842 1511 2842 1507 2842 1503 2842 1436 2865 1308 2842 1305 2842 1301 2842 1297 2842 1260 2865 1196 2842 1192 2842 1188 2842 1185 2842 1181 2842 1181 2846 1158 2868 1080 2868 956 2842 952 2842 948 2842 945 2842 918 2865 855 2842 851 2842 847 2842 843 2842 765 2865 712 2842 708 2842 705 2842 701 2842 656 2865 656 2925"/>
+                        </Shape>
+                        <String CONTENT="the ladder design the zigzag was in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l20" HPOS="648" VPOS="2958" WIDTH="1763" HEIGHT="124" BASELINE="652 3041 2411 3033" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="652 3041 652 3063 1503 3082 1507 3082 1511 3082 1515 3082 1537 3063 2377 3078 2381 3078 2385 3078 2388 3078 2411 3060 2411 3033 2403 2981 2130 2981 2081 2958 2077 2958 2073 2958 2070 2958 2066 2958 2047 2977 2002 2958 1998 2958 1995 2958 1991 2958 1931 2977 1871 2958 1867 2958 1863 2958 1860 2958 1781 2977 1732 2958 1728 2958 1725 2958 1590 2977 1537 2958 1533 2958 1530 2958 1526 2958 1522 2958 1522 2962 1518 2962 1503 2981 675 2962 671 2962 667 2962 663 2962 663 2966 648 2977 652 3041"/>
+                        </Shape>
+                        <String CONTENT="form of a staircase, but backed by one"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l21" HPOS="656" VPOS="3071" WIDTH="1759" HEIGHT="112" BASELINE="660 3157 2415 3150" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="660 3157 660 3183 2411 3176 2415 3150 2411 3097 2332 3071 2328 3071 2325 3071 2126 3093 2081 3071 2077 3071 2073 3071 2070 3071 1998 3090 1927 3071 1923 3071 1920 3071 1916 3071 1860 3093 1766 3071 1762 3071 1758 3071 1755 3071 1751 3071 1751 3075 1728 3093 1305 3075 1301 3075 1095 3097 982 3075 978 3075 975 3075 971 3075 971 3078 948 3097 810 3078 806 3078 656 3101 660 3157"/>
+                        </Shape>
+                        <String CONTENT="or two lines, which were its distinguish-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l22" HPOS="656" VPOS="3183" WIDTH="3135" HEIGHT="120" BASELINE="660 3273 3791 3258" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="660 3273 660 3303 3787 3288 3791 3258 3787 3202 3761 3183 3757 3183 3753 3183 3750 3183 3746 3183 3686 3202 3431 3183 3427 3183 3311 3202 3150 3183 3146 3183 3000 3210 2632 3210 2602 3187 2598 3187 2595 3187 2591 3187 2325 3206 2253 3187 2250 3187 2246 3187 2242 3187 2238 3187 2197 3213 1811 3213 1762 3191 1758 3191 1755 3191 1466 3195 1462 3195 1458 3195 1428 3213 1383 3195 1380 3195 1192 3195 1188 3195 1185 3195 1181 3195 1155 3213 1046 3195 1042 3195 656 3202 660 3273"/>
+                        </Shape>
+                        <String CONTENT="ing mark. Unfortunately no example of this pattern could be obtained."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l23" HPOS="862" VPOS="3296" WIDTH="3338" HEIGHT="124" BASELINE="866 3390 4200 3375" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="866 3390 866 3420 4196 3408 4200 3375 4192 3322 4016 3322 3952 3296 3948 3296 3945 3296 3941 3296 3937 3296 3903 3322 3783 3322 3727 3296 3723 3296 3720 3296 3716 3296 3712 3296 3675 3322 3495 3322 3367 3296 3363 3296 3360 3296 3303 3318 3277 3300 3273 3300 3270 3300 3266 3300 2831 3318 2703 3300 2700 3300 2696 3300 2692 3300 2658 3322 2591 3300 2587 3300 2583 3300 2580 3300 2523 3330 2366 3330 2328 3303 2325 3303 2321 3303 2317 3303 2313 3303 2261 3330 2152 3330 2118 3303 2115 3303 2111 3303 2107 3303 2103 3303 2047 3326 1968 3303 1965 3303 1961 3303 1957 3303 1908 3326 1818 3303 1815 3303 1811 3303 1620 3330 1451 3307 1447 3307 1308 3330 1166 3307 1162 3307 1158 3307 1091 3330 982 3307 978 3307 862 3318 866 3390"/>
+                        </Shape>
+                        <String CONTENT="The decoration of the basket shown in Plate XXIII, Fig. 11, is a dream"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l24" HPOS="648" VPOS="3420" WIDTH="3555" HEIGHT="116" BASELINE="652 3510 4203 3495" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="652 3510 652 3536 4200 3521 4203 3495 4200 3442 4117 3420 4113 3420 4110 3420 3468 3438 3390 3420 3386 3420 3382 3420 3183 3442 2707 3423 2703 3423 2700 3423 2696 3423 2662 3446 2400 3446 2362 3427 2358 3427 2355 3427 2265 3446 1995 3427 1991 3427 1642 3446 1541 3427 1537 3427 1020 3450 690 3431 686 3431 682 3431 678 3431 648 3446 652 3510"/>
+                        </Shape>
+                        <String CONTENT="design, representative or symbolic of some object or event in a dream of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l25" HPOS="652" VPOS="3540" WIDTH="3551" HEIGHT="116" BASELINE="656 3630 4203 3611" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="656 3630 656 3656 4200 3637 4203 3611 4196 3547 2647 3540 2643 3540 2523 3558 2497 3540 2493 3540 2490 3540 2295 3540 2291 3540 2287 3540 2283 3540 2253 3558 2178 3540 2175 3540 2171 3540 2167 3540 2163 3540 2137 3558 2017 3543 2013 3543 2010 3543 2006 3543 1972 3566 1721 3566 1601 3543 1597 3543 1496 3562 1406 3543 1402 3543 956 3566 787 3547 783 3547 652 3570 656 3630"/>
+                        </Shape>
+                        <String CONTENT="maker. Such being the case, the design is private property and semi-sacred, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l26" HPOS="656" VPOS="3652" WIDTH="3540" HEIGHT="116" BASELINE="660 3738 4196 3727" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="660 3738 660 3768 4192 3765 4196 3727 4188 3675 3502 3652 3498 3652 3322 3671 3240 3652 3236 3652 3232 3652 3011 3675 2906 3656 2902 3656 2898 3656 2842 3675 2805 3656 2801 3656 2797 3656 2617 3675 2557 3656 2553 3656 2550 3656 2546 3656 2501 3678 2227 3678 2081 3656 2077 3656 2073 3656 2006 3675 1462 3660 1458 3660 1256 3678 1147 3660 1143 3660 1023 3678 836 3660 832 3660 656 3682 660 3738"/>
+                        </Shape>
+                        <String CONTENT="would not be used by other artists, even though its meaning might be known,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l27" HPOS="656" VPOS="3768" WIDTH="3547" HEIGHT="113" BASELINE="660 3851 4203 3843" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="660 3851 660 3881 4200 3873 4203 3843 4200 3791 4132 3768 4128 3768 4125 3768 4027 3787 3990 3768 3986 3768 3982 3768 3978 3768 3911 3791 3435 3791 3375 3768 3371 3768 3367 3768 3195 3787 3030 3768 3026 3768 2850 3787 2711 3768 2707 3768 2703 3768 2658 3787 2568 3768 2565 3768 2467 3787 2441 3768 2437 3768 2433 3768 2430 3768 2426 3768 2351 3791 2310 3772 2306 3772 2302 3772 2208 3791 1758 3772 1755 3772 1451 3791 1346 3772 1342 3772 1338 3772 1297 3795 933 3795 742 3772 738 3772 735 3772 656 3795 660 3851"/>
+                        </Shape>
+                        <String CONTENT="which was not the case with this particular basket, and its maker was not forth-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l28" HPOS="648" VPOS="3885" WIDTH="3555" HEIGHT="116" BASELINE="652 3971 4203 3960" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="652 3971 652 4001 4200 3990 4203 3960 4192 3885 4098 3903 3517 3885 3513 3885 3078 3903 3022 3885 3018 3885 3015 3885 3011 3885 2928 3907 2381 3888 2377 3888 2373 3888 2370 3888 2336 3911 1942 3911 1837 3888 1833 3888 1830 3888 1732 3911 1110 3892 1106 3892 930 3911 847 3892 843 3892 840 3892 648 3915 652 3971"/>
+                        </Shape>
+                        <String CONTENT="coming. Such dream motives are not infrequent, and may provide a mode of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l29" HPOS="648" VPOS="4008" WIDTH="3169" HEIGHT="113" BASELINE="652 4091 3817 4076" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="652 4091 652 4121 3813 4106 3817 4076 3810 4020 1443 4008 1440 4008 1436 4008 1387 4027 787 4012 783 4012 648 4031 652 4091"/>
+                        </Shape>
+                        <String CONTENT="entrance for re-enforcements to the common stock of tribal artistic ideas."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l30" HPOS="866" VPOS="4125" WIDTH="3341" HEIGHT="108" BASELINE="870 4207 4207 4196" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="870 4207 870 4233 4203 4222 4207 4196 4196 4125 866 4132 870 4207"/>
+                        </Shape>
+                        <String CONTENT="The designs mentioned above, while not exhaustive, represent the chief"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l31" HPOS="656" VPOS="4233" WIDTH="3544" HEIGHT="120" BASELINE="660 4323 4200 4308" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="660 4323 660 4353 4196 4338 4200 4308 4192 4252 3326 4233 3322 4233 3318 4233 3277 4252 1567 4241 1563 4241 1560 4241 1488 4260 930 4245 926 4245 656 4263 660 4323"/>
+                        </Shape>
+                        <String CONTENT="types in use in the tribes under discussion, and the majority of their baskets show"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l32" HPOS="648" VPOS="4353" WIDTH="3552" HEIGHT="117" BASELINE="652 4440 4200 4421" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="652 4440 652 4470 4196 4455 4200 4421 4188 4353 2685 4372 2141 4357 2137 4357 2133 4357 2062 4376 1586 4361 1582 4361 1233 4380 686 4365 682 4365 678 4365 675 4365 648 4376 652 4440"/>
+                        </Shape>
+                        <String CONTENT="these patterns in combinations and variations of one sort or another. Designs of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l33" HPOS="652" VPOS="4462" WIDTH="3551" HEIGHT="128" BASELINE="656 4560 4203 4541" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="656 4560 656 4590 4200 4571 4203 4541 4196 4485 3960 4462 3956 4462 3952 4462 3873 4481 3825 4462 3821 4462 3817 4462 3637 4481 3581 4462 3577 4462 3573 4462 3570 4462 3483 4485 3270 4466 3266 4466 3262 4466 3221 4488 3003 4488 2943 4466 2940 4466 2936 4466 2932 4466 2868 4485 2805 4466 2801 4466 2797 4466 2793 4466 2790 4466 2760 4488 2295 4470 2291 4470 2152 4488 2085 4470 2081 4470 2077 4470 2073 4470 2070 4470 2040 4492 697 4477 693 4477 690 4477 686 4477 652 4492 656 4560"/>
+                        </Shape>
+                        <String CONTENT="this kind are also found among the tribes living farther to the north, as is shown"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l34" HPOS="660" VPOS="4582" WIDTH="2493" HEIGHT="116" BASELINE="660 4672 3153 4672" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="660 4672 660 4698 3153 4698 3153 4672 3153 4608 2928 4605 2906 4582 2902 4582 2898 4582 2808 4582 2805 4582 2801 4582 2797 4582 2775 4601 2748 4582 2745 4582 2741 4582 2441 4582 2437 4582 2433 4582 2430 4582 2403 4608 2302 4608 2272 4582 2268 4582 2265 4582 2186 4582 2182 4582 2178 4582 2175 4582 2175 4586 2152 4605 2088 4582 2085 4582 2081 4582 1976 4608 1800 4608 1773 4582 1770 4582 1766 4582 1762 4582 1758 4582 1710 4608 1608 4608 1582 4582 1578 4582 1575 4582 1571 4582 1567 4582 1522 4605 1440 4582 1436 4582 1432 4582 1428 4582 1425 4582 1387 4605 1323 4582 1320 4582 1316 4582 1312 4582 1260 4605 1170 4582 1166 4582 1162 4582 727 4605 690 4582 686 4582 682 4582 678 4582 675 4582 671 4582 671 4586 660 4597 660 4672"/>
+                        </Shape>
+                        <String CONTENT="by the Chilcotin basket figured in Plate XXIII, Fig. 12."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l35" HPOS="858" VPOS="4698" WIDTH="3349" HEIGHT="117" BASELINE="862 4785 4207 4777" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="862 4785 862 4815 4203 4807 4207 4777 4200 4725 3922 4725 3855 4698 3851 4698 3847 4698 3712 4725 3408 4725 3371 4698 3367 4698 3363 4698 3360 4698 3071 4721 2865 4698 2861 4698 2711 4721 2535 4698 2531 4698 2527 4698 2471 4728 2370 4728 2336 4702 2332 4702 2328 4702 2325 4702 2321 4702 2242 4728 1822 4728 1751 4702 1747 4702 1743 4702 1571 4725 1455 4702 1451 4702 858 4717 862 4785"/>
+                        </Shape>
+                        <String CONTENT="The uniformity of the process of evolution from realistic portrayal to geo-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l36" HPOS="648" VPOS="4815" WIDTH="3552" HEIGHT="116" BASELINE="652 4901 4200 4890" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="652 4901 652 4931 4196 4923 4200 4890 4196 4837 4128 4815 4125 4815 4121 4815 4117 4815 4065 4833 3401 4815 3397 4815 3236 4833 3165 4815 3161 4815 3157 4815 3153 4815 3090 4833 3022 4815 3018 4815 3015 4815 3011 4815 2962 4833 2336 4818 2332 4818 2130 4837 2051 4818 2047 4818 2043 4818 1815 4841 1481 4822 1477 4822 948 4841 817 4822 813 4822 648 4845 652 4901"/>
+                        </Shape>
+                        <String CONTENT="metric representation seems clear. The wide distribution of this tendency in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l37" HPOS="652" VPOS="4935" WIDTH="3548" HEIGHT="116" BASELINE="656 5021 4200 5013" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="656 5021 656 5051 4196 5051 4200 5013 4192 4953 2430 4935 2426 4935 2422 4935 2358 4953 750 4938 746 4938 652 4957 656 5021"/>
+                        </Shape>
+                        <String CONTENT="other parts of the world has been brought out by various writers in recent years,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l38" HPOS="656" VPOS="5073" WIDTH="3551" HEIGHT="94" BASELINE="656 5133 4207 5133" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="656 5133 656 5167 4207 5167 4207 5133 4207 5073 656 5073 656 5133"/>
+                        </Shape>
+                        <String CONTENT="and the task remaining is to collect more detailed information regarding specific"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l39" HPOS="656" VPOS="5163" WIDTH="3547" HEIGHT="132" BASELINE="660 5257 4203 5242" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="660 5257 660 5295 4200 5276 4203 5242 4196 5186 3926 5163 3922 5163 3918 5163 3881 5182 3577 5163 3573 5163 3570 5163 3566 5163 3536 5186 3311 5186 3217 5167 3213 5167 3210 5167 3150 5186 2973 5167 2970 5167 2737 5186 2696 5167 2692 5167 2460 5167 2456 5167 2452 5167 2448 5167 2418 5193 2006 5193 1927 5171 1923 5171 1920 5171 1916 5171 1875 5190 1083 5175 1080 5175 1076 5175 1072 5175 1042 5197 656 5197 660 5257"/>
+                        </Shape>
+                        <String CONTENT="groups. This, it is encouraging to note, is being rapidly done; and, while it may"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l40" HPOS="652" VPOS="5302" WIDTH="3555" HEIGHT="98" BASELINE="656 5366 4207 5358" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="656 5366 656 5400 4203 5392 4207 5358 4200 5306 652 5302 656 5366"/>
+                        </Shape>
+                        <String CONTENT="be true that certain peoples have developed geometric designs without any under-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l41" HPOS="652" VPOS="5396" WIDTH="3551" HEIGHT="127" BASELINE="656 5490 4203 5471" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="656 5490 656 5523 4200 5508 4203 5471 4196 5418 4083 5396 4080 5396 3918 5415 3870 5396 3866 5396 3862 5396 3600 5415 3543 5396 3540 5396 3536 5396 3532 5396 3461 5418 3281 5400 3277 5400 3273 5400 3217 5422 2771 5422 2662 5403 2658 5403 2520 5422 2317 5403 2313 5403 1905 5426 1751 5407 1747 5407 1743 5407 1665 5426 1500 5407 1496 5407 1290 5430 1233 5411 1230 5411 1226 5411 652 5415 656 5490"/>
+                        </Shape>
+                        <String CONTENT="lying realistic motives, the accumulating evidence proves beyond question the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_5-013_l42" HPOS="656" VPOS="5516" WIDTH="2587" HEIGHT="131" BASELINE="660 5606 3243 5595" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="660 5606 660 5647 3240 5628 3243 5595 3236 5538 2767 5516 2763 5516 2760 5516 2756 5516 2733 5538 2437 5538 2385 5516 2381 5516 2377 5516 2373 5516 2370 5516 2340 5538 2265 5520 2261 5520 2257 5520 1503 5542 900 5523 896 5523 656 5546 660 5606"/>
+                        </Shape>
+                        <String CONTENT="prevalence of the process described in the preceding pages."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

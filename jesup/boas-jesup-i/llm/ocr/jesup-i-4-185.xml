@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-185.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-185.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-185" HPOS="684" VPOS="1490" WIDTH="3563" HEIGHT="5321"><TextLine ID="mz_4-185_l1" HPOS="1135" VPOS="1490" WIDTH="2670" HEIGHT="109" BASELINE="1139 1564 3805 1573" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1139 1564 1135 1590 3796 1599 3805 1573 3800 1499 1139 1490 1139 1564"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l2" HPOS="4047" VPOS="1508" WIDTH="200" HEIGHT="99" BASELINE="4047 1573 4247 1573" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4225 1508 4047 1508 4047 1573 4047 1607 4247 1607 4247 1573 4242 1555 4225 1508"/>
+                        </Shape>
+                        <String CONTENT="343"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l3" HPOS="693" VPOS="1741" WIDTH="3549" HEIGHT="104" BASELINE="693 1806 4242 1806" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 1746 693 1806 693 1845 4242 1845 4242 1806 4242 1741 715 1741 693 1746"/>
+                        </Shape>
+                        <String CONTENT="clay. It extends a long distance from east to west, while it is much shorter from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l4" HPOS="693" VPOS="1837" WIDTH="3545" HEIGHT="121" BASELINE="697 1923 4238 1915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 1923 697 1958 4234 1954 4238 1915 4229 1858 2491 1837 2487 1837 2483 1837 2413 1858 875 1841 871 1841 693 1863 697 1923"/>
+                        </Shape>
+                        <String CONTENT="north to south. Its top is rounded, and similar in shape to an ant-hill. Seen"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l5" HPOS="693" VPOS="1980" WIDTH="3549" HEIGHT="95" BASELINE="693 2045 4242 2045" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 2045 693 2075 4242 2075 4242 2045 4242 1980 693 1980 693 2045"/>
+                        </Shape>
+                        <String CONTENT="from the east, it looks like a rounded mound. There is a doorway at the east"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l6" HPOS="697" VPOS="2088" WIDTH="3541" HEIGHT="104" BASELINE="702 2153 4238 2162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 2153 697 2179 4229 2192 4238 2162 4234 2097 702 2088 702 2153"/>
+                        </Shape>
+                        <String CONTENT="end, and another one at the west end. The trail leads up to the eastern door,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l7" HPOS="697" VPOS="2205" WIDTH="3545" HEIGHT="100" BASELINE="702 2266 4242 2275" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 2266 697 2296 4234 2305 4242 2275 4238 2214 702 2205 702 2266"/>
+                        </Shape>
+                        <String CONTENT="while the entrance to the land of ghosts is through the west door. Throughout"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l8" HPOS="697" VPOS="2301" WIDTH="3545" HEIGHT="121" BASELINE="702 2392 4242 2383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 2392 702 2422 4238 2418 4242 2383 4234 2327 4082 2301 4078 2301 4073 2301 4069 2301 4039 2322 3969 2301 3965 2301 3961 2301 3956 2301 3952 2301 3913 2327 3107 2327 2973 2301 2968 2301 2778 2322 2608 2301 2604 2301 2418 2327 2253 2305 2249 2305 1867 2327 1815 2305 1811 2305 1807 2305 1802 2305 1755 2327 1516 2305 1512 2305 1508 2305 1503 2305 1473 2327 1274 2305 1269 2305 1265 2305 1178 2327 1152 2305 1148 2305 1144 2305 736 2305 732 2305 728 2305 723 2305 697 2322 702 2392"/>
+                        </Shape>
+                        <String CONTENT="the length of the lodge is a double row of fires. The eastern entrance is just"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l9" HPOS="697" VPOS="2435" WIDTH="3545" HEIGHT="108" BASELINE="702 2509 4242 2500" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 2509 702 2543 4238 2535 4242 2500 4234 2439 697 2435 702 2509"/>
+                        </Shape>
+                        <String CONTENT="large enough to let a soul pass through, while the western doorway is much higher"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l10" HPOS="702" VPOS="2556" WIDTH="3540" HEIGHT="100" BASELINE="702 2621 4242 2621" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 2621 702 2656 4242 2656 4242 2621 4238 2556 702 2556 702 2621"/>
+                        </Shape>
+                        <String CONTENT="and wider. There are always some people in the lodge. When the deceased"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l11" HPOS="693" VPOS="2656" WIDTH="3545" HEIGHT="117" BASELINE="697 2738 4238 2730" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 2738 697 2773 4234 2764 4238 2730 4229 2673 719 2656 715 2656 710 2656 706 2656 706 2660 693 2669 697 2738"/>
+                        </Shape>
+                        <String CONTENT="friends of a person expect his soul to arrive, they assemble in this lodge to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l12" HPOS="702" VPOS="2795" WIDTH="3536" HEIGHT="95" BASELINE="702 2855 4238 2855" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 2855 702 2890 4234 2890 4238 2855 4234 2795 702 2795 702 2855"/>
+                        </Shape>
+                        <String CONTENT="welcome him and talk about his death. On top of the lodge, or near the east-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l13" HPOS="697" VPOS="2886" WIDTH="3541" HEIGHT="117" BASELINE="702 2968 4238 2977" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 2968 697 2994 4229 3003 4238 2977 4238 2916 4151 2890 4147 2890 4143 2890 4138 2890 4060 2912 3900 2890 3896 2890 3038 2912 2856 2890 2851 2890 2847 2890 2843 2890 2812 2916 2613 2916 2582 2890 2578 2890 2574 2890 2569 2890 2383 2907 2318 2886 2314 2886 2309 2886 2123 2912 1889 2912 1859 2886 1854 2886 1850 2886 1846 2886 1841 2886 1750 2907 1646 2886 1642 2886 1538 2907 1365 2886 1360 2886 1356 2886 1308 2912 1009 2912 962 2886 957 2886 953 2886 702 2903 702 2968"/>
+                        </Shape>
+                        <String CONTENT="ern doorway, is stationed one of the old men before mentioned. When the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l14" HPOS="693" VPOS="2994" WIDTH="3536" HEIGHT="134" BASELINE="697 3076 4229 3094" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 3076 693 3111 4221 3128 4229 3094 4225 3033 3540 3007 3536 3007 3415 3029 3350 3003 3345 3003 3341 3003 3233 3024 3081 3003 3077 3003 2960 3024 2856 3003 2851 3003 2847 3003 2786 3024 2561 3003 2556 3003 2552 3003 2478 3024 2110 3024 2080 2998 2075 2998 2071 2998 2067 2998 2062 2998 2015 3020 1694 2998 1690 2998 1586 3020 1547 2994 1542 2994 1538 2994 1534 2994 1529 2994 1486 3016 1326 2994 1321 2994 1317 2994 1313 2994 1274 3020 801 3020 767 2994 762 2994 758 2994 754 2994 749 2994 697 3011 697 3076"/>
+                        </Shape>
+                        <String CONTENT="deceased reaches the door, he hears people on the other side, talking, laughing,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l15" HPOS="693" VPOS="3124" WIDTH="3541" HEIGHT="121" BASELINE="697 3206 4234 3198" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 3206 697 3245 4234 3241 4234 3198 4225 3141 745 3124 741 3124 736 3124 693 3141 697 3206"/>
+                        </Shape>
+                        <String CONTENT="singing, and beating drums. Some people who stand at this door welcome him"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l16" HPOS="697" VPOS="3263" WIDTH="2384" HEIGHT="90" BASELINE="697 3319 3081 3319" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 3319 697 3353 3081 3353 3081 3319 3081 3263 697 3263 697 3319"/>
+                        </Shape>
+                        <String CONTENT="and call out his name. On entering, a wide country"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l17" HPOS="697" VPOS="3349" WIDTH="2393" HEIGHT="139" BASELINE="702 3431 3090 3440" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 3431 697 3457 2114 3488 2119 3488 3085 3466 3090 3440 3085 3379 2513 3353 2509 3353 2383 3375 2318 3353 2314 3353 2309 3353 2305 3353 2257 3375 2205 3353 2201 3353 2197 3353 2192 3353 2188 3353 2188 3358 2166 3379 1954 3379 1898 3349 1893 3349 1889 3349 1885 3349 1880 3349 1854 3371 1750 3349 1746 3349 1742 3349 1672 3375 1313 3375 1291 3353 1291 3349 1287 3349 1282 3349 1278 3349 1274 3349 1209 3371 1187 3353 1187 3349 1183 3349 1178 3349 1174 3349 702 3366 702 3431"/>
+                        </Shape>
+                        <String CONTENT="of diversified aspect spreads out before him. There"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l18" HPOS="697" VPOS="3488" WIDTH="2393" HEIGHT="104" BASELINE="697 3553 3090 3553" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 3553 697 3592 3090 3592 3090 3553 3085 3488 697 3488 697 3553"/>
+                        </Shape>
+                        <String CONTENT="is a sweet smell of flowers, an abundance of grass, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l19" HPOS="697" VPOS="3583" WIDTH="2393" HEIGHT="121" BASELINE="697 3674 3090 3674" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 3674 697 3704 3090 3704 3090 3674 3090 3605 3038 3583 3033 3583 3029 3583 3025 3583 2964 3605 2873 3583 2869 3583 2864 3583 2726 3605 2452 3583 2448 3583 2444 3583 2353 3605 2288 3583 2283 3583 2279 3583 2275 3583 2197 3605 2097 3583 2093 3583 1932 3605 1867 3583 1863 3583 1859 3583 1854 3583 1850 3583 1824 3605 1768 3583 1763 3583 1759 3583 1638 3605 1594 3583 1590 3583 1586 3583 1581 3583 1490 3605 1447 3583 1443 3583 1438 3583 1239 3605 1131 3583 1126 3583 1122 3583 1118 3583 1118 3587 1096 3609 849 3609 771 3583 767 3583 762 3583 758 3583 697 3605 697 3674"/>
+                        </Shape>
+                        <String CONTENT="all around berry-bushes laden with ripe fruit. The air"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l20" HPOS="697" VPOS="3704" WIDTH="2388" HEIGHT="117" BASELINE="702 3791 3085 3782" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 3791 702 3821 3081 3813 3085 3782 3077 3722 715 3704 710 3704 706 3704 702 3704 702 3709 697 3709 702 3791"/>
+                        </Shape>
+                        <String CONTENT="is pleasant and still, and it is always light and warm."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l21" HPOS="697" VPOS="3813" WIDTH="2388" HEIGHT="147" BASELINE="702 3895 3085 3908" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 3895 697 3925 2348 3960 2353 3960 3081 3938 3085 3908 3081 3847 2574 3821 2569 3821 2565 3821 2561 3821 2561 3826 2539 3847 2357 3847 2292 3817 2288 3817 2283 3817 2279 3817 2236 3839 2106 3817 2101 3817 2097 3817 2093 3817 2093 3821 2071 3843 1854 3843 1794 3817 1789 3817 1785 3817 1503 3839 1473 3813 1469 3813 1464 3813 1460 3813 1456 3813 1399 3834 1382 3817 1382 3813 1378 3813 1373 3813 1369 3813 1265 3834 1239 3813 1235 3813 1230 3813 1226 3813 1222 3813 1174 3834 1040 3813 1035 3813 1031 3813 975 3834 806 3813 801 3813 702 3830 702 3895"/>
+                        </Shape>
+                        <String CONTENT="More than half the people are dancing and singing to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l22" HPOS="697" VPOS="3951" WIDTH="2393" HEIGHT="100" BASELINE="702 4012 3090 4021" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 4012 697 4042 3081 4051 3090 4021 3085 3960 702 3951 702 4012"/>
+                        </Shape>
+                        <String CONTENT="the accompaniment of drums. All are naked, but do"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l23" HPOS="702" VPOS="4077" WIDTH="2383" HEIGHT="91" BASELINE="702 4138 3085 4138" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="702 4138 702 4168 3085 4168 3085 4138 3085 4077 702 4077 702 4138"/>
+                        </Shape>
+                        <String CONTENT="not seem to notice it. The people are delighted to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l24" HPOS="693" VPOS="4186" WIDTH="2397" HEIGHT="99" BASELINE="697 4246 3090 4255" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 4246 693 4277 3081 4285 3090 4255 3085 4194 697 4186 697 4246"/>
+                        </Shape>
+                        <String CONTENT="see the new-comer, take him up on their shoulders, run"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l25" HPOS="693" VPOS="4311" WIDTH="1820" HEIGHT="96" BASELINE="693 4368 2513 4368" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 4368 693 4407 2513 4407 2513 4368 2513 4311 693 4311 693 4368"/>
+                        </Shape>
+                        <String CONTENT="around with him, and make a great noise."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l26" HPOS="901" VPOS="4411" WIDTH="2189" HEIGHT="113" BASELINE="905 4489 3090 4480" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="905 4489 905 4524 3085 4515 3090 4480 3077 4411 901 4420 905 4489"/>
+                        </Shape>
+                        <String CONTENT="Many Indians say that the traditional account of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l27" HPOS="693" VPOS="4545" WIDTH="2392" HEIGHT="96" BASELINE="693 4606 3085 4606" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 4606 693 4641 3085 4641 3085 4606 3085 4545 693 4545 693 4606"/>
+                        </Shape>
+                        <String CONTENT="the spirit-land describes the souls as clad in clothes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l28" HPOS="697" VPOS="4667" WIDTH="2393" HEIGHT="91" BASELINE="697 4723 3090 4723" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 4723 697 4758 3090 4758 3090 4723 3090 4667 697 4667 697 4723"/>
+                        </Shape>
+                        <String CONTENT="similar to those they were accustomed to wear while"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l29" HPOS="693" VPOS="4753" WIDTH="2388" HEIGHT="139" BASELINE="697 4836 3081 4849" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="697 4836 693 4862 1490 4892 1495 4892 3077 4875 3081 4849 3077 4788 2882 4762 2877 4762 2639 4784 2522 4762 2517 4762 2513 4762 2448 4784 2426 4762 2422 4762 2418 4762 2413 4762 2409 4762 2322 4784 1976 4784 1954 4762 1954 4758 1950 4758 1945 4758 1941 4758 1937 4758 1854 4779 1538 4758 1534 4758 1529 4758 1525 4758 1508 4775 1495 4758 1490 4758 1490 4753 1486 4753 1482 4753 1477 4753 1326 4779 1187 4779 1165 4758 1165 4753 1161 4753 1157 4753 1152 4753 1148 4753 1096 4775 1022 4753 1018 4753 1014 4753 1009 4753 966 4775 888 4753 884 4753 879 4753 697 4766 697 4836"/>
+                        </Shape>
+                        <String CONTENT="in the body. Others describe many of the people as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l30" HPOS="689" VPOS="4888" WIDTH="2388" HEIGHT="130" BASELINE="693 4953 3077 4966" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 4953 689 4979 879 5009 884 5009 888 5009 975 4987 1001 5009 1005 5009 1009 5009 1014 5009 1482 4987 1586 5013 1590 5013 1594 5013 1599 5013 1681 4992 1724 5013 1729 5013 1733 5018 1889 5018 1889 5013 1893 5013 1898 5013 1898 5009 1919 4992 2348 5013 2353 5013 3072 4992 3077 4966 3072 4905 693 4888 693 4953"/>
+                        </Shape>
+                        <String CONTENT="living in lodges; but they claim that there are no"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l31" HPOS="689" VPOS="5013" WIDTH="1534" HEIGHT="100" BASELINE="693 5074 2223 5083" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 5074 689 5104 2214 5113 2223 5083 2218 5022 693 5013 693 5074"/>
+                        </Shape>
+                        <String CONTENT="fires to be seen, nor winter houses."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l32" HPOS="897" VPOS="5126" WIDTH="2184" HEIGHT="121" BASELINE="901 5191 3081 5200" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="901 5191 897 5217 1070 5243 1074 5243 1885 5226 1989 5247 1993 5247 3077 5226 3081 5200 3077 5139 901 5126 901 5191"/>
+                        </Shape>
+                        <String CONTENT="In another tale the way to the country of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l33" HPOS="689" VPOS="5226" WIDTH="2392" HEIGHT="138" BASELINE="693 5308 3081 5321" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 5308 689 5334 754 5360 758 5360 762 5360 1070 5343 1534 5364 1538 5364 3077 5347 3081 5321 3081 5256 3051 5234 3046 5234 3042 5234 3038 5234 2504 5256 2322 5234 2318 5234 2314 5234 2309 5234 2279 5256 1911 5256 1863 5230 1859 5230 1854 5230 1508 5252 1490 5230 1486 5230 1486 5226 1482 5226 1477 5226 1473 5226 1469 5226 1425 5247 1356 5226 1352 5226 1347 5226 1343 5226 1261 5247 1131 5226 1126 5226 1122 5226 1074 5247 996 5226 992 5226 988 5226 983 5226 979 5226 944 5247 884 5226 879 5226 875 5226 693 5243 693 5308"/>
+                        </Shape>
+                        <String CONTENT="souls is described as leading over a lake which must"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l34" HPOS="689" VPOS="5347" WIDTH="2388" HEIGHT="121" BASELINE="693 5429 3077 5438" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 5429 689 5460 3068 5468 3077 5438 3077 5377 3012 5351 3007 5351 2275 5351 2270 5351 2149 5377 1911 5377 1885 5351 1885 5347 1880 5347 1876 5347 1872 5347 1750 5369 693 5360 693 5429"/>
+                        </Shape>
+                        <String CONTENT="be crossed in a canoe. After several days’ paddling in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l35" HPOS="693" VPOS="5477" WIDTH="2384" HEIGHT="113" BASELINE="693 5551 3077 5551" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 5551 693 5590 3077 5590 3077 5551 3072 5477 693 5490 693 5551"/>
+                        </Shape>
+                        <String CONTENT="a dim atmosphere, it grows lighter, and the shores of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l36" HPOS="689" VPOS="5590" WIDTH="2383" HEIGHT="117" BASELINE="693 5672 3072 5668" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 5672 693 5702 3064 5707 3072 5668 3064 5611 719 5590 715 5590 710 5590 706 5590 689 5603 693 5672"/>
+                        </Shape>
+                        <String CONTENT="the country of the souls are seen. Fig. 290 shows a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l37" HPOS="684" VPOS="5702" WIDTH="2397" HEIGHT="126" BASELINE="689 5785 3081 5793" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 5785 684 5819 3072 5828 3081 5793 3077 5733 2960 5707 2955 5707 2084 5728 1950 5707 1945 5707 1941 5707 1885 5728 1802 5702 1798 5702 1794 5702 1789 5702 1707 5724 1655 5702 1651 5702 1646 5702 1642 5702 1581 5724 1356 5702 1352 5702 1347 5702 1300 5724 1079 5702 1074 5702 1070 5702 1027 5724 957 5702 953 5702 949 5702 689 5720 689 5785"/>
+                        </Shape>
+                        <String CONTENT="sketch drawn by an Indian, illustrating his conception"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l38" HPOS="684" VPOS="5815" WIDTH="594" HEIGHT="121" BASELINE="689 5902 1278 5910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 5902 684 5928 1269 5936 1278 5910 1278 5845 1243 5819 1239 5819 1235 5819 1230 5819 1226 5819 1113 5845 918 5845 892 5819 892 5815 888 5815 884 5815 879 5815 875 5815 823 5841 801 5819 801 5815 797 5815 793 5815 788 5815 689 5837 689 5902"/>
+                        </Shape>
+                        <String CONTENT="of the world."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l39" HPOS="897" VPOS="5936" WIDTH="2193" HEIGHT="139" BASELINE="901 6032 3090 6023" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="901 6032 901 6058 2114 6075 2119 6075 2123 6075 2179 6053 2517 6075 2522 6075 2526 6075 2617 6053 3012 6075 3016 6075 3020 6075 3090 6049 3090 6023 3081 5962 2925 5936 2921 5936 2916 5936 2912 5936 2912 5941 2890 5962 2565 5962 2517 5936 2513 5936 2509 5936 2353 5958 2236 5936 2231 5936 2127 5958 1993 5936 1989 5936 1984 5936 1928 5962 1898 5941 1893 5941 1889 5941 1885 5941 1880 5941 1833 5967 1321 5967 1282 5941 1278 5941 1274 5941 1269 5941 1265 5941 1213 5967 1053 5967 1031 5945 1031 5941 1027 5941 1022 5941 1018 5941 897 5958 901 6032"/>
+                        </Shape>
+                        <String CONTENT="There is a current belief, although somewhat"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l40" HPOS="689" VPOS="6088" WIDTH="2401" HEIGHT="91" BASELINE="689 6144 3090 6144" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 6144 689 6179 3090 6179 3090 6144 3090 6088 689 6088 689 6144"/>
+                        </Shape>
+                        <String CONTENT="vague with many of them, that certain animals have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l41" HPOS="689" VPOS="6192" WIDTH="3545" HEIGHT="104" BASELINE="693 6253 4234 6261" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 6253 689 6287 4225 6296 4234 6261 4229 6201 693 6192 693 6253"/>
+                        </Shape>
+                        <String CONTENT="worlds of their own, which are situated underground, and the entrances to which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l42" HPOS="684" VPOS="6296" WIDTH="3558" HEIGHT="117" BASELINE="689 6383 4242 6374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="689 6383 689 6413 4242 6404 4242 6374 4234 6318 2565 6296 2561 6296 2444 6318 884 6300 879 6300 684 6322 689 6383"/>
+                        </Shape>
+                        <String CONTENT="are hidden. Animals are born there, and consequently are very numerous in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l43" HPOS="693" VPOS="6439" WIDTH="3541" HEIGHT="95" BASELINE="693 6500 4234 6500" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="693 6500 693 6534 4234 6534 4234 6500 4234 6439 693 6439 693 6500"/>
+                        </Shape>
+                        <String CONTENT="those worlds. They wander out into our world; and some of them are born,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l44" HPOS="684" VPOS="6526" WIDTH="3550" HEIGHT="125" BASELINE="689 6621 4234 6608" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4221 6543 3410 6526 3406 6526 3042 6547 2006 6530 2002 6530 1859 6556 684 6556 689 6621 689 6651 4234 6638 4234 6608 4225 6552 4221 6543"/>
+                        </Shape>
+                        <String CONTENT="live, and die in it, but many of them go back to their own world at times. Then"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-185_l45" HPOS="684" VPOS="6651" WIDTH="3541" HEIGHT="160" BASELINE="689 6738 4225 6729" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4208 6668 2457 6651 2452 6651 2279 6673 723 6656 719 6656 715 6656 710 6656 684 6668 689 6738 689 6811 875 6785 910 6803 914 6803 918 6803 923 6803 927 6803 970 6772 1512 6772 1694 6807 1698 6807 1967 6781 2240 6807 2244 6807 2574 6768 3267 6777 3345 6803 3350 6803 3354 6803 3644 6772 4099 6803 4104 6803 4108 6803 4225 6768 4225 6729 4221 6707 4208 6668"/>
+                        </Shape>
+                        <String CONTENT="these animals are scarce in this world for a time. Some say that the spirits or"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

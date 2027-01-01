@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-246.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-246.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-246" HPOS="1187" VPOS="1443" WIDTH="3554" HEIGHT="4368"><TextLine ID="mz_4-246_l1" HPOS="2054" VPOS="1443" WIDTH="1863" HEIGHT="151" BASELINE="2054 1547 3917 1547" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3891 1464 2621 1443 2617 1443 2370 1464 2227 1443 2223 1443 2054 1464 2054 1547 2054 1577 3913 1594 3917 1547 3913 1499 3891 1464"/>
+                        </Shape>
+                        <String CONTENT="EXPLANATION OF PLATE XIX."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-246_l2" HPOS="1187" VPOS="5386" WIDTH="3554" HEIGHT="117" BASELINE="1191 5447 4741 5473" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4719 5408 1222 5386 1191 5403 1191 5447 1187 5477 4732 5503 4741 5473 4736 5412 4719 5408"/>
+                        </Shape>
+                        <String CONTENT="FIG. 2. — PAINTING ON A BOWLDER CALLED “THE BASKET OF COYOTE’S WIFE,” NEAR SPENCES"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-246_l3" HPOS="1594" VPOS="5490" WIDTH="3129" HEIGHT="117" BASELINE="1599 5551 4723 5572" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1599 5551 1594 5581 4715 5607 4723 5572 4719 5512 1599 5490 1599 5551"/>
+                        </Shape>
+                        <String CONTENT="BRIDGE. 1, Centipede or tree blown over; 2, Underground house; 3, Fish-weir; 4,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-246_l4" HPOS="1590" VPOS="5590" WIDTH="3138" HEIGHT="112" BASELINE="1594 5650 4728 5663" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1594 5650 1590 5689 4719 5702 4728 5663 4723 5603 1594 5590 1594 5650"/>
+                        </Shape>
+                        <String CONTENT="Fish; 5, Trench with sacrifices; 6, Probably girl’s lodge with fir-branches hanging from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-246_l5" HPOS="1590" VPOS="5685" WIDTH="2314" HEIGHT="126" BASELINE="1594 5746 3904 5763" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1594 5746 1590 5780 1768 5806 1772 5811 3900 5811 3904 5763 3900 5702 1594 5685 1594 5746"/>
+                        </Shape>
+                        <String CONTENT="roof; 7, Trench with dirt thrown out to one side; 8, Fir-branch."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

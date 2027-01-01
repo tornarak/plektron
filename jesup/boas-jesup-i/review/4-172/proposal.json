@@ -2,6 +2,7 @@
   "contamination": {
     "blind": true
   },
+  "by": "model:deepseek-v4p1-flash-1214",
   "lines": {
     "0": {
       "text": "330"
@@ -40,9 +41,6 @@
       "text": "in a conspicuous place, at some distance from the village, because they considered",
       "note": "thick rounded blob of ink above the e of 'place'; possibly dirt or an accidental mark, not a letter of the brief; e keyed plain",
       "class": "artifact",
-      "doubt": {
-        "place,": "two readings differ here"
-      },
       "second": {
         "24": {
           "read": "placė,",

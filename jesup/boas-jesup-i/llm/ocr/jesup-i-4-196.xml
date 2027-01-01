@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-196.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-196.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-196" HPOS="1170" VPOS="1482" WIDTH="3575" HEIGHT="5199"><TextLine ID="mz_4-196_l2" HPOS="1187" VPOS="1482" WIDTH="251" HEIGHT="143" BASELINE="1191 1577 1438 1568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 1577 1191 1594 1291 1625 1295 1625 1300 1625 1304 1625 1438 1581 1438 1568 1430 1503 1282 1482 1278 1482 1274 1482 1187 1503 1191 1577"/>
+                        </Shape>
+                        <String CONTENT="354"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l1" HPOS="1612" VPOS="1495" WIDTH="2665" HEIGHT="108" BASELINE="1616 1573 4277 1564" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4255 1495 1612 1499 1616 1573 1616 1603 4273 1594 4277 1564 4268 1525 4255 1495"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l3" HPOS="1187" VPOS="1733" WIDTH="3554" HEIGHT="108" BASELINE="1191 1806 4741 1798" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 1806 1191 1841 4736 1832 4741 1798 4728 1733 1187 1737 1191 1806"/>
+                        </Shape>
+                        <String CONTENT="which they introduced into their prayers. The dancers uttered them while dan-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l4" HPOS="1187" VPOS="1837" WIDTH="3554" HEIGHT="130" BASELINE="1191 1932 4741 1915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 1932 1191 1967 4736 1949 4741 1915 4732 1854 2964 1837 2960 1837 2838 1858 1248 1845 1243 1845 1239 1845 1187 1863 1191 1932"/>
+                        </Shape>
+                        <String CONTENT="cing, and the chief used them when blessing the food. The meaning of these"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l5" HPOS="1187" VPOS="1962" WIDTH="3558" HEIGHT="118" BASELINE="1191 2045 4745 2036" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 2045 1191 2080 4745 2067 4745 2036 4736 1971 1391 1962 1386 1962 1187 1984 1191 2045"/>
+                        </Shape>
+                        <String CONTENT="words was, “The name of the Father, the name of the Son, and of the Good"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l6" HPOS="1187" VPOS="2071" WIDTH="3554" HEIGHT="126" BASELINE="1191 2162 4741 2153" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 2162 1191 2197 4736 2188 4741 2153 4736 2097 4645 2071 4641 2071 4637 2071 4632 2071 4576 2093 4433 2071 4429 2071 4424 2071 4377 2093 4017 2071 4013 2071 3818 2093 3744 2071 3740 2071 3735 2071 3636 2093 3566 2071 3562 2071 3558 2071 3553 2071 3510 2093 3354 2071 3350 2071 3185 2093 3098 2071 3094 2071 3090 2071 2938 2097 2851 2075 2847 2075 2843 2075 2838 2075 2782 2097 2374 2075 2370 2075 2153 2097 2093 2075 2088 2075 2084 2075 2080 2075 2006 2097 1932 2075 1928 2075 1924 2075 1759 2097 1629 2075 1625 2075 1620 2075 1555 2097 1529 2075 1525 2075 1521 2075 1222 2075 1217 2075 1213 2075 1209 2075 1187 2093 1191 2162"/>
+                        </Shape>
+                        <String CONTENT="Spirit.” They also learned to cross themselves while dancing. Shortly after the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l7" HPOS="1183" VPOS="2210" WIDTH="3358" HEIGHT="108" BASELINE="1187 2288 4541 2279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2288 1187 2318 4537 2309 4541 2279 4528 2210 1183 2214 1187 2288"/>
+                        </Shape>
+                        <String CONTENT="advent of the white miners, in 1858, these dances fell altogether into disuse."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l8" HPOS="1391" VPOS="2314" WIDTH="3345" HEIGHT="121" BASELINE="1395 2405 4736 2396" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 2405 1395 2435 4732 2426 4736 2396 4728 2331 1438 2314 1434 2314 1430 2314 1391 2331 1395 2405"/>
+                        </Shape>
+                        <String CONTENT="At irregular periods other prayers were made inside the lodges in the morning,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l9" HPOS="1183" VPOS="2426" WIDTH="3549" HEIGHT="130" BASELINE="1187 2522 4732 2509" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2522 1187 2556 4728 2552 4732 2509 4723 2448 3592 2426 3588 2426 3584 2426 3506 2448 1334 2435 1330 2435 1183 2457 1187 2522"/>
+                        </Shape>
+                        <String CONTENT="and sometimes also in the evening. The people all knelt in a circle round the fire,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l10" HPOS="1183" VPOS="2552" WIDTH="3558" HEIGHT="117" BASELINE="1187 2639 4741 2630" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2639 1187 2669 4736 2660 4741 2630 4732 2569 1217 2552 1213 2552 1209 2552 1204 2552 1183 2565 1187 2639"/>
+                        </Shape>
+                        <String CONTENT="facing inward. The prayers were to “the chief,” the oldest or the most important"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l11" HPOS="1183" VPOS="2665" WIDTH="3553" HEIGHT="130" BASELINE="1187 2756 4736 2743" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2756 1187 2795 4732 2782 4736 2743 4728 2686 3553 2665 3549 2665 3389 2686 2418 2669 2413 2669 2409 2669 2340 2691 1412 2673 1408 2673 1183 2695 1187 2756"/>
+                        </Shape>
+                        <String CONTENT="man leading the singing and making the prayers, which were about the same as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l12" HPOS="1183" VPOS="2790" WIDTH="3549" HEIGHT="117" BASELINE="1187 2877 4732 2864" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2877 1187 2907 4728 2899 4732 2864 4723 2790 1235 2790 1230 2790 1226 2790 1183 2808 1187 2877"/>
+                        </Shape>
+                        <String CONTENT="those said in the dance. The sign they used in praying was that of good will"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l13" HPOS="1183" VPOS="2907" WIDTH="2691" HEIGHT="117" BASELINE="1187 2994 3874 2985" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 2994 1187 3024 3870 3020 3874 2985 3865 2925 1230 2907 1226 2907 1222 2907 1183 2925 1187 2994"/>
+                        </Shape>
+                        <String CONTENT="(see p. 287), but sometimes it was made to the left side only."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l14" HPOS="1391" VPOS="3024" WIDTH="3345" HEIGHT="122" BASELINE="1395 3111 4736 3098" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1395 3111 1395 3146 4732 3133 4736 3098 4728 3033 1425 3024 1421 3024 1417 3024 1412 3024 1391 3037 1395 3111"/>
+                        </Shape>
+                        <String CONTENT="GUARDIAN SPIRITS. — Each person had his guardian spirit, which he acquired"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l15" HPOS="1183" VPOS="3141" WIDTH="3549" HEIGHT="117" BASELINE="1187 3224 4732 3215" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3202 1187 3224 1187 3258 4728 3250 4732 3215 4723 3159 1226 3141 1222 3141 1217 3141 1213 3141 1191 3150 1183 3202"/>
+                        </Shape>
+                        <String CONTENT="during the puberty ceremonials. Only a few shamans inherited their guardian"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l16" HPOS="1183" VPOS="3254" WIDTH="3549" HEIGHT="121" BASELINE="1187 3345 4732 3336" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3345 1187 3375 4728 3366 4732 3336 4723 3276 2960 3254 2955 3254 2951 3254 2877 3276 1300 3258 1295 3258 1183 3280 1187 3345"/>
+                        </Shape>
+                        <String CONTENT="spirits without such ceremony from their parents, who had been particularly"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l17" HPOS="1183" VPOS="3371" WIDTH="3545" HEIGHT="134" BASELINE="1187 3466 4728 3457" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3466 1187 3505 4723 3496 4728 3457 4719 3397 4602 3371 4598 3371 2934 3397 2817 3375 2812 3375 1889 3397 1707 3375 1703 3375 1698 3375 1620 3397 1477 3375 1473 3375 1183 3401 1187 3466"/>
+                        </Shape>
+                        <String CONTENT="powerful. The guardian spirits of these parents appeared to them, uncalled for,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l18" HPOS="1183" VPOS="3492" WIDTH="3553" HEIGHT="117" BASELINE="1187 3583 4736 3574" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3583 1187 3609 4736 3605 4736 3574 4728 3514 2960 3492 2955 3492 2843 3518 1183 3518 1187 3583"/>
+                        </Shape>
+                        <String CONTENT="in dreams and visions. All animals and objects possessed of mysterious powers"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l19" HPOS="1187" VPOS="3631" WIDTH="3419" HEIGHT="104" BASELINE="1187 3691 4606 3691" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 3691 1187 3735 4606 3735 4606 3691 4606 3631 1187 3631 1187 3691"/>
+                        </Shape>
+                        <String CONTENT="could become guardian spirits, but their powers were somewhat differentiated."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l20" HPOS="1399" VPOS="3739" WIDTH="3333" HEIGHT="113" BASELINE="1399 3813 4732 3813" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1399 3813 1399 3852 4732 3852 4732 3813 4732 3748 1399 3739 1399 3813"/>
+                        </Shape>
+                        <String CONTENT="The following were the favorite guardian spirits of shamans. Heavenly bodies:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l21" HPOS="1183" VPOS="3843" WIDTH="3549" HEIGHT="121" BASELINE="1183 3930 4732 3930" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 3930 1183 3964 4732 3964 4732 3930 4732 3860 4377 3843 4372 3843 4199 3865 4078 3843 4073 3843 3948 3865 3883 3843 3878 3843 3874 3843 3870 3843 3774 3865 3640 3843 3636 3843 3519 3865 3449 3843 3445 3843 3441 3843 3436 3843 3432 3843 3402 3865 3211 3843 3207 3843 3072 3865 2934 3843 2929 3843 2925 3843 2843 3865 2626 3843 2621 3843 2617 3843 2613 3843 2578 3869 2292 3869 2236 3843 2231 3843 2227 3843 2223 3843 2218 3843 2188 3869 1937 3869 1885 3843 1880 3843 1876 3843 1872 3843 1867 3843 1833 3865 1755 3843 1750 3843 1746 3843 1742 3843 1737 3843 1703 3869 1183 3869 1183 3930"/>
+                        </Shape>
+                        <String CONTENT="sun, moon (rather rare), stars, Milky Way, Pleiades, Morning Star. Natural"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l22" HPOS="1183" VPOS="3982" WIDTH="3540" HEIGHT="112" BASELINE="1187 4051 4723 4042" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4051 1187 4094 4719 4086 4723 4042 4710 3982 1183 3986 1187 4051"/>
+                        </Shape>
+                        <String CONTENT="phenomena: sunset, thunder or thunder-bird, wind, rain, rainbow, snow, water,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l23" HPOS="1183" VPOS="4103" WIDTH="3540" HEIGHT="100" BASELINE="1187 4173 4723 4164" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4173 1187 4203 4719 4194 4723 4164 4715 4103 1183 4103 1187 4173"/>
+                        </Shape>
+                        <String CONTENT="ice, lake, cascade, fire, cold, heat, tops of mountains, snow-capped mountains."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l24" HPOS="1187" VPOS="4225" WIDTH="3532" HEIGHT="99" BASELINE="1187 4285 4719 4285" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 4285 1187 4316 4715 4324 4719 4285 4719 4225 1187 4225 1187 4285"/>
+                        </Shape>
+                        <String CONTENT="Animals: coyote, otter, badger, grisly bear, wolf, dog, skunk, weasel, ermine,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l25" HPOS="1183" VPOS="4316" WIDTH="3536" HEIGHT="125" BASELINE="1183 4402 4719 4402" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4402 1183 4433 4710 4441 4719 4402 4719 4342 4645 4316 4641 4316 4637 4316 3497 4337 3458 4316 3454 4316 3449 4316 3159 4316 3155 4316 3150 4316 3094 4337 3042 4316 3038 4316 3033 4316 2925 4337 2864 4316 2860 4316 2856 4316 2665 4337 2617 4316 2613 4316 2608 4316 2496 4337 2448 4316 2444 4316 2439 4316 2318 4337 2136 4316 2132 4316 2028 4337 1967 4316 1963 4316 1958 4316 1954 4316 1950 4316 1919 4337 1694 4316 1690 4316 1685 4316 1638 4337 1581 4316 1577 4316 1573 4316 1430 4337 1356 4316 1352 4316 1347 4316 1183 4337 1183 4402"/>
+                        </Shape>
+                        <String CONTENT="eagles of all kinds, chicken-hawk, owls of all kinds, raven, ducks of all kinds,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l26" HPOS="1178" VPOS="4433" WIDTH="3550" HEIGHT="125" BASELINE="1183 4524 4728 4511" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 4498 1183 4524 1183 4558 4723 4550 4728 4511 4719 4450 2361 4433 2357 4433 2353 4433 2288 4454 1742 4437 1737 4437 1196 4459 1178 4498"/>
+                        </Shape>
+                        <String CONTENT="swan, crane, loon, snakes, lizards, and fish of all kinds. Part of an animal: bird’s"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l27" HPOS="1178" VPOS="4554" WIDTH="3541" HEIGHT="121" BASELINE="1183 4641 4719 4632" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4641 1183 4671 4710 4675 4719 4632 4710 4576 2951 4554 2947 4554 2942 4554 2895 4576 1217 4558 1213 4558 1209 4558 1204 4558 1178 4571 1183 4641"/>
+                        </Shape>
+                        <String CONTENT="down. Trees: cedar, fir, yellow pine, burnt trees, stumps. Objects: tobacco,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l28" HPOS="1178" VPOS="4675" WIDTH="3545" HEIGHT="130" BASELINE="1183 4766 4723 4758" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4766 1183 4805 4719 4788 4723 4758 4715 4693 1248 4675 1243 4675 1239 4675 1178 4697 1183 4766"/>
+                        </Shape>
+                        <String CONTENT="pipe. The most powerful among these were the otter, wolf, eagle, rattlesnake,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l29" HPOS="1183" VPOS="4788" WIDTH="2600" HEIGHT="126" BASELINE="1183 4875 3783 4875" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 4875 1183 4914 3783 4914 3783 4875 3783 4805 3753 4788 3748 4788 3744 4788 3740 4788 3735 4788 3644 4810 3562 4788 3558 4788 3553 4788 3549 4788 3501 4814 3007 4814 2973 4788 2968 4788 2964 4788 2960 4788 2955 4788 2895 4810 2860 4788 2856 4788 2851 4788 2847 4788 2843 4788 2795 4814 2509 4814 2487 4792 2487 4788 2483 4788 2478 4788 2474 4788 2470 4788 2426 4810 2374 4788 2370 4788 2366 4788 2192 4810 2106 4788 2101 4788 2097 4788 2093 4788 2002 4810 1937 4788 1932 4788 1928 4788 1924 4788 1872 4810 1750 4788 1746 4788 1183 4801 1183 4875"/>
+                        </Shape>
+                        <String CONTENT="badger, chicken-hawk, grisly bear, and also coyote and owl."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l30" HPOS="1386" VPOS="4901" WIDTH="3337" HEIGHT="125" BASELINE="1391 4992 4723 4983" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 4992 1391 5026 4719 5018 4723 4983 4715 4927 4281 4927 4255 4901 4251 4901 4247 4901 4242 4901 4238 4901 4177 4922 4143 4901 4138 4901 4134 4901 4130 4901 4125 4901 4073 4922 3891 4901 3887 4901 3779 4922 3636 4901 3631 4901 3627 4901 3553 4927 3207 4927 3176 4901 3172 4901 3168 4901 3163 4901 2986 4927 2877 4905 2873 4905 2730 4927 2556 4905 2552 4905 2435 4927 1386 4922 1391 4992"/>
+                        </Shape>
+                        <String CONTENT="The following were guardian spirits of shamans only. Natural phenomena:"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l31" HPOS="1174" VPOS="5022" WIDTH="3549" HEIGHT="121" BASELINE="1178 5113 4723 5104" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 5113 1178 5143 4719 5135 4723 5104 4715 5044 2999 5022 2994 5022 2990 5022 2916 5044 1248 5026 1243 5026 1239 5026 1174 5048 1178 5113"/>
+                        </Shape>
+                        <String CONTENT="night, fog, blue sky, east, west. Man and parts of human body: woman, adoles-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l32" HPOS="1174" VPOS="5139" WIDTH="3549" HEIGHT="126" BASELINE="1178 5230 4723 5221" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 5230 1178 5265 4719 5256 4723 5221 4715 5165 4355 5165 4307 5139 4303 5139 4299 5139 4294 5139 4247 5165 3618 5165 3553 5139 3549 5139 3545 5139 3406 5161 3211 5139 3207 5139 3202 5139 3198 5139 3159 5161 1651 5143 1646 5143 1642 5143 1599 5165 1456 5143 1451 5143 1447 5143 1395 5165 1369 5143 1365 5143 1360 5143 1356 5143 1174 5169 1178 5230"/>
+                        </Shape>
+                        <String CONTENT="cent girl, child, hands of man, feet of man, privates of man, privates of woman."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l33" HPOS="1178" VPOS="5273" WIDTH="3545" HEIGHT="104" BASELINE="1183 5338 4723 5347" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1183 5338 1178 5369 4715 5377 4723 5347 4719 5282 1183 5273 1183 5338"/>
+                        </Shape>
+                        <String CONTENT="Animal: bat. Objects referring to death: land of souls, ghosts, lodge and poles"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l34" HPOS="1178" VPOS="5403" WIDTH="3025" HEIGHT="96" BASELINE="1178 5460 4203 5460" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 5460 1178 5499 4203 5499 4203 5460 4203 5403 1178 5403 1178 5460"/>
+                        </Shape>
+                        <String CONTENT="at grave, heaps of rocks at graves, dead man’s hair, bones, and teeth."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l35" HPOS="1382" VPOS="5512" WIDTH="3341" HEIGHT="104" BASELINE="1386 5581 4723 5572" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1386 5581 1386 5616 4719 5607 4723 5572 4715 5516 1382 5512 1386 5581"/>
+                        </Shape>
+                        <String CONTENT="The ceremonial training necessary for becoming a shaman extended over a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l36" HPOS="1170" VPOS="5616" WIDTH="3549" HEIGHT="121" BASELINE="1174 5702 4719 5689" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 5702 1174 5737 4715 5733 4719 5689 4710 5633 2465 5616 2461 5616 1170 5642 1174 5702"/>
+                        </Shape>
+                        <String CONTENT="much longer period — sometimes years — than that necessary for becoming a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l37" HPOS="1174" VPOS="5733" WIDTH="3545" HEIGHT="121" BASELINE="1178 5819 4719 5811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 5819 1178 5854 4715 5850 4719 5811 4710 5754 2973 5733 2968 5733 2964 5733 2960 5733 2934 5754 1213 5737 1209 5737 1204 5737 1200 5737 1174 5750 1178 5819"/>
+                        </Shape>
+                        <String CONTENT="warrior, hunter, fisherman, or gambler. Among the Lower Thompsons a shaman"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l38" HPOS="1174" VPOS="5863" WIDTH="3549" HEIGHT="104" BASELINE="1178 5928 4723 5936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 5928 1174 5958 4715 5967 4723 5936 4719 5871 1178 5863 1178 5928"/>
+                        </Shape>
+                        <String CONTENT="who desired to obtain a dead person for his guardian spirit placed a skull in front"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l39" HPOS="1174" VPOS="5993" WIDTH="3545" HEIGHT="95" BASELINE="1174 6053 4719 6053" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 6053 1174 6088 4719 6088 4719 6053 4719 5993 1174 5993 1174 6053"/>
+                        </Shape>
+                        <String CONTENT="of his private sweat-house, and danced and sang around it. Then he took it into"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l40" HPOS="1178" VPOS="6097" WIDTH="3545" HEIGHT="108" BASELINE="1178 6170 4723 6170" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 6170 1178 6205 4723 6205 4723 6170 4719 6097 1178 6105 1178 6170"/>
+                        </Shape>
+                        <String CONTENT="the sweat-house, where he kept it all night. He sang and prayed to the soul of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l41" HPOS="1170" VPOS="6205" WIDTH="3549" HEIGHT="139" BASELINE="1174 6292 4719 6279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1174 6292 1174 6322 1828 6344 1833 6344 4719 6318 4719 6279 4710 6214 1209 6205 1204 6205 1200 6205 1196 6205 1170 6218 1174 6292"/>
+                        </Shape>
+                        <String CONTENT="the deceased person to whom the skull belonged to impart to him the desired"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l42" HPOS="1174" VPOS="6331" WIDTH="520" HEIGHT="125" BASELINE="1178 6400 1694 6409" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 6400 1174 6430 1256 6456 1261 6456 1265 6456 1690 6439 1694 6409 1690 6344 1178 6331 1178 6400"/>
+                        </Shape>
+                        <String CONTENT="knowledge."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l43" HPOS="1386" VPOS="6443" WIDTH="3324" HEIGHT="113" BASELINE="1386 6521 4710 6521" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1386 6521 1386 6556 4710 6556 4710 6521 4710 6461 1386 6443 1386 6521"/>
+                        </Shape>
+                        <String CONTENT="The favorite guardian spirits of warriors were: — Heavenly body: sun."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-196_l44" HPOS="1178" VPOS="6569" WIDTH="3537" HEIGHT="112" BASELINE="1178 6643 4715 6643" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1178 6643 1178 6681 4710 6681 4715 6643 4710 6582 1178 6569 1178 6643"/>
+                        </Shape>
+                        <String CONTENT="Natural phenomena: thunder or thunder-bird, water, tops of mountains."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

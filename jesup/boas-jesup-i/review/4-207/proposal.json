@@ -1,50 +1,143 @@
 {
-  "contamination": {"blind": true},
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
   "lines": {
-    "0": {"text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."},
-    "1": {"text": "365"},
-    "2": {"text": "all clothing. Here he sat naked all night, with his head bent on his arms. He"},
-    "3": {"text": "expected a vision. At daybreak he repaired to the nearest stream, where he"},
-    "4": {"text": "washed himself, prayed, and sang. When the other hunters heard him singing,"},
-    "5": {"text": "they went there also, washed their bodies, and joined in his song. Then they"},
-    "6": {"text": "went back to camp, and prepared to go hunting. Then he directed them where"},
-    "7": {"text": "to hunt, and said to one of the hunters, “You will shoot a deer [or other animal]."},
-    "8": {"text": "As soon as you do so, hunt no more, but come back with your companions.”"},
-    "9": {"text": "They did not eat the deer until the following day. On the morrow they were"},
-    "10": {"text": "directed again by the man, and after shooting one deer they returned home."},
-    "11": {"text": "After this, they shot plenty of game every day."},
-    "12": {"text": "Shamans also had power to look into the future. Some shamans who"},
-    "13": {"text": "were greater prophets than others were consulted upon many matters, such as"},
-    "14": {"text": "whether a person who was sick was to die or to live, what kind of weather was to"},
-    "15": {"text": "be expected, whether there was to be a plentiful supply of berries and salmon, and"},
-    "16": {"text": "so on. Some were supposed to have control over the elements, bringing on, by"},
-    "17": {"text": "help of their guardian spirits, the wind, snow, or rain, and dispelling them. Many"},
-    "18": {"text": "persons other than shamans had power to control the elements. — Shamans were"},
-    "19": {"text": "also in great demand for the purpose of laying ghosts. Often two or three"},
-    "20": {"text": "shamans were called on for this purpose. Then one of them sat down and smoked"},
-    "21": {"text": "constantly, while the others danced and sang."},
-    "22": {"text": "The Lower Thompsons believe that the Coast Salish were possessed of"},
-    "23": {"text": "great supernatural powers. They tell of feats of magic performed by some"},
-    "24": {"text": "of their shamans. Two men from Yale used to cut the flesh off their bodies, and"},
-    "25": {"text": "pass arrows through the muscles of their chests, backs, necks, and arms. On"},
-    "26": {"text": "the next morning the wounds would be healed, not even a scar being visible. A"},
-    "27": {"text": "shaman from the coast is believed to have been able to defecate a whole dog"},
-    "28": {"text": "salmon after having eaten a morsel of dog salmon."},
-    "29": {"text": "PROPHETS. — Occasionally prophets made their appearance among the tribe."},
-    "30": {"text": "They generally bore some message from the spirit-world, which they claimed"},
-    "31": {"text": "they had visited, and from which they said they had just returned. Some of"},
-    "32": {"text": "these were people who had been sick and had been in a state of trance. When"},
-    "33": {"text": "a person who had been in a trance revived, and related that he had been in the"},
-    "34": {"text": "land of the ghosts, dances similar to those before described (p. 352) were held"},
-    "35": {"text": "by his friends and neighbors. These dances continued for several days. This"},
-    "36": {"text": "was done particularly when the person claimed to have seen the chief of the land"},
-    "37": {"text": "of the ghosts, and to have been sent back to this world with a message. Then he"},
-    "38": {"text": "would travel throughout the country, escorted by Indians, and would be listened"},
-    "39": {"text": "to with respect. Wherever he went, religious dances were performed. If the"},
-    "40": {"text": "message brought by such a person was considered a welcome one, the dancers"},
-    "41": {"text": "offered prayers of thanks to the chief. If the message was one foreboding evil,"},
-    "42": {"text": "they made supplications for mercy."},
-    "43": {"text": "Some Indians prophesied by means of visions. They foretold the coming of"},
-    "44": {"text": "the whites, the advent of epidemics, the final extinction of the Indians, the"}
+    "0": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "1": {
+      "text": "365"
+    },
+    "2": {
+      "text": "all clothing. Here he sat naked all night, with his head bent on his arms. He"
+    },
+    "3": {
+      "text": "expected a vision. At daybreak he repaired to the nearest stream, where he"
+    },
+    "4": {
+      "text": "washed himself, prayed, and sang. When the other hunters heard him singing,"
+    },
+    "5": {
+      "text": "they went there also, washed their bodies, and joined in his song. Then they"
+    },
+    "6": {
+      "text": "went back to camp, and prepared to go hunting. Then he directed them where"
+    },
+    "7": {
+      "text": "to hunt, and said to one of the hunters, “You will shoot a deer [or other animal]."
+    },
+    "8": {
+      "text": "As soon as you do so, hunt no more, but come back with your companions.”"
+    },
+    "9": {
+      "text": "They did not eat the deer until the following day. On the morrow they were"
+    },
+    "10": {
+      "text": "directed again by the man, and after shooting one deer they returned home."
+    },
+    "11": {
+      "text": "After this, they shot plenty of game every day."
+    },
+    "12": {
+      "text": "Shamans also had power to look into the future. Some shamans who"
+    },
+    "13": {
+      "text": "were greater prophets than others were consulted upon many matters, such as"
+    },
+    "14": {
+      "text": "whether a person who was sick was to die or to live, what kind of weather was to"
+    },
+    "15": {
+      "text": "be expected, whether there was to be a plentiful supply of berries and salmon, and"
+    },
+    "16": {
+      "text": "so on. Some were supposed to have control over the elements, bringing on, by"
+    },
+    "17": {
+      "text": "help of their guardian spirits, the wind, snow, or rain, and dispelling them. Many"
+    },
+    "18": {
+      "text": "persons other than shamans had power to control the elements. — Shamans were"
+    },
+    "19": {
+      "text": "also in great demand for the purpose of laying ghosts. Often two or three"
+    },
+    "20": {
+      "text": "shamans were called on for this purpose. Then one of them sat down and smoked"
+    },
+    "21": {
+      "text": "constantly, while the others danced and sang."
+    },
+    "22": {
+      "text": "The Lower Thompsons believe that the Coast Salish were possessed of"
+    },
+    "23": {
+      "text": "great supernatural powers. They tell of feats of magic performed by some"
+    },
+    "24": {
+      "text": "of their shamans. Two men from Yale used to cut the flesh off their bodies, and"
+    },
+    "25": {
+      "text": "pass arrows through the muscles of their chests, backs, necks, and arms. On"
+    },
+    "26": {
+      "text": "the next morning the wounds would be healed, not even a scar being visible. A"
+    },
+    "27": {
+      "text": "shaman from the coast is believed to have been able to defecate a whole dog"
+    },
+    "28": {
+      "text": "salmon after having eaten a morsel of dog salmon."
+    },
+    "29": {
+      "text": "PROPHETS. — Occasionally prophets made their appearance among the tribe."
+    },
+    "30": {
+      "text": "They generally bore some message from the spirit-world, which they claimed"
+    },
+    "31": {
+      "text": "they had visited, and from which they said they had just returned. Some of"
+    },
+    "32": {
+      "text": "these were people who had been sick and had been in a state of trance. When"
+    },
+    "33": {
+      "text": "a person who had been in a trance revived, and related that he had been in the"
+    },
+    "34": {
+      "text": "land of the ghosts, dances similar to those before described (p. 352) were held"
+    },
+    "35": {
+      "text": "by his friends and neighbors. These dances continued for several days. This"
+    },
+    "36": {
+      "text": "was done particularly when the person claimed to have seen the chief of the land"
+    },
+    "37": {
+      "text": "of the ghosts, and to have been sent back to this world with a message. Then he"
+    },
+    "38": {
+      "text": "would travel throughout the country, escorted by Indians, and would be listened"
+    },
+    "39": {
+      "text": "to with respect. Wherever he went, religious dances were performed. If the"
+    },
+    "40": {
+      "text": "message brought by such a person was considered a welcome one, the dancers"
+    },
+    "41": {
+      "text": "offered prayers of thanks to the chief. If the message was one foreboding evil,"
+    },
+    "42": {
+      "text": "they made supplications for mercy."
+    },
+    "43": {
+      "text": "Some Indians prophesied by means of visions. They foretold the coming of"
+    },
+    "44": {
+      "text": "the whites, the advent of epidemics, the final extinction of the Indians, the"
+    }
   }
 }

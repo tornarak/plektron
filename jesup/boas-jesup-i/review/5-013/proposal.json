@@ -1,49 +1,136 @@
 {
-  "contamination": {"blind": true},
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
   "lines": {
-    "0": {"text": "FARRAND, BASKETRY DESIGNS OF THE SALISH INDIANS."},
-    "1": {"text": "399"},
-    "2": {"text": "generally regarded as representing mountains with lakes lying in the valleys"},
-    "3": {"text": "between them."},
-    "4": {"text": "Another favorite Quinault figure is the wave design shown in Plate XXIII,"},
-    "5": {"text": "Fig. 8, which is a meandering pattern, said to be derived from the ripples in the"},
-    "6": {"text": "water made by the bow of a canoe."},
-    "7": {"text": "Lightning is also a favorite object for representation in most tribes. As is"},
-    "8": {"text": "natural, it is always a zigzag in one form or another, but as such is liable to con-"},
-    "9": {"text": "fusion with snake and mountain de-"},
-    "10": {"text": "signs. Fig. 330 (see also Plate XXIII,"},
-    "11": {"text": "Fig. 10) shows a typical decoration of"},
-    "12": {"text": "this character taken from a Lillooet"},
-    "13": {"text": "basket. The Lower Thompson Indians"},
-    "14": {"text": "described an interesting design closely"},
-    "15": {"text": "resembling this, but representing the"},
-    "16": {"text": "ladder of a subterranean lodge, the an-"},
-    "17": {"text": "cient form of house of that region. In"},
-    "18": {"text": "the ladder design the zigzag was in the"},
-    "19": {"text": "form of a staircase, but backed by one"},
-    "20": {"text": "or two lines, which were its distinguish-"},
-    "21": {"text": "ing mark. Unfortunately no example of this pattern could be obtained."},
-    "22": {"text": "The decoration of the basket shown in Plate XXIII, Fig. 11, is a dream"},
-    "23": {"text": "design, representative or symbolic of some object or event in a dream of the"},
-    "24": {"text": "maker. Such being the case, the design is private property and semi-sacred, and"},
-    "25": {"text": "would not be used by other artists, even though its meaning might be known,"},
-    "26": {"text": "which was not the case with this particular basket, and its maker was not forth-"},
-    "27": {"text": "coming. Such dream motives are not infrequent, and may provide a mode of"},
-    "28": {"text": "entrance for re-enforcements to the common stock of tribal artistic ideas."},
-    "29": {"text": "The designs mentioned above, while not exhaustive, represent the chief"},
-    "30": {"text": "types in use in the tribes under discussion, and the majority of their baskets show"},
-    "31": {"text": "these patterns in combinations and variations of one sort or another. Designs of"},
-    "32": {"text": "this kind are also found among the tribes living farther to the north, as is shown"},
-    "33": {"text": "by the Chilcotin basket figured in Plate XXIII, Fig. 12."},
-    "34": {"text": "The uniformity of the process of evolution from realistic portrayal to geo-"},
-    "35": {"text": "metric representation seems clear. The wide distribution of this tendency in"},
-    "36": {"text": "other parts of the world has been brought out by various writers in recent years,"},
-    "37": {"text": "and the task remaining is to collect more detailed information regarding specific"},
-    "38": {"text": "groups. This, it is encouraging to note, is being rapidly done; and, while it may"},
-    "39": {"text": "be true that certain peoples have developed geometric designs without any under-"},
-    "40": {"text": "lying realistic motives, the accumulating evidence proves beyond question the",
-           "note": "heavy comma-like ink mark between lying and realistic",
-           "class": "artifact"},
-    "41": {"text": "prevalence of the process described in the preceding pages."}
+    "0": {
+      "text": "FARRAND, BASKETRY DESIGNS OF THE SALISH INDIANS."
+    },
+    "1": {
+      "text": "399"
+    },
+    "2": {
+      "text": "generally regarded as representing mountains with lakes lying in the valleys"
+    },
+    "3": {
+      "text": "between them."
+    },
+    "4": {
+      "text": "Another favorite Quinault figure is the wave design shown in Plate XXIII,"
+    },
+    "5": {
+      "text": "Fig. 8, which is a meandering pattern, said to be derived from the ripples in the"
+    },
+    "6": {
+      "text": "water made by the bow of a canoe."
+    },
+    "7": {
+      "text": "Lightning is also a favorite object for representation in most tribes. As is"
+    },
+    "8": {
+      "text": "natural, it is always a zigzag in one form or another, but as such is liable to con-"
+    },
+    "9": {
+      "text": "fusion with snake and mountain de-"
+    },
+    "10": {
+      "text": "signs. Fig. 330 (see also Plate XXIII,"
+    },
+    "11": {
+      "text": "Fig. 10) shows a typical decoration of"
+    },
+    "12": {
+      "text": "this character taken from a Lillooet"
+    },
+    "13": {
+      "text": "basket. The Lower Thompson Indians"
+    },
+    "14": {
+      "text": "described an interesting design closely"
+    },
+    "15": {
+      "text": "resembling this, but representing the"
+    },
+    "16": {
+      "text": "ladder of a subterranean lodge, the an-"
+    },
+    "17": {
+      "text": "cient form of house of that region. In"
+    },
+    "18": {
+      "text": "the ladder design the zigzag was in the"
+    },
+    "19": {
+      "text": "form of a staircase, but backed by one"
+    },
+    "20": {
+      "text": "or two lines, which were its distinguish-"
+    },
+    "21": {
+      "text": "ing mark. Unfortunately no example of this pattern could be obtained."
+    },
+    "22": {
+      "text": "The decoration of the basket shown in Plate XXIII, Fig. 11, is a dream"
+    },
+    "23": {
+      "text": "design, representative or symbolic of some object or event in a dream of the"
+    },
+    "24": {
+      "text": "maker. Such being the case, the design is private property and semi-sacred, and"
+    },
+    "25": {
+      "text": "would not be used by other artists, even though its meaning might be known,"
+    },
+    "26": {
+      "text": "which was not the case with this particular basket, and its maker was not forth-"
+    },
+    "27": {
+      "text": "coming. Such dream motives are not infrequent, and may provide a mode of"
+    },
+    "28": {
+      "text": "entrance for re-enforcements to the common stock of tribal artistic ideas."
+    },
+    "29": {
+      "text": "The designs mentioned above, while not exhaustive, represent the chief"
+    },
+    "30": {
+      "text": "types in use in the tribes under discussion, and the majority of their baskets show"
+    },
+    "31": {
+      "text": "these patterns in combinations and variations of one sort or another. Designs of"
+    },
+    "32": {
+      "text": "this kind are also found among the tribes living farther to the north, as is shown"
+    },
+    "33": {
+      "text": "by the Chilcotin basket figured in Plate XXIII, Fig. 12."
+    },
+    "34": {
+      "text": "The uniformity of the process of evolution from realistic portrayal to geo-"
+    },
+    "35": {
+      "text": "metric representation seems clear. The wide distribution of this tendency in"
+    },
+    "36": {
+      "text": "other parts of the world has been brought out by various writers in recent years,"
+    },
+    "37": {
+      "text": "and the task remaining is to collect more detailed information regarding specific"
+    },
+    "38": {
+      "text": "groups. This, it is encouraging to note, is being rapidly done; and, while it may"
+    },
+    "39": {
+      "text": "be true that certain peoples have developed geometric designs without any under-"
+    },
+    "40": {
+      "text": "lying realistic motives, the accumulating evidence proves beyond question the",
+      "note": "heavy comma-like ink mark between lying and realistic",
+      "class": "artifact"
+    },
+    "41": {
+      "text": "prevalence of the process described in the preceding pages."
+    }
   }
 }

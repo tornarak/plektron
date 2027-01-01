@@ -1,49 +1,140 @@
 {
-  "contamination": {"blind": true},
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
   "lines": {
-    "0": {"text": "352"},
-    "1": {"text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."},
-    "2": {"text": "from a distance over the circle, watered it, and tramped it down. After a while"},
-    "3": {"text": "this became quite hard. The dust was always kept down by watering."},
-    "4": {"text": "The dancing began at sunrise, when four dances were performed in succession."},
-    "5": {"text": "The dancers arranged themselves in a circle. They stood three abreast, the un-"},
-    "6": {"text": "married men, unmarried women, and married people (Fig. 293) each forming one"},
-    "7": {"text": "group in the circle. There were two chiefs. The head chief, generally an elderly"},
-    "8": {"text": "man, stood in the west, outside the circle. He made the principal speeches and"},
-    "9": {"text": "prayers, kept time, and gave orders. He was supposed to have frequent visions,"},
-    "10": {"text": "could prophesy, and used to"},
-    "11": {"text": "tell about the future world."},
-    "12": {"text": "The other chief, who stood"},
-    "13": {"text": "in the east, also outside of the"},
-    "14": {"text": "circle, was a younger man."},
-    "15": {"text": "He woke the people at day-"},
-    "16": {"text": "break on the morning of the"},
-    "17": {"text": "dances. He led the singing,"},
-    "18": {"text": "and in every way helped the"},
-    "19": {"text": "other chief. Sometimes new"},
-    "20": {"text": "songs were introduced into these dances, which the chiefs declared they had re-"},
-    "21": {"text": "ceived in visions from the Great Chief. The head chief prayed, and then gave"},
-    "22": {"text": "the order to begin the dance. The chief in the east began a song, and, stepping"},
-    "23": {"text": "into the circle, took the lead of the dancers (Fig. 294). All stamped with their"},
-    "24": {"text": "feet, and walked slowly around. While dancing, those who were on the outer"},
-    "25": {"text": "and inner sides of the circle held on to the sashes of the dancers in the middle"},
-    "26": {"text": "row. Young children danced with their parents."},
-    "27": {"text": "The dancers all sang, and while dancing moved forward a step or two at a"},
-    "28": {"text": "time. Some slowly extended both arms in front and above their heads, drawing"},
-    "29": {"text": "them back slowly in the same way until reaching the breast, the palms opposite"},
-    "30": {"text": "each other and close together, the fingers slightly bent. This sign means “to"},
-    "31": {"text": "draw out slowly or extract,” and was symbolic of drawing nearer to them the power"},
-    "32": {"text": "to which they prayed. They also made the sign of good will and blessing (see"},
-    "33": {"text": "p. 287). In another sign the hands were extended toward the right about the height"},
-    "34": {"text": "of the middle of the body, and in a horizontal position, the right hand foremost,"},
-    "35": {"text": "palm up, the left hand following slightly above, palm down. The hands moved"},
-    "36": {"text": "forward in three or four short jerky motions, then suddenly turned, and moved"},
-    "37": {"text": "similarly toward the left side, but with the left palm up and right palm down. I"},
-    "38": {"text": "have not been able to learn the meaning of this sign. Most of the dancers, how-"},
-    "39": {"text": "ever, generally raised and lowered one arm at a time above the head, while the"},
-    "40": {"text": "other arm was held horizontally across the breast, then the extended arm was"},
-    "41": {"text": "gradually lowered, with fingers partly bent, until opposite the other one, when"},
-    "42": {"text": "both hands were pressed together on the breast, one on top of the other. A"},
-    "43": {"text": "deep sigh was breathed, and the head and body were bent forward. I do not"}
+    "0": {
+      "text": "352"
+    },
+    "1": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "2": {
+      "text": "from a distance over the circle, watered it, and tramped it down. After a while"
+    },
+    "3": {
+      "text": "this became quite hard. The dust was always kept down by watering."
+    },
+    "4": {
+      "text": "The dancing began at sunrise, when four dances were performed in succession."
+    },
+    "5": {
+      "text": "The dancers arranged themselves in a circle. They stood three abreast, the un-"
+    },
+    "6": {
+      "text": "married men, unmarried women, and married people (Fig. 293) each forming one"
+    },
+    "7": {
+      "text": "group in the circle. There were two chiefs. The head chief, generally an elderly"
+    },
+    "8": {
+      "text": "man, stood in the west, outside the circle. He made the principal speeches and"
+    },
+    "9": {
+      "text": "prayers, kept time, and gave orders. He was supposed to have frequent visions,"
+    },
+    "10": {
+      "text": "could prophesy, and used to"
+    },
+    "11": {
+      "text": "tell about the future world."
+    },
+    "12": {
+      "text": "The other chief, who stood"
+    },
+    "13": {
+      "text": "in the east, also outside of the"
+    },
+    "14": {
+      "text": "circle, was a younger man."
+    },
+    "15": {
+      "text": "He woke the people at day-"
+    },
+    "16": {
+      "text": "break on the morning of the"
+    },
+    "17": {
+      "text": "dances. He led the singing,"
+    },
+    "18": {
+      "text": "and in every way helped the"
+    },
+    "19": {
+      "text": "other chief. Sometimes new"
+    },
+    "20": {
+      "text": "songs were introduced into these dances, which the chiefs declared they had re-"
+    },
+    "21": {
+      "text": "ceived in visions from the Great Chief. The head chief prayed, and then gave"
+    },
+    "22": {
+      "text": "the order to begin the dance. The chief in the east began a song, and, stepping"
+    },
+    "23": {
+      "text": "into the circle, took the lead of the dancers (Fig. 294). All stamped with their"
+    },
+    "24": {
+      "text": "feet, and walked slowly around. While dancing, those who were on the outer"
+    },
+    "25": {
+      "text": "and inner sides of the circle held on to the sashes of the dancers in the middle"
+    },
+    "26": {
+      "text": "row. Young children danced with their parents."
+    },
+    "27": {
+      "text": "The dancers all sang, and while dancing moved forward a step or two at a"
+    },
+    "28": {
+      "text": "time. Some slowly extended both arms in front and above their heads, drawing"
+    },
+    "29": {
+      "text": "them back slowly in the same way until reaching the breast, the palms opposite"
+    },
+    "30": {
+      "text": "each other and close together, the fingers slightly bent. This sign means “to"
+    },
+    "31": {
+      "text": "draw out slowly or extract,” and was symbolic of drawing nearer to them the power"
+    },
+    "32": {
+      "text": "to which they prayed. They also made the sign of good will and blessing (see"
+    },
+    "33": {
+      "text": "p. 287). In another sign the hands were extended toward the right about the height"
+    },
+    "34": {
+      "text": "of the middle of the body, and in a horizontal position, the right hand foremost,"
+    },
+    "35": {
+      "text": "palm up, the left hand following slightly above, palm down. The hands moved"
+    },
+    "36": {
+      "text": "forward in three or four short jerky motions, then suddenly turned, and moved"
+    },
+    "37": {
+      "text": "similarly toward the left side, but with the left palm up and right palm down. I"
+    },
+    "38": {
+      "text": "have not been able to learn the meaning of this sign. Most of the dancers, how-"
+    },
+    "39": {
+      "text": "ever, generally raised and lowered one arm at a time above the head, while the"
+    },
+    "40": {
+      "text": "other arm was held horizontally across the breast, then the extended arm was"
+    },
+    "41": {
+      "text": "gradually lowered, with fingers partly bent, until opposite the other one, when"
+    },
+    "42": {
+      "text": "both hands were pressed together on the breast, one on top of the other. A"
+    },
+    "43": {
+      "text": "deep sigh was breathed, and the head and body were bent forward. I do not"
+    }
   }
 }

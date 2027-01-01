@@ -1,0 +1,371 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-179.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-179.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-179" HPOS="520" VPOS="1772" WIDTH="3571" HEIGHT="5057"><TextLine ID="mz_4-179_l1" HPOS="1794" VPOS="1772" WIDTH="984" HEIGHT="138" BASELINE="1798 1876 2778 1867" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1794 1845 1798 1876 1798 1910 2773 1902 2778 1867 2769 1798 2487 1772 2483 1772 2145 1798 1833 1776 1828 1776 1794 1845"/>
+                        </Shape>
+                        <String CONTENT="XII. — RELIGION."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l2" HPOS="702" VPOS="2001" WIDTH="3363" HEIGHT="126" BASELINE="706 2097 4065 2084" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4039 2040 3995 2040 3952 2036 3909 2036 3865 2036 3822 2032 3779 2032 3735 2027 3692 2027 3649 2027 3605 2023 3562 2023 3519 2019 3475 2019 3432 2014 3389 2014 3345 2014 3302 2010 3259 2010 3224 2006 3163 2006 3129 2006 3116 2001 2942 2001 2938 2001 2934 2001 2929 2001 2895 2023 745 2010 741 2010 736 2010 732 2010 702 2027 706 2097 706 2127 4060 2119 4065 2084 4056 2040 4039 2040"/>
+                        </Shape>
+                        <String CONTENT="CONCEPTION OF THE WORLD. — The earth is believed to be square, the corners"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l3" HPOS="524" VPOS="2149" WIDTH="3536" HEIGHT="95" BASELINE="524 2210 4060 2210" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 2166 524 2210 524 2244 4056 2244 4060 2210 4056 2149 541 2149 524 2166"/>
+                        </Shape>
+                        <String CONTENT="directed toward the points of the compass. Some believe it to be nearly circular."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l4" HPOS="524" VPOS="2257" WIDTH="3536" HEIGHT="113" BASELINE="528 2331 4060 2322" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="528 2331 528 2361 4052 2370 4060 2322 4052 2262 524 2257 528 2331"/>
+                        </Shape>
+                        <String CONTENT="Lytton is the centre of the world, because here Coyote’s son, when returning"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l5" HPOS="524" VPOS="2379" WIDTH="3532" HEIGHT="104" BASELINE="524 2444 4056 2444" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 2444 524 2474 4052 2483 4056 2444 4056 2379 524 2379 524 2444"/>
+                        </Shape>
+                        <String CONTENT="from the sky, reached the earth.¹ The world is comparatively level in the centre,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l6" HPOS="520" VPOS="2487" WIDTH="3540" HEIGHT="108" BASELINE="524 2561 4060 2548" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 2561 524 2595 4056 2587 4060 2548 4052 2487 520 2487 524 2561"/>
+                        </Shape>
+                        <String CONTENT="but very mountainous near its outer edge. It is surrounded by lakes, over which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l7" HPOS="524" VPOS="2600" WIDTH="3541" HEIGHT="112" BASELINE="524 2673 4065 2673" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 2673 524 2712 4065 2712 4065 2673 4065 2613 524 2600 524 2673"/>
+                        </Shape>
+                        <String CONTENT="hover clouds and mists. The earth rises toward the north, and for this reason it"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l8" HPOS="524" VPOS="2721" WIDTH="3545" HEIGHT="104" BASELINE="524 2790 4069 2790" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 2790 524 2825 4069 2825 4069 2790 4069 2730 524 2721 524 2790"/>
+                        </Shape>
+                        <String CONTENT="is colder in the northern parts. All the rivers rise in the north, and flow south-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l9" HPOS="520" VPOS="2821" WIDTH="3549" HEIGHT="121" BASELINE="524 2912 4069 2903" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="524 2912 524 2942 4065 2933 4069 2903 4060 2842 2296 2821 2292 2821 2288 2821 2218 2842 710 2825 706 2825 520 2847 524 2912"/>
+                        </Shape>
+                        <String CONTENT="ward into the lakes surrounding the earth. East and west are the two most im-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l10" HPOS="524" VPOS="2933" WIDTH="3541" HEIGHT="143" BASELINE="528 3033 4065 3020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="528 3033 528 3076 4060 3050 4065 3020 4060 2955 4021 2933 4017 2933 4013 2933 4008 2933 4004 2933 3961 2955 3302 2933 3298 2933 3194 2955 3163 2933 3159 2933 3155 2933 3150 2933 3146 2933 3142 2933 3111 2955 3029 2933 3025 2933 3020 2933 2843 2959 2773 2938 2769 2938 2765 2938 2600 2959 2036 2938 2032 2938 2028 2938 2023 2938 1993 2964 1599 2964 706 2942 702 2942 524 2968 528 3033"/>
+                        </Shape>
+                        <String CONTENT="portant points of the compass. North and south are but seldom mentioned."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l11" HPOS="524" VPOS="3072" WIDTH="3536" HEIGHT="104" BASELINE="528 3141 4060 3133" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="528 3141 528 3176 4056 3167 4060 3133 4047 3072 524 3076 528 3141"/>
+                        </Shape>
+                        <String CONTENT="Centre, zenith, and nadir are of still less frequent occurrence in tales or rituals."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l12" HPOS="528" VPOS="3193" WIDTH="3537" HEIGHT="104" BASELINE="528 3254 4065 3254" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="528 3254 528 3289 4056 3297 4065 3254 4060 3193 528 3193 528 3254"/>
+                        </Shape>
+                        <String CONTENT="Consequently four is the mystic number that occurs in all ceremonials and myths,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l13" HPOS="533" VPOS="3315" WIDTH="862" HEIGHT="95" BASELINE="533 3371 1395 3371" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="533 3371 533 3410 1395 3410 1395 3371 1395 3315 533 3315 533 3371"/>
+                        </Shape>
+                        <String CONTENT="while seven is rare."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l14" HPOS="728" VPOS="3418" WIDTH="3345" HEIGHT="104" BASELINE="732 3488 4073 3479" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="732 3488 732 3522 4069 3514 4073 3479 4065 3418 728 3418 732 3488"/>
+                        </Shape>
+                        <String CONTENT="Mountains and valleys were given their present form by a number of trans-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l15" HPOS="524" VPOS="3514" WIDTH="3549" HEIGHT="125" BASELINE="528 3605 4073 3596" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="528 3605 528 3639 4069 3631 4073 3596 4060 3527 3484 3535 3358 3514 3354 3514 3233 3535 3181 3514 3176 3514 3172 3514 2938 3535 2747 3514 2743 3514 2739 3514 2673 3535 2431 3514 2426 3514 2422 3514 2418 3514 2392 3535 2305 3514 2301 3514 2296 3514 2292 3514 2236 3540 1976 3518 1971 3518 1967 3518 1898 3540 1846 3518 1841 3518 1837 3518 1685 3540 1594 3518 1590 3518 1586 3518 1581 3518 1534 3540 1482 3518 1477 3518 1473 3518 1469 3518 1464 3518 1438 3540 1347 3518 1343 3518 1339 3518 1079 3540 970 3518 966 3518 754 3540 559 3518 554 3518 550 3518 546 3518 524 3531 528 3605"/>
+                        </Shape>
+                        <String CONTENT="formers who travelled through the world (TEIT, Ibid., p. 19). The greatest of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l16" HPOS="524" VPOS="3639" WIDTH="3545" HEIGHT="109" BASELINE="528 3726 4069 3709" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="528 3726 528 3748 4069 3743 4069 3709 4060 3644 567 3639 563 3639 559 3639 554 3639 524 3652 528 3726"/>
+                        </Shape>
+                        <String CONTENT="these transformers was the Old Coyote, who, it is said, was sent by the “Old"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l17" HPOS="537" VPOS="3761" WIDTH="3536" HEIGHT="108" BASELINE="541 3843 4073 3830" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="541 3843 541 3869 4069 3860 4073 3830 4060 3761 537 3765 541 3843"/>
+                        </Shape>
+                        <String CONTENT="Man” to put the world in order. At the same time three brothers named"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l18" HPOS="537" VPOS="3869" WIDTH="3536" HEIGHT="126" BASELINE="541 3956 4073 3947" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="541 3956 541 3995 4069 3977 4073 3947 4065 3873 572 3869 567 3869 563 3869 559 3869 537 3882 541 3956"/>
+                        </Shape>
+                        <String CONTENT="Qoāˊqʟqaʟ travelled all over the country, working miracles. There lived still"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l19" HPOS="533" VPOS="3982" WIDTH="3540" HEIGHT="121" BASELINE="537 4068 4073 4055" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="537 4068 537 4103 4069 4090 4073 4055 4065 4003 2895 3982 2890 3982 2886 3982 2830 4003 719 3990 715 3990 533 4012 537 4068"/>
+                        </Shape>
+                        <String CONTENT="another transformer, whose name was Kokwēˊla (Peucedanum macrocarpum"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l20" HPOS="537" VPOS="4094" WIDTH="3541" HEIGHT="131" BASELINE="541 4190 4078 4177" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="541 4190 541 4225 4073 4212 4078 4177 4069 4116 3185 4094 3181 4094 2864 4121 537 4121 541 4190"/>
+                        </Shape>
+                        <String CONTENT="Nutt.). The brothers were finally transformed into stone, while the Old Coyote"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l21" HPOS="533" VPOS="4207" WIDTH="3545" HEIGHT="135" BASELINE="537 4307 4078 4290" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="537 4307 537 4342 4073 4324 4078 4290 4069 4229 3194 4207 3189 4207 3020 4229 2318 4212 2314 4212 2309 4212 2262 4233 572 4220 567 4220 563 4220 559 4220 533 4233 537 4307"/>
+                        </Shape>
+                        <String CONTENT="disappeared, and retreated to his house of ice. Then the Old Man travelled over"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l22" HPOS="533" VPOS="4329" WIDTH="3540" HEIGHT="130" BASELINE="537 4424 4073 4415" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="537 4424 537 4459 4069 4459 4073 4415 4065 4350 2305 4329 2301 4329 2296 4329 2236 4350 589 4333 585 4333 580 4333 533 4350 537 4424"/>
+                        </Shape>
+                        <String CONTENT="the country. The beings who inhabited the world during the mythological age,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l23" HPOS="537" VPOS="4446" WIDTH="3536" HEIGHT="125" BASELINE="541 4541 4073 4528" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="541 4541 541 4571 4069 4563 4073 4528 4065 4467 2895 4446 2890 4446 2743 4467 1746 4450 1742 4450 1737 4450 1733 4450 1698 4472 693 4454 689 4454 537 4476 541 4541"/>
+                        </Shape>
+                        <String CONTENT="until the time of the transformers, were called spêtāˊkʟ. They were men with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l24" HPOS="537" VPOS="4571" WIDTH="3541" HEIGHT="117" BASELINE="541 4658 4078 4641" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="541 4658 541 4688 4073 4680 4078 4641 4069 4576 654 4571 650 4571 537 4593 541 4658"/>
+                        </Shape>
+                        <String CONTENT="animal characteristics. They were gifted in magic, and their children reached"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l25" HPOS="541" VPOS="4680" WIDTH="3537" HEIGHT="121" BASELINE="546 4771 4078 4762" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="546 4771 546 4801 4073 4792 4078 4762 4069 4701 2409 4680 2405 4680 2253 4701 806 4684 801 4684 541 4706 546 4771"/>
+                        </Shape>
+                        <String CONTENT="maturity in a few months. They were finally transformed into real animals."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l26" HPOS="546" VPOS="4792" WIDTH="3536" HEIGHT="135" BASELINE="550 4888 4082 4870" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="550 4888 550 4927 4078 4905 4082 4870 4073 4814 3376 4792 3371 4792 3189 4818 546 4818 550 4888"/>
+                        </Shape>
+                        <String CONTENT="Most of the rocks and bowlders of remarkable shape are considered as trans-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l27" HPOS="537" VPOS="4909" WIDTH="3545" HEIGHT="130" BASELINE="541 5005 4082 4992" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="541 5005 541 5039 4078 5026 4082 4992 4073 4931 2899 4909 2895 4909 2890 4909 2886 4909 2851 4931 572 4918 567 4918 563 4918 559 4918 537 4931 541 5005"/>
+                        </Shape>
+                        <String CONTENT="formed men or animals of the mythological period. At that time it was very hot"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l28" HPOS="541" VPOS="5026" WIDTH="2744" HEIGHT="130" BASELINE="546 5122 3285 5109" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="546 5122 546 5156 3280 5148 3285 5109 3276 5052 3137 5026 3133 5026 3129 5026 3124 5026 3124 5031 3103 5052 2461 5052 2374 5026 2370 5026 2366 5026 2361 5026 2296 5052 1867 5031 1863 5031 1859 5031 1854 5031 1828 5057 1629 5057 1521 5031 1516 5031 1360 5057 680 5035 676 5035 541 5061 546 5122"/>
+                        </Shape>
+                        <String CONTENT="and windy, and, according to the Lower Thompsons, very dry."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l29" HPOS="745" VPOS="5165" WIDTH="3337" HEIGHT="100" BASELINE="745 5230 4082 5230" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="745 5230 745 5265 4078 5265 4082 5230 4078 5169 745 5165 745 5230"/>
+                        </Shape>
+                        <String CONTENT="There are three rocks situated about five miles east of Spences Bridge."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l30" HPOS="546" VPOS="5252" WIDTH="3536" HEIGHT="134" BASELINE="550 5356 4082 5338" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="550 5356 550 5386 4078 5369 4082 5338 4078 5278 4021 5252 4017 5252 4013 5252 4008 5252 4004 5252 3969 5273 3922 5252 3917 5252 3913 5252 3610 5273 3519 5252 3514 5252 3510 5252 3410 5273 3354 5252 3350 5252 3345 5252 3189 5278 2903 5256 2899 5256 2895 5256 2856 5278 2812 5256 2808 5256 2804 5256 2799 5256 2739 5278 2686 5256 2682 5256 2678 5256 2673 5256 2595 5282 546 5282 550 5356"/>
+                        </Shape>
+                        <String CONTENT="These are called “the privates of the Coyote and of the Coyote’s wife, and their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l31" HPOS="541" VPOS="5364" WIDTH="3545" HEIGHT="139" BASELINE="546 5468 4086 5451" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4065 5386 3471 5364 3467 5364 3462 5364 3458 5364 3428 5390 3194 5390 2517 5369 2513 5369 2379 5390 2335 5369 2331 5369 2327 5369 2322 5369 2318 5369 2292 5395 2249 5373 2244 5373 2240 5373 1911 5395 1880 5373 1876 5373 1872 5373 1512 5373 1508 5373 1382 5399 1339 5377 1334 5377 1330 5377 541 5395 546 5468 546 5503 4082 5486 4086 5451 4082 5438 4065 5386"/>
+                        </Shape>
+                        <String CONTENT="basket kettle” (Plate XIX, Fig. 2). It is said that the Coyote and his wife were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l32" HPOS="541" VPOS="5499" WIDTH="3545" HEIGHT="125" BASELINE="546 5585 4086 5568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="546 5585 546 5624 4082 5607 4086 5568 4073 5499 541 5520 546 5585"/>
+                        </Shape>
+                        <String CONTENT="cooking a meal at this place when the Qoāˊqʟqaʟ passed along. They tried to kill"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l33" HPOS="541" VPOS="5620" WIDTH="3545" HEIGHT="121" BASELINE="546 5702 4086 5685" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="546 5702 546 5741 4082 5724 4086 5685 4078 5620 593 5620 589 5620 585 5620 541 5637 546 5702"/>
+                        </Shape>
+                        <String CONTENT="the Coyote and his wife by their magic, but failed, owing to the superior magical"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l34" HPOS="537" VPOS="5741" WIDTH="3549" HEIGHT="122" BASELINE="541 5824 4086 5802" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="541 5824 541 5863 4082 5841 4086 5802 4073 5741 537 5759 541 5824"/>
+                        </Shape>
+                        <String CONTENT="powers of the Coyote. They managed, however, to turn the parts of the Coyote"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l35" HPOS="541" VPOS="5850" WIDTH="3086" HEIGHT="125" BASELINE="546 5941 3627 5919" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="546 5941 546 5975 3623 5967 3627 5919 3618 5858 1170 5850 1165 5850 1161 5850 1157 5850 1126 5871 684 5854 680 5854 541 5876 546 5941"/>
+                        </Shape>
+                        <String CONTENT="and his wife above mentioned into stone, and also their basket kettle."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l36" HPOS="741" VPOS="5962" WIDTH="3350" HEIGHT="122" BASELINE="745 6045 4091 6032" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="745 6045 745 6084 4086 6071 4091 6032 4082 5971 775 5962 771 5962 767 5962 762 5962 741 5975 745 6045"/>
+                        </Shape>
+                        <String CONTENT="Cold winds are caused by a people who live far to the north, where earth and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l37" HPOS="541" VPOS="6084" WIDTH="3550" HEIGHT="117" BASELINE="546 6170 4091 6153" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="546 6170 546 6201 4086 6183 4091 6153 4082 6092 598 6084 593 6084 589 6084 541 6101 546 6170"/>
+                        </Shape>
+                        <String CONTENT="sky meet. When they leave their house, a cold wind begins to blow. Hot winds"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l38" HPOS="546" VPOS="6188" WIDTH="3545" HEIGHT="134" BASELINE="550 6287 4091 6266" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="550 6287 550 6322 4086 6300 4091 6266 4082 6209 3410 6188 3406 6188 3402 6188 3397 6188 3367 6209 2708 6192 2704 6192 2700 6192 2695 6192 2660 6214 2041 6196 2036 6196 1902 6218 866 6205 862 6205 546 6227 550 6287"/>
+                        </Shape>
+                        <String CONTENT="are made in the same way, by another people who live far south. In former times"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l39" HPOS="546" VPOS="6322" WIDTH="3545" HEIGHT="117" BASELINE="550 6400 4091 6378" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="550 6400 550 6439 4086 6417 4091 6378 4078 6322 546 6339 550 6400"/>
+                        </Shape>
+                        <String CONTENT="these peoples used to make war on each other, thus exposing the earth to alter-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l40" HPOS="546" VPOS="6426" WIDTH="3545" HEIGHT="121" BASELINE="550 6513 4091 6504" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="550 6513 550 6547 4091 6539 4091 6504 4082 6443 914 6426 910 6426 546 6448 550 6513"/>
+                        </Shape>
+                        <String CONTENT="nate spells of hot and cold winds. These wars were ended by the marriage of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l41" HPOS="1248" VPOS="6612" WIDTH="2175" HEIGHT="104" BASELINE="1252 6673 3423 6664" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1252 6673 1252 6716 3419 6707 3423 6664 3410 6612 1248 6617 1252 6673"/>
+                        </Shape>
+                        <String CONTENT="¹ Traditions of the Thompson River Indians, by James Teit, pp. 25, 104."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-179_l42" HPOS="2205" VPOS="6712" WIDTH="230" HEIGHT="117" BASELINE="2205 6794 2435 6794" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2205 6794 2205 6829 2435 6829 2435 6794 2435 6712 2205 6712 2205 6794"/>
+                        </Shape>
+                        <String CONTENT="[337]"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

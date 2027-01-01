@@ -1,0 +1,235 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-228.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-228.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-228" HPOS="1100" VPOS="1009" WIDTH="3563" HEIGHT="3059"><TextLine ID="mz_4-228_l1" HPOS="1126" VPOS="1009" WIDTH="3047" HEIGHT="117" BASELINE="1126 1074 4173 1087" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4160 1074 4125 1018 1126 1009 1126 1074 1126 1126 4169 1118 4173 1087 4173 1022 4160 1018 4160 1074"/>
+                        </Shape>
+                        <String CONTENT="386 TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-228_l2" HPOS="1100" VPOS="1235" WIDTH="3563" HEIGHT="134" BASELINE="1105 1334 4663 1317" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1100 1278 1105 1334 1105 1369 4658 1356 4663 1317 4650 1252 4065 1256 4017 1235 4013 1235 4008 1235 4004 1235 4000 1235 3969 1256 3657 1239 3653 1239 3497 1261 3449 1239 3445 1239 3441 1239 3436 1239 3380 1261 3337 1239 3332 1239 3328 1239 3324 1239 3272 1261 3211 1239 3207 1239 3202 1239 3198 1239 3142 1261 3055 1239 3051 1239 3046 1239 2856 1265 2821 1243 2817 1243 2812 1243 2808 1243 2695 1265 2548 1243 2543 1243 2539 1243 2535 1243 2504 1265 2331 1243 2327 1243 2214 1265 2127 1243 2123 1243 2119 1243 1425 1269 1139 1248 1135 1248 1131 1248 1126 1248 1100 1265 1100 1278"/>
+                        </Shape>
+                        <String CONTENT="dances on a grand scale. The favorite animals imitated were the moose and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-228_l3" HPOS="1109" VPOS="1365" WIDTH="3554" HEIGHT="117" BASELINE="1113 1447 4663 1438" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1113 1447 1113 1482 4658 1473 4663 1438 4641 1378 1144 1365 1139 1365 1135 1365 1131 1365 1109 1378 1113 1447"/>
+                        </Shape>
+                        <String CONTENT="the caribou; the dancers being dressed to resemble these animals, even to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-228_l4" HPOS="1109" VPOS="1503" WIDTH="3554" HEIGHT="96" BASELINE="1109 1564 4663 1564" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 1564 1109 1594 4658 1599 4663 1564 4641 1503 1109 1503 1109 1564"/>
+                        </Shape>
+                        <String CONTENT="antlers. All the actions of the animals in the rutting season were gone through;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-228_l5" HPOS="1105" VPOS="1594" WIDTH="3549" HEIGHT="121" BASELINE="1109 1681 4654 1672" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 1681 1109 1715 4650 1707 4654 1672 4645 1612 1252 1594 1248 1594 1105 1616 1109 1681"/>
+                        </Shape>
+                        <String CONTENT="and the whole process of hunting them, and their final death, were all acted by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-228_l6" HPOS="1105" VPOS="1728" WIDTH="3549" HEIGHT="104" BASELINE="1109 1798 4654 1785" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 1798 1109 1832 4650 1824 4654 1785 4641 1728 1105 1737 1109 1798"/>
+                        </Shape>
+                        <String CONTENT="several men. Generally one or two men acted as hunters, showing how they"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-228_l7" HPOS="1109" VPOS="1841" WIDTH="3549" HEIGHT="108" BASELINE="1113 1915 4658 1906" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1113 1915 1113 1949 4654 1941 4658 1906 4650 1845 1109 1841 1113 1915"/>
+                        </Shape>
+                        <String CONTENT="hunted the animals, and finally shooting and skinning them all. The hunters"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-228_l8" HPOS="1109" VPOS="1941" WIDTH="3545" HEIGHT="139" BASELINE="1113 2032 4654 2019" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1113 2032 1113 2080 4650 2058 4654 2019 4645 1962 3471 1941 3467 1941 3462 1941 3376 1962 1217 1949 1213 1949 1109 1971 1113 2032"/>
+                        </Shape>
+                        <String CONTENT="painted their faces in perpendicular stripes of red and black. Many of the actors"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-228_l9" HPOS="1109" VPOS="2075" WIDTH="3545" HEIGHT="104" BASELINE="1113 2149 4654 2140" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1113 2149 1113 2179 4650 2171 4654 2140 4645 2080 1109 2075 1113 2149"/>
+                        </Shape>
+                        <String CONTENT="held in their hands rattles made of cow’s or sheep’s horn, with shot inside."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-228_l10" HPOS="1109" VPOS="2188" WIDTH="3549" HEIGHT="113" BASELINE="1113 2266 4658 2253" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1113 2266 1113 2301 4654 2288 4658 2253 4650 2197 1109 2188 1113 2266"/>
+                        </Shape>
+                        <String CONTENT="Each person danced separately at a considerable distance from the others, never"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-228_l11" HPOS="1109" VPOS="2301" WIDTH="3549" HEIGHT="117" BASELINE="1113 2379 4658 2366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1113 2379 1113 2418 4654 2405 4658 2366 4645 2301 1109 2318 1113 2379"/>
+                        </Shape>
+                        <String CONTENT="moving from one place while dancing. Occasionally some of the women danced"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-228_l12" HPOS="1105" VPOS="2413" WIDTH="3553" HEIGHT="117" BASELINE="1109 2496 4658 2487" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 2496 1109 2530 4654 2522 4658 2487 4650 2431 1161 2413 1157 2413 1152 2413 1105 2431 1109 2496"/>
+                        </Shape>
+                        <String CONTENT="close together, facing the guests. They remained stationary, moving only the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-228_l13" HPOS="1105" VPOS="2522" WIDTH="3553" HEIGHT="134" BASELINE="1109 2617 4658 2600" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 2617 1109 2656 4654 2639 4658 2600 4650 2543 3900 2522 3896 2522 3744 2548 1105 2548 1109 2617"/>
+                        </Shape>
+                        <String CONTENT="body, head, and arms, or went forward and receded, accompanying their motions"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-228_l14" HPOS="1109" VPOS="2634" WIDTH="3545" HEIGHT="130" BASELINE="1113 2734 4654 2717" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1113 2734 1113 2764 4650 2756 4654 2717 4650 2660 4559 2634 4554 2634 4550 2634 4546 2634 4494 2656 4364 2634 4359 2634 4182 2656 4091 2634 4086 2634 4082 2634 4078 2634 4073 2634 4039 2656 3584 2639 3579 2639 3575 2639 3571 2639 3540 2660 3497 2639 3493 2639 3488 2639 3259 2660 3207 2639 3202 2639 3198 2639 3025 2660 2964 2639 2960 2639 2955 2639 2825 2665 2756 2643 2752 2643 2747 2643 2743 2643 2678 2665 2457 2643 2452 2643 2279 2665 2184 2643 2179 2643 2175 2643 2171 2643 2088 2665 2028 2643 2023 2643 2019 2643 2015 2643 2010 2643 1984 2669 1798 2669 1191 2647 1187 2647 1183 2647 1109 2673 1113 2734"/>
+                        </Shape>
+                        <String CONTENT="with a hissing sound. Sometimes they danced one behind the other. In the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-228_l15" HPOS="1105" VPOS="2777" WIDTH="3545" HEIGHT="109" BASELINE="1109 2847 4650 2838" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 2847 1109 2886 4645 2886 4650 2838 4641 2782 1105 2777 1109 2847"/>
+                        </Shape>
+                        <String CONTENT="latter case, the dancers were women, who advanced slowly toward the speaker,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-228_l16" HPOS="1100" VPOS="2890" WIDTH="3558" HEIGHT="108" BASELINE="1105 2964 4658 2951" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1105 2964 1105 2998 4654 2985 4658 2951 4645 2890 1100 2899 1105 2964"/>
+                        </Shape>
+                        <String CONTENT="and either gave him presents or received them from him. Sometimes the prin-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-228_l17" HPOS="1100" VPOS="2990" WIDTH="3554" HEIGHT="130" BASELINE="1105 3085 4654 3068" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1105 3085 1105 3120 4650 3102 4654 3068 4641 2990 3761 3011 3085 2994 3081 2994 2869 3016 2010 2998 2006 2998 2002 2998 1997 2998 1958 3020 1157 3003 1152 3003 1148 3003 1100 3020 1105 3085"/>
+                        </Shape>
+                        <String CONTENT="cipal of the party giving presents arose and danced to the accompaniment of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-228_l18" HPOS="1100" VPOS="3128" WIDTH="3558" HEIGHT="104" BASELINE="1105 3193 4658 3185" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1105 3193 1105 3232 4654 3224 4658 3185 4645 3128 1100 3133 1105 3193"/>
+                        </Shape>
+                        <String CONTENT="drum and song. A guest who praised the dancer was entitled to a present. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-228_l19" HPOS="1105" VPOS="3224" WIDTH="3553" HEIGHT="125" BASELINE="1109 3315 4658 3306" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 3315 1109 3349 4654 3340 4658 3306 4650 3245 2899 3224 2895 3224 2890 3224 2886 3224 2886 3228 2864 3245 1161 3228 1157 3228 1152 3228 1105 3245 1109 3315"/>
+                        </Shape>
+                        <String CONTENT="chief or best singers, both male and female, sat in a circle round the drummer or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-228_l20" HPOS="1109" VPOS="3366" WIDTH="953" HEIGHT="100" BASELINE="1109 3431 2062 3431" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 3431 1109 3466 2062 3466 2062 3431 2062 3366 1109 3366 1109 3431"/>
+                        </Shape>
+                        <String CONTENT="leader of the singing."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-228_l21" HPOS="1308" VPOS="3470" WIDTH="3355" HEIGHT="109" BASELINE="1313 3548 4663 3535" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1313 3548 1313 3579 4658 3570 4663 3535 4654 3496 4138 3496 4086 3470 3653 3496 3592 3470 3441 3501 3129 3501 3094 3475 3033 3501 2951 3475 2834 3501 2665 3475 2418 3505 2331 3479 1308 3492 1313 3548"/>
+                        </Shape>
+                        <String CONTENT="Formerly, when dancing at the potlatch, some of the men and women put"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-228_l22" HPOS="1105" VPOS="3570" WIDTH="3553" HEIGHT="126" BASELINE="1109 3661 4658 3648" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 3661 1109 3696 4654 3683 4658 3648 4650 3592 3692 3570 3688 3570 3462 3596 1105 3596 1109 3661"/>
+                        </Shape>
+                        <String CONTENT="birds’ down on their hair. Any kind of down was used, except that of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-228_l23" HPOS="1105" VPOS="3691" WIDTH="3553" HEIGHT="122" BASELINE="1109 3778 4658 3769" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 3778 1109 3813 4654 3804 4658 3769 4650 3713 2986 3691 2981 3691 2851 3713 1269 3696 1265 3696 1105 3717 1109 3778"/>
+                        </Shape>
+                        <String CONTENT="eagle, which was looked upon as being the peculiar property of the shaman."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-228_l24" HPOS="1105" VPOS="3804" WIDTH="3553" HEIGHT="134" BASELINE="1109 3899 4658 3882" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1109 3899 1109 3938 4654 3921 4658 3882 4650 3826 3770 3804 3766 3804 3761 3804 3757 3804 3727 3826 2938 3808 2934 3808 2929 3808 2860 3830 1997 3813 1993 3813 1989 3813 1937 3839 1105 3839 1109 3899"/>
+                        </Shape>
+                        <String CONTENT="Some people kept this down in bags made of bow-snake’s skin. Some used to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-228_l25" HPOS="1113" VPOS="3951" WIDTH="2362" HEIGHT="117" BASELINE="1113 4012 3475 4012" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1113 4012 1113 4068 3475 4051 3475 4012 3475 3951 1113 3951 1113 4012"/>
+                        </Shape>
+                        <String CONTENT="paint their faces red or with perpendicular red stripes."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

@@ -2,6 +2,7 @@
   "contamination": {
     "blind": true
   },
+  "by": "model:deepseek-v4p1-flash-1214",
   "lines": {
     "0": {
       "text": "358",
@@ -73,17 +74,16 @@
       "text": "any one hears ghosts singing or shouting, he should imitate them, else they might"
     },
     "16": {
-      "text": "comè to him. A horseshoe nailed above the door or in the house, or carried on",
+      "text": "come to him. A horseshoe nailed above the door or in the house, or carried on",
       "doubt": {
-        "comè": "e has a grave-like diagonal stroke above it; unlisted mark, may be stray or misprinted accent"
+        "come": "e has a grave-like diagonal stroke above it; unlisted mark, may be stray or misprinted accent"
       },
       "second": {
         "3": {
           "read": "comè",
           "by": "model:claude-sonnet-5-6"
         }
-      },
-      "resolved": "è = e+U+0300"
+      }
     },
     "17": {
       "text": "the person, keeps away ghosts. If a man rides a horse with shoes on, or wears"

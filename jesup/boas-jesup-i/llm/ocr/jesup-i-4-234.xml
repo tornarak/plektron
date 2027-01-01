@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-234.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-234.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-234" HPOS="1378" VPOS="1044" WIDTH="3549" HEIGHT="1248"><TextLine ID="corr_4-234-1079" HPOS="1408" VPOS="1079" WIDTH="313" HEIGHT="70" BASELINE="1408 1149 1721 1149"><Shape><Polygon POINTS="1408 1079 1721 1079 1721 1149 1408 1149"/></Shape><String HPOS="1408" VPOS="1079" WIDTH="313" HEIGHT="70" CONTENT="392"/></TextLine><TextLine ID="mz_4-234_l1" HPOS="2890" VPOS="1044" WIDTH="520" HEIGHT="108" BASELINE="2895 1122 3410 1113" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3367 1044 3324 1044 3280 1044 3237 1044 3194 1044 3150 1044 3137 1044 2890 1044 2895 1122 2895 1152 3410 1144 3410 1113 3397 1061 3367 1044"/>
+                        </Shape>
+                        <String CONTENT="APPENDIX."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-234_l2" HPOS="2765" VPOS="1287" WIDTH="780" HEIGHT="95" BASELINE="2765 1347 3545 1347" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2765 1347 2765 1382 3545 1382 3545 1347 3545 1287 2765 1287 2765 1347"/>
+                        </Shape>
+                        <String CONTENT="ADDITIONAL NOTES."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-234_l3" HPOS="1551" VPOS="1495" WIDTH="3372" HEIGHT="99" BASELINE="1555 1560 4923 1551" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4888 1499 4871 1495 1551 1495 1555 1560 1555 1594 4918 1586 4923 1551 4910 1508 4888 1499"/>
+                        </Shape>
+                        <String CONTENT="The Indians were in the habit of taking half-grown eaglets from the eyry, sometimes descend-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-234_l4" HPOS="1378" VPOS="1594" WIDTH="3540" HEIGHT="100" BASELINE="1382 1659 4918 1646" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 1659 1382 1694 4914 1681 4918 1646 4905 1594 1378 1603 1382 1659"/>
+                        </Shape>
+                        <String CONTENT="ing the eliffs with ropes for this purpose. They raised the young birds, and when they were"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-234_l5" HPOS="1378" VPOS="1689" WIDTH="3545" HEIGHT="104" BASELINE="1382 1754 4923 1746" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 1754 1382 1793 4918 1785 4923 1746 4910 1689 1378 1694 1382 1754"/>
+                        </Shape>
+                        <String CONTENT="full-grown pulled out their tail-feathers and set them free. It was believed, that, unless the oldest"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-234_l6" HPOS="1386" VPOS="1793" WIDTH="1461" HEIGHT="100" BASELINE="1386 1854 2847 1854" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1386 1854 1386 1893 2847 1893 2847 1854 2847 1793 1386 1793 1386 1854"/>
+                        </Shape>
+                        <String CONTENT="eaglet was fed first, the brood would die."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-234_l7" HPOS="1551" VPOS="1993" WIDTH="3376" HEIGHT="95" BASELINE="1551 2049 4927 2049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4914 1993 1551 1993 1551 2049 1551 2088 4927 2088 4927 2049 4927 2040 4914 1993"/>
+                        </Shape>
+                        <String CONTENT="Suicide was formerly very common, and is so at the present day, principally among women."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-234_l8" HPOS="1391" VPOS="2088" WIDTH="3527" HEIGHT="104" BASELINE="1391 2149 4918 2149" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1391 2149 1391 2192 4918 2192 4918 2149 4918 2093 1391 2088 1391 2149"/>
+                        </Shape>
+                        <String CONTENT="The causes are generally shame, remorse, disappointment, or quarrels with relatives, and hanging is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-234_l9" HPOS="1386" VPOS="2179" WIDTH="1392" HEIGHT="113" BASELINE="1391 2240 2778 2249" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2773 2244 2747 2184 1391 2179 1391 2240 1386 2279 2769 2292 2778 2249 2773 2244 2773 2244"/>
+                        </Shape>
+                        <String CONTENT="the method most generally resorted to."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

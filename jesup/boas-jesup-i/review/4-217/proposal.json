@@ -2,6 +2,7 @@
   "contamination": {
     "blind": true
   },
+  "by": "model:deepseek-v4p1-flash-1214",
   "lines": {
     "0": {
       "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
@@ -22,14 +23,11 @@
       "text": "plumage of the ptarmigan, to white, indicates the early setting-in of winter; as"
     },
     "6": {
-      "text": "does also the arrival of large flocks of the small birds called tsaɪtsêɪᴇnwaʼuɪᴇn",
-      "native": "tsaɪtsêɪᴇnwaʼuɪᴇn",
-      "resolved": "ê = e+U+0302 | ɪ = U+026A | ᴇ = U+1D07 | ʼ = U+02BC",
+      "text": "does also the arrival of large flocks of the small birds called tsaꞁtsêꞁᴇnwaˊuꞁᴇn",
+      "native": "tsaꞁtsêꞁᴇnwaˊuꞁᴇn",
+      "resolved": "ꞁ = U+A781 | ê = e+U+0302 | ᴇ = U+1D07 | ˊ = U+02CA",
       "meaning": {
-        "tsaɪtsêɪᴇnwaʼuɪᴇn": "bringing in the cold a little"
-      },
-      "doubt": {
-        "tsaɪtsêɪᴇnwaʼuɪᴇn": "two readings differ here"
+        "tsaꞁtsêꞁᴇnwaˊuꞁᴇn": "bringing in the cold a little"
       },
       "second": {
         "89": {

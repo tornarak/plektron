@@ -2,6 +2,7 @@
   "contamination": {
     "blind": true
   },
+  "by": "model:deepseek-v4p1-flash-1214",
   "lines": {
     "0": {
       "text": "FARRAND, BASKETRY DESIGNS OF THE SALISH INDIANS."
@@ -16,6 +17,16 @@
       "meaning": {
         "kikaxênäˊist": "butterfly pattern",
         "nkiˊkaxêni": "butterfly"
+      },
+      "second": {
+        "10": {
+          "read": "kikaxênäˊist",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "58": {
+          "read": "nkiˊkaxêni, “butterfly”), butterfly",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "3": {
@@ -25,6 +36,16 @@
       "meaning": {
         "kokucenäˊist": "star pattern",
         "nkokuˊcên": "star"
+      },
+      "second": {
+        "12": {
+          "read": "kokucenäˊist",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "59": {
+          "read": "nkokuˊcên, “star”), star",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "4": {
@@ -34,6 +55,20 @@
       "meaning": {
         "tsuptsupᴇnäˊist": "strap pattern",
         "tsuˊpîn": "packing-strap"
+      },
+      "second": {
+        "41": {
+          "read": "tsuˊpîn,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "12": {
+          "read": "tsuptsupᴇnäˊist",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "67": {
+          "read": "“packing-strap”), strap",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "5": {
@@ -43,6 +78,16 @@
       "meaning": {
         "skolkolotsäˊist": "zigzag pattern",
         "skoloˊtz": "zigzag or crooked"
+      },
+      "second": {
+        "11": {
+          "read": "skolkolotsäˊist",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "37": {
+          "read": "skoloˊtz,",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "6": {
@@ -52,6 +97,20 @@
       "meaning": {
         "lukaäˊist": "box pattern",
         "luka": "grave-box"
+      },
+      "second": {
+        "59": {
+          "read": "“grave-box”),",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "9": {
+          "read": "lukaäˊist",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "38": {
+          "read": "luka,",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "7": {
@@ -61,6 +120,16 @@
       "meaning": {
         "hala-uäˊist": "eagle pattern",
         "halaˊu": "eagle"
+      },
+      "second": {
+        "11": {
+          "read": "hala-uäˊist",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "59": {
+          "read": "halaˊu, “eagle”), eagle",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "8": {
@@ -69,7 +138,13 @@
     "9": {
       "text": "compounded with the suffix —äist, but are simply the names of the objects they",
       "native": "äist",
-      "resolved": "ä = a+U+0308"
+      "resolved": "ä = a+U+0308",
+      "second": {
+        "38": {
+          "read": "—äist,",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
     },
     "10": {
       "text": "represent. Of such patterns the following names were obtained: snake or snake-"

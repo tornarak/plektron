@@ -1,0 +1,283 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-209.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-209.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-209" HPOS="567" VPOS="1135" WIDTH="3554" HEIGHT="3644"><TextLine ID="mz_4-209_l2" HPOS="979" VPOS="1161" WIDTH="2674" HEIGHT="104" BASELINE="979 1230 3653 1230" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="979 1222 979 1230 979 1265 3653 1265 3653 1230 3653 1161 1009 1161 979 1222"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l1" HPOS="3913" VPOS="1135" WIDTH="178" HEIGHT="139" BASELINE="3926 1239 4091 1226" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4047 1161 4004 1144 3991 1135 3913 1161 3926 1239 3926 1269 4086 1274 4091 1226 4086 1174 4047 1161"/>
+                        </Shape>
+                        <String CONTENT="367"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l3" HPOS="576" VPOS="1382" WIDTH="3541" HEIGHT="126" BASELINE="576 1473 4117 1473" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 1473 576 1508 4117 1508 4117 1473 4117 1408 3991 1382 3987 1382 3870 1408 3358 1408 3298 1382 3293 1382 3289 1382 3285 1382 3194 1404 3116 1382 3111 1382 3107 1382 3103 1382 3042 1408 2530 1408 2500 1382 2496 1382 2491 1382 2487 1382 2483 1382 2392 1408 2088 1408 2058 1382 2054 1382 2049 1382 2045 1382 2041 1382 1967 1404 1867 1382 1863 1382 1685 1404 1317 1382 1313 1382 576 1395 576 1473"/>
+                        </Shape>
+                        <String CONTENT="People will dislike you and laugh at you if you cannot do what you say. Men"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l4" HPOS="576" VPOS="1503" WIDTH="3536" HEIGHT="117" BASELINE="580 1586 4112 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 1586 580 1620 4108 1612 4112 1577 4104 1521 832 1503 827 1503 576 1525 580 1586"/>
+                        </Shape>
+                        <String CONTENT="versed in mystery may test you and kill you. People will call you “coyote,” or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l5" HPOS="580" VPOS="1633" WIDTH="3528" HEIGHT="113" BASELINE="585 1698 4108 1707" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 1698 580 1728 606 1746 611 1746 615 1746 619 1746 4104 1733 4108 1707 4104 1642 585 1633 585 1698"/>
+                        </Shape>
+                        <String CONTENT="will say you are “proud of yourself,” or “vain.”— It is bad to be cowardly."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l6" HPOS="576" VPOS="1728" WIDTH="3541" HEIGHT="126" BASELINE="580 1819 4117 1811" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 1819 580 1854 4112 1845 4117 1811 4108 1754 3835 1728 3831 1728 3826 1728 3770 1750 3727 1728 3722 1728 3718 1728 3714 1728 3662 1750 3618 1728 3614 1728 3610 1728 3480 1750 3445 1728 3441 1728 3436 1728 3432 1728 3319 1750 3215 1728 3211 1728 3016 1750 2877 1728 2873 1728 2869 1728 2864 1728 2834 1754 2565 1754 2513 1728 2509 1728 2504 1728 2197 1759 1928 1759 1889 1733 1885 1733 1880 1733 1876 1733 1759 1754 1711 1733 1707 1733 1703 1733 1698 1733 1646 1759 1352 1759 1317 1733 1313 1733 1308 1733 1304 1733 576 1750 580 1819"/>
+                        </Shape>
+                        <String CONTENT="People will laugh at you, insult you, and mock you. They will point their fingers"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l7" HPOS="576" VPOS="1850" WIDTH="3532" HEIGHT="121" BASELINE="580 1941 4108 1932" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 1941 580 1971 4104 1971 4108 1932 4099 1871 2344 1850 2340 1850 2210 1871 654 1854 650 1854 645 1854 576 1876 580 1941"/>
+                        </Shape>
+                        <String CONTENT="at you. They will impose on you. They will trade with you without paying."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l8" HPOS="580" VPOS="1967" WIDTH="3528" HEIGHT="130" BASELINE="585 2045 4108 2054" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 2045 580 2080 602 2097 606 2097 611 2097 615 2097 4104 2084 4108 2054 4099 1967 585 1971 585 2045"/>
+                        </Shape>
+                        <String CONTENT="No one will honor you or be afraid of you. They will call you “woman” and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l9" HPOS="602" VPOS="2080" WIDTH="3515" HEIGHT="130" BASELINE="606 2149 4117 2166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="606 2149 602 2179 663 2205 667 2205 671 2205 1126 2188 1521 2210 1525 2210 4112 2197 4117 2166 4108 2088 3493 2106 3337 2084 3332 2084 3328 2084 3250 2106 2968 2080 2760 2080 2756 2080 2752 2080 2747 2080 2721 2101 2660 2080 2656 2080 2426 2080 2422 2080 2418 2080 2413 2080 2383 2101 606 2084 606 2149"/>
+                        </Shape>
+                        <String CONTENT="“coward.” Women will not want you. — It is bad to borrow often. People will"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l10" HPOS="572" VPOS="2218" WIDTH="3545" HEIGHT="100" BASELINE="576 2288 4117 2279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 2288 576 2318 4112 2309 4117 2279 4108 2218 572 2218 576 2288"/>
+                        </Shape>
+                        <String CONTENT="laugh at and gossip about you. They will get tired of you. They will say you"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l11" HPOS="576" VPOS="2318" WIDTH="3541" HEIGHT="134" BASELINE="580 2405 4117 2396" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 2405 580 2452 736 2431 927 2452 931 2452 1135 2431 1308 2452 1313 2452 1551 2431 1807 2452 1811 2452 1815 2452 1906 2431 1971 2452 1976 2452 1980 2452 2500 2426 3042 2448 3046 2448 3155 2426 3397 2448 3402 2448 3406 2448 3497 2426 4108 2431 4117 2396 4108 2335 767 2318 762 2318 576 2340 580 2405"/>
+                        </Shape>
+                        <String CONTENT="are indigent or poor. They will say you have nothing. They will laugh at"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l12" HPOS="580" VPOS="2431" WIDTH="3537" HEIGHT="134" BASELINE="580 2517 4117 2517" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 2517 580 2565 4112 2543 4117 2517 4108 2444 3176 2452 3059 2431 3055 2431 2947 2452 2882 2431 2877 2431 2873 2431 2869 2431 2817 2452 2791 2431 2786 2431 2782 2431 2422 2431 2418 2431 2218 2452 2080 2431 2075 2431 2071 2431 2067 2431 2036 2457 1759 2457 1638 2431 1633 2431 1473 2452 1395 2431 1391 2431 1386 2431 1178 2452 1057 2431 1053 2431 1048 2431 1005 2452 914 2431 910 2431 905 2431 901 2431 897 2431 866 2457 580 2457 580 2517"/>
+                        </Shape>
+                        <String CONTENT="your wife for staying with you. They will find fault with you. They will call"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l13" HPOS="580" VPOS="2569" WIDTH="3537" HEIGHT="113" BASELINE="580 2634 4117 2634" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 2634 580 2682 4112 2660 4117 2634 4112 2569 580 2569 580 2634"/>
+                        </Shape>
+                        <String CONTENT="you “pauper.”— It is bad to be inhospitable or stingy. People will be stingy to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l14" HPOS="576" VPOS="2660" WIDTH="3541" HEIGHT="135" BASELINE="580 2751 4117 2743" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 2751 580 2795 4112 2777 4117 2743 4104 2678 3575 2682 3484 2660 3480 2660 3475 2660 3363 2682 3302 2660 3298 2660 3293 2660 3085 2682 2968 2660 2964 2660 2843 2682 2608 2660 2604 2660 2600 2660 2595 2660 2565 2682 2149 2665 2145 2665 1880 2686 1759 2665 1755 2665 1750 2665 1677 2686 1607 2665 1603 2665 1599 2665 1217 2686 1040 2665 1035 2665 1031 2665 1027 2665 1001 2686 875 2665 871 2665 576 2691 580 2751"/>
+                        </Shape>
+                        <String CONTENT="you, will shun you, and will not visit you. They will gossip about you, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l15" HPOS="580" VPOS="2777" WIDTH="3537" HEIGHT="139" BASELINE="580 2864 4117 2864" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 2864 580 2890 758 2916 762 2916 949 2894 1170 2916 1174 2916 1326 2894 1971 2916 1976 2916 2223 2894 2990 2916 2994 2916 4112 2894 4117 2864 4108 2790 3324 2799 3263 2777 3259 2777 3254 2777 2916 2799 2864 2777 2860 2777 2856 2777 2851 2777 2847 2777 2812 2799 2695 2777 2691 2777 2686 2777 2682 2777 2652 2799 2357 2777 2353 2777 2348 2777 2344 2777 2314 2803 1915 2803 1746 2777 1742 2777 1581 2799 1456 2777 1451 2777 1447 2777 1382 2799 1317 2777 1313 2777 1308 2777 1178 2799 1113 2777 1109 2777 1105 2777 832 2799 684 2777 680 2777 580 2799 580 2864"/>
+                        </Shape>
+                        <String CONTENT="call you “stingy.” You will be poor. — It is bad to be quarrelsome. People will"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l16" HPOS="580" VPOS="2894" WIDTH="3537" HEIGHT="117" BASELINE="580 2981 4117 2981" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 2981 580 3011 4112 3011 4117 2981 4112 2920 3956 2894 3952 2894 3948 2894 3857 2916 3683 2894 3679 2894 3237 2916 3202 2894 3198 2894 3194 2894 2877 2894 2873 2894 2765 2916 2539 2894 2535 2894 2530 2894 2526 2894 2496 2920 2236 2920 2123 2894 2119 2894 1967 2916 1850 2894 1846 2894 1742 2916 1516 2894 1512 2894 1508 2894 1503 2894 1473 2920 1187 2920 1061 2894 1057 2894 1053 2894 983 2916 923 2894 918 2894 914 2894 910 2894 905 2894 875 2916 806 2894 801 2894 797 2894 793 2894 788 2894 758 2920 580 2920 580 2981"/>
+                        </Shape>
+                        <String CONTENT="not deal with you. They will avoid you. They will dislike you. Your wives"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l17" HPOS="576" VPOS="3003" WIDTH="3532" HEIGHT="134" BASELINE="580 3098 4108 3089" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 3055 580 3098 580 3128 4099 3137 4108 3089 4099 3029 2773 3003 2769 3003 2765 3003 2691 3024 2513 3003 2509 3003 2504 3003 2500 3003 2470 3024 2387 3003 2383 3003 2379 3003 2374 3003 2370 3003 2331 3029 2166 3007 2162 3007 1014 3029 983 3007 979 3007 975 3007 667 3007 663 3007 658 3007 589 3029 576 3055"/>
+                        </Shape>
+                        <String CONTENT="will dislike or leave you. You will be called “bad,” “family quarreller,” “angry"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l18" HPOS="585" VPOS="3154" WIDTH="424" HEIGHT="91" BASELINE="585 3211 1009 3211" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 3211 585 3245 1009 3245 1009 3211 1009 3154 585 3154 585 3211"/>
+                        </Shape>
+                        <String CONTENT="one,” etc."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l19" HPOS="771" VPOS="3241" WIDTH="3341" HEIGHT="130" BASELINE="771 3332 4112 3332" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="771 3332 771 3362 4108 3371 4112 3332 4112 3263 4030 3241 4026 3241 4021 3241 3904 3263 3874 3241 3870 3241 3865 3241 3861 3241 3857 3241 3779 3263 3666 3241 3662 3241 3657 3241 3601 3263 3523 3241 3519 3241 3514 3241 3384 3263 3341 3241 3337 3241 3332 3241 3215 3263 2964 3241 2960 3241 2955 3241 2908 3263 2882 3241 2877 3241 2873 3241 2869 3241 2643 3267 2266 3267 2236 3241 2231 3241 2227 3241 2223 3241 2218 3241 2162 3263 2088 3241 2084 3241 2080 3241 2075 3241 2002 3263 1915 3241 1911 3241 1906 3241 1902 3241 1846 3263 1720 3241 1716 3241 1711 3241 1655 3267 1490 3267 1464 3241 1460 3241 1456 3241 1451 3241 1447 3241 1395 3263 1248 3241 1243 3241 1239 3241 1187 3263 949 3241 944 3241 771 3258 771 3332"/>
+                        </Shape>
+                        <String CONTENT="It is good to be pure, cleanly, honest, truthful, brave, friendly, hospitable,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l20" HPOS="567" VPOS="3353" WIDTH="3545" HEIGHT="135" BASELINE="572 3449 4112 3440" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="572 3449 572 3483 4104 3488 4112 3440 4104 3379 3922 3353 3917 3353 3709 3375 3666 3353 3662 3353 3657 3353 3653 3353 3597 3375 3571 3353 3566 3353 3562 3353 3558 3353 3553 3353 3549 3353 3519 3379 3315 3379 3181 3353 3176 3353 3068 3375 3012 3353 3007 3353 3003 3353 2999 3353 2921 3375 2795 3353 2791 3353 2626 3375 2574 3353 2569 3353 2565 3353 2335 3379 2301 3358 2296 3358 2292 3358 2288 3358 1482 3379 1356 3358 1352 3358 1347 3358 1274 3379 1161 3358 1157 3358 1152 3358 1109 3379 1057 3358 1053 3358 1048 3358 1044 3358 983 3379 918 3358 914 3358 910 3358 567 3384 572 3449"/>
+                        </Shape>
+                        <String CONTENT="energetic, bold, virtuous, liberal, kind-hearted to friends, diligent, independent,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l21" HPOS="576" VPOS="3475" WIDTH="3536" HEIGHT="130" BASELINE="576 3561 4112 3561" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 3561 576 3596 4104 3605 4112 3561 4112 3501 4026 3475 4021 3475 4017 3475 3857 3496 3675 3475 3670 3475 3666 3475 3610 3496 3484 3475 3480 3475 3367 3496 2925 3475 2921 3475 2916 3475 2843 3501 2431 3501 2249 3475 2244 3475 2071 3496 1846 3475 1841 3475 1837 3475 1759 3496 1703 3475 1698 3475 1694 3475 1690 3475 1629 3496 1482 3475 1477 3475 1252 3496 1040 3475 1035 3475 823 3496 762 3475 758 3475 754 3475 576 3496 576 3561"/>
+                        </Shape>
+                        <String CONTENT="modest, affable, social, charitable, religious or worshipful, warlike, honorable,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l22" HPOS="576" VPOS="3605" WIDTH="2904" HEIGHT="108" BASELINE="580 3665 3480 3678" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 3665 576 3700 3471 3713 3480 3678 3475 3618 580 3605 580 3665"/>
+                        </Shape>
+                        <String CONTENT="stout-hearted, grateful, faithful, revengeful to enemies, industrious."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l23" HPOS="767" VPOS="3704" WIDTH="3354" HEIGHT="122" BASELINE="771 3795 4121 3787" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="771 3795 771 3826 4117 3821 4121 3787 4112 3730 4008 3704 4004 3704 4000 3704 3952 3726 3770 3704 3766 3704 3761 3704 3709 3726 3172 3704 3168 3704 2990 3726 2964 3704 2960 3704 2955 3704 2782 3704 2778 3704 2773 3704 2769 3704 2739 3730 2396 3730 2283 3709 2279 3709 1378 3730 1109 3709 1105 3709 1100 3709 1035 3730 797 3709 793 3709 788 3709 784 3709 784 3713 767 3726 771 3795"/>
+                        </Shape>
+                        <String CONTENT="Some elderly man of a household, or some chief, would often speak to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l24" HPOS="576" VPOS="3847" WIDTH="3541" HEIGHT="109" BASELINE="576 3912 4117 3912" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 3912 576 3956 4117 3951 4117 3912 4117 3847 576 3847 576 3912"/>
+                        </Shape>
+                        <String CONTENT="people until late at night, admonishing and advising them, especially the young"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l25" HPOS="576" VPOS="3943" WIDTH="3541" HEIGHT="112" BASELINE="580 4016 4117 4025" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 4016 576 4047 4108 4055 4117 4025 4108 3943 580 3951 580 4016"/>
+                        </Shape>
+                        <String CONTENT="of both sexes, how to act and live with one another; telling them the benefits of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l26" HPOS="576" VPOS="4051" WIDTH="3532" HEIGHT="139" BASELINE="580 4138 4108 4147" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 4138 576 4173 602 4190 606 4190 611 4190 615 4190 4104 4186 4108 4147 4108 4081 4043 4055 4039 4055 3657 4055 3653 4055 3649 4055 3644 4055 3618 4077 3549 4055 3545 4055 3540 4055 3536 4055 3471 4077 3441 4055 3436 4055 3432 4055 3428 4055 3423 4055 3341 4077 2686 4055 2682 4055 2522 4077 2461 4055 2457 4055 2452 4055 2448 4055 2387 4077 2348 4051 2344 4051 2340 4051 2335 4051 2331 4051 2240 4073 2054 4051 2049 4051 2045 4051 1989 4073 1963 4051 1958 4051 1954 4051 1950 4051 1807 4073 1690 4051 1685 4051 1681 4051 1607 4077 1404 4077 1373 4051 1369 4051 1365 4051 1360 4051 1356 4051 1317 4073 1274 4051 1269 4051 1265 4051 1261 4051 1256 4051 1226 4073 1083 4051 1079 4051 1074 4051 1070 4051 1031 4073 580 4068 580 4138"/>
+                        </Shape>
+                        <String CONTENT="being good and the results of being evil, also giving his ideas of the future life,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l27" HPOS="572" VPOS="4190" WIDTH="3540" HEIGHT="108" BASELINE="576 4264 4112 4251" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="576 4264 576 4298 4108 4290 4112 4251 4099 4190 572 4199 576 4264"/>
+                        </Shape>
+                        <String CONTENT="etc.; thus teaching them and guiding them by his knowledge and experience."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l28" HPOS="585" VPOS="4307" WIDTH="3532" HEIGHT="117" BASELINE="585 4381 4117 4381" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 4381 585 4407 4112 4424 4117 4381 4117 4316 585 4307 585 4381"/>
+                        </Shape>
+                        <String CONTENT="In winter many nights were spent in speech-making of this kind, in relating"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l29" HPOS="580" VPOS="4424" WIDTH="3532" HEIGHT="100" BASELINE="585 4485 4112 4493" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 4485 580 4519 4104 4524 4112 4493 4108 4433 585 4424 585 4485"/>
+                        </Shape>
+                        <String CONTENT="stories of war, hunting, and other experiences, and telling mythological stories."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l30" HPOS="580" VPOS="4519" WIDTH="3537" HEIGHT="130" BASELINE="585 4610 4117 4602" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="585 4610 585 4649 4112 4641 4117 4602 4108 4545 3748 4545 3718 4519 3714 4519 3709 4519 3705 4519 3701 4519 3610 4541 3449 4519 3445 4519 3441 4519 3363 4541 3285 4519 3280 4519 3276 4519 3081 4541 3038 4519 3033 4519 3029 4519 2843 4541 2695 4519 2691 4519 2175 4550 1768 4550 1733 4524 1729 4524 1724 4524 1720 4524 1716 4524 1651 4545 1395 4524 1391 4524 1386 4524 1304 4545 1226 4524 1222 4524 1217 4524 580 4537 585 4610"/>
+                        </Shape>
+                        <String CONTENT="The old people often took turns at telling myths and legends after all went to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-209_l31" HPOS="576" VPOS="4636" WIDTH="1629" HEIGHT="143" BASELINE="580 4727 2205 4719" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="580 4727 580 4762 2158 4779 2162 4779 2166 4779 2171 4779 2205 4758 2205 4719 2197 4658 1516 4636 1512 4636 1373 4662 576 4662 580 4727"/>
+                        </Shape>
+                        <String CONTENT="bed, and staid up until all fell asleep."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

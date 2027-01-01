@@ -2,6 +2,7 @@
   "contamination": {
     "blind": true
   },
+  "by": "model:deepseek-v4p1-flash-1214",
   "lines": {
     "0": {
       "text": "374"
@@ -94,13 +95,9 @@
       "text": "considered the causes of changes in the weather. Weather changes of this"
     },
     "30": {
-      "text": "kind are called “warning day.”— Kokwîˊʼla-root was chewed, and then spit out",
-      "native": "Kokwîˊʼla-root",
-      "resolved": "î = i+U+0302 | ˊ = U+02CA | ʼ = U+02BC",
-      "as_typed": "kind are called “warning day.”— {?Kokwi+'a_1la}-root was chewed, and then spit out",
-      "doubt": {
-        "Kokwîˊʼla-root": "two readings differ here"
-      },
+      "text": "kind are called “warning day.”— Kokwîˊla-root was chewed, and then spit out",
+      "native": "Kokwîˊla-root",
+      "resolved": "î = i+U+0302 | ˊ = U+02CA",
       "second": {
         "51": {
           "read": "—Kokwîˊla-root",

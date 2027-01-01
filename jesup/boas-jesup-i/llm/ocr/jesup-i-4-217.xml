@@ -1,0 +1,179 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-217.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-217.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-217" HPOS="598" VPOS="1304" WIDTH="3575" HEIGHT="2119"><TextLine ID="mz_4-217_l1" HPOS="1048" VPOS="1317" WIDTH="2683" HEIGHT="100" BASELINE="1048 1386 3731 1386" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1048 1386 1048 1417 3731 1417 3731 1386 3731 1317 1048 1317 1048 1386"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-217_l2" HPOS="3943" VPOS="1304" WIDTH="200" HEIGHT="126" BASELINE="3952 1399 4143 1391" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4121 1304 3943 1321 3952 1399 3952 1430 4138 1430 4143 1391 4130 1308 4121 1304"/>
+                        </Shape>
+                        <String CONTENT="375"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-217_l3" HPOS="598" VPOS="1538" WIDTH="3558" HEIGHT="121" BASELINE="602 1629 4156 1616" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 1629 602 1659 4151 1651 4156 1616 4147 1551 1863 1538 1859 1538 1854 1538 1776 1560 1135 1542 1131 1542 598 1564 602 1629"/>
+                        </Shape>
+                        <String CONTENT="or severe winter coming. — Large numbers of hares in the fall portend a hard"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-217_l4" HPOS="611" VPOS="1681" WIDTH="3540" HEIGHT="95" BASELINE="611 1741 4151 1741" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="611 1741 611 1776 4151 1776 4151 1741 4151 1681 611 1681 611 1741"/>
+                        </Shape>
+                        <String CONTENT="winter. — The early migration of hares to lower grounds in the fall portends an"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-217_l5" HPOS="611" VPOS="1772" WIDTH="3540" HEIGHT="117" BASELINE="611 1854 4151 1854" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="611 1854 611 1889 4151 1889 4151 1854 4151 1793 4065 1772 4060 1772 4056 1772 4052 1772 3982 1793 3952 1772 3948 1772 3943 1772 3939 1772 3831 1793 3341 1772 3337 1772 3332 1772 3328 1772 3298 1798 3077 1798 2929 1772 2925 1772 2921 1772 2834 1793 2778 1772 2773 1772 2769 1772 2765 1772 2673 1793 2582 1772 2578 1772 2574 1772 2569 1772 2487 1793 2314 1772 2309 1772 2149 1793 2075 1772 2071 1772 2067 1772 1958 1793 1863 1772 1859 1772 1854 1772 1850 1772 1772 1793 1685 1772 1681 1772 1677 1772 1672 1772 1668 1772 1638 1798 1464 1798 1330 1772 1326 1772 1170 1793 962 1772 957 1772 849 1793 762 1772 758 1772 754 1772 611 1793 611 1854"/>
+                        </Shape>
+                        <String CONTENT="early winter. — The early changing of the hare’s and weasel’s coats, and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-217_l6" HPOS="598" VPOS="1902" WIDTH="3549" HEIGHT="125" BASELINE="602 1975 4147 1967" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 1975 602 2027 988 2006 1313 2027 1317 2027 4143 2001 4147 1967 4138 1906 598 1902 602 1975"/>
+                        </Shape>
+                        <String CONTENT="plumage of the ptarmigan, to white, indicates the early setting-in of winter; as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-217_l7" HPOS="606" VPOS="2001" WIDTH="3545" HEIGHT="122" BASELINE="611 2088 4151 2080" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="611 2088 611 2123 4147 2119 4151 2080 4143 2023 2387 2001 2383 2001 2379 2001 2374 2001 2344 2023 650 2006 645 2006 641 2006 637 2006 606 2019 611 2088"/>
+                        </Shape>
+                        <String CONTENT="does also the arrival of large flocks of the small birds called tsaꞁtsêꞁᴇnwaˊuꞁᴇn"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-217_l8" HPOS="650" VPOS="2119" WIDTH="3523" HEIGHT="138" BASELINE="650 2201 4173 2201" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 2201 650 2257 4173 2236 4173 2201 4173 2145 3852 2145 3822 2119 3818 2119 3813 2119 3809 2119 3805 2119 3744 2140 3683 2119 3679 2119 3675 2119 3480 2140 3393 2119 3389 2119 3142 2119 3137 2119 3133 2119 3129 2119 3098 2140 650 2123 650 2201"/>
+                        </Shape>
+                        <String CONTENT="(“bringing in the cold a little”), and of the gray-crowned finch of Hepburn. —"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-217_l9" HPOS="615" VPOS="2249" WIDTH="3541" HEIGHT="108" BASELINE="619 2322 4156 2314" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="619 2322 619 2357 4151 2348 4156 2314 4147 2257 615 2249 619 2322"/>
+                        </Shape>
+                        <String CONTENT="To burn the feet, skin, or bones of the hare will also cause cold weather or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-217_l10" HPOS="606" VPOS="2374" WIDTH="278" HEIGHT="91" BASELINE="611 2444 884 2435" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="611 2444 611 2465 884 2461 884 2435 871 2374 606 2379 611 2444"/>
+                        </Shape>
+                        <String CONTENT="snow."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-217_l11" HPOS="810" VPOS="2491" WIDTH="3350" HEIGHT="100" BASELINE="810 2556 4160 2556" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="810 2556 810 2591 4160 2591 4160 2556 4160 2491 810 2491 810 2556"/>
+                        </Shape>
+                        <String CONTENT="Occasionally, when it snows, some of the Indians will be heard to say, “The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-217_l12" HPOS="615" VPOS="2582" WIDTH="3536" HEIGHT="122" BASELINE="615 2665 4151 2665" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 2665 615 2704 4147 2704 4151 2665 4147 2608 4008 2582 4004 2582 4000 2582 3939 2604 3705 2582 3701 2582 3488 2604 3441 2582 3436 2582 3432 2582 3428 2582 3384 2604 3298 2582 3293 2582 3289 2582 3146 2604 3077 2582 3072 2582 3068 2582 2912 2604 2795 2582 2791 2582 2617 2604 2556 2582 2552 2582 2548 2582 2426 2604 2374 2582 2370 2582 2366 2582 2231 2604 2184 2582 2179 2582 2175 2582 2171 2582 2166 2582 2136 2608 1941 2608 1746 2582 1742 2582 1603 2604 1495 2582 1490 2582 1486 2582 1482 2582 1451 2608 966 2608 927 2582 923 2582 918 2582 654 2582 650 2582 645 2582 641 2582 615 2600 615 2665"/>
+                        </Shape>
+                        <String CONTENT="Old Man scratches himself;” or, when it rains, “Your Grandfather urinates,” or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-217_l13" HPOS="632" VPOS="2695" WIDTH="2501" HEIGHT="117" BASELINE="637 2760 771 2786 3133 2786" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="637 2760 632 2812 3129 2812 3133 2786 3120 2695 3051 2717 2869 2695 2864 2695 2860 2695 2808 2721 2530 2721 2483 2695 2478 2695 2474 2695 2470 2695 2396 2717 2296 2695 2292 2695 2119 2717 1971 2695 1967 2695 1963 2695 1902 2717 1681 2695 1677 2695 1672 2695 1616 2721 1447 2721 1425 2699 1425 2695 1421 2695 1417 2695 1412 2695 1408 2695 1347 2717 1222 2695 1217 2695 1213 2695 1170 2717 637 2704 637 2760"/>
+                        </Shape>
+                        <String CONTENT="“Your Grandmother urinates,” or “The Coyote urinates.”"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-217_l14" HPOS="814" VPOS="2838" WIDTH="3346" HEIGHT="104" BASELINE="814 2903 4160 2903" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="814 2903 814 2942 4160 2942 4160 2903 4160 2842 814 2838 814 2903"/>
+                        </Shape>
+                        <String CONTENT="Some small muscles located in the leg just above the instep move up to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-217_l15" HPOS="606" VPOS="2946" WIDTH="3541" HEIGHT="126" BASELINE="611 3011 4147 3020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="611 3011 606 3042 2548 3072 2552 3072 4143 3050 4147 3020 4143 2959 611 2946 611 3011"/>
+                        </Shape>
+                        <String CONTENT="knee when a person grows old, thence they gradually ascend to the head: a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-217_l16" HPOS="611" VPOS="3076" WIDTH="3545" HEIGHT="104" BASELINE="611 3137 4156 3137" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4151 3076 611 3076 611 3137 611 3180 4156 3172 4156 3137 4156 3081 4151 3076"/>
+                        </Shape>
+                        <String CONTENT="person is then really old, and sits with his knees up past his ears, as in extreme"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-217_l17" HPOS="615" VPOS="3167" WIDTH="3532" HEIGHT="126" BASELINE="615 3254 4147 3254" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 3254 615 3289 4143 3293 4147 3254 4147 3193 3727 3167 3722 3167 3597 3189 3514 3167 3510 3167 3506 3167 3311 3189 3241 3167 3237 3167 3233 3167 3228 3167 3224 3167 3194 3189 3051 3167 3046 3167 3042 3167 2960 3189 2908 3167 2903 3167 2899 3167 2895 3167 2817 3189 2669 3167 2665 3167 2513 3189 2400 3167 2396 3167 2392 3167 2387 3167 2353 3193 2097 3193 2036 3167 2032 3167 2028 3167 2023 3167 1976 3193 1503 3193 1391 3167 1386 3167 1261 3189 1096 3167 1092 3167 1087 3167 1083 3167 1053 3193 801 3193 676 3167 671 3167 667 3167 615 3189 615 3254"/>
+                        </Shape>
+                        <String CONTENT="old age. These knots or muscles are situated in the left leg only. Some say"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-217_l18" HPOS="611" VPOS="3297" WIDTH="2305" HEIGHT="126" BASELINE="615 3358 2916 3366" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="615 3358 611 3414 615 3418 619 3418 619 3423 624 3423 628 3423 632 3423 2912 3405 2916 3366 2912 3306 615 3297 615 3358"/>
+                        </Shape>
+                        <String CONTENT="they go only to the knee, and then move back again."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

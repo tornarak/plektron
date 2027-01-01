@@ -1,0 +1,411 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-210.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-210.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-210" HPOS="1334" VPOS="1369" WIDTH="3567" HEIGHT="5105"><TextLine ID="mz_4-210_l1" HPOS="1716" VPOS="1369" WIDTH="2795" HEIGHT="139" BASELINE="1720 1469 4511 1477" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4190 1382 4147 1382 4104 1382 4060 1382 4043 1382 3982 1399 3124 1399 2899 1373 2890 1373 2847 1373 2843 1373 2804 1391 2535 1373 2500 1373 2457 1373 2422 1369 1720 1386 1720 1391 1720 1469 1716 1499 4502 1508 4511 1477 4507 1399 4221 1382 4190 1382"/>
+                        </Shape>
+                        <String CONTENT="XIII. — MEDICINE, CHARMS, CURRENT BELIEFS."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l2" HPOS="1555" VPOS="1629" WIDTH="3337" HEIGHT="104" BASELINE="1560 1698 4892 1689" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1560 1698 1560 1733 4888 1733 4892 1689 4884 1629 1555 1629 1560 1698"/>
+                        </Shape>
+                        <String CONTENT="The Indians say that formerly they were very healthy, and were seldom"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l3" HPOS="1347" VPOS="1724" WIDTH="3550" HEIGHT="121" BASELINE="1352 1815 4897 1806" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1352 1815 1352 1845 4892 1841 4897 1806 4888 1750 4251 1750 4203 1724 4199 1724 4195 1724 4086 1746 4039 1724 4034 1724 4030 1724 4026 1724 3978 1750 3722 1750 3670 1724 3666 1724 3662 1724 3501 1746 3454 1724 3449 1724 3445 1724 3441 1724 3354 1746 3124 1724 3120 1724 3116 1724 3055 1750 2973 1728 2968 1728 2964 1728 2608 1750 2578 1728 2574 1728 2569 1728 2275 1728 2270 1728 2149 1750 1863 1728 1859 1728 1854 1728 1850 1728 1828 1750 1802 1728 1798 1728 1794 1728 1456 1728 1451 1728 1447 1728 1347 1754 1352 1815"/>
+                        </Shape>
+                        <String CONTENT="subject to disease. Very few died in childhood, and many lived to an extreme"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l4" HPOS="1352" VPOS="1858" WIDTH="3545" HEIGHT="117" BASELINE="1356 1919 4897 1932" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1356 1919 1352 1954 1382 1975 1386 1975 1391 1975 1395 1975 4892 1962 4897 1932 4892 1871 1356 1858 1356 1919"/>
+                        </Shape>
+                        <String CONTENT="old age. It is said that their ancestors were taller than the people of the present"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l5" HPOS="1360" VPOS="1993" WIDTH="3532" HEIGHT="91" BASELINE="1360 2049 4892 2049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4879 1993 1360 1993 1360 2049 1360 2084 4892 2084 4892 2049 4892 2040 4879 1993"/>
+                        </Shape>
+                        <String CONTENT="day. They were also stouter, stronger, hardier, and more active and agile than"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l6" HPOS="1360" VPOS="2093" WIDTH="3537" HEIGHT="108" BASELINE="1360 2166 4897 2166" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1360 2166 1360 2201 4892 2201 4897 2166 4892 2101 1360 2093 1360 2166"/>
+                        </Shape>
+                        <String CONTENT="is the case now. Many men were exceedingly fleet of foot, and others excelled"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l7" HPOS="1352" VPOS="2218" WIDTH="3540" HEIGHT="104" BASELINE="1352 2288 4892 2288" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1352 2288 1352 2322 4892 2322 4892 2288 4892 2223 1352 2218 1352 2288"/>
+                        </Shape>
+                        <String CONTENT="in leaping and in wrestling, owing to careful training and to frequent practice when"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l8" HPOS="1347" VPOS="2318" WIDTH="3550" HEIGHT="130" BASELINE="1352 2409 4897 2400" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1352 2409 1352 2448 4892 2431 4897 2400 4888 2340 3124 2318 3120 2318 3116 2318 3055 2340 1408 2322 1404 2322 1399 2322 1347 2340 1352 2409"/>
+                        </Shape>
+                        <String CONTENT="playing games. Their diseases were believed to be due to natural causes, witch-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l9" HPOS="1347" VPOS="2435" WIDTH="3550" HEIGHT="121" BASELINE="1352 2526 4897 2517" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1352 2526 1352 2556 4892 2552 4897 2517 4888 2457 3155 2435 3150 2435 3146 2435 3142 2435 3107 2457 1503 2439 1499 2439 1347 2461 1352 2526"/>
+                        </Shape>
+                        <String CONTENT="craft, neglect of certain observances, or the influence of the dead. The neglect"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l10" HPOS="1347" VPOS="2552" WIDTH="3541" HEIGHT="126" BASELINE="1352 2634 4888 2643" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1352 2634 1347 2665 4879 2678 4888 2643 4888 2582 4836 2556 4832 2556 4372 2556 4368 2556 4364 2556 4359 2556 4333 2578 4208 2556 4203 2556 4199 2556 4108 2582 3809 2582 3757 2556 3753 2556 3748 2556 3744 2556 3683 2578 3553 2556 3549 2556 3545 2556 3497 2578 3445 2556 3441 2556 3436 2556 2851 2574 2791 2552 2786 2552 2782 2552 2778 2552 2700 2574 2617 2552 2613 2552 2608 2552 2457 2578 2210 2578 2171 2552 2166 2552 2162 2552 2158 2552 2153 2552 2088 2578 1586 2578 1538 2552 1534 2552 1529 2552 1352 2569 1352 2634"/>
+                        </Shape>
+                        <String CONTENT="of hunters to perform certain observances while hunting was often followed by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l11" HPOS="1347" VPOS="2699" WIDTH="3545" HEIGHT="96" BASELINE="1347 2756 4892 2756" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 2756 1347 2795 4892 2795 4892 2756 4892 2699 1347 2699 1347 2756"/>
+                        </Shape>
+                        <String CONTENT="sickness, for which the animals themselves were said to be responsible. Some"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l12" HPOS="1347" VPOS="2808" WIDTH="3545" HEIGHT="108" BASELINE="1347 2877 4892 2877" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 2877 1347 2907 4888 2916 4892 2877 4888 2808 1347 2812 1347 2877"/>
+                        </Shape>
+                        <String CONTENT="claim that all sickness comes from the east. Insanity and imbecility were and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l13" HPOS="1347" VPOS="2933" WIDTH="1257" HEIGHT="96" BASELINE="1347 2998 2604 2998" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 2998 1347 3029 2604 3029 2604 2998 2604 2933 1347 2933 1347 2998"/>
+                        </Shape>
+                        <String CONTENT="are almost wholly unknown."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l14" HPOS="1555" VPOS="3037" WIDTH="3342" HEIGHT="109" BASELINE="1560 3107 4897 3115" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1560 3107 1555 3137 4888 3146 4897 3115 4892 3050 1560 3037 1560 3107"/>
+                        </Shape>
+                        <String CONTENT="MEDICINES. — Natural diseases were generally cured by the use of certain"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l15" HPOS="1347" VPOS="3172" WIDTH="2939" HEIGHT="99" BASELINE="1347 3232 4286 3232" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 3232 1347 3271 4281 3271 4286 3232 4281 3172 1347 3172 1347 3232"/>
+                        </Shape>
+                        <String CONTENT="medicines, a number of which are enumerated in the following list."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l16" HPOS="1560" VPOS="3349" WIDTH="3341" HEIGHT="95" BASELINE="1560 3410 4901 3410" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1560 3410 1560 3444 4901 3444 4901 3410 4901 3349 1560 3349 1560 3410"/>
+                        </Shape>
+                        <String CONTENT="Tonic. — Delphinium Menziesii (?) Dc.; decoction of bark of Prunus demissa Walpers; Cornus"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l17" HPOS="1343" VPOS="3440" WIDTH="3549" HEIGHT="113" BASELINE="1343 3509 4892 3509" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 3509 1343 3553 4892 3540 4892 3509 4888 3440 1343 3444 1343 3509"/>
+                        </Shape>
+                        <String CONTENT="pubescens Nutt.; decoction of leaves and stems of Arctostaphylos Uva-ursi Spreng.; decoction of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l18" HPOS="1343" VPOS="3540" WIDTH="1200" HEIGHT="104" BASELINE="1347 3605 2543 3596" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 3605 1347 3644 2539 3644 2543 3596 2530 3540 1343 3544 1347 3605"/>
+                        </Shape>
+                        <String CONTENT="stems of Rosa gymnocarpa Nutt."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l19" HPOS="1555" VPOS="3626" WIDTH="3346" HEIGHT="109" BASELINE="1560 3687 4901 3700" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1560 3687 1555 3726 4892 3735 4901 3700 4897 3639 1560 3626 1560 3687"/>
+                        </Shape>
+                        <String CONTENT="For Use after Childbirth. — Decoction of bark of Prunus demissa Walpers; decoction of wood,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l20" HPOS="1343" VPOS="3730" WIDTH="1526" HEIGHT="96" BASELINE="1347 3791 2869 3800" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 3791 1343 3817 2860 3826 2869 3800 2864 3739 1347 3730 1347 3791"/>
+                        </Shape>
+                        <String CONTENT="bark, and leaves of Cornus pubescens Nutt."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l21" HPOS="1551" VPOS="3834" WIDTH="3346" HEIGHT="96" BASELINE="1551 3895 4897 3895" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1551 3895 1551 3930 4897 3930 4897 3895 4897 3834 1551 3834 1551 3895"/>
+                        </Shape>
+                        <String CONTENT="For Kidney Disease. — Decoction of the whole plant of Arabis Drummondii Gray; decoction"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l22" HPOS="1343" VPOS="3921" WIDTH="3549" HEIGHT="104" BASELINE="1347 3982 4892 3995" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 3982 1343 4012 4884 4025 4892 3995 4888 3934 1347 3921 1347 3982"/>
+                        </Shape>
+                        <String CONTENT="of stems, flowers, and leaves of Pentstemon Menziesii Hook.; very small quantities of the berries"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l23" HPOS="1352" VPOS="4034" WIDTH="1777" HEIGHT="91" BASELINE="1352 4090 3129 4090" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1352 4090 1352 4121 3124 4125 3129 4090 3129 4034 1352 4034 1352 4090"/>
+                        </Shape>
+                        <String CONTENT="of Juniperus Virginiana (?) L., to be eaten fresh."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l24" HPOS="1547" VPOS="4121" WIDTH="2717" HEIGHT="95" BASELINE="1551 4181 4264 4190" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1551 4181 1547 4207 4255 4216 4264 4190 4260 4129 1551 4121 1551 4181"/>
+                        </Shape>
+                        <String CONTENT="For Diarrhæa. — Decoction of whole plant of Artemisia Canadensis Michx."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l25" HPOS="1547" VPOS="4216" WIDTH="3350" HEIGHT="108" BASELINE="1551 4277 4897 4285" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1551 4277 1547 4307 4888 4324 4897 4285 4892 4225 1551 4216 1551 4277"/>
+                        </Shape>
+                        <String CONTENT="For Dull Pains. — Decoction of stems and leaves of Canothus velutinus Dougl., to be used"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l26" HPOS="1339" VPOS="4316" WIDTH="2206" HEIGHT="99" BASELINE="1343 4376 3545 4385" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 4376 1339 4407 3536 4415 3545 4385 3540 4324 1343 4316 1343 4376"/>
+                        </Shape>
+                        <String CONTENT="both as a drink and for outward application at the same time."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l27" HPOS="1547" VPOS="4411" WIDTH="3350" HEIGHT="100" BASELINE="1551 4472 4897 4480" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1551 4472 1547 4502 4888 4511 4897 4480 4892 4420 1551 4411 1551 4472"/>
+                        </Shape>
+                        <String CONTENT="For Severe or Sudden Pains. — Water in which the dried testicles of beavers had been soaked."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l28" HPOS="1343" VPOS="4511" WIDTH="2817" HEIGHT="99" BASELINE="1347 4571 4160 4580" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 4571 1343 4602 4151 4610 4160 4580 4156 4519 1347 4511 1347 4571"/>
+                        </Shape>
+                        <String CONTENT="This was drunk, and the testicles were afterward dried and kept for future use."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l29" HPOS="1542" VPOS="4606" WIDTH="3355" HEIGHT="100" BASELINE="1547 4667 4897 4675" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1547 4667 1542 4697 4888 4706 4897 4675 4892 4615 1547 4606 1547 4667"/>
+                        </Shape>
+                        <String CONTENT="For Colic or Cramp in Bowels or Stomach. — Hot application of fir-branches, or small sacks or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l30" HPOS="1343" VPOS="4710" WIDTH="2024" HEIGHT="95" BASELINE="1343 4771 3367 4771" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 4771 1343 4805 3367 4805 3367 4771 3367 4710 1343 4710 1343 4771"/>
+                        </Shape>
+                        <String CONTENT="pieces of skin or cloth filled with hot ashes; hot drinks."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l31" HPOS="1547" VPOS="4801" WIDTH="3350" HEIGHT="100" BASELINE="1551 4862 4897 4870" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1551 4862 1547 4892 4888 4901 4897 4870 4892 4805 1551 4801 1551 4862"/>
+                        </Shape>
+                        <String CONTENT="Blood Medicine. — Decoction of stems (cut in small pieces) of Fatsia horrida Benth. and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l32" HPOS="1343" VPOS="4896" WIDTH="3549" HEIGHT="104" BASELINE="1347 4957 4892 4966" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 4957 1343 4992 4884 5000 4892 4966 4888 4905 1347 4896 1347 4957"/>
+                        </Shape>
+                        <String CONTENT="Hook.; decoction made by boiling for a long time the ashes of the burnt dried root of Veratrum"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l33" HPOS="1343" VPOS="4992" WIDTH="806" HEIGHT="104" BASELINE="1347 5052 2149 5065" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 5052 1343 5083 2140 5096 2149 5065 2145 5005 1347 4992 1347 5052"/>
+                        </Shape>
+                        <String CONTENT="Californicum Durand."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l34" HPOS="1547" VPOS="5104" WIDTH="3350" HEIGHT="91" BASELINE="1547 5161 4897 5161" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1547 5161 1547 5195 4897 5195 4897 5161 4897 5104 1547 5104 1547 5161"/>
+                        </Shape>
+                        <String CONTENT="For Syphilis. — Decoction of Rhus glabra L., said to be a powerful remedy; decoction of root"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l35" HPOS="1343" VPOS="5191" WIDTH="3545" HEIGHT="100" BASELINE="1347 5247 4888 5256" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1347 5247 1343 5282 4879 5291 4888 5256 4884 5200 1347 5191 1347 5247"/>
+                        </Shape>
+                        <String CONTENT="of Heracleum lanatum Michx., used occasionally; decoction, in small doses, of the ashes of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l36" HPOS="1343" VPOS="5295" WIDTH="3541" HEIGHT="95" BASELINE="1343 5351 4884 5351" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 5351 1343 5390 4884 5390 4884 5351 4884 5295 1343 5295 1343 5351"/>
+                        </Shape>
+                        <String CONTENT="burnt dried root of Veratrum Californicum Durand, mixed with bluestone reduced to ashes; de-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l37" HPOS="1339" VPOS="5386" WIDTH="3549" HEIGHT="100" BASELINE="1343 5447 4888 5455" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 5447 1339 5477 4879 5486 4888 5455 4884 5390 1343 5386 1343 5447"/>
+                        </Shape>
+                        <String CONTENT="coction of stems and branches of Populus tremuloides Michx., drunk freely, and a cold sitz bath of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l38" HPOS="1343" VPOS="5481" WIDTH="1651" HEIGHT="104" BASELINE="1343 5546 2994 5546" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 5546 1343 5581 2990 5585 2994 5546 2994 5490 1343 5481 1343 5546"/>
+                        </Shape>
+                        <String CONTENT="several hours’ duration in the same decoction."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l39" HPOS="1538" VPOS="5581" WIDTH="3346" HEIGHT="104" BASELINE="1542 5642 4884 5650" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1542 5642 1538 5668 4875 5685 4884 5650 4879 5590 1542 5581 1542 5642"/>
+                        </Shape>
+                        <String CONTENT="For Gonorrhæa. — A very strong decoction of the whole plant of Arabis Drummondii Gray;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l40" HPOS="1343" VPOS="5685" WIDTH="3545" HEIGHT="95" BASELINE="1343 5741 4888 5741" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 5741 1343 5780 4888 5780 4888 5741 4888 5685 1343 5685 1343 5741"/>
+                        </Shape>
+                        <String CONTENT="decoction made by boiling together for twenty-four hours four or five branches of Canothus veluti-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l41" HPOS="1339" VPOS="5776" WIDTH="3545" HEIGHT="100" BASELINE="1343 5841 4884 5832" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 5841 1343 5876 4879 5871 4884 5832 4871 5776 1339 5780 1343 5841"/>
+                        </Shape>
+                        <String CONTENT="nus Dougl., and the same quantity of Shepherdia Canadensis Nutt., three large cupfuls to be drunk"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l42" HPOS="1339" VPOS="5876" WIDTH="2916" HEIGHT="99" BASELINE="1343 5941 4255 5932" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 5941 1343 5975 4251 5971 4255 5932 4242 5876 1339 5880 1343 5941"/>
+                        </Shape>
+                        <String CONTENT="for three days; very strong decoction of gum and bark of Abies grandis (?) Lindl."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l43" HPOS="1542" VPOS="5971" WIDTH="3346" HEIGHT="100" BASELINE="1547 6036 4888 6023" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1547 6036 1547 6071 4884 6062 4888 6023 4875 5971 1542 5980 1547 6036"/>
+                        </Shape>
+                        <String CONTENT="For Blood-spitting. — Decoction of root of Arctostaphylos Uva-ursi Spreng.; decoction of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l44" HPOS="1339" VPOS="6075" WIDTH="710" HEIGHT="95" BASELINE="1339 6131 2049 6131" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 6131 1339 6170 2049 6170 2049 6131 2049 6075 1339 6075 1339 6131"/>
+                        </Shape>
+                        <String CONTENT="leaves of Rubus sp."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l45" HPOS="1542" VPOS="6162" WIDTH="3346" HEIGHT="108" BASELINE="1547 6218 4888 6227" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4884 6175 4879 6162 1547 6162 1547 6218 1542 6261 4879 6270 4888 6227 4884 6166 4884 6175"/>
+                        </Shape>
+                        <String CONTENT="For Cold and Chill. — A strong decoction, drunk hot, of the dried leaves, stems, and flowers of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l46" HPOS="1334" VPOS="6244" WIDTH="724" HEIGHT="121" BASELINE="1339 6322 2058 6331" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 6322 1334 6365 2054 6365 2058 6331 2054 6270 1698 6244 1694 6244 1339 6257 1339 6322"/>
+                        </Shape>
+                        <String CONTENT="ʟaˊqo (wild celery)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-210_l47" HPOS="2968" VPOS="6357" WIDTH="243" HEIGHT="117" BASELINE="2968 6430 3211 6430" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2968 6430 2968 6474 3211 6474 3211 6430 3211 6357 2968 6357 2968 6430"/>
+                        </Shape>
+                        <String CONTENT="[368]"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

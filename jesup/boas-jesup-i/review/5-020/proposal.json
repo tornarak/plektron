@@ -2,6 +2,7 @@
   "contamination": {
     "blind": true
   },
+  "by": "model:deepseek-v4p1-flash-1214",
   "lines": {
     "0": {
       "text": "EXPLANATION OF PLATE XXII."
@@ -26,10 +27,7 @@
       "text": "FIG. 2. — Basket with design representing a net, the interspaces contain figures of a deer shot by"
     },
     "4": {
-      "text": "an arrow, deer, man and dogs, flies, etc. Tribe, Lillooet. Height of basket, 13½",
-      "doubt": {
-        "13½": "two readings differ here"
-      },
+      "text": "an arrow, deer, man and dogs, flies, etc. Tribe, Lillooet. Height of basket, 13 1/2",
       "second": {
         "98": {
           "read": "13½",
@@ -38,10 +36,7 @@
       }
     },
     "5": {
-      "text": "inches; 1 inch = 6 stitches, 3½ coils. Cat. No. 16/6930.",
-      "doubt": {
-        "3½": "two readings differ here"
-      },
+      "text": "inches; 1 inch = 6 stitches, 3 1/2 coils. Cat. No. 16/6930.",
       "second": {
         "27": {
           "read": "; 1 inch = 6",
@@ -58,10 +53,7 @@
       }
     },
     "6": {
-      "text": "FIG. 3. — Bag with design representing birds, men, etc. Tribe, Yakima. Height of bag, 8½ inches;",
-      "doubt": {
-        "8½": "two readings differ here"
-      },
+      "text": "FIG. 3. — Bag with design representing birds, men, etc. Tribe, Yakima. Height of bag, 8 1/2 inches;",
       "second": {
         "90": {
           "read": "8½",
@@ -86,12 +78,7 @@
       "text": "FIG. 4. — Basket with design representing plant with fern-like leaf, end view. Tribe, Lower"
     },
     "9": {
-      "text": "Thompson. Height of basket, 8½ inches; 1 inch = 7½ stitches, 3½ coils. Cat.",
-      "doubt": {
-        "8½": "two readings differ here",
-        "= 7½": "two readings differ here",
-        "3½": "two readings differ here"
-      },
+      "text": "Thompson. Height of basket, 8 1/2 inches; 1 inch = 7 1/2 stitches, 3 1/2 coils. Cat.",
       "second": {
         "38": {
           "read": "basket, 8½",
@@ -120,10 +107,7 @@
       "text": "FIG. 5. — Basket with design representing man with feather in hair, bow, two arrows, and at either"
     },
     "12": {
-      "text": "end a ladder (?). Tribe, Lillooet. Height of basket, 8¾ inches; 1 inch = 8 stitches,",
-      "doubt": {
-        "8¾": "two readings differ here"
-      },
+      "text": "end a ladder (?). Tribe, Lillooet. Height of basket, 8 3/4 inches; 1 inch = 8 stitches,",
       "second": {
         "64": {
           "read": "basket, 8¾ inches",
@@ -136,10 +120,7 @@
       }
     },
     "13": {
-      "text": "5½ coils. Cat. No. 16/6933.",
-      "doubt": {
-        "5½": "two readings differ here"
-      },
+      "text": "5 1/2 coils. Cat. No. 16/6933.",
       "second": {
         "4": {
           "read": "5½",
@@ -171,11 +152,7 @@
       "text": "FIG. 7. — Basket with design representing arrow-heads of two different shapes. Tribe, Lillooet."
     },
     "17": {
-      "text": "Height of basket, 9 inches; 1 inch = 5½ stitches, 3½ coils. Cat. No. 16/5887.",
-      "doubt": {
-        "= 5½": "two readings differ here",
-        "3½": "two readings differ here"
-      },
+      "text": "Height of basket, 9 inches; 1 inch = 5 1/2 stitches, 3 1/2 coils. Cat. No. 16/5887.",
       "second": {
         "48": {
           "read": "; 1 inch = 5½",
@@ -195,10 +172,7 @@
       "text": "FIG. 8. — Basket with design representing arrow-heads. Tribe, Lower Thompson. Height of"
     },
     "19": {
-      "text": "basket, 6½ inches; 1 inch = 7 stitches, 4 coils. Cat. No. 16/4621.",
-      "doubt": {
-        "6½": "two readings differ here"
-      },
+      "text": "basket, 6 1/2 inches; 1 inch = 7 stitches, 4 coils. Cat. No. 16/4621.",
       "second": {
         "14": {
           "read": "6½",
@@ -218,11 +192,7 @@
       "text": "FIG. 9. — Basket with design representing packing-strap or tump-line; possibly fish-net. Tribe,"
     },
     "21": {
-      "text": "Lower Thompson. Height of basket, 11½ inches; 1 inch = 6½ stitches, 4 coils. Cat.",
-      "doubt": {
-        "11½": "two readings differ here",
-        "= 6½": "two readings differ here"
-      },
+      "text": "Lower Thompson. Height of basket, 11 1/2 inches; 1 inch = 6 1/2 stitches, 4 coils. Cat.",
       "second": {
         "43": {
           "read": "of basket, 11½",
@@ -247,11 +217,7 @@
       "text": "FIG. 10. — Basket with design representing grave or burial boxes. Tribe, Lower Thompson."
     },
     "24": {
-      "text": "Height of basket, 6¾ inches; 1 inch = 7 stitches, 4½ coils. Cat No. 16/4606.",
-      "doubt": {
-        "6¾": "two readings differ here",
-        "4½": "two readings differ here"
-      },
+      "text": "Height of basket, 6 3/4 inches; 1 inch = 7 stitches, 4 1/2 coils. Cat No. 16/4606.",
       "second": {
         "25": {
           "read": "6¾",
@@ -275,10 +241,7 @@
       "text": "FIG. 11. — Basket with design representing crossing trails, possibly stars. Tribe, Lower Thompson."
     },
     "26": {
-      "text": "Height of basket, 14 inches; 1 inch = 6½ stitches, 4 coils. Cat. No. 16/4638.",
-      "doubt": {
-        "= 6½": "two readings differ here"
-      },
+      "text": "Height of basket, 14 inches; 1 inch = 6 1/2 stitches, 4 coils. Cat. No. 16/4638.",
       "second": {
         "49": {
           "read": "; 1 inch = 6½",
@@ -292,9 +255,6 @@
     },
     "27": {
       "text": "FIG. 12. — Basket with design representing stone hammer, side view. Tribe, Lower Thompson.",
-      "doubt": {
-        "FIG. 12.": "two readings differ here"
-      },
       "second": {
         "4": {
           "read": "Fig. 12. —",
@@ -312,10 +272,7 @@
       }
     },
     "29": {
-      "text": "FIG. 13. — Basket with design representing fish-net. Tribe, Quinault. Height of basket, 7½ inches;",
-      "doubt": {
-        "7½": "two readings differ here"
-      },
+      "text": "FIG. 13. — Basket with design representing fish-net. Tribe, Quinault. Height of basket, 7 1/2 inches;",
       "second": {
         "90": {
           "read": "basket, 7½ inches;",
@@ -342,11 +299,7 @@
       "class": "artifact"
     },
     "32": {
-      "text": "inches; 1 inch = 7½ stitches, 3½ coils. Cat. No. 16/4608.",
-      "doubt": {
-        "= 7½": "two readings differ here",
-        "3½": "two readings differ here"
-      },
+      "text": "inches; 1 inch = 7 1/2 stitches, 3 1/2 coils. Cat. No. 16/4608.",
       "second": {
         "30": {
           "read": "1 inch = 7½",

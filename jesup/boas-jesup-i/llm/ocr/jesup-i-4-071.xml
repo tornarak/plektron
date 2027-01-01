@@ -1,0 +1,147 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-071.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-071.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-071" HPOS="559" VPOS="1516" WIDTH="3549" HEIGHT="3294"><TextLine ID="mz_4-071_l2" HPOS="1018" VPOS="1516" WIDTH="2683" HEIGHT="109" BASELINE="1022 1594 3701 1586" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3662 1534 3618 1534 3575 1529 3532 1529 3488 1529 3445 1529 3402 1529 3358 1525 3315 1525 3272 1525 3228 1525 3185 1525 3142 1525 3098 1521 3055 1521 3012 1521 2968 1521 2925 1521 2882 1521 2864 1516 1022 1521 1018 1529 1022 1594 1022 1625 3696 1616 3701 1586 3688 1534 3662 1534"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-071_l1" HPOS="3917" VPOS="1538" WIDTH="182" HEIGHT="100" BASELINE="3922 1586 4099 1577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4047 1538 4004 1538 3961 1538 3917 1538 3922 1586 3922 1612 4039 1638 4043 1638 4047 1638 4099 1616 4099 1577 4086 1538 4047 1538"/>
+                        </Shape>
+                        <String CONTENT="229"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-071_l3" HPOS="762" VPOS="1733" WIDTH="3346" HEIGHT="130" BASELINE="767 1828 4108 1819" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="767 1828 767 1863 4104 1863 4108 1819 4104 1759 4013 1733 4008 1733 4004 1733 3874 1754 2973 1733 2968 1733 2847 1754 2782 1733 2778 1733 2773 1733 2643 1754 2522 1733 2517 1733 2513 1733 2426 1759 2309 1737 2305 1737 2301 1737 2205 1759 1672 1737 1668 1737 1664 1737 1659 1737 1633 1763 1451 1763 1040 1737 1035 1737 1031 1737 962 1759 788 1737 784 1737 780 1737 775 1737 775 1741 762 1750 767 1828"/>
+                        </Shape>
+                        <String CONTENT="It is of interest to note, in connection with a description of the efforts of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-071_l4" HPOS="563" VPOS="1876" WIDTH="3406" HEIGHT="99" BASELINE="567 1945 3969 1936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="567 1945 567 1975 3969 1967 3969 1936 3961 1876 563 1876 567 1945"/>
+                        </Shape>
+                        <String CONTENT="Indians to adorn their bodies, their ideas of what constitutes personal beauty."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-071_l5" HPOS="4026" VPOS="1863" WIDTH="69" HEIGHT="121" BASELINE="4026 1941 4095 1941" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4026 1941 4026 1971 4091 1984 4095 1941 4091 1863 4026 1867 4026 1941"/>
+                        </Shape>
+                        <String CONTENT="I"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-071_l6" HPOS="563" VPOS="1993" WIDTH="2249" HEIGHT="113" BASELINE="567 2062 2812 2054" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="567 2062 567 2106 2812 2084 2812 2054 2799 1993 563 1997 567 2062"/>
+                        </Shape>
+                        <String CONTENT="give here their opinions regarding various features."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-071_l7" HPOS="1759" VPOS="2318" WIDTH="290" HEIGHT="113" BASELINE="1763 2387 2049 2379" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1763 2387 1763 2413 2006 2431 2010 2431 2015 2431 2019 2431 2049 2409 2049 2379 2036 2318 1759 2322 1763 2387"/>
+                        </Shape>
+                        <String CONTENT="Pretty."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-071_l8" HPOS="2457" VPOS="2322" WIDTH="524" HEIGHT="96" BASELINE="2457 2383 2981 2383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2457 2383 2457 2418 2981 2418 2981 2383 2981 2322 2457 2322 2457 2383"/>
+                        </Shape>
+                        <String CONTENT="Fairly Pretty."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-071_l9" HPOS="3449" VPOS="2314" WIDTH="221" HEIGHT="130" BASELINE="3454 2392 3670 2383" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3623 2322 3605 2314 3449 2318 3454 2392 3454 2422 3558 2444 3562 2444 3666 2418 3670 2383 3657 2340 3623 2322"/>
+                        </Shape>
+                        <String CONTENT="Ugly."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-071-2462" HPOS="560" VPOS="2462" WIDTH="3535" HEIGHT="86" BASELINE="560 2548 4095 2548"><Shape><Polygon POINTS="560 2462 4095 2462 4095 2548 560 2548"/></Shape><String HPOS="560" VPOS="2462" WIDTH="3535" HEIGHT="86" CONTENT="Skin Light, smooth, even color. Red. Dark."/></TextLine><TextLine ID="corr_4-071-2548" HPOS="560" VPOS="2548" WIDTH="3535" HEIGHT="78" BASELINE="560 2626 4095 2626"><Shape><Polygon POINTS="560 2548 4095 2548 4095 2626 560 2626"/></Shape><String HPOS="560" VPOS="2548" WIDTH="3535" HEIGHT="78" CONTENT="Stature Tall. Medium. —"/></TextLine><TextLine ID="corr_4-071-2625" HPOS="560" VPOS="2625" WIDTH="3535" HEIGHT="85" BASELINE="560 2710 4095 2710"><Shape><Polygon POINTS="560 2625 4095 2625 4095 2710 560 2710"/></Shape><String HPOS="560" VPOS="2625" WIDTH="3535" HEIGHT="85" CONTENT="Body Not too fleshy, straight, bare. Very thin, bony, Fat, hairy."/></TextLine><TextLine ID="mz_4-071_l15" HPOS="2474" VPOS="2691" WIDTH="434" HEIGHT="104" BASELINE="2478 2751 2908 2760" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="2478 2751 2474 2786 2899 2795 2908 2760 2903 2699 2478 2691 2478 2751"/>
+                        </Shape>
+                        <String CONTENT="large joints."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="corr_4-071-2791" HPOS="560" VPOS="2791" WIDTH="3535" HEIGHT="79" BASELINE="560 2870 4095 2870"><Shape><Polygon POINTS="560 2791 4095 2791 4095 2870 560 2870"/></Shape><String HPOS="560" VPOS="2791" WIDTH="3535" HEIGHT="79" CONTENT="Arms Long. — Very short."/></TextLine><TextLine ID="corr_4-071-2870" HPOS="560" VPOS="2870" WIDTH="3535" HEIGHT="82" BASELINE="560 2952 4095 2952"><Shape><Polygon POINTS="560 2870 4095 2870 4095 2952 560 2952"/></Shape><String HPOS="560" VPOS="2870" WIDTH="3535" HEIGHT="82" CONTENT="Hands of men Medium size. Small. Short fingers."/></TextLine><TextLine ID="corr_4-071-2952" HPOS="560" VPOS="2952" WIDTH="3535" HEIGHT="80" BASELINE="560 3032 4095 3032"><Shape><Polygon POINTS="560 2952 4095 2952 4095 3032 560 3032"/></Shape><String HPOS="560" VPOS="2952" WIDTH="3535" HEIGHT="80" CONTENT="Hands of women Small. Medium size. Large."/></TextLine><TextLine ID="corr_4-071-3032" HPOS="560" VPOS="3032" WIDTH="3535" HEIGHT="81" BASELINE="560 3113 4095 3113"><Shape><Polygon POINTS="560 3032 4095 3032 4095 3113 560 3113"/></Shape><String HPOS="560" VPOS="3032" WIDTH="3535" HEIGHT="81" CONTENT="Legs Medium length. — Very long, very short."/></TextLine><TextLine ID="corr_4-071-3112" HPOS="560" VPOS="3112" WIDTH="3535" HEIGHT="82" BASELINE="560 3194 4095 3194"><Shape><Polygon POINTS="560 3112 4095 3112 4095 3194 560 3194"/></Shape><String HPOS="560" VPOS="3112" WIDTH="3535" HEIGHT="82" CONTENT="Feet of men Medium size. Small. Toes turned out."/></TextLine><TextLine ID="corr_4-071-3194" HPOS="560" VPOS="3194" WIDTH="3535" HEIGHT="78" BASELINE="560 3272 4095 3272"><Shape><Polygon POINTS="560 3194 4095 3194 4095 3272 560 3272"/></Shape><String HPOS="560" VPOS="3194" WIDTH="3535" HEIGHT="78" CONTENT="Feet of women Small Medium size. Large."/></TextLine><TextLine ID="corr_4-071-3273" HPOS="560" VPOS="3273" WIDTH="3535" HEIGHT="79" BASELINE="560 3352 4095 3352"><Shape><Polygon POINTS="560 3273 4095 3273 4095 3352 560 3352"/></Shape><String HPOS="560" VPOS="3273" WIDTH="3535" HEIGHT="79" CONTENT="Breasts of women Full. — Small."/></TextLine><TextLine ID="corr_4-071-3353" HPOS="560" VPOS="3353" WIDTH="3535" HEIGHT="80" BASELINE="560 3433 4095 3433"><Shape><Polygon POINTS="560 3353 4095 3353 4095 3433 560 3433"/></Shape><String HPOS="560" VPOS="3353" WIDTH="3535" HEIGHT="80" CONTENT="Hair Light, long, abundant. — —"/></TextLine><TextLine ID="corr_4-071-3433" HPOS="560" VPOS="3433" WIDTH="3535" HEIGHT="82" BASELINE="560 3515 4095 3515"><Shape><Polygon POINTS="560 3433 4095 3433 4095 3515 560 3515"/></Shape><String HPOS="560" VPOS="3433" WIDTH="3535" HEIGHT="82" CONTENT="Face Bare, sharp hair-line. Small mustache. Hairy, particularly forehead."/></TextLine><TextLine ID="corr_4-071-3516" HPOS="560" VPOS="3516" WIDTH="3535" HEIGHT="78" BASELINE="560 3594 4095 3594"><Shape><Polygon POINTS="560 3516 4095 3516 4095 3594 560 3594"/></Shape><String HPOS="560" VPOS="3516" WIDTH="3535" HEIGHT="78" CONTENT="Cheeks Red. — Fat."/></TextLine><TextLine ID="corr_4-071-3594" HPOS="560" VPOS="3594" WIDTH="3535" HEIGHT="83" BASELINE="560 3677 4095 3677"><Shape><Polygon POINTS="560 3594 4095 3594 4095 3677 560 3677"/></Shape><String HPOS="560" VPOS="3594" WIDTH="3535" HEIGHT="83" CONTENT="Eyes Medium size, round. — Very large, very small."/></TextLine><TextLine ID="corr_4-071-3677" HPOS="560" VPOS="3677" WIDTH="3535" HEIGHT="79" BASELINE="560 3756 4095 3756"><Shape><Polygon POINTS="560 3677 4095 3677 4095 3756 560 3756"/></Shape><String HPOS="560" VPOS="3677" WIDTH="3535" HEIGHT="79" CONTENT="Eyebrows Narrow. — Very heavy."/></TextLine><TextLine ID="corr_4-071-3756" HPOS="560" VPOS="3756" WIDTH="3535" HEIGHT="81" BASELINE="560 3837 4095 3837"><Shape><Polygon POINTS="560 3756 4095 3756 4095 3837 560 3837"/></Shape><String HPOS="560" VPOS="3756" WIDTH="3535" HEIGHT="81" CONTENT="Ears Medium size. Small. Standing off, large."/></TextLine><TextLine ID="corr_4-071-3868" HPOS="563" VPOS="3868" WIDTH="772" HEIGHT="82" BASELINE="563 3950 1335 3950"><Shape><Polygon POINTS="563 3868 1335 3868 1335 3950 563 3950"/></Shape><String HPOS="563" VPOS="3868" WIDTH="772" HEIGHT="82" CONTENT="Nose"/></TextLine><TextLine ID="corr_4-071-3837" HPOS="1405" VPOS="3837" WIDTH="2690" HEIGHT="80" BASELINE="1405 3917 4095 3917"><Shape><Polygon POINTS="1405 3837 4095 3837 4095 3917 1405 3917"/></Shape><String HPOS="1405" VPOS="3837" WIDTH="2690" HEIGHT="80" CONTENT="Medium length. Aquiline. Very long, very short."/></TextLine><TextLine ID="corr_4-071-3917" HPOS="1405" VPOS="3917" WIDTH="2690" HEIGHT="81" BASELINE="1405 3998 4095 3998"><Shape><Polygon POINTS="1405 3917 4095 3917 4095 3998 1405 3998"/></Shape><String HPOS="1405" VPOS="3917" WIDTH="2690" HEIGHT="81" CONTENT="Straight. — Concave, flat."/></TextLine><TextLine ID="corr_4-071-3998" HPOS="560" VPOS="3998" WIDTH="3535" HEIGHT="80" BASELINE="560 4078 4095 4078"><Shape><Polygon POINTS="560 3998 4095 3998 4095 4078 560 4078"/></Shape><String HPOS="560" VPOS="3998" WIDTH="3535" HEIGHT="80" CONTENT="Mouth Medium size. — Very small, very large."/></TextLine><TextLine ID="corr_4-071-4077" HPOS="560" VPOS="4077" WIDTH="3535" HEIGHT="80" BASELINE="560 4157 4095 4157"><Shape><Polygon POINTS="560 4077 4095 4077 4095 4157 560 4157"/></Shape><String HPOS="560" VPOS="4077" WIDTH="3535" HEIGHT="80" CONTENT="Lips Medium full. Thin. —"/></TextLine><TextLine ID="corr_4-071-4157" HPOS="560" VPOS="4157" WIDTH="3535" HEIGHT="83" BASELINE="560 4240 4095 4240"><Shape><Polygon POINTS="560 4157 4095 4157 4095 4240 560 4240"/></Shape><String HPOS="560" VPOS="4157" WIDTH="3535" HEIGHT="83" CONTENT="Chin — — Receding."/></TextLine><TextLine ID="mz_4-071_l58" HPOS="771" VPOS="4337" WIDTH="3324" HEIGHT="126" BASELINE="771 4428 4095 4428" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4065 4363 3809 4363 3770 4337 3766 4337 3761 4337 3757 4337 3753 4337 3701 4359 3523 4337 3519 4337 3514 4337 3467 4359 2873 4337 2869 4337 2700 4359 2673 4337 2669 4337 2665 4337 2660 4337 2478 4359 771 4346 771 4428 771 4463 4095 4463 4095 4428 4095 4368 4065 4363"/>
+                        </Shape>
+                        <String CONTENT="The Lillooet are ridiculed on account of their low stature and tendency to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-071_l59" HPOS="559" VPOS="4450" WIDTH="3536" HEIGHT="126" BASELINE="563 4541 4095 4532" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="563 4541 563 4576 4091 4571 4095 4532 4082 4472 3822 4472 3792 4450 3787 4450 3783 4450 3779 4450 3575 4472 3545 4450 3540 4450 3536 4450 3532 4450 3527 4450 3480 4476 3146 4476 2981 4450 2977 4450 2812 4472 2587 4450 2582 4450 2474 4472 2366 4450 2361 4450 2357 4450 2257 4476 2145 4454 2140 4454 2136 4454 2080 4476 2045 4454 2041 4454 2036 4454 2032 4454 2028 4454 1950 4476 1737 4454 1733 4454 1482 4476 1378 4454 1373 4454 1369 4454 1326 4476 1226 4454 1222 4454 1217 4454 1161 4476 1001 4454 996 4454 884 4476 628 4454 624 4454 619 4454 559 4472 563 4541"/>
+                        </Shape>
+                        <String CONTENT="obesity, while the Coast tribes of the delta of Fraser River are stigmatized as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-071_l60" HPOS="585" VPOS="4576" WIDTH="3510" HEIGHT="134" BASELINE="589 4641 4095 4654" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="589 4641 585 4680 650 4706 654 4706 658 4706 1417 4688 1759 4710 1763 4710 4091 4693 4095 4654 4091 4593 589 4576 589 4641"/>
+                        </Shape>
+                        <String CONTENT="“broadheads,” or “flatheads,” from their custom of deforming their heads; “con-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-071_l61" HPOS="559" VPOS="4710" WIDTH="2730" HEIGHT="100" BASELINE="563 4779 3289 4771" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="563 4779 563 4810 3285 4810 3289 4771 3276 4710 559 4714 563 4779"/>
+                        </Shape>
+                        <String CONTENT="cave noses”; and “barefeet,” because they wear no moccasins."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

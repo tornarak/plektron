@@ -1,0 +1,203 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-220.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-220.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-220" HPOS="1447" VPOS="1013" WIDTH="3558" HEIGHT="5257"><TextLine ID="mz_4-220_l1" HPOS="1460" VPOS="1013" WIDTH="3112" HEIGHT="126" BASELINE="1464 1105 4572 1092" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1460 1040 1464 1105 1464 1139 4567 1122 4572 1092 4563 1027 1542 1013 1538 1013 1534 1013 1464 1031 1460 1040"/>
+                        </Shape>
+                        <String CONTENT="378 TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-220_l2" HPOS="1451" VPOS="1274" WIDTH="3554" HEIGHT="99" BASELINE="1456 1339 5005 1330" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 1339 1456 1373 5001 1365 5005 1330 4996 1274 1451 1274 1456 1339"/>
+                        </Shape>
+                        <String CONTENT="in ceremonial implements they represent the dreams of the owner. In other"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-220_l3" HPOS="1456" VPOS="1395" WIDTH="3540" HEIGHT="100" BASELINE="1456 1456 4996 1456" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 1456 1456 1495 4996 1495 4996 1456 4996 1395 1456 1395 1456 1456"/>
+                        </Shape>
+                        <String CONTENT="cases the accompanying figures define the significance of the ambiguous design."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-220_l4" HPOS="1456" VPOS="1490" WIDTH="3540" HEIGHT="130" BASELINE="1460 1564 4996 1573" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1460 1564 1456 1594 1789 1620 1794 1620 4992 1603 4996 1573 4988 1490 1460 1499 1460 1564"/>
+                        </Shape>
+                        <String CONTENT="On the pipe shown in Fig. 306 we see on the left-hand side of the upper side of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-220_l5" HPOS="1460" VPOS="1629" WIDTH="3536" HEIGHT="95" BASELINE="1460 1689 4996 1689" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1460 1689 1460 1724 4992 1724 4996 1689 4992 1629 1460 1629 1460 1689"/>
+                        </Shape>
+                        <String CONTENT="the stem a circle with a long line. It signifies a lake and a river flowing into it."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-220_l6" HPOS="1469" VPOS="1724" WIDTH="3532" HEIGHT="117" BASELINE="1469 1802 5001 1802" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1469 1802 1469 1841 5001 1841 5001 1802 5001 1741 1469 1724 1469 1802"/>
+                        </Shape>
+                        <String CONTENT="This meaning is determined by the beaver and otter running toward the river"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-220_l7" HPOS="1451" VPOS="1832" WIDTH="3550" HEIGHT="126" BASELINE="1456 1923 5001 1910" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 1923 1456 1958 4996 1945 5001 1910 4992 1854 3818 1832 3813 1832 3701 1854 2665 1837 2660 1837 2556 1863 1451 1863 1456 1923"/>
+                        </Shape>
+                        <String CONTENT="from the right-hand side next to it. On the tongs (Fig. 160) we see almost the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-220_l8" HPOS="1456" VPOS="1971" WIDTH="2405" HEIGHT="104" BASELINE="1460 2032 3861 2040" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1460 2032 1456 2067 3852 2075 3861 2040 3857 1980 1460 1971 1460 2032"/>
+                        </Shape>
+                        <String CONTENT="same design, but there it represents a basket and ladle."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-220_l9" HPOS="1659" VPOS="2071" WIDTH="3346" HEIGHT="117" BASELINE="1664 2153 5005 2145" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1664 2153 1664 2188 5001 2188 5005 2145 4992 2071 1659 2080 1664 2153"/>
+                        </Shape>
+                        <String CONTENT="In some cases where the use of the implement determines the significance of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-220_l10" HPOS="1447" VPOS="4866" WIDTH="3558" HEIGHT="126" BASELINE="1447 4957 5005 4935" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4996 4888 4953 4888 4910 4888 4866 4888 4823 4883 4780 4883 4736 4883 4693 4879 4650 4879 4606 4879 4563 4879 4533 4875 2869 4866 2864 4866 2860 4866 2856 4866 2821 4888 2175 4870 2171 4870 1971 4892 1486 4875 1482 4875 1447 4957 1447 4992 5005 4970 5005 4935 4996 4888 4996 4888"/>
+                        </Shape>
+                        <String CONTENT="the design, all attempt at reproducing the form of the object, or even of its con-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-220_l11" HPOS="1464" VPOS="4983" WIDTH="3511" HEIGHT="134" BASELINE="1469 5074 4975 5070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1469 5074 1469 5104 4966 5117 4975 5070 4962 4983 4788 5005 4680 4983 4676 4983 4203 5005 4091 4983 4086 4983 4082 4983 4078 4983 4043 5009 3454 5009 3406 4983 3402 4983 3397 4983 3233 5005 3142 4983 3137 4983 3133 4983 3020 5005 2843 4983 2838 4983 2834 4983 2743 5005 2695 4983 2691 4983 2686 4983 2561 5005 2483 4983 2478 4983 2474 4983 2357 5005 2301 4983 2296 4983 2292 4983 2288 4983 2210 5005 2149 4983 2145 4983 2140 4983 2136 4983 2071 5005 1954 4983 1950 4983 1945 4983 1893 5005 1850 4983 1846 4983 1841 4983 1737 5005 1664 4983 1659 4983 1655 4983 1464 5009 1469 5074"/>
+                        </Shape>
+                        <String CONTENT="ventional sign, is abandoned. Thus the red ornament on the stirrer (Fig. 159)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-220_l12" HPOS="1447" VPOS="5091" WIDTH="3549" HEIGHT="135" BASELINE="1451 5195 4996 5178" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1451 5195 1451 5226 4992 5208 4996 5178 4992 5117 4901 5091 4897 5091 4892 5091 4888 5091 4836 5117 4498 5117 4299 5091 4294 5091 4039 5117 3961 5096 3956 5096 3952 5096 3948 5096 3900 5117 3584 5096 3579 5096 3354 5117 3259 5096 3254 5096 3250 5096 3246 5096 3241 5096 3198 5122 2578 5100 2574 5100 2396 5122 2340 5100 2335 5100 2331 5100 2327 5100 2227 5126 1954 5104 1950 5104 1945 5104 1941 5104 1915 5126 1850 5109 1846 5109 1841 5109 1447 5130 1451 5195"/>
+                        </Shape>
+                        <String CONTENT="represents food. The red tip signifies salmon; the lines in the middle, roots; the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-220_l13" HPOS="1447" VPOS="5208" WIDTH="3549" HEIGHT="139" BASELINE="1451 5304 4996 5286" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1451 5304 1451 5338 4104 5347 4108 5347 4992 5321 4996 5286 4988 5230 4108 5208 4104 5208 4099 5208 4047 5230 1581 5221 1577 5221 1447 5243 1451 5304"/>
+                        </Shape>
+                        <String CONTENT="red on the handle, trout. The red at the end of the tongs (Fig. 160) represents"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-220_l14" HPOS="1447" VPOS="5334" WIDTH="3549" HEIGHT="126" BASELINE="1451 5425 4996 5408" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1451 5425 1451 5460 4992 5442 4996 5408 4988 5347 2361 5334 2357 5334 2175 5356 1499 5338 1495 5338 1490 5338 1447 5356 1451 5425"/>
+                        </Shape>
+                        <String CONTENT="the spring from which water is obtained, and the lines on the back of the tongs"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-220_l15" HPOS="1451" VPOS="5477" WIDTH="767" HEIGHT="100" BASELINE="1451 5538 2218 5538" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1451 5538 1451 5577 2218 5577 2218 5538 2218 5477 1451 5477 1451 5538"/>
+                        </Shape>
+                        <String CONTENT="are water-snakes."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-220_l16" HPOS="1659" VPOS="5559" WIDTH="3342" HEIGHT="143" BASELINE="1664 5650 5001 5642" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1664 5650 1664 5681 3319 5702 3324 5702 5001 5676 5001 5642 4992 5581 3571 5559 3566 5559 3319 5585 1659 5585 1664 5650"/>
+                        </Shape>
+                        <String CONTENT="The symbolism of designs is well expressed in the decorations of weapons."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-220_l17" HPOS="1456" VPOS="5685" WIDTH="3540" HEIGHT="121" BASELINE="1456 5767 4996 5759" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 5767 1456 5806 4992 5798 4996 5759 4988 5702 1490 5685 1486 5685 1482 5685 1477 5685 1469 5689 1456 5767"/>
+                        </Shape>
+                        <String CONTENT="On the inner side of the bow (Fig. 218) we find two rattlesnakes, represented by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-220_l18" HPOS="1447" VPOS="5793" WIDTH="3545" HEIGHT="135" BASELINE="1451 5893 4992 5871" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1451 5893 1451 5928 4988 5910 4992 5871 4983 5811 3588 5793 3584 5793 3579 5793 3575 5793 3549 5815 2192 5802 2188 5802 2184 5802 2114 5824 1655 5806 1651 5806 1447 5828 1451 5893"/>
+                        </Shape>
+                        <String CONTENT="a red zigzag band and white cross-lines for the tail, crawling into their den, which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-220_l19" HPOS="1456" VPOS="5910" WIDTH="3532" HEIGHT="126" BASELINE="1456 6006 4988 5997" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1456 6006 1456 6036 4983 6027 4988 5997 4983 5936 4901 5910 4897 5910 4892 5910 4138 5932 4026 5910 4021 5910 3887 5932 3566 5910 3562 5910 3558 5910 3553 5910 3523 5932 3471 5910 3467 5910 3462 5910 3458 5910 3363 5932 3220 5910 3215 5910 3081 5936 2955 5915 2951 5915 2947 5915 2886 5936 2448 5915 2444 5915 2439 5915 2435 5915 2405 5941 2231 5941 2036 5915 2032 5915 2028 5915 1967 5941 1542 5941 1495 5915 1490 5915 1486 5915 1456 6006"/>
+                        </Shape>
+                        <String CONTENT="is represented by a red band in the middle of the bow. On another bow (Fig."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-220_l20" HPOS="1456" VPOS="6027" WIDTH="3540" HEIGHT="130" BASELINE="1460 6123 4996 6110" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1460 6123 1460 6157 4992 6144 4996 6110 4988 6049 3818 6027 3813 6027 3809 6027 3735 6049 1573 6036 1568 6036 1456 6058 1460 6123"/>
+                        </Shape>
+                        <String CONTENT="216) are represented a hunter and two dogs, and a warrior decorated with feathers."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-220_l21" HPOS="1460" VPOS="6140" WIDTH="3536" HEIGHT="130" BASELINE="1464 6240 4996 6218" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4979 6157 4290 6140 4286 6140 4281 6140 4277 6140 4247 6166 1460 6166 1464 6240 1464 6270 4996 6257 4996 6218 4992 6205 4979 6157"/>
+                        </Shape>
+                        <String CONTENT="The red ends of the bow represent trees; four lines on one end, wood-worms"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

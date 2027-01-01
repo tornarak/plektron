@@ -1,50 +1,143 @@
 {
-  "contamination": {"blind": true},
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
   "lines": {
-    "0": {"text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."},
-    "1": {"text": "347"},
-    "2": {"text": "from any woman who happened to come in contact with the fresh bones, or from"},
-    "3": {"text": "any dog which might take a bone in its mouth. It was considered lucky for the"},
-    "4": {"text": "hunters to roast and eat some small part of each deer killed by them, im-"},
-    "5": {"text": "mediately after butchering it."},
-    "6": {"text": "When a party was unsuccessful at deer-hunting, it was sometimes said that"},
-    "7": {"text": "the deer were waiting for some other animal to die first. The hunters then"},
-    "8": {"text": "killed some animal that happened to cross their path, and which was supposed to"},
-    "9": {"text": "be the cause of their failures."},
-    "10": {"text": "No hunter would give a deer’s head to, nor would he eat with, a man who"},
-    "11": {"text": "was the first or second born of a family. The deer would become very wild, and"},
-    "12": {"text": "hard to shoot, if he did so. Hunters, in telling their friends what they had shot,"},
-    "13": {"text": "generally called a buck a “doe;” a doe, a “fawn;” and a fawn, a “hare.” This"},
-    "14": {"text": "was done that they should not displease the deer by boasting, and also that other"},
-    "15": {"text": "hunters might not take offence."},
-    "16": {"text": "Deer-meat was never taken in through the common door or entrance of a"},
-    "17": {"text": "lodge. In the hunting-lodge, meat was taken in through a hole in the back of"},
-    "18": {"text": "the structure, because the common door was used by women."},
-    "19": {"text": "When the father of an adolescent girl began to hunt, the deer were shy,"},
-    "20": {"text": "and ran away from him."},
-    "21": {"text": "A hunter wishing to insure success, especially in bear-hunting, went through"},
-    "22": {"text": "a process of sweat-bathing. While in the sweat-house, he sang to his spirit,"},
-    "23": {"text": "supplicating him for success on his hunt. Often the bear itself was addressed,"},
-    "24": {"text": "and asked to make its appearance, that it might be shot. The grisly bear was"},
-    "25": {"text": "asked not to be angry with the hunter, nor to fight him, but rather to have pity"},
-    "26": {"text": "on him, and to deliver itself up to him. The grisly-bear hunter must abstain from"},
-    "27": {"text": "sexual intercourse for some time before going on his hunt. The bear, before"},
-    "28": {"text": "being killed, is believed to be forewarned of its death by signs, just like people."},
-    "29": {"text": "When a bear was killed, the hunter who had killed it, and also his companions,"},
-    "30": {"text": "painted their faces in alternate perpendicular stripes of black and red, and sang"},
-    "31": {"text": "the bear song. Sometimes he prayed also, thanking the bear for letting itself be"},
-    "32": {"text": "killed so easily, and asking that the mate of the slain might share a similar fate."},
-    "33": {"text": "When the flesh of the bear’s head had been eaten, the skull was tied to a small"},
-    "34": {"text": "treetop, as high up as could be reached, and left there. The hunters who placed"},
-    "35": {"text": "the skull there, painted their faces the same as on the former occasion. If this"},
-    "36": {"text": "were not attended to, the bears would take offence, consequently the hunter"},
-    "37": {"text": "would not be able to kill any more. To place the heads of bears or any large"},
-    "38": {"text": "animal on trees or stones was a mark of respect to the animal. Sometimes"},
-    "39": {"text": "horses’ heads were thus treated."},
-    "40": {"text": "Bears always hear what people say about them, therefore a man who intends"},
-    "41": {"text": "to go bear-hunting ought to be very careful what he says about them or about"},
-    "42": {"text": "his preparations for killing them, because they will avoid him."},
-    "43": {"text": "A certain part of the entrails of the beaver was said to bear some resemblance"},
-    "44": {"text": "to the form of a man. This part was always taken away by the hunter or trapper,"}
+    "0": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "1": {
+      "text": "347"
+    },
+    "2": {
+      "text": "from any woman who happened to come in contact with the fresh bones, or from"
+    },
+    "3": {
+      "text": "any dog which might take a bone in its mouth. It was considered lucky for the"
+    },
+    "4": {
+      "text": "hunters to roast and eat some small part of each deer killed by them, im-"
+    },
+    "5": {
+      "text": "mediately after butchering it."
+    },
+    "6": {
+      "text": "When a party was unsuccessful at deer-hunting, it was sometimes said that"
+    },
+    "7": {
+      "text": "the deer were waiting for some other animal to die first. The hunters then"
+    },
+    "8": {
+      "text": "killed some animal that happened to cross their path, and which was supposed to"
+    },
+    "9": {
+      "text": "be the cause of their failures."
+    },
+    "10": {
+      "text": "No hunter would give a deer’s head to, nor would he eat with, a man who"
+    },
+    "11": {
+      "text": "was the first or second born of a family. The deer would become very wild, and"
+    },
+    "12": {
+      "text": "hard to shoot, if he did so. Hunters, in telling their friends what they had shot,"
+    },
+    "13": {
+      "text": "generally called a buck a “doe;” a doe, a “fawn;” and a fawn, a “hare.” This"
+    },
+    "14": {
+      "text": "was done that they should not displease the deer by boasting, and also that other"
+    },
+    "15": {
+      "text": "hunters might not take offence."
+    },
+    "16": {
+      "text": "Deer-meat was never taken in through the common door or entrance of a"
+    },
+    "17": {
+      "text": "lodge. In the hunting-lodge, meat was taken in through a hole in the back of"
+    },
+    "18": {
+      "text": "the structure, because the common door was used by women."
+    },
+    "19": {
+      "text": "When the father of an adolescent girl began to hunt, the deer were shy,"
+    },
+    "20": {
+      "text": "and ran away from him."
+    },
+    "21": {
+      "text": "A hunter wishing to insure success, especially in bear-hunting, went through"
+    },
+    "22": {
+      "text": "a process of sweat-bathing. While in the sweat-house, he sang to his spirit,"
+    },
+    "23": {
+      "text": "supplicating him for success on his hunt. Often the bear itself was addressed,"
+    },
+    "24": {
+      "text": "and asked to make its appearance, that it might be shot. The grisly bear was"
+    },
+    "25": {
+      "text": "asked not to be angry with the hunter, nor to fight him, but rather to have pity"
+    },
+    "26": {
+      "text": "on him, and to deliver itself up to him. The grisly-bear hunter must abstain from"
+    },
+    "27": {
+      "text": "sexual intercourse for some time before going on his hunt. The bear, before"
+    },
+    "28": {
+      "text": "being killed, is believed to be forewarned of its death by signs, just like people."
+    },
+    "29": {
+      "text": "When a bear was killed, the hunter who had killed it, and also his companions,"
+    },
+    "30": {
+      "text": "painted their faces in alternate perpendicular stripes of black and red, and sang"
+    },
+    "31": {
+      "text": "the bear song. Sometimes he prayed also, thanking the bear for letting itself be"
+    },
+    "32": {
+      "text": "killed so easily, and asking that the mate of the slain might share a similar fate."
+    },
+    "33": {
+      "text": "When the flesh of the bear’s head had been eaten, the skull was tied to a small"
+    },
+    "34": {
+      "text": "treetop, as high up as could be reached, and left there. The hunters who placed"
+    },
+    "35": {
+      "text": "the skull there, painted their faces the same as on the former occasion. If this"
+    },
+    "36": {
+      "text": "were not attended to, the bears would take offence, consequently the hunter"
+    },
+    "37": {
+      "text": "would not be able to kill any more. To place the heads of bears or any large"
+    },
+    "38": {
+      "text": "animal on trees or stones was a mark of respect to the animal. Sometimes"
+    },
+    "39": {
+      "text": "horses’ heads were thus treated."
+    },
+    "40": {
+      "text": "Bears always hear what people say about them, therefore a man who intends"
+    },
+    "41": {
+      "text": "to go bear-hunting ought to be very careful what he says about them or about"
+    },
+    "42": {
+      "text": "his preparations for killing them, because they will avoid him."
+    },
+    "43": {
+      "text": "A certain part of the entrails of the beaver was said to bear some resemblance"
+    },
+    "44": {
+      "text": "to the form of a man. This part was always taken away by the hunter or trapper,"
+    }
   }
 }

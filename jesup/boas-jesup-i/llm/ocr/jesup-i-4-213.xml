@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-213.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-213.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-213" HPOS="468" VPOS="1083" WIDTH="3558" HEIGHT="5274"><TextLine ID="mz_4-213_l1" HPOS="875" VPOS="1083" WIDTH="2709" HEIGHT="108" BASELINE="879 1161 3584 1152" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="879 1161 879 1191 3579 1183 3584 1152 3571 1083 875 1087 879 1161"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l2" HPOS="3813" VPOS="1083" WIDTH="191" HEIGHT="130" BASELINE="3822 1165 4004 1152" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="3987 1087 3974 1083 3813 1092 3822 1165 3822 1191 3874 1213 3878 1213 3883 1213 3887 1213 4004 1174 4004 1152 3991 1087 3987 1087"/>
+                        </Shape>
+                        <String CONTENT="371"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l3" HPOS="667" VPOS="1291" WIDTH="3350" HEIGHT="130" BASELINE="671 1386 4017 1378" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="710 1317 667 1334 671 1386 671 1421 4013 1412 4017 1378 4004 1308 3683 1313 3636 1291 3631 1291 3627 1291 3259 1313 3211 1291 3207 1291 3202 1291 3198 1291 3129 1313 3068 1291 3064 1291 3059 1291 2856 1313 2804 1291 2799 1291 2795 1291 2791 1291 2786 1291 2760 1317 2543 1317 2491 1291 2487 1291 2483 1291 2478 1291 2474 1291 2435 1317 2119 1317 2058 1295 2054 1295 2049 1295 1937 1317 1880 1295 1876 1295 1872 1295 1867 1295 1824 1317 1781 1295 1776 1295 1772 1295 1768 1295 1677 1317 1568 1295 1564 1295 1560 1295 1503 1317 1443 1295 1438 1295 1434 1295 1430 1295 1378 1317 1204 1295 1200 1295 1196 1295 1144 1321 845 1321 741 1300 710 1317"/>
+                        </Shape>
+                        <String CONTENT="CHARMS. — The fool-hen’s head was used as a charm by hunters who could"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l4" HPOS="472" VPOS="1412" WIDTH="3545" HEIGHT="148" BASELINE="476 1508 4017 1495" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 1508 476 1560 606 1538 1022 1555 1027 1555 4013 1525 4017 1495 4008 1434 2834 1412 2830 1412 2825 1412 2778 1434 619 1421 615 1421 472 1443 476 1508"/>
+                        </Shape>
+                        <String CONTENT="not locate game. The hunter noosed a fool-hen, and cut off its head when he"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l5" HPOS="476" VPOS="1529" WIDTH="3537" HEIGHT="126" BASELINE="481 1620 4013 1612" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 1620 481 1655 4008 1651 4013 1612 4004 1551 2275 1529 2270 1529 2266 1529 2262 1529 2231 1551 667 1534 663 1534 476 1555 481 1620"/>
+                        </Shape>
+                        <String CONTENT="reached his camp, then, praying to it to help him locate the game, he tossed up"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l6" HPOS="476" VPOS="1642" WIDTH="3528" HEIGHT="138" BASELINE="481 1737 4004 1724" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 1737 481 1780 4000 1780 4004 1724 3995 1668 3787 1642 3783 1642 3779 1642 3740 1664 3705 1642 3701 1642 3696 1642 3692 1642 3558 1664 3501 1642 3497 1642 3493 1642 3488 1642 3484 1642 3449 1664 2786 1646 2782 1646 2778 1646 2773 1646 2743 1668 2656 1646 2652 1646 2647 1646 2643 1646 2600 1668 2509 1646 2504 1646 2500 1646 2496 1646 2448 1672 2201 1672 2140 1646 2136 1646 2132 1646 1889 1668 1794 1646 1789 1646 1785 1646 1633 1672 1486 1651 1482 1651 1222 1672 1126 1651 1122 1651 1118 1651 1113 1651 1061 1672 996 1651 992 1651 520 1651 515 1651 511 1651 507 1651 476 1668 481 1737"/>
+                        </Shape>
+                        <String CONTENT="the head, like dice; and, according to the way the beak pointed when it fell down,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l7" HPOS="472" VPOS="1759" WIDTH="3541" HEIGHT="134" BASELINE="476 1854 4013 1841" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 1854 476 1893 4008 1880 4013 1841 4004 1785 3623 1759 3618 1759 3614 1759 3610 1759 3579 1785 3332 1785 3207 1759 3202 1759 3103 1780 3051 1759 3046 1759 3042 1759 2903 1780 2851 1759 2847 1759 2843 1759 2838 1759 2834 1759 2804 1785 2713 1763 2708 1763 2704 1763 2700 1763 2647 1785 2327 1763 2322 1763 2318 1763 2266 1785 2214 1763 2210 1763 2205 1763 2002 1785 1911 1763 1906 1763 1902 1763 1898 1763 1833 1785 1655 1763 1651 1763 1646 1763 1642 1763 1607 1789 1490 1767 1486 1767 1482 1767 1434 1789 1326 1767 1321 1767 1317 1767 1226 1789 1139 1767 1135 1767 1131 1767 1126 1767 1044 1789 957 1767 953 1767 949 1767 944 1767 866 1789 671 1767 667 1767 472 1785 476 1854"/>
+                        </Shape>
+                        <String CONTENT="he knew the direction in which the game were to be found. He tossed it up a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l8" HPOS="472" VPOS="1876" WIDTH="3541" HEIGHT="130" BASELINE="476 1967 4013 1954" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 1967 476 2006 4008 1993 4013 1954 4004 1897 2834 1876 2830 1876 2825 1876 2760 1897 1733 1880 1729 1880 1616 1902 745 1884 741 1884 472 1906 476 1967"/>
+                        </Shape>
+                        <String CONTENT="second time, and if the head again pointed in that direction, then it was certain"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l9" HPOS="476" VPOS="1997" WIDTH="3537" HEIGHT="122" BASELINE="481 2084 4013 2071" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 2084 481 2119 4008 2106 4013 2071 4004 2014 1655 1997 1651 1997 1646 1997 1642 1997 1612 2019 515 2001 511 2001 507 2001 502 2001 476 2014 481 2084"/>
+                        </Shape>
+                        <String CONTENT="that all the game were in that direction. That night he placed the head under"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l10" HPOS="472" VPOS="2110" WIDTH="3545" HEIGHT="130" BASELINE="476 2201 4017 2192" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 2201 476 2240 4013 2231 4017 2192 4008 2132 2301 2110 2296 2110 2292 2110 2236 2136 472 2136 476 2201"/>
+                        </Shape>
+                        <String CONTENT="his pillow with the beak pointing in that direction, and hunted accordingly in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l11" HPOS="476" VPOS="2257" WIDTH="416" HEIGHT="100" BASELINE="476 2322 892 2322" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 2322 476 2357 892 2357 892 2322 892 2257 476 2257 476 2322"/>
+                        </Shape>
+                        <String CONTENT="morning."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l12" HPOS="628" VPOS="2335" WIDTH="3389" HEIGHT="130" BASELINE="632 2435 4017 2422" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="632 2435 632 2465 4013 2452 4017 2422 4008 2361 3826 2335 3822 2335 3818 2335 3735 2357 3705 2335 3701 2335 3696 2335 3692 2335 3519 2357 3488 2335 3484 2335 3480 2335 3475 2335 3471 2335 3467 2335 3436 2357 3376 2335 3371 2335 3367 2335 3254 2357 3202 2335 3198 2335 3194 2335 3189 2335 3185 2335 3159 2357 3046 2335 3042 2335 3038 2335 2977 2357 2921 2335 2916 2335 2912 2335 2908 2335 2804 2361 2721 2340 2717 2340 2713 2340 2708 2340 2634 2361 2301 2340 2296 2340 2292 2340 2288 2340 2257 2366 1984 2366 1759 2340 1755 2340 1750 2340 1672 2370 1447 2370 1412 2344 1408 2344 1404 2344 1399 2344 1395 2344 1339 2370 1157 2370 1126 2344 1122 2344 1118 2344 1113 2344 628 2361 632 2435"/>
+                        </Shape>
+                        <String CONTENT="The tail of a snake — called by some Indians the “double-headed snake,” on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l13" HPOS="472" VPOS="2465" WIDTH="3545" HEIGHT="122" BASELINE="476 2552 4017 2539" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 2552 476 2587 4013 2574 4017 2539 4008 2483 1690 2465 1685 2465 1681 2465 1594 2487 793 2470 788 2470 472 2491 476 2552"/>
+                        </Shape>
+                        <String CONTENT="account of having a thick tail with two small protuberances, resembling eyes, near"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l14" HPOS="472" VPOS="2595" WIDTH="3541" HEIGHT="109" BASELINE="476 2669 4013 2652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 2669 476 2704 4008 2686 4013 2652 4000 2595 472 2608 476 2669"/>
+                        </Shape>
+                        <String CONTENT="the end — was worn by hunters as a charm to preserve them from danger when"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l15" HPOS="472" VPOS="2691" WIDTH="3545" HEIGHT="125" BASELINE="476 2786 4017 2773" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 2786 476 2816 4013 2803 4017 2773 4008 2712 3051 2691 3046 2691 2739 2712 2006 2695 2002 2695 472 2717 476 2786"/>
+                        </Shape>
+                        <String CONTENT="hunting grisly bear. It was worn fastened to the belt, to the string of the short"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l16" HPOS="476" VPOS="2808" WIDTH="3537" HEIGHT="138" BASELINE="481 2903 4013 2886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 2903 481 2946 4008 2920 4013 2886 4004 2829 3129 2808 3124 2808 3120 2808 3116 2808 3085 2829 2344 2812 2340 2812 2218 2834 680 2821 676 2821 476 2842 481 2903"/>
+                        </Shape>
+                        <String CONTENT="pouch or powder-horn, or to the gun or bow itself. Another charm worn by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l17" HPOS="476" VPOS="2946" WIDTH="3537" HEIGHT="104" BASELINE="481 3016 4013 3007" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 3016 481 3050 4008 3042 4013 3007 4004 2946 476 2946 481 3016"/>
+                        </Shape>
+                        <String CONTENT="hunters was the body or skin of a mouse which is found on the higher mountains."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l18" HPOS="476" VPOS="3042" WIDTH="3537" HEIGHT="125" BASELINE="481 3137 4013 3124" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 3137 481 3167 4008 3159 4013 3124 4004 3063 2882 3042 2877 3042 2873 3042 2825 3068 476 3068 481 3137"/>
+                        </Shape>
+                        <String CONTENT="If a deer were wounded, but not so severely as to be quickly overtaken, the charm"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l19" HPOS="476" VPOS="3150" WIDTH="3537" HEIGHT="134" BASELINE="481 3250 4013 3232" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 3250 481 3284 4008 3267 4013 3232 4004 3176 3865 3150 3861 3150 3714 3172 3090 3154 3085 3154 3081 3154 3077 3154 3046 3176 2964 3154 2960 3154 2955 3154 2617 3176 2561 3154 2556 3154 2552 3154 2548 3154 2509 3176 2483 3154 2478 3154 2474 3154 2244 3154 2240 3154 2236 3154 2171 3180 2058 3159 2054 3159 1694 3180 1430 3159 1425 3159 1421 3159 1347 3185 676 3163 671 3163 476 3189 481 3250"/>
+                        </Shape>
+                        <String CONTENT="was laid on the wounded deer’s tracks, and left there. The hunter did not follow"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l20" HPOS="472" VPOS="3280" WIDTH="3545" HEIGHT="134" BASELINE="476 3366 4017 3358" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 3366 476 3414 4013 3388 4017 3358 4008 3297 524 3280 520 3280 515 3280 472 3297 476 3366"/>
+                        </Shape>
+                        <String CONTENT="the deer any farther that day. A deer thus charmed could not travel far, but"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l21" HPOS="472" VPOS="3392" WIDTH="3541" HEIGHT="122" BASELINE="476 3479 4013 3470" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 3479 476 3514 4008 3505 4013 3470 4004 3414 2257 3392 2253 3392 2123 3414 654 3397 650 3397 472 3418 476 3479"/>
+                        </Shape>
+                        <String CONTENT="soon died. Another charm was worked by chewing deer-sinew. This is said to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l22" HPOS="472" VPOS="3505" WIDTH="3541" HEIGHT="130" BASELINE="476 3600 4013 3583" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 3600 476 3635 4008 3622 4013 3583 4004 3522 2357 3505 2353 3505 2231 3527 1408 3509 1404 3509 1399 3509 1347 3535 472 3535 476 3600"/>
+                        </Shape>
+                        <String CONTENT="have had the effect of making the sinews of the wounded deer contract, so that it"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l23" HPOS="472" VPOS="3622" WIDTH="3536" HEIGHT="126" BASELINE="476 3709 4008 3700" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 3709 476 3748 4004 3739 4008 3700 4000 3644 2266 3622 2262 3622 2257 3622 2253 3622 2227 3644 637 3626 632 3626 472 3648 476 3709"/>
+                        </Shape>
+                        <String CONTENT="could travel only with great difficulty, and would soon be overtaken by the hunter."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l24" HPOS="671" VPOS="3761" WIDTH="3342" HEIGHT="104" BASELINE="676 3830 4013 3821" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="676 3830 676 3865 4008 3860 4013 3821 4000 3761 671 3765 676 3830"/>
+                        </Shape>
+                        <String CONTENT="Some gamblers’ wives took an elongated stone, or oftener a stone hammer,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l25" HPOS="472" VPOS="3856" WIDTH="3541" HEIGHT="126" BASELINE="476 3951 4013 3934" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 3951 476 3982 4008 3964 4013 3934 4004 3873 2244 3856 2240 3856 2236 3856 2192 3878 611 3865 606 3865 472 3886 476 3951"/>
+                        </Shape>
+                        <String CONTENT="and suspended it by a string above their husbands’ pillows. If a woman knew"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l26" HPOS="472" VPOS="3969" WIDTH="3536" HEIGHT="130" BASELINE="476 4064 4008 4051" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 4064 476 4094 4000 4099 4008 4051 4000 3990 3129 3969 3124 3969 2821 3990 1651 3973 1646 3973 1642 3973 1638 3973 1599 3999 472 3999 476 4064"/>
+                        </Shape>
+                        <String CONTENT="her husband was having bad luck in his game, she turned it rapidly around,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l27" HPOS="472" VPOS="4108" WIDTH="3541" HEIGHT="104" BASELINE="476 4177 4013 4168" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 4177 476 4212 4008 4203 4013 4168 4000 4108 472 4112 476 4177"/>
+                        </Shape>
+                        <String CONTENT="thereby reversing his luck. Another would go to the water and bathe herself, to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l28" HPOS="472" VPOS="4203" WIDTH="3545" HEIGHT="126" BASELINE="476 4298 4017 4285" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 4298 476 4329 4013 4316 4017 4285 4008 4225 3133 4203 3129 4203 2825 4229 472 4229 476 4298"/>
+                        </Shape>
+                        <String CONTENT="bring back her husband’s luck. Some, to secure success to their husbands while"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l29" HPOS="472" VPOS="4320" WIDTH="3541" HEIGHT="134" BASELINE="476 4420 4013 4398" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 4420 476 4454 4008 4433 4013 4398 4004 4337 2613 4320 2608 4320 2604 4320 2600 4320 2569 4342 658 4333 654 4333 472 4355 476 4420"/>
+                        </Shape>
+                        <String CONTENT="gambling, drove a peg into the ground near their pillows, or sat on a fresh"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l30" HPOS="472" VPOS="4454" WIDTH="1248" HEIGHT="109" BASELINE="476 4515 1720 4524" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 4515 472 4554 1711 4563 1720 4524 1716 4463 476 4454 476 4515"/>
+                        </Shape>
+                        <String CONTENT="fir-branch while they played."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l31" HPOS="663" VPOS="4554" WIDTH="3354" HEIGHT="126" BASELINE="667 4645 4017 4636" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="667 4645 667 4675 4008 4680 4017 4636 4008 4571 706 4554 702 4554 697 4554 693 4554 663 4567 667 4645"/>
+                        </Shape>
+                        <String CONTENT="Charms are used to obtain wealth, love, regard, and friendship. The following"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l32" HPOS="468" VPOS="4662" WIDTH="3545" HEIGHT="135" BASELINE="472 4766 4013 4749" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="472 4766 472 4797 4008 4784 4013 4749 4004 4684 3692 4662 3688 4662 3436 4684 3302 4662 3298 4662 3293 4662 3224 4684 3176 4662 3172 4662 3168 4662 3163 4662 3107 4688 3046 4667 3042 4667 3038 4667 2639 4688 2561 4667 2556 4667 2552 4667 2548 4667 2457 4688 1937 4671 1932 4671 1781 4693 1664 4671 1659 4671 1516 4693 1456 4671 1451 4671 1447 4671 468 4693 472 4766"/>
+                        </Shape>
+                        <String CONTENT="is a charm used by both males and females to gain and retain the love or affection"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l33" HPOS="472" VPOS="4784" WIDTH="3545" HEIGHT="125" BASELINE="476 4875 4017 4866" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 4875 476 4909 4013 4901 4017 4866 4008 4805 2244 4784 2240 4784 2236 4784 2231 4784 2201 4805 554 4788 550 4788 546 4788 472 4810 476 4875"/>
+                        </Shape>
+                        <String CONTENT="of the opposite sex. A male and female¹ of a certain plant which I have not been"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l34" HPOS="472" VPOS="4905" WIDTH="3545" HEIGHT="121" BASELINE="476 4992 4017 4983" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 4992 476 5026 4013 5018 4017 4983 4008 4922 541 4905 537 4905 533 4905 472 4927 476 4992"/>
+                        </Shape>
+                        <String CONTENT="able to identify are gathered, and tied together with a hair from the head of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l35" HPOS="472" VPOS="5013" WIDTH="3541" HEIGHT="130" BASELINE="476 5113 4013 5096" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 5113 476 5143 4008 5130 4013 5096 4004 5035 3129 5013 3124 5013 3120 5013 3072 5035 1382 5022 1378 5022 1373 5022 1369 5022 1334 5044 836 5026 832 5026 472 5048 476 5113"/>
+                        </Shape>
+                        <String CONTENT="man and one from the head of the woman. A small hole is then dug, and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l36" HPOS="472" VPOS="5126" WIDTH="3545" HEIGHT="147" BASELINE="476 5234 4017 5213" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 5234 476 5273 4013 5247 4017 5213 4008 5152 3740 5126 3735 5126 3731 5126 3727 5126 3696 5152 3224 5152 3172 5130 3168 5130 3163 5130 3159 5130 3111 5152 3064 5130 3059 5130 3055 5130 3051 5130 3046 5130 3012 5156 2665 5156 2604 5130 2600 5130 2595 5130 2591 5130 2587 5130 2543 5156 2392 5135 2387 5135 2383 5135 2335 5161 2041 5161 1967 5135 1963 5135 1958 5135 1815 5161 1469 5139 1464 5139 1356 5161 1282 5139 1278 5139 1274 5139 1269 5139 1217 5161 1191 5139 1187 5139 1183 5139 1178 5139 1014 5161 793 5143 788 5143 784 5143 780 5143 749 5165 533 5143 528 5143 524 5143 472 5165 476 5234"/>
+                        </Shape>
+                        <String CONTENT="plants buried in it. Some people wear the plants on their persons. When"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l37" HPOS="476" VPOS="5269" WIDTH="3541" HEIGHT="121" BASELINE="481 5343 4017 5330" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 5343 481 5390 4013 5369 4017 5330 4004 5269 476 5278 481 5343"/>
+                        </Shape>
+                        <String CONTENT="gathering the plants, tying them together, and burying them, they pray to them"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l38" HPOS="472" VPOS="5377" WIDTH="3541" HEIGHT="117" BASELINE="476 5460 4013 5442" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 5460 476 5494 4008 5481 4013 5442 4004 5377 498 5377 494 5377 489 5377 485 5377 485 5382 472 5390 476 5460"/>
+                        </Shape>
+                        <String CONTENT="for success. Another charm for obtaining a person’s affections is the male and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l39" HPOS="472" VPOS="5481" WIDTH="3536" HEIGHT="130" BASELINE="476 5577 4008 5568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 5577 476 5611 4004 5611 4008 5568 4000 5507 3857 5481 3852 5481 3848 5481 3787 5503 2483 5481 2478 5481 2474 5481 2383 5503 2240 5481 2236 5481 2084 5507 2041 5486 2036 5486 2032 5486 1902 5507 1139 5486 1135 5486 953 5507 888 5486 884 5486 879 5486 771 5507 697 5486 693 5486 689 5486 684 5486 641 5507 507 5486 502 5486 498 5486 494 5486 472 5503 476 5577"/>
+                        </Shape>
+                        <String CONTENT="female of another plant, also unidentified. These are gathered, put together,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l40" HPOS="472" VPOS="5598" WIDTH="3545" HEIGHT="126" BASELINE="476 5689 4017 5676" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 5689 476 5724 4013 5711 4017 5676 4008 5620 2834 5598 2830 5598 2726 5620 628 5607 624 5607 472 5629 476 5689"/>
+                        </Shape>
+                        <String CONTENT="mashed fine with a stone or stick, and mixed with red ochre. Then the person"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l41" HPOS="476" VPOS="5720" WIDTH="3537" HEIGHT="121" BASELINE="481 5806 4013 5793" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 5806 481 5841 4008 5828 4013 5793 4004 5737 1681 5720 1677 5720 1672 5720 1668 5720 1629 5741 550 5724 546 5724 541 5724 476 5746 481 5806"/>
+                        </Shape>
+                        <String CONTENT="who makes the charm repairs to running water at sunset or daybreak, where he"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l42" HPOS="472" VPOS="5837" WIDTH="3536" HEIGHT="138" BASELINE="476 5928 4008 5915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="476 5928 476 5975 4004 5962 4008 5915 4000 5854 1681 5837 1677 5837 1672 5837 1668 5837 1638 5858 589 5841 585 5841 472 5863 476 5928"/>
+                        </Shape>
+                        <String CONTENT="paints a minute spot on each cheek with the mixture, at the same time praying"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l43" HPOS="476" VPOS="5945" WIDTH="3537" HEIGHT="126" BASELINE="481 6036 4013 6027" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 6036 481 6071 4008 6062 4013 6027 4008 5971 3935 5945 3930 5945 3926 5945 2652 5967 2591 5945 2587 5945 2582 5945 2578 5945 2535 5967 2292 5945 2288 5945 2283 5945 2205 5971 1685 5949 1681 5949 1677 5949 1672 5949 1642 5975 1157 5975 1092 5949 1087 5949 1083 5949 940 5971 866 5949 862 5949 858 5949 853 5949 762 5971 667 5949 663 5949 658 5949 476 5975 481 6036"/>
+                        </Shape>
+                        <String CONTENT="to the plant for success. Finally the mixture is sewed up in a small buckskin"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l44" HPOS="476" VPOS="6062" WIDTH="3550" HEIGHT="130" BASELINE="481 6153 4026 6144" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="481 6153 481 6192 4026 6192 4026 6144 4021 6084 3982 6062 3978 6062 3974 6062 3969 6062 3861 6084 3831 6062 3826 6062 3822 6062 3818 6062 2990 6084 2791 6062 2786 6062 2578 6084 2509 6062 2504 6062 2500 6062 2496 6062 2448 6084 2253 6062 2249 6062 2244 6062 2188 6088 2114 6066 2110 6066 2106 6066 1148 6088 853 6066 849 6066 689 6088 628 6066 624 6066 619 6066 476 6092 481 6153"/>
+                        </Shape>
+                        <String CONTENT="sack, and worn on the person. This charm is used by young people of both."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-213_l45" HPOS="1911" VPOS="6235" WIDTH="689" HEIGHT="122" BASELINE="1915 6296 2600 6287" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1915 6296 1915 6335 2153 6357 2158 6357 2595 6331 2600 6287 2587 6235 1911 6240 1915 6296"/>
+                        </Shape>
+                        <String CONTENT="¹ See footnote, p. 311."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

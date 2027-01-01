@@ -2,6 +2,7 @@
   "contamination": {
     "blind": true
   },
+  "by": "model:deepseek-v4p1-flash-1214",
   "lines": {
     "0": {
       "text": "392"
@@ -126,54 +127,98 @@
       "text": "The following recognized names of patterns were obtained from the Lower"
     },
     "40": {
-      "text": "Thompson Indians by Mr. Teit. The suffix-äist, which is found in all of them,",
-      "native": "suffix-äist",
+      "text": "Thompson Indians by Mr. Teit. The suffix—äist, which is found in all of them,",
+      "native": "suffix—äist",
       "resolved": "ä = a+U+0308",
       "language": {
-        "suffix-äist": "thp"
+        "suffix—äist": "thp"
+      },
+      "second": {
+        "52": {
+          "read": "suffix—äist,",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "41": {
-      "text": "is the compound form of the word tcutcuäʼistᴇn, meaning “pattern.”",
-      "native": "tcutcuäʼistᴇn",
-      "resolved": "ä = a+U+0308 | ʼ = U+02BC | ᴇ = U+1D07",
+      "text": "is the compound form of the word tcutcuäˊistᴇn, meaning “pattern.”",
+      "native": "tcutcuäˊistᴇn",
+      "resolved": "ä = a+U+0308 | ˊ = U+02CA | ᴇ = U+1D07",
       "meaning": {
-        "tcutcuäʼistᴇn": "pattern"
+        "tcutcuäˊistᴇn": "pattern"
       },
       "language": {
-        "tcutcuäʼistᴇn": "thp"
+        "tcutcuäˊistᴇn": "thp"
+      },
+      "second": {
+        "61": {
+          "read": "tcutcuäˊistᴇn,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "92": {
+          "read": "“pattern.”",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "42": {
-      "text": "tatazaäʼst (from tataʼza, “arrow-head”), arrow-head pattern.",
-      "native": "tatazaäʼst tataʼza",
-      "resolved": "ä = a+U+0308 | ʼ = U+02BC",
+      "text": "tatazaäˊst (from tataˊza, “arrow-head”), arrow-head pattern.",
+      "native": "tatazaäˊst tataˊza",
+      "resolved": "ä = a+U+0308 | ˊ = U+02CA",
       "meaning": {
-        "tatazaäʼst": "arrow-head pattern",
-        "tataʼza": "arrow-head"
+        "tatazaäˊst": "arrow-head pattern",
+        "tataˊza": "arrow-head"
       },
       "breakdown": {
-        "tatazaäʼst": "from tataʼza"
+        "tatazaäˊst": "from tataʼza"
       },
       "language": {
-        "tatazaäʼst": "thp",
-        "tataʼza": "thp"
+        "tatazaäˊst": "thp",
+        "tataˊza": "thp"
+      },
+      "second": {
+        "8": {
+          "read": "tatazaäˊst",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "35": {
+          "read": "tataˊza,",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "22": {
+          "read": "(from",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "71": {
+          "read": "“arrow-head”), arrow-head pattern.",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "43": {
-      "text": "mulaäʼst (from muʼla, “a variety of root”), root pattern.",
-      "native": "mulaäʼst muʼla",
-      "resolved": "ä = a+U+0308 | ʼ = U+02BC",
+      "text": "mulaäˊst (from muˊla, “a variety of root”), root pattern.",
+      "native": "mulaäˊst muˊla",
+      "resolved": "ä = a+U+0308 | ˊ = U+02CA",
       "meaning": {
-        "mulaäʼst": "root pattern",
-        "muʼla": "a variety of root"
+        "mulaäˊst": "root pattern",
+        "muˊla": "a variety of root"
       },
       "breakdown": {
-        "mulaäʼst": "from muʼla"
+        "mulaäˊst": "from muʼla"
       },
       "language": {
-        "mulaäʼst": "thp",
-        "muʼla": "thp"
+        "mulaäˊst": "thp",
+        "muˊla": "thp"
+      },
+      "second": {
+        "7": {
+          "read": "mulaäˊst",
+          "by": "model:claude-sonnet-5-6"
+        },
+        "31": {
+          "read": "muˊla,",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "44": {

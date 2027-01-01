@@ -1,14 +1,41 @@
-{"contamination": {"blind": true},
+{
+ "contamination": {
+  "blind": true
+ },
+ "by": "model:deepseek-v4p1-flash-1214",
  "lines": {
-  "0": {"text": "392"},
-  "1": {"text": "APPENDIX."},
-  "2": {"text": "ADDITIONAL NOTES."},
-  "3": {"text": "The Indians were in the habit of taking half-grown eaglets from the eyry, sometimes descend-"},
-  "4": {"text": "ing the eliffs with ropes for this purpose. They raised the young birds, and when they were",
-        "misprint": {"eliffs": "cliffs"}},
-  "5": {"text": "full-grown pulled out their tail-feathers and set them free. It was believed, that, unless the oldest"},
-  "6": {"text": "eaglet was fed first, the brood would die."},
-  "7": {"text": "Suicide was formerly very common, and is so at the present day, principally among women."},
-  "8": {"text": "The causes are generally shame, remorse, disappointment, or quarrels with relatives, and hanging is"},
-  "9": {"text": "the method most generally resorted to."}
- }}
+  "0": {
+   "text": "392"
+  },
+  "1": {
+   "text": "APPENDIX."
+  },
+  "2": {
+   "text": "ADDITIONAL NOTES."
+  },
+  "3": {
+   "text": "The Indians were in the habit of taking half-grown eaglets from the eyry, sometimes descend-"
+  },
+  "4": {
+   "text": "ing the eliffs with ropes for this purpose. They raised the young birds, and when they were",
+   "misprint": {
+    "eliffs": "cliffs"
+   }
+  },
+  "5": {
+   "text": "full-grown pulled out their tail-feathers and set them free. It was believed, that, unless the oldest"
+  },
+  "6": {
+   "text": "eaglet was fed first, the brood would die."
+  },
+  "7": {
+   "text": "Suicide was formerly very common, and is so at the present day, principally among women."
+  },
+  "8": {
+   "text": "The causes are generally shame, remorse, disappointment, or quarrels with relatives, and hanging is"
+  },
+  "9": {
+   "text": "the method most generally resorted to."
+  }
+ }
+}

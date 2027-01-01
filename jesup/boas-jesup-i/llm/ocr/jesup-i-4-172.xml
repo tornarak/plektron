@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-172.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-172.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-172" HPOS="1126" VPOS="1430" WIDTH="3558" HEIGHT="5247"><TextLine ID="mz_4-172_l2" HPOS="1135" VPOS="1430" WIDTH="247" HEIGHT="143" BASELINE="1139 1529 1382 1521" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 1438 1135 1456 1139 1529 1139 1547 1243 1573 1248 1573 1252 1573 1382 1534 1382 1521 1378 1460 1282 1430 1278 1430 1274 1430 1165 1434 1161 1434 1157 1438"/>
+                        </Shape>
+                        <String CONTENT="330"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l1" HPOS="1551" VPOS="1443" WIDTH="2657" HEIGHT="108" BASELINE="1555 1516 4208 1525" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4199 1456 4186 1447 1555 1443 1555 1516 1551 1542 4199 1551 4208 1525 4203 1456 4199 1456"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l3" HPOS="1131" VPOS="1694" WIDTH="3553" HEIGHT="104" BASELINE="1131 1763 4684 1763" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 1763 1131 1798 4684 1798 4684 1763 4680 1694 1131 1698 1131 1763"/>
+                        </Shape>
+                        <String CONTENT="to give them a natural appearance. Guns and other things were slung around"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l4" HPOS="1135" VPOS="1815" WIDTH="3549" HEIGHT="100" BASELINE="1135 1876 4684 1876" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 1876 1135 1915 4684 1915 4684 1876 4684 1815 1135 1815 1135 1876"/>
+                        </Shape>
+                        <String CONTENT="their shoulders; and they were frequently dressed in clothes, and the clothes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l5" HPOS="1126" VPOS="1928" WIDTH="3545" HEIGHT="99" BASELINE="1131 1988 4671 1997" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 1988 1126 2019 4663 2027 4671 1997 4667 1936 1131 1928 1131 1988"/>
+                        </Shape>
+                        <String CONTENT="renewed when they became worn. On these occasions a feast was generally given."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l6" HPOS="1339" VPOS="2032" WIDTH="3341" HEIGHT="113" BASELINE="1343 2106 4680 2114" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1343 2106 1339 2136 4671 2145 4680 2114 4676 2049 1343 2032 1343 2106"/>
+                        </Shape>
+                        <String CONTENT="The Indians state that the only reasons for placing these figures near graves"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l7" HPOS="1131" VPOS="2158" WIDTH="3553" HEIGHT="104" BASELINE="1135 2218 4684 2227" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 2218 1131 2253 4676 2262 4684 2227 4680 2166 1135 2158 1135 2218"/>
+                        </Shape>
+                        <String CONTENT="were to keep the dead relative fresh in the memory of the living; to show that the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l8" HPOS="1135" VPOS="2275" WIDTH="3541" HEIGHT="108" BASELINE="1135 2340 4676 2348" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 2340 1135 2383 4671 2379 4676 2348 4671 2283 1135 2275 1135 2340"/>
+                        </Shape>
+                        <String CONTENT="person respected the dead relative; and to let people know who was buried there,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l9" HPOS="1131" VPOS="2400" WIDTH="3549" HEIGHT="96" BASELINE="1131 2461 4680 2461" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 2461 1131 2496 4680 2496 4680 2461 4680 2400 1131 2400 1131 2461"/>
+                        </Shape>
+                        <String CONTENT="and that the dead had living relatives who were above the common people as to"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l10" HPOS="1131" VPOS="2500" WIDTH="2531" HEIGHT="108" BASELINE="1135 2561 3662 2574" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 2561 1131 2595 3653 2608 3662 2574 3657 2513 1135 2500 1135 2561"/>
+                        </Shape>
+                        <String CONTENT="wealth, and able always to renew the clothes of the figure."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l11" HPOS="1330" VPOS="2617" WIDTH="3346" HEIGHT="113" BASELINE="1334 2682 4676 2695" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1334 2682 1330 2717 4667 2730 4676 2695 4671 2630 1334 2617 1334 2682"/>
+                        </Shape>
+                        <String CONTENT="Each group of families had its own burial-ground, which was carefully chosen"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l12" HPOS="1131" VPOS="2743" WIDTH="3549" HEIGHT="104" BASELINE="1131 2808 4680 2808" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 2808 1131 2847 4680 2847 4680 2808 4680 2743 1131 2743 1131 2808"/>
+                        </Shape>
+                        <String CONTENT="in a conspicuous place, at some distance from the village, because they considered"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l13" HPOS="1131" VPOS="2864" WIDTH="3545" HEIGHT="108" BASELINE="1131 2929 4676 2929" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 2929 1131 2968 4671 2972 4676 2929 4676 2864 1131 2864 1131 2929"/>
+                        </Shape>
+                        <String CONTENT="graveyards uncanny places to pass at night. They were not fenced. If a young"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l14" HPOS="1135" VPOS="2981" WIDTH="3545" HEIGHT="95" BASELINE="1135 3042 4680 3042" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3042 1135 3076 4680 3076 4680 3042 4680 2981 1135 2981 1135 3042"/>
+                        </Shape>
+                        <String CONTENT="child were buried close to some old grave, its mother would have no more chil-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l15" HPOS="1131" VPOS="3085" WIDTH="3545" HEIGHT="126" BASELINE="1135 3150 4676 3159" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3150 1131 3180 1746 3206 1750 3206 2895 3189 3085 3211 3090 3211 4671 3189 4676 3159 4671 3094 1135 3085 1135 3150"/>
+                        </Shape>
+                        <String CONTENT="dren. Consequently a young child was always buried some distance away from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l16" HPOS="1135" VPOS="3211" WIDTH="507" HEIGHT="95" BASELINE="1135 3271 1642 3271" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3271 1135 3306 1642 3306 1642 3271 1642 3211 1135 3211 1135 3271"/>
+                        </Shape>
+                        <String CONTENT="old graves."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l17" HPOS="1334" VPOS="3315" WIDTH="3346" HEIGHT="108" BASELINE="1339 3375 4680 3384" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1339 3375 1334 3414 4671 3423 4680 3384 4676 3323 1339 3315 1339 3375"/>
+                        </Shape>
+                        <String CONTENT="Until a few years ago wealthy Indians opened the grave of a relative a year"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l18" HPOS="1131" VPOS="3440" WIDTH="3545" HEIGHT="104" BASELINE="1131 3501 4676 3501" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 3501 1131 3535 4671 3544 4676 3501 4671 3440 1131 3440 1131 3501"/>
+                        </Shape>
+                        <String CONTENT="or two after death and occasionally in succeeding years. The bones were gathered"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l19" HPOS="1135" VPOS="3557" WIDTH="3545" HEIGHT="100" BASELINE="1135 3622 4680 3622" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3622 1135 3657 4680 3657 4680 3622 4676 3557 1135 3557 1135 3622"/>
+                        </Shape>
+                        <String CONTENT="up each time, and put in a new skin robe or blanket, after being carefully wiped"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l20" HPOS="1135" VPOS="3652" WIDTH="3545" HEIGHT="117" BASELINE="1135 3739 4680 3739" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3739 1135 3765 4676 3769 4680 3739 4676 3670 3844 3674 3792 3652 3787 3652 3783 3652 3779 3652 3774 3652 3740 3674 3683 3652 3679 3652 3675 3652 3380 3674 3311 3652 3306 3652 3302 3652 3298 3652 3224 3674 3163 3652 3159 3652 3155 3652 2934 3674 2882 3652 2877 3652 2873 3652 2669 3674 2556 3652 2552 3652 2426 3674 2136 3652 2132 3652 2006 3674 1928 3652 1924 3652 1919 3652 1677 3674 1495 3652 1490 3652 1365 3674 1187 3652 1183 3652 1178 3652 1135 3674 1135 3739"/>
+                        </Shape>
+                        <String CONTENT="clean. The people called to witness the gathering-up of the bones of a dead"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l21" HPOS="1135" VPOS="3787" WIDTH="3545" HEIGHT="108" BASELINE="1135 3847 4680 3856" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3847 1135 3895 4676 3886 4680 3856 4676 3795 1135 3787 1135 3847"/>
+                        </Shape>
+                        <String CONTENT="person were feasted by the latter’s relatives. Some people who were poor, who"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l22" HPOS="1131" VPOS="3895" WIDTH="3549" HEIGHT="108" BASELINE="1135 3964 4680 3973" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 3964 1131 3995 4671 4003 4680 3973 4676 3908 1135 3895 1135 3964"/>
+                        </Shape>
+                        <String CONTENT="had no friends, or who happened to die in the mountains or other places distant"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l23" HPOS="1131" VPOS="4016" WIDTH="3549" HEIGHT="100" BASELINE="1135 4081 4680 4090" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4081 1131 4108 4671 4116 4680 4090 4676 4016 1135 4016 1135 4081"/>
+                        </Shape>
+                        <String CONTENT="from the usual burial-places, were covered with a pile of sticks, bark, and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l24" HPOS="1131" VPOS="4129" WIDTH="2578" HEIGHT="100" BASELINE="1135 4194 3709 4203" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4194 1131 4220 3701 4229 3709 4203 3705 4138 1135 4129 1135 4194"/>
+                        </Shape>
+                        <String CONTENT="fir-branches. No further trouble was taken with the body."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l25" HPOS="1330" VPOS="4246" WIDTH="3354" HEIGHT="104" BASELINE="1334 4311 4684 4320" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1334 4311 1330 4342 4676 4350 4684 4320 4684 4255 1334 4246 1334 4311"/>
+                        </Shape>
+                        <String CONTENT="If a person who had relatives died on the mountains, his body was at once"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l26" HPOS="1131" VPOS="4372" WIDTH="3549" HEIGHT="100" BASELINE="1131 4433 4680 4433" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4433 1131 4472 4680 4472 4680 4433 4680 4372 1131 4372 1131 4433"/>
+                        </Shape>
+                        <String CONTENT="carried down to the river-valley if possible; but if too far away, and if it was hot"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l27" HPOS="1131" VPOS="4454" WIDTH="3540" HEIGHT="135" BASELINE="1135 4537 4671 4558" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4537 1131 4567 4663 4589 4671 4558 4671 4498 4619 4472 4615 4472 4433 4472 4429 4472 4424 4472 4420 4472 4398 4493 4372 4472 4368 4472 4364 4472 4359 4472 3987 4493 3792 4467 3787 4467 3783 4467 3696 4489 3631 4467 3627 4467 3623 4467 3237 4485 3202 4463 3198 4463 3194 4463 3189 4463 2686 4485 2548 4459 2257 4459 2253 4459 2249 4459 2244 4459 2210 4480 1620 4480 1581 4454 1577 4454 1573 4454 1568 4454 1564 4454 1560 4454 1525 4476 1369 4454 1365 4454 1135 4472 1135 4537"/>
+                        </Shape>
+                        <String CONTENT="weather, it was temporarily buried, or covered over with plenty of brush, bark,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l28" HPOS="1126" VPOS="4589" WIDTH="3550" HEIGHT="108" BASELINE="1131 4658 4676 4667" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4658 1126 4688 4667 4697 4676 4667 4671 4606 1131 4589 1131 4658"/>
+                        </Shape>
+                        <String CONTENT="branches, sticks, and stones, and from one to two years afterwards was taken"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l29" HPOS="1126" VPOS="4710" WIDTH="3554" HEIGHT="108" BASELINE="1131 4775 4680 4788" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 4775 1126 4805 4671 4818 4680 4788 4676 4723 1131 4710 1131 4775"/>
+                        </Shape>
+                        <String CONTENT="away and interred in the burial-ground with his kin. If he died in a very distant"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l30" HPOS="1135" VPOS="4840" WIDTH="3541" HEIGHT="104" BASELINE="1135 4901 4676 4901" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 4901 1135 4944 4676 4935 4676 4901 4676 4840 1135 4840 1135 4901"/>
+                        </Shape>
+                        <String CONTENT="place, to which the people did not care to return, or in a strange country, the body"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l31" HPOS="1131" VPOS="4944" WIDTH="3549" HEIGHT="104" BASELINE="1135 5009 4680 5018" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5009 1131 5039 4671 5048 4680 5018 4676 4953 1135 4944 1135 5009"/>
+                        </Shape>
+                        <String CONTENT="was burned, and the remains, if any, were wrapped up and carried along to be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l32" HPOS="1131" VPOS="5052" WIDTH="2474" HEIGHT="113" BASELINE="1135 5122 3605 5135" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5122 1131 5152 3597 5165 3605 5135 3601 5070 1135 5052 1135 5122"/>
+                        </Shape>
+                        <String CONTENT="buried in the family graveyard; but this rarely occurred."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l33" HPOS="1334" VPOS="5178" WIDTH="3346" HEIGHT="113" BASELINE="1334 5243 4680 5243" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1334 5243 1334 5278 4676 5291 4680 5243 4680 5182 1334 5178 1334 5243"/>
+                        </Shape>
+                        <String CONTENT="Bodies of Indians belonging to another tribal division, or bodies of strange"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l34" HPOS="1131" VPOS="5286" WIDTH="3549" HEIGHT="109" BASELINE="1135 5356 4680 5364" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5356 1131 5386 4671 5395 4680 5364 4676 5304 1135 5286 1135 5356"/>
+                        </Shape>
+                        <String CONTENT="Indians, were often buried temporarily in the place where they died, near or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l35" HPOS="1126" VPOS="5408" WIDTH="3554" HEIGHT="104" BASELINE="1131 5473 4680 5481" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 5473 1126 5503 4671 5512 4680 5481 4676 5416 1131 5408 1131 5473"/>
+                        </Shape>
+                        <String CONTENT="among other graves, and about two years afterwards were removed by their rela-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l36" HPOS="1126" VPOS="5525" WIDTH="3554" HEIGHT="104" BASELINE="1131 5590 4680 5598" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 5590 1126 5620 4671 5629 4680 5598 4676 5533 1131 5525 1131 5590"/>
+                        </Shape>
+                        <String CONTENT="tives, and deposited among their kin. The bones were put in a new buckskin or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l37" HPOS="1135" VPOS="5646" WIDTH="3545" HEIGHT="104" BASELINE="1135 5711 4680 5711" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5711 1135 5750 4680 5750 4680 5711 4676 5646 1135 5646 1135 5711"/>
+                        </Shape>
+                        <String CONTENT="mat, and then placed in a woven basket lined with grass. Grass was also placed"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l38" HPOS="1131" VPOS="5759" WIDTH="3545" HEIGHT="104" BASELINE="1135 5819 4676 5828" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 5819 1131 5854 4667 5863 4676 5828 4671 5767 1135 5759 1135 5819"/>
+                        </Shape>
+                        <String CONTENT="on the top, and the whole covered with a piece of birch-bark, which was generally"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l39" HPOS="1126" VPOS="5876" WIDTH="3558" HEIGHT="112" BASELINE="1131 5941 4684 5949" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 5941 1126 5971 4676 5988 4684 5949 4684 5884 1131 5876 1131 5941"/>
+                        </Shape>
+                        <String CONTENT="tied on. On arriving at the place of interment, a hole was dug, and the basket"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l40" HPOS="1131" VPOS="5980" WIDTH="1356" HEIGHT="112" BASELINE="1135 6049 2487 6058" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1135 6049 1131 6084 2478 6092 2487 6058 2483 5993 1135 5980 1135 6049"/>
+                        </Shape>
+                        <String CONTENT="buried entire with its contents."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l41" HPOS="1326" VPOS="6101" WIDTH="3354" HEIGHT="108" BASELINE="1330 6166 4680 6179" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1330 6166 1326 6205 4671 6209 4680 6179 4676 6114 1330 6101 1330 6166"/>
+                        </Shape>
+                        <String CONTENT="Sometimes, if the person had few or very poor relatives, the body was not re-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l42" HPOS="1126" VPOS="6209" WIDTH="3550" HEIGHT="117" BASELINE="1131 6292 4676 6283" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 6292 1131 6326 4671 6322 4676 6283 4667 6218 1391 6209 1386 6209 1126 6231 1131 6292"/>
+                        </Shape>
+                        <String CONTENT="moved; or if the person belonged partly to the place where he died, and had"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l43" HPOS="1126" VPOS="6318" WIDTH="2271" HEIGHT="125" BASELINE="1131 6413 3397 6404" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1131 6413 1131 6443 3393 6435 3397 6404 3384 6335 2908 6339 2856 6318 2851 6318 2847 6318 2843 6318 2838 6318 2838 6322 2817 6339 2509 6322 2504 6322 2166 6344 2106 6322 2101 6322 2097 6322 2093 6322 2088 6322 2088 6326 2067 6348 1906 6348 1850 6322 1846 6322 1841 6322 1729 6344 1685 6322 1681 6322 1226 6322 1222 6322 1217 6322 1126 6348 1131 6413"/>
+                        </Shape>
+                        <String CONTENT="relatives living there, it was not as a rule removed.¹"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l44" HPOS="1326" VPOS="6478" WIDTH="3350" HEIGHT="108" BASELINE="1330 6534 4676 6547" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1330 6534 1326 6573 4667 6586 4676 6547 4671 6491 1330 6478 1330 6534"/>
+                        </Shape>
+                        <String CONTENT="¹ The Athapascan tribe of Nicola Valley are said to have placed the bodies of their dead at the bottom of rock-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-172_l45" HPOS="1126" VPOS="6565" WIDTH="3545" HEIGHT="112" BASELINE="1126 6621 4671 6634" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1126 6621 1126 6677 4667 6677 4671 6634 4667 6573 1126 6565 1126 6621"/>
+                        </Shape>
+                        <String CONTENT="slides, and pulled down the sliding bowlders above the body until covered to a depth of two or three feet. Some of"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

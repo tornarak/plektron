@@ -2,6 +2,7 @@
  "contamination": {
   "blind": true
  },
+ "by": "model:deepseek-v4p1-flash-1214",
  "lines": {
   "0": {
    "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
@@ -103,12 +104,8 @@
    "text": "tobacco-smoke; according to others, on red clouds or on the aurora."
   },
   "33": {
-   "text": "Owing to the repeated assertions of many shaˊmans, it has become an established",
-   "native": "shaˊmans",
-   "resolved": "ˊ = U+02CA",
-   "doubt": {
-    "shaˊmans,": "two readings differ here"
-   },
+   "text": "Owing to the repeated assertions of many shamans, it has become an established",
+   "native": "shamans",
    "second": {
     "57": {
      "read": "ny shámans, it",

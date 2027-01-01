@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-193.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-193.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-193" HPOS="628" VPOS="1217" WIDTH="3571" HEIGHT="5278"><TextLine ID="mz_4-193_l1" HPOS="1074" VPOS="1226" WIDTH="2670" HEIGHT="108" BASELINE="1079 1300 3744 1291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1079 1300 1079 1334 3740 1326 3744 1291 3731 1226 1074 1230 1079 1300"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l2" HPOS="4004" VPOS="1217" WIDTH="169" HEIGHT="117" BASELINE="4017 1308 4173 1291" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4138 1226 4104 1217 4004 1230 4017 1308 4017 1334 4173 1330 4173 1291 4160 1230 4138 1226"/>
+                        </Shape>
+                        <String CONTENT="351"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l3" HPOS="650" VPOS="1451" WIDTH="3549" HEIGHT="122" BASELINE="650 1538 4199 1538" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="736 1464 693 1469 658 1469 650 1473 650 1538 650 1573 4199 1573 4199 1538 4199 1477 4021 1451 4017 1451 3774 1473 3137 1451 3133 1451 3129 1451 3068 1473 3007 1451 3003 1451 2999 1451 2752 1473 2700 1451 2695 1451 2691 1451 2483 1473 2426 1451 2422 1451 2418 1451 2413 1451 2409 1451 2374 1473 2309 1451 2305 1451 2301 1451 2179 1473 2123 1451 2119 1451 2114 1451 2110 1451 2106 1451 2075 1477 1742 1477 1685 1451 1681 1451 1677 1451 1547 1473 1269 1451 1265 1451 1261 1451 1204 1477 806 1477 745 1460 736 1464"/>
+                        </Shape>
+                        <String CONTENT="the purpose of fishing (see p. 252). It is on the south side of Thompson River,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l4" HPOS="650" VPOS="1564" WIDTH="3545" HEIGHT="121" BASELINE="654 1655 4195 1646" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="654 1655 654 1685 4190 1676 4195 1646 4190 1590 4104 1564 4099 1564 4095 1564 3965 1586 3007 1564 3003 1564 2838 1586 2778 1564 2773 1564 2769 1564 2765 1564 2708 1586 2496 1564 2491 1564 2487 1564 2413 1590 2145 1568 2140 1568 2136 1568 2041 1590 1326 1568 1321 1568 1170 1590 1139 1568 1135 1568 1131 1568 710 1568 706 1568 702 1568 650 1590 654 1655"/>
+                        </Shape>
+                        <String CONTENT="about half a mile below the confluence of Nicola and Thompson Rivers. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l5" HPOS="645" VPOS="1702" WIDTH="3550" HEIGHT="100" BASELINE="650 1767 4195 1759" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 1767 650 1802 4190 1793 4195 1759 4182 1702 645 1707 650 1767"/>
+                        </Shape>
+                        <String CONTENT="dancing was carried on there on a small, rather sandy flat overlooking the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l6" HPOS="645" VPOS="1802" WIDTH="3554" HEIGHT="121" BASELINE="650 1889 4199 1876" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 1889 650 1923 4195 1910 4199 1876 4190 1802 1833 1802 1828 1802 1824 1802 1820 1802 1794 1824 697 1806 693 1806 689 1806 645 1824 650 1889"/>
+                        </Shape>
+                        <String CONTENT="river; and the circle worn in the ground by the feet of probably generations of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l7" HPOS="654" VPOS="1945" WIDTH="3541" HEIGHT="91" BASELINE="654 2001 4195 2001" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="654 2001 654 2036 4195 2036 4195 2001 4195 1945 654 1945 654 2001"/>
+                        </Shape>
+                        <String CONTENT="dancers may still be seen. On the appointed or recognized day, the people,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l8" HPOS="650" VPOS="2058" WIDTH="3545" HEIGHT="95" BASELINE="650 2110 4195 2110" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 2110 650 2153 4195 2153 4195 2110 4195 2058 650 2058 650 2110"/>
+                        </Shape>
+                        <String CONTENT="dressed in their best clothes and with all their ornaments, assembled at the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l9" HPOS="645" VPOS="2166" WIDTH="3550" HEIGHT="113" BASELINE="650 2236 4195 2223" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 2236 650 2279 4190 2257 4195 2223 4182 2166 645 2175 650 2236"/>
+                        </Shape>
+                        <String CONTENT="place very early, each woman bringing food with her. No knives or weapons"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l10" HPOS="654" VPOS="2292" WIDTH="3545" HEIGHT="91" BASELINE="654 2348 4199 2348" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="654 2348 654 2383 4199 2383 4199 2348 4199 2292 654 2292 654 2348"/>
+                        </Shape>
+                        <String CONTENT="were allowed to be brought to these dances. Every one had his or her face"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l11" HPOS="650" VPOS="2374" WIDTH="3545" HEIGHT="143" BASELINE="654 2470 4195 2457" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="654 2470 654 2517 4190 2491 4195 2457 4186 2400 4082 2374 4078 2374 4073 2374 4017 2396 3757 2374 3753 2374 3527 2396 3462 2374 3458 2374 3454 2374 3267 2396 3207 2374 3202 2374 3198 2374 3003 2400 2925 2379 2921 2379 2916 2379 2912 2379 2869 2400 2760 2379 2756 2379 2752 2379 2747 2379 2717 2405 2396 2405 2340 2379 2335 2379 2331 2379 2327 2379 2266 2400 2214 2379 2210 2379 2205 2379 2201 2379 2140 2400 1906 2379 1902 2379 1898 2379 1828 2405 1768 2383 1763 2383 1759 2383 1486 2405 1308 2383 1304 2383 1300 2383 1222 2405 1148 2383 1144 2383 1139 2383 1027 2405 996 2383 992 2383 988 2383 758 2383 754 2383 749 2383 650 2409 654 2470"/>
+                        </Shape>
+                        <String CONTENT="painted red. The chiefs always had perpendicular stripes down the entire"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l12" HPOS="650" VPOS="2513" WIDTH="3545" HEIGHT="104" BASELINE="650 2582 4195 2582" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 2582 650 2617 4195 2617 4195 2582 4195 2522 650 2513 650 2582"/>
+                        </Shape>
+                        <String CONTENT="length of their cheeks, made by wiping the color off with the fingers, which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l13" HPOS="645" VPOS="2621" WIDTH="3550" HEIGHT="113" BASELINE="650 2699 4195 2691" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 2699 650 2734 4190 2730 4195 2691 4182 2621 645 2639 650 2699"/>
+                        </Shape>
+                        <String CONTENT="were drawn down over the face. Some of the men, probably warriors, used"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l14" HPOS="650" VPOS="2743" WIDTH="3540" HEIGHT="112" BASELINE="650 2812 4190 2812" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 2812 650 2855 4190 2855 4190 2812 4190 2756 650 2743 650 2812"/>
+                        </Shape>
+                        <String CONTENT="black facial paint. Some women had their faces covered with red ochre, over"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l15" HPOS="645" VPOS="2864" WIDTH="2735" HEIGHT="104" BASELINE="650 2925 3380 2933" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 2925 645 2959 3371 2968 3380 2933 3376 2873 650 2864 650 2925"/>
+                        </Shape>
+                        <String CONTENT="which were painted spots with sparkling specular or micaceous"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l16" HPOS="650" VPOS="2968" WIDTH="2730" HEIGHT="134" BASELINE="650 3050 3380 3050" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 3050 650 3081 2179 3081 2314 3102 2318 3102 2322 3102 2327 3102 2348 3085 2374 3102 2379 3102 2383 3102 2387 3102 2708 3081 2752 3102 2756 3102 2760 3102 2964 3081 3272 3102 3276 3102 3380 3076 3380 3050 3380 2990 3328 2968 3324 2968 3319 2968 3315 2968 3254 2990 3233 2968 3228 2968 3224 2968 3220 2968 3215 2968 3150 2990 3098 2968 3094 2968 3090 2968 3085 2968 3012 2994 2673 2994 2639 2968 2634 2968 2630 2968 2626 2968 2621 2968 2574 2994 2292 2994 2266 2968 2262 2968 2257 2968 2253 2968 2249 2968 2184 2990 2153 2968 2149 2968 2145 2968 2140 2968 2136 2968 2049 2990 2028 2968 2023 2968 2019 2968 1863 2968 1859 2968 1854 2968 1850 2968 1850 2972 1828 2990 650 2977 650 3050"/>
+                        </Shape>
+                        <String CONTENT="hematite. Other women daubed the greater part of their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l17" HPOS="641" VPOS="3081" WIDTH="2739" HEIGHT="117" BASELINE="645 3167 3380 3159" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="645 3167 645 3198 3376 3193 3380 3159 3367 3094 2565 3102 2509 3081 2504 3081 2500 3081 2101 3102 2045 3081 2041 3081 2036 3081 2032 3081 2028 3081 1993 3102 1638 3085 1633 3085 1343 3107 1191 3085 1187 3085 1183 3085 1126 3107 1001 3085 996 3085 879 3107 667 3085 663 3085 658 3085 654 3085 654 3089 641 3098 645 3167"/>
+                        </Shape>
+                        <String CONTENT="faces with this material. Both men and women also used"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l18" HPOS="641" VPOS="3215" WIDTH="2743" HEIGHT="100" BASELINE="645 3276 3384 3284" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="645 3276 641 3306 3376 3315 3384 3284 3380 3224 645 3215 645 3276"/>
+                        </Shape>
+                        <String CONTENT="alternate stripes of red and yellow; and some men, alternate"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l19" HPOS="641" VPOS="3340" WIDTH="2739" HEIGHT="91" BASELINE="641 3397 3380 3397" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 3397 641 3431 3380 3431 3380 3397 3380 3340 641 3340 641 3397"/>
+                        </Shape>
+                        <String CONTENT="stripes of red and white, or black, white, and red. It seems"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l20" HPOS="641" VPOS="3449" WIDTH="2739" HEIGHT="99" BASELINE="645 3509 3380 3518" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="645 3509 641 3540 3371 3548 3380 3518 3376 3457 645 3449 645 3509"/>
+                        </Shape>
+                        <String CONTENT="that there was no particular pattern of face-painting for these"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l21" HPOS="641" VPOS="3548" WIDTH="2743" HEIGHT="126" BASELINE="645 3622 3384 3635" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="645 3622 641 3657 667 3674 671 3674 676 3674 680 3674 3380 3661 3384 3635 3380 3574 2526 3574 2474 3548 2470 3548 2465 3548 645 3557 645 3622"/>
+                        </Shape>
+                        <String CONTENT="dances. Many men and women painted their faces in the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l22" HPOS="637" VPOS="3678" WIDTH="2743" HEIGHT="117" BASELINE="641 3739 3380 3748" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 3739 637 3769 940 3795 944 3795 3376 3778 3380 3748 3380 3687 641 3678 641 3739"/>
+                        </Shape>
+                        <String CONTENT="same style as under ordinary circumstances. Some of these"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l23" HPOS="637" VPOS="3795" WIDTH="1408" HEIGHT="104" BASELINE="641 3856 2045 3865" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 3856 637 3899 2041 3899 2045 3865 2041 3804 641 3795 641 3856"/>
+                        </Shape>
+                        <String CONTENT="patterns are shown in Fig. 291."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l24" HPOS="845" VPOS="3925" WIDTH="2539" HEIGHT="96" BASELINE="845 3986 3384 3986" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="845 3986 845 4021 3384 4021 3384 3986 3384 3925 845 3925 845 3986"/>
+                        </Shape>
+                        <String CONTENT="Almost every person wore a sash or wide belt and head-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l25" HPOS="645" VPOS="4016" WIDTH="2735" HEIGHT="135" BASELINE="650 4094 3380 4103" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="650 4029 650 4094 645 4121 2231 4151 2236 4151 3376 4129 3380 4103 3376 4038 650 4016 650 4029"/>
+                        </Shape>
+                        <String CONTENT="band of some description. The majority were of unsmoked"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l26" HPOS="641" VPOS="4134" WIDTH="2726" HEIGHT="130" BASELINE="645 4207 3367 4220" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="645 4207 641 4242 3358 4264 3367 4220 3367 4160 645 4134 645 4207"/>
+                        </Shape>
+                        <String CONTENT="buckskin. Sometimes they were ornamented with large, round,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l27" HPOS="641" VPOS="4259" WIDTH="2137" HEIGHT="104" BASELINE="645 4324 2778 4333" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="645 4324 641 4355 2769 4363 2778 4333 2778 4268 645 4259 645 4324"/>
+                        </Shape>
+                        <String CONTENT="flat brass buttons obtained from the Hudson Bay"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l28" HPOS="641" VPOS="4381" WIDTH="2137" HEIGHT="117" BASELINE="645 4441 2778 4450" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="645 4441 641 4472 849 4498 853 4498 2773 4480 2778 4450 2778 4389 645 4381 645 4441"/>
+                        </Shape>
+                        <String CONTENT="Company; but they were usually plain or simply"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l29" HPOS="641" VPOS="4480" WIDTH="2141" HEIGHT="117" BASELINE="641 4563 2782 4563" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 4563 641 4597 2782 4597 2782 4563 2782 4502 2713 4480 2708 4480 2704 4480 2700 4480 2652 4502 2565 4480 2561 4480 2556 4480 1794 4502 1729 4480 1724 4480 1720 4480 1599 4502 1495 4480 1490 4480 1378 4502 1321 4480 1317 4480 1313 4480 1308 4480 1222 4502 1092 4480 1087 4480 1083 4480 996 4502 940 4480 936 4480 931 4480 806 4502 667 4480 663 4480 658 4480 654 4480 654 4485 641 4498 641 4563"/>
+                        </Shape>
+                        <String CONTENT="fringed. The head-bands were mostly of buck-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l30" HPOS="637" VPOS="4593" WIDTH="2141" HEIGHT="121" BASELINE="641 4675 2778 4684" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 4675 637 4706 2769 4714 2778 4684 2778 4619 2743 4597 2739 4597 2734 4597 2730 4597 2621 4619 2539 4597 2535 4597 2530 4597 2296 4623 1941 4623 1876 4597 1872 4597 1867 4597 1863 4597 1776 4619 1369 4619 1347 4597 1347 4593 1343 4593 1339 4593 1334 4593 641 4610 641 4675"/>
+                        </Shape>
+                        <String CONTENT="skin, those of the women often ornamented with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l31" HPOS="632" VPOS="4710" WIDTH="2146" HEIGHT="126" BASELINE="637 4801 2778 4792" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="637 4801 637 4836 2773 4823 2778 4792 2769 4732 1724 4710 1720 4710 1716 4710 1711 4710 1685 4736 1655 4714 1651 4714 1646 4714 1642 4714 1261 4736 970 4714 966 4714 632 4736 637 4801"/>
+                        </Shape>
+                        <String CONTENT="perpendicular rows of dentalia. Some women"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l32" HPOS="637" VPOS="4844" WIDTH="2145" HEIGHT="104" BASELINE="641 4905 2782 4914" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 4905 637 4940 2773 4948 2782 4914 2778 4853 641 4844 641 4905"/>
+                        </Shape>
+                        <String CONTENT="donned head-bands and sashes made of the inner"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l33" HPOS="637" VPOS="4953" WIDTH="2141" HEIGHT="108" BASELINE="641 5022 2778 5031" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 5022 637 5052 2769 5061 2778 5031 2773 4970 641 4953 641 5022"/>
+                        </Shape>
+                        <String CONTENT="bark of the cedar, which was shredded into very"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l34" HPOS="641" VPOS="5061" WIDTH="2141" HEIGHT="139" BASELINE="641 5143 2782 5143" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 5143 641 5174 784 5200 788 5200 793 5200 871 5178 1239 5200 1243 5200 1378 5178 2127 5200 2132 5200 2782 5178 2782 5143 2782 5083 2765 5065 2765 5061 2760 5061 2756 5061 2752 5061 2747 5061 2743 5061 2708 5087 2517 5087 2496 5065 2496 5061 2491 5061 2487 5061 2483 5061 2478 5061 2383 5083 641 5070 641 5143"/>
+                        </Shape>
+                        <String CONTENT="long fine strips. The bark was generally used"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l35" HPOS="632" VPOS="5191" WIDTH="2146" HEIGHT="117" BASELINE="637 5252 2778 5265" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="637 5252 632 5278 788 5304 793 5304 1287 5286 1343 5308 1347 5308 1352 5308 2773 5291 2778 5265 2773 5204 637 5191 637 5252"/>
+                        </Shape>
+                        <String CONTENT="in its natural white state, but was occasionally"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l36" HPOS="637" VPOS="5308" WIDTH="2141" HEIGHT="104" BASELINE="641 5373 2778 5386" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 5373 637 5412 2773 5408 2778 5386 2773 5321 641 5308 641 5373"/>
+                        </Shape>
+                        <String CONTENT="painted with narrow stripes of red (Fig. 292)."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l37" HPOS="641" VPOS="5412" WIDTH="2137" HEIGHT="134" BASELINE="645 5481 2778 5494" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="645 5481 641 5512 1664 5542 1668 5542 1984 5525 2123 5546 2127 5546 2773 5525 2778 5494 2773 5434 645 5412 645 5481"/>
+                        </Shape>
+                        <String CONTENT="While dancing, the long thin strips hung down"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l38" HPOS="637" VPOS="5542" WIDTH="2132" HEIGHT="108" BASELINE="641 5603 2769 5616" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 5603 637 5633 650 5646 650 5650 654 5650 658 5650 663 5650 2765 5642 2769 5616 2765 5555 641 5542 641 5603"/>
+                        </Shape>
+                        <String CONTENT="over the body, or fluttered out on the breeze."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l39" HPOS="637" VPOS="5646" WIDTH="2141" HEIGHT="113" BASELINE="641 5715 2778 5728" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 5715 637 5746 2769 5759 2778 5728 2773 5668 641 5646 641 5715"/>
+                        </Shape>
+                        <String CONTENT="The chiefs always wore cedar-bark head-bands,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l40" HPOS="637" VPOS="5785" WIDTH="2136" HEIGHT="86" BASELINE="637 5841 2773 5841" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="637 5841 637 5867 2769 5871 2773 5841 2773 5785 637 5785 637 5841"/>
+                        </Shape>
+                        <String CONTENT="which were tied in front in a knot that was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l41" HPOS="632" VPOS="5871" WIDTH="3554" HEIGHT="130" BASELINE="632 5958 4186 5971" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4143 5889 4138 5889 4099 5889 4056 5889 4030 5884 3839 5902 3779 5880 3774 5880 3770 5880 3766 5880 3761 5880 3731 5906 3055 5906 3007 5876 3003 5876 2999 5876 2994 5876 2882 5897 2435 5876 2431 5876 2426 5876 2422 5876 2396 5897 2340 5876 2335 5876 2331 5876 2123 5897 2054 5876 2049 5876 2045 5876 1863 5897 1789 5871 1785 5871 1781 5871 1776 5871 1720 5893 1677 5871 1672 5871 1668 5871 1512 5893 1395 5871 1391 5871 1248 5893 1161 5871 1157 5871 1152 5871 632 5889 632 5958 632 6001 4182 5993 4186 5971 4182 5958 4143 5889"/>
+                        </Shape>
+                        <String CONTENT="painted red. The ends hung down their backs. The women wore their hair"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l42" HPOS="628" VPOS="6001" WIDTH="3554" HEIGHT="130" BASELINE="632 6062 4182 6088" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="632 6062 628 6101 658 6118 663 6118 667 6118 671 6118 2175 6110 2405 6131 2409 6131 4177 6118 4182 6088 4177 6014 632 6001 632 6062"/>
+                        </Shape>
+                        <String CONTENT="entirely loose. The men were at liberty to arrrange theirs in any style; and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l43" HPOS="632" VPOS="6118" WIDTH="2150" HEIGHT="109" BASELINE="637 6183 2782 6196" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="637 6183 632 6214 2773 6227 2782 6196 2778 6131 637 6118 637 6183"/>
+                        </Shape>
+                        <String CONTENT="many had feathers or birds’ down on their heads."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l44" HPOS="840" VPOS="6214" WIDTH="3342" HEIGHT="143" BASELINE="845 6296 4182 6318" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="845 6296 840 6326 1698 6357 1703 6357 4177 6348 4182 6318 4177 6257 3419 6231 3415 6231 1547 6240 1269 6218 1265 6218 979 6235 845 6214 845 6296"/>
+                        </Shape>
+                        <String CONTENT="The Indians took great care in the preparation of their dancing-places."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-193_l45" HPOS="637" VPOS="6335" WIDTH="3545" HEIGHT="160" BASELINE="641 6409 4182 6435" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="641 6409 637 6448 806 6474 810 6474 2973 6469 3155 6491 3159 6491 3588 6474 3701 6495 3705 6495 4177 6474 4182 6435 4182 6374 641 6335 641 6409"/>
+                        </Shape>
+                        <String CONTENT="They smoothed the ground nicely, and, if it was too sandy, spread clay brought"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

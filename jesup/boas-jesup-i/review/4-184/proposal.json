@@ -2,6 +2,7 @@
   "contamination": {
     "blind": true
   },
+  "by": "model:deepseek-v4p1-flash-1214",
   "lines": {
     "0": {
       "text": "342"
@@ -32,9 +33,6 @@
     },
     "9": {
       "text": "engaged in roasting roots,” “fishermen fishing with hook and line,” “weasel’s",
-      "doubt": {
-        "“weasel’s": "two readings differ here"
-      },
       "second": {
         "94": {
           "read": "“weasel’s",

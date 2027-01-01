@@ -2,36 +2,97 @@
   "contamination": {
     "blind": true
   },
+  "by": "model:deepseek-v4p1-flash-1214",
   "lines": {
-    "0": {"text": "FARRAND, BASKETRY DESIGNS OF THE SALISH INDIANS."},
-    "1": {"text": "397"},
-    "2": {"text": "“arrow-head” pattern, derived from the triangular, diamond, or leaf-shaped stone"},
-    "3": {"text": "arrow-point. Combinations of this pattern are seen on a large number of the"},
-    "4": {"text": "baskets collected, and not only form the main decoration in many, but are used"},
-    "5": {"text": "for borders and details in others. Perhaps the best-known form of the design is"},
-    "6": {"text": "an arrangement of half arrow-heads, as shown in Fig. 323 (see also Plate XXI,"},
-    "7": {"text": "Figs. 6 and 9, central stripes), where each pair is separated by a white stripe, and"},
-    "8": {"text": "connected with each succeeding pair to form a band or braid. Another favorite"},
-    "9": {"text": "form is that shown in Fig. 324 (see Plate XXII, Figs. 6 and 7), the derivation in"},
-    "10": {"text": "this case being obvious. The diamond form (see Fig. 325; also Plate XXII,"},
-    "11": {"text": "Figs. 7 and 8) is also well recognized in different arrangements."},
-    "12": {"text": "The “strap” pattern, so called (see Plate XXII, Fig. 9), is derived from the"},
-    "13": {"text": "packing-strap or “tump-line” of the Indians, the ends of which are fastened"},
-    "14": {"text": "to the article to be carried, while the strap, passing around the forehead or chest"},
-    "15": {"text": "of the bearer, forms roughly a kind of quadrilateral, and the conventionalized"},
-    "16": {"text": "design becomes a series of connected squares, diamonds, or rhomboids. This"},
-    "17": {"text": "design so closely resembles a net that it is sometimes known by that name. An"},
-    "18": {"text": "undoubted fish-net design, however, is shown in Plate XXII, Fig. 13, which rep-"},
-    "19": {"text": "resents a typical Quinault basket."},
-    "20": {"text": "The basket shown in Plate XXII, Fig. 10, is decorated with the box pattern,"},
-    "21": {"text": "which is said to be in imitation of the grave-boxes used by the Indians in the dis-"},
-    "22": {"text": "posal of their dead. Another derivative from artificial objects is the stone-ham-"},
-    "23": {"text": "mer design shown in Fig. 326 (see also Plate XXII, Fig. 12). These stone"},
-    "24": {"text": "hammers, which are still in use for ceremonial purposes in many tribes, are of"},
-    "25": {"text": "various shapes, but always with a relatively large, heavy head and short handle."},
-    "26": {"text": "In the design in question the desired symmetry is reached by merely joining the"},
-    "27": {"text": "handles, forming a sort of double-headed implement."},
-    "28": {"text": "To come to another class of decorative motives, we find one of the best-"},
-    "29": {"text": "known designs under the name of the “star” pattern. This is usually some"}
+    "0": {
+      "text": "FARRAND, BASKETRY DESIGNS OF THE SALISH INDIANS."
+    },
+    "1": {
+      "text": "397"
+    },
+    "2": {
+      "text": "“arrow-head” pattern, derived from the triangular, diamond, or leaf-shaped stone"
+    },
+    "3": {
+      "text": "arrow-point. Combinations of this pattern are seen on a large number of the"
+    },
+    "4": {
+      "text": "baskets collected, and not only form the main decoration in many, but are used"
+    },
+    "5": {
+      "text": "for borders and details in others. Perhaps the best-known form of the design is"
+    },
+    "6": {
+      "text": "an arrangement of half arrow-heads, as shown in Fig. 323 (see also Plate XXI,"
+    },
+    "7": {
+      "text": "Figs. 6 and 9, central stripes), where each pair is separated by a white stripe, and"
+    },
+    "8": {
+      "text": "connected with each succeeding pair to form a band or braid. Another favorite"
+    },
+    "9": {
+      "text": "form is that shown in Fig. 324 (see Plate XXII, Figs. 6 and 7), the derivation in"
+    },
+    "10": {
+      "text": "this case being obvious. The diamond form (see Fig. 325; also Plate XXII,"
+    },
+    "11": {
+      "text": "Figs. 7 and 8) is also well recognized in different arrangements."
+    },
+    "12": {
+      "text": "The “strap” pattern, so called (see Plate XXII, Fig. 9), is derived from the"
+    },
+    "13": {
+      "text": "packing-strap or “tump-line” of the Indians, the ends of which are fastened"
+    },
+    "14": {
+      "text": "to the article to be carried, while the strap, passing around the forehead or chest"
+    },
+    "15": {
+      "text": "of the bearer, forms roughly a kind of quadrilateral, and the conventionalized"
+    },
+    "16": {
+      "text": "design becomes a series of connected squares, diamonds, or rhomboids. This"
+    },
+    "17": {
+      "text": "design so closely resembles a net that it is sometimes known by that name. An"
+    },
+    "18": {
+      "text": "undoubted fish-net design, however, is shown in Plate XXII, Fig. 13, which rep-"
+    },
+    "19": {
+      "text": "resents a typical Quinault basket."
+    },
+    "20": {
+      "text": "The basket shown in Plate XXII, Fig. 10, is decorated with the box pattern,"
+    },
+    "21": {
+      "text": "which is said to be in imitation of the grave-boxes used by the Indians in the dis-"
+    },
+    "22": {
+      "text": "posal of their dead. Another derivative from artificial objects is the stone-ham-"
+    },
+    "23": {
+      "text": "mer design shown in Fig. 326 (see also Plate XXII, Fig. 12). These stone"
+    },
+    "24": {
+      "text": "hammers, which are still in use for ceremonial purposes in many tribes, are of"
+    },
+    "25": {
+      "text": "various shapes, but always with a relatively large, heavy head and short handle."
+    },
+    "26": {
+      "text": "In the design in question the desired symmetry is reached by merely joining the"
+    },
+    "27": {
+      "text": "handles, forming a sort of double-headed implement."
+    },
+    "28": {
+      "text": "To come to another class of decorative motives, we find one of the best-"
+    },
+    "29": {
+      "text": "known designs under the name of the “star” pattern. This is usually some"
+    }
   }
 }

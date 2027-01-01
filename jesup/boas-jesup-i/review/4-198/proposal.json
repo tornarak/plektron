@@ -1,49 +1,140 @@
 {
-  "contamination": {"blind": true},
+  "contamination": {
+    "blind": true
+  },
+  "by": "model:deepseek-v4p1-flash-1214",
   "lines": {
-    "0": {"text": "356"},
-    "1": {"text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."},
-    "2": {"text": "colors seem to have been black, white, spotted, red, and blue, — the first three"},
-    "3": {"text": "most frequently for animals, and the last two for natural phenomena or objects"},
-    "4": {"text": "in nature."},
-    "5": {"text": "It is evident from the above list that each person partook of the qualities"},
-    "6": {"text": "with which his guardian spirit was endowed. For this reason certain guardian"},
-    "7": {"text": "spirits were also considered more powerful than others. Thus a man who had"},
-    "8": {"text": "the grisly bear or thunder for his protector would become a much better and"},
-    "9": {"text": "fiercer warrior than another who had a crow, a coyote, or a fox."},
-    "10": {"text": "The Sun seems to have been the special deity of the warrior, for to him he"},
-    "11": {"text": "prayed, particularly while he was trying to obtain his guardian spirit. When the"},
-    "12": {"text": "Sun appeared to a warrior in his dreams, it was a sign that he was going to be"},
-    "13": {"text": "killed or wounded. He who could escape harm after getting one of these warn-"},
-    "14": {"text": "ings from the Sun was supposed to have a very powerful guardian spirit indeed."},
-    "15": {"text": "Before starting on the war-path, the men often sweat-bathed for several days,"},
-    "16": {"text": "and supplicated their guardian spirits for success and protection. They also"},
-    "17": {"text": "danced a circular dance directed against the sun’s course, in which the dancers,"},
-    "18": {"text": "in their feathers and paint, and fully armed, went through a mimic battle. Each"},
-    "19": {"text": "man went through the whole pantomime of war, imitating the sounds of the"},
-    "20": {"text": "animal which was his guardian spirit, and shouting, grunting, and whooping."},
-    "21": {"text": "This was accompanied by the beating of drums. Most of the young men, when"},
-    "22": {"text": "dancing the war-dance, supplicated the Sun for aid, pointing their weapons"},
-    "23": {"text": "toward him."},
-    "24": {"text": "While the men were on the war-path, the women performed dances at"},
-    "25": {"text": "frequent intervals. These dances were believed to secure the success of the"},
-    "26": {"text": "expedition. The dancers flourished their knives, threw long sharp-pointed sticks"},
-    "27": {"text": "forward, or drew sticks with hooked ends repeatedly backward and forward."},
-    "28": {"text": "Throwing the sticks forward was symbolic of piercing or fighting off the supposed"},
-    "29": {"text": "enemy, and drawing them back was symbolic of drawing their men from danger."},
-    "30": {"text": "The stick with the hooked end was the one supposed to be the best adapted"},
-    "31": {"text": "for this latter purpose. The women always pointed their weapons toward the"},
-    "32": {"text": "enemy’s country. They painted their faces red, and sang while dancing, and"},
-    "33": {"text": "supplicated the weapons of war to preserve their husbands, and help them kill"},
-    "34": {"text": "many enemies. Some had eagle-down stuck on the points of their sticks. When"},
-    "35": {"text": "the dance was at an end, these weapons were hidden. If a woman had a husband"},
-    "36": {"text": "in the war-party, and she thought she saw hair or part of a scalp on the weapon"},
-    "37": {"text": "when taking it out, she knew that her husband had killed an enemy. If she"},
-    "38": {"text": "thought she saw blood on the weapon, it was a sign that her husband had been"},
-    "39": {"text": "wounded or killed."},
-    "40": {"text": "Only warriors whose guardian spirits gave them the mystery of the scalp"},
-    "41": {"text": "would take or wear scalps. In order to obtain this mystery, or, as it is expressed,"},
-    "42": {"text": "to “know” scalps and become proof against them, some warriors washed them-"},
-    "43": {"text": "selves in water in which arrow-heads had been placed, or prayed to the weapons"}
+    "0": {
+      "text": "356"
+    },
+    "1": {
+      "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
+    },
+    "2": {
+      "text": "colors seem to have been black, white, spotted, red, and blue, — the first three"
+    },
+    "3": {
+      "text": "most frequently for animals, and the last two for natural phenomena or objects"
+    },
+    "4": {
+      "text": "in nature."
+    },
+    "5": {
+      "text": "It is evident from the above list that each person partook of the qualities"
+    },
+    "6": {
+      "text": "with which his guardian spirit was endowed. For this reason certain guardian"
+    },
+    "7": {
+      "text": "spirits were also considered more powerful than others. Thus a man who had"
+    },
+    "8": {
+      "text": "the grisly bear or thunder for his protector would become a much better and"
+    },
+    "9": {
+      "text": "fiercer warrior than another who had a crow, a coyote, or a fox."
+    },
+    "10": {
+      "text": "The Sun seems to have been the special deity of the warrior, for to him he"
+    },
+    "11": {
+      "text": "prayed, particularly while he was trying to obtain his guardian spirit. When the"
+    },
+    "12": {
+      "text": "Sun appeared to a warrior in his dreams, it was a sign that he was going to be"
+    },
+    "13": {
+      "text": "killed or wounded. He who could escape harm after getting one of these warn-"
+    },
+    "14": {
+      "text": "ings from the Sun was supposed to have a very powerful guardian spirit indeed."
+    },
+    "15": {
+      "text": "Before starting on the war-path, the men often sweat-bathed for several days,"
+    },
+    "16": {
+      "text": "and supplicated their guardian spirits for success and protection. They also"
+    },
+    "17": {
+      "text": "danced a circular dance directed against the sun’s course, in which the dancers,"
+    },
+    "18": {
+      "text": "in their feathers and paint, and fully armed, went through a mimic battle. Each"
+    },
+    "19": {
+      "text": "man went through the whole pantomime of war, imitating the sounds of the"
+    },
+    "20": {
+      "text": "animal which was his guardian spirit, and shouting, grunting, and whooping."
+    },
+    "21": {
+      "text": "This was accompanied by the beating of drums. Most of the young men, when"
+    },
+    "22": {
+      "text": "dancing the war-dance, supplicated the Sun for aid, pointing their weapons"
+    },
+    "23": {
+      "text": "toward him."
+    },
+    "24": {
+      "text": "While the men were on the war-path, the women performed dances at"
+    },
+    "25": {
+      "text": "frequent intervals. These dances were believed to secure the success of the"
+    },
+    "26": {
+      "text": "expedition. The dancers flourished their knives, threw long sharp-pointed sticks"
+    },
+    "27": {
+      "text": "forward, or drew sticks with hooked ends repeatedly backward and forward."
+    },
+    "28": {
+      "text": "Throwing the sticks forward was symbolic of piercing or fighting off the supposed"
+    },
+    "29": {
+      "text": "enemy, and drawing them back was symbolic of drawing their men from danger."
+    },
+    "30": {
+      "text": "The stick with the hooked end was the one supposed to be the best adapted"
+    },
+    "31": {
+      "text": "for this latter purpose. The women always pointed their weapons toward the"
+    },
+    "32": {
+      "text": "enemy’s country. They painted their faces red, and sang while dancing, and"
+    },
+    "33": {
+      "text": "supplicated the weapons of war to preserve their husbands, and help them kill"
+    },
+    "34": {
+      "text": "many enemies. Some had eagle-down stuck on the points of their sticks. When"
+    },
+    "35": {
+      "text": "the dance was at an end, these weapons were hidden. If a woman had a husband"
+    },
+    "36": {
+      "text": "in the war-party, and she thought she saw hair or part of a scalp on the weapon"
+    },
+    "37": {
+      "text": "when taking it out, she knew that her husband had killed an enemy. If she"
+    },
+    "38": {
+      "text": "thought she saw blood on the weapon, it was a sign that her husband had been"
+    },
+    "39": {
+      "text": "wounded or killed."
+    },
+    "40": {
+      "text": "Only warriors whose guardian spirits gave them the mystery of the scalp"
+    },
+    "41": {
+      "text": "would take or wear scalps. In order to obtain this mystery, or, as it is expressed,"
+    },
+    "42": {
+      "text": "to “know” scalps and become proof against them, some warriors washed them-"
+    },
+    "43": {
+      "text": "selves in water in which arrow-heads had been placed, or prayed to the weapons"
+    }
   }
 }

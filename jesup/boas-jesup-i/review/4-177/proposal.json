@@ -2,6 +2,7 @@
  "contamination": {
   "blind": true
  },
+ "by": "model:deepseek-v4p1-flash-1214",
  "lines": {
   "0": {
    "text": "TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
@@ -94,13 +95,7 @@
    "text": "which were often painted and carved. The boxes had lids, and were supported"
   },
   "30": {
-   "text": "by posts, which were also often painted and carved. Each box belonged to, a",
-   "misprint": {
-    "to, a": "to a"
-   },
-   "doubt": {
-    "to,": "two readings differ here"
-   },
+   "text": "by posts, which were also often painted and carved. Each box belonged to a",
    "second": {
     "95": {
      "read": "to a",

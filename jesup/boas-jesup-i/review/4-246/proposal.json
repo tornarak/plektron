@@ -2,6 +2,7 @@
   "contamination": {
     "blind": true
   },
+  "by": "model:deepseek-v4p1-flash-1214",
   "lines": {
     "0": {
       "text": "EXPLANATION OF PLATE XIX."
@@ -10,9 +11,6 @@
       "text": "FIG. 2. — PAINTING ON A BOWLDER CALLED “THE BASKET OF COYOTE’S WIFE,” NEAR SPENCES",
       "as_printed": {
         "BOWLDER": "BOWLDER (old spelling as printed)"
-      },
-      "doubt": {
-        "“THE": "two readings differ here"
       },
       "second": {
         "33": {

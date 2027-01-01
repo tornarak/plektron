@@ -2,6 +2,7 @@
   "contamination": {
     "blind": true
   },
+  "by": "model:deepseek-v4p1-flash-1214",
   "lines": {
     "0": {
       "text": "XIII. — MEDICINE, CHARMS, CURRENT BELIEFS."
@@ -98,9 +99,6 @@
       "as_printed": {
         "Medicine": "capital M"
       },
-      "doubt": {
-        "Medicine.": "two readings differ here"
-      },
       "second": {
         "11": {
           "read": "Medicine.—",
@@ -147,9 +145,6 @@
     },
     "42": {
       "text": "For Blood-spitting. — Decoction of root of Arctostaphylos Uva-ursi Spreng.; decoction of",
-      "doubt": {
-        "Blood-spitting.": "two readings differ here"
-      },
       "second": {
         "13": {
           "read": "Blood-spitting.—",

@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-176.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-176.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-176" HPOS="1152" VPOS="1477" WIDTH="3567" HEIGHT="5265"><TextLine ID="mz_4-176_l2" HPOS="1152" VPOS="1477" WIDTH="260" HEIGHT="139" BASELINE="1157 1577 1412 1568" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 1577 1157 1590 1269 1616 1274 1616 1412 1581 1412 1568 1404 1499 1252 1477 1248 1477 1243 1477 1152 1503 1157 1577"/>
+                        </Shape>
+                        <String CONTENT="334"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l1" HPOS="1586" VPOS="1486" WIDTH="2669" HEIGHT="113" BASELINE="1590 1564 4255 1555" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4229 1516 4186 1486 1586 1490 1590 1564 1590 1599 4251 1590 4255 1555 4242 1486 4229 1486 4229 1516"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l3" HPOS="1157" VPOS="1737" WIDTH="3558" HEIGHT="104" BASELINE="1157 1802 4715 1802" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4710 1746 4667 1741 4624 1737 1157 1737 1157 1802 1157 1841 4715 1841 4715 1802 4715 1746 4710 1746"/>
+                        </Shape>
+                        <String CONTENT="mourning a father, buckskin thongs were worn on the ankles and knees of both"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l4" HPOS="1152" VPOS="1854" WIDTH="3558" HEIGHT="100" BASELINE="1157 1923 4710 1915" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 1923 1157 1954 4706 1949 4710 1915 4702 1854 1152 1854 1157 1923"/>
+                        </Shape>
+                        <String CONTENT="legs, and also round the neck. These thongs were cut off at the end of a year,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l5" HPOS="1157" VPOS="1945" WIDTH="3553" HEIGHT="126" BASELINE="1161 2036 4710 2027" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 2036 1161 2071 4706 2062 4710 2027 4702 1971 4502 1945 4498 1945 4359 1967 4312 1945 4307 1945 4303 1945 4299 1945 4294 1945 4260 1967 4195 1945 4190 1945 4186 1945 4182 1945 4134 1971 3549 1971 3436 1945 3432 1945 3428 1945 3337 1967 3285 1945 3280 1945 3276 1945 3272 1945 3267 1945 3233 1971 3029 1971 2938 1945 2934 1945 2929 1945 2925 1945 2830 1971 2778 1949 2773 1949 2769 1949 2765 1949 2713 1971 2214 1949 2210 1949 2067 1971 2032 1949 2028 1949 2023 1949 1499 1949 1495 1949 1490 1949 1438 1971 1287 1949 1282 1949 1157 1975 1161 2036"/>
+                        </Shape>
+                        <String CONTENT="unless they had fallen off sooner. A widower should not marry until they have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l6" HPOS="1157" VPOS="2054" WIDTH="450" HEIGHT="130" BASELINE="1161 2145 1607 2153" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 2145 1157 2175 1599 2184 1607 2153 1607 2084 1573 2058 1568 2058 1564 2058 1560 2058 1555 2058 1456 2084 1343 2084 1317 2058 1317 2054 1313 2054 1308 2054 1304 2054 1161 2075 1161 2145"/>
+                        </Shape>
+                        <String CONTENT="fallen off."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l7" HPOS="1360" VPOS="2192" WIDTH="3355" HEIGHT="113" BASELINE="1365 2270 4715 2253" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 2270 1365 2305 4710 2292 4715 2253 4706 2192 1360 2192 1365 2270"/>
+                        </Shape>
+                        <String CONTENT="The use of conical tents, canoes, and wooden figures at graves has become"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l8" HPOS="1152" VPOS="2292" WIDTH="3554" HEIGHT="126" BASELINE="1157 2387 4706 2374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2387 1157 2418 4702 2413 4706 2374 4702 2314 4667 2292 4663 2292 4658 2292 4654 2292 3610 2314 3527 2292 3523 2292 3519 2292 3514 2292 3458 2318 1213 2301 1209 2301 1204 2301 1152 2322 1157 2387"/>
+                        </Shape>
+                        <String CONTENT="altogether obsolete among the Upper Thompsons. For a time, poles on which"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l9" HPOS="1157" VPOS="2418" WIDTH="3553" HEIGHT="117" BASELINE="1161 2500 4710 2487" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 2500 1161 2535 4706 2526 4710 2487 4702 2422 1421 2418 1417 2418 1157 2439 1161 2500"/>
+                        </Shape>
+                        <String CONTENT="were hoisted flags and streamers of different colors, and sometimes guns and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l10" HPOS="1157" VPOS="2548" WIDTH="3558" HEIGHT="104" BASELINE="1157 2613 4715 2613" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2613 1157 2652 4715 2652 4715 2613 4715 2556 1157 2548 1157 2613"/>
+                        </Shape>
+                        <String CONTENT="blankets, were used in place of these. People who were well off renewed these"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l11" HPOS="1152" VPOS="2665" WIDTH="3558" HEIGHT="104" BASELINE="1157 2734 4710 2721" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2734 1157 2769 4706 2756 4710 2721 4697 2665 1152 2673 1157 2734"/>
+                        </Shape>
+                        <String CONTENT="every two or three years, also giving a feast to the people who came to witness"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l12" HPOS="1157" VPOS="2764" WIDTH="3553" HEIGHT="122" BASELINE="1161 2851 4710 2838" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 2803 1161 2851 1161 2886 4706 2873 4710 2838 4702 2773 1200 2764 1196 2764 1191 2764 1187 2764 1174 2769 1157 2803"/>
+                        </Shape>
+                        <String CONTENT="their renewal. This custom has fallen greatly into disuse, and has been succeeded"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l13" HPOS="1157" VPOS="2886" WIDTH="3553" HEIGHT="117" BASELINE="1161 2968 4710 2959" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 2968 1161 3003 4706 2994 4710 2959 4697 2886 1157 2894 1161 2968"/>
+                        </Shape>
+                        <String CONTENT="by the putting-up of neat fences around each grave, and another fence around"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l14" HPOS="1152" VPOS="2998" WIDTH="3563" HEIGHT="122" BASELINE="1157 3085 4715 3068" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3085 1157 3120 4710 3102 4715 3068 4706 3011 2045 2998 2041 2998 2036 2998 1976 3020 1191 3003 1187 3003 1183 3003 1178 3003 1152 3016 1157 3085"/>
+                        </Shape>
+                        <String CONTENT="the whole graveyard. These fences are painted different colors, white predomi-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l15" HPOS="1157" VPOS="3120" WIDTH="3553" HEIGHT="117" BASELINE="1161 3202 4710 3189" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3202 1161 3237 4706 3224 4710 3189 4702 3133 1291 3120 1287 3120 1157 3141 1161 3202"/>
+                        </Shape>
+                        <String CONTENT="nating. Crosses are put up at almost every grave, some of them having money"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l16" HPOS="1157" VPOS="3228" WIDTH="693" HEIGHT="117" BASELINE="1161 3306 1850 3315" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3306 1157 3336 1841 3345 1850 3315 1850 3258 1443 3228 1438 3228 1161 3245 1161 3306"/>
+                        </Shape>
+                        <String CONTENT="nailed to them."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l17" HPOS="1365" VPOS="3332" WIDTH="3350" HEIGHT="134" BASELINE="1369 3431 4715 3418" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1369 3431 1369 3466 4710 3453 4715 3418 4706 3358 3692 3332 3688 3332 3683 3332 3588 3358 3332 3336 3328 3336 3324 3336 3276 3358 3233 3336 3228 3336 3224 3336 3220 3336 3172 3362 2938 3362 2912 3336 2908 3336 2903 3336 2899 3336 2795 3358 1365 3358 1369 3431"/>
+                        </Shape>
+                        <String CONTENT="Within the last fifteen years small carved figures of birds, etc., have been"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l18" HPOS="1157" VPOS="3453" WIDTH="3553" HEIGHT="139" BASELINE="1161 3553 4710 3540" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3553 1161 3592 4706 3570 4710 3540 4702 3479 3527 3453 3523 3453 3519 3453 3514 3453 3475 3479 3250 3457 3246 3457 2799 3479 2691 3457 2686 3457 2682 3457 2634 3479 2431 3457 2426 3457 2422 3457 2331 3483 1226 3462 1222 3462 1217 3462 1157 3483 1161 3553"/>
+                        </Shape>
+                        <String CONTENT="placed on graves by some of the Spences Bridge and Nicola bands. They are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l19" HPOS="1157" VPOS="3579" WIDTH="3558" HEIGHT="130" BASELINE="1161 3670 4715 3652" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3670 1161 3709 4710 3683 4715 3652 4706 3596 2942 3579 2938 3579 2934 3579 2929 3579 2903 3600 1261 3587 1256 3587 1157 3609 1161 3670"/>
+                        </Shape>
+                        <String CONTENT="generally placed on top of crosses, on top of the gate-posts, or on the corner-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l20" HPOS="1157" VPOS="3696" WIDTH="3558" HEIGHT="130" BASELINE="1161 3782 4715 3769" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 3782 1161 3826 4710 3817 4715 3769 4706 3713 2517 3696 2513 3696 2305 3717 1339 3700 1334 3700 1157 3722 1161 3782"/>
+                        </Shape>
+                        <String CONTENT="posts of the graveyard fence. The figures represent roosters, ducks, grouse, etc.;"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l21" HPOS="1152" VPOS="3830" WIDTH="3558" HEIGHT="95" BASELINE="1157 3895 4710 3886" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 3895 1157 3925 4706 3921 4710 3886 4697 3830 1152 3834 1157 3895"/>
+                        </Shape>
+                        <String CONTENT="also the moon, canoes, etc. They do not, as a rule, represent the guardian"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l22" HPOS="1152" VPOS="3930" WIDTH="3558" HEIGHT="121" BASELINE="1157 4021 4710 4003" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4021 1157 4051 4706 4038 4710 4003 4702 3943 2045 3930 2041 3930 1785 3951 1261 3934 1256 3934 1152 3956 1157 4021"/>
+                        </Shape>
+                        <String CONTENT="spirit of any person interred there, but are used for ornament only. This custom"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l23" HPOS="1157" VPOS="4042" WIDTH="3319" HEIGHT="122" BASELINE="1161 4125 4476 4121" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1157 4090 1161 4125 1161 4164 4472 4160 4476 4121 4468 4064 1521 4042 1516 4042 1170 4064 1157 4090"/>
+                        </Shape>
+                        <String CONTENT="was probably copied from the Lower Thompsons, being formerly unknown."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l24" HPOS="1360" VPOS="4151" WIDTH="3350" HEIGHT="130" BASELINE="1365 4246 4710 4233" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1365 4246 1365 4281 4706 4277 4710 4233 4702 4177 4416 4151 4411 4151 4407 4151 4403 4151 4372 4177 4182 4177 4134 4151 4130 4151 4125 4151 3969 4173 3917 4151 3913 4151 3909 4151 3904 4151 3900 4151 3870 4177 3657 4177 3605 4151 3601 4151 3597 4151 3592 4151 3588 4151 3549 4177 3432 4155 3428 4155 3423 4155 3363 4177 3298 4155 3293 4155 3289 4155 3042 4177 2903 4155 2899 4155 2730 4177 2660 4155 2656 4155 2652 4155 2439 4181 1391 4160 1386 4160 1382 4160 1378 4160 1378 4164 1360 4177 1365 4246"/>
+                        </Shape>
+                        <String CONTENT="Some people still bury certain articles with the deceased, such as clothes,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l25" HPOS="1161" VPOS="4281" WIDTH="3554" HEIGHT="117" BASELINE="1165 4363 4715 4350" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 4363 1165 4398 4710 4385 4715 4350 4706 4294 1204 4281 1200 4281 1196 4281 1191 4281 1161 4294 1165 4363"/>
+                        </Shape>
+                        <String CONTENT="shoes, money, etc.; and several pairs of new blankets are wrapped around or"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l26" HPOS="1161" VPOS="4385" WIDTH="3549" HEIGHT="134" BASELINE="1165 4476 4710 4467" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 4476 1165 4515 4702 4519 4710 4467 4702 4407 2968 4385 2964 4385 2960 4385 2955 4385 2921 4407 1213 4389 1209 4389 1204 4389 1161 4407 1165 4476"/>
+                        </Shape>
+                        <String CONTENT="thrown on top of the coffin. Hats, babies’ cradles, and other articles, are still hung"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l27" HPOS="1165" VPOS="4532" WIDTH="1079" HEIGHT="100" BASELINE="1165 4593 2244 4593" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 4593 1165 4632 2244 4632 2244 4593 2244 4532 1165 4532 1165 4593"/>
+                        </Shape>
+                        <String CONTENT="up near graves by some."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l28" HPOS="1356" VPOS="4628" WIDTH="3363" HEIGHT="117" BASELINE="1360 4714 4719 4701" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1360 4714 1360 4745 4715 4732 4719 4701 4710 4641 1404 4628 1399 4628 1395 4628 1356 4645 1360 4714"/>
+                        </Shape>
+                        <String CONTENT="At present, the day about a year after the death of a person is made the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l29" HPOS="1161" VPOS="4736" WIDTH="3554" HEIGHT="121" BASELINE="1165 4827 4715 4818" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 4827 1165 4857 4710 4849 4715 4818 4706 4762 4260 4736 4255 4736 4151 4758 4104 4736 4099 4736 4095 4736 4091 4736 4086 4736 4056 4762 3839 4762 3770 4736 3766 4736 3761 4736 3657 4758 3501 4736 3497 4736 3354 4758 3124 4736 3120 4736 2851 4762 2739 4740 2734 4740 2621 4762 2587 4740 2582 4740 2578 4740 2574 4740 2361 4762 2292 4740 2288 4740 2283 4740 2028 4762 1802 4740 1798 4740 1794 4740 1789 4740 1759 4762 1638 4740 1633 4740 1629 4740 1538 4762 1408 4740 1404 4740 1161 4766 1165 4827"/>
+                        </Shape>
+                        <String CONTENT="occasion of a large “paying” day by the relatives of the deceased. This cere-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l30" HPOS="1165" VPOS="4853" WIDTH="3550" HEIGHT="126" BASELINE="1170 4944 4715 4935" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 4944 1170 4979 4710 4970 4715 4935 4706 4875 3020 4853 3016 4853 3012 4853 2929 4875 1451 4857 1447 4857 1165 4879 1170 4944"/>
+                        </Shape>
+                        <String CONTENT="mony is often confounded by the whites with the potlatch already described (see"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l31" HPOS="1165" VPOS="4970" WIDTH="3550" HEIGHT="134" BASELINE="1170 5065 4715 5052" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5065 1170 5104 4710 5083 4715 5052 4706 4992 3566 4970 3562 4970 3558 4970 3510 4992 1421 4979 1417 4979 1165 5000 1170 5065"/>
+                        </Shape>
+                        <String CONTENT="p. 297). When the event comes off, the people from all around are called to the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l32" HPOS="1170" VPOS="5100" WIDTH="3549" HEIGHT="113" BASELINE="1170 5174 4719 5174" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5174 1170 5213 4719 5213 4719 5174 4719 5109 1170 5100 1170 5174"/>
+                        </Shape>
+                        <String CONTENT="house of the dead person’s chief relative, and are sumptuously feasted by the lat-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l33" HPOS="1161" VPOS="5200" WIDTH="3554" HEIGHT="130" BASELINE="1165 5291 4715 5282" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 5291 1165 5325 4706 5330 4715 5282 4702 5213 3644 5221 3584 5200 3579 5200 3575 5200 3371 5221 3263 5200 3259 5200 3254 5200 3176 5221 3051 5200 3046 5200 3042 5200 3038 5200 3007 5221 2886 5204 2882 5204 2877 5204 2873 5204 2843 5230 2639 5230 2569 5204 2565 5204 2561 5204 2556 5204 2552 5204 2526 5226 2470 5204 2465 5204 2461 5204 2110 5226 2045 5204 2041 5204 2036 5204 2032 5204 1993 5226 1958 5204 1954 5204 1950 5204 1698 5204 1694 5204 1690 5204 1685 5204 1651 5226 1460 5204 1456 5204 1330 5226 1200 5208 1196 5208 1191 5208 1187 5208 1161 5221 1165 5291"/>
+                        </Shape>
+                        <String CONTENT="ter and his friends for several days. At this time a fence is generally erected"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l34" HPOS="1161" VPOS="5343" WIDTH="3554" HEIGHT="108" BASELINE="1161 5408 4715 5408" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 5408 1161 5438 4710 5451 4715 5408 4715 5343 1161 5343 1161 5408"/>
+                        </Shape>
+                        <String CONTENT="around the grave, the assembly being called out to witness it. After entertaining"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l35" HPOS="1161" VPOS="5434" WIDTH="3554" HEIGHT="125" BASELINE="1165 5525 4715 5516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 5525 1165 5559 4710 5551 4715 5516 4706 5455 2951 5434 2947 5434 2942 5434 2899 5455 1204 5438 1200 5438 1196 5438 1191 5438 1161 5451 1165 5525"/>
+                        </Shape>
+                        <String CONTENT="the people several days, the relatives of the deceased announce that they are"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l36" HPOS="1161" VPOS="5551" WIDTH="3549" HEIGHT="134" BASELINE="1165 5646 4710 5633" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 5646 1165 5685 4706 5668 4710 5633 4702 5572 3527 5551 3523 5551 3519 5551 3467 5572 1278 5559 1274 5559 1161 5581 1165 5646"/>
+                        </Shape>
+                        <String CONTENT="going to “pay.” The payments consist of money, blankets, horses, etc. The"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l37" HPOS="1161" VPOS="5676" WIDTH="3554" HEIGHT="117" BASELINE="1165 5759 4715 5750" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 5759 1165 5793 4710 5785 4715 5750 4706 5694 1261 5676 1256 5676 1252 5676 1161 5698 1165 5759"/>
+                        </Shape>
+                        <String CONTENT="man who washed the deceased gets a certain amount, the man who made the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l38" HPOS="1161" VPOS="5785" WIDTH="3549" HEIGHT="121" BASELINE="1165 5876 4710 5867" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 5876 1165 5906 4706 5897 4710 5867 4702 5811 4316 5811 4255 5785 4251 5785 4247 5785 4138 5806 4082 5785 4078 5785 4073 5785 4069 5785 3991 5806 3922 5785 3917 5785 3913 5785 3909 5785 3844 5811 3384 5811 3280 5785 3276 5785 3137 5806 3059 5785 3055 5785 3051 5785 2817 5811 2041 5789 2036 5789 1863 5811 1785 5789 1781 5789 1776 5789 1425 5811 1282 5789 1278 5789 1161 5815 1165 5876"/>
+                        </Shape>
+                        <String CONTENT="coffin so much, and likewise those who dug the grave, made the fence, etc."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l39" HPOS="1165" VPOS="5915" WIDTH="3550" HEIGHT="108" BASELINE="1170 5993 4715 5984" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 5993 1170 6023 4715 6014 4715 5984 4702 5915 1165 5915 1170 5993"/>
+                        </Shape>
+                        <String CONTENT="The messenger who went out to announce the death, and the women who cooked"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l40" HPOS="1165" VPOS="6019" WIDTH="3541" HEIGHT="134" BASELINE="1165 6105 4706 6105" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 6105 1165 6136 4702 6153 4706 6105 4706 6045 4580 6019 4576 6019 4433 6040 4273 6019 4268 6019 3753 6040 3688 6019 3683 6019 3679 6019 3675 6019 3584 6040 3393 6019 3389 6019 3384 6019 3289 6040 3181 6019 3176 6019 3046 6040 2934 6019 2929 6019 2808 6040 2691 6019 2686 6019 2682 6019 2617 6040 2552 6019 2548 6019 2543 6019 2539 6019 2535 6019 2500 6045 1841 6045 1763 6019 1759 6019 1755 6019 1750 6019 1655 6040 1516 6019 1512 6019 1508 6019 1434 6040 1369 6019 1365 6019 1360 6019 1356 6019 1313 6040 1222 6019 1217 6019 1213 6019 1209 6019 1165 6040 1165 6105"/>
+                        </Shape>
+                        <String CONTENT="the food for the company, are also liberally paid. If the deceased owed anything"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l41" HPOS="1157" VPOS="6140" WIDTH="3545" HEIGHT="117" BASELINE="1161 6222 4702 6214" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 6222 1161 6257 4697 6248 4702 6214 4693 6157 1183 6140 1178 6140 1174 6140 1170 6140 1170 6144 1157 6153 1161 6222"/>
+                        </Shape>
+                        <String CONTENT="to other people, and they substantiate their claim, these debts are also paid."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l42" HPOS="1165" VPOS="6266" WIDTH="3541" HEIGHT="108" BASELINE="1170 6339 4706 6331" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1170 6339 1170 6374 4702 6370 4706 6331 4697 6270 1165 6266 1170 6339"/>
+                        </Shape>
+                        <String CONTENT="Many horses are generally given away to the assembled company “to wipe away"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l43" HPOS="1165" VPOS="6391" WIDTH="3541" HEIGHT="96" BASELINE="1165 6452 4706 6452" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1165 6452 1165 6482 4702 6487 4706 6452 4706 6391 1165 6391 1165 6452"/>
+                        </Shape>
+                        <String CONTENT="their tears.” These are sold on the spot to the highest bidder, and the money"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l44" HPOS="1161" VPOS="6508" WIDTH="3549" HEIGHT="100" BASELINE="1161 6569 4710 6569" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1161 6569 1161 6608 4710 6608 4710 6569 4710 6508 1161 6508 1161 6569"/>
+                        </Shape>
+                        <String CONTENT="divided among the people, each person’s share seldom amounting to more than a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-176_l45" HPOS="1157" VPOS="6617" WIDTH="3545" HEIGHT="125" BASELINE="1161 6681 4702 6690" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4693 6621 1161 6617 1161 6681 1157 6712 1352 6738 1356 6738 2834 6720 3042 6742 3046 6742 4697 6720 4702 6690 4697 6634 4693 6621"/>
+                        </Shape>
+                        <String CONTENT="dollar. The payments are made with the same ceremony as in the potlatch. A"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

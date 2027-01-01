@@ -2,6 +2,7 @@
   "contamination": {
     "blind": true
   },
+  "by": "model:deepseek-v4p1-flash-1214",
   "lines": {
     "0": {
       "text": "EXPLANATION OF PLATE XXI."
@@ -10,11 +11,7 @@
       "text": "FIG. 1. — Basket with design representing flying geese. Tribe, Lower Thompson. Height of bas-"
     },
     "2": {
-      "text": "ket, 9 inches; 1 inch = 6½ stitches, 4½ coils. Cat. No. 16/4607.",
-      "doubt": {
-        "= 6½": "two readings differ here",
-        "4½": "two readings differ here"
-      },
+      "text": "ket, 9 inches; 1 inch = 6 1/2 stitches, 4 1/2 coils. Cat. No. 16/4607.",
       "second": {
         "37": {
           "read": "1 inch = 6½",
@@ -34,7 +31,7 @@
       "text": "FIG. 2. — Basket with design representing rattlesnake’s rattle. Tribe, Lower Thompson. Height of"
     },
     "4": {
-      "text": "basket, 5 inches; 1 inch = 6 stitches, 3½ coils. Cat. No. 16/4626.",
+      "text": "basket, 5 inches; 1 inch = 6 stitches, 3 1/2 coils. Cat. No. 16/4626.",
       "note": "thick diagonal ink speck after final period, not keyed",
       "class": "artifact",
       "as_printed": {
@@ -71,12 +68,7 @@
       "text": "FIG. 4. — Basket with design representing snake-tracks. Tribe, Lower Thompson. Height of bas-"
     },
     "8": {
-      "text": "ket, 9½ inches; 1 inch = 6½ stitches, 3½ coils. Cat. No. 16/4622.",
-      "doubt": {
-        "9½": "two readings differ here",
-        "= 6½": "two readings differ here",
-        "3½": "two readings differ here"
-      },
+      "text": "ket, 9 1/2 inches; 1 inch = 6 1/2 stitches, 3 1/2 coils. Cat. No. 16/4622.",
       "second": {
         "9": {
           "read": "9½",
@@ -100,11 +92,7 @@
       "text": "FIG. 5. — Basket with design representing snake-tracks. Tribe, Lower Thompson. Height of bas-"
     },
     "10": {
-      "text": "ket, 13 inches; 1 inch = 6½ stitches, 3½ coils. Cat. No. 16/4610.",
-      "doubt": {
-        "= 6½": "two readings differ here",
-        "3½": "two readings differ here"
-      },
+      "text": "ket, 13 inches; 1 inch = 6 1/2 stitches, 3 1/2 coils. Cat. No. 16/4610.",
       "second": {
         "38": {
           "read": "= 6½",
@@ -130,11 +118,7 @@
       "text": "are probably snake-tracks; the central band represents arrow-heads. Tribe, Lillooet."
     },
     "14": {
-      "text": "Height of basket, 10¼ inches; 1 inch = 5½ stitches, 2 coils. Cat. No. 16/5886.",
-      "doubt": {
-        "10¼": "two readings differ here",
-        "= 5½": "two readings differ here"
-      },
+      "text": "Height of basket, 10 1/4 inches; 1 inch = 5 1/2 stitches, 2 coils. Cat. No. 16/5886.",
       "second": {
         "25": {
           "read": "10¼",
@@ -154,11 +138,7 @@
       "text": "FIG.-7. — Basket with design representing a snake formed by coils of the basket. Tribe, Lower"
     },
     "16": {
-      "text": "Thompson. Height of basket, 7½ inches; 1 inch = 8 stitches, 4½ coils. Cat.",
-      "doubt": {
-        "7½": "two readings differ here",
-        "4½": "two readings differ here"
-      },
+      "text": "Thompson. Height of basket, 7 1/2 inches; 1 inch = 8 stitches, 4 1/2 coils. Cat.",
       "second": {
         "39": {
           "read": "7½",
@@ -187,10 +167,7 @@
       "text": "FIG. 8. — Basket with design representing butterfly’s wings. Tribe, Lower Thompson. Height of"
     },
     "19": {
-      "text": "basket, 14 inches; 1 inch = 6 stitches, 3½ coils. Cat. No. 16/4611.",
-      "doubt": {
-        "3½": "two readings differ here"
-      },
+      "text": "basket, 14 inches; 1 inch = 6 stitches, 3 1/2 coils. Cat. No. 16/4611.",
       "second": {
         "39": {
           "read": "= 6",
@@ -210,10 +187,7 @@
       "text": "FIG. 9. — Basket with design representing flies, arrow-heads, and half-circles. Three bands on"
     },
     "21": {
-      "text": "lower half of basket are clusters of flies. Tribe, Lillooet. Height of basket, 10½",
-      "doubt": {
-        "10½": "two readings differ here"
-      },
+      "text": "lower half of basket are clusters of flies. Tribe, Lillooet. Height of basket, 10 1/2",
       "second": {
         "98": {
           "read": "10½",
@@ -222,11 +196,7 @@
       }
     },
     "22": {
-      "text": "inches; 1 inch = 7½ stitches, 4½ coils. Cat. No. 16/5908.",
-      "doubt": {
-        "= 7½": "two readings differ here",
-        "4½": "two readings differ here"
-      },
+      "text": "inches; 1 inch = 7 1/2 stitches, 4 1/2 coils. Cat. No. 16/5908.",
       "second": {
         "30": {
           "read": "= 7½",
@@ -243,10 +213,7 @@
       }
     },
     "23": {
-      "text": "FIG. 10. — Basket with design representing flounders. Tribe, Quinault. Height of basket, 5½",
-      "doubt": {
-        "5½": "two readings differ here"
-      },
+      "text": "FIG. 10. — Basket with design representing flounders. Tribe, Quinault. Height of basket, 5 1/2",
       "second": {
         "98": {
           "read": "of basket, 5½",
@@ -274,12 +241,9 @@
       "text": "head. The bands on lower half of basket are arrow-heads. Tribe, Lillooet. Height"
     },
     "27": {
-      "text": "of basket, 11 inches; 1 inch = 7½ stitches, 4 coils. Cat. No. 16/5906.",
+      "text": "of basket, 11 inches; 1 inch = 7 1/2 stitches, 4 coils. Cat. No. 16/5906.",
       "note": "small irregular ink speck before 'of', not keyed",
       "class": "artifact",
-      "doubt": {
-        "= 7½": "two readings differ here"
-      },
       "second": {
         "44": {
           "read": "1 inch = 7½",
@@ -330,10 +294,7 @@
       "text": "FIG. 14. — Basket with design representing grouse-tracks and earth-line. Tribe, Lower Thompson."
     },
     "34": {
-      "text": "Height of basket, 6 inches; 1 inch = 6½ stitches, 5 coils. Cat. No. 16/4614.",
-      "doubt": {
-        "= 6½": "two readings differ here"
-      },
+      "text": "Height of basket, 6 inches; 1 inch = 6 1/2 stitches, 5 coils. Cat. No. 16/4614.",
       "second": {
         "49": {
           "read": "= 6½",

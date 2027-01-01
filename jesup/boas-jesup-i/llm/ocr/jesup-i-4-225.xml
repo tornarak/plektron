@@ -1,0 +1,219 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-225.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-225.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-225" HPOS="589" VPOS="1000" WIDTH="3571" HEIGHT="5266"><TextLine ID="mz_4-225_l1" HPOS="1031" VPOS="1027" WIDTH="2704" HEIGHT="104" BASELINE="1031 1096 3735 1096" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1031 1096 1031 1131 3735 1131 3735 1096 3735 1027 1031 1027 1031 1096"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-225_l2" HPOS="3930" VPOS="1000" WIDTH="208" HEIGHT="157" BASELINE="3939 1105 4138 1096" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4030 1000 4026 1000 4021 1000 3930 1031 3939 1105 3939 1135 4004 1157 4008 1157 4013 1157 4138 1131 4138 1096 4134 1027 4034 1000 4030 1000"/>
+                        </Shape>
+                        <String CONTENT="383"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-225_l3" HPOS="589" VPOS="1243" WIDTH="3554" HEIGHT="126" BASELINE="593 1334 4143 1326" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="632 1252 593 1256 589 1261 593 1334 593 1369 4138 1360 4143 1326 4138 1269 4047 1243 4043 1243 4039 1243 4034 1243 3982 1265 3935 1243 3930 1243 3926 1243 3922 1243 3917 1243 3878 1269 3389 1269 3341 1243 3337 1243 3332 1243 3328 1243 3324 1243 3293 1269 2990 1269 2929 1243 2925 1243 2921 1243 2916 1243 2847 1265 2791 1243 2786 1243 2782 1243 2778 1243 2734 1265 2643 1243 2639 1243 2634 1243 2630 1243 2626 1243 2591 1265 2309 1248 2305 1248 2301 1248 2214 1269 2127 1248 2123 1248 2119 1248 2002 1269 1668 1248 1664 1248 1659 1248 1612 1274 1360 1274 1265 1248 1261 1248 1256 1248 1113 1269 931 1248 927 1248 923 1248 836 1269 810 1248 806 1248 801 1248 676 1248 632 1252"/>
+                        </Shape>
+                        <String CONTENT="field. The only exceptions to this rule are the basketry and weavings of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-225_l4" HPOS="593" VPOS="1382" WIDTH="3545" HEIGHT="108" BASELINE="598 1456 4138 1447" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 1456 598 1490 4134 1482 4138 1447 4130 1386 593 1382 598 1456"/>
+                        </Shape>
+                        <String CONTENT="Lower Thompsons and the bead-work which evidently developed from the former."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-225_l5" HPOS="606" VPOS="1490" WIDTH="3541" HEIGHT="113" BASELINE="606 1564 4147 1564" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="606 1564 606 1603 4147 1603 4147 1564 4147 1508 606 1490 606 1564"/>
+                        </Shape>
+                        <String CONTENT="The peculiarities of the decorative art of the basketry of the region will be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-225_l6" HPOS="593" VPOS="1616" WIDTH="3550" HEIGHT="117" BASELINE="598 1676 4143 1685" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 1676 593 1702 641 1728 645 1728 650 1728 2279 1711 2396 1733 2400 1733 4138 1711 4143 1685 4138 1625 598 1616 598 1676"/>
+                        </Shape>
+                        <String CONTENT="discussed in Part V of this volume. The woven carrying-straps, Fig. 311, show"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-225_l7" HPOS="593" VPOS="1741" WIDTH="3550" HEIGHT="96" BASELINE="593 1802 4143 1802" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4125 1741 593 1741 593 1802 593 1837 4143 1837 4143 1802 4143 1785 4125 1741"/>
+                        </Shape>
+                        <String CONTENT="the arrow pattern adapted to a long narrow band. Fig. 312 (and also Fig. 200)"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-225_l8" HPOS="593" VPOS="1858" WIDTH="1573" HEIGHT="109" BASELINE="593 1919 2166 1919" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="593 1919 593 1949 2162 1967 2166 1919 2166 1858 593 1858 593 1919"/>
+                        </Shape>
+                        <String CONTENT="represents a snake pattern in beads."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-225_l9" HPOS="793" VPOS="1971" WIDTH="3350" HEIGHT="96" BASELINE="793 2032 4143 2032" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="793 2032 793 2067 4143 2067 4143 2032 4143 1971 793 1971 793 2032"/>
+                        </Shape>
+                        <String CONTENT="One of the very few purely ornamental designs for which no explanation"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-225_l10" HPOS="598" VPOS="2075" WIDTH="3397" HEIGHT="117" BASELINE="598 2149 3995 2149" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 2149 598 2192 3995 2192 3995 2149 3995 2088 598 2075 598 2149"/>
+                        </Shape>
+                        <String CONTENT="is obtainable may be seen on the shaft of the root-digger shown in Fig. 212 b."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-225_l11" HPOS="793" VPOS="4762" WIDTH="3354" HEIGHT="100" BASELINE="797 4831 4147 4823" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4130 4762 793 4762 797 4831 797 4862 4143 4853 4147 4823 4138 4775 4130 4762"/>
+                        </Shape>
+                        <String CONTENT="The rhythmic arrangement of beaded strings is often very elaborate, as"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-225_l12" HPOS="598" VPOS="4879" WIDTH="3540" HEIGHT="104" BASELINE="598 4944 4138 4944" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 4944 598 4983 4138 4983 4138 4944 4138 4883 598 4879 598 4944"/>
+                        </Shape>
+                        <String CONTENT="illustrated in Fig. 313, which shows the grouping of strings composing the fringe"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-225_l13" HPOS="602" VPOS="5000" WIDTH="3545" HEIGHT="96" BASELINE="602 5061 4147 5061" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 5061 602 5096 4147 5096 4147 5061 4147 5000 602 5000 602 5061"/>
+                        </Shape>
+                        <String CONTENT="on a pair of trousers. When worn, the fringe hangs down (see Fig. 168) so that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-225_l14" HPOS="593" VPOS="5096" WIDTH="3550" HEIGHT="121" BASELINE="598 5182 4143 5165" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 5182 598 5217 4138 5200 4143 5165 4134 5109 1490 5096 1486 5096 1347 5117 628 5100 624 5100 619 5100 615 5100 593 5113 598 5182"/>
+                        </Shape>
+                        <String CONTENT="the arrangement of the strings cannot be seen. Nevertheless the same motive is"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-225_l15" HPOS="593" VPOS="5200" WIDTH="3550" HEIGHT="130" BASELINE="598 5304 4143 5286" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 5304 598 5330 4138 5317 4143 5286 4134 5226 3978 5200 3974 5200 3969 5200 3965 5200 3926 5226 3709 5226 3657 5200 3653 5200 3649 5200 3488 5221 3419 5200 3415 5200 3410 5200 3246 5230 2678 5230 2604 5204 2600 5204 2595 5204 2591 5204 2496 5226 2370 5204 2366 5204 2205 5230 1560 5208 1555 5208 1551 5208 1473 5234 758 5213 754 5213 593 5239 598 5304"/>
+                        </Shape>
+                        <String CONTENT="applied throughout, which consists of five elements, — one string of one glass"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-225_l16" HPOS="598" VPOS="5334" WIDTH="3549" HEIGHT="108" BASELINE="598 5408 4147 5408" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 5408 598 5442 4147 5442 4147 5408 4143 5334 598 5334 598 5408"/>
+                        </Shape>
+                        <String CONTENT="bead and two bone beads in alternating order, one undecorated string, one of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-225_l17" HPOS="589" VPOS="5442" WIDTH="3558" HEIGHT="122" BASELINE="593 5525 4147 5516" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="593 5525 593 5564 4143 5555 4147 5516 4138 5451 654 5442 650 5442 645 5442 589 5460 593 5525"/>
+                        </Shape>
+                        <String CONTENT="alternating glass and bone beads, one undecorated, one of one glass bead and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-225_l18" HPOS="598" VPOS="5581" WIDTH="1590" HEIGHT="100" BASELINE="598 5642 2188 5642" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 5642 598 5681 2188 5681 2188 5642 2188 5581 598 5581 598 5642"/>
+                        </Shape>
+                        <String CONTENT="two bone beads in alternating order."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-225_l19" HPOS="797" VPOS="5668" WIDTH="3341" HEIGHT="121" BASELINE="801 5759 4138 5750" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="801 5759 801 5789 4134 5780 4138 5750 4130 5694 3666 5694 3618 5668 3614 5668 3610 5668 3605 5668 3562 5689 3514 5668 3510 5668 3506 5668 3501 5668 3436 5689 3393 5668 3389 5668 3384 5668 3380 5668 3328 5689 3007 5668 3003 5668 2999 5668 2938 5694 2660 5694 2634 5668 2630 5668 2626 5668 2621 5668 2426 5694 2218 5672 2214 5672 2002 5698 1672 5698 1612 5672 1607 5672 1603 5672 1456 5694 1360 5672 1356 5672 1352 5672 1213 5694 797 5689 801 5759"/>
+                        </Shape>
+                        <String CONTENT="MUSIC. — The Thompson Indians used very few musical instruments."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-225_l20" HPOS="606" VPOS="5802" WIDTH="3554" HEIGHT="104" BASELINE="606 5876 4160 5876" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="606 5876 606 5906 4160 5906 4160 5876 4160 5806 606 5802 606 5876"/>
+                        </Shape>
+                        <String CONTENT="Their songs and dances were accompanied by the drum, which consisted of,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-225_l21" HPOS="593" VPOS="5897" WIDTH="3554" HEIGHT="130" BASELINE="598 5997 4147 5980" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 5997 598 6027 4143 6010 4147 5980 4138 5923 3402 5897 3397 5897 3393 5897 3389 5897 3350 5923 2873 5923 2821 5902 2817 5902 2812 5902 2808 5902 2721 5923 2500 5902 2496 5902 2491 5902 2487 5902 2457 5923 2054 5906 2049 5906 2045 5906 1980 5928 1915 5906 1911 5906 1906 5906 1612 5928 1343 5910 1339 5910 1334 5910 1330 5910 1304 5932 1170 5910 1165 5910 1161 5910 1096 5932 905 5910 901 5910 593 5936 598 5997"/>
+                        </Shape>
+                        <String CONTENT="a round wooden frame covered with skin. That of a one-year-old deer was con-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-225_l22" HPOS="598" VPOS="6019" WIDTH="3549" HEIGHT="125" BASELINE="602 6105 4147 6097" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 6105 602 6144 4143 6136 4147 6097 4138 6040 2374 6019 2370 6019 2366 6019 2318 6040 654 6023 650 6023 645 6023 598 6040 602 6105"/>
+                        </Shape>
+                        <String CONTENT="sidered best, and was often worn before being used on the drum, because this was"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-225_l23" HPOS="602" VPOS="6153" WIDTH="3541" HEIGHT="113" BASELINE="602 6222 4143 6222" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 6222 602 6266 4143 6266 4143 6222 4143 6162 602 6153 602 6222"/>
+                        </Shape>
+                        <String CONTENT="believed to improve the sound. The drums were generally painted with symbolic"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

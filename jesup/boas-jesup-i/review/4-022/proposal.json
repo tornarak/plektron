@@ -2,6 +2,7 @@
   "contamination": {
     "blind": true
   },
+  "by": "model:deepseek-v4p1-flash-1214",
   "lines": {
     "0": {
       "text": "180 TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."
@@ -10,17 +11,29 @@
       "text": "Bridge and vicinity, and who number 108 and 101 souls respectively, we find"
     },
     "2": {
-      "text": "the following numbers of full-bloods and half-breeds:—"
+      "text": "the following numbers of full-bloods and half-breeds: —"
     },
     "3": {
       "text": "Nkamtciˊn Band.",
       "native": "Nkamtciˊn",
-      "resolved": "ˊ = U+02CA"
+      "resolved": "ˊ = U+02CA",
+      "second": {
+        "50": {
+          "read": "Nkamtciˊn Band.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
     },
     "4": {
       "text": "Pᴇˊqaist Band.",
       "native": "Pᴇˊqaist",
-      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA"
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA",
+      "second": {
+        "29": {
+          "read": "Pᴇˊqaist",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
     },
     "5": {
       "text": "Individuals."
@@ -44,7 +57,13 @@
       "text": "1/8 white and 1/8 negro I 2 — —"
     },
     "12": {
-      "text": "22"
+      "text": "22",
+      "second": {
+        "50": {
+          "read": "22",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
     },
     "13": {
       "text": "1/4 white I — 2 I"
@@ -79,12 +98,24 @@
     "23": {
       "text": "Nkamtciˊn Band.",
       "native": "Nkamtciˊn",
-      "resolved": "ˊ = U+02CA"
+      "resolved": "ˊ = U+02CA",
+      "second": {
+        "30": {
+          "read": "Nkamtciˊn Band.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
     },
     "24": {
       "text": "Pᴇˊqaist Band.",
       "native": "Pᴇˊqaist",
-      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA"
+      "resolved": "ᴇ = U+1D07 | ˊ = U+02CA",
+      "second": {
+        "29": {
+          "read": "Pᴇˊqaist Band.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
     },
     "25": {
       "text": "Totals."
@@ -147,7 +178,13 @@
       "text": "Mixed-blood Thompson Indians: —"
     },
     "45": {
-      "text": "Thompson Indians and other Indian tribes 42"
+      "text": "Thompson Indians and other Indian tribes 42",
+      "second": {
+        "89": {
+          "read": "42",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
     },
     "46": {
       "text": "Thompson Indians and white 22"

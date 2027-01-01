@@ -1,0 +1,395 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-205.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-205.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-205" HPOS="593" VPOS="1274" WIDTH="3563" HEIGHT="5273"><TextLine ID="mz_4-205_l1" HPOS="1066" VPOS="1300" WIDTH="2643" HEIGHT="104" BASELINE="1066 1369 3709 1369" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1066 1369 1066 1404 3709 1404 3709 1369 3709 1300 1066 1300 1066 1369"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l2" HPOS="3952" VPOS="1274" WIDTH="191" HEIGHT="156" BASELINE="3961 1378 4143 1369" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4130 1313 4086 1295 4039 1274 4034 1274 3952 1300 3961 1378 3961 1408 4004 1430 4008 1430 4013 1430 4138 1404 4143 1369 4134 1313 4130 1313"/>
+                        </Shape>
+                        <String CONTENT="363"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l3" HPOS="593" VPOS="1529" WIDTH="3558" HEIGHT="117" BASELINE="598 1612 4151 1599" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="637 1538 593 1538 598 1612 598 1646 4147 1633 4151 1599 4138 1529 637 1534 637 1538"/>
+                        </Shape>
+                        <String CONTENT="hurt through the evil influence emanating from a woman during her menstrual"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l4" HPOS="598" VPOS="1646" WIDTH="3549" HEIGHT="126" BASELINE="602 1733 4147 1715" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 1733 602 1772 4143 1754 4147 1715 4138 1646 749 1646 745 1646 598 1668 602 1733"/>
+                        </Shape>
+                        <String CONTENT="periods; or a bone tied around the middle with deer’s hair, if he was bewitched"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l5" HPOS="606" VPOS="1763" WIDTH="3545" HEIGHT="117" BASELINE="611 1845 4151 1837" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="611 1845 611 1880 4147 1871 4151 1837 4138 1763 606 1767 611 1845"/>
+                        </Shape>
+                        <String CONTENT="by a hostile shaman. When a person was believed to be bewitched, a powerful"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l6" HPOS="602" VPOS="1880" WIDTH="3541" HEIGHT="121" BASELINE="606 1962 4143 1954" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="606 1962 606 2001 4138 2001 4143 1954 4134 1897 654 1880 650 1880 645 1880 602 1897 606 1962"/>
+                        </Shape>
+                        <String CONTENT="shaman was summoned, who sucked the disease out of the person’s brow. A"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l7" HPOS="602" VPOS="1988" WIDTH="3549" HEIGHT="126" BASELINE="606 2080 4151 2071" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="606 2080 606 2114 4147 2106 4151 2071 4143 2014 3857 1988 3852 1988 3714 2010 3670 1988 3666 1988 3662 1988 3488 2010 3371 1988 3367 1988 3246 2010 3194 1988 3189 1988 3185 1988 3038 2010 2873 1988 2869 1988 2864 1988 2786 2010 2669 1988 2665 1988 2660 1988 2656 1988 2626 2010 2457 1988 2452 1988 2448 1988 2366 2014 2184 1993 2179 1993 2175 1993 2119 2019 1932 2019 1902 1993 1898 1993 1893 1993 1889 1993 1885 1993 1798 2014 1768 1993 1763 1993 1759 1993 1755 1993 1750 1993 1694 2014 1616 1993 1612 1993 1607 1993 1603 1993 1555 2014 1529 1993 1525 1993 1521 1993 1516 1993 602 2010 606 2080"/>
+                        </Shape>
+                        <String CONTENT="hole or mark was left in the brow, from which blood flowed. Then the shaman"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l8" HPOS="598" VPOS="2110" WIDTH="3553" HEIGHT="121" BASELINE="602 2201 4151 2192" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 2201 602 2231 4147 2223 4151 2192 4143 2132 2387 2110 2383 2110 2379 2110 2301 2132 654 2114 650 2114 645 2114 598 2132 602 2201"/>
+                        </Shape>
+                        <String CONTENT="showed the bone he had removed, with bloody deer’s hair twisted around it. He"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l9" HPOS="598" VPOS="2231" WIDTH="3553" HEIGHT="122" BASELINE="602 2318 4151 2309" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 2318 602 2353 4147 2344 4151 2309 4143 2249 650 2231 645 2231 641 2231 598 2249 602 2318"/>
+                        </Shape>
+                        <String CONTENT="threw it a long distance away, and before long the shaman who had shot the bone"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l10" HPOS="602" VPOS="2353" WIDTH="3545" HEIGHT="117" BASELINE="606 2439 4147 2431" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="606 2439 606 2470 4143 2465 4147 2431 4138 2357 832 2353 827 2353 602 2374 606 2439"/>
+                        </Shape>
+                        <String CONTENT="was taken sick. In other cases the shaman, after pulling out the disease, turned"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l11" HPOS="602" VPOS="2483" WIDTH="3237" HEIGHT="99" BASELINE="606 2543 3839 2552" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="606 2543 602 2574 3831 2582 3839 2552 3835 2491 606 2483 606 2543"/>
+                        </Shape>
+                        <String CONTENT="towards the west, threw it in that direction, and blew at it four times."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l12" HPOS="797" VPOS="2600" WIDTH="3354" HEIGHT="99" BASELINE="801 2660 4151 2669" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="801 2660 797 2691 4143 2699 4151 2669 4147 2608 801 2600 801 2660"/>
+                        </Shape>
+                        <String CONTENT="Often contests occurred among shamans, where the one having the most"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l13" HPOS="598" VPOS="2717" WIDTH="3549" HEIGHT="108" BASELINE="602 2790 4147 2777" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 2790 602 2825 4143 2812 4147 2777 4134 2717 598 2725 602 2790"/>
+                        </Shape>
+                        <String CONTENT="cunning or powerful spirit conquered the others, resulting in their death, or in"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l14" HPOS="602" VPOS="2812" WIDTH="3545" HEIGHT="121" BASELINE="606 2894 4147 2903" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="606 2894 602 2925 4138 2933 4147 2903 4143 2842 4021 2816 3532 2816 3527 2816 3523 2816 3445 2842 3163 2842 3133 2816 3129 2816 3124 2816 3120 2816 2960 2838 2621 2816 2617 2816 2383 2838 2353 2812 2348 2812 2344 2812 2340 2812 2335 2812 2283 2834 2175 2812 2171 2812 2166 2812 2106 2834 1759 2812 1755 2812 1750 2812 1681 2834 1612 2812 1607 2812 1603 2812 1425 2834 1313 2812 1308 2812 1304 2812 1261 2834 606 2825 606 2894"/>
+                        </Shape>
+                        <String CONTENT="leaving the marks of his victory in the shape of distorted faces or crippled bodies."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l15" HPOS="771" VPOS="2951" WIDTH="3376" HEIGHT="99" BASELINE="775 3011 4147 3020" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="775 3011 771 3042 4138 3050 4147 3020 4143 2959 775 2951 775 3011"/>
+                        </Shape>
+                        <String CONTENT="Sometimes the shaman ordered certain parts of the patient’s body to be"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l17" HPOS="602" VPOS="3068" WIDTH="3541" HEIGHT="112" BASELINE="602 3133 4143 3141" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 3133 602 3180 4138 3180 4143 3141 4138 3076 602 3068 602 3133"/>
+                        </Shape>
+                        <String CONTENT="painted according to his dreams, or to the order of his guardian spirit. As a rule,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l18" HPOS="606" VPOS="3172" WIDTH="3541" HEIGHT="117" BASELINE="606 3254 4147 3254" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="606 3254 606 3289 4147 3289 4147 3254 4143 3172 606 3185 606 3254"/>
+                        </Shape>
+                        <String CONTENT="the painting had no relation to the affected part of the body. The meaning of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l19" HPOS="602" VPOS="3297" WIDTH="3549" HEIGHT="100" BASELINE="606 3362 4151 3371" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="606 3362 602 3388 4143 3397 4151 3371 4147 3306 606 3297 606 3362"/>
+                        </Shape>
+                        <String CONTENT="these designs was known only to the shaman himself. The usual parts of the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l20" HPOS="598" VPOS="3410" WIDTH="3553" HEIGHT="104" BASELINE="602 3475 4151 3483" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 3475 598 3505 4143 3514 4151 3483 4147 3423 602 3410 602 3475"/>
+                        </Shape>
+                        <String CONTENT="body painted were the chest from the navel up, or across the chest between the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l21" HPOS="598" VPOS="3514" WIDTH="3549" HEIGHT="121" BASELINE="602 3605 4147 3596" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 3605 602 3635 4143 3631 4147 3596 4138 3535 2409 3514 2405 3514 2400 3514 2335 3535 671 3518 667 3518 663 3518 598 3540 602 3605"/>
+                        </Shape>
+                        <String CONTENT="nipples. Occasionally other parts of the body were also painted, such as the legs"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l22" HPOS="598" VPOS="3648" WIDTH="3553" HEIGHT="100" BASELINE="602 3709 4151 3717" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 3709 598 3739 4143 3748 4151 3717 4147 3657 602 3648 602 3709"/>
+                        </Shape>
+                        <String CONTENT="or arms. One shaman had a great reputation for treating childless women. He"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l23" HPOS="602" VPOS="3774" WIDTH="3549" HEIGHT="95" BASELINE="602 3830 4151 3830" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 3830 602 3869 4151 3869 4151 3830 4151 3774 602 3774 602 3830"/>
+                        </Shape>
+                        <String CONTENT="made them eat the root of Peucedanum macrocarpum Nutt., painted the upper"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l24" HPOS="598" VPOS="3865" WIDTH="3553" HEIGHT="130" BASELINE="602 3951 4151 3943" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 3951 602 3995 4147 3977 4151 3943 4143 3882 771 3865 767 3865 598 3886 602 3951"/>
+                        </Shape>
+                        <String CONTENT="part of their faces according to his dreams, and made them promise to give their"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l25" HPOS="598" VPOS="3982" WIDTH="3558" HEIGHT="117" BASELINE="602 4068 4156 4060" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 4068 602 4099 4151 4090 4156 4060 4147 3999 654 3982 650 3982 645 3982 598 3999 602 4068"/>
+                        </Shape>
+                        <String CONTENT="children the names he had assigned to them. Such names were according to his"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l26" HPOS="602" VPOS="4108" WIDTH="3545" HEIGHT="112" BASELINE="602 4177 4147 4177" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 4177 602 4220 4147 4220 4147 4177 4143 4108 602 4116 602 4177"/>
+                        </Shape>
+                        <String CONTENT="dreams, and consisted generally of names of mammals, birds, water, or natural"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l27" HPOS="602" VPOS="4212" WIDTH="360" HEIGHT="143" BASELINE="602 4298 962 4298" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 4298 602 4329 693 4355 697 4355 702 4355 962 4329 962 4298 962 4238 671 4212 667 4212 663 4212 602 4233 602 4298"/>
+                        </Shape>
+                        <String CONTENT="objects."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l28" HPOS="801" VPOS="4342" WIDTH="3350" HEIGHT="112" BASELINE="801 4415 4151 4415" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="801 4415 801 4450 4147 4454 4151 4415 4151 4350 801 4342 801 4415"/>
+                        </Shape>
+                        <String CONTENT="Before beginning to treat a patient, the shaman frequently pulled out his long"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l29" HPOS="593" VPOS="4450" WIDTH="3554" HEIGHT="126" BASELINE="598 4541 4147 4524" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 4541 598 4576 4143 4563 4147 4524 4138 4454 1148 4450 1144 4450 1139 4450 1061 4472 858 4450 853 4450 849 4450 806 4472 663 4450 658 4450 654 4450 593 4467 598 4541"/>
+                        </Shape>
+                        <String CONTENT="pipe, from which hung eagle-feathers, and took a smoke; for smoking was looked"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l30" HPOS="602" VPOS="4589" WIDTH="3549" HEIGHT="95" BASELINE="602 4645 4151 4645" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 4645 602 4684 4151 4684 4151 4645 4151 4589 602 4589 602 4645"/>
+                        </Shape>
+                        <String CONTENT="upon as a means of communication, not only between the shaman and his guar-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l31" HPOS="598" VPOS="4675" WIDTH="3549" HEIGHT="122" BASELINE="602 4766 4147 4758" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 4766 602 4797 4143 4792 4147 4758 4138 4701 3510 4701 3402 4675 3397 4675 3259 4697 3155 4675 3150 4675 3146 4675 3051 4697 2942 4675 2938 4675 2769 4697 2639 4675 2634 4675 2452 4697 2392 4675 2387 4675 2383 4675 2379 4675 2374 4675 2344 4701 2318 4680 2314 4680 2309 4680 2305 4680 1802 4701 1542 4680 1538 4680 1534 4680 1529 4680 1499 4701 1369 4680 1365 4680 1360 4680 1304 4701 1135 4680 1131 4680 1126 4680 1122 4680 1087 4701 940 4680 936 4680 806 4701 637 4680 632 4680 628 4680 624 4680 598 4697 602 4766"/>
+                        </Shape>
+                        <String CONTENT="dian spirit, but also between him and the spirit-world. For this reason many"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l32" HPOS="606" VPOS="4801" WIDTH="3541" HEIGHT="113" BASELINE="611 4875 4147 4883" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="611 4875 606 4905 4138 4914 4147 4883 4143 4818 611 4801 611 4875"/>
+                        </Shape>
+                        <String CONTENT="Indians will not use a shaman’s pipe. An explosion that takes place in a shaman’s"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l33" HPOS="602" VPOS="4918" WIDTH="3541" HEIGHT="121" BASELINE="602 4996 4143 4996" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 4996 602 5039 4143 5026 4143 4996 4138 4918 602 4931 602 4996"/>
+                        </Shape>
+                        <String CONTENT="pipe is considered a “mystery,” and is supposed to be a bad omen, especially if"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l34" HPOS="602" VPOS="5039" WIDTH="3554" HEIGHT="113" BASELINE="602 5113 4156 5113" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 5113 602 5152 4156 5152 4156 5113 4151 5039 602 5044 602 5113"/>
+                        </Shape>
+                        <String CONTENT="it happens when he is practising, or laying a ghost. By some, however, it is thought"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l35" HPOS="598" VPOS="5148" WIDTH="3549" HEIGHT="117" BASELINE="602 5230 4147 5221" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 5230 602 5265 4143 5256 4147 5221 4138 5165 637 5148 632 5148 628 5148 624 5148 598 5161 602 5230"/>
+                        </Shape>
+                        <String CONTENT="to be a good omen. Eagle-down was sometimes worn by shamans on their heads"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l36" HPOS="602" VPOS="5273" WIDTH="3393" HEIGHT="104" BASELINE="606 5334 3995 5343" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="606 5334 602 5369 3987 5377 3995 5343 3991 5282 606 5273 606 5334"/>
+                        </Shape>
+                        <String CONTENT="while dancing; but rattles, except the rattling anklets, were wholly unknown."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l37" HPOS="801" VPOS="5390" WIDTH="3350" HEIGHT="104" BASELINE="806 5451 4151 5460" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="806 5451 801 5486 4143 5494 4151 5460 4147 5390 806 5390 806 5451"/>
+                        </Shape>
+                        <String CONTENT="Sometimes, if a person were very sick, the shaman declared that the soul"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l38" HPOS="598" VPOS="5507" WIDTH="3553" HEIGHT="104" BASELINE="598 5577 4151 5577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 5577 598 5611 4151 5611 4151 5577 4151 5520 598 5507 598 5577"/>
+                        </Shape>
+                        <String CONTENT="had left the body of its own accord, by being sent to the sun by another"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l39" HPOS="598" VPOS="5624" WIDTH="3545" HEIGHT="109" BASELINE="598 5694 4143 5694" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 5694 598 5733 4143 5733 4143 5694 4138 5624 598 5629 598 5694"/>
+                        </Shape>
+                        <String CONTENT="shaman, or by being drawn away by the dead. In such cases he put over his head"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l40" HPOS="598" VPOS="5741" WIDTH="3523" HEIGHT="109" BASELINE="598 5806 4121 5806" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 5806 598 5850 4121 5850 4121 5806 4117 5741 598 5746 598 5806"/>
+                        </Shape>
+                        <String CONTENT="the conical mask made of a mat, and went in search of the soul, acting as if travel"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l41" HPOS="593" VPOS="5837" WIDTH="3541" HEIGHT="134" BASELINE="598 5923 4134 5936" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="598 5923 593 5949 4125 5971 4134 5936 4134 5871 4000 5845 3995 5845 3029 5867 2999 5845 2994 5845 2990 5845 2986 5845 2760 5863 2691 5841 2686 5841 2682 5841 2678 5841 2608 5863 2530 5841 2526 5841 2522 5841 2517 5841 2457 5863 2374 5841 2370 5841 2366 5841 2361 5841 2305 5863 2149 5841 2145 5841 2140 5841 2071 5863 1885 5841 1880 5841 1876 5841 1802 5863 1772 5837 1768 5837 1763 5837 1759 5837 1655 5858 1399 5837 1395 5837 1391 5837 1330 5858 1191 5837 1187 5837 1183 5837 1113 5858 598 5845 598 5923"/>
+                        </Shape>
+                        <String CONTENT="ling, — jumping rivers and other obstacles in the road, — searching and talking,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l42" HPOS="598" VPOS="5971" WIDTH="3267" HEIGHT="108" BASELINE="602 6036 3865 6049" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 6036 598 6066 3857 6079 3865 6049 3861 5984 602 5971 602 6036"/>
+                        </Shape>
+                        <String CONTENT="and sometimes acting as if having a tussle to obtain possession of the soul."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l43" HPOS="801" VPOS="6079" WIDTH="3337" HEIGHT="130" BASELINE="806 6153 4138 6162" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="806 6153 801 6179 1430 6205 1434 6205 2461 6188 2617 6209 2621 6209 4134 6188 4138 6162 4134 6097 806 6079 806 6153"/>
+                        </Shape>
+                        <String CONTENT="The soul is supposed to leave the body through the frontal fontanelle."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l44" HPOS="598" VPOS="6205" WIDTH="3545" HEIGHT="104" BASELINE="602 6270 4143 6279" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 6270 598 6300 4134 6309 4143 6279 4138 6214 602 6205 602 6270"/>
+                        </Shape>
+                        <String CONTENT="Shamans can see it before and shortly after it leaves the body, but lose sight of it"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l45" HPOS="602" VPOS="6331" WIDTH="3545" HEIGHT="95" BASELINE="602 6391 4147 6391" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 6391 602 6426 4147 6426 4147 6391 4147 6331 602 6331 602 6391"/>
+                        </Shape>
+                        <String CONTENT="when it gets farther away toward the world of the souls. Therefore, when a per-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-205_l46" HPOS="598" VPOS="6439" WIDTH="3545" HEIGHT="108" BASELINE="602 6500 4143 6508" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="602 6500 598 6539 4134 6547 4143 6508 4138 6448 602 6439 602 6500"/>
+                        </Shape>
+                        <String CONTENT="son believes that his soul has been taken away, he must send a shaman in pursuit"/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>

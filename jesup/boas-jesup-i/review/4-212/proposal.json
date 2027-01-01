@@ -2,6 +2,7 @@
   "contamination": {
     "blind": true
   },
+  "by": "model:deepseek-v4p1-flash-1214",
   "lines": {
     "0": {
       "text": "370"
@@ -19,7 +20,7 @@
       "text": "dotsuga Douglasii (?) Carr, used as a wash for the body; also herbs rubbed on arms."
     },
     "5": {
-      "text": "For Blisters on the Feet. —The affected person walked on rotten matter, such as decomposed"
+      "text": "For Blisters on the Feet. — The affected person walked on rotten matter, such as decomposed"
     },
     "6": {
       "text": "salmon, which was full of worms; and he did not walk any more that day until sunset, when he"
@@ -36,6 +37,12 @@
       },
       "as_printed": {
         "ʟaˊqo": "a thin straight stroke leaning right, the stress ˊ; not the curled comma ʼ the book's key has on 4-210"
+      },
+      "second": {
+        "81": {
+          "read": "ʟaˊqo",
+          "by": "model:claude-sonnet-5-6"
+        }
       }
     },
     "9": {
@@ -54,9 +61,15 @@
       "text": "Michx., Spiræa betulifolia Pall., Pseudotsuga Douglasii (?) Carr, Chimaphila umbellata Nutt.,"
     },
     "14": {
-      "text": "Apocynum cannabinum L., Erigeron filifolium, Clematis ligusticifolia Nutt., Tsöʼxsatn.",
-      "native": "Tsöʼxsatn",
-      "resolved": "ö = o+U+0308 | ʼ = U+02BC"
+      "text": "Apocynum cannabinum L., Erigeron filifolium, Clematis ligusticifolia Nutt., Tsöˊxsatn.",
+      "native": "Tsöˊxsatn",
+      "resolved": "ˊ = U+02CA",
+      "second": {
+        "94": {
+          "read": "Tsöˊxsatn.",
+          "by": "model:claude-sonnet-5-6"
+        }
+      }
     },
     "15": {
       "text": "Poison. — Sometimes a large toad is roasted in the sun or before a fire, and the grease which"
@@ -86,10 +99,10 @@
       "text": "water after using the sweat-bath."
     },
     "24": {
-      "text": "SURGICAL OPERATIONS. — The following surgical operations were performed:—"
+      "text": "SURGICAL OPERATIONS. — The following surgical operations were performed: —"
     },
     "25": {
-      "text": "Opening Boils.—The boils were pierced with porcupine-quills. The matter"
+      "text": "Opening Boils. — The boils were pierced with porcupine-quills. The matter"
     },
     "26": {
       "text": "from boils was often squeezed out, and rubbed on a grave-pole. This was be-"
@@ -98,10 +111,10 @@
       "text": "lieved to prevent a return of the trouble."
     },
     "28": {
-      "text": "For Pains in Joints.—The joint affected was pierced with long, sharp awls."
+      "text": "For Pains in Joints. — The joint affected was pierced with long, sharp awls."
     },
     "29": {
-      "text": "For Cataract. —The eyeball was touched with the rough, charred bone of a"
+      "text": "For Cataract. — The eyeball was touched with the rough, charred bone of a"
     },
     "30": {
       "text": "black bear. The thin skin forming the cataract adhered to the rough bone, and"

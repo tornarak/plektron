@@ -1,0 +1,387 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.loc.gov/standards/alto/ns-v4#" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-3.xsd">
+    <Description>
+        <MeasurementUnit>pixel</MeasurementUnit>
+        <sourceImageInformation>
+            <fileName>jesup-i-4-230.png</fileName>
+        </sourceImageInformation>
+        <Processing ID="OCR_harness-ocr-predict-lines">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>baseline segmentation, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: baseline segmentation; version: kraken 7.0.3; model: models/blla.mlmodel; sha256: 77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056; device: cuda:0; in.raster: scans/w-figs-blotted/jesup-i-4-230.png</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+        <Processing ID="OCR_harness-ocr-predict-text">
+            <processingCategory>contentGeneration</processingCategory>
+            <processingStepDescription>recognition, harness lines predict</processingStepDescription>
+            <processingStepSettings>harness: 1; kind: model; step: harness lines predict; label: recognition; version: kraken 7.0.3; model: ../jochelson-koryak/models/text-rec/text-rec.safetensors; sha256: b0ab3c037a6412f6729deb4146cba4762575fe41889195e3d011d68c1153be1b; device: cuda:0</processingStepSettings>
+            <processingSoftware>
+                <softwareName>kraken</softwareName>
+                <softwareVersion>7.0.3</softwareVersion>
+            </processingSoftware>
+        </Processing>
+    </Description>
+    <Tags>
+        <OtherTag DESCRIPTION="" ID="TYPE_1" TYPE="type" LABEL="default"/>
+    </Tags>
+    <Layout>
+        <Page WIDTH="5400" HEIGHT="7800" PHYSICAL_IMG_NR="0" ID="page_0">
+            <PrintSpace HPOS="0" VPOS="0" WIDTH="5400" HEIGHT="7800">
+                <TextBlock ID="text_4-230" HPOS="1183" VPOS="970" WIDTH="3597" HEIGHT="5265"><TextLine ID="mz_4-230_l1" HPOS="1209" VPOS="970" WIDTH="216" HEIGHT="130" BASELINE="1213 1061 1425 1070" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1304 970 1300 970 1295 970 1213 992 1213 1061 1209 1100 1421 1087 1425 1070 1425 1000 1308 970 1304 970"/>
+                        </Shape>
+                        <String CONTENT="388"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l2" HPOS="1659" VPOS="1005" WIDTH="2644" HEIGHT="104" BASELINE="1659 1074 4303 1074" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4281 1005 1659 1005 1659 1074 1659 1109 4303 1109 4303 1074 4303 1013 4281 1005"/>
+                        </Shape>
+                        <String CONTENT="TEIT, THE THOMPSON INDIANS OF BRITISH COLUMBIA."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l3" HPOS="1196" VPOS="1217" WIDTH="3553" HEIGHT="130" BASELINE="1200 1313 4749 1304" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="4706 1256 4663 1252 4619 1248 4576 1243 4533 1239 4515 1235 3029 1217 3025 1217 3020 1217 2964 1239 1395 1222 1391 1222 1196 1243 1200 1313 1200 1347 4745 1339 4749 1304 4741 1256 4706 1256"/>
+                        </Shape>
+                        <String CONTENT="southern coast of British Columbia was quite similar to the culture of the northern"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l4" HPOS="1200" VPOS="1347" WIDTH="3549" HEIGHT="122" BASELINE="1204 1434 4749 1421" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1204 1434 1204 1469 4745 1460 4749 1421 4741 1356 1417 1347 1412 1347 1200 1369 1204 1434"/>
+                        </Shape>
+                        <String CONTENT="coast. While at the present time the type of man found in that area is characterized"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l5" HPOS="1204" VPOS="1473" WIDTH="3541" HEIGHT="113" BASELINE="1204 1547 4745 1547" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1204 1547 1204 1586 4745 1586 4745 1547 4745 1482 1204 1473 1204 1547"/>
+                        </Shape>
+                        <String CONTENT="by very broad head and face, we find in the earlier period, which is indicated by"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l6" HPOS="1196" VPOS="1594" WIDTH="3549" HEIGHT="104" BASELINE="1200 1655 4745 1668" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1655 1196 1685 4736 1698 4745 1668 4741 1607 1200 1594 1200 1655"/>
+                        </Shape>
+                        <String CONTENT="the lower strata of the shell-heaps, interspersed among the broad-headed type, a"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l7" HPOS="1196" VPOS="1715" WIDTH="3549" HEIGHT="117" BASELINE="1200 1785 4745 1772" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1785 1200 1832 4741 1811 4745 1772 4732 1715 1196 1724 1200 1785"/>
+                        </Shape>
+                        <String CONTENT="peculiar type with narrow face and narrow head, which has no analogue on the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l8" HPOS="1196" VPOS="1811" WIDTH="3553" HEIGHT="125" BASELINE="1200 1906 4749 1893" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 1906 1200 1936 4745 1923 4749 1893 4741 1837 3683 1811 3679 1811 3458 1837 3428 1815 3423 1815 3419 1815 3415 1815 3410 1815 3337 1837 3094 1815 3090 1815 2595 1837 1867 1819 1863 1819 1859 1819 1854 1819 1824 1841 1555 1819 1551 1819 1547 1819 1456 1841 1425 1819 1421 1819 1417 1819 1412 1819 1196 1845 1200 1906"/>
+                        </Shape>
+                        <String CONTENT="coast. These finds indicate a period of mixture of two distinct tribes. The vo-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l9" HPOS="1200" VPOS="1958" WIDTH="3549" HEIGHT="100" BASELINE="1200 2023 4749 2023" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2023 1200 2058 4749 2058 4749 2023 4749 1958 1200 1958 1200 2023"/>
+                        </Shape>
+                        <String CONTENT="cabularies and grammatical forms of the Coast Salish dialects prove clearly that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l10" HPOS="1200" VPOS="2058" WIDTH="3545" HEIGHT="121" BASELINE="1204 2145 4745 2132" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1204 2145 1204 2179 4741 2166 4745 2132 4736 2058 1274 2058 1269 2058 1265 2058 1200 2080 1204 2145"/>
+                        </Shape>
+                        <String CONTENT="at an early time the tribes speaking these dialects must have formed one group of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l11" HPOS="1200" VPOS="2197" WIDTH="3545" HEIGHT="99" BASELINE="1200 2257 4745 2257" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2257 1200 2296 4745 2296 4745 2257 4745 2197 1200 2197 1200 2257"/>
+                        </Shape>
+                        <String CONTENT="the Salish people, and that they must have differentiated after their arrival on"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l12" HPOS="1204" VPOS="2314" WIDTH="3541" HEIGHT="99" BASELINE="1204 2374 4745 2374" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1204 2374 1204 2413 4745 2413 4745 2374 4745 2314 1204 2314 1204 2374"/>
+                        </Shape>
+                        <String CONTENT="the coast. This is shown most clearly by the fact that theirs alone, among the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l13" HPOS="1200" VPOS="2431" WIDTH="3545" HEIGHT="104" BASELINE="1204 2496 4745 2487" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1204 2496 1204 2535 4741 2526 4745 2487 4736 2431 1200 2431 1204 2496"/>
+                        </Shape>
+                        <String CONTENT="Salish languages, possess pronominal gender, and that a number of terms refer-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l14" HPOS="1191" VPOS="2530" WIDTH="3558" HEIGHT="117" BASELINE="1196 2617 4749 2604" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 2617 1196 2647 4745 2639 4749 2604 4736 2530 1191 2552 1196 2617"/>
+                        </Shape>
+                        <String CONTENT="ring to the sea are common to most of them. The phonetic disintegration of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l15" HPOS="1196" VPOS="2647" WIDTH="3553" HEIGHT="117" BASELINE="1200 2734 4749 2725" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2734 1200 2764 4749 2756 4749 2725 4741 2665 1239 2647 1235 2647 1230 2647 1226 2647 1196 2660 1200 2734"/>
+                        </Shape>
+                        <String CONTENT="these dialects, on the other hand, suggests the effect of profound cultural revolu-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l16" HPOS="1196" VPOS="2764" WIDTH="3545" HEIGHT="130" BASELINE="1200 2847 4741 2855" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 2847 1196 2877 1222 2894 1226 2894 1230 2894 1235 2894 4736 2877 4741 2855 4736 2795 4589 2769 4585 2769 4437 2790 4290 2769 4286 2769 3766 2790 3506 2769 3501 2769 3163 2790 3077 2769 3072 2769 3068 2769 3064 2769 2981 2790 2808 2764 2804 2764 2799 2764 2739 2786 2548 2764 2543 2764 2539 2764 2470 2790 2218 2790 2188 2764 2184 2764 2179 2764 2175 2764 1200 2782 1200 2847"/>
+                        </Shape>
+                        <String CONTENT="tions, many of which may have been due to mixture with foreign tribes."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l17" HPOS="1200" VPOS="2894" WIDTH="3545" HEIGHT="109" BASELINE="1204 2964 4745 2972" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1204 2964 1200 2994 4736 3003 4745 2972 4741 2907 1204 2894 1204 2964"/>
+                        </Shape>
+                        <String CONTENT="That such mixture has taken place is also borne out in the variety of physical types"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l18" HPOS="1191" VPOS="3007" WIDTH="3554" HEIGHT="117" BASELINE="1196 3089 4745 3081" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 3089 1196 3124 4741 3115 4745 3081 4736 3007 1599 3007 1594 3007 1191 3029 1196 3089"/>
+                        </Shape>
+                        <String CONTENT="represented in this area, in the variety of cultural forms, and in the changes of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l19" HPOS="1196" VPOS="3115" WIDTH="3549" HEIGHT="126" BASELINE="1200 3206 4745 3198" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 3206 1200 3241 4741 3232 4745 3198 4736 3141 4533 3115 4528 3115 4394 3137 4346 3115 4342 3115 4338 3115 4333 3115 4329 3115 4294 3141 3900 3141 3774 3115 3770 3115 3766 3115 3761 3115 3731 3137 3627 3115 3623 3115 3618 3115 3566 3137 3501 3115 3497 3115 3493 3115 3488 3115 3484 3115 3454 3141 3215 3141 3159 3115 3155 3115 3150 3115 3025 3137 2977 3115 2973 3115 2968 3115 2964 3115 2960 3115 2921 3141 2795 3120 2791 3120 2080 3141 1885 3120 1880 3120 1768 3141 1560 3120 1555 3120 1451 3141 1373 3120 1369 3120 1365 3120 1196 3146 1200 3206"/>
+                        </Shape>
+                        <String CONTENT="mode of life which are evidenced by the changes in burial customs that have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l20" HPOS="1191" VPOS="3237" WIDTH="3554" HEIGHT="121" BASELINE="1196 3328 4745 3319" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 3328 1196 3358 4741 3353 4745 3319 4732 3245 4104 3258 3974 3237 3969 3237 3965 3237 3961 3237 3930 3263 3753 3263 3644 3237 3640 3237 3636 3237 3566 3258 3493 3237 3488 3237 3484 3237 3480 3237 3475 3237 3445 3258 3241 3237 3237 3237 3051 3258 2981 3237 2977 3237 2973 3237 2968 3237 2964 3237 2934 3263 2608 3241 2604 3241 2457 3263 2236 3241 2231 3241 2227 3241 2179 3267 1859 3267 1772 3241 1768 3241 1763 3241 1759 3241 1755 3241 1724 3263 1542 3241 1538 3241 1534 3241 1456 3263 1235 3241 1230 3241 1226 3241 1222 3241 1191 3258 1196 3328"/>
+                        </Shape>
+                        <String CONTENT="taken place in some of these districts in prehistoric times. The existence of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l21" HPOS="1196" VPOS="3379" WIDTH="3549" HEIGHT="104" BASELINE="1196 3444 4745 3444" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 3444 1196 3483 4745 3483 4745 3444 4745 3379 1196 3379 1196 3444"/>
+                        </Shape>
+                        <String CONTENT="small isolated foreign tribes, such as the Chemakum and Athapascan of Washing-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l22" HPOS="1196" VPOS="3492" WIDTH="3545" HEIGHT="100" BASELINE="1200 3557 4741 3566" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 3557 1196 3583 4732 3592 4741 3566 4736 3501 1200 3492 1200 3557"/>
+                        </Shape>
+                        <String CONTENT="ton, substantiates these views. All this is the more striking in comparison with"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l23" HPOS="1196" VPOS="3605" WIDTH="3540" HEIGHT="125" BASELINE="1200 3670 4736 3683" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1200 3670 1196 3704 4728 3730 4736 3683 4732 3618 1200 3605 1200 3670"/>
+                        </Shape>
+                        <String CONTENT="the uniformity of physical type, of dialect, and of culture, which we find among"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l24" HPOS="1191" VPOS="3726" WIDTH="1127" HEIGHT="104" BASELINE="1196 3791 2318 3800" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 3791 1191 3821 2309 3830 2318 3800 2314 3735 1196 3726 1196 3791"/>
+                        </Shape>
+                        <String CONTENT="the tribes of the interior."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l25" HPOS="1408" VPOS="3839" WIDTH="3333" HEIGHT="117" BASELINE="1408 3917 4741 3917" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1408 3917 1408 3947 4736 3956 4741 3917 4741 3852 1408 3839 1408 3917"/>
+                        </Shape>
+                        <String CONTENT="When comparing the culture of the Coast Salish with that of the interior,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l26" HPOS="1187" VPOS="3964" WIDTH="3558" HEIGHT="104" BASELINE="1191 4029 4745 4038" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 4029 1187 4060 4736 4068 4745 4038 4741 3973 1191 3964 1191 4029"/>
+                        </Shape>
+                        <String CONTENT="we find that both have a number of features in common, and that these points"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l27" HPOS="1191" VPOS="4090" WIDTH="3554" HEIGHT="100" BASELINE="1191 4155 4745 4155" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 4155 1191 4190 4745 4190 4745 4155 4745 4090 1191 4090 1191 4155"/>
+                        </Shape>
+                        <String CONTENT="are the ones in regard to which the Coast Salish show a marked difference from"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l28" HPOS="1191" VPOS="4199" WIDTH="3545" HEIGHT="108" BASELINE="1196 4264 4736 4277" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4264 1191 4294 4728 4307 4736 4277 4732 4212 1196 4199 1196 4264"/>
+                        </Shape>
+                        <String CONTENT="their northern neighbors. This is particularly true of their social organization,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l29" HPOS="1187" VPOS="4320" WIDTH="3593" HEIGHT="117" BASELINE="1191 4381 4780 4389" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 4381 1187 4415 1230 4437 1235 4437 1239 4437 4775 4420 4780 4389 4780 4320 1191 4320 1191 4381"/>
+                        </Shape>
+                        <String CONTENT="of their art, and of their mythology. While the northern tribes are characterized"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l30" HPOS="1191" VPOS="4428" WIDTH="3550" HEIGHT="113" BASELINE="1196 4502 4741 4511" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4502 1191 4532 4732 4541 4741 4511 4732 4428 1196 4428 1196 4502"/>
+                        </Shape>
+                        <String CONTENT="by a division into exogamic totems, the Salish tribes consist of a number of"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l31" HPOS="1191" VPOS="4537" WIDTH="3545" HEIGHT="125" BASELINE="1196 4623 4736 4632" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4623 1191 4654 4728 4662 4736 4632 4736 4567 4645 4541 4641 4541 4637 4541 4372 4563 4303 4541 4299 4541 4294 4541 4290 4541 4247 4563 4138 4541 4134 4541 4130 4541 4125 4541 4091 4563 3878 4541 3874 4541 3870 4541 3800 4563 3748 4541 3744 4541 3740 4541 3735 4541 3679 4563 3488 4541 3484 4541 3480 4541 3475 4541 3445 4567 3033 4567 2921 4537 2916 4537 2912 4537 2782 4563 2513 4563 2465 4537 2461 4537 2457 4537 2322 4558 2197 4537 2192 4537 2188 4537 2106 4558 1980 4537 1976 4537 1837 4563 1391 4563 1356 4537 1352 4537 1347 4537 1343 4537 1196 4554 1196 4623"/>
+                        </Shape>
+                        <String CONTENT="village communities of very loose social structure. Only the Bella Coola and the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l32" HPOS="1191" VPOS="4684" WIDTH="3550" HEIGHT="100" BASELINE="1191 4749 4741 4749" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 4749 1191 4784 4741 4784 4741 4749 4741 4684 1191 4684 1191 4749"/>
+                        </Shape>
+                        <String CONTENT="tribes north of Puget Sound have adopted to a limited extent the more elaborate"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l33" HPOS="1191" VPOS="4779" WIDTH="3550" HEIGHT="117" BASELINE="1191 4866 4741 4866" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 4866 1191 4896 4741 4896 4741 4866 4741 4805 4637 4779 4632 4779 4628 4779 4576 4801 4368 4779 4364 4779 4359 4779 4303 4801 4125 4779 4121 4779 3974 4801 3943 4779 3939 4779 3935 4779 3930 4779 3926 4779 3857 4801 3610 4779 3605 4779 3601 4779 3597 4779 3566 4805 3384 4805 3224 4779 3220 4779 2981 4801 2890 4779 2886 4779 2882 4779 2877 4779 2873 4779 2847 4801 2778 4779 2773 4779 2769 4779 2617 4801 2301 4779 2296 4779 2162 4801 1867 4779 1863 4779 1742 4801 1456 4779 1451 4779 1191 4801 1191 4866"/>
+                        </Shape>
+                        <String CONTENT="organization of their neighbors. I have tried to show elsewhere how the"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l34" HPOS="1191" VPOS="4909" WIDTH="3545" HEIGHT="104" BASELINE="1196 4974 4736 4983" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 4974 1191 5005 4728 5013 4736 4983 4728 4909 1196 4909 1196 4974"/>
+                        </Shape>
+                        <String CONTENT="totemic system of the north was probably introduced among the Salish and"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l35" HPOS="1196" VPOS="5013" WIDTH="3540" HEIGHT="122" BASELINE="1196 5100 4736 5100" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1196 5100 1196 5135 4736 5135 4736 5100 4736 5039 4593 5013 4589 5013 4585 5013 4524 5035 4394 5013 4190 5013 4186 5013 4182 5013 4177 5013 4151 5035 4043 5013 4039 5013 4034 5013 3982 5035 3930 5013 3926 5013 3922 5013 3917 5013 3835 5035 3727 5013 3722 5013 3718 5013 3631 5035 3571 5013 3566 5013 3562 5013 3415 5035 3220 5013 3215 5013 3211 5013 3150 5039 2331 5039 2283 5013 2279 5013 2275 5013 2270 5013 2197 5035 2162 5013 2158 5013 2153 5013 2149 5013 2145 5013 2054 5035 1958 5013 1954 5013 1950 5013 1945 5013 1859 5035 1789 5013 1785 5013 1781 5013 1646 5035 1620 5013 1616 5013 1612 5013 1607 5013 1196 5026 1196 5100"/>
+                        </Shape>
+                        <String CONTENT="Kwakiutl tribes,¹ and that we may assume that originally all the Salish tribes"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l36" HPOS="1187" VPOS="5148" WIDTH="3549" HEIGHT="121" BASELINE="1191 5208 4736 5217" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 5208 1187 5239 3263 5269 3267 5269 4732 5247 4736 5217 4732 5156 1191 5148 1191 5208"/>
+                        </Shape>
+                        <String CONTENT="were as loosely organized as we find the Thompson Indians of to-day. I have"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l37" HPOS="1191" VPOS="5252" WIDTH="3545" HEIGHT="121" BASELINE="1191 5338 4736 5338" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 5338 1191 5373 4736 5373 4736 5338 4736 5273 4684 5252 4680 5252 4676 5252 4671 5252 4624 5273 3566 5252 3562 5252 3397 5273 3302 5252 3298 5252 3293 5252 3181 5273 3020 5252 3016 5252 2808 5273 2743 5252 2739 5252 2734 5252 2730 5252 2678 5273 2604 5252 2600 5252 2595 5252 2370 5273 2318 5252 2314 5252 2309 5252 2305 5252 2236 5273 2093 5252 2088 5252 1941 5273 1837 5252 1833 5252 1828 5252 1746 5273 1503 5252 1499 5252 1378 5273 1252 5252 1248 5252 1243 5252 1191 5273 1191 5338"/>
+                        </Shape>
+                        <String CONTENT="also tried to show that the mythology of the Coast Salish has not been much"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l38" HPOS="1191" VPOS="5395" WIDTH="3550" HEIGHT="95" BASELINE="1191 5455 4741 5455" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 5455 1191 5490 4741 5490 4741 5455 4741 5395 1191 5395 1191 5455"/>
+                        </Shape>
+                        <String CONTENT="affected by the myths of the northern tribes.² We may therefore conclude that"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l39" HPOS="1191" VPOS="5516" WIDTH="3545" HEIGHT="95" BASELINE="1191 5577 4736 5577" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 5577 1191 5611 4736 5611 4736 5577 4736 5516 1191 5516 1191 5577"/>
+                        </Shape>
+                        <String CONTENT="the period of contact between the two groups of people does not cover an ex-"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l40" HPOS="1187" VPOS="5603" WIDTH="880" HEIGHT="125" BASELINE="1191 5694 2067 5689" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1191 5694 1191 5728 2062 5724 2067 5689 2058 5624 1378 5603 1373 5603 1187 5624 1191 5694"/>
+                        </Shape>
+                        <String CONTENT="cessively long time."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l41" HPOS="1395" VPOS="5715" WIDTH="3333" HEIGHT="139" BASELINE="1399 5802 4728 5819" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1399 5802 1395 5832 4719 5854 4728 5819 4728 5754 4667 5728 4663 5728 4658 5728 4268 5750 4164 5728 4160 5728 4156 5728 4108 5750 4052 5728 4047 5728 4043 5728 3653 5746 3592 5724 3588 5724 3584 5724 3098 5746 3059 5720 3055 5720 3051 5720 3046 5720 2929 5741 2500 5720 2496 5720 2262 5741 2231 5715 2227 5715 2223 5715 2218 5715 2214 5715 2158 5741 1945 5741 1911 5715 1906 5715 1902 5715 1898 5715 1893 5715 1846 5737 1720 5715 1716 5715 1711 5715 1707 5715 1677 5737 1508 5715 1503 5715 1399 5733 1399 5802"/>
+                        </Shape>
+                        <String CONTENT="This view is corroborated by a consideration of the art of the Coast Salish,"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l42" HPOS="1378" VPOS="5958" WIDTH="3354" HEIGHT="113" BASELINE="1382 6014 4732 6032" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1382 6014 1378 6053 4723 6071 4732 6032 4728 5975 1382 5958 1382 6014"/>
+                        </Shape>
+                        <String CONTENT="¹ Social Organization of the Kwakiutl Indians (Ann. Rep. U. S. Nat. Mus., 1895), p. 333; Mythology of the Bella"/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l43" HPOS="1183" VPOS="6040" WIDTH="1404" HEIGHT="104" BASELINE="1187 6101 2587 6110" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1187 6101 1183 6136 2578 6144 2587 6110 2582 6049 1187 6040 1187 6101"/>
+                        </Shape>
+                        <String CONTENT="Coola Indians (Part II of this volume), p. 120."/>
+                    </TextLine>
+
+                    
+                    <TextLine ID="mz_4-230_l44" HPOS="1382" VPOS="6123" WIDTH="1937" HEIGHT="112" BASELINE="1386 6179 3319 6196" TAGREFS="TYPE_1">
+                        <Shape>
+                            <Polygon POINTS="1386 6179 1382 6218 3311 6235 3319 6196 3315 6140 1386 6123 1386 6179"/>
+                        </Shape>
+                        <String CONTENT="² Sagen der Indianer von der Nordwest-Küste Amerikas, p. 346."/>
+                    </TextLine>
+
+                </TextBlock></PrintSpace>
+        </Page>
+    </Layout>
+</alto>
