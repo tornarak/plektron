@@ -41,6 +41,7 @@
 |---|---|---|---|---|---|
 | wolverene | | yes | | model:claude-opus-5-6 | mz |
 | wolverenes | | yes | | model:claude-opus-5-6 | mz |
+| Gulo borealis | la | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 

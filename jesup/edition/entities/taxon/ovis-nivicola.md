@@ -33,6 +33,7 @@
 |---|---|---|---|---|---|
 | mountain-sheep | | yes | | model:claude-opus-5-6 | mz |
 | Ovis nivicola | | yes | | model:claude-opus-5-6 | mz |
+| Ovis nivikola | la | yes | the book's variant of Ovis nivicola | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 

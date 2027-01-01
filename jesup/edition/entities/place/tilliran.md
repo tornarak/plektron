@@ -27,6 +27,8 @@
 |---|---|---|---|---|---|
 | {Ti_'l.l.i_ran} | kpy | yes | | model:claude-opus-5-6 | mz |
 | Тилечики | ru | yes | | model:claude-opus-5-6 | mz |
+| Tillechiki | | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
+| Tilechiki | | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 

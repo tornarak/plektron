@@ -1924,7 +1924,8 @@ first one's database.
 **Does** takes the round's next batch, for the agent that runs it, and prints it whole: the file its rows are written in, the command that puts them in the database, and its questions, by kind. Every native form is named by its key. A picture's `look` is a copy to open, 1200 pixels at most.
 **Reads** `review/_rounds/ROUND/`. **Writes** the claim there, and those copies in `scratch/rulings/`. **Exit** 0; 1 where every batch is taken.
 ```
-AGENT  layout, word, entry, picture
+AGENT       layout, word, entry, picture
+--batch ID  that batch, and no other [the next]
 --root --json --toon --pager
 ```
 

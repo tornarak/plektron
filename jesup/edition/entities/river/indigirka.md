@@ -32,6 +32,7 @@
 |---|---|---|---|---|---|
 | Indighirka River | | yes | | model:claude-opus-5-6 | mz |
 | Indighirka | | yes | | model:claude-opus-5-6 | mz |
+| Indigirka River | | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 

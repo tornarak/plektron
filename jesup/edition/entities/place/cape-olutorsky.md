@@ -27,6 +27,7 @@
 |---|---|---|---|---|---|
 | Cape Alutorsky | | yes | | model:claude-opus-5-6 | mz |
 | Cape Govensky | | yes | | model:claude-opus-5-6 | mz |
+| Alutorsky Cape | | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 

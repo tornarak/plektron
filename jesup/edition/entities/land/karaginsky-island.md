@@ -25,6 +25,8 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Karagha Island | | yes | | model:claude-opus-5-6 | mz |
+| Karaginski Island | | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
+| Karagha | | no | also the village and the river | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 

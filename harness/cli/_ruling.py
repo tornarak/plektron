@@ -84,6 +84,7 @@ def register(cli):
                "and where their answers go. Exit 1 when every batch is taken")
     arg(p, "round_", metavar="ROUND")
     arg(p, "agent", type=click.Choice(AGENTS))
+    opt(p, "--batch", default="", metavar="ID", help="that batch, and no other [the next]")
 
     p = action(g, "reconcile", run_reconcile, section="The pass",
                help="what came back of a round: each batch waiting, out with an agent or back, "
@@ -510,11 +511,12 @@ def run_twice(a) -> int:
 def run_claim(a) -> int:
     from ..rounds import NoRound, claim
     try:
-        b = claim(a.root, a.round_, a.agent)
+        b = claim(a.root, a.round_, a.agent, a.batch)
     except NoRound as e:
         raise click.ClickException(str(e)) from None
     if b is None:
-        click.echo("nothing left to claim: every batch of the round is taken")
+        click.echo(f"{a.batch} is taken, or the round has no such batch" if a.batch else
+                   "nothing left to claim: every batch of the round is taken")
         return 1
     root = Path(a.root).resolve()
     out(a, {"batch": b["id"], "round": b["round"], "write": b["file"],

@@ -24,6 +24,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Opuka River | | yes | | model:claude-opus-5-6 | mz |
+| Opuka | | yes | | model:claude-opus-5-6 | mz |
 
 ## gloss
 

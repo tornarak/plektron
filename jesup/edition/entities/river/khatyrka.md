@@ -28,6 +28,7 @@
 |---|---|---|---|---|---|
 | Хатырка | ru | no | also the village | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
 | {Vati_'rkan} | ckt | no | the Chukchee form, also a village | model:claude-sonnet-5-6 | model:claude-opus-5-6 |
+| {koryak:Khati_rka} | kpy | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 

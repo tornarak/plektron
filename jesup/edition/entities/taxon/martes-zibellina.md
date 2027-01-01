@@ -24,6 +24,7 @@
 |---|---|---|---|---|---|
 | sable | | yes | | model:claude-opus-5-6 | mz |
 | sables | | yes | | model:claude-opus-5-6 | mz |
+| Mustela zibellina | la | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 

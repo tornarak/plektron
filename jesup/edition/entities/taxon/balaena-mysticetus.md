@@ -17,6 +17,13 @@
 |---|---|---|---|
 | Bowhead | en | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Balæna mysticetus | la | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
+| Greenland whale | la | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
+
 ## gloss
 
 (unwritten)

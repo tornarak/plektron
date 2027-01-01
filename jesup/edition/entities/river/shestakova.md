@@ -24,6 +24,9 @@
 |---|---|---|---|---|---|
 | {Ega'c^} | kpy | yes | | model:claude-opus-5-6 | mz |
 | Шестаковка | ru | yes | | model:claude-opus-5-6 | mz |
+| Shestakovka | | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
+| Shestakovka River | | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
+| Yagach | | no | also the village [[place:yagach]] and the Yagach clan | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 

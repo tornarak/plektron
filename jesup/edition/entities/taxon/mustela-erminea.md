@@ -37,6 +37,7 @@
 |---|---|---|---|---|---|
 | ermine | | yes | | model:claude-opus-5-6 | mz |
 | ermines | | yes | | model:claude-opus-5-6 | mz |
+| Putorius ermineus | la | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 

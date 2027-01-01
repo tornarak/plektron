@@ -25,6 +25,13 @@
 | бобръ | ru | once | | | |
 | бобровый | ru | once | | model:claude-opus-5-6/reads | mz |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Castor canadensis | | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
+| Beavers | | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
+
 ## gloss
 
 The American beaver. The book mentions only its skins, which were traded from America (chukchi-1-078).

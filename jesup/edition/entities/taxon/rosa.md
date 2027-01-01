@@ -22,6 +22,8 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | sweet-brier | | yes | | model:claude-opus-5-6 | mz |
+| Rosa rubiginosa | la | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
+| Rosa alpina | la | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 

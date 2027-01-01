@@ -26,6 +26,7 @@
 |---|---|---|---|---|---|
 | Penshina | | no | | model:claude-opus-5-6 | mz |
 | Penshina Bay | | yes | | model:claude-opus-5-6 | mz |
+| Penzhinsk Gulf | | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 

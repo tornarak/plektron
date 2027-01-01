@@ -24,6 +24,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | grayling | | once | | model:claude-opus-5-6 | mz |
+| Thymallus | | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 

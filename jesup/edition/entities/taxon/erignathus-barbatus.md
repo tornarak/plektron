@@ -43,6 +43,8 @@
 | ground-seal | | yes | | model:claude-opus-5-6 | mz |
 | Erignathus barbatus | | yes | | model:claude-opus-5-6 | mz |
 | thong-seals | | once | | model:claude-opus-5-6 | mz |
+| Erygnathus barbatus | la | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
+| Erygnatus Barbatus | | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 

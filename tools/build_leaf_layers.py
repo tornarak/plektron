@@ -5,7 +5,7 @@
 # ///
 """Split an editor's leaf into the two layers the reading view serves.
 
-`edition/page-img/chukchi-PP-NNN.png` is a **master**: one artefact a human made and
+`edition/page-img/STEM-PP-NNN.png` is a **master**: one artefact a human made and
 vouches for, tracked because nothing here can rebuild it. `1-361`, part 1's foldout
 ethnographic map, was built in ChaiNNer (dejpeg, LAB, L divided by its own 40 px blur to
 isolate the linework, upscaled through `2_MangaScaleV3`, sharpened, colour-burnt back
@@ -140,12 +140,12 @@ def main(argv: list[str]) -> int:
         print(f"no {SRC}/ under {root} — run from the text's directory", file=sys.stderr)
         return 2
 
-    masters = sorted(p for p in src.glob("chukchi-*.png"))
+    masters = sorted(p for p in src.glob("*-[0-9]-[0-9][0-9][0-9].png"))
     if argv:
         want = {a.strip() for a in argv}
         masters = [p for p in masters
-                   if p.stem.removeprefix("chukchi-") in want]
-        missing = want - {p.stem.removeprefix("chukchi-") for p in masters}
+                   if p.stem[-5:] in want]
+        missing = want - {p.stem[-5:] for p in masters}
         for ref in sorted(missing):
             print(f"no master for {ref} in {SRC}/", file=sys.stderr)
         if missing:

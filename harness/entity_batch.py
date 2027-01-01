@@ -289,7 +289,9 @@ class Batch:
         return bool(self.entries or self.spellings or self.says or self.errors)
 
     def _file(self, ident: str) -> EntryFile | None:
-        E.split_id(ident)
+        if E.split_id(ident)[0] == E.DISAMBIG:
+            raise ValueError(f"{ident}: a word's card is the editor's to write, not an entry: "
+                             "give each spelling to the entry it means, or leave a doubt")
         p = E.path_for(ident, self.root)
         if p not in self.files:
             if not p.exists():

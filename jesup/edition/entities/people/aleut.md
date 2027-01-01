@@ -24,6 +24,7 @@
 |---|---|---|---|---|---|
 | Aleut | | once | | model:claude-opus-5-6 | mz |
 | Aleuts | | once | | model:claude-opus-5-6 | mz |
+| Aleutians | | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 

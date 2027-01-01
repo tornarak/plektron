@@ -25,6 +25,9 @@
 |---|---|---|---|---|---|
 | {A'lut} | kpy | yes | | model:claude-opus-5-6 | mz |
 | Олюторскъ | ru | yes | | model:claude-opus-5-6 | mz |
+| Alutorsk | | no | also the Alutorsk region | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
+| Alut | | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
+| Olutorsk | | yes | the Russian name | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 

@@ -47,6 +47,7 @@
 | white foxes | | once | | model:claude-opus-5-6 | mz |
 | polar foxes | | once | | model:claude-opus-5-6 | mz |
 | White fox | | once | | model:claude-opus-5-6 | mz |
+| Vulpes lagopus | la | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 

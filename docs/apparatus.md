@@ -459,6 +459,9 @@ orange. Nothing here rebuilds that, which is the whole reason it is in git: a
 vouched-for artefact a clone does not get is not vouched for, `edition/geo/`'s
 argument exactly.
 
+*The Koryak*'s `1-429` is the same plate, and its master is this one cut at the foot, where
+the other volume's sheet has its own imprint.
+
 It is also 21 MB, which is not a thing to hand a browser, so
 `tools/build_leaf_layers.py` splits it into **Mixed Raster Content** — the
 decomposition DjVu and JBIG2-in-PDF make, arrived at here independently and then

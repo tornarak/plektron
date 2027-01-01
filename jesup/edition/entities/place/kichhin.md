@@ -24,6 +24,9 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | {Ki'c^hi_n} | kpy | yes | | model:claude-opus-5-6 | mz |
+| {koryak:Ki'chigi} | ru | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
+| Кичига | ru | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
+| Kichiga | | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 

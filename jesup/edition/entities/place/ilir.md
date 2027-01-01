@@ -21,6 +21,9 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Култусно | ru | yes | | model:claude-opus-5-6 | mz |
+| Kultusno | | no | also the Kultusno clan | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
+| Kultusnoye | | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
+| Култусное | ru | no | also the Kultusno clan | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 

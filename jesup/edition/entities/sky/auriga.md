@@ -17,6 +17,13 @@
 | Wagoner | en | yes | |
 | {c^u)mn~a-nlete'ti_li_n} | ckt | yes | |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| Auriga | | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
+| {koryak:Yeke'n~elaqli_n} | kpy | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
+
 ## gloss
 
 (unwritten)

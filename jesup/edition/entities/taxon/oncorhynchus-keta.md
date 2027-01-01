@@ -27,6 +27,7 @@
 | Oncorhynchus keta | | yes | | model:claude-opus-5-6 | mz |
 | O. keta | | yes | | model:claude-opus-5-6 | mz |
 | Oncorhynchus lagocephalus | | yes | | model:claude-opus-5-6 | mz |
+| Salmo lagocephalus | la | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 

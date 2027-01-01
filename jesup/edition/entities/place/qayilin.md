@@ -24,6 +24,8 @@
 |---|---|---|---|---|---|
 | {Qa'yi_li_n} | kpy | yes | | model:claude-opus-5-6 | mz |
 | Хаилино | ru | yes | | model:claude-opus-5-6 | mz |
+| Khailino | | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
+| Khayilin | | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 

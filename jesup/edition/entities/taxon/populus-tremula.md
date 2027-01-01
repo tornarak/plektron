@@ -22,6 +22,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | aspen | | yes | | model:claude-opus-5-6 | mz |
+| Populus tremula | la | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 

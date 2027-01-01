@@ -26,6 +26,12 @@
 | лось | ru | yes | | | |
 | сохатый | ru | once | | model:claude-opus-5-6/reads | mz |
 
+## aliases: koryak
+
+| form | lang | auto | note | by | review |
+|---|---|---|---|---|---|
+| elks | | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
+
 ## gloss
 
 (unwritten)

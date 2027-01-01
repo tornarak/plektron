@@ -26,6 +26,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | {Poqa'c^} River | | yes | | model:claude-opus-5-6 | mz |
+| Pokhacha | | no | also the village [[place:pokhacha]] and the Pokhacha clan | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 

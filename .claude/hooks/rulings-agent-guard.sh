@@ -46,6 +46,8 @@ ADDS='ruling add'; [ "$WHO" = entry ] && ADDS='entity add'
 
 # The workspace an entry agent claimed its batch in, by whoever is asking.
 WS="${TMPDIR:-/tmp}/plektron-entry-agent-$(printf '%s' "$INPUT" | jq -r '.agent_id // .session_id // "nobody"' | tr -cd 'A-Za-z0-9_-')"
+# One sent with its batch claimed is told where by whoever claimed it (`agents batch`).
+[ -s "$WS" ] || [ -z "$PLEKTRON_CLAIMED_IN" ] || printf '%s\n' "$PLEKTRON_CLAIMED_IN" > "$WS"
 workspace() { (cd "${CLAUDE_PROJECT_DIR:-.}" && realpath -m -- "$1/..") ; }
 
 case "$TOOL" in

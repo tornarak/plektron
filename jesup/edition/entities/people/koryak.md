@@ -36,6 +36,7 @@
 | Reindeer people | | once | in this book, Reindeer Koryak | model:claude-opus-5-6 | mz |
 | Reindeer man | | yes | in this book, a Reindeer Koryak | model:claude-opus-5-6 | mz |
 | Reindeer men | | yes | | model:claude-opus-5-6 | mz |
+| Koryaks | | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 

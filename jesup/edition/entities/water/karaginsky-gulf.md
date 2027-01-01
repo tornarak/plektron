@@ -24,6 +24,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Karagha Bay | | yes | | model:claude-opus-5-6 | mz |
+| Karagha Harbor | | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 

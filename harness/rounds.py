@@ -212,11 +212,12 @@ def file_of(id_: str, batch: str) -> Path:
     return BATCHES / f"{id_}-{batch}.md"
 
 
-def claim(root: Path, id_: str, agent: str) -> dict | None:
-    """Take the round's next batch for this kind of agent, or None where all are taken."""
+def claim(root: Path, id_: str, agent: str, batch: str = "") -> dict | None:
+    """Take the round's next batch for this kind of agent, or the one named; None where all
+    are taken, or that one is."""
     round_ = load(root, id_)
     for b in round_["batches"]:
-        if b["agent"] == agent and take(folder(root, id_) / "claims" / b["id"]):
+        if b["agent"] == agent and batch in ("", b["id"]) and take(folder(root, id_) / "claims" / b["id"]):
             if rows := b["questions"].get("picture_text"):
                 b = {**b, "questions": {"picture_text": _copies(id_, b["id"], rows)}}
             else:

@@ -167,6 +167,8 @@ def test_a_batch_goes_in_whole(book):
     ((NEW.replace("[[place:markova]]", "[[place:nowhere]]"), SPELL), "place:nowhere"),
     ((NEW, SPELL, NONE.replace("none", "person:nobody")), "person:nobody"),
     ((NEW.replace("| description |", "| gloss |"), SPELL), "no column gloss"),
+    ((NEW.replace("person:stadukhin", "disambig:stadukhin"),
+      SPELL.replace("person:stadukhin", "disambig:stadukhin")), "the editor's to write"),
 ])
 def test_a_batch_that_cannot_stand_files_nothing(book, capsys, tables, why):
     queue(book)

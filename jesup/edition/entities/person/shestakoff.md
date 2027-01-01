@@ -26,6 +26,7 @@
 | form | lang | auto | note | by | review |
 |---|---|---|---|---|---|
 | Shestakoff | | yes | | model:claude-opus-5-6 | mz |
+| Afanassy Shestakoff | | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 

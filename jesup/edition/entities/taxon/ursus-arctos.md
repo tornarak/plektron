@@ -33,6 +33,8 @@
 | brown bear | | yes | | model:claude-opus-5-6 | mz |
 | black bear | | yes | | model:claude-opus-5-6 | mz |
 | Black bears | | yes | | model:claude-opus-5-6 | mz |
+| Ursus beringianus | la | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
+| {chukchi-mythology:koi'n~i_n} | kpy | yes | | model:deepseek-v4p1-flash-1214 | model:claude-opus-5-6 |
 
 ## gloss
 
