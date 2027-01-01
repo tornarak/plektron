@@ -363,7 +363,7 @@ def test_a_stored_proposal_with_typed_forms_still_checks(page): ...
 ### Task 10: Proof
 
 - [ ] **Step 1:** Generate both books again and compare: `sha256sum --quiet -c "$SCRATCH/tei-before.sha256"`, and the same line count. Expected: no output.
-- [ ] **Step 2:** `git diff --stat c5994385 -- jesup/rulings jesup/edition 'jesup/*/rulings' 'jesup/*/edition' 'jesup/*/gt'`. Expected: empty.
+- [ ] **Step 2:** `git diff --stat e1d75da4 -- jesup/rulings jesup/edition 'jesup/*/rulings' 'jesup/*/edition' 'jesup/*/gt'`. Expected: empty.
 - [ ] **Step 3:** Run the full Python suite, split into parts at once, and the 21 browser tests, then `uv run ruff check harness tools`. Expected: all pass.
 - [ ] **Step 4: One small trial with a weaker model** (haiku): 20 language rows from one `lexicon pending` batch, copied to scratch, checked with `lexicon propose` and **never** `--commit`. Count refusals and what they were. A refusal the message did not let it mend is a fault in the message.
 - [ ] **Step 5:** `docs/decisions.md` gets one entry: why a model past the ground truth never types a form, what still gets through (a wrong word spelled perfectly; a correct form typed in a file edited in place), and the trial's count. Mark steps 1 and 2 built in the design. Commit: `docs: keys, and what they do not catch`.

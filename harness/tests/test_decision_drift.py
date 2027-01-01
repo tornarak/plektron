@@ -1,8 +1,8 @@
 """A decision says what its `gt/ocr/` line says — as a gate over the tree, not a verb.
 
 `reading answer` writes both, so the two are one reading in two files. In November two
-commits corrected 23 lines in `gt/ocr/` and none in their decisions (`cdc3af7b`,
-`d7aa647a`). Every one would have been undone by the next restore of its page, and
+commits corrected 23 lines in `gt/ocr/` and none in their decisions (`00f029ef`,
+`9d2536aa`). Every one would have been undone by the next restore of its page, and
 nothing said so for seven weeks: the drift has no symptom until the restore that
 reverts it, and that restore reports success. A fault with no symptom needs
 something that looks, which is why this runs over the tree on every suite and

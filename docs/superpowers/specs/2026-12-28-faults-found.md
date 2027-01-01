@@ -18,7 +18,7 @@ For the proofreading pass (`plektron-6ud`, Part 2). Every number is as of 2026-1
 - **Many of these need no page reader.** A list over the whole book shows them side by side;
   "Where each fault shows" sorts them.
 - **A claim about a word holds up when a second reader is told nothing.** 198 of 225 stood,
-  31 were unsettled in that round's own count, 2 were refused (`121d1cf4`; its three figures
+  31 were unsettled in that round's own count, 2 were refused (`4d995d5a`; its three figures
   add up to 231, so some claims must be counted twice).
 
 ## Where this comes from

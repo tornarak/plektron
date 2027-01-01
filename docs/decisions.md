@@ -1856,7 +1856,7 @@ its index.
 keys every `decision.json` and `proposal.json` line and every `covered_by`. Moving
 a line in the file renumbered the review of every line after it. So order was kept
 out of the file, and a ruling about it went elsewhere. That only moved the problem.
-`3c37c94e` took `2-068`'s two captions out of `gt/ocr/` for `gt/fig/`, and the
+`b0d594db` took `2-068`'s two captions out of `gt/ocr/` for `gt/fig/`, and the
 page's review files went on naming lines by their old places. From line 37 on,
 each pointed at the line two after it, for seven weeks. Nothing noticed: `restore`
 refused the page, and the review editor would have shown the wrong text against
@@ -1872,7 +1872,7 @@ with ground truth takes the checked page's indices by `@ID` (`lines.renumber`).
 
 **What the migration found.** 23 decisions differed by a mark or two from the line
 they name. Two later commits had corrected `gt/ocr/` and left `decision.json` as it
-was: `cdc3af7b` (the chapter read's 22) and `d7aa647a` (`3-129`, where the decision
+was: `00f029ef` (the chapter read's 22) and `9d2536aa` (`3-129`, where the decision
 carried line 13's dot on line 0). The join was right and the decisions were stale,
 so a revision `restore` would have put the old readings back, and reported
 success. They were synced to `gt/ocr/`, each keeping its old reading in its note
@@ -2105,7 +2105,7 @@ The price: a change to a ruling is in no git commit and no diff (`ruling log` ha
 back to an older commit does not bring its rulings back, and a clone needs Dolt. **A missing
 database is refused and never read as an empty one**, in a build as in `ruling create`: a
 book built without its rulings carries no sign of it. Until `ruling push` has run, the
-database is this machine's alone; the last files are in git's history, at `2421424b`.
+database is this machine's alone; the last files are in git's history, at `032c278f`.
 
 **The page is not stored beside a line**, whose id says it (every line of both books was
 checked), and a page join, a swapped pair and a note running over now keep a fingerprint of

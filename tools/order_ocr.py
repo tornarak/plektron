@@ -136,7 +136,7 @@ def page(ref: str, root: Path, commit: bool) -> dict:
         off = [(int(o), v["text"], text[old[int(o)]]) for o, v in dec.items()
                if old[int(o)] in at and v["text"] != text[old[int(o)]]]
         # A decision a later `gt/` correction left behind differs by a mark or
-        # two (`cdc3af7b`, `d7aa647a`): the join holds, and the line is reported
+        # two (`00f029ef`, `9d2536aa`): the join holds, and the line is reported
         # stale. One that differs by more names some other line.
         wrong = [o for o, a, b in off if SequenceMatcher(None, a, b).ratio() < STALE_RATIO]
         if wrong:
