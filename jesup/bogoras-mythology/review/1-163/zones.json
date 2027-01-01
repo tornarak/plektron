@@ -1,0 +1,11 @@
+{"ref": "1-163",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-163.xml",
+              "bands_sha256": "fce9987ecc3803d03d259a273d88180c7e2336ee042360f7de395d4a2c51d775",
+              "lines_sha256": "6f8bf19224c525e4f6333bc2754ff60a2f1b97b108f63bff7367018f79aa31fa"},
+ "bands": 7,
+ "edits": [
+   {"op": "relabel", "band": 6, "label": "MainZone-Other",
+    "why": "Line 42 'Told by Viye'nto the Blind, a Maritime Chukchee man, at Mariinsky Post, October, 1900.' is an attribution, not a paragraph of the tale: the conventions give 'Told by...' its own band as MainZone-Other, and it neither opens a paragraph with the body measure nor continues one (indented ~270 px, separate from line 41)."}
+ ],
+ "notes": [],
+ "questions": []}

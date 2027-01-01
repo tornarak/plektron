@@ -1,0 +1,4 @@
+{"page": [5100, 7050], "fixes": [
+  {"op": "drop", "line": [1116, 740, 1167, 865], "note": "line 1 is a second number on one printed line: its box holds only the folio digit '3' (x 1116-1167), which the whole head-line box on line 0 now covers together with the rest of '36' and the running title", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [1150, 740, 3494, 840], "to": [1100, 730, 3500, 870], "note": "the head line is one printed line, folio '36' and running title BOGORAS, CHUKCHEE TEXTS. together (RunningTitleZone description); line 0's box (x 1150-3494, y 740-840) starts in the middle of the folio '3', which is in line 1's box (x 1116-1167), so box-line extends it round the whole head line on bare paper, and line 1 is dropped as the second number on the same printed line", "by": "model:deepseek-v4p1-flash-1214"}
+]}

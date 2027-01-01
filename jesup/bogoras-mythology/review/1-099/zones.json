@@ -1,0 +1,19 @@
+{
+ "ref": "1-099",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-099.xml",
+              "bands_sha256": "ca25173b86c9c7c61bdab51d47e5eed5dd4cb6a32d304df3a121610ac50e2b61",
+              "lines_sha256": "258b1def74169bbc38db1b2616f631c0ee793956c1f838561c9a2713308d1b26"},
+ "bands": 7,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other",
+    "why": "lines 2-10 are the top of a two-column stretch running on from the previous page; the Chukchee Mythology convention makes a two-column stretch, including one continuing from the page before, one MainZone-Other band, not a paragraph continuation"},
+   {"op": "merge", "band": 3,
+    "why": "lines 11-52 continue the same two-column block directly below band 2 (y1/y0 both 1551): English paragraphs 12-17, 22-33, 44-48 beside Chukchee rows 18-21, 34-43, 49-52 with margin numbers 5/10/15/20. The convention says a two-column stretch is one MainZone-Other band however many paragraphs, and a white gap in one column ends nothing, so it joins band 2"},
+   {"op": "relabel", "band": 6, "label": "MainZone-Other",
+    "why": "lines 55-69 are a two-column stretch (English 55-62, Chukchee 63-69); the convention makes the whole stretch one MainZone-Other band, not a paragraph start"},
+   {"op": "box-line", "line": 1, "x0": 3985, "y0": 740, "x1": 4300, "y1": 885,
+    "why": "line 1 is the printed folio '97'; its box (hpos 4050, width 35) sits between the two figures and its text reads only '9', so the 9 and the figure 7 are outside any line: a box round the whole folio"}
+ ],
+ "notes": [],
+ "questions": []
+}

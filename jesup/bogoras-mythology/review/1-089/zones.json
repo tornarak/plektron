@@ -1,0 +1,15 @@
+{
+  "ref": "1-089",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-089.xml",
+    "bands_sha256": "c344252182eef9ee7abdbdd27a200340da6213f335d471c3a6cc887965d7fcea",
+    "lines_sha256": "5f861c789d5748ebd47c988f323d9fa01ff8ede67e55bc6ab42a06046f121999"
+  },
+  "bands": 3,
+  "edits": [
+    {"op": "relabel", "band": 2, "label": "MainZone-Other", "why": "The page is a two-column stretch (1-066 to 1-125), and every two-column stretch is one MainZone-Other band, both columns together; band 2 holds the first rows in both columns and cannot be MainZone-Continued."},
+    {"op": "merge", "band": 3, "why": "The two-column stretch is one MainZone-Other band from its first row to its last however many paragraphs it has; band 3 is the rest of the same stretch and must join band 2."}
+  ],
+  "notes": [],
+  "questions": []
+}

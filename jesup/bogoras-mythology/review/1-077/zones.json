@@ -1,0 +1,9 @@
+{"ref": "1-077",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-077.xml", "bands_sha256": "64e75c85f66146807bb1f7d7b8e80304973f7a5f8e98632be339050cca48064e",
+              "lines_sha256": "97633287135e13c1b0cb65495631a62372f8c4423bcc948b6d8292a37a4d7218"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 3, "label": "MainZone-Other", "why": "Lines 3-72 are the whole two-column stretch (English left, Chukchee right, rows beside one another from 1300 to 5985); the book's convention makes a two-column stretch one MainZone-Other band, both columns together, however many paragraphs it has."}
+ ],
+ "notes": [],
+ "questions": []}

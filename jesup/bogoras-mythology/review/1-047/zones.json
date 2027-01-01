@@ -1,0 +1,30 @@
+{
+ "ref": "1-047",
+ "reviewed": {
+  "file": "mz/zones/chukchi-mythology-1-047.xml",
+  "bands_sha256": "9dc2af2092c97cbef99d59c57115beeee83ff8f2b51617c3f80c488c72394b1c",
+  "lines_sha256": "4ae466725e06461bb95a34248a83755d2a74287827ce69864cbc08fe665b04fa"
+ },
+ "bands": 23,
+ "edits": [
+  {"op": "absorb", "line": 17, "into": "below", "why": "line 17 is the first row of Chukchee under the full-width rule (hpos 822, y 2953-3102), part of the glossed passage; a row of Chukchee opens no band of its own."},
+  {"op": "merge", "band": 8, "why": "bands 8-22 are machine miscuts of the one glossed passage: on glossed pages the Chukchee under the rule with the small English under each word is one MainZone-Other band; line 27 'Qol' is an indented Chukchee row and opens no MainZone-P band."},
+  {"op": "merge", "band": 9, "why": "glossed pages: the English gloss rows under the Chukchee (lines 28-29) belong to the same MainZone-Other band as the Chukchee rows; a paragraph indent in Chukchee opens no band."},
+  {"op": "merge", "band": 10, "why": "glossed pages: line 30 is a row of English gloss inside the same glossed passage, not a separate MainZone-Other band."},
+  {"op": "merge", "band": 11, "why": "glossed pages: line 31 is a Chukchee row of the continuing glossed passage; one MainZone-Other band for the whole passage."},
+  {"op": "merge", "band": 12, "why": "glossed pages: lines 32-33 are English gloss rows of the same Chukchee row; no band break inside the gloss."},
+  {"op": "merge", "band": 13, "why": "glossed pages: lines 34-35 are Chukchee and English gloss of the same continuing passage; one MainZone-Other band."},
+  {"op": "merge", "band": 14, "why": "glossed pages: line 36 '(is suffering).' is a second gloss row of the Chukchee row at line 34, part of the one MainZone-Other band."},
+  {"op": "merge", "band": 15, "why": "glossed pages: line 37 is a Chukchee row of the continuing glossed passage; one MainZone-Other band."},
+  {"op": "merge", "band": 16, "why": "glossed pages: line 38 is the English gloss of the Chukchee row at line 37; same MainZone-Other band."},
+  {"op": "merge", "band": 17, "why": "glossed pages: lines 39-40 are the Chukchee row ending with the right-margin count 10 and its gloss, inside the one MainZone-Other band."},
+  {"op": "merge", "band": 18, "why": "glossed pages: line 41 is a Chukchee row (indented 'Qäti'i') of the continuing passage; an indented row opens no band."},
+  {"op": "merge", "band": 19, "why": "glossed pages: lines 42-43 are the English gloss row and the next Chukchee row of the same passage; one MainZone-Other band."},
+  {"op": "merge", "band": 20, "why": "glossed pages: line 44 is a gloss row of the Chukchee row at line 43, inside the same MainZone-Other band."},
+  {"op": "merge", "band": 21, "why": "glossed pages: line 45 'head' is a second gloss row under line 43, inside the same MainZone-Other band."},
+  {"op": "merge", "band": 22, "why": "glossed pages: lines 46-47 are the last Chukchee row and its English gloss of the continuing glossed passage; same MainZone-Other band."},
+  {"op": "merge", "band": 23, "why": "line 48 '(very far off)' (hpos 2730, width 403) is a second row of gloss under the Chukchee row at line 46, not a quire mark; no printer's signature or bracketed folio stands at the foot, so band 23 joins the MainZone-Other glossed band above."}
+ ],
+ "notes": [],
+ "questions": []
+}

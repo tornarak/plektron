@@ -1,0 +1,15 @@
+{"ref": "1-121",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-121.xml",
+              "bands_sha256": "7bddba3401b40e060f78aad6a2e3ee63bc9cddffdd822eb9d545dd9b537febf3",
+              "lines_sha256": "db6dd0ef2654a3c586258979665046f00fd7123283cef94cf5fb68e676fa865f"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other",
+    "why": "lines 2-26 are one two-column stretch (English left, Chukchee right of the rule); the text's convention makes a two-column stretch, even one running on from the page before, one MainZone-Other band of both columns together"},
+   {"op": "merge", "band": 3,
+    "why": "band 3 holds no line: it sits at y 2589-2648 over the bottom of the column rule and blank paper below the stretch, yet is labelled MainZone-P, whereas the type is a paragraph that begins on this page with an indented first line; it joins the stretch band above"},
+   {"op": "relabel", "band": 6, "label": "MainZone-Other",
+    "why": "lines 29-73 are the lower two-column stretch, English left and Chukchee right from the first row 'Once — of whom shall I speak' to the last; one MainZone-Other band per convention"}
+ ],
+ "notes": [],
+ "questions": []}

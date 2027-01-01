@@ -1,0 +1,10 @@
+{"ref": "1-136",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-136.xml", "bands_sha256": "1e5793508b8512b68549de7c8ae20e0121e33a5bc2289b60072053934cc80961",
+              "lines_sha256": "2a60505f1f29e9a629ced889787d1adda26c2b0db0c98cc385c5cbd916a271dc"},
+ "bands": 3,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other", "why": "Two-column stretch (1-129 to 1-139): English left, Chukchee right, a rule between them, from line 2 to line 81; the whole stretch is one MainZone-Other band, not a paragraph continuation."},
+   {"op": "merge", "band": 3, "why": "A two-column stretch is one MainZone-Other band, both columns together, from its first row to its last, however many paragraphs it has: band 3 (lines 6-81) is the rest of the same two-column stretch as band 2 (lines 2-5), and the paragraph indents at lines 6, 29, 48, 72 open no new band."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,10 @@
+{"ref": "1-186",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-186.xml", "bands_sha256": "8d093cbc05f3fc88478e9a4a6d15b4a0591b1d6a6b59d8e12269f25714fc4818",
+              "lines_sha256": "5bfa45e003e167bfa06b4e9a769bda64f9e6a1559588dec92be1956ae401b0b2"},
+ "bands": 4,
+ "edits": [
+   {"op": "add", "y0": 5714, "y1": 5906, "label": "MainZone-Other",
+    "why": "lines 41-42 are the attribution 'Told by Nuten'qeu... in the village of Uni'sak, at Indian Point, May, 1900.' set centred at the foot of the tale; a chapter title or an attribution such as 'Told by...' is a band of its own (conventions, 'A chapter title, or an attribution such as \"Told by...\", is a band of its own'), so MainZone-Other"}
+ ],
+ "notes": [],
+ "questions": []}

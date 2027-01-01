@@ -1,0 +1,22 @@
+{
+  "ref": "1-012",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-012.xml",
+    "bands_sha256": "2a27fd3c2e0acbdafada5ed63f60897706a9da994c18ec2f73e341b99903723c",
+    "lines_sha256": "9ad48383171a802566763c1db497c18ee0f0aabd9997b0607443f0f586263de4"
+  },
+  "bands": 12,
+  "edits": [
+    {"op": "relabel", "band": 5, "label": "MainZone-Other", "why": "line 17 opens the Chukchee under the full-width rule with its English gloss: on a glossed page the Chukchee and the small English under it are one MainZone-Other band from under the rule to the last row of gloss, not a paragraph band"},
+    {"op": "merge", "band": 6, "why": "line 21 is a row of gloss belonging to the same glossed passage as line 17; the passage is one MainZone-Other band, an indented Chukchee row opens no band"},
+    {"op": "merge", "band": 7, "why": "lines 22-24 are rows of the same glossed passage under the rule; one MainZone-Other band for the saying"},
+    {"op": "merge", "band": 8, "why": "line 25 is a gloss row of the same passage; the page's glossed section is one MainZone-Other band"},
+    {"op": "merge", "band": 9, "why": "lines 26-27 are gloss rows of the same passage; one MainZone-Other band despite the Chukchee line"},
+    {"op": "merge", "band": 10, "why": "lines 28-43 are Chukchee and gloss rows of the same passage; the glossed-page convention makes the whole passage one MainZone-Other band"},
+    {"op": "merge", "band": 11, "why": "line 44 is a Chukchee row of the same passage; no new band at a Chukchee row"},
+    {"op": "merge", "band": 12, "why": "lines 45-47 are the last gloss rows of the same passage under the rule; one MainZone-Other band to the last row"},
+    {"op": "absorb", "line": 20, "into": "above", "why": "line 20 is a printed row of English gloss under the Chukchee of line 19, set between bands 5 and 6; it belongs to the glossed passage's MainZone-Other band"}
+  ],
+  "notes": [],
+  "questions": []
+}

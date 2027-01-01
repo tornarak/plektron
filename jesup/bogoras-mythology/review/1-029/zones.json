@@ -1,0 +1,79 @@
+{
+ "ref": "1-029",
+ "reviewed": {
+  "file": "mz/zones/chukchi-mythology-1-029.xml",
+  "bands_sha256": "397aaf48ac3ba57cdeeae33e3157e7b74ba20baacf08150c3da07053bbc369e1",
+  "lines_sha256": "530f92c896715bae823e208ceea4bd5bd23ef2a12806b5a95e27c2c1884b3305"
+ },
+ "bands": 12,
+ "edits": [
+  {
+   "op": "split",
+   "line": 11,
+   "label": "MainZone-P",
+   "why": "line 11 (index 11, 'Then she cried.') is indented: its box starts at hpos 842 against the body margin 626-630, the same indent as lines 1 and 5, so it opens a new paragraph inside the paragraph band 3 (lines 5-16); the glossed-page convention makes English over the rule ordinary paragraphs, MainZone-P at each paragraph start."
+  },
+  {
+   "op": "merge",
+   "band": 5,
+   "why": "band 5 (line 22, Chukchee row 'E'nmen g'ithe'pu lo'lo...') is labelled MainZone-P but is a row of the interlinear glossed text; the glossed-page convention makes the Chukchee under the rule and the small English under it one MainZone-Other band, an indented Chukchee row opening no band, so it joins band 4 above."
+  },
+  {
+   "op": "merge",
+   "band": 6,
+   "why": "band 6 (lines 23-25) is gloss rows and gloss under lines 22, 24 ('Then from the lake a penis...', 'and so they killed it.'); part of the same one MainZone-Other glossed band, joins the band above."
+  },
+  {
+   "op": "merge",
+   "band": 7,
+   "why": "band 7 (line 26, Chukchee row ending '5') is labelled MainZone-P but is a row of the glossed text; the glossed-page convention makes the whole stretch one MainZone-Other band, joins band above."
+  },
+  {
+   "op": "merge",
+   "band": 8,
+   "why": "band 8 (lines 27-37) is gloss rows and Chukchee rows of the same glossed passage; one MainZone-Other band from under the rule to the last row of gloss, joins band above."
+  },
+  {
+   "op": "merge",
+   "band": 9,
+   "why": "band 9 (lines 38-39) is the gloss under Chukchee line 37 (index 37); part of the same one MainZone-Other glossed band, joins band above."
+  },
+  {
+   "op": "merge",
+   "band": 10,
+   "why": "band 10 (lines 40-44) is labelled MainZone-P but holds Chukchee line 'G'ik, neqe'm...' and its gloss rows, not English body text; part of the same one MainZone-Other glossed band, joins band above."
+  },
+  {
+   "op": "absorb",
+   "line": 21,
+   "into": "above",
+   "why": "line 21 ('with the wife to the lake they went...') is the row of English gloss under Chukchee line 20, left in no band between bands 4 and 5; the glossed-page convention puts the gloss under the rule in the same MainZone-Other band."
+  },
+  {
+   "op": "absorb",
+   "line": 45,
+   "into": "above",
+   "why": "line 45 ('she came she could not To-morrow...') is a row of English gloss under Chukchee line 44, left in no band below band 10; it belongs to the one MainZone-Other glossed band (from under the rule to the last row of gloss)."
+  },
+  {
+   "op": "absorb",
+   "line": 46,
+   "into": "above",
+   "why": "line 46 ('home, (do anything). country went,') is the second gloss row under Chukchee line 44 (each printed row is one line, a second row of gloss a line of its own); it belongs to the same MainZone-Other glossed band."
+  },
+  {
+   "op": "add",
+   "y0": 5862,
+   "y1": 5969,
+   "label": "MainZone-Other",
+   "why": "line 47 ('Told by Qo'tirg'in, a Maritime Chukchee man, in the village Mi'sqan, in March, 1901.') is the tale's attribution, left in no band; the conventions make 'Told by...' a band of its own (MainZone-Other), standing between the glossed stretch and the sheet signature. Its printed box (5859-5984) overlaps line 46's box by 19 px above and the empty QuireMarksZone at 5953 by 31 px, both past the gate's 16 px tolerance, so the band is set to the nearest extent that holds line 47's centre (5922) without exceeding it."
+  },
+  {
+   "op": "merge",
+   "band": 12,
+   "why": "the machine's band 11 is bare paper over the signature: one band"
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

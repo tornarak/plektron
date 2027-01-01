@@ -1,0 +1,17 @@
+{"ref": "1-116",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-116.xml",
+              "bands_sha256": "8a32d80be121eabde65307c7c4bc43e6557c6e916e60b4873246546112242c8e",
+              "lines_sha256": "695fd384a772e42c2ac8faf2f9dfd8f27d0f2bc984281479e7bc062052a3cbba"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other",
+    "why": "1-116 is in the two-column stretch (1-066 to 1-125): English on the left, Chukchee on the right, and the whole stretch from its first row to its last is one MainZone-Other band however many paragraphs it has, so the body band is not MainZone-Continued."},
+   {"op": "merge", "band": 3,
+    "why": "Two-column stretch is one MainZone-Other band from first row (line 2, y 943) to last (line 82, y 5988); the paragraph break at line 6 ends nothing. Merging into the MainZone-Other band above."},
+   {"op": "merge", "band": 4,
+    "why": "Band holds only line 17 (right column, row beside the left column's white gap); a white gap in one column ends nothing, so it joins the single two-column MainZone-Other band."},
+   {"op": "merge", "band": 5,
+    "why": "Remainder of the same two-column rows (lines 18-82) through the last row of the page; one MainZone-Other band for the whole stretch."}
+ ],
+ "notes": [],
+ "questions": []}

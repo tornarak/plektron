@@ -1,0 +1,20 @@
+{
+  "ref": "1-187",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-187.xml",
+    "bands_sha256": "236b291e416cb5a12cb66b1d1ced4e0859772b86802a82d68e7cd802865c9ecc",
+    "lines_sha256": "20fc0b791ebc6592f676c755bec0c6de6cb1843a1f16259fcef1cf253443ad6b"
+  },
+  "bands": 6,
+  "edits": [
+    {
+      "op": "add",
+      "y0": 5577,
+      "y1": 5659,
+      "label": "MainZone-Other",
+      "why": "Line 40, 'Told by Paña'nto, a Maritime Chukchee man, at Mariinsky Post, October, 1900.' (printed y0 5557, y1 5659) is an attribution set in under the tale's end; the conventions make a 'Told by…' attribution a band of its own, not body text, and it currently lies in no band. Its top is set at band 5's boundary 5577 so the new band abuts the body band as bands 3-5 abut one another, avoiding the 20 px overlap the check refuses."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

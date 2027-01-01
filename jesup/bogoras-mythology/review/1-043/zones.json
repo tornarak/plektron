@@ -1,0 +1,22 @@
+{"ref": "1-043",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-043.xml",
+              "bands_sha256": "338ba49faef74c3a4c45c908a6ebfb3fc8b35fa5e85ae753d1dd3bf983f68879",
+              "lines_sha256": "6fbd83e653ef5169595fcd27c47885eb18899f02e1de40b4488f592a99ac1a1b"},
+ "bands": 19,
+ "edits": [
+   {"op": "merge", "band": 7, "why": "glossed-page convention: the Chukchee under the full-width rule and the small English gloss under its words are one MainZone-Other band; line 18 is a row of that song, not a paragraph start"},
+   {"op": "merge", "band": 8, "why": "glossed-page convention: one MainZone-Other band from under the rule to the last row of gloss; line 19 is a gloss row of the same song"},
+   {"op": "merge", "band": 9, "why": "glossed-page convention: one MainZone-Other band for the song; line 20 is a Chukchee row of the same band"},
+   {"op": "merge", "band": 10, "why": "glossed-page convention: one MainZone-Other band for the song; lines 21-23 are gloss and Chukchee rows of the same band"},
+   {"op": "merge", "band": 11, "why": "glossed-page convention: one MainZone-Other band for the song; lines 24-26 are second gloss rows and Chukchee rows of the same band"},
+   {"op": "merge", "band": 12, "why": "glossed-page convention: one MainZone-Other band for the song; lines 27-29 are gloss and Chukchee rows of the same band"},
+   {"op": "merge", "band": 13, "why": "glossed-page convention: one MainZone-Other band for the song; line 30 is a Chukchee row of the same band"},
+   {"op": "merge", "band": 14, "why": "glossed-page convention: one MainZone-Other band for the song; lines 31-35 are gloss and Chukchee rows of the same band"},
+   {"op": "merge", "band": 15, "why": "glossed-page convention: one MainZone-Other band for the song; lines 36-39 are second gloss rows and Chukchee rows of the same band"},
+   {"op": "merge", "band": 16, "why": "glossed-page convention: one MainZone-Other band for the song; lines 40-41 are Chukchee and gloss rows of the same band"},
+   {"op": "merge", "band": 17, "why": "glossed-page convention: one MainZone-Other band for the song; line 42 is a Chukchee row of the same band"},
+   {"op": "merge", "band": 18, "why": "glossed-page convention: one MainZone-Other band for the song; lines 43-44 are gloss and Chukchee rows of the same band"},
+   {"op": "absorb", "line": 45, "into": "above", "why": "line 45 is the small English gloss under the last Chukchee row (line 44), the final row of the one MainZone-Other gloss band; the machine left it unbanded"}
+ ],
+ "notes": [],
+ "questions": []}

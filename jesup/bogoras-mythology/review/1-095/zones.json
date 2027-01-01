@@ -1,0 +1,13 @@
+{"ref": "1-095",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-095.xml",
+              "bands_sha256": "5d98b21f55639f780610f9910c85c22538af97bea971e4e1a67b60a272629e1a",
+              "lines_sha256": "2bbc2958981f0c6baa9df8730169ae6324b6ae273e6392421fbdd2e0cd937175"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other",
+    "why": "lines 2-5 are the first rows of the English/Chukchee two-column stretch (lines 2,3 left; 4,5 right, hpos 629 vs 2432), which the book zones as one MainZone-Other band, not a paragraph continuation"},
+   {"op": "merge", "band": 3,
+    "why": "band 3 (lines 6-74) is the continuation of the same two-column stretch down to its last row; 1-066 to 1-125 conventions make one MainZone-Other band of the whole stretch, so it joins band 2"}
+ ],
+ "notes": [],
+ "questions": []}

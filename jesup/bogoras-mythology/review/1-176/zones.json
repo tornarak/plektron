@@ -1,0 +1,11 @@
+{"ref": "1-176",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-176.xml",
+              "bands_sha256": "a063aaba6050286fdc88d3883a86c2951ab38f9fbb52eae9010ac24bb653c58b",
+              "lines_sha256": "a37cec75abbd8860674871ccaf47cf05915abefb5ac18267f94193cd1359921d"},
+ "bands": 3,
+ "edits": [
+   {"op": "split", "line": 36, "label": "MainZone-P",
+    "why": "line 36 'When he was quite near…' starts at hpos 1132 against the margin at 908 (~224 px in): a new paragraph opening inside band 3, whose lines 16-35 belong to the paragraph opened at line 16"}
+ ],
+ "notes": [],
+ "questions": []}

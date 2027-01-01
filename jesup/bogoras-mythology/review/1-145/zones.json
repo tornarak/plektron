@@ -1,0 +1,15 @@
+{"ref": "1-145",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-145.xml",
+              "bands_sha256": "121302e4a61ddd1c6d28881c855660471f50af903be7d8a827c7f0d7daca8fb1",
+              "lines_sha256": "51c9ca4f7ef9d9996957358fc72b9644856275a9bc73c1f0c9751e7ba54a8440"},
+ "bands": 9,
+ "edits": [
+   {"op": "relabel", "band": 5, "label": "MainZone-Other",
+    "why": "lines 22-35 are the Chukchee song/saying with the small English gloss under each word (line 22 Chukchee, line 23 gloss, etc.); the glossed-page convention makes the Chukchee and its interlinear gloss one MainZone-Other band, not MainZone-P"},
+   {"op": "merge", "band": 6,
+    "why": "lines 23-34 continue the same glossed song; the English under each Chukchee word is part of the one MainZone-Other band, so band 6 joins band 5"},
+   {"op": "merge", "band": 7,
+    "why": "line 35 ('I finished, I finished.') is the last row of gloss under line 34, ending the same song's one MainZone-Other band"}
+ ],
+ "notes": [],
+ "questions": []}

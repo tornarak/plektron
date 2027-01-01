@@ -1,0 +1,20 @@
+{"ref": "1-014",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-014.xml", "bands_sha256": "c8b82d4d605e9326f4b36166359a337e0b78e181c47f0a74498154f2fac13338",
+              "lines_sha256": "4a46d3e2ce67196bf4b777af7038d13b814c8828c522279802442e3b8ada736c"},
+ "bands": 15,
+ "edits": [
+   {"op": "merge", "band": 6, "why": "glossed passage: the Chukchee row and its English gloss are one MainZone-Other band under the rule (convention: glossed pages)"},
+   {"op": "merge", "band": 7, "why": "glossed passage: one MainZone-Other band from under the rule to the last row of gloss"},
+   {"op": "merge", "band": 8, "why": "glossed passage: one MainZone-Other band under the rule"},
+   {"op": "merge", "band": 9, "why": "glossed passage: one MainZone-Other band under the rule"},
+   {"op": "merge", "band": 10, "why": "glossed passage: one MainZone-Other band under the rule"},
+   {"op": "merge", "band": 11, "why": "glossed passage: one MainZone-Other band under the rule"},
+   {"op": "merge", "band": 12, "why": "glossed passage: one MainZone-Other band under the rule"},
+   {"op": "merge", "band": 13, "why": "glossed passage: one MainZone-Other band under the rule"},
+   {"op": "merge", "band": 14, "why": "glossed passage: one MainZone-Other band under the rule"},
+   {"op": "merge", "band": 15, "why": "glossed passage: one MainZone-Other band under the rule"},
+   {"op": "absorb", "line": 18, "into": "above", "why": "line 18 is the English gloss under Chukchee row 17, part of the same MainZone-Other band"},
+   {"op": "absorb", "line": 35, "into": "above", "why": "line 35 is the English gloss under Chukchee row 34, part of the same MainZone-Other band"}
+ ],
+ "notes": [],
+ "questions": []}

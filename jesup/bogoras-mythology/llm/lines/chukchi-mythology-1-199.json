@@ -1,0 +1,3 @@
+{"page": [5100, 7050], "fixes": [
+  {"op": "box", "line": [3881, 744, 3932, 849], "to": [3870, 740, 4045, 855], "note": "line 1's box (x 3881-3932) holds only the old-style '1' of the printed folio 197; the '97' is the unlined ink at x 3944-4025, y 775-847, part of the page number the RunningTitleZone description prints whole on the head line. One box round the whole of it, edges on bare paper.", "by": "model:deepseek-v4p1-flash-1214"}
+]}

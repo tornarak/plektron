@@ -1,0 +1,64 @@
+{
+  "ref": "1-126",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-126.xml",
+    "bands_sha256": "530b56a82682d9a34f961b496d37f04f58020eebaa0c7d6c5464b6b783711ee5",
+    "lines_sha256": "8047ec4a90d33f83b35076780af3e1479a7274bd7a3f30aee9817bfbeafe4a15"
+  },
+  "bands": 16,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 5,
+      "label": "MainZone-Other",
+      "why": "Glossed-page convention (1-126 to 1-129): the Chukchee under the full-width rule and the small English under each of its words are one MainZone-Other band. Line 13 is the first Chukchee row under the rule, not a prose paragraph start, so band 5 cannot be MainZone-P."
+    },
+    {
+      "op": "merge",
+      "band": 6,
+      "why": "Glossed-page convention: one band for the song, Chukchee rows and their interlinear glosses together. Lines 14-20 are gloss and Chukchee rows of the same incantation under the rule as line 13."
+    },
+    {
+      "op": "merge",
+      "band": 7,
+      "why": "Glossed-page convention: lines 21-22 are the gloss belonging to the Chukchee row at line 20, in the same band from under the rule."
+    },
+    {
+      "op": "merge",
+      "band": 8,
+      "why": "Glossed-page convention: lines 23-25 are the Chukchee row and gloss (with margin count 5) of the same incantation; they form no separate band."
+    },
+    {
+      "op": "merge",
+      "band": 9,
+      "why": "Glossed-page convention: line 26 is the next Chukchee row of the same incantation, not a paragraph start."
+    },
+    {
+      "op": "merge",
+      "band": 10,
+      "why": "Glossed-page convention: lines 27-28 are the gloss under Chukchee row 26, in the same band."
+    },
+    {
+      "op": "merge",
+      "band": 11,
+      "why": "Glossed-page convention: lines 29-30 are Chukchee row and gloss of the same incantation."
+    },
+    {
+      "op": "merge",
+      "band": 12,
+      "why": "Glossed-page convention: line 31 is the continuation gloss of line 30, in the same band."
+    },
+    {
+      "op": "merge",
+      "band": 13,
+      "why": "Glossed-page convention: line 32 is the next Chukchee row of the same incantation."
+    },
+    {
+      "op": "merge",
+      "band": 14,
+      "why": "Glossed-page convention: lines 33-39 are the remaining gloss and Chukchee rows of the same incantation down to the last row of gloss on the page."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

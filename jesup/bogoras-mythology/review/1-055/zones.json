@@ -1,0 +1,41 @@
+{
+  "ref": "1-055",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-055.xml",
+    "bands_sha256": "e961c945aebff342fb178cc75010964a32cc110c87dbb27ced4f5b425537ac90",
+    "lines_sha256": "3f4b3d9a08347b3fa509174ccaae411dbd5dc06d8e8bfbfa8b20e507109d0636"
+  },
+  "bands": 17,
+  "edits": [
+    {"op": "relabel", "band": 4, "label": "MainZone-Other",
+     "why": "line 9 is the first wide-Chukchee row of the glossed passage (hpos 599, flush) under the rule: the Chukchee under the rule and the small English gloss under it are one MainZone-Other band, not a paragraph"},
+    {"op": "merge", "band": 5,
+     "why": "lines 12-13 ('mĭnɪˊntɪn.' and its gloss 'should we act?\"') are Chukchee and gloss rows of the same glossed passage as line 9; the passage is one MainZone-Other band"},
+    {"op": "merge", "band": 6,
+     "why": "line 14 is an indented Chukchee row ('Napêˊlaaᵋn.', hpos 822); an indented row of Chukchee opens no band, it belongs to the glossed passage band"},
+    {"op": "merge", "band": 7,
+     "why": "line 15 is the small-English gloss row under Chukchee row 14, part of the same glossed passage band"},
+    {"op": "merge", "band": 8,
+     "why": "lines 16-17 (second gloss row 'trance-side so,' and the next Chukchee row) continue the same glossed passage; one band from under the rule to the last row of gloss"},
+    {"op": "merge", "band": 9,
+     "why": "lines 18-19 (gloss row and next Chukchee row) continue the same glossed passage band"},
+    {"op": "merge", "band": 10,
+     "why": "line 20 is the gloss row under Chukchee row 19, part of the same glossed passage band"},
+    {"op": "merge", "band": 11,
+     "why": "lines 21-24 (second gloss rows and Chukchee rows) continue the same glossed passage band"},
+    {"op": "merge", "band": 12,
+     "why": "lines 25-27 ('room,', 'Plägiˊ.', 'The end.') are the last gloss rows of the same glossed passage; the passage is one band from under the rule to the last row of gloss (line 28 to be split off)"},
+    {"op": "split", "line": 28, "label": "MainZone-Other",
+     "why": "line 28 'Told by Aqaˊñña, a Maritime Chukchee woman, at Mariinsky Post, October, 1900.' is the tale's attribution, a band of its own, not a gloss row"},
+    {"op": "absorb", "line": 10, "into": "above",
+     "why": "line 10 is the small-English gloss row under Chukchee row 9; loose between bands, it belongs to the glossed passage band"},
+    {"op": "absorb", "line": 11, "into": "above",
+     "why": "line 11 'reached.' is a second row of gloss under line 9, its own printed line; loose between bands, it belongs to the glossed passage band"},
+    {"op": "merge", "band": 16,
+     "why": "lines 39-43 (gloss rows and Chukchee row under the rule) are the continuation of the glossed passage begun at line 35; both bands are MainZone-Other and one band covers lines 35-43"},
+    {"op": "absorb", "line": 38, "into": "above",
+     "why": "line 38 is the wide-Chukchee row 'ɪnpɪnaˊchêên ᴇʟɪˊg̣înên yoroˊñɪ...' inside the glossed passage under the rule; its centre fell just outside the band, it belongs to the passage band"}
+  ],
+  "notes": [],
+  "questions": []
+}

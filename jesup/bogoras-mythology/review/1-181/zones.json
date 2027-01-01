@@ -1,0 +1,12 @@
+{"ref": "1-181",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-181.xml",
+              "bands_sha256": "12e3f4c42bd7ac70b497c2b5f82734a27c62903216b25d76001ef84f8848cd18",
+              "lines_sha256": "f63f7c0b308e24e5c1cd22fccbdf1d4767fab6176eab5a3e4e28da0ec8ed536a"},
+ "bands": 9,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "line 7 starts at hpos 622, flush with the left margin (cf. lines 2-6 at 618-622), and reads on from line 6 'the paddlers / were frightened!'; it opens no paragraph, so it is no MainZone-P and joins the band above (lines 2-6, MainZone-Continued, the paragraph begun on the previous page)."},
+   {"op": "merge", "band": 4, "why": "line 8 starts at hpos 630, flush, continuing 'you are the cause of the delay. Paddle on.' from line 7; it opens no paragraph, so MainZone-P contradicts the scan and it joins the band above."},
+   {"op": "merge", "band": 5, "why": "lines 9-10 ('with his wife... breast.') are at hpos 630, flush, and finish the same paragraph as lines 2-8; a band cut in the middle of a paragraph merges into the one above rather than standing as a second MainZone-Continued band."}
+ ],
+ "notes": [],
+ "questions": []}

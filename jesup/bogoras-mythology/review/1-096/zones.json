@@ -1,0 +1,10 @@
+{"ref": "1-096",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-096.xml", "bands_sha256": "b706b29a7cbef30a5356d563783046a0e64bf9c81ef2b92f1f3e18358be4d10a",
+              "lines_sha256": "1133563c400626132e63708b2969c0471a615de4db29359c0da85b6832044d27"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other", "why": "page 1-096 lies in the two-column stretch (1-066 to 1-125): both columns together are one MainZone-Other band, not a paragraph continuation"},
+   {"op": "merge", "band": 3, "why": "same two-column stretch continues from line 8 to line 79, however many paragraphs it has; the short white gap after line 7 (left column's paragraph ending) ends nothing"}
+ ],
+ "notes": [],
+ "questions": []}

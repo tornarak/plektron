@@ -1,0 +1,23 @@
+{"ref": "1-032",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-032.xml",
+              "bands_sha256": "0fef31775a16edbf688af256bebbedc44b6056120da1530e0d0ca455dae8ca02",
+              "lines_sha256": "0ce55ef9330b13812c3b0f6c23890db25ced820edc35410dcd32ce6a76c9225f"},
+ "bands": 11,
+ "edits": [
+   {"op": "merge", "band": 7,
+    "why": "lines 29-36 are Chukchee under the rule with their gloss rows (lines 30, 32, 34, 36), not a paragraph: on a glossed page the Chukchee and its interlinear English are one MainZone-Other band under the rule, and an indented row of Chukchee opens no band"},
+   {"op": "merge", "band": 8,
+    "why": "line 37 is a Chukchee row with its gloss on line 38, part of the same glossed stretch under the rule (one MainZone-Other band), not a MainZone-P"},
+   {"op": "merge", "band": 9,
+    "why": "lines 38-40 are the gloss and next Chukchee row of the same glossed stretch under the rule: one MainZone-Other band, indented Chukchee rows open none"},
+   {"op": "merge", "band": 10,
+    "why": "lines 41-44 are the continuation gloss row and next Chukchee row of the same glossed stretch under the rule: one MainZone-Other band"},
+   {"op": "merge", "band": 11,
+    "why": "line 45 is a gloss row under the Chukchee of line 44, part of the same MainZone-Other glossed band, not a paragraph"},
+   {"op": "absorb", "line": 28, "into": "above",
+    "why": "line 28 'I do them.' is the gloss row of the Chukchee row on line 27, so it belongs in the glossed band under the rule"},
+   {"op": "absorb", "line": 46, "into": "above",
+    "why": "line 46 'look, — 3 river-bank' is the second printed gloss row under the Chukchee of line 44 (each printed row is one line), so it belongs in the glossed band"}
+ ],
+ "notes": [],
+ "questions": []}

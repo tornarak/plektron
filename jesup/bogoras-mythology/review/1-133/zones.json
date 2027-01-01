@@ -1,0 +1,39 @@
+{
+  "ref": "1-133",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-133.xml",
+    "bands_sha256": "fdfab7d3fe48c475fcffdf03e5d6aa93d87b1704eb9f1b2ea71a2cba7a7154d3",
+    "lines_sha256": "134a71d12388f41ba8d152e96b49a14682b52950e5ea3dbf7cf559ef3233fe40"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Other",
+      "why": "Lines 2-14 are the top of a two-column English/Chukchee stretch (page 1-133 lies in 1-129 to 1-139); the book's two-column convention makes the stretch one MainZone-Other band, not MainZone-Continued."
+    },
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "Band 3 (lines 15-66) continues the same two-column stretch as band 2 with no interruption, and the convention makes both columns from first row to last one MainZone-Other band."
+    },
+    {
+      "op": "relabel",
+      "band": 4,
+      "label": "MainZone-Other",
+      "why": "Line 67 is the 'Told by Ke'ulin...' attribution running across both columns below the stretch; the convention makes such an attribution a MainZone-Other band of its own, not a QuireMarksZone publisher mark."
+    },
+    {
+      "op": "box-line",
+      "line": 1,
+      "x0": 3985,
+      "y0": 748,
+      "x1": 4138,
+      "y1": 856,
+      "why": "Line 1 covers only the first digit '1' of the printed folio 131; the '31' is the unlined ink at 4050-4130, so the box must enclose the whole folio line."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

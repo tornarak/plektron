@@ -1,0 +1,19 @@
+{"ref": "1-010",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-010.xml",
+              "bands_sha256": "b4925515fa9e637484ac10b1d4a5595c1b0bfaeb82383b15b56fb3d79ff7be0f",
+              "lines_sha256": "ef1015ba7f08d174ab02857f4876cd81d5ddd763509561045ed2f83338024e28"},
+ "bands": 12,
+ "edits": [
+   {"op": "relabel", "band": 5, "label": "MainZone-Other", "why": "line 17 is the Chukchee under the full-width rule (rule visible above it, zoom 17@0), not an English paragraph: on a glossed page the Chukchee under the rule and the small English gloss under its words are one MainZone-Other band, so MainZone-P contradicts the convention."},
+   {"op": "merge", "band": 6, "why": "line 19 is the next Chukchee row of the same glossed block; the gloss row line 18 between it and band 5 is part of that block, and the glossed-page convention makes the whole Chukchee-plus-gloss block one MainZone-Other band."},
+   {"op": "merge", "band": 7, "why": "lines 20-25 are rows of the same Chukchee-plus-gloss block under the rule; band 7 was split off only by the machine's paragraph grouping, and its indented Chukchee row at line 23 opens no band, so it joins the band above."},
+   {"op": "merge", "band": 8, "why": "lines 26-39 are rows of the same Chukchee-plus-gloss block under the single rule; one band runs from under the rule to the last row of gloss, so this stretch joins the band above."},
+   {"op": "merge", "band": 9, "why": "lines 40-41 (gloss continuation and next Chukchee row) are rows of the same glossed block; merging into the band above keeps the whole block one MainZone-Other band."},
+   {"op": "merge", "band": 10, "why": "line 42 is a Chukchee row of the same block, not a paragraph start; the machine split it off as MainZone-P, which the glossed-page convention contradicts."},
+   {"op": "merge", "band": 11, "why": "lines 44-47 are further rows of the same Chukchee-plus-gloss block, including the indented Chukchee row at line 46 which opens no band; they join the band above."},
+   {"op": "merge", "band": 12, "why": "line 48 is the second row of gloss ('of sea-ice it.') under line 47, not a publisher's mark, so QuireMarksZone contradicts the scan (zoom 48 shows no mark at the foot); merged into the MainZone-Other block above it takes that band's label."},
+   {"op": "absorb", "line": 18, "into": "above", "why": "line 18 ('men. Shaman they bound, ...') is a printed gloss row lying in no band between line 17 and line 19; it belongs to the same Chukchee-plus-gloss MainZone-Other block."},
+   {"op": "absorb", "line": 43, "into": "above", "why": "line 43 ('plunging.') is a printed gloss row lying in no band between line 42 and line 44; it belongs to the same Chukchee-plus-gloss MainZone-Other block."}
+ ],
+ "notes": [],
+ "questions": []}

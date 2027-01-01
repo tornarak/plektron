@@ -1,0 +1,10 @@
+{"ref": "1-120",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-120.xml", "bands_sha256": "d282664454879923dd680b6c228b8477e5f7ef774030ea183cb2076891873c8b",
+              "lines_sha256": "566d68b8a714e85e2f821486a512884590b52eeb364cc5482a846dfb05614fac"},
+ "bands": 3,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other", "why": "The page is a two-column stretch (English left, Chukchee right, rule between, 1-120 lies in 1-066 to 1-125); the conventions make a two-column stretch one MainZone-Other band, not MainZone-Continued."},
+   {"op": "merge", "band": 3, "why": "Line 21 opens a new English paragraph, but a white gap or paragraph start in one column ends nothing: lines 2-72 run as the same two-column stretch, one MainZone-Other band from its first row (line 2) to its last (line 72), however many paragraphs it has."}
+ ],
+ "notes": [],
+ "questions": []}

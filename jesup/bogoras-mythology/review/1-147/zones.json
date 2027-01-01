@@ -1,0 +1,62 @@
+{
+  "ref": "1-147",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-147.xml",
+    "bands_sha256": "3c462f1603e1bc57c1ab57df73465aaa99402b36b5e8491ac5caef3de6c8e5b4",
+    "lines_sha256": "c6cfbc71b8eed7f3eb68b21162b857706d5b3492287a7eabc4431d17615534f3"
+  },
+  "bands": 7,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Other",
+      "why": "Glossed page (1-140 to 1-151): the Chukchee rows (lines 1, 2) with the small English gloss under them (line 3) are one MainZone-Other band, not a paragraph continuation."
+    },
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "The machine's boundary between line 2 and line 3 cuts item 1's Chukchee rows from their gloss row (line 3, small type under each word); the glossed-page convention makes them one MainZone-Other band."
+    },
+    {
+      "op": "merge",
+      "band": 4,
+      "why": "Line 12 is the gloss of item 3's Chukchee rows (lines 10, 11); machine cut it into a band of its own, contrary to the glossed-page convention."
+    },
+    {
+      "op": "merge",
+      "band": 5,
+      "why": "Line 13 ('deer-buck') is the wrapped end of line 12's gloss row of item 3; same band as its Chukchee rows."
+    },
+    {
+      "op": "merge",
+      "band": 6,
+      "why": "Lines 17, 18 are the wrapped gloss row of item 4 (after lines 14, 15, 16); same band as its Chukchee rows."
+    },
+    {
+      "op": "split",
+      "line": 4,
+      "label": "MainZone-Other",
+      "why": "Line 4 opens with the item number '2.' at the left margin (hpos 599): a new song/saying begins, and the convention gives one MainZone-Other band per song or saying."
+    },
+    {
+      "op": "split",
+      "line": 10,
+      "label": "MainZone-Other",
+      "why": "Line 10 opens with the item number '3.' (hpos 607): a new song/saying begins, one MainZone-Other band of its own."
+    },
+    {
+      "op": "split",
+      "line": 14,
+      "label": "MainZone-Other",
+      "why": "Line 14 opens with the item number '4.' (hpos 603): a new song/saying begins, one MainZone-Other band of its own."
+    },
+    {
+      "op": "drop-line",
+      "line": 18,
+      "why": "Line 18's box (x 1127-1194, y 2805-2885, text 'ig') lies inside line 17's box (x 1092-3509, y 2773-2882, 'pigiving ceremoniall'), which already covers the whole printed row: a second box over one printed line, dropped."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

@@ -1,0 +1,4 @@
+{"page": [5100, 7050], "fixes": [
+  {"op": "drop", "line": [951, 736, 1128, 857], "note": "Line 0 ('176') is a second number on that same printed head line, now boxed whole by line 1.", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [2040, 736, 3356, 834], "to": [900, 710, 3400, 875], "note": "The folio '176' (line 0, vpos 736, hpos 951-1128) and 'BOGORAS, CHUKCHEE TALES.' (line 1, vpos 736, hpos 2040-3356) stand on one printed head line: the RunningTitleZone description says the head line is one line with the printed folio included. Line 1's box round the whole head line, edges on bare paper.", "by": "model:deepseek-v4p1-flash-1214"}
+]}

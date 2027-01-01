@@ -1,0 +1,24 @@
+{
+ "ref": "1-091",
+ "reviewed": {
+  "file": "mz/zones/chukchi-mythology-1-091.xml",
+  "bands_sha256": "eef53dfdbb6c8d0bf5c27d03db66781e22027ad0bb9a534f55e6794f922baaef",
+  "lines_sha256": "e8d14dc3e62138986228600a0f00e4ca28636d78cb71bc8414bef5d295e2c72b"
+ },
+ "bands": 3,
+ "edits": [
+  {
+   "op": "relabel",
+   "band": 2,
+   "label": "MainZone-Other",
+   "why": "Lines 2-11 are the opening rows of the page's two-column English/Chukchee stretch (English left, Chukchee right), running on from the previous page; a two-column stretch is MainZone-Other, not MainZone-Continued. The paragraph start at line 12 does not end the stretch."
+  },
+  {
+   "op": "merge",
+   "band": 3,
+   "why": "Line 12 ('The next morning they awoke, and', indented ~113 px) opens a new paragraph inside the same continuous two-column stretch, and the convention makes the whole stretch from first row to last one MainZone-Other band. Band 3 must join band 2, not stand as a separate MainZone-P band."
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

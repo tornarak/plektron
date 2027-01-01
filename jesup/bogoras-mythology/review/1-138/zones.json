@@ -1,0 +1,15 @@
+{"ref": "1-138",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-138.xml",
+              "bands_sha256": "cde382dbfb26697f287c6c72c90d0852e7a001a8f504074487897c9f9be7e34a",
+              "lines_sha256": "6c2ecedc3b9a0efd0a72e2db3ca2db4d6024bdbdfba9b5cd804fd48b2dee3aa6"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other",
+    "why": "lines 2-35 are an English/Chukchee two-column stretch with the rule between them, each row its own line (2-7, 8-11, 12-25, 26-35) and blank gaps in one column ending nothing; the Chukchee conventions make a two-column stretch one MainZone-Other band, not MainZone-P"},
+   {"op": "relabel", "band": 4, "label": "MainZone-Other",
+    "why": "lines 37-38 are the tale title '10. Incantation (used by) a Woman rejected by her Husband and Jealous of her Rival (...)', run across both columns; a tale's title standing between two stretches is a MainZone-Other band of its own"},
+   {"op": "relabel", "band": 5, "label": "MainZone-Other",
+    "why": "lines 39-67 are the second English/Chukchee two-column stretch, rows 39-44, 45-49, 50-58, 59-67; a two-column stretch is one MainZone-Other band"}
+ ],
+ "notes": [],
+ "questions": []}

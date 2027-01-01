@@ -1,0 +1,4 @@
+{"page": [5100, 7050], "fixes": [
+  {"op": "drop", "line": [2792, 5991, 2846, 6103], "note": "line 47 ('8]', x 2792-2846) is a second box over the same printed line, the folio '[138]' now boxed whole by line 46; two boxes on one printed line, the second dropped", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [2628, 5969, 2824, 6117], "to": [2620, 5960, 2926, 6125], "note": "line 46 boxed the folio only from x 2628 to 2824; its closing bracket (x 2824-2846, the end the machine read again as line 47) lay in no line, and ink runs on to x 2903: one box round the whole '[138]', left edge in the bare run 2620-2646 and right edge in the bare run 2903-2950", "by": "model:deepseek-v4p1-flash-1214"}
+]}

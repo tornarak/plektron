@@ -1,0 +1,9 @@
+{"ref": "1-172",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-172.xml", "bands_sha256": "5fd0057e4865929265474f6d22704749ca10952901d8bfc3daa7b773fbe17969",
+              "lines_sha256": "48a7a316a80d4e943afc50d28aeb707e98499fc7d5c201be7d36b9e877687b3a"},
+ "bands": 8,
+ "edits": [
+   {"op": "merge", "band": 4, "why": "line 17 (hpos 963) is flush and continues the sentence from line 16 ('they were / really her daughters'); it opens no paragraph, so it cannot be a new MainZone-P band — it joins the MainZone-P band above (band 3, lines 6-27). Only line 6 is indented (hpos 1186); line 12 (hpos 975) is flush too."}
+ ],
+ "notes": [],
+ "questions": []}

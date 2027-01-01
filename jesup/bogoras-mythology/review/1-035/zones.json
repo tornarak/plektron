@@ -1,0 +1,82 @@
+{
+ "ref": "1-035",
+ "reviewed": {
+  "file": "mz/zones/chukchi-mythology-1-035.xml",
+  "bands_sha256": "bec82bbabf0f3508d979e84014b1b323da876996129dedf2ad930b0cd947bdfe",
+  "lines_sha256": "37a6f142141e040d7181c3092482165ece939a08254d8a62e1358724c15b2c44"
+ },
+ "bands": 18,
+ "edits": [
+  {
+   "op": "merge",
+   "band": 7,
+   "why": "glossed-pages convention: the Chukchee under the full-width rule and the small English under each word are one MainZone-Other band, from under the rule to the last row of gloss; line 19 (indented Chukchee row, hpos 607) opens no band, and band 7 is a fragment of that one band, mislabelled MainZone-P"
+  },
+  {
+   "op": "merge",
+   "band": 8,
+   "why": "glossed-pages convention: continuation of the same single MainZone-Other gloss band (lines 22-28 are Chukchee rows 22,24,27 with their interlinear gloss rows 23,25,26,28); no song or saying ends here"
+  },
+  {
+   "op": "merge",
+   "band": 9,
+   "why": "glossed-pages convention: line 29 is an indented Chukchee row of the same gloss band (hpos 818), so it opens no band; band 9 is a fragment, mislabelled MainZone-P"
+  },
+  {
+   "op": "merge",
+   "band": 10,
+   "why": "glossed-pages convention: lines 30-31 are the interlinear gloss rows of the same Chukchee passage; one MainZone-Other band from the rule to the last gloss row"
+  },
+  {
+   "op": "merge",
+   "band": 11,
+   "why": "glossed-pages convention: lines 32-35 are the next Chukchee row and its gloss rows within the same continuous gloss passage; no band opens at line 32"
+  },
+  {
+   "op": "merge",
+   "band": 12,
+   "why": "glossed-pages convention: line 36 is a second gloss row of the same passage; one band, not a separate MainZone-Other"
+  },
+  {
+   "op": "merge",
+   "band": 13,
+   "why": "glossed-pages convention: lines 37-39 continue the same Chukchee gloss passage; band 13's MainZone-P label contradicts the glossed-page rule"
+  },
+  {
+   "op": "merge",
+   "band": 14,
+   "why": "glossed-pages convention: lines 40-41 are the gloss rows under lines 37-39, part of the one MainZone-Other band"
+  },
+  {
+   "op": "merge",
+   "band": 15,
+   "why": "glossed-pages convention: line 42 is an indented Chukchee row of the same gloss band (hpos 802), opening no band"
+  },
+  {
+   "op": "merge",
+   "band": 16,
+   "why": "glossed-pages convention: lines 43-44 are the gloss rows of line 42, part of the one MainZone-Other band"
+  },
+  {
+   "op": "merge",
+   "band": 17,
+   "why": "glossed-pages convention: lines 45-46 are the last Chukchee row and its first gloss row, continuing the one MainZone-Other band"
+  },
+  {
+   "op": "merge",
+   "band": 18,
+   "why": "line 47 is the second gloss row of lines 45-46 ('marrow them,'), the last row of gloss in the one MainZone-Other band; band 18's QuireMarksZone label contradicts the scan, since line 47 is gloss type, not a publisher mark, and no mark is printed at the foot"
+  },
+  {
+   "op": "box-line",
+   "line": 27,
+   "x0": 607,
+   "y0": 3998,
+   "x1": 4320,
+   "y1": 4120,
+   "why": "the 5 in the margin is on this row and in no line"
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

@@ -1,0 +1,25 @@
+{
+  "ref": "1-146",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-146.xml",
+    "bands_sha256": "6bb12cf313d6c1c17140617e0876bb5ea2ed1a7c9e635decacb788cc64c07479",
+    "lines_sha256": "9612a3b3f7b01252827a0f17be5fa4b5d7b565b16167b74c6b96a88130b44a03"
+  },
+  "bands": 12,
+  "edits": [
+    {"op": "relabel", "band": 3, "label": "MainZone-Other", "why": "On this glossed page the Chukchee under the full-width rule and its interlinear gloss form one MainZone-Other band for the saying; band 3 begins that block under the rule."},
+    {"op": "relabel", "band": 8, "label": "MainZone-Other", "why": "Lines 27-28 are the English of song 1 printed as verse, both ending well short of the margin (right edges 3423 and 3642 vs measure ~4470), so the song's English is MainZone-Other."},
+    {"op": "relabel", "band": 11, "label": "MainZone-Other", "why": "Lines 34-37 are the Chukchee song under the rule and its gloss rows, including line 37 '(man's name)'; the convention makes them one MainZone-Other band."},
+    {"op": "merge", "band": 4, "why": "Lines 10-22 are the remaining rows of the same Chukchee-plus-gloss saying as band 3; glossed-page convention makes the whole block one MainZone-Other band, not separate MainZone-P bands."},
+    {"op": "merge", "band": 5, "why": "Line 23 is the last gloss row ('thus, thus thus.') of the same saying; it belongs in the one MainZone-Other band running to the last row of gloss."},
+    {"op": "merge", "band": 9, "why": "Lines 30-32 are part of the English song block over the rule; they must be reunified before splitting cleanly at the song/paragraph boundaries."},
+    {"op": "merge", "band": 10, "why": "Line 33 is the continuation of song 4's English paragraph; it must be reunified with the block before splitting at line 32."},
+    {"op": "split", "line": 29, "label": "MainZone-Other", "why": "Line 29 opens song 2, whose English is also printed as verse (lines 29-30 end at 4132 and 4269, short of the ~4470 margin), so it is a separate MainZone-Other band from song 1 (lines 27-28)."},
+    {"op": "split", "line": 31, "label": "MainZone-P", "why": "Line 31 is song 3's English, which runs to the margin (right edge 4457); by the convention that is a paragraph, not verse, and it begins on this page with its song number."},
+    {"op": "split", "line": 32, "label": "MainZone-P", "why": "Line 32 opens song 4, a separate paragraph running to the margin (right edge 4453, hyphenated into line 33); it begins on this page with its song number."},
+    {"op": "absorb", "line": 9, "into": "above", "why": "Loose line 9 is the first Chukchee row under the rule (right of the same saying as bands 3-5); it belongs in the Chukchee-plus-gloss MainZone-Other band."},
+    {"op": "add", "y0": 975, "y1": 1084, "label": "MainZone-Other", "why": "Loose line 1 is the tale heading '15.' above the English paragraph; a heading is a MainZone-Other band of its own."}
+  ],
+  "notes": [],
+  "questions": []
+}

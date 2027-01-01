@@ -1,0 +1,13 @@
+{"ref": "1-064",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-064.xml", "bands_sha256": "7a3c497a5d57834b4535dc30a066735a2320b574d0e64611a9f6ca9ee3f8a0fc",
+              "lines_sha256": "e0122820d2df3f50882921f869af554a03867ed55617c5c2c01e2696faff6e53"},
+ "bands": 12,
+ "edits": [
+   {"op": "merge", "band": 7, "why": "line 23 is a Chukchee row of the same glossed passage under the rule (lines 15-47); glossed pages: the Chukchee under the rule and the English gloss under it are one MainZone-Other band, not a MainZone-P paragraph"},
+   {"op": "merge", "band": 8, "why": "lines 24-26 are gloss rows and a Chukchee row of the same glossed passage; glossed pages: one MainZone-Other band from under the rule to the last row of gloss"},
+   {"op": "merge", "band": 9, "why": "line 27 is a Chukchee row (hpos 1308, an indented row of Chukchee opens no band); belongs to the one MainZone-Other band of the glossed passage"},
+   {"op": "merge", "band": 10, "why": "lines 28-41 are gloss rows and Chukchee rows of the same glossed passage under the rule; one MainZone-Other band for the song/saying"},
+   {"op": "merge", "band": 11, "why": "lines 42-47 are the last Chukchee rows and gloss rows of the same glossed passage ending with 'nice woman.' at line 47; glue to the one MainZone-Other band"}
+ ],
+ "notes": [],
+ "questions": []}

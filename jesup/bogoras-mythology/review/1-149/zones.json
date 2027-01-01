@@ -1,0 +1,122 @@
+{
+ "ref": "1-149",
+ "reviewed": {
+  "file": "mz/zones/chukchi-mythology-1-149.xml",
+  "bands_sha256": "411e7d6c77f5d5b9679063e76f3f8cdfefaffd6d2d602b0889587e8d8650e084",
+  "lines_sha256": "2c34b712b4d3c6831cac09bdfaa8c1e0d92b71edad984b3c158eccbceeb5899e"
+ },
+ "bands": 27,
+ "edits": [
+  {
+   "op": "merge",
+   "band": 2,
+   "why": "the machine's band holds the top half of the title and not its foot: joined to what stands round it and parted again at the title and at each paragraph"
+  },
+  {
+   "op": "merge",
+   "band": 3,
+   "why": "the machine's band holds the top half of the title and not its foot: joined to what stands round it and parted again at the title and at each paragraph"
+  },
+  {
+   "op": "merge",
+   "band": 4,
+   "why": "the machine's band holds the top half of the title and not its foot: joined to what stands round it and parted again at the title and at each paragraph"
+  },
+  {
+   "op": "split",
+   "line": 1,
+   "label": "MainZone-Other",
+   "why": "the title, Riddles, a band of its own"
+  },
+  {
+   "op": "split",
+   "line": 2,
+   "label": "MainZone-P",
+   "why": "riddle 1, set in"
+  },
+  {
+   "op": "split",
+   "line": 3,
+   "label": "MainZone-P",
+   "why": "riddle 2, set in"
+  },
+  {
+   "op": "merge",
+   "band": 12,
+   "why": "line 16 is the small English gloss under Chukchee row 15; the Chukchee under the rule and the small English under each of its words are one MainZone-Other band (glossed pages), not a band of its own."
+  },
+  {
+   "op": "merge",
+   "band": 13,
+   "why": "line 17 ('2. Enmen ...') is an indented row of Chukchee: an indented row of Chukchee opens no band, and the Chukchee-and-gloss block under the full-width rule is one MainZone-Other band, not MainZone-P."
+  },
+  {
+   "op": "merge",
+   "band": 14,
+   "why": "line 18 is the gloss row under Chukchee line 17, inside the one MainZone-Other band of the block under the rule."
+  },
+  {
+   "op": "merge",
+   "band": 15,
+   "why": "line 19 ('A'lha'ttin.', hpos 618) is the continuation row of riddle 2's Chukchee and belongs to the same one MainZone-Other band."
+  },
+  {
+   "op": "merge",
+   "band": 16,
+   "why": "line 21 ('3. Narginoi'pu ...') is another indented row of Chukchee; an indented row opens no band, so it joins the one MainZone-Other band, and loose line 20 ('Axe.') between band 15 and 16 comes with it."
+  },
+  {
+   "op": "merge",
+   "band": 17,
+   "why": "lines 22-24 are the gloss row and continuation rows of riddle 3, inside the one MainZone-Other band under the rule."
+  },
+  {
+   "op": "merge",
+   "band": 18,
+   "why": "line 25 ('4. Ilh-inpina'cha ...') is an indented Chukchee row and its gloss belongs to the one MainZone-Other band; an indented row opens no band."
+  },
+  {
+   "op": "merge",
+   "band": 19,
+   "why": "line 26 is the gloss row under line 25, inside the one MainZone-Other band."
+  },
+  {
+   "op": "merge",
+   "band": 20,
+   "why": "line 27 ('5. Va'itat-pari'Linn. ...') is an indented Chukchee row of the same block, so it joins the one MainZone-Other band."
+  },
+  {
+   "op": "merge",
+   "band": 21,
+   "why": "line 28 is the gloss row under line 27, inside the one MainZone-Other band."
+  },
+  {
+   "op": "merge",
+   "band": 22,
+   "why": "line 29 ('6. Nira'n-ka'rgil-e-um ...') is an indented Chukchee row of the same block, so it joins the one MainZone-Other band."
+  },
+  {
+   "op": "merge",
+   "band": 23,
+   "why": "line 30 is the gloss row under line 29, inside the one MainZone-Other band."
+  },
+  {
+   "op": "merge",
+   "band": 24,
+   "why": "line 31 ('7. Tile'rkin ...') is an indented Chukchee row of the same block, so it joins the one MainZone-Other band."
+  },
+  {
+   "op": "merge",
+   "band": 25,
+   "why": "lines 32-38 are the gloss and continuation rows of riddles 7 and 8 down to the last row of gloss; the whole block from under the rule to the last row of gloss is one MainZone-Other band."
+  },
+  {
+   "op": "absorb",
+   "line": 20,
+   "into": "above",
+   "why": "line 20 ('Axe.', hpos 720) is the printed gloss row under Chukchee line 19 ('A'lha'ttin.'), loose in no band; it belongs to the one MainZone-Other band of the Chukchee-and-gloss block."
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

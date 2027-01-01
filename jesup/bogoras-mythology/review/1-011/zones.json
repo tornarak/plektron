@@ -1,0 +1,21 @@
+{"ref": "1-011",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-011.xml", "bands_sha256": "e93c09e51490605a59de4bf6222f39e41506a544026eed6a10dbac95ffa6937f",
+              "lines_sha256": "9829e8cb684857537a5aa819097afe14f231f41a36a7b6fb9985748d573ef256"},
+ "bands": 14,
+ "edits": [
+   {"op": "merge", "band": 5, "why": "Conventions, glossed pages: Chukchee under the full-width rule and the English gloss under it are one MainZone-Other band, not a paragraph start."},
+   {"op": "merge", "band": 6, "why": "Conventions, glossed pages: the rows of Chukchee and gloss belong to the single MainZone-Other band under the rule, not separate bands."},
+   {"op": "merge", "band": 7, "why": "Conventions, glossed pages: this glossed row is part of the same single MainZone-Other band, not a MainZone-P."},
+   {"op": "merge", "band": 8, "why": "Conventions, glossed pages: this glossed row is part of the same single MainZone-Other band, not a MainZone-P."},
+   {"op": "merge", "band": 9, "why": "Conventions, glossed pages: this glossed row is part of the same single MainZone-Other band, not a MainZone-P."},
+   {"op": "merge", "band": 10, "why": "Conventions, glossed pages: this glossed row is part of the same single MainZone-Other band, not a MainZone-P."},
+   {"op": "merge", "band": 11, "why": "Conventions, glossed pages: the glossed rows continue the single MainZone-Other band under the rule."},
+   {"op": "merge", "band": 12, "why": "Conventions, glossed pages: this glossed row is part of the same single MainZone-Other band, not a MainZone-P."},
+   {"op": "merge", "band": 13, "why": "Conventions, glossed pages: this glossed row is part of the same single MainZone-Other band, not a MainZone-P."},
+   {"op": "merge", "band": 14, "why": "Conventions, glossed pages: this last glossed row belongs to the same single MainZone-Other band, not a MainZone-P."},
+   {"op": "absorb", "line": 16, "into": "above", "why": "Loose printed Chukchee row under the rule; it belongs to the one glossed MainZone-Other band."},
+   {"op": "absorb", "line": 17, "into": "above", "why": "Loose printed gloss row under line 16; it belongs to the one glossed MainZone-Other band."},
+   {"op": "absorb", "line": 19, "into": "above", "why": "Loose printed gloss row under the Chukchee; it belongs to the one glossed MainZone-Other band."}
+ ],
+ "notes": [],
+ "questions": []}

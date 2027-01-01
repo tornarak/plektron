@@ -1,0 +1,17 @@
+{"ref": "1-052",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-052.xml",
+              "bands_sha256": "e1712a8ec4fbde9794b2abb1cf953356eeb286fa8889dc4a58bc447e31495663",
+              "lines_sha256": "6fdc14e0ea6a5809bf891c17c6bdedc7ea25dcb27ac967e826fc3ec7630ac815"},
+ "bands": 11,
+ "edits": [
+   {"op": "merge", "band": 5, "why": "Glossed-page convention: the Chukchee under the full-width rule and the small English under each of its words are ONE MainZone-Other band for the song/saying; an indented Chukchee row opens nothing, so line 20 and its gloss 21-22 belong to the same band as 17-19."},
+   {"op": "merge", "band": 6, "why": "Band 6 is labelled MainZone-P, but lines 23-29 are Chukchee rows with their interlinear English gloss, not prose paragraphs; the convention puts the whole glossed passage in one MainZone-Other band."},
+   {"op": "merge", "band": 7, "why": "Line 30 is a Chukchee row of the same glossed saying; MainZone-P contradicts the glossed-page convention (one MainZone-Other band under the rule)."},
+   {"op": "merge", "band": 8, "why": "Line 31 is the small English gloss row under line 30, part of the same MainZone-Other glossed band."},
+   {"op": "merge", "band": 9, "why": "Band 9 (line 32, 'thee.') is the second row of the gloss under line 30; a second row of gloss is part of the same glossed band, not a band of its own."},
+   {"op": "merge", "band": 10, "why": "Band 10 (line 33) is a Chukchee row of the same glossed saying; MainZone-P contradicts the glossed-page convention."},
+   {"op": "merge", "band": 11, "why": "Lines 37-47 continue the same Chukchee-with-gloss passage begun under the rule at line 17; it is all one MainZone-Other band, and its own y1 5953 stops short of the last gloss row 48."},
+   {"op": "absorb", "line": 48, "into": "above", "why": "Line 48 ('attached her. Then to the unbroken one he tied her...') is the English gloss row under Chukchee line 47, the last printed row of the same glossed passage; it belongs in the merged MainZone-Other band above it."}
+ ],
+ "notes": [],
+ "questions": []}

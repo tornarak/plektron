@@ -1,0 +1,59 @@
+{
+  "ref": "1-058",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-058.xml",
+    "bands_sha256": "6d247bc815e737d005bd63ecb4adc118529317846c628568bf67be4422da734c",
+    "lines_sha256": "8718f503c803ff4576865325d48629100133238e4acb479b63148c4c80988233"
+  },
+  "bands": 14,
+  "edits": [
+    {
+      "op": "merge",
+      "band": 7,
+      "why": "lines 20-26 are Chukchee and interlinear gloss rows under the full-width rule, not MainZone-P; an indented Chukchee row opens no band and the whole glossed stretch is one MainZone-Other band"
+    },
+    {
+      "op": "merge",
+      "band": 8,
+      "why": "lines 28-30 are glossed rows under the rule; indented Chukchee opens no band, so they join the single MainZone-Other gloss band"
+    },
+    {
+      "op": "merge",
+      "band": 9,
+      "why": "lines 31-37 are part of the same continuous Chukchee-and-gloss stretch under the rule, one MainZone-Other band"
+    },
+    {
+      "op": "merge",
+      "band": 10,
+      "why": "lines 38-40 are glossed rows under the rule, part of the same MainZone-Other band"
+    },
+    {
+      "op": "merge",
+      "band": 11,
+      "why": "line 41 is a Chukchee row under the rule, not MainZone-P; indented Chukchee opens no band"
+    },
+    {
+      "op": "merge",
+      "band": 12,
+      "why": "lines 42-46 are Chukchee and gloss rows of the same glossed passage under the rule, one MainZone-Other band"
+    },
+    {
+      "op": "merge",
+      "band": 13,
+      "why": "line 47 is a gloss row under the rule, not MainZone-P; it continues the same MainZone-Other gloss band"
+    },
+    {
+      "op": "merge",
+      "band": 14,
+      "why": "line 48 'serving' is the second row of gloss under line 47 ('for the wife serving'), not a QuireMarksZone mark at the foot"
+    },
+    {
+      "op": "absorb",
+      "line": 27,
+      "into": "above",
+      "why": "line 27 'skins' is the second row of gloss continuing line 26 'on the bed-', a printed row of gloss that belongs in the MainZone-Other gloss band"
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

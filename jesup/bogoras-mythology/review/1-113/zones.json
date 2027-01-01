@@ -1,0 +1,13 @@
+{"ref": "1-113",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-113.xml",
+              "bands_sha256": "7ffd25fc1b3e06d00bf5f1d2b27974cba9a2212bb2678a1fdad18024a1a9caf5",
+              "lines_sha256": "ac27dc5592a9b79d7687cbc940b31075c455c92f3f0ac0250a3b15e4e0c5510d"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other",
+    "why": "lines 2-21 are the first rows of the page's two-column English/Chukchee stretch (left column lines 2-11, right column lines 12-21); the two-column convention makes such a stretch one MainZone-Other band, not MainZone-Continued"},
+   {"op": "merge", "band": 3,
+    "why": "lines 22-77 continue the same two-column stretch down to the last row of the page (no title or 'Told by' intervenes); the convention makes the whole stretch one MainZone-Other band however many paragraphs it has"}
+ ],
+ "notes": [],
+ "questions": []}

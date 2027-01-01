@@ -1,0 +1,24 @@
+{
+  "ref": "1-071",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-071.xml",
+    "bands_sha256": "f6e89aa0fd881a342e4f5a3aa9c93d87ce99f780e1afe3903ee9d83fee393e6f",
+    "lines_sha256": "0e1980467270f2f4f41b100c1525df27c9a886a78bb573f2baa8b3cdada5b3b3"
+  },
+  "bands": 3,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Other",
+      "why": "Lines 2–78 are the page's two-column English/Chukchee stretch; the convention makes a two-column stretch one MainZone-Other band, not MainZone-Continued."
+    },
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "Band 3 continues the same two-column stretch: line 22 is indented in the English column, but a white gap in one column (the short Chukchee paragraph ending at line 21) ends nothing, and no title or interruption divides the stretch, so bands 2 and 3 are one MainZone-Other band."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

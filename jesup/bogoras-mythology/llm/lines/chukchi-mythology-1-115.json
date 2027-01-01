@@ -1,0 +1,3 @@
+{"page": [5100, 7050], "fixes": [
+  {"op": "box", "line": [3975, 771, 4018, 869], "to": [3975, 771, 4150, 872], "note": "Line 1's box holds only the first '1' of the folio '113' (hpos 3975, width 43); the '13' is the unlined ink at (4030,804)-(4115,872), so the box should go round the whole folio on bare paper.", "by": "model:deepseek-v4p1-flash-1214"}
+]}

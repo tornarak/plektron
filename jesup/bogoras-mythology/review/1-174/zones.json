@@ -1,0 +1,11 @@
+{"ref": "1-174",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-174.xml",
+              "bands_sha256": "cbe46870d82c7819986b7091a0501f5fad0ad9e5072b4fe3482b5952452fcb18",
+              "lines_sha256": "79cdbeda22484cff4c06137e4810d1de599440152af5d836d3bff402d6052dc6"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 6, "label": "MainZone-Other", "why": "line 41 'at Indian Point, May, 1901.' is the second line of the closing attribution 'Told by Enmu'wgi...' (lines 40-41), not a publisher mark at the foot: an attribution with its second line is a MainZone-Other band of its own"},
+   {"op": "absorb", "line": 40, "into": "below", "why": "line 40 'Told by Enmu'wgi, a Maritime Chukchee man, in the village Uñi'sak,' is the first line of the same attribution as line 41; both belong in the one MainZone-Other band"}
+ ],
+ "notes": [],
+ "questions": []}

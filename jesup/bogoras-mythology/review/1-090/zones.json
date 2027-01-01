@@ -1,0 +1,19 @@
+{
+  "ref": "1-090",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-090.xml",
+    "bands_sha256": "a27d5ff3e260038fdc044ecfecc3acfbd797f7f4eecb61a887fbce81950b90b5",
+    "lines_sha256": "35065f36087a5fbce1aa8380fd7884c8684def24d8f5ae5c6d530892e5584e0c"
+  },
+  "bands": 2,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Other",
+      "why": "This is a two-column page (English left, Chukchee right, pairs numbered 2-78). The convention for 1-066 to 1-125 makes a two-column stretch one MainZone-Other band, both columns together, however many paragraphs it has; MainZone-P contradicts it."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

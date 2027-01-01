@@ -1,0 +1,15 @@
+{"ref": "1-062",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-062.xml",
+              "bands_sha256": "290b8cc4a2c63d441c831bd689b3fccc4f9b60f8d04f6ae81af28acf3d9617fb",
+              "lines_sha256": "49eff94f62b936b228c2c1f95e0b49883ba04efa92a76c7bfaef42a8080b6a9a"},
+ "bands": 8,
+ "edits": [
+   {"op": "merge", "band": 8,
+    "why": "lines 42-47 are the interlinear gloss and Chukchee rows of the same glossed passage that band 6 opens under the rule; the glossed-page convention makes the Chukchee under the rule and the small English under its words one MainZone-Other band, so band 8's MainZone-P label contradicts it"},
+   {"op": "merge", "band": 7,
+    "why": "line 41 is an indented row of Chukchee followed by its gloss (lines 42-47): an indented row of Chukchee opens no band, and the whole glossed passage from line 17 to the last row of gloss is one MainZone-Other band, so band 7's MainZone-P label contradicts the convention"},
+   {"op": "absorb", "line": 48, "into": "above",
+    "why": "line 48 'from within.' is the gloss row under the Chukchee row of line 47 ('onmičikoi'pŭ.'); the glossed-page convention takes the Chukchee under the rule and the English under its words together to the last row of gloss as one MainZone-Other band"}
+ ],
+ "notes": [],
+ "questions": []}

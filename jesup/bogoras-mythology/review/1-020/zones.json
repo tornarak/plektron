@@ -1,0 +1,11 @@
+{"ref": "1-020",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-020.xml",
+              "bands_sha256": "dcc1ff544d750100121ff9ec6b8530744acf547e43f93d41d9828849cfc1e713",
+              "lines_sha256": "39ccee07a8620ded82d984af1a7d49d6919dd1e9b92fab2aca85f1eae79ecd43"},
+ "bands": 6,
+ "edits": [
+   {"op": "merge", "band": 6,
+    "why": "Line 50 is the second row of gloss under the Chukchee line 48 ('Death. / Darkness. / (want)?' beneath 'Only mouth, and (this) Children's-...'), not a publisher mark at the foot. The glossed-page convention makes the whole Chukchee-under-the-rule passage with its gloss rows one MainZone-Other band, so band 6 joins band 5, whose label MainZone-Other it takes."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,32 @@
+{
+  "ref": "1-073",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-073.xml",
+    "bands_sha256": "b5465fc3ab7718ea0ca9cdf81fb50b5f543d37652f056831758b9f0f4c288440",
+    "lines_sha256": "89dfadfa2df15f6399cbe1303ae8ba24335329e7f046b5d907c4d9c373bdbaf8"
+  },
+  "bands": 4,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Other",
+      "why": "1-073 lies in the two-column range (1-066 to 1-125): lines 1-20 are rows of the English/Romanised-Chukchee two-column stretch with the column rule between them and margin row numbers 5, so under the Chukchee convention a two-column stretch is one MainZone-Other band, not MainZone-Continued."
+    },
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "Lines 21-73 are the continuation of the same two-column stretch (English left, Chukchee right, rule between, margin numbers 10, 15, 20, 25, 30); the gap above line 21 is only a paragraph gap, a white gap ends nothing, and no title or 'Told by' stands between the two bands, so the whole stretch from line 1 to line 73 is one MainZone-Other band."
+    },
+    {
+      "op": "add-line",
+      "x0": 3997,
+      "y0": 776,
+      "x1": 4082,
+      "y1": 849,
+      "why": "The unlined ink at the right of the head line is the printed folio '71', which RunningTitleZone's description includes in the head line; it is printed text with no line number, so it gets its own line inside the running-title band (y 705-893)."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

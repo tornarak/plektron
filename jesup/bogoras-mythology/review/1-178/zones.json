@@ -1,0 +1,27 @@
+{
+  "ref": "1-178",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-178.xml",
+    "bands_sha256": "6fbb3e42832e05f5d6dacfaa41f2ecf2e21b687499157780b2ff4d1a0df38de1",
+    "lines_sha256": "3d73e5331e1b3728b205c2cefc6a359a8e7b538a5df7a5bc25a8b76f573cb1be"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "box-line",
+      "line": 1,
+      "x0": 900,
+      "y0": 710,
+      "x1": 3400,
+      "y1": 875,
+      "why": "The folio '176' (line 0, vpos 736, hpos 951-1128) and 'BOGORAS, CHUKCHEE TALES.' (line 1, vpos 736, hpos 2040-3356) stand on one printed head line: the RunningTitleZone description says the head line is one line with the printed folio included. Line 1's box round the whole head line, edges on bare paper."
+    },
+    {
+      "op": "drop-line",
+      "line": 0,
+      "why": "Line 0 ('176') is a second number on that same printed head line, now boxed whole by line 1."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

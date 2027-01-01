@@ -1,0 +1,87 @@
+{
+ "ref": "1-151",
+ "reviewed": {
+  "file": "mz/zones/chukchi-mythology-1-151.xml",
+  "bands_sha256": "58993c1738a3bc282c890dac3f871b26b324dc15765d8394fee12760418b316c",
+  "lines_sha256": "06ca9dad933f4ed188b85f5d732d2124005ff88c94b313a8f0a27e8a589f01b2"
+ },
+ "bands": 8,
+ "edits": [
+  {
+   "op": "merge",
+   "band": 2,
+   "why": "the machine's band holds the top half of the title and not its foot: joined to what stands round it and parted again at the title and at each paragraph"
+  },
+  {
+   "op": "merge",
+   "band": 3,
+   "why": "the machine's band holds the top half of the title and not its foot: joined to what stands round it and parted again at the title and at each paragraph"
+  },
+  {
+   "op": "split",
+   "line": 1,
+   "label": "MainZone-Other",
+   "why": "the title, Short Comic Tales, a band of its own"
+  },
+  {
+   "op": "split",
+   "line": 2,
+   "label": "MainZone-P",
+   "why": "tale 1, set in"
+  },
+  {
+   "op": "split",
+   "line": 3,
+   "label": "MainZone-P",
+   "why": "line 3 '2. Once a great raven...' is indented ~208 px (hpos 838 against the margin at 630): its first line is indented, so it opens its own paragraph (MainZone-P) inside band 3"
+  },
+  {
+   "op": "split",
+   "line": 5,
+   "label": "MainZone-P",
+   "why": "line 5 '3. A little bird married...' is indented ~231 px (hpos 865 against the margin at 634): its first line is indented, so it opens its own paragraph (MainZone-P) inside band 3"
+  },
+  {
+   "op": "absorb",
+   "line": 7,
+   "into": "below",
+   "why": "line 7 is the Chukchee line of song 1 under the full-width rule; the glossed-pages convention makes the Chukchee and the small English under its words one MainZone-Other band, so it belongs with the gloss rows 8-10 below it (band 4)"
+  },
+  {
+   "op": "relabel",
+   "band": 5,
+   "label": "MainZone-Other",
+   "why": "band 5 is the Chukchee line of song 2 (line 11); the glossed-pages convention puts the Chukchee under the rule and its gloss rows in one MainZone-Other band, not a paragraph"
+  },
+  {
+   "op": "absorb",
+   "line": 12,
+   "into": "above",
+   "why": "line 12 'Once raven big...' is the first gloss row of song 2 and belongs to the song's MainZone-Other band above (band 5, line 11)"
+  },
+  {
+   "op": "merge",
+   "band": 6,
+   "why": "band 6 holds the remaining gloss rows of song 2 (lines 13-14); the glossed-pages convention gives one MainZone-Other band for the song, so it joins band 5"
+  },
+  {
+   "op": "relabel",
+   "band": 7,
+   "label": "MainZone-Other",
+   "why": "band 7 is the Chukchee line of song 3 (line 15); the glossed-pages convention makes it MainZone-Other together with its gloss rows"
+  },
+  {
+   "op": "absorb",
+   "line": 18,
+   "into": "above",
+   "why": "line 18 'of walrus-hide' is the last gloss row of song 3 and belongs to the song's MainZone-Other band above"
+  },
+  {
+   "op": "merge",
+   "band": 8,
+   "why": "band 8 holds the gloss rows of song 3 (lines 16-17); one MainZone-Other band for the song, joining band 7 with line 15"
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

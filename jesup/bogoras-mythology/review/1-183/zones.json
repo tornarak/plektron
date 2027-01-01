@@ -1,0 +1,10 @@
+{"ref": "1-183",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-183.xml",
+              "bands_sha256": "833c9e295c51754d97bb65831949d5ba280b576112b101096029062661a318f8",
+              "lines_sha256": "a6832583700c3622292b306be82bae2a3d70f11f82e209bdb6114bf5ad2a5a0c"},
+ "bands": 8,
+ "edits": [
+   {"op": "relabel", "band": 8, "label": "MainZone-Other", "why": "line 34 is the attribution \"Told by Lolo'i'gin, a Maritime Chukchee man, in the village of Če'čin, May, 1901.\", not a mark printed alone at the foot as QuireMarksZone's description requires; the conventions make an attribution a MainZone-Other band of its own, as band 4 above"}
+ ],
+ "notes": [],
+ "questions": []}

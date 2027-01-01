@@ -1,0 +1,48 @@
+{
+  "ref": "1-142",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-142.xml",
+    "bands_sha256": "7546ae42995ab81249ec37480b71bc8860dbb7866e492e1c1f0066e676854f94",
+    "lines_sha256": "7af1cacff87c6e43ef56b02ce639e22ea0e95b00d1d2eee121c84a85a2f79ca8"
+  },
+  "bands": 29,
+  "edits": [
+    {"op": "relabel", "band": 2, "label": "MainZone-Other", "why": "song 5's English over the rule is verse: line 2 is a short centered line (hpos 2091, width 1085) and line 3 ends 144 px short of the right margin, so it opens no paragraph (MainZone-P); one MainZone-Other band for the song's English"},
+    {"op": "relabel", "band": 4, "label": "MainZone-Other", "why": "lines 6-7 are a Chukchee row and its interlinear gloss; the Chukchee under the rule and the English under each of its words are one MainZone-Other band"},
+    {"op": "relabel", "band": 5, "label": "MainZone-Other", "why": "line 8 'From Qo'tirgn, at Indian Point, May, 1901.' is an attribution, a band of its own, not a body paragraph (MainZone-P)"},
+    {"op": "relabel", "band": 7, "label": "MainZone-Other", "why": "song 6's English over the rule is verse: lines 10-11 both end short of the margin (right edges 3411 and 3356), so one MainZone-Other band"},
+    {"op": "relabel", "band": 10, "label": "MainZone-Other", "why": "song 7's English over the rule is verse: lines 17-20 end short of the margin (right edges 3486, 3811, 3278, 3505), so one MainZone-Other band"},
+    {"op": "relabel", "band": 14, "label": "MainZone-Other", "why": "lines 21-28 are the Chukchee under the rule and its gloss rows; one MainZone-Other band per song"},
+    {"op": "relabel", "band": 21, "label": "MainZone-Other", "why": "line 29 'From Qo'tirgn, at Indian Point, May, 1901.' is an attribution, a band of its own, not a body paragraph (MainZone-P)"},
+    {"op": "relabel", "band": 24, "label": "MainZone-Other", "why": "lines 33-36 are the Chukchee under the rule and its gloss rows; one MainZone-Other band per song"},
+    {"op": "relabel", "band": 28, "label": "MainZone-Other", "why": "line 37 'From Qo'tirgn at Indian Point, May, 1901.' is an attribution, a band of its own, not a body paragraph (MainZone-P)"},
+
+    {"op": "merge", "band": 3, "why": "band 3 holds no line and lies only over the printed rule under song 5's English (y 1316-1375, between line 3 and line 4); the rule goes with the English band above it, eliminating an empty MainZone-P band"},
+    {"op": "merge", "band": 8, "why": "line 11 is the second verse line of song 6's English; one band for the song's English"},
+    {"op": "merge", "band": 13, "why": "line 20 is the last verse line of song 7's English; one band for the song's English"},
+    {"op": "merge", "band": 12, "why": "line 19 is part of song 7's English verse; one band for the song's English"},
+    {"op": "merge", "band": 11, "why": "line 18 is part of song 7's English verse; one band for the song's English"},
+    {"op": "merge", "band": 20, "why": "line 28 is a gloss row of song 7's Chukchee; one band for the Chukchee and gloss under the rule"},
+    {"op": "merge", "band": 19, "why": "line 27 is a Chukchee row of song 7; one band for the Chukchee and gloss under the rule"},
+    {"op": "merge", "band": 18, "why": "line 26 is a gloss row of song 7's Chukchee; one band for the Chukchee and gloss under the rule"},
+    {"op": "merge", "band": 17, "why": "line 25 is a Chukchee row of song 7; one band for the Chukchee and gloss under the rule"},
+    {"op": "merge", "band": 16, "why": "lines 23-24 are a Chukchee row and its gloss of song 7; one band for the Chukchee and gloss under the rule"},
+    {"op": "merge", "band": 15, "why": "line 22 is a gloss row of song 7's Chukchee; one band for the Chukchee and gloss under the rule"},
+    {"op": "merge", "band": 23, "why": "line 32 is the wrapped continuation of the paragraph opened at line 31 (hpos 1132, set in), so bands 22-23 are one MainZone-P paragraph, not two bands"},
+    {"op": "merge", "band": 27, "why": "line 36 is the gloss of song 8's last Chukchee row; one band for the Chukchee and gloss under the rule"},
+    {"op": "merge", "band": 26, "why": "line 35 is a Chukchee row of song 8; one band for the Chukchee and gloss under the rule"},
+    {"op": "merge", "band": 25, "why": "line 34 is the gloss row of song 8's Chukchee; one band for the Chukchee and gloss under the rule"},
+
+    {"op": "split", "line": 15, "label": "MainZone-Other", "why": "line 15 is the attribution 'From Qo'tirgn, at Indian Point, May, 1901.', a band of its own, not part of song 6's Chukchee and gloss band"},
+
+    {"op": "absorb", "line": 4, "into": "below", "why": "line 4 is the first Chukchee row of song 5 under the rule; it belongs to the song's Chukchee-plus-gloss MainZone-Other band (band 4)"},
+    {"op": "absorb", "line": 5, "into": "below", "why": "line 5 is the gloss of line 4; each printed row is a line of the same Chukchee-plus-gloss MainZone-Other band"},
+
+    {"op": "add", "y0": 951, "y1": 1055, "label": "MainZone-Other", "why": "line 1 '5.' is the centered song heading, left in no band; a heading is a band of its own, MainZone-Other"},
+    {"op": "add", "y0": 2917, "y1": 3023, "label": "MainZone-Other", "why": "line 16 '7.' is the centered song heading, left in no band; a heading is a band of its own, MainZone-Other"},
+    {"op": "add", "y0": 4598, "y1": 4707, "label": "MainZone-Other", "why": "line 30 '8.' is the centered song heading, left in no band; a heading is a band of its own, MainZone-Other"},
+    {"op": "absorb", "line": 2, "into": "below", "why": "line 2 'O women! let us sing!' is the first line of song 5's English verse; it joins band 2 (below) as one MainZone-Other band with line 3"}
+  ],
+  "notes": [],
+  "questions": []
+}

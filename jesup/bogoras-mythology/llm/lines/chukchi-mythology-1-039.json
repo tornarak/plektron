@@ -1,0 +1,4 @@
+{"page": [5100, 7050], "fixes": [
+  {"op": "drop", "line": [4072, 778, 4143, 883], "note": "Line 1 is a second number on the single printed running-head line: its '7' is the right digit of the folio '37', now included in the boxed whole head line under line 0.", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [1735, 763, 4097, 889], "to": [1700, 730, 4170, 900], "note": "Lines 0 and 1 are two boxes over the single printed running-head line 'BOGORAS, CHUKCHEE TEXTS. 37'; box line 0 round the whole head line, with edges on bare paper to the left of the title and right of the folio.", "by": "model:deepseek-v4p1-flash-1214"}
+]}

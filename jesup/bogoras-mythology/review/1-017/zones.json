@@ -1,0 +1,35 @@
+{
+  "ref": "1-017",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-017.xml",
+    "bands_sha256": "4a6b1223b01ea66c7bd1cc542e2f9a61131bb37c0449e6da5a9b0c6c09a82c21",
+    "lines_sha256": "a29b69eda71c5e415b8ef04e8f639af110f7a983c0c08cd1a0afe71954186e61"
+  },
+  "bands": 6,
+  "edits": [
+    {
+      "op": "merge",
+      "band": 5,
+      "why": "Lines 35-46 are Chukchee rows with their small English gloss (e.g. line 35 'G\u0323u\u00b4na\u0308, peg\u0323c\u030ci\u00b4n\u0303u...' over line 36 and line 39 '...Ke\u00b4mneku.' over line 40), the continuation of the block beginning at line 17; under the glossed-page convention the Chukchee and its gloss are one MainZone-Other band, not a paragraph MainZone-P."
+    },
+    {
+      "op": "absorb",
+      "line": 16,
+      "into": "below",
+      "why": "Line 16 is the first Chukchee row of the glossed block (its gloss runs lines 17-20); it lies in no band and belongs to the MainZone-Other band that starts at line 17."
+    },
+    {
+      "op": "absorb",
+      "line": 47,
+      "into": "above",
+      "why": "Line 47 is the second English gloss row under Chukchee line 45 ('it thee.\u201d\u00b9  them.'), completing the glossed block; it lies in no band and joins the band above."
+    },
+    {
+      "op": "drop-line",
+      "line": 0,
+      "why": "Line 0 boxes only the '5' of the folio '15', a second number on the head line already boxed whole by line 1 ('BOGORAS, CHUKCHEE TEXTS. 15', box x 1750-4173, which covers the folio)."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

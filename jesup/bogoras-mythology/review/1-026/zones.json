@@ -1,0 +1,16 @@
+{"ref": "1-026",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-026.xml", "bands_sha256": "84afa15c7cdbc6028d590c3a743aaec56118c4c124bb6f737b175604bcea9aaa",
+              "lines_sha256": "8b081000c3da66605ec88d0f21c33724dcd46ba2f0236337e885a2eb448d84af"},
+ "bands": 5,
+ "edits": [
+   {"op": "merge", "band": 3, "why": "band 3 is an empty MainZone-P over the full-width rule between line 15 and line 16; no paragraph starts there, it joins the English paragraph band above."},
+   {"op": "absorb", "line": 16, "into": "below", "why": "Chukchee row under the full-width rule belongs to the song's MainZone-Other band (lines 21-49 below)."},
+   {"op": "absorb", "line": 17, "into": "below", "why": "gloss row under line 16 belongs to the same MainZone-Other band."},
+   {"op": "absorb", "line": 18, "into": "below", "why": "Chukchee row belongs to the same song's MainZone-Other band."},
+   {"op": "absorb", "line": 19, "into": "below", "why": "gloss row belongs to the same song's MainZone-Other band."},
+   {"op": "absorb", "line": 20, "into": "below", "why": "second gloss row belongs to the same song's MainZone-Other band."},
+   {"op": "omit", "x0": 1120, "y0": 2760, "x1": 4690, "y1": 2814, "why": "the full-width horizontal rule between the English paragraph and the Chukchee gloss section is printed rule, not type."},
+   {"op": "omit", "x0": 1120, "y0": 5876, "x1": 4690, "y1": 5893, "why": "the footnote separator rule between line 49 and the footnote line 50 is printed rule, not type."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,11 @@
+{"ref": "1-173",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-173.xml",
+              "bands_sha256": "2f06b89db31be055318d42ec7dd904f663707e8c00f1c57a763959518ee1a5e5",
+              "lines_sha256": "e5cc822da4c412fbf7053a2d908f4fa2f8bc2579601830b8dc4e695f13c27f23"},
+ "bands": 7,
+ "edits": [
+   {"op": "split", "line": 6, "label": "MainZone-Other",
+    "why": "line 5 is the attribution 'Told by I'rmi...' and line 6 the tale title '9. (Sacrifice to the Sea.)'; convention says an attribution and a chapter/tale title are each a band of its own, so the title starts a new MainZone-Other band"}
+ ],
+ "notes": [],
+ "questions": []}

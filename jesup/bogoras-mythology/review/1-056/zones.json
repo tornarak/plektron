@@ -1,0 +1,18 @@
+{"ref": "1-056",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-056.xml",
+              "bands_sha256": "235e5e2a8bfb835f3de148807e26e49110b525c94429b8b3c4f2cb1816c4705d",
+              "lines_sha256": "98166c79bf0840451bbd2aa2b155435781af1730f9507bee5236d142e4e71077"},
+ "bands": 15,
+ "edits": [
+   {"op": "merge", "band": 7, "why": "glossed-page convention: the Chukchee under the full-width rule and the small English under its words are one MainZone-Other band from under the rule to the last row of gloss (lines 15-48); an indented Chukchee row (line 21) opens no band."},
+   {"op": "merge", "band": 8, "why": "glossed-page convention: line 25-29 is a continuation of the same interlinear Chukchee+gloss passage, not a paragraph band."},
+   {"op": "merge", "band": 9, "why": "glossed-page convention: line 30 is a Chukchee row with its gloss in the same one-band glossed passage."},
+   {"op": "merge", "band": 10, "why": "glossed-page convention: lines 31-33 are the gloss of line 30 and the next Chukchee row, all inside the one glossed MainZone-Other band."},
+   {"op": "merge", "band": 11, "why": "glossed-page convention: line 34 is a Chukchee row of the same glossed passage."},
+   {"op": "merge", "band": 12, "why": "glossed-page convention: lines 35-36 are the gloss of line 34 and the next Chukchee row, inside the same glossed band."},
+   {"op": "merge", "band": 13, "why": "glossed-page convention: lines 37-44 continue the same interlinear Chukchee+gloss passage; no rule or new song opens here."},
+   {"op": "merge", "band": 14, "why": "glossed-page convention: lines 45-46 are the next Chukchee row and its gloss, inside the same glossed band."},
+   {"op": "merge", "band": 15, "why": "lines 47-48 ('full. neighboring),' and 'people') are the tail rows of the gloss of line 46, not a QuireMarksZone; they belong to the one glossed MainZone-Other band, which ends at the last row of gloss."}
+ ],
+ "notes": [],
+ "questions": []}

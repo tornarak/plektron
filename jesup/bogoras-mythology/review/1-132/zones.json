@@ -1,0 +1,14 @@
+{"ref": "1-132",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-132.xml",
+              "bands_sha256": "44dc810db7532b5b926df184ef8ccdb7c33934bda164f4633d48643092c2d674",
+              "lines_sha256": "811eb0bb8f0c0d85839573a029d53edcc497a55513d2d2514f3c3975cfd8d885"},
+ "bands": 8,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other", "why": "lines 2-45 are a two-column stretch (English left, Chukchee right of the column rule), both columns together from first row to last: one MainZone-Other band (Chukchee Mythology, two columns), not a paragraph"},
+   {"op": "relabel", "band": 4, "label": "MainZone-Other", "why": "line 47 '5. Fortifying Incantation against the Coming of Ke'let' runs across both columns between the two stretches: a tale's title is a MainZone-Other band of its own, not MainZone-P"},
+   {"op": "merge", "band": 5, "why": "line 48 '(Tanomña'tkěn ě'wgan).¹' is the Chukchee second line of the title in band 4, set directly under it; a title with its second line is one MainZone-Other band"},
+   {"op": "merge", "band": 6, "why": "band 6 holds no line; its span (y 4246-4308) is the blank gap at the foot of the title line, the tail of the same title band"},
+   {"op": "relabel", "band": 7, "label": "MainZone-Other", "why": "lines 49-71 are the next two-column stretch (English left with indented paragraph starts at 49 and 64, Chukchee right), both columns together to the last row: one MainZone-Other band (Chukchee Mythology, two columns)"}
+ ],
+ "notes": [],
+ "questions": []}

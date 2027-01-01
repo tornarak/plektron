@@ -1,0 +1,17 @@
+{"ref": "1-019",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-019.xml",
+              "bands_sha256": "e9adc921649291f179a6e6af65f45103185a971e03c881f32b6c982b30684c85",
+              "lines_sha256": "b7dec8226210d3c0a62614a64d6f491d842476a1aac9c9186d47aaf9a6efb577"},
+ "bands": 12,
+ "edits": [
+   {"op": "merge", "band": 5, "why": "glossed page: Chukchee under the rule with its interlinear English gloss is one MainZone-Other band, and an indented Chukchee row (line 42) opens no band; the machine split this single band at line 23"},
+   {"op": "merge", "band": 6, "why": "glossed page: lines 26-27 are a Chukchee row and its gloss inside the single MainZone-Other glossed band, not a paragraph"},
+   {"op": "merge", "band": 7, "why": "glossed page: lines 28-30 are a Chukchee row and its gloss inside the single MainZone-Other glossed band, not a paragraph"},
+   {"op": "merge", "band": 8, "why": "glossed page: lines 31-33 are the rest of a gloss row and the next Chukchee row inside the single MainZone-Other glossed band"},
+   {"op": "merge", "band": 9, "why": "glossed page: line 34 ('quished me.') is the tail of the gloss under line 33, inside the single MainZone-Other glossed band"},
+   {"op": "merge", "band": 10, "why": "glossed page: line 35 is a Chukchee row inside the single MainZone-Other glossed band, not a paragraph start"},
+   {"op": "merge", "band": 11, "why": "glossed page: lines 36-44 are Chukchee rows and gloss rows inside the single MainZone-Other glossed band"},
+   {"op": "merge", "band": 12, "why": "glossed page: lines 45-48 are the last Chukchee rows and gloss rows of the same glossed passage, running to the page foot; one MainZone-Other band from under the rule to the last row of gloss"}
+ ],
+ "notes": [],
+ "questions": []}

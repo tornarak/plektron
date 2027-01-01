@@ -1,0 +1,9 @@
+{"ref": "1-160",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-160.xml", "bands_sha256": "45b406171403292962f0bad0c5964e552e3125b385cda82b9248848de4d5a4c5",
+              "lines_sha256": "62b566bd02beb1461bfb0995e6004c230bc67d37c4500fefadae3b54a373169a"},
+ "bands": 6,
+ "edits": [
+   {"op": "relabel", "band": 6, "label": "MainZone-Other", "why": "line 35 is the tale's attribution, 'Told by Raaˊnau, a Maritime Chukchee man, in the village of Mɪˊs˙qᴀn, April, 1901.' — an attribution such as 'Told by…' is a band of its own, and MainZone-Other covers it, as band 3 does for the identical attribution on line 23; it is neither the bracketed page number nor the printer's sheet signature that QuireMarksZone describes"}
+ ],
+ "notes": [],
+ "questions": []}

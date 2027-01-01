@@ -1,0 +1,26 @@
+{
+  "ref": "1-025",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-025.xml",
+    "bands_sha256": "4b9154d43e9cf505bac65a7a6a18bff31db39e76511e56db0cb621c13c9162e6",
+    "lines_sha256": "82b286ea2114d2b8e6455e56a65b60d436e40399fd2ac2a43c67defcab7e5840"
+  },
+  "bands": 16,
+  "edits": [
+    {"op": "merge", "band": 5, "why": "Glossed-page convention: the Chukchee under the rule and the small English under each of its words are one MainZone-Other band; lines 24-28 are continuing Chukchee and gloss rows of the same passage, not a MainZone-P paragraph."},
+    {"op": "merge", "band": 6, "why": "Line 29 is the small-English gloss row under line 28's Chukchee, part of the same MainZone-Other gloss band."},
+    {"op": "merge", "band": 7, "why": "Line 30 is a second gloss row under line 28's Chukchee, part of the same MainZone-Other gloss band."},
+    {"op": "merge", "band": 8, "why": "Line 31 is the next Chukchee row of the same glossed passage, part of the MainZone-Other band."},
+    {"op": "merge", "band": 9, "why": "Lines 32-40 are continuing gloss rows and Chukchee of the same glossed passage, part of the one MainZone-Other band."},
+    {"op": "merge", "band": 10, "why": "Band 10 is an empty band (no lines) between the gloss rows of the same passage; it joins the band above."},
+    {"op": "merge", "band": 11, "why": "Line 41 is the gloss row under line 40's Chukchee, part of the same MainZone-Other gloss band."},
+    {"op": "merge", "band": 12, "why": "Line 42 is the next Chukchee row of the same glossed passage, part of the MainZone-Other band."},
+    {"op": "merge", "band": 13, "why": "Lines 43-44 are the gloss under line 42's Chukchee, part of the same MainZone-Other gloss band."},
+    {"op": "merge", "band": 14, "why": "Line 45 is the last Chukchee row of this sentence in the same glossed passage, part of the MainZone-Other band."},
+    {"op": "merge", "band": 15, "why": "Lines 47-48 are an indented Chukchee row and its gloss in the same glossed passage; an indented row of Chukchee opens no band, so they belong to the MainZone-Other band above."},
+    {"op": "merge", "band": 16, "why": "Line 49 is the second gloss row under line 47's Chukchee, not a QuireMarksZone mark; there is no quire mark at the foot of this page, so it joins the MainZone-Other gloss band above."},
+    {"op": "absorb", "line": 46, "into": "above", "why": "Line 46 is the small-English gloss under line 45's Chukchee and was left loose between bands 14 and 15; it belongs in the one MainZone-Other gloss band."}
+  ],
+  "notes": [],
+  "questions": []
+}

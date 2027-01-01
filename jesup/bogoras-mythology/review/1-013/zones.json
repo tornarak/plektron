@@ -1,0 +1,19 @@
+{
+  "ref": "1-013",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-013.xml",
+    "bands_sha256": "9c65163dcc2bc633294ac254b337003bf86c87969cea0005bad4b890454a25ca",
+    "lines_sha256": "f84208ad320cdce6a7b1ba099c53d8d2a1242fcb379ce744a7053b7598915cc2"
+  },
+  "bands": 9,
+  "edits": [
+    {"op": "merge", "band": 5, "why": "Glossed-page convention: the Chukchee under the rule and the small English under each word are one MainZone-Other band; this is the same saying continuing, not a new band (line 25 is an indented Chukchee row, which opens no band)."},
+    {"op": "merge", "band": 6, "why": "Band 6 is MainZone-P on a single Chukchee row (line 28, flush, continuing the sentence of line 25-27), not an English paragraph; the glossed-page convention keeps it in the one MainZone-Other band."},
+    {"op": "merge", "band": 7, "why": "Same glossed passage continuing; the Chukchee under the rule and its interlinear English are one MainZone-Other band per saying, so this remand split by a gap must join the band above."},
+    {"op": "merge", "band": 8, "why": "Same glossed passage continuing to the last row of gloss (line 48); one MainZone-Other band for the whole saying."},
+    {"op": "absorb", "line": 44, "into": "above", "why": "Line 44 is the Chukchee row 'Eiwhue'la...' belonging to the same glossed passage (band 4-7 after merges); it was left in no band at the machine's cut."},
+    {"op": "absorb", "line": 48, "into": "above", "why": "Line 48 is the last row of gloss ('now. Young men said...') of the same saying, left in no band below band 8's cut; the glossed-page band runs to the last row of gloss."}
+  ],
+  "notes": [],
+  "questions": []
+}

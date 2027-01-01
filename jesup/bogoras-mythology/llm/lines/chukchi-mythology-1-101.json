@@ -1,0 +1,3 @@
+{"page": [5100, 7050], "fixes": [
+  {"op": "box", "line": [3991, 740, 4050, 853], "to": [3975, 740, 4130, 853], "note": "the running-head folio prints '99' (two figures), but line 1's box (x 3991-4050, text '9') ends before the second figure: the ink runs are at about x 4000-4046 and 4055-4101, so the box leaves the second '9' wholly in no line and needs to be round the whole of it", "by": "model:deepseek-v4p1-flash-1214"}
+]}

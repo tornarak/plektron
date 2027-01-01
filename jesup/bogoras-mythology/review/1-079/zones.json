@@ -1,0 +1,15 @@
+{"ref": "1-079",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-079.xml",
+              "bands_sha256": "edd9509f309b04ef0545c7240d244d4d3c747efd69c3dcdc58d0449dd2e564d1",
+              "lines_sha256": "2f22d100d82d0dbe19f3f432562f5815338b18116d272a74383ccd414f05fd56"},
+ "bands": 7,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other", "why": "lines 2-5 open the two-column English/Chukchee stretch; by convention a two-column stretch is one MainZone-Other band, not a paragraph"},
+   {"op": "merge", "band": 3, "why": "lines 6-64 continue the same two-column stretch on from the page top, one paragraph interrupt notwithstanding; the convention makes the whole stretch one MainZone-Other band"},
+   {"op": "relabel", "band": 4, "label": "MainZone-Other", "why": "line 65 'Told by Qo'tirgin...' runs across both columns and ends the stretch above; convention: an attribution such as 'Told by...' is a MainZone-Other band of its own"},
+   {"op": "relabel", "band": 5, "label": "MainZone-Other", "why": "band 5 sits on line 66, the tale title '14. A Tale of the Raven Ku'urkɪl'; a tale's title is a MainZone-Other band of its own, not a paragraph"},
+   {"op": "absorb", "line": 66, "into": "below", "why": "line 66, the tale title, is in no band; it belongs with band 5, which is the band over it"},
+   {"op": "relabel", "band": 6, "label": "MainZone-Other", "why": "lines 67-70 are the next two-column English/Chukchee stretch; convention: one MainZone-Other band for the stretch"}
+ ],
+ "notes": []
+}

@@ -1,0 +1,11 @@
+{"ref": "1-100",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-100.xml",
+              "bands_sha256": "c3379d9b7ced918a6ea39439a1ed48fe6ec374eb289ff4451b81e7321e575fb3",
+              "lines_sha256": "e2d46d6d7fbebbaf831ec9b55db312225a32b7efd129cab9345367e93832962c"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other", "why": "1-100 is in the two-column stretch (1-066 to 1-125): the whole stretch is one MainZone-Other band, not MainZone-Continued; band 2 holds the English lines 2-5 (hpos ~1030) and their Chukchee rows 6-7 (hpos ~2820), so it is a two-column band."},
+   {"op": "merge", "band": 3, "why": "Band 3 holds the rest of the same two-column stretch (lines 8-76, English left column hpos ~1030 and Chukchee right column hpos ~2820, with margin row-counts 21, 27 sitting in it); a two-column stretch is one MainZone-Other band from its first row (line 2, y 940) to its last (line 76, bottom 5734), so it joins the band above, taking its MainZone-Other label; no loose lines lie between the two."}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,23 @@
+{"ref": "1-033",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-033.xml", "bands_sha256": "77917781137538522e81a9a6b73b37d99fb60177cf607c5c2332d58ffdfc914a", "lines_sha256": "86032ac4ff7758b56f59097827a4d6583a40af5d8d12eefb6e71c291d032e306"},
+ "bands": 20,
+ "edits": [
+   {"op": "relabel", "band": 5, "label": "MainZone-Other", "why": "glossed page: the Chukchee under the full-width rule and the small English under each of its words are one MainZone-Other band from under the rule to the last row of gloss; line 13 is the first Chukchee row under the rule (y 2557), not a paragraph."},
+   {"op": "merge", "band": 6, "why": "glossed page: lines 13-46 are one MainZone-Other band for the glossed passage; band 6 (lines 16-19) is a run of Chukchee rows and gloss rows inside it."},
+   {"op": "merge", "band": 7, "why": "glossed page: one MainZone-Other band for the whole glossed passage; band 7 (lines 20-25) is the next rows of the same Chukchee text and its gloss."},
+   {"op": "merge", "band": 8, "why": "glossed page: band 8 (line 26, a Chukchee row) is not a paragraph; it belongs to the one MainZone-Other band of the glossed passage."},
+   {"op": "merge", "band": 9, "why": "glossed page: band 9 (lines 27-28, a Chukchee row and its second gloss row) belongs to the one MainZone-Other band of the glossed passage."},
+   {"op": "merge", "band": 10, "why": "glossed page: band 10 (lines 29-33) is further rows of the same glossed Chukchee, not a paragraph."},
+   {"op": "merge", "band": 11, "why": "glossed page: band 11 (lines 34-36) is further rows of the same glossed Chukchee, not a paragraph."},
+   {"op": "merge", "band": 12, "why": "glossed page: band 12 (line 37) is a Chukchee row of the same glossed passage."},
+   {"op": "merge", "band": 13, "why": "glossed page: band 13 (line 38) is the gloss row under line 37, part of the one MainZone-Other band."},
+   {"op": "merge", "band": 14, "why": "glossed page: band 14 (line 39) is a Chukchee row of the same glossed passage."},
+   {"op": "merge", "band": 15, "why": "glossed page: band 15 (lines 40-41) is a Chukchee row and its second gloss row, part of the one MainZone-Other band."},
+   {"op": "merge", "band": 16, "why": "glossed page: band 16 (line 42) is a Chukchee row of the same glossed passage."},
+   {"op": "merge", "band": 17, "why": "glossed page: band 17 (line 43) is the gloss row under line 42, part of the one MainZone-Other band."},
+   {"op": "merge", "band": 18, "why": "glossed page: band 18 (line 45) is a Chukchee row of the same glossed passage."},
+   {"op": "merge", "band": 19, "why": "glossed page: band 19 (line 46) is the last gloss row of the glossed passage, so the one MainZone-Other band runs to it."},
+   {"op": "absorb", "line": 44, "into": "above", "why": "line 44 (y 5502) is the second row of gloss under line 43 (\"body, — with your foot.\"); glossed-page convention: a second row of gloss is a line of its own, and it belongs inside the one MainZone-Other band of the glossed passage."}
+ ],
+ "notes": [],
+ "questions": []}

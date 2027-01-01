@@ -1,0 +1,36 @@
+{
+  "ref": "1-125",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-125.xml",
+    "bands_sha256": "e5a0df1f5d08e438375a828f5982be43dbcfa2f1a0656b3cad6297eff9e26e09",
+    "lines_sha256": "d688af113b34160fb44d3c8aad8dfaa74aabdaa509cda14ca3e2b7982e6bc09b"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Other",
+      "why": "Two-column page (1-066 to 1-125): English left (lines 2-4) and Chukchee right (lines 5-6) with the rule between; the convention makes a two-column stretch, including one running on from the page before, one MainZone-Other band."
+    },
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "Band 3 (lines 7-60) is the rest of the same two-column stretch, English left and Chukchee right down to the end of the text; the convention puts both columns of a stretch, however many paragraphs (here lines 7, 25, 31, 54 open new English paragraphs and right-column lines 16, 28, 43, 58 open Chukchee ones), in one MainZone-Other band with band 2."
+    },
+    {
+      "op": "relabel",
+      "band": 4,
+      "label": "MainZone-Other",
+      "why": "Line 62 'Post, October, 1900.' is the indented second line of the 'Told by…' attribution (line 61), not a publisher mark at the foot: it stands just under the columns, not alone at the very foot below the footnotes."
+    },
+    {
+      "op": "absorb",
+      "line": 61,
+      "into": "below",
+      "why": "'Told by Qoraˊwg̣ê, a Reindeer Chukchee man of the Telqäˊp tundra, at Mariinsky' is the first line of the attribution standing across both columns below the stretch; the convention makes 'Told by…' with its second line one MainZone-Other band of its own, and it is held by no band."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

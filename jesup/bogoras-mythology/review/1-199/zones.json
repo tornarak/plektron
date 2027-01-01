@@ -1,0 +1,15 @@
+{"ref": "1-199",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-199.xml",
+              "bands_sha256": "6db51906151529a1d030b8b96fb29d19788b6b4370e27dd819ce1fd8dbcd693e",
+              "lines_sha256": "b015aa4df42926aa1cdd27c7e59838b090a67ed3bf64a1ce99c5939e64939b70"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 3, "label": "MainZone-Other",
+    "why": "line 16 is the first line of the attribution 'Told by Mary Alin, ...', set in from the margin (hpos 1175 against the body's 520), not a paragraph start: the conventions make an attribution of this kind its own band, MainZone-Other."},
+   {"op": "merge", "band": 4,
+    "why": "line 17 ('on the Middle Anadyr, 1901.') is the second line of the same 'Told by...' attribution; the conventions put 'Told by...' with its second line in one MainZone-Other band, so band 4 joins band 3."},
+   {"op": "box-line", "line": 1, "x0": 3870, "y0": 740, "x1": 4045, "y1": 855,
+    "why": "line 1's box (x 3881-3932) holds only the old-style '1' of the printed folio 197; the '97' is the unlined ink at x 3944-4025, y 775-847, part of the page number the RunningTitleZone description prints whole on the head line. One box round the whole of it, edges on bare paper."}
+ ],
+ "notes": [],
+ "questions": []}

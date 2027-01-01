@@ -1,0 +1,23 @@
+{"ref": "1-023",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-023.xml",
+              "bands_sha256": "6a21edf3ff9e2814f56b68dfa48a96425d12e432cf32ce17174826393b73d65d",
+              "lines_sha256": "b3ed757f4596a5be6de19eb1b6d200bed98a907b1be966c01bbd7e89dc5a5679"},
+ "bands": 15,
+ "edits": [
+   {"op": "merge", "band": 5, "why": "glossed page: the Chukchee under the rule and the small English under its words are one MainZone-Other band; band 5 (lines 19-20 gloss) is part of that same saying as the Chukchee rows"},
+   {"op": "merge", "band": 6, "why": "glossed page: the Chukchee under the rule and the small English under its words are one MainZone-Other band, not a paragraph start"},
+   {"op": "merge", "band": 7, "why": "glossed page: Chukchee rows and their interlinear gloss belong to the one MainZone-Other band under the rule, not MainZone-P"},
+   {"op": "merge", "band": 8, "why": "glossed page: Chukchee rows and their interlinear gloss belong to the one MainZone-Other band under the rule; indented Chukchee row opens no band"},
+   {"op": "merge", "band": 9, "why": "glossed page: Chukchee row and gloss belong to the one MainZone-Other band under the rule"},
+   {"op": "merge", "band": 10, "why": "glossed page: Chukchee row and gloss belong to the one MainZone-Other band under the rule"},
+   {"op": "merge", "band": 11, "why": "glossed page: Chukchee rows and gloss belong to the one MainZone-Other band under the rule"},
+   {"op": "merge", "band": 12, "why": "glossed page: Chukchee rows and gloss belong to the one MainZone-Other band under the rule"},
+   {"op": "merge", "band": 13, "why": "glossed page: Chukchee rows and gloss belong to the one MainZone-Other band under the rule"},
+   {"op": "merge", "band": 14, "why": "glossed page: Chukchee rows and gloss belong to the one MainZone-Other band under the rule"},
+   {"op": "merge", "band": 15, "why": "glossed page: the last Chukchee row and its gloss belong to the one MainZone-Other band under the rule"},
+   {"op": "absorb", "line": 16, "into": "above", "why": "loose Chukchee row under the rule (first row of the saying) belongs to the MainZone-Other band with lines 19-46"},
+   {"op": "absorb", "line": 17, "into": "above", "why": "loose gloss row under line 16 belongs to the one MainZone-Other band of Chukchee and gloss"},
+   {"op": "absorb", "line": 18, "into": "above", "why": "loose Chukchee row belongs to the one MainZone-Other band of Chukchee and gloss under the rule"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,24 @@
+{
+  "ref": "1-028",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-028.xml",
+    "bands_sha256": "27b48ac82ea1b2d5db46115b73c58098b20f916e8c04a96130010983e7cb3e7d",
+    "lines_sha256": "47e3990ecd3262d7889abdec82d710d02d7903e1f04190c3ed0453b6b8ab3996"
+  },
+  "bands": 15,
+  "edits": [
+    {"op": "merge", "band": 6, "why": "Line 22 is a Chukchee row of the song under the full-width rule (rows 1-10, margin numbers 1, 5, 10), not a paragraph: the glossed-page convention makes the Chukchee and the small English under it one MainZone-Other band from under the rule to the last row of gloss."},
+    {"op": "merge", "band": 7, "why": "Lines 23-24 are gloss rows of the same Chukchee song, not a separate zone: one MainZone-Other band for the whole song."},
+    {"op": "merge", "band": 8, "why": "Lines 25-26 are a Chukchee row and its gloss of the same song; glossed-page convention: one MainZone-Other band."},
+    {"op": "merge", "band": 9, "why": "Lines 27-30 are gloss rows of the same song; a second gloss row opens no band, so they stay in the song's MainZone-Other band."},
+    {"op": "merge", "band": 10, "why": "Line 31 is a Chukchee row and gloss of the same song; glossed-page convention: one MainZone-Other band."},
+    {"op": "merge", "band": 11, "why": "Line 33 is a Chukchee row of the same song; the indented row opens no band, glossed-page convention: one MainZone-Other band."},
+    {"op": "merge", "band": 12, "why": "Lines 34-38 are the gloss rows of the same song; glossed-page convention: one MainZone-Other band."},
+    {"op": "merge", "band": 13, "why": "Line 39 is a gloss row of the same song; glossed-page convention: one MainZone-Other band."},
+    {"op": "merge", "band": 14, "why": "Line 41 ('she came home.') is the last gloss row of the same song; glossed-page convention: one MainZone-Other band from under the rule to the last row of gloss."},
+    {"op": "absorb", "line": 32, "into": "above", "why": "Line 32 ('she is married.' But again not saying (anything).) is the gloss row under Chukchee row 31, left in no band; it belongs to the glossed song's MainZone-Other band."},
+    {"op": "absorb", "line": 40, "into": "above", "why": "Line 40 ('um nɪraˊgtɪqên. 10') is Chukchee row 10 with its margin number, left in no band; it belongs to the glossed song's MainZone-Other band."}
+  ],
+  "notes": [],
+  "questions": []
+}

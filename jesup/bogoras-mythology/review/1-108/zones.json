@@ -1,0 +1,11 @@
+{"ref": "1-108",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-108.xml",
+              "bands_sha256": "cefeab78526d36b4402085e9fc8cc02070f957cdc9e60f56354a215a8756319a",
+              "lines_sha256": "1e30a4604479c432561b426a530ec2f9a8ecfbb149f9677ab921f701214a5531"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other", "why": "lines 2-6 are the two-column stretch continuing from the page before (English lines 2-4 left, Chukchee lines 5-6 right); the conventions say a stretch running on from the page before is MainZone-Other too, not MainZone-Continued"},
+   {"op": "merge", "band": 3, "why": "line 7 continues the same two-column stretch after only a gap in the Chukchee column (no Chukchee beside lines 7-16); a white gap in one column ends nothing and the whole stretch from line 2 to line 77 is one MainZone-Other band however many paragraphs it has"}
+ ],
+ "notes": [],
+ "questions": []}

@@ -1,0 +1,10 @@
+{"ref": "1-069",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-069.xml", "bands_sha256": "05625809a5ab3ebf64de42206c5b51639eae7b2de8c39f18e97eb540cde0aae8",
+              "lines_sha256": "a55bf6ae6fd8675b20ef74398b378ae44a2926a629ec31f94155f40d1f37d2fe"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other", "why": "1-069 is in the two-column range (1-066 to 1-125): the page is English left and Chukchee right from line 2 to line 80, and a two-column stretch is one MainZone-Other band, a stretch running on from the page before included; MainZone-Continued is not its label."},
+   {"op": "merge", "band": 3, "why": "band 3 (lines 6-80) is the rest of the same two-column stretch as band 2 (lines 2-5), with no tale title or Told by between them: a two-column stretch is one band, both columns together, from its first row to its last, however many paragraphs it has."}
+ ],
+ "notes": [],
+ "questions": []}

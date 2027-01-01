@@ -1,0 +1,53 @@
+{
+  "ref": "1-039",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-039.xml",
+    "bands_sha256": "3a77f92a2c110b384eecccbc21e76ba572dd5f684cd6f8e695720732320f9372",
+    "lines_sha256": "288807ac861245410b9396ead929b01475f20b0f38cc705264e2aebd43abf1a3"
+  },
+  "bands": 8,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 4,
+      "label": "MainZone-Other",
+      "why": "Lines 16-49 are the Chukchee passage under the full-width rule together with the small English gloss under each word; the glossed-pages convention makes that one MainZone-Other band, not MainZone-P."
+    },
+    {
+      "op": "merge",
+      "band": 5,
+      "why": "Band 5 (lines 21-22) is a continuation row of the same Chukchee/gloss passage under the rule, not a paragraph; the convention puts the whole glossed song or saying in one MainZone-Other band."
+    },
+    {
+      "op": "merge",
+      "band": 6,
+      "why": "Band 6 (lines 23-26) continues the same Chukchee/gloss passage under the rule; its lines are gloss rows, including the second gloss row 'space' at line 26, and belong to the one MainZone-Other band."
+    },
+    {
+      "op": "merge",
+      "band": 7,
+      "why": "Band 7 (lines 27-43) is still the same Chukchee/gloss passage under the rule; the convention makes the whole passage one MainZone-Other band rather than a separate band at each paragraph-like break."
+    },
+    {
+      "op": "merge",
+      "band": 8,
+      "why": "Band 8 (lines 44-49) is the final Chukchee/gloss rows of the same passage under the rule; it joins the one MainZone-Other band, which runs from line 16 to line 49."
+    },
+    {
+      "op": "box-line",
+      "line": 0,
+      "x0": 1700,
+      "y0": 730,
+      "x1": 4170,
+      "y1": 900,
+      "why": "Lines 0 and 1 are two boxes over the single printed running-head line 'BOGORAS, CHUKCHEE TEXTS. 37'; box line 0 round the whole head line, with edges on bare paper to the left of the title and right of the folio."
+    },
+    {
+      "op": "drop-line",
+      "line": 1,
+      "why": "Line 1 is a second number on the single printed running-head line: its '7' is the right digit of the folio '37', now included in the boxed whole head line under line 0."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

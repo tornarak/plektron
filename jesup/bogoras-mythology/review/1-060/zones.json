@@ -1,0 +1,39 @@
+{
+  "ref": "1-060",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-060.xml",
+    "bands_sha256": "c29102ac8b25d7239c31dcc685ea50872effabc55795d2fa2debcc6fa449f3aa",
+    "lines_sha256": "01546047d32683297d81f359a7cc3087f20a151fad0a5289145eddda6141e83a"
+  },
+  "bands": 16,
+  "edits": [
+    {"op": "relabel", "band": 16, "label": "MainZone-Other", "why": "lines 45-46 are the gloss rows under the Chukchee row at line 44; on a glossed page all rows of a song, Chukchee and small English gloss alike, are one MainZone-Other band, not QuireMarksZone."},
+    {"op": "merge", "band": 6, "why": "lines 19-20 are a Chukchee row and its gloss, part of the song under the full-width rule; the glossed-page convention makes the whole stretch one MainZone-Other band, not MainZone-P."},
+    {"op": "merge", "band": 7, "why": "line 21 is the second gloss row of the same song; it belongs to the one MainZone-Other band."},
+    {"op": "merge", "band": 8, "why": "line 22 is another Chukchee row and its gloss row follows; indented Chukchee rows open no band, so it stays in the single MainZone-Other band."},
+    {"op": "merge", "band": 9, "why": "lines 23-24 are gloss and Chukchee rows of the same song; one MainZone-Other band from under the rule to the last gloss row."},
+    {"op": "merge", "band": 10, "why": "lines 25-27 are gloss/Chukchee/gloss rows of the same song; one MainZone-Other band."},
+    {"op": "merge", "band": 11, "why": "line 28 is a second gloss row of the same song; one MainZone-Other band."},
+    {"op": "merge", "band": 12, "why": "empty band inside the same song; the whole song is one MainZone-Other band."},
+    {"op": "merge", "band": 13, "why": "line 32 is a Chukchee row of the same song; one MainZone-Other band from under the rule through its gloss."},
+    {"op": "merge", "band": 14, "why": "line 33 is the last gloss row of the song, so it belongs to the one MainZone-Other song band; the attribution and title below it are split off separately."},
+    {"op": "split", "line": 34, "label": "MainZone-Other", "why": "line 34 ('Told by Rike'wgi...') is an attribution; the convention makes an attribution such as 'Told by…' a band of its own, separate from the song band above and the title below."},
+    {"op": "split", "line": 35, "label": "MainZone-Other", "why": "line 35 ('9. (The Orphan.)') is a tale/chapter title; the convention makes a chapter title a band of its own."},
+    {"op": "absorb", "line": 13, "into": "below", "why": "line 13 is the first Chukchee row under the full-width rule; the Chukchee and its small English gloss rows are one MainZone-Other band."},
+    {"op": "absorb", "line": 16, "into": "above", "why": "line 16 is a Chukchee row of the same song between gloss rows; it belongs to the one MainZone-Other band."},
+    {"op": "absorb", "line": 17, "into": "above", "why": "line 17 is the gloss row under line 16; same MainZone-Other band."},
+    {"op": "absorb", "line": 18, "into": "above", "why": "line 18 is the second gloss row under line 16; same MainZone-Other band."},
+    {"op": "absorb", "line": 29, "into": "above", "why": "line 29 is a Chukchee row of the same song; same MainZone-Other band."},
+    {"op": "absorb", "line": 30, "into": "above", "why": "line 30 is the gloss row under line 29; same MainZone-Other band."},
+    {"op": "absorb", "line": 31, "into": "above", "why": "line 31 is the second gloss row under line 29; same MainZone-Other band."},
+    {"op": "absorb", "line": 44, "into": "below", "why": "line 44 is a Chukchee row of the song under the full-width rule; it joins the same MainZone-Other band as its gloss rows 45-46."},
+    {"op": "absorb", "line": 43, "into": "below", "why": "line 43 is a gloss row of the same song; same MainZone-Other band."},
+    {"op": "absorb", "line": 42, "into": "below", "why": "line 42 is a gloss row of the same song; same MainZone-Other band."},
+    {"op": "absorb", "line": 41, "into": "below", "why": "line 41 is a Chukchee row of the same song; same MainZone-Other band."},
+    {"op": "absorb", "line": 40, "into": "below", "why": "line 40 is the second gloss row under line 38; same MainZone-Other band."},
+    {"op": "absorb", "line": 39, "into": "below", "why": "line 39 is the gloss row under line 38; same MainZone-Other band."},
+    {"op": "absorb", "line": 38, "into": "below", "why": "line 38 is the first Chukchee row under the full-width rule; the Chukchee and its gloss rows form one MainZone-Other band."}
+  ],
+  "notes": [],
+  "questions": []
+}

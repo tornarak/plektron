@@ -1,0 +1,12 @@
+{"ref": "1-075",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-075.xml", "bands_sha256": "d2372be593a6e73035cbaaf3c0f17e3a36e0b4a1d9334e1072f01134c3fa9dac",
+              "lines_sha256": "460a8b3a1cfa8ecd6dd48ed2d8594c9dc8adfbc035e45e724eb3edecc5556ece"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other",
+    "why": "lines 2-5 are a two-column row (English left, Chukchee right: line 2 'and never again awoke' beside line 4 'net. Guq...', line 3 beside line 5): a two-column stretch running on from the page before is one MainZone-Other band, not MainZone-Continued"},
+   {"op": "relabel", "band": 5, "label": "MainZone-Other",
+    "why": "lines 8-72 are one two-column stretch (English left, Chukchee right, margin counters 5/10/15/20/25/30), from its first row to its last, however many paragraphs: one MainZone-Other band, not MainZone-P"}
+ ],
+ "notes": [],
+ "questions": []}

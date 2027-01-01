@@ -1,0 +1,20 @@
+{
+  "ref": "1-022",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-022.xml",
+    "bands_sha256": "2f9744aab899eaed9be64590859d9de5144e8fbd4b40020b036f936d69dc4a2d",
+    "lines_sha256": "9309b729122b0e36e0dd3d2b1a02ffe041497aff966d96a3c3604d5843e4859c"
+  },
+  "bands": 11,
+  "edits": [
+    {"op": "merge", "band": 5, "why": "glossed-page convention: the Chukchee under the full-width rule and the small English under its words are one MainZone-Other band from under the rule to the last row of gloss; an indented row of Chukchee (line 23) opens no band, so band 5 (P) belongs in band 4"},
+    {"op": "merge", "band": 6, "why": "same convention: lines 27-31 are gloss rows of the same Chukchee passage under the rule; no paragraph start, so band 6 (P) joins band 4"},
+    {"op": "merge", "band": 7, "why": "same convention: lines 32-35 continue the interlinear gloss of the one Chukchee passage (line 33 indented opens no band); band 7 is not a separate band"},
+    {"op": "merge", "band": 8, "why": "same convention: lines 36-38 are indented Chukchee rows and gloss of the same passage; indentation opens no band, so band 8 (P) joins band 4"},
+    {"op": "merge", "band": 9, "why": "same convention: lines 39-43 are the gloss rows continuing the same passage under the rule; one MainZone-Other band with band 4"},
+    {"op": "merge", "band": 10, "why": "same convention: lines 44-47 are the last Chukchee rows and gloss of the same passage; no band break here, so band 10 (P) joins band 4"},
+    {"op": "merge", "band": 11, "why": "line 48 is 'to him,', the second printed row of gloss under line 47's 'they said', not a publisher mark; the convention says a second row of gloss is a line of its own and the gloss band runs to the last row of gloss, so QuireMarksZone is wrong and line 48 belongs to the one MainZone-Other gloss band"}
+  ],
+  "notes": [],
+  "questions": []
+}

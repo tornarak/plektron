@@ -1,0 +1,10 @@
+{"ref": "1-161",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-161.xml",
+              "bands_sha256": "603a22dfd23817fee399e2e60d31d8b212597218306b7fe910ee7d1a786c25ab",
+              "lines_sha256": "fd65be9e1c4f5cfe05787259d78378c601b5fde7875e939a864ba7528aec9e87"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 4, "label": "MainZone-Other", "why": "line 33 'Told by Viyé'nto the Blind, a Maritime Chukchee man, at Mariinsky Post, October, 1900.' is the tale's attribution: a convention makes it a MainZone-Other band of its own; QuireMarksZone is only the mark printed alone at the very foot, which is line 34 '[159]' in band 5"}
+ ],
+ "notes": [],
+ "questions": []}

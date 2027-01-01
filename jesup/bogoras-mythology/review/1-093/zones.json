@@ -1,0 +1,32 @@
+{
+  "ref": "1-093",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-093.xml",
+    "bands_sha256": "c4f28f131df87e6ffec56435a55b60505726c3038a62496eec7325bb95222251",
+    "lines_sha256": "f6b7b8a27b5842bf814fc390853fa33a57e5d8a5410e04491b7c911bec94c215"
+  },
+  "bands": 5,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Other",
+      "why": "This page is in the two-column stretch (1-066 to 1-125): English left, Chukchee right. A two-column stretch is one MainZone-Other band, both columns together, however many paragraphs it has, and one running on from the page before is MainZone-Other too, so lines 1-5 (English 1-3 beside Chukchee 4-5) are not MainZone-Continued."
+    },
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "Band 3 (lines 6-68, y 1316-5374) is the continuation of the same two-column stretch, with no title or attribution between it and lines 1-5; the convention makes the whole stretch one MainZone-Other band from its first row to its last, so band 3 joins band 2 and takes its MainZone-Other label. The paragraph openings at lines 6, 21, 41 and 55 and the white gaps end nothing."
+    },
+    {
+      "op": "add-line",
+      "x0": 4023,
+      "y0": 778,
+      "x1": 4113,
+      "y1": 844,
+      "why": "The printed folio '91' at the right of the head line is uncovered by any line (unlined row 4023,778-4113,844); the RunningTitleZone type includes the printed folio in the head line, so it needs a line in band 1."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

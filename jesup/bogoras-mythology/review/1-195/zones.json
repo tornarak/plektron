@@ -1,0 +1,9 @@
+{"ref": "1-195",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-195.xml", "bands_sha256": "72f2a75316a445d5eedd9dcf956e1f0656e28091cd89a0a078de5b014db0bb61",
+              "lines_sha256": "667a0381936e0e93dfac486147638467eed38df7e43f92ea589f980cdf58c4b9"},
+ "bands": 6,
+ "edits": [
+   {"op": "split", "line": 37, "label": "MainZone-Other", "why": "lines 35-36 are the attribution 'Written down by the cossack Innocent Bereskin...' and line 37 is the tale title '4. (Raven and She-Fox.)'; the book's convention makes each title and each attribution a MainZone-Other band of its own"}
+ ],
+ "notes": [],
+ "questions": []}

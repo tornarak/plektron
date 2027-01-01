@@ -1,0 +1,10 @@
+{"ref": "1-094",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-094.xml", "bands_sha256": "a0f1c3e2ac11272b097e61902982b919b0692ad90f6a3015f3a73879dab699e1",
+              "lines_sha256": "6f88b60faa9c35ba92670abec93e5e0fb3ad9fe737048276146cfbee0cf39d7b"},
+ "bands": 4,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other", "why": "page is in the two-column stretch (1-066 to 1-125): English left, Chukchee right of the central rule, lines 2 and 4 the first row pair; the whole stretch is one MainZone-Other band, whichever paragraph is beside which"},
+   {"op": "merge", "band": 3, "why": "lines 6-77 are the rest of the same two-column stretch (last row line 77, right column 'Iu'ter-Re'mkin...'); the convention makes the stretch one band, so band 3 joins band 2"}
+ ],
+ "notes": [],
+ "questions": []}

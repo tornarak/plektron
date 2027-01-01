@@ -1,0 +1,70 @@
+{
+ "ref": "1-053",
+ "reviewed": {
+  "file": "mz/zones/chukchi-mythology-1-053.xml",
+  "bands_sha256": "e9ee0d5250d4444f43d4758797c98d50c5803e2599eba65f3940cd0022fcc662",
+  "lines_sha256": "391df893e89d91666bb460343f019dbb5deccb28caafdff273c2576ff2dbab37"
+ },
+ "bands": 14,
+ "edits": [
+  {
+   "op": "merge",
+   "band": 4,
+   "why": "Lines 20-22 ('back, consumed.', the Chukchee line 21 and its gloss 22) are rows of the glossed passage begun under the rule at line 10; the glossed-page convention makes the Chukchee and the small English under each word one MainZone-Other band, so band 4 is not a MainZone-P paragraph."
+  },
+  {
+   "op": "merge",
+   "band": 5,
+   "why": "Line 23 '(the reindeer).' is a second row of gloss under line 22, part of the same glossed band (a second row of gloss is a line of its own), not a MainZone-P paragraph."
+  },
+  {
+   "op": "merge",
+   "band": 6,
+   "why": "Line 24 is a Chukchee row of the glossed passage under the rule at line 10, not a paragraph start; it belongs in the one MainZone-Other band of that passage."
+  },
+  {
+   "op": "merge",
+   "band": 7,
+   "why": "Lines 25-28 are gloss and Chukchee rows of the same glossed passage under the rule at line 10, one MainZone-Other band, not a MainZone-P paragraph."
+  },
+  {
+   "op": "merge",
+   "band": 8,
+   "why": "Lines 29-31 ('his antlers,', the Chukchee line 30 and its gloss 31) are the last rows of the same glossed passage under the rule at line 10; line 32 is split off again as the attribution's own band."
+  },
+  {
+   "op": "merge",
+   "band": 12,
+   "why": "Lines 39-41 are the Chukchee row and its gloss rows belonging to the glossed passage begun under the rule at line 36, so they join band 11's MainZone-Other band rather than being MainZone-P."
+  },
+  {
+   "op": "split",
+   "line": 10,
+   "label": "MainZone-Other",
+   "why": "Line 7 is indented ~200 px (hpos 806 vs 591) and lines 7-9 are the ordinary English paragraph (MainZone-P); line 10 is the Chukchee under the full-width rule, which the glossed-page convention makes MainZone-Other."
+  },
+  {
+   "op": "split",
+   "line": 32,
+   "label": "MainZone-Other",
+   "why": "Line 32 'Told by Qo'tirgin, a Maritime Chukchee man, in the village Mi's'qan, in March, 1901.' is an attribution, and a 'Told by...' attribution is a MainZone-Other band of its own, outside the glossed passage ending at line 31."
+  },
+  {
+   "op": "absorb",
+   "line": 36,
+   "into": "below",
+   "why": "Line 36 is the Chukchee under the full-width rule that opens the glossed passage; the convention puts it in the same MainZone-Other band as its gloss rows 37-41."
+  },
+  {
+   "op": "box-line",
+   "line": 21,
+   "x0": 611,
+   "y0": 3176,
+   "x1": 4320,
+   "y1": 3290,
+   "why": "the 5 in the margin is on this row and in no line"
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

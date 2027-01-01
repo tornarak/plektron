@@ -1,0 +1,10 @@
+{"ref": "1-080",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-080.xml", "bands_sha256": "28e91c11590dcbbc985354a9954888cb4ce6df5d4706b5acd041711d29723c66",
+              "lines_sha256": "d3d431b9354b7cb8101ab7a790f4309e03ebc195a77b5e1a9a83c24fdd59aa22"},
+ "bands": 3,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other", "why": "1-080 is in the two-column stretch (1-066 to 1-125): English left, Chukchee right, continuing from the page before; the convention makes such a stretch MainZone-Other, not MainZone-Continued"},
+   {"op": "merge", "band": 3, "why": "band 3 (lines 10-77) is the same continuing two-column stretch, not a new paragraph start (MainZone-P); the convention makes one MainZone-Other band from the stretch's first row (line 2, y 940) to its last (line 77), and the merge takes band 2's label, now MainZone-Other"}
+ ],
+ "notes": [],
+ "questions": []}

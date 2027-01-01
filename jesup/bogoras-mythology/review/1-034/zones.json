@@ -1,0 +1,21 @@
+{"ref": "1-034",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-034.xml",
+              "bands_sha256": "6ee84ff480c996e8fc7810161ff9e8eb03d0147b139ea62a9c0df938975e89c9",
+              "lines_sha256": "430c566a64f6bf5a4a927dea54774716954d018de58b2789d1e967db0c927a03"},
+ "bands": 13,
+ "edits": [
+   {"op": "relabel", "band": 5, "label": "MainZone-Other", "why": "Glossed-page convention: the Chukchee under the full-width rule (line 16) and its interlinear English gloss are one MainZone-Other band, not MainZone-P; it is the head of that band."},
+   {"op": "merge", "band": 6, "why": "Glossed-page convention: one MainZone-Other band runs from under the rule (line 16) to the last row of gloss; lines 17-18 are rows of that same band."},
+   {"op": "merge", "band": 7, "why": "Glossed-page convention: line 19 is a gloss row of the same one MainZone-Other band, so it joins the band above instead of forming a MainZone-P."},
+   {"op": "merge", "band": 8, "why": "Glossed-page convention: line 20 is a Chukchee row of the same one MainZone-Other band; an indented Chukchee row opens no band."},
+   {"op": "merge", "band": 9, "why": "Glossed-page convention: lines 21-22 are rows of the same one MainZone-Other band."},
+   {"op": "merge", "band": 10, "why": "Glossed-page convention: line 24 (second gloss row 'bent down (collar)') belongs to the same one MainZone-Other band."},
+   {"op": "merge", "band": 11, "why": "Glossed-page convention: lines 26-36 are rows of the same one MainZone-Other band."},
+   {"op": "merge", "band": 12, "why": "Glossed-page convention: lines 37-39 are rows of the same one MainZone-Other band; the marginal '10' stays in line 39."},
+   {"op": "merge", "band": 13, "why": "Glossed-page convention: lines 40-46 are rows of the same one MainZone-Other band."},
+   {"op": "absorb", "line": 23, "into": "above", "why": "Printed gloss row (line 23, 'said to her, \"Well, now, throw me...\"') lies in no band between bands 9 and 10; it is part of the one MainZone-Other band under the rule."},
+   {"op": "absorb", "line": 25, "into": "above", "why": "Printed Chukchee row (line 25, with marginal '5') lies in no band between bands 10 and 11; it is part of the one MainZone-Other band under the rule."},
+   {"op": "absorb", "line": 47, "into": "above", "why": "Printed gloss row 'down.' lies in no band at the foot of the lower section; it is the last row of gloss of the one MainZone-Other band."}
+ ],
+ "notes": [],
+ "questions": []}

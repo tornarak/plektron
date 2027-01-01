@@ -1,0 +1,18 @@
+{"ref": "1-038",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-038.xml",
+              "bands_sha256": "57fd1be1705daa72be04f5170709d9db17ff85f939d7ad2d38964108b4bc7a82",
+              "lines_sha256": "8258ebc07df47af19b5a117506526affd3d2cab7b45f5d83deecd5f95904fa98"},
+ "bands": 12,
+ "edits": [
+   {"op": "merge", "band": 7, "why": "glossed page: lines 30-35 are a Chukchee row and the small English gloss under its words, part of the one MainZone-Other band begun under the rule at line 19 (band 6), not a MainZone-P paragraph; joins band 6"},
+   {"op": "merge", "band": 8, "why": "line 36 is a Chukchee row of the same glossed passage under the full-width rule; it belongs to the one MainZone-Other band, not MainZone-P"},
+   {"op": "merge", "band": 9, "why": "line 37 is the gloss row under line 36, part of the same glossed MainZone-Other band"},
+   {"op": "merge", "band": 10, "why": "lines 38-45 are the second gloss row 'worms' and the Chukchee/gloss rows of the same passage under the rule; one MainZone-Other band, not MainZone-P"},
+   {"op": "merge", "band": 11, "why": "line 46 is the last Chukchee row of the same glossed passage; belongs to the one MainZone-Other band"},
+   {"op": "merge", "band": 12, "why": "line 48 'came, yonder' is the second row of gloss under line 46, not the page number in square brackets nor the printer's signature, so not QuireMarksZone; joins the MainZone-Other band above"},
+   {"op": "absorb", "line": 47, "into": "above", "why": "line 47 'Then the night quite far she departed. Of husband working trail's place' is the gloss row under line 46, lying in no band between bands 11 and 12; it belongs in the glossed MainZone-Other band"},
+   {"op": "box-line", "line": 0, "x0": 1100, "y0": 730, "x1": 3500, "y1": 870, "why": "the head line is one printed line, folio '36' and running title BOGORAS, CHUKCHEE TEXTS. together (RunningTitleZone description); line 0's box (x 1150-3494, y 740-840) starts in the middle of the folio '3', which is in line 1's box (x 1116-1167), so box-line extends it round the whole head line on bare paper, and line 1 is dropped as the second number on the same printed line"},
+   {"op": "drop-line", "line": 1, "why": "line 1 is a second number on one printed line: its box holds only the folio digit '3' (x 1116-1167), which the whole head-line box on line 0 now covers together with the rest of '36' and the running title"}
+ ],
+ "notes": [],
+ "questions": []}

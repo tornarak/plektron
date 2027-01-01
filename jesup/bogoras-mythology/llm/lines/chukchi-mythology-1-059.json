@@ -1,0 +1,4 @@
+{"page": [5100, 7050], "fixes": [
+  {"op": "drop", "line": [4074, 794, 4145, 899], "note": "line 1 is the '7' of the folio 57 already on the head line that line 0 holds — a second number on one printed line; box-line 0 now covers the whole head line.", "by": "model:deepseek-v4p1-flash-1214"},
+  {"op": "box", "line": [1715, 775, 4097, 904], "to": [1715, 775, 4175, 904], "note": "line 0's box holds the running title and only the '5' of the folio 57, while line 1's box holds the '7': two boxes over one printed head line; the head line is the running title and folio together, so box line 0 round the whole of it.", "by": "model:deepseek-v4p1-flash-1214"}
+]}

@@ -1,0 +1,33 @@
+{
+ "ref": "1-057",
+ "reviewed": {
+  "file": "mz/zones/chukchi-mythology-1-057.xml",
+  "bands_sha256": "6127888493c0e7d4d51ac91155eadaa3294d29e28bd79df12dbce235f498e129",
+  "lines_sha256": "091a7f3d327a0b1e5ac177bbfbcb26bb742d4357ffb4c255274a010423085636"
+ },
+ "bands": 11,
+ "edits": [
+  {
+   "op": "merge",
+   "band": 7,
+   "why": "the Chukchee and its gloss are one MainZone-Other band, and the machine's band 6 over them holds only the printed rule"
+  },
+  {
+   "op": "merge",
+   "band": 8,
+   "why": "lines 18-21 are rows of the same glossed passage (Chukchee row 19 with glosses 18, 20-21), which is one MainZone-Other band by the glossed-page convention; an indented Chukchee row (line 21) opens no band"
+  },
+  {
+   "op": "merge",
+   "band": 9,
+   "why": "lines 22-24 are further rows of the same glossed passage (Chukchee 23 and 24 with their gloss rows), one MainZone-Other band, not a MainZone-P paragraph"
+  },
+  {
+   "op": "merge",
+   "band": 10,
+   "why": "lines 25-43 continue the same glossed passage to its last row of gloss (line 43); the whole Chukchee plus gloss from line 17 to 43 is one MainZone-Other band"
+  }
+ ],
+ "notes": [],
+ "questions": []
+}

@@ -1,0 +1,33 @@
+{
+  "ref": "1-115",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-115.xml",
+    "bands_sha256": "9edd31140b9be899946574bc3db9e435314fdece43e70c143cd1af60e5b89ab5",
+    "lines_sha256": "0fff5952e39a68c4042abb5ac5d73f9049de85485c81db5610d8fa862353df5f"
+  },
+  "bands": 4,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Other",
+      "why": "Page 1-115 lies in the two-column stretch (1-066 to 1-125): a two-column stretch is one MainZone-Other band, both columns together, from its first row to its last, however many paragraphs it has."
+    },
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "Band 3 is the rest of the same two-column stretch (lines 6-74, both columns) with no heading or title between it and band 2; the convention makes the whole stretch one MainZone-Other band from line 2 to line 74."
+    },
+    {
+      "op": "box-line",
+      "line": 1,
+      "x0": 3975,
+      "y0": 771,
+      "x1": 4150,
+      "y1": 872,
+      "why": "Line 1's box holds only the first '1' of the folio '113' (hpos 3975, width 43); the '13' is the unlined ink at (4030,804)-(4115,872), so the box should go round the whole folio on bare paper."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

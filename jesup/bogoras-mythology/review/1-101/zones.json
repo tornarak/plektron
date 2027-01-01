@@ -1,0 +1,16 @@
+{"ref": "1-101",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-101.xml", "bands_sha256": "3a534b818fc81299e62edc6b8e52187a38726d0502d83dbd5fe44fb6d4435f5c",
+              "lines_sha256": "f0b79832f6f5a8c269e5f026a6f2f3d677b8cd5458233a16870071fab8659126"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other",
+    "why": "lines 2-7 are the first rows of a two-column stretch running on from the page before; the Chukchee-Mythology two-column convention makes the whole stretch one MainZone-Other band, not MainZone-Continued"},
+   {"op": "merge", "band": 3,
+    "why": "band 3 continues the same two-column stretch from line 8 (an indented English paragraph start) to line 74; a two-column stretch is one MainZone-Other band from its first row to its last, however many paragraphs it has, and a white gap in one column ends nothing"},
+   {"op": "relabel", "band": 4, "label": "MainZone-Other",
+    "why": "line 75 'Told by Rike'wgI, a Maritime Chukchee man, at Mariinsky Post, October, 1900.' is the tale's attribution running across both columns; the convention makes 'Told by...' a MainZone-Other band of its own, ending the stretch above, not a QuireMarksZone mark at the foot"},
+   {"op": "box-line", "line": 1, "x0": 3975, "y0": 740, "x1": 4130, "y1": 853,
+    "why": "the running-head folio prints '99' (two figures), but line 1's box (x 3991-4050, text '9') ends before the second figure: the ink runs are at about x 4000-4046 and 4055-4101, so the box leaves the second '9' wholly in no line and needs to be round the whole of it"}
+ ],
+ "notes": [],
+ "questions": []}

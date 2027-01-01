@@ -1,0 +1,14 @@
+{"ref": "1-175",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-175.xml", "bands_sha256": "3739bcc30b1728aeea75d550285854c77a22d1c0063cee528ed097751337c722",
+              "lines_sha256": "39b438584c06a9d5a68e2c67de85394b8f0de44eda38be0baac72eb075341107"},
+ "bands": 7,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other",
+    "why": "line 2 'II. (Reindeer-Born.)' is a tale title, not the running title; the convention says only 'BOGORAS, CHUKCHEE TALES.' is RunningTitleZone and a tale's title is a MainZone-Other band of its own"},
+   {"op": "merge", "band": 3,
+    "why": "band 3 (y 1065-1128) holds no line's vertical centre and has no uncovered ink: it is an empty RunningTitleZone box over blank paper between the title and line 3, so it joins the title band above"},
+   {"op": "split", "line": 28, "label": "MainZone-P",
+    "why": "line 28 hpos 853 against body hpos 642 (indent ~210 px), 'He came to a camp.': a new paragraph opens inside band 6"}
+ ],
+ "notes": [],
+ "questions": []}

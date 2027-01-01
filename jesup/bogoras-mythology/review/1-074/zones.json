@@ -1,0 +1,15 @@
+{"ref": "1-074",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-074.xml",
+              "bands_sha256": "f2aea3b8a67010420d7dc5283f2ff950bed312aa18a565f6736d50c79dd9bad1",
+              "lines_sha256": "6e952a928da8687c975ba267ff8221210f95c7c5dadaf1a660acdcfd5bbd8110"},
+ "bands": 3,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other",
+    "why": "Two columns, English left and Chukchee right (1-066 to 1-125): the stretch is one MainZone-Other band, both columns together, however many paragraphs it has. Line 9 is indented in the left column only and opens no band."},
+   {"op": "merge", "band": 3,
+    "why": "Same two-column stretch as band 2, running on to the last row (line 76); the right column's gaps at the paragraph breaks (e.g. rows beside lines 21, 55, 67) end nothing in a two-column stretch."},
+   {"op": "add-line", "x0": 1080, "y0": 778, "x1": 1170, "y1": 850,
+    "why": "The unlined ink is the printed folio \"72\" of the running-title head (RunningTitleZone: the head line, printed folio included), a printed number with no line; boxed round its type."}
+ ],
+ "notes": [],
+ "questions": []}

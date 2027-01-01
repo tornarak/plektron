@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<alto xmlns="http://www.loc.gov/standards/alto/ns-v4#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.loc.gov/standards/alto/ns-v4# http://www.loc.gov/standards/alto/v4/alto-4-2.xsd">
+  <Description>
+    <MeasurementUnit>pixel</MeasurementUnit>
+    <sourceImageInformation>
+      <fileName>chukchi-mythology-1-163.png</fileName>
+    </sourceImageInformation>
+    <Processing ID="OCR_0">
+      <processingStepDescription>a model's verdict applied, harness zones accept</processingStepDescription>
+      <processingStepSettings>harness: 1; kind: rule; step: harness zones accept; label: a model's verdict applied; version: 2; in.bands: mz/zones/chukchi-mythology-1-163.xml; in.bands_sha256: fce9987ecc3803d03d259a273d88180c7e2336ee042360f7de395d4a2c51d775; in.bands_by: harness zones predict --decode dp; in.verdict: review/1-163/zones.json; in.verdict_sha256: 5ed3a971cb66f1bf80293ff8c65304debb2344c6e44471acc5815fcf71cef701; in.verdict_by: model:deepseek-v4p1-flash-1214</processingStepSettings>
+      <processingSoftware>
+        <softwareName>harness</softwareName>
+      </processingSoftware>
+    </Processing>
+  </Description>
+  <Tags>
+    <OtherTag ID="BT1" LABEL="RunningTitleZone" DESCRIPTION="block type RunningTitleZone"/>
+    <OtherTag ID="BT2" LABEL="MainZone-Continued" DESCRIPTION="block type MainZone-Continued"/>
+    <OtherTag ID="BT3" LABEL="MainZone-P" DESCRIPTION="block type MainZone-P"/>
+    <OtherTag ID="BT4" LABEL="MainZone-Other" DESCRIPTION="block type MainZone-Other"/>
+    <OtherTag ID="BT5" LABEL="MarginTextZone-Notes" DESCRIPTION="block type MarginTextZone-Notes"/>
+  </Tags>
+  <Layout>
+    <Page WIDTH="5100" HEIGHT="7050" PHYSICAL_IMG_NR="0" ID="eSc_dummypage_">
+      <PrintSpace HPOS="0" VPOS="0" WIDTH="5100" HEIGHT="7050">
+        <TextBlock HPOS="549" VPOS="705" WIDTH="3545" HEIGHT="188" ID="dp_1-163_001" TAGREFS="BT1">
+          <Shape>
+            <Polygon POINTS="549 705 4094 705 4094 893 549 893"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="549" VPOS="940" WIDTH="3545" HEIGHT="360" ID="dp_1-163_002" TAGREFS="BT2">
+          <Shape>
+            <Polygon POINTS="549 940 4094 940 4094 1300 549 1300"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="549" VPOS="1300" WIDTH="3545" HEIGHT="1224" ID="dp_1-163_003" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="549 1300 4094 1300 4094 2524 549 2524"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="549" VPOS="2524" WIDTH="3545" HEIGHT="1555" ID="dp_1-163_004" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="549 2524 4094 2524 4094 4079 549 4079"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="549" VPOS="4079" WIDTH="3545" HEIGHT="1686" ID="dp_1-163_005" TAGREFS="BT3">
+          <Shape>
+            <Polygon POINTS="549 4079 4094 4079 4094 5765 549 5765"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="549" VPOS="5781" WIDTH="3545" HEIGHT="63" ID="dp_1-163_006" TAGREFS="BT4">
+          <Shape>
+            <Polygon POINTS="549 5781 4094 5781 4094 5844 549 5844"/>
+          </Shape>
+        </TextBlock>
+        <TextBlock HPOS="549" VPOS="5875" WIDTH="3545" HEIGHT="125" ID="dp_1-163_007" TAGREFS="BT5">
+          <Shape>
+            <Polygon POINTS="549 5875 4094 5875 4094 6000 549 6000"/>
+          </Shape>
+        </TextBlock>
+      </PrintSpace>
+    </Page>
+  </Layout>
+</alto>

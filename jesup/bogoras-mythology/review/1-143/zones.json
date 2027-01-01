@@ -1,0 +1,29 @@
+{
+  "ref": "1-143",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-143.xml",
+    "bands_sha256": "3bc1dfc00af8fbcd742d10d2ec9371ec14ca50fbbb94d9e7f7277079f9aeb326",
+    "lines_sha256": "0aa6bf5eccb0ef0e948133d3466cc776279f4527b9a8db8a6d67430f8123cf23"
+  },
+  "bands": 17,
+  "edits": [
+    {"op": "relabel", "band": 2, "label": "MainZone-Other", "why": "line 2 is the English of song 9 printed as verse: one centred line 2158 px wide ending short of the margin (x 3419 vs margin 4155); per the glossed-pages convention a song's English printed as verse is MainZone-Other"},
+    {"op": "relabel", "band": 6, "label": "MainZone-P", "why": "lines 7-8 are the English over song 10; song number 10. stands on this page at line 6, so the convention makes it MainZone-P, never MainZone-Continued (line 7 is the flush opening line at x 622, line 8 set in at 838)"},
+    {"op": "relabel", "band": 10, "label": "MainZone-P", "why": "line 15 is the English over song 11; song number 11. stands on this page at line 14, so it is MainZone-P, never MainZone-Continued (line 15 flush opening line at 626, continuations 16-17 set in at 842)"},
+    {"op": "merge", "band": 7, "why": "band 7 holds no lines, only the 59 px sliver over the rule below the song 10 English; it joins the paragraph band above"},
+    {"op": "merge", "band": 11, "why": "line 16 continues the song 11 English paragraph begun at line 15; one MainZone-P band"},
+    {"op": "merge", "band": 13, "why": "joins band 13 to band 12 so the Chukchee row line 18 (wrongly placed with line 17) can be split together with its gloss rows 19-22, while attribution and song number separate separately"},
+    {"op": "merge", "band": 12, "why": "line 17 continues the song 11 English paragraph begun at line 15; joined so lines 15-25 are one band before splitting at line 18"},
+    {"op": "merge", "band": 15, "why": "line 27 continues the song 12 English paragraph begun at line 26 (flush 634, set in 846); one MainZone-P band"},
+    {"op": "split", "line": 12, "label": "MainZone-Other", "why": "lines 12-13 are the attribution 'Song of A\u1d4bmu\u0301lin...', an attribution is a band of its own; the Chukchee-and-gloss band ends at the last gloss row line 11"},
+    {"op": "split", "line": 18, "label": "MainZone-Other", "why": "line 18 is the Chukchee row under the full-width rule; the English paragraph ends at set-in line 17 and per convention the Chukchee under the rule with its gloss rows (18-22) is one MainZone-Other band"},
+    {"op": "split", "line": 23, "label": "MainZone-Other", "why": "lines 23-24 are the attribution 'Song of An\u0303qanukwa\u0301t...', a band of its own after the last gloss row at line 22"},
+    {"op": "split", "line": 25, "label": "MainZone-Other", "why": "line 25 is the song number 12.\u00b2, a heading band of its own as 10. and 11. are"},
+    {"op": "absorb", "line": 4, "into": "above", "why": "line 4 is the small English gloss under the Chukchee row line 3; per convention the Chukchee under the rule and the gloss under its words are one MainZone-Other band"},
+    {"op": "absorb", "line": 32, "into": "above", "why": "line 32 is the second line of the attribution 'Song of V\u026ay\u00ea\u0301nto the Blind...' begun at line 31; one band"},
+    {"op": "add", "y0": 1028, "y1": 1126, "label": "MainZone-Other", "why": "loose line 1 is the song number 9., a heading band of its own like 10. and 11., covered by no band"},
+    {"op": "add", "y0": 4805, "y1": 5095, "label": "MainZone-Other", "why": "loose lines 28-30 are the song 12 Chukchee under the rule (line 28) and its two rows of small English gloss (lines 29-30); one MainZone-Other band"}
+  ],
+  "notes": [],
+  "questions": []
+}

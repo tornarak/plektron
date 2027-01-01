@@ -1,0 +1,23 @@
+{"ref": "1-044",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-044.xml",
+              "bands_sha256": "ba015b535a9dc2bfb1a436710635bcd4ee714e2a4b35d5716b5c1c74bd3c92c4",
+              "lines_sha256": "7c54257e64212136c2e50d030bfb8827f9ec92d3918f41c6d13c63c6590e9aa4"},
+ "bands": 17,
+ "edits": [
+   {"op": "relabel", "band": 3, "label": "MainZone-Other", "why": "Glossed page: the Chukchee under the full-width rule and the small English under its words are one MainZone-Other band from under the rule to the last row of gloss. Lines 9-22 are one song (Chukchee rows plus their gloss rows), not a paragraph; the frame band over the top of the block takes MainZone-Other."},
+   {"op": "merge", "band": 4, "why": "Glossed page: lines 9-22 are one song and must be one MainZone-Other band; band 4 (line 11, gloss row) joins the band above."},
+   {"op": "merge", "band": 5, "why": "Glossed page: lines 12-17 are Chukchee and gloss rows of the same song; an indented Chukchee row opens no band, so band 5 joins the song's MainZone-Other band."},
+   {"op": "merge", "band": 6, "why": "Glossed page: lines 18-22 end the same song's rows (last gloss row 'ended! Wind the must cease.'); band 6 joins the song's MainZone-Other band."},
+   {"op": "split", "line": 25, "label": "MainZone-Other", "why": "The conventions make a chapter title a band of its own, and 'Free Translation.' is the heading over the English paragraph, not part of the tale's title; splitting band 8 at line 25 gives the title (line 24) and the heading (line 25) each its own MainZone-Other band."},
+   {"op": "absorb", "line": 9, "into": "below", "why": "Line 9, the song's first Chukchee row, is in no band: its vertical centre (2085) falls 3 px above band 3's top (2088), though its box 2024-2146 overlaps the band. It belongs to the song's MainZone-Other band, the band below it."},
+   {"op": "relabel", "band": 11, "label": "MainZone-Other", "why": "Glossed page: the Chukchee under the rule and its gloss rows are one MainZone-Other band; lines 31-38 are one song's rows, not a paragraph."},
+   {"op": "merge", "band": 12, "why": "Glossed page: lines 32-33 are gloss and Chukchee rows of the same song; they join the song's one MainZone-Other band."},
+   {"op": "merge", "band": 13, "why": "Glossed page: lines 34-35 are gloss and Chukchee rows of the same song; they join the song's one MainZone-Other band."},
+   {"op": "merge", "band": 14, "why": "Glossed page: line 36 is the gloss row of the same song; it joins the song's one MainZone-Other band."},
+   {"op": "merge", "band": 15, "why": "Glossed page: line 37 is the last Chukchee row of the same song; it joins the song's one MainZone-Other band."},
+   {"op": "merge", "band": 16, "why": "Glossed page: line 38 is the last gloss row of the same song; it joins the song's one MainZone-Other band."}
+ ],
+ "notes": [],
+ "questions": [
+   {"name": "free-translation-heading", "lines": [25], "ask": "The heading 'Free Translation.' stands under a tale's title (e.g. 1-044 lines 24-25, '5. (Contest with the Ke'let.)' then 'Free Translation.'): should it be a MainZone-Other band of its own, or join the tale-title band above it?"}
+ ]}

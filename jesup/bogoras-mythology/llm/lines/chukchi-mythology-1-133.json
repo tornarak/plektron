@@ -1,0 +1,3 @@
+{"page": [5100, 7050], "fixes": [
+  {"op": "box", "line": [3999, 755, 4038, 849], "to": [3985, 748, 4138, 856], "note": "Line 1 covers only the first digit '1' of the printed folio 131; the '31' is the unlined ink at 4050-4130, so the box must enclose the whole folio line.", "by": "model:deepseek-v4p1-flash-1214"}
+]}

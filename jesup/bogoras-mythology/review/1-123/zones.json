@@ -1,0 +1,12 @@
+{"ref": "1-123",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-123.xml",
+              "bands_sha256": "b08a68df5813b52e931d61f41db1cf0ed119752b2fbbe957c8eb15a39aa8e48c",
+              "lines_sha256": "b0d7daf87209c844d7b192cdda6bdf033fdc82f61ba9aa8d867f8800247b70fd"},
+ "bands": 5,
+ "edits": [
+   {"op": "relabel", "band": 2, "label": "MainZone-Other", "why": "1-123 lies in the two-column stretch (1-066 to 1-125): English left, Chukchee right, and per convention a two-column stretch is one MainZone-Other band, both columns together, however many paragraphs it has"},
+   {"op": "merge", "band": 3, "why": "Lines 6-21 (left column y 1186-2142, right column y 1178-1899) are the same two-column stretch continued; no paragraph break ends the band in two-column setting"},
+   {"op": "merge", "band": 4, "why": "Lines 22-74 (left column y 2267-5612, right column y 2256-5130) are the same two-column stretch to its last row; it is one MainZone-Other band with the rows above"}
+ ],
+ "notes": [],
+ "questions": []}

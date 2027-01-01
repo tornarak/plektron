@@ -1,0 +1,11 @@
+{"ref": "1-157",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-157.xml",
+              "bands_sha256": "3b12bbfa1a6cf9b5b721a630d791ff680ee6e810e5821b210afe326bd3cccb37",
+              "lines_sha256": "442c4f28ee45d6bc6ab36da15c7470fa0df1a9c56d008cfcf84c34af03667077"},
+ "bands": 10,
+ "edits": [
+   {"op": "split", "line": 5, "label": "MainZone-Other",
+    "why": "line 4 is the attribution 'Told by Rike'wgi...' and line 5 the centred heading '(Third Version.)'; the convention makes a chapter title and an attribution each a band of its own, so the heading splits from the attribution band"}
+ ],
+ "notes": [],
+ "questions": []}

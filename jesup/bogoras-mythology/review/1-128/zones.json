@@ -1,0 +1,16 @@
+{"ref": "1-128",
+ "reviewed": {"file": "mz/zones/chukchi-mythology-1-128.xml",
+              "bands_sha256": "9776658b596f38e62a41637bfc1ac165e5a986d47d1484d39950c58d030d1ab1",
+              "lines_sha256": "b65a98faf5ceeeea54e61ee83fabe20dd009c578188aab74bdf57b45303eb6b6"},
+ "bands": 10,
+ "edits": [
+   {"op": "merge", "band": 4, "why": "lines 18-46 are one glossed Chukchee passage (Chukchee row with small English gloss under each word, under the rule); the glossed-pages convention makes the whole passage one MainZone-Other band and an indented Chukchee row (line 21) opens none, so the cut at line 21 contradicts the convention: band 4 joins the MainZone-Other band 3 above."},
+   {"op": "merge", "band": 5, "why": "band 5 (lines 31-35) is a continuation of the same glossed passage; the cut at line 31 splits a gloss row from its Chukchee and no paragraph break ends a band in glossed text, so it joins the MainZone-Other band above."},
+   {"op": "merge", "band": 6, "why": "band 6 is the single gloss row at line 36 ('under the cantation,'), part of the same glossed passage; a gloss row is not a paragraph and opens no band, so it joins the MainZone-Other band above."},
+   {"op": "merge", "band": 7, "why": "band 7 (lines 37-40) continues the same glossed passage (gloss row 'pillow,' then Chukchee row 9 at line 38); the glossed-pages convention keeps the passage one MainZone-Other band, so it joins the band above."},
+   {"op": "merge", "band": 8, "why": "band 8 (lines 41-42), gloss row then Chukchee row 11, continues the same glossed passage; no band boundary falls inside a saying, so it joins the MainZone-Other band above."},
+   {"op": "merge", "band": 9, "why": "band 9 (lines 43-45), gloss row then Chukchee row 12, is part of the same glossed passage; the cut at line 43 is only an indented Chukchee paragraph start, which opens no band, so it joins the MainZone-Other band above."},
+   {"op": "merge", "band": 10, "why": "band 10 is the final gloss row at line 46 ('with his hand).'), closing the same glossed passage; under the glossed-pages convention the band runs to the last row of gloss, so it joins the MainZone-Other band above."}
+ ],
+ "notes": [],
+ "questions": []}

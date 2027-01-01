@@ -1,0 +1,24 @@
+{
+  "ref": "1-112",
+  "reviewed": {
+    "file": "mz/zones/chukchi-mythology-1-112.xml",
+    "bands_sha256": "6885d0be6c8659ba8e8e2664a3550c5f1e1156336281b56af3be2241ae48cb56",
+    "lines_sha256": "bdfcb7a9c825f71b104c5e0f32af4bb66b4eaf084bcd84829c51c31cf1c265c8"
+  },
+  "bands": 4,
+  "edits": [
+    {
+      "op": "relabel",
+      "band": 2,
+      "label": "MainZone-Other",
+      "why": "This is a two-column page (English left, Chukchee right); the convention makes a two-column stretch one MainZone-Other band from its first row to its last, and band 2 holds that stretch's top rows (lines 2-7), not a paragraph continuation."
+    },
+    {
+      "op": "merge",
+      "band": 3,
+      "why": "Band 3 continues the same two-column stretch from line 8 through the last body row at line 74, with no title or 'Told by' between them; the convention makes the whole stretch one MainZone-Other band, so it joins band 2."
+    }
+  ],
+  "notes": [],
+  "questions": []
+}

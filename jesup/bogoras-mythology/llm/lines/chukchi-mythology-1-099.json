@@ -1,0 +1,3 @@
+{"page": [5100, 7050], "fixes": [
+  {"op": "box", "line": [4050, 759, 4085, 873], "to": [3985, 740, 4300, 885], "note": "line 1 is the printed folio '97'; its box (hpos 4050, width 35) sits between the two figures and its text reads only '9', so the 9 and the figure 7 are outside any line: a box round the whole folio", "by": "model:deepseek-v4p1-flash-1214"}
+]}
