@@ -262,3 +262,42 @@ def test_answers_that_come_at_once_all_stand(book):
     with ThreadPoolExecutor(12) as pool:
         list(pool.map(lambda at: strips.record(A, root, at, "seen", "model:b"), places))
     assert {f"0@{k}" for k in line(root, 0)["second"]} == set(places)
+
+
+@pytest.mark.parametrize("mine,theirs,saw,now", [
+    ("7 1/2", "7]", "stitches, 7½ rows.", "7 1/2"),
+    ("16/2501-16/2511.", "2481-245r.", "16/2501—16/2511.", "16/2501-16/2511."),
+    ("SNĒNĒʼÎQ.", "SNENEˊlO.", "Snēnēˊîq.", "SNĒNĒˊÎQ."),
+    ("Tʼōtqoaʼya.", "Tˊōtqoaˊya.", "T’ōtqoaˊya.", "Tʼōtqoaˊya.")])
+def test_what_was_seen_is_read_by_the_rules_of_the_keying(book, mine, theirs, saw, now):
+    """A blind reader is told none, and writes the picture."""
+    root, page = book
+    page(A, (f"the {theirs} of it", f"the {mine} of it"))
+    S.marks([A], root, commit=True)
+    answer(root, {w["form"]: saw for w in strips.kept(A, root)})
+    assert S.take([A], root, commit=True)[1] == []
+    assert line(root, 0)["text"] == nfd(f"the {now} of it")
+
+
+def test_what_a_reader_typed_goes_with_the_line_it_made(book):
+    root, page = book
+    page(A, ("he saw Qamaˊits", "he saw Qamaʼits"), l0={"as_typed": "he saw {Qama_a1its}"})
+    S.marks([A], root, commit=True)
+    S.seen(f"{A} 0 | Qamaʼits | Qamaˊits", root, commit=True)
+    assert "as_typed" not in line(root, 0)
+
+
+@pytest.mark.parametrize("had,now", [
+    ("Fig. 5.—Bear’s ear", "Fig. 5. — Bear’s ear"), ("Fig. 13. —Arm of it", "Fig. 13. — Arm of it"),
+    ("are as follows:—", "are as follows: —"), ("their home,—the coast", "their home,—the coast"),
+    ("8—MEM. AM. MUS.", "8—MEM. AM. MUS."), ("home.”—“Do you", "home.”—“Do you")])
+def test_a_dash_after_a_stop_is_spaced_by_the_rule_and_no_other(book, had, now):
+    root, page = book
+    page(A, (had, had))
+    S.take([A], root, commit=True)
+    assert line(root, 0)["text"] == now
+
+
+def test_how_such_a_dash_is_spaced_is_not_asked():
+    assert S.ruled(["13.", "—Arm"], ["13.", "—", "Arm"])
+    assert not S.ruled(["home,—the"], ["home,", "—", "the"])

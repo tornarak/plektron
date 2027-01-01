@@ -80,6 +80,13 @@ def _curled(s: str) -> str:
     return re.sub(r"(\w[\u0300-\u036f˙ˊ]*)’(?=\w)", "\\1ʼ", s)
 
 
+def dashes(s: str) -> str:
+    """A dash after a stop or a colon with its spaces, `LANGUAGE. — The`, `as follows: —`: the
+    editor's rule (`keying_spec.md` §2.11), where readers and drafts close it up as they please.
+    Any other dash is spaced as printed, and left."""
+    return re.sub(r"(?<=[.:]) ?— ?(?=(\S?))", lambda m: " — " if m[1] else " —", s)
+
+
 def _ligature(s: str) -> str:
     return re.sub("Æ|AE", "E", re.sub("æ|ae", "e", s))
 
@@ -93,6 +100,8 @@ def ruled(mine: list[str], theirs: list[str]) -> bool:
     if re.search("[Ææ]", a) and not re.search("[Ææ]", b) and _ligature(a) == _ligature(b):
         return True
     if re.search(r"\d", a) and a.translate(DASHES) == b.translate(DASHES):
+        return True
+    if "—" in a and dashes(a) == dashes(b):
         return True
     # A word or a numeral in small capitals: keyed as capitals, and the draft has some small.
     return (a.isascii() and len(a) == len(b)
@@ -235,6 +244,19 @@ def packed(pages: list[tuple]) -> list[list[tuple]]:
 # --------------------------------------------------------- what the third reader saw
 
 
+#: `½` as it is keyed. A blind reader writes what the picture shows, and no rule of the keying.
+FRACTIONS = {"½": "1/2", "¼": "1/4", "¾": "3/4", "⅓": "1/3", "⅔": "2/3", "⅛": "1/8", "⅜": "3/8",
+             "⅝": "5/8", "⅞": "7/8", "⅕": "1/5", "⅖": "2/5", "⅗": "3/5", "⅘": "4/5", "⅙": "1/6"}
+
+
+def _keyed(read: str) -> str:
+    """What the blind reader saw as the book's keying writes it: `3½` as `3 1/2`, a range of
+    numbers with the hyphen, the curled mark inside a word as the letter."""
+    for c, f in FRACTIONS.items():
+        read = re.sub(rf"(?<=\d){c}", f" {f}", read).replace(c, f)
+    return _curled(re.sub(r"(?<=\d) ?[–—] ?(?=\d)", "-", read))
+
+
 def _has(read: str, words: list[str]) -> bool:
     r, w = read.translate(QUOTES).split(), [x.translate(QUOTES) for x in words]
     return bool(w) and any(r[i:i + len(w)] == w for i in range(len(r) - len(w) + 1))
@@ -255,8 +277,8 @@ def two_of_three(read: str, mine: list[str], theirs: list[str]) -> list[str] | N
         if x.translate(QUOTES) in (a.translate(QUOTES), b.translate(QUOTES)):
             out.append(a if x.translate(QUOTES) == a.translate(QUOTES) else b)
             continue
-        letters = [c for c in a if c.isalpha()]
-        if len(letters) > 1 and all(c.isupper() for c in letters) and x.casefold() == a.casefold():
+        letters = [c for c in a if c.upper() != c.lower()]      # `ʼ` is a letter with no capital
+        if len(letters) > 1 and all(c.isupper() for c in letters):
             x = x.upper()                               # small capitals are keyed as capitals
         seen = [False] * len(x)
         for w in (a, b):
@@ -272,6 +294,8 @@ def follow(rec: dict, swaps: list[tuple[str, str]], root: Path) -> None:
     """What stands beside a line, after some of its words changed: the lists of its words, the
     codepoints it names, and the forms no longer printed there."""
     t, swap = _nfd(rec["text"]), {_bare(a): _bare(b) for a, b in swaps}
+    # What its reader typed made another line than this one.
+    rec.pop("as_typed", None)
     if isinstance(rec.get("native"), str):
         rec["native"] = " ".join(w for x in _nfd(rec["native"]).split()
                                  if (w := swap.get(x, x)) in t)
@@ -313,7 +337,7 @@ def take(refs: list[str], root: Path, commit: bool = False, tick=None
 
             def blind(form, rec=rec, text=text, k=k) -> str | None:
                 got = (rec.get("second") or {}).get(strips.place(k, text, form).split("@")[1])
-                return _nfd(got["read"]) if got else None
+                return _keyed(_nfd(got["read"])) if got else None
             clear, swaps, words = [], [], text.split()
             # From the right, so that a change leaves the places still to come where they are.
             for d in sorted(by.get(k, ()), key=lambda d: -d["at"]):
@@ -356,11 +380,13 @@ def take(refs: list[str], root: Path, commit: bool = False, tick=None
             clear += [f for f, why in _doubts(rec).items() if why == DIFFER
                       and f not in {d["form"] for d in by.get(k, ())}]
             gone = [f for f in clear if _doubts(rec).get(f) in (DIFFER, ONCE)]
+            was = rec["text"]
+            if dashes(_nfd(was)) != _nfd(was) and not swaps:
+                swaps, words = [("", "")], dashes(_nfd(was)).split()
             if gone or swaps:
-                was = rec["text"]
                 rec["doubt"] = {f: w for f, w in _doubts(rec).items() if f not in gone}
                 if swaps:
-                    rec["text"] = " ".join(words)
+                    rec["text"] = dashes(" ".join(words))
                     follow(rec, swaps, root)
                 if not rec.get("doubt"):
                     rec.pop("doubt", None)
